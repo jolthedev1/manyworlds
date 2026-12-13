@@ -233,6 +233,31 @@ def _library(tmp_path):
     return root
 
 
+def test_local_music_library_picks_licensed_tracks_by_mood_and_intensity(tmp_path):
+    from studio.providers import music_provider
+    from studio.providers.local import SynthMusic
+    root = _library(tmp_path)
+    lib = LocalMusicLibrary(root)
+    assert {t.path.name for t in lib.tracks} == {"calm.wav", "busy.wav"}
+    assert lib.skipped == {"pirated.wav": "no license record"}
+    assert lib.pick("tense", 0.1).path.name == "calm.wav"
+    assert lib.pick("tense", 0.8).path.name == "busy.wav"
+    assert lib.pick("drive", 0.5) is None
+    busy = lib.pick("tense", 0.8)
+    assert abs(busy.bpm - 120) <= 2
+    # fitted on downbeats: looped past the track's own length, cut on a downbeat
+    y, cut = LocalMusicLibrary.fit(busy, 13.0)
+    assert len(y) / SR == pytest.approx(13.6, abs=0.01)
+    assert cut <= 13.0 and min(abs(cut - (k * 2.0)) for k in range(8)) <= 0.06
+    media = lib.bed("tense", 5.0, tmp_path / "bed.wav", seed=0, intensity=0.9)
+    assert media.generation.params["license"] == "library licence #42"
+    # the provider registry hands it out, with the synth for moods the library lacks
+    prov = music_provider(root)
+    assert isinstance(prov, LocalMusicLibrary) and isinstance(prov.fallback, SynthMusic)
+    assert prov.bed("drive", 3.0, tmp_path / "d.wav", seed=0).generation.provider == "synth-pad"
+    assert isinstance(music_provider(), SynthMusic)
+
+
 def test_old_bible_and_shotlist_data_still_load():
     from studio.schemas.channel import SoundDesign
     s = SoundDesign.model_validate({"music_gain_db": -18})

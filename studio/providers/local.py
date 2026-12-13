@@ -4,7 +4,6 @@ before real models are connected. Output is clearly placeholder quality."""
 from __future__ import annotations
 
 import hashlib
-import math
 import shutil
 import subprocess
 import wave
@@ -176,28 +175,16 @@ class EspeakTTS(TTSProvider):
 
 
 class SynthMusic(MusicProvider):
-    """A slow, quiet chord pad. Only there so ducking and loudness can be tested."""
+    """A synthesized bed for one mood (test-grade). The same synth as the music director's score
+    (`studio.music`), without an edit to follow."""
 
     name = "synth-pad"
 
-    def bed(self, mood, seconds, out, *, seed):
-        rng = _rng(mood, seed)
-        t = np.arange(int(seconds * SAMPLE_RATE)) / SAMPLE_RATE
-        roots = [110.0, 98.0, 87.31, 98.0] if "tense" in mood else [130.81, 110.0, 146.83, 123.47]
-        chord_len = 6.0
-        sig = np.zeros_like(t)
-        for i, root in enumerate(roots * int(math.ceil(seconds / (chord_len * len(roots))) + 1)):
-            start, end = i * chord_len, (i + 1) * chord_len + 1.5
-            m = (t >= start) & (t < end)
-            if not m.any():
-                break
-            tt = t[m] - start
-            env = np.minimum(1, tt / 1.5) * np.minimum(1, (end - start - tt) / 1.5)
-            for ratio, g in [(1, 0.5), (1.5, 0.3), (2, 0.25), (2.52, 0.15)]:
-                sig[m] += g * env * np.sin(2 * np.pi * root * ratio * tt + rng.uniform(0, 6))
-        sig = sig / (np.abs(sig).max() + 1e-9) * 0.3
-        write_wav(out, sig)
-        gen = Generation(provider=self.name, model="synth-pad", version="1", prompt=mood, seed=seed)
+    def bed(self, mood, seconds, out, *, seed, intensity: float = 0.5):
+        from ..music import synth_bed  # lazy: studio.music imports this module
+        synth_bed(mood, seconds, out, seed=seed, intensity=intensity)
+        gen = Generation(provider=self.name, model="synth-score", version="2", prompt=mood, seed=seed,
+                         params={"intensity": intensity})
         return GeneratedMedia(out, gen, 0.0)
 
 

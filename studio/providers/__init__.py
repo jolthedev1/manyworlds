@@ -4,6 +4,7 @@ STUDIO_IMAGE   = placeholder | fal:<model-id> | fal:auto | comfyui:<workflow> | 
 STUDIO_VIDEO   = none | fal:<model-id>
 STUDIO_TTS     = fish | espeak (default: fish when FISH_API_KEY is set, else espeak as a test fallback)
 STUDIO_ALIGNER = provider | whisperx   (forced alignment; default: the TTS's own timestamps)
+STUDIO_MUSIC_LIBRARY = a folder of licensed music WAVs (each with a license record); unset: synth
 Prices for hosted models come from STUDIO_IMAGE_USD / STUDIO_VIDEO_USD_PER_S.
 """
 
@@ -55,7 +56,13 @@ def tts_provider(model: str | None = None) -> TTSProvider:
     raise ValueError(f"unknown STUDIO_TTS {spec}")
 
 
-def music_provider() -> MusicProvider:
+def music_provider(library: str | os.PathLike | None = None) -> MusicProvider:
+    """Licensed tracks from a local library when one is configured (synth for moods it lacks),
+    else the synth. The score itself is planned and shaped by `studio.music`."""
+    root = library or os.environ.get("STUDIO_MUSIC_LIBRARY")
+    if root and os.path.isdir(root):
+        from ..music import LocalMusicLibrary  # lazy: studio.music imports the providers
+        return LocalMusicLibrary(root, fallback=SynthMusic())
     return SynthMusic()
 
 

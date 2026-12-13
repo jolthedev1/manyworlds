@@ -68,4 +68,5 @@ class MusicProvider(ABC):
     name: str
 
     @abstractmethod
-    def bed(self, mood: str, seconds: float, out: Path, *, seed: int) -> GeneratedMedia: ...
+    def bed(self, mood: str, seconds: float, out: Path, *, seed: int, intensity: float = 0.5) -> GeneratedMedia:
+        """A music bed for `mood`, `seconds` long; `intensity` (0..1) picks a calmer or busier one."""
