@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 from . import knowledge
 from .art.consistency import plan_consistency
 from .art.library import load_styles
-from .art.theme import contrast
+from .art.theme import _rgb, contrast
 from .lora.experiment import lean
 from .lora.train import select_base
 from .schemas.lora import AdapterKind
@@ -97,7 +97,7 @@ def _triggers(brief: PropertyBrief) -> tuple[str, list[str]]:
 def _grammar(card: StyleCard, palette: dict[str, str], rules: list[str]) -> ThumbnailGrammar:
     g = card.graphics
     hexes = [v for v in palette.values() if isinstance(v, str) and v.startswith("#")] or ["#111111", "#FFFFFF"]
-    ground = min(hexes, key=lambda v: sum(int(v.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) if len(v) == 7 else 999)
+    ground = min(hexes, key=lambda v: sum(_rgb(v)) if len(v) == 7 else 999)
     candidates = [c for c in (g.text, g.surface, "#FFFFFF") if isinstance(c, str) and c.startswith("#")]
     text = max(candidates, key=lambda c: contrast(c, ground))
     accent = g.accent if g.accent.startswith("#") and contrast(g.accent, ground) >= 3 else text

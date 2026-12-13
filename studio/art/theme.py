@@ -19,11 +19,16 @@ def _is_hex(v: str) -> bool:
     return isinstance(v, str) and v.startswith(HEX) and len(v) in (4, 7, 9)
 
 
-def _lum(h: str) -> float:
+def _rgb(h: str) -> tuple[int, int, int]:
+    """'#RGB', '#RRGGBB' or '#RRGGBBAA' (alpha ignored) -> (r, g, b) 0-255."""
     h = h.lstrip("#")
     if len(h) == 3:
         h = "".join(c * 2 for c in h)
-    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
+
+
+def _lum(h: str) -> float:
+    r, g, b = (c / 255 for c in _rgb(h))
     f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4  # noqa: E731
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
 

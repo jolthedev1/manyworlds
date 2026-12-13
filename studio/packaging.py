@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from pydantic import BaseModel, Field
 
-from .art.theme import contrast
+from .art.theme import _rgb, contrast  # _rgb re-exported for thumbnail_render
 from .schemas.property import ThumbnailGrammar
 from .schemas.qc import Issue, Severity, Stage
 
@@ -73,13 +73,6 @@ def font_file(stack: str, weight: int = 700) -> tuple[str, bool]:
 
 def _hex(rgb) -> str:
     return "#" + "".join(f"{int(c):02X}" for c in rgb[:3])
-
-
-def _rgb(h: str) -> tuple[int, int, int]:
-    h = h.lstrip("#")
-    if len(h) == 3:
-        h = "".join(c * 2 for c in h)
-    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
 
 
 def _cover(img: Image.Image, side: str, zoom: float) -> Image.Image:
