@@ -45,6 +45,8 @@ class LocalLibrary:
         for it in self.items:
             if kind not in it.get("kinds", ["archival", "stock", "editorial"]):
                 continue
+            if not (self.root / it["file"]).is_file():  # the index is committed, the media is not
+                continue
             tags = {norm(t) for t in it.get("tags", [])} | {norm(w) for w in it.get("title", "").split()}
             overlap = len(q & tags)
             if overlap == 0:

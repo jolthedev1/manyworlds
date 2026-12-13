@@ -134,6 +134,8 @@ class SourcingAgent:
                                        allow_reuse_in_channel=mix.allow_reuse_in_channel)
             for sim, item in hits:
                 p = self.library.path(item)
+                if not p.is_file():  # indexed but the media is not on this machine
+                    continue
                 if item.get("dhash") and any(_close(item["dhash"], h) for h in self.used_hashes):
                     continue
                 c = self.library.candidate(item)
