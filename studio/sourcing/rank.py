@@ -84,6 +84,32 @@ def _stem(w: str) -> str:
     return re.sub(r"(ing|es|s)$", "", w)
 
 
+# Where a grade wants source pictures to sit before grading: (luma, contrast, saturation), each 0-1.
+# A picture far from the target needs a heavy grade, which looks worse than a picture already near it.
+GRADE_TARGETS = {
+    "teal-amber": (0.38, 0.50, 0.35), "low-key": (0.32, 0.50, 0.30), "noir": (0.30, 0.55, 0.08),
+    "mono": (0.45, 0.45, 0.05), "neutral": (0.50, 0.40, 0.35), "natural": (0.50, 0.40, 0.40),
+    "warm": (0.48, 0.40, 0.45), "high-key": (0.64, 0.32, 0.35), "bright": (0.62, 0.35, 0.45),
+    "pastel": (0.66, 0.28, 0.25), "vivid": (0.52, 0.45, 0.60),
+}
+
+
+def grade_target(grade: str) -> tuple[float, float, float]:
+    g = (grade or "").lower()
+    for name, t in GRADE_TARGETS.items():
+        if name in g:
+            return t
+    return GRADE_TARGETS["neutral"]
+
+
+def style_fit(tech: dict, grade: str) -> float:
+    """How close a picture already sits to the channel's grade (1 = no work needed)."""
+    tl, tc, ts = grade_target(grade)
+    luma, contrast, sat = tech.get("luma", tl), tech.get("contrast", tc), tech.get("saturation", ts)
+    d = abs(luma - tl) * 1.6 * 0.5 + max(0.0, tc - contrast) / max(tc, 1e-3) * 0.3 + abs(sat - ts) * 1.2 * 0.2
+    return float(np.clip(1 - d, 0, 1))
+
+
 def heuristic_score(i: int, c: SourceCandidate, tech: dict, qs: QuerySet, beat_text: str, grade: str) -> CandidateScore:
     # Words in the title and tags count fully. Words found only in a long description count for
     # less: archive captions mention everything, and a keyword buried in one isn't the picture.
@@ -106,9 +132,7 @@ def heuristic_score(i: int, c: SourceCandidate, tech: dict, qs: QuerySet, beat_t
         era_place = 0.6 if era else 0.75
     if qs.place and qs.place in c.text().lower():
         era_place = min(1.0, era_place + 0.15)
-    # channel style: this channel grades low-key and contrasty (teal-amber); prefer images that sit there
-    luma, contrast = tech.get("luma", 0.5), tech.get("contrast", 0.4)
-    style = float(np.clip(1 - abs(luma - 0.38) * 1.6, 0, 1) * 0.6 + np.clip(contrast / 0.5, 0, 1) * 0.4)
+    style = style_fit(tech, grade)
     w = c.width or 0
     res = 1.0 if w >= 1920 else 0.8 if w >= 1600 else 0.6 if w >= 1280 else 0.4 if w else 0.6
     quality = float(np.clip(res * 0.6 + np.clip(tech.get("sharpness", 0) / 400, 0, 1) * 0.4, 0, 1))

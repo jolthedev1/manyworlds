@@ -496,3 +496,12 @@ def test_hero_motion_goes_to_the_story_moments_not_the_shortest_beats():
     kept = [j.beat_id for j in plan.jobs if j.kind == "generate_i2v"]
     assert kept == [sl.beats[3].id]
     assert hero_priority(sl.beats[3]) > hero_priority(sl.beats[1])
+
+
+def test_style_fit_follows_the_channel_grade_not_one_look():
+    from studio.sourcing.rank import style_fit
+    dark = {"luma": 0.33, "contrast": 0.5, "saturation": 0.3}
+    bright = {"luma": 0.64, "contrast": 0.33, "saturation": 0.35}
+    assert style_fit(dark, "teal-amber") > style_fit(bright, "teal-amber")
+    assert style_fit(bright, "high-key editorial") > style_fit(dark, "high-key editorial")
+    assert 0 <= style_fit({}, "unknown grade") <= 1
