@@ -30,7 +30,11 @@
   - **Bug fixed:** a fresh clone (library index committed, media not) crashed the render on the first missing file. An offline end-to-end run found it.
   - **Speed:** knowledge and font lookups are cached.
   - **Dropped:** a global motion "pace" setting, because it would desync the word-synced graphics.
-- **Tests: 324 pass.** Every new component has tests; the renderer typechecks.
+  - **Reveals hold before the payoff** even when the director chose the camera (before, almost none did).
+  - **Packaging judge:** the writers' room checks all 12 title/thumbnail concepts against the packager's rules and an editor picks one with a reason, instead of always taking the first.
+  - **Speed:** parallax is 2.4x faster, so the offline assets stage went from 146 s to 51 s. The music library's analysis is cached on disk. The Remotion render (about 430 s for 87 s of video on 4 cores) is now the main cost; it now uses every core but one.
+  - **Testing:** `--plan-only` runs everything but the video render, and a new integration test runs it offline on a two-act cut.
+- **Tests: 332 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
