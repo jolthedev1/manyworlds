@@ -7,7 +7,7 @@
 >
 > | # | Action | Unblocks | Importance |
 > |---|---|---|---|
-> | P1 | **Approve a small image-generation budget for the thumbnail art stage**, e.g. $1.50 for the first live slate (drafts on FLUX 3 Klein, finals on Seedream 5.5), then a standing per-slate cap such as $0.60 | Original, art-directed thumbnails (`studio/thumbnail_art.py`). Spend is hard-capped by `STUDIO_IMAGE_BUDGET_USD` (default 0 refuses every call). | **Critical** for thumbnails |
+> | P1 | **Approve a second thumbnail slate** (about $0.30–1.50). The first approved run happened 2026-12-13: $0.098 image spend, no draft passed the critic, and the fixes are now built (MW-K-023). The second slate tests them. Afterwards, consider a standing per-slate cap such as $0.60 | Original, art-directed thumbnails (`studio/thumbnail_art.py`). Spend is hard-capped by `STUDIO_IMAGE_BUDGET_USD` (default 0 refuses every call). | **Critical** for thumbnails |
 > | P2 | **Approve the identity exploration before E1**, about $0.40–0.70 of image generation (`docs/LORA_E1_RUNBOOK.md` §1a) | Choose the look to train from 4–6 candidates instead of assuming editorial ink | High |
 > | P3 | **NARA API key** (catalog.archives.gov, free; ask NARA by email) → saved through the secure form as `x-api-key` | US National Archives photos and film, unrestricted records only | Medium |
 > | P4 | **Europeana API key** (pro.europeana.eu, free) → secure form, header `X-Api-Key`; then set `STUDIO_EUROPEANA=1` | European archives, open licences only | Medium |

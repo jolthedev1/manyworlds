@@ -1,3 +1,28 @@
+# Overnight (v1.7 continued): the edit, the score and the thumbnail brain
+
+## TL;DR
+
+- **The edit no longer defaults to a slideshow.** A new edit-grammar stage turns the director's intent into
+  craft. Act changes dip to black and new scenes dissolve in with their sound arriving early (J-cuts).
+  Reveals hold for a beat, then the camera leans in and the text lands. Stills get moves chosen by purpose,
+  pushing into the picture's subject rather than its centre. Anything the director sets explicitly is kept.
+  I checked the renderer change on real rendered frames.
+- **The music follows the edit.** The score drops out before reveals, lands a closing chord at each act end,
+  builds through anticipation beats, and lets fast cuts snap to the beat. It works with a licensed track
+  library too. Each library track used is written to the rights ledger before the mix, and a render that
+  would use an unlogged track is refused.
+- **Thumbnail study, batch 2:** 16 more Notion case studies (MW-TH-*), including within-channel pairs. They
+  add two hypothesis moves (cutaway, interface frame) and two ideation checks: a picture that repeats its
+  title, and a close-up that crops the object out of recognition. The synthesis MW-K-022 is updated.
+  Channels with a fixed template show 40x view swings with no design change, so topic is a big confound.
+- **Live thumbnail slate (your one approved run):** $0.098 image spend; no draft passed. The ideas were good
+  and the execution lost them (blank objects read as slabs, subjects too small). The fixes are built and
+  recorded as MW-K-023. **A second slate needs your approval (P1).**
+- **Cleanup:** dead code removed, one hex-colour parser instead of three, faster parallax and LoRA scoring.
+  Fixed bugs: music mood ignoring the act, a hard-coded style score, QC figures, the parallax direction,
+  J-cut sync, hero-shot priority. **Tests: 309 pass** (279 at the start of the night).
+- Nothing was bought, published or trained. No new keys were requested.
+
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
 
 ## TL;DR

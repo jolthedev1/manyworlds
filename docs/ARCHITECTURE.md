@@ -401,3 +401,23 @@ studio.lora:  synthetic.bootstrap_plan (Apache edit model) ─▶ dataset.ingest
   - `docs/research/THUMBNAIL_CRAFT.md` and `docs/research/MEDIA_SOURCES_CONTEMPORARY.md`.
   - 22 baseline-relative case studies in Notion References (MW-TH-*), with the synthesis in MW-K-022.
   - `knowledge/thumbnail_cases_candidates.json` lists the candidates and their data caveats.
+
+### v1.7 overnight additions
+
+- **Edit grammar** (`studio/editorial/grammar.py`): `realize(shot_list)` fills only the values the director
+  left unset (pydantic `model_fields_set`), so explicit choices always win. It adds dips at act changes,
+  crossfades and 0.4 s J-cuts into new scenes, a held reveal (`reveal_delay`: the camera waits, then leans
+  in, and overlays land at `RenderBeat.reveal_frame`), a 0.3 s linger after reveals, and camera moves on
+  stills chosen by purpose, never repeating a neighbour's. High-energy runs stay hard cuts. It runs on both
+  director candidates before the judge and again before assets; `resolve_timing` re-runs afterwards.
+- **Composition-aware camera** (`studio/art/composition.py`): a centre-surround saliency focus point,
+  pulled halfway to the centre and clamped, becomes the push/pull transform origin (`RenderCamera.focus_x/y`).
+  Pans keep the centre.
+- **Music director** (`studio/music.py`): tempo and downbeat analysis; a score plan with per-act bar
+  grids, intensity from energy, role and purpose, drop-outs before reveals and holds, and a button at each
+  act end; synth or licensed-library render; fast-run cuts snapped to beats inside word gaps.
+  Library tracks need a licence record with `source_url`, and each one used gets a rights-ledger entry
+  before the mix.
+- **Ranker style score** follows the channel grade (`GRADE_TARGETS`) instead of a fixed teal-amber look.
+- **Thumbnail vocabulary:** hypothesis moves M15 (cutaway) and M16 (interface frame). Ideation now flags a
+  picture that repeats its title and a close-up with no identifying feature.
