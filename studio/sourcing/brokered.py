@@ -1,4 +1,7 @@
-"""Lane B: media a Claude session obtained through a vendor's official MCP connector.
+"""Lane B: licensed files obtained outside the pipeline (the subscriber's own downloads, or a connector session).
+
+The standalone route is `web:subscriber-download`: the owner downloads a clip on the vendor's site under their
+licence and adds one handoff line. The MCP routes need a Claude/ChatGPT app session and are optional.
 
 Storyblocks' MCP may be used only inside Claude or ChatGPT, so our runtime never calls it. Instead a
 Claude session (claude.ai Project or Claude Code with the owner's connector) takes the sourcing request,
@@ -22,7 +25,7 @@ from .library import sha256_file
 
 # vendor -> routes its terms accept for this lane (see MEDIA_ACCESS_ARCHITECTURE.md §2-4)
 ALLOWED_ROUTES = {
-    "storyblocks": {"mcp:claude.ai-connector", "mcp:claude-code-connector"},
+    "storyblocks": {"web:subscriber-download", "mcp:claude.ai-connector", "mcp:claude-code-connector"},
     "epidemic": {"mcp:claude.ai-connector", "mcp:claude-code-connector", "mcp:api-key"},
     "coverr": {"mcp:claude.ai-connector", "mcp:claude-code-connector", "mcp:api-key"},
 }
@@ -106,11 +109,14 @@ def unused_ratio(ledger: RightsLedger, video_id: str, used_uris: set[str]) -> fl
     """Share of brokered downloads that never reached the cut: keep it low (no stockpiling)."""
     entries = ledger.for_video(video_id)
     cut_from = {m.group(1) for e in entries for m in [CUT_FROM.search(e.notes or "")] if m}
-    brokered = [e for e in entries if (e.access_route or "").startswith("mcp:") and not CUT_FROM.search(e.notes or "")]
+    brokered = [e for e in entries if (e.access_route or "").startswith(BROKERED_PREFIXES) and not CUT_FROM.search(e.notes or "")]
     return 0.0 if not brokered else sum(e.asset_uri not in used_uris and e.id not in cut_from for e in brokered) / len(brokered)
 
 
 CUT_FROM = re.compile(r"cut from ledger ([^\s;]+)")
+
+
+BROKERED_PREFIXES = ("mcp:", "web:")
 
 
 # --- the work order: what the brokering Claude session is asked to fetch ---------------------------------
@@ -192,6 +198,6 @@ def collect(video_id: str, ledger: RightsLedger, inbox: Path | None = None) -> t
     rejected: list[str] = []
     if (inbox / "handoff.jsonl").is_file():
         _, rejected = ingest(inbox, ledger, video_id)
-    mine = [e for e in ledger.for_video(video_id) if (e.access_route or "").startswith("mcp:")
+    mine = [e for e in ledger.for_video(video_id) if (e.access_route or "").startswith(BROKERED_PREFIXES)
             and Path(e.asset_uri).parent.resolve() == inbox.resolve()]
     return placements(mine), rejected

@@ -148,3 +148,14 @@ def test_brokered_footage_is_cut_into_its_beat_with_its_licence(tmp_path, ledger
     assert cut.notes.startswith(f"cut from ledger {placed['b0'].id}")
     assert ledger.check(out) == []
     assert brokered.unused_ratio(ledger, "v1", {a.uri}) == 0.0  # the inbox original counts as used via its cut
+
+
+def test_owner_downloads_from_the_vendor_site_are_a_standalone_route(tmp_path, ledger, monkeypatch):
+    inbox = tmp_path / "inbox" / "v1"
+    inbox.mkdir(parents=True)
+    write(inbox, [line(inbox, "SBV-5.mp4", b"clip5", access_route="web:subscriber-download"),
+                  line(inbox, "SBV-6.mp4", b"clip6", access_route="api:scraped")])
+    monkeypatch.setenv("STUDIO_INBOX", str(tmp_path / "inbox"))
+    placed, rejected = brokered.collect("v1", ledger)
+    assert placed["b07"].access_route == "web:subscriber-download"
+    assert len(rejected) == 1 and "not permitted" in rejected[0]

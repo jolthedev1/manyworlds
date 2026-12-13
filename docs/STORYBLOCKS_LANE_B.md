@@ -1,35 +1,21 @@
-# Storyblocks through Claude (lane B)
+# Storyblocks footage in a standalone platform
 
-Storyblocks' MCP terms allow it to be used by "an authorized third-party AI agent or assistant (for example,
-Claude)". They do not allow our own Python runtime to call `mcp.storyblocks.com` or reuse its sign-in. So the
-pipeline never talks to Storyblocks. A Claude session that has the connector does the searching and downloading,
-and the pipeline picks up what that session leaves in a folder.
+The platform runs on its own. Claude Code is only how it was built. Storyblocks licenses its MCP connector for use
+inside Claude or ChatGPT apps, and our software calling it directly is not clearly permitted. So the platform has
+two legitimate routes. A third, optional route needs a person in a Claude app.
 
-## Once: connect the connector
+1. **Storyblocks API (the intended route).** `studio/sourcing/sources/storyblocks.py` is built and turned off. It
+   needs API access from Storyblocks and a small relay we host, because their HMAC key must not sit in the
+   pipeline. Once both exist, Storyblocks is searched like any other source.
+2. **Your own downloads (works today, no API).** Each run writes `inbox/<video_id>/WORK_ORDER.md`: the real-footage
+   shots, their length, what each must show and searches to try. Download the clips you want from
+   storyblocks.com, which your licence covers. Put them in that folder and add one `handoff.jsonl` line per file
+   with `"access_route": "web:subscriber-download"`. The next run checks each file and its sha256, ledgers it, and
+   cuts it into its shot.
+3. **Optional: a Claude app session with the connector** (`mcp:claude.ai-connector` / `mcp:claude-code-connector`).
+   This route fills the same work order and needs a person in a Claude or ChatGPT app. The platform never
+   depends on it.
 
-1. In claude.ai, open Settings → Connectors → Add custom connector. Use the URL `https://mcp.storyblocks.com/mcp`,
-   then sign in with the Storyblocks account on the paid plan.
-2. Start a Claude Code session on this repository with that connector turned on. If downloads are refused by the
-   network, allow the Storyblocks download host in the environment's network settings.
-
-## Each video
-
-1. Run the pipeline once, as a plan-only pass or as a normal run. At the asset stage it writes
-   `inbox/<video_id>/request.json` and `inbox/<video_id>/WORK_ORDER.md`. These list the real-footage beats, how
-   many seconds each needs, what the shot must show, and the searches to try.
-2. In the connector session, say: "Do the work order in inbox/<video_id>/WORK_ORDER.md." The session:
-   - downloads at most one clip per beat, and only clips it would use (Storyblocks forbids stockpiling);
-   - saves the files in that folder;
-   - appends one line per file to `handoff.jsonl` with the licence, as the connector reports it, and the file's
-     sha256.
-3. Run the pipeline again. `studio/sourcing/brokered.py` then does the following:
-   - checks each line: an approved route, a confirmed licence, the file inside the inbox, and a matching sha256;
-   - ledgers the lines that pass, and rejects the others with a reason;
-   - places each file in its beat, ahead of the free sources.
-
-   The trimmed clip gets its own ledger entry. That entry carries the Storyblocks licence and points back to the
-   original file (`cut from ledger <id>`). `unused_ratio` reports the share of downloads that never reached the cut.
-   Keep it near zero.
-
-Beats left empty fall back to the free sources (Wikimedia, NASA, LOC, Smithsonian, Internet Archive, Openverse)
-as before. `inbox/` is git-ignored because it holds licensed media.
+On every route: one clip per shot, and only clips you will use (Storyblocks forbids stockpiling). `unused_ratio`
+reports the share of downloads that never reached the cut. Beats left empty fall back to the free archives.
+`inbox/` is git-ignored because it holds licensed media.
