@@ -379,3 +379,25 @@ studio.lora:  synthetic.bootstrap_plan (Apache edit model) ─▶ dataset.ingest
   - A: `sources/storyblocks.py`, the API through a signing relay we own (`tools/storyblocks_relay.py`). Signed params are excluded from cache keys.
   - B: `sourcing/brokered.py` ingests `handoff.jsonl` from a Claude session using an official vendor MCP. It checks route, licence status and sha256, and stays inside the inbox. `unused_ratio` guards against stockpiling.
   - `LedgerEntry` gains optional `licensee` and `access_route`. `Claim` gains optional `data_ref` and `verified`. Both are additive; older records load unchanged.
+
+## v1.7 (2026-12-13): thumbnail art direction, free archive adapters
+
+- **`studio/thumbnail_art.py`**: an art-direction stage that works before any render.
+  - **Ideate:** an art-director LLM answers the craft questions (punchline, protagonist, familiar object, violation, why only this video, five-word decode). Each idea is built on a visual move from `knowledge/thumbnail_moves.json` (14 moves, 6 registers, 3 keys, a stock-metaphor ban list). These are hypotheses to choose between, not templates.
+  - **Checks:** `idea_problems` and `slate_problems` (clichés, no violation, long decode, slide risk, tiny protagonist, too few moves, all low-key, one register). Problems go back to the art director once.
+  - **Compile:** `compile_prompt` writes a thumbnail-specific prompt in the register's vocabulary (or the property style card's recipe). A layered build makes a plate plus a transparent protagonist.
+  - **Compose:** `place` composites the protagonist with a contact shadow and light wrap.
+  - **Choose:** `contact_sheet` shows each draft large and at 168 px. `judge` is a vision critic scoring 11 criteria 0–3 (`ArtScore.passes`: at least 22/33, with idea and decode at least 2). `choose_finalists` picks passing drafts with different moves, drops drafts flagged for garbled text, and says plainly when nothing passed.
+  - **Finish:** finals are re-made on the final model with the critic's one fix. Typography comes from the property grammar on the side opposite the protagonist. Every generated input and every finished render is ledgered.
+- **`studio/providers/openrouter_image.py`** (`STUDIO_IMAGE=openrouter:<model>`): the OpenRouter Images API through the proxy-injected key.
+  - A commercial-use model allow-list; Recraft outputs are flagged `no_training`.
+  - `Budget` is a hard per-process cap from `STUDIO_IMAGE_BUDGET_USD`. The default of 0 refuses every live call.
+- **Schemas:**
+  - `ThumbConcept` gains optional `move`, `familiar_object`, `violation`, `art_register`, `key`, `lighting_meaning`, `decode_5_words` and `title_job`.
+  - New: `ArtBrief`, `ArtIdea`, `ArtScore` and `ArtReview`.
+  - The existing concept checks flag stock metaphors and slide risk.
+- **Sources:** Openverse (anonymous; commercial CC licences only, as leads); Europeana and NARA (header keys); DVIDS (through a relay we own). All hits are `lead` until a person confirms the rights.
+- **Research and references:**
+  - `docs/research/THUMBNAIL_CRAFT.md` and `docs/research/MEDIA_SOURCES_CONTEMPORARY.md`.
+  - 22 baseline-relative case studies in Notion References (MW-TH-*), with the synthesis in MW-K-022.
+  - `knowledge/thumbnail_cases_candidates.json` lists the candidates and their data caveats.

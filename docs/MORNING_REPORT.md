@@ -1,3 +1,14 @@
+# Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
+
+## TL;DR
+
+- **Thumbnails are now ideas first.** A new art-director stage turns the video's punchline into visual ideas. Each idea is built on a named move: diagram as object, scale violation, juxtaposition, product as diagram, a sinister twist on a familiar symbol, and others. Cheap drafts are judged by a vision critic on a phone-size contact sheet; the best varied ideas are re-made at final quality and finished by our own compositor (layering, shadow, typography). No templates and no new QC-only rules: the intelligence that makes the concepts is what changed.
+- **Not yet seen live.** The first real slate needs your approval for about **$1.50** of image generation (owner action P1). Every image call is hard-capped by `STUDIO_IMAGE_BUDGET_USD`, which defaults to 0, so nothing spends until you set it.
+- **Reference study:** I viewed 51 real thumbnails (study only, nothing stored in the repo) against each channel's own baseline. Notion now has **22 new case studies** (MW-TH-*) across business, finance, technology, science, history, psychology and illustrated entertainment, plus a synthesis (MW-K-022). The synthesis is labelled correlational: it uses public lifetime views, not CTR. Three candidate IDs turned out to be reaction videos and were excluded.
+- **Free archives:** Openverse is live. NARA, Europeana and DVIDS are built and need free keys (P3–P5).
+- **LoRA:** the five editorial-ink rules are now **hypotheses** (H1–H5), each with a condition for dropping it. A cheap prompting-only identity exploration of 4–6 candidate looks (P2) comes before E1, so E1 trains the best look rather than the first one.
+- The consolidated owner list is at the top of `docs/OWNER_ACTIONS.md`, including which resources work in an interactive session and which in the standalone runtime.
+
 # Morning report: premium resources, custom LoRAs, knowledge library, property founder (v1.4)
 
 ## TL;DR

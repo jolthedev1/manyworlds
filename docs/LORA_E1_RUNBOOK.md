@@ -1,6 +1,6 @@
 # E1 runbook: editorial-ink style LoRA (prepared, not run)
 
-**Status:** ready to run once the owner approves E1. That needs the $5 cap, `STUDIO_ALLOW_TRAINING=1` and a recorded Approval. **Nothing in this runbook spends money until then.**
+**Status:** ready to run once the owner approves E1, after the identity exploration in §1a. That needs the $5 cap, `STUDIO_ALLOW_TRAINING=1` and a recorded Approval. **Nothing in this runbook spends money until then.**
 
 The plan and its costs are in `docs/LORA_EXPERIMENT_PLAN.md` (E1: about $2.89 estimated, $5 cap, one L40S pod session of about 2.5 hours). This file covers how to run it.
 
@@ -18,19 +18,33 @@ The owner has an existing RunPod setup. It is not visible from this session: it 
 
 Only what is missing gets created, and each new piece is listed in the run log.
 
-## 1. The look (art direction)
+## 1. The look: a starting hypothesis, not a rulebook
 
-This is "Manyworlds editorial ink". It sharpens `styles/editorial-ink.json` into a property look worth owning. Each feature below is something prompting does unreliably, which is exactly what E1 tests:
+The point of E1 is not to prove we can train a LoRA. It is to start building a capability: developing proprietary, channel-specific visual identities that are attractive, distinctive, readable and versatile. Editorial ink is a reasonable first candidate. The features below are **creative hypotheses we are testing**, not design laws. Any of them can be loosened, swapped or dropped if the exploration (§1a) shows the look is better without it.
 
-1. **One pen.** A pressure-varied brush-pen line, at one weight family across every frame. Line weight never changes with scale, so a close-up and a wide shot look drawn by the same hand.
-2. **Hatching only for shadow.** There is no tonal rendering and no gradients. Form comes from line and a single parallel-hatch direction (lower-left to upper-right).
-3. **One story colour.** Each frame carries one wash accent:
-   - brick red `#C2412D` marks the thing the sentence is about;
-   - slate blue `#3E5C76` is reserved for context;
-   - everything else stays ink on paper `#F1E8D6`.
-4. **Off-register wash.** The wash is printed 3–6 px off the line, so the frame reads as print rather than digital fill. Prompting gets this wrong most often.
-5. **Negative space of at least 35%**, so captions and graphics have somewhere to land.
-6. **No living artist.** References are public-domain 19th- and early-20th-century pen-and-ink editorial work plus our own frames. No prompt or caption names an artist, and no third-party ink LoRA is used.
+| # | Hypothesis | What it is meant to buy | What would make us drop or loosen it |
+|---|---|---|---|
+| H1 | **One pen:** a pressure-varied brush-pen line with one weight family at every scale | a recognisable hand across wide and close shots | the look feels stiff, or varied line weight reads better at thumbnail size |
+| H2 | **Hatching for shadow:** form from line and hatch rather than gradients | print character; distinct from generic AI illustration | interiors, machines or night scenes need tone to read; soft washes beat hatching |
+| H3 | **One story colour** per frame (brick red `#C2412D` on the subject, slate blue `#3E5C76` for context, ink on paper `#F1E8D6`) | the eye goes where the sentence is | a single accent limits mood across topics; a 2–3 colour palette per story serves better |
+| H4 | **Off-register wash**, 3–6 px off the line | reads as print, not digital fill | it looks like an error at phone size, or prompting already does it well enough |
+| H5 | **Generous negative space** (around a third of the frame) | somewhere for captions and graphics to land | it makes frames feel empty; composition should vary by beat |
+
+Fixed, because these are rights and ethics rather than taste: **no living artist** (references are public-domain 19th- and early-20th-century pen-and-ink editorial work plus our own frames; no prompt or caption names an artist; no third-party ink LoRA).
+
+## 1a. Before E1: identity exploration (prompting only, no training)
+
+Explore before committing GPU time. Using reference conditioning and prompting (no LoRA), make one small sheet per candidate look:
+
+- **Candidates (4–6):** editorial ink as written; ink with soft washes instead of hatching (H2 off); ink with a per-story 3-colour palette (H3 loosened); cut-paper collage; toy-like clay 3D; a graphic-poster register. Every candidate is our own invention built from public-domain references, not another channel's look.
+- **The same 6 test subjects for every candidate:** a machine, a crowd, an interior, a map or diagram object, a single object close-up and a thumbnail-style concept (a visual move from `knowledge/thumbnail_moves.json`).
+- **Judged on four questions,** both full-frame and at 168 px:
+  - Attractive: would we want to look at it for 15 minutes?
+  - Distinctive: would a viewer recognise it without a logo?
+  - Readable: does the idea survive phone size?
+  - Versatile: does it handle all six subjects and both serious and light topics?
+- **Cost:** about 36 images on a cheap model is roughly $0.40–0.70. This is image-generation spend, so it runs only after the owner approves it, under `STUDIO_IMAGE_BUDGET_USD`.
+- **Output:** pick the one or two looks worth training. E1 then trains the winner rather than defaulting to editorial ink. Each finding is recorded in Notion as a hypothesis with evidence "Tested (small sample)", never as a proven rule.
 
 The trigger word is `mwink`. Captions describe content only (`studio.lora.captions.scrub` removes style words), so the style is learned rather than memorised from text.
 

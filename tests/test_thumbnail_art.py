@@ -155,3 +155,10 @@ def test_ideate_checked_sends_problems_back():
     ideas, probs = ta.ideate_checked(llm, PROP, grammar=G, n=3)
     assert probs == [] and len(ideas) == 3
     assert "different moves" in llm.calls[1]["prompt"]
+
+
+def test_tiny_protagonist_flagged_unless_scale_move():
+    i = idea(1, move="M9"); i.brief.subject_scale = 0.2
+    assert any("disappears at 168 px" in p for p in ta.idea_problems(i))
+    j = idea(2, move="M3"); j.brief.subject_scale = 0.2
+    assert not any("168 px" in p for p in ta.idea_problems(j))

@@ -80,6 +80,8 @@ def idea_problems(idea: ArtIdea) -> list[str]:
         out.append(f"{c.id}: likeness or words in the generated image")
     if c.asset_route in ("chart", "typographic") and not c.move:
         out.append(f"{c.id}: slide risk: a chart or type with no visual move reads as a presentation slide")
+    if b.subject_scale < 0.3 and c.move not in ("M3", "M13"):  # scale moves make small on purpose
+        out.append(f"{c.id}: protagonist at {int(b.subject_scale * 100)}% of frame height disappears at 168 px")
     if b.build == "layered" and not (b.subject and b.plate):
         out.append(f"{c.id}: layered build needs both subject and plate")
     return out

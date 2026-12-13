@@ -1,5 +1,46 @@
 # Owner action list (consolidated)
 
+> **Update 2026-12-13 (v1.7): current list.** This block is the live list; the older blocks below remain as evidence.
+> Done since v1.6: hosts `i.ytimg.com`, `catalog.archives.gov`, `api.europeana.eu`, `api.openverse.org`, `api.dvidshub.net` allowed; Openverse adapter live (anonymous); NARA, Europeana and DVIDS adapters built and waiting on keys. The YouTube Data API key was declined; public view counts are used instead.
+>
+> **Do first (free, no spending)**
+>
+> | # | Action | Unblocks | Importance |
+> |---|---|---|---|
+> | P1 | **Approve a small image-generation budget for the thumbnail art stage**, e.g. $1.50 for the first live slate (drafts on FLUX 3 Klein, finals on Seedream 5.5), then a standing per-slate cap such as $0.60 | Original, art-directed thumbnails (`studio/thumbnail_art.py`). Spend is hard-capped by `STUDIO_IMAGE_BUDGET_USD` (default 0 refuses every call). | **Critical** for thumbnails |
+> | P2 | **Approve the identity exploration before E1**, about $0.40–0.70 of image generation (`docs/LORA_E1_RUNBOOK.md` §1a) | Choose the look to train from 4–6 candidates instead of assuming editorial ink | High |
+> | P3 | **NARA API key** (catalog.archives.gov, free; ask NARA by email) → saved through the secure form as `x-api-key` | US National Archives photos and film, unrestricted records only | Medium |
+> | P4 | **Europeana API key** (pro.europeana.eu, free) → secure form, header `X-Api-Key`; then set `STUDIO_EUROPEANA=1` | European archives, open licences only | Medium |
+> | P5 | **DVIDS API key** (api.dvidshub.net, free) **plus a tiny relay we own** (its key is a query parameter) → set `DVIDS_RELAY_URL` | US government military and disaster footage, public domain | Medium |
+> | P6 | **Openverse app registration** (free) via a relay for the token mint, or accept anonymous rate limits (we hit 429 during testing) | Reliable CC0 / CC BY image search | Low |
+> | P7 | **Allow upstream download hosts** as needed, starting with `live.staticflickr.com` (most Openverse hits) | Downloading licensed Openverse files | Low |
+> | P8 | **Mark MW-K-014…022 and the 22 new MW-TH-* reference records** Active, or edit or reject them | Agents use only Active records | Medium |
+> | N1 | (unchanged) **Connect GitHub to Claude and name the canonical repos** | Porting into the canonical implementation | **Critical** |
+> | N4 | (unchanged) **Choose a studio contact for the SEC User-Agent** | `www.sec.gov` ticker lookups | Medium |
+>
+> **Purchases (each needs your explicit approval; the ~$70–90/mo envelope is not blanket approval)**
+>
+> | # | Item | Why | Cost |
+> |---|---|---|---|
+> | S1 | Storyblocks Small Business + its Claude connector | Contemporary B-roll, interactive sessions (route b) | about $40/mo |
+> | S2 | Epidemic Sound Pro + MCP key | Content-ID-safe music and SFX | about $17/mo |
+> | S3 | Coverr Pro (after its written confirmation, N7) | Contemporary B-roll with an MCP | about $11/mo |
+> | S4 | Hero reserve: Adobe Stock through the Claude connector, per asset, approved each time | One hero clip a video when the story needs a real place or company | $15–20/mo reserve |
+> | S5 | Getty Images: request a quote and written confirmation of editorial-licence limits | Editorial news footage for real companies and events | quote |
+> | N2/N3 | (unchanged) E1 LoRA, $5 cap, after P2; RunPod access | Proprietary property look | about $3 |
+>
+> **Where each media resource can be used**
+>
+> | Resource | Interactive Claude session | Standalone production runtime |
+> |---|---|---|
+> | Wikimedia, LOC, NASA, Smithsonian, archive.org, Openverse | yes | yes (a1/anonymous) |
+> | NARA, Europeana | yes, once keyed | yes (header key injected by the proxy) |
+> | DVIDS, Pixabay, Openverse app | yes, once keyed | only through a relay we own (query-string keys) |
+> | Storyblocks, Epidemic, Adobe Stock, Getty, Shutterstock, Unsplash connectors | **yes** (route b; files land in `inbox/` and are ledgered) | no: consumer licences and MCP terms are for interactive use, unless an API contract says otherwise |
+> | Storyblocks API, Epidemic partner API | n/a | only with an enterprise contract (quote) |
+> | Reuters, AP, Pathé, UN footage | manual purchase (route c) | no |
+> | OpenRouter images and LLMs | yes | yes (key injected; image spend capped) |
+
 > **Update 2026-12-13 (v1.6): media access.** Evidence:
 > - `docs/research/MEDIA_ACCESS_ARCHITECTURE.md`
 >

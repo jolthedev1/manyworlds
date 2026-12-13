@@ -1,0 +1,706 @@
+{
+ "retrieved": "2026-12-13",
+ "channels": [
+  {
+   "channel": "fern",
+   "genre": "documentary / investigative (internet & crime)",
+   "subscribers": "5.76M (vidIQ, 2026-12-08)",
+   "baseline_views": 4200000,
+   "baseline_method": "Implied recent median: OutlierKit states 'How an FBI Agent Infiltrated the KKK' (15.0M) is ~3.6x the channel's recent median (=> ~4.17M) and the top video (21.0M) ~5x typical; TubeGrade says a typical recent video gets ~4.9M. Rounded to 4.2M.",
+   "baseline_source": "https://outlierkit.com/channel/fern-tv",
+   "videos": [
+    {
+     "id": "aVA7aXOH1pk",
+     "title": "Mapping the Trump Shooting",
+     "views": 21000000,
+     "published": "2024-07-16",
+     "views_source": "https://outlierkit.com/channel/fern-tv",
+     "role": "outlier",
+     "ratio_to_baseline": 5.0
+    },
+    {
+     "id": "PmtFtWVrxFE",
+     "title": "The Kids Who Hacked The CIA",
+     "views": 20000000,
+     "published": null,
+     "views_source": "https://www.nexlev.io/youtube-stats/@fern-tv",
+     "role": "outlier",
+     "ratio_to_baseline": 4.76
+    },
+    {
+     "id": "wLFY_Zu_O08",
+     "title": "How an FBI Agent Infiltrated the KKK",
+     "views": 15000000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/fern-tv",
+     "role": "outlier",
+     "ratio_to_baseline": 3.57
+    },
+    {
+     "id": "608z_zkt9aE",
+     "title": "The Most Disgusting Influencer Campaign of 2026",
+     "views": 9700000,
+     "published": "2026",
+     "views_source": "https://playboard.co/en/channel/UCODHrzPMGbNv67e84WDZhQQ",
+     "role": "outlier",
+     "ratio_to_baseline": 2.31
+    },
+    {
+     "id": "dU7gCt-7kKk",
+     "title": "The Strangest Place on the Internet",
+     "views": 4100000,
+     "published": "2026",
+     "views_source": "https://playboard.co/en/channel/UCODHrzPMGbNv67e84WDZhQQ",
+     "role": "typical",
+     "ratio_to_baseline": 0.98
+    }
+   ]
+  },
+  {
+   "channel": "MagnatesMedia",
+   "genre": "business documentary",
+   "subscribers": "1.86M (vidIQ, 2026-11-18)",
+   "baseline_views": 1000000,
+   "baseline_method": "OutlierKit-reported median of recent long-form uploads (~1.0M). Other trackers disagree (Channeltics ~538K median; lifetime mean ~765K/video). Channel has been largely inactive since Sep 2025.",
+   "baseline_source": "https://outlierkit.com/channel/magnatesmedia",
+   "videos": [
+    {
+     "id": "51fWzJ-A5w4",
+     "title": "The Secret Chinese Company That Owns Everything",
+     "views": 12000000,
+     "published": "2023-02-24",
+     "views_source": "https://outlierkit.com/channel/magnatesmedia",
+     "role": "outlier",
+     "ratio_to_baseline": 12.0
+    },
+    {
+     "id": "eWsmy4OYFbM",
+     "title": "Rockefeller: The World's First Billionaire",
+     "views": 7770000,
+     "published": null,
+     "views_source": "https://vidiq.com/youtube-stats/channel/@magnatesmedia/videos/",
+     "role": "outlier",
+     "ratio_to_baseline": 7.77
+    },
+    {
+     "id": "MhspjNiER9Q",
+     "title": "The CRAZY Truth About McDonald's",
+     "views": 2900000,
+     "published": "2023-11-13",
+     "views_source": "https://www.creatorrecon.com/channel/magnatesmedia",
+     "role": "outlier",
+     "ratio_to_baseline": 2.9
+    },
+    {
+     "id": "dsDcQmJHwQc",
+     "title": "The INSANE Truth About OpenAI",
+     "views": 1300000,
+     "published": "2025-08-22",
+     "views_source": "https://trendreport.com/channels/stats/magnatesmedia/",
+     "role": "typical",
+     "ratio_to_baseline": 1.3
+    },
+    {
+     "id": "Qbe0I3X6R-o",
+     "title": "The INSANE Truth About YouTube",
+     "views": 609600,
+     "published": "2025-09-12",
+     "views_source": "https://trendreport.com/channels/stats/magnatesmedia/",
+     "role": "under",
+     "ratio_to_baseline": 0.61
+    }
+   ]
+  },
+  {
+   "channel": "James Jani",
+   "genre": "cinematic finance / society documentary",
+   "subscribers": "2.22M (Playboard)",
+   "baseline_views": 1700000,
+   "baseline_method": "Implied typical: OutlierKit says top video (19.0M) is ~11.2x the channel's typical video => ~1.7M. Only ~29 uploads, so the baseline is fragile.",
+   "baseline_source": "https://outlierkit.com/channel/jamesjani",
+   "videos": [
+    {
+     "id": "6mRbDEtDoyA",
+     "title": "The Untold Truth About Money: How to Build Wealth From Nothing",
+     "views": 19000000,
+     "published": "2020-04-16",
+     "views_source": "https://outlierkit.com/channel/jamesjani",
+     "role": "outlier",
+     "ratio_to_baseline": 11.18
+    },
+    {
+     "id": "w3EYKuFGJ5c",
+     "title": "The Fake Genius: a $30 BILLION Fraud.",
+     "views": 10700000,
+     "published": "2023-09",
+     "views_source": "https://pickscribe.com/v/w3EYKuFGJ5c",
+     "role": "outlier",
+     "ratio_to_baseline": 6.29
+    },
+    {
+     "id": "DCPaHNDY_kg",
+     "title": "The Cult of the Dead Stock",
+     "views": 2800000,
+     "published": "2024-09",
+     "views_source": "https://playboard.co/en/channel/UCT0dmfFCLWuVKPWZ6wcdKyg",
+     "role": "typical",
+     "ratio_to_baseline": 1.65
+    }
+   ]
+  },
+  {
+   "channel": "Wendover Productions",
+   "genre": "logistics / economics explainer",
+   "subscribers": "4.92M (Playboard / vidIQ, Dec 2026)",
+   "baseline_views": 1100000,
+   "baseline_method": "Median of five recent long-form uploads whose counts vidIQ/Playboard list (1.30M, 1.03M, 2.37M, 1.1M, 1.0M), late 2026. Small sample.",
+   "baseline_source": "https://vidiq.com/youtube-stats/channel/@wendoverproductions/videos/",
+   "videos": [
+    {
+     "id": "GiBF6v5UAAE",
+     "title": "China's Geography Problem",
+     "views": 12652319,
+     "published": null,
+     "views_source": "https://us.youtubers.me/wendover-productions/youtube-videos-stats",
+     "role": "outlier",
+     "ratio_to_baseline": 11.5
+    },
+    {
+     "id": "b4wRdoWpw0w",
+     "title": "The Failed Logistics of Russia's Invasion of Ukraine",
+     "views": 10840000,
+     "published": "2022-03-06",
+     "views_source": "https://vidiq.com/youtube-stats/channel/@wendoverproductions/videos/",
+     "role": "outlier",
+     "ratio_to_baseline": 9.85
+    },
+    {
+     "id": "ggUduBmvQ_4",
+     "title": "How Airlines Quietly Became Banks",
+     "views": 7330000,
+     "published": "2021-12-14",
+     "views_source": "https://vidiq.com/youtube-stats/channel/@wendoverproductions/videos/",
+     "role": "outlier",
+     "ratio_to_baseline": 6.66
+    },
+    {
+     "id": "Fz9vY4DVCQ8",
+     "title": "Why There Are So Many Different Hotel Brands",
+     "views": 1299979,
+     "published": "2026",
+     "views_source": "https://vidiq.com/youtube-stats/channel/@wendoverproductions/videos/",
+     "role": "typical",
+     "ratio_to_baseline": 1.18
+    },
+    {
+     "id": "PXuQ5ZEBfTA",
+     "title": "Why Botswana Got So Wealthy",
+     "views": 1100000,
+     "published": "2026",
+     "views_source": "https://playboard.co/en/channel/UC9RM-iSvTu1uPJb8X5yp3EQ",
+     "role": "typical",
+     "ratio_to_baseline": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "Modern MBA",
+   "genre": "business case studies",
+   "subscribers": "859K (Nexlev, 2026-12-07)",
+   "baseline_views": 778000,
+   "baseline_method": "MEAN, not median: lifetime views / video count (66,125,057 / 85, Nexlev 2026-12-07). No median found; the mean overstates the typical video. Recent uploads seen: 795K and 311K.",
+   "baseline_source": "https://www.nexlev.io/youtube-stats/@modernmba",
+   "videos": [
+    {
+     "id": "VVNSn7oYnOU",
+     "title": "Fried Chicken Wars: The Fall of KFC in America",
+     "views": 3520000,
+     "published": "2022",
+     "views_source": "https://astrafidemedia.com/creators/modern-mba",
+     "role": "outlier",
+     "ratio_to_baseline": 4.52
+    },
+    {
+     "id": "Bb3Ndqf3qHk",
+     "title": "The Timeless Business of Steakhouses",
+     "views": 3470000,
+     "published": "2023",
+     "views_source": "https://astrafidemedia.com/creators/modern-mba",
+     "role": "outlier",
+     "ratio_to_baseline": 4.46
+    },
+    {
+     "id": "-IdQ0sXCbxE",
+     "title": "Why Airbnb Fails to Disrupt the Hotel Industry",
+     "views": 3460000,
+     "published": "2022",
+     "views_source": "https://astrafidemedia.com/creators/modern-mba",
+     "role": "outlier",
+     "ratio_to_baseline": 4.45
+    }
+   ]
+  },
+  {
+   "channel": "ColdFusion",
+   "genre": "tech / business documentary",
+   "subscribers": "5.26M (vidIQ, 2026-11-04)",
+   "baseline_views": 1100000,
+   "baseline_method": "Median of ~15 uploads Aug-Nov 2026 as listed by ReReview (range ~154K to ~2.9M, most 0.9-1.6M). Scout reports a much lower 603K average, so method matters.",
+   "baseline_source": "https://rereview.co/creators/coldfusion",
+   "videos": [
+    {
+     "id": "5OLtteIwwNs",
+     "title": "Three Men Lost in Space – The Apollo 13 Disaster",
+     "views": 15731144,
+     "published": "2021-02-27",
+     "views_source": "https://vidiq.com/youtube-stats/channel/UC4QZ_LsYcvcq7qOsOhpAX4A/",
+     "role": "outlier",
+     "ratio_to_baseline": 14.3
+    },
+    {
+     "id": "3CccfnRpPtM",
+     "title": "Theranos – Silicon Valley's Greatest Disaster",
+     "views": 7983488,
+     "published": null,
+     "views_source": "https://vidiq.com/youtube-stats/channel/UC4QZ_LsYcvcq7qOsOhpAX4A/",
+     "role": "outlier",
+     "ratio_to_baseline": 7.26
+    },
+    {
+     "id": "PptRrzYY61w",
+     "title": "The NVIDIA Scandal Goes Deeper than You Think",
+     "views": 2900000,
+     "published": "2026-11-15",
+     "views_source": "https://rereview.co/creators/coldfusion",
+     "role": "outlier",
+     "ratio_to_baseline": 2.64
+    },
+    {
+     "id": "Sb1_j9A25nQ",
+     "title": "Why Apple Seems Confused",
+     "views": 1100000,
+     "published": "2026-11-02",
+     "views_source": "https://rereview.co/creators/coldfusion",
+     "role": "typical",
+     "ratio_to_baseline": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "Half as Interesting",
+   "genre": "comedic trivia explainer",
+   "subscribers": "2.95M (Social Blade / Playboard, Oct 2026)",
+   "baseline_views": 522827,
+   "baseline_method": "MEAN: Playboard 'average video views' (522,827). Playboard's Oct 2026 recent uploads were ~1M, 573K, 438K, so a recent median is probably ~0.5M. No median source found.",
+   "baseline_source": "https://playboard.co/en/channel/UCuCkxoKLYO_EQ2GeFtbM_bw",
+   "videos": [
+    {
+     "id": "th_KQOeh-Co",
+     "title": "The Island Invented to Scam a Rich Guy",
+     "views": 312649,
+     "published": null,
+     "views_source": "https://us.youtubers.me/half-as-interesting/youtube-videos-stats",
+     "role": "under",
+     "ratio_to_baseline": 0.6
+    }
+   ]
+  },
+  {
+   "channel": "Kurzgesagt – In a Nutshell",
+   "genre": "science animation",
+   "subscribers": "25.8M (vidIQ, 2026-12-03)",
+   "baseline_views": 9200000,
+   "baseline_method": "Implied recent median: OutlierKit says 'AI Just Crossed the Terrifying Line' (24.0M) is ~2.6x the recent median (=> ~9.2M) and the coronavirus video (89M) ~9.6x typical (=> ~9.3M).",
+   "baseline_source": "https://outlierkit.com/channel/kurzgesagt",
+   "videos": [
+    {
+     "id": "BtN-goy9VOY",
+     "title": "The Coronavirus Explained & What You Should Do",
+     "views": 89000000,
+     "published": "2020-03",
+     "views_source": "https://en.wikipedia.org/wiki/Kurzgesagt",
+     "role": "outlier",
+     "ratio_to_baseline": 9.67
+    },
+    {
+     "id": "ujkD4SxPKOI",
+     "title": "AI Just Crossed the Terrifying Line - Now What?",
+     "views": 24000000,
+     "published": "2026",
+     "views_source": "https://outlierkit.com/channel/kurzgesagt",
+     "role": "outlier",
+     "ratio_to_baseline": 2.61
+    },
+    {
+     "id": "d40hXLuoh8A",
+     "title": "The Most Insane Megaproject You Never Heard About",
+     "views": 3178518,
+     "published": "2026-03-30",
+     "views_source": "https://playtoob.com/ch/@kurzgesagt",
+     "role": "under",
+     "ratio_to_baseline": 0.35,
+     "excluded": "thumbnail viewed 2026-12-13 is a third-party reaction video, not the channel's upload; ID wrong"
+    },
+    {
+     "id": "or7HNFrK3Lg",
+     "title": "Something Is Very Wrong Inside Neptune",
+     "views": 5300000,
+     "published": "2026-12-01",
+     "views_source": "https://vidiq.com/youtube-stats/channel/@kurzgesagt/",
+     "role": "typical",
+     "ratio_to_baseline": null
+    }
+   ]
+  },
+  {
+   "channel": "Sam O'Nella Academy",
+   "genre": "illustrated comedic history",
+   "subscribers": null,
+   "baseline_views": 11200000,
+   "baseline_method": "MEAN, not median: lifetime views / uploads (~773M / 69, Social Blade Nov 2026). A few 20M+ videos pull this up; the true median is likely lower. Channel uploads very rarely.",
+   "baseline_source": "https://socialblade.com/youtube/handle/samonellaacademy",
+   "videos": [
+    {
+     "id": "0zMSMJZc9EA",
+     "title": "Historical Misconceptions For You to Bring Up during Family Dinner",
+     "views": 23741714,
+     "published": null,
+     "views_source": "https://stats.videoamigo.com/channel-directory/UC1DTYW241WD64ah5BFWn4JA.amigo",
+     "role": "outlier",
+     "ratio_to_baseline": 2.12
+    },
+    {
+     "id": "MGVraepNj04",
+     "title": "The Presidential Assassination Nobody Talks About",
+     "views": 19000000,
+     "published": null,
+     "views_source": "https://www.youtube.com/@SamONellaAcademy/videos?view=0&sort=p&shelf_id=1",
+     "role": "outlier",
+     "ratio_to_baseline": 1.7
+    },
+    {
+     "id": "XKRW1zgkCVc",
+     "title": "Where Animals' Scientific Names Come From",
+     "views": 14000000,
+     "published": null,
+     "views_source": "https://www.youtube.com/@SamONellaAcademy/videos?view=0&sort=p&shelf_id=1",
+     "role": "typical",
+     "ratio_to_baseline": 1.25
+    },
+    {
+     "id": "5g3SZXSjhXM",
+     "title": "Pliny Explains it All: The Historia Naturalis Abridged (Books I-II)",
+     "views": 9460000,
+     "published": "2024-12",
+     "views_source": "https://vidiq.com/youtube-stats/channel/@samonellaacademy/",
+     "role": "typical",
+     "ratio_to_baseline": 0.84,
+     "excluded": "thumbnail viewed 2026-12-13 is a third-party reaction video, not the channel's upload; ID wrong"
+    },
+    {
+     "id": "hfvYc4jjvpg",
+     "title": "I wrote a book.",
+     "views": 2094607,
+     "published": null,
+     "views_source": "https://us.youtubers.me/sam-o-nella-academy/youtube-videos-stats",
+     "role": "under",
+     "ratio_to_baseline": 0.19,
+     "excluded": "thumbnail viewed 2026-12-13 is a third-party reaction video, not the channel's upload; ID wrong"
+    }
+   ]
+  },
+  {
+   "channel": "OverSimplified",
+   "genre": "illustrated comedic history",
+   "subscribers": "9.66M",
+   "baseline_views": 39600000,
+   "baseline_method": "Median across the channel's 33 analysed videos (39.6M; a script-analysis page gives 39.5M). Very consistent channel, so 'outliers' are only ~2-2.6x.",
+   "baseline_source": "https://outlierkit.com/channel/oversimplified",
+   "videos": [
+    {
+     "id": "_uk_6vfqwTA",
+     "title": "WW2 - OverSimplified (Part 1)",
+     "views": 104000000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/oversimplified",
+     "role": "outlier",
+     "ratio_to_baseline": 2.63
+    },
+    {
+     "id": "tsxmyL7TUJg",
+     "title": "The American Civil War - OverSimplified (Part 1)",
+     "views": 71100000,
+     "published": "2020-01-31",
+     "views_source": "https://outlierkit.com/channel/oversimplified",
+     "role": "outlier",
+     "ratio_to_baseline": 1.8
+    },
+    {
+     "id": "dHSQAEam2yc",
+     "title": "WW1 - Oversimplified (Part 1)",
+     "views": 56500000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/oversimplified",
+     "role": "typical",
+     "ratio_to_baseline": 1.43
+    },
+    {
+     "id": "hRSGxw2AQnk",
+     "title": "The First Punic War - OverSimplified (Part 2)",
+     "views": 23500000,
+     "published": "2022-09-02",
+     "views_source": "https://prepublish.ai/breakdowns/oversimplified",
+     "role": "under",
+     "ratio_to_baseline": 0.59
+    },
+    {
+     "id": "Q-nWA0WeF98",
+     "title": "The Second Punic War - OverSimplified (Part 2)",
+     "views": 20300000,
+     "published": "2024-01-19",
+     "views_source": "https://prepublish.ai/breakdowns/oversimplified",
+     "role": "under",
+     "ratio_to_baseline": 0.51
+    }
+   ]
+  },
+  {
+   "channel": "The Paint Explainer",
+   "genre": "MS-Paint-style illustrated explainer",
+   "subscribers": "2.02M (vidIQ, 2026-11-14)",
+   "baseline_views": 984000,
+   "baseline_method": "Implied recent median: OutlierKit says 'The Creepiest Internet Mysteries That Were Finally Solved' (6.2M) is ~6.3x the recent median (=> ~0.98M). Conflicts with Scout (median ~580K, avg ~960K) and HypeAuditor (avg ~528K).",
+   "baseline_source": "https://outlierkit.com/channel/thepaintexplainer",
+   "videos": []
+  },
+  {
+   "channel": "Asianometry",
+   "genre": "technology / semiconductor history",
+   "subscribers": "~973K (ytproanalytics)",
+   "baseline_views": 195455,
+   "baseline_method": "vidIQ median of the most recent 48 uploads (195,455; 24 above / 24 below). OutlierKit's multiples imply ~160K.",
+   "baseline_source": "https://vidiq.com/youtube-stats/channel/@asianometry/videos/",
+   "videos": [
+    {
+     "id": "dnHdqPBrtH8",
+     "title": "Why the Soviet Computer Failed",
+     "views": 4100000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/asianometry",
+     "role": "outlier",
+     "ratio_to_baseline": 20.98
+    }
+   ]
+  },
+  {
+   "channel": "CGP Grey",
+   "genre": "illustrated explainer",
+   "subscribers": "~7M",
+   "baseline_views": 3900000,
+   "baseline_method": "Median of recent long-form uploads per prepublish.ai script breakdown (page ~127 days old at search time). Playboard lifetime mean is 3.41M.",
+   "baseline_source": "https://prepublish.ai/breakdowns/cgpgrey",
+   "videos": [
+    {
+     "id": "thOifuHs6eY",
+     "title": "Hexagons are the Bestagons",
+     "views": 23700000,
+     "published": "2020-11-03",
+     "views_source": "https://www.youtube.com/watch?v=thOifuHs6eY",
+     "role": "outlier",
+     "ratio_to_baseline": 6.08
+    },
+    {
+     "id": "dDYFiq1l5Dg",
+     "title": "One Senator, Thirty Seconds, Every Three Days",
+     "views": 12200000,
+     "published": "2020-09-30",
+     "views_source": "https://prepublish.ai/breakdowns/cgpgrey",
+     "role": "outlier",
+     "ratio_to_baseline": 3.13
+    },
+    {
+     "id": "z_7N8MFRJkc",
+     "title": "Why I Still Use Paper",
+     "views": 969900,
+     "published": null,
+     "views_source": "https://prepublish.ai/breakdowns/cgpgrey",
+     "role": "under",
+     "ratio_to_baseline": 0.25
+    }
+   ]
+  },
+  {
+   "channel": "Veritasium",
+   "genre": "science / engineering",
+   "subscribers": "~21.5M",
+   "baseline_views": 7465357,
+   "baseline_method": "Median views of long-form videos among the latest 50 uploads (15 long-form), prepublish.ai channel page dated 2026-11-10. An older prepublish breakdown says 9.4M.",
+   "baseline_source": "https://prepublish.ai/youtube-channel/veritasium",
+   "videos": [
+    {
+     "id": "MiUHjLxm3V0",
+     "title": "The World's Most Important Machine",
+     "views": 35300000,
+     "published": null,
+     "views_source": "https://prepublish.ai/breakdowns/veritasium",
+     "role": "outlier",
+     "ratio_to_baseline": 4.73
+    },
+    {
+     "id": "JsBZOcqZerk",
+     "title": "The Insane Real Engineering of the Nazi Enigma Machine",
+     "views": 21800000,
+     "published": "2026-09-21",
+     "views_source": "https://prepublish.ai/youtube-channel/veritasium",
+     "role": "outlier",
+     "ratio_to_baseline": 2.92
+    },
+    {
+     "id": "J1WoNuemKOg",
+     "title": "We sent a camera to space to film the solar eclipse",
+     "views": 2800000,
+     "published": "2026",
+     "views_source": "https://prepublish.ai/youtube-channel/veritasium",
+     "role": "under",
+     "ratio_to_baseline": 0.38
+    },
+    {
+     "id": "mvcesPWvUIc",
+     "title": "We've Been Using The Wrong Science In Court For 50 years",
+     "views": 2700000,
+     "published": "2026-06-22",
+     "views_source": "https://prepublish.ai/youtube-channel/veritasium",
+     "role": "under",
+     "ratio_to_baseline": 0.36
+    }
+   ]
+  },
+  {
+   "channel": "Like Stories of Old",
+   "genre": "psychology / philosophy film essays",
+   "subscribers": "~1.1M (OutlierKit)",
+   "baseline_views": 283000,
+   "baseline_method": "OutlierKit recent long-form median (283.0K). Lifetime mean is ~464.8K (73.9M / 159).",
+   "baseline_source": "https://outlierkit.com/channel/likestoriesofold",
+   "videos": [
+    {
+     "id": "tvwPKBXEOKE",
+     "title": "Why Movies Just Don't Feel \"Real\" Anymore",
+     "views": 6400000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/likestoriesofold",
+     "role": "outlier",
+     "ratio_to_baseline": 22.61
+    }
+   ]
+  },
+  {
+   "channel": "Charisma on Command",
+   "genre": "psychology / social skills",
+   "subscribers": "7.1M (SPEAKRJ, 2026-06)",
+   "baseline_views": 456000,
+   "baseline_method": "Implied typical: OutlierKit says top video (25.0M) is ~54.8x the channel's typical video => ~456K. Lifetime mean is ~1.9M.",
+   "baseline_source": "https://outlierkit.com/channel/charismaoncommand",
+   "videos": [
+    {
+     "id": "R8uZfwJMkqM",
+     "title": "8 Habits From Tommy Shelby That Make People Respect You",
+     "views": 18000000,
+     "published": "2022-06-06",
+     "views_source": "https://stats.videoamigo.com/channel-directory/UCU_W0oE_ock8bWKjALiGs8Q.amigo",
+     "role": "outlier",
+     "ratio_to_baseline": 39.47
+    }
+   ]
+  },
+  {
+   "channel": "How Money Works",
+   "genre": "finance explainer",
+   "subscribers": "1.77M (vidIQ, Nov 2026)",
+   "baseline_views": 940000,
+   "baseline_method": "Implied typical: OutlierKit says top video (6.1M) is ~6.5x typical => ~940K. Playboard average is 979,385.",
+   "baseline_source": "https://outlierkit.com/channel/howmoneyworks",
+   "videos": [
+    {
+     "id": "uK3OBAxCi6k",
+     "title": "Your Job Achieves Nothing... (probably)",
+     "views": 6100000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/howmoneyworks",
+     "role": "outlier",
+     "ratio_to_baseline": 6.49
+    }
+   ]
+  },
+  {
+   "channel": "Johnny Harris",
+   "genre": "illustrated / on-camera explainer journalism",
+   "subscribers": "~8M",
+   "baseline_views": 3600000,
+   "baseline_method": "Median of recent long-form uploads per prepublish.ai (~127 days old). Note: Channeltics median of last 10 uploads (all formats) is only 1.58M.",
+   "baseline_source": "https://prepublish.ai/breakdowns/johnnyharris",
+   "videos": [
+    {
+     "id": "GV8KGcFqeLc",
+     "title": "Is Fascism Back?",
+     "views": 7400000,
+     "published": null,
+     "views_source": "https://prepublish.ai/breakdowns/johnnyharris",
+     "role": "outlier",
+     "ratio_to_baseline": 2.06
+    }
+   ]
+  },
+  {
+   "channel": "Fall of Civilizations",
+   "genre": "history documentary (long-form podcast)",
+   "subscribers": null,
+   "baseline_views": 575000,
+   "baseline_method": "Median of long-form uploads in the last 12 months as reported by one third-party tracker surfaced in search (which tracker was not pinned down). Treat as rough; channel uploads infrequently and older episodes keep accruing views.",
+   "baseline_source": null,
+   "videos": [
+    {
+     "id": "z9YwfTerAdA",
+     "title": "3. The Mayans - Ruins Among the Trees",
+     "views": 3300000,
+     "published": "2020-04",
+     "views_source": "https://www.noxinfluencer.com/youtube/channel/UCT6Y5JJPKe_JDMivpKgVXew",
+     "role": "outlier",
+     "ratio_to_baseline": 5.74
+    },
+    {
+     "id": "CAsKpXoxZAQ",
+     "title": "20. Persia - An Empire in Ashes",
+     "views": 1200000,
+     "published": null,
+     "views_source": "https://www.noxinfluencer.com/youtube/channel/UCT6Y5JJPKe_JDMivpKgVXew",
+     "role": "outlier",
+     "ratio_to_baseline": 2.09
+    },
+    {
+     "id": "wP14-UMT3dk",
+     "title": "21. Majapahit - Empire of the Islands",
+     "views": 640000,
+     "published": null,
+     "views_source": "https://www.noxinfluencer.com/youtube/channel/UCT6Y5JJPKe_JDMivpKgVXew",
+     "role": "typical",
+     "ratio_to_baseline": 1.11
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Collection method: only WebSearch was usable. Direct fetches of youtube.com, socialblade.com and vidiq.com failed with network denials (hosts not allowed), so every figure is a third-party number as summarised by the search tool, not read from the page. Spot-check before publishing anything.",
+  "views_source is the page the search tool attributed the figure to. When the summary named only 'one tracker' or 'another listing' (Fall of Civilizations, part of OverSimplified, part of Sam O'Nella, ColdFusion Apollo 13 and Theranos), the URL is the most likely source among the results and is not pinned. Re-verify those before quoting.",
+  "Video IDs come from youtube.com-restricted searches matched on the exact title. Many titles have copycat or re-upload versions. Where several IDs shared a title, the ID was chosen only when a reaction video's description, a mirror page or matching upload metadata pointed to it. Weaker matches (title plus channel name only, no second confirmation): eWsmy4OYFbM (MagnatesMedia Rockefeller), dsDcQmJHwQc (MagnatesMedia OpenAI), PptRrzYY61w (ColdFusion NVIDIA), 608z_zkt9aE (fern influencer campaign), ujkD4SxPKOI (Kurzgesagt AI). From mirror or summary pages only: 6mRbDEtDoyA (James Jani), b4wRdoWpw0w (Wendover Russia), uK3OBAxCi6k (How Money Works), 5OLtteIwwNs (ColdFusion Apollo 13). From reaction-video descriptions: aVA7aXOH1pk, dU7gCt-7kKk, _uk_6vfqwTA, 0zMSMJZc9EA, MGVraepNj04, XKRW1zgkCVc.",
+  "Videos dropped because the ID could not be confirmed: Wendover 'Waymo vs Tesla'; Modern MBA 'Why Buffets Suddenly Disappeared'; Asianometry 'What Happened to the Capacitors in 2002?', 'Hollow Core', 'How Cisco Got Bullwhipped' and 'Indonesia's Mega Rice Failure' (recent uploads not indexed); Half as Interesting 'How This Single M Almost Ruined a US Presidency' and 'The $250,000 Unlimited Flight Pass'; Sam O'Nella 'Tarrare'; Charisma on Command '6 Verbal Tricks To Make An Aggressive Person Sorry' (several same-title uploads); Fall of Civilizations 'Bronze Age Collapse' (7.7M); Economics Explained 'Why Everyone is Leaving New Zealand' (3.6M vs ~452K norm). Economics Explained was dropped entirely: baseline about 383.6K (prepublish.ai) but no confirmed IDs.",
+  "The Paint Explainer has no videos. Its titles ('What Dying on Every Planet Would Be Like', 'The Creepiest Internet Mysteries That Were Finally Solved') are copied by many other channels, and attribution was inconsistent: one outlet credits a different series. This saturation is itself a finding for the case-study library.",
+  "Baseline methods differ by channel and are not directly comparable. Medians (best): Wendover, ColdFusion, Asianometry, OverSimplified, CGP Grey, Veritasium, Like Stories of Old, Johnny Harris, Fall of Civilizations. Implied from OutlierKit 'Nx typical' statements: fern, James Jani, Kurzgesagt, Paint Explainer, How Money Works, Charisma on Command. OutlierKit's own median: MagnatesMedia. Means, which overstate typical views: Modern MBA, Half as Interesting, Sam O'Nella. Ratios computed against a mean understate how far a video outperformed.",
+  "View counts are snapshots from different dates (mostly Sep-Dec 2026). Older videos keep gaining views, so ratios favour old videos over recent ones. Several 'typical'/'under' rows are recent uploads still accumulating views. Kurzgesagt 'Neptune' had 5.3M after only about 1.3 days, so its ratio is set to null. Kurzgesagt's Playtoob list probably mixes Shorts with long-form.",
+  "Conflicting counts: ColdFusion Apollo 13 is 15,731,144 on one tracker and 7.74M on another; the higher was kept, and the exact source page was not pinned (views_source points to the channel stats page). James Jani 'Fake Genius' ranges from 4.7M to 10.7M across sources; the latest (10.7M, Sep 2026 review site) was kept. MagnatesMedia's top video is 12.0M on OutlierKit and 12,119,680 on another tracker. fern's Trump video is 21.0M on OutlierKit and 22.15M on vidIQ. CGP Grey Bestagons: 23.7M from an indexed YouTube page; prepublish lists a 'Hexagons...' video at 19.7M, possibly the same video after a retitle. Sam O'Nella counts differ a lot between the channel page and one third-party list.",
+  "Title drift: CGP Grey's 'Humans Need Not Apply' (7Pq-S557XQU) now appears as 'What Happened to Horses Is Happening to Us'. Channels retitle and re-thumbnail old videos, so the current thumbnail may not be the one that drove the original outperformance.",
+  "Role labels are judgments. Marked 'outlier' at roughly 1.5x baseline or more (OutlierKit's threshold) but most are 2x-20x. James Jani 'Cult of the Dead Stock' (1.65x) and OverSimplified WW1 Part 1 (1.43x) are labelled typical because each channel's distribution is narrow. Sam O'Nella 'I wrote a book.' is an announcement video, not a history episode. No CTR or impressions data is claimed anywhere; all numbers are public view counts.",
+  "Subscriber strings are as reported by the cited tracker on its snapshot date; null where no reliable figure was surfaced.",
+  "2026-12-13 visual review: d40hXLuoh8A, 5g3SZXSjhXM and hfvYc4jjvpg resolve to reaction videos and are excluded. 22 case studies written to Notion References (MW-TH-*), synthesis MW-K-022."
+ ]
+}
