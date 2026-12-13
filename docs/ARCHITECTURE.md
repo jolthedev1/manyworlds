@@ -429,3 +429,13 @@ studio.lora:  synthetic.bootstrap_plan (Apache edit model) ─▶ dataset.ingest
 - **Library-driven grid:** with a licensed music library, `plan_score` picks each act's track and uses
   its measured downbeats (looped as `fit` lays them out) as the bar grid; the button lands on the last
   downbeat and the render plays the same track, so snapped cuts sit on the music actually heard.
+- **Audio input:** `read_wav` reads 8/16/24/32-bit PCM directly and decodes anything else (MP3, FLAC, AAC,
+  float WAV) with ffmpeg; `read_wav(path, rate)` resamples, so library tracks of any rate play at pitch in the
+  48 kHz mix. Track analysis is cached in the library's `.analysis_cache.json` (keyed by size and mtime).
+- **Reveal hold** is decided apart from the camera: a reveal or hold beat of 3 s or more waits
+  `REVEAL_DELAY` before its overlay and move, unless the director set `reveal_delay`.
+- **`backend.run(plan_only=True)` / `--plan-only`** stops after the render plan and captions: every
+  decision without the video render. `tests/test_backend_integration.py` runs it offline on a two-act cut.
+- **Speed:** parallax maps are fused float32 (`cv2.addWeighted`) with a fast intermediate encode (2.4x);
+  render concurrency defaults to cores minus one; knowledge and font lookups are cached.
+- **Local library** entries whose media file is absent (the index is committed, media is not) are skipped.

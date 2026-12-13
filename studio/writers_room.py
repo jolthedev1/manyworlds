@@ -55,8 +55,8 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     sm.advance(video_id, Stage.idea)
 
     concepts = creative.package(llm, idea, bible, list(reference_titles))
-    concept = concepts[0]  # TODO(phase 3): packaging judge + CTR history
-    store.put(video_id, "packaging", concept, created_by="packager")
+    concept, why = creative.choose_concept(llm, concepts, idea, bible, past_titles=list(past_titles), video_id=video_id)
+    store.put(video_id, "packaging", concept, created_by="packager", note=why)
     sm.advance(video_id, Stage.packaging)
 
     dossier = creative.research(llm, idea, concept, video_id=video_id)

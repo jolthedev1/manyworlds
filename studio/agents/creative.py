@@ -89,6 +89,71 @@ def package(llm: LLM, idea: IdeaCard, bible: ChannelBible, reference_titles: lis
     return out.concepts
 
 
+TITLE_MAX = 70  # longer titles are cut off in mobile feeds and search results
+_WORDS = re.compile(r"[a-z0-9$%]+")
+
+
+def _tokens(t: str) -> set[str]:
+    return {w.rstrip("s") for w in _WORDS.findall(t.lower())} - {"the", "a", "an", "of", "to", "in", "and", "is"}
+
+
+def concept_problems(c: PackagingConcept, past_titles: list[str] = ()) -> list[str]:
+    """The packager's own rules, checked locally: none of this needs a model."""
+    from ..thumbnail_art import _redundant
+    out = []
+    if len(c.title) > TITLE_MAX:
+        out.append(f"title is {len(c.title)} characters (over {TITLE_MAX} is cut off on phones)")
+    if len(c.thumbnail_text.split()) > 3:
+        out.append("thumbnail text is more than three words")
+    if c.thumbnail_text and _redundant(c.thumbnail_text, c.title):
+        out.append("thumbnail text repeats the title")
+    t = _tokens(c.title)
+    for old in past_titles:
+        o = _tokens(old)
+        if t and o and len(t & o) / len(t | o) >= 0.7:
+            out.append(f"title is close to a past video: '{old}'")
+            break
+    return out
+
+
+class ConceptPick(BaseModel):
+    index: int = Field(description="index of the chosen concept in the list shown")
+    why: str = Field(description="why this one earns the click and the video can keep its promise")
+
+
+def choose_concept(llm: LLM, concepts: list[PackagingConcept], idea: IdeaCard, bible: ChannelBible, *,
+                   past_titles: list[str] = (), video_id: str | None = None) -> tuple[PackagingConcept, str]:
+    """(concept, note). Local rule checks first; among the concepts with the fewest problems, a packaging
+    editor picks one. No click data exists yet, so this judges the idea, not predicted CTR."""
+    if not concepts:
+        raise ValueError("the packager returned no concepts")
+    probs = [concept_problems(c, list(past_titles)) for c in concepts]
+    fewest = min(len(p) for p in probs)
+    pool = [i for i, p in enumerate(probs) if len(p) == fewest]
+    dropped = len(concepts) - len(pool)
+    if len(pool) == 1:
+        i = pool[0]
+        return concepts[i], f"only concept left after rule checks ({dropped} dropped)" + (
+            f"; still: {'; '.join(probs[i])}" if probs[i] else "")
+    listing = "\n".join(f"[{k}] title: {concepts[i].title} | thumbnail: {concepts[i].thumbnail_concept} | "
+                         f"text: {concepts[i].thumbnail_text or '(none)'} | promise: {concepts[i].promise}"
+                         for k, i in enumerate(pool))
+    try:
+        pick = llm.structured(
+            agent="packaging_judge", schema=ConceptPick, video_id=video_id,
+            system=("You are a packaging editor for a documentary YouTube channel. Pick the one title + thumbnail "
+                    "concept a curious viewer is most likely to click and be glad they did. Prefer a specific, "
+                    "concrete image over an abstract one, a title and thumbnail that complement rather than repeat, "
+                    "and a promise the video can fully keep. Do not reward clickbait the video cannot pay off."),
+            prompt=(f"Channel:\n{_bible(bible)}\n\nIdea:\n{dumps(idea)}\n\nConcepts:\n{listing}\n\n"
+                    "Return the index of the best one and why."))
+        k = pick.index if 0 <= pick.index < len(pool) else 0
+        why = pick.why
+    except Exception as e:  # noqa: BLE001 - a judging failure must not stop the room
+        k, why = 0, f"judge unavailable ({e.__class__.__name__}); first concept that passed the checks"
+    return concepts[pool[k]], f"{why} (picked from {len(pool)}; {dropped} dropped by rule checks)"
+
+
 # ---------- research ----------
 
 def research(llm: LLM, idea: IdeaCard, concept: PackagingConcept, *, video_id: str) -> Dossier:
