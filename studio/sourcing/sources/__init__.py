@@ -12,7 +12,6 @@ import os
 from .base import MediaSource, SourceUnavailable
 
 FREE = ["pexels", "pixabay", "wikimedia", "loc", "nasa", "archive", "smithsonian", "openverse"]
-PAID = ["storyblocks", "pond5", "shutterstock", "getty"]
 
 
 def registry() -> dict[str, type[MediaSource]]:

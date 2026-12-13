@@ -17,8 +17,9 @@ import cv2
 import numpy as np
 
 
-def _load(path: Path | str, side: int = 256) -> np.ndarray:
-    img = cv2.imread(str(path))
+def _load(path: Path | str | np.ndarray, side: int = 256) -> np.ndarray:
+    """Read (or take an already-decoded BGR array) and shrink so the long side is `side`."""
+    img = path if isinstance(path, np.ndarray) else cv2.imread(str(path))
     if img is None:
         raise ValueError(f"unreadable image {path}")
     h, w = img.shape[:2]
@@ -26,7 +27,7 @@ def _load(path: Path | str, side: int = 256) -> np.ndarray:
     return cv2.resize(img, (max(8, int(w * s)), max(8, int(h * s))), interpolation=cv2.INTER_AREA)
 
 
-def style_vector(path: Path | str) -> np.ndarray:
+def style_vector(path: Path | str | np.ndarray) -> np.ndarray:
     img = _load(path)
     lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
     hist = cv2.calcHist([lab], [0, 1, 2], None, [4, 6, 6], [0, 256, 0, 256, 0, 256]).flatten()
@@ -46,7 +47,7 @@ def style_vector(path: Path | str) -> np.ndarray:
     return np.concatenate([np.sqrt(hist) * 1.5, ori * 0.8, scalars])
 
 
-def structure_vector(path: Path | str) -> np.ndarray:
+def structure_vector(path: Path | str | np.ndarray) -> np.ndarray:
     g = cv2.cvtColor(_load(path, 64), cv2.COLOR_BGR2GRAY)
     g = cv2.resize(g, (16, 16), interpolation=cv2.INTER_AREA).astype(np.float32).flatten()
     g = g - g.mean()
@@ -75,6 +76,6 @@ def style_similarity(vecs: list[np.ndarray], ref: list[np.ndarray]) -> list[floa
     return out
 
 
-def sharpness(path: Path | str) -> float:
+def sharpness(path: Path | str | np.ndarray) -> float:
     g = cv2.cvtColor(_load(path, 512), cv2.COLOR_BGR2GRAY)
     return float(cv2.Laplacian(g, cv2.CV_64F).var())

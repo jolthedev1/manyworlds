@@ -27,11 +27,6 @@ class Request(BaseModel):
     est_usd: float = 0.0
 
 
-def _scene(b: ImageBrief) -> str:
-    parts = [b.subject, b.action, b.environment]
-    return ", ".join(p for p in parts if p)
-
-
 def _composition(b: ImageBrief) -> str:
     return (f"{b.shot_size} shot, focal point on the {b.focal_point}, keep the {b.quiet_zone} calm and uncluttered "
             f"for on-screen text")

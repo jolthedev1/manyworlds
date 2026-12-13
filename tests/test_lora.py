@@ -3,7 +3,6 @@ approval gate, synthetic bootstrap, evaluation, registry, and image direction us
 
 from __future__ import annotations
 
-import json
 import zipfile
 
 import cv2

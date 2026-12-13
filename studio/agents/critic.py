@@ -136,7 +136,7 @@ def _template(b: Beat, s: Suspect) -> Note:
                     why_it_matters="a long static hold without a reveal reads as a slide",
                     repair="animate_still" if b.shot.type == ShotType.ai_still else "trim",
                     repair_detail="i2v a 5s move on the hero still" if b.shot.type == ShotType.ai_still
-                    else f"split at the next sentence and add a second angle",
+                    else "split at the next sentence and add a second angle",
                     est_usd=REPAIR_USD["animate_still"] if b.shot.type == ShotType.ai_still else 0.0)
     if "in a row" in r:
         return Note(beat_id=b.id, at_seconds=s.at_seconds, problem=s.reasons[0],

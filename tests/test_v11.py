@@ -1,7 +1,6 @@
 """v1.1: typed graphic props, timing (snaps, J/L, sync), migrations, backdrops, router priority,
 visual-language QC, frame detectors, render plan, captions, sound design."""
 import json
-import subprocess
 from pathlib import Path
 
 import cv2
@@ -19,7 +18,7 @@ from studio.schemas.graphics import PROPS, GraphicLayer, layer
 from studio.schemas.ledger import LedgerEntry
 from studio.schemas.migrations import migrate
 from studio.schemas.shotlist import Graphic, Shot, ShotList, TimedGraphic
-from studio.sound import plan_sound, synth_music, synth_sfx
+from studio.sound import plan_sound, synth_sfx
 
 from .conftest import make_alignment
 
@@ -260,7 +259,7 @@ def test_clean_srt_rules():
 def test_sound_plan_and_mix(tmp_path):
     from studio.audio import measure_loudness, mix
     from studio.providers.local import write_wav
-    from studio.schemas.voice import Word, WordAlignment
+    from studio.schemas.voice import Word
     al = make_alignment()
     al.words[8] = Word(word="w8", start=al.words[7].end + 1.6, end=al.words[7].end + 1.9)
     for k in range(9, 12):

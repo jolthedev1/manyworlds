@@ -163,4 +163,4 @@ def test_json_schemas_exported_and_current():
     from studio.schemas.export import export_all
     out = ROOT / "schemas"
     for name, schema in export_all().items():
-        assert json.loads((out / f"{name}.schema.json").read_text()) == schema, f"run python -m studio.schemas.export"
+        assert json.loads((out / f"{name}.schema.json").read_text()) == schema, "run python -m studio.schemas.export"

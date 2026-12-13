@@ -27,7 +27,6 @@ TERMS = "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wiki
 LICENSE_NAMES = {LicenseType.public_domain: "Public domain", LicenseType.cc0: "CC0 1.0",
                  LicenseType.cc_by: "CC BY", LicenseType.cc_by_sa: "CC BY-SA"}
 CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
-PDM_URL = "https://creativecommons.org/publicdomain/mark/1.0/"
 
 # Source templates that carry their licence inside them (no separate licence template on the page).
 WRAPPER_TEMPLATES = {"geograph": LicenseType.cc_by_sa, "geograph-from-structured-data": LicenseType.cc_by_sa,

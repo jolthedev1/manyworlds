@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 
 from ..schemas.lora import NEEDS_REVIEW, TRAINABLE, AdapterKind, DataSource, Dataset, DatasetItem
-from ..sourcing.library import dhash_file, hamming_hex, sha256_file
+from ..sourcing.library import dhash_img, hamming_hex, sha256_file
 from .features import sharpness, structure_vector
 
 MIN_SIDE = {AdapterKind.style: 768, AdapterKind.character: 768, AdapterKind.motif: 640, AdapterKind.video: 512}
@@ -56,7 +56,7 @@ def ingest(ds: Dataset, path: Path, *, source: DataSource, rights_note: str = ""
     h, w = img.shape[:2]
     item = DatasetItem(path=str(path), sha256=sha256_file(path), width=w, height=h, source=source,
                        rights_note=rights_note, generator=generator, tags=tags or {}, caption=caption,
-                       dhash=dhash_file(path) or "", sharpness=round(sharpness(path), 1), approved=approved)
+                       dhash=dhash_img(img), sharpness=round(sharpness(img), 1), approved=approved)
     reason = _reject_reason(ds, item)
     if reason:
         item.rejected_reason = reason
