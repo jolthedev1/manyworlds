@@ -147,7 +147,9 @@ def make_sourcing_agent(bible: ChannelBible, vid: str, workdir: Path, library, c
 
 def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0, shotlist_mode: str = "fixture",
         beats_file: str = "beats.json", caption_style: str = "clean", burn_in: bool | None = None,
-        vision: bool = True, sourcing: bool = True) -> dict:
+        vision: bool = True, sourcing: bool = True, plan_only: bool = False) -> dict:
+    """The whole pipeline. plan_only stops after the render plan and captions (no video render, QC or
+    critic): every editorial, asset, sound and plan decision is made, in seconds rather than minutes."""
     t0 = time.time()
     out, fixture, bible_path = out.resolve(), fixture.resolve(), bible_path.resolve()
     timings: dict[str, float] = {}
@@ -266,6 +268,16 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     store.put(vid, "render_plan", rplan, created_by="render")
     (out / "videos" / vid / "captions.srt").write_text(clean_srt(voice.alignment))
     (out / "videos" / vid / "captions.vtt").write_text(vtt(voice.alignment))
+    if plan_only:
+        (work / "render_plan.json").write_text(rplan.model_dump_json(indent=1))
+        timings["total"] = time.time() - t0
+        return {"plan_only": True, "render_plan": str(work / "render_plan.json"),
+                "edit_decisions": edit_decisions, "beats": len(sl_assets.beats),
+                "duration_s": round(sl_assets.duration, 2),
+                "music": [(m.mood, round(m.start, 2), round(m.end, 2)) for m in snd.music],
+                "ledger": [e.model_dump(mode="json") for e in ledger.for_video(vid)],
+                "cost_usd": costs.video_total(vid),
+                "timings_s": {k: round(v, 1) for k, v in timings.items()}}
     video_out = out / "videos" / vid / f"{vid}.mp4"
     render(rplan, video_out, public_dir=public, plan_path=work / "render_plan.json")
     sm.advance(vid, Stage.render)
@@ -350,10 +362,11 @@ def main():
     ap.add_argument("--burn-in", action="store_true", help="burn captions into the picture (off for long-form)")
     ap.add_argument("--no-vision", action="store_true", help="skip the Claude vision judges")
     ap.add_argument("--no-sourcing", action="store_true", help="local library only (no sourcing agent)")
+    ap.add_argument("--plan-only", action="store_true", help="stop at the render plan: no video render, QC or critic")
     a = ap.parse_args()
     print(json.dumps(run(a.fixture, a.bible, a.out, budget_usd=a.budget, shotlist_mode=a.shotlist,
                          beats_file=a.beats, caption_style=a.captions, burn_in=a.burn_in or None,
-                         vision=not a.no_vision, sourcing=not a.no_sourcing), indent=2))
+                         vision=not a.no_vision, sourcing=not a.no_sourcing, plan_only=a.plan_only), indent=2))
 
 
 if __name__ == "__main__":
