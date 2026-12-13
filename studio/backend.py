@@ -230,13 +230,21 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
                        ledger=ledger, costs=costs, libraries=[LocalLibrary(library.root)], sourcing=agent,
                        style=style, story=sl.story, adapter=adapter)
     sl_assets = produce_assets(ctx, plan, queue)
-    store.put(vid, "shot_list", sl_assets, created_by="asset_production", parents={"shot_list": v_sl},
-              note="assets filled")
+    v_assets = store.put(vid, "shot_list", sl_assets, created_by="asset_production", parents={"shot_list": v_sl},
+                         note="assets filled")
     sm.advance(vid, Stage.assets)
     timings["assets"] = time.time() - t
 
     # Sound design + mix + render
     t = time.time()
+    if bible.sound.snap_cuts_to_music:  # fast cuts land on the music's beats (only inside word gaps)
+        from .music import plan_score, snap_cuts
+        snapped, moves = snap_cuts(sl_assets, voice.alignment, plan_score(sl_assets, bible))
+        if moves:
+            sl_assets = snapped
+            store.put(vid, "shot_list", sl_assets, created_by="music_director", parents={"shot_list": v_assets},
+                      note=f"{len(moves)} cut(s) snapped to music beats: "
+                           + ", ".join(f"{m.beat_id}|{m.next_id} {m.shift:+.3f}s" for m in moves))
     snd = plan_sound(sl_assets, voice.alignment, bible)
     mixed = mix(Path(voice.alignment.audio_file), work / "audio" / "mix.wav", duration=sl_assets.duration,
                 **render_sound(snd, work / "audio", bible, sl_assets.duration))
