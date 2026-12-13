@@ -301,3 +301,32 @@ def test_script_section_music_fills_empty_act_moods():
     acts = [NS(music="", start_word=0), NS(music="", start_word=4), NS(music="triumphant", start_word=5)]
     assert section_moods(NS(acts=acts), script) == 2
     assert [a.music for a in acts] == ["curious", "ominous", "triumphant"]
+
+
+def test_library_track_sets_the_bar_grid_and_the_button(timed, tmp_path):
+    from studio.music import LocalMusicLibrary
+    sl, _ = timed
+    lib = LocalMusicLibrary(_library(tmp_path))
+    plan = plan_score(sl, BIBLE, library=lib)
+    with_track = [a for a in plan.acts if a.track is not None]
+    assert with_track, "no act picked the library's tense tracks"
+    for a in with_track:
+        bar = 4 * 60.0 / a.track.bpm
+        gaps = np.diff(a.bars)
+        assert np.allclose(gaps, bar, atol=0.03), (a.track.bpm, gaps[:4])
+        assert a.button.at == a.bars[-1] <= a.end
+    # the render plays the same track the plan was built on
+    used = []
+    render_score(plan, tmp_path / "r", BIBLE, library=lib, used=used)
+    assert {t.path.name for t, *_ in used} == {a.track.path.name for a in with_track}
+
+
+def test_downbeats_match_fit_layout_for_looped_tracks(tmp_path):
+    from studio.music import LocalMusicLibrary
+    lib = LocalMusicLibrary(_library(tmp_path))
+    tr = lib.tracks[0]
+    seconds = tr.duration * 2.5
+    downs = LocalMusicLibrary.downbeats(tr, seconds)
+    _, cut = LocalMusicLibrary.fit(tr, seconds)
+    assert max(d for d in downs if d <= seconds + 1e-6) == pytest.approx(cut, abs=1e-3)
+    assert downs[-1] > tr.duration  # it really looped

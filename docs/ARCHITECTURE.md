@@ -426,3 +426,6 @@ studio.lora:  synthetic.bootstrap_plan (Apache edit model) ─▶ dataset.ingest
   and plan QC blocks an empty chart.
 - **Act moods** inherit the script section's `music` when the director leaves an act's mood empty, and
   graphic backdrops vary their camera (the beat's own, or alternating push/pull into the backdrop's subject).
+- **Library-driven grid:** with a licensed music library, `plan_score` picks each act's track and uses
+  its measured downbeats (looped as `fit` lays them out) as the bar grid; the button lands on the last
+  downbeat and the render plays the same track, so snapped cuts sit on the music actually heard.

@@ -251,6 +251,7 @@ class ActScore:
     bars: list[float]   # downbeats from start to the button (the button lands on the last one)
     button: Button
     enter_fade: float = 0.5  # crossfade centred on the act's first downbeat
+    track: "MusicTrack | None" = None  # v1.7: the licensed track this act plays; its downbeats are the grid
 
     @property
     def beat_len(self) -> float:
@@ -361,8 +362,14 @@ def _spans(sl: ShotList, bible: ChannelBible) -> list[tuple[str | None, str, flo
 
 
 def plan_score(sl: ShotList, bible: ChannelBible, *, spans: Sequence[tuple[str | None, str, float, float]] | None = None,
-               final_tail: float = 2.0) -> ScorePlan:
-    """The score for a timed shot list. `spans` overrides the act spans (act id, mood, start, end)."""
+               final_tail: float = 2.0, library: "LocalMusicLibrary | None" = None) -> ScorePlan:
+    """The score for a timed shot list. `spans` overrides the act spans (act id, mood, start, end).
+
+    With a licensed library (given, or the bible's `sound.music_library`), each act whose mood has
+    a track plays it, and its bar grid is that track's measured downbeats, so cuts snapped to the
+    grid and the act's button land on the music actually heard."""
+    if library is None:
+        library = _library_for(bible)
     spans = list(spans) if spans is not None else _spans(sl, bible)
     plan = ScorePlan(duration=sl.duration)
     if not spans:
@@ -399,6 +406,16 @@ def plan_score(sl: ShotList, bible: ChannelBible, *, spans: Sequence[tuple[str |
         else:
             tail = min(final_tail, 0.25 * (a1 - a0)) if last else 0.0
             at, kind, why = a1 - tail, "cadence", "final chord, then a decay" + (" (video end)" if last else "")
+        t = np.linspace(a0, a1, 64)
+        track = library.pick(mood, float(np.mean(plan.intensity_at(t)))) if library else None
+        if track is not None:
+            downs = [d for d in LocalMusicLibrary.downbeats(track, at - a0) if d <= at - a0 + 1e-6]
+            if downs and downs[-1] > 0.5 * (at - a0):
+                bars = [round(a0 + d, 3) for d in downs]
+                at, why = bars[-1], why + f" (on {track.path.name}'s last downbeat)"
+                plan.acts.append(ActScore(act_id, mood, a0, a1, round(track.bpm, 2), bars,
+                                          Button(act_id, round(at, 3), round(a1, 3), kind, why), track=track))
+                continue
         bpm, bars = _fit_bars(a0, max(1e-3, at - a0), spec["bpm"])
         plan.acts.append(ActScore(act_id, mood, a0, a1, round(bpm, 2), bars,
                                   Button(act_id, round(at, 3), round(a1, 3), kind, why)))
@@ -558,9 +575,8 @@ def render_score(plan: ScorePlan, workdir: Path, bible: ChannelBible, *,
     shaped by the plan); otherwise the act is synthesized from the plan.
     """
     workdir.mkdir(parents=True, exist_ok=True)
-    if library is None and bible.sound.music_library:
-        root = Path(bible.sound.music_library)
-        library = LocalMusicLibrary(root) if root.is_dir() else None
+    if library is None:
+        library = _library_for(bible)
     gain = bible.sound.music_gain_db
     rendered: list[tuple[np.ndarray, float, str, str]] = []
     for i, act in enumerate(plan.acts):
@@ -568,7 +584,7 @@ def render_score(plan: ScorePlan, workdir: Path, bible: ChannelBible, *,
         tail = 3.0 if act.button.kind == "cadence" else 0.4
         t1 = act.button.at + tail
         rng = _rng(act.mood, 7 + i)
-        track = library.pick(act.mood, _mean_intensity(plan, act)) if library else None
+        track = act.track or (library.pick(act.mood, _mean_intensity(plan, act)) if library else None)
         if track is not None:
             x, src = _shape_track(plan, act, track, t0, t1), track.path.name
             if used is not None:
@@ -746,6 +762,22 @@ class LocalMusicLibrary(MusicProvider):
         return near[seed % len(near)]
 
     @staticmethod
+    def downbeats(track: MusicTrack, seconds: float, *, tail: float = 0.6) -> list[float]:
+        """The downbeats (track time) of `fit(track, seconds)`'s output, without reading the audio:
+        the track's own, then the looped section's repeated, as `fit` lays them out."""
+        db = [d for d in track.downbeats if d < track.duration]
+        need = seconds + tail
+        if track.duration >= need or len(db) < 2 or db[-1] - db[0] <= 0.12:
+            return [d for d in db if d <= need]
+        unit, unit_db = db[-1] - db[0], [d - db[0] for d in db[:-1]]
+        downs, pos = list(db[:-1]), db[-1]
+        while pos < need:
+            downs += [pos + d for d in unit_db]
+            pos += unit
+        downs.append(pos)
+        return [d for d in downs if d <= need]
+
+    @staticmethod
     def fit(track: MusicTrack, seconds: float, *, tail: float = 0.6, xfade: float = 0.03) -> tuple[np.ndarray, float]:
         """The track laid over `seconds` (+ `tail` of ring-out), looped on downbeats if it is too
         short. Returns (audio, cut): `cut` is the last downbeat at or before `seconds`, where the
@@ -790,6 +822,20 @@ class LocalMusicLibrary(MusicProvider):
                          params={"license": track.license, "bpm": track.bpm, "intensity": track.intensity,
                                  "cut_at": round(cut, 3)})
         return GeneratedMedia(out, gen, 0.0, meta={"track": track})
+
+
+_LIBRARIES: dict[tuple[str, float], "LocalMusicLibrary"] = {}
+
+
+def _library_for(bible: ChannelBible) -> "LocalMusicLibrary | None":
+    """The bible's library, analysed once per folder state (plan and render share it)."""
+    root = bible.sound.music_library
+    if not root or not Path(root).is_dir():
+        return None
+    key = (str(Path(root).resolve()), max((q.stat().st_mtime for q in Path(root).rglob("*")), default=0.0))
+    if key not in _LIBRARIES:
+        _LIBRARIES[key] = LocalMusicLibrary(Path(root))
+    return _LIBRARIES[key]
 
 
 def music_library(root: Path | str | None) -> LocalMusicLibrary | None:
