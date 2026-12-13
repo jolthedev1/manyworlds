@@ -155,6 +155,23 @@ def _thumb(u: str | None) -> str | None:
     return u
 
 
+RENDITION_WIDTH = 1920  # a standard thumbnail bucket: all a 1080p frame needs
+_RENDERABLE = {"image/jpeg", "image/png", "image/webp"}
+
+
+def _rendition(url: str | None, width: int | None, mime: str | None) -> str | None:
+    """The original file's standard 1920px rendition. Originals are large and Commons rate-limits
+    automated downloads of them hard (429, Retry-After 600); the thumbnail tier serves us normally."""
+    if not url or not width or width <= RENDITION_WIDTH or mime not in _RENDERABLE:
+        return url
+    prefix = "https://upload.wikimedia.org/wikipedia/commons/"
+    if not url.startswith(prefix) or "/thumb/" in url:
+        return url
+    rest = url[len(prefix):]  # e.g. f/fa/Name.jpg
+    name = rest.rsplit("/", 1)[-1]
+    return f"{prefix}thumb/{rest}/{RENDITION_WIDTH}px-{name}"
+
+
 def _check(data: dict) -> dict:
     if isinstance(data, dict) and data.get("error"):
         e = data["error"]
@@ -230,7 +247,8 @@ class WikimediaSource(MediaSource):
         return SourceCandidate(
             provider=self.name, provider_id=title, kind=kind, title=object_name, description=desc[:2000],
             tags=cats[:30], page_url=ii.get("descriptionurl") or f"https://commons.wikimedia.org/wiki/{title}",
-            preview_url=_thumb(ii.get("thumburl")), download_url=_thumb(ii.get("url")),
+            preview_url=_thumb(ii.get("thumburl")),
+            download_url=_rendition(_thumb(ii.get("url")), ii.get("width"), mime),
             width=ii.get("width"), height=ii.get("height"),
             duration=float(ii["duration"]) if ii.get("duration") else None, date=date,
             creator=artist, creator_url=creator_url, license_type=lt,

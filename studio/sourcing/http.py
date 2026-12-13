@@ -26,7 +26,7 @@ SECRET_PARAMS = {"key", "api_key", "apikey", "token", "access_token", "hmac", "e
 USER_AGENT = "studio-sourcing/0.2 (automated media research; python-urllib)"
 # hosts that ask automated clients to go slowly (Wikimedia: serial requests, robot policy w.wiki/4wJS)
 HOST_INTERVAL = {"wikimedia.org": 1.0, "wikipedia.org": 1.0, "loc.gov": 1.0}
-MAX_RETRY_AFTER = 60.0
+MAX_RETRY_AFTER = 30.0  # longer asked-for waits fail the request (the host stays cooled)
 # Platforms whose terms forbid downloading their media: never fetched, whatever a source returns.
 BLOCKED_HOSTS = ("youtube.com", "youtu.be", "googlevideo.com", "tiktok.com", "instagram.com", "facebook.com",
                  "fbcdn.net", "twitter.com", "x.com", "twimg.com", "vimeo.com", "dailymotion.com")
@@ -82,6 +82,8 @@ class LiveHttp:
         with self._lock:
             now = time.monotonic()
             wait = self._last.get(host, 0) + gap - now
+            if wait > MAX_RETRY_AFTER:  # the host is in a long cooldown it asked for: don't queue behind it
+                raise HttpError(f"{host} asked us to wait {wait:.0f}s more")
             self._last[host] = max(now, self._last.get(host, 0) + gap)
         if wait > 0:
             time.sleep(wait)
@@ -112,8 +114,10 @@ class LiveHttp:
                 pause = min(8.0, 1.5 * 2 ** attempt)
                 if e.code == 429:  # the whole host cools down, not just this thread, as long as it asks
                     after = (e.headers.get("Retry-After") or "") if e.headers else ""
-                    pause = min(MAX_RETRY_AFTER, float(after)) if after.isdigit() else max(pause, 5.0 * 2 ** attempt)
+                    pause = float(after) if after.isdigit() else max(pause, 5.0 * 2 ** attempt)
                     self._cool(host, pause)
+                    if pause > MAX_RETRY_AFTER:  # a long penalty: give up on this one, try other candidates
+                        raise HttpError(f"429 for {url.split('?')[0]}: host asks to wait {pause:.0f}s") from e
                 time.sleep(pause)
             except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as e:
                 err = HttpError(f"{getattr(e, 'reason', e)} for {url.split('?')[0]}")

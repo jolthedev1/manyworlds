@@ -53,3 +53,30 @@ def test_wikimedia_is_spaced_more_than_other_hosts():
     assert http._interval("commons.wikimedia.org") == 1.0
     assert http._interval("upload.wikimedia.org") == 1.0
     assert http._interval("api.openverse.org") == http.min_interval
+
+
+def test_a_long_penalty_fails_fast_instead_of_sleeping(monkeypatch):
+    import pytest
+    slept = []
+
+    def fake_open(req, timeout, context):
+        raise _err(429, retry_after=600)
+
+    monkeypatch.setattr(h.urllib.request, "urlopen", fake_open)
+    monkeypatch.setattr(h.time, "sleep", lambda s: slept.append(s))
+    http = h.LiveHttp()
+    url = "https://upload.wikimedia.org/wikipedia/commons/f/fa/x.jpg"
+    with pytest.raises(h.HttpError, match="600"):
+        http._fetch(url, None, None, None)
+    with pytest.raises(h.HttpError, match="asked us to wait"):  # the next request does not queue for 10 minutes
+        http._fetch(url, None, None, None)
+    assert not any(s > h.MAX_RETRY_AFTER for s in slept)
+
+
+def test_wikimedia_downloads_the_1920_rendition_of_large_photos():
+    from studio.sourcing.sources.wikimedia import _rendition
+    orig = "https://upload.wikimedia.org/wikipedia/commons/f/fa/Airliners_(04).jpg"
+    assert _rendition(orig, 6000, "image/jpeg") == (
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Airliners_(04).jpg/1920px-Airliners_(04).jpg")
+    assert _rendition(orig, 1600, "image/jpeg") == orig  # already small enough
+    assert _rendition(orig, 6000, "image/tiff") == orig  # no simple rendition path
