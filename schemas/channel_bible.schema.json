@@ -212,6 +212,55 @@
           "description": "v1.3: ambience bed level under narration",
           "title": "Source Audio Db",
           "type": "number"
+        },
+        "music_library": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "folder of licensed music WAVs (each with a license record); empty: the score is synthesized",
+          "title": "Music Library"
+        },
+        "snap_cuts_to_music": {
+          "default": true,
+          "description": "nudge cuts in high-energy runs onto music beats (in word gaps)",
+          "title": "Snap Cuts To Music",
+          "type": "boolean"
+        },
+        "duck_threshold": {
+          "default": 0.03,
+          "description": "voice level that starts ducking the music",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Duck Threshold",
+          "type": "number"
+        },
+        "duck_ratio": {
+          "default": 8.0,
+          "description": "how hard the voice ducks the music",
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Duck Ratio",
+          "type": "number"
+        },
+        "duck_attack_ms": {
+          "default": 20.0,
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Duck Attack Ms",
+          "type": "number"
+        },
+        "duck_release_ms": {
+          "default": 400.0,
+          "maximum": 3000,
+          "minimum": 10,
+          "title": "Duck Release Ms",
+          "type": "number"
         }
       },
       "title": "SoundDesign",

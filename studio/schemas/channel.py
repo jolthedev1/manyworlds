@@ -98,6 +98,14 @@ class SoundDesign(BaseModel):
     transition_whooshes: bool = True
     source_audio: bool = Field(True, description="v1.3: use sourced footage's own sound as ambience where it helps")
     source_audio_db: float = Field(-24.0, description="v1.3: ambience bed level under narration")
+    # v1.8: the music director
+    music_library: str | None = Field(None, description="folder of licensed music WAVs (each with a license record); "
+                                      "empty: the score is synthesized")
+    snap_cuts_to_music: bool = Field(True, description="nudge cuts in high-energy runs onto music beats (in word gaps)")
+    duck_threshold: float = Field(0.03, gt=0, le=1, description="voice level that starts ducking the music")
+    duck_ratio: float = Field(8.0, ge=1, le=20, description="how hard the voice ducks the music")
+    duck_attack_ms: float = Field(20.0, ge=1, le=500)
+    duck_release_ms: float = Field(400.0, ge=10, le=3000)
 
 
 class Texture(BaseModel):
