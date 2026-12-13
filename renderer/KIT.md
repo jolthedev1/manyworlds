@@ -210,13 +210,18 @@ A time series. One to four series share an x axis.
 
 | prop | type | default | notes |
 |---|---|---|---|
-| `series` | `[{name?: string, points: number[], color?: tone}]` | required | Each series needs at least 2 points. Default colours, in order: accent, accent_2, muted, negative. The first series is drawn thickest. |
+| `series` | `[{name?: string, points: number[], color?: tone}]` | required unless `data_ref` | Each series needs at least 2 points. Default colours, in order: accent, accent_2, muted, negative. The first series is drawn thickest. |
 | `x_labels` | string[]? | – | One label per point. Up to 8 are shown, evenly spaced, and the last is always shown. |
 | `y_prefix` / `y_suffix` | string? | "" | Used on the axis ticks and the end labels. |
 | `decimals` | int? | taken from the data | Decimals for the end-label values. |
 | `y_min` / `y_max` | number? | automatic | By default the axis starts at 0 when the data allows; otherwise the data range is padded. Ticks are rounded to 1/2/2.5/5 × 10ⁿ. |
 | `annotations` | `[{index: number, label: string}]`? | – | A dashed vertical marker at x = `index`. Fractional indices are allowed. It appears when the line reaches it. |
 | `title`, `subtitle`, `kicker`, `source` | string? | – | |
+| `data_ref` (v1.7) | `{source, series, start?}`? | – | Plot a primary dataset instead of typing numbers: `source` is fred, edgar, wikidata or worldbank; `series` as in research `data_ref` (e.g. `CPIAUCSL`); `start` a first year. Code fills `series`, `x_labels` and the citation in `source` at asset time. Prefer this for any real-world series. |
+
+```json
+{"component": "line_chart", "props": {"title": "Consumer prices", "data_ref": {"source": "fred", "series": "CPIAUCSL", "start": "2015"}}}
+```
 
 ```json
 {"component": "line_chart", "props": {"title": "Global container throughput", "subtitle": "Million TEU per year",

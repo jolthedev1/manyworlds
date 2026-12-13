@@ -55,6 +55,7 @@ class AssetContext:
     story: object | None = None  # v1.3: StoryContext
     adapter: object | None = None  # v1.4: the property's active style LoRA (studio.schemas.lora.Adapter)
     adapter_for_hero: bool = False  # hero stills use the card's hero model unless the adapter is trusted for them
+    data_resolver: object | None = None  # v1.7: DataRef -> points for data_ref charts (default: live fetch)
 
     def beat(self, beat_id: str) -> Beat:
         return next(b for b in self.shotlist.beats if b.id == beat_id)
@@ -74,7 +75,32 @@ def _parallax(ctx: AssetContext, beat: Beat, still: Path, seed: int) -> Path:
     return clip
 
 
+def _resolve_chart(ctx: AssetContext, beat: Beat) -> None:
+    """A line chart that names a dataset gets its points from that dataset, with the citation in
+    `source`; if the data can't be fetched the beat is flagged and keeps whatever series it had."""
+    g = beat.shot.graphic
+    ref = (g.props.get("data_ref") if g and g.component.value == "line_chart" else None)
+    if not ref or g.props.get("series"):
+        return
+    from ..data_grounding import chart_for, fetch_series
+    from ..schemas.creative import DataRef
+    try:
+        props = chart_for(DataRef(source=ref["source"], series=ref["series"]), g.props.get("title") or beat.intent,
+                          start=ref.get("start", ""), resolve=ctx.data_resolver or fetch_series)
+    except Exception as e:  # noqa: BLE001
+        ctx.flags[beat.id] = f"chart data {ref['source']}:{ref['series']} could not be fetched ({e}); add series by hand"
+        ctx.log.append(f"{beat.id}: chart data unavailable: {e}")
+        return
+    new = {**props.model_dump(by_alias=True, exclude_none=True), "data_ref": ref}
+    for k in ("subtitle", "kicker", "y_prefix", "y_suffix", "decimals"):
+        if k in g.props and k not in new:
+            new[k] = g.props[k]
+    g.props = new
+    ctx.log.append(f"{beat.id}: chart plotted from {props.source}")
+
+
 def _do_coded(ctx: AssetContext, beat: Beat) -> dict:
+    _resolve_chart(ctx, beat)
     uri = f"graphic://{beat.id}"
     e = _owned(ctx, beat, uri, "coded motion graphic")
     return {"uri": uri, "ledger_id": e.id, "source": "coded", "final_type": beat.shot.type.value}

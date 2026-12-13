@@ -10,7 +10,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Literal, Union
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Tone = str  # "accent" | "accent_2" | "negative" | "text" | "muted" | "#RRGGBB"
 Num = Union[float, int]
@@ -81,8 +81,18 @@ class Annotation(_Props):
     label: str
 
 
+class ChartDataRef(_Props):
+    """v1.7: plot a primary dataset instead of typed-in numbers (resolved by code at asset time)."""
+
+    source: str = Field(description="fred | edgar | wikidata | worldbank")
+    series: str = Field(description="as in studio.schemas.creative.DataRef")
+    start: str = Field("", description="first year to plot, YYYY")
+
+
 class LineChartProps(_Sourced):
-    series: list[Series] = Field(min_length=1, max_length=4)
+    series: list[Series] = Field(default_factory=list, max_length=4,
+                                 description="the lines; may be left empty when data_ref is given")
+    data_ref: ChartDataRef | None = Field(None, description="v1.7: verified dataset to plot; code fills series")
     x_labels: list[str] | None = None
     y_prefix: str | None = None
     y_suffix: str | None = None
@@ -90,6 +100,12 @@ class LineChartProps(_Sourced):
     y_min: Num | None = None
     y_max: Num | None = None
     annotations: list[Annotation] | None = None
+
+    @model_validator(mode="after")
+    def _series_or_ref(self) -> "LineChartProps":
+        if not self.series and self.data_ref is None:
+            raise ValueError("a line chart needs series, or a data_ref to plot")
+        return self
 
 
 class TimelineEvent(_Props):

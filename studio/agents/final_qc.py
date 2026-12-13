@@ -257,8 +257,18 @@ def check_graphic_figures(sl: ShotList, figures: list[str]) -> list[Issue]:
             for p in graphic_figure_problems(items, figures)]
 
 
+def check_empty_charts(sl: ShotList) -> list[Issue]:
+    """v1.7: a data_ref chart whose data never arrived would render as empty axes."""
+    return [Issue(check="empty_chart", severity=Severity.blocker, beat_id=b.id, at_seconds=b.start,
+                  send_back_to=Stage.assets, message=f"{b.id}: line chart has no data",
+                  repair="fetch its data_ref again, or give the series by hand")
+            for b in sl.beats
+            if b.shot.graphic is not None and b.shot.graphic.component.value == "line_chart"
+            and not b.shot.graphic.props.get("series")]
+
+
 def check_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledger: RightsLedger) -> list[Issue]:
-    issues: list[Issue] = check_graphic_provenance(sl)
+    issues: list[Issue] = check_graphic_provenance(sl) + check_empty_charts(sl)
     for p in ledger.check(sl):
         issues.append(Issue(check="rights_ledger", severity=Severity.blocker, message=p, send_back_to=Stage.assets,
                             beat_id=p.split(":")[0]))
