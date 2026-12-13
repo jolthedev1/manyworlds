@@ -39,7 +39,7 @@ def score(d, v=3, **over):
 
 
 def test_vocabulary_and_cliches():
-    assert len(ta.moves()) == 14
+    assert len(ta.moves()) >= 14 and {"M15", "M16"} <= set(ta.moves())
     assert ta.cliche_flags("a glowing lightbulb over a chessboard") == ["lightbulb", "chess"]
     assert ta.cliche_flags("a bulb-shaped hangar") == []
 
@@ -191,3 +191,17 @@ def test_tiny_protagonist_flagged_unless_scale_move():
     assert any("disappears at 168 px" in p for p in ta.idea_problems(i))
     j = idea(2, move="M3"); j.brief.subject_scale = 0.2
     assert not any("168 px" in p for p in ta.idea_problems(j))
+
+
+def test_picture_that_repeats_the_title_is_flagged():
+    i = idea(1); i.concept.title = "How Money Actually Works"; i.concept.decode_5_words = "money, how it works"
+    assert any("repeats the title" in p for p in ta.idea_problems(i))
+    i.concept.decode_5_words = "a face printed on cash"
+    assert not any("repeats the title" in p for p in ta.idea_problems(i))
+
+
+def test_close_up_needs_an_identifying_feature():
+    i = idea(1, move="M7")
+    assert any("close-up" in p for p in ta.idea_problems(i))
+    i.brief.identifiers = ["the bowl's bronze handle"]
+    assert not any("close-up" in p for p in ta.idea_problems(i))

@@ -1,0 +1,552 @@
+{
+ "retrieved": "2026-12-13",
+ "channels": [
+  {
+   "channel": "Patrick Boyle",
+   "genre": "finance commentary / explainer",
+   "subscribers": "~1.37M (vidIQ, Nov 2026)",
+   "baseline_views": 615000,
+   "baseline_method": "Implied recent median from OutlierKit multiples: 4.7M/7.6x=618K, 3.0M/4.9x=612K, 2.4M/3.9x=615K. OutlierKit's own 'avg views/video' is 376.8K, which conflicts (lifetime mean incl. old low-view uploads).",
+   "baseline_source": "https://outlierkit.com/channel/pboyle",
+   "videos": [
+    {
+     "id": "CbJSgan4mfQ",
+     "title": "Epstein - Follow The Money!",
+     "views": 4700000,
+     "published": "2025-07-27",
+     "views_source": "https://outlierkit.com/channel/pboyle",
+     "role": "outlier",
+     "ratio_to_baseline": 7.64,
+     "id_confidence": "weak",
+     "id_note": "Title-match from youtube.com-restricted search; the search summary named a different uploader. Thumbnail (AI image + caption, Boyle's usual template) viewed and looks like the channel's own. Conflicting count: Playboard ~2.3M (older snapshot)."
+    },
+    {
+     "id": "V36kSqwjaaw",
+     "title": "Forbes Has a Fraud Problem!",
+     "views": 2400000,
+     "published": "2023-04",
+     "views_source": "https://outlierkit.com/channel/pboyle",
+     "role": "outlier",
+     "ratio_to_baseline": 3.9,
+     "id_confidence": "moderate",
+     "id_note": "A separate same-title video credits @PBoyle; thumbnail viewed (Forbes covers of Holmes / SBF)."
+    }
+   ]
+  },
+  {
+   "channel": "Economics Explained",
+   "genre": "economics explainer",
+   "subscribers": "2.9M (NexLev, 2026-12-07)",
+   "baseline_views": 611000,
+   "baseline_method": "Median of the last 30 uploads per NexLev (611K; mean 765.1K), 2026-12-07. A second tracker says 617K. prepublish.ai's long-form sample says 383.6K, so the baseline is method-dependent.",
+   "baseline_source": "https://www.nexlev.io/youtube-stats/@economicsexplained",
+   "videos": [
+    {
+     "id": "NAJTyJ8XqcA",
+     "title": "MIT Has Predicted that Society Will Collapse in 2040",
+     "views": 14000000,
+     "published": "2021",
+     "views_source": "https://www.nexlev.io/youtube-stats/@economicsexplained",
+     "role": "outlier",
+     "ratio_to_baseline": 22.91,
+     "id_confidence": "moderate",
+     "id_note": "Exact-title YouTube result among many copycat 'MIT 2040' uploads; thumbnail viewed ('15 YEARS LEFT!' with circular channel logo top-right). Current thumbnail/title may differ from the 2021 originals."
+    },
+    {
+     "id": "3sQ7pw5SQes",
+     "title": "How The Dutch Economy Shows We Can't Reduce Wealth Inequality With Taxes",
+     "views": 7900000,
+     "published": "2021",
+     "views_source": "https://www.nexlev.io/youtube-stats/@economicsexplained",
+     "role": "outlier",
+     "ratio_to_baseline": 12.93,
+     "id_confidence": "weak",
+     "id_note": "Two other IDs carry the same/similar title (9nxKyE04HtE; 0rfnhfEqU_Y returns no thumbnail). Thumbnail viewed ('The most unequal nation on earth'), no channel logo visible."
+    }
+   ]
+  },
+  {
+   "channel": "Real Engineering",
+   "genre": "engineering explainer",
+   "subscribers": null,
+   "baseline_views": 1197000,
+   "baseline_method": "Median of the 10 uploads Jan 2024-Aug 2025 listed by us.youtubers.me (767,654 to 1,658,709; median of 1,165,387 and 1,229,406). Snapshot date not stated; no 2025-26 uploads besides one. Treat as rough.",
+   "baseline_source": "https://us.youtubers.me/real-engineering/youtube-videos-stats",
+   "videos": [
+    {
+     "id": "3hYSnyVLmGE",
+     "title": "The Insane Engineering of the SR-71 Blackbird",
+     "views": 9460000,
+     "published": "2020-04-18",
+     "views_source": "https://ytscribe.com/v/3hYSnyVLmGE",
+     "role": "outlier",
+     "ratio_to_baseline": 7.9,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: carries the 'REAL ENGINEERING' wordmark. Conflicting count: 8.5M on an older snapshot."
+    },
+    {
+     "id": "6LcGrLnzYuU",
+     "title": "The Questionable Engineering of Oceangate",
+     "views": 3090000,
+     "published": "2023-07-08",
+     "views_source": "https://us.youtubers.me/real-engineering/youtube-videos-stats",
+     "role": "outlier",
+     "ratio_to_baseline": 2.58,
+     "id_confidence": "weak",
+     "id_note": "ID from a search summary of the Nebula/X announcement, not from a page that names the channel. Thumbnail viewed ('DOOMED TO FAIL?' Titan render), no logo. A different ID, ZokexADkaOU, is titled 'The Suspicious Manufacturing of Oceangate's Titan' and may be a retitle or a later follow-up."
+    },
+    {
+     "id": "LklUVkMPl8g",
+     "title": "The Problem with Wind Energy",
+     "views": 1483379,
+     "published": "2024-06-29",
+     "views_source": "https://us.youtubers.me/real-engineering/youtube-videos-stats",
+     "role": "typical",
+     "ratio_to_baseline": 1.24,
+     "id_confidence": "moderate",
+     "id_note": "Exact-title result; thumbnail viewed (cutaway turbine render, channel's style)."
+    },
+    {
+     "id": "nyG8XAmtYeQ",
+     "title": "Why Airport Security Suddenly Got Better",
+     "views": 1360653,
+     "published": "2024-04-23",
+     "views_source": "https://us.youtubers.me/real-engineering/youtube-videos-stats",
+     "role": "typical",
+     "ratio_to_baseline": 1.14,
+     "id_confidence": "moderate",
+     "id_note": "ID from TheTVDB episode listing and summarize.tech; thumbnail viewed (X-ray suitcase)."
+    }
+   ]
+  },
+  {
+   "channel": "Kings and Generals",
+   "genre": "animated military history documentary",
+   "subscribers": "~4.2M (OutlierKit/Playboard 2026)",
+   "baseline_views": 177000,
+   "baseline_method": "Implied recent median from OutlierKit multiples: 758K/4.3x=176K, 730K/4.1x=178K (120 recent videos sampled, page updated 2026-09-21). OutlierKit mean 483.6K; Playboard mean 257,073. The channel posts ~6 videos/week incl. shorter and non-English uploads, which pulls the recent median down.",
+   "baseline_source": "https://outlierkit.com/channel/kingsandgenerals",
+   "videos": [
+    {
+     "id": "v5q1rerf-qw",
+     "title": "How Rome Conquered Greece - Roman History DOCUMENTARY",
+     "views": 20000000,
+     "published": "2020-11-29",
+     "views_source": "https://outlierkit.com/channel/kingsandgenerals",
+     "role": "outlier",
+     "ratio_to_baseline": 112.99,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: K&G helmet logo. Ratio is vs. a RECENT median, so a 6-year-old video looks extreme (113x); compare with caution."
+    },
+    {
+     "id": "5ij0tDYhIhg",
+     "title": "War of the Spanish Succession: All Battles and Events - FULL DOCUMENTARY",
+     "views": 758000,
+     "published": "2026-09",
+     "views_source": "https://outlierkit.com/channel/kingsandgenerals",
+     "role": "outlier",
+     "ratio_to_baseline": 4.28,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: K&G logo. ~90 days old at search time."
+    }
+   ]
+  },
+  {
+   "channel": "PolyMatter",
+   "genre": "geopolitics / economics explainer (Johnny-Harris-adjacent)",
+   "subscribers": "~1.93M (us.youtubers.me)",
+   "baseline_views": 271000,
+   "baseline_method": "My own median of 20 per-video counts listed by us.youtubers.me (21K-1.7M). LOW CONFIDENCE: snapshot looks stale and some rows look wrong (e.g. 21K for a 2023 upload); Playboard mean 295,857; lifetime views/videos ~1.3M. Ratios here are fragile.",
+   "baseline_source": "https://us.youtubers.me/polymatter/youtube-videos-stats",
+   "videos": [
+    {
+     "id": "W5zxYDHwf-Y",
+     "title": "Why Sri Lanka is Collapsing: the Coming Global Food Crisis",
+     "views": 1694988,
+     "published": "2022-06-07",
+     "views_source": "https://us.youtubers.me/polymatter/youtube-videos-stats",
+     "role": "outlier",
+     "ratio_to_baseline": 6.25,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: PolyMatter hexagon logo. Nebula lists the title as '...the coming Global Debt Crisis' (retitle)."
+    }
+   ]
+  },
+  {
+   "channel": "LEMMiNO",
+   "genre": "internet mystery / documentary",
+   "subscribers": null,
+   "baseline_views": 3500000,
+   "baseline_method": "OutlierKit recent long-form median (3.5M); all-time mean ~4.0M. Very few uploads, so any baseline is fragile.",
+   "baseline_source": "https://outlierkit.com/channel/lemmino",
+   "videos": [
+    {
+     "id": "I2O7blSSzpI",
+     "title": "Cicada 3301: An Internet Mystery",
+     "views": 41000000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/lemmino",
+     "role": "outlier",
+     "ratio_to_baseline": 11.71,
+     "id_confidence": "moderate",
+     "id_note": "filmot and pickscribe attribute this ID to LEMMiNO. Thumbnail viewed, but uJKrtn-uA1A has an IDENTICAL thumbnail (titled '...- LEMMiNO', likely a re-upload). Conflicting counts: 41.0M (OutlierKit), 26.9M (filmot, May 2018), ~8.7M (youtubers.me, stale)."
+    },
+    {
+     "id": "lADBHDg-JtA",
+     "title": "The Enduring Mystery of Jack the Ripper",
+     "views": 16190000,
+     "published": "2021-09",
+     "views_source": "https://vidiq.com/youtube-stats/channel/@lemmino/",
+     "role": "outlier",
+     "ratio_to_baseline": 4.63,
+     "id_confidence": "moderate",
+     "id_note": "Exact-title result amid many reaction videos; thumbnail viewed (minimal dark knife/rose render, matches channel style). vidIQ figure seen via search summary only (vidIQ outlier score 21.41x on its own baseline)."
+    }
+   ]
+  },
+  {
+   "channel": "Nexpo",
+   "genre": "internet mystery / lost media documentary",
+   "subscribers": "4.01M (vidIQ, 2026-12-05)",
+   "baseline_views": 3100000,
+   "baseline_method": "Implied recent median from OutlierKit multiples: 12.0M/3.9x=3.08M, 9.7M/3.1x=3.13M. OutlierKit mean 3.3M over 135 uploads.",
+   "baseline_source": "https://outlierkit.com/channel/nexpo",
+   "videos": [
+    {
+     "id": "KZbzIf_C6Y4",
+     "title": "The Darkest Lost Media [Vol. 1]",
+     "views": 12788945,
+     "published": "2022-06-24",
+     "views_source": "https://vidiq.com/youtube-stats/channel/@nexpo/videos/",
+     "role": "outlier",
+     "ratio_to_baseline": 4.13,
+     "id_confidence": "moderate",
+     "id_note": "Exact-title result; thumbnail viewed (crosses on red, 'THE DARKEST LOST MEDIA [VOL. 1]'). OutlierKit says 12.0M."
+    },
+    {
+     "id": "VKa0U3CSTuA",
+     "title": "Gas Stations and Sonic Sound Effects - Why?",
+     "views": 1387481,
+     "published": "2020-08-17",
+     "views_source": "https://vidiq.com/youtube-stats/channel/@nexpo/videos/",
+     "role": "under",
+     "ratio_to_baseline": 0.45,
+     "id_confidence": "weak",
+     "id_note": "Search result did not name the channel; thumbnail viewed (pixel Sonic at a gas station) and is plausible. Lowest of vidIQ's latest-48 sample."
+    }
+   ]
+  },
+  {
+   "channel": "Company Man",
+   "genre": "business decline / company history",
+   "subscribers": "1.8M (Digital Creators, 2026-11-17)",
+   "baseline_views": 160000,
+   "baseline_method": "Implied recent median from OutlierKit multiples: 6.4M/~40x=160K, 605K/3.8x=159K. Cross-check: median of the 5 latest uploads on Digital Creators (2026-11-17) = 146,544. OutlierKit lifetime mean 647K.",
+   "baseline_source": "https://outlierkit.com/channel/companyman114",
+   "videos": [
+    {
+     "id": "u6L65O4YC08",
+     "title": "The Decline of Chuck E. Cheese's...What Happened?",
+     "views": 6420484,
+     "published": "2020-06-28",
+     "views_source": "https://digitalcreators.jp/en/channel/en/UCQMyhrt92_8XM0KgZH6VnRg/",
+     "role": "outlier",
+     "ratio_to_baseline": 40.13,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: channel's fixed template (title bar + red 'What Happened??')."
+    },
+    {
+     "id": "P2V-vFct8FY",
+     "title": "Gatorade vs. Powerade",
+     "views": 605000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/companyman114",
+     "role": "outlier",
+     "ratio_to_baseline": 3.78,
+     "id_confidence": "weak",
+     "id_note": "Exact-title result with sponsor text; thumbnail viewed (split orange/blue bottles) does not use the 'What Happened??' template, so attribution is not visually confirmed."
+    },
+    {
+     "id": "P6bN1WjZVSQ",
+     "title": "Popeyes - The Rise and Fall?",
+     "views": 327443,
+     "published": "2026-10-29",
+     "views_source": "https://digitalcreators.jp/en/channel/en/UCQMyhrt92_8XM0KgZH6VnRg/",
+     "role": "outlier",
+     "ratio_to_baseline": 2.05,
+     "id_confidence": "moderate",
+     "id_note": "Thumbnail viewed ('The Rise and Fall?' banner matching Porsche). Recent upload; still accruing (snapshot ~19 days after upload). 6RADa_9-dJY is a different, older Popeyes video."
+    },
+    {
+     "id": "KUbg0olwT74",
+     "title": "The Decline of Oscar Mayer...What Happened?",
+     "views": 146544,
+     "published": "2026-11-05",
+     "views_source": "https://digitalcreators.jp/en/channel/en/UCQMyhrt92_8XM0KgZH6VnRg/",
+     "role": "typical",
+     "ratio_to_baseline": 0.92,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: same 'What Happened??' template. ~12 days old at snapshot."
+    },
+    {
+     "id": "Icz7svN5Jvc",
+     "title": "Porsche - The Rise and Fall?",
+     "views": 107100,
+     "published": "2026-10-22",
+     "views_source": "https://digitalcreators.jp/en/channel/en/UCQMyhrt92_8XM0KgZH6VnRg/",
+     "role": "under",
+     "ratio_to_baseline": 0.67,
+     "id_confidence": "moderate",
+     "id_note": "Thumbnail viewed (red, Porsche crest, 'THE RISE AND FALL?')."
+    }
+   ]
+  },
+  {
+   "channel": "Steve Mould",
+   "genre": "science / physics demos",
+   "subscribers": "~3.6M (vidIQ, Nov 2026)",
+   "baseline_views": 2875000,
+   "baseline_method": "MEAN, not median: lifetime views / uploads (1,052,143,602 / 366, us.youtubers.me, undated). No median found. Mean is inflated by a few 10M+ videos, so ratios understate outliers and overstate under-performance.",
+   "baseline_source": "https://us.youtubers.me/steve-mould-science-videos/youtuber-stats",
+   "videos": [
+    {
+     "id": "jJL0XoNBaac",
+     "title": "The Assassin's Teapot Is Weird",
+     "views": 37000000,
+     "published": "2021-12-10",
+     "views_source": "https://www-zvvz0.noxinfluencer.com/youtube/channel/UCEIwxahdLz7bap-VDs9h35A",
+     "role": "outlier",
+     "ratio_to_baseline": 12.87,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed (teapot cutaway). Count from a stale NoxInfluencer snapshot; a Grand Illusions post says >25M."
+    },
+    {
+     "id": "0yVEXRM_3xc",
+     "title": "The squeaky clean effect - the chinese spouting bowl",
+     "views": 284968,
+     "published": null,
+     "views_source": "https://us.youtubers.me/steve-mould-science-videos/youtube-videos-stats",
+     "role": "under",
+     "ratio_to_baseline": 0.1,
+     "id_confidence": "moderate",
+     "id_note": "Thumbnail viewed (lightbulb icon, 'SQUEAKY CLEAN EFFECT'). Upload date unknown; likely an old, pre-growth video, so it is weak as an under-performer case."
+    }
+   ]
+  },
+  {
+   "channel": "The School of Life",
+   "genre": "psychology / philosophy (illustrated + lecture)",
+   "subscribers": "~9.75M (vidIQ, Jul 2026)",
+   "baseline_views": 100000,
+   "baseline_method": "TubeGrade 'typical recent video' ~99.9K (via search summary). Conflicts: HypeAuditor long-form avg 65.8K; OutlierKit avg 820.6K and lifetime mean ~840K (huge back catalogue). Baseline is very method-dependent.",
+   "baseline_source": "https://www.tubegrade.com/@theschooloflifetv",
+   "videos": [],
+   "note": "No video with both a confirmed ID and a dated view count. Candidate: -EvvPZFdjyk 'Why You Will Marry the Wrong Person' (thumbnail viewed: Alain de Botton with '@THE SCHOOL OF LIFE' text; no reliable count). youtubers.me lists 'Why We Pick Difficult Partners' at ~3.5M but no ID was confirmed."
+  },
+  {
+   "channel": "Half as Interesting",
+   "genre": "comedic trivia explainer",
+   "subscribers": "~2.9M",
+   "baseline_views": 329100,
+   "baseline_method": "prepublish.ai median of recent long-form uploads (~329.1K). NOTE: the first file used Playboard's MEAN (522,827); ratios here are against the median and are not comparable with the first file's HAI row.",
+   "baseline_source": "https://prepublish.ai/breakdowns/halfasinteresting",
+   "videos": [
+    {
+     "id": "czJaA0S2AjE",
+     "title": "The Weird, Terrible Smartphones They Only Have in North Korea",
+     "views": 1260000,
+     "published": null,
+     "views_source": "https://us.youtubers.me/half-as-interesting/youtube-videos-stats",
+     "role": "outlier",
+     "ratio_to_baseline": 3.83,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: HAI logo."
+    },
+    {
+     "id": "mL_OurMlkq0",
+     "title": "How Iran Smuggles 777 Airplanes",
+     "views": 1000000,
+     "published": "2026",
+     "views_source": "https://prepublish.ai/breakdowns/halfasinteresting",
+     "role": "outlier",
+     "ratio_to_baseline": 3.04,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: HAI logo, 'HOW TO SMUGGLE A 777'. Conflicting count: Playboard ~894K. Exact title on the tracker may differ slightly."
+    }
+   ]
+  },
+  {
+   "channel": "Asianometry",
+   "genre": "technology / semiconductor history",
+   "subscribers": "~973K",
+   "baseline_views": 195455,
+   "baseline_method": "Same as first file: vidIQ median of the 48 most recent uploads (195,455).",
+   "baseline_source": "https://vidiq.com/youtube-stats/channel/@asianometry/videos/",
+   "videos": [
+    {
+     "id": "UEmlOjKmL68",
+     "title": "How the Soviets Landed on Venus",
+     "views": 1900000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/asianometry",
+     "role": "outlier",
+     "ratio_to_baseline": 9.72,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: Asianometry logo. 7u785oK8TvQ is a different channel's same-title video."
+    },
+    {
+     "id": "P1TsVW4P5DI",
+     "title": "The Dawn and Dusk of Sun Microsystems",
+     "views": 1700000,
+     "published": "2022-12-22",
+     "views_source": "https://outlierkit.com/channel/asianometry",
+     "role": "outlier",
+     "ratio_to_baseline": 8.7,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: Asianometry logo; thumbnail text reads 'The Rise and Fall of Sun Microsystems'."
+    }
+   ]
+  },
+  {
+   "channel": "How Money Works",
+   "genre": "finance explainer",
+   "subscribers": "1.77M",
+   "baseline_views": 940000,
+   "baseline_method": "Same as first file: implied typical from OutlierKit (6.1M/6.5x). Playboard mean 979,385.",
+   "baseline_source": "https://outlierkit.com/channel/howmoneyworks",
+   "videos": [
+    {
+     "id": "bVM76YxNPjQ",
+     "title": "How The Wolf of Wall Street Scam Actually Worked",
+     "views": 4800000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/howmoneyworks",
+     "role": "outlier",
+     "ratio_to_baseline": 5.11,
+     "id_confidence": "moderate",
+     "id_note": "Page title carries '- How Money Works'; thumbnail viewed ('BEHIND THE SCHEMES' + diagram, channel style). Same-title uploads by others: 6yxaQnqylH0, tr26aw-rqOQ."
+    },
+    {
+     "id": "1zjcZ661ups",
+     "title": "If Nobody Can Afford A Home... Who's Going To Buy Them?",
+     "views": 4000000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/howmoneyworks",
+     "role": "outlier",
+     "ratio_to_baseline": 4.26,
+     "id_confidence": "weak",
+     "id_note": "Four same-title results (vciYpTS-HyQ and lD42VFu3gZw are other creators; xNti66wOdD8 has no thumbnail). Thumbnail viewed ('WHAT IS THE REAL ESTATE END GAME?' on aerial housing) fits the channel style but has no logo."
+    }
+   ]
+  },
+  {
+   "channel": "Johnny Harris",
+   "genre": "illustrated / on-camera explainer journalism",
+   "subscribers": "~7.93M (Playboard)",
+   "baseline_views": 3600000,
+   "baseline_method": "Same as first file: prepublish.ai median of recent long-form uploads (~3.6M). Playboard mean 3.65M; Channeltics last-10 median (all formats) 1.58M.",
+   "baseline_source": "https://prepublish.ai/breakdowns/johnnyharris",
+   "videos": [
+    {
+     "id": "4S25FfbFw4M",
+     "title": "Oligarchy is worse than you think",
+     "views": 3900000,
+     "published": "2026-06",
+     "views_source": "https://outlierkit.com/resources/youtube-research-for-personal-brands/",
+     "role": "typical",
+     "ratio_to_baseline": 1.08,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: Johnny Harris + Musk, '$1 TRILLION'. OutlierKit calls it '24.4x', which cannot be squared with any baseline above; treated as typical vs. the 3.6M median."
+    },
+    {
+     "id": "XXpqejgnaB0",
+     "title": "How Money Actually Works",
+     "views": 2100000,
+     "published": "2026-08",
+     "views_source": "https://playboard.co/en/channel/UCmGSJVG3mCRXVOP4yZrU1Dw",
+     "role": "under",
+     "ratio_to_baseline": 0.58,
+     "id_confidence": "strong",
+     "id_note": "Thumbnail viewed: Harris on a banknote, labelled 'COMPILATION' (a compilation, not a new essay). Count from an early-Aug 2026 snapshot when the video was days old, so the ratio understates it. WMMb4EJpmbM is a different channel."
+    }
+   ]
+  },
+  {
+   "channel": "Like Stories of Old",
+   "genre": "psychology / philosophy film essays",
+   "subscribers": "~1.1M",
+   "baseline_views": 283000,
+   "baseline_method": "Same as first file: OutlierKit recent long-form median (283.0K).",
+   "baseline_source": "https://outlierkit.com/channel/likestoriesofold",
+   "videos": [
+    {
+     "id": "5tmxfVWDgMM",
+     "title": "The Marvelization of Cinema",
+     "views": 2900000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/likestoriesofold",
+     "role": "outlier",
+     "ratio_to_baseline": 10.25,
+     "id_confidence": "moderate",
+     "id_note": "Exact-title result; thumbnail viewed (Aragorn '(cinema)' vs. '(content)'), consistent with the channel."
+    },
+    {
+     "id": "t6kqaip7WS4",
+     "title": "Transcending Time | Interstellar's Hidden Meaning Behind Love and Time",
+     "views": 2200000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/likestoriesofold",
+     "role": "outlier",
+     "ratio_to_baseline": 7.77,
+     "id_confidence": "strong",
+     "id_note": "YouTube and pickscribe agree; thumbnail viewed (serif 'TRANSCENDING TIME' over library)."
+    }
+   ]
+  },
+  {
+   "channel": "The Paint Explainer",
+   "genre": "MS-Paint-style illustrated explainer",
+   "subscribers": "2.0M (OutlierKit)",
+   "baseline_views": 984000,
+   "baseline_method": "Same as first file: implied from OutlierKit (12.0M/12.2x = 984K; 6.2M/6.3x = 984K). Scout median ~580K conflicts.",
+   "baseline_source": "https://outlierkit.com/channel/thepaintexplainer",
+   "videos": [
+    {
+     "id": "n9HAAFBT3AA",
+     "title": "What Dying on Every Planet Would Be Like",
+     "views": 12000000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/thepaintexplainer",
+     "role": "outlier",
+     "ratio_to_baseline": 12.2,
+     "id_confidence": "weak",
+     "id_note": "ytscribe transcript page names The Paint Explainer. But the thumbnail viewed (rendered zombie astronauts 'URANUS / SATURN') is more polished than MS-Paint style; many copycat titles exist (AIlOpMfl6Wg, v7Nln_YOWFI, YkFWZRi8BJM...)."
+    },
+    {
+     "id": "HuCZ6-A5gcY",
+     "title": "The Worst Punishments in History",
+     "views": 9000000,
+     "published": null,
+     "views_source": "https://outlierkit.com/channel/thepaintexplainer",
+     "role": "outlier",
+     "ratio_to_baseline": 9.15,
+     "id_confidence": "weak",
+     "id_note": "pickscribe page with exact title, channel not named. Thumbnail viewed: crude MS-Paint meme face, which fits the channel's style. Same-title videos by other channels exist (noAqYLh_8eU, n7mPx7Yfo8g...)."
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Collection method: WebSearch only. WebFetch failed (outlierkit.com did not resolve in this sandbox), and youtube.com, socialblade and vidIQ pages were not fetched. Every count is a third-party figure as relayed by the search tool's summary, not read from the page. Spot-check before publishing.",
+  "No CTR, impressions or retention data is used or implied. All numbers are public view counts. Roles are labels relative to each channel's own baseline, and nothing here says the thumbnail caused the difference.",
+  "Visual check: every kept ID's hqdefault.jpg was viewed for study (not stored). id_confidence: 'strong' = channel logo/wordmark or the creator's face/template is in the thumbnail and the title matches; 'moderate' = title match plus a consistent style or a second source; 'weak' = title match only, or there is a conflicting ID. Visually confirmed (logo/face/template): 3hYSnyVLmGE, v5q1rerf-qw, 5ij0tDYhIhg, W5zxYDHwf-Y, czJaA0S2AjE, mL_OurMlkq0, UEmlOjKmL68, P1TsVW4P5DI, 4S25FfbFw4M, XXpqejgnaB0, u6L65O4YC08, KUbg0olwT74. Weak: CbJSgan4mfQ, 3sQ7pw5SQes, 6LcGrLnzYuU, VKa0U3CSTuA, P2V-vFct8FY, 1zjcZ661ups, n9HAAFBT3AA, HuCZ6-A5gcY.",
+  "Rejected after viewing the thumbnail: xqknZPvk470 (xQc reaction to Nexpo 'The Internet's Deepest Rabbit Hole'), SowtKP0bc5g (xQc reaction to Johnny Harris 'Why the US is deporting so many people'), iK_ebvi4kGg (reaction to How Money Works 'Australia's Quiet Collapse'), sHoPE8D-Cdc (Urdu-language channel, not Patrick Boyle's Neom video), WMMb4EJpmbM (different channel's 'How Money Actually Works'), tZCUXRiz8ys (not Johnny Harris). IDs that returned no thumbnail (404, likely removed): 0rfnhfEqU_Y, xNti66wOdD8, mk7do3nm4NY, JS-PLKcYEM4.",
+  "Good data but no ID found (recent uploads are poorly indexed): Patrick Boyle 'Epstein Files: The 6 Names the DOJ Didn't Want You to See' (737,797; typical) and 'Is Elon Musk's Business Empire Collapsing?' (945,261; typical), 'Neom - The Line' (3.0M); Economics Explained 'AI Is Speedrunning India's Economic Demise' (2.2M, 11 days), 'Did Canada Just Win the Midterms?' (605K; typical; another tracker 529,966), 'Why Argentina Wants the World's Corrupt Billionaires' (429K at 1 month; under); Real Engineering 'Don't Drop your Tools in Space' (234,705; under) and 'How Apple AirPods Work' (767,654); Kings and Generals Sudan explainer (730K); Nexpo 'The Internet's Deepest Rabbit Hole' (9.7M); LEMMiNO 'Shouting at Stars' (4.8M); Company Man 'Panera Bread - The Rise and Fall?' (135,339); Johnny Harris 'Talking news and media with Max Fisher' (178.8K; under), 'What stops countries from using nukes?' (632.7K; under), 'Why the US is deporting so many people' (6M); How Money Works 'Australia's Quiet Collapse' (1.4M) and 'Why A National Debt Default Now Looks Genuinely Possible' (3.0M); Asianometry 'What Eating the Rich Did For Japan' (2.8M), 'How China Got the Bomb' (2.2M); HAI bowling video (~1M); Steve Mould 'Your Smartwatch is even more incredible than you think' (4.3M); PolyMatter 'The End of Cheap Chinese Labor' (789,014), 'Why the United States is Suing Apple' (141,202; under).",
+  "Channels requested but not added: Primer, Historia Civilis, Business Casual, TED-Ed and Philosophy Tube (no usable per-video or median data surfaced). Jacob Geller was deliberately skipped: Wikipedia reports an October 2026 admission of sexual assault, a large non-thumbnail confound on recent views.",
+  "Coverage gaps: few under-performers have IDs (Nexpo, Company Man, Steve Mould and Johnny Harris only). Several channels have 1-2 videos only (PolyMatter, Patrick Boyle, Economics Explained, Kings and Generals, Asianometry, HAI, LSoO, Paint Explainer). The School of Life has a baseline but no usable video.",
+  "Baselines are not comparable across channels. Medians: Economics Explained (NexLev last 30), Real Engineering (own median of 10 listed), LEMMiNO, Asianometry, Johnny Harris, LSoO, HAI (now prepublish median, not the first file's mean). Implied from OutlierKit 'Nx' statements: Patrick Boyle, Kings and Generals, Nexpo, Company Man, How Money Works, Paint Explainer. Own median of a stale list: PolyMatter (low confidence). Means: Steve Mould. 'Typical recent' from TubeGrade: The School of Life.",
+  "Recent-median baselines make old videos look extreme (K&G Rome 113x, Company Man Chuck E. Cheese 40x), because older uploads keep gaining views and channels' recent output differs in format. Recent uploads (Company Man Oct-Nov 2026, Johnny Harris 'How Money Actually Works', K&G Spanish Succession) were still accruing views at snapshot time.",
+  "Conflicting counts recorded in id_note: Boyle Epstein 4.7M vs 2.3M; SR-71 9.46M vs 8.5M; Cicada 3301 41.0M vs 26.9M vs 8.7M; Nexpo Lost Media 12.79M vs 12.0M; HAI Iran 777 ~1.0M vs 894K; Real Engineering F-117 3.96M (related-video listing) vs 1,373,291 (youtubers.me), not used. Patrick Boyle OutlierKit average 376.8K vs implied median ~615K.",
+  "Title/thumbnail drift seen: PolyMatter Sri Lanka ('Food Crisis' on YouTube, 'Debt Crisis' on Nebula); Asianometry Sun ('Dawn and Dusk' title, 'Rise and Fall' thumbnail text); Real Engineering Oceangate (possible retitle to 'Suspicious Manufacturing'). The current thumbnail may not be the one the video launched with."
+ ]
+}

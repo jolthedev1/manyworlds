@@ -1,72 +1,201 @@
 {
-  "_about": "Visual-idea vocabulary for thumbnail art direction (docs/research/THUMBNAIL_CRAFT.md §3-4). These are creative hypotheses to choose between, not rules: a move is a way of making one idea visible at 168 px. Examples are our own illustrations of the move, not descriptions of any channel's work.",
-  "moves": {
-    "M1": {"name": "substitution", "how": "swap one part of a familiar object for the story's subject so the object now argues the thesis",
-           "example": "a supermarket price tag where the price is a tiny oil derrick", "robust_small": false,
-           "fails_when": "the swapped part is too small to read, or the host object is unfamiliar"},
-    "M2": {"name": "X made of Y", "how": "build the familiar object out of the material that explains it",
-           "example": "a cargo ship whose hull is stacked from credit cards", "robust_small": true,
-           "fails_when": "the material texture disappears at phone size; keep the units big and few"},
-    "M3": {"name": "scale violation", "how": "make the small thing enormous or the enormous thing tiny, next to an object that fixes the scale",
-           "example": "a lone worker with a broom beside a single microchip the size of a warehouse", "robust_small": true,
-           "fails_when": "nothing in frame establishes normal scale"},
-    "M4": {"name": "single wrong detail", "how": "a completely ordinary scene with exactly one thing that should not be there",
-           "example": "an empty airport gate where every seat is a first-class pod except one bare stool", "robust_small": true,
-           "fails_when": "the wrong detail is subtle; it must be the brightest or highest-contrast element"},
-    "M5": {"name": "impossible object", "how": "an object that cannot exist but whose function is instantly clear",
-           "example": "a padlock whose shackle is a supply chain of tiny trucks", "robust_small": false,
-           "fails_when": "it needs explaining; if the decode takes more than five words, choose another move"},
-    "M6": {"name": "before/after in one object", "how": "one object split down the middle into its two states",
-           "example": "a shopping mall photographed half bustling, half grass-covered ruin, the seam vertical", "robust_small": true,
-           "fails_when": "the two halves are similar in value; make one half much lighter"},
-    "M7": {"name": "intimate close-up of an abstract thing", "how": "treat a number, policy or market as a physical object and shoot it macro",
-           "example": "the interest rate as a single brass dial, lens-close, the needle hovering at the red mark", "robust_small": false,
-           "fails_when": "the object is generic (gauge, dial) with no specific reading"},
-    "M8": {"name": "map or diagram as object", "how": "a map, chart or diagram becomes a physical thing in a real place",
-           "example": "a route map printed on a runway, one route torn off and blowing away", "robust_small": true,
-           "fails_when": "it becomes a slide: it needs a real material, light and a place"},
-    "M9": {"name": "juxtaposition pair", "how": "two things side by side whose comparison IS the story",
-           "example": "a tiny family farmhouse and a mile-long greenhouse, same horizon, same light", "robust_small": true,
-           "fails_when": "the pair are equal size and weight; let one dominate"},
-    "M10": {"name": "literalised idiom", "how": "draw the figure of speech literally",
-            "example": "a company that 'went under': a glass office tower half sunk in a calm lake", "robust_small": false,
-            "fails_when": "the idiom is the cliché list in disguise (iceberg, house of cards)"},
-    "M11": {"name": "negative-space double read", "how": "the gap between shapes draws a second image",
-            "example": "two shipping cranes whose gap forms a falling arrow", "robust_small": false,
-            "fails_when": "nobody sees the second image in under a second; test at 168 px"},
-    "M12": {"name": "evidence as object", "how": "the document, receipt, product or artefact at the heart of the story, lit like treasure",
-            "example": "one real-looking but invented receipt, enormous total circled in red, on dark felt under a single lamp", "robust_small": true,
-            "fails_when": "the evidence is fabricated to look real; it must be ours, plainly illustrative, or a ledgered source"},
-    "M13": {"name": "character in the idea", "how": "a small anonymous figure placed inside the concept to give it stakes and scale",
-            "example": "a figure in a hard hat standing on the top step of a staircase made of bar-chart columns", "robust_small": true,
-            "fails_when": "the figure is a real person's likeness or a stock 'shocked face'"},
-    "M14": {"name": "frozen moment", "how": "the split second before or after the event the video explains",
-            "example": "a delivery drone frozen mid-collision with a flock of birds, parcels mid-air", "robust_small": false,
-            "fails_when": "the moment is exaggerated beyond what the video shows"}
+ "_about": "Visual-idea vocabulary for thumbnail art direction (docs/research/THUMBNAIL_CRAFT.md §3-4). These are creative hypotheses to choose between, not rules: a move is a way of making one idea visible at 168 px. Examples are our own illustrations of the move, not descriptions of any channel's work.",
+ "moves": {
+  "M1": {
+   "name": "substitution",
+   "how": "swap one part of a familiar object for the story's subject so the object now argues the thesis",
+   "example": "a supermarket price tag where the price is a tiny oil derrick",
+   "robust_small": false,
+   "fails_when": "the swapped part is too small to read, or the host object is unfamiliar"
   },
-  "registers": {
-    "editorial_photo":  {"say": "editorial photograph, natural materials, real lens, shallow depth of field", "suits": "business, technology, infrastructure"},
-    "toy_3d":           {"say": "clean stylised 3D render, matte plastic and soft clay materials, studio floor, soft global illumination", "suits": "explainers, economics, logistics"},
-    "ink_illustration": {"say": "bold hand-inked editorial illustration, flat colour fills, visible brush line", "suits": "history, psychology, opinion"},
-    "paper_collage":    {"say": "cut-paper collage, layered card with real paper texture and small drop shadows", "suits": "history, culture, education"},
-    "cinematic_still":  {"say": "cinematic film still, anamorphic framing, motivated practical light", "suits": "investigations, true stories"},
-    "graphic_poster":   {"say": "graphic poster, two or three flat colours, bold geometric shapes, strong figure-ground", "suits": "finance, data stories, policy"}
+  "M2": {
+   "name": "X made of Y",
+   "how": "build the familiar object out of the material that explains it",
+   "example": "a cargo ship whose hull is stacked from credit cards",
+   "robust_small": true,
+   "fails_when": "the material texture disappears at phone size; keep the units big and few"
   },
-  "keys": {
-    "high": "bright high-key light, pale or saturated mid-tone background, soft shadows",
-    "mid":  "even mid-key light, one clear direction, the subject a full step brighter than the ground",
-    "low":  "low-key light, a single pool of warm light on the subject, the rest falling to deep colour (not black)"
+  "M3": {
+   "name": "scale violation",
+   "how": "make the small thing enormous or the enormous thing tiny, next to an object that fixes the scale",
+   "example": "a lone worker with a broom beside a single microchip the size of a warehouse",
+   "robust_small": true,
+   "fails_when": "nothing in frame establishes normal scale"
   },
-  "banned": {
-    "lightbulb": ["lightbulb", "light bulb"],
-    "chess": ["chess", "chessboard", "pawn", "checkmate"],
-    "rocket": ["rocket"],
-    "money rain": ["money rain", "raining money", "money falling", "falling cash", "falling banknotes"],
-    "burning dollar": ["burning dollar", "burning money", "money on fire", "dollar on fire"],
-    "puppet strings": ["puppet", "marionette"],
-    "iceberg": ["iceberg"],
-    "brain with gears": ["brain with gears", "gears in a brain", "cogs in a brain"],
-    "handshake": ["handshake", "shaking hands"],
-    "hooded hacker": ["hooded hacker", "hacker in a hoodie", "hoodie hacker"]
+  "M4": {
+   "name": "single wrong detail",
+   "how": "a completely ordinary scene with exactly one thing that should not be there",
+   "example": "an empty airport gate where every seat is a first-class pod except one bare stool",
+   "robust_small": true,
+   "fails_when": "the wrong detail is subtle; it must be the brightest or highest-contrast element"
+  },
+  "M5": {
+   "name": "impossible object",
+   "how": "an object that cannot exist but whose function is instantly clear",
+   "example": "a padlock whose shackle is a supply chain of tiny trucks",
+   "robust_small": false,
+   "fails_when": "it needs explaining; if the decode takes more than five words, choose another move"
+  },
+  "M6": {
+   "name": "before/after in one object",
+   "how": "one object split down the middle into its two states",
+   "example": "a shopping mall photographed half bustling, half grass-covered ruin, the seam vertical",
+   "robust_small": true,
+   "fails_when": "the two halves are similar in value; make one half much lighter"
+  },
+  "M7": {
+   "name": "intimate close-up of an abstract thing",
+   "how": "treat a number, policy or market as a physical object and shoot it macro",
+   "example": "the interest rate as a single brass dial, lens-close, the needle hovering at the red mark",
+   "robust_small": false,
+   "fails_when": "the object is generic (gauge, dial) with no specific reading"
+  },
+  "M8": {
+   "name": "map or diagram as object",
+   "how": "a map, chart or diagram becomes a physical thing in a real place",
+   "example": "a route map printed on a runway, one route torn off and blowing away",
+   "robust_small": true,
+   "fails_when": "it becomes a slide: it needs a real material, light and a place"
+  },
+  "M9": {
+   "name": "juxtaposition pair",
+   "how": "two things side by side whose comparison IS the story",
+   "example": "a tiny family farmhouse and a mile-long greenhouse, same horizon, same light",
+   "robust_small": true,
+   "fails_when": "the pair are equal size and weight; let one dominate"
+  },
+  "M10": {
+   "name": "literalised idiom",
+   "how": "draw the figure of speech literally",
+   "example": "a company that 'went under': a glass office tower half sunk in a calm lake",
+   "robust_small": false,
+   "fails_when": "the idiom is the cliché list in disguise (iceberg, house of cards)"
+  },
+  "M11": {
+   "name": "negative-space double read",
+   "how": "the gap between shapes draws a second image",
+   "example": "two shipping cranes whose gap forms a falling arrow",
+   "robust_small": false,
+   "fails_when": "nobody sees the second image in under a second; test at 168 px"
+  },
+  "M12": {
+   "name": "evidence as object",
+   "how": "the document, receipt, product or artefact at the heart of the story, lit like treasure",
+   "example": "one real-looking but invented receipt, enormous total circled in red, on dark felt under a single lamp",
+   "robust_small": true,
+   "fails_when": "the evidence is fabricated to look real; it must be ours, plainly illustrative, or a ledgered source"
+  },
+  "M13": {
+   "name": "character in the idea",
+   "how": "a small anonymous figure placed inside the concept to give it stakes and scale",
+   "example": "a figure in a hard hat standing on the top step of a staircase made of bar-chart columns",
+   "robust_small": true,
+   "fails_when": "the figure is a real person's likeness or a stock 'shocked face'"
+  },
+  "M14": {
+   "name": "frozen moment",
+   "how": "the split second before or after the event the video explains",
+   "example": "a delivery drone frozen mid-collision with a flock of birds, parcels mid-air",
+   "robust_small": false,
+   "fails_when": "the moment is exaggerated beyond what the video shows"
+  },
+  "M15": {
+   "name": "cutaway",
+   "how": "a familiar object, identifiable by its outline, with its hidden inside drawn or x-rayed: the mechanism the video explains",
+   "example": "a vending machine seen in cross-section, its spiral coils drawn as a blueprint with one coin stuck halfway",
+   "robust_small": true,
+   "fails_when": "the outline is cropped or generic, so the inside has nothing recognisable to belong to; or the topic is not a mechanism",
+   "status": "hypothesis",
+   "evidence": "MW-TH-jJL0XoNBaac, MW-TH-3hYSnyVLmGE (outliers); MW-TH-nyG8XAmtYeQ (typical): fits mechanism topics, not a guaranteed lift"
+  },
+  "M16": {
+   "name": "interface frame",
+   "how": "a universally known interface (a shop listing, map app, receipt, search result, boarding pass) built as coded UI, carrying one impossible detail",
+   "example": "a food-delivery app order tracker whose courier icon is a cargo ship, ETA '41 days'",
+   "robust_small": false,
+   "fails_when": "it is a real screenshot or real brand UI; or the detail is too small to read at 168px",
+   "status": "hypothesis",
+   "evidence": "MW-TH-czJaA0S2AjE (outlier); one case only"
   }
+ },
+ "registers": {
+  "editorial_photo": {
+   "say": "editorial photograph, natural materials, real lens, shallow depth of field",
+   "suits": "business, technology, infrastructure"
+  },
+  "toy_3d": {
+   "say": "clean stylised 3D render, matte plastic and soft clay materials, studio floor, soft global illumination",
+   "suits": "explainers, economics, logistics"
+  },
+  "ink_illustration": {
+   "say": "bold hand-inked editorial illustration, flat colour fills, visible brush line",
+   "suits": "history, psychology, opinion"
+  },
+  "paper_collage": {
+   "say": "cut-paper collage, layered card with real paper texture and small drop shadows",
+   "suits": "history, culture, education"
+  },
+  "cinematic_still": {
+   "say": "cinematic film still, anamorphic framing, motivated practical light",
+   "suits": "investigations, true stories"
+  },
+  "graphic_poster": {
+   "say": "graphic poster, two or three flat colours, bold geometric shapes, strong figure-ground",
+   "suits": "finance, data stories, policy"
+  }
+ },
+ "keys": {
+  "high": "bright high-key light, pale or saturated mid-tone background, soft shadows",
+  "mid": "even mid-key light, one clear direction, the subject a full step brighter than the ground",
+  "low": "low-key light, a single pool of warm light on the subject, the rest falling to deep colour (not black)"
+ },
+ "banned": {
+  "lightbulb": [
+   "lightbulb",
+   "light bulb"
+  ],
+  "chess": [
+   "chess",
+   "chessboard",
+   "pawn",
+   "checkmate"
+  ],
+  "rocket": [
+   "rocket"
+  ],
+  "money rain": [
+   "money rain",
+   "raining money",
+   "money falling",
+   "falling cash",
+   "falling banknotes"
+  ],
+  "burning dollar": [
+   "burning dollar",
+   "burning money",
+   "money on fire",
+   "dollar on fire"
+  ],
+  "puppet strings": [
+   "puppet",
+   "marionette"
+  ],
+  "iceberg": [
+   "iceberg"
+  ],
+  "brain with gears": [
+   "brain with gears",
+   "gears in a brain",
+   "cogs in a brain"
+  ],
+  "handshake": [
+   "handshake",
+   "shaking hands"
+  ],
+  "hooded hacker": [
+   "hooded hacker",
+   "hacker in a hoodie",
+   "hoodie hacker"
+  ]
+ }
 }

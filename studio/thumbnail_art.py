@@ -84,9 +84,24 @@ def idea_problems(idea: ArtIdea) -> list[str]:
         out.append(f"{c.id}: a blank object with no identifying shapes reads as a slab; list its identifiers")
     if b.subject_scale < 0.3 and c.move not in ("M3", "M13"):  # scale moves make small on purpose
         out.append(f"{c.id}: protagonist at {int(b.subject_scale * 100)}% of frame height disappears at 168 px")
+    if c.move == "M7" and not b.identifiers:
+        out.append(f"{c.id}: a close-up crops the object out of recognition; keep one identifying feature in frame")
+    if c.title and _redundant(c.decode_5_words, c.title):
+        out.append(f"{c.id}: the picture repeats the title ('{c.decode_5_words}'); each should add what the other can't")
     if b.build == "layered" and not (b.subject and b.plate):
         out.append(f"{c.id}: layered build needs both subject and plate")
     return out
+
+
+_STOP = {"the", "a", "an", "of", "to", "in", "is", "and", "how", "why", "what", "it", "its", "on", "for", "with",
+         "this", "that", "actually", "really", "works", "work"}
+
+
+def _redundant(decode: str, title: str) -> bool:
+    """The five-word decode says nothing the title doesn't (MW-TH-XXpqejgnaB0: 'money' twice)."""
+    w = lambda t: {x.rstrip("s") for x in re.findall(r"[a-z0-9$]+", t.lower())} - _STOP
+    d, t = w(decode), w(title)
+    return bool(d) and len(d & t) / len(d) >= 0.75
 
 
 def slate_problems(ideas: list[ArtIdea]) -> list[str]:
