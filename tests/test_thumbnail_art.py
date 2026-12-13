@@ -142,9 +142,39 @@ def test_run_end_to_end_with_ledger(tmp_path):
     assert len(ledger.for_video("v1")) == 3 + 2      # 3 generated inputs + 2 finished renders
 
 
-def test_layered_without_alpha_is_blocked(tmp_path):
+def test_layered_without_alpha_drafts_as_single_but_final_is_blocked(tmp_path):
+    p, _, _ = ta.make(idea(1, build="layered"), PlaceholderImageProvider(), tmp_path, G, tag="draft")
+    assert p.exists() and "_plate" not in p.name
     with pytest.raises(RenderBlocked):
-        ta.make(idea(1, build="layered"), PlaceholderImageProvider(), tmp_path, G)
+        ta.make(idea(1, build="layered"), PlaceholderImageProvider(), tmp_path, G, tag="final")
+
+
+def test_blank_object_without_identifiers_flagged():
+    i = idea(1); i.brief.scene = "a blank navy card beside a plane"
+    assert any("slab" in p for p in ta.idea_problems(i))
+    i.brief.identifiers = ["gold chip", "rounded corners"]
+    assert not any("slab" in p for p in ta.idea_problems(i))
+    assert "gold chip, rounded corners" in ta.compile_prompt(i, G)
+
+
+def test_revision_round_redrafts_good_ideas_with_the_fix(tmp_path):
+    ideas = [idea(0, move="M3"), idea(1, move="M9")]
+    weak = score("a0", 2, idea=3, decode=1); weak.fix = "show the chip"
+    first = ta.ArtReview(scores=[weak, score("a1", 1)])
+    improved = score("a0", 3)
+    llm = FakeLLM({"thumb_art_critic": [first, ta.ArtReview(scores=[improved])]})
+    slate = ta.run(llm, PROP, grammar=G, draft_images=AlphaImages(), final_images=AlphaImages(), outdir=tmp_path,
+                   ledger=None, video_id="v1", ideas=ideas)
+    assert len(llm.calls) == 2 and llm.calls[1]["images"][0].endswith("contact_sheet_r2.jpg")
+    assert [f.concept_id for f in slate.finals] == ["a0"]
+    assert any("revised a0" in n for n in slate.notes)
+    assert (tmp_path / "review.json").exists()
+
+
+def test_diagnosis_separates_execution_from_ideas():
+    drafts = {"a0": idea(0), "a1": idea(1, move="M9")}
+    rv = ta.ArtReview(scores=[score("a0", 1, idea=3), score("a1", 1, idea=2)])
+    assert "execution failed" in ta.choose_finalists(rv, drafts)[1][0]
 
 
 def test_ideate_checked_sends_problems_back():

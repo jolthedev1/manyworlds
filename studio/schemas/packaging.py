@@ -103,6 +103,8 @@ class ArtBrief(BaseModel):
     plate: str = Field("", description="layered only: the background without the protagonist")
     subject_side: str = Field("right", description="left|right|center: where the protagonist sits")
     subject_scale: float = Field(0.55, ge=0.15, le=0.95, description="protagonist height as a fraction of the frame")
+    identifiers: list[str] = Field(default_factory=list, description="2-4 visual features (shapes, not words) that make the "
+                                   "familiar object unmistakable at phone size, e.g. a credit card's chip, rounded corners, magnetic stripe")
     camera: str = Field("", description="lens, angle and crop")
     palette: list[str] = Field(default_factory=list, description="two or three named colours; one accent reserved for the violation")
     must_not: list[str] = Field(default_factory=list)

@@ -80,6 +80,8 @@ def idea_problems(idea: ArtIdea) -> list[str]:
         out.append(f"{c.id}: likeness or words in the generated image")
     if c.asset_route in ("chart", "typographic") and not c.move:
         out.append(f"{c.id}: slide risk: a chart or type with no visual move reads as a presentation slide")
+    if re.search(r"\b(blank|plain|unbranded|generic)\b", f"{b.scene} {b.subject}".lower()) and not b.identifiers:
+        out.append(f"{c.id}: a blank object with no identifying shapes reads as a slab; list its identifiers")
     if b.subject_scale < 0.3 and c.move not in ("M3", "M13"):  # scale moves make small on purpose
         out.append(f"{c.id}: protagonist at {int(b.subject_scale * 100)}% of frame height disappears at 168 px")
     if b.build == "layered" and not (b.subject and b.plate):
@@ -123,7 +125,10 @@ ART_DIRECTOR_SYSTEM = (
     "lightbulb, chess, rocket, money rain, burning money, puppet strings, iceberg, brain with gears, handshake, "
     "hooded hacker. Brief each idea so an image model can make it: build 'single' when one coherent scene is "
     "best; 'layered' when the protagonist must be placed, scaled or juxtaposed precisely (then describe the "
-    "subject alone and the plate without it). Leave the text side calm. Set asset_route 'generated' (or "
+    "subject alone and the plate without it). Leave the text side calm. Because the image may contain no words, "
+    "list in identifiers the 2-4 SHAPES that make the familiar object recognisable without any text (a credit "
+    "card: gold chip, rounded corners, magnetic stripe; a bank: columns and pediment); a 'blank' object reads as "
+    "a slab. Keep the protagonist big (subject_scale 0.5+) unless the move is about smallness. Set asset_route 'generated' (or "
     "'illustration' for drawn registers).")
 
 
@@ -172,17 +177,19 @@ def compile_prompt(idea: ArtIdea, grammar: ThumbnailGrammar, card=None, part: st
     key = v["keys"].get(c.key, v["keys"]["mid"])
     text_side = {"left": "right", "right": "left"}.get(b.subject_side, grammar.text_side)
     palette = f"Palette: {', '.join(b.palette)}; the strongest accent only on {c.violation or 'the focal point'}." if b.palette else ""
+    ident = (f" Make the {c.familiar_object or 'subject'} unmistakable through its shape: {', '.join(b.identifiers)}."
+             if b.identifiers else "")
     avoid = "No text, letters, numbers, logos, signage or watermarks anywhere. No real or recognisable people."
     avoid += "".join(f" No {m}." for m in b.must_not)
     if part == "subject":
-        return (f"{b.subject}. A single isolated object, centred, whole and uncropped, on a plain transparent background, "
+        return (f"{b.subject}.{ident} A single isolated object, centred, whole and uncropped, on a plain transparent background, "
                 f"crisp clean edges, lit by {key}. {reg}. {avoid}")
     if part == "plate":
         return (f"{b.plate}. Background plate only: leave clear open space on the {b.subject_side} for an object to be "
                 f"added later, and keep the {text_side} third calm and simple for a headline. {reg}. {key}. {palette} "
                 f"{b.camera}. {avoid}")
     return (f"{b.scene}. One clear idea, readable as a silhouette at very small size: the {c.familiar_object or 'subject'} "
-            f"is unmistakable and {c.violation or 'striking'}. The protagonist fills about {int(b.subject_scale * 100)}% "
+            f"is unmistakable and {c.violation or 'striking'}.{ident} The protagonist fills about {int(b.subject_scale * 100)}% "
             f"of the frame height on the {b.subject_side}; the {text_side} third is calm, simple negative space. "
             f"{reg}. {key}; {c.lighting_meaning}. {palette} {b.camera}. {avoid}").replace("  ", " ")
 
@@ -288,7 +295,12 @@ def choose_finalists(review: ArtReview, drafts: dict[str, ArtIdea], k: int = 3) 
         if len(picked) == k:
             break
     if not picked:
-        notes.append("no draft passed (>=22/33 with idea and decode >= 2): rethink the ideas, don't polish these")
+        good_ideas = [s for s in review.scores if s.scores.get("idea", 0) >= 2]
+        if len(good_ideas) * 2 >= max(1, len(review.scores)):
+            notes.append("no draft passed, but most ideas scored idea >= 2: execution failed, not the ideas. Revise "
+                         "the drafts with the critic's fixes or use a stronger draft model")
+        else:
+            notes.append("no draft passed (>=22/33 with idea and decode >= 2): rethink the ideas, don't polish these")
     elif all(s.scores.get("idea", 0) <= 1 for s in picked):
         notes.append("every finalist has a weak idea; reject the slate")
     regs = {(drafts[s.draft_id].concept.art_register, drafts[s.draft_id].concept.key) for s in picked}
@@ -316,10 +328,14 @@ def make(idea: ArtIdea, images, outdir: Path, grammar: ThumbnailGrammar, *, card
     if c.real_person_likeness or c.generated_text_in_image:
         raise RenderBlocked([f"{c.id}: likeness or words in a generated image are never rendered"])
     stem = outdir / f"{c.id}_{tag}"
+    alpha_ok = "transparent" in inspect.signature(images.generate).parameters and getattr(images, "alpha", True)
+    if b.build == "layered" and not alpha_ok and tag != "final":
+        b = b.model_copy(update={"build": "single"})  # a draft only has to show the idea; the final gets the cut-out
+        idea = idea.model_copy(update={"brief": b})
     if b.build == "layered":
         p = images.generate(compile_prompt(idea, grammar, card, "plate"), stem.with_name(stem.name + "_plate.png"),
                             width=W, height=H, seed=seed)
-        kw = {"transparent": True} if "transparent" in inspect.signature(images.generate).parameters else {}
+        kw = {"transparent": True} if alpha_ok else {}
         s = images.generate(compile_prompt(idea, grammar, card, "subject"), stem.with_name(stem.name + "_subject.png"),
                             width=1024, height=1024, seed=seed + 1, **kw)
         ids = [i for i in (_ledger_generated(ledger, video_id, p.path, p, f"thumb {c.id} plate"),
@@ -345,6 +361,46 @@ def finish(idea: ArtIdea, base: Path, grammar: ThumbnailGrammar, out: Path, *, s
     return RenderedThumb(idea.concept.id, idea.concept.asset_route, str(out), meta, sources, "", cost)
 
 
+def _with_fix(idea: ArtIdea, fix: str) -> ArtIdea:
+    if not fix:
+        return idea
+    idea = idea.model_copy(deep=True)
+    idea.brief.scene = f"{idea.brief.scene}. Art direction note: {fix}"
+    return idea
+
+
+def _revise(llm, prop, slate, drafts, images, outdir, grammar, card, k, video_id) -> tuple[ArtReview, float]:
+    """One revision round for drafts whose idea is good (idea >= 2) but whose execution failed: re-draft with the
+    critic's fix, re-judge only those, keep the better score of the two."""
+    review, cost = slate.review, 0.0
+    cands = sorted((s for s in review.scores if not s.passes and s.scores.get("idea", 0) >= 2 and s.fix
+                    and s.draft_id in drafts), key=lambda s: s.total, reverse=True)[:k]
+    if not cands:
+        return review, 0.0
+    redone: dict[str, ArtIdea] = {}
+    for s in cands:
+        idea = _with_fix(drafts[s.draft_id], s.fix)
+        try:
+            p, c, _ = make(idea, images, outdir / "drafts", grammar, card=card, tag="draft2")
+        except RenderBlocked as e:
+            slate.notes.append(str(e))
+            continue
+        cost += c
+        redone[s.draft_id] = idea
+        slate.drafts[s.draft_id] = str(p)
+    if not redone:
+        return review, cost
+    sheet = contact_sheet([(f"{d} (revised)", Path(slate.drafts[d])) for d in redone], outdir / "contact_sheet_r2.jpg")
+    second = judge(llm, redone, sheet, prop, video_id=video_id)
+    by_id = {s.draft_id: s for s in review.scores}
+    for s in second.scores:
+        if s.draft_id in redone and s.total >= by_id.get(s.draft_id, s).total:
+            by_id[s.draft_id] = s
+            drafts[s.draft_id] = redone[s.draft_id]
+    slate.notes.append(f"revised {', '.join(redone)} with the critic's fixes")
+    return review.model_copy(update={"scores": list(by_id.values())}), cost
+
+
 @dataclass
 class ArtSlate:
     ideas: list[ArtIdea]
@@ -359,7 +415,8 @@ class ArtSlate:
 
 def run(llm, prop: AudienceProposition, *, grammar: ThumbnailGrammar, draft_images, final_images, outdir: Path,
         ledger: RightsLedger | None, video_id: str, card=None, n_ideas: int = 6, n_drafts: int = 6,
-        finalists: int = 3, recent_moves: list[str] | None = None, ideas: list[ArtIdea] | None = None) -> ArtSlate:
+        finalists: int = 3, recent_moves: list[str] | None = None, ideas: list[ArtIdea] | None = None,
+        revise: int = 3) -> ArtSlate:
     """ideas -> drafts -> contact sheet -> vision critic -> finals -> typography."""
     outdir.mkdir(parents=True, exist_ok=True)
     if ideas is None:
@@ -384,6 +441,11 @@ def run(llm, prop: AudienceProposition, *, grammar: ThumbnailGrammar, draft_imag
     slate.sheet = str(contact_sheet([(f"{d}  {drafts[d].concept.move}  {drafts[d].concept.art_register}", Path(p))
                                      for d, p in slate.drafts.items()], outdir / "contact_sheet.jpg"))
     slate.review = judge(llm, drafts, Path(slate.sheet), prop, video_id=video_id)
+    (outdir / "review.json").write_text(slate.review.model_dump_json(indent=1))
+    if revise:
+        slate.review, extra = _revise(llm, prop, slate, drafts, draft_images, outdir, grammar, card, revise, video_id)
+        slate.cost_usd += extra
+        (outdir / "review.json").write_text(slate.review.model_dump_json(indent=1))
     chosen, notes = choose_finalists(slate.review, drafts, finalists)
     slate.notes += notes
     fixes = {s.draft_id: s.fix for s in slate.review.scores}

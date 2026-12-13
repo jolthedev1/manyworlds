@@ -39,7 +39,9 @@ def pick_idea(ideas):
 
 def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_id: str, past_titles=(),
         reference_titles=(), reference_notes: str = "", n_drafts: int = 3, max_revisions: int = 2,
-        fetch=creative._page_text, data_resolver=None) -> RoomResult:
+        fetch=creative._page_text, data_resolver=None, thumb_grammar=None, thumb_card=None) -> RoomResult:
+    """`thumb_grammar` (the property's ThumbnailGrammar) turns on the art-directed packaging stage after research;
+    it renders only when image models and STUDIO_IMAGE_BUDGET_USD are set, otherwise it saves the art plan."""
     out.mkdir(parents=True, exist_ok=True)
     conn = connect(out / "studio.db")
     store, scores = ArtifactStore(conn, out), ScoreLog(conn)
@@ -67,6 +69,11 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
         res.stopped_at = "research: fewer than 8 verified claims"
         return res
     sm.advance(video_id, Stage.research)
+    if thumb_grammar is not None:  # v1.7: package from the verified story, not the topic
+        from .packaging_stage import run as package_art
+        pk = package_art(llm, idea, concept, dossier, grammar=thumb_grammar, card=thumb_card,
+                         outdir=out / "videos" / video_id / "thumbnails", video_id=video_id)
+        res.log.append(f"packaging: {pk.mode}, plan {pk.plan_path}" + (f"; {'; '.join(pk.notes[:3])}" if pk.notes else ""))
 
     ol = creative.outline(llm, idea, concept, dossier, bible, video_id=video_id)
     store.put(video_id, "outline", ol, created_by="writer.outline", note="; ".join(ol.arc_problems()) or "arc ok")
