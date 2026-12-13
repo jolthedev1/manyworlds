@@ -34,3 +34,17 @@ def test_render_camera_defaults_to_centre():
     from studio.schemas.render_plan import RenderCamera
     c = RenderCamera(move="push_in")
     assert (c.focus_x, c.focus_y) == (0.5, 0.5)
+
+
+def test_backdrop_camera_alternates_and_respects_the_beat(tmp_path):
+    from types import SimpleNamespace as NS
+    from studio.render import _backdrop_cam
+    from studio.schemas.shotlist import Camera, CameraMove
+    a = np.full((180, 320, 3), 20, np.uint8); a[20:70, 220:300] = 230
+    Image.fromarray(a).save(tmp_path / "bg.png")
+    still = NS(shot=NS(camera=Camera()))
+    c0, c1 = _backdrop_cam(still, 0, tmp_path / "bg.png", 0), _backdrop_cam(still, 1, tmp_path / "bg.png", 12)
+    assert {c0.move, c1.move} == {"push_in", "pull_out"} and c1.delay_frames == 12
+    assert c0.focus_x > 0.55
+    panned = NS(shot=NS(camera=Camera(move=CameraMove.pan_left, start_scale=1.2, end_scale=1.2)))
+    assert _backdrop_cam(panned, 0, tmp_path / "bg.png", 0).move == "pan_left"

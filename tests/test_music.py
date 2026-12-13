@@ -291,3 +291,13 @@ def test_old_bible_and_shotlist_data_still_load():
     from studio.schemas.channel import SoundDesign
     s = SoundDesign.model_validate({"music_gain_db": -18})
     assert s.music_library is None and s.snap_cuts_to_music and s.duck_ratio == 8.0
+
+
+def test_script_section_music_fills_empty_act_moods():
+    from types import SimpleNamespace as NS
+    from studio.music import section_moods
+    script = NS(sections=[NS(music="curious", lines=[NS(text="one two three")]),
+                          NS(music="ominous", lines=[NS(text="four five"), NS(text="six")])])
+    acts = [NS(music="", start_word=0), NS(music="", start_word=4), NS(music="triumphant", start_word=5)]
+    assert section_moods(NS(acts=acts), script) == 2
+    assert [a.music for a in acts] == ["curious", "ominous", "triumphant"]

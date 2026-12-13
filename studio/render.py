@@ -118,6 +118,22 @@ def _focus(path: Path) -> tuple[float, float]:
         return 0.5, 0.5
 
 
+def _backdrop_cam(b, index: int, src: Path, delay: int) -> RenderCamera:
+    """Media under a graphic moves gently: the beat's own camera if it has one, else a slow push or
+    pull alternating along the video, centred on the backdrop's subject."""
+    c = b.shot.camera
+    if c.move.value != "static":
+        cam = _cam(c)
+    elif index % 2:
+        cam = RenderCamera(move="pull_out", start_scale=1.12, end_scale=1.04)
+    else:
+        cam = RenderCamera(move="push_in", start_scale=1.04, end_scale=1.12)
+    cam.delay_frames = delay
+    if cam.move in ("push_in", "pull_out") and src.suffix.lower() not in VIDEO_EXT:
+        cam.focus_x, cam.focus_y = _focus(src)
+    return cam
+
+
 def _cam(c) -> RenderCamera:
     return RenderCamera(move=c.move.value, start_scale=c.start_scale, end_scale=c.end_scale, ease=c.ease)
 
@@ -168,7 +184,7 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
                     common["credit"] = "; ".join(x for x in [credit, bentry.attribution_text] if x)
                 backdrop = RenderBackdrop(kind="video" if bsrc.suffix.lower() in VIDEO_EXT else "image",
                                           src=brel.as_posix(), dim=b.shot.backdrop.dim, blur=b.shot.backdrop.blur,
-                                          camera=RenderCamera(move="push_in", start_scale=1.04, end_scale=1.12))
+                                          camera=_backdrop_cam(b, len(beats), bsrc, rf))
             beats.append(RenderBeat(kind="graphic", graphic=b.shot.graphic.model_dump(mode="json"), backdrop=backdrop,
                                     **common))
             continue

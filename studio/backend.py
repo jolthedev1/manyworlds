@@ -203,6 +203,8 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
         sl, by = pick_shot_list(llm, a, b, video_id=vid), "director"
     sl = sl.resolve_timing(voice.alignment)
     sl = annotate(sl, sl.story or story)
+    from .music import section_moods
+    section_moods(sl, script)  # the writer's per-section music, where the director left an act's mood empty
     from .editorial.grammar import realize
     sl, edit_decisions = realize(sl)  # fills only what the director left unset
     sl = sl.resolve_timing(voice.alignment)  # J/L offsets move the cuts

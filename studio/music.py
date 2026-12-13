@@ -61,6 +61,25 @@ REVEAL_LIFT = 0.25     # re-entry on a reveal lands this much hotter, then settl
 DROPOUT_MIN, DROPOUT_MAX = 0.4, 1.0
 
 
+def section_moods(sl, script) -> int:
+    """Give each act with no mood the `music` of the script section its first word falls in (the
+    writer's intent), in place. Returns how many acts were filled. Explicit act moods are kept."""
+    from .text import tokens
+    spans, k = [], 0
+    for sec in script.sections:
+        n = sum(len(tokens(ln.text)) for ln in sec.lines)
+        spans.append((k, k + n - 1, sec.music))
+        k += n
+    filled = 0
+    for act in sl.acts:
+        if act.music:
+            continue
+        mood = next((m for a, b, m in spans if a <= act.start_word <= b and m), None)
+        if mood:
+            act.music, filled = mood, filled + 1
+    return filled
+
+
 def act_mood(act: Act, bible: ChannelBible) -> str:
     """An act's mood: its own `music`, else the bible's mood for its stage (by id, then by name)."""
     stage = bible.sound.music_by_stage
