@@ -347,3 +347,12 @@ def test_music_attributions_reach_the_description_credits(timed, tmp_path):
     text = description_credits(ledger, "v2")
     assert "Music: Calm by Test Composer (CC BY 4.0)" in text
     assert description_credits(ledger, "nothing") == ""
+
+
+@pytest.mark.parametrize("bpm", [72.0, 90.0, 120.0])
+def test_a_downbeat_at_time_zero_is_found(tmp_path, bpm):
+    p = tmp_path / "z.wav"
+    click_track(p, bpm=bpm, seconds=8.0, offset=0.0)
+    t = analyse_track(p)
+    assert t.downbeats[0] == pytest.approx(0.0, abs=0.01)
+    assert t.beats[0] == pytest.approx(0.0, abs=0.01)

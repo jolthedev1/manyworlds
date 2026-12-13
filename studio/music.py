@@ -128,6 +128,9 @@ def _frame_time(i: float, sr: int, n: int = 1024, hop: int = 256) -> float:
     return (i * hop + 0.72 * n) / sr
 
 
+ANALYSIS_PAD = 0.25  # seconds of silence ahead of the audio during analysis
+
+
 def analyse_track(path: Path | str, *, mood: str = "", beats_per_bar: int = BEATS_PER_BAR,
                   bpm_range: tuple[float, float] = (60.0, 180.0)) -> MusicTrack:
     """Tempo, beats and downbeats of a WAV from its onset envelope (numpy only).
@@ -139,7 +142,10 @@ def analyse_track(path: Path | str, *, mood: str = "", beats_per_bar: int = BEAT
     path = Path(path)
     x, sr = read_wav(path)
     duration = len(x) / sr
-    env, fps = _onset_envelope(x.astype(np.float64), sr)
+    # a beat at t=0 has no earlier frame to rise from, so spectral flux would miss it: analyse
+    # behind a short silence and shift the times back
+    pad = int(ANALYSIS_PAD * sr)
+    env, fps = _onset_envelope(np.concatenate([np.zeros(pad), x.astype(np.float64)]), sr)
     m = len(env)
     e = env - env.mean()
     ac = np.correlate(e, e, mode="full")[m - 1:]
@@ -184,7 +190,10 @@ def analyse_track(path: Path | str, *, mood: str = "", beats_per_bar: int = BEAT
     while phase - period >= 0:
         phase -= period
     beat_frames = np.arange(phase, m, period)
-    beats = [round(float(_frame_time(f, sr)), 4) for f in beat_frames if _frame_time(f, sr) < duration]
+    times = np.array([_frame_time(f, sr) - pad / sr for f in beat_frames])
+    keep = (times > -0.02) & (times < duration)
+    beat_frames, times = beat_frames[keep], np.maximum(times[keep], 0.0)
+    beats = [round(float(t), 4) for t in times]
     # downbeats: the phase within a bar with the strongest onsets
     strength = np.interp(beat_frames, np.arange(m), env)
     acc = [strength[r::beats_per_bar].mean() if len(strength[r::beats_per_bar]) else 0 for r in range(beats_per_bar)]
