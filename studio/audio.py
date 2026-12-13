@@ -21,9 +21,11 @@ class SfxPlacement:
 
 def mix(vo: Path, out: Path, *, music: list[tuple[Path, float, float]] = (), sfx: list[SfxPlacement] = (),
         duration: float | None = None, room_tone: tuple[Path, float] | None = None,
-        music_dips: list[tuple[float, float]] = (), dip_db: float = -10.0) -> Path:
+        music_dips: list[tuple[float, float]] = (), dip_db: float = -10.0, duck: dict | None = None) -> Path:
     """music entries are (path, start_seconds, gain_db); music is side-chain ducked by the voice and
-    dipped further during deliberate silences; room tone (path, gain_db) loops under everything."""
+    dipped further during deliberate silences; room tone (path, gain_db) loops under everything.
+    `duck` sets the side-chain (threshold, ratio, attack ms, release ms); defaults as before."""
+    dk = {"threshold": 0.03, "ratio": 8.0, "attack": 20.0, "release": 400.0} | dict(duck or {})
     inputs = ["-i", str(vo)]
     for m, _, _ in music:
         inputs += ["-i", str(m)]
@@ -41,7 +43,8 @@ def mix(vo: Path, out: Path, *, music: list[tuple[Path, float, float]] = (), sfx
         parts.append(f"{''.join(mus_labels)}amix=inputs={len(mus_labels)}:normalize=0[mus0]")
         dips = ",".join(f"volume={dip_db}dB:enable='between(t,{a:.3f},{b:.3f})'" for a, b in music_dips)
         parts.append(f"[mus0]{dips or 'anull'}[mus]")
-        parts.append("[mus][vokey]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400:makeup=1[ducked]")
+        parts.append(f"[mus][vokey]sidechaincompress=threshold={dk['threshold']:g}:ratio={dk['ratio']:g}:attack={dk['attack']:g}:"
+                     f"release={dk['release']:g}:makeup=1[ducked]")
         labels.append("[ducked]")
     else:
         parts.append("[vokey]anullsink")

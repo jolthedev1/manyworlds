@@ -132,6 +132,10 @@ def test_act_moods_fall_back_to_music_by_stage(timed):
     stage = BIBLE.sound.music_by_stage
     plan = plan_score(sl, BIBLE)
     assert [a.mood for a in plan.acts] == [stage["cold_open"], stage["escalation"], "resolve"]
+    # and the sound plan's music cues agree with the score
+    from studio.sound import plan_sound
+    al = _alignment()
+    assert [m.mood for m in plan_sound(sl, al, BIBLE).music] == [a.mood for a in plan.acts]
 
 
 def _inside_word(t, words):
@@ -256,6 +260,21 @@ def test_local_music_library_picks_licensed_tracks_by_mood_and_intensity(tmp_pat
     assert isinstance(prov, LocalMusicLibrary) and isinstance(prov.fallback, SynthMusic)
     assert prov.bed("drive", 3.0, tmp_path / "d.wav", seed=0).generation.provider == "synth-pad"
     assert isinstance(music_provider(), SynthMusic)
+
+
+def test_render_sound_uses_the_library_and_keeps_dropouts(timed, tmp_path):
+    from studio.sound import plan_sound, render_sound
+    sl, al = timed
+    root = _library(tmp_path)
+    bible = BIBLE.model_copy(update={"sound": BIBLE.sound.model_copy(update={"music_library": str(root)})})
+    plan = plan_sound(sl, al, bible)
+    args = render_sound(plan, tmp_path / "snd", bible, sl.duration)
+    assert args["duck"]["ratio"] == bible.sound.duck_ratio
+    mix = _mixdown(args["music"], sl.duration)
+    whole = _rms(mix[: int(sl.duration * SR)])
+    assert whole > 0.005
+    for d in plan.score.dropouts:
+        assert _rms(mix[int(d.start * SR):int(d.end * SR)]) < whole * 10 ** (-40 / 20)
 
 
 def test_old_bible_and_shotlist_data_still_load():

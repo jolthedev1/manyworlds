@@ -11,8 +11,9 @@
   or music-like audio is left out), pre-lapped a little into the cut (a J-cut) when the shot
   establishes a place, and lifted where the narration pauses so the footage can breathe.
 
-The SFX and music here are synthesized locally (test-grade). A licensed SFX/music library can
-replace `synth_sfx` / `SynthMusic` without changing the cue plan.
+The SFX here are synthesized locally (test-grade). The music is the music director's
+(`studio/music.py`): a score planned from the edit (intensity, drop-outs before reveals, buttons on
+act ends) and rendered by the synth, or from a licensed library when the bible names one.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .music import MOODS, ScorePlan, act_mood, plan_score, render_score, synth_bed  # noqa: F401 (re-exported)
 from .providers.local import SAMPLE_RATE, _rng, write_wav
 from .schemas.channel import ChannelBible
 from .schemas.shotlist import Energy, ShotList, SyncEvent, Transition
@@ -67,27 +69,20 @@ class SoundPlan:
     room_tone_db: float | None = -42.0
     ambience: list[AmbienceCue] = field(default_factory=list)
     skipped_ambience: dict[str, str] = field(default_factory=dict)
+    score: ScorePlan | None = None  # the music director's plan; `music` lists its acts
 
 
 def plan_sound(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, *, min_gap: float = 2.5,
                silence_s: float = 1.2) -> SoundPlan:
     snd = bible.sound
     plan = SoundPlan(room_tone_db=snd.room_tone_db if sl.room_tone else None)
-    end = sl.duration
-    if sl.acts:
-        acts = sorted(sl.acts, key=lambda a: a.start or 0.0)
-        for i, act in enumerate(acts):
-            a0 = 0.0 if i == 0 else (act.start or 0.0)
-            a1 = (acts[i + 1].start or end) if i + 1 < len(acts) else end
-            mood = (act.music or snd.music_by_stage.get(act.id) or snd.music_by_stage.get(act.name.lower().replace(" ", "_"))
-                    or "tense")
-            plan.music.append(MusicCue(mood, a0, a1, act.id))
-            if i > 0 and snd.act_risers:
-                plan.sfx.append(Cue("riser", max(0.0, a0 - 2.4), snd.sfx_gain_db - 4, f"into act {act.id}"))
-                plan.sfx.append(Cue("sub_drop", a0, snd.sfx_gain_db - 2, f"act {act.id} lands"))
-    else:
-        for m in sl.music or []:
-            plan.music.append(MusicCue(m.track, m.start, m.end or end))
+    plan.score = plan_score(sl, bible)
+    for a in plan.score.acts:
+        plan.music.append(MusicCue(a.mood, a.start, a.end, a.act))
+    if sl.acts and snd.act_risers:
+        for a in plan.score.acts[1:]:
+            plan.sfx.append(Cue("riser", max(0.0, a.start - 2.4), snd.sfx_gain_db - 4, f"into act {a.act}"))
+            plan.sfx.append(Cue("sub_drop", a.start, snd.sfx_gain_db - 2, f"act {a.act} lands"))
     last_hit = -99.0
     for b in sl.beats:
         for fx in b.sfx:
@@ -219,43 +214,9 @@ def synth_sfx(kind: str, out: Path, *, seed: int = 0) -> Path:
     return out
 
 
-MOODS = {
-    "tense": ([110.0, 103.83, 98.0, 103.83], 0.0),
-    "curious": ([146.83, 130.81, 164.81, 123.47], 0.0),
-    "reveal": ([98.0, 130.81, 116.54, 87.31], 0.0),
-    "drive": ([110.0, 110.0, 130.81, 98.0], 2.0),     # with a pulse (Hz of the pulse)
-    "resolve": ([130.81, 174.61, 196.0, 130.81], 0.0),
-}
-
-
 def synth_music(mood: str, seconds: float, out: Path, *, seed: int = 7, fade: float = 0.8) -> Path:
-    rng = _rng(mood, seed)
-    roots, pulse = MOODS.get(mood, MOODS["tense"])
-    n = int(seconds * SR)
-    t = np.arange(n) / SR
-    chord_len = 4.0 if pulse else 6.0
-    sig = np.zeros(n)
-    for i in range(int(math.ceil(seconds / chord_len)) + 1):
-        root = roots[i % len(roots)]
-        s0, s1 = i * chord_len, (i + 1) * chord_len + 1.0
-        m = (t >= s0) & (t < s1)
-        if not m.any():
-            break
-        tt = t[m] - s0
-        env = np.minimum(1, tt / 1.0) * np.minimum(1, (s1 - s0 - tt) / 1.0)
-        for ratio, g in [(0.5, 0.35), (1, 0.45), (1.5, 0.25), (2, 0.2), (2.38 if mood in ("tense", "reveal") else 2.52, 0.12)]:
-            sig[m] += g * env * np.sin(2 * np.pi * root * ratio * tt + rng.uniform(0, 6))
-    if pulse:
-        sig *= 0.75 + 0.25 * (np.sin(2 * np.pi * pulse * t) > 0)
-        kick_n = int(0.25 * SR)
-        kick = np.sin(2 * np.pi * 50 * np.arange(kick_n) / SR) * np.exp(-np.arange(kick_n) / SR / 0.06)
-        for k in np.arange(0, seconds, 1 / pulse * 2):
-            i0 = int(k * SR)
-            sig[i0:i0 + kick_n] += kick[: max(0, min(kick_n, n - i0))] * 0.6
-    edge = np.minimum(1, np.minimum(t / fade, (seconds - t) / fade))
-    sig = sig * np.clip(edge, 0, 1)
-    write_wav(out, (sig / (np.abs(sig).max() + 1e-9) * 0.35).astype(np.float32))
-    return out
+    """A flat bed for one mood (kept for callers; the score itself comes from `music.render_score`)."""
+    return synth_bed(mood, seconds, out, seed=seed)
 
 
 def _fade(src: Path, out: Path, fade_in: float, fade_out: float, skip: float = 0.0) -> Path:
@@ -281,13 +242,10 @@ def render_sound(plan: SoundPlan, workdir: Path, bible: ChannelBible, duration: 
     from .audio import SfxPlacement
 
     workdir.mkdir(parents=True, exist_ok=True)
-    music = []
-    xfade = 0.8
-    for i, m in enumerate(plan.music):
-        start = max(0.0, m.start - (xfade if i else 0.0))
-        seconds = (m.end - start) + xfade
-        p = synth_music(m.mood, seconds, workdir / f"music_{i:02d}_{m.mood}.wav", seed=7 + i)
-        music.append((p, start, bible.sound.music_gain_db))
+    score = plan.score
+    if score is None and plan.music:  # a hand-built plan: score its music cues as acts
+        score = plan_score(_NoBeats(duration), bible, spans=[(m.act, m.mood, m.start, m.end) for m in plan.music])
+    music = render_score(score, workdir, bible) if score else []
     cache: dict[str, Path] = {}
     sfx = []
     for c in plan.sfx:
@@ -301,4 +259,14 @@ def render_sound(plan: SoundPlan, workdir: Path, bible: ChannelBible, duration: 
     room = None
     if plan.room_tone_db is not None:
         room = (synth_sfx("room_tone", workdir / "room_tone.wav"), plan.room_tone_db)
-    return {"music": music, "sfx": sfx, "room_tone": room, "music_dips": plan.silences}
+    snd = bible.sound
+    duck = {"threshold": snd.duck_threshold, "ratio": snd.duck_ratio, "attack": snd.duck_attack_ms,
+            "release": snd.duck_release_ms}
+    return {"music": music, "sfx": sfx, "room_tone": room, "music_dips": plan.silences, "duck": duck}
+
+
+@dataclass
+class _NoBeats:
+    """Stands in for a shot list when only music cues are known."""
+    duration: float
+    beats: tuple = ()
