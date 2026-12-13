@@ -122,5 +122,32 @@ acts = [{"id": "cold_open", "name": "The desert, 2020", "start_beat": "c01", "mu
         {"id": "reveal", "name": "The collateral", "start_beat": "r01", "music": "reveal"},
         {"id": "escalation", "name": "Airlines sell miles", "start_beat": "e01", "music": "drive"},
         {"id": "payoff", "name": "The real business", "start_beat": "p01", "music": "resolve"}]
+# Real-media searches, the way a researcher types them: the real place, thing or event first.
+SEARCH = {
+    "c01": ["Southern California Logistics Airport stored aircraft", "Victorville airport stored airliners",
+            "aircraft boneyard desert"],
+    "c02": ["Victorville airport aerial", "Pinal Airpark stored aircraft", "aircraft boneyard aerial"],
+    "c03": ["United Airlines Boeing 777", "United Airlines terminal O'Hare", "empty airport terminal 2020"],
+    "c04": ["Wall Street New York Stock Exchange", "Manhattan financial district skyline night", "NYSE trading floor"],
+    "s01": ["Boeing 777 hangar maintenance", "airliner in hangar"],
+    "s02": ["jet engine fan blades", "turbofan engine maintenance"],
+    "s03": ["Chicago O'Hare airport runway", "airport runway approach lights", "Newark airport runway"],
+    "s04": ["stored aircraft engine covers", "airliner storage engine cover"],
+    "s05": ["airport runway at night", "runway lights night"],
+    "m01": ["boarding pass airport gate", "passengers boarding gate"],
+    "e01": ["airport gate passengers", "Denver International Airport concourse"],
+    "e02": ["contactless payment terminal", "credit card payment terminal"],
+    "e03": ["mobile wallet payment smartphone", "passport and boarding pass"],
+    "e04": ["airport departures hall", "check-in hall airport"],
+    "e06": ["credit card payment", "contactless card payment"],
+    "e07a": ["Delta Air Lines Boeing night", "airliner taxiing at night"],
+    "p01": ["airliner cockpit night approach", "cockpit instruments night"],
+    "p02": ["aircraft refueling truck", "airliner refueling"],
+    "p04": ["stored airliners sunrise", "Southern California Logistics Airport aircraft"],
+    "x01": ["airplane cabin boarding passengers", "airliner cabin aisle"],
+}
+for b in B:
+    if b["id"] in SEARCH:
+        b["shot"]["search"] = SEARCH[b["id"]]
 json.dump({"acts": acts, "beats": B}, open(sys.argv[1], "w"), indent=1)
 print(len(B), "beats")

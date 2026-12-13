@@ -176,6 +176,10 @@ class TimedGraphic(BaseModel):
 class Shot(BaseModel):
     type: ShotType
     prompt_or_query: str = ""
+    search: list[str] = Field(default_factory=list, description=(
+        "real-media beats: archive/stock searches the way a researcher would type them (the real place, thing "
+        "or event: 'Southern California Logistics Airport stored aircraft'), most specific first; tried before "
+        "searches derived from prompt_or_query"))
     style_ref: str | None = None
     camera: Camera = Field(default_factory=Camera)
     overlay: Overlay | None = None

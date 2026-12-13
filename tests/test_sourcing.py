@@ -508,3 +508,15 @@ def test_style_fit_follows_the_channel_grade_not_one_look():
     assert style_fit(dark, "teal-amber") > style_fit(bright, "teal-amber")
     assert style_fit(bright, "high-key editorial") > style_fit(dark, "high-key editorial")
     assert 0 <= style_fit({}, "unknown grade") <= 1
+
+
+def test_director_searches_lead_the_queries():
+    from studio.sourcing.queries import heuristic_queries
+    from studio.schemas.shotlist import Beat
+    b = Beat.model_validate({"id": "c01", "words": {"start": 0, "end": 3}, "intent": "stillness of 2020",
+                             "shot": {"type": "stock", "prompt_or_query": "rows of grounded airliners in desert storage, no logos",
+                                      "search": ["Southern California Logistics Airport stored aircraft",
+                                                 "Victorville aircraft boneyard"]}})
+    qs = heuristic_queries(b).queries
+    assert qs[:2] == ["Southern California Logistics Airport stored aircraft", "Victorville aircraft boneyard"]
+    assert any("airliner" in q for q in qs[2:])  # the derived searches stay as a safety net

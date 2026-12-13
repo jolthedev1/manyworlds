@@ -55,7 +55,12 @@
     "overlay": {
      "kind": "date_stamp",
      "text": "June 2020"
-    }
+    },
+    "search": [
+     "Southern California Logistics Airport stored aircraft",
+     "Victorville airport stored airliners",
+     "aircraft boneyard desert"
+    ]
    }
   },
   {
@@ -73,6 +78,11 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "Victorville airport aerial",
+     "Pinal Airpark stored aircraft",
+     "aircraft boneyard aerial"
     ]
    },
    "transition_in": "crossfade"
@@ -102,6 +112,11 @@
        }
       }
      }
+    ],
+    "search": [
+     "United Airlines Boeing 777",
+     "United Airlines terminal O'Hare",
+     "empty airport terminal 2020"
     ]
    }
   },
@@ -118,6 +133,11 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "Wall Street New York Stock Exchange",
+     "Manhattan financial district skyline night",
+     "NYSE trading floor"
     ]
    },
    "transition_in": "crossfade"
@@ -181,6 +201,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "Boeing 777 hangar maintenance",
+     "airliner in hangar"
     ]
    },
    "energy": "high",
@@ -200,6 +224,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "jet engine fan blades",
+     "turbofan engine maintenance"
     ]
    },
    "energy": "high",
@@ -218,6 +246,11 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "Chicago O'Hare airport runway",
+     "airport runway approach lights",
+     "Newark airport runway"
     ]
    },
    "energy": "high"
@@ -237,6 +270,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "stored aircraft engine covers",
+     "airliner storage engine cover"
     ]
    }
   },
@@ -253,6 +290,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "airport runway at night",
+     "runway lights night"
     ]
    },
    "picture_offset": 0.4
@@ -272,6 +313,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "boarding pass airport gate",
+     "passengers boarding gate"
     ]
    }
   },
@@ -436,6 +481,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "airport gate passengers",
+     "Denver International Airport concourse"
     ]
    },
    "energy": "high",
@@ -454,6 +503,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "contactless payment terminal",
+     "credit card payment terminal"
     ]
    },
    "energy": "high",
@@ -472,6 +525,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "mobile wallet payment smartphone",
+     "passport and boarding pass"
     ]
    },
    "energy": "high"
@@ -489,6 +546,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "airport departures hall",
+     "check-in hall airport"
     ]
    },
    "transition_in": "whip"
@@ -521,6 +582,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "credit card payment",
+     "contactless card payment"
     ]
    }
   },
@@ -537,6 +602,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "Delta Air Lines Boeing night",
+     "airliner taxiing at night"
     ]
    },
    "transition_in": "crossfade"
@@ -592,6 +661,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "airliner cockpit night approach",
+     "cockpit instruments night"
     ]
    },
    "transition_in": "crossfade"
@@ -609,6 +682,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "aircraft refueling truck",
+     "airliner refueling"
     ]
    }
   },
@@ -706,6 +783,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "stored airliners sunrise",
+     "Southern California Logistics Airport aircraft"
     ]
    },
    "energy": "hold",
@@ -726,6 +807,10 @@
     },
     "fallback": [
      "ai_still"
+    ],
+    "search": [
+     "airplane cabin boarding passengers",
+     "airliner cabin aisle"
     ]
    }
   },

@@ -260,6 +260,7 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
         target = beat.model_copy(deep=True)
         target.id = beat.id + tag
         target.shot.prompt_or_query = job["query"]
+        target.shot.search = []  # the beat's searches are for its own picture, not the backdrop
         target.visual_cue = job["query"]
         if target.editorial is not None:
             target.editorial = EditorialNote(purposes=target.editorial.purposes, media_role=MediaRole.contextual,

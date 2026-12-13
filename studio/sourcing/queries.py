@@ -86,7 +86,9 @@ def heuristic_queries(beat: Beat) -> QuerySet:
         add(content_words(intent)[:4])
     if len(qs) < 3:
         add(content_words(words)[:4])
-    return QuerySet(queries=qs[:5] or [beat.intent[:60]], era=era, place=place, shot_type=shot_type, mood=mood)
+    explicit = [q.strip() for q in beat.shot.search if q.strip()]  # the director's own searches lead
+    qs = list(dict.fromkeys(explicit + qs))[:max(5, len(explicit))]
+    return QuerySet(queries=qs or [beat.intent[:60]], era=era, place=place, shot_type=shot_type, mood=mood)
 
 
 QUERY_PROMPT = """You write stock-footage search queries for one beat of a documentary.
@@ -172,11 +174,12 @@ def make_queries(beat: Beat, *, llm=None, channel: str = "", video_id: str | Non
                             schema=QuerySet, agent="sourcing.queries", video_id=video_id, effort="low")
     except Exception:  # noqa: BLE001 - deterministic queries are always a valid fallback
         return base
-    merged = [q for q in qs.queries if q.strip()][:5]
+    explicit = [q.strip() for q in beat.shot.search if q.strip()]
+    merged = list(dict.fromkeys(explicit + [q for q in qs.queries if q.strip()]))[:max(5, len(explicit))]
     for q in base.queries:  # keep the Director's own search as a safety net
         if len(merged) >= 5:
             break
         if q not in merged:
             merged.append(q)
-    return base.model_copy(update={"queries": merged[:5], "era": qs.era or base.era, "place": qs.place or base.place,
+    return base.model_copy(update={"queries": merged[:max(5, len(explicit))], "era": qs.era or base.era, "place": qs.place or base.place,
                                    "shot_type": qs.shot_type or base.shot_type, "mood": qs.mood or base.mood})

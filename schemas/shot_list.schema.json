@@ -920,6 +920,14 @@
           "title": "Prompt Or Query",
           "type": "string"
         },
+        "search": {
+          "description": "real-media beats: archive/stock searches the way a researcher would type them (the real place, thing or event: 'Southern California Logistics Airport stored aircraft'), most specific first; tried before searches derived from prompt_or_query",
+          "items": {
+            "type": "string"
+          },
+          "title": "Search",
+          "type": "array"
+        },
         "style_ref": {
           "anyOf": [
             {
