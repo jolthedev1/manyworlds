@@ -80,14 +80,25 @@ class RightsLedger:
         if problems:
             raise RenderBlocked(problems)
 
-    def attributions(self, video_id: str) -> list[str]:
-        """Attribution lines for the video description."""
-        seen, out = set(), []
-        for e in self.for_video(video_id):
-            if e.attribution_text and e.attribution_text not in seen:
-                seen.add(e.attribution_text)
-                out.append(e.attribution_text)
-        return out
+
+def description_credits(ledger: RightsLedger, video_id: str) -> str:
+    """The credits block for the video description: every attribution the licences require,
+    music first (audio has no on-screen credit), then pictures. Empty when nothing needs credit."""
+    from .schemas.ledger import ATTRIBUTION_REQUIRED
+    music, pictures, seen = [], [], set()
+    for e in ledger.for_video(video_id):
+        if not e.attribution_text or e.attribution_text in seen:
+            continue
+        if e.license_type not in ATTRIBUTION_REQUIRED and not e.attribution_text.lower().startswith("music"):
+            continue
+        seen.add(e.attribution_text)
+        (music if e.beat_id is None and "music" in (e.notes or "") else pictures).append(e.attribution_text)
+    if not (music or pictures):
+        return ""
+    lines = ["Credits"]
+    lines += [f"Music: {t}" if not t.lower().startswith("music") else t for t in music]
+    lines += [f"Image/footage: {t}" for t in pictures]
+    return "\n".join(lines) + "\n"
 
 
 def new_id() -> str:

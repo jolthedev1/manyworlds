@@ -7,8 +7,8 @@ from pathlib import Path
 
 from studio.editorial.annotate import annotate
 from studio.editorial.grammar import J_CUT, infer_relation, realize, reveal_frame
-from studio.schemas.editorial import EditorialNote, EditorialPurpose as P, ShotRelation as R
-from studio.schemas.shotlist import Beat, BeatRole, CameraMove, Energy, ShotList, Transition
+from studio.schemas.editorial import ShotRelation as R
+from studio.schemas.shotlist import Beat, CameraMove, ShotList, Transition
 from studio.schemas.voice import DirectedScript, Word as WordTiming, WordAlignment
 
 ROOT = Path(__file__).resolve().parent.parent / "fixtures"

@@ -330,3 +330,20 @@ def test_downbeats_match_fit_layout_for_looped_tracks(tmp_path):
     _, cut = LocalMusicLibrary.fit(tr, seconds)
     assert max(d for d in downs if d <= seconds + 1e-6) == pytest.approx(cut, abs=1e-3)
     assert downs[-1] > tr.duration  # it really looped
+
+
+def test_music_attributions_reach_the_description_credits(timed, tmp_path):
+    from studio.db import connect
+    from studio.ledger import RightsLedger, description_credits
+    from studio.sound import plan_sound, render_sound
+    sl, al = timed
+    root = _library(tmp_path)
+    (root / "library.json").write_text(json.dumps({  # a CC-BY track with no attribution text of its own
+        "calm.wav": {"license": "CC BY 4.0", "license_type": "cc_by", "creator": "Test Composer", "intensity": 0.5,
+                     "source_url": "https://example.org/calm", "title": "Calm"}}))
+    bible = BIBLE.model_copy(update={"sound": BIBLE.sound.model_copy(update={"music_library": str(root)})})
+    ledger = RightsLedger(connect(tmp_path / "c.db"))
+    render_sound(plan_sound(sl, al, bible), tmp_path / "snd", bible, sl.duration, ledger=ledger, video_id="v2")
+    text = description_credits(ledger, "v2")
+    assert "Music: Calm by Test Composer (CC BY 4.0)" in text
+    assert description_credits(ledger, "nothing") == ""

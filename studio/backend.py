@@ -295,8 +295,12 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     notes = critique(sl_assets, triage(sl_assets, report.issues, style_id=bible.style), llm=llm, video=video_out,
                      workdir=work / "qc")
     (out / "videos" / vid / "critic_notes.md").write_text(notes_markdown(notes, vid))
+    from .ledger import description_credits
+    credits = description_credits(ledger, vid)
+    (out / "videos" / vid / "description_credits.txt").write_text(credits)
     timings["total"] = time.time() - t0
     summary = {
+        "description_credits": credits or "none required",
         "video": str(video_out), "contact_sheet": str(sheet), "contact_sheet_beats": str(beat_sheet),
         "captions_srt": str(out / "videos" / vid / "captions.srt"),
         "captions_vtt": str(out / "videos" / vid / "captions.vtt"),

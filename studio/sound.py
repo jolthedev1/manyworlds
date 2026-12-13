@@ -239,7 +239,7 @@ def _fade(src: Path, out: Path, fade_in: float, fade_out: float, skip: float = 0
 
 def _ledger_tracks(used: list, ledger, video_id: str | None) -> list:
     from .ledger import RenderBlocked, new_id
-    from .schemas.ledger import LedgerEntry, LicenseType
+    from .schemas.ledger import ATTRIBUTION_REQUIRED, LedgerEntry, LicenseType
     if ledger is None or not video_id:
         raise RenderBlocked([f"music: licensed track {t.path.name} used with no rights ledger" for t, *_ in used])
     entries = []
@@ -256,7 +256,10 @@ def _ledger_tracks(used: list, ledger, video_id: str | None) -> list:
             id=new_id(), video_id=video_id, asset_uri=str(track.path), source_url=rec.get("source_url"),
             source_name=rec.get("source", "local music library"), license_type=lt, license_detail=track.license,
             creator=rec.get("creator"), license_url=rec.get("license_url"), clip_seconds_used=seconds,
-            attribution_text=rec.get("attribution"), verified=bool(rec.get("verified", False)),
+            attribution_text=rec.get("attribution") or (
+                f"{rec.get('title') or track.path.stem} by {rec.get('creator') or 'unknown artist'} ({track.license})"
+                if lt in ATTRIBUTION_REQUIRED else None),
+            verified=bool(rec.get("verified", False)),
             notes=f"music bed, mood {mood}, from {at:.1f}s",
             review_note=None if rec.get("verified") else "confirm the music licence covers this channel and platform")))
     return entries

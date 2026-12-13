@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import verified_data as vd
 from .ledger import RenderBlocked, RightsLedger, new_id
-from .packaging import H, PREVIEW_W, W, ThumbMeta, _cover, _rgb, font_file, qc_thumbnail, render_thumbnail
+from .packaging import H, PREVIEW_W, W, ThumbMeta, _rgb, font_file, qc_thumbnail, render_thumbnail
 from .schemas.ledger import LedgerEntry, LicenseType
 from .schemas.packaging import ThumbConcept
 from .schemas.property import ThumbnailGrammar

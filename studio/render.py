@@ -6,7 +6,6 @@ refused before a single frame is drawn.
 
 from __future__ import annotations
 
-import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -222,7 +221,3 @@ def render(plan: RenderPlan, out: Path, *, public_dir: Path, plan_path: Path) ->
     subprocess.run(["node", str(RENDERER / "render.mjs"), str(plan_path), str(out), "--public", str(public_dir)],
                    check=True, cwd=RENDERER)
     return out
-
-
-def plan_to_json(plan: RenderPlan) -> dict:
-    return json.loads(plan.model_dump_json())
