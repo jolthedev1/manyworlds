@@ -221,7 +221,7 @@ def synth_music(mood: str, seconds: float, out: Path, *, seed: int = 7, fade: fl
 
 def _fade(src: Path, out: Path, fade_in: float, fade_out: float, skip: float = 0.0) -> Path:
     from .providers.local import read_wav
-    x, _ = read_wav(src)
+    x, _ = read_wav(src, SR)
     x = x.astype(np.float32)
     if x.ndim > 1:
         x = x.mean(axis=1)

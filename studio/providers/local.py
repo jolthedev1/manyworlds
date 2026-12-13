@@ -198,13 +198,51 @@ def write_wav(path: Path, samples: np.ndarray, rate: int = SAMPLE_RATE) -> None:
         w.writeframes(pcm.tobytes())
 
 
-def read_wav(path: Path) -> tuple[np.ndarray, int]:
-    with wave.open(str(path), "rb") as w:
-        rate, n, ch = w.getframerate(), w.getnframes(), w.getnchannels()
-        data = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768
-    if ch > 1:
-        data = data.reshape(-1, ch).mean(axis=1)
-    return data, rate
+DECODE_RATE = 48000
+
+
+def read_wav(path: Path, rate: int | None = None) -> tuple[np.ndarray, int]:
+    """Mono float32 samples and the sample rate. PCM WAV of 8/16/24/32-bit is read directly; any
+    other file (MP3, FLAC, AAC, float WAV) is decoded by ffmpeg. With `rate`, the result is at that
+    rate (ffmpeg resamples when the file's own rate differs)."""
+    path = Path(path)
+    if path.suffix.lower() == ".wav":
+        try:
+            with wave.open(str(path), "rb") as w:
+                file_rate, n, ch, width = w.getframerate(), w.getnframes(), w.getnchannels(), w.getsampwidth()
+                raw = w.readframes(n)
+        except (wave.Error, EOFError):
+            return _decode(path, rate or DECODE_RATE)
+        if rate and file_rate != rate:
+            return _decode(path, rate)
+        data = _pcm(raw, width)
+        if ch > 1:
+            data = data.reshape(-1, ch).mean(axis=1)
+        return data, file_rate
+    return _decode(path, rate or DECODE_RATE)
+
+
+def _pcm(raw: bytes, width: int) -> np.ndarray:
+    if width == 1:  # 8-bit WAV is unsigned
+        return (np.frombuffer(raw, dtype=np.uint8).astype(np.float32) - 128) / 128
+    if width == 2:
+        return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    if width == 3:  # little-endian 24-bit: widen to int32 with the sign in the top byte
+        b = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 3).astype(np.int32)
+        v = (b[:, 0] << 8) | (b[:, 1] << 16) | (b[:, 2] << 24)
+        return (v >> 8).astype(np.float32) / 8388608
+    if width == 4:
+        return np.frombuffer(raw, dtype=np.int32).astype(np.float32) / 2147483648
+    raise ValueError(f"unsupported WAV sample width {width}")
+
+
+def _decode(path: Path, rate: int = DECODE_RATE) -> tuple[np.ndarray, int]:
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(rate),
+                        "-f", "f32le", "-"], capture_output=True)
+    if r.returncode != 0:
+        raise ValueError(f"cannot decode {path.name}: {r.stderr.decode(errors='replace')[:200]}")
+    return np.frombuffer(r.stdout, dtype=np.float32).copy(), rate
 
 
 def wav_duration(path: Path) -> float:

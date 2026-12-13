@@ -703,11 +703,11 @@ def _rederive(beat: Beat, words) -> None:
 
 # ---------------------------------------------------------------- licensed library
 
-AUDIO_EXT = (".wav",)
+AUDIO_EXT = (".wav", ".mp3", ".flac", ".m4a", ".aac", ".ogg")  # non-WAV is decoded by ffmpeg
 
 
 class LocalMusicLibrary(MusicProvider):
-    """Licensed WAVs in a folder, picked by mood and intensity.
+    """Licensed tracks (WAV, MP3, FLAC, ...) in a folder, picked by mood and intensity.
 
     Each track needs a license record: a sidecar `<name>.json` ({"license": ..., "mood": ...,
     "intensity": 0..1}) or an entry in a folder-level `library.json` ({"<file name>": {...}}).
@@ -792,7 +792,7 @@ class LocalMusicLibrary(MusicProvider):
         short. Returns (audio, cut): `cut` is the last downbeat at or before `seconds`, where the
         caller stops the music. Loops repeat the bars between the first and last downbeat, joined
         with a short crossfade on the downbeat."""
-        x, sr = read_wav(track.path)
+        x, sr = read_wav(track.path, SR)  # library tracks are often 44.1 kHz; the mix is SR
         x = x.astype(np.float64)
         dur = len(x) / sr
         db = [d for d in track.downbeats if d < dur]
