@@ -18,6 +18,7 @@ class RenderCamera(BaseModel):
     start_scale: float = 1.0
     end_scale: float = 1.0
     ease: str = "easeInOut"
+    delay_frames: int = Field(0, ge=0, description="v1.7: hold the frame this long before the move starts (a reveal)")
 
 
 class RenderOverlay(BaseModel):
@@ -69,6 +70,8 @@ class RenderBeat(BaseModel):
     backdrop: RenderBackdrop | None = None
     graphic_overlays: list[RenderGraphicOverlay] = Field(default_factory=list)
     sync: list[RenderSync] = Field(default_factory=list)
+    # v1.7
+    reveal_frame: int = Field(0, ge=0, description="beat-local frame the payoff lands: the overlay waits until then")
 
 
 class RenderCaptionWord(BaseModel):

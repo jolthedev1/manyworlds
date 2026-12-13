@@ -42,7 +42,8 @@ export const cameraAt = (
   s0 = Math.max(1, s0);
   s1 = Math.max(1, s1);
 
-  const t = interpolate(frame, [0, Math.max(1, duration - 1)], [0, 1], {
+  const delay = Math.max(0, Math.min(Number(camera?.delay_frames ?? 0) || 0, duration - 2));
+  const t = interpolate(frame, [delay, Math.max(delay + 1, duration - 1)], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: ease,

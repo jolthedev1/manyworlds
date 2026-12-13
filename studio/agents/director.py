@@ -123,7 +123,7 @@ def direct(llm: LLM, al: WordAlignment, bible: ChannelBible, *, video_id: str, t
     cand = llm.structured(
         agent="director", schema=ShotListCandidate, video_id=video_id,
         system=("You are the director and editor of a premium documentary YouTube channel. You write shot lists.\n"
-                + director_rules(bible) + knowledge.brief("director", tags=["b-roll", "i2v", "captions"])),
+                + director_rules(bible) + GRAMMAR_NOTE + knowledge.brief("director", tags=["b-roll", "i2v", "captions"])),
         prompt=(f"Channel bible:\n{dumps(bible.model_dump(include={'name', 'angle', 'image_style', 'pacing', 'banned_visuals', 'media_strategy', 'style'}))}\n\n"
                 f"Story context:\n{dumps(story.model_dump()) if story is not None else '(none: infer it from the narration)'}\n\n"
                 f"Motion-graphics kit (components and their props):\n{kit}\n\nVideo: {title}\nVoiceover duration: "
@@ -148,8 +148,25 @@ VARIANTS = [
 ]
 
 
+GRAMMAR_NOTE = (
+    "\nEdit grammar: state intent per beat (role, energy, editorial.purposes, editorial.relation, "
+    "editorial.reveal_delay). Leave transition_in, picture_offset and shot.camera OUT unless you want a specific "
+    "one: the edit grammar then chooses dissolves at scene changes, J-cuts into new scenes, a held beat before a "
+    "reveal and varied camera on stills. Anything you set explicitly is kept as is.\n")
+
+
+def _edit(b) -> str:
+    """Source class, purposes and relation: what the judge needs to see the edit, not just the shots."""
+    e = b.editorial
+    bits = [b.source_class.value] if getattr(b, "source_class", None) else []
+    if e is not None:
+        bits += [p.value for p in e.purposes] + ([f"rel={e.relation.value}"] if e.relation else [])
+    t = b.transition_in.value
+    return f" <{' '.join(bits)}>" + (f" {t}" if t != "hard_cut" else "")
+
+
 def summarize(sl: ShotList) -> str:
-    return "\n".join(f"{b.id} {b.start:.1f}-{b.end:.1f}s {b.shot.type.value}"
+    return "\n".join(f"{b.id} {b.start:.1f}-{b.end:.1f}s {b.shot.type.value}{_edit(b)}"
                      + (f"[{b.shot.graphic.component.value}{' over ' + b.shot.backdrop.query if b.shot.backdrop else ' on flat'}]" if b.shot.graphic else "")
                      + f" {b.shot.camera.move.value} {b.energy.value}: {b.intent} | "
                      f"\"{b.text}\"" for b in sl.beats)

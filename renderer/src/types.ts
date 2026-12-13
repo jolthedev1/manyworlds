@@ -21,6 +21,7 @@ export type RenderCamera = {
   start_scale: number;
   end_scale: number;
   ease: string; // linear | easeIn | easeOut | easeInOut
+  delay_frames?: number; // v1.7: hold before the move starts
 };
 
 export type RenderOverlay = {
@@ -50,6 +51,7 @@ export type RenderBeat = {
   backdrop?: RenderBackdrop | null;
   graphic_overlays?: RenderGraphicOverlay[] | null;
   sync?: RenderSync[] | null;
+  reveal_frame?: number; // v1.7: beat-local frame the overlay lands
 };
 
 /** v1.1: media a graphic beat is composited over. */

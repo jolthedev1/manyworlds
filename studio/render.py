@@ -119,6 +119,7 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
     """caption_plan: a captions.CaptionPlan; its emphasis events are burned in as styled type (v1.2).
     style: the property's StyleCard; it themes graphics and fills palette/type the bible leaves at defaults."""
     from .art.theme import theme_for
+    from .editorial.grammar import reveal_frame
     palette, typography, graphics = theme_for(bible, style)
     ledger.gate(sl)
     stage = public_dir / "videos" / sl.video_id
@@ -131,17 +132,20 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
         dur = max(1, round(b.end * fps) - start)
         entry = ledger.get(b.asset.ledger_id)
         credit = entry.attribution_text if entry and entry.license_type in ATTRIBUTION_REQUIRED else None
+        rf = reveal_frame(b, fps)
         cam = _cam(b.shot.camera)
+        cam.delay_frames = rf if cam.move != "static" else 0
         overlay = RenderOverlay(**b.shot.overlay.model_dump(mode="json")) if b.shot.overlay else None
         sync = [RenderSync(frame=min(dur - 1, round((sp.at or 0.0) * fps)), event=sp.event.value, target=sp.target)
                 for sp in b.sync]
         overlays = [RenderGraphicOverlay(component=o.graphic.component.value, props=o.graphic.props,
                                          provenance=o.graphic.provenance.value if o.graphic.provenance else None,
-                                         start_frame=min(dur - 1, round((o.at or 0.0) * fps)),
+                                         start_frame=min(dur - 1, max(rf, round((o.at or 0.0) * fps))),
                                          duration_frames=round(o.seconds * fps) if o.seconds else None)
                     for o in b.shot.graphic_overlays]
         common = dict(id=b.id, start_frame=start, duration_frames=dur, overlay=overlay, transition_in=b.transition_in.value,
-                      credit=credit, camera=cam, sync=sync, graphic_overlays=overlays)
+                      credit=credit, camera=cam, sync=sync, graphic_overlays=overlays,
+                      reveal_frame=rf)
         if b.asset.uri.startswith("graphic://"):
             if b.shot.graphic is None:
                 raise ValueError(f"{b.id}: coded beat has no graphic")

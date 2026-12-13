@@ -197,13 +197,17 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
         from .agents.director import VARIANTS, direct, pick_shot_list
         from .llm import make_llm
         llm = make_llm(costs)
-        a, b = (direct(llm, voice.alignment, bible, video_id=vid, title=script.title, variant=v, script=script,
-                       story=story) for v in VARIANTS)
+        from .editorial.grammar import realize
+        a, b = (realize(annotate(direct(llm, voice.alignment, bible, video_id=vid, title=script.title, variant=v,
+                                        script=script, story=story), story))[0] for v in VARIANTS)
         sl, by = pick_shot_list(llm, a, b, video_id=vid), "director"
     sl = sl.resolve_timing(voice.alignment)
     sl = annotate(sl, sl.story or story)
+    from .editorial.grammar import realize
+    sl, edit_decisions = realize(sl)  # fills only what the director left unset
+    sl = sl.resolve_timing(voice.alignment)  # J/L offsets move the cuts
     v_sl = store.put(vid, "shot_list", sl, created_by=by, parents={"alignment": store.latest_version(vid, "alignment")})
-    sm.advance(vid, Stage.shot_list)
+    sm.advance(vid, Stage.shot_list, note=f"{by}; edit grammar made {len(edit_decisions)} decisions")
     timings["shot_list"] = time.time() - t
 
     # Asset plan

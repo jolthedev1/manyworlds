@@ -80,7 +80,17 @@ export const Video: React.FC<RenderPlan> = (plan) => {
               from={beat.start_frame}
               durationInFrames={beat.duration_frames}
             >
-              {beat.overlay ? <BeatOverlay overlay={beat.overlay} duration={beat.duration_frames} /> : null}
+              {beat.overlay ? (
+                <Sequence
+                  from={Math.min(beat.reveal_frame ?? 0, beat.duration_frames - 1)}
+                  durationInFrames={beat.duration_frames - Math.min(beat.reveal_frame ?? 0, beat.duration_frames - 1)}
+                >
+                  <BeatOverlay
+                    overlay={beat.overlay}
+                    duration={beat.duration_frames - Math.min(beat.reveal_frame ?? 0, beat.duration_frames - 1)}
+                  />
+                </Sequence>
+              ) : null}
               {beat.credit ? <CreditLine text={beat.credit} duration={beat.duration_frames} /> : null}
             </Sequence>
           ) : null,
