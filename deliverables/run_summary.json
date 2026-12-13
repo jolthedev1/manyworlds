@@ -1,0 +1,82 @@
+{
+  "video": "/home/user/studio/runs/airlines/videos/biz-0001/biz-0001.mp4",
+  "contact_sheet": "/home/user/studio/runs/airlines/videos/biz-0001/contact_sheet.jpg",
+  "duration_s": 67.94,
+  "beats": 18,
+  "qc_passed": true,
+  "qc_issues": [
+    {
+      "check": "shot_variety",
+      "severity": "minor",
+      "message": "11/18 beats are motion_graphic",
+      "send_back_to": "shot_list",
+      "beat_id": null,
+      "at_seconds": null
+    }
+  ],
+  "qc_metrics": {
+    "duration_s": 67.947,
+    "lufs": -14.4,
+    "true_peak": -0.98,
+    "visual_changes_per_min": 19.43
+  },
+  "cost_usd": 0.0,
+  "cost_breakdown": [
+    {
+      "agent": "generation",
+      "provider": "placeholder",
+      "model": "procedural-landscape",
+      "unit": "image",
+      "quantity": 7.0,
+      "usd": 0.0,
+      "calls": 7
+    },
+    {
+      "agent": "voice_director",
+      "provider": "tts",
+      "model": "tts",
+      "unit": "seconds",
+      "quantity": 67.94,
+      "usd": 0.0,
+      "calls": 1
+    }
+  ],
+  "route": {
+    "est_usd": 0.0,
+    "downgraded": [
+      "b13"
+    ]
+  },
+  "asset_log": [
+    "b02: no editorial match for 'United Airlines aircraft parked storage 2020'; trying fallback ['motion_graphic']",
+    "b09: no stock match for 'airport departures board travelers'; trying fallback ['ai_still']"
+  ],
+  "timings_s": {
+    "voice": 0.8,
+    "shot_list": 0.0,
+    "assets": 29.4,
+    "render": 150.3,
+    "total": 195.0
+  },
+  "state": "review",
+  "final_types": {
+    "b01": "ai_still",
+    "b02": "motion_graphic",
+    "b03": "motion_graphic",
+    "b04": "ai_still",
+    "b05": "motion_graphic",
+    "b06": "motion_graphic",
+    "b07": "motion_graphic",
+    "b08": "ai_still",
+    "b09": "ai_still",
+    "b10": "motion_graphic",
+    "b11": "motion_graphic",
+    "b12": "motion_graphic",
+    "b13": "ai_i2v",
+    "b14": "motion_graphic",
+    "b15": "ai_still",
+    "b16": "motion_graphic",
+    "b17": "ai_still",
+    "b18": "motion_graphic"
+  }
+}

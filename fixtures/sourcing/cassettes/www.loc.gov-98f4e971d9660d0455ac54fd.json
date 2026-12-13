@@ -1,0 +1,2041 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=aircraft+hangar&sp=4",
+  "next": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=aircraft+hangar&sp=2",
+  "of": 146,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   },
+   {
+    "number": 2,
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=aircraft+hangar&sp=2"
+   },
+   {
+    "number": 3,
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=aircraft+hangar&sp=3"
+   },
+   {
+    "number": "...",
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=aircraft+hangar&sp=4"
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 8",
+  "to": 8,
+  "total": 19
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/az0489/",
+    "http://www.loc.gov/item/az0489/",
+    "http://www.loc.gov/pictures/item/az0489/",
+    "https://www.loc.gov/pictures/collection/hh/item/az0489/",
+    "http://www.loc.gov/pictures/collection/hh/item/az0489/",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0489/data/az0489data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0489/data/az0489data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0489/data/az0489cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0489/data/az0489cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: az0489&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: az0489&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.az0489data/",
+    "http://www.loc.gov/resource/hhh.az0489cap/",
+    "http://www.loc.gov/resource/hhh.az0489.photos/",
+    "http://www.loc.gov/resource/hhh.az0489.photos",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388679p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388680p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388681p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388682p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388683p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388684p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388685p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388686p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388687p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388688p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388689p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388690p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388691p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388692p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388693p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388694p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388695p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388696p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388697p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388698p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388699p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388700p",
+    "http://www.loc.gov/resource/hhh.az0489.photos.388701p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "williams gateway airport authority",
+    "ifl group inc",
+    "graham, robert g",
+    "winter, kirsten",
+    "del & webb construction company",
+    "butler manufacturing company",
+    "historic american buildings survey"
+   ],
+   "description": [
+    "Photo(s): 23 | Data Page(s): 11 | Photo Caption Page(s): 2"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:17:43.170Z",
+   "group": [
+    "hh-0",
+    "habshaer-group-0"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/az0489/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0489/photos/388679p_150px.jpg#h=120&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0489/photos/388679pr.jpg#h=513&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0489/photos/388679pv.jpg#h=821&w=1024"
+   ],
+   "index": 1,
+   "item": {
+    "call_number": "HABS AZ-208-G",
+    "contributor_names": [
+     "Del & Webb Construction Company,  ",
+     "Butler Manufacturing Company,  ",
+     "IFL Group Inc.,  ",
+     "Williams Gateway Airport Authority , Owner ",
+     "Winter, Kirsten, historian ",
+     "Graham, Robert G, photographer "
+    ],
+    "control_number": "az0489",
+    "created": "2024-12-04T10:52:29Z",
+    "created_published": "Documentation compiled after 1933",
+    "created_published_date": "Documentation compiled after 1933",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+      "role": "creator",
+      "title": "Historic American Buildings Survey"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Del%20%26%20Webb%20Construction%20Company&co=hh",
+      "role": "",
+      "title": "Del & Webb Construction Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Butler%20Manufacturing%20Company&co=hh",
+      "role": "",
+      "title": "Butler Manufacturing Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=IFL%20Group%20Inc.&co=hh",
+      "role": "",
+      "title": "IFL Group Inc."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Williams%20Gateway%20Airport%20Authority%20&co=hh",
+      "role": "Owner",
+      "title": "Williams Gateway Airport Authority "
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Winter%2C%20Kirsten&co=hh",
+      "role": "historian",
+      "title": "Winter, Kirsten"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Graham%2C%20Robert%20G&co=hh",
+      "role": "photographer",
+      "title": "Graham, Robert G"
+     }
+    ],
+    "display_offsite": true,
+    "id": "az0489",
+    "latitude / longitude": "33.3002110483191,-111.670952152709",
+    "link": "https://www.loc.gov/pictures/item/az0489/",
+    "medium_brief": "Photo(s): 23, Data Page(s): 11, Photo Caption Page(s): 2",
+    "mediums": [
+     "Photo(s): 23 ",
+     "Data Page(s): 11 ",
+     "Photo Caption Page(s): 2 "
+    ],
+    "modified": "2024-12-13T20:21:35Z",
+    "notes": [
+     "Significance: Constructed as one of more than one hundred Army Air Corps flying training bases built in the United States in the first two years of World War II, Williams Field (Williams Air force Base [AFB] after January 1948) served primarily as a basic flying training base from 1941 until closure in 1993.  This hangar, one of seven in a complex of hangars on the middle and south aprons, contributed to the significant military operations of the base for more than 50 years. Built during the final period of expansion of Army Air Forces (AAF) facilities in 1942, it is a late example of three-hinged arched truss construction, a type of construction generally discontinued after World War II.  It illustrates the extensive military construction necessary to meet the demands of training Army Air Corps flyers in World War II, and the subsequent four decades of flying training in the Air Training Command of the U.S. Air Force.   ",
+     "Survey number: HABS AZ-208-G ",
+     "Building/structure dates: 1942 Initial Construction ",
+     "National Register of Historic Places NRIS Number: 64500053 "
+    ],
+    "other_title": [
+     "Williams Gateway Airport, Building T-37"
+    ],
+    "part_of": "Historic American Buildings Survey (Library of Congress)",
+    "part_of_group": "Survey Number az0489",
+    "place": [
+     {
+      "latitude": "33.3002110483191",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Arizona--Maricopa%20County--Mesa&co=hh",
+      "longitude": "-111.670952152709",
+      "title": "Arizona--Maricopa County--Mesa"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0489/data/az0489data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0489/data/az0489cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: az0489&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0489/photos/388679p_150px.jpg?q=az0489.photos.388679p&c=23&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0489/photos/388679pr.jpg?q=az0489.photos.388679p&c=23&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2024-12-04T10:52:00Z",
+    "subject_headings": [
+     "hangars",
+     "aircraft",
+     "Arizona--Maricopa County--Mesa"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0489/photos/388679p_150px.jpg?q=az0489.photos.388679p&c=23&st=gallery",
+    "title": "Williams Field, Hangar Complex, Hangar T-37, 6002 South Power Road, Mesa, Maricopa County, AZ"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    33.3002110483191,
+    -111.670952152709
+   ],
+   "location": [
+    "mesa",
+    "maricopa county",
+    "arizona"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -111.670952152709,
+    33.3002110483191
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "american memory",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=az0489&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HABS AZ-208-G ",
+     "files": 23,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0489/photos/388679p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.az0489.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HABS AZ-208-G ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0489/"
+    },
+    {
+     "caption": "Photo Captions from Survey HABS AZ-208-G ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0489/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 23,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.az0489.photos/&fo=json&q=aircraft+hangar&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.az0489.photos/"
+    }
+   ],
+   "shelf_id": "HABS AZ-208-G",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "aircraft",
+    "hangars"
+   ],
+   "timestamp": "2025-01-13T19:33:12.376Z",
+   "title": "Williams Field, Hangar Complex, Hangar T-37, 6002 South Power Road, Mesa, Maricopa County, AZ",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/az0489/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/az0488/",
+    "http://www.loc.gov/item/az0488/",
+    "http://www.loc.gov/pictures/item/az0488/",
+    "https://www.loc.gov/pictures/collection/hh/item/az0488/",
+    "http://www.loc.gov/pictures/collection/hh/item/az0488/",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0488/data/az0488data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0488/data/az0488data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0488/data/az0488cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0488/data/az0488cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: az0488&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: az0488&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.az0488data/",
+    "http://www.loc.gov/resource/hhh.az0488cap/",
+    "http://www.loc.gov/resource/hhh.az0488.photos/",
+    "http://www.loc.gov/resource/hhh.az0488.photos",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388656p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388657p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388658p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388659p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388660p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388661p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388662p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388663p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388664p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388665p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388666p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388667p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388668p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388669p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388670p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388671p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388672p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388673p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388674p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388675p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388676p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388677p",
+    "http://www.loc.gov/resource/hhh.az0488.photos.388678p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "williams gateway airport authority",
+    "corbett, michael",
+    "grogan, brian",
+    "keane, melissa",
+    "del & webb construction company",
+    "butler manufacturing company",
+    "historic american buildings survey"
+   ],
+   "description": [
+    "Photo(s): 23 | Data Page(s): 11 | Photo Caption Page(s): 3"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:17:43.170Z",
+   "group": [
+    "hh-0",
+    "habshaer-group-0"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/az0488/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0488/photos/388656p_150px.jpg#h=120&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0488/photos/388656pr.jpg#h=513&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0488/photos/388656pv.jpg#h=821&w=1024"
+   ],
+   "index": 2,
+   "item": {
+    "call_number": "HABS AZ-208-F",
+    "contributor_names": [
+     "Del & Webb Construction Company,  ",
+     "Butler Manufacturing Company,  ",
+     "Williams Gateway Airport Authority , Owner ",
+     "Keane, Melissa, historian ",
+     "Corbett, Michael, historian ",
+     "Grogan, Brian, photographer "
+    ],
+    "control_number": "az0488",
+    "created": "2024-12-04T10:52:16Z",
+    "created_published": "Documentation compiled after 1933",
+    "created_published_date": "Documentation compiled after 1933",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+      "role": "creator",
+      "title": "Historic American Buildings Survey"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Del%20%26%20Webb%20Construction%20Company&co=hh",
+      "role": "",
+      "title": "Del & Webb Construction Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Butler%20Manufacturing%20Company&co=hh",
+      "role": "",
+      "title": "Butler Manufacturing Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Williams%20Gateway%20Airport%20Authority%20&co=hh",
+      "role": "Owner",
+      "title": "Williams Gateway Airport Authority "
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Keane%2C%20Melissa&co=hh",
+      "role": "historian",
+      "title": "Keane, Melissa"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Corbett%2C%20Michael&co=hh",
+      "role": "historian",
+      "title": "Corbett, Michael"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Grogan%2C%20Brian&co=hh",
+      "role": "photographer",
+      "title": "Grogan, Brian"
+     }
+    ],
+    "display_offsite": true,
+    "id": "az0488",
+    "latitude / longitude": "33.2996655362866,-111.671753549926",
+    "link": "https://www.loc.gov/pictures/item/az0488/",
+    "medium_brief": "Photo(s): 23, Data Page(s): 11, Photo Caption Page(s): 3",
+    "mediums": [
+     "Photo(s): 23 ",
+     "Data Page(s): 11 ",
+     "Photo Caption Page(s): 3 "
+    ],
+    "modified": "2024-12-13T20:21:35Z",
+    "notes": [
+     "Significance: Constructed as one of more than one hundred Army Air Corps flying training bases built in the United States in the first two years of World War II, Williams Field (Williams Air force Base after January 1948) served primarily as a basic flying training base from 1941 until closure in 1993.  This hangar, one of seven in a complex of hangars on the middle and south aprons, contributed to the significant military operations of the base for more than 50 years.  Built during the final period of expansion of Army Air Force facilities in 1942, it is a late example of three-hinged arched truss construction, a type of construction generally discontinued after World War II.  It illustrates the extensive military construction necessary to meet the demands of training Army Air Corps flyers in World War II, and the subsequent four decades of flying training in the Air Training Command of the U.S. Air force. ",
+     "Survey number: HABS AZ-208-F ",
+     "Building/structure dates: 1942 Initial Construction ",
+     "National Register of Historic Places NRIS Number: 64500053 "
+    ],
+    "other_title": [
+     "Williams Gateway Airport, Building T-38"
+    ],
+    "part_of": "Historic American Buildings Survey (Library of Congress)",
+    "part_of_group": "Survey Number az0488",
+    "place": [
+     {
+      "latitude": "33.2996655362866",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Arizona--Maricopa%20County--Mesa&co=hh",
+      "longitude": "-111.671753549926",
+      "title": "Arizona--Maricopa County--Mesa"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0488/data/az0488data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0488/data/az0488cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: az0488&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0488/photos/388656p_150px.jpg?q=az0488.photos.388656p&c=23&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0488/photos/388656pr.jpg?q=az0488.photos.388656p&c=23&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2024-12-04T10:52:00Z",
+    "subject_headings": [
+     "aircraft",
+     "hangars",
+     "Arizona--Maricopa County--Mesa"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0488/photos/388656p_150px.jpg?q=az0488.photos.388656p&c=23&st=gallery",
+    "title": "Williams Field, Hangar Complex, HangarT-38, 6001 South Power Road, Mesa, Maricopa County, AZ"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    33.2996655362866,
+    -111.671753549926
+   ],
+   "location": [
+    "mesa",
+    "maricopa county",
+    "arizona"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -111.671753549926,
+    33.2996655362866
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "american memory",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=az0488&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HABS AZ-208-F ",
+     "files": 23,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0488/photos/388656p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.az0488.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HABS AZ-208-F ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0488/"
+    },
+    {
+     "caption": "Photo Captions from Survey HABS AZ-208-F ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0488/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 23,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.az0488.photos/&fo=json&q=aircraft+hangar&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.az0488.photos/"
+    }
+   ],
+   "shelf_id": "HABS AZ-208-F",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "aircraft",
+    "hangars"
+   ],
+   "timestamp": "2025-01-13T19:33:12.376Z",
+   "title": "Williams Field, Hangar Complex, HangarT-38, 6001 South Power Road, Mesa, Maricopa County, AZ",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/az0488/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/az0487/",
+    "http://www.loc.gov/item/az0487/",
+    "http://www.loc.gov/pictures/item/az0487/",
+    "https://www.loc.gov/pictures/collection/hh/item/az0487/",
+    "http://www.loc.gov/pictures/collection/hh/item/az0487/",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0487/data/az0487data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0487/data/az0487data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0487/data/az0487cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0487/data/az0487cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: az0487&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: az0487&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.az0487data/",
+    "http://www.loc.gov/resource/hhh.az0487cap/",
+    "http://www.loc.gov/resource/hhh.az0487.photos/",
+    "http://www.loc.gov/resource/hhh.az0487.photos",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388643p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388644p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388645p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388646p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388647p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388648p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388649p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388650p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388651p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388652p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388653p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388654p",
+    "http://www.loc.gov/resource/hhh.az0487.photos.388655p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "williams gateway airport authority",
+    "corbett, michael",
+    "grogan, brian",
+    "u.s. corps of engineers",
+    "keane, melissa",
+    "del & webb construction company",
+    "historic american buildings survey"
+   ],
+   "description": [
+    "Photo(s): 13 | Data Page(s): 12 | Photo Caption Page(s): 2"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:17:43.170Z",
+   "group": [
+    "hh-0",
+    "habshaer-group-0"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/az0487/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0487/photos/388643p_150px.jpg#h=120&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0487/photos/388643pr.jpg#h=513&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0487/photos/388643pv.jpg#h=821&w=1024"
+   ],
+   "index": 3,
+   "item": {
+    "call_number": "HABS AZ-208-E",
+    "contributor_names": [
+     "Del & Webb Construction Company,  ",
+     "U.S. Corps of Engineers,  ",
+     "Williams Gateway Airport Authority , Owner ",
+     "Keane, Melissa, historian ",
+     "Corbett, Michael, historian ",
+     "Grogan, Brian, photographer "
+    ],
+    "control_number": "az0487",
+    "created": "2024-12-04T10:52:05Z",
+    "created_published": "Documentation compiled after 1933",
+    "created_published_date": "Documentation compiled after 1933",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+      "role": "creator",
+      "title": "Historic American Buildings Survey"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Del%20%26%20Webb%20Construction%20Company&co=hh",
+      "role": "",
+      "title": "Del & Webb Construction Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Corps%20of%20Engineers&co=hh",
+      "role": "",
+      "title": "U.S. Corps of Engineers"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Williams%20Gateway%20Airport%20Authority%20&co=hh",
+      "role": "Owner",
+      "title": "Williams Gateway Airport Authority "
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Keane%2C%20Melissa&co=hh",
+      "role": "historian",
+      "title": "Keane, Melissa"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Corbett%2C%20Michael&co=hh",
+      "role": "historian",
+      "title": "Corbett, Michael"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Grogan%2C%20Brian&co=hh",
+      "role": "photographer",
+      "title": "Grogan, Brian"
+     }
+    ],
+    "display_offsite": true,
+    "id": "az0487",
+    "latitude / longitude": "33.3012092590075,-111.669831972343",
+    "link": "https://www.loc.gov/pictures/item/az0487/",
+    "medium_brief": "Photo(s): 13, Data Page(s): 12, Photo Caption Page(s): 2",
+    "mediums": [
+     "Photo(s): 13 ",
+     "Data Page(s): 12 ",
+     "Photo Caption Page(s): 2 "
+    ],
+    "modified": "2024-12-13T20:21:34Z",
+    "notes": [
+     "Significance: Constructed as one of more than one hundred Army Air Corps flying training bases built in the United States in the first two years of World War II, Williams Field (Williams Air force Base after January 1948) served primarily as a basic flying training base from 1941 until closure in 1993.  This hangar, one of seven in a complex of hangars on the middle and south aprons, contributed to the significant military operations of the base for more than 50 years. The \"Type DH-1\" hangar was the characteristic hangar type built in 1941 as part of the \"84 -Group Plan \" expansion of the Army Air Corps.  It illustrates the extensive military construction necessary to meet the demands of training Army Air Corps flyers in World War II, and the subsequent four decades of flying training in the Air Training Command of the U.S. Air Force. \n ",
+     "Survey number: HABS AZ-208-E ",
+     "Building/structure dates: 1941 Initial Construction ",
+     "National Register of Historic Places NRIS Number: 64500053 "
+    ],
+    "other_title": [
+     "Williams Gateway Airport, Building S-32"
+    ],
+    "part_of": "Historic American Buildings Survey (Library of Congress)",
+    "part_of_group": "Survey Number az0487",
+    "place": [
+     {
+      "latitude": "33.3012092590075",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Arizona--Maricopa%20County--Mesa&co=hh",
+      "longitude": "-111.669831972343",
+      "title": "Arizona--Maricopa County--Mesa"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0487/data/az0487data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0487/data/az0487cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: az0487&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0487/photos/388643p_150px.jpg?q=az0487.photos.388643p&c=13&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0487/photos/388643pr.jpg?q=az0487.photos.388643p&c=13&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2024-12-04T10:51:00Z",
+    "subject_headings": [
+     "hangars",
+     "aircraft",
+     "Arizona--Maricopa County--Mesa"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0487/photos/388643p_150px.jpg?q=az0487.photos.388643p&c=13&st=gallery",
+    "title": "Williams Field, Hangar Complex, Hangar S-32, 6001 South Power Road, Mesa, Maricopa County, AZ"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    33.3012092590075,
+    -111.669831972343
+   ],
+   "location": [
+    "mesa",
+    "maricopa county",
+    "arizona"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -111.669831972343,
+    33.3012092590075
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "american memory",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=az0487&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HABS AZ-208-E ",
+     "files": 13,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0487/photos/388643p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.az0487.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HABS AZ-208-E ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0487/"
+    },
+    {
+     "caption": "Photo Captions from Survey HABS AZ-208-E ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0487/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 13,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.az0487.photos/&fo=json&q=aircraft+hangar&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.az0487.photos/"
+    }
+   ],
+   "shelf_id": "HABS AZ-208-E",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "aircraft",
+    "hangars"
+   ],
+   "timestamp": "2025-01-13T19:33:12.376Z",
+   "title": "Williams Field, Hangar Complex, Hangar S-32, 6001 South Power Road, Mesa, Maricopa County, AZ",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/az0487/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/az0483/",
+    "http://www.loc.gov/item/az0483/",
+    "http://www.loc.gov/pictures/item/az0483/",
+    "https://www.loc.gov/pictures/collection/hh/item/az0483/",
+    "http://www.loc.gov/pictures/collection/hh/item/az0483/",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0483/data/az0483data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0483/data/az0483data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0483/data/az0483cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0483/data/az0483cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: az0483&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: az0483&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.az0483data/",
+    "http://www.loc.gov/resource/hhh.az0483cap/",
+    "http://www.loc.gov/resource/hhh.az0483.photos/",
+    "http://www.loc.gov/resource/hhh.az0483.photos",
+    "http://www.loc.gov/resource/hhh.az0483.photos.388590p",
+    "http://www.loc.gov/resource/hhh.az0483.photos.388591p",
+    "http://www.loc.gov/resource/hhh.az0483.photos.388592p",
+    "http://www.loc.gov/resource/hhh.az0483.photos.388593p",
+    "http://www.loc.gov/resource/hhh.az0483.photos.388594p",
+    "http://www.loc.gov/resource/hhh.az0483.photos.388595p",
+    "http://www.loc.gov/resource/hhh.az0483.photos.388596p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "williams gateway airport authority",
+    "corbett, michael",
+    "grogan, brian",
+    "flagship aviation",
+    "keane, melissa",
+    "del & webb construction company",
+    "historic american buildings survey"
+   ],
+   "description": [
+    "Photo(s): 7 | Data Page(s): 10 | Photo Caption Page(s): 1"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:17:43.170Z",
+   "group": [
+    "hh-0",
+    "habshaer-group-0"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/az0483/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg#h=120&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590pr.jpg#h=513&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590pv.jpg#h=821&w=1024"
+   ],
+   "index": 4,
+   "item": {
+    "call_number": "HABS AZ-208-A",
+    "contributor_names": [
+     "Del & Webb Construction Company,  ",
+     "Flagship Aviation,  ",
+     "Williams Gateway Airport Authority , Owner ",
+     "Keane, Melissa, historian ",
+     "Corbett, Michael, historian ",
+     "Grogan, Brian, photographer "
+    ],
+    "control_number": "az0483",
+    "created": "2024-12-04T10:51:21Z",
+    "created_published": "Documentation compiled after 1933",
+    "created_published_date": "Documentation compiled after 1933",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+      "role": "creator",
+      "title": "Historic American Buildings Survey"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Del%20%26%20Webb%20Construction%20Company&co=hh",
+      "role": "",
+      "title": "Del & Webb Construction Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Flagship%20Aviation&co=hh",
+      "role": "",
+      "title": "Flagship Aviation"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Williams%20Gateway%20Airport%20Authority%20&co=hh",
+      "role": "Owner",
+      "title": "Williams Gateway Airport Authority "
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Keane%2C%20Melissa&co=hh",
+      "role": "historian",
+      "title": "Keane, Melissa"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Corbett%2C%20Michael&co=hh",
+      "role": "historian",
+      "title": "Corbett, Michael"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Grogan%2C%20Brian&co=hh",
+      "role": "photographer",
+      "title": "Grogan, Brian"
+     }
+    ],
+    "display_offsite": true,
+    "id": "az0483",
+    "latitude / longitude": "33.3037416116784,-111.668562352679",
+    "link": "https://www.loc.gov/pictures/item/az0483/",
+    "medium_brief": "Photo(s): 7, Data Page(s): 10, Photo Caption Page(s): 1",
+    "mediums": [
+     "Photo(s): 7 ",
+     "Data Page(s): 10 ",
+     "Photo Caption Page(s): 1 "
+    ],
+    "modified": "2024-12-13T20:21:32Z",
+    "notes": [
+     "Significance: Constructed as one of more than on hundred Army Air Corps flying training base built in the United States in the first two years of World War II, Williams Field (Williams Air Force Base after January 1948) served primarily as a basic flying training base from 1941 until its closure in 1993.  This hangar, one of seven in a complex of hangars on the middle and south aprons, contributed to the significant military operations of the base for more than 50 years.  Measuring 122 feet in width, this hangar is a variation of the most common hangar type of World War II and was built during the final expansion of Army Air Forces facilities in 1942.  It illustrates the extensive military construction necessary to meet the demands of training Army Air Corps flyers in World War II, and the subsequent four decades of flying training in the Air Training Command of the U.S. Air Force.  ",
+     "Survey number: HABS AZ-208-A ",
+     "Building/structure dates: 1942 Initial Construction ",
+     "National Register of Historic Places NRIS Number: 64500053 "
+    ],
+    "other_title": [
+     "Williams Gateway Airport, Building S-24"
+    ],
+    "part_of": "Historic American Buildings Survey (Library of Congress)",
+    "part_of_group": "Survey Number az0483",
+    "place": [
+     {
+      "latitude": "33.3037416116784",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Arizona--Maricopa%20County--Mesa&co=hh",
+      "longitude": "-111.668562352679",
+      "title": "Arizona--Maricopa County--Mesa"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/data/az0483data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/data/az0483cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: az0483&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg?q=az0483.photos.388590p&c=7&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590pr.jpg?q=az0483.photos.388590p&c=7&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2024-12-04T10:51:00Z",
+    "subject_headings": [
+     "aircraft",
+     "hangars",
+     "Arizona--Maricopa County--Mesa"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg?q=az0483.photos.388590p&c=7&st=gallery",
+    "title": "Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    33.3037416116784,
+    -111.668562352679
+   ],
+   "location": [
+    "mesa",
+    "maricopa county",
+    "arizona"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -111.668562352679,
+    33.3037416116784
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "american memory",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=az0483&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HABS AZ-208-A ",
+     "files": 7,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.az0483.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HABS AZ-208-A ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0483/"
+    },
+    {
+     "caption": "Photo Captions from Survey HABS AZ-208-A ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0483/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 7,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.az0483.photos/&fo=json&q=aircraft+hangar&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.az0483.photos/"
+    }
+   ],
+   "shelf_id": "HABS AZ-208-A",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "aircraft",
+    "hangars"
+   ],
+   "timestamp": "2025-01-13T19:33:12.376Z",
+   "title": "Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/az0483/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/az0486/",
+    "http://www.loc.gov/item/az0486/",
+    "http://www.loc.gov/pictures/item/az0486/",
+    "https://www.loc.gov/pictures/collection/hh/item/az0486/",
+    "http://www.loc.gov/pictures/collection/hh/item/az0486/",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0486/data/az0486data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0486/data/az0486data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0486/data/az0486cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0486/data/az0486cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: az0486&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: az0486&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.az0486data/",
+    "http://www.loc.gov/resource/hhh.az0486cap/",
+    "http://www.loc.gov/resource/hhh.az0486.photos/",
+    "http://www.loc.gov/resource/hhh.az0486.photos",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388623p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388624p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388625p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388626p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388627p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388628p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388629p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388630p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388631p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388632p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388633p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388634p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388635p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388636p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388637p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388638p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388639p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388640p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388641p",
+    "http://www.loc.gov/resource/hhh.az0486.photos.388642p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "williams gateway airport authority",
+    "corbett, michael",
+    "native american air ambulance",
+    "grogan, brian",
+    "u.s. corps of engineers",
+    "keane, melissa",
+    "del & webb construction company",
+    "historic american buildings survey"
+   ],
+   "description": [
+    "Photo(s): 20 | Data Page(s): 12 | Photo Caption Page(s): 2"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:17:43.170Z",
+   "group": [
+    "hh-0",
+    "habshaer-group-0"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/az0486/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0486/photos/388623p_150px.jpg#h=120&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0486/photos/388623pr.jpg#h=513&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0486/photos/388623pv.jpg#h=821&w=1024"
+   ],
+   "index": 5,
+   "item": {
+    "call_number": "HABS AZ-208-D",
+    "contributor_names": [
+     "Del & Webb Construction Company,  ",
+     "U.S. Corps of Engineers,  ",
+     "Williams Gateway Airport Authority , Owner ",
+     "Native American Air Ambulance,  ",
+     "Keane, Melissa, historian ",
+     "Corbett, Michael, historian ",
+     "Grogan, Brian, photographer "
+    ],
+    "control_number": "az0486",
+    "created": "2024-12-04T10:51:53Z",
+    "created_published": "Documentation compiled after 1933",
+    "created_published_date": "Documentation compiled after 1933",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+      "role": "creator",
+      "title": "Historic American Buildings Survey"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Del%20%26%20Webb%20Construction%20Company&co=hh",
+      "role": "",
+      "title": "Del & Webb Construction Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Corps%20of%20Engineers&co=hh",
+      "role": "",
+      "title": "U.S. Corps of Engineers"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Williams%20Gateway%20Airport%20Authority%20&co=hh",
+      "role": "Owner",
+      "title": "Williams Gateway Airport Authority "
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Native%20American%20Air%20Ambulance&co=hh",
+      "role": "",
+      "title": "Native American Air Ambulance"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Keane%2C%20Melissa&co=hh",
+      "role": "historian",
+      "title": "Keane, Melissa"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Corbett%2C%20Michael&co=hh",
+      "role": "historian",
+      "title": "Corbett, Michael"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Grogan%2C%20Brian&co=hh",
+      "role": "photographer",
+      "title": "Grogan, Brian"
+     }
+    ],
+    "display_offsite": true,
+    "id": "az0486",
+    "latitude / longitude": "33.3018435058191,-111.66929975796",
+    "link": "https://www.loc.gov/pictures/item/az0486/",
+    "medium_brief": "Photo(s): 20, Data Page(s): 12, Photo Caption Page(s): 2",
+    "mediums": [
+     "Photo(s): 20 ",
+     "Data Page(s): 12 ",
+     "Photo Caption Page(s): 2 "
+    ],
+    "modified": "2024-12-13T20:21:34Z",
+    "notes": [
+     "Significance: Constructed as one of more than one hundred Army Air Corps flying training bases built in the United States in the first two years of World War II, Williams Field (Williams Air force Base after January 1948) served primarily as a basic flying training base from 1941 until closure in 1993.  This hangar, one of seven in a complex of hangars on the middle and south aprons, contributed to the significant military operations of the base for more than 50 years. The \"Type DH-1\" hangar was the characteristic hangar type built in 1941 as part of the \"84 -Group Plan \" expansion of the Army Air Corps.  It illustrates the extensive military construction necessary to meet the demands of training Army Air Corps flyers in World War II, and the subsequent four decades of flying training in the Air Training Command of the U.S. Air Force. ",
+     "Survey number: HABS AZ-208-D ",
+     "Building/structure dates: 1941 Initial Construction ",
+     "National Register of Historic Places NRIS Number: 64500053 "
+    ],
+    "other_title": [
+     "Williams Gateway Airport, Building S-31"
+    ],
+    "part_of": "Historic American Buildings Survey (Library of Congress)",
+    "part_of_group": "Survey Number az0486",
+    "place": [
+     {
+      "latitude": "33.3018435058191",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Arizona--Maricopa%20County--Mesa&co=hh",
+      "longitude": "-111.66929975796",
+      "title": "Arizona--Maricopa County--Mesa"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0486/data/az0486data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0486/data/az0486cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: az0486&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0486/photos/388623p_150px.jpg?q=az0486.photos.388623p&c=20&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0486/photos/388623pr.jpg?q=az0486.photos.388623p&c=20&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2024-12-04T10:51:00Z",
+    "subject_headings": [
+     "aircraft",
+     "hangars",
+     "Arizona--Maricopa County--Mesa"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0486/photos/388623p_150px.jpg?q=az0486.photos.388623p&c=20&st=gallery",
+    "title": "Williams Field, Hangar Complex, Hangar S-31, 6001 South Power Road, Mesa, Maricopa County, AZ"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    33.3018435058191,
+    -111.66929975796
+   ],
+   "location": [
+    "mesa",
+    "maricopa county",
+    "arizona"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -111.66929975796,
+    33.3018435058191
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "american memory",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=az0486&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HABS AZ-208-D ",
+     "files": 20,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0486/photos/388623p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.az0486.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HABS AZ-208-D ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0486/"
+    },
+    {
+     "caption": "Photo Captions from Survey HABS AZ-208-D ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0486/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 20,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.az0486.photos/&fo=json&q=aircraft+hangar&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.az0486.photos/"
+    }
+   ],
+   "shelf_id": "HABS AZ-208-D",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "aircraft",
+    "hangars"
+   ],
+   "timestamp": "2025-01-13T19:33:12.376Z",
+   "title": "Williams Field, Hangar Complex, Hangar S-31, 6001 South Power Road, Mesa, Maricopa County, AZ",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/az0486/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/az0484/",
+    "http://www.loc.gov/item/az0484/",
+    "http://www.loc.gov/pictures/item/az0484/",
+    "https://www.loc.gov/pictures/collection/hh/item/az0484/",
+    "http://www.loc.gov/pictures/collection/hh/item/az0484/",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0484/data/az0484data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0484/data/az0484data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0484/data/az0484cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0484/data/az0484cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: az0484&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: az0484&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.az0484data/",
+    "http://www.loc.gov/resource/hhh.az0484cap/",
+    "http://www.loc.gov/resource/hhh.az0484.photos/",
+    "http://www.loc.gov/resource/hhh.az0484.photos",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388597p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388598p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388599p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388600p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388601p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388602p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388603p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388604p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388605p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388606p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388607p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388608p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388609p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388610p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388611p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388612p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388613p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388614p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388615p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388616p",
+    "http://www.loc.gov/resource/hhh.az0484.photos.388617p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "williams gateway airport authority",
+    "corbett, michael",
+    "grogan, brian",
+    "keane, melissa",
+    "santan flying services",
+    "del & webb construction company",
+    "historic american buildings survey"
+   ],
+   "description": [
+    "Photo(s): 21 | Data Page(s): 10 | Photo Caption Page(s): 2"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:17:43.170Z",
+   "group": [
+    "hh-0",
+    "habshaer-group-0"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/az0484/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0484/photos/388597p_150px.jpg#h=120&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0484/photos/388597pr.jpg#h=512&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0484/photos/388597pv.jpg#h=819&w=1024"
+   ],
+   "index": 6,
+   "item": {
+    "call_number": "HABS AZ-208-B",
+    "contributor_names": [
+     "Del & Webb Construction Company,  ",
+     "SanTan Flying Services ,  ",
+     "Williams Gateway Airport Authority , Owner ",
+     "Keane, Melissa, historian ",
+     "Corbett, Michael, historian ",
+     "Grogan, Brian, photographer "
+    ],
+    "control_number": "az0484",
+    "created": "2024-12-04T10:51:31Z",
+    "created_published": "Documentation compiled after 1933",
+    "created_published_date": "Documentation compiled after 1933",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+      "role": "creator",
+      "title": "Historic American Buildings Survey"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Del%20%26%20Webb%20Construction%20Company&co=hh",
+      "role": "",
+      "title": "Del & Webb Construction Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=SanTan%20Flying%20Services%20&co=hh",
+      "role": "",
+      "title": "SanTan Flying Services "
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Williams%20Gateway%20Airport%20Authority%20&co=hh",
+      "role": "Owner",
+      "title": "Williams Gateway Airport Authority "
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Keane%2C%20Melissa&co=hh",
+      "role": "historian",
+      "title": "Keane, Melissa"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Corbett%2C%20Michael&co=hh",
+      "role": "historian",
+      "title": "Corbett, Michael"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Grogan%2C%20Brian&co=hh",
+      "role": "photographer",
+      "title": "Grogan, Brian"
+     }
+    ],
+    "display_offsite": true,
+    "id": "az0484",
+    "latitude / longitude": "33.3037381419653,-111.669206815441",
+    "link": "https://www.loc.gov/pictures/item/az0484/",
+    "medium_brief": "Photo(s): 21, Data Page(s): 10, Photo Caption Page(s): 2",
+    "mediums": [
+     "Photo(s): 21 ",
+     "Data Page(s): 10 ",
+     "Photo Caption Page(s): 2 "
+    ],
+    "modified": "2024-12-13T20:21:33Z",
+    "notes": [
+     "Significance: Constructed as one of more than one hundred Army Air Corps flying training bases built in the United States in the first two years of World War II, Williams Field (Williams Air Force Base after January 1948) served primarily as a basic flying training base from 1941 until its closure in 1993.  This hangar, one of seven in a complex of hangars on the middle and south aprons, contributed to the significant military operations of the base for more than 50 years.  Measuring 122 feet in width, this hangar is a variation of the most common hangar type of World War II, and was built during the final expansion of Army Air Forces facilities in 1942.  It illustrates the extensive military construction necessary to meet the demands of training Army Air Corps flyers in World War II, and the subsequent four decades of flying training in the Air Training in the Air Training Command of the U.S. Air Force.  ",
+     "Survey number: HABS AZ-208-B ",
+     "Building/structure dates: 1942 Initial Construction ",
+     "National Register of Historic Places NRIS Number: 64500053 "
+    ],
+    "other_title": [
+     "Williams Gateway Airport, Building S-25"
+    ],
+    "part_of": "Historic American Buildings Survey (Library of Congress)",
+    "part_of_group": "Survey Number az0484",
+    "place": [
+     {
+      "latitude": "33.3037381419653",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Arizona--Maricopa%20County--Mesa&co=hh",
+      "longitude": "-111.669206815441",
+      "title": "Arizona--Maricopa County--Mesa"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0484/data/az0484data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0484/data/az0484cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: az0484&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0484/photos/388597p_150px.jpg?q=az0484.photos.388597p&c=21&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0484/photos/388597pr.jpg?q=az0484.photos.388597p&c=21&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2024-12-04T10:51:00Z",
+    "subject_headings": [
+     "hangars",
+     "aircraft",
+     "Arizona--Maricopa County--Mesa"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0484/photos/388597p_150px.jpg?q=az0484.photos.388597p&c=21&st=gallery",
+    "title": "Williams Field, Hangar Complex, Hangar S-25, 6001 South Power Road, Mesa, Maricopa County, AZ"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    33.3037381419653,
+    -111.669206815441
+   ],
+   "location": [
+    "mesa",
+    "maricopa county",
+    "arizona"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -111.669206815441,
+    33.3037381419653
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "american memory",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=az0484&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HABS AZ-208-B ",
+     "files": 21,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0484/photos/388597p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.az0484.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HABS AZ-208-B ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0484/"
+    },
+    {
+     "caption": "Photo Captions from Survey HABS AZ-208-B ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/az0484/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 21,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.az0484.photos/&fo=json&q=aircraft+hangar&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.az0484.photos/"
+    }
+   ],
+   "shelf_id": "HABS AZ-208-B",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "aircraft",
+    "hangars"
+   ],
+   "timestamp": "2025-01-13T19:33:12.376Z",
+   "title": "Williams Field, Hangar Complex, Hangar S-25, 6001 South Power Road, Mesa, Maricopa County, AZ",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/az0484/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/ca3202/",
+    "http://www.loc.gov/item/ca3202/",
+    "http://www.loc.gov/pictures/item/ca3202/",
+    "https://www.loc.gov/pictures/collection/hh/item/ca3202/",
+    "http://www.loc.gov/pictures/collection/hh/item/ca3202/",
+    "https://cdn.loc.gov/master/pnp/habshaer/ca/ca3200/ca3202/data/ca3202data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ca/ca3200/ca3202/data/ca3202data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/ca/ca3200/ca3202/data/ca3202cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ca/ca3200/ca3202/data/ca3202cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: ca3202&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: ca3202&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.ca3202data/",
+    "http://www.loc.gov/resource/hhh.ca3202cap/",
+    "http://www.loc.gov/resource/hhh.ca3202.photos/",
+    "http://www.loc.gov/resource/hhh.ca3202.photos",
+    "http://www.loc.gov/resource/hhh.ca3202.photos.219478p",
+    "http://www.loc.gov/resource/hhh.ca3202.photos.219479p",
+    "http://www.loc.gov/resource/hhh.ca3202.photos.219480p",
+    "http://www.loc.gov/resource/hhh.ca3202.photos.219481p",
+    "http://www.loc.gov/resource/hhh.ca3202.photos.219482p",
+    "http://www.loc.gov/resource/hhh.ca3202.photos.219483p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "olmos, tavo",
+    "pcr services corporation",
+    "ostashay, janet",
+    "positive image photographic services",
+    "douglas aircraft company",
+    "mcdonnell douglas corporation",
+    "boeing realty corporation",
+    "city of long beach (california), department of planning and building",
+    "christianson, justine",
+    "historic american engineering record"
+   ],
+   "description": [
+    "Photo(s): 6 | Data Page(s): 7 | Photo Caption Page(s): 1"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:17:51.848Z",
+   "group": [
+    "hh-1",
+    "habshaer-group-1"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/ca3202/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca3200/ca3202/photos/219478p_150px.jpg#h=120&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca3200/ca3202/photos/219478pr.jpg#h=514&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca3200/ca3202/photos/219478pv.jpg#h=823&w=1024"
+   ],
+   "index": 7,
+   "item": {
+    "call_number": "HAER CA-315-O",
+    "contributor_names": [
+     "Douglas Aircraft Company,  ",
+     "Christianson, Justine, transmitter ",
+     "City of Long Beach (California), Department of Planning and Building, sponsor ",
+     "McDonnell Douglas Corporation, sponsor ",
+     "Boeing Realty Corporation, sponsor ",
+     "PCR Services Corporation, contractor ",
+     "Ostashay, Janet, historian ",
+     "Positive Image Photographic Services, contractor ",
+     "Olmos, Tavo, photographer "
+    ],
+    "control_number": "ca3202",
+    "created": "2024-05-20T18:02:46Z",
+    "created_published": "Documentation compiled after 1968",
+    "created_published_date": "Documentation compiled after 1968",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+      "role": "creator",
+      "title": "Historic American Engineering Record"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Douglas%20Aircraft%20Company&co=hh",
+      "role": "",
+      "title": "Douglas Aircraft Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Christianson%2C%20Justine&co=hh",
+      "role": "transmitter",
+      "title": "Christianson, Justine"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=City%20of%20Long%20Beach%20%28California%29%2C%20Department%20of%20Planning%20and%20Building&co=hh",
+      "role": "sponsor",
+      "title": "City of Long Beach (California), Department of Planning and Building"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=McDonnell%20Douglas%20Corporation&co=hh",
+      "role": "sponsor",
+      "title": "McDonnell Douglas Corporation"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Boeing%20Realty%20Corporation&co=hh",
+      "role": "sponsor",
+      "title": "Boeing Realty Corporation"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=PCR%20Services%20Corporation&co=hh",
+      "role": "contractor",
+      "title": "PCR Services Corporation"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Ostashay%2C%20Janet&co=hh",
+      "role": "historian",
+      "title": "Ostashay, Janet"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Positive%20Image%20Photographic%20Services&co=hh",
+      "role": "contractor",
+      "title": "Positive Image Photographic Services"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Olmos%2C%20Tavo&co=hh",
+      "role": "photographer",
+      "title": "Olmos, Tavo"
+     }
+    ],
+    "display_offsite": true,
+    "id": "ca3202",
+    "link": "https://www.loc.gov/pictures/item/ca3202/",
+    "medium_brief": "Photo(s): 6, Data Page(s): 7, Photo Caption Page(s): 1",
+    "mediums": [
+     "Photo(s): 6 ",
+     "Data Page(s): 7 ",
+     "Photo Caption Page(s): 1 "
+    ],
+    "modified": "2024-12-13T20:12:00Z",
+    "notes": [
+     "Significance: Building No. 15 is one 18 contributing building and two features to the Douglas Aircraft Company Long Beach Plant historic district.  Activities associated with the district significantly contributed to the history of the aviation industry in southern California, the war (World War II) effort and the movement to utilize women workers on the Home Front, and to the development and growth of Long Beach and Lakewood. ",
+     "Survey number: HAER CA-315-O ",
+     "Building/structure dates: 1942 Initial Construction "
+    ],
+    "other_title": [
+     "Flight Testing Building\nBuilding No. 15"
+    ],
+    "part_of": "Historic American Engineering Record (Library of Congress)",
+    "part_of_group": "Survey Number ca3202",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Los%20Angeles%20County--Long%20Beach&co=hh",
+      "longitude": "",
+      "title": "California--Los Angeles County--Long Beach"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca3200/ca3202/data/ca3202data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca3200/ca3202/data/ca3202cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: ca3202&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca3200/ca3202/photos/219478p_150px.jpg?q=ca3202.photos.219478p&c=6&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca3200/ca3202/photos/219478pr.jpg?q=ca3202.photos.219478p&c=6&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2024-05-20T18:02:00Z",
+    "subject_headings": [
+     "hangars",
+     "assembly plants",
+     "war (World War II)",
+     "manufacturing",
+     "aircraft industry",
+     "California--Los Angeles County--Long Beach"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca3200/ca3202/photos/219478p_150px.jpg?q=ca3202.photos.219478p&c=6&st=gallery",
+    "title": "Douglas Aircraft Company Long Beach Plant, Aircraft Hangar, 3855 Lakewood Boulevard, Long Beach, Los Angeles County, CA"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "long beach",
+    "los angeles county",
+    "california"
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "american memory",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=ca3202&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HAER CA-315-O ",
+     "files": 6,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca3200/ca3202/photos/219478p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.ca3202.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HAER CA-315-O ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ca3202/"
+    },
+    {
+     "caption": "Photo Captions from Survey HAER CA-315-O ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ca3202/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 6,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.ca3202.photos/&fo=json&q=aircraft+hangar&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.ca3202.photos/"
+    }
+   ],
+   "shelf_id": "HAER CA-315-O",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "aircraft industry",
+    "manufacturing",
+    "war (world war ii)",
+    "hangars",
+    "assembly plants"
+   ],
+   "timestamp": "2025-01-13T19:36:36.356Z",
+   "title": "Douglas Aircraft Company Long Beach Plant, Aircraft Hangar, 3855 Lakewood Boulevard, Long Beach, Los Angeles County, CA",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/ca3202/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/fl0580/",
+    "http://www.loc.gov/item/fl0580/",
+    "http://www.loc.gov/pictures/item/fl0580/",
+    "https://www.loc.gov/pictures/collection/hh/item/fl0580/",
+    "http://www.loc.gov/pictures/collection/hh/item/fl0580/",
+    "https://cdn.loc.gov/master/pnp/habshaer/fl/fl0500/fl0580/data/fl0580data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/fl/fl0500/fl0580/data/fl0580data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/fl/fl0500/fl0580/data/fl0580cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/fl/fl0500/fl0580/data/fl0580cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: fl0580&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: fl0580&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.fl0580data/",
+    "http://www.loc.gov/resource/hhh.fl0580cap/",
+    "http://www.loc.gov/resource/hhh.fl0580.photos/",
+    "http://www.loc.gov/resource/hhh.fl0580.photos",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208253p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208254p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208255p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208256p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208257p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208258p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208259p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208260p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208261p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208262p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208263p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208264p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208265p",
+    "http://www.loc.gov/resource/hhh.fl0580.photos.208266p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "chacon, olivia",
+    "ross, jennifer r",
+    "calloway, deborah",
+    "worley, lisa e",
+    "u.s. navy, bureau of yards & docks",
+    "historic american buildings survey"
+   ],
+   "description": [
+    "Photo(s): 14 | Data Page(s): 4 | Photo Caption Page(s): 1"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:18:00.480Z",
+   "group": [
+    "hh-1",
+    "habshaer-group-1"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/fl0580/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/fl/fl0500/fl0580/photos/208253p_150px.jpg#h=121&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/fl/fl0500/fl0580/photos/208253pr.jpg#h=518&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/fl/fl0500/fl0580/photos/208253pv.jpg#h=829&w=1024"
+   ],
+   "index": 8,
+   "item": {
+    "call_number": "HABS FL-501",
+    "contributor_names": [
+     "U.S. Navy, Bureau of Yards & Docks,  ",
+     "Calloway, Deborah, transmitter ",
+     "Worley, Lisa E, historian ",
+     "Ross, Jennifer R, historian ",
+     "Chacon, Olivia, historian "
+    ],
+    "control_number": "fl0580",
+    "created": "2020-03-20T17:24:11Z",
+    "created_published": "Documentation compiled after 1933",
+    "created_published_date": "Documentation compiled after 1933",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+      "role": "creator",
+      "title": "Historic American Buildings Survey"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Navy%2C%20Bureau%20of%20Yards%20%26%20Docks&co=hh",
+      "role": "",
+      "title": "U.S. Navy, Bureau of Yards & Docks"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Calloway%2C%20Deborah&co=hh",
+      "role": "transmitter",
+      "title": "Calloway, Deborah"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Worley%2C%20Lisa%20E&co=hh",
+      "role": "historian",
+      "title": "Worley, Lisa E"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Ross%2C%20Jennifer%20R&co=hh",
+      "role": "historian",
+      "title": "Ross, Jennifer R"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Chacon%2C%20Olivia&co=hh",
+      "role": "historian",
+      "title": "Chacon, Olivia"
+     }
+    ],
+    "display_offsite": true,
+    "id": "fl0580",
+    "link": "https://www.loc.gov/pictures/item/fl0580/",
+    "medium_brief": "Photo(s): 14, Data Page(s): 4, Photo Caption Page(s): 1",
+    "mediums": [
+     "Photo(s): 14 ",
+     "Data Page(s): 4 ",
+     "Photo Caption Page(s): 1 "
+    ],
+    "modified": "2024-12-13T18:21:41Z",
+    "notes": [
+     "Significance: Constructed in 1940, Building No. 632 is one of eleven new hangars erected between 1937 and 1940 as part of a massive expansion of Naval Air Station (NAS) Pensacola's facilities and aviation training program.  Building No. 632 was designed by the Navy's Bureau of Yards and Docks (BuDocks) as an aircraft hangar, and its original function supported the direct mission of NAS Pensacola - cadet and officer aviation training.  In the late 1980s, NAS Pensacola converted the 105,151 square feet of floor space into recreation offices and a gymnasium, a function that supported base personnel rather than the mission.  Building No. 632 is individually eligible for inclusion on the National Register of Historic Places due to its historic affiliation with World War II aviation training and the overall context of U.S. Naval aviation history.  With its red brick exterior walls, decorative quoins, and limestone detailing, the hangar is an excellent local example of an industrial building that incorporates architectural elements of the Georgian Revival style.  The resource has undergone some alterations since its construction, but it retains its historic character and integrity to a noteworthy degree.  Building No. 632 is one of many buildings at the station that sustained damage by Hurricane Ivan in September 2004. ",
+     "Survey number: HABS FL-501 ",
+     "Building/structure dates: 1940 Initial Construction ",
+     "Building/structure dates: 1980 Subsequent Work ",
+     "National Register of Historic Places NRIS Number: 76000595 "
+    ],
+    "other_title": [
+     "Recreation Offices & Gymnasium\nBuilding No. 632"
+    ],
+    "part_of": "Historic American Buildings Survey (Library of Congress)",
+    "part_of_group": "Survey Number fl0580",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Florida--Escambia%20County--Pensacola&co=hh",
+      "longitude": "",
+      "title": "Florida -- Escambia County -- Pensacola"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/fl/fl0500/fl0580/data/fl0580data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/fl/fl0500/fl0580/data/fl0580cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: fl0580&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/fl/fl0500/fl0580/photos/208253p_150px.jpg?q=fl0580.photos.208253p&c=14&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/fl/fl0500/fl0580/photos/208253pr.jpg?q=fl0580.photos.208253p&c=14&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2020-03-20T17:24:00Z",
+    "subject_headings": [
+     "hangars",
+     "gymnasiums",
+     "offices",
+     "aircraft industry",
+     "recreation",
+     "naval yards & naval stations",
+     "military aircraft",
+     "Florida -- Escambia County -- Pensacola"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/fl/fl0500/fl0580/photos/208253p_150px.jpg?q=fl0580.photos.208253p&c=14&st=gallery",
+    "title": "U.S. Naval Air Station, Aircraft Hangar, Radford Boulevard, Pensacola, Escambia County, FL"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "florida",
+    "escambia county",
+    "pensacola"
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "american memory",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=fl0580&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HABS FL-501 ",
+     "files": 14,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/fl/fl0500/fl0580/photos/208253p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.fl0580.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HABS FL-501 ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/fl0580/"
+    },
+    {
+     "caption": "Photo Captions from Survey HABS FL-501 ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/fl0580/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 14,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.fl0580.photos/&fo=json&q=aircraft+hangar&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.fl0580.photos/"
+    }
+   ],
+   "shelf_id": "HABS FL-501",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "aircraft industry",
+    "offices",
+    "hangars",
+    "gymnasiums",
+    "recreation",
+    "naval yards & naval stations",
+    "military aircraft"
+   ],
+   "timestamp": "2025-01-13T19:46:11.361Z",
+   "title": "U.S. Naval Air Station, Aircraft Hangar, Radford Boulevard, Pensacola, Escambia County, FL",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/fl0580/"
+  }
+ ]
+}

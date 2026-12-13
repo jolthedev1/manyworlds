@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "Issue": {
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "send_back_to": {
+          "$ref": "#/$defs/Stage"
+        },
+        "beat_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beat Id"
+        },
+        "at_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Seconds"
+        },
+        "repair": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "a specific, economical fix, e.g. 're-source b12 with query ...'",
+          "title": "Repair"
+        }
+      },
+      "required": [
+        "check",
+        "severity",
+        "message",
+        "send_back_to"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "blocker",
+        "major",
+        "minor",
+        "advisory"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "Stage": {
+      "description": "Per-video pipeline stages, in order.",
+      "enum": [
+        "idea",
+        "packaging",
+        "research",
+        "script",
+        "fact_check",
+        "voice",
+        "shot_list",
+        "asset_plan",
+        "assets",
+        "render",
+        "final_qc",
+        "review",
+        "publish"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "video_id": {
+      "title": "Video Id",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/Stage"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Metrics",
+      "type": "object"
+    }
+  },
+  "required": [
+    "video_id",
+    "stage",
+    "passed"
+  ],
+  "title": "QCReport",
+  "type": "object"
+}

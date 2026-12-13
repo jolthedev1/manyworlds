@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "QualityCriterion": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "how_checked": {
+          "description": "automated, judge, or watch-through",
+          "title": "How Checked",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "how_checked"
+      ],
+      "title": "QualityCriterion",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "criteria": {
+      "items": {
+        "$ref": "#/$defs/QualityCriterion"
+      },
+      "title": "Criteria",
+      "type": "array"
+    }
+  },
+  "required": [
+    "channel",
+    "criteria"
+  ],
+  "title": "QualityBar",
+  "type": "object"
+}

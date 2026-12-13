@@ -1,0 +1,424 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn710707.ca.archive.org",
+    "dir": "/0/items/NPC-10902"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn710707.ca.archive.org",
+    "dir": "/0/items/NPC-10902"
+   }
+  ]
+ },
+ "created": 1797028348,
+ "d1": "dn600300.us.archive.org",
+ "dir": "/0/items/NPC-10902",
+ "files": [
+  {
+   "name": "NPC-10902.gif",
+   "source": "derivative",
+   "format": "Animated GIF",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802344",
+   "size": "258866",
+   "md5": "eb74105d5ef595061e3607941ac47482",
+   "crc32": "3802445b",
+   "sha1": "bdeadd460e3aab0f53e5e35b7a78fddaf5cac251"
+  },
+  {
+   "name": "NPC-10902.mov",
+   "source": "original",
+   "format": "QuickTime",
+   "length": "619.86",
+   "height": "720",
+   "width": "1280",
+   "mtime": "1404802146",
+   "size": "594076565",
+   "md5": "c8b4addc69049d03af18906cdf7e32aa",
+   "crc32": "5d20fab1",
+   "sha1": "b6e85749f0c9c8c950c105f8d1be149534741258"
+  },
+  {
+   "name": "NPC-10902.mp4",
+   "source": "derivative",
+   "format": "h.264",
+   "original": "NPC-10902.mov",
+   "mtime": "1404803049",
+   "size": "54759316",
+   "md5": "9f233809d255135d72be8232324bafa4",
+   "crc32": "22c5d3c9",
+   "sha1": "10964068e7bff70f88c1f9e2d9caf43f31ab46fc",
+   "length": "619.86",
+   "height": "360",
+   "width": "640"
+  },
+  {
+   "name": "NPC-10902.ogv",
+   "source": "derivative",
+   "format": "Ogg Video",
+   "original": "NPC-10902.mov",
+   "mtime": "1404803830",
+   "size": "39967656",
+   "md5": "1ed3d74d16c14ea1559eeadd2d42fe7c",
+   "crc32": "d699e963",
+   "sha1": "c871dbfafd8f6b6a84cb995fbd301ae61d9c1b50",
+   "length": "619.86",
+   "height": "300",
+   "width": "532"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802348",
+   "size": "2390",
+   "md5": "50eb0a7b7bb491cba295915ca56861fb",
+   "crc32": "3ba2afdb",
+   "sha1": "7715d80f4c03873741b3acfad1cb79701d1d9ee8"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000045.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802354",
+   "size": "2627",
+   "md5": "7ba9d83ba17aefdeff09afdd07167012",
+   "crc32": "c85d7253",
+   "sha1": "a2bf96d3f899e233d4f7151ea4c69df2bc6653f5"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000075.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802361",
+   "size": "2855",
+   "md5": "2ac5ce6b2a38e8207d315341c459baa9",
+   "crc32": "efa327fa",
+   "sha1": "4afed16177c07c4ed2d39525079e8b5b42b08440"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000105.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802368",
+   "size": "3440",
+   "md5": "ba0f240c70ee05fbb0ad4cfc6b2ba19d",
+   "crc32": "1a6065ab",
+   "sha1": "7d17174d00446bd23fa05fcac83a49e63d07bca2"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000135.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802375",
+   "size": "4167",
+   "md5": "072d2f9fbcf760609d87832da2b14a7d",
+   "crc32": "d9a44344",
+   "sha1": "76bc385da782b47e0b906e252d38cb6136df8cbf"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000165.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802381",
+   "size": "2346",
+   "md5": "6d317e8bd869c792372bfd78e1ff2413",
+   "crc32": "0a4625b1",
+   "sha1": "ddc53761b45f270b5941b9eff027ca070f9c99f3"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000195.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802388",
+   "size": "3958",
+   "md5": "65fb92fe2c3c5e1472534ef3419bea89",
+   "crc32": "49fabc44",
+   "sha1": "00618b9888431592f65fc7ac3fe3f1d74e4820e3"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000225.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802395",
+   "size": "4399",
+   "md5": "c1869e813c55fc661a371635360c0c1e",
+   "crc32": "341806a5",
+   "sha1": "58199e1a387f5696e719fa0e82c1608f1aaef9e9"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000255.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802402",
+   "size": "3985",
+   "md5": "bbed26f2aeea9c31ea670449911e2ab2",
+   "crc32": "668d1198",
+   "sha1": "5d0def68975d4e686d254f03b1da97e28fe51e2c"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000285.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802408",
+   "size": "4474",
+   "md5": "4b09518be6e12427be7b26013e2101ce",
+   "crc32": "da2546bf",
+   "sha1": "6fac31e61e581401599fbb091120c973243e0758"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000315.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802414",
+   "size": "3051",
+   "md5": "27eb8024cc025a66a39548122dee2351",
+   "crc32": "79b50d2a",
+   "sha1": "4eb78fd55bc61ba9655986cafd9119c32a9682fc"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000345.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802420",
+   "size": "3946",
+   "md5": "6b41254423cabda127c47eab567fc803",
+   "crc32": "439b4a87",
+   "sha1": "658e03c7bc5efc4b4e09617c7d1404e22013108a"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000375.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802427",
+   "size": "4727",
+   "md5": "d16b38d7d69933145fb62570a55a9c70",
+   "crc32": "6269d1c4",
+   "sha1": "1913f23a26c446b98848c1b94ad69f35d982d2bf"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000405.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802435",
+   "size": "2894",
+   "md5": "83ab74f32fdb1335f7c7709ef856a0d2",
+   "crc32": "7bf6579a",
+   "sha1": "6bd1f7ac095876b7df25024b6925bd5501bdc9db"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000435.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802443",
+   "size": "3106",
+   "md5": "65a28be7dc4d2ee6c5bbd5b32ce0fc9d",
+   "crc32": "8849952d",
+   "sha1": "20d521a660499114f8d6dc62d86849ef0d842b2a"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000465.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802453",
+   "size": "5104",
+   "md5": "756820e6d1491719440fd3090fa37c6a",
+   "crc32": "b6d25d16",
+   "sha1": "b6d4f030ae028620c56b6c464cc4e05d26abe157"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000495.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802462",
+   "size": "4505",
+   "md5": "2b442d71c5567d68fa6251467685038b",
+   "crc32": "61ef522d",
+   "sha1": "f5d777af8e365078c2defb518039eca021b8b0f5"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000525.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802472",
+   "size": "3419",
+   "md5": "578c2455d70c1b981d2f02bf672bf5a2",
+   "crc32": "0453f7de",
+   "sha1": "64f3a8ce22da9f0f4aff3838a7651b4fc461c842"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000555.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802482",
+   "size": "3334",
+   "md5": "94c2a42172756e1b2c0982f26cddd81b",
+   "crc32": "bd90d155",
+   "sha1": "0d3e88c643b29c1d69d4fedae767a4fee1c90c81"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000585.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802493",
+   "size": "7257",
+   "md5": "306b3792d01d2b7a6b8f922e20e9eeac",
+   "crc32": "e87f8dc4",
+   "sha1": "78efb4bb6fcbebf9c0d6032a10ce344b81ae9ba4"
+  },
+  {
+   "name": "NPC-10902.thumbs/NPC-10902_000615.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-10902.mov",
+   "mtime": "1404802503",
+   "size": "5326",
+   "md5": "cd95275f32f56f4246142632475f9cb8",
+   "crc32": "0a49727f",
+   "sha1": "954c5f8b5c83905160b4f78da7e05e1136dc6b82"
+  },
+  {
+   "name": "NPC-10902_archive.torrent",
+   "source": "metadata",
+   "btih": "dccd87db514180d5ef5b210db557ce1c29920f94",
+   "mtime": "1772435770",
+   "size": "28578",
+   "md5": "d300f2fcea3b0a9111f271f88a80d3f4",
+   "crc32": "5cc52211",
+   "sha1": "86f8f58af2aac4f4887df97af64c2a3f2789cda1",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "NPC-10902_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "42718ce74beb42604a71f26793a47bcc",
+   "summation": "md5"
+  },
+  {
+   "name": "NPC-10902_meta.sqlite",
+   "source": "original",
+   "format": "Metadata",
+   "mtime": "1404802169",
+   "size": "20480",
+   "md5": "a03364767c980caeb9e4974bac0fe9c8",
+   "crc32": "130ef60d",
+   "sha1": "c107ebd782ef5b4ab39a7e9b706d9ad3feddaf63"
+  },
+  {
+   "name": "NPC-10902_meta.xml",
+   "source": "original",
+   "format": "Metadata",
+   "mtime": "1780360895",
+   "size": "3996",
+   "md5": "ed3f7bd1159cba6e42bf2aaeb91e9c13",
+   "crc32": "bda91d42",
+   "sha1": "e664802e51f1abe10cfea1534bf4945bc67607d9"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1772421654",
+   "size": "4238",
+   "md5": "8604e3e36c9c5f987f8bc6957e74ad17",
+   "crc32": "16d675a0",
+   "sha1": "ea7281e3e7ae15094a9095f7b58d6af16f9cc61f",
+   "format": "Item Tile",
+   "rotation": "0"
+  }
+ ],
+ "files_count": 30,
+ "item_last_updated": 1780360896,
+ "item_size": 689201005,
+ "metadata": {
+  "identifier": "NPC-10902",
+  "mediatype": "movies",
+  "collection": [
+   "wwIIarchive",
+   "folkscanomy_history",
+   "folkscanomy"
+  ],
+  "creator": "United States. Navy",
+  "date": "1945-07",
+  "description": "Naval Photographic Center film #10902. National Archives description \"1) GV-Pan The \"Little White House\", beautiful lawns & gardens. 2) MS Red Star of flowers planted by the Soviets. 3) MS Pres. Truman, Churchill & Stalin sitting down, they pose for camera. 4) AV Destruction of Berlin. 5) GV-Pan Many soldiers at airport stand at attention as C-47 lands and Pres. Truman exits plane. (This is at Frankfurt, Germany). 6) GV-Pan Many soldiers at attention. MS Pres. Truman in car. 7) GV-Pan Farbin building, Gen. Eisenhower uses this for his headquarters. 8) MS Pres. Truman pins DMS awards on officers. 9) MS Pres. Truman, Bevin & Stalin at Big 3 Conference. 10) MS Photographers take pictures of the Big 3 as they exit bldg & sit down -SV. 11) MS Pres. Truman exits plane at airfield near Plymouth, England & stands beside British girls in uniforms. 12) MS Inside car as it moves along street, spectators on sideline. 13) GV Plymouth, England Harbor, taken from a fast moving boat. 14) SHS Pres. Truman & Byrnes board motor launch, it pulls away from pier & heads towards USS Augusta. 15) MS USS Augusta, man aboard signals blinker. 16) HS Pres. Truman & Byrnes walk up gangway to Augusta. 17) MS Motor launch carrying King George VI to the Augusta. 18) HS The King comes aboard & is greeted by ship's officers, Pres. Truman & Sec. of State Byrnes. 19) MS Pres. Truman's & King George's flags fly from gaff. 20) SMS King George VI shakes hands with CO of Augusta, Pres. Truman & Byrnes & makes has departure. 21) MS-SHS Ship's band plays while King George makes his departure.\"\u00a0National Archives Identifier: <a href=\"http://research.archives.gov/description/79008\" rel=\"ugc nofollow\">79008</a>\nAs always, any error or typo is mine and if you enjoy my uploads or if you intend to make $ or otherwise profit from these files, please consider making a donation to a veteran's charity of your choice and/or Archive.org itself. Thanks. :)",
+  "language": "eng",
+  "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "scanner": "Internet Archive HTML5 Uploader 1.5.2",
+  "subject": [
+   "WWII",
+   "World War, 1939-1945",
+   "United States. Army",
+   "World War, 1939-1945 -- Congresses",
+   "George VI, King Of Great Britain, 1895-1952",
+   "Potsdam Conference, 1945",
+   "Byrnes, James F. (James Francis), 1882-1972",
+   "World War II",
+   "Stalin, Joseph, 1879-1953",
+   "United States. Navy",
+   "Truman, Harry S., 1884-1972",
+   "World War II: Postwar Issues",
+   "USS Augusta (CA-31)",
+   "Churchill, Winston, Sir, 1874-1965",
+   "USS Augusta",
+   "WWII In Color"
+  ],
+  "title": "Truman, Churchill, Stalin, Potsdam Conference, 07/1945 - 08/1945",
+  "publicdate": "2014-07-08 06:49:07",
+  "uploader": "jilly@poetryhut.com",
+  "addeddate": "2014-07-08 06:49:07",
+  "identifier-access": "http://archive.org/details/NPC-10902",
+  "identifier-ark": "ark:/13960/t97686279",
+  "repub_state": "4",
+  "year": "1945",
+  "sound": "silent",
+  "color": "color",
+  "runtime": "10:20",
+  "backup_location": "ia905900_7",
+  "ia_orig__runtime": "10 minutes 20 seconds",
+  "collection_added": [
+   "additional_collections",
+   "folkscanomy_history",
+   "folkscanomy"
+  ]
+ },
+ "server": "dn600300.us.archive.org",
+ "simplelists": {
+  "solo_manifest": {
+   "solo_manifest_dn600300": {
+    "sys_changed_by": {
+     "source": "task",
+     "task_id": "5409975014"
+    },
+    "sys_last_changed": "2026-06-02 00:41:45.975712"
+   }
+  }
+ },
+ "solo": true,
+ "uniq": 947115603,
+ "workable_servers": [
+  "dn600300.us.archive.org"
+ ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "isometric-miniature",
+  "name": "Isometric miniature world",
+  "family": "dimensional",
+  "summary": "Systems shown as tiny isometric dioramas: ports, factories, cities and supply chains as tidy miniature worlds in soft clay-like 3D with a restrained palette. Ideal for explaining how things flow; data graphics live inside the world as signs, counters and flows.",
+  "audience_experience": "Calm curiosity: complicated systems become a toy you can understand at a glance.",
+  "suits": [
+    "supply chains",
+    "how-it-works business explainers",
+    "urbanism",
+    "economics of industries"
+  ],
+  "media_strategy": "generated_led",
+  "palette": {
+    "base": "#EDEAE4",
+    "sea": "#7FB7BE",
+    "grass": "#A8C686",
+    "roof": "#E07A5F",
+    "steel": "#3D405B",
+    "light": "#F2CC8F"
+  },
+  "composition": "True isometric angle (about 30 degrees), the system centred with flows entering and leaving frame; plenty of base plate for labels.",
+  "camera_language": "Smooth orbit-like parallax, slow zoom from system to a single node and back; tilt-shift depth of field.",
+  "characters": "Tiny anonymous figures as scale markers only; no faces.",
+  "motion": "Flows (tiny trucks, containers, money tokens) as our own animated overlays along paths; i2v for one hero orbit per act.",
+  "combining": "Real footage is the 'zoom-in' payoff: from the miniature port to real port footage; counters and labels pinned to objects in the world.",
+  "recipe": {
+    "style_prefix": "isometric miniature diorama, soft clay-like 3D, tilt-shift depth of field, tidy toy world on a square base plate, soft studio lighting",
+    "subject_template": "{subject} {action}, {environment} as a miniature system",
+    "palette_words": "muted sea green, sage, terracotta roofs, navy steel, warm light",
+    "light": "soft global light, gentle ambient occlusion",
+    "texture": "matte clay, subtle bevels",
+    "avoid": [
+      "photorealism",
+      "text",
+      "logos",
+      "faces",
+      "clutter",
+      "fisheye"
+    ],
+    "camera": "isometric 30 degrees, orthographic feel"
+  },
+  "models": [
+    {
+      "role": "hero_still",
+      "endpoint": "fal-ai/flux-2-pro",
+      "family": "flux",
+      "est_usd": 0.045,
+      "why": "clean isometric geometry",
+      "verify": true
+    },
+    {
+      "role": "bulk_still",
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/text-to-image",
+      "family": "seedream",
+      "est_usd": 0.04,
+      "why": "strong at stylised 3D; up to 4MP",
+      "verify": true
+    },
+    {
+      "role": "edit",
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/edit",
+      "family": "seedream",
+      "est_usd": 0.04,
+      "why": "keep the same world, change the state",
+      "verify": true
+    },
+    {
+      "role": "i2v",
+      "endpoint": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+      "family": "kling",
+      "est_usd": 0.35,
+      "why": "one hero orbit per act",
+      "verify": true
+    },
+    {
+      "role": "cutout",
+      "endpoint": "fal-ai/bria/background/remove",
+      "family": "util",
+      "est_usd": 0.018,
+      "why": "subject cutouts for layered parallax and graphics interplay",
+      "verify": true
+    },
+    {
+      "role": "depth",
+      "endpoint": "fal-ai/marigold-v2",
+      "family": "util",
+      "est_usd": 0.03,
+      "why": "better depth than local MiDaS for hero plates; local MiDaS stays the free default",
+      "verify": true
+    }
+  ],
+  "consistency": [
+    "style_reference",
+    "prompt_recipe",
+    "post_process"
+  ],
+  "lora_notes": "Reference-image editing keeps one world consistent across a video; a LoRA is rarely worth it.",
+  "typography": {
+    "heading": "'DM Sans', Arial, sans-serif",
+    "body": "'DM Sans', Arial, sans-serif",
+    "numeric": "'DM Mono', monospace",
+    "caption_preset": "clean",
+    "notes": "Labels as small pins in the world; monospace counters."
+  },
+  "graphics": {
+    "background": "the diorama base plate",
+    "accent": "#E07A5F",
+    "accent_2": "#7FB7BE",
+    "negative": "#E07A5F",
+    "text": "#3D405B",
+    "muted": "#8A8F9E",
+    "surface": "#FFFFFF",
+    "line_weight": 3.0,
+    "corner_radius": 10.0,
+    "grain": 0.02,
+    "motion": "flow lines animate along paths; counters tick",
+    "notes": "Annotate objects in place instead of cutting to a chart."
+  },
+  "sound": {
+    "music": "minimal electronic, soft mallets, steady pulse",
+    "sfx": "tiny mechanical ticks, soft whooshes on flows",
+    "ambience": "light industrial bed for factories and ports",
+    "silence": "rarely"
+  },
+  "references": [
+    {
+      "title": "Kurzgesagt (channel)",
+      "creator": "",
+      "url": "",
+      "medium": "YouTube",
+      "rights": "study only",
+      "positive": true,
+      "traits": "flat-to-dimensional vector worlds, consistent palette, huge craft investment",
+      "why_it_works": "one coherent visual universe, every frame designed"
+    },
+    {
+      "title": "Wendover Productions / Half as Interesting (channels)",
+      "creator": "",
+      "url": "",
+      "medium": "YouTube",
+      "rights": "study only",
+      "positive": true,
+      "traits": "maps and systems explained with clean graphics and footage",
+      "why_it_works": "clarity of systems; the graphic always answers a question"
+    }
+  ],
+  "strengths": [
+    "explains systems beautifully",
+    "graphics integrate naturally",
+    "consistent world across a video"
+  ],
+  "weaknesses": [
+    "can feel cold",
+    "i2v struggles with isometric geometry",
+    "weaker for human stories"
+  ],
+  "est_usd_per_video": 3.4,
+  "parents": []
+}

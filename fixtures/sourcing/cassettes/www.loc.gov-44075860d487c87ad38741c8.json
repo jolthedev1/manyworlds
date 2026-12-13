@@ -1,0 +1,915 @@
+{
+ "item": {
+  "_version_": 1883254373109202944,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.79394/",
+   "file:///natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml",
+   "http://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+  ],
+  "birth_place": "McPherson, Kansas",
+  "blurb": "After being turned down by the Army because he was color blind, Staff Sergeant Arthur E. Roberts enlisted in the Air Force--only to find that many options for specialized service were still out of bounds. Fortunately, in what he describes as a \"fairy godmother moment,\" he was able to train in photography, as it was nearly all done in black and white. This specialty would guide his future career: after spending two years in Japan, he served at Westover Air Force Base in Chicopee, Massachusetts, working twelve-hour shifts in a top secret environment developing film from Corona spy satellites. Transferring to Tan Son Nhut Air Base in Vietnam, he served with a photo reconnaissance unit, processing intelligence photos of North Vietnam, Laos, and Cambodia.",
+  "branch": "Air Force; Air Force",
+  "campaigns": [],
+  "caption": "Arthur Roberts [detail from video]",
+  "collection_number": "AFC/2001/001/79394",
+  "contributor_interviewer": [
+   "rogers, owen"
+  ],
+  "contributor_names": [
+   "Central Connecticut State University",
+   "Roberts, Arthur Edwin",
+   "McGuckin, Briana",
+   "Rogers, Owen"
+  ],
+  "contributor_organization": [
+   "central connecticut state university"
+  ],
+  "contributor_veteran": [
+   "roberts, arthur edwin"
+  ],
+  "contributors": [
+   {
+    "central connecticut state university": "https://www.loc.gov/search/?fa=contributor:central+connecticut+state+university&fo=json"
+   },
+   {
+    "mcguckin, briana": "https://www.loc.gov/search/?fa=contributor:mcguckin,+briana&fo=json"
+   },
+   {
+    "roberts, arthur edwin": "https://www.loc.gov/search/?fa=contributor:roberts,+arthur+edwin&fo=json"
+   },
+   {
+    "rogers, owen": "https://www.loc.gov/search/?fa=contributor:rogers,+owen&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "rogers, owen": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:rogers,+owen&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "central connecticut state university": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:central+connecticut+state+university&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "roberts, arthur edwin": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:roberts,+arthur+edwin&fo=json"
+   }
+  ],
+  "date": "1961",
+  "dates": [
+   {
+    "1961 to 1971": "https://www.loc.gov/search/?dates=1961/1971&fo=json"
+   },
+   {
+    "1969 to 1972": "https://www.loc.gov/search/?dates=1969/1972&fo=json"
+   }
+  ],
+  "description": [
+   "Staff Sergeant, Air Force, Vietnam War, 1961-1975 - Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California. Staff Sergeant, Air Force, Cold War - Pennsylvania."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T20:38:48.909Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml#veterans-mets-03"
+  ],
+  "format": [
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "gender": "Male",
+  "group": [
+   "veterans-mets-03",
+   "veterans-mets"
+  ],
+  "hassegments": false,
+  "id": "http://www.loc.gov/item/afc2001001.79394/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.79394/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0793/079394/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg#h=332&w=484",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:50/0/default.jpg#h=665&w=969",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:100/0/default.jpg#h=1331&w=1938"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "McPherson, Kansas",
+   "blurb": "After being turned down by the Army because he was color blind, Staff Sergeant Arthur E. Roberts enlisted in the Air Force--only to find that many options for specialized service were still out of bounds. Fortunately, in what he describes as a \"fairy godmother moment,\" he was able to train in photography, as it was nearly all done in black and white. This specialty would guide his future career: after spending two years in Japan, he served at Westover Air Force Base in Chicopee, Massachusetts, working twelve-hour shifts in a top secret environment developing film from Corona spy satellites. Transferring to Tan Son Nhut Air Base in Vietnam, he served with a photo reconnaissance unit, processing intelligence photos of North Vietnam, Laos, and Cambodia.",
+   "branch": "Air Force; Air Force",
+   "caption": "Arthur Roberts [detail from video]",
+   "collection_number": "AFC/2001/001/79394",
+   "contributor_names": [
+    "Central Connecticut State University",
+    "Roberts, Arthur Edwin",
+    "McGuckin, Briana",
+    "Rogers, Owen"
+   ],
+   "gender": "Male",
+   "materials": [
+    "Video: DVD [1 item] -- Oral history interview (collected 2011-07-14)",
+    "Photograph: Digital print [2 items] -- Photographs (collected 2011)",
+    "Manuscript: Military Papers [9 items] -- Typewritten document (collected 1965-1988)",
+    "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2012-10-12)",
+    "Video: DVD [1 item] -- Reference copy (collected 2011-07-14; 2011-07-18)",
+    "Photograph: Copy photographic print [1 item] -- Photographs (collected unknown)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml"
+   ],
+   "pow": "Unknown",
+   "race": "White",
+   "rank": "Staff Sergeant; Staff Sergeant",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "Air Force",
+     "dates_of_service": "1961-1971",
+     "highest_rank": "Staff Sergeant",
+     "location_of_service": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California",
+     "location_of_service--_state": "California; Colorado; Massachusetts",
+     "military_status": "veteran",
+     "service_history_note": "While in Vietnam the veteran met Pat Sajak, a young Army disc jockey who would go on to host the TV show \"Wheel of Fortune.\"",
+     "unit_of_service": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron",
+     "war_or_conflict": "Vietnam War, 1961-1975"
+    },
+    {
+     "branch_of_service": "Air Force",
+     "dates_of_service": "1969-1972",
+     "highest_rank": "Staff Sergeant",
+     "location_of_service": "Pennsylvania",
+     "military_status": "veteran",
+     "unit_of_service": "193rd Special Operations Group, Pennsylvania Air National Guard",
+     "war_or_conflict": "Cold War"
+    }
+   ],
+   "service_location": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California; also: Pennsylvania",
+   "state_of_residence_at_time_of_collection_donation": "Connecticut",
+   "status": "veteran",
+   "subject_headings": [
+    "Roberts, Arthur Edwin",
+    "Vietnam War, 1961-1975 -- Personal Narratives",
+    "United States. Air Force.",
+    "Cold War -- Personal Narratives",
+    "United States. Air Force."
+   ],
+   "teaser": "\"The first month we did a million feet of film, and it went up from there--that's how many missions we were flying.\" (Video interview, 38:51)",
+   "unit": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron; 193rd Special Operations Group, Pennsylvania Air National Guard",
+   "war": "Vietnam War, 1961-1975; Cold War"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "vietnam",
+   "japan",
+   "lowry air force base, colorado",
+   "pennsylvania",
+   "beale air force base, california",
+   "westover air force base, massachusetts",
+   "connecticut"
+  ],
+  "location_home": [
+   "connecticut"
+  ],
+  "location_service": [
+   "lowry air force base, colorado",
+   "japan",
+   "westover air force base, massachusetts",
+   "vietnam",
+   "beale air force base, california",
+   "pennsylvania"
+  ],
+  "locations": [
+   {
+    "beale air force base, california": "https://www.loc.gov/search/?fa=location:beale+air+force+base,+california&fo=json"
+   },
+   {
+    "connecticut": "https://www.loc.gov/search/?fa=location:connecticut&fo=json"
+   },
+   {
+    "japan": "https://www.loc.gov/search/?fa=location:japan&fo=json"
+   },
+   {
+    "lowry air force base, colorado": "https://www.loc.gov/search/?fa=location:lowry+air+force+base,+colorado&fo=json"
+   },
+   {
+    "pennsylvania": "https://www.loc.gov/search/?fa=location:pennsylvania&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/search/?fa=location:vietnam&fo=json"
+   },
+   {
+    "westover air force base, massachusetts": "https://www.loc.gov/search/?fa=location:westover+air+force+base,+massachusetts&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "connecticut": "https://www.loc.gov/collections/veterans-history/?fa=location_home:connecticut&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "beale air force base, california": "https://www.loc.gov/collections/veterans-history/?fa=location_service:beale+air+force+base,+california&fo=json"
+   },
+   {
+    "japan": "https://www.loc.gov/collections/veterans-history/?fa=location_service:japan&fo=json"
+   },
+   {
+    "lowry air force base, colorado": "https://www.loc.gov/collections/veterans-history/?fa=location_service:lowry+air+force+base,+colorado&fo=json"
+   },
+   {
+    "pennsylvania": "https://www.loc.gov/collections/veterans-history/?fa=location_service:pennsylvania&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/collections/veterans-history/?fa=location_service:vietnam&fo=json"
+   },
+   {
+    "westover air force base, massachusetts": "https://www.loc.gov/collections/veterans-history/?fa=location_service:westover+air+force+base,+massachusetts&fo=json"
+   }
+  ],
+  "materials": [
+   "Video: DVD [1 item] -- Oral history interview (collected 2011-07-14)",
+   "Photograph: Digital print [2 items] -- Photographs (collected 2011)",
+   "Manuscript: Military Papers [9 items] -- Typewritten document (collected 1965-1988)",
+   "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2012-10-12)",
+   "Video: DVD [1 item] -- Reference copy (collected 2011-07-14; 2011-07-18)",
+   "Photograph: Copy photographic print [1 item] -- Photographs (collected unknown)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "2025-06-17",
+   "afc/2001/001/79394",
+   "2011-08-26"
+  ],
+  "number_collection": [
+   "afc/2001/001/79394"
+  ],
+  "number_date_created": [
+   "2011-08-26"
+  ],
+  "number_date_modified": [
+   "2025-06-17"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "film, video",
+   "photo, print, drawing",
+   "personal narrative",
+   "manuscript/mixed material"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 60,
+    "title": "vietnam war: looking back",
+    "url": "https://www.loc.gov/search/?fa=partof:vietnam+war:+looking+back&fo=json"
+   },
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 182254,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "partof_serving_our_voices": [
+   "vietnam war: looking back"
+  ],
+  "pow": "Unknown",
+  "race": "White",
+  "rank": "Staff Sergeant; Staff Sergeant",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 5193,
+    "end": "01:26:33.3",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/mv0001.xml",
+    "height": 480,
+    "id": "id2",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 01:26:33.3",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+    "uuid": "service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/afc2001001_079394_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "[Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg",
+    "resource_label": "Photos, [Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+    "type": "photos",
+    "url": "https://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.796841,
+  "service_history": [
+   {
+    "branch_of_service": "Air Force",
+    "dates_of_service": "1961-1971",
+    "highest_rank": "Staff Sergeant",
+    "location_of_service": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California",
+    "location_of_service--_state": "California; Colorado; Massachusetts",
+    "military_status": "veteran",
+    "service_history_note": "While in Vietnam the veteran met Pat Sajak, a young Army disc jockey who would go on to host the TV show \"Wheel of Fortune.\"",
+    "unit_of_service": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron",
+    "war_or_conflict": "Vietnam War, 1961-1975"
+   },
+   {
+    "branch_of_service": "Air Force",
+    "dates_of_service": "1969-1972",
+    "highest_rank": "Staff Sergeant",
+    "location_of_service": "Pennsylvania",
+    "military_status": "veteran",
+    "unit_of_service": "193rd Special Operations Group, Pennsylvania Air National Guard",
+    "war_or_conflict": "Cold War"
+   }
+  ],
+  "service_location": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California; also: Pennsylvania",
+  "shard": "01",
+  "shelf_id": "vhp:Roberts, Arthur Edwin",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "Connecticut",
+  "status": "veteran",
+  "subject": [
+   "personal narratives",
+   "cold war",
+   "pennsylvania air national guard",
+   "united states. air force",
+   "staff sergeant",
+   "interview transcript",
+   "9th strategic wing",
+   "460th reconnaissance technician squadron",
+   "vietnam war",
+   "veteran",
+   "white",
+   "6594th test squadron",
+   "digital print",
+   "vietnam war, 1961-1975",
+   "male",
+   "roberts, arthur edwin",
+   "193rd special operations group, pennsylvania air national guard",
+   "air force"
+  ],
+  "subject_branch": [
+   "air force"
+  ],
+  "subject_conflict": [
+   "vietnam war, 1961-1975",
+   "cold war"
+  ],
+  "subject_format": [
+   "digital print",
+   "interview transcript"
+  ],
+  "subject_gender": [
+   "male"
+  ],
+  "subject_headings": [
+   "Roberts, Arthur Edwin",
+   "Vietnam War, 1961-1975 -- Personal Narratives",
+   "United States. Air Force.",
+   "Cold War -- Personal Narratives",
+   "United States. Air Force."
+  ],
+  "subject_race": [
+   "white"
+  ],
+  "subject_rank": [
+   "staff sergeant",
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subject_unit": [
+   "6594th test squadron",
+   "9th strategic wing",
+   "460th reconnaissance technician squadron",
+   "193rd special operations group, pennsylvania air national guard",
+   "pennsylvania air national guard"
+  ],
+  "subjects": [
+   {
+    "193rd special operations group, pennsylvania air national guard": "https://www.loc.gov/search/?fa=subject:193rd+special+operations+group,+pennsylvania+air+national+guard&fo=json"
+   },
+   {
+    "460th reconnaissance technician squadron": "https://www.loc.gov/search/?fa=subject:460th+reconnaissance+technician+squadron&fo=json"
+   },
+   {
+    "6594th test squadron": "https://www.loc.gov/search/?fa=subject:6594th+test+squadron&fo=json"
+   },
+   {
+    "9th strategic wing": "https://www.loc.gov/search/?fa=subject:9th+strategic+wing&fo=json"
+   },
+   {
+    "air force": "https://www.loc.gov/search/?fa=subject:air+force&fo=json"
+   },
+   {
+    "cold war": "https://www.loc.gov/search/?fa=subject:cold+war&fo=json"
+   },
+   {
+    "digital print": "https://www.loc.gov/search/?fa=subject:digital+print&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "male": "https://www.loc.gov/search/?fa=subject:male&fo=json"
+   },
+   {
+    "pennsylvania air national guard": "https://www.loc.gov/search/?fa=subject:pennsylvania+air+national+guard&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "roberts, arthur edwin": "https://www.loc.gov/search/?fa=subject:roberts,+arthur+edwin&fo=json"
+   },
+   {
+    "staff sergeant": "https://www.loc.gov/search/?fa=subject:staff+sergeant&fo=json"
+   },
+   {
+    "united states. air force": "https://www.loc.gov/search/?fa=subject:united+states.+air+force&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "vietnam war": "https://www.loc.gov/search/?fa=subject:vietnam+war&fo=json"
+   },
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/search/?fa=subject:vietnam+war,+1961-1975&fo=json"
+   },
+   {
+    "white": "https://www.loc.gov/search/?fa=subject:white&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "air force": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:air+force&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "cold war": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:cold+war&fo=json"
+   },
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:vietnam+war,+1961-1975&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "digital print": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:digital+print&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "male": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:male&fo=json"
+   }
+  ],
+  "subjects_race": [
+   {
+    "white": "https://www.loc.gov/collections/veterans-history/?fa=subject_race:white&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "staff sergeant": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:staff+sergeant&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "subjects_unit": [
+   {
+    "193rd special operations group, pennsylvania air national guard": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:193rd+special+operations+group,+pennsylvania+air+national+guard&fo=json"
+   },
+   {
+    "460th reconnaissance technician squadron": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:460th+reconnaissance+technician+squadron&fo=json"
+   },
+   {
+    "6594th test squadron": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:6594th+test+squadron&fo=json"
+   },
+   {
+    "9th strategic wing": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:9th+strategic+wing&fo=json"
+   },
+   {
+    "pennsylvania air national guard": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:pennsylvania+air+national+guard&fo=json"
+   }
+  ],
+  "teaser": "\"The first month we did a million feet of film, and it went up from there--that's how many missions we were flying.\" (Video interview, 38:51)",
+  "timestamp": "2026-11-30T04:02:06.356Z",
+  "title": "Arthur Edwin Roberts Collection",
+  "unit": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron; 193rd Special Operations Group, Pennsylvania Air National Guard",
+  "url": "https://www.loc.gov/item/afc2001001.79394/",
+  "war": "Vietnam War, 1961-1975; Cold War"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 5193,
+   "end": "01:26:33.3",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 5193,
+      "format": {
+       "bit_rate": "897996",
+       "duration": "5193.467933",
+       "filename": "/service/vhp/0793/079394/afc2001001_079394_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "582964353",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2016-01-09T11:42:53.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "800459",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "5193.421567",
+        "duration_ts": 155802647,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "155647",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2016-01-09T11:42:53.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "93625",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "5193.467914",
+        "duration_ts": 229031935,
+        "index": 1,
+        "nb_frames": "223664",
+        "profile": "LC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "44100",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2016-01-09T11:42:53.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/44100"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/afc2001001_079394_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "begin": "00:01:17.9",
+      "caption": "Attempted to enlist in the Army; rejected because he was color blind; enlisting in the Air Force; choosing photography as a specialty.",
+      "end": "00:05:00.5",
+      "id": "id2",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:06:34.0",
+      "caption": "Deployment to Misawa, Japan; working a the base photo lab; taking pictures of anything and everything happening on base.",
+      "end": "00:08:01.9",
+      "id": "id2",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:15:08.9",
+      "caption": "Receiving assignment to work at Westover Air Force Base in Chicopee, MA; spending four years there; working on an extremely secret operation; developing satellite photos.",
+      "end": "00:18:54.6",
+      "id": "id2",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:25:52.0",
+      "caption": "Experiences working in a top-secret environment.",
+      "end": "00:27:44.6",
+      "id": "id2",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:30:28.2",
+      "caption": "Arrival in Vietnam; first night spent in Saigon; running into a high school classmate in the middle of the night.",
+      "end": "00:34:20.7",
+      "id": "id2",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:37:20.3",
+      "caption": "Working on a photo recon operation; working out of trailers; extensive massive amounts of film.",
+      "end": "00:38:58.5",
+      "id": "id2",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:49:27.8",
+      "caption": "Experience with ham radio; working in TV production work in Vietnam; meeting radio and TV celebrities such as Pat Sajak and Adrian Cronauer; seeing USO shows.",
+      "end": "00:54:51.6",
+      "id": "id2",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "01:07:02.0",
+      "caption": "Keeping in touch with family; sometimes communicating with his wife via radio.",
+      "end": "01:10:40.0",
+      "id": "id2",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/mv0001.xml",
+   "height": 480,
+   "id": "id2",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 01:26:33.3",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+   "uuid": "service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/afc2001001_079394_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "[Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+   "files": [
+    [
+     {
+      "height": 1331,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/ph0001001.jp2",
+      "width": 1938
+     },
+     {
+      "height": 1331,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:100/0/default.jpg",
+      "width": 1938
+     },
+     {
+      "height": 665,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:50/0/default.jpg",
+      "width": 969
+     },
+     {
+      "height": 332,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg",
+      "width": 484
+     },
+     {
+      "caption": "[Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+      "mimetype": "application/json"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg",
+   "resource_label": "Photos, [Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+   "type": "photos",
+   "url": "https://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+  }
+ ]
+}

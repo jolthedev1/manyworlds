@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 25248542,
+    "ns": 6,
+    "title": "File:Logan Airport Terminal A at night, 11.29.2008.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "== {{int:filedesc}} ==\n{{Uploaded with en.wp UW marker|year=2013|month=03|day=23}}\n{{Information\n|Description = {{en|Logan Airport's Terminal A at night.}}\n|Source = https://www.flickr.com/photos/alanrmiles/3081280660\n|Date ={{taken on|2008-11-29|location=United States}}\n|Author = [https://www.flickr.com/photos/alanrmiles/ Alan Myles NYC]\n|Permission =\n}}\n\n== {{int:license-header}} ==\n{{cc-by-2.0}}\n{{User:FlickreviewR/reviewed-pass|Alan Miles NYC|https://www.flickr.com/photos/65194075@N00/3081280660|2013-03-26 10:53:27|cc-by-2.0|}}\n\n[[Category:2008 at Logan International Airport]]\n[[Category:Airport check-ins in the United States]]\n[[Category:Building interiors in Boston]]\n[[Category:November 2008 in Massachusetts]]\n[[Category:2008 in aviation in the United States]]\n[[Category:Delta Air Lines airport check-ins]]\n[[Category:Terminal A (Logan International Airport)]]\n[[Category:Taken with Canon Digital IXUS 860 IS]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

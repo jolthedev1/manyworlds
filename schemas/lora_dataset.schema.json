@@ -1,0 +1,176 @@
+{
+  "$defs": {
+    "AdapterKind": {
+      "enum": [
+        "style",
+        "character",
+        "motif",
+        "video"
+      ],
+      "title": "AdapterKind",
+      "type": "string"
+    },
+    "DataSource": {
+      "description": "Where a training image came from. The training right follows from this plus the record.",
+      "enum": [
+        "owned",
+        "commissioned",
+        "generated",
+        "public_domain",
+        "cc0",
+        "cc_by",
+        "stock",
+        "unknown"
+      ],
+      "title": "DataSource",
+      "type": "string"
+    },
+    "DatasetItem": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/DataSource"
+        },
+        "rights_note": {
+          "default": "",
+          "description": "contract id, generator + its terms URL, PD justification ...",
+          "title": "Rights Note",
+          "type": "string"
+        },
+        "generator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "model endpoint, when synthetic",
+          "title": "Generator"
+        },
+        "caption": {
+          "default": "",
+          "title": "Caption",
+          "type": "string"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "subject / setting / composition / light ...",
+          "title": "Tags",
+          "type": "object"
+        },
+        "dhash": {
+          "default": "",
+          "title": "Dhash",
+          "type": "string"
+        },
+        "sharpness": {
+          "default": 0.0,
+          "title": "Sharpness",
+          "type": "number"
+        },
+        "approved": {
+          "default": false,
+          "description": "a person (or the art director with vision) accepted it as on-style",
+          "title": "Approved",
+          "type": "boolean"
+        },
+        "rejected_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rejected Reason"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "width",
+        "height",
+        "source"
+      ],
+      "title": "DatasetItem",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "property_id": {
+      "title": "Property Id",
+      "type": "string"
+    },
+    "style_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Style Id"
+    },
+    "kind": {
+      "$ref": "#/$defs/AdapterKind"
+    },
+    "trigger": {
+      "description": "rare token the captions and prompts use, e.g. 'mwink style'",
+      "title": "Trigger",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/DatasetItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "property_id",
+    "kind",
+    "trigger"
+  ],
+  "title": "Dataset",
+  "type": "object"
+}

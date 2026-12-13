@@ -1,0 +1,5791 @@
+{
+ "item": {
+  "_version_": 1730896597617737728,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/2006675247/",
+   "http://www.loc.gov/item/2006675247/",
+   "http://www.loc.gov/pictures/item/2006675247/",
+   "https://www.loc.gov/pictures/collection/highsm/item/2006675247/",
+   "http://www.loc.gov/pictures/collection/highsm/item/2006675247/",
+   "http://www.loc.gov/resource/pplot.13725/",
+   "https://hdl.loc.gov/loc.pnp/pplot.13725",
+   "http://lccn.loc.gov/2006675247"
+  ],
+  "call_number": "LOT 13725 (ONLINE) [P&P]",
+  "campaigns": [],
+  "contributor_names": [
+   "Highsmith, Carol M., 1946-, photographer",
+   "Highsmith, Carol M., 1946-, donor"
+  ],
+  "contributors": [
+   {
+    "highsmith, carol m.": "https://www.loc.gov/search/?fa=contributor:highsmith,+carol+m.&fo=json"
+   }
+  ],
+  "control_number": "",
+  "created": "2016-04-20T16:06:56Z",
+  "created_published": [
+   "2005."
+  ],
+  "created_published_date": "2005.",
+  "date": "2005-01-01",
+  "dates": [
+   {
+    "2005": "https://www.loc.gov/search/?dates=2005/2005&fo=json"
+   }
+  ],
+  "description": [
+   "119 transparencies : color ; 4 x 5 in. | Photographs show chiefly buildings in Los Angeles and the surrounding area. Specific sites in Los Angeles include 1000 Wilshire Building, 777 Tower at Citicorp Plaza, ABC Entertainment Center, Ahmanson Center Theater, Mark Taper Forum and Dorothy Chandler Pavilion at the Los Angeles Performing Arts Center, Angeles-Rosedale Cemetery, Bradbury Building, Bullocks-Wilshire Department Store building, the canals in Venice, Capitol Records Tower, Chapman Market, City Hall, Coca Cola Bottling plant, Crossroads of the World, Darkroom Store, Department of Public Works, Douglas Building Lofts, Fox Westwood Village Theater (earlier called the Mann Village Theater), Grand Central Market, Hollyhock House, Holmby Hall, Homer Laughlin Building, International Tower, Irvine/Byrne Building, Kentucky Fried Chicken, Los Angeles Convention Center, Los Angeles County Court House, Los Angeles County Museum of Art, Los Angeles Farmer's Market, Los Angeles International Airport, Los Angeles Public Library, Los Angeles rail yards, Mann Bruin Theater, Mann's Chinese Theatre (formerly Grauman's), May Company Department Store building, Mayan Theater, Merle Norman Building, Million Dollar Theater, National Homeless Plan Campaign housing, Pacific Design Center, Renaissance Building in Venice, Roxie Theater, Staples Center, Tail-o-the-Pup, Union Passenger Terminal, United Artists Theatre, Walt Disney Concert Hall, Simon Rodia's Towers (formerly Watts Towers), Westin Bonaventure Hotel, White Log Coffee Shops, and Wiltern Theater (formerly Warner Brothers Theater). Also includes new construction in Anaheim, the City Hall in Beverly Hills, Bethlehem Baptist Church in Compton, St. Mark's Episcopal Church in Glendale, the Academy Theater and Randy's Donuts in Inglewood, condominiums in Newport Beach, the Central Library, Police Department and Gamble House in Pasadena, Diamond Ranch High School in Pomona, Victoria Gardens in Rancho Cucamonga, Grot in Redondo Beach, Majestic Ventura Theatre in Ventura, and Rae's Restaurant, Santa Monica Pier and Woodlawn Cemetery in Santa Monica. Also sites in Long Beach including California State University, the Federal Court House, Koffee Pot Caf\u00e9, Security Trust and Savings Building, Silver Fox, St. Anthony's Roman Catholic Church, The Pike at Rainbow Harbor and Villa Riviera. Includes sites in the Los Angeles neighborhoods of Bel Air, Century City, Hollywood, McArthur Park West, Venice, Watts, and Westwood Village."
+  ],
+  "digital_id": [
+   "pplot 13725 //hdl.loc.gov/loc.pnp/pplot.13725"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2021-08-31T02:43:20.883Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/highsm/item/2006675247/#highsm",
+   "http://lccn.loc.gov/2006675247#catalog-split-07"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "format_headings": [
+   "Transparencies--Color--2000-2010."
+  ],
+  "genre": [
+   "Transparencies--Color--2000-2010"
+  ],
+  "group": [
+   "highsm",
+   "catalog-split-07",
+   "catalog",
+   "carol-m-highsmith",
+   "main-catalog-split-07",
+   "main-catalog"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/2006675247/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297_150px.jpg#h=150&w=121",
+   "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297t.gif#h=150&w=121",
+   "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297r.jpg#h=640&w=518",
+   "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297v.jpg#h=1024&w=829"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "LOT 13725 (ONLINE) [P&P]",
+   "contributors": [
+    "Highsmith, Carol M., 1946- photographer, donor."
+   ],
+   "control_number": "2006675247",
+   "created": "2016-04-20T16:06:56Z",
+   "created_published": "2005.",
+   "created_published_date": "2005.",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Highsmith%2C%20Carol%20M.%2C%201946-&co=highsm",
+     "role": "photographer",
+     "title": "Highsmith, Carol M., 1946-"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Highsmith%2C%20Carol%20M.%2C%201946-&co=highsm",
+     "role": "donor",
+     "title": "Highsmith, Carol M., 1946-"
+    }
+   ],
+   "date": "2005.",
+   "digital_id": [
+    "pplot 13725 //hdl.loc.gov/loc.pnp/pplot.13725"
+   ],
+   "display_offsite": true,
+   "format": [
+    "still image"
+   ],
+   "formats": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=format&q=Transparencies--Color--2000-2010.&co=highsm",
+     "title": "Transparencies--Color--2000-2010."
+    }
+   ],
+   "genre": [
+    "Transparencies--Color--2000-2010"
+   ],
+   "id": "2006675247",
+   "language": [
+    "eng"
+   ],
+   "link": "https://www.loc.gov/pictures/item/2006675247/",
+   "location": [
+    "California",
+    "California--Long Beach",
+    "Anaheim (Calif.)",
+    "Beverly Hills (Calif.)",
+    "Compton (Calif.)",
+    "Glendale (Calif.)",
+    "Inglewood (Calif.)",
+    "Long Beach (Calif.)",
+    "Los Angeles (Calif.)",
+    "Newport Beach (Calif.)",
+    "Pasadena (Calif.)",
+    "Pomona (Calif.)",
+    "Rancho Cucamonga (Calif.)",
+    "Redondo Beach (Calif.)",
+    "Santa Monica (Calif.)",
+    "Ventura (Calif.)"
+   ],
+   "marc": "https://www.loc.gov/pictures/item/2006675247/marc/",
+   "medium": [
+    "119 transparencies : color ; 4 x 5 in."
+   ],
+   "medium_brief": "119 transparencies :",
+   "mediums": [
+    "119 transparencies : color ; 4 x 5 in."
+   ],
+   "modified": "2016-04-20T16:06:56Z",
+   "notes": [
+    "Arrangement: Arranged by photographer-assigned transparency number. The corresponding digital id numbers used for reproduction requests range from LC-DIG-pplot-13725-01297 to -01421.",
+    "LOT title devised by Library staff.",
+    "Color transparencies filed in series LC-HS503.",
+    "Item captions supplied by photographer.",
+    "Photographed as part of an assignment for the Urban Land Institute.",
+    "Available for viewing as online digital files made by the photographer from the original transparencies.",
+    "Forms part of the Carol M. Highsmith Archive.",
+    "Gift; Carol M. Highsmith; 2005; (DLC/PP-2002:038-2)."
+   ],
+   "other_control_numbers": [
+    "14265092"
+   ],
+   "part_of": "Highsmith, Carol M., 1946- Carol M. Highsmith Archive.",
+   "place": [
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California&co=highsm",
+     "longitude": "",
+     "title": "California"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Long%20Beach&co=highsm",
+     "longitude": "",
+     "title": "California--Long Beach"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Anaheim&co=highsm",
+     "longitude": "",
+     "title": "California--Anaheim"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Beverly%20Hills&co=highsm",
+     "longitude": "",
+     "title": "California--Beverly Hills"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Compton&co=highsm",
+     "longitude": "",
+     "title": "California--Compton"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Glendale&co=highsm",
+     "longitude": "",
+     "title": "California--Glendale"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Inglewood%20&co=highsm",
+     "longitude": "",
+     "title": "California--Inglewood "
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Long%20Beach&co=highsm",
+     "longitude": "",
+     "title": "California--Long Beach"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Los%20Angeles&co=highsm",
+     "longitude": "",
+     "title": "California--Los Angeles"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Newport%20Beach&co=highsm",
+     "longitude": "",
+     "title": "California--Newport Beach"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Pasadena&co=highsm",
+     "longitude": "",
+     "title": "California--Pasadena"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Pomona&co=highsm",
+     "longitude": "",
+     "title": "California--Pomona"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Rancho%20Cucamonga%20&co=highsm",
+     "longitude": "",
+     "title": "California--Rancho Cucamonga "
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Redondo%20Beach&co=highsm",
+     "longitude": "",
+     "title": "California--Redondo Beach"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Santa%20Monica&co=highsm",
+     "longitude": "",
+     "title": "California--Santa Monica"
+    },
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Ventura&co=highsm",
+     "longitude": "",
+     "title": "California--Ventura"
+    }
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+   "reproduction_number": "LC-DIG-pplot-13725 (digital files from original negatives)",
+   "resource_links": [
+    "//hdl.loc.gov/loc.pnp/pplot.13725"
+   ],
+   "rights_advisory": "No known restrictions on publication.",
+   "rights_information": "No known restrictions on publication.",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725_150px.jpg",
+   "service_medium": "//memory.loc.gov/pp/notdig.gif",
+   "sort_date": "2005",
+   "source_collection": [
+    "Highsmith, Carol M., 1946- Carol M. Highsmith Archive."
+   ],
+   "source_created": "2006-02-14T00:00:00Z",
+   "source_modified": "2009-08-25T15:04:59Z",
+   "subject_headings": [
+    "Architecture--California--2000-2010.",
+    "Cemeteries--California--2000-2010.",
+    "Churches--California--2000-2010.",
+    "Commercial facilities--California--2000-2010.",
+    "Cultural facilities--California--2000-2010.",
+    "Dwellings--California--2000-2010.",
+    "Educational facilities--California--2000-2010.",
+    "Government facilities--California--2000-2010.",
+    "Mimetic buildings--California--2000-2010.",
+    "Mosaics--California--Long Beach--2000-2010.",
+    "Social & civic facilities--California--2000-2010.",
+    "Sports & recreation facilities--California--2000-2010.",
+    "Anaheim (Calif.)--2000-2010.",
+    "Beverly Hills (Calif.)--2000-2010.",
+    "Compton (Calif.)--2000-2010.",
+    "Glendale (Calif.)--2000-2010.",
+    "Inglewood (Calif.)--2000-2010.",
+    "Long Beach (Calif.)--2000-2010.",
+    "Los Angeles (Calif.)--2000-2010.",
+    "Newport Beach (Calif.)--2000-2010.",
+    "Pasadena (Calif.)--2000-2010.",
+    "Pomona (Calif.)--2000-2010.",
+    "Rancho Cucamonga (Calif.)--2000-2010.",
+    "Redondo Beach (Calif.)--2000-2010.",
+    "Santa Monica (Calif.)--2000-2010.",
+    "Ventura (Calif.)--2000-2010.",
+    "California",
+    "California--Long Beach"
+   ],
+   "subjects": [
+    "Architecture--California--2000-2010",
+    "Cemeteries--California--2000-2010",
+    "Churches--California--2000-2010",
+    "Commercial facilities--California--2000-2010",
+    "Cultural facilities--California--2000-2010",
+    "Dwellings--California--2000-2010",
+    "Educational facilities--California--2000-2010",
+    "Government facilities--California--2000-2010",
+    "Mimetic buildings--California--2000-2010",
+    "Mosaics--California--Long Beach--2000-2010",
+    "Social & civic facilities--California--2000-2010",
+    "Sports & recreation facilities--California--2000-2010",
+    "Anaheim (Calif.)--2000-2010",
+    "Beverly Hills (Calif.)--2000-2010",
+    "Compton (Calif.)--2000-2010",
+    "Glendale (Calif.)--2000-2010",
+    "Inglewood (Calif.)--2000-2010",
+    "Long Beach (Calif.)--2000-2010",
+    "Los Angeles (Calif.)--2000-2010",
+    "Newport Beach (Calif.)--2000-2010",
+    "Pasadena (Calif.)--2000-2010",
+    "Pomona (Calif.)--2000-2010",
+    "Rancho Cucamonga (Calif.)--2000-2010",
+    "Redondo Beach (Calif.)--2000-2010",
+    "Santa Monica (Calif.)--2000-2010",
+    "Ventura (Calif.)--2000-2010"
+   ],
+   "summary": "Photographs show chiefly buildings in Los Angeles and the surrounding area. Specific sites in Los Angeles include 1000 Wilshire Building, 777 Tower at Citicorp Plaza, ABC Entertainment Center, Ahmanson Center Theater, Mark Taper Forum and Dorothy Chandler Pavilion at the Los Angeles Performing Arts Center, Angeles-Rosedale Cemetery, Bradbury Building, Bullocks-Wilshire Department Store building, the canals in Venice, Capitol Records Tower, Chapman Market, City Hall, Coca Cola Bottling plant, Crossroads of the World, Darkroom Store, Department of Public Works, Douglas Building Lofts, Fox Westwood Village Theater (earlier called the Mann Village Theater), Grand Central Market, Hollyhock House, Holmby Hall, Homer Laughlin Building, International Tower, Irvine/Byrne Building, Kentucky Fried Chicken, Los Angeles Convention Center, Los Angeles County Court House, Los Angeles County Museum of Art, Los Angeles Farmer's Market, Los Angeles International Airport, Los Angeles Public Library, Los Angeles rail yards, Mann Bruin Theater, Mann's Chinese Theatre (formerly Grauman's), May Company Department Store building, Mayan Theater, Merle Norman Building, Million Dollar Theater, National Homeless Plan Campaign housing, Pacific Design Center, Renaissance Building in Venice, Roxie Theater, Staples Center, Tail-o-the-Pup, Union Passenger Terminal, United Artists Theatre, Walt Disney Concert Hall, Simon Rodia's Towers (formerly Watts Towers), Westin Bonaventure Hotel, White Log Coffee Shops, and Wiltern Theater (formerly Warner Brothers Theater).\nAlso includes new construction in Anaheim, the City Hall in Beverly Hills, Bethlehem Baptist Church in Compton, St. Mark's Episcopal Church in Glendale, the Academy Theater and Randy's Donuts in Inglewood, condominiums in Newport Beach, the Central Library, Police Department and Gamble House in Pasadena, Diamond Ranch High School in Pomona, Victoria Gardens in Rancho Cucamonga, Grot in Redondo Beach, Majestic Ventura Theatre in Ventura, and Rae's Restaurant, Santa Monica Pier and Woodlawn Cemetery in Santa Monica. Also sites in Long Beach including California State University, the Federal Court House, Koffee Pot Caf\u00e9, Security Trust and Savings Building, Silver Fox, St. Anthony's Roman Catholic Church, The Pike at Rainbow Harbor and Villa Riviera. Includes sites in the Los Angeles neighborhoods of Bel Air, Century City, Hollywood, McArthur Park West, Venice, Watts, and Westwood Village.",
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725_150px.jpg",
+   "title": "Photographs of buildings in Los Angeles, California and the surrounding area"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "library_of_congress_control_number": "2006675247",
+  "link": "https://www.loc.gov/pictures/item/2006675247/",
+  "location": [
+   "glendale",
+   "redondo beach",
+   "long beach",
+   "ventura",
+   "compton",
+   "los angeles",
+   "pasadena",
+   "beverly hills",
+   "pomona",
+   "rancho cucamonga",
+   "inglewood",
+   "california",
+   "santa monica",
+   "newport beach",
+   "anaheim"
+  ],
+  "locations": [
+   {
+    "anaheim": "https://www.loc.gov/search/?fa=location:anaheim&fo=json"
+   },
+   {
+    "beverly hills": "https://www.loc.gov/search/?fa=location:beverly+hills&fo=json"
+   },
+   {
+    "california": "https://www.loc.gov/search/?fa=location:california&fo=json"
+   },
+   {
+    "compton": "https://www.loc.gov/search/?fa=location:compton&fo=json"
+   },
+   {
+    "glendale": "https://www.loc.gov/search/?fa=location:glendale&fo=json"
+   },
+   {
+    "inglewood": "https://www.loc.gov/search/?fa=location:inglewood&fo=json"
+   },
+   {
+    "long beach": "https://www.loc.gov/search/?fa=location:long+beach&fo=json"
+   },
+   {
+    "los angeles": "https://www.loc.gov/search/?fa=location:los+angeles&fo=json"
+   },
+   {
+    "newport beach": "https://www.loc.gov/search/?fa=location:newport+beach&fo=json"
+   },
+   {
+    "pasadena": "https://www.loc.gov/search/?fa=location:pasadena&fo=json"
+   },
+   {
+    "pomona": "https://www.loc.gov/search/?fa=location:pomona&fo=json"
+   },
+   {
+    "rancho cucamonga": "https://www.loc.gov/search/?fa=location:rancho+cucamonga&fo=json"
+   },
+   {
+    "redondo beach": "https://www.loc.gov/search/?fa=location:redondo+beach&fo=json"
+   },
+   {
+    "santa monica": "https://www.loc.gov/search/?fa=location:santa+monica&fo=json"
+   },
+   {
+    "ventura": "https://www.loc.gov/search/?fa=location:ventura&fo=json"
+   }
+  ],
+  "marc": "https://www.loc.gov/pictures/item/2006675247/marc/",
+  "medium": [
+   "119 transparencies : color ; 4 x 5 in."
+  ],
+  "medium_brief": "119 transparencies :",
+  "mime_type": [
+   "image/gif"
+  ],
+  "modified": "2016-04-20T16:06:56Z",
+  "notes": [
+   "Arrangement: Arranged by photographer-assigned transparency number. The corresponding digital id numbers used for reproduction requests range from LC-DIG-pplot-13725-01297 to -01421.",
+   "LOT title devised by Library staff.",
+   "Color transparencies filed in series LC-HS503.",
+   "Item captions supplied by photographer.",
+   "Photographed as part of an assignment for the Urban Land Institute.",
+   "Available for viewing as online digital files made by the photographer from the original transparencies.",
+   "Forms part of the Carol M. Highsmith Archive.",
+   "Gift; Carol M. Highsmith; 2005; (DLC/PP-2002:038-2)."
+  ],
+  "number": [
+   "2006675247",
+   "2009-08-25t15:04:59",
+   "http://www.loc.gov/item/14265092"
+  ],
+  "number_former_id": [
+   "http://www.loc.gov/item/14265092"
+  ],
+  "number_lccn": [
+   "2006675247"
+  ],
+  "number_source_modified": [
+   "2009-08-25t15:04:59"
+  ],
+  "online_format": [
+   "image"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_control_numbers": [
+   "14265092"
+  ],
+  "other_formats": [
+   {
+    "label": "MARCXML Record",
+    "link": "https://lccn.loc.gov/2006675247/marcxml"
+   },
+   {
+    "label": "MODS Record",
+    "link": "https://lccn.loc.gov/2006675247/mods"
+   },
+   {
+    "label": "Dublin Core Record",
+    "link": "https://lccn.loc.gov/2006675247/dc"
+   }
+  ],
+  "partof": [
+   {
+    "count": 70431,
+    "title": "highsmith (carol m.) archive",
+    "url": "https://www.loc.gov/collections/carol-m-highsmith/?fo=json"
+   },
+   {
+    "count": 907969,
+    "title": "prints & photographs online catalog (library of congress)",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+%26+photographs+online+catalog+%28library+of+congress%29&fo=json"
+   },
+   {
+    "count": 1161836,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   },
+   {
+    "count": 1245531,
+    "title": "catalog",
+    "url": "https://www.loc.gov/search/?fa=partof:catalog&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California&co=highsm",
+    "longitude": "",
+    "title": "California"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Long%20Beach&co=highsm",
+    "longitude": "",
+    "title": "California--Long Beach"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Anaheim&co=highsm",
+    "longitude": "",
+    "title": "California--Anaheim"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Beverly%20Hills&co=highsm",
+    "longitude": "",
+    "title": "California--Beverly Hills"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Compton&co=highsm",
+    "longitude": "",
+    "title": "California--Compton"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Glendale&co=highsm",
+    "longitude": "",
+    "title": "California--Glendale"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Inglewood%20&co=highsm",
+    "longitude": "",
+    "title": "California--Inglewood "
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Long%20Beach&co=highsm",
+    "longitude": "",
+    "title": "California--Long Beach"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Los%20Angeles&co=highsm",
+    "longitude": "",
+    "title": "California--Los Angeles"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Newport%20Beach&co=highsm",
+    "longitude": "",
+    "title": "California--Newport Beach"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Pasadena&co=highsm",
+    "longitude": "",
+    "title": "California--Pasadena"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Pomona&co=highsm",
+    "longitude": "",
+    "title": "California--Pomona"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Rancho%20Cucamonga%20&co=highsm",
+    "longitude": "",
+    "title": "California--Rancho Cucamonga "
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Redondo%20Beach&co=highsm",
+    "longitude": "",
+    "title": "California--Redondo Beach"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Santa%20Monica&co=highsm",
+    "longitude": "",
+    "title": "California--Santa Monica"
+   },
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Ventura&co=highsm",
+    "longitude": "",
+    "title": "California--Ventura"
+   }
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=highsm&pk=2006675247&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA"
+  ],
+  "reproduction_number": "LC-DIG-pplot-13725 (digital files from original negatives)",
+  "reproductions": [
+   "<p>Some images in this collection are described in groups; others are  described individually. In some cases, all of the images in the  group display online, in other cases they do not. </p>\r\n<p>You can download online images yourself.  Alternatively, you can  purchase copies of various types. </p>\r\n<ol class=\"margin-bottom-double-li\">\r\n\t<li><strong>Determine whether the desired materials can be retrieved  online.</strong>\r\n\t\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t\t<li>Look in the <strong>Medium</strong> field above to determine whether  the description is for one photograph or more than one.</li>\r\n\t\t\t<li>If the description is for a single item and it is displaying, you can download or purchase a print.  Cite the number that begins  with \"LC-DIG...\" when purchasing copies through Library of Congress Duplication Services. </li>\r\n\t\t\t<li>If the description is for more than one item and there is  a \"Click for more images\" icon displaying, select that.  Individual images will display; you can download or purchase prints.  Cite the number that begins with \"LC-DIG...\" when purchasing  copies through Library of Congress Duplication Services. </li>\r\n\t\t\t<li>If the description is for more than one item and there is no \"Click for more images\" icon displaying, return to the \"About this Item\" tab and select the \"<em>Check for online items from this group</em>\" link.  Then select the \"Obtaining Copies\" tab for any retrieved items that are of interest. </li>\r\n\t\t</ul>\r\n\t</li>\r\n\t<li><strong>If the images do not display online</strong> -- Select images for reproduction through one of these methods:\r\n\t\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t\t<li>Visit the Prints &amp; Photographs Reading Room and request to view  the group (general information about service in the reading room is  available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>).</li>\r\n\t\t\t<li>P&amp;P reading room staff can provide up to 15 photocopies of items  per calendar year. (Color images cannot be photocopied.) For assistance,  see our <a href=\"https://ask.loc.gov/prints-photographs/\">Ask a Librarian</a> page. OR</li>\r\n\t\t\t<li>Hire a freelance researcher to do further selection for you  (a list of researchers is available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>). </li>\r\n\t\t</ul>\r\n\t</li>\r\n</ol>\r\n<h4>Purchasing Copies</h4>\r\n<p>Library of Congress Duplication Services can make copies of various  types from images in Prints &amp; Photographs Division Collections.   Price lists, contact information, and order forms are available on the <a href=\"https://www.loc.gov/preserv/pds/\">Duplication Services Web site</a>.</p>\r\n<p>Carol M. Highsmith sells prints of her photographs at: <a target=\"_blank\" href=\"http://photographsamerica.com/\">http://photographsamerica.com/ <i class=\"icon icon-external-link\"><span>External</span></i></a> .</p>\r\n"
+  ],
+  "resource_links": [
+   "//hdl.loc.gov/loc.pnp/pplot.13725"
+  ],
+  "resources": [
+   {
+    "caption": "digital files from original negatives and transparencies",
+    "files": 120,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297_150px.jpg",
+    "url": "https://www.loc.gov/resource/pplot.13725/"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/482_high.html\">Carol M. Highsmith - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on publication.",
+  "rights_information": "No known restrictions on publication.",
+  "score": 19.481674,
+  "shard": "00",
+  "shelf_id": "LOT 13725 (ONLINE) [P&P]",
+  "site": [
+   "pictures",
+   "catalog"
+  ],
+  "sort_date": "2005",
+  "source_collection": "Highsmith, Carol M., 1946- Carol M. Highsmith Archive.",
+  "source_created": "2006-02-14T00:00:00Z",
+  "source_modified": "2009-08-25T15:04:59Z",
+  "subject": [
+   "compton (calif.)",
+   "color",
+   "santa monica (calif.)",
+   "glendale (calif.)",
+   "beverly hills (calif.)",
+   "long beach",
+   "rancho cucamonga (calif.)",
+   "cultural facilities",
+   "government facilities",
+   "anaheim (calif.)",
+   "mosaics",
+   "educational facilities",
+   "long beach (calif.)",
+   "los angeles (calif.)",
+   "redondo beach (calif.)",
+   "architecture",
+   "transparencies",
+   "pasadena (calif.)",
+   "newport beach (calif.)",
+   "dwellings",
+   "inglewood (calif.)",
+   "social & civic facilities",
+   "ventura (calif.)",
+   "mimetic buildings",
+   "pomona (calif.)",
+   "commercial facilities",
+   "churches",
+   "cemeteries",
+   "sports & recreation facilities",
+   "california"
+  ],
+  "subject_headings": [
+   "Architecture--California--2000-2010",
+   "Cemeteries--California--2000-2010",
+   "Churches--California--2000-2010",
+   "Commercial facilities--California--2000-2010",
+   "Cultural facilities--California--2000-2010",
+   "Dwellings--California--2000-2010",
+   "Educational facilities--California--2000-2010",
+   "Government facilities--California--2000-2010",
+   "Mimetic buildings--California--2000-2010",
+   "Mosaics--California--Long Beach--2000-2010",
+   "Social & civic facilities--California--2000-2010",
+   "Sports & recreation facilities--California--2000-2010",
+   "Anaheim (Calif.)--2000-2010",
+   "Beverly Hills (Calif.)--2000-2010",
+   "Compton (Calif.)--2000-2010",
+   "Glendale (Calif.)--2000-2010",
+   "Inglewood (Calif.)--2000-2010",
+   "Long Beach (Calif.)--2000-2010",
+   "Los Angeles (Calif.)--2000-2010",
+   "Newport Beach (Calif.)--2000-2010",
+   "Pasadena (Calif.)--2000-2010",
+   "Pomona (Calif.)--2000-2010",
+   "Rancho Cucamonga (Calif.)--2000-2010",
+   "Redondo Beach (Calif.)--2000-2010",
+   "Santa Monica (Calif.)--2000-2010",
+   "Ventura (Calif.)--2000-2010"
+  ],
+  "subjects": [
+   {
+    "anaheim (calif.)": "https://www.loc.gov/search/?fa=subject:anaheim+%28calif.%29&fo=json"
+   },
+   {
+    "architecture": "https://www.loc.gov/search/?fa=subject:architecture&fo=json"
+   },
+   {
+    "beverly hills (calif.)": "https://www.loc.gov/search/?fa=subject:beverly+hills+%28calif.%29&fo=json"
+   },
+   {
+    "california": "https://www.loc.gov/search/?fa=subject:california&fo=json"
+   },
+   {
+    "cemeteries": "https://www.loc.gov/search/?fa=subject:cemeteries&fo=json"
+   },
+   {
+    "churches": "https://www.loc.gov/search/?fa=subject:churches&fo=json"
+   },
+   {
+    "color": "https://www.loc.gov/search/?fa=subject:color&fo=json"
+   },
+   {
+    "commercial facilities": "https://www.loc.gov/search/?fa=subject:commercial+facilities&fo=json"
+   },
+   {
+    "compton (calif.)": "https://www.loc.gov/search/?fa=subject:compton+%28calif.%29&fo=json"
+   },
+   {
+    "cultural facilities": "https://www.loc.gov/search/?fa=subject:cultural+facilities&fo=json"
+   },
+   {
+    "dwellings": "https://www.loc.gov/search/?fa=subject:dwellings&fo=json"
+   },
+   {
+    "educational facilities": "https://www.loc.gov/search/?fa=subject:educational+facilities&fo=json"
+   },
+   {
+    "glendale (calif.)": "https://www.loc.gov/search/?fa=subject:glendale+%28calif.%29&fo=json"
+   },
+   {
+    "government facilities": "https://www.loc.gov/search/?fa=subject:government+facilities&fo=json"
+   },
+   {
+    "inglewood (calif.)": "https://www.loc.gov/search/?fa=subject:inglewood+%28calif.%29&fo=json"
+   },
+   {
+    "long beach": "https://www.loc.gov/search/?fa=subject:long+beach&fo=json"
+   },
+   {
+    "long beach (calif.)": "https://www.loc.gov/search/?fa=subject:long+beach+%28calif.%29&fo=json"
+   },
+   {
+    "los angeles (calif.)": "https://www.loc.gov/search/?fa=subject:los+angeles+%28calif.%29&fo=json"
+   },
+   {
+    "mimetic buildings": "https://www.loc.gov/search/?fa=subject:mimetic+buildings&fo=json"
+   },
+   {
+    "mosaics": "https://www.loc.gov/search/?fa=subject:mosaics&fo=json"
+   },
+   {
+    "newport beach (calif.)": "https://www.loc.gov/search/?fa=subject:newport+beach+%28calif.%29&fo=json"
+   },
+   {
+    "pasadena (calif.)": "https://www.loc.gov/search/?fa=subject:pasadena+%28calif.%29&fo=json"
+   },
+   {
+    "pomona (calif.)": "https://www.loc.gov/search/?fa=subject:pomona+%28calif.%29&fo=json"
+   },
+   {
+    "rancho cucamonga (calif.)": "https://www.loc.gov/search/?fa=subject:rancho+cucamonga+%28calif.%29&fo=json"
+   },
+   {
+    "redondo beach (calif.)": "https://www.loc.gov/search/?fa=subject:redondo+beach+%28calif.%29&fo=json"
+   },
+   {
+    "santa monica (calif.)": "https://www.loc.gov/search/?fa=subject:santa+monica+%28calif.%29&fo=json"
+   },
+   {
+    "social & civic facilities": "https://www.loc.gov/search/?fa=subject:social+%26+civic+facilities&fo=json"
+   },
+   {
+    "sports & recreation facilities": "https://www.loc.gov/search/?fa=subject:sports+%26+recreation+facilities&fo=json"
+   },
+   {
+    "transparencies": "https://www.loc.gov/search/?fa=subject:transparencies&fo=json"
+   },
+   {
+    "ventura (calif.)": "https://www.loc.gov/search/?fa=subject:ventura+%28calif.%29&fo=json"
+   }
+  ],
+  "summary": "Photographs show chiefly buildings in Los Angeles and the surrounding area. Specific sites in Los Angeles include 1000 Wilshire Building, 777 Tower at Citicorp Plaza, ABC Entertainment Center, Ahmanson Center Theater, Mark Taper Forum and Dorothy Chandler Pavilion at the Los Angeles Performing Arts Center, Angeles-Rosedale Cemetery, Bradbury Building, Bullocks-Wilshire Department Store building, the canals in Venice, Capitol Records Tower, Chapman Market, City Hall, Coca Cola Bottling plant, Crossroads of the World, Darkroom Store, Department of Public Works, Douglas Building Lofts, Fox Westwood Village Theater (earlier called the Mann Village Theater), Grand Central Market, Hollyhock House, Holmby Hall, Homer Laughlin Building, International Tower, Irvine/Byrne Building, Kentucky Fried Chicken, Los Angeles Convention Center, Los Angeles County Court House, Los Angeles County Museum of Art, Los Angeles Farmer's Market, Los Angeles International Airport, Los Angeles Public Library, Los Angeles rail yards, Mann Bruin Theater, Mann's Chinese Theatre (formerly Grauman's), May Company Department Store building, Mayan Theater, Merle Norman Building, Million Dollar Theater, National Homeless Plan Campaign housing, Pacific Design Center, Renaissance Building in Venice, Roxie Theater, Staples Center, Tail-o-the-Pup, Union Passenger Terminal, United Artists Theatre, Walt Disney Concert Hall, Simon Rodia's Towers (formerly Watts Towers), Westin Bonaventure Hotel, White Log Coffee Shops, and Wiltern Theater (formerly Warner Brothers Theater).\nAlso includes new construction in Anaheim, the City Hall in Beverly Hills, Bethlehem Baptist Church in Compton, St. Mark's Episcopal Church in Glendale, the Academy Theater and Randy's Donuts in Inglewood, condominiums in Newport Beach, the Central Library, Police Department and Gamble House in Pasadena, Diamond Ranch High School in Pomona, Victoria Gardens in Rancho Cucamonga, Grot in Redondo Beach, Majestic Ventura Theatre in Ventura, and Rae's Restaurant, Santa Monica Pier and Woodlawn Cemetery in Santa Monica. Also sites in Long Beach including California State University, the Federal Court House, Koffee Pot Caf\u00e9, Security Trust and Savings Building, Silver Fox, St. Anthony's Roman Catholic Church, The Pike at Rainbow Harbor and Villa Riviera. Includes sites in the Los Angeles neighborhoods of Bel Air, Century City, Hollywood, McArthur Park West, Venice, Watts, and Westwood Village.",
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725_150px.jpg",
+  "timestamp": "2022-04-23T11:00:27.613Z",
+  "title": "Photographs of buildings in Los Angeles, California and the surrounding area",
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/2006675247/"
+ },
+ "resources": [
+  {
+   "caption": "digital files from original negatives and transparencies",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45705912,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01297u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9795,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297_150px.jpg",
+      "width": 121
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14543,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297t.gif",
+      "width": 121
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 40242,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297r.jpg",
+      "width": 518
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 94425,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297v.jpg",
+      "width": 829
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45500884,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01298u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9900,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01298_150px.jpg",
+      "width": 122
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14651,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01298t.gif",
+      "width": 122
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 42442,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01298r.jpg",
+      "width": 520
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 98859,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01298v.jpg",
+      "width": 832
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 47487344,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01300u.tif",
+      "width": 0
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9485,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01300_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14085,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01300t.gif",
+      "width": 150
+     },
+     {
+      "height": 500,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 42371,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01300r.jpg",
+      "width": 640
+     },
+     {
+      "height": 800,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 98534,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01300v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45260116,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01301u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9225,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01301_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13294,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01301t.gif",
+      "width": 150
+     },
+     {
+      "height": 507,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 50147,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01301r.jpg",
+      "width": 640
+     },
+     {
+      "height": 812,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 134499,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01301v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 46136664,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01302u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10071,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01302_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13680,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01302t.gif",
+      "width": 150
+     },
+     {
+      "height": 507,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 75258,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01302r.jpg",
+      "width": 640
+     },
+     {
+      "height": 810,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 202785,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01302v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45524572,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01303u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10451,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01303_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14209,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01303t.gif",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 53225,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01303r.jpg",
+      "width": 640
+     },
+     {
+      "height": 820,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 135813,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01303v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 41280964,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01304u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10129,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01304_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13879,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01304t.gif",
+      "width": 150
+     },
+     {
+      "height": 510,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 48351,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01304r.jpg",
+      "width": 640
+     },
+     {
+      "height": 816,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 120263,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01304v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45491724,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01305u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 13329,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01305_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 18615,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01305t.gif",
+      "width": 150
+     },
+     {
+      "height": 506,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 104699,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01305r.jpg",
+      "width": 640
+     },
+     {
+      "height": 810,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 271219,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01305v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45133344,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01306u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11015,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01306_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15438,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01306t.gif",
+      "width": 150
+     },
+     {
+      "height": 514,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 63410,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01306r.jpg",
+      "width": 640
+     },
+     {
+      "height": 823,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 156857,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01306v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45550464,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01307u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11406,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01307_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15720,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01307t.gif",
+      "width": 150
+     },
+     {
+      "height": 510,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 72648,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01307r.jpg",
+      "width": 640
+     },
+     {
+      "height": 815,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 191882,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01307v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45185592,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01308u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10076,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01308_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13479,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01308t.gif",
+      "width": 150
+     },
+     {
+      "height": 512,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 51456,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01308r.jpg",
+      "width": 640
+     },
+     {
+      "height": 820,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 124634,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01308v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45446256,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01309u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9459,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01309_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13214,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01309t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 43399,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01309r.jpg",
+      "width": 512
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 105893,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01309v.jpg",
+      "width": 819
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44772172,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01310u.tif",
+      "width": 0
+     },
+     {
+      "height": 116,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10037,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01310_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 116,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12132,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01310t.gif",
+      "width": 150
+     },
+     {
+      "height": 496,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 47857,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01310r.jpg",
+      "width": 640
+     },
+     {
+      "height": 794,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 114580,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01310v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 46064316,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01311u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12049,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01311_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16076,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01311t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 89152,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01311r.jpg",
+      "width": 511
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 234119,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01311v.jpg",
+      "width": 817
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45521968,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01312u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12194,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01312_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16876,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01312t.gif",
+      "width": 150
+     },
+     {
+      "height": 511,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 84398,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01312r.jpg",
+      "width": 640
+     },
+     {
+      "height": 818,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 206865,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01312v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45288332,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01313u.tif",
+      "width": 0
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11411,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01313_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15322,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01313t.gif",
+      "width": 150
+     },
+     {
+      "height": 500,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 66291,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01313r.jpg",
+      "width": 640
+     },
+     {
+      "height": 800,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 158530,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01313v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 31192996,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01314u.tif",
+      "width": 0
+     },
+     {
+      "height": 110,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9457,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01314_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 110,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 11776,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01314t.gif",
+      "width": 150
+     },
+     {
+      "height": 469,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 40627,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01314r.jpg",
+      "width": 640
+     },
+     {
+      "height": 750,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 96115,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01314v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45083736,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01315u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11993,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01315_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15609,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01315t.gif",
+      "width": 150
+     },
+     {
+      "height": 515,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 72189,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01315r.jpg",
+      "width": 640
+     },
+     {
+      "height": 824,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 179998,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01315v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44946052,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01316u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10147,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01316_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13315,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01316t.gif",
+      "width": 150
+     },
+     {
+      "height": 504,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 51262,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01316r.jpg",
+      "width": 640
+     },
+     {
+      "height": 806,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 119542,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01316v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45286120,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01317u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10366,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01317_150px.jpg",
+      "width": 121
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14054,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01317t.gif",
+      "width": 121
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 62720,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01317r.jpg",
+      "width": 517
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 157354,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01317v.jpg",
+      "width": 827
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44848560,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01318u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10433,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01318_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13827,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01318t.gif",
+      "width": 150
+     },
+     {
+      "height": 505,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 48108,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01318r.jpg",
+      "width": 640
+     },
+     {
+      "height": 809,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 113142,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01318v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 46113576,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01319u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10652,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01319_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14061,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01319t.gif",
+      "width": 150
+     },
+     {
+      "height": 503,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 60017,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01319r.jpg",
+      "width": 640
+     },
+     {
+      "height": 805,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 149472,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01319v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22456544,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01320u.tif",
+      "width": 0
+     },
+     {
+      "height": 104,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9924,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01320_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 104,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13213,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01320t.gif",
+      "width": 150
+     },
+     {
+      "height": 445,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 56784,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01320r.jpg",
+      "width": 640
+     },
+     {
+      "height": 712,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 145744,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01320v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 46374404,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01321u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9684,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01321_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13859,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01321t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 58434,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01321r.jpg",
+      "width": 510
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 147354,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01321v.jpg",
+      "width": 817
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22302152,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01322u.tif",
+      "width": 0
+     },
+     {
+      "height": 122,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10033,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01322_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 122,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13981,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01322t.gif",
+      "width": 150
+     },
+     {
+      "height": 520,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 54592,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01322r.jpg",
+      "width": 640
+     },
+     {
+      "height": 832,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 140647,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01322v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 40190552,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01323u.tif",
+      "width": 0
+     },
+     {
+      "height": 108,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 8584,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01323_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 109,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12369,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01323t.gif",
+      "width": 150
+     },
+     {
+      "height": 463,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 38795,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01323r.jpg",
+      "width": 640
+     },
+     {
+      "height": 740,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 95101,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01323v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45782916,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01324u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9911,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01324_150px.jpg",
+      "width": 118
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14519,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01324t.gif",
+      "width": 118
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 54745,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01324r.jpg",
+      "width": 504
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 134541,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01324v.jpg",
+      "width": 806
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 46371440,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01325u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 13170,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01325_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 19574,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01325t.gif",
+      "width": 150
+     },
+     {
+      "height": 509,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 101593,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01325r.jpg",
+      "width": 640
+     },
+     {
+      "height": 814,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 261411,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01325v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45784844,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01326u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9526,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01326_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13164,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01326t.gif",
+      "width": 150
+     },
+     {
+      "height": 508,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 56617,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01326r.jpg",
+      "width": 640
+     },
+     {
+      "height": 812,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 140283,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01326v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45109656,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01327u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10692,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01327_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15964,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01327t.gif",
+      "width": 150
+     },
+     {
+      "height": 512,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 66164,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01327r.jpg",
+      "width": 640
+     },
+     {
+      "height": 819,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 167619,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01327v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45382400,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01328u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10495,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01328_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15651,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01328t.gif",
+      "width": 150
+     },
+     {
+      "height": 516,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 59742,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01328r.jpg",
+      "width": 640
+     },
+     {
+      "height": 826,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 151276,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01328v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 36250864,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01329u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11486,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01329_150px.jpg",
+      "width": 117
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16034,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01329t.gif",
+      "width": 117
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 77732,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01329r.jpg",
+      "width": 499
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 195234,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01329v.jpg",
+      "width": 799
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45127736,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01330u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10645,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01330_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16265,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01330t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 72069,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01330r.jpg",
+      "width": 514
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 183007,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01330v.jpg",
+      "width": 822
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45880068,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01331u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11292,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01331_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15756,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01331t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 80969,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01331r.jpg",
+      "width": 511
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 203096,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01331v.jpg",
+      "width": 818
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45616548,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01332u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10054,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01332_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15036,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01332t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 59019,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01332r.jpg",
+      "width": 506
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 148188,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01332v.jpg",
+      "width": 809
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45828768,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01333u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9937,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01333_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14425,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01333t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 59631,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01333r.jpg",
+      "width": 506
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 149422,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01333v.jpg",
+      "width": 810
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 46440812,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01334u.tif",
+      "width": 0
+     },
+     {
+      "height": 110,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9464,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01334_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 110,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12693,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01334t.gif",
+      "width": 150
+     },
+     {
+      "height": 471,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 51725,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01334r.jpg",
+      "width": 640
+     },
+     {
+      "height": 753,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 126744,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01334v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45427320,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01335u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10800,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01335_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15608,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01335t.gif",
+      "width": 150
+     },
+     {
+      "height": 510,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 82132,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01335r.jpg",
+      "width": 640
+     },
+     {
+      "height": 816,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 223526,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01335v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45571136,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01336u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 7878,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01336_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12245,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01336t.gif",
+      "width": 150
+     },
+     {
+      "height": 512,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 31742,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01336r.jpg",
+      "width": 640
+     },
+     {
+      "height": 819,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 76032,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01336v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45709668,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01337u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9801,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01337_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14566,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01337t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 49086,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01337r.jpg",
+      "width": 510
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 125492,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01337v.jpg",
+      "width": 817
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45459440,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01338u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11745,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01338_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16137,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01338t.gif",
+      "width": 150
+     },
+     {
+      "height": 505,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 77861,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01338r.jpg",
+      "width": 640
+     },
+     {
+      "height": 808,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 190868,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01338v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45248712,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01339u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11313,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01339_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15512,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01339t.gif",
+      "width": 150
+     },
+     {
+      "height": 506,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 70850,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01339r.jpg",
+      "width": 640
+     },
+     {
+      "height": 810,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 178715,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01339v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44413928,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01340u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9910,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01340_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13170,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01340t.gif",
+      "width": 150
+     },
+     {
+      "height": 502,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 56554,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01340r.jpg",
+      "width": 640
+     },
+     {
+      "height": 804,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 140053,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01340v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 42146648,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01341u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9846,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01341_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14166,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01341t.gif",
+      "width": 150
+     },
+     {
+      "height": 502,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 42125,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01341r.jpg",
+      "width": 640
+     },
+     {
+      "height": 803,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 93925,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01341v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45418524,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01342u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9618,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01342_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13091,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01342t.gif",
+      "width": 150
+     },
+     {
+      "height": 507,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 51190,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01342r.jpg",
+      "width": 640
+     },
+     {
+      "height": 811,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 123906,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01342v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44946080,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01343u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10970,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01343_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15420,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01343t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 68877,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01343r.jpg",
+      "width": 510
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 170449,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01343v.jpg",
+      "width": 817
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45735696,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01344u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11933,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01344_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 17078,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01344t.gif",
+      "width": 150
+     },
+     {
+      "height": 510,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 88052,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01344r.jpg",
+      "width": 640
+     },
+     {
+      "height": 815,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 223546,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01344v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45958820,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01345u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12032,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01345_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 17142,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01345t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 90323,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01345r.jpg",
+      "width": 512
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 231788,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01345v.jpg",
+      "width": 819
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45500180,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01346u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 13009,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01346_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 17421,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01346t.gif",
+      "width": 150
+     },
+     {
+      "height": 515,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 93752,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01346r.jpg",
+      "width": 640
+     },
+     {
+      "height": 824,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 229532,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01346v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45419636,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01347u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 13756,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01347_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 19064,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01347t.gif",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 144552,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01347r.jpg",
+      "width": 640
+     },
+     {
+      "height": 820,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 399044,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01347v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44948560,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01348u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9784,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01348_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13609,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01348t.gif",
+      "width": 150
+     },
+     {
+      "height": 512,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 55260,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01348r.jpg",
+      "width": 640
+     },
+     {
+      "height": 819,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 138684,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01348v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 41750840,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01349u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9184,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01349_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12765,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01349t.gif",
+      "width": 150
+     },
+     {
+      "height": 502,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 48534,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01349r.jpg",
+      "width": 640
+     },
+     {
+      "height": 804,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 125840,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01349v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 41314208,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01350u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10680,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01350_150px.jpg",
+      "width": 124
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15380,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01350t.gif",
+      "width": 124
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 63837,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01350r.jpg",
+      "width": 527
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 157140,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01350v.jpg",
+      "width": 843
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44114712,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01351u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10916,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01351_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14590,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01351t.gif",
+      "width": 150
+     },
+     {
+      "height": 505,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 74435,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01351r.jpg",
+      "width": 640
+     },
+     {
+      "height": 809,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 192136,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01351v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45095000,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01352u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11655,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01352_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 17496,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01352t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 85736,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01352r.jpg",
+      "width": 506
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 215425,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01352v.jpg",
+      "width": 809
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44229756,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01353u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10697,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01353_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13643,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01353t.gif",
+      "width": 150
+     },
+     {
+      "height": 511,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 70019,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01353r.jpg",
+      "width": 640
+     },
+     {
+      "height": 818,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 177202,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01353v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44883368,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01355u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11586,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01355_150px.jpg",
+      "width": 121
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16501,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01355t.gif",
+      "width": 121
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 81178,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01355r.jpg",
+      "width": 515
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 208806,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01355v.jpg",
+      "width": 824
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45538748,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01357u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11020,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01357_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16367,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01357t.gif",
+      "width": 150
+     },
+     {
+      "height": 518,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 77073,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01357r.jpg",
+      "width": 640
+     },
+     {
+      "height": 829,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 213342,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01357v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44967068,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01358u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10312,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01358_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13740,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01358t.gif",
+      "width": 150
+     },
+     {
+      "height": 510,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 59578,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01358r.jpg",
+      "width": 640
+     },
+     {
+      "height": 816,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 149966,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01358v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45168968,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01359u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12247,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01359_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16943,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01359t.gif",
+      "width": 150
+     },
+     {
+      "height": 509,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 84896,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01359r.jpg",
+      "width": 640
+     },
+     {
+      "height": 814,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 214356,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01359v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45754152,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01360u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10124,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01360_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14119,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01360t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 50966,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01360r.jpg",
+      "width": 510
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 122000,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01360v.jpg",
+      "width": 816
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45338796,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01361u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10683,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01361_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14416,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01361t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 63420,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01361r.jpg",
+      "width": 512
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 163571,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01361v.jpg",
+      "width": 819
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44067500,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01362u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10137,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01362_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14020,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01362t.gif",
+      "width": 150
+     },
+     {
+      "height": 510,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 67253,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01362r.jpg",
+      "width": 640
+     },
+     {
+      "height": 816,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 173411,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01362v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45403568,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01364u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11392,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01364_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15551,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01364t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 67202,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01364r.jpg",
+      "width": 509
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 163003,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01364v.jpg",
+      "width": 814
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44080700,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01365u.tif",
+      "width": 0
+     },
+     {
+      "height": 116,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11971,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01365_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 116,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16587,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01365t.gif",
+      "width": 150
+     },
+     {
+      "height": 495,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 88718,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01365r.jpg",
+      "width": 640
+     },
+     {
+      "height": 792,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 228190,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01365v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45216296,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01366u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11485,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01366_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15613,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01366t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 81110,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01366r.jpg",
+      "width": 511
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 213270,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01366v.jpg",
+      "width": 818
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45413060,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01367u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12908,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01367_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 17904,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01367t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 100762,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01367r.jpg",
+      "width": 506
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 250011,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01367v.jpg",
+      "width": 810
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45247556,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01368u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12295,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01368_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 17669,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01368t.gif",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 111779,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01368r.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 310567,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01368v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44822616,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01369u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11980,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01369_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 17238,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01369t.gif",
+      "width": 150
+     },
+     {
+      "height": 506,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 77880,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01369r.jpg",
+      "width": 640
+     },
+     {
+      "height": 810,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 185910,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01369v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44592668,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01370u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10228,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01370_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14089,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01370t.gif",
+      "width": 150
+     },
+     {
+      "height": 503,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 60601,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01370r.jpg",
+      "width": 640
+     },
+     {
+      "height": 805,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 151070,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01370v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 32693876,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01371u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9966,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01371_150px.jpg",
+      "width": 113
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12457,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01371t.gif",
+      "width": 113
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 55219,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01371r.jpg",
+      "width": 482
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 130548,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01371v.jpg",
+      "width": 771
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 43650620,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01372u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9895,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01372_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13814,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01372t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 59476,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01372r.jpg",
+      "width": 506
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 138223,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01372v.jpg",
+      "width": 809
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44339108,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01374u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9464,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01374_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12539,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01374t.gif",
+      "width": 150
+     },
+     {
+      "height": 506,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 52432,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01374r.jpg",
+      "width": 640
+     },
+     {
+      "height": 810,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 128538,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01374v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44869320,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01375u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10426,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01375_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13715,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01375t.gif",
+      "width": 150
+     },
+     {
+      "height": 506,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 58131,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01375r.jpg",
+      "width": 640
+     },
+     {
+      "height": 810,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 139772,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01375v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45091536,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01376u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10109,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01376_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13498,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01376t.gif",
+      "width": 150
+     },
+     {
+      "height": 504,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 62567,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01376r.jpg",
+      "width": 640
+     },
+     {
+      "height": 807,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 164361,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01376v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44959416,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01378u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9184,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01378_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12106,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01378t.gif",
+      "width": 150
+     },
+     {
+      "height": 505,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 50535,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01378r.jpg",
+      "width": 640
+     },
+     {
+      "height": 808,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 126613,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01378v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45085764,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01379u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9312,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01379_150px.jpg",
+      "width": 121
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13443,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01379t.gif",
+      "width": 121
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 54812,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01379r.jpg",
+      "width": 515
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 134733,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01379v.jpg",
+      "width": 825
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44277988,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01380u.tif",
+      "width": 0
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12972,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01380_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 18312,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01380t.gif",
+      "width": 150
+     },
+     {
+      "height": 500,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 112520,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01380r.jpg",
+      "width": 640
+     },
+     {
+      "height": 801,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 296833,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01380v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45033848,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01381u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10596,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01381_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15106,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01381t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 62903,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01381r.jpg",
+      "width": 509
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 156470,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01381v.jpg",
+      "width": 814
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 31612880,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01382u.tif",
+      "width": 0
+     },
+     {
+      "height": 99,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10588,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01382_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 98,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12885,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01382t.gif",
+      "width": 150
+     },
+     {
+      "height": 420,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 55075,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01382r.jpg",
+      "width": 640
+     },
+     {
+      "height": 673,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 128716,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01382v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45807708,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01383u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11212,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01383_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16536,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01383t.gif",
+      "width": 150
+     },
+     {
+      "height": 518,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 69441,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01383r.jpg",
+      "width": 640
+     },
+     {
+      "height": 829,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 173536,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01383v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45869588,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01384u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9405,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01384_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12932,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01384t.gif",
+      "width": 150
+     },
+     {
+      "height": 511,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 50407,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01384r.jpg",
+      "width": 640
+     },
+     {
+      "height": 818,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 126581,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01384v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45659724,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01385u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11693,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01385_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15627,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01385t.gif",
+      "width": 150
+     },
+     {
+      "height": 515,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 84337,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01385r.jpg",
+      "width": 640
+     },
+     {
+      "height": 824,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 216476,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01385v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44849180,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01386u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9160,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01386_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12582,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01386t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 43834,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01386r.jpg",
+      "width": 508
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 104984,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01386v.jpg",
+      "width": 812
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44896260,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01387u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9684,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01387_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13218,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01387t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 50650,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01387r.jpg",
+      "width": 509
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 126129,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01387v.jpg",
+      "width": 814
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44820440,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01388u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10040,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01388_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13711,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01388t.gif",
+      "width": 150
+     },
+     {
+      "height": 507,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 60272,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01388r.jpg",
+      "width": 640
+     },
+     {
+      "height": 811,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 157337,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01388v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45148640,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01389u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11686,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01389_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 17247,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01389t.gif",
+      "width": 150
+     },
+     {
+      "height": 511,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 85526,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01389r.jpg",
+      "width": 640
+     },
+     {
+      "height": 818,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 221906,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01389v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44732376,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01390u.tif",
+      "width": 0
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10433,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01390_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14049,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01390t.gif",
+      "width": 150
+     },
+     {
+      "height": 498,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 51725,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01390r.jpg",
+      "width": 640
+     },
+     {
+      "height": 797,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 122647,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01390v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44627172,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01391u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9800,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01391_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13892,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01391t.gif",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 45060,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01391r.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 107948,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01391v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44044428,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01392u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10616,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01392_150px.jpg",
+      "width": 117
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14892,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01392t.gif",
+      "width": 117
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 68738,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01392r.jpg",
+      "width": 501
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 167208,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01392v.jpg",
+      "width": 801
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45280880,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01393u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 8658,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01393_150px.jpg",
+      "width": 117
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12980,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01393t.gif",
+      "width": 117
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 35642,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01393r.jpg",
+      "width": 501
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 84443,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01393v.jpg",
+      "width": 801
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45500436,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01394u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9011,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01394_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13635,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01394t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 40401,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01394r.jpg",
+      "width": 514
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 93734,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01394v.jpg",
+      "width": 822
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44645644,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01395u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9031,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01395_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13407,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01395t.gif",
+      "width": 150
+     },
+     {
+      "height": 505,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 55013,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01395r.jpg",
+      "width": 640
+     },
+     {
+      "height": 808,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 132122,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01395v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44390060,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01396u.tif",
+      "width": 0
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10991,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01396_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 117,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15124,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01396t.gif",
+      "width": 150
+     },
+     {
+      "height": 499,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 66531,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01396r.jpg",
+      "width": 640
+     },
+     {
+      "height": 799,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 159631,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01396v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44880576,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01397u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11459,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01397_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15675,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01397t.gif",
+      "width": 150
+     },
+     {
+      "height": 509,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 77092,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01397r.jpg",
+      "width": 640
+     },
+     {
+      "height": 814,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 194805,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01397v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45141164,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01398u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9769,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01398_150px.jpg",
+      "width": 118
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13821,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01398t.gif",
+      "width": 118
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 57499,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01398r.jpg",
+      "width": 505
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 142962,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01398v.jpg",
+      "width": 808
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44996516,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01399u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9293,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01399_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13192,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01399t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 51422,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01399r.jpg",
+      "width": 506
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 125225,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01399v.jpg",
+      "width": 810
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45267948,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01400u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9667,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01400_150px.jpg",
+      "width": 118
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13326,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01400t.gif",
+      "width": 118
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 52180,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01400r.jpg",
+      "width": 504
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 132281,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01400v.jpg",
+      "width": 806
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44880868,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01401u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10742,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01401_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13992,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01401t.gif",
+      "width": 150
+     },
+     {
+      "height": 510,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 75606,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01401r.jpg",
+      "width": 640
+     },
+     {
+      "height": 816,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 198274,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01401v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45168552,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01402u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10519,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01402_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13494,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01402t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 57621,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01402r.jpg",
+      "width": 507
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 141074,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01402v.jpg",
+      "width": 812
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 46253672,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01403u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12527,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01403_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 18138,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01403t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 88101,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01403r.jpg",
+      "width": 513
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 212239,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01403v.jpg",
+      "width": 821
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44659784,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01404u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10890,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01404_150px.jpg",
+      "width": 118
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15295,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01404t.gif",
+      "width": 118
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 64774,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01404r.jpg",
+      "width": 503
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 168240,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01404v.jpg",
+      "width": 804
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45273416,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01405u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11002,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01405_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15588,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01405t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 68731,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01405r.jpg",
+      "width": 510
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 175884,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01405v.jpg",
+      "width": 816
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45143540,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01406u.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11418,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01406_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15669,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01406t.gif",
+      "width": 150
+     },
+     {
+      "height": 523,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 75041,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01406r.jpg",
+      "width": 640
+     },
+     {
+      "height": 837,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 190490,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01406v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45184328,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01407u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10484,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01407_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14325,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01407t.gif",
+      "width": 150
+     },
+     {
+      "height": 508,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 58149,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01407r.jpg",
+      "width": 640
+     },
+     {
+      "height": 812,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 141709,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01407v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45484280,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01408u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11538,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01408_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16503,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01408t.gif",
+      "width": 150
+     },
+     {
+      "height": 516,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 90921,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01408r.jpg",
+      "width": 640
+     },
+     {
+      "height": 825,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 247466,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01408v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45525288,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01409u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10774,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01409_150px.jpg",
+      "width": 121
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14853,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01409t.gif",
+      "width": 121
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 57756,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01409r.jpg",
+      "width": 518
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 140264,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01409v.jpg",
+      "width": 828
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44315232,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01410u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9071,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01410_150px.jpg",
+      "width": 118
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 12130,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01410t.gif",
+      "width": 118
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 39335,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01410r.jpg",
+      "width": 505
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 92849,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01410v.jpg",
+      "width": 808
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 25593488,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01411u.tif",
+      "width": 0
+     },
+     {
+      "height": 74,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 7574,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01411_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 74,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 8541,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01411t.gif",
+      "width": 150
+     },
+     {
+      "height": 316,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 27948,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01411r.jpg",
+      "width": 640
+     },
+     {
+      "height": 506,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 64032,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01411v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45344016,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01412u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 12116,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01412_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16879,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01412t.gif",
+      "width": 150
+     },
+     {
+      "height": 512,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 87846,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01412r.jpg",
+      "width": 640
+     },
+     {
+      "height": 819,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 223876,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01412v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44773764,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01413u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9200,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01413_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13658,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01413t.gif",
+      "width": 150
+     },
+     {
+      "height": 507,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 47070,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01413r.jpg",
+      "width": 640
+     },
+     {
+      "height": 811,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 126604,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01413v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45581480,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01414u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9427,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01414_150px.jpg",
+      "width": 120
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14618,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01414t.gif",
+      "width": 120
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 61963,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01414r.jpg",
+      "width": 510
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 161763,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01414v.jpg",
+      "width": 817
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45200420,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01415u.tif",
+      "width": 0
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9459,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01415_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 119,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14814,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01415t.gif",
+      "width": 150
+     },
+     {
+      "height": 509,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 60353,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01415r.jpg",
+      "width": 640
+     },
+     {
+      "height": 815,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 154686,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01415v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45683196,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01416u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9679,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01416_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13415,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01416t.gif",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 55738,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01416r.jpg",
+      "width": 509
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 136879,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01416v.jpg",
+      "width": 814
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 44678972,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01417u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9554,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01417_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13906,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01417t.gif",
+      "width": 150
+     },
+     {
+      "height": 511,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 54212,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01417r.jpg",
+      "width": 640
+     },
+     {
+      "height": 818,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 134612,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01417v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45060104,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01418u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 11611,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01418_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 16414,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01418t.gif",
+      "width": 150
+     },
+     {
+      "height": 514,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 93073,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01418r.jpg",
+      "width": 640
+     },
+     {
+      "height": 822,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 248630,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01418v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45398784,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01419u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10173,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01419_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 14432,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01419t.gif",
+      "width": 150
+     },
+     {
+      "height": 512,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 64676,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01419r.jpg",
+      "width": 640
+     },
+     {
+      "height": 819,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 167269,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01419v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45688784,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01420u.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 10435,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01420_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 15078,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01420t.gif",
+      "width": 150
+     },
+     {
+      "height": 511,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 75971,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01420r.jpg",
+      "width": 640
+     },
+     {
+      "height": 817,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 204936,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01420v.jpg",
+      "width": 1024
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 45089504,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/pplot/13700/13725/01421u.tif",
+      "width": 0
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 9829,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01421_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 118,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 13907,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01421t.gif",
+      "width": 150
+     },
+     {
+      "height": 505,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 50667,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01421r.jpg",
+      "width": 640
+     },
+     {
+      "height": 808,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 124350,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01421v.jpg",
+      "width": 1024
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297_150px.jpg",
+   "url": "https://www.loc.gov/resource/pplot.13725/"
+  }
+ ]
+}

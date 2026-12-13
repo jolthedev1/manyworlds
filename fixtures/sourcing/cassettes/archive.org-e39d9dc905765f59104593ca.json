@@ -1,0 +1,6029 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn790002.ca.archive.org",
+    "dir": "/0/items/FromDawn1937"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn790002.ca.archive.org",
+    "dir": "/0/items/FromDawn1937"
+   }
+  ]
+ },
+ "created": 1795411286,
+ "d1": "dn800309.us.archive.org",
+ "dir": "/0/items/FromDawn1937",
+ "files": [
+  {
+   "name": "FromDawn1937.asr.js",
+   "source": "original",
+   "format": "Unknown",
+   "mtime": "1472356875",
+   "size": "45439",
+   "md5": "06fff548323100a3d37abc67102ff90d",
+   "crc32": "dc979a1b",
+   "sha1": "c55a564436540fe7a7b1440f4ce5d11b3349554d"
+  },
+  {
+   "name": "FromDawn1937.asr.srt",
+   "source": "original",
+   "format": "SubRip",
+   "mtime": "1472356874",
+   "size": "4973",
+   "md5": "61fb4aa6b4e29f63cff713d228f9bc6e",
+   "crc32": "56a723b6",
+   "sha1": "151280a77bcad6872000952574d486f14f260d7f"
+  },
+  {
+   "name": "FromDawn1937.asr.vtt",
+   "source": "derivative",
+   "format": "Web Video Text Tracks",
+   "original": "FromDawn1937_intermediate_asr.json",
+   "mtime": "1691233957",
+   "size": "4764",
+   "md5": "663c7e833c0a873d293fcd70cb9f6d21",
+   "crc32": "76c74248",
+   "sha1": "e82c864d50b6742e331802967d455dab40b60cc3"
+  },
+  {
+   "name": "FromDawn1937.gif",
+   "source": "derivative",
+   "format": "Animated GIF",
+   "original": "FromDawn1937.mpeg",
+   "md5": "21a2ffb49322c58392df459e537f825e",
+   "mtime": "1227598096",
+   "size": "246565",
+   "crc32": "4ed3ed6c",
+   "sha1": "084daed45e551268f5c59f61285e35d1ec907009"
+  },
+  {
+   "name": "FromDawn1937.mp3",
+   "source": "derivative",
+   "bitrate": "64",
+   "length": "08:58",
+   "format": "MP3",
+   "original": "FromDawn1937.mpeg",
+   "mtime": "1472143649",
+   "size": "4309504",
+   "md5": "2a89bf8d735b8c3244205d3bb5ac9269",
+   "crc32": "b5508ec4",
+   "sha1": "9cc6cf69604d31bc97c83933a7eec224939c8567",
+   "height": "0",
+   "width": "0"
+  },
+  {
+   "name": "FromDawn1937.mp4",
+   "source": "derivative",
+   "format": "h.264",
+   "original": "FromDawn1937.mpeg",
+   "mtime": "1472145138",
+   "size": "56067708",
+   "md5": "d129336a80cd847bf1f4a1f9c7e260a2",
+   "crc32": "eb5981f9",
+   "sha1": "19fb2d1412808ef06fde69aa5418058123d582ab",
+   "length": "538.87",
+   "height": "480",
+   "width": "640"
+  },
+  {
+   "name": "FromDawn1937.mpeg",
+   "source": "original",
+   "format": "MPEG2",
+   "md5": "5ebf58ec9c967a5233362d82437f8d98",
+   "mtime": "1056399094",
+   "size": "248826514",
+   "crc32": "83c633da",
+   "sha1": "29b00fb14d15133e5428a7b2be25c264741d3b6f",
+   "length": "538.83",
+   "height": "480",
+   "width": "640"
+  },
+  {
+   "name": "FromDawn1937.ogv",
+   "source": "derivative",
+   "format": "Ogg Video",
+   "original": "FromDawn1937.mpeg",
+   "md5": "1b937c2e1d7a2a627b0325830ee6b3a9",
+   "mtime": "1227599696",
+   "size": "38544482",
+   "crc32": "e8444fea",
+   "sha1": "729c4dd577888cd4b39e2b0f8b730b29aa3aa535",
+   "length": "538.87",
+   "height": "304",
+   "width": "400"
+  },
+  {
+   "name": "FromDawn1937.png",
+   "source": "derivative",
+   "format": "PNG",
+   "original": "FromDawn1937.mp3",
+   "mtime": "1472145166",
+   "size": "11355",
+   "md5": "b3664488f063f53e13a758f8da0e5088",
+   "crc32": "a4150d88",
+   "sha1": "27883ad558e2f2cb6dbf0626de740501d15c07a0"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "187710a83663176e23fd64bfd312db1a",
+   "mtime": "1227597970",
+   "size": "1066",
+   "crc32": "bdf8f887",
+   "sha1": "53bcba813b9234e7e25462be77ce73e5dbd84724"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000030.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "c232cc3b34e8c27ee4d2d5a54af6c794",
+   "mtime": "1227597974",
+   "size": "3582",
+   "crc32": "9ee22d17",
+   "sha1": "699b453a9e27e94c17bdbad541aa949b8da8768d"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000060.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "12e4e096aea5e2a8d52b0d1246533a8f",
+   "mtime": "1227597978",
+   "size": "5582",
+   "crc32": "5d5b9fd",
+   "sha1": "a762e4f408eaf56a489fd2a9eb6a49a46818e25c"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000090.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "03515dbdad32a498f4316db3f5c05db3",
+   "mtime": "1227597982",
+   "size": "5445",
+   "crc32": "12c2fd79",
+   "sha1": "8bfb8e27dbdad13095bf7987329d60d50b2d19df"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000120.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "53b882c1bdd9b6d22988220361d34025",
+   "mtime": "1227597984",
+   "size": "5487",
+   "crc32": "20daf395",
+   "sha1": "b69bc24a99f3f01d13172e0f7ecb800373632c4c"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000150.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "a66ab8fa6b7fc239f4d109e68de200c6",
+   "mtime": "1227597986",
+   "size": "6596",
+   "crc32": "3550a829",
+   "sha1": "fc4b7f11e00a431dd8574eb8b67e575d56b8c189"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000180.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "e27c993733c9f09052cbc756add166f9",
+   "mtime": "1227597988",
+   "size": "7970",
+   "crc32": "2c8426bb",
+   "sha1": "13ceac7810d4fecbcc198962e8c8ccd662862158"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000210.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "9b2990b631a641bda26eec706684c82c",
+   "mtime": "1227597992",
+   "size": "8106",
+   "crc32": "1e07121f",
+   "sha1": "c6f068351f00fa6a945430908940c8c6263dab09"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000240.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "c9f24e0ec50350ba95279e9cbd83b9de",
+   "mtime": "1227597996",
+   "size": "7387",
+   "crc32": "d20ca157",
+   "sha1": "00b20163304d223990bc03cff0a2ca77dc335ebc"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000270.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "8b0c1da1a6cb8a90290c798d12f8515d",
+   "mtime": "1227598000",
+   "size": "7825",
+   "crc32": "bcccf20a",
+   "sha1": "19f4296ec0b258300361f97ff80a743a108ea7f1"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000300.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "b229b826c583690b397c2623d325194a",
+   "mtime": "1227598003",
+   "size": "5423",
+   "crc32": "61d9be8e",
+   "sha1": "607972f2785057f0508699bc482402d0427c5732"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000330.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "ee1742433c5f5520bb0551c44b96b61c",
+   "mtime": "1227598006",
+   "size": "8273",
+   "crc32": "73727321",
+   "sha1": "088db6c9473d47de41ad8b50cd3edbbca8bec9b1"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000360.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "a62a2c644cbf11a3a271c30417faad7e",
+   "mtime": "1227598009",
+   "size": "8228",
+   "crc32": "2a273a09",
+   "sha1": "3b3879a62df9473ff97f83c5fc60bbac77548234"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000390.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "ea1665076dff83500e26b98778e521df",
+   "mtime": "1227598011",
+   "size": "7943",
+   "crc32": "3f41142f",
+   "sha1": "8b182c9854b1fcd5e23a9540f4a9773c10b0fe16"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000420.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "e92c777ce31731cf2dd42080c9a03866",
+   "mtime": "1227598014",
+   "size": "9382",
+   "crc32": "23c543cd",
+   "sha1": "5cbecbbcbe8eb3349cc1514b5f83d4b2e32aed61"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000450.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "7f838721433881b45a709cc5fa7d5e73",
+   "mtime": "1227598018",
+   "size": "7055",
+   "crc32": "1da592cd",
+   "sha1": "e5f7ec4822f59aa97ec97b0a938dcbb047366a6a"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000480.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "366cbc7afd73467de93b44d986ae063c",
+   "mtime": "1227598022",
+   "size": "7648",
+   "crc32": "19dc0c37",
+   "sha1": "ebf21884dd81c395b0d51196855ad1f0bd3e9338"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000510.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "8b69e7144b40c36b4d3f6d8559d27dae",
+   "mtime": "1227598025",
+   "size": "7759",
+   "crc32": "333a259",
+   "sha1": "b189b715c5e097b284029e9a6c60501e0115187b"
+  },
+  {
+   "name": "FromDawn1937.thumbs/FromDawn1937_000540.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937.mpeg",
+   "md5": "25c4ed21b4d4e8b1f73bf54241e5bdda",
+   "mtime": "1227598029",
+   "size": "7135",
+   "crc32": "625c2dd2",
+   "sha1": "ffa810bc5864e24511a9ec530d7249c881e25ab4"
+  },
+  {
+   "name": "FromDawn1937_256kb.rm",
+   "source": "original",
+   "format": "256Kb Real Media",
+   "md5": "4a9bd61a4b935896c044c817e08b7511",
+   "mtime": "1056399128",
+   "size": "94163512",
+   "crc32": "9f82b696",
+   "sha1": "b43cc2db61275cbc1bc17fc39f1aa560bd6f36be",
+   "length": "540.55",
+   "height": "240",
+   "width": "320"
+  },
+  {
+   "name": "FromDawn1937_512kb.mp4",
+   "source": "derivative",
+   "format": "512Kb MPEG4",
+   "original": "FromDawn1937.mpeg",
+   "md5": "33f7cddf3078cfa55f167aef4618cfae",
+   "mtime": "1227599182",
+   "size": "38395982",
+   "crc32": "b11352ac",
+   "sha1": "cc42e0ded4aabc7224db6b251ecd1127a670144d",
+   "length": "538.87",
+   "height": "240",
+   "width": "320"
+  },
+  {
+   "name": "FromDawn1937_64kb.rm",
+   "source": "original",
+   "format": "64Kb Real Media",
+   "md5": "67ba61e1d312b170e9b7eafbf387d671",
+   "mtime": "1056399135",
+   "size": "39572967",
+   "crc32": "6b367ab5",
+   "sha1": "34d62a9a2a634d1157fd7f5a9be365a9e1655385",
+   "length": "541.02",
+   "height": "120",
+   "width": "160"
+  },
+  {
+   "name": "FromDawn1937_archive.torrent",
+   "source": "metadata",
+   "btih": "82799db7c92dcec7c29c001d7be58da82c0e90a0",
+   "mtime": "1704730285",
+   "size": "29509",
+   "md5": "c04e03e6f4e897f3a2812e47275267c0",
+   "crc32": "408bddc1",
+   "sha1": "a561bf34ade7670b9fb38faefac441caf1cf6a3d",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "FromDawn1937_edit.mp4",
+   "source": "original",
+   "format": "HiRes MPEG4",
+   "md5": "15b84bea2c772c310a2d1484fd43b64a",
+   "mtime": "1057823711",
+   "size": "145954010",
+   "crc32": "b9b8b041",
+   "sha1": "cd51cfc750375f7da1b6141ddaa93d7dac0b234d",
+   "length": "538.8",
+   "height": "240",
+   "width": "320"
+  },
+  {
+   "name": "FromDawn1937_files.xml",
+   "source": "metadata",
+   "format": "Metadata",
+   "md5": "8ca240056e445abbe6aec8b539c5ac82",
+   "summation": "md5"
+  },
+  {
+   "name": "FromDawn1937_intermediate_asr.json",
+   "source": "derivative",
+   "format": "Intermediate ASR JSON",
+   "original": "FromDawn1937_whisper_asr.json",
+   "mtime": "1691233866",
+   "size": "6026",
+   "md5": "862d860b645c2ee92bbc66f91d40eee1",
+   "crc32": "20cff01b",
+   "sha1": "9689b8246ba5b100a069b39a390059706ee27a5d"
+  },
+  {
+   "name": "FromDawn1937_meta.xml",
+   "source": "metadata",
+   "format": "Metadata",
+   "mtime": "1691234015",
+   "size": "26697",
+   "md5": "86e35cda1e550836cedad7dc5ae341b8",
+   "crc32": "325f00c1",
+   "sha1": "1c364d46b6da9b69e0d19546a582db78f15cf2c1"
+  },
+  {
+   "name": "FromDawn1937_reviews.xml",
+   "source": "metadata",
+   "format": "Metadata",
+   "mtime": "1704730278",
+   "size": "7744",
+   "md5": "b1bae7b6dca80a19c05075b46b987416",
+   "crc32": "61556e55",
+   "sha1": "59ea355ce209f6cf7148272571619c22c1ad24bb"
+  },
+  {
+   "name": "FromDawn1937_whisper_asr.json",
+   "source": "derivative",
+   "whisper_asr_module_version": "20230731.02",
+   "whisper_version": "20230314",
+   "whisper_model_name": "small.en",
+   "whisper_model_hash": "sha256:f953ad0fd29cacd07d5a9eda5624af0f6bcf2258be67c92b79389873d91e0872",
+   "asr_detected_lang": "en",
+   "asr_detected_lang_conf": "0.64322656393051",
+   "asr_transcribed_lang": "en",
+   "format": "Whisper ASR JSON",
+   "original": "FromDawn1937.mp4",
+   "mtime": "1691233760",
+   "size": "71383",
+   "md5": "43b89119a19a548d1f2f9688714bb021",
+   "crc32": "79e717a8",
+   "sha1": "22628d0c329d196c51f518883784464dbade5ece"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1691232628",
+   "size": "4711",
+   "md5": "ab1ea42f6283eabafcf379a6b779ae7f",
+   "crc32": "0935daba",
+   "sha1": "7ac05bf21cc1310f114252ec3ba027c02e43eff1",
+   "format": "Item Tile",
+   "rotation": "0"
+  }
+ ],
+ "files_count": 39,
+ "intermediate_asr": {
+  "language": "en",
+  "segments": [
+   {
+    "text": " [...]",
+    "start": 0.0,
+    "stop": 29.98,
+    "id": 0
+   },
+   {
+    "text": " Day breaks in the East and a mighty army rises. Not an army marching to",
+    "start": 33.78,
+    "stop": 40.78,
+    "id": 1
+   },
+   {
+    "text": " the deep and desolating roar of shells, but a mighty army of builders who go",
+    "start": 40.78,
+    "stop": 46.7,
+    "id": 2
+   },
+   {
+    "text": " forth accompanied by the whistles from America's greatest factories. While their",
+    "start": 46.7,
+    "stop": 52.66,
+    "id": 3
+   },
+   {
+    "text": " giant smoke stacks right across the skies, promise of a new prosperity in a land",
+    "start": 52.66,
+    "stop": 59.36,
+    "id": 4
+   },
+   {
+    "text": " where that prosperity brings a fuller life to every man who labors and who",
+    "start": 59.36,
+    "stop": 65.12,
+    "id": 5
+   },
+   {
+    "text": " serves. And as each builder marches forth to shape his destiny, tens of thousands",
+    "start": 65.12,
+    "stop": 71.68,
+    "id": 6
+   },
+   {
+    "text": " more go with him side by side, and so each one is multiplied. And thus America",
+    "start": 71.68,
+    "stop": 78.52,
+    "id": 7
+   },
+   {
+    "text": " has grown from",
+    "start": 78.52,
+    "stop": 80.22,
+    "id": 8
+   },
+   {
+    "text": " the each day",
+    "start": 80.22,
+    "stop": 86.8,
+    "id": 9
+   },
+   {
+    "text": " serving better, earning more, and building greater values than can be found in",
+    "start": 86.8,
+    "stop": 93.7,
+    "id": 10
+   },
+   {
+    "text": " any other nation of the world.",
+    "start": 93.7,
+    "stop": 96.06,
+    "id": 11
+   },
+   {
+    "text": " The clarion call of industry sounds good morning to America's manpower.",
+    "start": 134.28,
+    "stop": 140.2,
+    "id": 12
+   },
+   {
+    "text": " As dawn comes out of the quiet streets, the clans gather in a score of",
+    "start": 140.9,
+    "stop": 147.78,
+    "id": 13
+   },
+   {
+    "text": " cities. In thousands of homes, vigorous workmen rise to meet a new day and a new",
+    "start": 147.78,
+    "stop": 154.44,
+    "id": 14
+   },
+   {
+    "text": " opportunity. The morning sun stirs the nation's workmen, prompting them to their",
+    "start": 154.44,
+    "stop": 160.66,
+    "id": 15
+   },
+   {
+    "text": " posts of daily service. Follow the eastern sun as it rises on the homes of men",
+    "start": 160.66,
+    "stop": 167.26,
+    "id": 16
+   },
+   {
+    "text": " along the great Atlantic seaboard. The morning light over the plains has wake the",
+    "start": 167.26,
+    "stop": 172.7,
+    "id": 17
+   },
+   {
+    "text": " thousands who are off to enliven the factories of the vast Midwestern states. And",
+    "start": 172.7,
+    "stop": 179.08,
+    "id": 18
+   },
+   {
+    "text": " along the sunny shores of the Pacific, men are on their way to quicken the beat",
+    "start": 179.08,
+    "stop": 183.78,
+    "id": 19
+   },
+   {
+    "text": " of industry. In 12 great cities located in every region of the country, the",
+    "start": 183.78,
+    "stop": 190.7,
+    "id": 20
+   },
+   {
+    "text": " clans are gathering for the work of a new day. As the sun stretches fingers",
+    "start": 190.7,
+    "stop": 197.5,
+    "id": 21
+   },
+   {
+    "text": " of light across the pavements, the early morning sparkles with the",
+    "start": 197.5,
+    "stop": 202.04,
+    "id": 22
+   },
+   {
+    "text": " greeting of men to men.",
+    "start": 202.04,
+    "stop": 203.6,
+    "id": 23
+   },
+   {
+    "text": " On their way to factories in Flint and Atlanta, from Tarrytown to Oakland, the",
+    "start": 204.74,
+    "stop": 211.44,
+    "id": 24
+   },
+   {
+    "text": " neighborly workmen hail each other with the salute of fellowship. Along",
+    "start": 211.44,
+    "stop": 218.34,
+    "id": 25
+   },
+   {
+    "text": " the roads to the factories, tens of thousands begin to mass. They swell the",
+    "start": 218.34,
+    "stop": 224.9,
+    "id": 26
+   },
+   {
+    "text": " rising tide. Into the silent buildings close the lifestream. The",
+    "start": 224.9,
+    "stop": 231.68,
+    "id": 27
+   },
+   {
+    "text": " great producing units of the nation's mightiest manufacturing enterprise await.",
+    "start": 231.68,
+    "stop": 236.8,
+    "id": 28
+   },
+   {
+    "text": " Giant assembly plants begin to stir.",
+    "start": 237.92,
+    "stop": 241.56,
+    "id": 29
+   },
+   {
+    "text": " God is breaking in the sky, men to the work and marching. Hear the tramp of pure",
+    "start": 271.72,
+    "stop": 277.66,
+    "id": 30
+   },
+   {
+    "text": " the twerp, [...] along and sing the song of happiness complete. The rising sun",
+    "start": 277.66,
+    "stop": 284.4,
+    "id": 31
+   },
+   {
+    "text": " tells of a new day coming. Man must kill and might to work and go. This is glory.",
+    "start": 284.4,
+    "stop": 291.36,
+    "id": 32
+   },
+   {
+    "text": " The fields of industry are cloudy.",
+    "start": 292.76,
+    "stop": 296.76,
+    "id": 33
+   },
+   {
+    "text": " Hear the calm with the song. Everyone,",
+    "start": 296.76,
+    "stop": 302.52,
+    "id": 34
+   },
+   {
+    "text": " hallelujah night is gone. Halle right new morning.",
+    "start": 303.98,
+    "stop": 307.46,
+    "id": 35
+   },
+   {
+    "text": " [...] holds our faith, who holds our strength to start the day with a song in",
+    "start": 308.08,
+    "stop": 313.12,
+    "id": 36
+   },
+   {
+    "text": " their hearts, joy in the song, marching with the morning sun.",
+    "start": 313.12,
+    "stop": 319.46,
+    "id": 37
+   },
+   {
+    "text": " Marching with the morning",
+    "start": 320.76,
+    "stop": 327.3,
+    "id": 38
+   },
+   {
+    "text": " sun.",
+    "start": 327.3,
+    "stop": 329.24,
+    "id": 39
+   },
+   {
+    "text": " In every quarter of the country, in a dozen great cities, the bugle call of",
+    "start": 362.1,
+    "stop": 367.94,
+    "id": 40
+   },
+   {
+    "text": " industry has summoned the clan. Legions of craftsmen have joined to supply",
+    "start": 367.94,
+    "stop": 373.58,
+    "id": 41
+   },
+   {
+    "text": " transportation for a nation of individuals. Along the main current of the",
+    "start": 373.58,
+    "stop": 379.56,
+    "id": 42
+   },
+   {
+    "text": " assembly lines, light falls across men spreading to their stations.",
+    "start": 379.56,
+    "stop": 384.46,
+    "id": 43
+   },
+   {
+    "text": " The stillness of the factories breaks.",
+    "start": 387.54,
+    "stop": 390.54,
+    "id": 44
+   },
+   {
+    "text": " The tramp of many feet makes way for the rhythmic hum of",
+    "start": 400.42,
+    "stop": 405.14,
+    "id": 45
+   },
+   {
+    "text": " smooth spinning machinery.",
+    "start": 405.14,
+    "stop": 407.06,
+    "id": 46
+   },
+   {
+    "text": " Under the guidance of skilled workmen, comfort and speed and safety are built",
+    "start": 407.6,
+    "stop": 414.18,
+    "id": 47
+   },
+   {
+    "text": " into motor cars for all Americans. All that fine automobiles are made of,",
+    "start": 414.18,
+    "stop": 420.62,
+    "id": 48
+   },
+   {
+    "text": " all that the builders need is ready for assembly. America",
+    "start": 420.84,
+    "stop": 426.78,
+    "id": 49
+   },
+   {
+    "text": " is at work.",
+    "start": 426.78,
+    "stop": 428.38,
+    "id": 50
+   }
+  ]
+ },
+ "item_last_updated": 1704730285,
+ "item_size": 666421737,
+ "metadata": {
+  "mediatype": "movies",
+  "identifier": "FromDawn1937",
+  "publicdate": "2002-07-16 00:00:00",
+  "creator": "Handy (Jam) Organization",
+  "description": "This classic example of \"capitalist realism\" depicts a day in the life of Chevrolet workers in the U.S., while attempting to convince them that their own fortunes were inextricably linked to the fortunes of General Motors.",
+  "date": "1937",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+  "color": "B&W",
+  "sound": "Sd",
+  "collection": "prelinger",
+  "title": "From Dawn to Sunset (Part I)",
+  "addeddate": "2002-07-16 00:00:00",
+  "sponsor": "Chevrolet Division, General Motors Corporation",
+  "pick": "0",
+  "runtime": "8:58",
+  "shotlist": "\"THIS PICTURE MAKES VIVID THE LIVES OF THE MEN & WOMEN WHO BUILD THE MODERN AUTOMOBILE. IT SHOWS THEM IN THE MORNING ON THEIR WAY TO WORK, AT WORK IN THE PLANTS & OFFICES, IN THE MARKET PLACES SHOPPING, & AT HOME IN THE PLEASANT EVENING HOURS.\"\n \n    Ken Smith reports: The closest an American sponsored film has ever come to a Soviet mass epic.  Featuring incredible narration, an exceptional score and beautiful photography, From Dawn To Sunset takes us through the average working day of a typical Chevrolet assembly plant employee.  \"The clarion of industry calls 'Good morning!' to America's manpower!\" the narrator cries.  \"Giant smoke stacks write across the skies promise of a new prosperity to every man who labors and serves!\"  This ennobling of the auto worker creates an amazing universe where socialist solidarity and unfettered capitalism march side by side toward...what?  The Chevrolet employees are supposed to be content with a steady job and enough money to feed the family; the megaprofits that G.M. executives made off these robotized legions of \"neighborly workmen\" are never addressed.  Beautifully made and a lot of fun to watch.  Is it mere coincidence that 1937 was the year that sit-down strikes forced G.M. to recognize the U.A.W.?\n\n  In 1937, just after the successful sitdown strike at Chevrolet, the company made this film about a typical \"day in the life\" of a composite Chevrolet worker. This film (which has a new resonance now as parent company General Motors continues to close plants and eliminate thousands of jobs) positioned workers as consumers, placing them in a relationship of symbiosis with the company for which they work and avoiding any mention of unions, class differences, or disharmony. It\u00d5s even richer as a document because it employs images that might be found in the Soviet cinema of the time; in Roland Marchand\u00d5s terms, this film might be called an example of \u00d2capitalist realism.\u00d3\n  The film, which seems to have been drawn in part from preexisting footage, presents Chevrolet's \"spin\" on labor relations. Throughout, it's a picture of harmony \u00d1 affectionate and loving family relations, fraternal affection between workers (some even march to work arm in arm), cordial relations between paymasters and workers, and friendly shopkeepers selling goods to those who enjoy the fruits of the full pay envelope. With an enthusiasm unusual in the United States during peacetime, an offscreen chorus even sings a song about the pleasures of going to work:\n\n \"Dawn is breaking in the sky,\n Men to their work are marching.\n Hear the tramp of feet\n That swing along and sing a song of happiness, of peace!\n In the east, a rising sun \u00d1 \n Tells of a new day coming.\n Men of skill and might to work are going, are going\n The wheels of industry are rolling.\n Here they come! Hear the song! Everyone!\n Hallelujah, night is gone,\n Hail to the bright new morning.\n Eager souls are there...to start the morning,\n With a song in the heart, joy in the soul,\n Marching in the morning sun!\" \n\n  All of this singing and celebration of consumption can't hide that a real power shift occurred in the United States during the sixteen months that passed between the release of Master Hands and From Dawn to Sunset. That change was the sitdown strikes at Flint and the growth of industrial unionism in the form of the CIO. The workers' victory at Flint stimulated union organization in most major industries and made labor a powerful economic force, ultimately leading to increased prosperity for millions of families, the Fifties economic boom, and the growth of suburbia.\n  From Dawn to Sunset shows workers arising, their morning ablutions, an epic treatment of the journey to work, crowds assembling and filing into factories and people on the job. In parallel, we see payday after payday, shopping at stores and markets; and later, evening recreation at bowling alleys, dancehalls and at the card table, and \"turning in\" for a night's sleep. To the tune of music with regional connotations, we see downtown skylines, landmarks, and food markets in each of these cities: Tarrytown and Buffalo, N.Y.; St. Louis and Kansas City, Mo.; Detroit and Flint, Mich.; Baltimore, Md.; Norwood (Cincinnati), Ohio; Atlanta, Ga.; Oakland, Calif. and Janesville, Wis.\n  Hey, what happened to the women? Aside from a couple of goodbye kisses in the morning and some shopping scenes, it looks as if Chevy workers live and work in an all-male world.\n\n\n00:01:40:00  Text scrolls over a silhouette of an industrial skyline\n00:02:45:00 CU Alarm clock [reads 5:55]. Clock is superimposed over houses\n00:02:54:00 LS Morning images of people opening windowshades; picking up milk from front steps all superimposed over footage of houses\n00:03:01:00 CU  Man washes face over sink; man shaves with a straight razor; man combs hair; eggs and bacon cooking in  skillet; all superimposed over footage of houses\n00:03:13:00 MS Man and woman at breakfast table eating\n00:03:17:00 MS Man and woman, seen from behind, kiss goodbye  at their front door. Man walks down front steps of his home.\n00:03:25:00 LS Man leaves his house carrying lunchpail; walks past bottle of milk on the porch\n00:03:27:00 LS Man lights cigarette on porch\n00:03:32:00 LS Man leaves house\n00:03:33:00 LS Man waves goodbye to child then walks toward his car in a garage\n00:03:35:00 LS Man leaves house, carrying lunchpail, and waves goodbye through \n00:03:56:00 LS Many more men leave houses and walk along sidewalks  together. \n00:04:02:00 LS Cars roll down the street in the same direction as the men on the sidewalks\n00:04:13:00 MS Car pulls out of driveway; small children on porch wave goodbye\n00:04:14:00 CU Small children, boy and girl, wave goodbye to their father\n00:04:22:00 LS Men head to work by two's and three's; as they get closer to work the clumps of men get larger.\n00:04:32:00 MS Men takes other man's arm.\n00:04:40:00 LS Crowds of men stream into work. \"Tarrytown, New  York\"  is superimposed on screen.\n00:04:47:00 LS Plant with \"Chevrolet\" sign\n00:04:53:00 LS Flint, Michigan Chevrolet plant; workers stream in\n00:05:00:00 LS Workers at Oakland, California plant\n00:05:13:00 LS Workers at Detroit, Michigan plant\n00:05:20:00 LS Workers enter building with tall Ionic columns\n00:05:23:00 MS Men go through revolving doors\n00:05:32:00 LS Atlanta, Georgia plant\n00:05:36:00 MS Men and women filing into work\n00:05:39:00 LS Buffalo, New York plant\n00:05:48:00 LS Jamesville, Wisconsin plant\n00:05:54:00 LS Norwood, Ohio plant\n00:05:56:00 MS Lower body only seen; many legs walking\n00:05:58:00 LS Kansas City, Missouri plant\n00:06:06:00 LS Baltimore, Maryland plant\n00:06:12:00 LS St. Louis, Missouri\n00:06:16:00 LS Looking down at workers from atop a factory\n00:06:39:00 LS Workers file into office with dozens of desks\n00:06:44:00 MS Workers punch in \n00:07:38:00 CU Steam whistles (various)\n00:07:48:00 MS Worker turns wheel\n00:07:52:00 MS Giant gear starts spinning\n00:07:53:00 CU  Hand reaches up to grab suspended power tool\n00:08:04:00 LS Assemblyline begins rolling\n00:08:22:00 MS Engines move down assembly line\n00:08:35:00 LS  Workers move fenders\n00:08:40:00 LS Workers install front ends\n00:08:42:00 LS Wheel hubs roll down tracks\n00:08:52:00 LS Worker installs wheels\n00:08:58:00 MS Body of car is lowered onto chassis\n00:09:16:00 LS Workers, like ants, surround cars and assemble them\n00:09:39:00 LS Workers holding large lights in their hands inspect cars\n00:09:48:00 CU Inspection of car's interior: dashboard and glove   compartment\n00:17:43:00 LS Lines of cars inspected by white-coated workers\n00:17:46:00 LS Cars exit a dozen garage doors in a line, simultaneously\n00:17:51:00 LS Cars park in giant parking lot.\n00:17:58:00 MS Man drives car into lot\n00:18:03:00 CU A row of front grilles of cars\n00:18:09:00 LS Looking down a row of cars parked front to back\n00:18:19:00 LS Many cars riding around lot\n00:18:22:00 MS Truck drives cars onto waiting railroad freight car\n00:18:26:00 LS Locomotive stopped in parking lot\n00:18:44:00 MS Automobiles being loaded onto railroad freight car\n00:18:55:00 MS Images of cars passing by are mirrored on the shiny trunks of rows of parked automobiles\n00:19:02:00 LS Camera pans rows of automobiles\n00:19:36:00 LS Cars are loaded onto trucks for transport\n00:19:53:00 LS Lines of railcars crisscross over lines of trucks hauling cars on road below\n00:19:58:00 CU Truck passes by with sign: \"CHOOSE CHEVROLET FOR QUALITY AT LOW COST\"\n00:20:00:00 CU Paychecks being distributed to masses of men\n00:20:42:00 MS Man in suit hands paychecks to clerical workers\n00:20:45:00 MS Man paying merchant for a small purchase\n00:20:48:00 MS Women buying clothing in department store\n00:20:49:00 LS Man being handed keys to new car; his family is standing around\n00:20:51:00 MS Man and woman buying refrigerator\n00:20:56:00 MS Woman buying produce\n00:20:57:00 MS Crowds of people on busy commercial street\n00:21:00:00 MS Man buys loaf of bread\n00:21:02:00 CU Bottle of milk; carton of ice cream; butter\n00:21:03:00 CU Woman buying groceries\n00:21:05:00 LS People in grocery store making purchases\n00:21:09:00 LS Crowds of people on busy commercial street\n00:21:13:00 CU Building engraved with the words \"NorthTarrytown\"\n00:21:15:00 LS Camera pans Tarrytown\n00:21:16:00 CU Sign \"SLEEPY HOLLOW MANOR\"\n00:21:21:00 CU Engraved stone reading: \"WASHINGTON IRVING 1783-1859 ESSAYIST POET\n00:21:23:00 LS Statue / memorial Washington Irving\n00:21:27:00 LS School building Tarrytown\n00:21:43:00 LS Workers in factory getting paid\n00:21:44:00 LS Grocery store exterior; sign reads \"Daniel Reeves\"\n00:21:47:00 MS People paying for groceries\n00:21:49:00 CU Hand (using metal scoop) scoops pasta from bins into paper bag\n00:21:49:00 MS Man buys food in Italian grocery store; large cheese hang on display \n00:21:51:00 MS  Bakery sign \"Yunger's Bakery\"\n00:21:53:00 CU Camera pans baked goods and pastry in window\n00:21:55:00 MS Clothing store with \"Clearance\" signs in window\n00:21:57:00 MS Man makes purchase in shirt store\n00:21:58:00 MS Man examines paintbrushes in hardware store\n00:22:00:00 MS Boy plays violin in music store; man nods and takes out wallet\n00:22:02:00 LS Aerial views of piers \n00:22:14:00 CU Francis Scott Key inscription in stone\n00:22:19:00 CU \"Baltimore\" inscribed in stone\n00:22:20:19 LS Tug boat on river; Baltimore skyline\n00:22:25:00 LS City scenes, Baltimore: trolleys, crowds, open-air markets\n00:22:40:00 LS Workers receiving paychecks\n00:22:43:00 CU Hand picks up an orange\n00:22:44:00 CU Hand makes change from cash register\n00:22:45:00 CU Hands select live crabs from bushels\n00:22:50:00 CU Hand selects live frog from vat (presumably for eating)\n00:22:53:00 CU Fish on display\n00:22:56:00 LS Street scenes\n00:22:58:00 CU Hand working with money\n00:23:00:00 MS Book store customer purchases books\n00:23:02:00 LS Children in lines on way to school\n00:23:09:00 MS Dad buys bicycle for boy\n00:23:11:00 MS Boy in scout uniform in scout store\n00:23:13:00 CU \"Buffalo\" sign in metal relief\n00:23:18:00 LS Buffalo scenes: bridge; skyline\n00:23:27:00 LS \"Washington Market\" customers strolling\n00:23:35:00 CU Sign \"Paymaster\"\n00:23:38:00 MS Lines of workers receive paychecks\n00:23:43:00 MS Woman makes purchase in food store\n00:23:47:00 LS Street scene in shopping district\n00:23:49:00 LS Salesman in furniture store points out bed to woman    customer\n00:23:51:00 MS Customers examine rug in store\n00:23:56:00 MS Man tries on leather bomber jacket in store\n00:23:57:00 MS Man tries on ear muffs in store\n00:23:58:00 MS Man tries on long leather jacket in store\n00:24:01:00 MS Man plays accordion in store\n00:24:14:00 CU Sign: Janesville\n00:24:18:00 LS Workers receive paychecks\n00:24:21:00 MS Men working at drafting table being handed check\n00:24:27:00 MS Food store\n00:24:29:00 CU Wisconsin cheddar cheese being sold\n00:24:32:00 LS Main street, shopping district\n00:24:39:00 LS Overhead shot, department store\n00:24:41:00 MS Man tries on cap in store\n00:24:42:00 MS Clerk shows lunchpail to man in store\n00:24:49:00 CU Ambassador bridge\n00:25:04:00 MS Lines of men being paid\n00:25:15:00 MS Shopping in food store\n00:25:16:00 LS Crowds shopping in department stores\n00:25:20:00 LS Man buying pitchfork in store\n00:25:22:00 LS People buying croquet mallet in store\n00:25:30:00 LS Bridge in Cincinnati\n00:25:33:00 LS City scenes in Cincinnati; buildings; trolleys\n00:25:55:00 MS Woman buying baked goods\n00:25:57:00 CU Butcher sawing large piece of meat with handsaw\n00:25:58:00 CU Steak placed on scale for weighing\n00:26:01:00 LS Shopping for linoleum; giant rolls of linoleum standing in store\n00:26:05:00 MS Shopping for coffee- and teapots\n00:26:09:00 MS Women workers make change using old-fashioned pneumatic tubes on string system\n00:26:10:00 MS Shopping for furniture\n00:26:14:00 LS Shopping for a piano\n00:26:20:00 CU \"Atlanta\" inscribed in stone\n00:26:21:00 CU Sign \"Georgia School of Technology\"\n00:26:29:00 LS Street scenes, Atlanta\n00:26:38:00 MS Workers receive paychecks\n00:26:44:00 MS Shopping in food stores\n00:26:48:00 CU Shopping basket filled with packaged food: Alaga corn syrup; grits; corn meal; Perkerson's\n\nDanger Lurks  AUTOMOBILES ASSEMBLY LINES FACTORIES INDUSTRY MEN WOMEN WORKERS LABOR CHEVROLET ADVERTISING DAILY LIFE COMMUTING TRAVEL TRAINS BUSES TRANSPORTATION OFFICES MARKETS FOOD SHOPPING RECREATION LEISURE SPORTS BOWLING HOMES HOUSES INTERIORS CHILDREN PARENTS Workers General Motors Automobiles (assembly) Crowds Mornings Alarm clocks Lines Factories Kisses Breakfast Montages Marches Socialist realism Bedrooms Houses and homes Streets (residential) Chevrolet Flint, Michigan Tarrytown, New York Cincinnati, Ohio Kansas City, Missouri Baltimore, Maryland Oakland, California Golden Gate Bridge Bridges Atlanta, Ga. Buffalo, N.Y. Food Markets Shopping Crabs Evenings Recreation Working-class life 1930s Depression (1930s) Harbors Rivers Cities (U.S.) (1930s) Capitalism Money Paychecks Payroll Dancing (feet) Feet (dancing) Drive-ins Restaurants Industry Manufacturing\nDay breaks in the East and a mighty army rises. Not an army marching to the deep and desolating roar of shells, but a mighty army of builders who go forth accompanied by the whistles from America's greatest factories - while their giant smokestacks write across the skies promise of a new prosperity in a land where that prosperity brings a fuller life to every man who labors and who serves. [Chevrolet Motor Division, General Motors Sales Corporation presents From Dawn to Sunset, produced by The Jam Handy Organization. bombast pretension capitalist realism propaganda main titles crawl]\nAnd as each builder marches forth to shape his destiny tens of thousands more go with him, side by side - and so each one is multiplied. And thus America has grown from the combined services of those who plan, create, and build - each day serving better, earning more, and building greater values than can be found in any other nation of the world. \n[alarm clocks waking up morning city symphonies montages alarms bells time houses tracking shots traveling shots milk washing ears shaving mirrors combing hair ablutions hygiene cleaning cleanliness stoves cooking breakfast eating couples goodbye spring kisses intimacy]\nThe clarion call of industry sounds good morning to America's manpower. As dawn comes out of the east, and spreads down the quiet streets, the clans gather in a score of cities. [walking commuting leaving home departure]\nIn thousands of homes, vigorous workmen rise to meet a new day and a new opportunity. The morning sun stirs the nation's workmen, prompting them to their posts of daily service. Follow the eastern sun as it rises on the homes of men along the great Atlantic seaboard. \nThe morning light over the plains has waked the thousands who are off to enliven the factories of the vast midwestern states and along the sunny shores of the Pacific men are on their way to quicken the beat of industry. In twelve great cities located in every region of the country the clans are gathering for the work of a new day. [lemmings children waving goodbye]\nAs the sun stretches fingers of light across the pavements, the early morning sparkles with the greeting of men to men. On their way to factories in Flint and Atlanta, from Tarrytown to Oakland, the neighborly workmen hail each other with the salute of fellowship. [Tarrytown, New York: Immortalized by Washington Irving's \"Sketch Book\" lemmings walking crowds buddies homosexuality gay]\nAlong the roads to the factories tens of thousands begin to mass. They swell the rising tide. Into the silent buildings flows the life stream. The great producing units of the nation's mightiest manufacturing enterprise awaits. The giant assembly plants begin to stir. [Flint, Michigan: The world's greatest automobile center Oakland, California: In the Great Bay district of the Pacific Coast]\n[white-collar workers white collar clerical clerks Detroit, Michigan: In the dynamic heart of the Central States. Atlanta, Georgia: In the heart of the old and new Dixie]\nDawn is breaking in the sky, men to their work are marching. Hear the tramp of feet that spring along and sing a song of happiness complete. In the east, the rising sun, tells of a new day coming. Men of skill and might to work are going, so going, the wheels of industry are going, here they come, hear the song, everyone. [white-collar workers white collar clerical clerks songs choruses capitalist realism Factories Buffalo, New York: On the frontier of the Empire State Janesville, Wisconsin: In the rich farm and dairylands of the lake country Norwood, Cincinnati, Ohio: In the beautiful Ohio Valley Kansas City, Missouri: Gateway to the plains and ranches of the Great West Baltimore, Maryland: Birthplace of The Star-Spangled Banner] \nHallelujah, night is gone, hail to the bright new morning. Eager souls are there, content to start the day with a song in their hearts, joy in their souls, marching with the morning sun! [St Louis, Missouri: On the mighty Mississippi, at the crossroads of America] \nMarching with the morning sun! [factory whistles steam whistles timeclocks time clocks lines masses workers desks offices punching in draftspeople draftsmen] \nIn every corner of the country, in a dozen great cities, the bugle call of industry has summoned the clan. Legions of craftsmen have joined to supply transportation for a nation of individuals. Along the main current of the assembly lines light falls across men spreading to their stations. The stillness of the factories breaks.\nThe tramp of many feet makes way for the rhythmic hum of smooth spinning machinery. Under the guidance of skilled workmen, comfort and speed and safety are built into motor cars for all America. All that fine automobiles are made of, all that the builders need, is ready for assembly. America is at work. [flywheels assembly lines power switches engines fenders final assembly wheels tires wipes body drop Chevrolets 1937]\n[final assembly inspection assembly lines]\n[cars exiting garages precision simultaneity simultaneous synchronized inventory loading coupes railroads trains boxcars transporters closing doors reflections montages]\nThe great automobile factories and the grounds encircling them are never empty. Like mighty reservoirs they feed the streams of cars along the highways. \nA million families call for motor cars. The work of men who make them is always in demand. America has a ready purse and gives eager acceptance to what the men of motors have built - and built well. [loading automobiles]\nFine materials, soundly assembled, and while a restless and never satisfied horizon calls, the new automobiles stream from the factories, spreading pleasure and speeding business all across the country. The destination? Everywhere, USA. [railroads trucks transporters]\n[We're in the Money payrolls paydays money checks wages hands workers foremen managers]\nAnd now a stream of paychecks flows to all the men who are building a million cars for the boulevards and highways of America. Tens of thousands of men, on one single payroll, have money for themselves and for their families to spend. [payrolls paydays money checks wages hands]\nMoney to spend for wholesome foods, for good clothes. Money for comforts and conveniences. Fresh buying power floods into all the stores of every community. New trade and new commerce have been created by the overflow of purses. [markets fruit groceries grocers salesmen shopping radios customers refrigerators shoppers bakeries bakers milk butter dairy products]\nAnd beyond the marketplaces, new wealth flourishes, and new prosperity grows. Prosperity greater than history has ever known. \n[Sleepy Hollow Manor Washington Irving 1783 - 1859, Essayist, Poet streets sidewalks North Tarrytown Hudson River Daniel Reeves Yunger's Bakery Levitans pastries violins music store paydays] \n[Francis Scott Key 1780 - 1848 Baltimore inner harbor monuments downtown streets paydays fruit cash registers crabs shellfish frogs fish bookstores schoolchildren crossing street children bicycle stores Boy Scouts of America] \n[Buffalo bridges Buffalo City Hall markets paydays workers downtown streets furniture stores carpet stores pneumatic tubes coats clothing stores earmuffs winter clothes accordions Washington Market Paymaster] \n[Janesville, Wisconsin towns Main Streets] \nOn Wisconsin, On Wisconsin, line up for your pay. On Wisconsin, shout out your name. [Chicago, Milwaukee, St. Paul, and Pacific Railroad railroad stations signs Wisconsin Factory paydays wages workers cheeses department stores hats]\n[Ambassador Bridge, Detroit, Michigan Cadillac Square city parks paydays workers wages pitchforks]\n[Caps 99 c bridges rivers Cincinnati Drive Carefully signs Art Deco Cincinnati Union Terminal railroad stations Carew Tower skyscrapers statues sculpture downtown streets paydays workers meat steaks butcher shops sawing linoleum stores teapots furniture stores sofas pianos music stores] \n[Atlanta Georgia School of Technology downtown streets Peachtree Street traffic factories paydays Alaga syrup Perkerson's Meal Grits Zaban's shopping arcades hats shoes pulleys jackets] \n[Kansas City Municipal Airport aerials Kansas City, Missouri Art Deco airfields airports downtown streets grain elevators paydays shopping watermelon corn fruit steaks beef clothes cloth textiles department stores lawnmowers] \nThere is a city on the rivershore, ol' Mississippi blowing past the door, hear the steamers whistle as they come in 'round the bend, roll on you Mississippi roll on, come you lazy steamer move on, clear that river here we come, lots of smoke boy, hear that engine humming, lordy. Take a look at that shore, soon I'll be with the folks I adore. Oh lordy, there's a spot, around that bend, that's my home. Come on you old man river come on, you roll on, you mississippi, roll on. [Welcome to St. Louis. Protect our citizens. Please observe traffic laws. Mayor Saint Louis, Missouri downtowns Mississippi River Cahokia signs steamboats paydays streets shopping sauerkraut pickled pig's feet pork cheese wurst frankfurters sausages cheese weighing girls doll carriages baby carriages perambulators tires fans]\nGolden Gate, o yeah comin to ya, Golden Gate, o yeah, sing hallelujah. Hear the sound (inaudible) the (inaudible), where every month is June, Golden Gate, o yeah, is smiling my way, just beyond the Lincoln Highway, going strong now, it won't be long now, open up that Golden Gate. [Oakland San Francisco California Bay Bridge San Pablo Avenue Oakland City Hall ferries Southern Pacific Santa Clara harbors ports piers waterfront Fisherman's Wharf paydays workers markets artichokes butter chicken shrimp fish deep sea crabs shellfish department stores vases clothes]\nThe pleasure of buying, the spreading of money, and the enjoyment of all the things paychecks can buy, are making happy all the thousands of families. \nAnd when the sun drops low at close of day, and the evening shadows lengthen all across the continent. The men return from work with the wind fresh in their faces. Each feels that his home is the best of places. and each in his heart is right. [heroic poses palm trees California homes bungalows Oakland workers returning home fathers daughters girls Oakland Tribune newspapers servitude removing Daddy's shoes teapots avocado fruit reading aloud drive-ins restaurants carhops] \nThen comes time for play, and friends, and recreation. [lakes boats dealing cards dancing legs bowling spare] \nAnd so across America, the thousands have worked today, and done their tasks well. And as the lights blink out, a day of work, a day of fulfillment, of happiness, and of peace, merges into the assurance of the fuller life, in the great American way. Lights out . . lights out . . . [piggyback rides reading closing books yawning alarm clocks bedtime undressing pillows lights babies bassinets sleeping] \nOne more perfect day is through. Lights off, lights out, shadows creep across the blue. The night has come upon you, so sleep sleep till morning greets the day. Lights out, lights out, sleep till morning greets the day. Sleep till morning greets the day! [The End end titles Chevrolet logo] \n\n<BR>",
+  "updatedate": "2005-01-13 09:36:44",
+  "updater": "simon c",
+  "country": "United States",
+  "subject": "Labor: 1930s;Consumerism;Automobiles: Manufacturing",
+  "numeric_id": "449",
+  "type": "MovingImage",
+  "proddate": "1937",
+  "collectionid": "19338a",
+  "backup_location": "ia903600_3",
+  "closed_captioning": "no",
+  "whisper_asr_module_version": "20230731.02",
+  "ccnum": "asr"
+ },
+ "reviews": [
+  {
+   "review_id": "307",
+   "reviewbody": "An idealistic portrayal of the \"typical work day\" of the typical worker at the Chevrolet plants in cities around the nation. First the all male workers kiss their wives goodbye and leave for work, while a chorus sings about \"the beginning of a perfect day\". Then they work for a little while (but not long). This \"typical work day\" happens to be payday, so there's a very long sequence of workers in each city where there's a Chevrolet plant getting paid and then going to the local stores and buying stuff. That's right\u00c3\u00c2\u00c3\u00c2for each city you see a \"Welcome to...\" sign, hear the city's anthem sung over a few shots of the city's main attractions, then you see long lines of workers at the Chevrolet plant getting paid (they all seem to be handed generic paychecks), then you see them shopping in the local stores and buying lots of stuff, with a heavy emphasis on local specialties (workers in Baltimore buy crabs, workers in Janesville, Wisconsin buy cheese, etc.). The final sequence shows the workers going home, saying \"hi\" to their wives and kids, and going to bed, while a chorus sings about their \"perfect\" lives and how happy they are. This film was made right after a big sitdown strike at Chevrolet which finally ushered in unions. That alone should tell you how realistic the film is. Of course, the filmmakers seem to conceive of \"perfection\" mainly in terms of shopping: the workers get paid! So they can, like, buy stuff! What more could they want? A capitalist dream, or nightmare, depending upon your point of view.\nRatings: Camp/Humor Value: ***. Weirdness: ***. Historical Interest: *****. Overall Rating: ***. Also available on Our Secret Century, Vol. 2: Capitalist Realism.",
+   "reviewtitle": "From Dawn to Sunset",
+   "reviewer": "Christine Hennig",
+   "reviewdate": "2002-10-29 00:00:00",
+   "createdate": "2002-10-29 00:00:00",
+   "stars": "3"
+  },
+  {
+   "reviewbody": "A movie which promises stgrongly then becomes a shill for the American Consumer, 'From Dawn To Sunset starts off Baraka Style, more accurately, Koyannaquatsi style, with americans waking up, going to work at their gm plants, getting ready etc. So far so good, while I was watching it, I was actually please this wasnt a repeat of 'Master Hands' where it was celebrating a birth of a car. This looked to me more about the people (again Koyanaquaatsi), but then this film COMPLETELY falls apart in the second half, where the film just gets obsessed with the fact that these men have all this money to spend! And it goes from city to city, as we watch men pick up their pay stub, and then going to spend it on stuff they can buy at their city. We repeat this cycle at least 10 times, and it began to get NNOYING after the first 5. It then finishes by going back to 'the man' at the end of his day, whether he plays at home, or goes out, and then finally back to bed. Somewhat dissapointing, this film could have been so much more.",
+   "reviewtitle": "How much for that accordion in the window?",
+   "stars": "3",
+   "reviewer": "Spuzz",
+   "createdate": "2005-05-16 18:35:29",
+   "reviewdate": "2005-05-16 18:35:29"
+  },
+  {
+   "reviewbody": "But definately for ME!  Yes folks, the pleasure of buying!  The spreading of money! And the enjoyment of all the things that paychecks can buy!  Chevrolet paychecks of course!  An awesome assemblage of auto factory, street, and retail scenes from the era.  A must-see for any auto enthusiast. Very highly polished with dramatic, hard hitting narratives, and loaded with sexist fun.\n\nPost-depression USA hits a peacetime boom of prosperity, and it's time to consume and be merry.  This wave of prosperity due to manufacturing of course, and the army of workers that head to the factories every morning.  We see the droves of men, acting as domestic pack mules, drivin from their homes every day to be nothing more than slaves to the consumer dollars they are required to bring home.  We see the droves of consuming women, partaking in the retail feeding frenzy like hogs at the trough.  Work you mindless fools!  Work like dogs to feed the hungry female consumption puppets!  Yes, it's a fuller life in the great \"American Way\".\n\nBut... but... what happened?  The factories are closed now.  Investment dollars go overseas, not to the USA worker. HEY!  Where's my job?  Where's my marraige?  Where's my house?  Yes Joe USA factory worker, this movie is over for you.  Without that paycheck, all you are now is a chump to dump.  Read the foreclosure notice, divorce papers, and restraining order and weep pal.  Oh, and if you still don't cough up, now you go to JAIL!  The NEW \"American Way\"!",
+   "reviewtitle": "Not for everybody.",
+   "stars": "5",
+   "reviewer": "autoguy",
+   "createdate": "2006-09-18 02:31:58",
+   "reviewdate": "2006-09-18 02:31:58"
+  },
+  {
+   "reviewbody": "Fun to watch as we ride our Tahoes off into the sunset.   Watch it to see what General Motors looked like before it went belly-up!",
+   "reviewtitle": "FUN TO WATCH",
+   "reviewer": "jazzfan",
+   "reviewdate": "2008-11-20 23:58:58",
+   "createdate": "2008-11-20 23:58:58",
+   "stars": "4"
+  },
+  {
+   "reviewbody": "Life used to be fun before the housing bubble burst.\n\n\nBOOBIES!!",
+   "reviewtitle": "The Good Old Days",
+   "reviewer": "Classic_TV_and_Radio_Fan",
+   "reviewdate": "2008-11-21 00:51:55",
+   "createdate": "2008-11-21 00:51:55",
+   "stars": "5"
+  },
+  {
+   "reviewbody": "Puff piece from the P.R. types. Year of the sit-down strike by the United Auto Workers in Flint Michigan. Police called in and used mega-force against the strikers. Life looked too good the\nworkers homes looked middleto-upper middle class to me. And lo and behold  they were all driving new Chevies! Kinda like the TV shows of today wherein everyone has ALL the upper middle class material stuff. GM was fighting it out with unions\nat the time. Shortly after the this 2nd World War\nled to a bonanza of Tank and Jeep building in their Chevy plants and much of the strife of the\n30s' was put aside. Many people of color moved north to take advantage of the less onerous hiring\npractices of the 1941-45 period for them and others of the lower classes it was an introduction to decent treatment and higher wages\nthat culminated in the the civil rights movement\nand the powerfull unions of the 50s' and 60s'. This film was MARCH OF TIME like it was almost as\nif the Corpporatists were trying to convince themselves that their system had not failed for a\nlot of.people.\nmethe auto workers",
+   "reviewtitle": "1937 Depression Year and nuthin but. Working class did'nt vote  against their own interests  the.",
+   "reviewer": "tribtower",
+   "reviewdate": "2013-06-20 00:46:02",
+   "createdate": "2013-06-20 00:46:02",
+   "stars": "3"
+  },
+  {
+   "reviewtitle": "Watch with caution!",
+   "reviewbody": "Contains ideas which may cause a left winger\u2019s hair to catch fire.",
+   "stars": "5",
+   "reviewer": "Lee Hull",
+   "reviewdate": "2024-01-08 16:11:09",
+   "createdate": "2024-01-08 16:11:09",
+   "reviewer_itemname": "@lee_hull"
+  }
+ ],
+ "server": "dn800309.us.archive.org",
+ "simplelists": {
+  "solo_manifest": {
+   "solo_manifest_dn800309": {
+    "sys_changed_by": {
+     "source": "task",
+     "task_id": "5438476512"
+    },
+    "sys_last_changed": "2026-06-14 13:59:20.532205"
+   }
+  }
+ },
+ "solo": true,
+ "uniq": 494780288,
+ "whisper_asr": {
+  "module-version": "20230731.02",
+  "data-type": "default whisper output",
+  "whisper-version": "20230314",
+  "source-file": "FromDawn1937.mp4",
+  "detected-languages": {
+   "model": {
+    "name": "small",
+    "hash": "sha256:9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794"
+   },
+   "data": [
+    [
+     "en",
+     0.6432265639305115
+    ],
+    [
+     "la",
+     0.13495883345603943
+    ],
+    [
+     "ru",
+     0.07746124267578125
+    ],
+    [
+     "ko",
+     0.015170753933489323
+    ],
+    [
+     "br",
+     0.013953912071883678
+    ],
+    [
+     "fr",
+     0.012795369140803814
+    ],
+    [
+     "nn",
+     0.011770470067858696
+    ],
+    [
+     "ja",
+     0.011728988029062748
+    ],
+    [
+     "pt",
+     0.009800197556614876
+    ],
+    [
+     "bg",
+     0.008194871246814728
+    ],
+    [
+     "nl",
+     0.007041148375719786
+    ],
+    [
+     "zh",
+     0.006935556884855032
+    ],
+    [
+     "de",
+     0.005328564904630184
+    ],
+    [
+     "pl",
+     0.005199457984417677
+    ],
+    [
+     "es",
+     0.004897167440503836
+    ],
+    [
+     "tr",
+     0.003866762388497591
+    ],
+    [
+     "cy",
+     0.003293112153187394
+    ],
+    [
+     "it",
+     0.0031286294106394053
+    ],
+    [
+     "cs",
+     0.0026142920833081007
+    ],
+    [
+     "hu",
+     0.002046708483248949
+    ],
+    [
+     "jw",
+     0.0017827634001150727
+    ],
+    [
+     "hi",
+     0.001552038243971765
+    ],
+    [
+     "vi",
+     0.0010784912155941129
+    ],
+    [
+     "te",
+     0.0009491908131167293
+    ],
+    [
+     "km",
+     0.0008969865157268941
+    ],
+    [
+     "ar",
+     0.0007800402818247676
+    ],
+    [
+     "haw",
+     0.0007712430669926107
+    ],
+    [
+     "fa",
+     0.0007260465063154697
+    ],
+    [
+     "el",
+     0.0007218137034215033
+    ],
+    [
+     "ro",
+     0.0007201676489785314
+    ],
+    [
+     "gl",
+     0.0006103903870098293
+    ],
+    [
+     "ur",
+     0.0004848057287745178
+    ],
+    [
+     "ca",
+     0.00040034193079918623
+    ],
+    [
+     "sa",
+     0.00037923429044894874
+    ],
+    [
+     "ml",
+     0.00036436569644138217
+    ],
+    [
+     "he",
+     0.0003569950058590621
+    ],
+    [
+     "ta",
+     0.00033781660022214055
+    ],
+    [
+     "sn",
+     0.00030511210206896067
+    ],
+    [
+     "sl",
+     0.00027870945632457733
+    ],
+    [
+     "bn",
+     0.00027015971136279404
+    ],
+    [
+     "fi",
+     0.00026846304535865784
+    ],
+    [
+     "hr",
+     0.0002508692559786141
+    ],
+    [
+     "th",
+     0.00024847203167155385
+    ],
+    [
+     "sv",
+     0.00021470061619766057
+    ],
+    [
+     "no",
+     0.00020770676201209426
+    ],
+    [
+     "tl",
+     0.00017317928723059595
+    ],
+    [
+     "id",
+     0.0001684156886767596
+    ],
+    [
+     "sk",
+     0.00013270317867863923
+    ],
+    [
+     "uk",
+     0.00012226705439388752
+    ],
+    [
+     "ms",
+     9.526836220175028e-05
+    ],
+    [
+     "mi",
+     8.511133637512103e-05
+    ],
+    [
+     "oc",
+     8.31218931125477e-05
+    ],
+    [
+     "sr",
+     7.569980516564101e-05
+    ],
+    [
+     "yo",
+     7.302188168978319e-05
+    ],
+    [
+     "yi",
+     5.8510831877356395e-05
+    ],
+    [
+     "bs",
+     5.394867912400514e-05
+    ],
+    [
+     "eu",
+     4.038651240989566e-05
+    ],
+    [
+     "hy",
+     3.7157504266360775e-05
+    ],
+    [
+     "sq",
+     3.7010697269579396e-05
+    ],
+    [
+     "si",
+     3.6229521356290206e-05
+    ],
+    [
+     "be",
+     3.194439705112018e-05
+    ],
+    [
+     "mn",
+     3.119411485386081e-05
+    ],
+    [
+     "ps",
+     3.0483883165288717e-05
+    ],
+    [
+     "mr",
+     2.6127092496608384e-05
+    ],
+    [
+     "lv",
+     2.321472675248515e-05
+    ],
+    [
+     "lt",
+     2.2079535483499058e-05
+    ],
+    [
+     "mk",
+     2.1776586436317302e-05
+    ],
+    [
+     "da",
+     1.868991785158869e-05
+    ],
+    [
+     "et",
+     1.7033891708706506e-05
+    ],
+    [
+     "bo",
+     1.5359573808382265e-05
+    ],
+    [
+     "my",
+     1.5039899153634906e-05
+    ],
+    [
+     "af",
+     1.2839598639402539e-05
+    ],
+    [
+     "ne",
+     1.1346196515660267e-05
+    ],
+    [
+     "is",
+     1.0876456144615076e-05
+    ],
+    [
+     "sw",
+     9.824204425967764e-06
+    ],
+    [
+     "ht",
+     7.951832230901346e-06
+    ],
+    [
+     "az",
+     7.6018441177438945e-06
+    ],
+    [
+     "ka",
+     7.3259134296677075e-06
+    ],
+    [
+     "sd",
+     7.324467333091889e-06
+    ],
+    [
+     "lo",
+     5.389558737078914e-06
+    ],
+    [
+     "kk",
+     5.071410669188481e-06
+    ],
+    [
+     "gu",
+     3.851504970953101e-06
+    ],
+    [
+     "as",
+     3.7761062685603974e-06
+    ],
+    [
+     "fo",
+     3.655072077890509e-06
+    ],
+    [
+     "kn",
+     3.3743115182005567e-06
+    ],
+    [
+     "pa",
+     3.075995664403308e-06
+    ],
+    [
+     "mt",
+     9.541520284983562e-07
+    ],
+    [
+     "ln",
+     6.598140203095681e-07
+    ],
+    [
+     "am",
+     2.64228702917535e-07
+    ],
+    [
+     "so",
+     1.3357768580135598e-07
+    ],
+    [
+     "tg",
+     5.335130737194049e-08
+    ],
+    [
+     "tt",
+     1.231404755941412e-08
+    ],
+    [
+     "su",
+     8.334104073526305e-09
+    ],
+    [
+     "tk",
+     7.448659467002017e-09
+    ],
+    [
+     "lb",
+     6.405451724589284e-09
+    ],
+    [
+     "ba",
+     6.088969772832797e-09
+    ],
+    [
+     "ha",
+     2.767638118683635e-09
+    ],
+    [
+     "uz",
+     7.283105785127475e-10
+    ],
+    [
+     "mg",
+     6.636556859618281e-10
+    ]
+   ]
+  },
+  "model": {
+   "name": "small.en",
+   "hash": "sha256:f953ad0fd29cacd07d5a9eda5624af0f6bcf2258be67c92b79389873d91e0872"
+  },
+  "data": {
+   "text": " covered only for three years. Day breaks in the East and a mighty army rises. Not an army marching to the deep and desolating roar of shells, but a mighty army of builders who go forth accompanied by the whistles from America's greatest factories. While their giant smoke stacks right across the skies, promise of a new prosperity in a land where that prosperity brings a fuller life to every man who labors and who serves. And as each builder marches forth to shape his destiny, tens of thousands more go with him side by side, and so each one is multiplied. And thus America has grown from the each day serving better, earning more, and building greater values than can be found in any other nation of the world. The clarion call of industry sounds good morning to America's manpower. As dawn comes out of the quiet streets, the clans gather in a score of cities. In thousands of homes, vigorous workmen rise to meet a new day and a new opportunity. The morning sun stirs the nation's workmen, prompting them to their posts of daily service. Follow the eastern sun as it rises on the homes of men along the great Atlantic seaboard. The morning light over the plains has wake the thousands who are off to enliven the factories of the vast Midwestern states. And along the sunny shores of the Pacific, men are on their way to quicken the beat of industry. In 12 great cities located in every region of the country, the clans are gathering for the work of a new day. As the sun stretches fingers of light across the pavements, the early morning sparkles with the greeting of men to men. On their way to factories in Flint and Atlanta, from Tarrytown to Oakland, the neighborly workmen hail each other with the salute of fellowship. Along the roads to the factories, tens of thousands begin to mass. They swell the rising tide. Into the silent buildings close the lifestream. The great producing units of the nation's mightiest manufacturing enterprise await. Giant assembly plants begin to stir. God is breaking in the sky, men to the work and marching. Hear the tramp of pure the twerp, this wing along and sing the song of happiness complete. The rising sun tells of a new day coming. Man must kill and might to work and go. This is glory. The fields of industry are cloudy. Hear the calm with the song. Everyone, hallelujah night is gone. Halle right new morning. He who holds our faith, who holds our strength to start the day with a song in their hearts, joy in the song, marching with the morning sun. Marching with the morning sun. In every quarter of the country, in a dozen great cities, the bugle call of industry has summoned the clan. Legions of craftsmen have joined to supply transportation for a nation of individuals. Along the main current of the assembly lines, light falls across men spreading to their stations. The stillness of the factories breaks. The tramp of many feet makes way for the rhythmic hum of smooth spinning machinery. Under the guidance of skilled workmen, comfort and speed and safety are built into motor cars for all Americans. All that fine automobiles are made of, all that the builders need is ready for assembly. America is at work.",
+   "segments": [
+    {
+     "id": 0,
+     "seek": 0,
+     "start": 0.0,
+     "end": 29.98,
+     "text": " covered only for three years.",
+     "tokens": [
+      50363,
+      5017,
+      691,
+      329,
+      1115,
+      812,
+      13,
+      50442
+     ],
+     "temperature": 1.0,
+     "avg_logprob": -3.467574800763811,
+     "compression_ratio": 0.8571428571428571,
+     "no_speech_prob": 0.4904303550720215,
+     "words": [
+      {
+       "word": " covered",
+       "start": 0.0,
+       "end": 21.0,
+       "probability": 4.6344480324478354e-06
+      },
+      {
+       "word": " only",
+       "start": 21.0,
+       "end": 29.98,
+       "probability": 0.0014154717791825533
+      },
+      {
+       "word": " for",
+       "start": 29.98,
+       "end": 29.98,
+       "probability": 0.017858397215604782
+      },
+      {
+       "word": " three",
+       "start": 29.98,
+       "end": 29.98,
+       "probability": 0.01621093414723873
+      },
+      {
+       "word": " years.",
+       "start": 29.98,
+       "end": 29.98,
+       "probability": 0.13659170269966125
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "seek": 0,
+     "start": 29.98,
+     "end": 29.98,
+     "text": "",
+     "tokens": [],
+     "temperature": 1.0,
+     "avg_logprob": -3.467574800763811,
+     "compression_ratio": 0.8571428571428571,
+     "no_speech_prob": 0.4904303550720215,
+     "words": []
+    },
+    {
+     "id": 2,
+     "seek": 2998,
+     "start": 33.78,
+     "end": 41.48,
+     "text": " Day breaks in the East and a mighty army rises. Not an army marching to the deep and",
+     "tokens": [
+      50363,
+      3596,
+      9457,
+      287,
+      262,
+      3687,
+      290,
+      257,
+      18680,
+      5428,
+      16736,
+      13,
+      1892,
+      281,
+      5428,
+      26409,
+      284,
+      262,
+      2769,
+      290,
+      50941
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.22828859090805054,
+     "compression_ratio": 1.5027624309392265,
+     "no_speech_prob": 0.02903968282043934,
+     "words": [
+      {
+       "word": " Day",
+       "start": 33.78,
+       "end": 34.54,
+       "probability": 0.42311710119247437
+      },
+      {
+       "word": " breaks",
+       "start": 34.54,
+       "end": 35.02,
+       "probability": 0.9792795777320862
+      },
+      {
+       "word": " in",
+       "start": 35.02,
+       "end": 35.46,
+       "probability": 0.9916483163833618
+      },
+      {
+       "word": " the",
+       "start": 35.46,
+       "end": 35.7,
+       "probability": 0.9910913109779358
+      },
+      {
+       "word": " East",
+       "start": 35.7,
+       "end": 36.0,
+       "probability": 0.44038107991218567
+      },
+      {
+       "word": " and",
+       "start": 36.0,
+       "end": 36.96,
+       "probability": 0.4682571291923523
+      },
+      {
+       "word": " a",
+       "start": 36.96,
+       "end": 37.06,
+       "probability": 0.8121541142463684
+      },
+      {
+       "word": " mighty",
+       "start": 37.06,
+       "end": 37.3,
+       "probability": 0.9874150156974792
+      },
+      {
+       "word": " army",
+       "start": 37.3,
+       "end": 37.66,
+       "probability": 0.9382707476615906
+      },
+      {
+       "word": " rises.",
+       "start": 37.66,
+       "end": 38.3,
+       "probability": 0.8531457185745239
+      },
+      {
+       "word": " Not",
+       "start": 39.26,
+       "end": 39.48,
+       "probability": 0.9895833730697632
+      },
+      {
+       "word": " an",
+       "start": 39.48,
+       "end": 39.68,
+       "probability": 0.9887461066246033
+      },
+      {
+       "word": " army",
+       "start": 39.68,
+       "end": 39.96,
+       "probability": 0.9924371838569641
+      },
+      {
+       "word": " marching",
+       "start": 39.96,
+       "end": 40.46,
+       "probability": 0.9934717416763306
+      },
+      {
+       "word": " to",
+       "start": 40.46,
+       "end": 40.78,
+       "probability": 0.9904274940490723
+      },
+      {
+       "word": " the",
+       "start": 40.78,
+       "end": 40.96,
+       "probability": 0.9968547821044922
+      },
+      {
+       "word": " deep",
+       "start": 40.96,
+       "end": 41.22,
+       "probability": 0.9973201155662537
+      },
+      {
+       "word": " and",
+       "start": 41.22,
+       "end": 41.48,
+       "probability": 0.9932311773300171
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "seek": 2998,
+     "start": 41.48,
+     "end": 48.28,
+     "text": " desolating roar of shells, but a mighty army of builders who go forth accompanied by the",
+     "tokens": [
+      50941,
+      748,
+      349,
+      803,
+      34532,
+      286,
+      19679,
+      11,
+      475,
+      257,
+      18680,
+      5428,
+      286,
+      31606,
+      508,
+      467,
+      6071,
+      11791,
+      416,
+      262,
+      51275
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.22828859090805054,
+     "compression_ratio": 1.5027624309392265,
+     "no_speech_prob": 0.02903968282043934,
+     "words": [
+      {
+       "word": " desolating",
+       "start": 41.48,
+       "end": 42.18,
+       "probability": 0.9204150438308716
+      },
+      {
+       "word": " roar",
+       "start": 42.18,
+       "end": 42.5,
+       "probability": 0.9774527549743652
+      },
+      {
+       "word": " of",
+       "start": 42.5,
+       "end": 42.84,
+       "probability": 0.9981719255447388
+      },
+      {
+       "word": " shells,",
+       "start": 42.84,
+       "end": 43.28,
+       "probability": 0.9756805896759033
+      },
+      {
+       "word": " but",
+       "start": 44.06,
+       "end": 44.4,
+       "probability": 0.9484145045280457
+      },
+      {
+       "word": " a",
+       "start": 44.4,
+       "end": 44.56,
+       "probability": 0.9968722462654114
+      },
+      {
+       "word": " mighty",
+       "start": 44.56,
+       "end": 44.86,
+       "probability": 0.9984232187271118
+      },
+      {
+       "word": " army",
+       "start": 44.86,
+       "end": 45.22,
+       "probability": 0.9962785840034485
+      },
+      {
+       "word": " of",
+       "start": 45.22,
+       "end": 45.48,
+       "probability": 0.9990197420120239
+      },
+      {
+       "word": " builders",
+       "start": 45.48,
+       "end": 45.94,
+       "probability": 0.9917569756507874
+      },
+      {
+       "word": " who",
+       "start": 45.94,
+       "end": 46.46,
+       "probability": 0.9004644751548767
+      },
+      {
+       "word": " go",
+       "start": 46.46,
+       "end": 46.7,
+       "probability": 0.9929089546203613
+      },
+      {
+       "word": " forth",
+       "start": 46.7,
+       "end": 47.12,
+       "probability": 0.9931708574295044
+      },
+      {
+       "word": " accompanied",
+       "start": 47.12,
+       "end": 47.72,
+       "probability": 0.8751835227012634
+      },
+      {
+       "word": " by",
+       "start": 47.72,
+       "end": 48.08,
+       "probability": 0.9988535642623901
+      },
+      {
+       "word": " the",
+       "start": 48.08,
+       "end": 48.28,
+       "probability": 0.9863887429237366
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "seek": 2998,
+     "start": 48.28,
+     "end": 55.6,
+     "text": " whistles from America's greatest factories. While their giant smoke stacks right across the skies,",
+     "tokens": [
+      51275,
+      32262,
+      829,
+      422,
+      2253,
+      338,
+      6000,
+      17590,
+      13,
+      2893,
+      511,
+      6175,
+      7523,
+      24285,
+      826,
+      1973,
+      262,
+      24091,
+      11,
+      51633
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.22828859090805054,
+     "compression_ratio": 1.5027624309392265,
+     "no_speech_prob": 0.02903968282043934,
+     "words": [
+      {
+       "word": " whistles",
+       "start": 48.28,
+       "end": 48.8,
+       "probability": 0.9924657940864563
+      },
+      {
+       "word": " from",
+       "start": 48.8,
+       "end": 49.44,
+       "probability": 0.9886781573295593
+      },
+      {
+       "word": " America's",
+       "start": 49.44,
+       "end": 50.22,
+       "probability": 0.9962272644042969
+      },
+      {
+       "word": " greatest",
+       "start": 50.22,
+       "end": 50.5,
+       "probability": 0.985028862953186
+      },
+      {
+       "word": " factories.",
+       "start": 50.5,
+       "end": 51.28,
+       "probability": 0.9365168213844299
+      },
+      {
+       "word": " While",
+       "start": 51.8,
+       "end": 52.4,
+       "probability": 0.9866112470626831
+      },
+      {
+       "word": " their",
+       "start": 52.4,
+       "end": 52.66,
+       "probability": 0.6748781204223633
+      },
+      {
+       "word": " giant",
+       "start": 52.66,
+       "end": 53.04,
+       "probability": 0.983857274055481
+      },
+      {
+       "word": " smoke",
+       "start": 53.04,
+       "end": 53.42,
+       "probability": 0.3877018988132477
+      },
+      {
+       "word": " stacks",
+       "start": 53.42,
+       "end": 53.92,
+       "probability": 0.9718001484870911
+      },
+      {
+       "word": " right",
+       "start": 53.92,
+       "end": 54.3,
+       "probability": 0.8541056513786316
+      },
+      {
+       "word": " across",
+       "start": 54.3,
+       "end": 54.7,
+       "probability": 0.9982081651687622
+      },
+      {
+       "word": " the",
+       "start": 54.7,
+       "end": 55.04,
+       "probability": 0.9977744221687317
+      },
+      {
+       "word": " skies,",
+       "start": 55.04,
+       "end": 55.6,
+       "probability": 0.9777741432189941
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "seek": 5560,
+     "start": 55.86,
+     "end": 63.76,
+     "text": " promise of a new prosperity in a land where that prosperity brings a fuller life to every man who",
+     "tokens": [
+      50363,
+      6991,
+      286,
+      257,
+      649,
+      19519,
+      287,
+      257,
+      1956,
+      810,
+      326,
+      19519,
+      6774,
+      257,
+      44757,
+      1204,
+      284,
+      790,
+      582,
+      508,
+      50769
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.16342677240786346,
+     "compression_ratio": 1.553191489361702,
+     "no_speech_prob": 0.021858863532543182,
+     "words": [
+      {
+       "word": " promise",
+       "start": 55.86,
+       "end": 56.54,
+       "probability": 0.7406085133552551
+      },
+      {
+       "word": " of",
+       "start": 56.54,
+       "end": 56.86,
+       "probability": 0.9959565997123718
+      },
+      {
+       "word": " a",
+       "start": 56.86,
+       "end": 56.98,
+       "probability": 0.9970294237136841
+      },
+      {
+       "word": " new",
+       "start": 56.98,
+       "end": 57.16,
+       "probability": 0.9982659220695496
+      },
+      {
+       "word": " prosperity",
+       "start": 57.16,
+       "end": 57.82,
+       "probability": 0.9965174198150635
+      },
+      {
+       "word": " in",
+       "start": 57.82,
+       "end": 58.92,
+       "probability": 0.5164629817008972
+      },
+      {
+       "word": " a",
+       "start": 58.92,
+       "end": 59.08,
+       "probability": 0.9923521876335144
+      },
+      {
+       "word": " land",
+       "start": 59.08,
+       "end": 59.36,
+       "probability": 0.995297372341156
+      },
+      {
+       "word": " where",
+       "start": 59.36,
+       "end": 59.66,
+       "probability": 0.9911389946937561
+      },
+      {
+       "word": " that",
+       "start": 59.66,
+       "end": 59.92,
+       "probability": 0.9938556551933289
+      },
+      {
+       "word": " prosperity",
+       "start": 59.92,
+       "end": 60.62,
+       "probability": 0.9856670498847961
+      },
+      {
+       "word": " brings",
+       "start": 60.62,
+       "end": 61.08,
+       "probability": 0.9956385493278503
+      },
+      {
+       "word": " a",
+       "start": 61.08,
+       "end": 61.32,
+       "probability": 0.9715541005134583
+      },
+      {
+       "word": " fuller",
+       "start": 61.32,
+       "end": 61.58,
+       "probability": 0.9935668110847473
+      },
+      {
+       "word": " life",
+       "start": 61.58,
+       "end": 61.98,
+       "probability": 0.9706629514694214
+      },
+      {
+       "word": " to",
+       "start": 61.98,
+       "end": 62.8,
+       "probability": 0.9464303851127625
+      },
+      {
+       "word": " every",
+       "start": 62.8,
+       "end": 63.12,
+       "probability": 0.9899002909660339
+      },
+      {
+       "word": " man",
+       "start": 63.12,
+       "end": 63.46,
+       "probability": 0.995979905128479
+      },
+      {
+       "word": " who",
+       "start": 63.46,
+       "end": 63.76,
+       "probability": 0.9900751709938049
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "seek": 5560,
+     "start": 63.76,
+     "end": 72.12,
+     "text": " labors and who serves. And as each builder marches forth to shape his destiny, tens of thousands more",
+     "tokens": [
+      50769,
+      2248,
+      669,
+      290,
+      508,
+      9179,
+      13,
+      843,
+      355,
+      1123,
+      27098,
+      36963,
+      6071,
+      284,
+      5485,
+      465,
+      22701,
+      11,
+      11192,
+      286,
+      4138,
+      517,
+      51187
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.16342677240786346,
+     "compression_ratio": 1.553191489361702,
+     "no_speech_prob": 0.021858863532543182,
+     "words": [
+      {
+       "word": " labors",
+       "start": 63.76,
+       "end": 64.28,
+       "probability": 0.9824410080909729
+      },
+      {
+       "word": " and",
+       "start": 64.28,
+       "end": 64.9,
+       "probability": 0.9774366021156311
+      },
+      {
+       "word": " who",
+       "start": 64.9,
+       "end": 65.12,
+       "probability": 0.9796381592750549
+      },
+      {
+       "word": " serves.",
+       "start": 65.12,
+       "end": 65.62,
+       "probability": 0.8837104439735413
+      },
+      {
+       "word": " And",
+       "start": 66.78,
+       "end": 66.78,
+       "probability": 0.9298432469367981
+      },
+      {
+       "word": " as",
+       "start": 66.78,
+       "end": 67.0,
+       "probability": 0.9812408089637756
+      },
+      {
+       "word": " each",
+       "start": 67.0,
+       "end": 67.22,
+       "probability": 0.9960237741470337
+      },
+      {
+       "word": " builder",
+       "start": 67.22,
+       "end": 67.64,
+       "probability": 0.9893524646759033
+      },
+      {
+       "word": " marches",
+       "start": 67.64,
+       "end": 68.14,
+       "probability": 0.9749197363853455
+      },
+      {
+       "word": " forth",
+       "start": 68.14,
+       "end": 68.56,
+       "probability": 0.9727688431739807
+      },
+      {
+       "word": " to",
+       "start": 68.56,
+       "end": 68.86,
+       "probability": 0.9814586043357849
+      },
+      {
+       "word": " shape",
+       "start": 68.86,
+       "end": 69.12,
+       "probability": 0.9965716600418091
+      },
+      {
+       "word": " his",
+       "start": 69.12,
+       "end": 69.34,
+       "probability": 0.992088258266449
+      },
+      {
+       "word": " destiny,",
+       "start": 69.34,
+       "end": 69.88,
+       "probability": 0.9965546131134033
+      },
+      {
+       "word": " tens",
+       "start": 70.86,
+       "end": 70.94,
+       "probability": 0.9284705519676208
+      },
+      {
+       "word": " of",
+       "start": 70.94,
+       "end": 71.18,
+       "probability": 0.9992203712463379
+      },
+      {
+       "word": " thousands",
+       "start": 71.18,
+       "end": 71.68,
+       "probability": 0.9972001314163208
+      },
+      {
+       "word": " more",
+       "start": 71.68,
+       "end": 72.12,
+       "probability": 0.9966884255409241
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "seek": 5560,
+     "start": 72.12,
+     "end": 85.58,
+     "text": " go with him side by side, and so each one is multiplied. And thus America has grown from the",
+     "tokens": [
+      51187,
+      467,
+      351,
+      683,
+      1735,
+      416,
+      1735,
+      11,
+      290,
+      523,
+      1123,
+      530,
+      318,
+      33096,
+      13,
+      843,
+      4145,
+      2253,
+      468,
+      7334,
+      422,
+      262,
+      51603
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.16342677240786346,
+     "compression_ratio": 1.553191489361702,
+     "no_speech_prob": 0.021858863532543182,
+     "words": [
+      {
+       "word": " go",
+       "start": 72.12,
+       "end": 72.44,
+       "probability": 0.9905737042427063
+      },
+      {
+       "word": " with",
+       "start": 72.44,
+       "end": 72.64,
+       "probability": 0.9991559982299805
+      },
+      {
+       "word": " him",
+       "start": 72.64,
+       "end": 72.9,
+       "probability": 0.9967039227485657
+      },
+      {
+       "word": " side",
+       "start": 72.9,
+       "end": 73.44,
+       "probability": 0.8410792350769043
+      },
+      {
+       "word": " by",
+       "start": 73.44,
+       "end": 73.74,
+       "probability": 0.9008030891418457
+      },
+      {
+       "word": " side,",
+       "start": 73.74,
+       "end": 74.28,
+       "probability": 0.9988372921943665
+      },
+      {
+       "word": " and",
+       "start": 74.5,
+       "end": 75.06,
+       "probability": 0.9874770641326904
+      },
+      {
+       "word": " so",
+       "start": 75.06,
+       "end": 75.34,
+       "probability": 0.9974204301834106
+      },
+      {
+       "word": " each",
+       "start": 75.34,
+       "end": 75.56,
+       "probability": 0.981990396976471
+      },
+      {
+       "word": " one",
+       "start": 75.56,
+       "end": 75.92,
+       "probability": 0.9977072477340698
+      },
+      {
+       "word": " is",
+       "start": 75.92,
+       "end": 76.14,
+       "probability": 0.9952232241630554
+      },
+      {
+       "word": " multiplied.",
+       "start": 76.14,
+       "end": 76.7,
+       "probability": 0.9482414722442627
+      },
+      {
+       "word": " And",
+       "start": 77.74,
+       "end": 77.92,
+       "probability": 0.9886004328727722
+      },
+      {
+       "word": " thus",
+       "start": 77.92,
+       "end": 78.14,
+       "probability": 0.9762881994247437
+      },
+      {
+       "word": " America",
+       "start": 78.14,
+       "end": 78.52,
+       "probability": 0.8092799186706543
+      },
+      {
+       "word": " has",
+       "start": 78.52,
+       "end": 78.98,
+       "probability": 0.9984444975852966
+      },
+      {
+       "word": " grown",
+       "start": 78.98,
+       "end": 79.4,
+       "probability": 0.9983235001564026
+      },
+      {
+       "word": " from",
+       "start": 79.4,
+       "end": 80.22,
+       "probability": 0.9395439028739929
+      },
+      {
+       "word": " the",
+       "start": 80.22,
+       "end": 85.58,
+       "probability": 0.9987978935241699
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "seek": 8558,
+     "start": 85.58,
+     "end": 94.32,
+     "text": " each day serving better, earning more, and building greater values than can be found in any other",
+     "tokens": [
+      50369,
+      1123,
+      1110,
+      7351,
+      1365,
+      11,
+      13748,
+      517,
+      11,
+      290,
+      2615,
+      3744,
+      3815,
+      621,
+      460,
+      307,
+      1043,
+      287,
+      597,
+      584,
+      50795
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.3216556351760338,
+     "compression_ratio": 1.2421052631578948,
+     "no_speech_prob": 0.00930389016866684,
+     "words": [
+      {
+       "word": " each",
+       "start": 85.58,
+       "end": 86.4,
+       "probability": 0.32229140400886536
+      },
+      {
+       "word": " day",
+       "start": 86.4,
+       "end": 86.8,
+       "probability": 0.9979129433631897
+      },
+      {
+       "word": " serving",
+       "start": 86.8,
+       "end": 87.32,
+       "probability": 0.9529468417167664
+      },
+      {
+       "word": " better,",
+       "start": 87.32,
+       "end": 87.88,
+       "probability": 0.9959049820899963
+      },
+      {
+       "word": " earning",
+       "start": 88.44,
+       "end": 88.8,
+       "probability": 0.9987083673477173
+      },
+      {
+       "word": " more,",
+       "start": 88.8,
+       "end": 89.28,
+       "probability": 0.9994934797286987
+      },
+      {
+       "word": " and",
+       "start": 89.76,
+       "end": 90.16,
+       "probability": 0.9985464215278625
+      },
+      {
+       "word": " building",
+       "start": 90.16,
+       "end": 90.54,
+       "probability": 0.9989809393882751
+      },
+      {
+       "word": " greater",
+       "start": 90.54,
+       "end": 91.04,
+       "probability": 0.9971821308135986
+      },
+      {
+       "word": " values",
+       "start": 91.04,
+       "end": 91.7,
+       "probability": 0.9860761761665344
+      },
+      {
+       "word": " than",
+       "start": 91.7,
+       "end": 92.42,
+       "probability": 0.9541109204292297
+      },
+      {
+       "word": " can",
+       "start": 92.42,
+       "end": 92.74,
+       "probability": 0.9989171028137207
+      },
+      {
+       "word": " be",
+       "start": 92.74,
+       "end": 93.02,
+       "probability": 0.9991739392280579
+      },
+      {
+       "word": " found",
+       "start": 93.02,
+       "end": 93.42,
+       "probability": 0.9997416138648987
+      },
+      {
+       "word": " in",
+       "start": 93.42,
+       "end": 93.7,
+       "probability": 0.9979177117347717
+      },
+      {
+       "word": " any",
+       "start": 93.7,
+       "end": 94.0,
+       "probability": 0.99949049949646
+      },
+      {
+       "word": " other",
+       "start": 94.0,
+       "end": 94.32,
+       "probability": 0.9993143081665039
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "seek": 8558,
+     "start": 94.32,
+     "end": 96.06,
+     "text": " nation of the world.",
+     "tokens": [
+      50795,
+      3277,
+      286,
+      262,
+      995,
+      13,
+      50877
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.3216556351760338,
+     "compression_ratio": 1.2421052631578948,
+     "no_speech_prob": 0.00930389016866684,
+     "words": [
+      {
+       "word": " nation",
+       "start": 94.32,
+       "end": 94.78,
+       "probability": 0.9960610270500183
+      },
+      {
+       "word": " of",
+       "start": 94.78,
+       "end": 95.44,
+       "probability": 0.996416449546814
+      },
+      {
+       "word": " the",
+       "start": 95.44,
+       "end": 95.62,
+       "probability": 0.999563992023468
+      },
+      {
+       "word": " world.",
+       "start": 95.62,
+       "end": 96.06,
+       "probability": 0.9980680346488953
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "seek": 11558,
+     "start": 134.28,
+     "end": 144.24,
+     "text": " The clarion call of industry sounds good morning to America's manpower. As dawn comes out of the",
+     "tokens": [
+      50363,
+      383,
+      10212,
+      295,
+      869,
+      286,
+      2831,
+      5238,
+      922,
+      3329,
+      284,
+      2253,
+      338,
+      44803,
+      13,
+      1081,
+      17577,
+      2058,
+      503,
+      286,
+      262,
+      51707
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.13137609759966531,
+     "compression_ratio": 1.0909090909090908,
+     "no_speech_prob": 0.07655403763055801,
+     "words": [
+      {
+       "word": " The",
+       "start": 134.28,
+       "end": 135.32,
+       "probability": 0.6845713257789612
+      },
+      {
+       "word": " clarion",
+       "start": 135.32,
+       "end": 135.9,
+       "probability": 0.9405444264411926
+      },
+      {
+       "word": " call",
+       "start": 135.9,
+       "end": 136.26,
+       "probability": 0.9663078188896179
+      },
+      {
+       "word": " of",
+       "start": 136.26,
+       "end": 136.5,
+       "probability": 0.9969356060028076
+      },
+      {
+       "word": " industry",
+       "start": 136.5,
+       "end": 137.02,
+       "probability": 0.982787013053894
+      },
+      {
+       "word": " sounds",
+       "start": 137.02,
+       "end": 137.62,
+       "probability": 0.9795234203338623
+      },
+      {
+       "word": " good",
+       "start": 137.62,
+       "end": 137.94,
+       "probability": 0.9717389941215515
+      },
+      {
+       "word": " morning",
+       "start": 137.94,
+       "end": 138.38,
+       "probability": 0.9846329689025879
+      },
+      {
+       "word": " to",
+       "start": 138.38,
+       "end": 139.06,
+       "probability": 0.9665985107421875
+      },
+      {
+       "word": " America's",
+       "start": 139.06,
+       "end": 139.68,
+       "probability": 0.9928672015666962
+      },
+      {
+       "word": " manpower.",
+       "start": 139.68,
+       "end": 140.2,
+       "probability": 0.9007415771484375
+      },
+      {
+       "word": " As",
+       "start": 140.9,
+       "end": 141.38,
+       "probability": 0.9941346049308777
+      },
+      {
+       "word": " dawn",
+       "start": 141.38,
+       "end": 141.64,
+       "probability": 0.9783655405044556
+      },
+      {
+       "word": " comes",
+       "start": 141.64,
+       "end": 142.0,
+       "probability": 0.9971269965171814
+      },
+      {
+       "word": " out",
+       "start": 142.0,
+       "end": 142.26,
+       "probability": 0.9981517195701599
+      },
+      {
+       "word": " of",
+       "start": 142.26,
+       "end": 144.24,
+       "probability": 0.9911279678344727
+      },
+      {
+       "word": " the",
+       "start": 144.24,
+       "end": 144.24,
+       "probability": 0.9986224174499512
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "seek": 14424,
+     "start": 144.24,
+     "end": 151.6,
+     "text": " quiet streets, the clans gather in a score of cities. In thousands of homes, vigorous workmen",
+     "tokens": [
+      50363,
+      5897,
+      6483,
+      11,
+      262,
+      38501,
+      6431,
+      287,
+      257,
+      4776,
+      286,
+      4736,
+      13,
+      554,
+      4138,
+      286,
+      5682,
+      11,
+      31543,
+      670,
+      3653,
+      50733
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.10053701533211602,
+     "compression_ratio": 1.5449735449735449,
+     "no_speech_prob": 0.27118223905563354,
+     "words": [
+      {
+       "word": " quiet",
+       "start": 144.24,
+       "end": 144.54,
+       "probability": 0.8436409831047058
+      },
+      {
+       "word": " streets,",
+       "start": 144.54,
+       "end": 145.2,
+       "probability": 0.9727320671081543
+      },
+      {
+       "word": " the",
+       "start": 145.86,
+       "end": 145.94,
+       "probability": 0.9767360687255859
+      },
+      {
+       "word": " clans",
+       "start": 145.94,
+       "end": 146.34,
+       "probability": 0.9796364307403564
+      },
+      {
+       "word": " gather",
+       "start": 146.34,
+       "end": 146.8,
+       "probability": 0.9835694432258606
+      },
+      {
+       "word": " in",
+       "start": 146.8,
+       "end": 147.06,
+       "probability": 0.9967402815818787
+      },
+      {
+       "word": " a",
+       "start": 147.06,
+       "end": 147.2,
+       "probability": 0.987373411655426
+      },
+      {
+       "word": " score",
+       "start": 147.2,
+       "end": 147.56,
+       "probability": 0.9650774002075195
+      },
+      {
+       "word": " of",
+       "start": 147.56,
+       "end": 147.78,
+       "probability": 0.9970455765724182
+      },
+      {
+       "word": " cities.",
+       "start": 147.78,
+       "end": 148.12,
+       "probability": 0.943213939666748
+      },
+      {
+       "word": " In",
+       "start": 149.2,
+       "end": 149.38,
+       "probability": 0.984995424747467
+      },
+      {
+       "word": " thousands",
+       "start": 149.38,
+       "end": 149.8,
+       "probability": 0.9891756176948547
+      },
+      {
+       "word": " of",
+       "start": 149.8,
+       "end": 150.02,
+       "probability": 0.9993287324905396
+      },
+      {
+       "word": " homes,",
+       "start": 150.02,
+       "end": 150.5,
+       "probability": 0.9902485013008118
+      },
+      {
+       "word": " vigorous",
+       "start": 150.78,
+       "end": 151.04,
+       "probability": 0.9962278604507446
+      },
+      {
+       "word": " workmen",
+       "start": 151.04,
+       "end": 151.6,
+       "probability": 0.9865727722644806
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "seek": 14424,
+     "start": 151.6,
+     "end": 159.92,
+     "text": " rise to meet a new day and a new opportunity. The morning sun stirs the nation's workmen, prompting",
+     "tokens": [
+      50733,
+      4485,
+      284,
+      1826,
+      257,
+      649,
+      1110,
+      290,
+      257,
+      649,
+      3663,
+      13,
+      383,
+      3329,
+      4252,
+      11240,
+      82,
+      262,
+      3277,
+      338,
+      670,
+      3653,
+      11,
+      21550,
+      51153
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.10053701533211602,
+     "compression_ratio": 1.5449735449735449,
+     "no_speech_prob": 0.27118223905563354,
+     "words": [
+      {
+       "word": " rise",
+       "start": 151.6,
+       "end": 152.08,
+       "probability": 0.9934415817260742
+      },
+      {
+       "word": " to",
+       "start": 152.08,
+       "end": 152.44,
+       "probability": 0.9987925291061401
+      },
+      {
+       "word": " meet",
+       "start": 152.44,
+       "end": 152.62,
+       "probability": 0.99826580286026
+      },
+      {
+       "word": " a",
+       "start": 152.62,
+       "end": 152.76,
+       "probability": 0.9969865679740906
+      },
+      {
+       "word": " new",
+       "start": 152.76,
+       "end": 152.94,
+       "probability": 0.9993513226509094
+      },
+      {
+       "word": " day",
+       "start": 152.94,
+       "end": 153.28,
+       "probability": 0.9988214373588562
+      },
+      {
+       "word": " and",
+       "start": 153.28,
+       "end": 154.12,
+       "probability": 0.8234542012214661
+      },
+      {
+       "word": " a",
+       "start": 154.12,
+       "end": 154.26,
+       "probability": 0.9838420152664185
+      },
+      {
+       "word": " new",
+       "start": 154.26,
+       "end": 154.44,
+       "probability": 0.9997242093086243
+      },
+      {
+       "word": " opportunity.",
+       "start": 154.44,
+       "end": 155.1,
+       "probability": 0.9990562796592712
+      },
+      {
+       "word": " The",
+       "start": 155.98,
+       "end": 156.2,
+       "probability": 0.9905277490615845
+      },
+      {
+       "word": " morning",
+       "start": 156.2,
+       "end": 156.48,
+       "probability": 0.8158975839614868
+      },
+      {
+       "word": " sun",
+       "start": 156.48,
+       "end": 156.9,
+       "probability": 0.9777798652648926
+      },
+      {
+       "word": " stirs",
+       "start": 156.9,
+       "end": 157.68,
+       "probability": 0.9909773170948029
+      },
+      {
+       "word": " the",
+       "start": 157.68,
+       "end": 157.84,
+       "probability": 0.9965489506721497
+      },
+      {
+       "word": " nation's",
+       "start": 157.84,
+       "end": 158.38,
+       "probability": 0.9591497182846069
+      },
+      {
+       "word": " workmen,",
+       "start": 158.38,
+       "end": 158.94,
+       "probability": 0.9863399565219879
+      },
+      {
+       "word": " prompting",
+       "start": 159.48,
+       "end": 159.92,
+       "probability": 0.9978123903274536
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "seek": 14424,
+     "start": 159.92,
+     "end": 167.76,
+     "text": " them to their posts of daily service. Follow the eastern sun as it rises on the homes of men along",
+     "tokens": [
+      51153,
+      606,
+      284,
+      511,
+      6851,
+      286,
+      4445,
+      2139,
+      13,
+      7281,
+      262,
+      10183,
+      4252,
+      355,
+      340,
+      16736,
+      319,
+      262,
+      5682,
+      286,
+      1450,
+      1863,
+      51539
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.10053701533211602,
+     "compression_ratio": 1.5449735449735449,
+     "no_speech_prob": 0.27118223905563354,
+     "words": [
+      {
+       "word": " them",
+       "start": 159.92,
+       "end": 160.24,
+       "probability": 0.9987344145774841
+      },
+      {
+       "word": " to",
+       "start": 160.24,
+       "end": 160.48,
+       "probability": 0.9964166879653931
+      },
+      {
+       "word": " their",
+       "start": 160.48,
+       "end": 160.66,
+       "probability": 0.9969081282615662
+      },
+      {
+       "word": " posts",
+       "start": 160.66,
+       "end": 161.0,
+       "probability": 0.9535677433013916
+      },
+      {
+       "word": " of",
+       "start": 161.0,
+       "end": 161.32,
+       "probability": 0.9980295300483704
+      },
+      {
+       "word": " daily",
+       "start": 161.32,
+       "end": 161.62,
+       "probability": 0.9988013505935669
+      },
+      {
+       "word": " service.",
+       "start": 161.62,
+       "end": 162.1,
+       "probability": 0.802649199962616
+      },
+      {
+       "word": " Follow",
+       "start": 163.32,
+       "end": 163.92,
+       "probability": 0.9910923838615417
+      },
+      {
+       "word": " the",
+       "start": 163.92,
+       "end": 164.18,
+       "probability": 0.9984419941902161
+      },
+      {
+       "word": " eastern",
+       "start": 164.18,
+       "end": 164.5,
+       "probability": 0.734056830406189
+      },
+      {
+       "word": " sun",
+       "start": 164.5,
+       "end": 164.96,
+       "probability": 0.9920375347137451
+      },
+      {
+       "word": " as",
+       "start": 164.96,
+       "end": 165.2,
+       "probability": 0.9697861075401306
+      },
+      {
+       "word": " it",
+       "start": 165.2,
+       "end": 165.38,
+       "probability": 0.9977008700370789
+      },
+      {
+       "word": " rises",
+       "start": 165.38,
+       "end": 165.8,
+       "probability": 0.9981400966644287
+      },
+      {
+       "word": " on",
+       "start": 165.8,
+       "end": 166.1,
+       "probability": 0.9939451813697815
+      },
+      {
+       "word": " the",
+       "start": 166.1,
+       "end": 166.26,
+       "probability": 0.9988572597503662
+      },
+      {
+       "word": " homes",
+       "start": 166.26,
+       "end": 166.66,
+       "probability": 0.9976785778999329
+      },
+      {
+       "word": " of",
+       "start": 166.66,
+       "end": 166.86,
+       "probability": 0.9980554580688477
+      },
+      {
+       "word": " men",
+       "start": 166.86,
+       "end": 167.26,
+       "probability": 0.9923830628395081
+      },
+      {
+       "word": " along",
+       "start": 167.26,
+       "end": 167.76,
+       "probability": 0.9917365908622742
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "seek": 16776,
+     "start": 167.76,
+     "end": 174.36,
+     "text": " the great Atlantic seaboard. The morning light over the plains has wake the thousands who are off",
+     "tokens": [
+      50363,
+      262,
+      1049,
+      10596,
+      384,
+      397,
+      11953,
+      13,
+      383,
+      3329,
+      1657,
+      625,
+      262,
+      36149,
+      468,
+      7765,
+      262,
+      4138,
+      508,
+      389,
+      572,
+      50689
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.11358632323562458,
+     "compression_ratio": 1.6008403361344539,
+     "no_speech_prob": 0.024796603247523308,
+     "words": [
+      {
+       "word": " the",
+       "start": 167.76,
+       "end": 167.98,
+       "probability": 0.3675769865512848
+      },
+      {
+       "word": " great",
+       "start": 167.98,
+       "end": 168.24,
+       "probability": 0.5500804781913757
+      },
+      {
+       "word": " Atlantic",
+       "start": 168.24,
+       "end": 168.68,
+       "probability": 0.9799171090126038
+      },
+      {
+       "word": " seaboard.",
+       "start": 168.68,
+       "end": 169.34,
+       "probability": 0.9472014307975769
+      },
+      {
+       "word": " The",
+       "start": 170.3,
+       "end": 170.38,
+       "probability": 0.9797080159187317
+      },
+      {
+       "word": " morning",
+       "start": 170.38,
+       "end": 170.66,
+       "probability": 0.9942893981933594
+      },
+      {
+       "word": " light",
+       "start": 170.66,
+       "end": 170.98,
+       "probability": 0.9964830875396729
+      },
+      {
+       "word": " over",
+       "start": 170.98,
+       "end": 171.2,
+       "probability": 0.9910793900489807
+      },
+      {
+       "word": " the",
+       "start": 171.2,
+       "end": 171.38,
+       "probability": 0.9972754120826721
+      },
+      {
+       "word": " plains",
+       "start": 171.38,
+       "end": 171.86,
+       "probability": 0.9336406588554382
+      },
+      {
+       "word": " has",
+       "start": 171.86,
+       "end": 172.16,
+       "probability": 0.990217387676239
+      },
+      {
+       "word": " wake",
+       "start": 172.16,
+       "end": 172.4,
+       "probability": 0.3315638303756714
+      },
+      {
+       "word": " the",
+       "start": 172.4,
+       "end": 172.7,
+       "probability": 0.7645477056503296
+      },
+      {
+       "word": " thousands",
+       "start": 172.7,
+       "end": 173.26,
+       "probability": 0.9745732545852661
+      },
+      {
+       "word": " who",
+       "start": 173.26,
+       "end": 173.94,
+       "probability": 0.9229307174682617
+      },
+      {
+       "word": " are",
+       "start": 173.94,
+       "end": 174.1,
+       "probability": 0.9926596283912659
+      },
+      {
+       "word": " off",
+       "start": 174.1,
+       "end": 174.36,
+       "probability": 0.9616673588752747
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "seek": 16776,
+     "start": 174.36,
+     "end": 181.02,
+     "text": " to enliven the factories of the vast Midwestern states. And along the sunny shores of the Pacific,",
+     "tokens": [
+      50689,
+      284,
+      551,
+      75,
+      1469,
+      262,
+      17590,
+      286,
+      262,
+      5909,
+      7215,
+      14197,
+      2585,
+      13,
+      843,
+      1863,
+      262,
+      27737,
+      29963,
+      286,
+      262,
+      8211,
+      11,
+      51029
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.11358632323562458,
+     "compression_ratio": 1.6008403361344539,
+     "no_speech_prob": 0.024796603247523308,
+     "words": [
+      {
+       "word": " to",
+       "start": 174.36,
+       "end": 174.62,
+       "probability": 0.9841334819793701
+      },
+      {
+       "word": " enliven",
+       "start": 174.62,
+       "end": 175.14,
+       "probability": 0.9883065223693848
+      },
+      {
+       "word": " the",
+       "start": 175.14,
+       "end": 175.38,
+       "probability": 0.9886416792869568
+      },
+      {
+       "word": " factories",
+       "start": 175.38,
+       "end": 175.9,
+       "probability": 0.9759421348571777
+      },
+      {
+       "word": " of",
+       "start": 175.9,
+       "end": 176.1,
+       "probability": 0.9894111752510071
+      },
+      {
+       "word": " the",
+       "start": 176.1,
+       "end": 176.22,
+       "probability": 0.9914196729660034
+      },
+      {
+       "word": " vast",
+       "start": 176.22,
+       "end": 176.6,
+       "probability": 0.9969022274017334
+      },
+      {
+       "word": " Midwestern",
+       "start": 176.6,
+       "end": 177.32,
+       "probability": 0.8114921748638153
+      },
+      {
+       "word": " states.",
+       "start": 177.32,
+       "end": 177.82,
+       "probability": 0.7706348896026611
+      },
+      {
+       "word": " And",
+       "start": 178.98,
+       "end": 179.08,
+       "probability": 0.9658439755439758
+      },
+      {
+       "word": " along",
+       "start": 179.08,
+       "end": 179.36,
+       "probability": 0.9807327389717102
+      },
+      {
+       "word": " the",
+       "start": 179.36,
+       "end": 179.58,
+       "probability": 0.9942613840103149
+      },
+      {
+       "word": " sunny",
+       "start": 179.58,
+       "end": 179.88,
+       "probability": 0.9976478219032288
+      },
+      {
+       "word": " shores",
+       "start": 179.88,
+       "end": 180.24,
+       "probability": 0.9826841950416565
+      },
+      {
+       "word": " of",
+       "start": 180.24,
+       "end": 180.5,
+       "probability": 0.9920687675476074
+      },
+      {
+       "word": " the",
+       "start": 180.5,
+       "end": 180.6,
+       "probability": 0.9955892562866211
+      },
+      {
+       "word": " Pacific,",
+       "start": 180.6,
+       "end": 181.02,
+       "probability": 0.8984246253967285
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "seek": 16776,
+     "start": 181.8,
+     "end": 188.88,
+     "text": " men are on their way to quicken the beat of industry. In 12 great cities located in every",
+     "tokens": [
+      51029,
+      1450,
+      389,
+      319,
+      511,
+      835,
+      284,
+      2068,
+      268,
+      262,
+      4405,
+      286,
+      2831,
+      13,
+      554,
+      1105,
+      1049,
+      4736,
+      5140,
+      287,
+      790,
+      51421
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.11358632323562458,
+     "compression_ratio": 1.6008403361344539,
+     "no_speech_prob": 0.024796603247523308,
+     "words": [
+      {
+       "word": " men",
+       "start": 181.8,
+       "end": 182.06,
+       "probability": 0.9863708019256592
+      },
+      {
+       "word": " are",
+       "start": 182.06,
+       "end": 182.24,
+       "probability": 0.9953952431678772
+      },
+      {
+       "word": " on",
+       "start": 182.24,
+       "end": 182.42,
+       "probability": 0.9978704452514648
+      },
+      {
+       "word": " their",
+       "start": 182.42,
+       "end": 182.6,
+       "probability": 0.9836243391036987
+      },
+      {
+       "word": " way",
+       "start": 182.6,
+       "end": 182.86,
+       "probability": 0.997664213180542
+      },
+      {
+       "word": " to",
+       "start": 182.86,
+       "end": 183.12,
+       "probability": 0.9944459199905396
+      },
+      {
+       "word": " quicken",
+       "start": 183.12,
+       "end": 183.5,
+       "probability": 0.9942122995853424
+      },
+      {
+       "word": " the",
+       "start": 183.5,
+       "end": 183.6,
+       "probability": 0.9971279501914978
+      },
+      {
+       "word": " beat",
+       "start": 183.6,
+       "end": 183.78,
+       "probability": 0.9815056920051575
+      },
+      {
+       "word": " of",
+       "start": 183.78,
+       "end": 183.92,
+       "probability": 0.9973485469818115
+      },
+      {
+       "word": " industry.",
+       "start": 183.92,
+       "end": 184.46,
+       "probability": 0.9833747148513794
+      },
+      {
+       "word": " In",
+       "start": 185.56,
+       "end": 185.82,
+       "probability": 0.9949060678482056
+      },
+      {
+       "word": " 12",
+       "start": 185.82,
+       "end": 186.18,
+       "probability": 0.7545363306999207
+      },
+      {
+       "word": " great",
+       "start": 186.18,
+       "end": 186.58,
+       "probability": 0.9902613759040833
+      },
+      {
+       "word": " cities",
+       "start": 186.58,
+       "end": 187.24,
+       "probability": 0.9975159168243408
+      },
+      {
+       "word": " located",
+       "start": 187.24,
+       "end": 188.14,
+       "probability": 0.4183565378189087
+      },
+      {
+       "word": " in",
+       "start": 188.14,
+       "end": 188.48,
+       "probability": 0.9963918328285217
+      },
+      {
+       "word": " every",
+       "start": 188.48,
+       "end": 188.88,
+       "probability": 0.9972374439239502
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "seek": 16776,
+     "start": 188.88,
+     "end": 196.94,
+     "text": " region of the country, the clans are gathering for the work of a new day. As the sun stretches",
+     "tokens": [
+      51421,
+      3814,
+      286,
+      262,
+      1499,
+      11,
+      262,
+      38501,
+      389,
+      11228,
+      329,
+      262,
+      670,
+      286,
+      257,
+      649,
+      1110,
+      13,
+      1081,
+      262,
+      4252,
+      23687,
+      51823
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.11358632323562458,
+     "compression_ratio": 1.6008403361344539,
+     "no_speech_prob": 0.024796603247523308,
+     "words": [
+      {
+       "word": " region",
+       "start": 188.88,
+       "end": 189.34,
+       "probability": 0.9980087876319885
+      },
+      {
+       "word": " of",
+       "start": 189.34,
+       "end": 189.5,
+       "probability": 0.9781620502471924
+      },
+      {
+       "word": " the",
+       "start": 189.5,
+       "end": 189.64,
+       "probability": 0.9982557892799377
+      },
+      {
+       "word": " country,",
+       "start": 189.64,
+       "end": 190.04,
+       "probability": 0.9899609088897705
+      },
+      {
+       "word": " the",
+       "start": 190.58,
+       "end": 190.7,
+       "probability": 0.9918572902679443
+      },
+      {
+       "word": " clans",
+       "start": 190.7,
+       "end": 191.12,
+       "probability": 0.9837146401405334
+      },
+      {
+       "word": " are",
+       "start": 191.12,
+       "end": 191.44,
+       "probability": 0.9976504445075989
+      },
+      {
+       "word": " gathering",
+       "start": 191.44,
+       "end": 191.92,
+       "probability": 0.9963417649269104
+      },
+      {
+       "word": " for",
+       "start": 191.92,
+       "end": 192.28,
+       "probability": 0.9977758526802063
+      },
+      {
+       "word": " the",
+       "start": 192.28,
+       "end": 192.42,
+       "probability": 0.9963117241859436
+      },
+      {
+       "word": " work",
+       "start": 192.42,
+       "end": 192.66,
+       "probability": 0.9982130527496338
+      },
+      {
+       "word": " of",
+       "start": 192.66,
+       "end": 192.84,
+       "probability": 0.9979093670845032
+      },
+      {
+       "word": " a",
+       "start": 192.84,
+       "end": 192.98,
+       "probability": 0.9939555525779724
+      },
+      {
+       "word": " new",
+       "start": 192.98,
+       "end": 193.12,
+       "probability": 0.9984734654426575
+      },
+      {
+       "word": " day.",
+       "start": 193.12,
+       "end": 193.46,
+       "probability": 0.9988648891448975
+      },
+      {
+       "word": " As",
+       "start": 194.76,
+       "end": 195.84,
+       "probability": 0.9936521053314209
+      },
+      {
+       "word": " the",
+       "start": 195.84,
+       "end": 196.08,
+       "probability": 0.998256266117096
+      },
+      {
+       "word": " sun",
+       "start": 196.08,
+       "end": 196.3,
+       "probability": 0.9472953081130981
+      },
+      {
+       "word": " stretches",
+       "start": 196.3,
+       "end": 196.94,
+       "probability": 0.9930832386016846
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "seek": 19694,
+     "start": 196.94,
+     "end": 203.6,
+     "text": " fingers of light across the pavements, the early morning sparkles with the greeting of men to men.",
+     "tokens": [
+      50363,
+      9353,
+      286,
+      1657,
+      1973,
+      262,
+      23000,
+      902,
+      11,
+      262,
+      1903,
+      3329,
+      9009,
+      829,
+      351,
+      262,
+      31933,
+      286,
+      1450,
+      284,
+      1450,
+      13,
+      50691
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.12865829467773438,
+     "compression_ratio": 1.5364583333333333,
+     "no_speech_prob": 0.010784842073917389,
+     "words": [
+      {
+       "word": " fingers",
+       "start": 196.94,
+       "end": 197.5,
+       "probability": 0.5970917344093323
+      },
+      {
+       "word": " of",
+       "start": 197.5,
+       "end": 197.78,
+       "probability": 0.9918056726455688
+      },
+      {
+       "word": " light",
+       "start": 197.78,
+       "end": 198.06,
+       "probability": 0.9961090683937073
+      },
+      {
+       "word": " across",
+       "start": 198.06,
+       "end": 198.46,
+       "probability": 0.9901132583618164
+      },
+      {
+       "word": " the",
+       "start": 198.46,
+       "end": 198.76,
+       "probability": 0.9974634647369385
+      },
+      {
+       "word": " pavements,",
+       "start": 198.76,
+       "end": 199.42,
+       "probability": 0.9019099771976471
+      },
+      {
+       "word": " the",
+       "start": 200.02,
+       "end": 200.26,
+       "probability": 0.831646203994751
+      },
+      {
+       "word": " early",
+       "start": 200.26,
+       "end": 200.54,
+       "probability": 0.998102605342865
+      },
+      {
+       "word": " morning",
+       "start": 200.54,
+       "end": 200.94,
+       "probability": 0.9223209619522095
+      },
+      {
+       "word": " sparkles",
+       "start": 200.94,
+       "end": 201.68,
+       "probability": 0.9941110908985138
+      },
+      {
+       "word": " with",
+       "start": 201.68,
+       "end": 201.9,
+       "probability": 0.9961905479431152
+      },
+      {
+       "word": " the",
+       "start": 201.9,
+       "end": 202.04,
+       "probability": 0.9444423913955688
+      },
+      {
+       "word": " greeting",
+       "start": 202.04,
+       "end": 202.38,
+       "probability": 0.9888893365859985
+      },
+      {
+       "word": " of",
+       "start": 202.38,
+       "end": 202.64,
+       "probability": 0.9973836541175842
+      },
+      {
+       "word": " men",
+       "start": 202.64,
+       "end": 202.98,
+       "probability": 0.6802820563316345
+      },
+      {
+       "word": " to",
+       "start": 202.98,
+       "end": 203.28,
+       "probability": 0.9225746989250183
+      },
+      {
+       "word": " men.",
+       "start": 203.28,
+       "end": 203.6,
+       "probability": 0.9911571741104126
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "seek": 19694,
+     "start": 204.74,
+     "end": 212.52,
+     "text": " On their way to factories in Flint and Atlanta, from Tarrytown to Oakland, the neighborly workmen",
+     "tokens": [
+      50691,
+      1550,
+      511,
+      835,
+      284,
+      17590,
+      287,
+      21660,
+      290,
+      9371,
+      11,
+      422,
+      309,
+      6532,
+      12735,
+      284,
+      12369,
+      11,
+      262,
+      4780,
+      306,
+      670,
+      3653,
+      51143
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.12865829467773438,
+     "compression_ratio": 1.5364583333333333,
+     "no_speech_prob": 0.010784842073917389,
+     "words": [
+      {
+       "word": " On",
+       "start": 204.74,
+       "end": 205.08,
+       "probability": 0.9930237531661987
+      },
+      {
+       "word": " their",
+       "start": 205.08,
+       "end": 205.28,
+       "probability": 0.9903720617294312
+      },
+      {
+       "word": " way",
+       "start": 205.28,
+       "end": 205.44,
+       "probability": 0.9984574317932129
+      },
+      {
+       "word": " to",
+       "start": 205.44,
+       "end": 205.62,
+       "probability": 0.9943812489509583
+      },
+      {
+       "word": " factories",
+       "start": 205.62,
+       "end": 206.14,
+       "probability": 0.971754789352417
+      },
+      {
+       "word": " in",
+       "start": 206.14,
+       "end": 206.42,
+       "probability": 0.9969795942306519
+      },
+      {
+       "word": " Flint",
+       "start": 206.42,
+       "end": 206.84,
+       "probability": 0.9941356182098389
+      },
+      {
+       "word": " and",
+       "start": 206.84,
+       "end": 207.34,
+       "probability": 0.9797138571739197
+      },
+      {
+       "word": " Atlanta,",
+       "start": 207.34,
+       "end": 207.84,
+       "probability": 0.9946795105934143
+      },
+      {
+       "word": " from",
+       "start": 208.58,
+       "end": 208.86,
+       "probability": 0.9931816458702087
+      },
+      {
+       "word": " Tarrytown",
+       "start": 208.86,
+       "end": 209.62,
+       "probability": 0.8408607443173727
+      },
+      {
+       "word": " to",
+       "start": 209.62,
+       "end": 209.98,
+       "probability": 0.9948357343673706
+      },
+      {
+       "word": " Oakland,",
+       "start": 209.98,
+       "end": 210.46,
+       "probability": 0.9939893484115601
+      },
+      {
+       "word": " the",
+       "start": 211.28,
+       "end": 211.44,
+       "probability": 0.9954656958580017
+      },
+      {
+       "word": " neighborly",
+       "start": 211.44,
+       "end": 212.04,
+       "probability": 0.9649017453193665
+      },
+      {
+       "word": " workmen",
+       "start": 212.04,
+       "end": 212.52,
+       "probability": 0.9878349304199219
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "seek": 19694,
+     "start": 212.52,
+     "end": 222.02,
+     "text": " hail each other with the salute of fellowship. Along the roads to the factories, tens of thousands",
+     "tokens": [
+      51143,
+      32405,
+      1123,
+      584,
+      351,
+      262,
+      34967,
+      286,
+      37900,
+      13,
+      17159,
+      262,
+      9725,
+      284,
+      262,
+      17590,
+      11,
+      11192,
+      286,
+      4138,
+      51621
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.12865829467773438,
+     "compression_ratio": 1.5364583333333333,
+     "no_speech_prob": 0.010784842073917389,
+     "words": [
+      {
+       "word": " hail",
+       "start": 212.52,
+       "end": 212.86,
+       "probability": 0.9393302202224731
+      },
+      {
+       "word": " each",
+       "start": 212.86,
+       "end": 213.2,
+       "probability": 0.9989387392997742
+      },
+      {
+       "word": " other",
+       "start": 213.2,
+       "end": 213.46,
+       "probability": 0.996994137763977
+      },
+      {
+       "word": " with",
+       "start": 213.46,
+       "end": 214.12,
+       "probability": 0.9885332584381104
+      },
+      {
+       "word": " the",
+       "start": 214.12,
+       "end": 214.36,
+       "probability": 0.9722046852111816
+      },
+      {
+       "word": " salute",
+       "start": 214.36,
+       "end": 214.74,
+       "probability": 0.9901111721992493
+      },
+      {
+       "word": " of",
+       "start": 214.74,
+       "end": 215.36,
+       "probability": 0.9968295693397522
+      },
+      {
+       "word": " fellowship.",
+       "start": 215.36,
+       "end": 215.84,
+       "probability": 0.9826750755310059
+      },
+      {
+       "word": " Along",
+       "start": 217.92,
+       "end": 218.34,
+       "probability": 0.9944065809249878
+      },
+      {
+       "word": " the",
+       "start": 218.34,
+       "end": 218.6,
+       "probability": 0.9990334510803223
+      },
+      {
+       "word": " roads",
+       "start": 218.6,
+       "end": 218.88,
+       "probability": 0.9827389717102051
+      },
+      {
+       "word": " to",
+       "start": 218.88,
+       "end": 219.18,
+       "probability": 0.9972764849662781
+      },
+      {
+       "word": " the",
+       "start": 219.18,
+       "end": 219.36,
+       "probability": 0.9989981055259705
+      },
+      {
+       "word": " factories,",
+       "start": 219.36,
+       "end": 219.92,
+       "probability": 0.9774200916290283
+      },
+      {
+       "word": " tens",
+       "start": 220.7,
+       "end": 221.08,
+       "probability": 0.9866933226585388
+      },
+      {
+       "word": " of",
+       "start": 221.08,
+       "end": 221.36,
+       "probability": 0.9994800686836243
+      },
+      {
+       "word": " thousands",
+       "start": 221.36,
+       "end": 222.02,
+       "probability": 0.9983789920806885
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "seek": 22202,
+     "start": 222.02,
+     "end": 231.68,
+     "text": " begin to mass. They swell the rising tide. Into the silent buildings close the lifestream. The",
+     "tokens": [
+      50369,
+      2221,
+      284,
+      2347,
+      13,
+      1119,
+      36214,
+      262,
+      7396,
+      20013,
+      13,
+      20008,
+      262,
+      10574,
+      6832,
+      1969,
+      262,
+      3868,
+      395,
+      1476,
+      13,
+      383,
+      50845
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.22613048553466797,
+     "compression_ratio": 1.4161073825503356,
+     "no_speech_prob": 0.027413979172706604,
+     "words": [
+      {
+       "word": " begin",
+       "start": 222.02,
+       "end": 222.48,
+       "probability": 0.8624968528747559
+      },
+      {
+       "word": " to",
+       "start": 222.48,
+       "end": 222.68,
+       "probability": 0.9905125498771667
+      },
+      {
+       "word": " mass.",
+       "start": 222.68,
+       "end": 223.06,
+       "probability": 0.8634044528007507
+      },
+      {
+       "word": " They",
+       "start": 224.1,
+       "end": 224.16,
+       "probability": 0.9843900799751282
+      },
+      {
+       "word": " swell",
+       "start": 224.16,
+       "end": 224.64,
+       "probability": 0.984887957572937
+      },
+      {
+       "word": " the",
+       "start": 224.64,
+       "end": 224.9,
+       "probability": 0.9848538637161255
+      },
+      {
+       "word": " rising",
+       "start": 224.9,
+       "end": 225.36,
+       "probability": 0.9976951479911804
+      },
+      {
+       "word": " tide.",
+       "start": 225.36,
+       "end": 225.88,
+       "probability": 0.9742911458015442
+      },
+      {
+       "word": " Into",
+       "start": 226.9,
+       "end": 227.22,
+       "probability": 0.9714195728302002
+      },
+      {
+       "word": " the",
+       "start": 227.22,
+       "end": 227.44,
+       "probability": 0.9966714382171631
+      },
+      {
+       "word": " silent",
+       "start": 227.44,
+       "end": 227.82,
+       "probability": 0.9929353594779968
+      },
+      {
+       "word": " buildings",
+       "start": 227.82,
+       "end": 228.62,
+       "probability": 0.9875789284706116
+      },
+      {
+       "word": " close",
+       "start": 228.62,
+       "end": 229.08,
+       "probability": 0.43975964188575745
+      },
+      {
+       "word": " the",
+       "start": 229.08,
+       "end": 229.4,
+       "probability": 0.995404839515686
+      },
+      {
+       "word": " lifestream.",
+       "start": 229.4,
+       "end": 230.24,
+       "probability": 0.8115001320838928
+      },
+      {
+       "word": " The",
+       "start": 231.52,
+       "end": 231.68,
+       "probability": 0.9912075400352478
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "seek": 22202,
+     "start": 231.68,
+     "end": 239.16,
+     "text": " great producing units of the nation's mightiest manufacturing enterprise await. Giant assembly",
+     "tokens": [
+      50845,
+      1049,
+      9194,
+      4991,
+      286,
+      262,
+      3277,
+      338,
+      1244,
+      6386,
+      9138,
+      13953,
+      25507,
+      13,
+      17384,
+      10474,
+      51225
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.22613048553466797,
+     "compression_ratio": 1.4161073825503356,
+     "no_speech_prob": 0.027413979172706604,
+     "words": [
+      {
+       "word": " great",
+       "start": 231.68,
+       "end": 231.92,
+       "probability": 0.9848648309707642
+      },
+      {
+       "word": " producing",
+       "start": 231.92,
+       "end": 232.52,
+       "probability": 0.97352534532547
+      },
+      {
+       "word": " units",
+       "start": 232.52,
+       "end": 232.98,
+       "probability": 0.9986501336097717
+      },
+      {
+       "word": " of",
+       "start": 232.98,
+       "end": 233.18,
+       "probability": 0.9966158270835876
+      },
+      {
+       "word": " the",
+       "start": 233.18,
+       "end": 233.34,
+       "probability": 0.9973485469818115
+      },
+      {
+       "word": " nation's",
+       "start": 233.34,
+       "end": 233.96,
+       "probability": 0.9562418758869171
+      },
+      {
+       "word": " mightiest",
+       "start": 233.96,
+       "end": 234.54,
+       "probability": 0.7890491187572479
+      },
+      {
+       "word": " manufacturing",
+       "start": 234.54,
+       "end": 235.44,
+       "probability": 0.9886946082115173
+      },
+      {
+       "word": " enterprise",
+       "start": 235.44,
+       "end": 236.26,
+       "probability": 0.988291323184967
+      },
+      {
+       "word": " await.",
+       "start": 236.26,
+       "end": 236.8,
+       "probability": 0.6539884209632874
+      },
+      {
+       "word": " Giant",
+       "start": 237.92,
+       "end": 238.44,
+       "probability": 0.40711545944213867
+      },
+      {
+       "word": " assembly",
+       "start": 238.44,
+       "end": 239.16,
+       "probability": 0.9771825671195984
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "seek": 22202,
+     "start": 239.16,
+     "end": 241.56,
+     "text": " plants begin to stir.",
+     "tokens": [
+      51225,
+      6134,
+      2221,
+      284,
+      11240,
+      13,
+      51335
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.22613048553466797,
+     "compression_ratio": 1.4161073825503356,
+     "no_speech_prob": 0.027413979172706604,
+     "words": [
+      {
+       "word": " plants",
+       "start": 239.16,
+       "end": 239.82,
+       "probability": 0.9861099720001221
+      },
+      {
+       "word": " begin",
+       "start": 239.82,
+       "end": 240.74,
+       "probability": 0.9776939153671265
+      },
+      {
+       "word": " to",
+       "start": 240.74,
+       "end": 241.14,
+       "probability": 0.9985080361366272
+      },
+      {
+       "word": " stir.",
+       "start": 241.14,
+       "end": 241.56,
+       "probability": 0.9632797241210938
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "seek": 25202,
+     "start": 271.72,
+     "end": 278.14,
+     "text": " God is breaking in the sky, men to the work and marching. Hear the tramp of pure the twerp,",
+     "tokens": [
+      50363,
+      1793,
+      318,
+      7163,
+      287,
+      262,
+      6766,
+      11,
+      1450,
+      284,
+      262,
+      670,
+      290,
+      26409,
+      13,
+      26319,
+      262,
+      491,
+      696,
+      286,
+      5899,
+      262,
+      665,
+      263,
+      79,
+      11,
+      51665
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.5792944677944841,
+     "compression_ratio": 1.1518987341772151,
+     "no_speech_prob": 0.7530723810195923,
+     "words": [
+      {
+       "word": " God",
+       "start": 271.72,
+       "end": 272.32,
+       "probability": 0.05800360441207886
+      },
+      {
+       "word": " is",
+       "start": 272.32,
+       "end": 272.62,
+       "probability": 0.9661425352096558
+      },
+      {
+       "word": " breaking",
+       "start": 272.62,
+       "end": 272.94,
+       "probability": 0.9860852956771851
+      },
+      {
+       "word": " in",
+       "start": 272.94,
+       "end": 273.4,
+       "probability": 0.9784050583839417
+      },
+      {
+       "word": " the",
+       "start": 273.4,
+       "end": 273.6,
+       "probability": 0.9972692131996155
+      },
+      {
+       "word": " sky,",
+       "start": 273.6,
+       "end": 274.02,
+       "probability": 0.8574320673942566
+      },
+      {
+       "word": " men",
+       "start": 274.44,
+       "end": 274.44,
+       "probability": 0.08137857168912888
+      },
+      {
+       "word": " to",
+       "start": 274.44,
+       "end": 274.64,
+       "probability": 0.8508508801460266
+      },
+      {
+       "word": " the",
+       "start": 274.64,
+       "end": 274.76,
+       "probability": 0.9686145782470703
+      },
+      {
+       "word": " work",
+       "start": 274.76,
+       "end": 274.96,
+       "probability": 0.865501344203949
+      },
+      {
+       "word": " and",
+       "start": 274.96,
+       "end": 275.2,
+       "probability": 0.5435277819633484
+      },
+      {
+       "word": " marching.",
+       "start": 275.2,
+       "end": 275.72,
+       "probability": 0.8424136638641357
+      },
+      {
+       "word": " Hear",
+       "start": 276.54,
+       "end": 276.62,
+       "probability": 0.8943593502044678
+      },
+      {
+       "word": " the",
+       "start": 276.62,
+       "end": 277.0,
+       "probability": 0.9789621233940125
+      },
+      {
+       "word": " tramp",
+       "start": 277.0,
+       "end": 277.1,
+       "probability": 0.8031647801399231
+      },
+      {
+       "word": " of",
+       "start": 277.1,
+       "end": 277.32,
+       "probability": 0.7070066928863525
+      },
+      {
+       "word": " pure",
+       "start": 277.32,
+       "end": 277.66,
+       "probability": 0.13793201744556427
+      },
+      {
+       "word": " the",
+       "start": 277.66,
+       "end": 277.86,
+       "probability": 0.11600542813539505
+      },
+      {
+       "word": " twerp,",
+       "start": 277.86,
+       "end": 278.14,
+       "probability": 0.600607787569364
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "seek": 27814,
+     "start": 278.14,
+     "end": 285.62,
+     "text": " this wing along and sing the song of happiness complete. The rising sun tells of a new day",
+     "tokens": [
+      50369,
+      428,
+      8539,
+      1863,
+      290,
+      1702,
+      262,
+      3496,
+      286,
+      12157,
+      1844,
+      13,
+      383,
+      7396,
+      4252,
+      4952,
+      286,
+      257,
+      649,
+      1110,
+      50733
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.591179887453715,
+     "compression_ratio": 1.413533834586466,
+     "no_speech_prob": 0.7315166592597961,
+     "words": [
+      {
+       "word": " this",
+       "start": 278.14,
+       "end": 278.36,
+       "probability": 0.034971605986356735
+      },
+      {
+       "word": " wing",
+       "start": 278.36,
+       "end": 278.78,
+       "probability": 0.16824916005134583
+      },
+      {
+       "word": " along",
+       "start": 278.78,
+       "end": 279.14,
+       "probability": 0.26747608184814453
+      },
+      {
+       "word": " and",
+       "start": 279.14,
+       "end": 279.38,
+       "probability": 0.7765153646469116
+      },
+      {
+       "word": " sing",
+       "start": 279.38,
+       "end": 279.76,
+       "probability": 0.9528643488883972
+      },
+      {
+       "word": " the",
+       "start": 279.76,
+       "end": 279.96,
+       "probability": 0.28102824091911316
+      },
+      {
+       "word": " song",
+       "start": 279.96,
+       "end": 280.22,
+       "probability": 0.9878701567649841
+      },
+      {
+       "word": " of",
+       "start": 280.22,
+       "end": 280.42,
+       "probability": 0.899768054485321
+      },
+      {
+       "word": " happiness",
+       "start": 280.42,
+       "end": 281.08,
+       "probability": 0.9826929569244385
+      },
+      {
+       "word": " complete.",
+       "start": 281.08,
+       "end": 282.0,
+       "probability": 0.29312828183174133
+      },
+      {
+       "word": " The",
+       "start": 282.1,
+       "end": 283.04,
+       "probability": 0.21474413573741913
+      },
+      {
+       "word": " rising",
+       "start": 283.04,
+       "end": 283.92,
+       "probability": 0.08293135464191437
+      },
+      {
+       "word": " sun",
+       "start": 283.92,
+       "end": 284.4,
+       "probability": 0.9588455557823181
+      },
+      {
+       "word": " tells",
+       "start": 284.4,
+       "end": 284.9,
+       "probability": 0.6782705783843994
+      },
+      {
+       "word": " of",
+       "start": 284.9,
+       "end": 285.08,
+       "probability": 0.9524489045143127
+      },
+      {
+       "word": " a",
+       "start": 285.08,
+       "end": 285.18,
+       "probability": 0.9283571243286133
+      },
+      {
+       "word": " new",
+       "start": 285.18,
+       "end": 285.36,
+       "probability": 0.9987435936927795
+      },
+      {
+       "word": " day",
+       "start": 285.36,
+       "end": 285.62,
+       "probability": 0.9711119532585144
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "seek": 27814,
+     "start": 285.62,
+     "end": 296.76,
+     "text": " coming. Man must kill and might to work and go. This is glory. The fields of industry are cloudy.",
+     "tokens": [
+      50733,
+      2406,
+      13,
+      1869,
+      1276,
+      1494,
+      290,
+      1244,
+      284,
+      670,
+      290,
+      467,
+      13,
+      770,
+      318,
+      13476,
+      13,
+      383,
+      7032,
+      286,
+      2831,
+      389,
+      40026,
+      13,
+      51299
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.591179887453715,
+     "compression_ratio": 1.413533834586466,
+     "no_speech_prob": 0.7315166592597961,
+     "words": [
+      {
+       "word": " coming.",
+       "start": 285.62,
+       "end": 286.34,
+       "probability": 0.8991078734397888
+      },
+      {
+       "word": " Man",
+       "start": 286.78,
+       "end": 287.02,
+       "probability": 0.679645836353302
+      },
+      {
+       "word": " must",
+       "start": 287.02,
+       "end": 287.22,
+       "probability": 0.3965966999530792
+      },
+      {
+       "word": " kill",
+       "start": 287.22,
+       "end": 287.48,
+       "probability": 0.560447096824646
+      },
+      {
+       "word": " and",
+       "start": 287.48,
+       "end": 287.7,
+       "probability": 0.5447021722793579
+      },
+      {
+       "word": " might",
+       "start": 287.7,
+       "end": 287.94,
+       "probability": 0.6367323398590088
+      },
+      {
+       "word": " to",
+       "start": 287.94,
+       "end": 288.18,
+       "probability": 0.5513729453086853
+      },
+      {
+       "word": " work",
+       "start": 288.18,
+       "end": 288.44,
+       "probability": 0.35639798641204834
+      },
+      {
+       "word": " and",
+       "start": 288.44,
+       "end": 288.68,
+       "probability": 0.6490405797958374
+      },
+      {
+       "word": " go.",
+       "start": 288.68,
+       "end": 289.0,
+       "probability": 0.670732319355011
+      },
+      {
+       "word": " This",
+       "start": 289.76,
+       "end": 290.58,
+       "probability": 0.19459113478660583
+      },
+      {
+       "word": " is",
+       "start": 290.58,
+       "end": 290.78,
+       "probability": 0.8029786348342896
+      },
+      {
+       "word": " glory.",
+       "start": 290.78,
+       "end": 291.36,
+       "probability": 0.8114235401153564
+      },
+      {
+       "word": " The",
+       "start": 292.76,
+       "end": 292.88,
+       "probability": 0.6450580358505249
+      },
+      {
+       "word": " fields",
+       "start": 292.88,
+       "end": 293.36,
+       "probability": 0.09383373707532883
+      },
+      {
+       "word": " of",
+       "start": 293.36,
+       "end": 293.98,
+       "probability": 0.9834536910057068
+      },
+      {
+       "word": " industry",
+       "start": 293.98,
+       "end": 295.08,
+       "probability": 0.9702358841896057
+      },
+      {
+       "word": " are",
+       "start": 295.08,
+       "end": 296.0,
+       "probability": 0.9731556177139282
+      },
+      {
+       "word": " cloudy.",
+       "start": 296.0,
+       "end": 296.76,
+       "probability": 0.6842563152313232
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "seek": 29676,
+     "start": 296.76,
+     "end": 307.46,
+     "text": " Hear the calm with the song. Everyone, hallelujah night is gone. Halle right new morning.",
+     "tokens": [
+      50369,
+      26319,
+      262,
+      9480,
+      351,
+      262,
+      3496,
+      13,
+      11075,
+      11,
+      289,
+      6765,
+      2290,
+      31558,
+      1755,
+      318,
+      3750,
+      13,
+      367,
+      6765,
+      826,
+      649,
+      3329,
+      13,
+      50895
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.7683001708984375,
+     "compression_ratio": 1.456,
+     "no_speech_prob": 0.7621029615402222,
+     "words": [
+      {
+       "word": " Hear",
+       "start": 296.76,
+       "end": 297.44,
+       "probability": 0.00036211684346199036
+      },
+      {
+       "word": " the",
+       "start": 297.44,
+       "end": 297.68,
+       "probability": 0.4878704249858856
+      },
+      {
+       "word": " calm",
+       "start": 297.68,
+       "end": 298.78,
+       "probability": 0.046812545508146286
+      },
+      {
+       "word": " with",
+       "start": 298.78,
+       "end": 299.52,
+       "probability": 0.4709831178188324
+      },
+      {
+       "word": " the",
+       "start": 299.52,
+       "end": 299.8,
+       "probability": 0.8763607144355774
+      },
+      {
+       "word": " song.",
+       "start": 299.8,
+       "end": 300.68,
+       "probability": 0.9670715928077698
+      },
+      {
+       "word": " Everyone,",
+       "start": 301.2,
+       "end": 302.52,
+       "probability": 0.835685670375824
+      },
+      {
+       "word": " hallelujah",
+       "start": 303.98,
+       "end": 304.66,
+       "probability": 0.8045295290648937
+      },
+      {
+       "word": " night",
+       "start": 304.66,
+       "end": 305.02,
+       "probability": 0.5419389009475708
+      },
+      {
+       "word": " is",
+       "start": 305.02,
+       "end": 305.3,
+       "probability": 0.9797434210777283
+      },
+      {
+       "word": " gone.",
+       "start": 305.3,
+       "end": 305.6,
+       "probability": 0.7413268685340881
+      },
+      {
+       "word": " Halle",
+       "start": 306.08,
+       "end": 306.2,
+       "probability": 0.49596358090639114
+      },
+      {
+       "word": " right",
+       "start": 306.2,
+       "end": 306.62,
+       "probability": 0.21437813341617584
+      },
+      {
+       "word": " new",
+       "start": 306.62,
+       "end": 306.9,
+       "probability": 0.7678443193435669
+      },
+      {
+       "word": " morning.",
+       "start": 306.9,
+       "end": 307.46,
+       "probability": 0.9903246164321899
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "seek": 29676,
+     "start": 308.08,
+     "end": 314.08,
+     "text": " He who holds our faith, who holds our strength to start the day with a song in their hearts,",
+     "tokens": [
+      50895,
+      679,
+      508,
+      6622,
+      674,
+      4562,
+      11,
+      508,
+      6622,
+      674,
+      4202,
+      284,
+      923,
+      262,
+      1110,
+      351,
+      257,
+      3496,
+      287,
+      511,
+      11954,
+      11,
+      51207
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.7683001708984375,
+     "compression_ratio": 1.456,
+     "no_speech_prob": 0.7621029615402222,
+     "words": [
+      {
+       "word": " He",
+       "start": 308.08,
+       "end": 308.36,
+       "probability": 0.2636937201023102
+      },
+      {
+       "word": " who",
+       "start": 308.36,
+       "end": 308.52,
+       "probability": 0.3930528163909912
+      },
+      {
+       "word": " holds",
+       "start": 308.52,
+       "end": 308.84,
+       "probability": 0.1511896401643753
+      },
+      {
+       "word": " our",
+       "start": 308.84,
+       "end": 309.08,
+       "probability": 0.5618897080421448
+      },
+      {
+       "word": " faith,",
+       "start": 309.08,
+       "end": 309.42,
+       "probability": 0.13785816729068756
+      },
+      {
+       "word": " who",
+       "start": 309.42,
+       "end": 309.72,
+       "probability": 0.4619714617729187
+      },
+      {
+       "word": " holds",
+       "start": 309.72,
+       "end": 309.92,
+       "probability": 0.46340781450271606
+      },
+      {
+       "word": " our",
+       "start": 309.92,
+       "end": 310.08,
+       "probability": 0.370467871427536
+      },
+      {
+       "word": " strength",
+       "start": 310.08,
+       "end": 310.28,
+       "probability": 0.6636092066764832
+      },
+      {
+       "word": " to",
+       "start": 310.28,
+       "end": 310.64,
+       "probability": 0.3922356367111206
+      },
+      {
+       "word": " start",
+       "start": 310.64,
+       "end": 310.92,
+       "probability": 0.9559643268585205
+      },
+      {
+       "word": " the",
+       "start": 310.92,
+       "end": 311.16,
+       "probability": 0.9358495473861694
+      },
+      {
+       "word": " day",
+       "start": 311.16,
+       "end": 311.44,
+       "probability": 0.9971530437469482
+      },
+      {
+       "word": " with",
+       "start": 311.44,
+       "end": 311.98,
+       "probability": 0.7447078227996826
+      },
+      {
+       "word": " a",
+       "start": 311.98,
+       "end": 312.22,
+       "probability": 0.7403603792190552
+      },
+      {
+       "word": " song",
+       "start": 312.22,
+       "end": 312.74,
+       "probability": 0.9994196891784668
+      },
+      {
+       "word": " in",
+       "start": 312.74,
+       "end": 313.12,
+       "probability": 0.8798924088478088
+      },
+      {
+       "word": " their",
+       "start": 313.12,
+       "end": 313.36,
+       "probability": 0.5007874965667725
+      },
+      {
+       "word": " hearts,",
+       "start": 313.36,
+       "end": 314.08,
+       "probability": 0.7269220948219299
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "seek": 31408,
+     "start": 314.08,
+     "end": 329.24,
+     "text": " joy in the song, marching with the morning sun. Marching with the morning sun.",
+     "tokens": [
+      50363,
+      8716,
+      287,
+      262,
+      3496,
+      11,
+      26409,
+      351,
+      262,
+      3329,
+      4252,
+      13,
+      2805,
+      278,
+      351,
+      262,
+      3329,
+      4252,
+      13,
+      51057
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.5469091052100772,
+     "compression_ratio": 1.4444444444444444,
+     "no_speech_prob": 0.6436291933059692,
+     "words": [
+      {
+       "word": " joy",
+       "start": 314.08,
+       "end": 314.94,
+       "probability": 0.005292264278978109
+      },
+      {
+       "word": " in",
+       "start": 314.94,
+       "end": 315.32,
+       "probability": 0.9865785241127014
+      },
+      {
+       "word": " the",
+       "start": 315.32,
+       "end": 315.5,
+       "probability": 0.9919775724411011
+      },
+      {
+       "word": " song,",
+       "start": 315.5,
+       "end": 316.22,
+       "probability": 0.18578311800956726
+      },
+      {
+       "word": " marching",
+       "start": 316.74,
+       "end": 317.02,
+       "probability": 0.9418909549713135
+      },
+      {
+       "word": " with",
+       "start": 317.02,
+       "end": 317.36,
+       "probability": 0.904901921749115
+      },
+      {
+       "word": " the",
+       "start": 317.36,
+       "end": 317.62,
+       "probability": 0.802254319190979
+      },
+      {
+       "word": " morning",
+       "start": 317.62,
+       "end": 318.42,
+       "probability": 0.8235241174697876
+      },
+      {
+       "word": " sun.",
+       "start": 318.42,
+       "end": 319.46,
+       "probability": 0.7987640500068665
+      },
+      {
+       "word": " Marching",
+       "start": 320.76,
+       "end": 325.7,
+       "probability": 0.8204780220985413
+      },
+      {
+       "word": " with",
+       "start": 325.7,
+       "end": 325.98,
+       "probability": 0.9949563145637512
+      },
+      {
+       "word": " the",
+       "start": 325.98,
+       "end": 326.26,
+       "probability": 0.9896384477615356
+      },
+      {
+       "word": " morning",
+       "start": 326.26,
+       "end": 327.3,
+       "probability": 0.9976425766944885
+      },
+      {
+       "word": " sun.",
+       "start": 327.3,
+       "end": 329.24,
+       "probability": 0.9869406819343567
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "seek": 34408,
+     "start": 362.1,
+     "end": 368.68,
+     "text": " In every quarter of the country, in a dozen great cities, the bugle call of industry has",
+     "tokens": [
+      50363,
+      554,
+      790,
+      3860,
+      286,
+      262,
+      1499,
+      11,
+      287,
+      257,
+      8667,
+      1049,
+      4736,
+      11,
+      262,
+      5434,
+      293,
+      869,
+      286,
+      2831,
+      468,
+      51593
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.13856887817382812,
+     "compression_ratio": 1.1139240506329113,
+     "no_speech_prob": 0.060501907020807266,
+     "words": [
+      {
+       "word": " In",
+       "start": 362.1,
+       "end": 362.7,
+       "probability": 0.6153737902641296
+      },
+      {
+       "word": " every",
+       "start": 362.7,
+       "end": 362.98,
+       "probability": 0.9804163575172424
+      },
+      {
+       "word": " quarter",
+       "start": 362.98,
+       "end": 363.32,
+       "probability": 0.9594143629074097
+      },
+      {
+       "word": " of",
+       "start": 363.32,
+       "end": 363.54,
+       "probability": 0.9972423315048218
+      },
+      {
+       "word": " the",
+       "start": 363.54,
+       "end": 363.62,
+       "probability": 0.9980980753898621
+      },
+      {
+       "word": " country,",
+       "start": 363.62,
+       "end": 363.98,
+       "probability": 0.988620936870575
+      },
+      {
+       "word": " in",
+       "start": 364.72,
+       "end": 364.8,
+       "probability": 0.9888778328895569
+      },
+      {
+       "word": " a",
+       "start": 364.8,
+       "end": 364.96,
+       "probability": 0.9969283938407898
+      },
+      {
+       "word": " dozen",
+       "start": 364.96,
+       "end": 365.26,
+       "probability": 0.9977363348007202
+      },
+      {
+       "word": " great",
+       "start": 365.26,
+       "end": 365.62,
+       "probability": 0.9950278401374817
+      },
+      {
+       "word": " cities,",
+       "start": 365.62,
+       "end": 366.24,
+       "probability": 0.9988705515861511
+      },
+      {
+       "word": " the",
+       "start": 366.92,
+       "end": 367.02,
+       "probability": 0.9789676070213318
+      },
+      {
+       "word": " bugle",
+       "start": 367.02,
+       "end": 367.48,
+       "probability": 0.6790538430213928
+      },
+      {
+       "word": " call",
+       "start": 367.48,
+       "end": 367.76,
+       "probability": 0.9474508166313171
+      },
+      {
+       "word": " of",
+       "start": 367.76,
+       "end": 367.94,
+       "probability": 0.9963114857673645
+      },
+      {
+       "word": " industry",
+       "start": 367.94,
+       "end": 368.4,
+       "probability": 0.9882657527923584
+      },
+      {
+       "word": " has",
+       "start": 368.4,
+       "end": 368.68,
+       "probability": 0.9946063160896301
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "seek": 36868,
+     "start": 368.68,
+     "end": 375.88,
+     "text": " summoned the clan. Legions of craftsmen have joined to supply transportation for a nation",
+     "tokens": [
+      50363,
+      20056,
+      262,
+      19065,
+      13,
+      48534,
+      286,
+      28229,
+      3653,
+      423,
+      5399,
+      284,
+      5127,
+      9358,
+      329,
+      257,
+      3277,
+      50725
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.19216546645531288,
+     "compression_ratio": 1.4578313253012047,
+     "no_speech_prob": 0.06433826684951782,
+     "words": [
+      {
+       "word": " summoned",
+       "start": 368.68,
+       "end": 369.12,
+       "probability": 0.2274848073720932
+      },
+      {
+       "word": " the",
+       "start": 369.12,
+       "end": 369.36,
+       "probability": 0.9559198617935181
+      },
+      {
+       "word": " clan.",
+       "start": 369.36,
+       "end": 369.72,
+       "probability": 0.4352721869945526
+      },
+      {
+       "word": " Legions",
+       "start": 371.34,
+       "end": 371.34,
+       "probability": 0.4047647714614868
+      },
+      {
+       "word": " of",
+       "start": 371.34,
+       "end": 371.66,
+       "probability": 0.9963884353637695
+      },
+      {
+       "word": " craftsmen",
+       "start": 371.66,
+       "end": 372.24,
+       "probability": 0.9837857782840729
+      },
+      {
+       "word": " have",
+       "start": 372.24,
+       "end": 372.44,
+       "probability": 0.960092306137085
+      },
+      {
+       "word": " joined",
+       "start": 372.44,
+       "end": 372.84,
+       "probability": 0.9941598176956177
+      },
+      {
+       "word": " to",
+       "start": 372.84,
+       "end": 373.1,
+       "probability": 0.9985107779502869
+      },
+      {
+       "word": " supply",
+       "start": 373.1,
+       "end": 373.58,
+       "probability": 0.9982386827468872
+      },
+      {
+       "word": " transportation",
+       "start": 373.58,
+       "end": 374.38,
+       "probability": 0.9970132112503052
+      },
+      {
+       "word": " for",
+       "start": 374.38,
+       "end": 375.38,
+       "probability": 0.9921025633811951
+      },
+      {
+       "word": " a",
+       "start": 375.38,
+       "end": 375.54,
+       "probability": 0.9954758286476135
+      },
+      {
+       "word": " nation",
+       "start": 375.54,
+       "end": 375.88,
+       "probability": 0.998534083366394
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "seek": 36868,
+     "start": 375.88,
+     "end": 383.36,
+     "text": " of individuals. Along the main current of the assembly lines, light falls across men spreading",
+     "tokens": [
+      50725,
+      286,
+      3925,
+      13,
+      17159,
+      262,
+      1388,
+      1459,
+      286,
+      262,
+      10474,
+      3951,
+      11,
+      1657,
+      8953,
+      1973,
+      1450,
+      14342,
+      51105
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.19216546645531288,
+     "compression_ratio": 1.4578313253012047,
+     "no_speech_prob": 0.06433826684951782,
+     "words": [
+      {
+       "word": " of",
+       "start": 375.88,
+       "end": 376.1,
+       "probability": 0.9994286894798279
+      },
+      {
+       "word": " individuals.",
+       "start": 376.1,
+       "end": 376.84,
+       "probability": 0.9926296472549438
+      },
+      {
+       "word": " Along",
+       "start": 377.88,
+       "end": 378.46,
+       "probability": 0.9959906935691833
+      },
+      {
+       "word": " the",
+       "start": 378.46,
+       "end": 378.66,
+       "probability": 0.9979156851768494
+      },
+      {
+       "word": " main",
+       "start": 378.66,
+       "end": 378.9,
+       "probability": 0.9984990358352661
+      },
+      {
+       "word": " current",
+       "start": 378.9,
+       "end": 379.3,
+       "probability": 0.9866151809692383
+      },
+      {
+       "word": " of",
+       "start": 379.3,
+       "end": 379.46,
+       "probability": 0.9827734231948853
+      },
+      {
+       "word": " the",
+       "start": 379.46,
+       "end": 379.56,
+       "probability": 0.9966206550598145
+      },
+      {
+       "word": " assembly",
+       "start": 379.56,
+       "end": 379.94,
+       "probability": 0.9734653830528259
+      },
+      {
+       "word": " lines,",
+       "start": 379.94,
+       "end": 380.56,
+       "probability": 0.9907715320587158
+      },
+      {
+       "word": " light",
+       "start": 381.28,
+       "end": 381.4,
+       "probability": 0.9629790782928467
+      },
+      {
+       "word": " falls",
+       "start": 381.4,
+       "end": 381.94,
+       "probability": 0.9956318140029907
+      },
+      {
+       "word": " across",
+       "start": 381.94,
+       "end": 382.38,
+       "probability": 0.9984814524650574
+      },
+      {
+       "word": " men",
+       "start": 382.38,
+       "end": 382.84,
+       "probability": 0.9880501627922058
+      },
+      {
+       "word": " spreading",
+       "start": 382.84,
+       "end": 383.36,
+       "probability": 0.952992856502533
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "seek": 36868,
+     "start": 383.36,
+     "end": 390.54,
+     "text": " to their stations. The stillness of the factories breaks.",
+     "tokens": [
+      51105,
+      284,
+      511,
+      8985,
+      13,
+      383,
+      991,
+      1108,
+      286,
+      262,
+      17590,
+      9457,
+      13,
+      51457
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.19216546645531288,
+     "compression_ratio": 1.4578313253012047,
+     "no_speech_prob": 0.06433826684951782,
+     "words": [
+      {
+       "word": " to",
+       "start": 383.36,
+       "end": 383.74,
+       "probability": 0.9981643557548523
+      },
+      {
+       "word": " their",
+       "start": 383.74,
+       "end": 383.96,
+       "probability": 0.9987778067588806
+      },
+      {
+       "word": " stations.",
+       "start": 383.96,
+       "end": 384.46,
+       "probability": 0.8953279852867126
+      },
+      {
+       "word": " The",
+       "start": 387.54,
+       "end": 388.94,
+       "probability": 0.9690157771110535
+      },
+      {
+       "word": " stillness",
+       "start": 388.94,
+       "end": 389.42,
+       "probability": 0.9983819127082825
+      },
+      {
+       "word": " of",
+       "start": 389.42,
+       "end": 389.56,
+       "probability": 0.9989884495735168
+      },
+      {
+       "word": " the",
+       "start": 389.56,
+       "end": 389.7,
+       "probability": 0.9954206347465515
+      },
+      {
+       "word": " factories",
+       "start": 389.7,
+       "end": 390.16,
+       "probability": 0.13020475208759308
+      },
+      {
+       "word": " breaks.",
+       "start": 390.16,
+       "end": 390.54,
+       "probability": 0.9385644793510437
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "seek": 39868,
+     "start": 400.42,
+     "end": 407.06,
+     "text": " The tramp of many feet makes way for the rhythmic hum of smooth spinning machinery.",
+     "tokens": [
+      50413,
+      383,
+      491,
+      696,
+      286,
+      867,
+      3625,
+      1838,
+      835,
+      329,
+      262,
+      14405,
+      9383,
+      1311,
+      286,
+      7209,
+      19493,
+      20230,
+      13,
+      50783
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.1516726811726888,
+     "compression_ratio": 1.4972375690607735,
+     "no_speech_prob": 0.005304114427417517,
+     "words": [
+      {
+       "word": " The",
+       "start": 400.42,
+       "end": 401.22,
+       "probability": 0.8662362098693848
+      },
+      {
+       "word": " tramp",
+       "start": 401.22,
+       "end": 401.6,
+       "probability": 0.9496501982212067
+      },
+      {
+       "word": " of",
+       "start": 401.6,
+       "end": 401.8,
+       "probability": 0.989569902420044
+      },
+      {
+       "word": " many",
+       "start": 401.8,
+       "end": 402.1,
+       "probability": 0.9991828799247742
+      },
+      {
+       "word": " feet",
+       "start": 402.1,
+       "end": 402.5,
+       "probability": 0.9919028878211975
+      },
+      {
+       "word": " makes",
+       "start": 402.5,
+       "end": 403.24,
+       "probability": 0.9768456220626831
+      },
+      {
+       "word": " way",
+       "start": 403.24,
+       "end": 403.6,
+       "probability": 0.9961567521095276
+      },
+      {
+       "word": " for",
+       "start": 403.6,
+       "end": 403.9,
+       "probability": 0.9964584708213806
+      },
+      {
+       "word": " the",
+       "start": 403.9,
+       "end": 404.04,
+       "probability": 0.9980054497718811
+      },
+      {
+       "word": " rhythmic",
+       "start": 404.04,
+       "end": 404.58,
+       "probability": 0.9778339564800262
+      },
+      {
+       "word": " hum",
+       "start": 404.58,
+       "end": 404.9,
+       "probability": 0.988349199295044
+      },
+      {
+       "word": " of",
+       "start": 404.9,
+       "end": 405.14,
+       "probability": 0.9950256943702698
+      },
+      {
+       "word": " smooth",
+       "start": 405.14,
+       "end": 405.72,
+       "probability": 0.9976131916046143
+      },
+      {
+       "word": " spinning",
+       "start": 405.72,
+       "end": 406.42,
+       "probability": 0.6601730585098267
+      },
+      {
+       "word": " machinery.",
+       "start": 406.42,
+       "end": 407.06,
+       "probability": 0.998672366142273
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "seek": 39868,
+     "start": 407.6,
+     "end": 415.08,
+     "text": " Under the guidance of skilled workmen, comfort and speed and safety are built into motor cars",
+     "tokens": [
+      50783,
+      4698,
+      262,
+      11154,
+      286,
+      14297,
+      670,
+      3653,
+      11,
+      4467,
+      290,
+      2866,
+      290,
+      3747,
+      389,
+      3170,
+      656,
+      5584,
+      5006,
+      51179
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.1516726811726888,
+     "compression_ratio": 1.4972375690607735,
+     "no_speech_prob": 0.005304114427417517,
+     "words": [
+      {
+       "word": " Under",
+       "start": 407.6,
+       "end": 407.96,
+       "probability": 0.9955958724021912
+      },
+      {
+       "word": " the",
+       "start": 407.96,
+       "end": 408.16,
+       "probability": 0.9991356730461121
+      },
+      {
+       "word": " guidance",
+       "start": 408.16,
+       "end": 408.56,
+       "probability": 0.997735857963562
+      },
+      {
+       "word": " of",
+       "start": 408.56,
+       "end": 408.82,
+       "probability": 0.9968788623809814
+      },
+      {
+       "word": " skilled",
+       "start": 408.82,
+       "end": 409.18,
+       "probability": 0.9969114661216736
+      },
+      {
+       "word": " workmen,",
+       "start": 409.18,
+       "end": 410.0,
+       "probability": 0.9790062606334686
+      },
+      {
+       "word": " comfort",
+       "start": 410.52,
+       "end": 410.88,
+       "probability": 0.9947471022605896
+      },
+      {
+       "word": " and",
+       "start": 410.88,
+       "end": 411.4,
+       "probability": 0.8256036043167114
+      },
+      {
+       "word": " speed",
+       "start": 411.4,
+       "end": 411.96,
+       "probability": 0.9994231462478638
+      },
+      {
+       "word": " and",
+       "start": 411.96,
+       "end": 412.26,
+       "probability": 0.979343056678772
+      },
+      {
+       "word": " safety",
+       "start": 412.26,
+       "end": 412.94,
+       "probability": 0.9989057779312134
+      },
+      {
+       "word": " are",
+       "start": 412.94,
+       "end": 413.84,
+       "probability": 0.94096440076828
+      },
+      {
+       "word": " built",
+       "start": 413.84,
+       "end": 414.18,
+       "probability": 0.9352636337280273
+      },
+      {
+       "word": " into",
+       "start": 414.18,
+       "end": 414.4,
+       "probability": 0.7607786059379578
+      },
+      {
+       "word": " motor",
+       "start": 414.4,
+       "end": 414.62,
+       "probability": 0.9872581362724304
+      },
+      {
+       "word": " cars",
+       "start": 414.62,
+       "end": 415.08,
+       "probability": 0.9315022230148315
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "seek": 39868,
+     "start": 415.08,
+     "end": 423.84,
+     "text": " for all Americans. All that fine automobiles are made of, all that the builders need is ready",
+     "tokens": [
+      51179,
+      329,
+      477,
+      3399,
+      13,
+      1439,
+      326,
+      3734,
+      44820,
+      389,
+      925,
+      286,
+      11,
+      477,
+      326,
+      262,
+      31606,
+      761,
+      318,
+      3492,
+      51617
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.1516726811726888,
+     "compression_ratio": 1.4972375690607735,
+     "no_speech_prob": 0.005304114427417517,
+     "words": [
+      {
+       "word": " for",
+       "start": 415.08,
+       "end": 415.5,
+       "probability": 0.9935546517372131
+      },
+      {
+       "word": " all",
+       "start": 415.5,
+       "end": 415.9,
+       "probability": 0.981767475605011
+      },
+      {
+       "word": " Americans.",
+       "start": 415.9,
+       "end": 416.42,
+       "probability": 0.8880429267883301
+      },
+      {
+       "word": " All",
+       "start": 417.72,
+       "end": 418.18,
+       "probability": 0.9975027441978455
+      },
+      {
+       "word": " that",
+       "start": 418.18,
+       "end": 418.38,
+       "probability": 0.9110842943191528
+      },
+      {
+       "word": " fine",
+       "start": 418.38,
+       "end": 418.8,
+       "probability": 0.9959256649017334
+      },
+      {
+       "word": " automobiles",
+       "start": 418.8,
+       "end": 419.26,
+       "probability": 0.9957985281944275
+      },
+      {
+       "word": " are",
+       "start": 419.26,
+       "end": 419.76,
+       "probability": 0.99928879737854
+      },
+      {
+       "word": " made",
+       "start": 419.76,
+       "end": 420.02,
+       "probability": 0.9995607733726501
+      },
+      {
+       "word": " of,",
+       "start": 420.02,
+       "end": 420.62,
+       "probability": 0.9743977785110474
+      },
+      {
+       "word": " all",
+       "start": 420.84,
+       "end": 421.58,
+       "probability": 0.9949756860733032
+      },
+      {
+       "word": " that",
+       "start": 421.58,
+       "end": 421.78,
+       "probability": 0.9941563606262207
+      },
+      {
+       "word": " the",
+       "start": 421.78,
+       "end": 421.96,
+       "probability": 0.997908353805542
+      },
+      {
+       "word": " builders",
+       "start": 421.96,
+       "end": 422.3,
+       "probability": 0.9856142401695251
+      },
+      {
+       "word": " need",
+       "start": 422.3,
+       "end": 422.76,
+       "probability": 0.9920468330383301
+      },
+      {
+       "word": " is",
+       "start": 422.76,
+       "end": 423.44,
+       "probability": 0.606029748916626
+      },
+      {
+       "word": " ready",
+       "start": 423.44,
+       "end": 423.84,
+       "probability": 0.9985326528549194
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "seek": 42384,
+     "start": 423.84,
+     "end": 428.38,
+     "text": " for assembly. America is at work.",
+     "tokens": [
+      50363,
+      329,
+      10474,
+      13,
+      2253,
+      318,
+      379,
+      670,
+      13,
+      50587
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.36851436441594904,
+     "compression_ratio": 0.8048780487804879,
+     "no_speech_prob": 0.09028224647045135,
+     "words": [
+      {
+       "word": " for",
+       "start": 423.84,
+       "end": 424.4,
+       "probability": 0.4305060803890228
+      },
+      {
+       "word": " assembly.",
+       "start": 424.4,
+       "end": 424.98,
+       "probability": 0.9531143307685852
+      },
+      {
+       "word": " America",
+       "start": 426.34,
+       "end": 426.78,
+       "probability": 0.9883632063865662
+      },
+      {
+       "word": " is",
+       "start": 426.78,
+       "end": 427.76,
+       "probability": 0.9717022180557251
+      },
+      {
+       "word": " at",
+       "start": 427.76,
+       "end": 428.02,
+       "probability": 0.9933497309684753
+      },
+      {
+       "word": " work.",
+       "start": 428.02,
+       "end": 428.38,
+       "probability": 0.9793227910995483
+      }
+     ]
+    }
+   ],
+   "language": "en"
+  }
+ },
+ "workable_servers": [
+  "dn800309.us.archive.org"
+ ]
+}

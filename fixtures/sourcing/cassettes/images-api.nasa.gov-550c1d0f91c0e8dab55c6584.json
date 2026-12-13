@@ -1,0 +1,10 @@
+{
+ "collection": {
+  "version": "1.1",
+  "href": "http://images-api.nasa.gov/search?q=departure+board+airport&media_type=video&page_size=8",
+  "items": [],
+  "metadata": {
+   "total_hits": 0
+  }
+ }
+}

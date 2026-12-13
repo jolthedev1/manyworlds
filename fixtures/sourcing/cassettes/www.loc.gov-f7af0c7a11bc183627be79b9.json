@@ -1,0 +1,1297 @@
+{
+ "item": {
+  "_version_": 1883246466745499650,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.02051/",
+   "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.02051.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.02051.xml",
+   "http://www.loc.gov/resource/afc2001001.02051.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.02051.mv0002001/",
+   "http://www.loc.gov/resource/afc2001001.02051.mv0003001/",
+   "http://www.loc.gov/resource/afc2001001.02051.ph0001001/"
+  ],
+  "birth_place": "Kenosha, Wisconsin",
+  "branch": "Army Air Forces/Corps; Air Force",
+  "campaigns": [],
+  "caption": "Kenneth Rowe, 2002",
+  "collection_number": "AFC/2001/001/2051",
+  "contributor_interviewer": [
+   "wendell l. springston",
+   "byers, donald j."
+  ],
+  "contributor_names": [
+   "Wendell L. Springston",
+   "Virginia Air and Space Center",
+   "Byers, Donald J.",
+   "Rowe, Kenneth A."
+  ],
+  "contributor_organization": [
+   "virginia air and space center"
+  ],
+  "contributor_veteran": [
+   "rowe, kenneth a."
+  ],
+  "contributors": [
+   {
+    "byers, donald j.": "https://www.loc.gov/search/?fa=contributor:byers,+donald+j.&fo=json"
+   },
+   {
+    "rowe, kenneth a.": "https://www.loc.gov/search/?fa=contributor:rowe,+kenneth+a.&fo=json"
+   },
+   {
+    "virginia air and space center": "https://www.loc.gov/search/?fa=contributor:virginia+air+and+space+center&fo=json"
+   },
+   {
+    "wendell l. springston": "https://www.loc.gov/search/?fa=contributor:wendell+l.+springston&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "byers, donald j.": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:byers,+donald+j.&fo=json"
+   },
+   {
+    "wendell l. springston": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:wendell+l.+springston&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "virginia air and space center": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:virginia+air+and+space+center&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "rowe, kenneth a.": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:rowe,+kenneth+a.&fo=json"
+   }
+  ],
+  "date": "1942",
+  "dates": [
+   {
+    "1942 to 1963": "https://www.loc.gov/search/?dates=1942/1963&fo=json"
+   }
+  ],
+  "description": [
+   "Army Air Forces/Corps, World War, 1939-1945 - United States; European Theater; Philippines. Air Force, Korean War, 1950-1953 - Philippines."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T17:21:04.684Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.02051.xml#veterans-mets-00"
+  ],
+  "format": [
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   },
+   {
+    "sound recording": "https://www.loc.gov/search/?fa=original_format:sound+recording&fo=json"
+   }
+  ],
+  "gender": "Male",
+  "group": [
+   "veterans-mets-00",
+   "veterans-mets"
+  ],
+  "hassegments": false,
+  "id": "http://www.loc.gov/item/afc2001001.02051/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.02051/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0020/002051/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/full/pct:100/0/default.jpg#h=480&w=720"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "Kenosha, Wisconsin",
+   "branch": "Army Air Forces/Corps; Air Force",
+   "caption": "Kenneth Rowe, 2002",
+   "collection_number": "AFC/2001/001/2051",
+   "contributor_names": [
+    "Wendell L. Springston",
+    "Virginia Air and Space Center",
+    "Byers, Donald J.",
+    "Rowe, Kenneth A."
+   ],
+   "gender": "Male",
+   "materials": [
+    "Video: Digital Betacam [2 items] -- Digitized Copy (collected unknown)",
+    "Video: Digital Betacam [1 item] -- Digitized Copy (collected unknown)",
+    "Manuscript: Transcript [1 item] -- Transcription of audio recording (collected 2002-05-08)",
+    "Manuscript: Memoir [1 item] --  (collected 2000)",
+    "Audio: Audio Cassette [3 items] -- Oral history interview (collected 2002-05-08)",
+    "Photograph: Photocopy of Photographic Print [1 item] -- Portrait (collected 1944)",
+    "Video: Hi-8/Digital 8 [3 items] -- Oral history interview (collected 2002-05-08)",
+    "Audio: CD [1 item] -- Reference copy (collected 2002-05-08; 2006-11-09)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.02051.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.02051.xml"
+   ],
+   "place": [
+    "United States"
+   ],
+   "pow": "Yes",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "Army Air Forces/Corps",
+     "dates_of_service": "1942-1963",
+     "location_of_service": "United States; European Theater; Philippines",
+     "military_status": "veteran",
+     "prisoner_of_war": "Yes",
+     "unit_of_service": "854th Bomb Squadron, 491st Bomb Group",
+     "war_or_conflict": "World War, 1939-1945"
+    },
+    {
+     "branch_of_service": "Air Force",
+     "dates_of_service": "1942-1963",
+     "location_of_service": "Philippines",
+     "military_status": "veteran",
+     "service_history_note": "The veteran served as an Aircraft Maintenance Officer in the Philippines with the Air Material Command Depot during the Korean War.",
+     "war_or_conflict": "Korean War, 1950-1953"
+    }
+   ],
+   "service_location": "United States; European Theater; Philippines; also: Philippines",
+   "state_of_residence_at_time_of_collection_donation": "Virginia",
+   "status": "veteran",
+   "subject_headings": [
+    "Rowe, Kenneth A.",
+    "World War, 1939-1945 -- Personal Narratives",
+    "United States. Army Air Forces/Corps.",
+    "Prisoner of War -- United States",
+    "Korean War, 1950-1953 -- Personal Narratives",
+    "United States. Air Force."
+   ],
+   "unit": "854th Bomb Squadron, 491st Bomb Group",
+   "war": "World War, 1939-1945; Korean War, 1950-1953"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "united states",
+   "philippines",
+   "virginia",
+   "european theater"
+  ],
+  "location_home": [
+   "virginia"
+  ],
+  "location_service": [
+   "united states",
+   "european theater",
+   "philippines",
+   "philippines"
+  ],
+  "locations": [
+   {
+    "european theater": "https://www.loc.gov/search/?fa=location:european+theater&fo=json"
+   },
+   {
+    "philippines": "https://www.loc.gov/search/?fa=location:philippines&fo=json"
+   },
+   {
+    "united states": "https://www.loc.gov/search/?fa=location:united+states&fo=json"
+   },
+   {
+    "virginia": "https://www.loc.gov/search/?fa=location:virginia&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "virginia": "https://www.loc.gov/collections/veterans-history/?fa=location_home:virginia&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "european theater": "https://www.loc.gov/collections/veterans-history/?fa=location_service:european+theater&fo=json"
+   },
+   {
+    "philippines": "https://www.loc.gov/collections/veterans-history/?fa=location_service:philippines&fo=json"
+   },
+   {
+    "united states": "https://www.loc.gov/collections/veterans-history/?fa=location_service:united+states&fo=json"
+   }
+  ],
+  "materials": [
+   "Video: Digital Betacam [2 items] -- Digitized Copy (collected unknown)",
+   "Video: Digital Betacam [1 item] -- Digitized Copy (collected unknown)",
+   "Manuscript: Transcript [1 item] -- Transcription of audio recording (collected 2002-05-08)",
+   "Manuscript: Memoir [1 item] --  (collected 2000)",
+   "Audio: Audio Cassette [3 items] -- Oral history interview (collected 2002-05-08)",
+   "Photograph: Photocopy of Photographic Print [1 item] -- Portrait (collected 1944)",
+   "Video: Hi-8/Digital 8 [3 items] -- Oral history interview (collected 2002-05-08)",
+   "Audio: CD [1 item] -- Reference copy (collected 2002-05-08; 2006-11-09)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "2002-10-09",
+   "2026-07-31",
+   "pow",
+   "afc/2001/001/2051"
+  ],
+  "number_collection": [
+   "afc/2001/001/2051"
+  ],
+  "number_date_created": [
+   "2002-10-09"
+  ],
+  "number_date_modified": [
+   "2026-07-31"
+  ],
+  "number_pow": [
+   "pow"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "film, video",
+   "photo, print, drawing",
+   "personal narrative",
+   "sound recording",
+   "manuscript/mixed material"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.02051.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.02051.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 182254,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "place": [
+   "United States"
+  ],
+  "pow": "Yes",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:10.0",
+    "caption": "Interview / Recording",
+    "duration": 3476,
+    "end": "00:57:56.0",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/mv0001.xml",
+    "height": 480,
+    "id": "id3",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 00:57:56.0",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.02051.mv0001001/",
+    "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 3459,
+    "end": "00:57:38.0",
+    "files": 1,
+    "height": 480,
+    "id": "id4",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/info.json",
+    "resource_label": "Video, Interview / Recording, 00:57:38.0",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.02051.mv0002001/",
+    "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0002001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:01.0",
+    "caption": "Interview / Recording",
+    "duration": 931,
+    "end": "00:15:31.0",
+    "files": 1,
+    "height": 480,
+    "id": "id5",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/info.json",
+    "resource_label": "Video, Interview / Recording, 00:15:31.0",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.02051.mv0003001/",
+    "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0003001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "[Front]: Veteran during interview",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/full/pct:100/0/default.jpg",
+    "resource_label": "Photos, [Front]: Veteran during interview",
+    "type": "photos",
+    "url": "https://www.loc.gov/resource/afc2001001.02051.ph0001001/"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.994302,
+  "service_history": [
+   {
+    "branch_of_service": "Army Air Forces/Corps",
+    "dates_of_service": "1942-1963",
+    "location_of_service": "United States; European Theater; Philippines",
+    "military_status": "veteran",
+    "prisoner_of_war": "Yes",
+    "unit_of_service": "854th Bomb Squadron, 491st Bomb Group",
+    "war_or_conflict": "World War, 1939-1945"
+   },
+   {
+    "branch_of_service": "Air Force",
+    "dates_of_service": "1942-1963",
+    "location_of_service": "Philippines",
+    "military_status": "veteran",
+    "service_history_note": "The veteran served as an Aircraft Maintenance Officer in the Philippines with the Air Material Command Depot during the Korean War.",
+    "war_or_conflict": "Korean War, 1950-1953"
+   }
+  ],
+  "service_location": "United States; European Theater; Philippines; also: Philippines",
+  "shard": "01",
+  "shelf_id": "vhp:Rowe, Kenneth A.",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "Virginia",
+  "status": "veteran",
+  "subject": [
+   "army air forces/corps",
+   "personal narratives",
+   "world war",
+   "united states. air force",
+   "rowe, kenneth a.",
+   "united states",
+   "korean war, 1950-1953",
+   "interview transcript",
+   "veteran",
+   "491st bomb group",
+   "prisoner of war",
+   "memoirs",
+   "854th bomb squadron, 491st bomb group",
+   "united states. army air forces/corps",
+   "male",
+   "korean war",
+   "world war, 1939-1945",
+   "air force"
+  ],
+  "subject_branch": [
+   "army air forces/corps",
+   "air force"
+  ],
+  "subject_conflict": [
+   "world war, 1939-1945",
+   "korean war, 1950-1953"
+  ],
+  "subject_format": [
+   "interview transcript",
+   "memoirs"
+  ],
+  "subject_gender": [
+   "male"
+  ],
+  "subject_headings": [
+   "Rowe, Kenneth A.",
+   "World War, 1939-1945 -- Personal Narratives",
+   "United States. Army Air Forces/Corps.",
+   "Prisoner of War -- United States",
+   "Korean War, 1950-1953 -- Personal Narratives",
+   "United States. Air Force."
+  ],
+  "subject_rank": [
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subject_unit": [
+   "854th bomb squadron, 491st bomb group",
+   "491st bomb group"
+  ],
+  "subjects": [
+   {
+    "491st bomb group": "https://www.loc.gov/search/?fa=subject:491st+bomb+group&fo=json"
+   },
+   {
+    "854th bomb squadron, 491st bomb group": "https://www.loc.gov/search/?fa=subject:854th+bomb+squadron,+491st+bomb+group&fo=json"
+   },
+   {
+    "air force": "https://www.loc.gov/search/?fa=subject:air+force&fo=json"
+   },
+   {
+    "army air forces/corps": "https://www.loc.gov/search/?fa=subject:army+air+forces/corps&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "korean war": "https://www.loc.gov/search/?fa=subject:korean+war&fo=json"
+   },
+   {
+    "korean war, 1950-1953": "https://www.loc.gov/search/?fa=subject:korean+war,+1950-1953&fo=json"
+   },
+   {
+    "male": "https://www.loc.gov/search/?fa=subject:male&fo=json"
+   },
+   {
+    "memoirs": "https://www.loc.gov/search/?fa=subject:memoirs&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "prisoner of war": "https://www.loc.gov/search/?fa=subject:prisoner+of+war&fo=json"
+   },
+   {
+    "rowe, kenneth a.": "https://www.loc.gov/search/?fa=subject:rowe,+kenneth+a.&fo=json"
+   },
+   {
+    "united states": "https://www.loc.gov/search/?fa=subject:united+states&fo=json"
+   },
+   {
+    "united states. air force": "https://www.loc.gov/search/?fa=subject:united+states.+air+force&fo=json"
+   },
+   {
+    "united states. army air forces/corps": "https://www.loc.gov/search/?fa=subject:united+states.+army+air+forces/corps&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "world war": "https://www.loc.gov/search/?fa=subject:world+war&fo=json"
+   },
+   {
+    "world war, 1939-1945": "https://www.loc.gov/search/?fa=subject:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "air force": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:air+force&fo=json"
+   },
+   {
+    "army air forces/corps": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:army+air+forces/corps&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "korean war, 1950-1953": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:korean+war,+1950-1953&fo=json"
+   },
+   {
+    "world war, 1939-1945": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   },
+   {
+    "memoirs": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:memoirs&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "male": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:male&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "subjects_unit": [
+   {
+    "491st bomb group": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:491st+bomb+group&fo=json"
+   },
+   {
+    "854th bomb squadron, 491st bomb group": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:854th+bomb+squadron,+491st+bomb+group&fo=json"
+   }
+  ],
+  "timestamp": "2026-11-30T01:56:26.346Z",
+  "title": "Kenneth A. Rowe Collection",
+  "unit": "854th Bomb Squadron, 491st Bomb Group",
+  "url": "https://www.loc.gov/item/afc2001001.02051/",
+  "war": "World War, 1939-1945; Korean War, 1950-1953"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:10.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 3476,
+   "end": "00:57:56.0",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 3476,
+      "format": {
+       "bit_rate": "899086",
+       "duration": "3476.992000",
+       "filename": "/service/vhp/0020/002051/afc2001001_002051_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "390764418",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2013-11-24T06:37:48.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "800854",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "3476.873400",
+        "duration_ts": 104306202,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "104202",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2013-11-24T06:37:48.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94733",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "3476.992000",
+        "duration_ts": 83447808,
+        "index": 1,
+        "nb_frames": "81492",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2013-11-24T06:37:48.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/mv0001.xml",
+   "height": 480,
+   "id": "id3",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 00:57:56.0",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.02051.mv0001001/",
+   "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 3459,
+   "end": "00:57:38.0",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800",
+      "captions": [],
+      "duration": 3459,
+      "format": {
+       "bit_rate": "898208",
+       "duration": "3459.285333",
+       "filename": "/service/vhp/0020/002051/afc2001001_002051_mv0002001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "388395074",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2013-11-24T06:53:42.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "799980",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "3459.155700",
+        "duration_ts": 103774671,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "103671",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2013-11-24T06:53:42.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94733",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "3459.285333",
+        "duration_ts": 83022848,
+        "index": 1,
+        "nb_frames": "81077",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2013-11-24T06:53:42.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0002001_640x480_800.mp4",
+      "width": 640
+     }
+    ]
+   ],
+   "height": 480,
+   "id": "id4",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/info.json",
+   "resource_label": "Video, Interview / Recording, 00:57:38.0",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.02051.mv0002001/",
+   "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0002001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:01.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 931,
+   "end": "00:15:31.0",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800",
+      "captions": [],
+      "duration": 931,
+      "format": {
+       "bit_rate": "901166",
+       "duration": "931.328000",
+       "filename": "/service/vhp/0020/002051/afc2001001_002051_mv0003001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "104910150",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2013-11-24T06:33:51.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "802986",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "931.230300",
+        "duration_ts": 27936909,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "27909",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2013-11-24T06:33:51.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94730",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "931.328000",
+        "duration_ts": 22351872,
+        "index": 1,
+        "nb_frames": "21828",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2013-11-24T06:33:51.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0003001_640x480_800.mp4",
+      "width": 640
+     }
+    ]
+   ],
+   "height": 480,
+   "id": "id5",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/info.json",
+   "resource_label": "Video, Interview / Recording, 00:15:31.0",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.02051.mv0003001/",
+   "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0003001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "[Front]: Veteran during interview",
+   "files": [
+    [
+     {
+      "height": 480,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/ph0001001.jp2",
+      "width": 720
+     },
+     {
+      "height": 480,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/full/pct:100/0/default.jpg",
+      "width": 720
+     },
+     {
+      "caption": "[Front]: Veteran during interview",
+      "mimetype": "application/json"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/full/pct:100/0/default.jpg",
+   "resource_label": "Photos, [Front]: Veteran during interview",
+   "type": "photos",
+   "url": "https://www.loc.gov/resource/afc2001001.02051.ph0001001/"
+  }
+ ]
+}

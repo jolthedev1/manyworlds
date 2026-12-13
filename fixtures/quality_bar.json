@@ -1,0 +1,15 @@
+{
+  "channel": "business-trial",
+  "criteria": [
+    {"id": "hook", "question": "In the first 30 seconds, is the click's promise confirmed and a bigger question raised?", "how_checked": "watch-through; hook judge"},
+    {"id": "clarity", "question": "Could a smart 16-year-old explain the main idea after watching?", "how_checked": "watch-through"},
+    {"id": "payoff", "question": "Does the video deliver exactly what the title and thumbnail promised?", "how_checked": "watch-through; script judge"},
+    {"id": "pacing", "question": "Does something change on screen every few seconds, with no dead stretches?", "how_checked": "automated (visual change rate) + watch-through"},
+    {"id": "picture_matches_words", "question": "Does every shot show what is being said at that moment?", "how_checked": "visual QC + watch-through"},
+    {"id": "no_ai_tells", "question": "No AI-sounding phrases, no warped or uncanny images, no generated real brands or people?", "how_checked": "banned-phrase list, visual QC, watch-through"},
+    {"id": "accuracy", "question": "Is every factual claim sourced, and would the source agree with how it is used?", "how_checked": "fact-check gate"},
+    {"id": "audio", "question": "Is the voice clear, the music under it, loudness about -14 LUFS, no clicks or clipping?", "how_checked": "automated + watch-through"},
+    {"id": "graphics", "question": "Are charts and numbers readable on a phone and correctly labeled?", "how_checked": "watch-through"},
+    {"id": "would_watch", "question": "Would you watch to the end if this were someone else's channel?", "how_checked": "watch-through"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 496,
+  "params": {
+   "query": "(((text:trading OR text:trading OR text__reviews:trading)(text:floor OR text:floor OR text__reviews:floor)(text:stock OR text:stock OR text__reviews:stock)(text:exchange OR text:exchange OR text__reviews:exchange)) OR (text:&quot;trading floor stock exchange&quot; OR text:&quot;trading floor stock exchange&quot; OR text__reviews:&quot;trading floor stock exchange&quot;)) AND mediatype:image AND licenseurl:*publicdomain*",
+   "qin": "(trading floor stock exchange) AND mediatype:(image) AND licenseurl:(*publicdomain*)",
+   "fields": "identifier,title,description,creator,date,year,subject,licenseurl,mediatype,collection,runtime",
+   "wt": "json",
+   "rows": 8,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 0,
+  "start": 0,
+  "docs": []
+ }
+}

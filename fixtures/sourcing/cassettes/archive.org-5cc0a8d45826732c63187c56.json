@@ -1,0 +1,606 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn710700.ca.archive.org",
+    "dir": "/0/items/USAF-43559"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn710700.ca.archive.org",
+    "dir": "/0/items/USAF-43559"
+   }
+  ]
+ },
+ "created": 1797028365,
+ "d1": "dn800304.us.archive.org",
+ "dir": "/0/items/USAF-43559",
+ "files": [
+  {
+   "name": "USAF-43559.gif",
+   "source": "derivative",
+   "format": "Animated GIF",
+   "original": "USAF-43559.mov",
+   "mtime": "1407140907",
+   "size": "414638",
+   "md5": "553983afbd4660278a41a6c3d36d8474",
+   "crc32": "40b37217",
+   "sha1": "780197567142ab3dee334441aa3b4c241959c34b"
+  },
+  {
+   "name": "USAF-43559.mov",
+   "source": "original",
+   "format": "QuickTime",
+   "length": "2244.28",
+   "height": "720",
+   "width": "1280",
+   "mtime": "1407135646",
+   "size": "2269144825",
+   "md5": "92742f4b2913482c38407377a5bd61c6",
+   "crc32": "7a85005c",
+   "sha1": "e760e312f6921780969d2fc7f7a26792ec6cda08"
+  },
+  {
+   "name": "USAF-43559.mp4",
+   "source": "derivative",
+   "format": "h.264",
+   "original": "USAF-43559.mov",
+   "mtime": "1407156649",
+   "size": "233826214",
+   "md5": "c91c325b12b4d0949c2a3433befdd502",
+   "crc32": "8227b3c5",
+   "sha1": "a170a7d324c3dd2e3222e1fe25b594f8b6bc429a",
+   "length": "2244.28",
+   "height": "360",
+   "width": "640"
+  },
+  {
+   "name": "USAF-43559.ogv",
+   "source": "derivative",
+   "format": "Ogg Video",
+   "original": "USAF-43559.mov",
+   "mtime": "1407162024",
+   "size": "163876419",
+   "md5": "896ff890ee0b050a0a617836a1e55b75",
+   "crc32": "4e44a41f",
+   "sha1": "5536db1026b85a091d04cec1719004429cbd046f",
+   "length": "2244.28",
+   "height": "300",
+   "width": "532"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407140926",
+   "size": "6392",
+   "md5": "858097c1ec31b99bf82d7448a22471a5",
+   "crc32": "905e38e5",
+   "sha1": "d3c7a348bc9f727b35d191b76217439d552a66f4"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000090.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407140963",
+   "size": "6986",
+   "md5": "4746058fb09bacfb6e157c78fb4fa48f",
+   "crc32": "6af0f696",
+   "sha1": "a1f6f57df2c74db98f9b52ef7e676b1edb424b32"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000150.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141000",
+   "size": "3610",
+   "md5": "d55bd1ce8382e4bb32c9e54cb5f195bd",
+   "crc32": "a66174ef",
+   "sha1": "28289206572c02fed264cb798cd939bfd3c54792"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000210.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141036",
+   "size": "6083",
+   "md5": "58b774014f5c563b390789b752aa0743",
+   "crc32": "3c74d503",
+   "sha1": "13bfb46a7e8774aec12d207598566f3f02e7eb37"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000270.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141071",
+   "size": "5604",
+   "md5": "431f893bc36d10533cfeb8ac3124de59",
+   "crc32": "1f3009d8",
+   "sha1": "601581084421169224744ccccba6cf669acebed9"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000330.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141113",
+   "size": "5764",
+   "md5": "5f2835d18fa74d0c533feb89d58d4e67",
+   "crc32": "7981c821",
+   "sha1": "bbe70006ed94aa2c0432be5704b232ab5a5ba0ec"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000390.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141150",
+   "size": "5158",
+   "md5": "d87a02e9cc0f4f45ac225814a4d36a30",
+   "crc32": "65948389",
+   "sha1": "a10356e798fcfd4f132707cecc62da02abfc6ce1"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000450.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141187",
+   "size": "4490",
+   "md5": "5b8754a493465f1077af8a0f47fe145c",
+   "crc32": "23ee2e44",
+   "sha1": "4e478f99add3941bbeeebcc8f443c573156fcd84"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000510.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141224",
+   "size": "5918",
+   "md5": "49270ce3e1e85bf8ef39591e1d1d092f",
+   "crc32": "f58fce02",
+   "sha1": "d909de610799d59bf339ec69aa7cc4444575a7ca"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000570.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141260",
+   "size": "4143",
+   "md5": "596777ad9f977ad6c67e4f1cde72f251",
+   "crc32": "2d05d42f",
+   "sha1": "032dde45eb65bdeee61f516159521d8a906aae53"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000630.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141293",
+   "size": "5799",
+   "md5": "6a810b8c894e295cecc1647b7aceec80",
+   "crc32": "ba3571c6",
+   "sha1": "1dd4133df89222a62fa4ad3cee2d70732a43dbcd"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000690.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141331",
+   "size": "5882",
+   "md5": "4a50df014274ce9a177237ce5096637f",
+   "crc32": "cf9f9a38",
+   "sha1": "1d91e32a7d0de3e1726c9ccd6487467d41b17c71"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000750.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141369",
+   "size": "7820",
+   "md5": "49af514d4785f92645c825b94cdff65e",
+   "crc32": "1d343354",
+   "sha1": "bcb6b25ac04daf7e67b12729dd4ebd1168d9b84c"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000810.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141405",
+   "size": "5701",
+   "md5": "1fab6e484627d75a8631c72548a51e00",
+   "crc32": "07b88768",
+   "sha1": "f572ca8548cc6518a99923cc33516a7ff9fe345c"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000870.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141443",
+   "size": "4611",
+   "md5": "794c83a35e176c1342746fb095bd1bd2",
+   "crc32": "dfc42163",
+   "sha1": "e8db35864e13fc5611cc86af4a493bb2d6a066f4"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000930.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141480",
+   "size": "6668",
+   "md5": "325c03edc927cd026630bfd2fa2af72c",
+   "crc32": "912877ef",
+   "sha1": "231282edf17cadd4da9bfc36e747bf74c035bf0c"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_000990.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141513",
+   "size": "4809",
+   "md5": "e24c9fe4232dfa99b7e08340d6b420ec",
+   "crc32": "2628ba6b",
+   "sha1": "5f91f33dee35078f863ad81f1cba802949f23996"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001050.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141546",
+   "size": "3447",
+   "md5": "e9b01cc7a0a2cb3343b343366c538146",
+   "crc32": "eca62fa2",
+   "sha1": "cc8479d6c79fa9070c70145f13f16793feb7bd44"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001110.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141580",
+   "size": "4719",
+   "md5": "1be631b4f1cbc44d29fdbef5d06e8295",
+   "crc32": "b7495f4b",
+   "sha1": "b4715c2accab47fd37a1123f935322889536217d"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001170.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141618",
+   "size": "7169",
+   "md5": "49a63e6ef755c9688a0b48a6f3ac5cf1",
+   "crc32": "9fbc4026",
+   "sha1": "806e2e112f8a9d3570f0b40dd42393c156878f4f"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001230.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141656",
+   "size": "5747",
+   "md5": "a08966c214bfc3f5dc8d393a248388a0",
+   "crc32": "f505c34d",
+   "sha1": "7eba2a95657e3e601e4f734af1672414c37389d5"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001290.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141691",
+   "size": "5989",
+   "md5": "847d734b8f822ae9ceb9b1b35d211b5b",
+   "crc32": "9aa4fafb",
+   "sha1": "73e2f1f098141b6260045f2c7a3a4bfe43727ac6"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001350.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141724",
+   "size": "6238",
+   "md5": "a7930b8b97650808940caea0722e6f78",
+   "crc32": "49024c3d",
+   "sha1": "5eff31ac5b7fb900f3eb5709375e31dbcef84478"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001410.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141760",
+   "size": "5698",
+   "md5": "2e4304b3dc97866621c65c0360a03166",
+   "crc32": "5207a5f0",
+   "sha1": "6a9e01e05e3c2e88ebed92fc8fdd2216153fdf13"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001470.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141796",
+   "size": "6069",
+   "md5": "dbbd53a985e92255c6d168498f1fdfc2",
+   "crc32": "07ca2717",
+   "sha1": "e8e1817f29c87b0aaf6a20d9e185a7598110ad42"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001530.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141830",
+   "size": "3321",
+   "md5": "c0eaee104eef4410225146528a32a1c3",
+   "crc32": "9c6b1c94",
+   "sha1": "eab2a5c078dc8d63e5d0390ef3c0d03295ae9db2"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001590.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141868",
+   "size": "4751",
+   "md5": "6db9a9e3cc54229d9dacbc7719cb5ed9",
+   "crc32": "cbb4cefc",
+   "sha1": "a9e04593b9cc3d35d6b94993fcac322792229e4f"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001650.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141906",
+   "size": "3891",
+   "md5": "a0e3bf92a53b9507ffc2cab8e35117a0",
+   "crc32": "9fd4397a",
+   "sha1": "4fadbe869406d93141eefe34b6f0140141b82676"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001710.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141938",
+   "size": "5615",
+   "md5": "545626853e7f5d8c41251f6c87e924d0",
+   "crc32": "7f67af5b",
+   "sha1": "5c7e8d5c0f38e91f1aad04399f93d4023e9c6a88"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001770.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407141975",
+   "size": "5077",
+   "md5": "6bb432c015b0b83279b6dacc715f04da",
+   "crc32": "eac82723",
+   "sha1": "dad6b2f055355abe8cf06b7fd9e05863f314c15f"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001830.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407142012",
+   "size": "5041",
+   "md5": "20c0b092c7eb2e108ecfe84c134ea160",
+   "crc32": "1613c79c",
+   "sha1": "af9ab1e35f014e793b3a4a5aacfcda24887f5957"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001890.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407142050",
+   "size": "6638",
+   "md5": "84c63b1aca7b460a1e9ce40f4056b9cb",
+   "crc32": "c5c4525a",
+   "sha1": "d6147c05e3d2088f91fbd9ba287ef2b6b92928a0"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_001950.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407142085",
+   "size": "6785",
+   "md5": "e604b4b89cfd18bc28bd927741875fab",
+   "crc32": "cc3c6546",
+   "sha1": "a4d982d176586e46c93d3a94371dd6f6790eac37"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_002010.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407142125",
+   "size": "4560",
+   "md5": "501ab120532a33305f3f62c2df4fc830",
+   "crc32": "90acec47",
+   "sha1": "0a44dfb9fdb8615daf5ed7ec6e2d725f658e3894"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_002070.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407142160",
+   "size": "6362",
+   "md5": "fca878b49860c3f55a88d9a4c6b64b48",
+   "crc32": "fe17132f",
+   "sha1": "06aeb851906dcf8024ac9f28423bf711ee193649"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_002130.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407142196",
+   "size": "4481",
+   "md5": "b1d38b8a1ce2ff0fbae9751f180ddc6d",
+   "crc32": "fa87adf8",
+   "sha1": "86da1e1ffd347132de6f51eda7c9708cb698ad85"
+  },
+  {
+   "name": "USAF-43559.thumbs/USAF-43559_002190.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "USAF-43559.mov",
+   "mtime": "1407142239",
+   "size": "3076",
+   "md5": "4b9e87065509302151e390b4ba850f2f",
+   "crc32": "9ba2130e",
+   "sha1": "9f4871c48a3ea47668e00ba533fd2dfb1f4c9704"
+  },
+  {
+   "name": "USAF-43559_archive.torrent",
+   "source": "metadata",
+   "btih": "94a633380bd3c2b574f3541487c5b570c4778b82",
+   "mtime": "1613768394",
+   "size": "28269",
+   "md5": "17274095384056731714041126905e73",
+   "crc32": "b24d2bfc",
+   "sha1": "f7483eb564406733044fe9904dea47792146ebc5",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "USAF-43559_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "00e1e89da6150a2d764b02ee76981224",
+   "summation": "md5"
+  },
+  {
+   "name": "USAF-43559_meta.sqlite",
+   "source": "original",
+   "format": "Metadata",
+   "mtime": "1407135738",
+   "size": "12288",
+   "md5": "83507a634d7b85d1ed9eb508d620d44e",
+   "crc32": "c31b0ecd",
+   "sha1": "2f344012f935a13088067c522d99737304d139d1"
+  },
+  {
+   "name": "USAF-43559_meta.xml",
+   "source": "original",
+   "format": "Metadata",
+   "mtime": "1771120560",
+   "size": "2897",
+   "md5": "69a4f8fbdf4df5cb206a7eb1f8302e86",
+   "crc32": "a5a5555d",
+   "sha1": "39cde0c1c37aeb333fba42e3a8d9718d12a189a2"
+  },
+  {
+   "name": "USAF-43559_reviews.xml",
+   "source": "original",
+   "mtime": "1443936724",
+   "size": "2678",
+   "md5": "32a190a32a8d1b6b7d923a24528ad24c",
+   "crc32": "e1714028",
+   "sha1": "26a9383b8d5f79236c44f747abde52553806fcd9",
+   "format": "Metadata"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1613768393",
+   "size": "8294",
+   "md5": "de37bf6144f1f7c1a5b82779a578442b",
+   "crc32": "c5e76434",
+   "sha1": "5b93089360af1584c09a6677e87106793fb22b06",
+   "format": "Item Tile",
+   "rotation": "0"
+  }
+ ],
+ "files_count": 47,
+ "item_last_updated": 1771120561,
+ "item_size": 2667516634,
+ "metadata": {
+  "identifier": "USAF-43559",
+  "mediatype": "movies",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "creator": "United States. Air Force",
+  "date": "1967-06-08",
+  "description": "National Archives description \"Operation \"Safe Haven\", covers arrival of refugees from Jordan at Teheran, evacuation of USAF civilian dependents from Wheelus AB, and arrival and departure of USAF dependents at Moron AB. Shows C-130 landing and taxiing in at Teheran, refugees debarking and going through customs and other formalities, Brig Gen John L. Locke, Air Section MAAG Iran, greeting task force Commander Col Clayton M. Isaacson, and the colonel shaking hands with an U.S. Embassy official. Also shows USAF dependents arriving by bus at Wheelus AB, dependents boarding a C-130 and a C-124; C-141, T-39, and C-130 landing, C-124 and C-118 taking off, aerial views of temporary tent encampment, hundreds of automobiles belonging to evacuees, a burnt automobile and other evidence of local anti-American feeling and barricades and security guards deployed against the possibility of rioting. Also shows C-141 taxiing in at Moron AB; dependents deplaning, in hangar, at service club, at bachelor officers' quarters, and at dining hall. Scenes of baggage handling operations and dependents arriving by bus and boarding Pan American aircraft to continue their journey.\"  National Archives Identifier: <a href=\"http://research.archives.gov/description/70628\" rel=\"ugc nofollow\">70628</a>",
+  "language": "eng",
+  "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "scanner": "Internet Archive HTML5 Uploader 1.5.2",
+  "subject": [
+   "United States. Air Force",
+   "T-39 (Training plane)",
+   "Pan American World Airways, inc.",
+   "Israel-Arab War, 1967",
+   "C-124 (Transport plane)",
+   "Mor\u00f3n Air Base (Spain)",
+   "StarLifter (Transport planes)",
+   "Wheelus Air Base (Libya)",
+   "Locke, John L. (John Langford), 1917-1986",
+   "Isaacson, Clayton",
+   "Douglas DC-6 (Transport plane)",
+   "Israel-Arab War, 1967 -- Refugees"
+  ],
+  "title": "Evacuation Of Refugees During Arab-Israeli Conflict: Teheran, Iran; Wheelus Air Base, Libya; Mor\u00f3n Air Base, Spain, 06/08/1967 - 06/11/1967",
+  "publicdate": "2014-08-04 07:00:46",
+  "uploader": "jilly@poetryhut.com",
+  "addeddate": "2014-08-04 07:00:46",
+  "curation": "[curator]validator@archive.org[/curator][date]20140804070321[/date][comment]checked for malware[/comment]",
+  "year": "1967",
+  "sound": "sound",
+  "color": "color",
+  "backup_location": "ia905901_23"
+ },
+ "reviews": [
+  {
+   "reviewbody": "I will always remember that time in June 1967 when my husband and I were evacuated from Wheelus AB to Moron AB. We were German civilians working for the US Air Force on Wheelus AB and living near the East Gate on an Italian farm. \n\nI had just resigned from my job at an EES (European Exchange System) office, because I expected my first child, when the 7-day war broke out. At noon my husband came back from work to take me to the Base. I was at my stove cooking lunch and left everything there, just packed some cloth, valuables and papers. I didn't see my home again until 3 month later. My husband came back after 4 weeks and found all the food rotten still in the pots on the stove. \n\nOn Base we were registered and put into the barracks. I think they had moved the soldiers out into tents. After 3 days our number was called up to be flown out. There was a C130 waiting for us to fly to Moron AB in Spain. When the pilot saw me with my huge belly, the baby was due in about 3 days, he refused to take me on his plane. There was a dispute and it was said everybody had to go. So one lady on the plane said she is a nurse and can look after me in an emergency. The GI s cleared some space inside the plane and told me, if my labor starts, just to lie down there. I thought: \u201cMy goodness, I am not having this baby on that plane with all the people and luggage around me.\u201d \n\nIt took a long time to get to Moron with this slow plane, but I made it and my husband and I were given a room in the barracks. On the June 14 my labor started and a car drove us to San Pablo AB, about 50 km away. I don't know why I had to go there into the American Hospital, maybe there was none on Moron AB or maybe they had no maternity ward. Anyhow I had the baby in the morning of June 15 and all went well. After some days Spain wanted all the third country nationals out of Spain and an US Military plane flew us to Germany. I went to my parents home and my husband was allowed to fly back to Wheelus to return to his job. All dependents had to wait 3 month until they could return to Libya. \n\nThis airlift was a big venture, but I must say everything was very well organized. The soldiers worked very hard and did everything to take families out of the danger zone.   ",
+   "reviewtitle": "Safe haven",
+   "reviewer": "Angepa",
+   "reviewdate": "2015-10-04 05:32:03",
+   "createdate": "2015-10-04 05:32:03",
+   "stars": "5"
+  }
+ ],
+ "server": "dn800304.us.archive.org",
+ "simplelists": {
+  "solo_manifest": {
+   "solo_manifest_dn800304": {
+    "sys_changed_by": {
+     "source": "task",
+     "task_id": "5426837258"
+    },
+    "sys_last_changed": "2026-06-09 12:23:58.514502"
+   }
+  }
+ },
+ "solo": true,
+ "uniq": 1029513976,
+ "workable_servers": [
+  "dn800304.us.archive.org"
+ ]
+}

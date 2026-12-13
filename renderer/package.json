@@ -1,0 +1,30 @@
+{
+  "name": "renderer",
+  "version": "1.0.0",
+  "description": "Remotion renderer for the documentary studio: RenderPlan JSON -> MP4",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "render": "node render.mjs",
+    "stills": "node stills.mjs",
+    "demo:assets": "/home/user/.venv/bin/python scripts/make_demo_assets.py && python3 scripts/make_demo_plan.py",
+    "demo:render": "node render.mjs public/demo/demo-plan.json out/demo.mp4 && node stills.mjs public/demo/demo-plan.json out/stills",
+    "demo:render:v11": "node render.mjs public/demo/demo-plan-v11.json out/demo_v11.mp4 --concurrency 3 && node stills.mjs public/demo/demo-plan-v11.json out/stills_v11 && node stills.mjs public/demo/demo-plan-v11-vertical.json out/stills_v11_vertical"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

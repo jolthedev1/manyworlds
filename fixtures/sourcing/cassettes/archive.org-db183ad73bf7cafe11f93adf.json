@@ -1,0 +1,121 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn721804.ca.archive.org",
+    "dir": "/0/items/propix.493978509"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn721804.ca.archive.org",
+    "dir": "/0/items/propix.493978509"
+   }
+  ]
+ },
+ "created": 1797029360,
+ "d1": "ia601407.us.archive.org",
+ "d2": "ia801407.us.archive.org",
+ "dir": "/24/items/propix.493978509",
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1640761242",
+   "size": "9626",
+   "md5": "4252580b5d7f3f6f90894f1016aad23b",
+   "crc32": "9204690f",
+   "sha1": "c7c57ff8b2bec33ae6ab4f7d57eaf2598cfed7a8",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "messerschmitt-me-163b-1a-nasm-artifact_493978509_o.jpg",
+   "source": "original",
+   "mtime": "1640761192",
+   "size": "112393",
+   "md5": "474dc05f1d819de29076e25bb1a5aaf7",
+   "crc32": "8bd65069",
+   "sha1": "84850f384c246681ddb82aac3de0905182101635",
+   "format": "JPEG",
+   "rotation": "0"
+  },
+  {
+   "name": "messerschmitt-me-163b-1a-nasm-artifact_493978509_o_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "messerschmitt-me-163b-1a-nasm-artifact_493978509_o.jpg",
+   "mtime": "1640761256",
+   "size": "20454",
+   "md5": "84086f1294c63ec012d88367b84cbfcf",
+   "crc32": "72fdc225",
+   "sha1": "827ef2fdb8f34d4f31bb750458cea84dae07a6fc"
+  },
+  {
+   "name": "propix.493978509_archive.torrent",
+   "source": "metadata",
+   "btih": "3c085485bd84229a75bf0e3a759960b4204508e8",
+   "mtime": "1640761258",
+   "size": "2076",
+   "md5": "e265f01701245418490122690ec76850",
+   "crc32": "39f2403d",
+   "sha1": "e8712ddda63b12f06c1875283976964322b4192a",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "propix.493978509_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "18116f1273dce04f6259402e7dc73cd1",
+   "summation": "md5"
+  },
+  {
+   "name": "propix.493978509_meta.sqlite",
+   "source": "original",
+   "mtime": "1640761210",
+   "size": "20480",
+   "md5": "2e4e54b358d878ffe5a8351991c8369b",
+   "crc32": "9d8ec774",
+   "sha1": "86ff680259558573b73050838e205fafb90c7c02",
+   "format": "Metadata"
+  },
+  {
+   "name": "propix.493978509_meta.xml",
+   "source": "original",
+   "mtime": "1640761203",
+   "size": "1083",
+   "md5": "2aeacabbe0f06b16dfe11c42bb420bb2",
+   "crc32": "8dd8c83c",
+   "sha1": "20a35489535ae4a8d30dd12f290af1e382392d5d",
+   "format": "Metadata"
+  }
+ ],
+ "files_count": 7,
+ "item_last_updated": 1640761258,
+ "item_size": 166112,
+ "metadata": {
+  "identifier": "propix.493978509",
+  "collection": "propix",
+  "date": "2004-11-06",
+  "description": "<p> <i>SI Neg. 2004-29398. Date: na.</i>..One-quarter left front view of Messerschmitt Me 163B Komet (W.Nr 191301) during evaluations by Air Technical Service Command. An unidentified USAF officer is standing were the removed wings (left side) should be. Aircraft is in a hangar. Aircraft now in the NASM collection. ..Credit: unknown (Smithsonian Institution) </p>",
+  "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "mediatype": "image",
+  "scanner": "Internet Archive Python library 2.0.3",
+  "subject": [
+   "Aircraft",
+   "Air and Space",
+   "Smithsonian",
+   "Probably Public Domain"
+  ],
+  "title": "MESSERSCHMITT ME 163B-1a (NASM ARTIFACT)",
+  "uploader": "carl@media.org",
+  "publicdate": "2021-12-29 07:00:03",
+  "addeddate": "2021-12-29 07:00:03"
+ },
+ "server": "ia601407.us.archive.org",
+ "uniq": 1267117196,
+ "workable_servers": [
+  "ia601407.us.archive.org",
+  "ia801407.us.archive.org"
+ ]
+}

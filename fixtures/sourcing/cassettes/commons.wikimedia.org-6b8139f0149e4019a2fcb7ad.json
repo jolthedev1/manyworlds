@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 50867950,
+    "ns": 6,
+    "title": "File:Runway lights (16304931130).jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "== {{int:filedesc}} ==\n{{Information\n| Description = Senior Airman Kathryn Raethel, 437th Operations Support Squadron airfield management technician, drives the entire length of the flightline during her night shifts, looking for any damaged runway lights or directional signs used by aircraft Feb. 9, 2015, at Joint Base Charleston, S.C. Whenever an in-flight emergency occurs, the base operations office is notified and begins informing several different agencies to handle the situation. (U.S. Air Force photo by Senior Airman Dennis Sloan/Released)\n| Source      = [https://www.flickr.com/photos/usairforce/16304931130/ Runway lights]\n| Date        = 2015-02-09 04:24\n| Author      = [https://www.flickr.com/people/39513508@N06 US Air Force] from USA\n| Permission  = \n| other_versions=\n}}\n\n=={{int:license-header}}==\n{{PD-USAF}}\n{{User:FlickreviewR/reviewed-pass|Official U.S. Air Force|https://flickr.com/photos/39513508@N06/16304931130|2016-08-24 17:57:47|United States Government Work|}}\n\n[[Category:Photographs by the United States Air Force]]\n[[Category:Joint Base Charleston]]\n[[Category:Night]]\n[[Category:Taken with Nikon D4S]]\n[[Category:Runway lights]]\n[[Category:437th Operations Support Squadron]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

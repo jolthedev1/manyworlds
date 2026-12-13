@@ -1,0 +1,892 @@
+{
+ "item": {
+  "_version_": 1883248314925711360,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.03769/",
+   "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.03769.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.03769.xml",
+   "http://www.loc.gov/resource/afc2001001.03769.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.03769.ph0003001/"
+  ],
+  "birth_place": "Troy, New York",
+  "blurb": "Ronald Winter didn't take the easy way out when it came to military service. Although he was attending college on a scholarship, he decided to enlist in the Marines, and once he was shipped off to Vietnam, he volunteered for machine gunner duty aboard helicopters. In 13 months, Winter flew 300 missions, and even the mundane supply drops were fraught with a danger he never shirked.",
+  "branch": "Marine Corps",
+  "campaigns": [],
+  "caption": "Ronald Winter, Phu Bai. November 1969 [detail]",
+  "collection_number": "AFC/2001/001/3769",
+  "contributor_interviewer": [
+   "motyka, james"
+  ],
+  "contributor_names": [
+   "Motyka, James",
+   "Perreault, Leslie",
+   "Cathedral High School/Lyman Memorial High School",
+   "Winter, Ronald"
+  ],
+  "contributor_organization": [
+   "cathedral high school/lyman memorial high school"
+  ],
+  "contributor_veteran": [
+   "winter, ronald"
+  ],
+  "contributors": [
+   {
+    "cathedral high school/lyman memorial high school": "https://www.loc.gov/search/?fa=contributor:cathedral+high+school/lyman+memorial+high+school&fo=json"
+   },
+   {
+    "motyka, james": "https://www.loc.gov/search/?fa=contributor:motyka,+james&fo=json"
+   },
+   {
+    "perreault, leslie": "https://www.loc.gov/search/?fa=contributor:perreault,+leslie&fo=json"
+   },
+   {
+    "winter, ronald": "https://www.loc.gov/search/?fa=contributor:winter,+ronald&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "motyka, james": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:motyka,+james&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "cathedral high school/lyman memorial high school": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:cathedral+high+school/lyman+memorial+high+school&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "winter, ronald": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:winter,+ronald&fo=json"
+   }
+  ],
+  "date": "1966",
+  "dates": [
+   {
+    "1966 to 1970": "https://www.loc.gov/search/?dates=1966/1970&fo=json"
+   }
+  ],
+  "description": [
+   "Sergeant, Marine Corps, Vietnam War, 1961-1975 - North Carolina; South Carolina; Florida; Virginia; California; Vietnam."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T18:03:18.848Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.03769.xml#veterans-mets-00"
+  ],
+  "format": [
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "gender": "Male",
+  "group": [
+   "veterans-mets-00",
+   "veterans-mets"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/afc2001001.03769/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.03769/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0037/003769/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:25/0/default.jpg#h=308&w=440",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:50/0/default.jpg#h=617&w=880",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:100/0/default.jpg#h=1234&w=1760"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "Troy, New York",
+   "blurb": "Ronald Winter didn't take the easy way out when it came to military service. Although he was attending college on a scholarship, he decided to enlist in the Marines, and once he was shipped off to Vietnam, he volunteered for machine gunner duty aboard helicopters. In 13 months, Winter flew 300 missions, and even the mundane supply drops were fraught with a danger he never shirked.",
+   "branch": "Marine Corps",
+   "caption": "Ronald Winter, Phu Bai. November 1969 [detail]",
+   "collection_number": "AFC/2001/001/3769",
+   "contributor_names": [
+    "Motyka, James",
+    "Perreault, Leslie",
+    "Cathedral High School/Lyman Memorial High School",
+    "Winter, Ronald"
+   ],
+   "gender": "Male",
+   "materials": [
+    "Video: Digital Betacam [1 item] -- Digitized Copy (collected unknown)",
+    "Manuscript: Transcript [1 item] -- Transcription of video recording (collected unknown)",
+    "Photograph: Copy photographic print [3 items] -- Photographs (collected 1968)",
+    "Video: VHS [1 item] -- Oral history interview (collected 2003-02-05)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.03769.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.03769.xml"
+   ],
+   "pow": "Unknown",
+   "race": "White",
+   "rank": "Sergeant",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "Marine Corps",
+     "dates_of_service": "1966-1970",
+     "highest_rank": "Sergeant",
+     "location_of_service": "North Carolina; South Carolina; Florida; Virginia; California; Vietnam",
+     "military_status": "veteran",
+     "service_history_note": "Winter notes that he served as a helicopter gunner on over 300 combat missions.",
+     "unit_of_service": "HMM-161 (Marine Medium Helicopter Squadron), 1st Marine Air Wing",
+     "war_or_conflict": "Vietnam War, 1961-1975"
+    }
+   ],
+   "service_location": "North Carolina; South Carolina; Florida; Virginia; California; Vietnam",
+   "state_of_residence_at_time_of_collection_donation": "Connecticut",
+   "status": "veteran",
+   "subject_headings": [
+    "Winter, Ronald",
+    "Vietnam War, 1961-1975 -- Personal Narratives",
+    "United States. Marine Corps."
+   ],
+   "teaser": "\"If you tell a friend you're going to stand up for a friend, you don't turn your back on them when the going gets a little nasty.\" (Video interview, 29:40)",
+   "unit": "HMM-161 (Marine Medium Helicopter Squadron), 1st Marine Air Wing",
+   "war": "Vietnam War, 1961-1975"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "vietnam",
+   "virginia",
+   "south carolina",
+   "north carolina",
+   "florida",
+   "california",
+   "connecticut"
+  ],
+  "location_home": [
+   "connecticut"
+  ],
+  "location_service": [
+   "north carolina",
+   "south carolina",
+   "florida",
+   "virginia",
+   "california",
+   "vietnam"
+  ],
+  "locations": [
+   {
+    "california": "https://www.loc.gov/search/?fa=location:california&fo=json"
+   },
+   {
+    "connecticut": "https://www.loc.gov/search/?fa=location:connecticut&fo=json"
+   },
+   {
+    "florida": "https://www.loc.gov/search/?fa=location:florida&fo=json"
+   },
+   {
+    "north carolina": "https://www.loc.gov/search/?fa=location:north+carolina&fo=json"
+   },
+   {
+    "south carolina": "https://www.loc.gov/search/?fa=location:south+carolina&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/search/?fa=location:vietnam&fo=json"
+   },
+   {
+    "virginia": "https://www.loc.gov/search/?fa=location:virginia&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "connecticut": "https://www.loc.gov/collections/veterans-history/?fa=location_home:connecticut&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "california": "https://www.loc.gov/collections/veterans-history/?fa=location_service:california&fo=json"
+   },
+   {
+    "florida": "https://www.loc.gov/collections/veterans-history/?fa=location_service:florida&fo=json"
+   },
+   {
+    "north carolina": "https://www.loc.gov/collections/veterans-history/?fa=location_service:north+carolina&fo=json"
+   },
+   {
+    "south carolina": "https://www.loc.gov/collections/veterans-history/?fa=location_service:south+carolina&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/collections/veterans-history/?fa=location_service:vietnam&fo=json"
+   },
+   {
+    "virginia": "https://www.loc.gov/collections/veterans-history/?fa=location_service:virginia&fo=json"
+   }
+  ],
+  "materials": [
+   "Video: Digital Betacam [1 item] -- Digitized Copy (collected unknown)",
+   "Manuscript: Transcript [1 item] -- Transcription of video recording (collected unknown)",
+   "Photograph: Copy photographic print [3 items] -- Photographs (collected 1968)",
+   "Video: VHS [1 item] -- Oral history interview (collected 2003-02-05)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "2003-03-17",
+   "afc/2001/001/3769",
+   "2025-12-16"
+  ],
+  "number_collection": [
+   "afc/2001/001/3769"
+  ],
+  "number_date_created": [
+   "2003-03-17"
+  ],
+  "number_date_modified": [
+   "2025-12-16"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "film, video",
+   "photo, print, drawing",
+   "personal narrative",
+   "manuscript/mixed material"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.03769.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.03769.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 20,
+    "title": "semper fidelis: the u.s. marines",
+    "url": "https://www.loc.gov/search/?fa=partof:semper+fidelis:+the+u.s.+marines&fo=json"
+   },
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 182254,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "partof_serving_our_voices": [
+   "semper fidelis: the u.s. marines"
+  ],
+  "pow": "Unknown",
+  "race": "White",
+  "rank": "Sergeant",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:03.0",
+    "caption": "Interview / Recording",
+    "duration": 2465,
+    "end": "00:40:57.0",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/mv0001.xml",
+    "height": 480,
+    "id": "id5",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 00:40:57.0",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.03769.mv0001001/",
+    "uuid": "service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/afc2001001_003769_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "Photo Album",
+    "files": 3,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:25/0/default.jpg",
+    "resource_label": "Photos, Photo Album",
+    "type": "photos",
+    "url": "https://www.loc.gov/resource/afc2001001.03769.ph0003001/"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.858362,
+  "service_history": [
+   {
+    "branch_of_service": "Marine Corps",
+    "dates_of_service": "1966-1970",
+    "highest_rank": "Sergeant",
+    "location_of_service": "North Carolina; South Carolina; Florida; Virginia; California; Vietnam",
+    "military_status": "veteran",
+    "service_history_note": "Winter notes that he served as a helicopter gunner on over 300 combat missions.",
+    "unit_of_service": "HMM-161 (Marine Medium Helicopter Squadron), 1st Marine Air Wing",
+    "war_or_conflict": "Vietnam War, 1961-1975"
+   }
+  ],
+  "service_location": "North Carolina; South Carolina; Florida; Virginia; California; Vietnam",
+  "shard": "01",
+  "shelf_id": "vhp:Winter, Ronald",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "Connecticut",
+  "status": "veteran",
+  "subject": [
+   "sergeant",
+   "personal narratives",
+   "veteran",
+   "interview transcript",
+   "vietnam war",
+   "hmm-161 (marine medium helicopter squadron), 1st marine air wing",
+   "united states. marine corps",
+   "1st marine air wing",
+   "white",
+   "winter, ronald",
+   "vietnam war, 1961-1975",
+   "male",
+   "marine corps"
+  ],
+  "subject_branch": [
+   "marine corps"
+  ],
+  "subject_conflict": [
+   "vietnam war, 1961-1975"
+  ],
+  "subject_format": [
+   "interview transcript"
+  ],
+  "subject_gender": [
+   "male"
+  ],
+  "subject_headings": [
+   "Winter, Ronald",
+   "Vietnam War, 1961-1975 -- Personal Narratives",
+   "United States. Marine Corps."
+  ],
+  "subject_race": [
+   "white"
+  ],
+  "subject_rank": [
+   "sergeant",
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subject_unit": [
+   "hmm-161 (marine medium helicopter squadron), 1st marine air wing",
+   "1st marine air wing"
+  ],
+  "subjects": [
+   {
+    "1st marine air wing": "https://www.loc.gov/search/?fa=subject:1st+marine+air+wing&fo=json"
+   },
+   {
+    "hmm-161 (marine medium helicopter squadron), 1st marine air wing": "https://www.loc.gov/search/?fa=subject:hmm-161+%28marine+medium+helicopter+squadron%29,+1st+marine+air+wing&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "male": "https://www.loc.gov/search/?fa=subject:male&fo=json"
+   },
+   {
+    "marine corps": "https://www.loc.gov/search/?fa=subject:marine+corps&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "sergeant": "https://www.loc.gov/search/?fa=subject:sergeant&fo=json"
+   },
+   {
+    "united states. marine corps": "https://www.loc.gov/search/?fa=subject:united+states.+marine+corps&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "vietnam war": "https://www.loc.gov/search/?fa=subject:vietnam+war&fo=json"
+   },
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/search/?fa=subject:vietnam+war,+1961-1975&fo=json"
+   },
+   {
+    "white": "https://www.loc.gov/search/?fa=subject:white&fo=json"
+   },
+   {
+    "winter, ronald": "https://www.loc.gov/search/?fa=subject:winter,+ronald&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "marine corps": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:marine+corps&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:vietnam+war,+1961-1975&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "male": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:male&fo=json"
+   }
+  ],
+  "subjects_race": [
+   {
+    "white": "https://www.loc.gov/collections/veterans-history/?fa=subject_race:white&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "sergeant": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:sergeant&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "subjects_unit": [
+   {
+    "1st marine air wing": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:1st+marine+air+wing&fo=json"
+   },
+   {
+    "hmm-161 (marine medium helicopter squadron), 1st marine air wing": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:hmm-161+%28marine+medium+helicopter+squadron%29,+1st+marine+air+wing&fo=json"
+   }
+  ],
+  "teaser": "\"If you tell a friend you're going to stand up for a friend, you don't turn your back on them when the going gets a little nasty.\" (Video interview, 29:40)",
+  "timestamp": "2026-11-30T02:25:48.954Z",
+  "title": "Ronald Winter Collection",
+  "unit": "HMM-161 (Marine Medium Helicopter Squadron), 1st Marine Air Wing",
+  "url": "https://www.loc.gov/item/afc2001001.03769/",
+  "war": "Vietnam War, 1961-1975"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:03.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 2465,
+   "end": "00:40:57.0",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 2465,
+      "format": {
+       "bit_rate": "898590",
+       "duration": "2465.322667",
+       "filename": "/service/vhp/0037/003769/afc2001001_003769_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "276914520",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2013-11-27T12:10:49.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "800371",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "2465.196067",
+        "duration_ts": 73955882,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "73882",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2013-11-27T12:10:49.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94733",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "2465.322667",
+        "duration_ts": 59167744,
+        "index": 1,
+        "nb_frames": "57781",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2013-11-27T12:10:49.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/afc2001001_003769_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "begin": "00:01:26.0",
+      "caption": "The shock of boot camp.",
+      "end": "00:04:22.0",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:06:55.0",
+      "caption": "Having second thoughts about enlisting.",
+      "end": "00:08:00.0",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:11:02.0",
+      "caption": "First impressions of Vietnam.",
+      "end": "00:12:40.0",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:14:41.0",
+      "caption": "Missions on a helicopter; meeting someone he shot face to face.",
+      "end": "00:21:22.0",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:27:09.0",
+      "caption": "Trying to extend his tour of duty; defending the war.",
+      "end": "00:30:25.0",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:30:47.0",
+      "caption": "First night home; writing about his wartime experiences.",
+      "end": "00:33:57.0",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:34:52.0",
+      "caption": "The distorted image of the Vietnam veteran.",
+      "end": "00:39:40.0",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/mv0001.xml",
+   "height": 480,
+   "id": "id5",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 00:40:57.0",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.03769.mv0001001/",
+   "uuid": "service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/afc2001001_003769_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "Photo Album",
+   "files": [
+    [
+     {
+      "height": 1234,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/ph0003001.jp2",
+      "width": 1760
+     },
+     {
+      "height": 1234,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:100/0/default.jpg",
+      "width": 1760
+     },
+     {
+      "height": 617,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:50/0/default.jpg",
+      "width": 880
+     },
+     {
+      "height": 308,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:25/0/default.jpg",
+      "width": 440
+     },
+     {
+      "caption": "[Front]: On board the USS Princeton (LPH-5) helicopter carrier, mid-Pacific Ocean. The Princeton was transporting HMM-161 to Vietnam in the wake of the Tet Offensive. [May 1968]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1268,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/ph0001001.jp2",
+      "width": 1216
+     },
+     {
+      "height": 1268,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0001001/full/pct:100/0/default.jpg",
+      "width": 1216
+     },
+     {
+      "height": 634,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0001001/full/pct:50/0/default.jpg",
+      "width": 608
+     },
+     {
+      "height": 317,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0001001/full/pct:25/0/default.jpg",
+      "width": 304
+     },
+     {
+      "caption": "[Front]: Winter, Ronald: Ron Winter, Helicopter gunner with HMM-161 (Marine Medium Helicopter Squadron 161) between missions at Quang Tri. Inside a CH-46 Sea Knight helicopter at port gun station, with .50 caliber machine gun and .38 caliber side arm. After about 1 month in country, still smiling. [June 1968]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 972,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/ph0002001.jp2",
+      "width": 1072
+     },
+     {
+      "height": 972,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0002001/full/pct:100/0/default.jpg",
+      "width": 1072
+     },
+     {
+      "height": 486,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0002001/full/pct:50/0/default.jpg",
+      "width": 536
+     },
+     {
+      "caption": "[Front]: Inside living quarters (hooch) in Phu Bai. More than 200 missions by now. Much different look to the eyes. [November 1969]",
+      "mimetype": "application/json"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:25/0/default.jpg",
+   "resource_label": "Photos, Photo Album",
+   "type": "photos",
+   "url": "https://www.loc.gov/resource/afc2001001.03769.ph0003001/"
+  }
+ ]
+}

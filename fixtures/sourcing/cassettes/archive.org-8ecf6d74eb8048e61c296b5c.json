@@ -1,0 +1,3176 @@
+{
+ "created": 1797024119,
+ "d1": "dn800308.us.archive.org",
+ "dir": "/0/items/FromDawn1937_2",
+ "files": [
+  {
+   "name": "FromDawn1937_2.asr.js",
+   "source": "original",
+   "format": "Unknown",
+   "mtime": "1472356876",
+   "size": "23653",
+   "md5": "84a55f0c361893df1cef36515aefccdf",
+   "crc32": "c5c5d9cc",
+   "sha1": "5e60c5462992f1751d2de3d644dc2b79b7fa5414"
+  },
+  {
+   "name": "FromDawn1937_2.asr.srt",
+   "source": "original",
+   "format": "SubRip",
+   "mtime": "1472356875",
+   "size": "3096",
+   "md5": "a5e2ab0f1bf531f4da1f5a4191cf7189",
+   "crc32": "593e3a2c",
+   "sha1": "a5966e7db3611523cc1325757171da0c14411cff"
+  },
+  {
+   "name": "FromDawn1937_2.asr.vtt",
+   "source": "derivative",
+   "format": "Web Video Text Tracks",
+   "original": "FromDawn1937_2_intermediate_asr.json",
+   "mtime": "1691234120",
+   "size": "1902",
+   "md5": "08cdc46ba984af7f55038c6775458b25",
+   "crc32": "942edde3",
+   "sha1": "48a977335906171b683dfab138eb3d8f0ab3e5fa"
+  },
+  {
+   "name": "FromDawn1937_2.gif",
+   "source": "derivative",
+   "format": "Animated GIF",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "f54c5b931edcc77a03a751e2e93a57f8",
+   "mtime": "1227599471",
+   "size": "254227",
+   "crc32": "7c73f414",
+   "sha1": "b2d7c8fe527551946ea5f72d328b7fc6b40be3b0"
+  },
+  {
+   "name": "FromDawn1937_2.mp3",
+   "source": "derivative",
+   "bitrate": "64",
+   "length": "10:23",
+   "format": "MP3",
+   "original": "FromDawn1937_2.mpeg",
+   "mtime": "1472143771",
+   "size": "4992000",
+   "md5": "8f0407968291b3c91ecb431f8c54da73",
+   "crc32": "6f1c8c32",
+   "sha1": "fdca322f8018c8b8ff49f7a44fe0bd3d2a0fa24d",
+   "height": "0",
+   "width": "0"
+  },
+  {
+   "name": "FromDawn1937_2.mp4",
+   "source": "derivative",
+   "format": "h.264",
+   "original": "FromDawn1937_2.mpeg",
+   "mtime": "1472145692",
+   "size": "64887384",
+   "md5": "b71850f19880f2ef73dad4ec8ee7ed79",
+   "crc32": "84c09437",
+   "sha1": "baae4c380179faf1e6b98136cc986aa0523e2070",
+   "length": "623.96",
+   "height": "480",
+   "width": "643"
+  },
+  {
+   "name": "FromDawn1937_2.mpeg",
+   "source": "original",
+   "format": "MPEG1",
+   "height": "352",
+   "width": "352",
+   "fps": "29.97",
+   "bitrate": "1150.0 kbps",
+   "md5": "8b267d32f32033f69089c92b6d2c4983",
+   "mtime": "1047673350",
+   "size": "108633120",
+   "crc32": "2a7674f8",
+   "sha1": "11115ed27678a11c7f5a5e1a7208dd74a6d067fa",
+   "length": "623.92"
+  },
+  {
+   "name": "FromDawn1937_2.ogv",
+   "source": "derivative",
+   "format": "Ogg Video",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "95c90f3938631fa7462815f1c14dce7b",
+   "mtime": "1227600965",
+   "size": "44578575",
+   "crc32": "ded1a93c",
+   "sha1": "81ffdd7df66835b07bac8b9886f9fa2b6f41a048",
+   "length": "623.99",
+   "height": "304",
+   "width": "400"
+  },
+  {
+   "name": "FromDawn1937_2.png",
+   "source": "derivative",
+   "format": "PNG",
+   "original": "FromDawn1937_2.mp3",
+   "mtime": "1472145902",
+   "size": "12113",
+   "md5": "7673ea6dfd465caa96d77c8732cc5bf2",
+   "crc32": "e612663b",
+   "sha1": "3355450a02968d0dd59b0386ed35d09c59b25e3a"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "02ca016ee7532223ceaec0d4a05942ea",
+   "mtime": "1227599430",
+   "size": "1156",
+   "crc32": "37894210",
+   "sha1": "7046ca754d3f97d126b5099ca63319a3728c2844"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000030.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "8195eb8386e7711784dc78d9a9666edc",
+   "mtime": "1227599431",
+   "size": "5004",
+   "crc32": "d7db5e46",
+   "sha1": "8f76b73a8affe84213a9eeba3b5ee9c33b7ec779"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000060.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "337d74219950de912ea411d149aeb490",
+   "mtime": "1227599431",
+   "size": "6647",
+   "crc32": "824b54c",
+   "sha1": "1a20a500168ac2a99926402b97286a9be67cd500"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000090.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "09896c77832ec094c3d21b52a5b1968c",
+   "mtime": "1227599432",
+   "size": "4899",
+   "crc32": "14518911",
+   "sha1": "f7b0dc3d37b43960c0d013dd1aff68867a8f2b42"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000120.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "5c3f37e3a4a3a4bf9ecb50c8a26e0c37",
+   "mtime": "1227599433",
+   "size": "5526",
+   "crc32": "b80dfef9",
+   "sha1": "3346c41466b7fb7d36a2d52388c2b0b762d752d7"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000150.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "44fed1626208d010ed570efdf880fceb",
+   "mtime": "1227599434",
+   "size": "4597",
+   "crc32": "f95812e8",
+   "sha1": "df85c26984db70bd8a5df56c3f64121bf2cc9422"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000180.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "e39428a672264feff4425a7d0c3edf74",
+   "mtime": "1227599435",
+   "size": "8483",
+   "crc32": "d4d4ef06",
+   "sha1": "6fb60db50550afe5f2a03d5d2925aca5413c56fd"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000210.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "cdf1390c0f95325e40e30e8744d60d03",
+   "mtime": "1227599436",
+   "size": "7589",
+   "crc32": "8bd39306",
+   "sha1": "3fb5406eed06c317136c62e0fca4a7ad30725fa9"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000240.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "27b2569dee40a0a4fa70ecc335b8cf9b",
+   "mtime": "1227599437",
+   "size": "7915",
+   "crc32": "1715202",
+   "sha1": "fe11b669caadbc3597af21331647b370c2afd27a"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000270.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "73f8f906cdfd68240cb88fc0418b8fb9",
+   "mtime": "1227599438",
+   "size": "5797",
+   "crc32": "1b700d45",
+   "sha1": "c516446ec379930d80047c829ce132a02d9e1ed4"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000300.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "1b245873720c8f812d8c1fffcd4f5712",
+   "mtime": "1227599438",
+   "size": "6570",
+   "crc32": "5a022b21",
+   "sha1": "12c919e30adb0e0abb73a6949102c20bdc9d3f04"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000330.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "7f93d04e258ca11cea9ec28991cf5c0f",
+   "mtime": "1227599438",
+   "size": "6481",
+   "crc32": "b4fef291",
+   "sha1": "ed271450d586261d72147ed7e18485adb0050a62"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000360.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "e2f879c9a6d7ad1f9495fe74e945351b",
+   "mtime": "1227599439",
+   "size": "4456",
+   "crc32": "1b6790b4",
+   "sha1": "5b26f9a9b3869338b4e1d9c8541013cbd7a63a8b"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000390.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "fb0db3e78037100106ca73c58e8c0b0d",
+   "mtime": "1227599439",
+   "size": "5592",
+   "crc32": "2cb43147",
+   "sha1": "4a6d9df97a48ab2922f18993494209491d4869cc"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000420.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "9809e3f78c9fe9d11fbf25d567a0d488",
+   "mtime": "1227599440",
+   "size": "7784",
+   "crc32": "d2b7e55c",
+   "sha1": "35c8609f7d62f408fc0a2ac31f9ea9443fb5f9f7"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000450.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "4c2fa62f9ad90dc0a3e56baad1e7fe30",
+   "mtime": "1227599440",
+   "size": "7707",
+   "crc32": "eb6d2916",
+   "sha1": "ccb9f07e0987f649a1bfbaff84e52504cb03895e"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000480.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "11bddb4389a012890cb013a6840e15ce",
+   "mtime": "1227599441",
+   "size": "6047",
+   "crc32": "82e90c00",
+   "sha1": "365a05dcfe9e107fa20dc84297858e9563193a13"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000510.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "56435e9f3a8a85a373141a0db8b7a11d",
+   "mtime": "1227599441",
+   "size": "7426",
+   "crc32": "7257985e",
+   "sha1": "f9b96495cf8a8637af690a1e766ac3dae83db752"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000540.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "62747d8e340ce7fec583cc06b80e1d95",
+   "mtime": "1227599442",
+   "size": "6902",
+   "crc32": "8a76993a",
+   "sha1": "601fd487b86317ca097e3a613c317c8bfdd85ff4"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000570.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "3dd1ecd4a635a271f554d2896f73fe89",
+   "mtime": "1227599443",
+   "size": "7202",
+   "crc32": "24f7a6f8",
+   "sha1": "a1041cc2021e165d1c80f4f5593bd1aa0a4984f4"
+  },
+  {
+   "name": "FromDawn1937_2.thumbs/FromDawn1937_2_000600.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "63b772f56eae3c466873695aabdf0d00",
+   "mtime": "1227599443",
+   "size": "4565",
+   "crc32": "889c28bb",
+   "sha1": "7263c97e0e30e3e38d549e78364d4e1de28f107f"
+  },
+  {
+   "name": "FromDawn1937_2_512kb.mp4",
+   "source": "derivative",
+   "format": "512Kb MPEG4",
+   "original": "FromDawn1937_2.mpeg",
+   "md5": "048efd1e4768bfd0b5cde75f82831d71",
+   "mtime": "1227600496",
+   "size": "45514843",
+   "crc32": "4dead20f",
+   "sha1": "6cce0f625a1cf2cdde62eca35eda159aa5a16785",
+   "length": "623.99",
+   "height": "240",
+   "width": "321"
+  },
+  {
+   "name": "FromDawn1937_2_archive.torrent",
+   "source": "metadata",
+   "btih": "96e41a3757f1a5f60f26d93ec8309da0fe7138db",
+   "mtime": "1691234209",
+   "size": "13873",
+   "md5": "3f00bc72b7d5b65c9ef849e599602d95",
+   "crc32": "6f459dc9",
+   "sha1": "2058b4cf5e012f3822c186ccd624d394963febb4",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "FromDawn1937_2_files.xml",
+   "source": "metadata",
+   "format": "XML Metadata",
+   "md5": "8f849550752a109dcbf0d6303d0f2f50",
+   "summation": "md5"
+  },
+  {
+   "name": "FromDawn1937_2_intermediate_asr.json",
+   "source": "derivative",
+   "format": "Intermediate ASR JSON",
+   "original": "FromDawn1937_2_whisper_asr.json",
+   "mtime": "1691233979",
+   "size": "2449",
+   "md5": "63ff8287165627306c50e9d43b321d57",
+   "crc32": "d6add730",
+   "sha1": "a9034cd3806c1090de95c793e1093c9595fc791f"
+  },
+  {
+   "name": "FromDawn1937_2_meta.xml",
+   "source": "metadata",
+   "format": "XML Metadata",
+   "mtime": "1691234179",
+   "size": "26701",
+   "md5": "d520b6d1b23f0d45148024b3ca7a0261",
+   "crc32": "a14243fd",
+   "sha1": "eaa32a3789435ea5def6efb740f51541a7a81cf0"
+  },
+  {
+   "name": "FromDawn1937_2_reviews.xml",
+   "source": "metadata",
+   "format": "Metadata",
+   "md5": "95facd2c34056650a2ca141ae2636178",
+   "mtime": "1158546886",
+   "size": "3234",
+   "crc32": "2b96a006",
+   "sha1": "667ed4ce9de6eaafec13fac7633f7db841689579"
+  },
+  {
+   "name": "FromDawn1937_2_whisper_asr.json",
+   "source": "derivative",
+   "whisper_asr_module_version": "20230731.02",
+   "whisper_version": "20230314",
+   "whisper_model_name": "small.en",
+   "whisper_model_hash": "sha256:f953ad0fd29cacd07d5a9eda5624af0f6bcf2258be67c92b79389873d91e0872",
+   "asr_detected_lang": "en",
+   "asr_detected_lang_conf": "0.2883508503437",
+   "asr_transcribed_lang": "en",
+   "format": "Whisper ASR JSON",
+   "original": "FromDawn1937_2.mp4",
+   "mtime": "1691233874",
+   "size": "34225",
+   "md5": "92726ca6a648e4ffdba6b98f66f8023f",
+   "crc32": "59c488dc",
+   "sha1": "e46b1dcf406bd024260b17ef5683c5e0a0ebc399"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1691232686",
+   "size": "6212",
+   "md5": "03714a687468beba2ddaf0308fa2ed54",
+   "crc32": "962d02c9",
+   "sha1": "70da9fac20bda095244f95c2bf9eb1c5ae042bfa",
+   "format": "Item Tile",
+   "rotation": "0"
+  }
+ ],
+ "files_count": 38,
+ "intermediate_asr": {
+  "language": "en",
+  "segments": [
+   {
+    "text": " The great automobile factories and the grounds encircling them are never empty.",
+    "start": 93.78,
+    "stop": 98.78,
+    "id": 0
+   },
+   {
+    "text": " Like mighty reservoirs, they feed the streams of cars along the highway.",
+    "start": 99.76,
+    "stop": 104.3,
+    "id": 1
+   },
+   {
+    "text": " A million families call for motor cars.",
+    "start": 105.58,
+    "stop": 108.02,
+    "id": 2
+   },
+   {
+    "text": " The work of men who make them is always in demand.",
+    "start": 108.6,
+    "stop": 111.7,
+    "id": 3
+   },
+   {
+    "text": " America has a ready purse and gives eager acceptance to what the men of motors",
+    "start": 112.76,
+    "stop": 117.84,
+    "id": 4
+   },
+   {
+    "text": " have built and built well.",
+    "start": 117.84,
+    "stop": 119.62,
+    "id": 5
+   },
+   {
+    "text": " Fine materials, soundly assembled.",
+    "start": 120.96,
+    "stop": 123.38,
+    "id": 6
+   },
+   {
+    "text": " And while a restless and never satisfied horizon calls, the new automobiles",
+    "start": 124.6,
+    "stop": 129.84,
+    "id": 7
+   },
+   {
+    "text": " stream from the factories, spreading pleasure and speeding business",
+    "start": 129.84,
+    "stop": 134.8,
+    "id": 8
+   },
+   {
+    "text": " all across the country.",
+    "start": 134.8,
+    "stop": 136.36,
+    "id": 9
+   },
+   {
+    "text": " The destination? Everywhere USA.",
+    "start": 137.16,
+    "stop": 140.22,
+    "id": 10
+   },
+   {
+    "text": " Music And now a stream of paychecks flows to all the men who are building a",
+    "start": 164.7,
+    "stop": 170.44,
+    "id": 11
+   },
+   {
+    "text": " million cars for the boulevards and highways of America.",
+    "start": 170.44,
+    "stop": 173.86,
+    "id": 12
+   },
+   {
+    "text": " Tens of thousands of men on one single payroll have money for themselves and",
+    "start": 174.58,
+    "stop": 181.46,
+    "id": 13
+   },
+   {
+    "text": " for their families to spend.",
+    "start": 181.46,
+    "stop": 183.08,
+    "id": 14
+   },
+   {
+    "text": " Money to spend for wholesome foods, for good clothes, money for",
+    "start": 184.08,
+    "stop": 189.86,
+    "id": 15
+   },
+   {
+    "text": " comforts and conveniences.",
+    "start": 189.86,
+    "stop": 191.36,
+    "id": 16
+   },
+   {
+    "text": " Fresh buying power floods into all the stores of every community.",
+    "start": 193.16,
+    "stop": 196.98,
+    "id": 17
+   },
+   {
+    "text": " New trade and new commerce have been created by the overflow of purses and beyond",
+    "start": 198.38,
+    "stop": 203.94,
+    "id": 18
+   },
+   {
+    "text": " the marketplaces, new wealth flourishes and new prosperity grows.",
+    "start": 203.94,
+    "stop": 209.36,
+    "id": 19
+   },
+   {
+    "text": " Prosperity greater than history has ever known.",
+    "start": 210.52,
+    "stop": 213.1,
+    "id": 20
+   },
+   {
+    "text": " [...]",
+    "start": 232.66,
+    "stop": 623.82,
+    "id": 21
+   }
+  ]
+ },
+ "item_last_updated": 1691234210,
+ "item_size": 269115952,
+ "metadata": {
+  "mediatype": "movies",
+  "identifier": "FromDawn1937_2",
+  "publicdate": "2002-07-16 00:00:00",
+  "creator": "Handy (Jam) Organization",
+  "description": "This classic example of \"capitalist realism\" depicts a day in the life of Chevrolet workers in the U.S., while attempting to convince them that their own fortunes were inextricably linked to the fortunes of General Motors.",
+  "date": "1937",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+  "color": "B&W",
+  "sound": "Sd",
+  "collection": "prelinger",
+  "title": "From Dawn to Sunset (Part II)",
+  "addeddate": "2002-07-16 00:00:00",
+  "sponsor": "Chevrolet Division, General Motors Corporation",
+  "pick": "0",
+  "runtime": "10:23",
+  "shotlist": "\"THIS PICTURE MAKES VIVID THE LIVES OF THE MEN & WOMEN WHO BUILD THE MODERN AUTOMOBILE. IT SHOWS THEM IN THE MORNING ON THEIR WAY TO WORK, AT WORK IN THE PLANTS & OFFICES, IN THE MARKET PLACES SHOPPING, & AT HOME IN THE PLEASANT EVENING HOURS.\"\n \n    Ken Smith reports: The closest an American sponsored film has ever come to a Soviet mass epic.  Featuring incredible narration, an exceptional score and beautiful photography, From Dawn To Sunset takes us through the average working day of a typical Chevrolet assembly plant employee.  \"The clarion of industry calls 'Good morning!' to America's manpower!\" the narrator cries.  \"Giant smoke stacks write across the skies promise of a new prosperity to every man who labors and serves!\"  This ennobling of the auto worker creates an amazing universe where socialist solidarity and unfettered capitalism march side by side toward...what?  The Chevrolet employees are supposed to be content with a steady job and enough money to feed the family; the megaprofits that G.M. executives made off these robotized legions of \"neighborly workmen\" are never addressed.  Beautifully made and a lot of fun to watch.  Is it mere coincidence that 1937 was the year that sit-down strikes forced G.M. to recognize the U.A.W.?\n\n  In 1937, just after the successful sitdown strike at Chevrolet, the company made this film about a typical \"day in the life\" of a composite Chevrolet worker. This film (which has a new resonance now as parent company General Motors continues to close plants and eliminate thousands of jobs) positioned workers as consumers, placing them in a relationship of symbiosis with the company for which they work and avoiding any mention of unions, class differences, or disharmony. It\u00d5s even richer as a document because it employs images that might be found in the Soviet cinema of the time; in Roland Marchand\u00d5s terms, this film might be called an example of \u00d2capitalist realism.\u00d3\n  The film, which seems to have been drawn in part from preexisting footage, presents Chevrolet's \"spin\" on labor relations. Throughout, it's a picture of harmony \u00d1 affectionate and loving family relations, fraternal affection between workers (some even march to work arm in arm), cordial relations between paymasters and workers, and friendly shopkeepers selling goods to those who enjoy the fruits of the full pay envelope. With an enthusiasm unusual in the United States during peacetime, an offscreen chorus even sings a song about the pleasures of going to work:\n\n \"Dawn is breaking in the sky,\n Men to their work are marching.\n Hear the tramp of feet\n That swing along and sing a song of happiness, of peace!\n In the east, a rising sun \u00d1 \n Tells of a new day coming.\n Men of skill and might to work are going, are going\n The wheels of industry are rolling.\n Here they come! Hear the song! Everyone!\n Hallelujah, night is gone,\n Hail to the bright new morning.\n Eager souls are there...to start the morning,\n With a song in the heart, joy in the soul,\n Marching in the morning sun!\" \n\n  All of this singing and celebration of consumption can't hide that a real power shift occurred in the United States during the sixteen months that passed between the release of Master Hands and From Dawn to Sunset. That change was the sitdown strikes at Flint and the growth of industrial unionism in the form of the CIO. The workers' victory at Flint stimulated union organization in most major industries and made labor a powerful economic force, ultimately leading to increased prosperity for millions of families, the Fifties economic boom, and the growth of suburbia.\n  From Dawn to Sunset shows workers arising, their morning ablutions, an epic treatment of the journey to work, crowds assembling and filing into factories and people on the job. In parallel, we see payday after payday, shopping at stores and markets; and later, evening recreation at bowling alleys, dancehalls and at the card table, and \"turning in\" for a night's sleep. To the tune of music with regional connotations, we see downtown skylines, landmarks, and food markets in each of these cities: Tarrytown and Buffalo, N.Y.; St. Louis and Kansas City, Mo.; Detroit and Flint, Mich.; Baltimore, Md.; Norwood (Cincinnati), Ohio; Atlanta, Ga.; Oakland, Calif. and Janesville, Wis.\n  Hey, what happened to the women? Aside from a couple of goodbye kisses in the morning and some shopping scenes, it looks as if Chevy workers live and work in an all-male world.\n\n\n00:01:40:00  Text scrolls over a silhouette of an industrial skyline\n00:02:45:00 CU Alarm clock [reads 5:55]. Clock is superimposed over houses\n00:02:54:00 LS Morning images of people opening windowshades; picking up milk from front steps all superimposed over footage of houses\n00:03:01:00 CU  Man washes face over sink; man shaves with a straight razor; man combs hair; eggs and bacon cooking in  skillet; all superimposed over footage of houses\n00:03:13:00 MS Man and woman at breakfast table eating\n00:03:17:00 MS Man and woman, seen from behind, kiss goodbye  at their front door. Man walks down front steps of his home.\n00:03:25:00 LS Man leaves his house carrying lunchpail; walks past bottle of milk on the porch\n00:03:27:00 LS Man lights cigarette on porch\n00:03:32:00 LS Man leaves house\n00:03:33:00 LS Man waves goodbye to child then walks toward his car in a garage\n00:03:35:00 LS Man leaves house, carrying lunchpail, and waves goodbye through \n00:03:56:00 LS Many more men leave houses and walk along sidewalks  together. \n00:04:02:00 LS Cars roll down the street in the same direction as the men on the sidewalks\n00:04:13:00 MS Car pulls out of driveway; small children on porch wave goodbye\n00:04:14:00 CU Small children, boy and girl, wave goodbye to their father\n00:04:22:00 LS Men head to work by two's and three's; as they get closer to work the clumps of men get larger.\n00:04:32:00 MS Men takes other man's arm.\n00:04:40:00 LS Crowds of men stream into work. \"Tarrytown, New  York\"  is superimposed on screen.\n00:04:47:00 LS Plant with \"Chevrolet\" sign\n00:04:53:00 LS Flint, Michigan Chevrolet plant; workers stream in\n00:05:00:00 LS Workers at Oakland, California plant\n00:05:13:00 LS Workers at Detroit, Michigan plant\n00:05:20:00 LS Workers enter building with tall Ionic columns\n00:05:23:00 MS Men go through revolving doors\n00:05:32:00 LS Atlanta, Georgia plant\n00:05:36:00 MS Men and women filing into work\n00:05:39:00 LS Buffalo, New York plant\n00:05:48:00 LS Jamesville, Wisconsin plant\n00:05:54:00 LS Norwood, Ohio plant\n00:05:56:00 MS Lower body only seen; many legs walking\n00:05:58:00 LS Kansas City, Missouri plant\n00:06:06:00 LS Baltimore, Maryland plant\n00:06:12:00 LS St. Louis, Missouri\n00:06:16:00 LS Looking down at workers from atop a factory\n00:06:39:00 LS Workers file into office with dozens of desks\n00:06:44:00 MS Workers punch in \n00:07:38:00 CU Steam whistles (various)\n00:07:48:00 MS Worker turns wheel\n00:07:52:00 MS Giant gear starts spinning\n00:07:53:00 CU  Hand reaches up to grab suspended power tool\n00:08:04:00 LS Assemblyline begins rolling\n00:08:22:00 MS Engines move down assembly line\n00:08:35:00 LS  Workers move fenders\n00:08:40:00 LS Workers install front ends\n00:08:42:00 LS Wheel hubs roll down tracks\n00:08:52:00 LS Worker installs wheels\n00:08:58:00 MS Body of car is lowered onto chassis\n00:09:16:00 LS Workers, like ants, surround cars and assemble them\n00:09:39:00 LS Workers holding large lights in their hands inspect cars\n00:09:48:00 CU Inspection of car's interior: dashboard and glove   compartment\n00:17:43:00 LS Lines of cars inspected by white-coated workers\n00:17:46:00 LS Cars exit a dozen garage doors in a line, simultaneously\n00:17:51:00 LS Cars park in giant parking lot.\n00:17:58:00 MS Man drives car into lot\n00:18:03:00 CU A row of front grilles of cars\n00:18:09:00 LS Looking down a row of cars parked front to back\n00:18:19:00 LS Many cars riding around lot\n00:18:22:00 MS Truck drives cars onto waiting railroad freight car\n00:18:26:00 LS Locomotive stopped in parking lot\n00:18:44:00 MS Automobiles being loaded onto railroad freight car\n00:18:55:00 MS Images of cars passing by are mirrored on the shiny trunks of rows of parked automobiles\n00:19:02:00 LS Camera pans rows of automobiles\n00:19:36:00 LS Cars are loaded onto trucks for transport\n00:19:53:00 LS Lines of railcars crisscross over lines of trucks hauling cars on road below\n00:19:58:00 CU Truck passes by with sign: \"CHOOSE CHEVROLET FOR QUALITY AT LOW COST\"\n00:20:00:00 CU Paychecks being distributed to masses of men\n00:20:42:00 MS Man in suit hands paychecks to clerical workers\n00:20:45:00 MS Man paying merchant for a small purchase\n00:20:48:00 MS Women buying clothing in department store\n00:20:49:00 LS Man being handed keys to new car; his family is standing around\n00:20:51:00 MS Man and woman buying refrigerator\n00:20:56:00 MS Woman buying produce\n00:20:57:00 MS Crowds of people on busy commercial street\n00:21:00:00 MS Man buys loaf of bread\n00:21:02:00 CU Bottle of milk; carton of ice cream; butter\n00:21:03:00 CU Woman buying groceries\n00:21:05:00 LS People in grocery store making purchases\n00:21:09:00 LS Crowds of people on busy commercial street\n00:21:13:00 CU Building engraved with the words \"NorthTarrytown\"\n00:21:15:00 LS Camera pans Tarrytown\n00:21:16:00 CU Sign \"SLEEPY HOLLOW MANOR\"\n00:21:21:00 CU Engraved stone reading: \"WASHINGTON IRVING 1783-1859 ESSAYIST POET\n00:21:23:00 LS Statue / memorial Washington Irving\n00:21:27:00 LS School building Tarrytown\n00:21:43:00 LS Workers in factory getting paid\n00:21:44:00 LS Grocery store exterior; sign reads \"Daniel Reeves\"\n00:21:47:00 MS People paying for groceries\n00:21:49:00 CU Hand (using metal scoop) scoops pasta from bins into paper bag\n00:21:49:00 MS Man buys food in Italian grocery store; large cheese hang on display \n00:21:51:00 MS  Bakery sign \"Yunger's Bakery\"\n00:21:53:00 CU Camera pans baked goods and pastry in window\n00:21:55:00 MS Clothing store with \"Clearance\" signs in window\n00:21:57:00 MS Man makes purchase in shirt store\n00:21:58:00 MS Man examines paintbrushes in hardware store\n00:22:00:00 MS Boy plays violin in music store; man nods and takes out wallet\n00:22:02:00 LS Aerial views of piers \n00:22:14:00 CU Francis Scott Key inscription in stone\n00:22:19:00 CU \"Baltimore\" inscribed in stone\n00:22:20:19 LS Tug boat on river; Baltimore skyline\n00:22:25:00 LS City scenes, Baltimore: trolleys, crowds, open-air markets\n00:22:40:00 LS Workers receiving paychecks\n00:22:43:00 CU Hand picks up an orange\n00:22:44:00 CU Hand makes change from cash register\n00:22:45:00 CU Hands select live crabs from bushels\n00:22:50:00 CU Hand selects live frog from vat (presumably for eating)\n00:22:53:00 CU Fish on display\n00:22:56:00 LS Street scenes\n00:22:58:00 CU Hand working with money\n00:23:00:00 MS Book store customer purchases books\n00:23:02:00 LS Children in lines on way to school\n00:23:09:00 MS Dad buys bicycle for boy\n00:23:11:00 MS Boy in scout uniform in scout store\n00:23:13:00 CU \"Buffalo\" sign in metal relief\n00:23:18:00 LS Buffalo scenes: bridge; skyline\n00:23:27:00 LS \"Washington Market\" customers strolling\n00:23:35:00 CU Sign \"Paymaster\"\n00:23:38:00 MS Lines of workers receive paychecks\n00:23:43:00 MS Woman makes purchase in food store\n00:23:47:00 LS Street scene in shopping district\n00:23:49:00 LS Salesman in furniture store points out bed to woman    customer\n00:23:51:00 MS Customers examine rug in store\n00:23:56:00 MS Man tries on leather bomber jacket in store\n00:23:57:00 MS Man tries on ear muffs in store\n00:23:58:00 MS Man tries on long leather jacket in store\n00:24:01:00 MS Man plays accordion in store\n00:24:14:00 CU Sign: Janesville\n00:24:18:00 LS Workers receive paychecks\n00:24:21:00 MS Men working at drafting table being handed check\n00:24:27:00 MS Food store\n00:24:29:00 CU Wisconsin cheddar cheese being sold\n00:24:32:00 LS Main street, shopping district\n00:24:39:00 LS Overhead shot, department store\n00:24:41:00 MS Man tries on cap in store\n00:24:42:00 MS Clerk shows lunchpail to man in store\n00:24:49:00 CU Ambassador bridge\n00:25:04:00 MS Lines of men being paid\n00:25:15:00 MS Shopping in food store\n00:25:16:00 LS Crowds shopping in department stores\n00:25:20:00 LS Man buying pitchfork in store\n00:25:22:00 LS People buying croquet mallet in store\n00:25:30:00 LS Bridge in Cincinnati\n00:25:33:00 LS City scenes in Cincinnati; buildings; trolleys\n00:25:55:00 MS Woman buying baked goods\n00:25:57:00 CU Butcher sawing large piece of meat with handsaw\n00:25:58:00 CU Steak placed on scale for weighing\n00:26:01:00 LS Shopping for linoleum; giant rolls of linoleum standing in store\n00:26:05:00 MS Shopping for coffee- and teapots\n00:26:09:00 MS Women workers make change using old-fashioned pneumatic tubes on string system\n00:26:10:00 MS Shopping for furniture\n00:26:14:00 LS Shopping for a piano\n00:26:20:00 CU \"Atlanta\" inscribed in stone\n00:26:21:00 CU Sign \"Georgia School of Technology\"\n00:26:29:00 LS Street scenes, Atlanta\n00:26:38:00 MS Workers receive paychecks\n00:26:44:00 MS Shopping in food stores\n00:26:48:00 CU Shopping basket filled with packaged food: Alaga corn syrup; grits; corn meal; Perkerson's\n\nDanger Lurks  AUTOMOBILES ASSEMBLY LINES FACTORIES INDUSTRY MEN WOMEN WORKERS LABOR CHEVROLET ADVERTISING DAILY LIFE COMMUTING TRAVEL TRAINS BUSES TRANSPORTATION OFFICES MARKETS FOOD SHOPPING RECREATION LEISURE SPORTS BOWLING HOMES HOUSES INTERIORS CHILDREN PARENTS Workers General Motors Automobiles (assembly) Crowds Mornings Alarm clocks Lines Factories Kisses Breakfast Montages Marches Socialist realism Bedrooms Houses and homes Streets (residential) Chevrolet Flint, Michigan Tarrytown, New York Cincinnati, Ohio Kansas City, Missouri Baltimore, Maryland Oakland, California Golden Gate Bridge Bridges Atlanta, Ga. Buffalo, N.Y. Food Markets Shopping Crabs Evenings Recreation Working-class life 1930s Depression (1930s) Harbors Rivers Cities (U.S.) (1930s) Capitalism Money Paychecks Payroll Dancing (feet) Feet (dancing) Drive-ins Restaurants Industry Manufacturing\nDay breaks in the East and a mighty army rises. Not an army marching to the deep and desolating roar of shells, but a mighty army of builders who go forth accompanied by the whistles from America's greatest factories - while their giant smokestacks write across the skies promise of a new prosperity in a land where that prosperity brings a fuller life to every man who labors and who serves. [Chevrolet Motor Division, General Motors Sales Corporation presents From Dawn to Sunset, produced by The Jam Handy Organization. bombast pretension capitalist realism propaganda main titles crawl]\nAnd as each builder marches forth to shape his destiny tens of thousands more go with him, side by side - and so each one is multiplied. And thus America has grown from the combined services of those who plan, create, and build - each day serving better, earning more, and building greater values than can be found in any other nation of the world. \n[alarm clocks waking up morning city symphonies montages alarms bells time houses tracking shots traveling shots milk washing ears shaving mirrors combing hair ablutions hygiene cleaning cleanliness stoves cooking breakfast eating couples goodbye spring kisses intimacy]\nThe clarion call of industry sounds good morning to America's manpower. As dawn comes out of the east, and spreads down the quiet streets, the clans gather in a score of cities. [walking commuting leaving home departure]\nIn thousands of homes, vigorous workmen rise to meet a new day and a new opportunity. The morning sun stirs the nation's workmen, prompting them to their posts of daily service. Follow the eastern sun as it rises on the homes of men along the great Atlantic seaboard. \nThe morning light over the plains has waked the thousands who are off to enliven the factories of the vast midwestern states and along the sunny shores of the Pacific men are on their way to quicken the beat of industry. In twelve great cities located in every region of the country the clans are gathering for the work of a new day. [lemmings children waving goodbye]\nAs the sun stretches fingers of light across the pavements, the early morning sparkles with the greeting of men to men. On their way to factories in Flint and Atlanta, from Tarrytown to Oakland, the neighborly workmen hail each other with the salute of fellowship. [Tarrytown, New York: Immortalized by Washington Irving's \"Sketch Book\" lemmings walking crowds buddies homosexuality gay]\nAlong the roads to the factories tens of thousands begin to mass. They swell the rising tide. Into the silent buildings flows the life stream. The great producing units of the nation's mightiest manufacturing enterprise awaits. The giant assembly plants begin to stir. [Flint, Michigan: The world's greatest automobile center Oakland, California: In the Great Bay district of the Pacific Coast]\n[white-collar workers white collar clerical clerks Detroit, Michigan: In the dynamic heart of the Central States. Atlanta, Georgia: In the heart of the old and new Dixie]\nDawn is breaking in the sky, men to their work are marching. Hear the tramp of feet that spring along and sing a song of happiness complete. In the east, the rising sun, tells of a new day coming. Men of skill and might to work are going, so going, the wheels of industry are going, here they come, hear the song, everyone. [white-collar workers white collar clerical clerks songs choruses capitalist realism Factories Buffalo, New York: On the frontier of the Empire State Janesville, Wisconsin: In the rich farm and dairylands of the lake country Norwood, Cincinnati, Ohio: In the beautiful Ohio Valley Kansas City, Missouri: Gateway to the plains and ranches of the Great West Baltimore, Maryland: Birthplace of The Star-Spangled Banner] \nHallelujah, night is gone, hail to the bright new morning. Eager souls are there, content to start the day with a song in their hearts, joy in their souls, marching with the morning sun! [St Louis, Missouri: On the mighty Mississippi, at the crossroads of America] \nMarching with the morning sun! [factory whistles steam whistles timeclocks time clocks lines masses workers desks offices punching in draftspeople draftsmen] \nIn every corner of the country, in a dozen great cities, the bugle call of industry has summoned the clan. Legions of craftsmen have joined to supply transportation for a nation of individuals. Along the main current of the assembly lines light falls across men spreading to their stations. The stillness of the factories breaks.\nThe tramp of many feet makes way for the rhythmic hum of smooth spinning machinery. Under the guidance of skilled workmen, comfort and speed and safety are built into motor cars for all America. All that fine automobiles are made of, all that the builders need, is ready for assembly. America is at work. [flywheels assembly lines power switches engines fenders final assembly wheels tires wipes body drop Chevrolets 1937]\n[final assembly inspection assembly lines]\n[cars exiting garages precision simultaneity simultaneous synchronized inventory loading coupes railroads trains boxcars transporters closing doors reflections montages]\nThe great automobile factories and the grounds encircling them are never empty. Like mighty reservoirs they feed the streams of cars along the highways. \nA million families call for motor cars. The work of men who make them is always in demand. America has a ready purse and gives eager acceptance to what the men of motors have built - and built well. [loading automobiles]\nFine materials, soundly assembled, and while a restless and never satisfied horizon calls, the new automobiles stream from the factories, spreading pleasure and speeding business all across the country. The destination? Everywhere, USA. [railroads trucks transporters]\n[We're in the Money payrolls paydays money checks wages hands workers foremen managers]\nAnd now a stream of paychecks flows to all the men who are building a million cars for the boulevards and highways of America. Tens of thousands of men, on one single payroll, have money for themselves and for their families to spend. [payrolls paydays money checks wages hands]\nMoney to spend for wholesome foods, for good clothes. Money for comforts and conveniences. Fresh buying power floods into all the stores of every community. New trade and new commerce have been created by the overflow of purses. [markets fruit groceries grocers salesmen shopping radios customers refrigerators shoppers bakeries bakers milk butter dairy products]\nAnd beyond the marketplaces, new wealth flourishes, and new prosperity grows. Prosperity greater than history has ever known. \n[Sleepy Hollow Manor Washington Irving 1783 - 1859, Essayist, Poet streets sidewalks North Tarrytown Hudson River Daniel Reeves Yunger's Bakery Levitans pastries violins music store paydays] \n[Francis Scott Key 1780 - 1848 Baltimore inner harbor monuments downtown streets paydays fruit cash registers crabs shellfish frogs fish bookstores schoolchildren crossing street children bicycle stores Boy Scouts of America] \n[Buffalo bridges Buffalo City Hall markets paydays workers downtown streets furniture stores carpet stores pneumatic tubes coats clothing stores earmuffs winter clothes accordions Washington Market Paymaster] \n[Janesville, Wisconsin towns Main Streets] \nOn Wisconsin, On Wisconsin, line up for your pay. On Wisconsin, shout out your name. [Chicago, Milwaukee, St. Paul, and Pacific Railroad railroad stations signs Wisconsin Factory paydays wages workers cheeses department stores hats]\n[Ambassador Bridge, Detroit, Michigan Cadillac Square city parks paydays workers wages pitchforks]\n[Caps 99 c bridges rivers Cincinnati Drive Carefully signs Art Deco Cincinnati Union Terminal railroad stations Carew Tower skyscrapers statues sculpture downtown streets paydays workers meat steaks butcher shops sawing linoleum stores teapots furniture stores sofas pianos music stores] \n[Atlanta Georgia School of Technology downtown streets Peachtree Street traffic factories paydays Alaga syrup Perkerson's Meal Grits Zaban's shopping arcades hats shoes pulleys jackets] \n[Kansas City Municipal Airport aerials Kansas City, Missouri Art Deco airfields airports downtown streets grain elevators paydays shopping watermelon corn fruit steaks beef clothes cloth textiles department stores lawnmowers] \nThere is a city on the rivershore, ol' Mississippi blowing past the door, hear the steamers whistle as they come in 'round the bend, roll on you Mississippi roll on, come you lazy steamer move on, clear that river here we come, lots of smoke boy, hear that engine humming, lordy. Take a look at that shore, soon I'll be with the folks I adore. Oh lordy, there's a spot, around that bend, that's my home. Come on you old man river come on, you roll on, you mississippi, roll on. [Welcome to St. Louis. Protect our citizens. Please observe traffic laws. Mayor Saint Louis, Missouri downtowns Mississippi River Cahokia signs steamboats paydays streets shopping sauerkraut pickled pig's feet pork cheese wurst frankfurters sausages cheese weighing girls doll carriages baby carriages perambulators tires fans]\nGolden Gate, o yeah comin to ya, Golden Gate, o yeah, sing hallelujah. Hear the sound (inaudible) the (inaudible), where every month is June, Golden Gate, o yeah, is smiling my way, just beyond the Lincoln Highway, going strong now, it won't be long now, open up that Golden Gate. [Oakland San Francisco California Bay Bridge San Pablo Avenue Oakland City Hall ferries Southern Pacific Santa Clara harbors ports piers waterfront Fisherman's Wharf paydays workers markets artichokes butter chicken shrimp fish deep sea crabs shellfish department stores vases clothes]\nThe pleasure of buying, the spreading of money, and the enjoyment of all the things paychecks can buy, are making happy all the thousands of families. \nAnd when the sun drops low at close of day, and the evening shadows lengthen all across the continent. The men return from work with the wind fresh in their faces. Each feels that his home is the best of places. and each in his heart is right. [heroic poses palm trees California homes bungalows Oakland workers returning home fathers daughters girls Oakland Tribune newspapers servitude removing Daddy's shoes teapots avocado fruit reading aloud drive-ins restaurants carhops] \nThen comes time for play, and friends, and recreation. [lakes boats dealing cards dancing legs bowling spare] \nAnd so across America, the thousands have worked today, and done their tasks well. And as the lights blink out, a day of work, a day of fulfillment, of happiness, and of peace, merges into the assurance of the fuller life, in the great American way. Lights out . . lights out . . . [piggyback rides reading closing books yawning alarm clocks bedtime undressing pillows lights babies bassinets sleeping] \nOne more perfect day is through. Lights off, lights out, shadows creep across the blue. The night has come upon you, so sleep sleep till morning greets the day. Lights out, lights out, sleep till morning greets the day. Sleep till morning greets the day! [The End end titles Chevrolet logo] \n\n<BR>",
+  "updatedate": "2005-01-13 09:36:44",
+  "updater": "simon c",
+  "country": "United States",
+  "subject": "Labor: 1930s;Consumerism;Automobiles: Manufacturing",
+  "numeric_id": "450",
+  "type": "MovingImage",
+  "proddate": "1937",
+  "collectionid": "19338b",
+  "backup_location": "ia903600_3",
+  "closed_captioning": "no",
+  "whisper_asr_module_version": "20230731.02",
+  "ccnum": "asr"
+ },
+ "reviews": [
+  {
+   "reviewbody": "A movie which promises stgrongly then becomes a shill for the American Consumer, 'From Dawn To Sunset starts off Baraka Style, more accurately, Koyannaquatsi style, with americans waking up, going to work at their gm plants, getting ready etc. So far so good, while I was watching it, I was actually please this wasnt a repeat of 'Master Hands' where it was celebrating a birth of a car. This looked to me more about the people (again Koyanaquaatsi), but then this film COMPLETELY falls apart in the second half, where the film just gets obsessed with the fact that these men have all this money to spend! And it goes from city to city, as we watch men pick up their pay stub, and then going to spend it on stuff they can buy at their city. We repeat this cycle at least 10 times, and it began to get NNOYING after the first 5. It then finishes by going back to 'the man' at the end of his day, whether he plays at home, or goes out, and then finally back to bed. Somewhat dissapointing, this film could have been so much more.",
+   "reviewtitle": "How much for that accordion in the window?",
+   "stars": "3",
+   "reviewer": "Spuzz",
+   "createdate": "2005-05-16 18:34:37",
+   "reviewdate": "2005-05-16 18:34:37"
+  },
+  {
+   "reviewbody": "But definately for ME!  Yes folks, the pleasure of buying!  The spreading of money! And the enjoyment of all the things that paychecks can buy!  Chevrolet paychecks of course!  An awesome assemblage of auto factory, street, and retail scenes from the era.  A must-see for any auto enthusiast. Very highly polished with dramatic, hard hitting narratives, and loaded with sexist fun.\n\nPost-depression USA hits a peacetime boom of prosperity, and it's time to consume and be merry.  This wave of prosperity due to manufacturing of course, and the army of workers that head to the factories every morning.  We see the droves of men, acting as domestic pack mules, drivin from their homes every day to be nothing more than slaves to the consumer dollars they are required to bring home.  We see the droves of consuming women, partaking in the retail feeding frenzy like hogs at the trough.  Work you mindless fools!  Work like dogs to feed the hungry female consumption puppets!  Yes, it's a fuller life in the great \"American Way\".\n\nBut... but... what happened?  The factories are closed now.  Investment dollars go overseas, not to the USA worker. HEY!  Where's my job?  Where's my marraige?  Where's my house?  Yes Joe USA factory worker, this movie is over for you.  Without that paycheck, all you are now is a chump to dump.  Read the foreclosure notice, divorce papers, and restraining order and weep pal.  Oh, and if you still don't cough up, now you go to JAIL!  The NEW \"American Way\"!",
+   "reviewtitle": "Not for everybody.",
+   "stars": "5",
+   "reviewer": "autoguy",
+   "createdate": "2006-09-18 02:34:45",
+   "reviewdate": "2006-09-18 02:34:45"
+  }
+ ],
+ "server": "dn800308.us.archive.org",
+ "simplelists": {
+  "solo_manifest": {
+   "solo_manifest_dn800308": {
+    "sys_changed_by": {
+     "source": "task",
+     "task_id": "5448527079"
+    },
+    "sys_last_changed": "2026-06-18 10:41:04.968501"
+   }
+  }
+ },
+ "solo": true,
+ "uniq": 1301529156,
+ "whisper_asr": {
+  "module-version": "20230731.02",
+  "data-type": "default whisper output",
+  "whisper-version": "20230314",
+  "source-file": "FromDawn1937_2.mp4",
+  "detected-languages": {
+   "model": {
+    "name": "small",
+    "hash": "sha256:9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794"
+   },
+   "data": [
+    [
+     "en",
+     0.2883508503437042
+    ],
+    [
+     "ru",
+     0.2325293868780136
+    ],
+    [
+     "la",
+     0.18117576837539673
+    ],
+    [
+     "br",
+     0.03658125549554825
+    ],
+    [
+     "ja",
+     0.03344661742448807
+    ],
+    [
+     "nn",
+     0.01702236384153366
+    ],
+    [
+     "bg",
+     0.015887271612882614
+    ],
+    [
+     "tr",
+     0.014408359304070473
+    ],
+    [
+     "fr",
+     0.014045561663806438
+    ],
+    [
+     "zh",
+     0.013605832122266293
+    ],
+    [
+     "de",
+     0.013560906983911991
+    ],
+    [
+     "pt",
+     0.013464335352182388
+    ],
+    [
+     "jw",
+     0.01254449225962162
+    ],
+    [
+     "pl",
+     0.010864349082112312
+    ],
+    [
+     "ko",
+     0.00932568870484829
+    ],
+    [
+     "es",
+     0.008542502298951149
+    ],
+    [
+     "te",
+     0.00761934369802475
+    ],
+    [
+     "nl",
+     0.006574714556336403
+    ],
+    [
+     "hi",
+     0.005288728978484869
+    ],
+    [
+     "sa",
+     0.005000649020075798
+    ],
+    [
+     "ta",
+     0.004826821852475405
+    ],
+    [
+     "it",
+     0.003982339054346085
+    ],
+    [
+     "km",
+     0.0036596558056771755
+    ],
+    [
+     "vi",
+     0.003634696127846837
+    ],
+    [
+     "cy",
+     0.003297447459772229
+    ],
+    [
+     "ar",
+     0.0032876632176339626
+    ],
+    [
+     "cs",
+     0.003185233334079385
+    ],
+    [
+     "el",
+     0.002794176572933793
+    ],
+    [
+     "hu",
+     0.0026903613470494747
+    ],
+    [
+     "sn",
+     0.0026777549646794796
+    ],
+    [
+     "ur",
+     0.0025310970377177
+    ],
+    [
+     "haw",
+     0.0024526056367903948
+    ],
+    [
+     "fa",
+     0.0022386754862964153
+    ],
+    [
+     "ml",
+     0.0020276913419365883
+    ],
+    [
+     "gl",
+     0.002020732033997774
+    ],
+    [
+     "ro",
+     0.0015511319506913424
+    ],
+    [
+     "fi",
+     0.0010483829537406564
+    ],
+    [
+     "bn",
+     0.0010044703958556056
+    ],
+    [
+     "uk",
+     0.0008883952395990491
+    ],
+    [
+     "hr",
+     0.0007892709691077471
+    ],
+    [
+     "th",
+     0.0007126518758013844
+    ],
+    [
+     "ms",
+     0.0006325286813080311
+    ],
+    [
+     "sv",
+     0.0006284514092840254
+    ],
+    [
+     "id",
+     0.000619631668087095
+    ],
+    [
+     "he",
+     0.0005644781631417572
+    ],
+    [
+     "sl",
+     0.0005590709042735398
+    ],
+    [
+     "ca",
+     0.0005555037059821188
+    ],
+    [
+     "yo",
+     0.0005303721991367638
+    ],
+    [
+     "sr",
+     0.0004191058687865734
+    ],
+    [
+     "mi",
+     0.00038686764310114086
+    ],
+    [
+     "oc",
+     0.0003495164564810693
+    ],
+    [
+     "no",
+     0.0003167229879181832
+    ],
+    [
+     "bs",
+     0.0002603870234452188
+    ],
+    [
+     "si",
+     0.0002531707868911326
+    ],
+    [
+     "be",
+     0.00024033027875702828
+    ],
+    [
+     "tl",
+     0.00022897619055584073
+    ],
+    [
+     "sk",
+     0.0002183883188990876
+    ],
+    [
+     "hy",
+     0.00020291128021199256
+    ],
+    [
+     "eu",
+     0.00019652278569992632
+    ],
+    [
+     "yi",
+     0.00016634368512313813
+    ],
+    [
+     "ps",
+     0.00014562541036866605
+    ],
+    [
+     "lv",
+     0.00012658798368647695
+    ],
+    [
+     "my",
+     0.00012328055163379759
+    ],
+    [
+     "mr",
+     0.00011371323489584029
+    ],
+    [
+     "mn",
+     9.719856461742893e-05
+    ],
+    [
+     "sd",
+     8.865209383657202e-05
+    ],
+    [
+     "lt",
+     7.931278378237039e-05
+    ],
+    [
+     "bo",
+     7.0206806412898e-05
+    ],
+    [
+     "sq",
+     6.382625724654645e-05
+    ],
+    [
+     "ne",
+     6.321846740320325e-05
+    ],
+    [
+     "sw",
+     6.0903730627615005e-05
+    ],
+    [
+     "mk",
+     5.8211204304825515e-05
+    ],
+    [
+     "et",
+     5.72712961002253e-05
+    ],
+    [
+     "da",
+     5.354700260795653e-05
+    ],
+    [
+     "kn",
+     5.169241194380447e-05
+    ],
+    [
+     "lo",
+     5.016894283471629e-05
+    ],
+    [
+     "az",
+     3.381379065103829e-05
+    ],
+    [
+     "af",
+     2.6442547095939517e-05
+    ],
+    [
+     "kk",
+     2.559123640821781e-05
+    ],
+    [
+     "ht",
+     2.4729875804041512e-05
+    ],
+    [
+     "as",
+     2.3609050913364626e-05
+    ],
+    [
+     "pa",
+     2.1548583390540443e-05
+    ],
+    [
+     "is",
+     2.027834125328809e-05
+    ],
+    [
+     "ka",
+     1.5826773960725404e-05
+    ],
+    [
+     "gu",
+     1.4287991689343471e-05
+    ],
+    [
+     "fo",
+     1.3599985322798602e-05
+    ],
+    [
+     "ln",
+     3.5401299101067707e-06
+    ],
+    [
+     "mt",
+     1.460954308640794e-06
+    ],
+    [
+     "am",
+     1.0858412906600279e-06
+    ],
+    [
+     "so",
+     7.731422329015913e-07
+    ],
+    [
+     "tg",
+     3.499311560517526e-07
+    ],
+    [
+     "su",
+     5.286240067903236e-08
+    ],
+    [
+     "tt",
+     4.6504936790370266e-08
+    ],
+    [
+     "tk",
+     2.2767142837665233e-08
+    ],
+    [
+     "ha",
+     2.1504369840386062e-08
+    ],
+    [
+     "ba",
+     1.7878045710517654e-08
+    ],
+    [
+     "lb",
+     1.768962221149195e-08
+    ],
+    [
+     "uz",
+     3.886079458226277e-09
+    ],
+    [
+     "mg",
+     2.210284399950524e-09
+    ]
+   ]
+  },
+  "model": {
+   "name": "small.en",
+   "hash": "sha256:f953ad0fd29cacd07d5a9eda5624af0f6bcf2258be67c92b79389873d91e0872"
+  },
+  "data": {
+   "text": " The great automobile factories and the grounds encircling them are never empty. Like mighty reservoirs, they feed the streams of cars along the highway. A million families call for motor cars. The work of men who make them is always in demand. America has a ready purse and gives eager acceptance to what the men of motors have built and built well. Fine materials, soundly assembled. And while a restless and never satisfied horizon calls, the new automobiles stream from the factories, spreading pleasure and speeding business all across the country. The destination? Everywhere USA. Music And now a stream of paychecks flows to all the men who are building a million cars for the boulevards and highways of America. Tens of thousands of men on one single payroll have money for themselves and for their families to spend. Money to spend for wholesome foods, for good clothes, money for comforts and conveniences. Fresh buying power floods into all the stores of every community. New trade and new commerce have been created by the overflow of purses and beyond the marketplaces, new wealth flourishes and new prosperity grows. Prosperity greater than history has ever known. Music Music Music Music Music Music Music Music Music Music Music Music Music Music",
+   "segments": [
+    {
+     "id": 0,
+     "seek": 9000,
+     "start": 93.78,
+     "end": 98.78,
+     "text": " The great automobile factories and the grounds encircling them are never empty.",
+     "tokens": [
+      50363,
+      383,
+      1049,
+      27930,
+      17590,
+      290,
+      262,
+      9384,
+      2207,
+      343,
+      8493,
+      606,
+      389,
+      1239,
+      6565,
+      13,
+      50863
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.15051221228265144,
+     "compression_ratio": 1.5497630331753554,
+     "no_speech_prob": 0.10658108443021774,
+     "words": [
+      {
+       "word": " The",
+       "start": 93.78,
+       "end": 94.38,
+       "probability": 0.9085994362831116
+      },
+      {
+       "word": " great",
+       "start": 94.38,
+       "end": 94.64,
+       "probability": 0.9786320924758911
+      },
+      {
+       "word": " automobile",
+       "start": 94.64,
+       "end": 95.04,
+       "probability": 0.9950189590454102
+      },
+      {
+       "word": " factories",
+       "start": 95.04,
+       "end": 95.9,
+       "probability": 0.9957488179206848
+      },
+      {
+       "word": " and",
+       "start": 95.9,
+       "end": 96.42,
+       "probability": 0.8409783244132996
+      },
+      {
+       "word": " the",
+       "start": 96.42,
+       "end": 96.54,
+       "probability": 0.9935804605484009
+      },
+      {
+       "word": " grounds",
+       "start": 96.54,
+       "end": 96.92,
+       "probability": 0.9913156032562256
+      },
+      {
+       "word": " encircling",
+       "start": 96.92,
+       "end": 97.52,
+       "probability": 0.9929935336112976
+      },
+      {
+       "word": " them",
+       "start": 97.52,
+       "end": 97.8,
+       "probability": 0.9979222416877747
+      },
+      {
+       "word": " are",
+       "start": 97.8,
+       "end": 97.98,
+       "probability": 0.9818885922431946
+      },
+      {
+       "word": " never",
+       "start": 97.98,
+       "end": 98.26,
+       "probability": 0.9989126920700073
+      },
+      {
+       "word": " empty.",
+       "start": 98.26,
+       "end": 98.78,
+       "probability": 0.9979027509689331
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "seek": 9000,
+     "start": 99.76,
+     "end": 104.3,
+     "text": " Like mighty reservoirs, they feed the streams of cars along the highway.",
+     "tokens": [
+      50863,
+      4525,
+      18680,
+      46637,
+      11,
+      484,
+      3745,
+      262,
+      15190,
+      286,
+      5006,
+      1863,
+      262,
+      12763,
+      13,
+      51113
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.15051221228265144,
+     "compression_ratio": 1.5497630331753554,
+     "no_speech_prob": 0.10658108443021774,
+     "words": [
+      {
+       "word": " Like",
+       "start": 99.76,
+       "end": 100.02,
+       "probability": 0.9916832447052002
+      },
+      {
+       "word": " mighty",
+       "start": 100.02,
+       "end": 100.5,
+       "probability": 0.9952119588851929
+      },
+      {
+       "word": " reservoirs,",
+       "start": 100.5,
+       "end": 101.14,
+       "probability": 0.9967918992042542
+      },
+      {
+       "word": " they",
+       "start": 101.38,
+       "end": 101.52,
+       "probability": 0.9961228966712952
+      },
+      {
+       "word": " feed",
+       "start": 101.52,
+       "end": 101.88,
+       "probability": 0.9988815188407898
+      },
+      {
+       "word": " the",
+       "start": 101.88,
+       "end": 102.1,
+       "probability": 0.9968051910400391
+      },
+      {
+       "word": " streams",
+       "start": 102.1,
+       "end": 102.6,
+       "probability": 0.9914788603782654
+      },
+      {
+       "word": " of",
+       "start": 102.6,
+       "end": 102.9,
+       "probability": 0.9989830851554871
+      },
+      {
+       "word": " cars",
+       "start": 102.9,
+       "end": 103.34,
+       "probability": 0.9980146884918213
+      },
+      {
+       "word": " along",
+       "start": 103.34,
+       "end": 103.76,
+       "probability": 0.9949771761894226
+      },
+      {
+       "word": " the",
+       "start": 103.76,
+       "end": 104.0,
+       "probability": 0.998134434223175
+      },
+      {
+       "word": " highway.",
+       "start": 104.0,
+       "end": 104.3,
+       "probability": 0.5448139905929565
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "seek": 9000,
+     "start": 105.58,
+     "end": 108.02,
+     "text": " A million families call for motor cars.",
+     "tokens": [
+      51113,
+      317,
+      1510,
+      4172,
+      869,
+      329,
+      5584,
+      5006,
+      13,
+      51311
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.15051221228265144,
+     "compression_ratio": 1.5497630331753554,
+     "no_speech_prob": 0.10658108443021774,
+     "words": [
+      {
+       "word": " A",
+       "start": 105.58,
+       "end": 105.7,
+       "probability": 0.9915493726730347
+      },
+      {
+       "word": " million",
+       "start": 105.7,
+       "end": 106.0,
+       "probability": 0.9981213212013245
+      },
+      {
+       "word": " families",
+       "start": 106.0,
+       "end": 106.64,
+       "probability": 0.997490406036377
+      },
+      {
+       "word": " call",
+       "start": 106.64,
+       "end": 107.02,
+       "probability": 0.9282540082931519
+      },
+      {
+       "word": " for",
+       "start": 107.02,
+       "end": 107.3,
+       "probability": 0.998263418674469
+      },
+      {
+       "word": " motor",
+       "start": 107.3,
+       "end": 107.54,
+       "probability": 0.996862530708313
+      },
+      {
+       "word": " cars.",
+       "start": 107.54,
+       "end": 108.02,
+       "probability": 0.9397085309028625
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "seek": 9000,
+     "start": 108.6,
+     "end": 111.7,
+     "text": " The work of men who make them is always in demand.",
+     "tokens": [
+      51311,
+      383,
+      670,
+      286,
+      1450,
+      508,
+      787,
+      606,
+      318,
+      1464,
+      287,
+      3512,
+      13,
+      51521
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.15051221228265144,
+     "compression_ratio": 1.5497630331753554,
+     "no_speech_prob": 0.10658108443021774,
+     "words": [
+      {
+       "word": " The",
+       "start": 108.6,
+       "end": 109.0,
+       "probability": 0.9962043166160583
+      },
+      {
+       "word": " work",
+       "start": 109.0,
+       "end": 109.22,
+       "probability": 0.9984337687492371
+      },
+      {
+       "word": " of",
+       "start": 109.22,
+       "end": 109.4,
+       "probability": 0.9993467926979065
+      },
+      {
+       "word": " men",
+       "start": 109.4,
+       "end": 109.62,
+       "probability": 0.9962032437324524
+      },
+      {
+       "word": " who",
+       "start": 109.62,
+       "end": 109.78,
+       "probability": 0.9951537847518921
+      },
+      {
+       "word": " make",
+       "start": 109.78,
+       "end": 109.98,
+       "probability": 0.9965150356292725
+      },
+      {
+       "word": " them",
+       "start": 109.98,
+       "end": 110.26,
+       "probability": 0.9990465044975281
+      },
+      {
+       "word": " is",
+       "start": 110.26,
+       "end": 110.48,
+       "probability": 0.9932827949523926
+      },
+      {
+       "word": " always",
+       "start": 110.48,
+       "end": 111.0,
+       "probability": 0.9992800354957581
+      },
+      {
+       "word": " in",
+       "start": 111.0,
+       "end": 111.28,
+       "probability": 0.9990358352661133
+      },
+      {
+       "word": " demand.",
+       "start": 111.28,
+       "end": 111.7,
+       "probability": 0.9942143559455872
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "seek": 9000,
+     "start": 112.76,
+     "end": 118.18,
+     "text": " America has a ready purse and gives eager acceptance to what the men of motors have",
+     "tokens": [
+      51521,
+      2253,
+      468,
+      257,
+      3492,
+      27517,
+      290,
+      3607,
+      11069,
+      13427,
+      284,
+      644,
+      262,
+      1450,
+      286,
+      24699,
+      423,
+      51777
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.15051221228265144,
+     "compression_ratio": 1.5497630331753554,
+     "no_speech_prob": 0.10658108443021774,
+     "words": [
+      {
+       "word": " America",
+       "start": 112.76,
+       "end": 113.06,
+       "probability": 0.995707094669342
+      },
+      {
+       "word": " has",
+       "start": 113.06,
+       "end": 113.42,
+       "probability": 0.9986181259155273
+      },
+      {
+       "word": " a",
+       "start": 113.42,
+       "end": 113.6,
+       "probability": 0.9868335127830505
+      },
+      {
+       "word": " ready",
+       "start": 113.6,
+       "end": 113.82,
+       "probability": 0.9913089275360107
+      },
+      {
+       "word": " purse",
+       "start": 113.82,
+       "end": 114.24,
+       "probability": 0.9763967394828796
+      },
+      {
+       "word": " and",
+       "start": 114.24,
+       "end": 115.18,
+       "probability": 0.8008281588554382
+      },
+      {
+       "word": " gives",
+       "start": 115.18,
+       "end": 115.46,
+       "probability": 0.9959761500358582
+      },
+      {
+       "word": " eager",
+       "start": 115.46,
+       "end": 115.8,
+       "probability": 0.9929210543632507
+      },
+      {
+       "word": " acceptance",
+       "start": 115.8,
+       "end": 116.34,
+       "probability": 0.9978456497192383
+      },
+      {
+       "word": " to",
+       "start": 116.34,
+       "end": 116.72,
+       "probability": 0.9909825921058655
+      },
+      {
+       "word": " what",
+       "start": 116.72,
+       "end": 116.92,
+       "probability": 0.9981251358985901
+      },
+      {
+       "word": " the",
+       "start": 116.92,
+       "end": 117.12,
+       "probability": 0.9983829259872437
+      },
+      {
+       "word": " men",
+       "start": 117.12,
+       "end": 117.34,
+       "probability": 0.9977344274520874
+      },
+      {
+       "word": " of",
+       "start": 117.34,
+       "end": 117.5,
+       "probability": 0.998432457447052
+      },
+      {
+       "word": " motors",
+       "start": 117.5,
+       "end": 117.84,
+       "probability": 0.927314043045044
+      },
+      {
+       "word": " have",
+       "start": 117.84,
+       "end": 118.18,
+       "probability": 0.9972067475318909
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "seek": 11818,
+     "start": 118.18,
+     "end": 119.62,
+     "text": " built and built well.",
+     "tokens": [
+      50363,
+      3170,
+      290,
+      3170,
+      880,
+      13,
+      50463
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.2026924197956667,
+     "compression_ratio": 1.419889502762431,
+     "no_speech_prob": 0.043590668588876724,
+     "words": [
+      {
+       "word": " built",
+       "start": 118.18,
+       "end": 118.5,
+       "probability": 0.6968450546264648
+      },
+      {
+       "word": " and",
+       "start": 118.5,
+       "end": 118.84,
+       "probability": 0.9274311065673828
+      },
+      {
+       "word": " built",
+       "start": 118.84,
+       "end": 119.16,
+       "probability": 0.9934695959091187
+      },
+      {
+       "word": " well.",
+       "start": 119.16,
+       "end": 119.62,
+       "probability": 0.9930070638656616
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "seek": 11818,
+     "start": 120.96,
+     "end": 123.38,
+     "text": " Fine materials, soundly assembled.",
+     "tokens": [
+      50463,
+      17867,
+      5696,
+      11,
+      2128,
+      306,
+      16030,
+      13,
+      50663
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.2026924197956667,
+     "compression_ratio": 1.419889502762431,
+     "no_speech_prob": 0.043590668588876724,
+     "words": [
+      {
+       "word": " Fine",
+       "start": 120.96,
+       "end": 120.96,
+       "probability": 0.9705444574356079
+      },
+      {
+       "word": " materials,",
+       "start": 120.96,
+       "end": 121.66,
+       "probability": 0.9928604960441589
+      },
+      {
+       "word": " soundly",
+       "start": 122.24,
+       "end": 122.94,
+       "probability": 0.9958350956439972
+      },
+      {
+       "word": " assembled.",
+       "start": 122.94,
+       "end": 123.38,
+       "probability": 0.9687204957008362
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "seek": 11818,
+     "start": 124.6,
+     "end": 128.12,
+     "text": " And while a restless and never satisfied horizon calls,",
+     "tokens": [
+      50663,
+      843,
+      981,
+      257,
+      42537,
+      290,
+      1239,
+      11378,
+      17810,
+      3848,
+      11,
+      50863
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.2026924197956667,
+     "compression_ratio": 1.419889502762431,
+     "no_speech_prob": 0.043590668588876724,
+     "words": [
+      {
+       "word": " And",
+       "start": 124.6,
+       "end": 124.9,
+       "probability": 0.9831011891365051
+      },
+      {
+       "word": " while",
+       "start": 124.9,
+       "end": 125.16,
+       "probability": 0.9795611500740051
+      },
+      {
+       "word": " a",
+       "start": 125.16,
+       "end": 125.3,
+       "probability": 0.7946803569793701
+      },
+      {
+       "word": " restless",
+       "start": 125.3,
+       "end": 125.64,
+       "probability": 0.9980442523956299
+      },
+      {
+       "word": " and",
+       "start": 125.64,
+       "end": 125.98,
+       "probability": 0.9879354238510132
+      },
+      {
+       "word": " never",
+       "start": 125.98,
+       "end": 126.34,
+       "probability": 0.9975985884666443
+      },
+      {
+       "word": " satisfied",
+       "start": 126.34,
+       "end": 127.06,
+       "probability": 0.9193890690803528
+      },
+      {
+       "word": " horizon",
+       "start": 127.06,
+       "end": 127.62,
+       "probability": 0.6066855192184448
+      },
+      {
+       "word": " calls,",
+       "start": 127.62,
+       "end": 128.12,
+       "probability": 0.6624543070793152
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "seek": 11818,
+     "start": 128.98,
+     "end": 131.46,
+     "text": " the new automobiles stream from the factories,",
+     "tokens": [
+      50863,
+      262,
+      649,
+      44820,
+      4269,
+      422,
+      262,
+      17590,
+      11,
+      51063
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.2026924197956667,
+     "compression_ratio": 1.419889502762431,
+     "no_speech_prob": 0.043590668588876724,
+     "words": [
+      {
+       "word": " the",
+       "start": 128.98,
+       "end": 129.18,
+       "probability": 0.9869751930236816
+      },
+      {
+       "word": " new",
+       "start": 129.18,
+       "end": 129.36,
+       "probability": 0.9880863428115845
+      },
+      {
+       "word": " automobiles",
+       "start": 129.36,
+       "end": 129.84,
+       "probability": 0.9830912947654724
+      },
+      {
+       "word": " stream",
+       "start": 129.84,
+       "end": 130.44,
+       "probability": 0.9506959319114685
+      },
+      {
+       "word": " from",
+       "start": 130.44,
+       "end": 130.8,
+       "probability": 0.9984772801399231
+      },
+      {
+       "word": " the",
+       "start": 130.8,
+       "end": 130.96,
+       "probability": 0.9984985589981079
+      },
+      {
+       "word": " factories,",
+       "start": 130.96,
+       "end": 131.46,
+       "probability": 0.9763891100883484
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "seek": 11818,
+     "start": 132.3,
+     "end": 136.36,
+     "text": " spreading pleasure and speeding business all across the country.",
+     "tokens": [
+      51063,
+      14342,
+      9476,
+      290,
+      26347,
+      1597,
+      477,
+      1973,
+      262,
+      1499,
+      13,
+      51313
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.2026924197956667,
+     "compression_ratio": 1.419889502762431,
+     "no_speech_prob": 0.043590668588876724,
+     "words": [
+      {
+       "word": " spreading",
+       "start": 132.3,
+       "end": 132.84,
+       "probability": 0.9983335137367249
+      },
+      {
+       "word": " pleasure",
+       "start": 132.84,
+       "end": 133.38,
+       "probability": 0.998428225517273
+      },
+      {
+       "word": " and",
+       "start": 133.38,
+       "end": 133.74,
+       "probability": 0.977562427520752
+      },
+      {
+       "word": " speeding",
+       "start": 133.74,
+       "end": 134.22,
+       "probability": 0.9940086603164673
+      },
+      {
+       "word": " business",
+       "start": 134.22,
+       "end": 134.8,
+       "probability": 0.99748694896698
+      },
+      {
+       "word": " all",
+       "start": 134.8,
+       "end": 135.36,
+       "probability": 0.9516938328742981
+      },
+      {
+       "word": " across",
+       "start": 135.36,
+       "end": 135.76,
+       "probability": 0.9989357590675354
+      },
+      {
+       "word": " the",
+       "start": 135.76,
+       "end": 136.02,
+       "probability": 0.999376118183136
+      },
+      {
+       "word": " country.",
+       "start": 136.02,
+       "end": 136.36,
+       "probability": 0.9932344555854797
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "seek": 11818,
+     "start": 137.16,
+     "end": 140.22,
+     "text": " The destination? Everywhere USA.",
+     "tokens": [
+      51313,
+      383,
+      10965,
+      30,
+      48201,
+      4916,
+      13,
+      51513
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.2026924197956667,
+     "compression_ratio": 1.419889502762431,
+     "no_speech_prob": 0.043590668588876724,
+     "words": [
+      {
+       "word": " The",
+       "start": 137.16,
+       "end": 137.32,
+       "probability": 0.9947134852409363
+      },
+      {
+       "word": " destination?",
+       "start": 137.32,
+       "end": 137.86,
+       "probability": 0.9486255049705505
+      },
+      {
+       "word": " Everywhere",
+       "start": 138.64,
+       "end": 139.36,
+       "probability": 0.9874446392059326
+      },
+      {
+       "word": " USA.",
+       "start": 139.36,
+       "end": 140.22,
+       "probability": 0.39102596044540405
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "seek": 14818,
+     "start": 164.7,
+     "end": 165.4,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51213
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.14807690800847234,
+     "compression_ratio": 1.2110091743119267,
+     "no_speech_prob": 0.019500205293297768,
+     "words": [
+      {
+       "word": " Music",
+       "start": 164.7,
+       "end": 165.4,
+       "probability": 0.001042814226821065
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "seek": 14818,
+     "start": 165.4,
+     "end": 171.3,
+     "text": " And now a stream of paychecks flows to all the men who are building a million cars",
+     "tokens": [
+      51213,
+      843,
+      783,
+      257,
+      4269,
+      286,
+      1414,
+      42116,
+      15623,
+      284,
+      477,
+      262,
+      1450,
+      508,
+      389,
+      2615,
+      257,
+      1510,
+      5006,
+      51513
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.14807690800847234,
+     "compression_ratio": 1.2110091743119267,
+     "no_speech_prob": 0.019500205293297768,
+     "words": [
+      {
+       "word": " And",
+       "start": 165.4,
+       "end": 165.78,
+       "probability": 0.34094786643981934
+      },
+      {
+       "word": " now",
+       "start": 165.78,
+       "end": 166.1,
+       "probability": 0.9715511798858643
+      },
+      {
+       "word": " a",
+       "start": 166.1,
+       "end": 166.26,
+       "probability": 0.904391884803772
+      },
+      {
+       "word": " stream",
+       "start": 166.26,
+       "end": 166.54,
+       "probability": 0.995832622051239
+      },
+      {
+       "word": " of",
+       "start": 166.54,
+       "end": 166.78,
+       "probability": 0.9950748085975647
+      },
+      {
+       "word": " paychecks",
+       "start": 166.78,
+       "end": 167.42,
+       "probability": 0.8970206379890442
+      },
+      {
+       "word": " flows",
+       "start": 167.42,
+       "end": 168.4,
+       "probability": 0.8176191449165344
+      },
+      {
+       "word": " to",
+       "start": 168.4,
+       "end": 168.76,
+       "probability": 0.9874522089958191
+      },
+      {
+       "word": " all",
+       "start": 168.76,
+       "end": 169.12,
+       "probability": 0.9927927255630493
+      },
+      {
+       "word": " the",
+       "start": 169.12,
+       "end": 169.3,
+       "probability": 0.9265215992927551
+      },
+      {
+       "word": " men",
+       "start": 169.3,
+       "end": 169.5,
+       "probability": 0.9949575066566467
+      },
+      {
+       "word": " who",
+       "start": 169.5,
+       "end": 169.72,
+       "probability": 0.9754019379615784
+      },
+      {
+       "word": " are",
+       "start": 169.72,
+       "end": 169.86,
+       "probability": 0.9726203083992004
+      },
+      {
+       "word": " building",
+       "start": 169.86,
+       "end": 170.22,
+       "probability": 0.9975587129592896
+      },
+      {
+       "word": " a",
+       "start": 170.22,
+       "end": 170.44,
+       "probability": 0.9814008474349976
+      },
+      {
+       "word": " million",
+       "start": 170.44,
+       "end": 170.74,
+       "probability": 0.9945518374443054
+      },
+      {
+       "word": " cars",
+       "start": 170.74,
+       "end": 171.3,
+       "probability": 0.9927657842636108
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "seek": 14818,
+     "start": 171.3,
+     "end": 173.86,
+     "text": " for the boulevards and highways of America.",
+     "tokens": [
+      51513,
+      329,
+      262,
+      35833,
+      2768,
+      1371,
+      290,
+      27239,
+      286,
+      2253,
+      13,
+      51663
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.14807690800847234,
+     "compression_ratio": 1.2110091743119267,
+     "no_speech_prob": 0.019500205293297768,
+     "words": [
+      {
+       "word": " for",
+       "start": 171.3,
+       "end": 171.66,
+       "probability": 0.9698071479797363
+      },
+      {
+       "word": " the",
+       "start": 171.66,
+       "end": 171.82,
+       "probability": 0.9982864260673523
+      },
+      {
+       "word": " boulevards",
+       "start": 171.82,
+       "end": 172.44,
+       "probability": 0.9468483130137125
+      },
+      {
+       "word": " and",
+       "start": 172.44,
+       "end": 172.64,
+       "probability": 0.9878059029579163
+      },
+      {
+       "word": " highways",
+       "start": 172.64,
+       "end": 173.04,
+       "probability": 0.9730716943740845
+      },
+      {
+       "word": " of",
+       "start": 173.04,
+       "end": 173.38,
+       "probability": 0.9957905411720276
+      },
+      {
+       "word": " America.",
+       "start": 173.38,
+       "end": 173.86,
+       "probability": 0.9856734275817871
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "seek": 17386,
+     "start": 174.58,
+     "end": 180.64,
+     "text": " Tens of thousands of men on one single payroll have money for themselves",
+     "tokens": [
+      50413,
+      40280,
+      286,
+      4138,
+      286,
+      1450,
+      319,
+      530,
+      2060,
+      22235,
+      423,
+      1637,
+      329,
+      2405,
+      50713
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.04479365944862366,
+     "compression_ratio": 1.608695652173913,
+     "no_speech_prob": 0.03241228312253952,
+     "words": [
+      {
+       "word": " Tens",
+       "start": 174.58,
+       "end": 175.32,
+       "probability": 0.6085818409919739
+      },
+      {
+       "word": " of",
+       "start": 175.32,
+       "end": 175.64,
+       "probability": 0.9977594614028931
+      },
+      {
+       "word": " thousands",
+       "start": 175.64,
+       "end": 176.1,
+       "probability": 0.9952038526535034
+      },
+      {
+       "word": " of",
+       "start": 176.1,
+       "end": 176.38,
+       "probability": 0.9970012307167053
+      },
+      {
+       "word": " men",
+       "start": 176.38,
+       "end": 176.68,
+       "probability": 0.9962150454521179
+      },
+      {
+       "word": " on",
+       "start": 176.68,
+       "end": 177.42,
+       "probability": 0.7939546704292297
+      },
+      {
+       "word": " one",
+       "start": 177.42,
+       "end": 177.78,
+       "probability": 0.9935500621795654
+      },
+      {
+       "word": " single",
+       "start": 177.78,
+       "end": 178.22,
+       "probability": 0.9945287108421326
+      },
+      {
+       "word": " payroll",
+       "start": 178.22,
+       "end": 178.76,
+       "probability": 0.9959688186645508
+      },
+      {
+       "word": " have",
+       "start": 178.76,
+       "end": 179.56,
+       "probability": 0.9329010248184204
+      },
+      {
+       "word": " money",
+       "start": 179.56,
+       "end": 179.82,
+       "probability": 0.9978633522987366
+      },
+      {
+       "word": " for",
+       "start": 179.82,
+       "end": 180.1,
+       "probability": 0.9985918402671814
+      },
+      {
+       "word": " themselves",
+       "start": 180.1,
+       "end": 180.64,
+       "probability": 0.9970511198043823
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "seek": 17386,
+     "start": 180.64,
+     "end": 183.08,
+     "text": " and for their families to spend.",
+     "tokens": [
+      50713,
+      290,
+      329,
+      511,
+      4172,
+      284,
+      4341,
+      13,
+      50863
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.04479365944862366,
+     "compression_ratio": 1.608695652173913,
+     "no_speech_prob": 0.03241228312253952,
+     "words": [
+      {
+       "word": " and",
+       "start": 180.64,
+       "end": 181.46,
+       "probability": 0.9019126892089844
+      },
+      {
+       "word": " for",
+       "start": 181.46,
+       "end": 181.7,
+       "probability": 0.9864418506622314
+      },
+      {
+       "word": " their",
+       "start": 181.7,
+       "end": 181.86,
+       "probability": 0.9975940585136414
+      },
+      {
+       "word": " families",
+       "start": 181.86,
+       "end": 182.38,
+       "probability": 0.9979409575462341
+      },
+      {
+       "word": " to",
+       "start": 182.38,
+       "end": 182.68,
+       "probability": 0.9956633448600769
+      },
+      {
+       "word": " spend.",
+       "start": 182.68,
+       "end": 183.08,
+       "probability": 0.9971383810043335
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "seek": 17386,
+     "start": 184.08,
+     "end": 188.18,
+     "text": " Money to spend for wholesome foods, for good clothes,",
+     "tokens": [
+      50863,
+      12911,
+      284,
+      4341,
+      329,
+      17950,
+      462,
+      9013,
+      11,
+      329,
+      922,
+      8242,
+      11,
+      51113
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.04479365944862366,
+     "compression_ratio": 1.608695652173913,
+     "no_speech_prob": 0.03241228312253952,
+     "words": [
+      {
+       "word": " Money",
+       "start": 184.08,
+       "end": 184.34,
+       "probability": 0.9815183877944946
+      },
+      {
+       "word": " to",
+       "start": 184.34,
+       "end": 184.58,
+       "probability": 0.9957054257392883
+      },
+      {
+       "word": " spend",
+       "start": 184.58,
+       "end": 184.84,
+       "probability": 0.9974523186683655
+      },
+      {
+       "word": " for",
+       "start": 184.84,
+       "end": 185.1,
+       "probability": 0.9971869587898254
+      },
+      {
+       "word": " wholesome",
+       "start": 185.1,
+       "end": 185.6,
+       "probability": 0.9951561689376831
+      },
+      {
+       "word": " foods,",
+       "start": 185.6,
+       "end": 186.08,
+       "probability": 0.8571737408638
+      },
+      {
+       "word": " for",
+       "start": 187.12,
+       "end": 187.26,
+       "probability": 0.9908986687660217
+      },
+      {
+       "word": " good",
+       "start": 187.26,
+       "end": 187.46,
+       "probability": 0.9928493499755859
+      },
+      {
+       "word": " clothes,",
+       "start": 187.46,
+       "end": 188.18,
+       "probability": 0.9984937906265259
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "seek": 17386,
+     "start": 189.32,
+     "end": 191.36,
+     "text": " money for comforts and conveniences.",
+     "tokens": [
+      51113,
+      1637,
+      329,
+      401,
+      47378,
+      290,
+      7292,
+      10035,
+      13,
+      51313
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.04479365944862366,
+     "compression_ratio": 1.608695652173913,
+     "no_speech_prob": 0.03241228312253952,
+     "words": [
+      {
+       "word": " money",
+       "start": 189.32,
+       "end": 189.58,
+       "probability": 0.9895060658454895
+      },
+      {
+       "word": " for",
+       "start": 189.58,
+       "end": 189.86,
+       "probability": 0.9991084933280945
+      },
+      {
+       "word": " comforts",
+       "start": 189.86,
+       "end": 190.3,
+       "probability": 0.9949819147586823
+      },
+      {
+       "word": " and",
+       "start": 190.3,
+       "end": 190.54,
+       "probability": 0.9964331388473511
+      },
+      {
+       "word": " conveniences.",
+       "start": 190.54,
+       "end": 191.36,
+       "probability": 0.9925537109375
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "seek": 17386,
+     "start": 193.16,
+     "end": 196.98,
+     "text": " Fresh buying power floods into all the stores of every community.",
+     "tokens": [
+      51313,
+      20138,
+      7067,
+      1176,
+      27283,
+      656,
+      477,
+      262,
+      7000,
+      286,
+      790,
+      2055,
+      13,
+      51563
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.04479365944862366,
+     "compression_ratio": 1.608695652173913,
+     "no_speech_prob": 0.03241228312253952,
+     "words": [
+      {
+       "word": " Fresh",
+       "start": 193.16,
+       "end": 193.3,
+       "probability": 0.9929894208908081
+      },
+      {
+       "word": " buying",
+       "start": 193.3,
+       "end": 193.82,
+       "probability": 0.9869770407676697
+      },
+      {
+       "word": " power",
+       "start": 193.82,
+       "end": 194.24,
+       "probability": 0.8474997282028198
+      },
+      {
+       "word": " floods",
+       "start": 194.24,
+       "end": 194.66,
+       "probability": 0.9970967769622803
+      },
+      {
+       "word": " into",
+       "start": 194.66,
+       "end": 195.0,
+       "probability": 0.9885379076004028
+      },
+      {
+       "word": " all",
+       "start": 195.0,
+       "end": 195.34,
+       "probability": 0.9949874877929688
+      },
+      {
+       "word": " the",
+       "start": 195.34,
+       "end": 195.58,
+       "probability": 0.8927949666976929
+      },
+      {
+       "word": " stores",
+       "start": 195.58,
+       "end": 195.98,
+       "probability": 0.9939882755279541
+      },
+      {
+       "word": " of",
+       "start": 195.98,
+       "end": 196.24,
+       "probability": 0.9972934126853943
+      },
+      {
+       "word": " every",
+       "start": 196.24,
+       "end": 196.52,
+       "probability": 0.9977760910987854
+      },
+      {
+       "word": " community.",
+       "start": 196.52,
+       "end": 196.98,
+       "probability": 0.996151864528656
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "seek": 17386,
+     "start": 198.38,
+     "end": 202.66,
+     "text": " New trade and new commerce have been created by the overflow of purses",
+     "tokens": [
+      51563,
+      968,
+      3292,
+      290,
+      649,
+      19497,
+      423,
+      587,
+      2727,
+      416,
+      262,
+      30343,
+      286,
+      8012,
+      274,
+      51813
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.04479365944862366,
+     "compression_ratio": 1.608695652173913,
+     "no_speech_prob": 0.03241228312253952,
+     "words": [
+      {
+       "word": " New",
+       "start": 198.38,
+       "end": 198.6,
+       "probability": 0.9957998394966125
+      },
+      {
+       "word": " trade",
+       "start": 198.6,
+       "end": 199.0,
+       "probability": 0.994038462638855
+      },
+      {
+       "word": " and",
+       "start": 199.0,
+       "end": 199.42,
+       "probability": 0.9928856492042542
+      },
+      {
+       "word": " new",
+       "start": 199.42,
+       "end": 199.62,
+       "probability": 0.9821161031723022
+      },
+      {
+       "word": " commerce",
+       "start": 199.62,
+       "end": 200.08,
+       "probability": 0.9994065761566162
+      },
+      {
+       "word": " have",
+       "start": 200.08,
+       "end": 200.34,
+       "probability": 0.9903662204742432
+      },
+      {
+       "word": " been",
+       "start": 200.34,
+       "end": 200.56,
+       "probability": 0.9982312321662903
+      },
+      {
+       "word": " created",
+       "start": 200.56,
+       "end": 201.0,
+       "probability": 0.9990758895874023
+      },
+      {
+       "word": " by",
+       "start": 201.0,
+       "end": 201.28,
+       "probability": 0.9988625049591064
+      },
+      {
+       "word": " the",
+       "start": 201.28,
+       "end": 201.42,
+       "probability": 0.9981403350830078
+      },
+      {
+       "word": " overflow",
+       "start": 201.42,
+       "end": 201.92,
+       "probability": 0.9769918322563171
+      },
+      {
+       "word": " of",
+       "start": 201.92,
+       "end": 202.28,
+       "probability": 0.9950492978096008
+      },
+      {
+       "word": " purses",
+       "start": 202.28,
+       "end": 202.66,
+       "probability": 0.9800532162189484
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "seek": 20266,
+     "start": 202.72,
+     "end": 209.36,
+     "text": " and beyond the marketplaces, new wealth flourishes and new prosperity grows.",
+     "tokens": [
+      50363,
+      290,
+      3675,
+      262,
+      1910,
+      23625,
+      11,
+      649,
+      5129,
+      10601,
+      5614,
+      290,
+      649,
+      19519,
+      13676,
+      13,
+      50713
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.09555870089037664,
+     "compression_ratio": 1.24,
+     "no_speech_prob": 0.020998844876885414,
+     "words": [
+      {
+       "word": " and",
+       "start": 202.72,
+       "end": 203.56,
+       "probability": 0.5560181736946106
+      },
+      {
+       "word": " beyond",
+       "start": 203.56,
+       "end": 203.94,
+       "probability": 0.9942905902862549
+      },
+      {
+       "word": " the",
+       "start": 203.94,
+       "end": 204.14,
+       "probability": 0.9942480325698853
+      },
+      {
+       "word": " marketplaces,",
+       "start": 204.14,
+       "end": 205.06,
+       "probability": 0.9705130755901337
+      },
+      {
+       "word": " new",
+       "start": 205.78,
+       "end": 205.96,
+       "probability": 0.9931092262268066
+      },
+      {
+       "word": " wealth",
+       "start": 205.96,
+       "end": 206.34,
+       "probability": 0.9984222650527954
+      },
+      {
+       "word": " flourishes",
+       "start": 206.34,
+       "end": 207.0,
+       "probability": 0.9928565323352814
+      },
+      {
+       "word": " and",
+       "start": 207.0,
+       "end": 207.74,
+       "probability": 0.8064371943473816
+      },
+      {
+       "word": " new",
+       "start": 207.74,
+       "end": 207.94,
+       "probability": 0.9956015348434448
+      },
+      {
+       "word": " prosperity",
+       "start": 207.94,
+       "end": 208.74,
+       "probability": 0.9988347887992859
+      },
+      {
+       "word": " grows.",
+       "start": 208.74,
+       "end": 209.36,
+       "probability": 0.9976358413696289
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "seek": 20266,
+     "start": 210.52,
+     "end": 213.1,
+     "text": " Prosperity greater than history has ever known.",
+     "tokens": [
+      50713,
+      41342,
+      414,
+      3744,
+      621,
+      2106,
+      468,
+      1683,
+      1900,
+      13,
+      50913
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.09555870089037664,
+     "compression_ratio": 1.24,
+     "no_speech_prob": 0.020998844876885414,
+     "words": [
+      {
+       "word": " Prosperity",
+       "start": 210.52,
+       "end": 210.92,
+       "probability": 0.9736481010913849
+      },
+      {
+       "word": " greater",
+       "start": 210.92,
+       "end": 211.2,
+       "probability": 0.9774504899978638
+      },
+      {
+       "word": " than",
+       "start": 211.2,
+       "end": 211.54,
+       "probability": 0.9952539205551147
+      },
+      {
+       "word": " history",
+       "start": 211.54,
+       "end": 211.98,
+       "probability": 0.9955341815948486
+      },
+      {
+       "word": " has",
+       "start": 211.98,
+       "end": 212.38,
+       "probability": 0.998247504234314
+      },
+      {
+       "word": " ever",
+       "start": 212.38,
+       "end": 212.68,
+       "probability": 0.9977303147315979
+      },
+      {
+       "word": " known.",
+       "start": 212.68,
+       "end": 213.1,
+       "probability": 0.9988320469856262
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "seek": 23266,
+     "start": 232.66,
+     "end": 260.98,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51263
+     ],
+     "temperature": 0.2,
+     "avg_logprob": -0.8237971305847168,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.9612841010093689,
+     "words": [
+      {
+       "word": " Music",
+       "start": 232.66,
+       "end": 260.98,
+       "probability": 0.0012008436024188995
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "seek": 26098,
+     "start": 260.98,
+     "end": 289.74,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51563
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.6900659084320069,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.9437639117240906,
+     "words": [
+      {
+       "word": " Music",
+       "start": 260.98,
+       "end": 289.74,
+       "probability": 0.0014379702042788267
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "seek": 28974,
+     "start": 289.74,
+     "end": 318.48,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51663
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.3959638595581055,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.9464244842529297,
+     "words": [
+      {
+       "word": " Music",
+       "start": 289.74,
+       "end": 318.48,
+       "probability": 0.0012243345845490694
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "seek": 31848,
+     "start": 318.48,
+     "end": 346.94,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51763
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.45809478759765626,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.9035515785217285,
+     "words": [
+      {
+       "word": " Music",
+       "start": 318.48,
+       "end": 346.94,
+       "probability": 0.0009483054745942354
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "seek": 34694,
+     "start": 346.94,
+     "end": 375.76,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51763
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.3640516996383667,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.9284383654594421,
+     "words": [
+      {
+       "word": " Music",
+       "start": 346.94,
+       "end": 375.76,
+       "probability": 0.0015715131303295493
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "seek": 37576,
+     "start": 375.76,
+     "end": 403.6,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51213
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.5053031921386719,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.5886682868003845,
+     "words": [
+      {
+       "word": " Music",
+       "start": 375.76,
+       "end": 403.6,
+       "probability": 0.0017767997924238443
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "seek": 40360,
+     "start": 403.6,
+     "end": 431.86,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51463
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.4583292961120605,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.9217748045921326,
+     "words": [
+      {
+       "word": " Music",
+       "start": 403.6,
+       "end": 431.86,
+       "probability": 0.0010057329200208187
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "seek": 43186,
+     "start": 431.86,
+     "end": 459.36,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51763
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.4011388301849365,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.9319453835487366,
+     "words": [
+      {
+       "word": " Music",
+       "start": 431.86,
+       "end": 459.36,
+       "probability": 0.0012108703376725316
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "seek": 45936,
+     "start": 459.36,
+     "end": 488.12,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51763
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.2143397331237793,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.8492860198020935,
+     "words": [
+      {
+       "word": " Music",
+       "start": 459.36,
+       "end": 488.12,
+       "probability": 0.0007967900019139051
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "seek": 48812,
+     "start": 488.12,
+     "end": 516.5,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51763
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.3204683542251587,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.8943468928337097,
+     "words": [
+      {
+       "word": " Music",
+       "start": 488.12,
+       "end": 516.5,
+       "probability": 0.0005200608866289258
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "seek": 51650,
+     "start": 516.5,
+     "end": 546.22,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51763
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.3274735689163208,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.8560629487037659,
+     "words": [
+      {
+       "word": " Music",
+       "start": 516.5,
+       "end": 546.22,
+       "probability": 0.001061951625160873
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "seek": 54622,
+     "start": 546.22,
+     "end": 575.44,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51763
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.3253176212310791,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.8177076578140259,
+     "words": [
+      {
+       "word": " Music",
+       "start": 546.22,
+       "end": 575.44,
+       "probability": 0.0006790949846617877
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "seek": 57544,
+     "start": 575.44,
+     "end": 603.18,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51763
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.2357652187347412,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.7884870171546936,
+     "words": [
+      {
+       "word": " Music",
+       "start": 575.44,
+       "end": 603.18,
+       "probability": 0.0005586101324297488
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "seek": 60318,
+     "start": 603.18,
+     "end": 623.82,
+     "text": " Music",
+     "tokens": [
+      50363,
+      7849,
+      51363
+     ],
+     "temperature": 0.0,
+     "avg_logprob": -0.4770267903804779,
+     "compression_ratio": 0.38461538461538464,
+     "no_speech_prob": 0.5819253921508789,
+     "words": [
+      {
+       "word": " Music",
+       "start": 603.18,
+       "end": 623.82,
+       "probability": 0.0027598997112363577
+      }
+     ]
+    }
+   ],
+   "language": "en"
+  }
+ },
+ "workable_servers": [
+  "dn800308.us.archive.org"
+ ]
+}

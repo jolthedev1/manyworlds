@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 23460068,
+    "ns": 6,
+    "title": "File:Runway 16R, Narita Airport (4055519259).jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "== {{int:filedesc}} ==\n{{Information\n| Description = Runway 16R, Narita Airport\n| Source      = [https://www.flickr.com/photos/kentaroiemoto/4055519259/ Runway 16R, Narita Airport]\n\n| Date        = 2009-10-29 18:22\n| Author      = [https://www.flickr.com/people/28573791@N08 Kentaro Iemoto] from Tokyo, Japan\n| Permission  = \n| other_versions=\n}}\n\n== {{int:license-header}} ==\n{{cc-by-sa-2.0}}\n{{flickrreview|File Upload Bot (Magnus Manske)|2012-12-31}}\n\n[[Category:Narita International Airport at night]]\n\n\n[[Category:Photographs by Kentaro Iemoto]]\n[[Category:Narita International Airport Runway A]]\n[[Category:Runway lights]]\n[[Category:Taken with Canon EOS 50D]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

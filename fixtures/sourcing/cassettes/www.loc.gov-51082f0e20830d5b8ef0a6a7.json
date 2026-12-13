@@ -1,0 +1,585 @@
+{
+ "item": {
+  "_version_": 1821166904829542400,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/hi0444/",
+   "http://www.loc.gov/item/hi0444/",
+   "http://www.loc.gov/pictures/item/hi0444/",
+   "https://www.loc.gov/pictures/collection/hh/item/hi0444/",
+   "http://www.loc.gov/pictures/collection/hh/item/hi0444/",
+   "https://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444data.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444data.pdf",
+   "https://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444cap.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444cap.pdf",
+   "https://stage.loc.gov/pictures/search/?q=photograph: hi0444&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://stage.loc.gov/pictures/search/?q=photograph: hi0444&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://www.loc.gov/resource/hhh.hi0444data/",
+   "http://www.loc.gov/resource/hhh.hi0444cap/",
+   "http://www.loc.gov/resource/hhh.hi0444.photos/",
+   "http://www.loc.gov/resource/hhh.hi0444.photos",
+   "http://www.loc.gov/resource/hhh.hi0444.photos.318013p",
+   "http://www.loc.gov/resource/hhh.hi0444.photos.318014p",
+   "http://www.loc.gov/resource/hhh.hi0444.photos.318015p"
+  ],
+  "call_number": "HAER HI,2-PEHA,69-",
+  "campaigns": [],
+  "contributor_names": [
+   "Historic American Engineering Record, creator",
+   "Chicago Bridge & Iron Company",
+   "Christensen, Lynette A., photographer",
+   "Oeda, Glenn, historian",
+   "U.S. Department of the Navy, sponsor",
+   "U.S. Navy Public Works Center, Pearl Harbor, Project Development Branch, sponsor"
+  ],
+  "contributors": [
+   {
+    "chicago bridge & iron company": "https://www.loc.gov/search/?fa=contributor:chicago+bridge+%26+iron+company&fo=json"
+   },
+   {
+    "christensen, lynette a.": "https://www.loc.gov/search/?fa=contributor:christensen,+lynette+a.&fo=json"
+   },
+   {
+    "historic american engineering record": "https://www.loc.gov/search/?fa=contributor:historic+american+engineering+record&fo=json"
+   },
+   {
+    "oeda, glenn": "https://www.loc.gov/search/?fa=contributor:oeda,+glenn&fo=json"
+   },
+   {
+    "u.s. department of the navy": "https://www.loc.gov/search/?fa=contributor:u.s.+department+of+the+navy&fo=json"
+   },
+   {
+    "u.s. navy public works center, pearl harbor, project development branch": "https://www.loc.gov/search/?fa=contributor:u.s.+navy+public+works+center,+pearl+harbor,+project+development+branch&fo=json"
+   }
+  ],
+  "control_number": "hi0444",
+  "created": "2023-07-18T12:58:00Z",
+  "created_published": [
+   "Documentation compiled after 1968"
+  ],
+  "created_published_date": "Documentation compiled after 1968",
+  "description": [
+   "Photo(s): 3 | Data Page(s): 5 | Photo Caption Page(s): 2"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2025-01-13T20:17:46.937Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/hh/item/hi0444/#hh-2"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "group": [
+   "hh-2",
+   "habshaer-group-2"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/hi0444/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg#h=121&w=150",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013pr.jpg#h=516&w=640",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013pv.jpg#h=826&w=1024"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "HAER HI,2-PEHA,69-",
+   "contributor_names": [
+    "Chicago Bridge & Iron Company,  ",
+    "Christensen, Lynette A., photographer ",
+    "Oeda, Glenn, historian ",
+    "U.S. Department of the Navy, sponsor ",
+    "U.S. Navy Public Works Center, Pearl Harbor, Project Development Branch, sponsor "
+   ],
+   "control_number": "hi0444",
+   "created": "2023-07-18T12:58:00Z",
+   "created_published": "Documentation compiled after 1968",
+   "created_published_date": "Documentation compiled after 1968",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+     "role": "creator",
+     "title": "Historic American Engineering Record"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Chicago%20Bridge%20%26%20Iron%20Company&co=hh",
+     "role": "",
+     "title": "Chicago Bridge & Iron Company"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Christensen%2C%20Lynette%20A.&co=hh",
+     "role": "photographer",
+     "title": "Christensen, Lynette A."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Oeda%2C%20Glenn&co=hh",
+     "role": "historian",
+     "title": "Oeda, Glenn"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Department%20of%20the%20Navy&co=hh",
+     "role": "sponsor",
+     "title": "U.S. Department of the Navy"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Navy%20Public%20Works%20Center%2C%20Pearl%20Harbor%2C%20Project%20Development%20Branch&co=hh",
+     "role": "sponsor",
+     "title": "U.S. Navy Public Works Center, Pearl Harbor, Project Development Branch"
+    }
+   ],
+   "display_offsite": true,
+   "id": "hi0444",
+   "latitude / longitude": "21.382254,-157.973082",
+   "link": "https://www.loc.gov/pictures/item/hi0444/",
+   "medium_brief": "Photo(s): 3, Data Page(s): 5, Photo Caption Page(s): 2",
+   "mediums": [
+    "Photo(s): 3 ",
+    "Data Page(s): 5 ",
+    "Photo Caption Page(s): 2 "
+   ],
+   "modified": "2024-12-13T19:48:04Z",
+   "notes": [
+    "Significance: The U.S. Naval Base, Pearl Harbor was designated as a National Historic Landmark in 1964; due to the crucial role it played in the Nation's defense during the twentieth century and the calamitous events which occurred on December 7, 1941.  Built in 1951, Tank No. 1 functioned as a part of the Pearl Harbor Naval Base and is an Uncategorized Structure outside the Pearl Harbor National Historic Landmark. ",
+    "Survey number: HAER HI-31 ",
+    "Building/structure dates: 1951 Initial Construction ",
+    "Building/structure dates: 1985 Subsequent Work ",
+    "Building/structure dates: 1988 Subsequent Work ",
+    "National Register of Historic Places NRIS Number: 66000940 "
+   ],
+   "other_title": [
+    "Pearl City Fuel Annex, Tank No. 1\nU.S. Naval Base, Pearl Harbor, Fleet & Industrial Supply Center, Structure No. S93"
+   ],
+   "part_of": "Historic American Engineering Record (Library of Congress)",
+   "part_of_group": "Survey Number hi0444",
+   "place": [
+    {
+     "latitude": "21.382254",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=Hawaii--Honolulu%20County--Pearl%20City&co=hh",
+     "longitude": "-157.973082",
+     "title": "Hawaii--Honolulu County--Pearl City"
+    },
+    {
+     "latitude": "21.382254",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=Hawaii--Honolulu--Pearl%20Harbor&co=hh",
+     "longitude": "-157.973082",
+     "title": "Hawaii--Honolulu--Pearl Harbor"
+    }
+   ],
+   "raw_collections": [
+    "diof",
+    "hh",
+    "survey"
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+   "resource_links": [
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444data.pdf",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=Photograph: hi0444&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+   ],
+   "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg?q=hi0444.photos.318013p&c=3&st=gallery",
+   "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013pr.jpg?q=hi0444.photos.318013p&c=3&st=gallery",
+   "source_created": "1970-01-01T00:00:00Z",
+   "source_modified": "2023-07-18T12:57:00Z",
+   "subject_headings": [
+    "naval yards & naval stations",
+    "fuel tanks",
+    "reinforced concrete construction",
+    "steel",
+    "berms",
+    "fuel supply",
+    "military organizations",
+    "Hawaii--Honolulu County--Pearl City"
+   ],
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg?q=hi0444.photos.318013p&c=3&st=gallery",
+   "title": "U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "latitude / longitude": "21.382254,-157.973082",
+  "latlong": [
+   21.382254,
+   -157.973082
+  ],
+  "link": "https://www.loc.gov/pictures/item/hi0444/",
+  "location": [
+   "honolulu county",
+   "honolulu",
+   "pearl harbor",
+   "hawaii",
+   "pearl city"
+  ],
+  "location_str": "",
+  "locations": [
+   {
+    "hawaii": "https://www.loc.gov/search/?fa=location:hawaii&fo=json"
+   },
+   {
+    "honolulu": "https://www.loc.gov/search/?fa=location:honolulu&fo=json"
+   },
+   {
+    "honolulu county": "https://www.loc.gov/search/?fa=location:honolulu+county&fo=json"
+   },
+   {
+    "pearl city": "https://www.loc.gov/search/?fa=location:pearl+city&fo=json"
+   },
+   {
+    "pearl harbor": "https://www.loc.gov/search/?fa=location:pearl+harbor&fo=json"
+   }
+  ],
+  "locations_str": [
+   null
+  ],
+  "lonlat": [
+   -157.973082,
+   21.382254
+  ],
+  "medium": [
+   "Photo(s): 3 ",
+   "Data Page(s): 5 ",
+   "Photo Caption Page(s): 2 "
+  ],
+  "medium_brief": "Photo(s): 3, Data Page(s): 5, Photo Caption Page(s): 2",
+  "mime_type": [
+   "image/gif",
+   "application/pdf"
+  ],
+  "modified": "2024-12-13T19:48:04Z",
+  "notes": [
+   "Significance: The U.S. Naval Base, Pearl Harbor was designated as a National Historic Landmark in 1964; due to the crucial role it played in the Nation's defense during the twentieth century and the calamitous events which occurred on December 7, 1941.  Built in 1951, Tank No. 1 functioned as a part of the Pearl Harbor Naval Base and is an Uncategorized Structure outside the Pearl Harbor National Historic Landmark. ",
+   "Survey number: HAER HI-31 ",
+   "Building/structure dates: 1951 Initial Construction ",
+   "Building/structure dates: 1985 Subsequent Work ",
+   "Building/structure dates: 1988 Subsequent Work ",
+   "National Register of Historic Places NRIS Number: 66000940 "
+  ],
+  "online_format": [
+   "image",
+   "pdf"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_formats": [],
+  "other_title": [
+   "Pearl City Fuel Annex, Tank No. 1\nU.S. Naval Base, Pearl Harbor, Fleet & Industrial Supply Center, Structure No. S93"
+  ],
+  "part_of_group": "Survey Number hi0444",
+  "partof": [
+   {
+    "count": 45882,
+    "title": "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "url": "https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?fo=json"
+   },
+   {
+    "count": 419428,
+    "title": "american memory",
+    "url": "https://www.loc.gov/search/?fa=partof:american+memory&fo=json"
+   },
+   {
+    "count": 1163704,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "21.382254",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=Hawaii--Honolulu%20County--Pearl%20City&co=hh",
+    "longitude": "-157.973082",
+    "title": "Hawaii--Honolulu County--Pearl City"
+   },
+   {
+    "latitude": "21.382254",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=Hawaii--Honolulu--Pearl%20Harbor&co=hh",
+    "longitude": "-157.973082",
+    "title": "Hawaii--Honolulu--Pearl Harbor"
+   }
+  ],
+  "raw_collections": [
+   "diof",
+   "hh",
+   "survey"
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=hi0444&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print"
+  ],
+  "reproductions": [
+   "<h4>If Digital Images Are Displaying</h4>\r\n<p>You can download online images yourself.  Alternatively, you can  purchase copies of various types through Library of Congress Duplication  Services.</p>\r\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/collections/historic-american-buildings-landscapes-and-engineering-records/about-this-collection/technical-information/\">Digitizing the Collection</a> for further details about the digital images).</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number and Item Number that appear under the  photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2). </li>\r\n\t\t<li>If possible, include a printout of the photograph. </li>\r\n\t</ul>\r\n\t<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet  Number (e.g., \"Sheet 1 of 4\"), which appear on the edge of the drawing.  (NOTE: These numbers are visible in the Tiff \"Reference Image\" display.) </li>\r\n\t\t<li>If possible, include a printout of the drawing. </li>\r\n\t</ul>\r\n\t<li><strong>Data Pages</strong></li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number in the catalog record. </li>\r\n\t</ul>\r\n</ul>\r\n<h4>If Digital Images Are Not Displaying</h4>\r\n<p>In the rare case that a digital image for HABS/HAER/HALS  documentation is not displaying online, select images for reproduction  through one of these methods:</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li>Visit the Prints &amp; Photographs Reading Room and request to  view the group (general information about service in the reading room is  available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR </li>\r\n\t<li>P&amp;P reading room staff can provide up to 15 quick copies of  items per calendar year (many original items in the holdings are too old  or fragile to make such copies, but generally HABS/HAER/HALS materials  are in good enough condition to be placed on photocopy machines). For  assistance, see our <a href=\"https://ask.loc.gov/prints-photographs/\">Ask a Librarian</a> page OR </li>\r\n\t<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>). </li>\r\n\t<li>You can purchase copies of various types, including quick  copies, through Library of Congress Duplication Services (price lists,  contact information, and order forms for Library of Congress Duplication  Services are available on the <a href=\"https://www.loc.gov/preserv/pds/\">Duplication Services Web site</a>): </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number listed above. </li>\r\n\t\t<li>Look at the Medium field above. If it lists more than one item: </li>\r\n\t\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t\t<li>The entire group can be ordered as photocopies or high-quality copies. </li>\r\n\t\t\t<li>All the items in a particular medium (e.g., all drawings, all  photographs) can be ordered as photocopies or high-quality copies. </li>\r\n\t\t</ul>\r\n\t</ul>\r\n</ul>\r\n"
+  ],
+  "resource_links": [
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444data.pdf",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444cap.pdf",
+   "https://stage.loc.gov/pictures/search/?q=Photograph: hi0444&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+  ],
+  "resources": [
+   {
+    "caption": "Photos from Survey HAER HI-31 ",
+    "files": 3,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg",
+    "url": "https://www.loc.gov/resource/hhh.hi0444.photos"
+   },
+   {
+    "caption": "Data Pages from Survey HAER HI-31 ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   },
+   {
+    "caption": "Photo Captions from Survey HAER HI-31 ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/114_habs.html\">Historic American Buildings Survey/Historic American Engineering Record/Historic American Landscape Survey (HABS/HAER/HALS) Collection - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "score": 18.897936,
+  "shard": "00",
+  "shelf_id": "HAER HI,2-PEHA,69-",
+  "site": [
+   "pictures"
+  ],
+  "source_collection": "Historic American Engineering Record (Library of Congress)",
+  "source_created": "1970-01-01T00:00:00Z",
+  "source_modified": "2000-01-01T12:00:00Z",
+  "subject": [
+   "reinforced concrete construction",
+   "fuel tanks",
+   "military organizations",
+   "berms",
+   "steel",
+   "fuel supply",
+   "naval yards & naval stations"
+  ],
+  "subject_headings": [
+   "naval yards & naval stations",
+   "fuel tanks",
+   "reinforced concrete construction",
+   "steel",
+   "berms",
+   "fuel supply",
+   "military organizations",
+   "Hawaii--Honolulu County--Pearl City"
+  ],
+  "subjects": [
+   {
+    "berms": "https://www.loc.gov/search/?fa=subject:berms&fo=json"
+   },
+   {
+    "fuel supply": "https://www.loc.gov/search/?fa=subject:fuel+supply&fo=json"
+   },
+   {
+    "fuel tanks": "https://www.loc.gov/search/?fa=subject:fuel+tanks&fo=json"
+   },
+   {
+    "military organizations": "https://www.loc.gov/search/?fa=subject:military+organizations&fo=json"
+   },
+   {
+    "naval yards & naval stations": "https://www.loc.gov/search/?fa=subject:naval+yards+%26+naval+stations&fo=json"
+   },
+   {
+    "reinforced concrete construction": "https://www.loc.gov/search/?fa=subject:reinforced+concrete+construction&fo=json"
+   },
+   {
+    "steel": "https://www.loc.gov/search/?fa=subject:steel&fo=json"
+   }
+  ],
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg?q=hi0444.photos.318013p&c=3&st=gallery",
+  "timestamp": "2025-01-13T20:28:21.770Z",
+  "title": "U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI",
+  "type": [
+   "still image"
+  ],
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/hi0444/"
+ },
+ "resources": [
+  {
+   "caption": "Photos from Survey HAER HI-31 ",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20162784,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/photos/318013pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4157,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 516,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 43995,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 826,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 130149,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.hi0444.photos.318013p",
+      "mimetype": "application/json",
+      "title": "VIEW OF THE SOUTHEAST SIDE OF TANK NO. 1, FACING NORTHWEST - U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20122776,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/photos/318014pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4408,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318014p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 515,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 41210,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318014pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 824,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 119096,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318014pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.hi0444.photos.318014p",
+      "mimetype": "application/json",
+      "title": "VIEW OF THE WEST SIDE OF TANK NO. 1, FACING EAST - U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20027768,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/photos/318015pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4289,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318015p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 44941,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318015pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 820,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 113060,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318015pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.hi0444.photos.318015p",
+      "mimetype": "application/json",
+      "title": "VIEW OF THE NORTH SIDE OF TANK NO. 1, FACING SOUTH - U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI",
+      "use": "caption"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg",
+   "url": "https://www.loc.gov/resource/hhh.hi0444.photos"
+  },
+  {
+   "caption": "Data Pages from Survey HAER HI-31 ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 156438,
+      "type": "data",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444data.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  },
+  {
+   "caption": "Photo Captions from Survey HAER HI-31 ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 34791,
+      "type": "cap",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444cap.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  }
+ ]
+}

@@ -1,0 +1,1386 @@
+{
+ "item": {
+  "_version_": 1883252946550915072,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.09773/",
+   "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09773.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09773.xml",
+   "http://www.loc.gov/resource/afc2001001.09773.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.09773.mv0002001/",
+   "http://www.loc.gov/resource/afc2001001.09773.mv0003001/",
+   "http://www.loc.gov/resource/afc2001001.09773.ph0001001/"
+  ],
+  "birth_place": "Austin, Minnesota",
+  "blurb": "When Roger Ingvalson was shot down over North Vietnam on May 28, 1968, he was already a veteran pilot, with nearly twenty years in the Air Force and over 100 missions flown in Vietnam. He spent his 40th birthday in captivity and wound up at the notorious Hanoi Hilton. Ingvalson kept his mind busy by studying insects and by communicating with his fellow prisoners through special codes. And he kept his North Vietnamese captors at bay by feeding them false information. He attributes his ability to survive five years of deprivation and isolation to his religious faith.",
+  "branch": "Air Force",
+  "campaigns": [],
+  "caption": "Roger Ingvalson, 2003",
+  "collection_number": "AFC/2001/001/9773",
+  "contributor_interviewer": [
+   "willie, michael lloyd"
+  ],
+  "contributor_names": [
+   "Willie, Michael Lloyd",
+   "Ingvalson, Roger Dean",
+   "Bowen, Sarah",
+   "WRCB-TV Channel 3"
+  ],
+  "contributor_organization": [
+   "wrcb-tv channel 3"
+  ],
+  "contributor_veteran": [
+   "ingvalson, roger dean"
+  ],
+  "contributors": [
+   {
+    "bowen, sarah": "https://www.loc.gov/search/?fa=contributor:bowen,+sarah&fo=json"
+   },
+   {
+    "ingvalson, roger dean": "https://www.loc.gov/search/?fa=contributor:ingvalson,+roger+dean&fo=json"
+   },
+   {
+    "willie, michael lloyd": "https://www.loc.gov/search/?fa=contributor:willie,+michael+lloyd&fo=json"
+   },
+   {
+    "wrcb-tv channel 3": "https://www.loc.gov/search/?fa=contributor:wrcb-tv+channel+3&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "willie, michael lloyd": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:willie,+michael+lloyd&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "wrcb-tv channel 3": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:wrcb-tv+channel+3&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "ingvalson, roger dean": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:ingvalson,+roger+dean&fo=json"
+   }
+  ],
+  "date": "1950",
+  "dates": [
+   {
+    "1950 to 1976": "https://www.loc.gov/search/?dates=1950/1976&fo=json"
+   }
+  ],
+  "description": [
+   "Colonel, Air Force, Vietnam War, 1961-1975 - Lackland Air Force Base, Texas; Sheppard Air Force Base, Texas; Keesler Air Force Base, Mississippi; Nellis Air Force Base, Nevada; Oxnard Air Base, California; Iceland; Bunker Hill Air Base, Indiana; Maxwell Air Force Base, Alabama; Turner Air Force Base, Georgia; Eglin Air Force Base, Florida; Seymour Johnson Air Force Base, North Carolina; Kadena Air Base, Okinawa Island (Ryukyu Island); Korat Air Base, Thailand; England Air Force Base in Louisiana; Vietnam."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T17:54:55.949Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09773.xml#veterans-mets-00"
+  ],
+  "format": [
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "gender": "Male",
+  "group": [
+   "veterans-mets-00",
+   "veterans-mets"
+  ],
+  "hassegments": false,
+  "id": "http://www.loc.gov/item/afc2001001.09773/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.09773/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0097/009773/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0097:009773:ph0001001/full/pct:100/0/default.jpg#h=472&w=671"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "Austin, Minnesota",
+   "blurb": "When Roger Ingvalson was shot down over North Vietnam on May 28, 1968, he was already a veteran pilot, with nearly twenty years in the Air Force and over 100 missions flown in Vietnam. He spent his 40th birthday in captivity and wound up at the notorious Hanoi Hilton. Ingvalson kept his mind busy by studying insects and by communicating with his fellow prisoners through special codes. And he kept his North Vietnamese captors at bay by feeding them false information. He attributes his ability to survive five years of deprivation and isolation to his religious faith.",
+   "branch": "Air Force",
+   "caption": "Roger Ingvalson, 2003",
+   "collection_number": "AFC/2001/001/9773",
+   "contributor_names": [
+    "Willie, Michael Lloyd",
+    "Ingvalson, Roger Dean",
+    "Bowen, Sarah",
+    "WRCB-TV Channel 3"
+   ],
+   "gender": "Male",
+   "materials": [
+    "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2003-06-25)",
+    "Video: Betacam SP [3 items] -- Oral history interview (collected 2003-06-25)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09773.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09773.xml"
+   ],
+   "place": [
+    "United States"
+   ],
+   "pow": "Yes",
+   "rank": "Colonel",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "Air Force",
+     "dates_of_service": "1950-1976",
+     "highest_rank": "Colonel",
+     "location_of_service": "Lackland Air Force Base, Texas; Sheppard Air Force Base, Texas; Keesler Air Force Base, Mississippi; Nellis Air Force Base, Nevada; Oxnard Air Base, California; Iceland; Bunker Hill Air Base, Indiana; Maxwell Air Force Base, Alabama; Turner Air Force Base, Georgia; Eglin Air Force Base, Florida; Seymour Johnson Air Force Base, North Carolina; Kadena Air Base, Okinawa Island (Ryukyu Island); Korat Air Base, Thailand; England Air Force Base in Louisiana; Vietnam",
+     "location_of_service--_country": "India; Thailand; Georgia",
+     "location_of_service--_state": "Indiana; Florida; Louisiana; Mississippi; Texas; Alabama; Nevada; California; North Carolina; Georgia",
+     "military_status": "veteran",
+     "prisoner_of_war": "Yes",
+     "service_history_note": "The veteran notes that he was held as a prisoner of war (POW) in Vietnam.",
+     "war_or_conflict": "Vietnam War, 1961-1975"
+    }
+   ],
+   "service_location": "Lackland Air Force Base, Texas; Sheppard Air Force Base, Texas; Keesler Air Force Base, Mississippi; Nellis Air Force Base, Nevada; Oxnard Air Base, California; Iceland; Bunker Hill Air Base, Indiana; Maxwell Air Force Base, Alabama; Turner Air Force Base, Georgia; Eglin Air Force Base, Florida; Seymour Johnson Air Force Base, North Carolina; Kadena Air Base, Okinawa Island (Ryukyu Island); Korat Air Base, Thailand; England Air Force Base in Louisiana; Vietnam",
+   "state_of_residence_at_time_of_collection_donation": "Tennessee",
+   "status": "veteran",
+   "subject_headings": [
+    "Ingvalson, Roger Dean",
+    "Vietnam War, 1961-1975 -- Personal Narratives",
+    "United States. Air Force.",
+    "Prisoner of War -- United States"
+   ],
+   "teaser": "\"It's very important to exercise your mind in prison.\" (Video Interview)",
+   "war": "Vietnam War, 1961-1975"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "turner air force base, georgia",
+   "bunker hill air base, indiana",
+   "korat air base, thailand",
+   "eglin air force base, florida",
+   "united states",
+   "kadena air base, okinawa island (ryukyu island)",
+   "tennessee",
+   "nellis air force base, nevada",
+   "iceland",
+   "england air force base in louisiana",
+   "vietnam",
+   "seymour johnson air force base, north carolina",
+   "keesler air force base, mississippi",
+   "sheppard air force base, texas",
+   "oxnard air base, california",
+   "lackland air force base, texas",
+   "maxwell air force base, alabama"
+  ],
+  "location_home": [
+   "tennessee"
+  ],
+  "location_service": [
+   "lackland air force base, texas",
+   "sheppard air force base, texas",
+   "keesler air force base, mississippi",
+   "nellis air force base, nevada",
+   "oxnard air base, california",
+   "iceland",
+   "bunker hill air base, indiana",
+   "maxwell air force base, alabama",
+   "turner air force base, georgia",
+   "eglin air force base, florida",
+   "seymour johnson air force base, north carolina",
+   "kadena air base, okinawa island (ryukyu island)",
+   "korat air base, thailand",
+   "england air force base in louisiana",
+   "vietnam"
+  ],
+  "locations": [
+   {
+    "bunker hill air base, indiana": "https://www.loc.gov/search/?fa=location:bunker+hill+air+base,+indiana&fo=json"
+   },
+   {
+    "eglin air force base, florida": "https://www.loc.gov/search/?fa=location:eglin+air+force+base,+florida&fo=json"
+   },
+   {
+    "england air force base in louisiana": "https://www.loc.gov/search/?fa=location:england+air+force+base+in+louisiana&fo=json"
+   },
+   {
+    "iceland": "https://www.loc.gov/search/?fa=location:iceland&fo=json"
+   },
+   {
+    "kadena air base, okinawa island (ryukyu island)": "https://www.loc.gov/search/?fa=location:kadena+air+base,+okinawa+island+%28ryukyu+island%29&fo=json"
+   },
+   {
+    "keesler air force base, mississippi": "https://www.loc.gov/search/?fa=location:keesler+air+force+base,+mississippi&fo=json"
+   },
+   {
+    "korat air base, thailand": "https://www.loc.gov/search/?fa=location:korat+air+base,+thailand&fo=json"
+   },
+   {
+    "lackland air force base, texas": "https://www.loc.gov/search/?fa=location:lackland+air+force+base,+texas&fo=json"
+   },
+   {
+    "maxwell air force base, alabama": "https://www.loc.gov/search/?fa=location:maxwell+air+force+base,+alabama&fo=json"
+   },
+   {
+    "nellis air force base, nevada": "https://www.loc.gov/search/?fa=location:nellis+air+force+base,+nevada&fo=json"
+   },
+   {
+    "oxnard air base, california": "https://www.loc.gov/search/?fa=location:oxnard+air+base,+california&fo=json"
+   },
+   {
+    "seymour johnson air force base, north carolina": "https://www.loc.gov/search/?fa=location:seymour+johnson+air+force+base,+north+carolina&fo=json"
+   },
+   {
+    "sheppard air force base, texas": "https://www.loc.gov/search/?fa=location:sheppard+air+force+base,+texas&fo=json"
+   },
+   {
+    "tennessee": "https://www.loc.gov/search/?fa=location:tennessee&fo=json"
+   },
+   {
+    "turner air force base, georgia": "https://www.loc.gov/search/?fa=location:turner+air+force+base,+georgia&fo=json"
+   },
+   {
+    "united states": "https://www.loc.gov/search/?fa=location:united+states&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/search/?fa=location:vietnam&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "tennessee": "https://www.loc.gov/collections/veterans-history/?fa=location_home:tennessee&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "bunker hill air base, indiana": "https://www.loc.gov/collections/veterans-history/?fa=location_service:bunker+hill+air+base,+indiana&fo=json"
+   },
+   {
+    "eglin air force base, florida": "https://www.loc.gov/collections/veterans-history/?fa=location_service:eglin+air+force+base,+florida&fo=json"
+   },
+   {
+    "england air force base in louisiana": "https://www.loc.gov/collections/veterans-history/?fa=location_service:england+air+force+base+in+louisiana&fo=json"
+   },
+   {
+    "iceland": "https://www.loc.gov/collections/veterans-history/?fa=location_service:iceland&fo=json"
+   },
+   {
+    "kadena air base, okinawa island (ryukyu island)": "https://www.loc.gov/collections/veterans-history/?fa=location_service:kadena+air+base,+okinawa+island+%28ryukyu+island%29&fo=json"
+   },
+   {
+    "keesler air force base, mississippi": "https://www.loc.gov/collections/veterans-history/?fa=location_service:keesler+air+force+base,+mississippi&fo=json"
+   },
+   {
+    "korat air base, thailand": "https://www.loc.gov/collections/veterans-history/?fa=location_service:korat+air+base,+thailand&fo=json"
+   },
+   {
+    "lackland air force base, texas": "https://www.loc.gov/collections/veterans-history/?fa=location_service:lackland+air+force+base,+texas&fo=json"
+   },
+   {
+    "maxwell air force base, alabama": "https://www.loc.gov/collections/veterans-history/?fa=location_service:maxwell+air+force+base,+alabama&fo=json"
+   },
+   {
+    "nellis air force base, nevada": "https://www.loc.gov/collections/veterans-history/?fa=location_service:nellis+air+force+base,+nevada&fo=json"
+   },
+   {
+    "oxnard air base, california": "https://www.loc.gov/collections/veterans-history/?fa=location_service:oxnard+air+base,+california&fo=json"
+   },
+   {
+    "seymour johnson air force base, north carolina": "https://www.loc.gov/collections/veterans-history/?fa=location_service:seymour+johnson+air+force+base,+north+carolina&fo=json"
+   },
+   {
+    "sheppard air force base, texas": "https://www.loc.gov/collections/veterans-history/?fa=location_service:sheppard+air+force+base,+texas&fo=json"
+   },
+   {
+    "turner air force base, georgia": "https://www.loc.gov/collections/veterans-history/?fa=location_service:turner+air+force+base,+georgia&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/collections/veterans-history/?fa=location_service:vietnam&fo=json"
+   }
+  ],
+  "materials": [
+   "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2003-06-25)",
+   "Video: Betacam SP [3 items] -- Oral history interview (collected 2003-06-25)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "pow",
+   "2025-12-16",
+   "afc/2001/001/9773",
+   "2004-03-25"
+  ],
+  "number_collection": [
+   "afc/2001/001/9773"
+  ],
+  "number_date_created": [
+   "2004-03-25"
+  ],
+  "number_date_modified": [
+   "2025-12-16"
+  ],
+  "number_pow": [
+   "pow"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "film, video",
+   "photo, print, drawing",
+   "personal narrative",
+   "manuscript/mixed material"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09773.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09773.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 6,
+    "title": "pows in korea or vietnam",
+    "url": "https://www.loc.gov/search/?fa=partof:pows+in+korea+or+vietnam&fo=json"
+   },
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 182254,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "partof_serving_our_voices": [
+   "pows in korea or vietnam"
+  ],
+  "place": [
+   "United States"
+  ],
+  "pow": "Yes",
+  "rank": "Colonel",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 1819,
+    "end": "00:30:19.0",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/mv0001.xml",
+    "height": 480,
+    "id": "id3",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 00:30:19.0",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.09773.mv0001001/",
+    "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 1830,
+    "end": "00:30:30.0",
+    "files": 1,
+    "height": 480,
+    "id": "id4",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/info.json",
+    "resource_label": "Video, Interview / Recording, 00:30:30.0",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.09773.mv0002001/",
+    "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0002001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 1846,
+    "end": "00:30:46.0",
+    "files": 1,
+    "height": 480,
+    "id": "id5",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/info.json",
+    "resource_label": "Video, Interview / Recording, 00:30:46.0",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.09773.mv0003001/",
+    "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0003001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "[Front]: Veteran during interview",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0097:009773:ph0001001/full/pct:100/0/default.jpg",
+    "resource_label": "Photos, [Front]: Veteran during interview",
+    "type": "photos",
+    "url": "https://www.loc.gov/resource/afc2001001.09773.ph0001001/"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.796841,
+  "service_history": [
+   {
+    "branch_of_service": "Air Force",
+    "dates_of_service": "1950-1976",
+    "highest_rank": "Colonel",
+    "location_of_service": "Lackland Air Force Base, Texas; Sheppard Air Force Base, Texas; Keesler Air Force Base, Mississippi; Nellis Air Force Base, Nevada; Oxnard Air Base, California; Iceland; Bunker Hill Air Base, Indiana; Maxwell Air Force Base, Alabama; Turner Air Force Base, Georgia; Eglin Air Force Base, Florida; Seymour Johnson Air Force Base, North Carolina; Kadena Air Base, Okinawa Island (Ryukyu Island); Korat Air Base, Thailand; England Air Force Base in Louisiana; Vietnam",
+    "location_of_service--_country": "India; Thailand; Georgia",
+    "location_of_service--_state": "Indiana; Florida; Louisiana; Mississippi; Texas; Alabama; Nevada; California; North Carolina; Georgia",
+    "military_status": "veteran",
+    "prisoner_of_war": "Yes",
+    "service_history_note": "The veteran notes that he was held as a prisoner of war (POW) in Vietnam.",
+    "war_or_conflict": "Vietnam War, 1961-1975"
+   }
+  ],
+  "service_location": "Lackland Air Force Base, Texas; Sheppard Air Force Base, Texas; Keesler Air Force Base, Mississippi; Nellis Air Force Base, Nevada; Oxnard Air Base, California; Iceland; Bunker Hill Air Base, Indiana; Maxwell Air Force Base, Alabama; Turner Air Force Base, Georgia; Eglin Air Force Base, Florida; Seymour Johnson Air Force Base, North Carolina; Kadena Air Base, Okinawa Island (Ryukyu Island); Korat Air Base, Thailand; England Air Force Base in Louisiana; Vietnam",
+  "shard": "01",
+  "shelf_id": "vhp:Ingvalson, Roger Dean",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "Tennessee",
+  "status": "veteran",
+  "subject": [
+   "personal narratives",
+   "male",
+   "interview transcript",
+   "united states",
+   "prisoner of war",
+   "colonel",
+   "veteran",
+   "air force",
+   "vietnam war, 1961-1975",
+   "united states. air force",
+   "vietnam war",
+   "ingvalson, roger dean"
+  ],
+  "subject_branch": [
+   "air force"
+  ],
+  "subject_conflict": [
+   "vietnam war, 1961-1975"
+  ],
+  "subject_format": [
+   "interview transcript"
+  ],
+  "subject_gender": [
+   "male"
+  ],
+  "subject_headings": [
+   "Ingvalson, Roger Dean",
+   "Vietnam War, 1961-1975 -- Personal Narratives",
+   "United States. Air Force.",
+   "Prisoner of War -- United States"
+  ],
+  "subject_rank": [
+   "colonel",
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subjects": [
+   {
+    "air force": "https://www.loc.gov/search/?fa=subject:air+force&fo=json"
+   },
+   {
+    "colonel": "https://www.loc.gov/search/?fa=subject:colonel&fo=json"
+   },
+   {
+    "ingvalson, roger dean": "https://www.loc.gov/search/?fa=subject:ingvalson,+roger+dean&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "male": "https://www.loc.gov/search/?fa=subject:male&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "prisoner of war": "https://www.loc.gov/search/?fa=subject:prisoner+of+war&fo=json"
+   },
+   {
+    "united states": "https://www.loc.gov/search/?fa=subject:united+states&fo=json"
+   },
+   {
+    "united states. air force": "https://www.loc.gov/search/?fa=subject:united+states.+air+force&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "vietnam war": "https://www.loc.gov/search/?fa=subject:vietnam+war&fo=json"
+   },
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/search/?fa=subject:vietnam+war,+1961-1975&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "air force": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:air+force&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:vietnam+war,+1961-1975&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "male": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:male&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "colonel": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:colonel&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "teaser": "\"It's very important to exercise your mind in prison.\" (Video Interview)",
+  "timestamp": "2026-11-30T03:39:25.634Z",
+  "title": "Roger Dean Ingvalson Collection",
+  "url": "https://www.loc.gov/item/afc2001001.09773/",
+  "war": "Vietnam War, 1961-1975"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 1819,
+   "end": "00:30:19.0",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 1819,
+      "format": {
+       "bit_rate": "900798",
+       "duration": "1819.221333",
+       "filename": "/service/vhp/0097/009773/afc2001001_009773_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "204844086",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2013-12-03T11:14:53.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "802584",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "1819.117300",
+        "duration_ts": 54573519,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "54519",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2013-12-03T11:14:53.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94733",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "1819.221333",
+        "duration_ts": 43661312,
+        "index": 1,
+        "nb_frames": "42638",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2013-12-03T11:14:53.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "begin": "00:28:33.0",
+      "caption": "Training in Thailand in the early days of the war.",
+      "end": "00:30:19.0",
+      "id": "id3",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/mv0001.xml",
+   "height": 480,
+   "id": "id3",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 00:30:19.0",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.09773.mv0001001/",
+   "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 1830,
+   "end": "00:30:30.0",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800",
+      "captions": [],
+      "duration": 1830,
+      "format": {
+       "bit_rate": "899197",
+       "duration": "1830.357333",
+       "filename": "/service/vhp/0097/009773/afc2001001_009773_mv0002001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "205731528",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2013-11-29T04:30:48.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "800992",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "1830.228400",
+        "duration_ts": 54906852,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "54852",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2013-11-29T04:30:48.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94733",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "1830.357333",
+        "duration_ts": 43928576,
+        "index": 1,
+        "nb_frames": "42899",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2013-11-29T04:30:48.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0002001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "begin": "00:02:20.0",
+      "caption": "May 28, 1968: the date of his capture.",
+      "end": "00:06:42.0",
+      "id": "id4",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:12:18.0",
+      "caption": "Interrogation at the Hanoi Hilton; a daily routine.",
+      "end": "00:17:16.5",
+      "id": "id4",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:19:49.0",
+      "caption": "Resisting psychological pressures; mind exercises.",
+      "end": "00:22:59.2",
+      "id": "id4",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:27:13.0",
+      "caption": "Keeping track of dates; learning of his wife's death.",
+      "end": "00:29:52.2",
+      "id": "id4",
+      "mimetype": "application/json",
+      "type": "clip"
+     }
+    ]
+   ],
+   "height": 480,
+   "id": "id4",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/info.json",
+   "resource_label": "Video, Interview / Recording, 00:30:30.0",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.09773.mv0002001/",
+   "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0002001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 1846,
+   "end": "00:30:46.0",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800",
+      "captions": [],
+      "duration": 1846,
+      "format": {
+       "bit_rate": "902204",
+       "duration": "1846.272000",
+       "filename": "/service/vhp/0097/009773/afc2001001_009773_mv0003001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "208214377",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2013-12-02T12:36:40.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "803999",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "1846.144300",
+        "duration_ts": 55384329,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "55329",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2013-12-02T12:36:40.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94732",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "1846.272000",
+        "duration_ts": 44310528,
+        "index": 1,
+        "nb_frames": "43272",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2013-12-02T12:36:40.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0003001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "begin": "00:03:32.0",
+      "caption": "Communication among prisoners.",
+      "end": "00:07:05.0",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     },
+     {
+      "begin": "00:12:58.5",
+      "caption": "Transfer to a new prison prior to release.",
+      "end": "00:16:39.5",
+      "id": "id5",
+      "mimetype": "application/json",
+      "type": "clip"
+     }
+    ]
+   ],
+   "height": 480,
+   "id": "id5",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/info.json",
+   "resource_label": "Video, Interview / Recording, 00:30:46.0",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.09773.mv0003001/",
+   "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0003001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "[Front]: Veteran during interview",
+   "files": [
+    [
+     {
+      "height": 472,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0097:009773:ph0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/ph0001001.jp2",
+      "width": 671
+     },
+     {
+      "height": 472,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0097:009773:ph0001001/full/pct:100/0/default.jpg",
+      "width": 671
+     },
+     {
+      "caption": "[Front]: Veteran during interview",
+      "mimetype": "application/json"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0097:009773:ph0001001/full/pct:100/0/default.jpg",
+   "resource_label": "Photos, [Front]: Veteran during interview",
+   "type": "photos",
+   "url": "https://www.loc.gov/resource/afc2001001.09773.ph0001001/"
+  }
+ ]
+}

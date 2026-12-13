@@ -1,0 +1,111 @@
+{
+  "id": "business-trial",
+  "name": "Working title: Business Trial Channel",
+  "niche": "business and strategy: how industries and companies actually make money",
+  "angle": "Every episode finds the business hiding inside a familiar one (the bank inside the airline, the landlord inside the fast-food chain) and proves it with filings and numbers.",
+  "narrator_persona": "A calm, dry analyst who enjoys the reveal; never hypes, never sneers.",
+  "voice_id": "REPLACE_WITH_FISH_VOICE_ID",
+  "delivery_direction": "measured, warm, slight smile on the reveals, unhurried",
+  "point_of_view": "Follow the cash, not the product. Respect the operators; explain incentives rather than villains.",
+  "formats": [
+    "deep dive",
+    "hidden business",
+    "rise and fall",
+    "industry map",
+    "what if"
+  ],
+  "image_style": "cinematic editorial illustration: painterly realism, dramatic low-key light, muted teal and amber grade, film grain; never photoreal people, never logos",
+  "pacing": {
+    "avg_shot_seconds": 4.0,
+    "hook_shot_seconds": 2.5,
+    "min_visual_changes_per_minute": 12,
+    "hook_seconds": 30,
+    "runtime_minutes": [
+      12,
+      20
+    ]
+  },
+  "banned_phrases": [
+    "at the end of the day",
+    "buckle up",
+    "but here's the kicker",
+    "but that's not all",
+    "delve",
+    "fast forward to",
+    "game-changer",
+    "here's the thing",
+    "imagine a world",
+    "in a nutshell",
+    "in conclusion",
+    "in today's fast-paced world",
+    "it's important to note",
+    "it's no secret",
+    "let that sink in",
+    "let's dive in",
+    "little did they know",
+    "needless to say",
+    "plot twist",
+    "spoiler alert",
+    "stay tuned",
+    "tapestry",
+    "the answer may surprise you",
+    "the rest is history",
+    "what happened next",
+    "without further ado"
+  ],
+  "banned_visuals": [
+    "glowing brains",
+    "stock handshake",
+    "dollar-sign rain",
+    "generic hacker hoodie"
+  ],
+  "pronunciations": {
+    "MileagePlus": "Mileage Plus",
+    "AAdvantage": "A Advantage"
+  },
+  "media_mix": {
+    "editorial": 0.3,
+    "stock": 0.2,
+    "archival": 0.05,
+    "ai_still": 0.2,
+    "ai_i2v": 0.05,
+    "motion_graphic": 0.2
+  },
+  "visual_targets": {
+    "max_text_card_share": 0.1,
+    "max_graphic_share": 0.25,
+    "max_slide_frames_share": 0.1,
+    "min_relevance": 0.6,
+    "max_dead_seconds": 0.5,
+    "high_energy_max_avg_shot": 2.0,
+    "hold_min_shot": 2.5
+  },
+  "visual_style": {
+    "image_prompt": "cinematic editorial illustration, painterly realism, dramatic low-key lighting, muted teal and amber grade, 35mm film grain, shallow depth of field, no text, no logos, no recognisable people",
+    "negative_prompt": "text, letters, watermark, logo, brand, airline livery, recognisable face, celebrity, cartoon, 3d render, flat vector",
+    "grade": "teal-amber"
+  },
+  "reference_videos": [],
+  "tts_model": "s3-pro",
+  "source_mix": {
+    "real_broll": {
+      "min": 0.4,
+      "max": 0.55
+    },
+    "ai": {
+      "min": 0.2,
+      "max": 0.35
+    },
+    "graphics": {
+      "min": 0.15,
+      "max": 0.25
+    },
+    "max_text_card": 0.1,
+    "ai_video_max_beats": 4,
+    "ai_video_max_usd": 8.0,
+    "allow_reuse_in_channel": false,
+    "min_sourcing_score": 0.45
+  },
+  "style": "cinematic-documentary",
+  "media_strategy": "authentic_led"
+}

@@ -1,0 +1,1529 @@
+{
+ "item": {
+  "_version_": 1883243849359294464,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.23949/",
+   "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.23949.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.23949.xml",
+   "http://www.loc.gov/resource/afc2001001.23949.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.23949.mv0002001/",
+   "http://www.loc.gov/resource/afc2001001.23949.ph0001001/",
+   "http://www.loc.gov/resource/afc2001001.23949.pm0003001/",
+   "http://www.loc.gov/resource/afc2001001.23949.pm0006001/",
+   "http://www.loc.gov/resource/afc2001001.23949.pm0004001/",
+   "http://www.loc.gov/resource/afc2001001.23949.pm0002001/",
+   "http://www.loc.gov/resource/afc2001001.23949.pm0005001/"
+  ],
+  "birth_place": "Morgantown, West Virginia",
+  "branch": "Army Air Forces/Corps",
+  "campaigns": [],
+  "caption": "Ellwood Frum in Army Uniform",
+  "collection_number": "AFC/2001/001/23949",
+  "contributor_interviewer": [
+   "saunders, kelly"
+  ],
+  "contributor_names": [
+   "West Virginia University School of Journalism",
+   "Saunders, Kelly",
+   "Beeson, Joel",
+   "Frum, Ellwood Lee"
+  ],
+  "contributor_organization": [
+   "west virginia university school of journalism"
+  ],
+  "contributor_veteran": [
+   "frum, ellwood lee"
+  ],
+  "contributors": [
+   {
+    "beeson, joel": "https://www.loc.gov/search/?fa=contributor:beeson,+joel&fo=json"
+   },
+   {
+    "frum, ellwood lee": "https://www.loc.gov/search/?fa=contributor:frum,+ellwood+lee&fo=json"
+   },
+   {
+    "saunders, kelly": "https://www.loc.gov/search/?fa=contributor:saunders,+kelly&fo=json"
+   },
+   {
+    "west virginia university school of journalism": "https://www.loc.gov/search/?fa=contributor:west+virginia+university+school+of+journalism&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "saunders, kelly": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:saunders,+kelly&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "west virginia university school of journalism": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:west+virginia+university+school+of+journalism&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "frum, ellwood lee": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:frum,+ellwood+lee&fo=json"
+   }
+  ],
+  "date": "1942",
+  "dates": [
+   {
+    "1942 to 1945": "https://www.loc.gov/search/?dates=1942/1945&fo=json"
+   }
+  ],
+  "description": [
+   "Sergeant, Army Air Forces/Corps, World War, 1939-1945 - England; European Theater."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T18:17:48.698Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.23949.xml#veterans-mets-01"
+  ],
+  "format": [
+   {
+    "3d object": "https://www.loc.gov/search/?fa=original_format:3d+object&fo=json"
+   },
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   },
+   {
+    "software, e-resource": "https://www.loc.gov/search/?fa=original_format:software,+e-resource&fo=json"
+   }
+  ],
+  "gender": "Male",
+  "group": [
+   "veterans-mets-01",
+   "veterans-mets"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/afc2001001.23949/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.23949/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:25/0/default.jpg#h=276&w=426",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:50/0/default.jpg#h=553&w=853",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:100/0/default.jpg#h=1107&w=1707"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "Morgantown, West Virginia",
+   "branch": "Army Air Forces/Corps",
+   "caption": "Ellwood Frum in Army Uniform",
+   "collection_number": "AFC/2001/001/23949",
+   "contributor_names": [
+    "West Virginia University School of Journalism",
+    "Saunders, Kelly",
+    "Beeson, Joel",
+    "Frum, Ellwood Lee"
+   ],
+   "gender": "Male",
+   "materials": [
+    "Photograph: Digital print [11 items] -- Photographs (collected unknown)",
+    "Computer File: CD [1 item] -- Electronic file of photograph (collected 2003-10-07)",
+    "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2003-10-01)",
+    "Manuscript: Correspondence [1 item] -- Handwritten document (collected 1943-07-03)",
+    "Manuscript: Maps [1 item] -- Typewritten document (collected unknown)",
+    "Manuscript: Clippings [1 item] -- Typewritten document (collected unknown)",
+    "Manuscript: Military Papers [1 item] -- Typewritten document (collected 1945-10-11)",
+    "Artifact: Artifact photocopy [1 item] -- Other (collected unknown)",
+    "Video: DVCPRO [2 items] -- Oral history interview (collected 2003-10-01)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.23949.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.23949.xml"
+   ],
+   "pow": "Unknown",
+   "rank": "Sergeant",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "Army Air Forces/Corps",
+     "dates_of_service": "1942-1945",
+     "highest_rank": "Sergeant",
+     "location_of_service": "England; European Theater",
+     "military_status": "veteran",
+     "unit_of_service": "100th Bomb Group",
+     "war_or_conflict": "World War, 1939-1945"
+    }
+   ],
+   "service_location": "England; European Theater",
+   "state_of_residence_at_time_of_collection_donation": "West Virginia",
+   "status": "veteran",
+   "subject_headings": [
+    "Frum, Ellwood Lee",
+    "World War, 1939-1945 -- Personal Narratives",
+    "United States. Army Air Forces/Corps."
+   ],
+   "unit": "100th Bomb Group",
+   "war": "World War, 1939-1945"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "england",
+   "west virginia",
+   "european theater"
+  ],
+  "location_home": [
+   "west virginia"
+  ],
+  "location_service": [
+   "england",
+   "european theater"
+  ],
+  "locations": [
+   {
+    "england": "https://www.loc.gov/search/?fa=location:england&fo=json"
+   },
+   {
+    "european theater": "https://www.loc.gov/search/?fa=location:european+theater&fo=json"
+   },
+   {
+    "west virginia": "https://www.loc.gov/search/?fa=location:west+virginia&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "west virginia": "https://www.loc.gov/collections/veterans-history/?fa=location_home:west+virginia&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "england": "https://www.loc.gov/collections/veterans-history/?fa=location_service:england&fo=json"
+   },
+   {
+    "european theater": "https://www.loc.gov/collections/veterans-history/?fa=location_service:european+theater&fo=json"
+   }
+  ],
+  "materials": [
+   "Photograph: Digital print [11 items] -- Photographs (collected unknown)",
+   "Computer File: CD [1 item] -- Electronic file of photograph (collected 2003-10-07)",
+   "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2003-10-01)",
+   "Manuscript: Correspondence [1 item] -- Handwritten document (collected 1943-07-03)",
+   "Manuscript: Maps [1 item] -- Typewritten document (collected unknown)",
+   "Manuscript: Clippings [1 item] -- Typewritten document (collected unknown)",
+   "Manuscript: Military Papers [1 item] -- Typewritten document (collected 1945-10-11)",
+   "Artifact: Artifact photocopy [1 item] -- Other (collected unknown)",
+   "Video: DVCPRO [2 items] -- Oral history interview (collected 2003-10-01)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "afc/2001/001/23949",
+   "2005-03-03",
+   "2025-12-16"
+  ],
+  "number_collection": [
+   "afc/2001/001/23949"
+  ],
+  "number_date_created": [
+   "2005-03-03"
+  ],
+  "number_date_modified": [
+   "2025-12-16"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "manuscript/mixed material",
+   "software, e-resource",
+   "3d object",
+   "personal narrative",
+   "film, video",
+   "photo, print, drawing"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.23949.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.23949.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 182254,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "pow": "Unknown",
+  "rank": "Sergeant",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 3560,
+    "end": "00:59:16.6",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/mv0001.xml",
+    "height": 480,
+    "id": "id17",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 00:59:16.6",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.23949.mv0001001/",
+    "uuid": "service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/afc2001001_023949_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 3116,
+    "end": "00:51:52.7",
+    "files": 1,
+    "height": 480,
+    "id": "id18",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/info.json",
+    "resource_label": "Video, Interview / Recording, 00:51:52.7",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.23949.mv0002001/",
+    "uuid": "service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/afc2001001_023949_mv0002001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "Photo Album",
+    "files": 11,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:25/0/default.jpg",
+    "resource_label": "Photos, Photo Album",
+    "type": "photos",
+    "url": "https://www.loc.gov/resource/afc2001001.23949.ph0001001/"
+   },
+   {
+    "caption": "Enlisted Record and Report of Separation",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0003001/full/pct:25/0/default.jpg",
+    "resource_label": "Official, Enlisted Record and Report of Separation",
+    "type": "official",
+    "url": "https://www.loc.gov/resource/afc2001001.23949.pm0003001/"
+   },
+   {
+    "caption": "V-Mail to Mrs. Hazel Densmore [7/3/1943]",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0006001/full/pct:25/0/default.jpg",
+    "resource_label": "Personal, V-Mail to Mrs. Hazel Densmore [7/3/1943]",
+    "type": "personal",
+    "url": "https://www.loc.gov/resource/afc2001001.23949.pm0006001/"
+   },
+   {
+    "caption": "Map of England featuring locations of American bases/staging areas",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0004001/full/pct:25/0/default.jpg",
+    "resource_label": "Map, Map of England featuring locations of American bases/staging areas",
+    "type": "map",
+    "url": "https://www.loc.gov/resource/afc2001001.23949.pm0004001/"
+   },
+   {
+    "caption": "Newsclipping: \"Lt. Cope's badly damaged plane\"",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0002001/full/pct:25/0/default.jpg",
+    "resource_label": "Newsclipping: \"Lt. Cope's badly damaged plane\"",
+    "type": "other",
+    "url": "https://www.loc.gov/resource/afc2001001.23949.pm0002001/"
+   },
+   {
+    "caption": "German paper money",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0005001/full/pct:25/0/default.jpg",
+    "resource_label": "German paper money",
+    "type": "other",
+    "url": "https://www.loc.gov/resource/afc2001001.23949.pm0005001/"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.858362,
+  "service_history": [
+   {
+    "branch_of_service": "Army Air Forces/Corps",
+    "dates_of_service": "1942-1945",
+    "highest_rank": "Sergeant",
+    "location_of_service": "England; European Theater",
+    "military_status": "veteran",
+    "unit_of_service": "100th Bomb Group",
+    "war_or_conflict": "World War, 1939-1945"
+   }
+  ],
+  "service_location": "England; European Theater",
+  "shard": "01",
+  "shelf_id": "vhp:Frum, Ellwood Lee",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "West Virginia",
+  "status": "veteran",
+  "subject": [
+   "army air forces/corps",
+   "sergeant",
+   "personal narratives",
+   "world war",
+   "personal correspondence",
+   "interview transcript",
+   "frum, ellwood lee",
+   "maps",
+   "veteran",
+   "100th bomb group",
+   "united states. army air forces/corps",
+   "digital print",
+   "male",
+   "world war, 1939-1945"
+  ],
+  "subject_branch": [
+   "army air forces/corps"
+  ],
+  "subject_conflict": [
+   "world war, 1939-1945"
+  ],
+  "subject_format": [
+   "digital print",
+   "interview transcript",
+   "personal correspondence",
+   "maps"
+  ],
+  "subject_gender": [
+   "male"
+  ],
+  "subject_headings": [
+   "Frum, Ellwood Lee",
+   "World War, 1939-1945 -- Personal Narratives",
+   "United States. Army Air Forces/Corps."
+  ],
+  "subject_rank": [
+   "sergeant",
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subject_unit": [
+   "100th bomb group"
+  ],
+  "subjects": [
+   {
+    "100th bomb group": "https://www.loc.gov/search/?fa=subject:100th+bomb+group&fo=json"
+   },
+   {
+    "army air forces/corps": "https://www.loc.gov/search/?fa=subject:army+air+forces/corps&fo=json"
+   },
+   {
+    "digital print": "https://www.loc.gov/search/?fa=subject:digital+print&fo=json"
+   },
+   {
+    "frum, ellwood lee": "https://www.loc.gov/search/?fa=subject:frum,+ellwood+lee&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "male": "https://www.loc.gov/search/?fa=subject:male&fo=json"
+   },
+   {
+    "maps": "https://www.loc.gov/search/?fa=subject:maps&fo=json"
+   },
+   {
+    "personal correspondence": "https://www.loc.gov/search/?fa=subject:personal+correspondence&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "sergeant": "https://www.loc.gov/search/?fa=subject:sergeant&fo=json"
+   },
+   {
+    "united states. army air forces/corps": "https://www.loc.gov/search/?fa=subject:united+states.+army+air+forces/corps&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "world war": "https://www.loc.gov/search/?fa=subject:world+war&fo=json"
+   },
+   {
+    "world war, 1939-1945": "https://www.loc.gov/search/?fa=subject:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "army air forces/corps": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:army+air+forces/corps&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "world war, 1939-1945": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "digital print": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:digital+print&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   },
+   {
+    "maps": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:maps&fo=json"
+   },
+   {
+    "personal correspondence": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:personal+correspondence&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "male": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:male&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "sergeant": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:sergeant&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "subjects_unit": [
+   {
+    "100th bomb group": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:100th+bomb+group&fo=json"
+   }
+  ],
+  "timestamp": "2026-11-30T01:14:50.490Z",
+  "title": "Ellwood Lee Frum Collection",
+  "unit": "100th Bomb Group",
+  "url": "https://www.loc.gov/item/afc2001001.23949/",
+  "war": "World War, 1939-1945"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 3560,
+   "end": "00:59:16.6",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 3560,
+      "format": {
+       "bit_rate": "897686",
+       "duration": "3560.448000",
+       "filename": "/service/vhp/0239/023949/afc2001001_023949_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "399520725",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2014-03-10T13:07:21.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "799455",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "3560.323433",
+        "duration_ts": 106809703,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "106703",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2014-03-10T13:07:21.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94734",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "3560.448000",
+        "duration_ts": 85450752,
+        "index": 1,
+        "nb_frames": "83448",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2014-03-10T13:07:21.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/afc2001001_023949_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/mv0001.xml",
+   "height": 480,
+   "id": "id17",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 00:59:16.6",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.23949.mv0001001/",
+   "uuid": "service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/afc2001001_023949_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 3116,
+   "end": "00:51:52.7",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800",
+      "captions": [],
+      "duration": 3116,
+      "format": {
+       "bit_rate": "897633",
+       "duration": "3116.074667",
+       "filename": "/service/vhp/0239/023949/afc2001001_023949_mv0002001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "349636710",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2014-03-22T10:03:15.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "799406",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "3115.946167",
+        "duration_ts": 93478385,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "93385",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2014-03-22T10:03:15.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94734",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "3116.074667",
+        "duration_ts": 74785792,
+        "index": 1,
+        "nb_frames": "73033",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2014-03-22T10:03:15.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/afc2001001_023949_mv0002001_640x480_800.mp4",
+      "width": 640
+     }
+    ]
+   ],
+   "height": 480,
+   "id": "id18",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/info.json",
+   "resource_label": "Video, Interview / Recording, 00:51:52.7",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.23949.mv0002001/",
+   "uuid": "service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/afc2001001_023949_mv0002001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "Photo Album",
+   "files": [
+    [
+     {
+      "height": 1107,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0001001.jp2",
+      "width": 1707
+     },
+     {
+      "height": 1107,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:100/0/default.jpg",
+      "width": 1707
+     },
+     {
+      "height": 553,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:50/0/default.jpg",
+      "width": 853
+     },
+     {
+      "height": 276,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:25/0/default.jpg",
+      "width": 426
+     },
+     {
+      "caption": "[Front]: Color print of a barracks building",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1350,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0002001.jp2",
+      "width": 795
+     },
+     {
+      "height": 1350,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0002001/full/pct:100/0/default.jpg",
+      "width": 795
+     },
+     {
+      "height": 675,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0002001/full/pct:50/0/default.jpg",
+      "width": 397
+     },
+     {
+      "caption": "[Front]: Frum (L) and Russel",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1128,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0003001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0003001.jp2",
+      "width": 1701
+     },
+     {
+      "height": 1128,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0003001/full/pct:100/0/default.jpg",
+      "width": 1701
+     },
+     {
+      "height": 564,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0003001/full/pct:50/0/default.jpg",
+      "width": 850
+     },
+     {
+      "height": 282,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0003001/full/pct:25/0/default.jpg",
+      "width": 425
+     },
+     {
+      "caption": "[Front]: Color print of an air control tower",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1296,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0004001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0004001.jp2",
+      "width": 2169
+     },
+     {
+      "height": 1296,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0004001/full/pct:100/0/default.jpg",
+      "width": 2169
+     },
+     {
+      "height": 648,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0004001/full/pct:50/0/default.jpg",
+      "width": 1084
+     },
+     {
+      "height": 324,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0004001/full/pct:25/0/default.jpg",
+      "width": 542
+     },
+     {
+      "caption": "[Front]: B-17 taking off in foggy conditions",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1389,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0005001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0005001.jp2",
+      "width": 1002
+     },
+     {
+      "height": 1389,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0005001/full/pct:100/0/default.jpg",
+      "width": 1002
+     },
+     {
+      "height": 694,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0005001/full/pct:50/0/default.jpg",
+      "width": 501
+     },
+     {
+      "caption": "[Front]: Frum in Army uniform",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 2340,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0006001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0006001.jp2",
+      "width": 2940
+     },
+     {
+      "height": 2340,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0006001/full/pct:100/0/default.jpg",
+      "width": 2940
+     },
+     {
+      "height": 1170,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0006001/full/pct:50/0/default.jpg",
+      "width": 1470
+     },
+     {
+      "height": 585,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0006001/full/pct:25/0/default.jpg",
+      "width": 735
+     },
+     {
+      "height": 292,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0006001/full/pct:12.5/0/default.jpg",
+      "width": 367
+     },
+     {
+      "caption": "[Front]: Bomber crew waiting to board a B-17",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 2250,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0007001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0007001.jp2",
+      "width": 2916
+     },
+     {
+      "height": 2250,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0007001/full/pct:100/0/default.jpg",
+      "width": 2916
+     },
+     {
+      "height": 1125,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0007001/full/pct:50/0/default.jpg",
+      "width": 1458
+     },
+     {
+      "height": 562,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0007001/full/pct:25/0/default.jpg",
+      "width": 729
+     },
+     {
+      "height": 281,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0007001/full/pct:12.5/0/default.jpg",
+      "width": 364
+     },
+     {
+      "caption": "[Front]: B-17 preparing for take-off",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1146,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0008001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0008001.jp2",
+      "width": 1734
+     },
+     {
+      "height": 1146,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0008001/full/pct:100/0/default.jpg",
+      "width": 1734
+     },
+     {
+      "height": 573,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0008001/full/pct:50/0/default.jpg",
+      "width": 867
+     },
+     {
+      "height": 286,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0008001/full/pct:25/0/default.jpg",
+      "width": 433
+     },
+     {
+      "caption": "[Front]: Reunion photo with Frum in the center with light blue shirt and suspenders",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 972,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0009001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0009001.jp2",
+      "width": 1545
+     },
+     {
+      "height": 972,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0009001/full/pct:100/0/default.jpg",
+      "width": 1545
+     },
+     {
+      "height": 486,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0009001/full/pct:50/0/default.jpg",
+      "width": 772
+     },
+     {
+      "caption": "[Front]: Vintage photo of the B-17 crew",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1533,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0010001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0010001.jp2",
+      "width": 1557
+     },
+     {
+      "height": 1533,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0010001/full/pct:100/0/default.jpg",
+      "width": 1557
+     },
+     {
+      "height": 766,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0010001/full/pct:50/0/default.jpg",
+      "width": 778
+     },
+     {
+      "height": 383,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0010001/full/pct:25/0/default.jpg",
+      "width": 389
+     },
+     {
+      "caption": "[Front]: Vintage photo of the B-17 crew",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1218,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0011001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0011001.jp2",
+      "width": 984
+     },
+     {
+      "height": 1218,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0011001/full/pct:100/0/default.jpg",
+      "width": 984
+     },
+     {
+      "height": 609,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0011001/full/pct:50/0/default.jpg",
+      "width": 492
+     },
+     {
+      "caption": "[Front]: Frum with a puppy",
+      "mimetype": "application/json"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:25/0/default.jpg",
+   "resource_label": "Photos, Photo Album",
+   "type": "photos",
+   "url": "https://www.loc.gov/resource/afc2001001.23949.ph0001001/"
+  },
+  {
+   "caption": "Enlisted Record and Report of Separation",
+   "files": [
+    [
+     {
+      "height": 1485,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0003001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/pm0003001.jp2",
+      "width": 2379
+     },
+     {
+      "height": 1485,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0003001/full/pct:100/0/default.jpg",
+      "width": 2379
+     },
+     {
+      "height": 742,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0003001/full/pct:50/0/default.jpg",
+      "width": 1189
+     },
+     {
+      "height": 371,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0003001/full/pct:25/0/default.jpg",
+      "width": 594
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0003001/full/pct:25/0/default.jpg",
+   "resource_label": "Official, Enlisted Record and Report of Separation",
+   "type": "official",
+   "url": "https://www.loc.gov/resource/afc2001001.23949.pm0003001/"
+  },
+  {
+   "caption": "V-Mail to Mrs. Hazel Densmore [7/3/1943]",
+   "files": [
+    [
+     {
+      "height": 1617,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0006001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/pm0006001.jp2",
+      "width": 1335
+     },
+     {
+      "height": 1617,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0006001/full/pct:100/0/default.jpg",
+      "width": 1335
+     },
+     {
+      "height": 808,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0006001/full/pct:50/0/default.jpg",
+      "width": 667
+     },
+     {
+      "height": 404,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0006001/full/pct:25/0/default.jpg",
+      "width": 333
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0006001/full/pct:25/0/default.jpg",
+   "resource_label": "Personal, V-Mail to Mrs. Hazel Densmore [7/3/1943]",
+   "type": "personal",
+   "url": "https://www.loc.gov/resource/afc2001001.23949.pm0006001/"
+  },
+  {
+   "caption": "Map of England featuring locations of American bases/staging areas",
+   "files": [
+    [
+     {
+      "height": 2751,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0004001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/pm0004001.jp2",
+      "width": 1941
+     },
+     {
+      "height": 2751,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0004001/full/pct:100/0/default.jpg",
+      "width": 1941
+     },
+     {
+      "height": 1375,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0004001/full/pct:50/0/default.jpg",
+      "width": 970
+     },
+     {
+      "height": 687,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0004001/full/pct:25/0/default.jpg",
+      "width": 485
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0004001/full/pct:25/0/default.jpg",
+   "resource_label": "Map, Map of England featuring locations of American bases/staging areas",
+   "type": "map",
+   "url": "https://www.loc.gov/resource/afc2001001.23949.pm0004001/"
+  },
+  {
+   "caption": "Newsclipping: \"Lt. Cope's badly damaged plane\"",
+   "files": [
+    [
+     {
+      "height": 1068,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/pm0002001.jp2",
+      "width": 1089
+     },
+     {
+      "height": 1068,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0002001/full/pct:100/0/default.jpg",
+      "width": 1089
+     },
+     {
+      "height": 534,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0002001/full/pct:50/0/default.jpg",
+      "width": 544
+     },
+     {
+      "height": 267,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0002001/full/pct:25/0/default.jpg",
+      "width": 272
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0002001/full/pct:25/0/default.jpg",
+   "resource_label": "Newsclipping: \"Lt. Cope's badly damaged plane\"",
+   "type": "other",
+   "url": "https://www.loc.gov/resource/afc2001001.23949.pm0002001/"
+  },
+  {
+   "caption": "German paper money",
+   "files": [
+    [
+     {
+      "height": 2307,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0005001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/pm0005001.jp2",
+      "width": 1863
+     },
+     {
+      "height": 2307,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0005001/full/pct:100/0/default.jpg",
+      "width": 1863
+     },
+     {
+      "height": 1153,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0005001/full/pct:50/0/default.jpg",
+      "width": 931
+     },
+     {
+      "height": 576,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0005001/full/pct:25/0/default.jpg",
+      "width": 465
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0005001/full/pct:25/0/default.jpg",
+   "resource_label": "German paper money",
+   "type": "other",
+   "url": "https://www.loc.gov/resource/afc2001001.23949.pm0005001/"
+  }
+ ]
+}

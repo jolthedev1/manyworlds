@@ -1,0 +1,176 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 285,
+  "params": {
+   "query": "(((text:aircraft OR text:aircraft OR text__reviews:aircraft)(text:hangar OR text:hangar OR text__reviews:hangar)) OR (text:&quot;aircraft hangar&quot; OR text:&quot;aircraft hangar&quot; OR text__reviews:&quot;aircraft hangar&quot;)) AND mediatype:image AND licenseurl:*publicdomain*",
+   "qin": "(aircraft hangar) AND mediatype:(image) AND licenseurl:(*publicdomain*)",
+   "fields": "identifier,title,description,creator,date,year,subject,licenseurl,mediatype,collection,runtime",
+   "wt": "json",
+   "rows": 8,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 34,
+  "start": 0,
+  "docs": [
+   {
+    "collection": [
+     "propix"
+    ],
+    "date": "2004-11-06T00:00:00Z",
+    "description": "SI Neg. 2004-29398. Date: na. ..One-quarter left front view of Messerschmitt Me 163B Komet (W.Nr 191301) during evaluations by Air Technical Service Command. An unidentified USAF officer is standing were the removed wings (left side) should be. Aircraft is in a hangar. Aircraft now in the NASM collection. ..Credit: unknown (Smithsonian Institution)",
+    "identifier": "propix.493978509",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mediatype": "image",
+    "subject": [
+     "Aircraft",
+     "Air and Space",
+     "Smithsonian",
+     "Probably Public Domain"
+    ],
+    "title": "MESSERSCHMITT ME 163B-1a (NASM ARTIFACT)",
+    "year": 2004
+   },
+   {
+    "collection": [
+     "propix"
+    ],
+    "date": "2004-11-06T00:00:00Z",
+    "description": "SI Neg. 2000-4187. Date: na. ..Rear view of Nicholas-Beazley NB-8-G Trainer (r/n NC542Y) in front of a hangar, caption written on photo reverse, \u02bcnote the aspect ratio\u02bc...Credit: unknown (Smithsonian Institution)",
+    "identifier": "propix.494134087",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mediatype": "image",
+    "subject": [
+     "Aircraft",
+     "Air and Space",
+     "Smithsonian",
+     "Probably Public Domain"
+    ],
+    "title": "NICHOLAS-BEAZLEY NB-8-G TRAINER",
+    "year": 2004
+   },
+   {
+    "collection": [
+     "propix"
+    ],
+    "date": "2004-11-06T00:00:00Z",
+    "description": "SI Neg. 2000-4769. Date: na. ..One-half right front view of Caudron Type G.4 with a SPAD and a hangar in the background...Credit: unknown (Smithsonian Institution)",
+    "identifier": "propix.494099414",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mediatype": "image",
+    "subject": [
+     "Aircraft",
+     "Air and Space",
+     "Smithsonian",
+     "Probably Public Domain"
+    ],
+    "title": "CAUDRON Type G.4",
+    "year": 2004
+   },
+   {
+    "collection": [
+     "propix"
+    ],
+    "date": "2004-11-06T00:00:00Z",
+    "description": "SI Neg. 2000-1232. Date: na. ..Group photo in front of a Zenith Albatross Trimotor in front of the Zenith Aircraft Corporation hangar...Credit: unknown (Smithsonian Institution)",
+    "identifier": "propix.494148463",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mediatype": "image",
+    "subject": [
+     "Aircraft",
+     "Air and Space",
+     "Smithsonian",
+     "Probably Public Domain"
+    ],
+    "title": "ZENITH ALBATROSS TRIMOTOR",
+    "year": 2004
+   },
+   {
+    "collection": [
+     "propix"
+    ],
+    "date": "2004-11-04T00:00:00Z",
+    "description": "Space Hanger with the Mother Ship and Space Shuttle Enterprise at the NASM Udvar-Hazy Center. and ;Smithsonian NASM Udvar-Hazy Center photo by Dane Penland.",
+    "identifier": "propix.493878960",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mediatype": "image",
+    "subject": [
+     "Aircraft",
+     "Air and Space",
+     "Hazy Center",
+     "Exploration",
+     "Space",
+     "Space Shuttle",
+     "Smithsonian",
+     "Probably Public Domain"
+    ],
+    "title": "Space Hangar at Hazy Center",
+    "year": 2004
+   },
+   {
+    "collection": [
+     "propix"
+    ],
+    "date": "2004-11-06T00:00:00Z",
+    "description": "SI Neg. 2004-29396. Date: 9/30/1945. ..Left side view of Messerschmitt Me 163B Komet in a hangar at Wright Field, Ohio., September 30, 1945, ..Credit: unknown (Smithsonian Institution)",
+    "identifier": "propix.493978701",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mediatype": "image",
+    "subject": [
+     "Aircraft",
+     "Air and Space",
+     "Smithsonian",
+     "Probably Public Domain"
+    ],
+    "title": "MESSERSCHMITT Me 163B KOMET",
+    "year": 2004
+   },
+   {
+    "collection": [
+     "propix"
+    ],
+    "date": "2004-11-03T00:00:00Z",
+    "description": "SI Neg. 2004-56168. Date: na. ..Space Shuttle Enterprise in the James S. McDonnell Space Hangar at the National Air and Space Museum\u02bcs Steven F. Udvar-Hazy Center in Chantilly, Va. To see other Space Shuttle pictures, click on the Space Shuttle link at the bottom of this page. ..Credit: Dane A. Penland (Smithsonian Institution)",
+    "identifier": "propix.493884314",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mediatype": "image",
+    "subject": [
+     "Aircraft",
+     "Air and Space",
+     "Hazy Center",
+     "Exploration",
+     "Space",
+     "Space Shuttle",
+     "Smithsonian",
+     "Probably Public Domain"
+    ],
+    "title": "The Space Shuttle Enterprise",
+    "year": 2004
+   },
+   {
+    "collection": [
+     "propix"
+    ],
+    "date": "2004-11-04T00:00:00Z",
+    "description": "Space Hanger and Space Shuttle Enterprise at the NASM Udvar-Hazy Center. and ;Smithsonian NASM Udvar-Hazy Center photo by Dane Penland.",
+    "identifier": "propix.493903059",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mediatype": "image",
+    "subject": [
+     "Aircraft",
+     "Air and Space",
+     "Hazy Center",
+     "Exploration",
+     "Space",
+     "Space Shuttle",
+     "Smithsonian",
+     "Probably Public Domain"
+    ],
+    "title": "Space Hangar at Hazy Center",
+    "year": 2004
+   }
+  ]
+ }
+}

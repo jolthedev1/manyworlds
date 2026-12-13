@@ -1,0 +1,1390 @@
+{
+ "item": {
+  "_version_": 1821163254589685760,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/ca2001/",
+   "http://www.loc.gov/item/ca2001/",
+   "http://www.loc.gov/pictures/item/ca2001/",
+   "https://www.loc.gov/pictures/collection/hh/item/ca2001/",
+   "http://www.loc.gov/pictures/collection/hh/item/ca2001/",
+   "https://cdn.loc.gov/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001data.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001data.pdf",
+   "https://cdn.loc.gov/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001cap.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001cap.pdf",
+   "https://stage.loc.gov/pictures/search/?q=photograph: ca2001&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://stage.loc.gov/pictures/search/?q=photograph: ca2001&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "https://stage.loc.gov/pictures/search/?q=drawing: ca2001&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://stage.loc.gov/pictures/search/?q=drawing: ca2001&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://www.loc.gov/resource/hhh.ca2001data/",
+   "http://www.loc.gov/resource/hhh.ca2001cap/",
+   "http://www.loc.gov/resource/hhh.ca2001.sheet/",
+   "http://www.loc.gov/resource/hhh.ca2001.photos/",
+   "http://www.loc.gov/resource/hhh.ca2001.photos",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.047503p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.047504p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.047505p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.047506p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.047507p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.047508p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.047509p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.382256p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.382257p",
+   "http://www.loc.gov/resource/hhh.ca2001.photos.382258p",
+   "http://www.loc.gov/resource/hhh.ca2001.sheet",
+   "http://www.loc.gov/resource/hhh.ca2001.sheet.00001a",
+   "http://www.loc.gov/resource/hhh.ca2001.sheet.00002a",
+   "http://www.loc.gov/resource/hhh.ca2001.sheet.00003a",
+   "http://www.loc.gov/resource/hhh.ca2001.sheet.00004a",
+   "http://www.loc.gov/resource/hhh.ca2001.sheet.00005a",
+   "http://www.loc.gov/resource/hhh.ca2001.sheet.00006a"
+  ],
+  "call_number": "HAER CAL,15-BORON.V,1-",
+  "campaigns": [],
+  "contributor_names": [
+   "Historic American Engineering Record, creator",
+   "Greynald Construction Company",
+   "Ruane Corporation",
+   "U.S. Department of the Air Force",
+   "California Institute of Technology",
+   "U.S. Army Corps of Engineers",
+   "Guggenheim Aeronautical Laboratory/California Institute of Technology",
+   "Tsiolkovsky, Konstantin Eduardovich",
+   "Oberth, Hermann",
+   "Goddard, Robert H",
+   "von Karman, Theodore",
+   "Malina, Frank",
+   "Structural Engineering Company",
+   "C.E. Howard Corporation",
+   "Capital Westward, Inc.",
+   "Croll-Reynolds Co.",
+   "Frank C. Brown & Company, Inc.",
+   "U.S. Air Force, sponsor",
+   "Edwards Air Force Base, Computer Sciences Corporation, sponsor",
+   "Hudlow, Scott M., historian",
+   "Anderson, Richard K., Jr., historian",
+   "Grogan, Brian C., photographer",
+   "Anderson, Richard K., Jr., delineator",
+   "Schlosser, Bob, photographer",
+   "Deats, David, project assistant",
+   "Rittermann, Philipp S., photographer"
+  ],
+  "contributors": [
+   {
+    "anderson, richard k., jr": "https://www.loc.gov/search/?fa=contributor:anderson,+richard+k.,+jr&fo=json"
+   },
+   {
+    "c.e. howard corporation": "https://www.loc.gov/search/?fa=contributor:c.e.+howard+corporation&fo=json"
+   },
+   {
+    "california institute of technology": "https://www.loc.gov/search/?fa=contributor:california+institute+of+technology&fo=json"
+   },
+   {
+    "capital westward, inc": "https://www.loc.gov/search/?fa=contributor:capital+westward,+inc&fo=json"
+   },
+   {
+    "croll-reynolds co": "https://www.loc.gov/search/?fa=contributor:croll-reynolds+co&fo=json"
+   },
+   {
+    "deats, david": "https://www.loc.gov/search/?fa=contributor:deats,+david&fo=json"
+   },
+   {
+    "edwards air force base, computer sciences corporation": "https://www.loc.gov/search/?fa=contributor:edwards+air+force+base,+computer+sciences+corporation&fo=json"
+   },
+   {
+    "frank c. brown & company, inc": "https://www.loc.gov/search/?fa=contributor:frank+c.+brown+%26+company,+inc&fo=json"
+   },
+   {
+    "goddard, robert h": "https://www.loc.gov/search/?fa=contributor:goddard,+robert+h&fo=json"
+   },
+   {
+    "greynald construction company": "https://www.loc.gov/search/?fa=contributor:greynald+construction+company&fo=json"
+   },
+   {
+    "grogan, brian c.": "https://www.loc.gov/search/?fa=contributor:grogan,+brian+c.&fo=json"
+   },
+   {
+    "guggenheim aeronautical laboratory/california institute of technology": "https://www.loc.gov/search/?fa=contributor:guggenheim+aeronautical+laboratory/california+institute+of+technology&fo=json"
+   },
+   {
+    "historic american engineering record": "https://www.loc.gov/search/?fa=contributor:historic+american+engineering+record&fo=json"
+   },
+   {
+    "hudlow, scott m.": "https://www.loc.gov/search/?fa=contributor:hudlow,+scott+m.&fo=json"
+   },
+   {
+    "malina, frank": "https://www.loc.gov/search/?fa=contributor:malina,+frank&fo=json"
+   },
+   {
+    "oberth, hermann": "https://www.loc.gov/search/?fa=contributor:oberth,+hermann&fo=json"
+   },
+   {
+    "rittermann, philipp s.": "https://www.loc.gov/search/?fa=contributor:rittermann,+philipp+s.&fo=json"
+   },
+   {
+    "ruane corporation": "https://www.loc.gov/search/?fa=contributor:ruane+corporation&fo=json"
+   },
+   {
+    "schlosser, bob": "https://www.loc.gov/search/?fa=contributor:schlosser,+bob&fo=json"
+   },
+   {
+    "structural engineering company": "https://www.loc.gov/search/?fa=contributor:structural+engineering+company&fo=json"
+   },
+   {
+    "tsiolkovsky, konstantin eduardovich": "https://www.loc.gov/search/?fa=contributor:tsiolkovsky,+konstantin+eduardovich&fo=json"
+   },
+   {
+    "u.s. air force": "https://www.loc.gov/search/?fa=contributor:u.s.+air+force&fo=json"
+   },
+   {
+    "u.s. army corps of engineers": "https://www.loc.gov/search/?fa=contributor:u.s.+army+corps+of+engineers&fo=json"
+   },
+   {
+    "u.s. department of the air force": "https://www.loc.gov/search/?fa=contributor:u.s.+department+of+the+air+force&fo=json"
+   },
+   {
+    "von karman, theodore": "https://www.loc.gov/search/?fa=contributor:von+karman,+theodore&fo=json"
+   }
+  ],
+  "control_number": "ca2001",
+  "created": "2024-05-20T16:45:15Z",
+  "created_published": [
+   "Documentation compiled after 1968"
+  ],
+  "created_published_date": "Documentation compiled after 1968",
+  "description": [
+   "Photo(s): 10 | Measured Drawing(s): 6 | Data Page(s): 252 | Photo Caption Page(s): 5"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2025-01-13T19:17:51.848Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/hh/item/ca2001/#hh-1"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "group": [
+   "hh-1",
+   "habshaer-group-1"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/ca2001/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg#h=121&w=150",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503pr.jpg#h=517&w=640",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503pv.jpg#h=827&w=1024"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "HAER CAL,15-BORON.V,1-",
+   "contributor_names": [
+    "Greynald Construction Company,  ",
+    "Ruane Corporation,  ",
+    "U.S. Department of the Air Force,  ",
+    "California Institute of Technology,  ",
+    "U.S. Army Corps of Engineers,  ",
+    "Guggenheim Aeronautical Laboratory/California Institute of Technology,  ",
+    "Tsiolkovsky, Konstantin Eduardovich,  ",
+    "Oberth, Hermann,  ",
+    "Goddard, Robert H,  ",
+    "von Karman, Theodore,  ",
+    "Malina, Frank,  ",
+    "Structural Engineering Company,  ",
+    "C.E. Howard Corporation,  ",
+    "Capital Westward, Inc.,  ",
+    "Croll-Reynolds Co.,  ",
+    "Frank C. Brown & Company, Inc.,  ",
+    "U.S. Air Force, sponsor ",
+    "Edwards Air Force Base, Computer Sciences Corporation, sponsor ",
+    "Hudlow, Scott M., historian ",
+    "Anderson, Richard K., Jr., historian ",
+    "Grogan, Brian C., photographer ",
+    "Anderson, Richard K., Jr., delineator ",
+    "Schlosser, Bob, photographer ",
+    "Deats, David, project assistant ",
+    "Rittermann, Philipp S., photographer "
+   ],
+   "control_number": "ca2001",
+   "created": "2024-05-20T16:45:15Z",
+   "created_published": "Documentation compiled after 1968",
+   "created_published_date": "Documentation compiled after 1968",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+     "role": "creator",
+     "title": "Historic American Engineering Record"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Greynald%20Construction%20Company&co=hh",
+     "role": "",
+     "title": "Greynald Construction Company"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Ruane%20Corporation&co=hh",
+     "role": "",
+     "title": "Ruane Corporation"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Department%20of%20the%20Air%20Force&co=hh",
+     "role": "",
+     "title": "U.S. Department of the Air Force"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=California%20Institute%20of%20Technology&co=hh",
+     "role": "",
+     "title": "California Institute of Technology"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Army%20Corps%20of%20Engineers&co=hh",
+     "role": "",
+     "title": "U.S. Army Corps of Engineers"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Guggenheim%20Aeronautical%20Laboratory/California%20Institute%20of%20Technology&co=hh",
+     "role": "",
+     "title": "Guggenheim Aeronautical Laboratory/California Institute of Technology"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Tsiolkovsky%2C%20Konstantin%20Eduardovich&co=hh",
+     "role": "",
+     "title": "Tsiolkovsky, Konstantin Eduardovich"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Oberth%2C%20Hermann&co=hh",
+     "role": "",
+     "title": "Oberth, Hermann"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Goddard%2C%20Robert%20H&co=hh",
+     "role": "",
+     "title": "Goddard, Robert H"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=von%20Karman%2C%20Theodore&co=hh",
+     "role": "",
+     "title": "von Karman, Theodore"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Malina%2C%20Frank&co=hh",
+     "role": "",
+     "title": "Malina, Frank"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Structural%20Engineering%20Company&co=hh",
+     "role": "",
+     "title": "Structural Engineering Company"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=C.E.%20Howard%20Corporation&co=hh",
+     "role": "",
+     "title": "C.E. Howard Corporation"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Capital%20Westward%2C%20Inc.&co=hh",
+     "role": "",
+     "title": "Capital Westward, Inc."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Croll-Reynolds%20Co.&co=hh",
+     "role": "",
+     "title": "Croll-Reynolds Co."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Frank%20C.%20Brown%20%26%20Company%2C%20Inc.&co=hh",
+     "role": "",
+     "title": "Frank C. Brown & Company, Inc."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Air%20Force&co=hh",
+     "role": "sponsor",
+     "title": "U.S. Air Force"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Edwards%20Air%20Force%20Base%2C%20Computer%20Sciences%20Corporation&co=hh",
+     "role": "sponsor",
+     "title": "Edwards Air Force Base, Computer Sciences Corporation"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Hudlow%2C%20Scott%20M.&co=hh",
+     "role": "historian",
+     "title": "Hudlow, Scott M."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Anderson%2C%20Richard%20K.%2C%20Jr.&co=hh",
+     "role": "historian",
+     "title": "Anderson, Richard K., Jr."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Grogan%2C%20Brian%20C.&co=hh",
+     "role": "photographer",
+     "title": "Grogan, Brian C."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Anderson%2C%20Richard%20K.%2C%20Jr.&co=hh",
+     "role": "delineator",
+     "title": "Anderson, Richard K., Jr."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Schlosser%2C%20Bob&co=hh",
+     "role": "photographer",
+     "title": "Schlosser, Bob"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Deats%2C%20David&co=hh",
+     "role": "project assistant",
+     "title": "Deats, David"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Rittermann%2C%20Philipp%20S.&co=hh",
+     "role": "photographer",
+     "title": "Rittermann, Philipp S."
+    }
+   ],
+   "display_offsite": true,
+   "id": "ca2001",
+   "latitude / longitude": "34.9893,-117.87688",
+   "link": "https://www.loc.gov/pictures/item/ca2001/",
+   "medium_brief": "Photo(s): 10, Measured Drawing(s): 6, Data Page(s): 252, Photo Caption Page(s): 5",
+   "mediums": [
+    "Photo(s): 10 ",
+    "Measured Drawing(s): 6 ",
+    "Data Page(s): 252 ",
+    "Photo Caption Page(s): 5 "
+   ],
+   "modified": "2024-12-13T20:11:19Z",
+   "notes": [
+    "Significance: Operated by the California Institute of Technology, the Jet Propulsion Laboratory Edward Facility was the United States' first university-sponsored research and testing facility for the development of liquid-fueled rocket engines and components.  It became a primary national test facility.  Experimental liquid propellant combinations were evaluated here, and later solid fuel rocket motors were built and tested here (including motors for the Space Shuttle).  It was the site for testing interplanetary space probe engines for noted programs such as Pioneer, Ranger, Surveyor, Mariner, Voyager, and Viking. / Operated by the California Institute of Technology, the Jet Propulsion Laboratory Edwards Facility was the United States' first university-sponsored research and testing facility for the development of liquid-fueled rocket engines and components.  It became an important national test facility.  Solid-propellant rocket motors were built and tested at the JPL Edwards Test Station, including Space Shuttle nozzles and motors, Syncom 1, 2, and 3 motors, Application Technology Satellites solid rocket motors, and the solid rocket motors for the Surveyor and Voyager lunar and interplanetary probes. ",
+    "Unprocessed Field note material exists for this structure: N684 ",
+    "Unprocessed Field note material exists for this structure: N193 ",
+    "Survey number: HAER CA-163 ",
+    "Building/structure dates: 1945 Initial Construction ",
+    "Building/structure dates: ca. 1980- ca. 1989 Subsequent Work ",
+    "Building/structure dates: 1957 Subsequent Work ",
+    "Building/structure dates: 1959 Subsequent Work ",
+    "Building/structure dates: 1972 Subsequent Work ",
+    "Building/structure dates: 1961 Subsequent Work ",
+    "Building/structure dates: 1961-1963 Subsequent Work "
+   ],
+   "other_title": [
+    "JPL Edwards Test Station"
+   ],
+   "part_of": "Historic American Engineering Record (Library of Congress)",
+   "part_of_group": "Survey Number ca2001",
+   "place": [
+    {
+     "latitude": "34.9893",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Kern%20County--Boron&co=hh",
+     "longitude": "-117.87688",
+     "title": "California--Kern County--Boron"
+    }
+   ],
+   "raw_collections": [
+    "diof",
+    "hh",
+    "survey"
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+   "resource_links": [
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001data.pdf",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=Photograph: ca2001&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true",
+    "https://stage.loc.gov/pictures/search/?q=Drawing: ca2001&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+   ],
+   "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg?q=ca2001.photos.047503p&c=10&st=gallery",
+   "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503pr.jpg?q=ca2001.photos.047503p&c=10&st=gallery",
+   "source_created": "1970-01-01T00:00:00Z",
+   "source_modified": "2024-05-20T17:45:00Z",
+   "subject_headings": [
+    "nuclear weapons industry",
+    "rocket propulsion",
+    "rocket engines",
+    "rocket development",
+    "national space program",
+    "space exploration",
+    "military organizations",
+    "test stands",
+    "testing",
+    "California--Kern County--Boron"
+   ],
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg?q=ca2001.photos.047503p&c=10&st=gallery",
+   "title": "Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "latitude / longitude": "34.9893,-117.87688",
+  "latlong": [
+   34.9893,
+   -117.87688
+  ],
+  "link": "https://www.loc.gov/pictures/item/ca2001/",
+  "location": [
+   "kern county",
+   "california",
+   "boron"
+  ],
+  "location_str": "",
+  "locations": [
+   {
+    "boron": "https://www.loc.gov/search/?fa=location:boron&fo=json"
+   },
+   {
+    "california": "https://www.loc.gov/search/?fa=location:california&fo=json"
+   },
+   {
+    "kern county": "https://www.loc.gov/search/?fa=location:kern+county&fo=json"
+   }
+  ],
+  "locations_str": [
+   null
+  ],
+  "lonlat": [
+   -117.87688,
+   34.9893
+  ],
+  "medium": [
+   "Photo(s): 10 ",
+   "Measured Drawing(s): 6 ",
+   "Data Page(s): 252 ",
+   "Photo Caption Page(s): 5 "
+  ],
+  "medium_brief": "Photo(s): 10, Measured Drawing(s): 6, Data Page(s): 252, Photo Caption Page(s): 5",
+  "mime_type": [
+   "image/gif",
+   "application/pdf"
+  ],
+  "modified": "2024-12-13T20:11:19Z",
+  "notes": [
+   "Significance: Operated by the California Institute of Technology, the Jet Propulsion Laboratory Edward Facility was the United States' first university-sponsored research and testing facility for the development of liquid-fueled rocket engines and components.  It became a primary national test facility.  Experimental liquid propellant combinations were evaluated here, and later solid fuel rocket motors were built and tested here (including motors for the Space Shuttle).  It was the site for testing interplanetary space probe engines for noted programs such as Pioneer, Ranger, Surveyor, Mariner, Voyager, and Viking. / Operated by the California Institute of Technology, the Jet Propulsion Laboratory Edwards Facility was the United States' first university-sponsored research and testing facility for the development of liquid-fueled rocket engines and components.  It became an important national test facility.  Solid-propellant rocket motors were built and tested at the JPL Edwards Test Station, including Space Shuttle nozzles and motors, Syncom 1, 2, and 3 motors, Application Technology Satellites solid rocket motors, and the solid rocket motors for the Surveyor and Voyager lunar and interplanetary probes. ",
+   "Unprocessed Field note material exists for this structure: N684 ",
+   "Unprocessed Field note material exists for this structure: N193 ",
+   "Survey number: HAER CA-163 ",
+   "Building/structure dates: 1945 Initial Construction ",
+   "Building/structure dates: ca. 1980- ca. 1989 Subsequent Work ",
+   "Building/structure dates: 1957 Subsequent Work ",
+   "Building/structure dates: 1959 Subsequent Work ",
+   "Building/structure dates: 1972 Subsequent Work ",
+   "Building/structure dates: 1961 Subsequent Work ",
+   "Building/structure dates: 1961-1963 Subsequent Work "
+  ],
+  "online_format": [
+   "image",
+   "pdf"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_formats": [],
+  "other_title": [
+   "JPL Edwards Test Station"
+  ],
+  "part_of_group": "Survey Number ca2001",
+  "partof": [
+   {
+    "count": 45882,
+    "title": "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "url": "https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?fo=json"
+   },
+   {
+    "count": 419428,
+    "title": "american memory",
+    "url": "https://www.loc.gov/search/?fa=partof:american+memory&fo=json"
+   },
+   {
+    "count": 1163704,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "34.9893",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Kern%20County--Boron&co=hh",
+    "longitude": "-117.87688",
+    "title": "California--Kern County--Boron"
+   }
+  ],
+  "raw_collections": [
+   "diof",
+   "hh",
+   "survey"
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=ca2001&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print"
+  ],
+  "reproductions": [
+   "<h4>If Digital Images Are Displaying</h4>\r\n<p>You can download online images yourself.  Alternatively, you can  purchase copies of various types through Library of Congress Duplication  Services.</p>\r\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/collections/historic-american-buildings-landscapes-and-engineering-records/about-this-collection/technical-information/\">Digitizing the Collection</a> for further details about the digital images).</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number and Item Number that appear under the  photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2). </li>\r\n\t\t<li>If possible, include a printout of the photograph. </li>\r\n\t</ul>\r\n\t<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet  Number (e.g., \"Sheet 1 of 4\"), which appear on the edge of the drawing.  (NOTE: These numbers are visible in the Tiff \"Reference Image\" display.) </li>\r\n\t\t<li>If possible, include a printout of the drawing. </li>\r\n\t</ul>\r\n\t<li><strong>Data Pages</strong></li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number in the catalog record. </li>\r\n\t</ul>\r\n</ul>\r\n<h4>If Digital Images Are Not Displaying</h4>\r\n<p>In the rare case that a digital image for HABS/HAER/HALS  documentation is not displaying online, select images for reproduction  through one of these methods:</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li>Visit the Prints &amp; Photographs Reading Room and request to  view the group (general information about service in the reading room is  available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR </li>\r\n\t<li>P&amp;P reading room staff can provide up to 15 quick copies of  items per calendar year (many original items in the holdings are too old  or fragile to make such copies, but generally HABS/HAER/HALS materials  are in good enough condition to be placed on photocopy machines). For  assistance, see our <a href=\"https://ask.loc.gov/prints-photographs/\">Ask a Librarian</a> page OR </li>\r\n\t<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>). </li>\r\n\t<li>You can purchase copies of various types, including quick  copies, through Library of Congress Duplication Services (price lists,  contact information, and order forms for Library of Congress Duplication  Services are available on the <a href=\"https://www.loc.gov/preserv/pds/\">Duplication Services Web site</a>): </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number listed above. </li>\r\n\t\t<li>Look at the Medium field above. If it lists more than one item: </li>\r\n\t\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t\t<li>The entire group can be ordered as photocopies or high-quality copies. </li>\r\n\t\t\t<li>All the items in a particular medium (e.g., all drawings, all  photographs) can be ordered as photocopies or high-quality copies. </li>\r\n\t\t</ul>\r\n\t</ul>\r\n</ul>\r\n"
+  ],
+  "resource_links": [
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001data.pdf",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001cap.pdf",
+   "https://stage.loc.gov/pictures/search/?q=Photograph: ca2001&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true",
+   "https://stage.loc.gov/pictures/search/?q=Drawing: ca2001&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+  ],
+  "resources": [
+   {
+    "caption": "Photos from Survey HAER CA-163 ",
+    "files": 10,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg",
+    "url": "https://www.loc.gov/resource/hhh.ca2001.photos"
+   },
+   {
+    "caption": "Drawings from Survey HAER CA-163 ",
+    "files": 6,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00001_150px.jpg",
+    "url": "https://www.loc.gov/resource/hhh.ca2001.sheet"
+   },
+   {
+    "caption": "Data Pages from Survey HAER CA-163 ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   },
+   {
+    "caption": "Photo Captions from Survey HAER CA-163 ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/114_habs.html\">Historic American Buildings Survey/Historic American Engineering Record/Historic American Landscape Survey (HABS/HAER/HALS) Collection - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "score": 19.481674,
+  "shard": "00",
+  "shelf_id": "HAER CAL,15-BORON.V,1-",
+  "site": [
+   "pictures"
+  ],
+  "source_collection": "Historic American Engineering Record (Library of Congress)",
+  "source_created": "1970-01-01T00:00:00Z",
+  "source_modified": "2000-01-01T12:00:00Z",
+  "subject": [
+   "testing",
+   "test stands",
+   "rocket engines",
+   "military organizations",
+   "nuclear weapons industry",
+   "rocket propulsion",
+   "rocket development",
+   "space exploration",
+   "national space program"
+  ],
+  "subject_headings": [
+   "nuclear weapons industry",
+   "rocket propulsion",
+   "rocket engines",
+   "rocket development",
+   "national space program",
+   "space exploration",
+   "military organizations",
+   "test stands",
+   "testing",
+   "California--Kern County--Boron"
+  ],
+  "subjects": [
+   {
+    "military organizations": "https://www.loc.gov/search/?fa=subject:military+organizations&fo=json"
+   },
+   {
+    "national space program": "https://www.loc.gov/search/?fa=subject:national+space+program&fo=json"
+   },
+   {
+    "nuclear weapons industry": "https://www.loc.gov/search/?fa=subject:nuclear+weapons+industry&fo=json"
+   },
+   {
+    "rocket development": "https://www.loc.gov/search/?fa=subject:rocket+development&fo=json"
+   },
+   {
+    "rocket engines": "https://www.loc.gov/search/?fa=subject:rocket+engines&fo=json"
+   },
+   {
+    "rocket propulsion": "https://www.loc.gov/search/?fa=subject:rocket+propulsion&fo=json"
+   },
+   {
+    "space exploration": "https://www.loc.gov/search/?fa=subject:space+exploration&fo=json"
+   },
+   {
+    "test stands": "https://www.loc.gov/search/?fa=subject:test+stands&fo=json"
+   },
+   {
+    "testing": "https://www.loc.gov/search/?fa=subject:testing&fo=json"
+   }
+  ],
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg?q=ca2001.photos.047503p&c=10&st=gallery",
+  "timestamp": "2025-01-13T19:30:19.876Z",
+  "title": "Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+  "type": [
+   "still image"
+  ],
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/ca2001/"
+ },
+ "resources": [
+  {
+   "caption": "Photos from Survey HAER CA-163 ",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20197784,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/047503pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4435,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 517,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 48974,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 827,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 125486,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.047503p",
+      "mimetype": "application/json",
+      "title": "1. Photographic copy of photograph, view looking northeast of JPL Edwards Test Station as it looked in 1945. To the immediate right of the Test Stand \"A\" tower stands a concrete monitor building or blockhouse (now Building 4203/E-4) for observation and control of tests. Other frame buildings housed workshop and administrative functions. Long structure behind automobiles was designated 4207/E-8 and was used for instrument repair and storage, a cafeteria, machine and welding shops. To the immediate south of 4207/E-8 were 4200/E-1 (used as an office and photographic laboratory) and 4205/E-6 (guardhouse, with fire extinguisher mounted on it). To the northeast of 4205/E-6 was 4204/E-5 (a propellant storage dock, with shed roof). Buildings 4200/E-1, 4205/E-6 and 4207/E-8 were demolished in 1983. Note the absence of trees. (JPL negative no. 383-1297, July 1946) - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20457816,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/047504pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4786,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047504p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 524,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 66002,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047504pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 838,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 169836,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047504pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.047504p",
+      "mimetype": "application/json",
+      "title": "2. Photographic copy of photograph, aerial view looking north at Jet Propulsion Laboratory, Edwards Test Station complex in 1959, shortly after completion of \"D\" stand construction and installation of underground tunnel system. Test stands \"A,\" \"B,\" \"C,\" and \"D\" are in view; the Control and Recording Center (Building 4221/E-22) is still under construction. (JPL negative no. 384-1917-A, 28 May 1959) - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20057768,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/047505pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5217,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047505p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 69811,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047505pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 173745,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047505pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.047505p",
+      "mimetype": "application/json",
+      "title": "3. Photographic copy of photograph, aerial view looking south at Jet Propulsion Laboratory, Edwards Test Station complex in 1959, shortly after completion of Test Stand \"D\" construction and installation of underground tunnel system. Test Stand \"D\" is in the foreground, Test Stand \"A\" complex in the background. Roads are as yet unpaved. (JPL negative no. 384-1917-B, 28 May 1959) - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20177800,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/047506pu.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4373,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047506p_150px.jpg",
+      "width": 121
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 66540,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047506pr.jpg",
+      "width": 516
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 169730,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047506pv.jpg",
+      "width": 826
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.047506p",
+      "mimetype": "application/json",
+      "title": "4. Photographic copy of photograph, aerial view looking down at  Jet Propulsion Laboratory, Edwards Test Station complex in 1961, with north toward the top of the view. Dd test station has been added to Test Stand \"D,\" liquid nitrogen storage facility E-63 has been built, as well as several adjuncts to Test Stand \"C\" behind earth barriers, such as oxidizer facility at 4263/E-64 and hydrogen tank at 4264/E-65.  (JPL negative no. 384-3003-A, 12 December 1961) - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20127776,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/047507pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5097,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047507p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 515,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 52404,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047507pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 824,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 133137,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047507pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.047507p",
+      "mimetype": "application/json",
+      "title": "5. Photographic copy of photograph, aerial view looking north and showing Test Stand \"A\" (at bottom), Test Stand \"B\" (upper right), and a portion of Test Stand \"C\" (top of view). Compare HAER CA-163-1 and 2 and note addition of liquid nitrogen storage tank (Building 4262/E-63) to west of Test Stand \"C\" as well as various ancillary facilities located behind earth barriers near Test Stand \"C.\" (JPL negative no. 384-3006-A, 12 December 1961) - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20117800,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/047508pu.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4267,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047508p_150px.jpg",
+      "width": 121
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 39217,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047508pr.jpg",
+      "width": 515
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 92349,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047508pv.jpg",
+      "width": 824
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.047508p",
+      "mimetype": "application/json",
+      "title": "6. Photographic copy of photograph, view of rail launcher used for \"Baby Corporal E\" missiles on 6 and 7 May 1946 at JPL-Muroc Army Air Base (later Edwards Air Force Base). (This launcher was also used for \"Baby WAC\" missiles at Goldstone, [Fort Irwin], California in 1945.) Photocopy of 35mm photograph made in December 1994, looking west with Test Stand \"A\" immediately behind the rail launcher. - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 20017760,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/047509pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4762,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047509p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 512,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 48200,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047509pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 820,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 119703,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047509pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.047509p",
+      "mimetype": "application/json",
+      "title": "7. Looking northeast from Test Stand \"A\" superstructure towards Test Stand \"D\" tower (4223/E-24, left background), Test Stand \"C\" tower (4217/E-18, center), and Test Stand \"B\" (4215/E-16, right foreground). - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 24695488,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/382256pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4352,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382256p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 511,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 67535,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382256pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 818,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 178198,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382256pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.382256p",
+      "mimetype": "application/json",
+      "title": "8. This aerial photograph displays solid propellant line structures E-34 through E-40. Original 4\" x 5\" in negative housed in the JPL Archives, Pasadena, California. (JPL negative no. 384-6572A, 24 May 1967) - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 24790024,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/382257pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4463,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382257p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 50645,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382257pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 129628,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382257pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.382257p",
+      "mimetype": "application/json",
+      "title": "9. This overview displays the concentration of JPL solid propellant production buildings as seen looking directly north (6 degrees) from the roof of the Administration Building (4231-E-32). The structures closest to the camera contain the equipment for weighing, grinding, mixing, and casting solid propellant grain for motors. Structures in the distance generally house curing or inspection activities. - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 24762216,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/photos/382258pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4695,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382258p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 54264,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382258pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 820,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 136775,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/382258pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.photos.382258p",
+      "mimetype": "application/json",
+      "title": "10. This group view shows propellant preparation building 4241/E-42, 4242/E-43 and 4241/E-44 (left to right) as seen when looking northwest (314 degrees). Note the warning lights at the extreme left of the view, and the use of lightning rods on structures. Building 4241/E-42 housed solid rocket motors after they were cast and awaiting curing. Building 4241/E-43 was the Preparation Control center which housed remote controls for operations in the other two buildings. Building 4243/E-44 housed a remotely controlled mandrel puller for pulling mandrels (casting cores) from cured grain and a vertical lathe for trimming grain to shape and size. - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg",
+   "url": "https://www.loc.gov/resource/hhh.ca2001.photos"
+  },
+  {
+   "caption": "Drawings from Survey HAER CA-163 ",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 2202398,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/sheet/00001a.tif",
+      "width": 0
+     },
+     {
+      "height": 115,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6208,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00001_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 492,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 102186,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00001r.jpg",
+      "width": 640
+     },
+     {
+      "height": 787,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 213974,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00001v.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.sheet.00001a",
+      "mimetype": "application/json",
+      "title": "Cover Sheet, 1995 Site Plan - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 2236124,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/sheet/00002a.tif",
+      "width": 0
+     },
+     {
+      "height": 116,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5975,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00002_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 496,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 103658,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00002r.jpg",
+      "width": 640
+     },
+     {
+      "height": 793,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 223544,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00002v.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.sheet.00002a",
+      "mimetype": "application/json",
+      "title": "Liquid Propulsion Test Stand Area Development - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 2379646,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/sheet/00003a.tif",
+      "width": 0
+     },
+     {
+      "height": 116,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5656,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00003_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 494,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 103301,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00003r.jpg",
+      "width": 640
+     },
+     {
+      "height": 790,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 225412,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00003v.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.sheet.00003a",
+      "mimetype": "application/json",
+      "title": "\"C\" (Charlie) Stand, Building E-18 (4217) - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 2099488,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/sheet/00004a.tif",
+      "width": 0
+     },
+     {
+      "height": 116,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5558,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00004_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 494,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 95063,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00004r.jpg",
+      "width": 640
+     },
+     {
+      "height": 790,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 205594,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00004v.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.sheet.00004a",
+      "mimetype": "application/json",
+      "title": "\"D\" (Dog) Stand, Building E-24 (4223) - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 1074459,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/sheet/00005a.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6192,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00005_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 523,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 105197,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00005r.jpg",
+      "width": 640
+     },
+     {
+      "height": 837,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 229685,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00005v.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.sheet.00005a",
+      "mimetype": "application/json",
+      "title": "Solid Propulsion Development & Testing Process, Sheet 1 of 2 - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 938711,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/sheet/00006a.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6122,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00006_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 524,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 97090,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00006r.jpg",
+      "width": 640
+     },
+     {
+      "height": 839,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 204917,
+      "type": "drawing",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00006v.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ca2001.sheet.00006a",
+      "mimetype": "application/json",
+      "title": "Solid Propulsion Development & Testing Process, Sheet 2 of 2 - Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+      "use": "caption"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00001_150px.jpg",
+   "url": "https://www.loc.gov/resource/hhh.ca2001.sheet"
+  },
+  {
+   "caption": "Data Pages from Survey HAER CA-163 ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 13648348,
+      "type": "data",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001data.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  },
+  {
+   "caption": "Photo Captions from Survey HAER CA-163 ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 303877,
+      "type": "cap",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001cap.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  }
+ ]
+}

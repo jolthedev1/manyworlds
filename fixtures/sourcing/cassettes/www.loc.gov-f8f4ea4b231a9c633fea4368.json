@@ -1,0 +1,1062 @@
+{
+ "item": {
+  "_version_": 1883248822727999488,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.31049/",
+   "file:///natlib/afc2001001/registry/mets/06/loc.natlib.afc2001001.31049.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.31049.xml",
+   "http://www.loc.gov/resource/afc2001001.31049.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.31049.ph0001001/",
+   "http://www.loc.gov/resource/afc2001001.31049.pm0002001/",
+   "http://www.loc.gov/resource/afc2001001.31049.pm0003001/",
+   "http://www.loc.gov/resource/afc2001001.31049.pm0004001/"
+  ],
+  "birth_place": "Kansas City, Missouri",
+  "branch": "WASP (Women Airforce Service Pilots)",
+  "campaigns": [],
+  "caption": "Detail from a studio photo of Marylyn E. Peyton",
+  "collection_number": "AFC/2001/001/31049",
+  "contributor_interviewer": [
+   "brown, beverly j."
+  ],
+  "contributor_names": [
+   "Brown, Beverly J.",
+   "Arizona State University, Sun City Life Long Learning Academy, College of Human Services",
+   "Peyton, Marylyn E."
+  ],
+  "contributor_organization": [
+   "arizona state university, sun city life long learning academy, college of human services"
+  ],
+  "contributor_veteran": [
+   "peyton, marylyn e."
+  ],
+  "contributors": [
+   {
+    "arizona state university, sun city life long learning academy, college of human services": "https://www.loc.gov/search/?fa=contributor:arizona+state+university,+sun+city+life+long+learning+academy,+college+of+human+services&fo=json"
+   },
+   {
+    "brown, beverly j.": "https://www.loc.gov/search/?fa=contributor:brown,+beverly+j.&fo=json"
+   },
+   {
+    "peyton, marylyn e.": "https://www.loc.gov/search/?fa=contributor:peyton,+marylyn+e.&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "brown, beverly j.": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:brown,+beverly+j.&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "arizona state university, sun city life long learning academy, college of human services": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:arizona+state+university,+sun+city+life+long+learning+academy,+college+of+human+services&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "peyton, marylyn e.": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:peyton,+marylyn+e.&fo=json"
+   }
+  ],
+  "date": "1943",
+  "dates": [
+   {
+    "1943 to 1944": "https://www.loc.gov/search/?dates=1943/1944&fo=json"
+   }
+  ],
+  "description": [
+   "WASP (Women Airforce Service Pilots), World War, 1939-1945 - Sweetwater, Texas; Pecos Air Base, Texas."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T17:05:37.054Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/06/loc.natlib.afc2001001.31049.xml#veterans-mets-01"
+  ],
+  "format": [
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   },
+   {
+    "sound recording": "https://www.loc.gov/search/?fa=original_format:sound+recording&fo=json"
+   }
+  ],
+  "gender": "Female",
+  "group": [
+   "veterans-mets-01",
+   "veterans-mets"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/afc2001001.31049/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.31049/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0310/031049/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:25/0/default.jpg#h=393&w=303",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:50/0/default.jpg#h=787&w=607",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:100/0/default.jpg#h=1574&w=1215"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "Kansas City, Missouri",
+   "branch": "WASP (Women Airforce Service Pilots)",
+   "caption": "Detail from a studio photo of Marylyn E. Peyton",
+   "collection_number": "AFC/2001/001/31049",
+   "contributor_names": [
+    "Brown, Beverly J.",
+    "Arizona State University, Sun City Life Long Learning Academy, College of Human Services",
+    "Peyton, Marylyn E."
+   ],
+   "gender": "Female",
+   "materials": [
+    "Photograph: Digital print [6 items] -- Photographs (collected 1943-2004)",
+    "Manuscript: Transcript [1 item] -- Transcription of audio recording (collected 2005-05-24)",
+    "Manuscript: Clippings [1 item] --  (collected 1943-12-07)",
+    "Manuscript: Memoir [1 item] --  (collected 2005)",
+    "Manuscript: Military Papers [2 items] --  (collected 1943-1944)",
+    "Audio: Audio Cassette [1 item] -- Oral history interview (collected 2005-05-10)",
+    "Video: DVD [1 item] -- Oral history interview (collected 2005-05-10; 2005-06-27)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/06/loc.natlib.afc2001001.31049.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.31049.xml"
+   ],
+   "pow": "Unknown",
+   "race": "White",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "WASP (Women Airforce Service Pilots)",
+     "dates_of_service": "1943-1944",
+     "entrance_into_service": "Enlisted",
+     "location_of_service": "Sweetwater, Texas; Pecos Air Base, Texas",
+     "location_of_service--_state": "Texas",
+     "military_status": "veteran",
+     "war_or_conflict": "World War, 1939-1945"
+    }
+   ],
+   "service_location": "Sweetwater, Texas; Pecos Air Base, Texas",
+   "state_of_residence_at_time_of_collection_donation": "Arizona",
+   "status": "veteran",
+   "subject_headings": [
+    "Peyton, Marylyn E.",
+    "World War, 1939-1945 -- Personal Narratives",
+    "United States. WASP (Women Airforce Service Pilots)."
+   ],
+   "war": "World War, 1939-1945"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "sweetwater, texas",
+   "pecos air base, texas",
+   "arizona"
+  ],
+  "location_home": [
+   "arizona"
+  ],
+  "location_service": [
+   "sweetwater, texas",
+   "pecos air base, texas"
+  ],
+  "locations": [
+   {
+    "arizona": "https://www.loc.gov/search/?fa=location:arizona&fo=json"
+   },
+   {
+    "pecos air base, texas": "https://www.loc.gov/search/?fa=location:pecos+air+base,+texas&fo=json"
+   },
+   {
+    "sweetwater, texas": "https://www.loc.gov/search/?fa=location:sweetwater,+texas&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "arizona": "https://www.loc.gov/collections/veterans-history/?fa=location_home:arizona&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "pecos air base, texas": "https://www.loc.gov/collections/veterans-history/?fa=location_service:pecos+air+base,+texas&fo=json"
+   },
+   {
+    "sweetwater, texas": "https://www.loc.gov/collections/veterans-history/?fa=location_service:sweetwater,+texas&fo=json"
+   }
+  ],
+  "materials": [
+   "Photograph: Digital print [6 items] -- Photographs (collected 1943-2004)",
+   "Manuscript: Transcript [1 item] -- Transcription of audio recording (collected 2005-05-24)",
+   "Manuscript: Clippings [1 item] --  (collected 1943-12-07)",
+   "Manuscript: Memoir [1 item] --  (collected 2005)",
+   "Manuscript: Military Papers [2 items] --  (collected 1943-1944)",
+   "Audio: Audio Cassette [1 item] -- Oral history interview (collected 2005-05-10)",
+   "Video: DVD [1 item] -- Oral history interview (collected 2005-05-10; 2005-06-27)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "afc/2001/001/31049",
+   "2025-12-16",
+   "2005-11-01"
+  ],
+  "number_collection": [
+   "afc/2001/001/31049"
+  ],
+  "number_date_created": [
+   "2005-11-01"
+  ],
+  "number_date_modified": [
+   "2025-12-16"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "manuscript/mixed material",
+   "personal narrative",
+   "film, video",
+   "photo, print, drawing",
+   "sound recording"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/06/loc.natlib.afc2001001.31049.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.31049.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 182254,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "pow": "Unknown",
+  "race": "White",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 4644,
+    "end": "01:17:24.9",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/mv0001.xml",
+    "height": 480,
+    "id": "id11",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 01:17:24.9",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.31049.mv0001001/",
+    "uuid": "service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/afc2001001_031049_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "Photo Album",
+    "files": 6,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:25/0/default.jpg",
+    "resource_label": "Photos, Photo Album",
+    "type": "photos",
+    "url": "https://www.loc.gov/resource/afc2001001.31049.ph0001001/"
+   },
+   {
+    "caption": "Letter from Jacqueline Cochran, Director of Women Pilots",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0002001/full/pct:12.5/0/default.jpg",
+    "resource_label": "Official, Letter from Jacqueline Cochran, Director of Women Pilots",
+    "type": "official",
+    "url": "https://www.loc.gov/resource/afc2001001.31049.pm0002001/"
+   },
+   {
+    "caption": "Student pilot report card, \"Best of class\"",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0003001/full/pct:12.5/0/default.jpg",
+    "resource_label": "Official, Student pilot report card, \"Best of class\"",
+    "type": "official",
+    "url": "https://www.loc.gov/resource/afc2001001.31049.pm0003001/"
+   },
+   {
+    "caption": "Untitled memoir",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0004001/full/pct:12.5/0/default.jpg",
+    "resource_label": "Memoir, Untitled memoir",
+    "type": "memoir",
+    "url": "https://www.loc.gov/resource/afc2001001.31049.pm0004001/"
+   },
+   {
+    "caption": "Pages from the yearbook of the 2563rd Army Air Forces Base unit, Avenger Field, Sweetwater, Texas [1943]",
+    "resource_label": "Pages from the yearbook of the 2563rd Army Air Forces Base unit, Avenger Field, Sweetwater, Texas [1943]",
+    "type": "other"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.796841,
+  "service_history": [
+   {
+    "branch_of_service": "WASP (Women Airforce Service Pilots)",
+    "dates_of_service": "1943-1944",
+    "entrance_into_service": "Enlisted",
+    "location_of_service": "Sweetwater, Texas; Pecos Air Base, Texas",
+    "location_of_service--_state": "Texas",
+    "military_status": "veteran",
+    "war_or_conflict": "World War, 1939-1945"
+   }
+  ],
+  "service_location": "Sweetwater, Texas; Pecos Air Base, Texas",
+  "shard": "01",
+  "shelf_id": "vhp:Peyton, Marylyn E.",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "Arizona",
+  "status": "veteran",
+  "subject": [
+   "personal narratives",
+   "world war, 1939-1945",
+   "enlisted",
+   "interview transcript",
+   "memoirs",
+   "veteran",
+   "white",
+   "united states. wasp (women airforce service pilots)",
+   "wasp (women airforce service pilots)",
+   "world war",
+   "digital print",
+   "peyton, marylyn e.",
+   "female"
+  ],
+  "subject_branch": [
+   "wasp (women airforce service pilots)"
+  ],
+  "subject_conflict": [
+   "world war, 1939-1945"
+  ],
+  "subject_entrance": [
+   "enlisted"
+  ],
+  "subject_format": [
+   "digital print",
+   "interview transcript",
+   "memoirs"
+  ],
+  "subject_gender": [
+   "female"
+  ],
+  "subject_headings": [
+   "Peyton, Marylyn E.",
+   "World War, 1939-1945 -- Personal Narratives",
+   "United States. WASP (Women Airforce Service Pilots)."
+  ],
+  "subject_race": [
+   "white"
+  ],
+  "subject_rank": [
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subjects": [
+   {
+    "digital print": "https://www.loc.gov/search/?fa=subject:digital+print&fo=json"
+   },
+   {
+    "enlisted": "https://www.loc.gov/search/?fa=subject:enlisted&fo=json"
+   },
+   {
+    "female": "https://www.loc.gov/search/?fa=subject:female&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "memoirs": "https://www.loc.gov/search/?fa=subject:memoirs&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "peyton, marylyn e.": "https://www.loc.gov/search/?fa=subject:peyton,+marylyn+e.&fo=json"
+   },
+   {
+    "united states. wasp (women airforce service pilots)": "https://www.loc.gov/search/?fa=subject:united+states.+wasp+%28women+airforce+service+pilots%29&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "wasp (women airforce service pilots)": "https://www.loc.gov/search/?fa=subject:wasp+%28women+airforce+service+pilots%29&fo=json"
+   },
+   {
+    "white": "https://www.loc.gov/search/?fa=subject:white&fo=json"
+   },
+   {
+    "world war": "https://www.loc.gov/search/?fa=subject:world+war&fo=json"
+   },
+   {
+    "world war, 1939-1945": "https://www.loc.gov/search/?fa=subject:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "wasp (women airforce service pilots)": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:wasp+%28women+airforce+service+pilots%29&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "world war, 1939-1945": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_entrance": [
+   {
+    "enlisted": "https://www.loc.gov/collections/veterans-history/?fa=subject_entrance:enlisted&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "digital print": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:digital+print&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   },
+   {
+    "memoirs": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:memoirs&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "female": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:female&fo=json"
+   }
+  ],
+  "subjects_race": [
+   {
+    "white": "https://www.loc.gov/collections/veterans-history/?fa=subject_race:white&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "timestamp": "2026-11-30T02:33:53.603Z",
+  "title": "Marylyn E. Peyton Collection",
+  "url": "https://www.loc.gov/item/afc2001001.31049/",
+  "war": "World War, 1939-1945"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 4644,
+   "end": "01:17:24.9",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 4644,
+      "format": {
+       "bit_rate": "898996",
+       "duration": "4644.989378",
+       "filename": "/service/vhp/0310/031049/afc2001001_031049_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "521978563",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2014-06-27T12:38:42.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "801452",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "4644.973667",
+        "duration_ts": 139349210,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "139210",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2014-06-27T12:38:42.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "93626",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "4644.989365",
+        "duration_ts": 204844031,
+        "index": 1,
+        "nb_frames": "200043",
+        "profile": "LC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "44100",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2014-06-27T12:38:42.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/44100"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/afc2001001_031049_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/mv0001.xml",
+   "height": 480,
+   "id": "id11",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 01:17:24.9",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.31049.mv0001001/",
+   "uuid": "service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/afc2001001_031049_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "Photo Album",
+   "files": [
+    [
+     {
+      "height": 1574,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/ph0001001.jp2",
+      "width": 1215
+     },
+     {
+      "height": 1574,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:100/0/default.jpg",
+      "width": 1215
+     },
+     {
+      "height": 787,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:50/0/default.jpg",
+      "width": 607
+     },
+     {
+      "height": 393,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:25/0/default.jpg",
+      "width": 303
+     },
+     {
+      "caption": "[Front]: Studio photo of Marylyn Peyton",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1566,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/ph0002001.jp2",
+      "width": 2139
+     },
+     {
+      "height": 1566,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0002001/full/pct:100/0/default.jpg",
+      "width": 2139
+     },
+     {
+      "height": 783,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0002001/full/pct:50/0/default.jpg",
+      "width": 1069
+     },
+     {
+      "height": 391,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0002001/full/pct:25/0/default.jpg",
+      "width": 534
+     },
+     {
+      "caption": "[Front]: Photo of Marylyn Peyton in her plane",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 2156,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0003001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/ph0003001.jp2",
+      "width": 3118
+     },
+     {
+      "height": 2156,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0003001/full/pct:100/0/default.jpg",
+      "width": 3118
+     },
+     {
+      "height": 1078,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0003001/full/pct:50/0/default.jpg",
+      "width": 1559
+     },
+     {
+      "height": 539,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0003001/full/pct:25/0/default.jpg",
+      "width": 779
+     },
+     {
+      "height": 269,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0003001/full/pct:12.5/0/default.jpg",
+      "width": 389
+     },
+     {
+      "caption": "[Front]: Photo of plane flying",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 2148,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0004001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/ph0004001.jp2",
+      "width": 1392
+     },
+     {
+      "height": 2148,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0004001/full/pct:100/0/default.jpg",
+      "width": 1392
+     },
+     {
+      "height": 1074,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0004001/full/pct:50/0/default.jpg",
+      "width": 696
+     },
+     {
+      "height": 537,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0004001/full/pct:25/0/default.jpg",
+      "width": 348
+     },
+     {
+      "caption": "[Front]: Photo of patch and pin",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1548,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0005001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/ph0005001.jp2",
+      "width": 2205
+     },
+     {
+      "height": 1548,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0005001/full/pct:100/0/default.jpg",
+      "width": 2205
+     },
+     {
+      "height": 774,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0005001/full/pct:50/0/default.jpg",
+      "width": 1102
+     },
+     {
+      "height": 387,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0005001/full/pct:25/0/default.jpg",
+      "width": 551
+     },
+     {
+      "caption": "[Front]: Group photo, Sweetwater, TX. Marylyn Peyton is first from the right [January 1944]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1180,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0006001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/ph0006001.jp2",
+      "width": 1572
+     },
+     {
+      "height": 1180,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0006001/full/pct:100/0/default.jpg",
+      "width": 1572
+     },
+     {
+      "height": 590,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0006001/full/pct:50/0/default.jpg",
+      "width": 786
+     },
+     {
+      "height": 295,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0006001/full/pct:25/0/default.jpg",
+      "width": 393
+     },
+     {
+      "caption": "[Front]: Contemporary group photo, Marylyn Peyton is seated, 2004 WASP Convention, Williamsburg, Virginia [September 2004]",
+      "mimetype": "application/json"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:25/0/default.jpg",
+   "resource_label": "Photos, Photo Album",
+   "type": "photos",
+   "url": "https://www.loc.gov/resource/afc2001001.31049.ph0001001/"
+  },
+  {
+   "caption": "Letter from Jacqueline Cochran, Director of Women Pilots",
+   "files": [
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/pm0002001.jp2",
+      "width": 2548
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0002001/full/pct:100/0/default.jpg",
+      "width": 2548
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0002001/full/pct:50/0/default.jpg",
+      "width": 1274
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0002001/full/pct:25/0/default.jpg",
+      "width": 637
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0002001/full/pct:12.5/0/default.jpg",
+      "width": 318
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0002001/full/pct:12.5/0/default.jpg",
+   "resource_label": "Official, Letter from Jacqueline Cochran, Director of Women Pilots",
+   "type": "official",
+   "url": "https://www.loc.gov/resource/afc2001001.31049.pm0002001/"
+  },
+  {
+   "caption": "Student pilot report card, \"Best of class\"",
+   "files": [
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0003001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/pm0003001.jp2",
+      "width": 2548
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0003001/full/pct:100/0/default.jpg",
+      "width": 2548
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0003001/full/pct:50/0/default.jpg",
+      "width": 1274
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0003001/full/pct:25/0/default.jpg",
+      "width": 637
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0003001/full/pct:12.5/0/default.jpg",
+      "width": 318
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0003001/full/pct:12.5/0/default.jpg",
+   "resource_label": "Official, Student pilot report card, \"Best of class\"",
+   "type": "official",
+   "url": "https://www.loc.gov/resource/afc2001001.31049.pm0003001/"
+  },
+  {
+   "caption": "Untitled memoir",
+   "files": [
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0004001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/pm0004001.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0004001/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0004001/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0004001/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0004001/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0004001/full/pct:12.5/0/default.jpg",
+   "resource_label": "Memoir, Untitled memoir",
+   "type": "memoir",
+   "url": "https://www.loc.gov/resource/afc2001001.31049.pm0004001/"
+  },
+  {
+   "caption": "Pages from the yearbook of the 2563rd Army Air Forces Base unit, Avenger Field, Sweetwater, Texas [1943]",
+   "files": [],
+   "image": null,
+   "resource_label": "Pages from the yearbook of the 2563rd Army Air Forces Base unit, Avenger Field, Sweetwater, Texas [1943]",
+   "type": "other",
+   "url": null
+  }
+ ]
+}

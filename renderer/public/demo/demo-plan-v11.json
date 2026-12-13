@@ -1,0 +1,1434 @@
+{
+  "schema_version": "1.1",
+  "video_id": "demo-v11-northwind",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_frames": 1362,
+  "palette": {
+    "background": "#0E0F12",
+    "surface": "#1A1C22",
+    "text": "#F3F1EA",
+    "muted": "#9A9890",
+    "accent": "#E8B44A",
+    "accent_2": "#4FA3A5",
+    "negative": "#D9614C"
+  },
+  "typography": {
+    "heading": "Caladea, Georgia, 'Times New Roman', serif",
+    "body": "Inter, 'Helvetica Neue', Arial, sans-serif",
+    "numeric": "'Inter Display', Inter, 'Helvetica Neue', Arial, sans-serif"
+  },
+  "beats": [
+    {
+      "id": "n01",
+      "start_frame": 0,
+      "duration_frames": 126,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "headline",
+        "props": {
+          "style": "newspaper",
+          "publication": "The Morning Ledger",
+          "date": "Tuesday, March 12, 2024",
+          "headline": "Northwind Freight Warns of Record Losses as Container Rates Collapse",
+          "deck": "The carrier says weak demand and a glut of new ships could wipe out two years of profit.",
+          "byline": "By a staff reporter",
+          "highlight": "Record Losses",
+          "source": "Illustrative recreation · fictional publication"
+        }
+      },
+      "overlay": null,
+      "transition_in": "hard_cut",
+      "credit": null,
+      "backdrop": {
+        "kind": "video",
+        "src": "demo/harbor-drift.mp4",
+        "dim": 0.55,
+        "blur": 6,
+        "camera": {
+          "move": "push_in",
+          "start_scale": 1.0,
+          "end_scale": 1.08,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 54,
+          "event": "highlight",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "start_frame": 126,
+      "duration_frames": 120,
+      "kind": "image",
+      "src": "demo/harbor.jpg",
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": null,
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": "Illustration: demo asset (procedural)",
+      "backdrop": null,
+      "graphic_overlays": [
+        {
+          "component": "lower_third",
+          "start_frame": 6,
+          "duration_frames": 56,
+          "props": {
+            "title": "Dana Okafor",
+            "subtitle": "Chief Executive · Northwind (fictional)"
+          }
+        },
+        {
+          "component": "number_callout",
+          "start_frame": 52,
+          "duration_frames": null,
+          "props": {
+            "value": 41,
+            "suffix": "%",
+            "label": "fall in spot container rates in ten weeks",
+            "position": "right"
+          }
+        }
+      ],
+      "sync": [
+        {
+          "frame": 72,
+          "event": "land",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "start_frame": 246,
+      "duration_frames": 150,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "document",
+        "props": {
+          "title": "Quarterly Report (Illustrative Excerpt)",
+          "issuer": "Northwind Freight Co. · fictional",
+          "page_label": "Page 37",
+          "lines": [
+            "Item 1A. Risk Factors (continued)",
+            "Our results depend on spot and contract rates for container transport, which have historically been volatile and may decline further.",
+            "During the quarter, average realised rates on our principal lanes fell substantially compared with the prior year period.",
+            "Our revolving credit facility contains covenants that we may fail to satisfy if current market conditions persist.",
+            "If we are unable to refinance or amend these facilities, we may not have sufficient liquidity to meet our obligations as they come due.",
+            "Any such event could require us to sell assets, suspend services or seek protection from creditors.",
+            "We continue to evaluate strategic alternatives, including asset sales and capital raises."
+          ],
+          "highlight": {
+            "line": 4,
+            "text": "we may not have sufficient liquidity to meet our obligations"
+          },
+          "zoom_to_highlight": true,
+          "source": "Illustrative filing · fictional company"
+        }
+      },
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": null,
+      "backdrop": {
+        "kind": "image",
+        "src": "demo/archive.jpg",
+        "dim": 0.62,
+        "blur": 10,
+        "camera": {
+          "move": "push_in",
+          "start_scale": 1.0,
+          "end_scale": 1.08,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 84,
+          "event": "highlight",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "start_frame": 396,
+      "duration_frames": 126,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "news_card",
+        "props": {
+          "kind": "transcript",
+          "outlet": "Q1 earnings call · transcript",
+          "date": "April 24, 2024",
+          "speaker": "Dana Okafor",
+          "role": "Chief Executive Officer (fictional)",
+          "text": "We are not going to pretend this is a normal cycle. Demand has not come back, and we are cutting capacity by a fifth before the summer.",
+          "highlight": "cutting capacity by a fifth",
+          "source": "Illustrative transcript"
+        }
+      },
+      "overlay": null,
+      "transition_in": "whip",
+      "credit": null,
+      "backdrop": {
+        "kind": "image",
+        "src": "demo/skyline.jpg",
+        "dim": 0.45,
+        "blur": 6,
+        "camera": {
+          "move": "pan_right",
+          "start_scale": 1.14,
+          "end_scale": 1.14,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 72,
+          "event": "highlight",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "start_frame": 522,
+      "duration_frames": 111,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "ticker",
+        "props": {
+          "symbol": "NWFT",
+          "name": "Northwind Freight Co. (fictional)",
+          "price": 18.42,
+          "change": -6.11,
+          "change_pct": -24.9,
+          "points": [
+            24.53,
+            24.9,
+            24.4,
+            24.7,
+            23.9,
+            23.1,
+            21.6,
+            20.2,
+            19.6,
+            18.9,
+            19.3,
+            18.42
+          ],
+          "date": "Close · April 25",
+          "source": "Illustrative price data"
+        }
+      },
+      "overlay": null,
+      "transition_in": "hard_cut",
+      "credit": null,
+      "backdrop": {
+        "kind": "image",
+        "src": "demo/bokeh.jpg",
+        "dim": 0.45,
+        "blur": 4,
+        "camera": {
+          "move": "push_in",
+          "start_scale": 1.0,
+          "end_scale": 1.1,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 50,
+          "event": "land",
+          "target": null
+        },
+        {
+          "frame": 50,
+          "event": "hit",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "start_frame": 633,
+      "duration_frames": 150,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "route_map",
+        "props": {
+          "kicker": "Core network",
+          "title": "Three of five lanes, suspended",
+          "map_src": "demo/mapplate.jpg",
+          "points": [
+            {
+              "x": 0.3,
+              "y": 0.62,
+              "label": "Port Alder"
+            },
+            {
+              "x": 0.55,
+              "y": 0.42,
+              "label": "Kestrel Bay"
+            },
+            {
+              "x": 0.8,
+              "y": 0.3,
+              "label": "Marlow Point"
+            },
+            {
+              "x": 0.7,
+              "y": 0.75,
+              "label": "Isle Varn"
+            },
+            {
+              "x": 0.14,
+              "y": 0.38,
+              "label": "Southgate"
+            }
+          ],
+          "routes": [
+            {
+              "from": 0,
+              "to": 1
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "tone": "negative",
+              "dashed": true
+            },
+            {
+              "from": 1,
+              "to": 3,
+              "tone": "negative",
+              "dashed": true
+            },
+            {
+              "from": 0,
+              "to": 4,
+              "tone": "negative",
+              "dashed": true
+            }
+          ],
+          "region_label": "Invented geography · demo",
+          "source": "Network: fictional"
+        }
+      },
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": null,
+      "backdrop": null,
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 16,
+          "event": "reveal",
+          "target": "0"
+        },
+        {
+          "frame": 48,
+          "event": "reveal",
+          "target": "1"
+        },
+        {
+          "frame": 58,
+          "event": "reveal",
+          "target": "2"
+        },
+        {
+          "frame": 78,
+          "event": "reveal",
+          "target": "3"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "start_frame": 783,
+      "duration_frames": 105,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "headline",
+        "props": {
+          "style": "wire",
+          "publication": "Harbor Business Wire",
+          "date": "12 MAR 2024 · 09:41 UTC",
+          "headline": "Northwind Freight suspends dividend, seeks emergency credit line",
+          "deck": "Carrier in talks with lenders; shares halted pending announcement.",
+          "highlight": "emergency credit line",
+          "source": "Illustrative wire item · fictional agency"
+        }
+      },
+      "overlay": null,
+      "transition_in": "whip",
+      "credit": null,
+      "backdrop": {
+        "kind": "video",
+        "src": "demo/harbor-drift.mp4",
+        "dim": 0.7,
+        "blur": 10,
+        "camera": {
+          "move": "push_in",
+          "start_scale": 1.0,
+          "end_scale": 1.08,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 66,
+          "event": "highlight",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "start_frame": 888,
+      "duration_frames": 96,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "big_number",
+        "props": {
+          "kicker": "Debt maturing",
+          "value": 2.4,
+          "prefix": "$",
+          "suffix": "B",
+          "label": "due within eighteen months",
+          "context": "More than the company's entire market value.",
+          "source": "Illustrative figure"
+        }
+      },
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": null,
+      "backdrop": {
+        "kind": "image",
+        "src": "demo/desert.jpg",
+        "dim": 0.68,
+        "blur": 6,
+        "camera": {
+          "move": "pull_out",
+          "start_scale": 1.12,
+          "end_scale": 1.0,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 32,
+          "event": "land",
+          "target": null
+        },
+        {
+          "frame": 32,
+          "event": "hit",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "start_frame": 984,
+      "duration_frames": 105,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "news_card",
+        "props": {
+          "kind": "post",
+          "speaker": "M. Reyes",
+          "role": "Independent freight analyst",
+          "outlet": "public post",
+          "date": "9:12 AM · Apr 26, 2024",
+          "text": "If Northwind can't refinance by Q3, the whole Pacific lane network reprices overnight. Every importer on those routes should be hedging now.",
+          "highlight": "reprices overnight"
+        }
+      },
+      "overlay": null,
+      "transition_in": "hard_cut",
+      "credit": null,
+      "backdrop": {
+        "kind": "image",
+        "src": "demo/bokeh.jpg",
+        "dim": 0.62,
+        "blur": 12,
+        "camera": {
+          "move": "pan_left",
+          "start_scale": 1.12,
+          "end_scale": 1.12,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 71,
+          "event": "highlight",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "start_frame": 1089,
+      "duration_frames": 102,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "bullet_list",
+        "props": {
+          "kicker": "The options",
+          "title": "Three ways out",
+          "items": [
+            {
+              "text": "Sell the terminal stake",
+              "detail": "Fast cash, but it gives up the best asset"
+            },
+            {
+              "text": "Merge with a rival",
+              "detail": "If anyone will take the debt"
+            },
+            {
+              "text": "Ask lenders for time",
+              "detail": "And hope rates recover first"
+            }
+          ]
+        }
+      },
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": null,
+      "backdrop": {
+        "kind": "image",
+        "src": "demo/harbor.jpg",
+        "dim": 0.58,
+        "blur": 12,
+        "camera": {
+          "move": "push_in",
+          "start_scale": 1.0,
+          "end_scale": 1.08,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 36,
+          "event": "reveal",
+          "target": "0"
+        },
+        {
+          "frame": 46,
+          "event": "reveal",
+          "target": "1"
+        },
+        {
+          "frame": 65,
+          "event": "reveal",
+          "target": "2"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "start_frame": 1191,
+      "duration_frames": 66,
+      "kind": "video",
+      "src": "demo/harbor-drift.mp4",
+      "camera": {
+        "move": "push_in",
+        "start_scale": 1.0,
+        "end_scale": 1.5,
+        "ease": "easeIn"
+      },
+      "graphic": null,
+      "overlay": null,
+      "transition_in": "whip",
+      "credit": null,
+      "backdrop": null,
+      "graphic_overlays": [
+        {
+          "component": "number_callout",
+          "start_frame": 4,
+          "props": {
+            "value": 21,
+            "suffix": " days",
+            "label": "until the first payment falls due",
+            "position": "left",
+            "tone": "negative"
+          }
+        }
+      ],
+      "sync": [
+        {
+          "frame": 43,
+          "event": "land",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "start_frame": 1257,
+      "duration_frames": 105,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "headline",
+        "props": {
+          "style": "web",
+          "publication": "The Freight Desk",
+          "date": "April 27, 2024",
+          "byline": "Analysis",
+          "headline": "What Northwind's crisis means for every importer",
+          "deck": "Shipping costs are about to swing again. Here is who pays, and when.",
+          "highlight": "every importer"
+        }
+      },
+      "overlay": null,
+      "transition_in": "dip_to_black",
+      "credit": null,
+      "backdrop": {
+        "kind": "image",
+        "src": "demo/skyline.jpg",
+        "dim": 0.62,
+        "blur": 8,
+        "camera": {
+          "move": "push_in",
+          "start_scale": 1.0,
+          "end_scale": 1.08,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 57,
+          "event": "highlight",
+          "target": null
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_frame": 8,
+      "end_frame": 124,
+      "text": "The warning came in March: record losses, and rates in free fall.",
+      "words": [
+        {
+          "text": "The",
+          "start_frame": 8,
+          "end_frame": 16
+        },
+        {
+          "text": "warning",
+          "start_frame": 16,
+          "end_frame": 27
+        },
+        {
+          "text": "came",
+          "start_frame": 27,
+          "end_frame": 36
+        },
+        {
+          "text": "in",
+          "start_frame": 36,
+          "end_frame": 44
+        },
+        {
+          "text": "March:",
+          "start_frame": 44,
+          "end_frame": 54
+        },
+        {
+          "text": "record",
+          "start_frame": 54,
+          "end_frame": 65
+        },
+        {
+          "text": "losses,",
+          "start_frame": 65,
+          "end_frame": 76
+        },
+        {
+          "text": "and",
+          "start_frame": 76,
+          "end_frame": 84
+        },
+        {
+          "text": "rates",
+          "start_frame": 84,
+          "end_frame": 94
+        },
+        {
+          "text": "in",
+          "start_frame": 94,
+          "end_frame": 101
+        },
+        {
+          "text": "free",
+          "start_frame": 101,
+          "end_frame": 110
+        },
+        {
+          "text": "fall.",
+          "start_frame": 110,
+          "end_frame": 120
+        }
+      ]
+    },
+    {
+      "start_frame": 134,
+      "end_frame": 244,
+      "text": "Its chief executive had watched spot rates fall forty-one percent in ten weeks.",
+      "words": [
+        {
+          "text": "Its",
+          "start_frame": 134,
+          "end_frame": 141
+        },
+        {
+          "text": "chief",
+          "start_frame": 141,
+          "end_frame": 149
+        },
+        {
+          "text": "executive",
+          "start_frame": 149,
+          "end_frame": 159
+        },
+        {
+          "text": "had",
+          "start_frame": 159,
+          "end_frame": 166
+        },
+        {
+          "text": "watched",
+          "start_frame": 166,
+          "end_frame": 176
+        },
+        {
+          "text": "spot",
+          "start_frame": 176,
+          "end_frame": 183
+        },
+        {
+          "text": "rates",
+          "start_frame": 183,
+          "end_frame": 191
+        },
+        {
+          "text": "fall",
+          "start_frame": 191,
+          "end_frame": 198
+        },
+        {
+          "text": "forty-one",
+          "start_frame": 198,
+          "end_frame": 209
+        },
+        {
+          "text": "percent",
+          "start_frame": 209,
+          "end_frame": 218
+        },
+        {
+          "text": "in",
+          "start_frame": 218,
+          "end_frame": 225
+        },
+        {
+          "text": "ten",
+          "start_frame": 225,
+          "end_frame": 231
+        },
+        {
+          "text": "weeks.",
+          "start_frame": 231,
+          "end_frame": 240
+        }
+      ]
+    },
+    {
+      "start_frame": 254,
+      "end_frame": 394,
+      "text": "Buried on page thirty-seven was one sentence: it may not have the cash to survive.",
+      "words": [
+        {
+          "text": "Buried",
+          "start_frame": 254,
+          "end_frame": 264
+        },
+        {
+          "text": "on",
+          "start_frame": 264,
+          "end_frame": 271
+        },
+        {
+          "text": "page",
+          "start_frame": 271,
+          "end_frame": 280
+        },
+        {
+          "text": "thirty-seven",
+          "start_frame": 280,
+          "end_frame": 295
+        },
+        {
+          "text": "was",
+          "start_frame": 295,
+          "end_frame": 303
+        },
+        {
+          "text": "one",
+          "start_frame": 303,
+          "end_frame": 311
+        },
+        {
+          "text": "sentence:",
+          "start_frame": 311,
+          "end_frame": 323
+        },
+        {
+          "text": "it",
+          "start_frame": 323,
+          "end_frame": 330
+        },
+        {
+          "text": "may",
+          "start_frame": 330,
+          "end_frame": 338
+        },
+        {
+          "text": "not",
+          "start_frame": 338,
+          "end_frame": 346
+        },
+        {
+          "text": "have",
+          "start_frame": 346,
+          "end_frame": 355
+        },
+        {
+          "text": "the",
+          "start_frame": 355,
+          "end_frame": 362
+        },
+        {
+          "text": "cash",
+          "start_frame": 362,
+          "end_frame": 371
+        },
+        {
+          "text": "to",
+          "start_frame": 371,
+          "end_frame": 378
+        },
+        {
+          "text": "survive.",
+          "start_frame": 378,
+          "end_frame": 390
+        }
+      ]
+    },
+    {
+      "start_frame": 404,
+      "end_frame": 520,
+      "text": "On the call, she said it plainly: capacity, cut by a fifth.",
+      "words": [
+        {
+          "text": "On",
+          "start_frame": 404,
+          "end_frame": 412
+        },
+        {
+          "text": "the",
+          "start_frame": 412,
+          "end_frame": 420
+        },
+        {
+          "text": "call,",
+          "start_frame": 420,
+          "end_frame": 430
+        },
+        {
+          "text": "she",
+          "start_frame": 430,
+          "end_frame": 438
+        },
+        {
+          "text": "said",
+          "start_frame": 438,
+          "end_frame": 448
+        },
+        {
+          "text": "it",
+          "start_frame": 448,
+          "end_frame": 455
+        },
+        {
+          "text": "plainly:",
+          "start_frame": 455,
+          "end_frame": 468
+        },
+        {
+          "text": "capacity,",
+          "start_frame": 468,
+          "end_frame": 481
+        },
+        {
+          "text": "cut",
+          "start_frame": 481,
+          "end_frame": 489
+        },
+        {
+          "text": "by",
+          "start_frame": 489,
+          "end_frame": 497
+        },
+        {
+          "text": "a",
+          "start_frame": 497,
+          "end_frame": 504
+        },
+        {
+          "text": "fifth.",
+          "start_frame": 504,
+          "end_frame": 514
+        }
+      ]
+    },
+    {
+      "start_frame": 530,
+      "end_frame": 631,
+      "text": "The stock closed at eighteen forty-two, down a quarter in a day.",
+      "words": [
+        {
+          "text": "The",
+          "start_frame": 530,
+          "end_frame": 537
+        },
+        {
+          "text": "stock",
+          "start_frame": 537,
+          "end_frame": 546
+        },
+        {
+          "text": "closed",
+          "start_frame": 546,
+          "end_frame": 555
+        },
+        {
+          "text": "at",
+          "start_frame": 555,
+          "end_frame": 561
+        },
+        {
+          "text": "eighteen",
+          "start_frame": 561,
+          "end_frame": 572
+        },
+        {
+          "text": "forty-two,",
+          "start_frame": 572,
+          "end_frame": 584
+        },
+        {
+          "text": "down",
+          "start_frame": 584,
+          "end_frame": 591
+        },
+        {
+          "text": "a",
+          "start_frame": 591,
+          "end_frame": 597
+        },
+        {
+          "text": "quarter",
+          "start_frame": 597,
+          "end_frame": 607
+        },
+        {
+          "text": "in",
+          "start_frame": 607,
+          "end_frame": 613
+        },
+        {
+          "text": "a",
+          "start_frame": 613,
+          "end_frame": 619
+        },
+        {
+          "text": "day.",
+          "start_frame": 619,
+          "end_frame": 627
+        }
+      ]
+    },
+    {
+      "start_frame": 641,
+      "end_frame": 761,
+      "text": "Its main lane survived. Three others were suspended within a month.",
+      "words": [
+        {
+          "text": "Its",
+          "start_frame": 641,
+          "end_frame": 649
+        },
+        {
+          "text": "main",
+          "start_frame": 649,
+          "end_frame": 659
+        },
+        {
+          "text": "lane",
+          "start_frame": 659,
+          "end_frame": 668
+        },
+        {
+          "text": "survived.",
+          "start_frame": 668,
+          "end_frame": 681
+        },
+        {
+          "text": "Three",
+          "start_frame": 681,
+          "end_frame": 691
+        },
+        {
+          "text": "others",
+          "start_frame": 691,
+          "end_frame": 702
+        },
+        {
+          "text": "were",
+          "start_frame": 702,
+          "end_frame": 711
+        },
+        {
+          "text": "suspended",
+          "start_frame": 711,
+          "end_frame": 724
+        },
+        {
+          "text": "within",
+          "start_frame": 724,
+          "end_frame": 735
+        },
+        {
+          "text": "a",
+          "start_frame": 735,
+          "end_frame": 742
+        },
+        {
+          "text": "month.",
+          "start_frame": 742,
+          "end_frame": 753
+        }
+      ]
+    },
+    {
+      "start_frame": 791,
+      "end_frame": 886,
+      "text": "Then the wire flashed: dividend gone, emergency credit sought.",
+      "words": [
+        {
+          "text": "Then",
+          "start_frame": 791,
+          "end_frame": 800
+        },
+        {
+          "text": "the",
+          "start_frame": 800,
+          "end_frame": 807
+        },
+        {
+          "text": "wire",
+          "start_frame": 807,
+          "end_frame": 816
+        },
+        {
+          "text": "flashed:",
+          "start_frame": 816,
+          "end_frame": 828
+        },
+        {
+          "text": "dividend",
+          "start_frame": 828,
+          "end_frame": 839
+        },
+        {
+          "text": "gone,",
+          "start_frame": 839,
+          "end_frame": 849
+        },
+        {
+          "text": "emergency",
+          "start_frame": 849,
+          "end_frame": 861
+        },
+        {
+          "text": "credit",
+          "start_frame": 861,
+          "end_frame": 871
+        },
+        {
+          "text": "sought.",
+          "start_frame": 871,
+          "end_frame": 882
+        }
+      ]
+    },
+    {
+      "start_frame": 896,
+      "end_frame": 982,
+      "text": "Two point four billion dollars, due within eighteen months.",
+      "words": [
+        {
+          "text": "Two",
+          "start_frame": 896,
+          "end_frame": 903
+        },
+        {
+          "text": "point",
+          "start_frame": 903,
+          "end_frame": 912
+        },
+        {
+          "text": "four",
+          "start_frame": 912,
+          "end_frame": 920
+        },
+        {
+          "text": "billion",
+          "start_frame": 920,
+          "end_frame": 930
+        },
+        {
+          "text": "dollars,",
+          "start_frame": 930,
+          "end_frame": 941
+        },
+        {
+          "text": "due",
+          "start_frame": 941,
+          "end_frame": 948
+        },
+        {
+          "text": "within",
+          "start_frame": 948,
+          "end_frame": 957
+        },
+        {
+          "text": "eighteen",
+          "start_frame": 957,
+          "end_frame": 968
+        },
+        {
+          "text": "months.",
+          "start_frame": 968,
+          "end_frame": 978
+        }
+      ]
+    },
+    {
+      "start_frame": 992,
+      "end_frame": 1087,
+      "text": "Analysts warned the whole network could reprice overnight.",
+      "words": [
+        {
+          "text": "Analysts",
+          "start_frame": 992,
+          "end_frame": 1004
+        },
+        {
+          "text": "warned",
+          "start_frame": 1004,
+          "end_frame": 1015
+        },
+        {
+          "text": "the",
+          "start_frame": 1015,
+          "end_frame": 1024
+        },
+        {
+          "text": "whole",
+          "start_frame": 1024,
+          "end_frame": 1034
+        },
+        {
+          "text": "network",
+          "start_frame": 1034,
+          "end_frame": 1045
+        },
+        {
+          "text": "could",
+          "start_frame": 1045,
+          "end_frame": 1055
+        },
+        {
+          "text": "reprice",
+          "start_frame": 1055,
+          "end_frame": 1067
+        },
+        {
+          "text": "overnight.",
+          "start_frame": 1067,
+          "end_frame": 1081
+        }
+      ]
+    },
+    {
+      "start_frame": 1097,
+      "end_frame": 1189,
+      "text": "Three ways out: sell, merge, or beg for time.",
+      "words": [
+        {
+          "text": "Three",
+          "start_frame": 1097,
+          "end_frame": 1107
+        },
+        {
+          "text": "ways",
+          "start_frame": 1107,
+          "end_frame": 1116
+        },
+        {
+          "text": "out:",
+          "start_frame": 1116,
+          "end_frame": 1125
+        },
+        {
+          "text": "sell,",
+          "start_frame": 1125,
+          "end_frame": 1135
+        },
+        {
+          "text": "merge,",
+          "start_frame": 1135,
+          "end_frame": 1146
+        },
+        {
+          "text": "or",
+          "start_frame": 1146,
+          "end_frame": 1154
+        },
+        {
+          "text": "beg",
+          "start_frame": 1154,
+          "end_frame": 1162
+        },
+        {
+          "text": "for",
+          "start_frame": 1162,
+          "end_frame": 1171
+        },
+        {
+          "text": "time.",
+          "start_frame": 1171,
+          "end_frame": 1181
+        }
+      ]
+    },
+    {
+      "start_frame": 1199,
+      "end_frame": 1255,
+      "text": "And the clock was running: twenty-one days.",
+      "words": [
+        {
+          "text": "And",
+          "start_frame": 1199,
+          "end_frame": 1205
+        },
+        {
+          "text": "the",
+          "start_frame": 1205,
+          "end_frame": 1211
+        },
+        {
+          "text": "clock",
+          "start_frame": 1211,
+          "end_frame": 1218
+        },
+        {
+          "text": "was",
+          "start_frame": 1218,
+          "end_frame": 1225
+        },
+        {
+          "text": "running:",
+          "start_frame": 1225,
+          "end_frame": 1234
+        },
+        {
+          "text": "twenty-one",
+          "start_frame": 1234,
+          "end_frame": 1244
+        },
+        {
+          "text": "days.",
+          "start_frame": 1244,
+          "end_frame": 1251
+        }
+      ]
+    },
+    {
+      "start_frame": 1265,
+      "end_frame": 1360,
+      "text": "So what does it mean for every importer? That's next.",
+      "words": [
+        {
+          "text": "So",
+          "start_frame": 1265,
+          "end_frame": 1272
+        },
+        {
+          "text": "what",
+          "start_frame": 1272,
+          "end_frame": 1281
+        },
+        {
+          "text": "does",
+          "start_frame": 1281,
+          "end_frame": 1290
+        },
+        {
+          "text": "it",
+          "start_frame": 1290,
+          "end_frame": 1297
+        },
+        {
+          "text": "mean",
+          "start_frame": 1297,
+          "end_frame": 1306
+        },
+        {
+          "text": "for",
+          "start_frame": 1306,
+          "end_frame": 1314
+        },
+        {
+          "text": "every",
+          "start_frame": 1314,
+          "end_frame": 1323
+        },
+        {
+          "text": "importer?",
+          "start_frame": 1323,
+          "end_frame": 1336
+        },
+        {
+          "text": "That's",
+          "start_frame": 1336,
+          "end_frame": 1346
+        },
+        {
+          "text": "next.",
+          "start_frame": 1346,
+          "end_frame": 1356
+        }
+      ]
+    }
+  ],
+  "burn_in_captions": true,
+  "caption_style": "word_highlight",
+  "texture": {
+    "grain": 0.07,
+    "vignette": 0.4,
+    "drift": true,
+    "motion_blur": true
+  },
+  "audio": [
+    {
+      "src": "demo/music-bed.m4a",
+      "start_frame": 0,
+      "volume": 0.5
+    }
+  ]
+}

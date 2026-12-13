@@ -1,0 +1,94 @@
+{
+ "total": 2,
+ "totalHits": 2,
+ "hits": [
+  {
+   "id": 9000301,
+   "pageURL": "https://pixabay.com/videos/synthetic-fixture-airport-9000301/",
+   "type": "film",
+   "tags": "airport, terminal, night, travel",
+   "duration": 21,
+   "videos": {
+    "large": {
+     "url": "https://cdn.pixabay.com/video/2026/01/01/9000301-synthetic-fixture_large.mp4",
+     "width": 3840,
+     "height": 2160,
+     "size": 16588800,
+     "thumbnail": "https://cdn.pixabay.com/video/2026/01/01/9000301-synthetic-fixture_large.jpg"
+    },
+    "medium": {
+     "url": "https://cdn.pixabay.com/video/2026/01/01/9000301-synthetic-fixture_medium.mp4",
+     "width": 1920,
+     "height": 1080,
+     "size": 4147200,
+     "thumbnail": "https://cdn.pixabay.com/video/2026/01/01/9000301-synthetic-fixture_medium.jpg"
+    },
+    "small": {
+     "url": "https://cdn.pixabay.com/video/2026/01/01/9000301-synthetic-fixture_small.mp4",
+     "width": 1280,
+     "height": 720,
+     "size": 1843200,
+     "thumbnail": "https://cdn.pixabay.com/video/2026/01/01/9000301-synthetic-fixture_small.jpg"
+    },
+    "tiny": {
+     "url": "https://cdn.pixabay.com/video/2026/01/01/9000301-synthetic-fixture_tiny.mp4",
+     "width": 640,
+     "height": 360,
+     "size": 460800,
+     "thumbnail": "https://cdn.pixabay.com/video/2026/01/01/9000301-synthetic-fixture_tiny.jpg"
+    }
+   },
+   "views": 900,
+   "downloads": 400,
+   "likes": 15,
+   "comments": 1,
+   "user_id": 8000301,
+   "user": "synthetic_fixture_v0",
+   "userImageURL": ""
+  },
+  {
+   "id": 9000302,
+   "pageURL": "https://pixabay.com/videos/synthetic-fixture-airport-9000302/",
+   "type": "film",
+   "tags": "airport, passengers, escalator",
+   "duration": 15,
+   "videos": {
+    "large": {
+     "url": "https://cdn.pixabay.com/video/2026/01/01/9000302-synthetic-fixture_large.mp4",
+     "width": 3840,
+     "height": 2160,
+     "size": 16588800,
+     "thumbnail": "https://cdn.pixabay.com/video/2026/01/01/9000302-synthetic-fixture_large.jpg"
+    },
+    "medium": {
+     "url": "https://cdn.pixabay.com/video/2026/01/01/9000302-synthetic-fixture_medium.mp4",
+     "width": 1920,
+     "height": 1080,
+     "size": 4147200,
+     "thumbnail": "https://cdn.pixabay.com/video/2026/01/01/9000302-synthetic-fixture_medium.jpg"
+    },
+    "small": {
+     "url": "https://cdn.pixabay.com/video/2026/01/01/9000302-synthetic-fixture_small.mp4",
+     "width": 1280,
+     "height": 720,
+     "size": 1843200,
+     "thumbnail": "https://cdn.pixabay.com/video/2026/01/01/9000302-synthetic-fixture_small.jpg"
+    },
+    "tiny": {
+     "url": "https://cdn.pixabay.com/video/2026/01/01/9000302-synthetic-fixture_tiny.mp4",
+     "width": 640,
+     "height": 360,
+     "size": 460800,
+     "thumbnail": "https://cdn.pixabay.com/video/2026/01/01/9000302-synthetic-fixture_tiny.jpg"
+    }
+   },
+   "views": 900,
+   "downloads": 400,
+   "likes": 15,
+   "comments": 1,
+   "user_id": 8000302,
+   "user": "synthetic_fixture_v1",
+   "userImageURL": ""
+  }
+ ]
+}

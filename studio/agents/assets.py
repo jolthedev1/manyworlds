@@ -1,0 +1,343 @@
+"""Asset production: runs the router's jobs through the job queue and fills every beat's
+asset, ledger entry and generation record. Rejected assets are regenerated with new
+seeds up to the job's retry cap, then the beat falls back to a cheaper shot type."""
+
+from __future__ import annotations
+
+import hashlib
+import shutil
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from ..costlog import CostLog
+from ..jobqueue import Job, JobQueue
+from ..ledger import RightsLedger, new_id
+from ..parallax import render_parallax
+from ..providers.base import ImageProvider, VideoProvider
+from ..schemas.channel import ChannelBible
+from ..schemas.ledger import LedgerEntry, LicenseType
+from ..schemas.shotlist import Asset, Beat, CameraMove, Energy, Generation, Graphic, GraphicComponent, ShotList, ShotType
+from .archivist import LocalLibrary, find
+from .router import RoutePlan
+from .visual_qc import check_still
+
+
+def stable_seed(*parts) -> int:
+    """Seeds must be reproducible across runs (Python's hash() is not)."""
+    return int.from_bytes(hashlib.sha256("|".join(map(str, parts)).encode()).digest()[:4], "big") % (2**31)
+
+
+def fallback_graphic(beat: Beat) -> Graphic:
+    """Used when no real media fits and generated images aren't allowed: a clean
+    typographic card of the line being spoken."""
+    text = beat.text or beat.intent
+    return Graphic(component=GraphicComponent.quote, props={"text": text if len(text) <= 270 else text[:267] + "..."})
+
+
+@dataclass
+class AssetContext:
+    video_id: str
+    shotlist: ShotList
+    bible: ChannelBible
+    workdir: Path
+    images: ImageProvider
+    video: VideoProvider | None
+    ledger: RightsLedger
+    costs: CostLog
+    libraries: list[LocalLibrary]
+    fps: int = 30
+    seen_hashes: dict[str, int] = field(default_factory=dict)
+    log: list[str] = field(default_factory=list)
+    sourcing: object | None = None  # v1.2: studio.sourcing.agent.SourcingAgent (None = local library only)
+    fallbacks: list[dict] = field(default_factory=list)  # v1.2: every fallback with its reason
+    flags: dict[str, str] = field(default_factory=dict)  # v1.2: beat id -> what a person must do
+    style: object | None = None  # v1.3: studio.schemas.style.StyleCard (the property's artistic identity)
+    story: object | None = None  # v1.3: StoryContext
+    adapter: object | None = None  # v1.4: the property's active style LoRA (studio.schemas.lora.Adapter)
+    adapter_for_hero: bool = False  # hero stills use the card's hero model unless the adapter is trusted for them
+
+    def beat(self, beat_id: str) -> Beat:
+        return next(b for b in self.shotlist.beats if b.id == beat_id)
+
+
+def _owned(ctx: AssetContext, beat: Beat, uri: str, note: str) -> LedgerEntry:
+    return ctx.ledger.add(LedgerEntry(id=new_id(), video_id=ctx.video_id, beat_id=beat.id, asset_uri=uri,
+                                      source_name="studio", license_type=LicenseType.owned, notes=note))
+
+
+def _parallax(ctx: AssetContext, beat: Beat, still: Path, seed: int) -> Path:
+    clip = ctx.workdir / "clips" / f"{beat.id}.mp4"
+    render_parallax(still, clip, seconds=beat.duration + 0.5, fps=ctx.fps,
+                    direction="right" if seed % 2 else "left")
+    return clip
+
+
+def _do_coded(ctx: AssetContext, beat: Beat) -> dict:
+    uri = f"graphic://{beat.id}"
+    e = _owned(ctx, beat, uri, "coded motion graphic")
+    return {"uri": uri, "ledger_id": e.id, "source": "coded", "final_type": beat.shot.type.value}
+
+
+def style_prompt(bible: ChannelBible, query: str) -> tuple[str, str]:
+    """Per-channel look for generated images: the bible's visual style, never brands or real people."""
+    vs = bible.visual_style
+    prompt = f"{query}. {vs.image_prompt}"
+    negative = ", ".join(x for x in [vs.negative_prompt, *bible.banned_visuals] if x)
+    return prompt, negative
+
+
+def _do_generate_still(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "", query: str | None = None) -> dict:
+    prompt, negative = style_prompt(ctx.bible, query or beat.shot.prompt_or_query or beat.intent)
+    req, brief = None, None
+    if ctx.style is not None:  # v1.3: brief first, then the request the chosen model wants
+        from ..art.brief import brief_for
+        from ..art.prompts import compile_request
+        target = beat if not query else beat.model_copy(update={"shot": beat.shot.model_copy(update={"prompt_or_query": query})})
+        brief = brief_for(target, ctx.style, ctx.story)
+        hero = beat.shot.type == ShotType.ai_i2v or beat.energy == Energy.hold or beat.role.value in ("hook", "payoff")
+        adapter = ctx.adapter if (ctx.adapter is not None and (not hero or ctx.adapter_for_hero)) else None
+        req = compile_request(brief, ctx.style, "hero_still" if hero else "bulk_still", adapter=adapter)
+        prompt = req.prompt
+    for attempt in range(job["max_retries"]):
+        seed = stable_seed(ctx.video_id, beat.id, tag, attempt)
+        out = ctx.workdir / "stills" / f"{beat.id}{tag}_a{attempt}.jpg"
+        if req is not None and hasattr(ctx.images, "generate_request"):
+            g = ctx.images.generate_request(req, out, seed=seed)
+        else:
+            g = ctx.images.generate(prompt, out, width=1920, height=1080, seed=seed, negative_prompt=negative,
+                                    style=beat.shot.style_ref)
+        if brief is not None:
+            g.generation.params = {**g.generation.params, "style": ctx.style.id, "brief": brief.model_dump(),
+                                   "planned_endpoint": req.endpoint, "planned_usd": req.est_usd,
+                                   **({"adapter": adapter.ref} if adapter is not None else {})}
+        ctx.costs.log(video_id=ctx.video_id, agent="generation", provider=g.generation.provider,
+                      model=g.generation.model, unit="image", quantity=1, usd=g.cost_usd, beat=beat.id)
+        qc = check_still(beat.id, g.path, seen_hashes=ctx.seen_hashes, intent=beat.intent)
+        if not qc.passed:
+            ctx.log.append(f"{beat.id}: still rejected ({'; '.join(qc.reasons)}), attempt {attempt + 1}")
+            continue
+        uri = str(g.path)
+        gen = g.generation
+        if not tag and (job.get("then_parallax") or beat.shot.camera.move == CameraMove.parallax):
+            uri = str(_parallax(ctx, beat, g.path, seed))
+        e = ctx.ledger.add(LedgerEntry(id=new_id(), video_id=ctx.video_id, beat_id=beat.id, asset_uri=uri,
+                                       source_name=gen.provider, license_type=LicenseType.generated,
+                                       license_detail=f"{gen.provider}/{gen.model} output",
+                                       notes=f"still {g.path.name}"))
+        return {"uri": uri, "ledger_id": e.id, "source": gen.provider, "cost_usd": g.cost_usd,
+                "generation": gen.model_dump(), "final_type": ShotType.ai_still.value}
+    return {"failed": "all generated stills rejected"}
+
+
+def _do_i2v(ctx: AssetContext, beat: Beat, job: dict) -> dict:
+    still = _do_generate_still(ctx, beat, {**job, "then_parallax": ctx.video is None})
+    if "failed" in still or ctx.video is None:
+        if "failed" not in still:
+            ctx.fallbacks.append({"beat": beat.id, "from": "ai_i2v", "to": "ai_still+parallax",
+                                  "reason": "no video provider (STUDIO_VIDEO/FAL_KEY not set)"})
+            beat.shot.type = ShotType.ai_still
+            return {**still, "note": "no video provider; still + parallax", "final_type": ShotType.ai_still.value}
+        return still
+    src = Path(still["uri"])
+    for attempt in range(job["max_retries"]):
+        seed = stable_seed(ctx.video_id, beat.id, "v", attempt)
+        out = ctx.workdir / "clips" / f"{beat.id}_i2v_a{attempt}.mp4"
+        try:
+            g = ctx.video.image_to_video(src, beat.shot.prompt_or_query, out, seconds=beat.duration + 0.5, seed=seed)
+        except Exception as exc:  # noqa: BLE001 - logged, then fall back
+            ctx.log.append(f"{beat.id}: image-to-video failed ({exc})")
+            break
+        ctx.costs.log(video_id=ctx.video_id, agent="generation", provider=g.generation.provider,
+                      model=g.generation.model, unit="video_second", quantity=beat.duration, usd=g.cost_usd,
+                      beat=beat.id)
+        e = ctx.ledger.add(LedgerEntry(id=new_id(), video_id=ctx.video_id, beat_id=beat.id, asset_uri=str(g.path),
+                                       source_name=g.generation.provider, license_type=LicenseType.generated,
+                                       license_detail=g.generation.model))
+        return {"uri": str(g.path), "ledger_id": e.id, "source": g.generation.provider, "cost_usd": g.cost_usd,
+                "generation": g.generation.model_dump(), "final_type": ShotType.ai_i2v.value}
+    clip = _parallax(ctx, beat, src, 0)
+    e = ctx.ledger.add(LedgerEntry(id=new_id(), video_id=ctx.video_id, beat_id=beat.id, asset_uri=str(clip),
+                                   source_name=still["source"], license_type=LicenseType.generated,
+                                   license_detail="still + parallax fallback"))
+    return {**still, "uri": str(clip), "ledger_id": e.id, "final_type": ShotType.ai_still.value}
+
+
+def fit_clip(src: Path, dest: Path, seconds: float, fps: int = 30, start: float | None = None) -> Path:
+    """A sourced video, cut to the beat: 1920x1080 fill, constant frame rate, no audio. Starts at
+    `start` (the editor's chosen window), else a little in (skips leaders and title cards); loops a
+    clip that is shorter than the beat. The clip's own sound is kept beside it as `<dest>.wav`."""
+    import json as _json
+    import subprocess
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(src)],
+                           capture_output=True, text=True)
+    try:
+        dur = float(_json.loads(probe.stdout)["format"]["duration"])
+    except (KeyError, ValueError):
+        dur = 0.0
+    need = seconds + 0.5
+    if start is None:
+        start = min(dur * 0.15, max(0.0, dur - need)) if dur else 0.0
+    start = max(0.0, min(start, max(0.0, dur - need))) if dur else 0.0
+    loop = ["-stream_loop", "-1"] if dur and dur < need else []
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{need:.2f}",
+                    "-vf", f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps={fps},format=yuv420p",
+                    "-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", str(dest)], check=True)
+    # authentic sound: keep the clip's own audio (if any) for the sound director; never mixed by default
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{need:.2f}",
+                    "-vn", "-ac", "2", "-ar", "48000", str(dest.with_suffix(".wav"))], capture_output=True)
+    return dest
+
+
+def _do_source_real(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "") -> dict:
+    kind = job.get("shot_type") or beat.shot.type.value
+    if ctx.sourcing is not None:  # the agent searches the library first, with reuse/dedupe rules
+        return _do_sourcing_agent(ctx, beat, job, tag=tag)
+    cand = find(ctx.libraries, job["query"], kind)
+    if cand is None:
+        return {"failed": f"no {kind} match for '{job['query']}'"}
+    dest = ctx.workdir / "sourced" / f"{beat.id}{tag}{cand.path.suffix}"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(cand.path, dest)
+    uri = str(dest)
+    if not tag and job.get("then_parallax"):
+        uri = str(_parallax(ctx, beat, dest, 1))
+    e = ctx.ledger.add(LedgerEntry(id=new_id(), video_id=ctx.video_id, beat_id=beat.id, asset_uri=uri,
+                                   source_url=cand.source_url, source_name=cand.source_name,
+                                   license_type=cand.license_type, license_detail=cand.license_detail,
+                                   attribution_text=cand.attribution_text, verified=cand.verified,
+                                   clip_seconds_used=beat.duration))
+    return {"uri": uri, "ledger_id": e.id, "source": cand.source_name, "match_score": cand.score,
+            "final_type": kind}
+
+
+def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "") -> dict:
+    """v1.2: the sourcing agent searches, ranks, downloads; the ledger entry is captured from it."""
+    target = beat
+    if tag:  # a backdrop: search for the backdrop's own subject; it is context, not evidence
+        from ..schemas.editorial import EditorialNote, MediaRole
+        target = beat.model_copy(deep=True)
+        target.id = beat.id + tag
+        target.shot.prompt_or_query = job["query"]
+        target.visual_cue = job["query"]
+        if target.editorial is not None:
+            target.editorial = EditorialNote(purposes=target.editorial.purposes, media_role=MediaRole.contextual,
+                                             subject=job["query"])
+    out = ctx.sourcing.source(target)
+    if out.status == "flagged":
+        ctx.flags[beat.id] = out.reason
+        return {"failed": out.reason, "flagged": True}
+    if out.status not in ("sourced", "library"):
+        return {"failed": f"sourcing: {out.reason}"}
+    src = Path(out.path)
+    is_video = src.suffix.lower() in (".mp4", ".mov", ".webm", ".ogv", ".mkv")
+    dest = ctx.workdir / "sourced" / f"{beat.id}{tag}{'.mp4' if is_video else src.suffix.lower()}"
+    clip_in, clip_why = None, None
+    if is_video:
+        from ..editorial.clips import best_window
+        w = best_window(src, beat.duration)
+        clip_in, clip_why = w.start, w.why
+        fit_clip(src, dest, beat.duration, ctx.fps, start=w.start)
+    else:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(src, dest)
+    uri = str(dest)
+    if not tag and not is_video and job.get("then_parallax"):
+        uri = str(_parallax(ctx, beat, dest, 1))
+    e = ctx.ledger.add(ctx.sourcing.ledger_entry(beat, out, uri, new_id()))
+    ctx.costs.log(video_id=ctx.video_id, agent="sourcing", provider=e.provider or "library",
+                  model=e.license_type.value, unit="asset", quantity=1, usd=0.0, beat=beat.id)
+    return {"uri": uri, "ledger_id": e.id, "source": e.source_name, "match_score": out.score,
+            "final_type": job.get("shot_type") or beat.shot.type.value, "sourced_by": out.status,
+            "depicts": out.depicts, "why": "; ".join(x for x in [out.why, clip_why] if x) or None, "clip_in": clip_in,
+            "source_audio": str(dest.with_suffix(".wav")) if is_video and dest.with_suffix(".wav").exists() else None}
+
+
+def _do_backdrop(ctx: AssetContext, beat: Beat, job: dict) -> dict:
+    """Media under a composited graphic: real media, else a stylised still, else none (flat)."""
+    bd = beat.shot.backdrop
+    if bd.type in (ShotType.stock, ShotType.editorial, ShotType.archival):
+        r = _do_source_real(ctx, beat, job, tag="_bg")
+        if "failed" not in r:
+            return r
+        ctx.log.append(f"{beat.id}: backdrop {r['failed']}")
+    if job.get("allow_generated", True) and (bd.type in (ShotType.ai_still, ShotType.ai_i2v)
+                                              or ShotType.ai_still.value in job.get("fallback", [])):
+        r = _do_generate_still(ctx, beat, job, tag="_bg", query=bd.query)
+        if "failed" not in r:
+            return r
+    ctx.log.append(f"{beat.id}: no backdrop; graphic renders on flat background")
+    return {"failed": "no backdrop"}
+
+
+def _with_fallback(ctx: AssetContext, beat: Beat, job: dict) -> dict:
+    kind = job["kind"]
+    if kind == "backdrop":
+        return _do_backdrop(ctx, beat, job)
+    res = {"coded_graphic": lambda: _do_coded(ctx, beat),
+           "generate_still": lambda: _do_generate_still(ctx, beat, job),
+           "generate_i2v": lambda: _do_i2v(ctx, beat, job),
+           "source_real": lambda: _do_source_real(ctx, beat, job)}[kind]()
+    if "failed" not in res:
+        return res
+    ctx.log.append(f"{beat.id}: {res['failed']}; trying fallback {job['fallback']}")
+    reason = res["failed"]
+    if not job.get("allow_generated", True):
+        reason += "; real entity: generated images not allowed"
+    frm = job.get("shot_type") or kind
+    for fb in job["fallback"]:
+        fb = ShotType(fb)
+        if fb in (ShotType.motion_graphic, ShotType.map):
+            ctx.fallbacks.append({"beat": beat.id, "from": frm, "to": fb.value, "reason": reason})
+            beat.shot.graphic = beat.shot.graphic or fallback_graphic(beat)
+            beat.shot.type = ShotType.motion_graphic
+            return {**_do_coded(ctx, beat), "fell_back_to": fb.value, "graphic": beat.shot.graphic.model_dump()}
+        if fb == ShotType.ai_still:
+            if not job.get("allow_generated", True):
+                continue
+            ctx.fallbacks.append({"beat": beat.id, "from": frm, "to": fb.value, "reason": reason})
+            r = _do_generate_still(ctx, beat, {**job, "then_parallax": True})
+            if "failed" not in r:
+                beat.shot.type = ShotType.ai_still
+                return {**r, "fell_back_to": fb.value}
+            frm, reason = fb.value, r["failed"]
+    raise RuntimeError(f"{beat.id}: no asset after fallbacks ({res['failed']})")
+
+
+def produce_assets(ctx: AssetContext, plan: RoutePlan, queue: JobQueue) -> ShotList:
+    for j in plan.jobs:
+        queue.enqueue(f"asset:{j.kind}", j.to_payload(), video_id=ctx.video_id, max_attempts=2)
+    results: dict[str, dict] = {}
+
+    backdrops: dict[str, dict] = {}
+
+    def handler(job: Job) -> dict:
+        beat = ctx.beat(job.payload["beat_id"])
+        r = _with_fallback(ctx, beat, job.payload)
+        (backdrops if job.payload["kind"] == "backdrop" else results)[beat.id] = r
+        return {k: v for k, v in r.items() if k != "generation"}
+
+    kinds = sorted({f"asset:{j.kind}" for j in plan.jobs})
+    queue.run({k: handler for k in kinds})
+    dead = [d for d in queue.dead() if d["video_id"] == ctx.video_id]
+    if dead:
+        raise RuntimeError(f"{len(dead)} asset jobs failed; first error:\n{dead[0]['error']}")
+    out = ctx.shotlist.model_copy(deep=True)
+    for b in out.beats:
+        r = results[b.id]
+        src_beat = ctx.beat(b.id)
+        b.shot = src_beat.shot.model_copy(deep=True)
+        b.asset = Asset(uri=r["uri"], source=r.get("source"), ledger_id=r["ledger_id"], cost_usd=r.get("cost_usd", 0.0),
+                        generation=Generation(**r["generation"]) if r.get("generation") else None,
+                        match_score=r.get("match_score"), depicts=r.get("depicts"), why=r.get("why"),
+                        clip_in=r.get("clip_in"), source_audio=r.get("source_audio"))
+        if b.id in ctx.flags:
+            b.needs_review = ctx.flags[b.id]
+        bd = backdrops.get(b.id)
+        if bd and "failed" not in bd and b.shot.type == ShotType.motion_graphic:
+            b.backdrop_asset = Asset(uri=bd["uri"], source=bd.get("source"), ledger_id=bd["ledger_id"],
+                                     cost_usd=bd.get("cost_usd", 0.0),
+                                     generation=Generation(**bd["generation"]) if bd.get("generation") else None,
+                                     match_score=bd.get("match_score"), depicts=bd.get("depicts"), why=bd.get("why"),
+                                     clip_in=bd.get("clip_in"))
+    return out

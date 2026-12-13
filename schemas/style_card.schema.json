@@ -1,0 +1,462 @@
+{
+  "$defs": {
+    "ConsistencyMechanism": {
+      "enum": [
+        "prompt_recipe",
+        "style_reference",
+        "pretrained_lora",
+        "custom_lora",
+        "character_sheet",
+        "post_process"
+      ],
+      "title": "ConsistencyMechanism",
+      "type": "string"
+    },
+    "GraphicsTreatment": {
+      "properties": {
+        "background": {
+          "description": "what graphics sit on: footage plate, paper texture, flat field ...",
+          "title": "Background",
+          "type": "string"
+        },
+        "accent": {
+          "title": "Accent",
+          "type": "string"
+        },
+        "accent_2": {
+          "title": "Accent 2",
+          "type": "string"
+        },
+        "negative": {
+          "title": "Negative",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "muted": {
+          "title": "Muted",
+          "type": "string"
+        },
+        "surface": {
+          "title": "Surface",
+          "type": "string"
+        },
+        "line_weight": {
+          "default": 3.0,
+          "description": "px at 1080p for chart lines and rules",
+          "title": "Line Weight",
+          "type": "number"
+        },
+        "corner_radius": {
+          "default": 6.0,
+          "title": "Corner Radius",
+          "type": "number"
+        },
+        "grain": {
+          "default": 0.05,
+          "maximum": 0.3,
+          "minimum": 0,
+          "title": "Grain",
+          "type": "number"
+        },
+        "motion": {
+          "default": "",
+          "description": "how graphics build: draw-on, slide, stamp, typewriter ...",
+          "title": "Motion",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "background",
+        "accent",
+        "accent_2",
+        "negative",
+        "text",
+        "muted",
+        "surface"
+      ],
+      "title": "GraphicsTreatment",
+      "type": "object"
+    },
+    "ModelChoice": {
+      "properties": {
+        "role": {
+          "description": "hero_still | bulk_still | edit | vector | text_in_image | i2v | cutout | depth",
+          "title": "Role",
+          "type": "string"
+        },
+        "endpoint": {
+          "description": "provider endpoint id, e.g. fal-ai/flux-2-pro",
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "family": {
+          "description": "prompt dialect: flux | recraft | ideogram | seedream | nano_banana | qwen_edit | gpt_image | kling | veo | hailuo | util",
+          "title": "Family",
+          "type": "string"
+        },
+        "est_usd": {
+          "description": "per image, or per 5 s clip for i2v",
+          "minimum": 0,
+          "title": "Est Usd",
+          "type": "number"
+        },
+        "why": {
+          "default": "",
+          "title": "Why",
+          "type": "string"
+        },
+        "verify": {
+          "default": true,
+          "description": "price/licence from research, not yet confirmed live",
+          "title": "Verify",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "role",
+        "endpoint",
+        "family",
+        "est_usd"
+      ],
+      "title": "ModelChoice",
+      "type": "object"
+    },
+    "PromptRecipe": {
+      "properties": {
+        "style_prefix": {
+          "description": "what every image in this style shares, in the model's natural language",
+          "title": "Style Prefix",
+          "type": "string"
+        },
+        "subject_template": {
+          "default": "{subject}, {action}, {environment}",
+          "description": "subject relationship and action before camera jargon",
+          "title": "Subject Template",
+          "type": "string"
+        },
+        "palette_words": {
+          "default": "",
+          "title": "Palette Words",
+          "type": "string"
+        },
+        "light": {
+          "default": "",
+          "title": "Light",
+          "type": "string"
+        },
+        "texture": {
+          "default": "",
+          "title": "Texture",
+          "type": "string"
+        },
+        "avoid": {
+          "description": "things this style must not show",
+          "items": {
+            "type": "string"
+          },
+          "title": "Avoid",
+          "type": "array"
+        },
+        "camera": {
+          "default": "",
+          "description": "default framing / lens language for this style",
+          "title": "Camera",
+          "type": "string"
+        }
+      },
+      "required": [
+        "style_prefix"
+      ],
+      "title": "PromptRecipe",
+      "type": "object"
+    },
+    "ReferenceRecord": {
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "creator": {
+          "default": "",
+          "title": "Creator",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "medium": {
+          "default": "",
+          "title": "Medium",
+          "type": "string"
+        },
+        "rights": {
+          "default": "study only",
+          "description": "study only | licensed for conditioning | owned | public domain ...",
+          "title": "Rights",
+          "type": "string"
+        },
+        "positive": {
+          "default": true,
+          "description": "False marks a counterexample: what this style must not become",
+          "title": "Positive",
+          "type": "boolean"
+        },
+        "traits": {
+          "default": "",
+          "title": "Traits",
+          "type": "string"
+        },
+        "why_it_works": {
+          "default": "",
+          "title": "Why It Works",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "ReferenceRecord",
+      "type": "object"
+    },
+    "SoundCharacter": {
+      "properties": {
+        "music": {
+          "title": "Music",
+          "type": "string"
+        },
+        "sfx": {
+          "title": "Sfx",
+          "type": "string"
+        },
+        "ambience": {
+          "default": "",
+          "title": "Ambience",
+          "type": "string"
+        },
+        "silence": {
+          "default": "",
+          "title": "Silence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "music",
+        "sfx"
+      ],
+      "title": "SoundCharacter",
+      "type": "object"
+    },
+    "StyleFamily": {
+      "enum": [
+        "photographic",
+        "illustration",
+        "cartoon",
+        "craft",
+        "dimensional",
+        "anime",
+        "data"
+      ],
+      "title": "StyleFamily",
+      "type": "string"
+    },
+    "Typography": {
+      "properties": {
+        "heading": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "numeric": {
+          "title": "Numeric",
+          "type": "string"
+        },
+        "caption_preset": {
+          "description": "id of a caption preset (renderer captions presets)",
+          "title": "Caption Preset",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "heading",
+        "body",
+        "numeric",
+        "caption_preset"
+      ],
+      "title": "Typography",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "family": {
+      "$ref": "#/$defs/StyleFamily"
+    },
+    "summary": {
+      "description": "one paragraph: what it is and what it feels like to watch",
+      "title": "Summary",
+      "type": "string"
+    },
+    "audience_experience": {
+      "title": "Audience Experience",
+      "type": "string"
+    },
+    "suits": {
+      "description": "formats and subjects it serves well",
+      "items": {
+        "type": "string"
+      },
+      "title": "Suits",
+      "type": "array"
+    },
+    "media_strategy": {
+      "default": "balanced",
+      "description": "which modality usually leads with this style",
+      "title": "Media Strategy",
+      "type": "string"
+    },
+    "palette": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "named hex colours",
+      "title": "Palette",
+      "type": "object"
+    },
+    "composition": {
+      "default": "",
+      "title": "Composition",
+      "type": "string"
+    },
+    "camera_language": {
+      "default": "",
+      "title": "Camera Language",
+      "type": "string"
+    },
+    "characters": {
+      "default": "",
+      "description": "how people and recurring characters are drawn and kept consistent",
+      "title": "Characters",
+      "type": "string"
+    },
+    "motion": {
+      "default": "",
+      "description": "animation and motion principles",
+      "title": "Motion",
+      "type": "string"
+    },
+    "combining": {
+      "default": "",
+      "description": "how generated imagery, footage and graphics work together in this style",
+      "title": "Combining",
+      "type": "string"
+    },
+    "recipe": {
+      "$ref": "#/$defs/PromptRecipe"
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/ModelChoice"
+      },
+      "title": "Models",
+      "type": "array"
+    },
+    "consistency": {
+      "description": "in order of preference",
+      "items": {
+        "$ref": "#/$defs/ConsistencyMechanism"
+      },
+      "title": "Consistency",
+      "type": "array"
+    },
+    "lora_notes": {
+      "default": "",
+      "description": "pretrained LoRA options (with licence status) and when to train one",
+      "title": "Lora Notes",
+      "type": "string"
+    },
+    "typography": {
+      "$ref": "#/$defs/Typography"
+    },
+    "graphics": {
+      "$ref": "#/$defs/GraphicsTreatment"
+    },
+    "sound": {
+      "$ref": "#/$defs/SoundCharacter"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/ReferenceRecord"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "strengths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Strengths",
+      "type": "array"
+    },
+    "weaknesses": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Weaknesses",
+      "type": "array"
+    },
+    "est_usd_per_video": {
+      "default": 0.0,
+      "description": "direct generation cost for a ~10 min video, typical use",
+      "minimum": 0,
+      "title": "Est Usd Per Video",
+      "type": "number"
+    },
+    "parents": {
+      "description": "cards this one was blended or adapted from",
+      "items": {
+        "type": "string"
+      },
+      "title": "Parents",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "family",
+    "summary",
+    "audience_experience",
+    "recipe",
+    "typography",
+    "graphics",
+    "sound"
+  ],
+  "title": "StyleCard",
+  "type": "object"
+}

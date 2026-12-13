@@ -1,0 +1,70 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 217,
+  "params": {
+   "query": "(((text:airliner OR text:airliner OR text__reviews:airliner)(text:cockpit OR text:cockpit OR text__reviews:cockpit)) OR (text:&quot;airliner cockpit&quot; OR text:&quot;airliner cockpit&quot; OR text__reviews:&quot;airliner cockpit&quot;)) AND mediatype:movies AND licenseurl:*publicdomain*",
+   "qin": "(airliner cockpit) AND mediatype:(movies) AND licenseurl:(*publicdomain*)",
+   "fields": "identifier,title,description,creator,date,year,subject,licenseurl,mediatype,collection,runtime",
+   "wt": "json",
+   "rows": 8,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 1,
+  "start": 0,
+  "docs": [
+   {
+    "collection": [
+     "prelinger",
+     "fav-jimdelaney",
+     "fav-meteorof1",
+     "fav-brettservice",
+     "fav-david_galvan199",
+     "fav-scott_thomas205",
+     "fav-bob_rhubart",
+     "fav-sgtremp",
+     "fav-iamrivers",
+     "fav-chrsmrls",
+     "fav-price_tags_are_art_",
+     "fav-virginie_lovisone",
+     "fav-haroldhecuba",
+     "fav-vaporiseup",
+     "fav-jlgno6",
+     "fav-nathan_mcginty",
+     "fav-joel_vanantwerp",
+     "fav-ronwormser",
+     "fav-dale_campo",
+     "fav-andy_f",
+     "fav-cgoerke",
+     "fav-julien_durand",
+     "fav-rr1955",
+     "fav-sciencefictionfan2008",
+     "fav-tankertoad",
+     "fav-jem_t",
+     "fav-jajf",
+     "fav-maaaaaaaad",
+     "fav-libertyw",
+     "fav-vintidois",
+     "fav-jralphs",
+     "fav-maxwell_hauser",
+     "fav-ali_emamizadeh"
+    ],
+    "creator": "Fairbanks (Jerry) Productions",
+    "date": "1953-01-01T00:00:00Z",
+    "description": "TV host Arthur Godfrey takes controls of a passenger plane to demonstrate airline operations.",
+    "identifier": "Flyingwi1953",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "mediatype": "movies",
+    "runtime": "23:18",
+    "subject": [
+     "Aviation: Commercial",
+     "Transportation: Air"
+    ],
+    "title": "Flying with Arthur Godfrey (Part I)",
+    "year": 1953
+   }
+  ]
+ }
+}

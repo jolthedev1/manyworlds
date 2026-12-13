@@ -1,0 +1,179 @@
+{
+  "id": "cinematic-documentary",
+  "name": "Cinematic documentary",
+  "family": "photographic",
+  "summary": "Real footage and archival evidence carry the story; generated stills only reconstruct what no camera caught (a boardroom at 2 a.m., an empty 1970s terminal), graded to sit seamlessly beside the footage. Editorial data graphics are composited over dimmed footage, never on flat slides. Feels like a premium streaming business documentary.",
+  "audience_experience": "Credible, tense, grown-up: the viewer feels they are seeing the real thing and being let in on how it really works.",
+  "suits": [
+    "business and finance deep dives",
+    "corporate histories",
+    "modern history",
+    "investigations"
+  ],
+  "media_strategy": "authentic_led",
+  "palette": {
+    "shadow": "#0E0F12",
+    "midtone": "#2B3A42",
+    "teal": "#4FA3A5",
+    "amber": "#E8B44A",
+    "paper": "#F3F1EA",
+    "alarm": "#D9614C"
+  },
+  "composition": "Strong single subject, lots of negative space on one third for lower thirds and callouts; foreground occlusion (glass, doorframes) for depth; symmetry for institutions, off-balance for crisis.",
+  "camera_language": "Slow push-ins on evidence and faces; lateral drifts on establishing shots; locked-off holds on reveals; handheld micro-motion only for present-day reportage. 35-50mm equivalent, shallow depth for reconstructions.",
+  "characters": "Real people appear only in licensed footage/photos. Reconstructions show anonymous figures from behind, in silhouette or out of focus; never a recognisable face or a real brand.",
+  "motion": "Ken Burns and depth-parallax on stills (small amplitude), i2v only on hero reconstructions (cold open, act breaks), graphics draw on with the narration.",
+  "combining": "Footage establishes; documents and numbers are composited over the same footage dimmed 50-65%; generated reconstructions are graded with the footage LUT, given grain and slight halation so they don't look cleaner than the real material; never mix a glossy AI still next to grainy archive without grading.",
+  "recipe": {
+    "style_prefix": "documentary photograph, natural available light, 35mm lens, shallow depth of field, realistic textures and imperfections, editorial photojournalism",
+    "subject_template": "{subject}, {action}, {environment}",
+    "palette_words": "muted teal shadows, warm amber practical lights",
+    "light": "motivated practical light, low-key, soft falloff",
+    "texture": "fine film grain, slight halation on highlights",
+    "avoid": [
+      "text",
+      "logos",
+      "brand liveries",
+      "recognisable real people",
+      "glossy CGI look",
+      "oversaturated colour",
+      "fisheye"
+    ],
+    "camera": "eye-level or slightly low, 35mm, subject on a third"
+  },
+  "models": [
+    {
+      "role": "hero_still",
+      "endpoint": "fal-ai/flux-2-pro",
+      "family": "flux",
+      "est_usd": 0.045,
+      "why": "best photoreal/cinematic control at 1080p",
+      "verify": true
+    },
+    {
+      "role": "bulk_still",
+      "endpoint": "blackforestlabs/flux-3.1/text-to-image",
+      "family": "flux",
+      "est_usd": 0.03,
+      "why": "cheapest frontier photoreal at 1K; upscale if needed",
+      "verify": true
+    },
+    {
+      "role": "edit",
+      "endpoint": "fal-ai/nano-banana-2/edit",
+      "family": "nano_banana",
+      "est_usd": 0.08,
+      "why": "targeted fixes and same-scene variations from a reference",
+      "verify": true
+    },
+    {
+      "role": "i2v",
+      "endpoint": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+      "family": "kling",
+      "est_usd": 0.35,
+      "why": "value hero clip, holds photoreal detail",
+      "verify": true
+    },
+    {
+      "role": "i2v_premium",
+      "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+      "family": "veo",
+      "est_usd": 0.5,
+      "why": "most documentary-real motion when budget allows",
+      "verify": true
+    },
+    {
+      "role": "cutout",
+      "endpoint": "fal-ai/bria/background/remove",
+      "family": "util",
+      "est_usd": 0.018,
+      "why": "subject cutouts for layered parallax and graphics interplay",
+      "verify": true
+    },
+    {
+      "role": "depth",
+      "endpoint": "fal-ai/marigold-v2",
+      "family": "util",
+      "est_usd": 0.03,
+      "why": "better depth than local MiDaS for hero plates; local MiDaS stays the free default",
+      "verify": true
+    }
+  ],
+  "consistency": [
+    "prompt_recipe",
+    "post_process",
+    "style_reference"
+  ],
+  "lora_notes": "No LoRA needed: consistency comes from the recipe plus our shared grade/grain pass. Use reference-image edits (nano-banana-2/edit) for recurring locations across a video.",
+  "typography": {
+    "heading": "Georgia, 'Times New Roman', serif",
+    "body": "Inter, 'Helvetica Neue', Arial, sans-serif",
+    "numeric": "Inter, 'Helvetica Neue', Arial, sans-serif",
+    "caption_preset": "documentary",
+    "notes": "Serif for headlines and document recreations, a neutral grotesk for data and lower thirds; tabular numerals."
+  },
+  "graphics": {
+    "background": "the beat's footage, dimmed 55% with a slight blur",
+    "accent": "#E8B44A",
+    "accent_2": "#4FA3A5",
+    "negative": "#D9614C",
+    "text": "#F3F1EA",
+    "muted": "#9A9890",
+    "surface": "#1A1C22",
+    "line_weight": 3.0,
+    "corner_radius": 4.0,
+    "grain": 0.06,
+    "motion": "draw-on lines, count-ups that land on the spoken number, highlighter sweeps on documents",
+    "notes": "Charts are thin and quiet; one accent colour per graphic; label the line, not a legend."
+  },
+  "sound": {
+    "music": "low pulses, sustained strings and piano, tension beds that change per act",
+    "sfx": "restrained: paper, typewriter, subtle risers, sub hits on reveals",
+    "ambience": "keep authentic room sound from footage under the narration when it adds place (airport PA, trading floor murmur)",
+    "silence": "drop the music entirely before the biggest reveal"
+  },
+  "references": [
+    {
+      "title": "ColdFusion (channel)",
+      "creator": "Dagogo Altraide",
+      "url": "",
+      "medium": "YouTube documentary",
+      "rights": "study only",
+      "positive": true,
+      "traits": "footage-led, calm narration, dark grade, sparse elegant graphics",
+      "why_it_works": "credibility from real footage and an unhurried voice"
+    },
+    {
+      "title": "MagnatesMedia (channel)",
+      "creator": "",
+      "url": "",
+      "medium": "YouTube business documentary",
+      "rights": "study only",
+      "positive": true,
+      "traits": "fast evidence montage: headlines, documents, archive",
+      "why_it_works": "constant proof on screen keeps the argument moving"
+    },
+    {
+      "title": "Stock-photo business montage",
+      "creator": "",
+      "url": "",
+      "medium": "counterexample",
+      "rights": "study only",
+      "positive": false,
+      "traits": "generic handshakes, random planes, glossy AI renders",
+      "why_it_works": "it doesn't: pictures unrelated to the claim read as filler"
+    }
+  ],
+  "strengths": [
+    "credibility",
+    "works with free archives and stock",
+    "cheap generation (few stills)"
+  ],
+  "weaknesses": [
+    "depends on finding specific footage",
+    "reconstructions can look uncanny next to real footage if not graded",
+    "less brand-distinctive than illustrated styles"
+  ],
+  "est_usd_per_video": 2.6,
+  "parents": []
+}

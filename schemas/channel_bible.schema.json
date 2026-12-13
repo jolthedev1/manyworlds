@@ -1,0 +1,550 @@
+{
+  "$defs": {
+    "MediaStrategy": {
+      "description": "Which modality leads this property. Guides the editor; it is not a quota.",
+      "enum": [
+        "authentic_led",
+        "generated_led",
+        "graphic_led",
+        "balanced"
+      ],
+      "title": "MediaStrategy",
+      "type": "string"
+    },
+    "PacingTargets": {
+      "properties": {
+        "avg_shot_seconds": {
+          "default": 4.0,
+          "title": "Avg Shot Seconds",
+          "type": "number"
+        },
+        "hook_shot_seconds": {
+          "default": 2.5,
+          "title": "Hook Shot Seconds",
+          "type": "number"
+        },
+        "min_visual_changes_per_minute": {
+          "default": 10.0,
+          "title": "Min Visual Changes Per Minute",
+          "type": "number"
+        },
+        "hook_seconds": {
+          "default": 30.0,
+          "title": "Hook Seconds",
+          "type": "number"
+        },
+        "runtime_minutes": {
+          "default": [
+            12.0,
+            20.0
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Runtime Minutes",
+          "type": "array"
+        }
+      },
+      "title": "PacingTargets",
+      "type": "object"
+    },
+    "Palette": {
+      "properties": {
+        "background": {
+          "default": "#0E0F12",
+          "title": "Background",
+          "type": "string"
+        },
+        "surface": {
+          "default": "#1A1C22",
+          "title": "Surface",
+          "type": "string"
+        },
+        "text": {
+          "default": "#F3F1EA",
+          "title": "Text",
+          "type": "string"
+        },
+        "muted": {
+          "default": "#9A9890",
+          "title": "Muted",
+          "type": "string"
+        },
+        "accent": {
+          "default": "#E8B44A",
+          "title": "Accent",
+          "type": "string"
+        },
+        "accent_2": {
+          "default": "#4FA3A5",
+          "title": "Accent 2",
+          "type": "string"
+        },
+        "negative": {
+          "default": "#D9614C",
+          "title": "Negative",
+          "type": "string"
+        }
+      },
+      "title": "Palette",
+      "type": "object"
+    },
+    "Range": {
+      "properties": {
+        "min": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min",
+          "type": "number"
+        },
+        "max": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "ReferenceVideo": {
+      "description": "v1.1: the bar. Contact sheets of these anchor the watchability judge.",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "why": {
+          "default": "",
+          "description": "what to learn from it",
+          "title": "Why",
+          "type": "string"
+        },
+        "contact_sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "path to a contact sheet image, if made",
+          "title": "Contact Sheet"
+        },
+        "notes": {
+          "default": "",
+          "description": "what the edit does: pacing, evidence on screen, sound",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "ReferenceVideo",
+      "type": "object"
+    },
+    "SoundDesign": {
+      "properties": {
+        "music_by_stage": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Music By Stage",
+          "type": "object"
+        },
+        "music_gain_db": {
+          "default": -16.0,
+          "title": "Music Gain Db",
+          "type": "number"
+        },
+        "room_tone_db": {
+          "default": -42.0,
+          "title": "Room Tone Db",
+          "type": "number"
+        },
+        "sfx_gain_db": {
+          "default": -10.0,
+          "title": "Sfx Gain Db",
+          "type": "number"
+        },
+        "reveal_hits": {
+          "default": true,
+          "title": "Reveal Hits",
+          "type": "boolean"
+        },
+        "act_risers": {
+          "default": true,
+          "title": "Act Risers",
+          "type": "boolean"
+        },
+        "transition_whooshes": {
+          "default": true,
+          "title": "Transition Whooshes",
+          "type": "boolean"
+        },
+        "source_audio": {
+          "default": true,
+          "description": "v1.3: use sourced footage's own sound as ambience where it helps",
+          "title": "Source Audio",
+          "type": "boolean"
+        },
+        "source_audio_db": {
+          "default": -24.0,
+          "description": "v1.3: ambience bed level under narration",
+          "title": "Source Audio Db",
+          "type": "number"
+        }
+      },
+      "title": "SoundDesign",
+      "type": "object"
+    },
+    "SourceMix": {
+      "description": "v1.2: target share of runtime per picture source, enforced by final QC.\n\nShares are of the beats' final assets (after fallbacks). AI = stills + video. Graphics =\ncharts, numbers, maps and the evidence kit. Text cards (a subset of graphics) have their own cap.",
+      "properties": {
+        "real_broll": {
+          "$ref": "#/$defs/Range"
+        },
+        "ai": {
+          "$ref": "#/$defs/Range"
+        },
+        "graphics": {
+          "$ref": "#/$defs/Range"
+        },
+        "max_text_card": {
+          "default": 0.1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Text Card",
+          "type": "number"
+        },
+        "ai_video_max_beats": {
+          "default": 4,
+          "description": "hero beats only: cold open, act breaks, reveals",
+          "minimum": 0,
+          "title": "Ai Video Max Beats",
+          "type": "integer"
+        },
+        "ai_video_max_usd": {
+          "default": 8.0,
+          "minimum": 0,
+          "title": "Ai Video Max Usd",
+          "type": "number"
+        },
+        "allow_reuse_in_channel": {
+          "default": false,
+          "description": "may a sourced asset appear in two videos of this channel",
+          "title": "Allow Reuse In Channel",
+          "type": "boolean"
+        },
+        "min_sourcing_score": {
+          "default": 0.45,
+          "description": "below this, the beat falls back",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Sourcing Score",
+          "type": "number"
+        }
+      },
+      "title": "SourceMix",
+      "type": "object"
+    },
+    "Texture": {
+      "properties": {
+        "grain": {
+          "default": 0.06,
+          "maximum": 0.3,
+          "minimum": 0,
+          "title": "Grain",
+          "type": "number"
+        },
+        "vignette": {
+          "default": 0.35,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Vignette",
+          "type": "number"
+        },
+        "drift": {
+          "default": true,
+          "title": "Drift",
+          "type": "boolean"
+        },
+        "motion_blur": {
+          "default": true,
+          "title": "Motion Blur",
+          "type": "boolean"
+        }
+      },
+      "title": "Texture",
+      "type": "object"
+    },
+    "Typography": {
+      "properties": {
+        "heading": {
+          "default": "Georgia, Caladea, 'Times New Roman', serif",
+          "title": "Heading",
+          "type": "string"
+        },
+        "body": {
+          "default": "'Helvetica Neue', Inter, Arial, sans-serif",
+          "title": "Body",
+          "type": "string"
+        },
+        "numeric": {
+          "default": "Inter, 'Helvetica Neue', Arial, sans-serif",
+          "title": "Numeric",
+          "type": "string"
+        }
+      },
+      "title": "Typography",
+      "type": "object"
+    },
+    "VisualStyle": {
+      "description": "v1.1: how generated images look on this channel (prompt suffix sent to the image model).",
+      "properties": {
+        "image_prompt": {
+          "default": "cinematic editorial illustration, painterly realism, dramatic chiaroscuro lighting, muted teal and amber grade, 35mm film grain, shallow depth of field, no text, no logos, no recognisable people",
+          "title": "Image Prompt",
+          "type": "string"
+        },
+        "negative_prompt": {
+          "default": "text, letters, watermark, logo, brand, recognisable face, celebrity, cartoon, 3d render, flat vector",
+          "title": "Negative Prompt",
+          "type": "string"
+        },
+        "grade": {
+          "default": "teal-amber",
+          "description": "colour grade name for stand-ins and LUTs",
+          "title": "Grade",
+          "type": "string"
+        }
+      },
+      "title": "VisualStyle",
+      "type": "object"
+    },
+    "VisualTargets": {
+      "description": "v1.1: enforced by final QC (share of runtime).",
+      "properties": {
+        "max_text_card_share": {
+          "default": 0.1,
+          "description": "full-screen text cards on a flat background",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Text Card Share",
+          "type": "number"
+        },
+        "max_graphic_share": {
+          "default": 0.25,
+          "description": "all coded graphics, composited or not",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Graphic Share",
+          "type": "number"
+        },
+        "max_slide_frames_share": {
+          "default": 0.1,
+          "description": "sampled frames the slide detector flags",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Slide Frames Share",
+          "type": "number"
+        },
+        "min_relevance": {
+          "default": 0.6,
+          "description": "mean vision-model relevance score",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Relevance",
+          "type": "number"
+        },
+        "max_dead_seconds": {
+          "default": 0.5,
+          "description": "longest allowed run of near-empty/dark frames",
+          "minimum": 0,
+          "title": "Max Dead Seconds",
+          "type": "number"
+        },
+        "high_energy_max_avg_shot": {
+          "default": 2.0,
+          "description": "seconds; quick 3-4 shot sequences per sentence",
+          "exclusiveMinimum": 0,
+          "title": "High Energy Max Avg Shot",
+          "type": "number"
+        },
+        "hold_min_shot": {
+          "default": 2.5,
+          "description": "seconds; reveals get room",
+          "exclusiveMinimum": 0,
+          "title": "Hold Min Shot",
+          "type": "number"
+        }
+      },
+      "title": "VisualTargets",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "niche": {
+      "title": "Niche",
+      "type": "string"
+    },
+    "angle": {
+      "description": "why the channel exists: the gap it fills and its twist",
+      "title": "Angle",
+      "type": "string"
+    },
+    "narrator_persona": {
+      "title": "Narrator Persona",
+      "type": "string"
+    },
+    "voice_id": {
+      "title": "Voice Id",
+      "type": "string"
+    },
+    "delivery_direction": {
+      "title": "Delivery Direction",
+      "type": "string"
+    },
+    "point_of_view": {
+      "title": "Point Of View",
+      "type": "string"
+    },
+    "formats": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Formats",
+      "type": "array"
+    },
+    "palette": {
+      "$ref": "#/$defs/Palette"
+    },
+    "typography": {
+      "$ref": "#/$defs/Typography"
+    },
+    "image_style": {
+      "description": "clearly illustrated style, not photoreal",
+      "title": "Image Style",
+      "type": "string"
+    },
+    "pacing": {
+      "$ref": "#/$defs/PacingTargets"
+    },
+    "banned_phrases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Banned Phrases",
+      "type": "array"
+    },
+    "banned_visuals": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Banned Visuals",
+      "type": "array"
+    },
+    "pronunciations": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Pronunciations",
+      "type": "object"
+    },
+    "media_mix": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "target share of runtime by shot type",
+      "title": "Media Mix",
+      "type": "object"
+    },
+    "visual_targets": {
+      "$ref": "#/$defs/VisualTargets"
+    },
+    "source_mix": {
+      "$ref": "#/$defs/SourceMix"
+    },
+    "visual_style": {
+      "$ref": "#/$defs/VisualStyle"
+    },
+    "reference_videos": {
+      "items": {
+        "$ref": "#/$defs/ReferenceVideo"
+      },
+      "title": "Reference Videos",
+      "type": "array"
+    },
+    "sound": {
+      "$ref": "#/$defs/SoundDesign"
+    },
+    "texture": {
+      "$ref": "#/$defs/Texture"
+    },
+    "tts_model": {
+      "default": "s3-pro",
+      "description": "Fish model id (s3-pro, drama-3, ...)",
+      "title": "Tts Model",
+      "type": "string"
+    },
+    "media_strategy": {
+      "$ref": "#/$defs/MediaStrategy",
+      "default": "authentic_led",
+      "description": "which modality leads; guidance, not a quota"
+    },
+    "style": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "style card id from styles/ (the property's artistic identity)",
+      "title": "Style"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "niche",
+    "angle",
+    "narrator_persona",
+    "voice_id",
+    "delivery_direction",
+    "point_of_view",
+    "formats",
+    "image_style"
+  ],
+  "title": "ChannelBible",
+  "type": "object"
+}

@@ -1,0 +1,824 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 8,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 57711260,
+    "ns": 6,
+    "title": "File:F101 - T-9 Jet Engine Test Cell.ogv",
+    "index": 2,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 73294713,
+      "width": 1280,
+      "height": 720,
+      "duration": 72.512,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/F101_-_T-9_Jet_Engine_Test_Cell.ogv/960px-F101_-_T-9_Jet_Engine_Test_Cell.ogv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/F101_-_T-9_Jet_Engine_Test_Cell.ogv/1280px-F101_-_T-9_Jet_Engine_Test_Cell.ogv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo"
+      },
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/F101_-_T-9_Jet_Engine_Test_Cell.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:F101_-_T-9_Jet_Engine_Test_Cell.ogv",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/57711260",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2017-04-04 13:53:29",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "F101 - T-9 Jet Engine Test Cell",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Files from external sources with reviewed licenses|PD US Air Force|Video display resolution 1280 x 720|Videos of General Electric F101",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "B-roll of the T-9 jet engine test cell. Also available in high definition",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2013-08-12",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.dvidshub.net/video/298616/t-9-jet-engine-test-cell\">https://www.dvidshub.net/video/298616/t-9-jet-engine-test-cell</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Timothy Kirchner",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "application/ogg"
+     }
+    ]
+   },
+   {
+    "pageid": 58943453,
+    "ns": 6,
+    "title": "File:T-9 Jet Engine Test Cell.webm",
+    "index": 3,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 12563588,
+      "width": 1280,
+      "height": 720,
+      "duration": 69.67,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/T-9_Jet_Engine_Test_Cell.webm/960px-T-9_Jet_Engine_Test_Cell.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/T-9_Jet_Engine_Test_Cell.webm/1280px-T-9_Jet_Engine_Test_Cell.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo"
+      },
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/T-9_Jet_Engine_Test_Cell.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:T-9_Jet_Engine_Test_Cell.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58943453",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2017-05-16 01:40:29",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "T-9 Jet Engine Test Cell",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Media from YouTube|PD US Government|Tinker Air Force Base|Files from external sources with reviewed licenses|CC-PD-Mark|Uploaded with video2commons|Videos of General Electric F101",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "A Boeing B-1B Lancer engine being tested at a T-9 Test Cell in Tinker Air Force Base.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2013-08-13",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<bdi lang=\"en\" dir=\"ltr\"><a href=\"//commons.wikimedia.org/wiki/Commons:YouTube_files\" title=\"Commons:YouTube files\">YouTube</a>: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/watch?v=IzwspwZHeeY\"><bdi lang=\"\">T-9 Jet Engine Test Cell</bdi></a> \u2013 View/save archived versions on <a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/*/https://www.youtube.com/watch?v=IzwspwZHeeY\">archive.org</a></bdi>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/user/DODvClips\">Department of Defense</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 92260664,
+    "ns": 6,
+    "title": "File:Jet engine at Biju Patnaik Aeronautical Museum.webm",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 7834133,
+      "width": 854,
+      "height": 480,
+      "duration": 30.312,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Jet_engine_at_Biju_Patnaik_Aeronautical_Museum.webm/500px-Jet_engine_at_Biju_Patnaik_Aeronautical_Museum.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Jet_engine_at_Biju_Patnaik_Aeronautical_Museum.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Jet_engine_at_Biju_Patnaik_Aeronautical_Museum.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/92260664",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2020-07-15 05:44:52",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Jet engine at Biju Patnaik Aeronautical Museum",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Tumansky R-25|Videos of 2017 from Odisha|Files with coordinates missing SDC location of creation|Files by Subhashish Panigrahi|Biju Patnaik Aeronautical Museum",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "18.720517",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "82.846047",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "An old jet engine in display outside Biju Patnaik Aeronautical Museum, Sunabeda, Koraput district, Odisha, India.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2017-12-18",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<bdi>Subhashish Panigrahi</bdi>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 115088183,
+    "ns": 6,
+    "title": "File:Jet d'Eau Short Video.webm",
+    "index": 7,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 13094203,
+      "width": 3840,
+      "height": 2160,
+      "duration": 2.584,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Jet_d%27Eau_Short_Video.webm/960px-Jet_d%27Eau_Short_Video.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Jet_d%27Eau_Short_Video.webm/1280px-Jet_d%27Eau_Short_Video.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo"
+      },
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Jet_d%27Eau_Short_Video.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Jet_d%27Eau_Short_Video.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/115088183",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2022-02-08 13:38:18",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Jet d'Eau Short Video",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "CC-Zero|Self-published work|PD-self|Files with coordinates missing SDC location of creation|Video display resolution 3840 x 2160|Videos from Jet d'eau de Gen\u00e8ve",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "46.208590",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "6.150936",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Excerpt of the Jet d'Eau in Geneva, flowing.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2022-02-05",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"https://en.wikipedia.org/wiki/en:User:Bacon_Noodles\" class=\"extiw\" title=\"w:en:User:Bacon Noodles\"><span style=\"font-family: Courier New; font-size:115%;\"><b>Michael</b></span></a>",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>I, the copyright holder of this work, release this work into the <b><a href=\"https://en.wikipedia.org/wiki/en:public_domain\" class=\"extiw\" title=\"w:en:public domain\">public domain</a></b>. This applies worldwide.<br><small>In some countries this may not be legally possible; if so:</small><br><i>I grant anyone the right to use this work <b>for any purpose</b>, without any conditions, unless such conditions are required by law.</i>\n</td></tr></tbody></table>",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 151488325,
+    "ns": 6,
+    "title": "File:Adler Jet (Katamaran).webm",
+    "index": 4,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 14174390,
+      "width": 1920,
+      "height": 1080,
+      "duration": 61,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Adler_Jet_%28Katamaran%29.webm/960px-Adler_Jet_%28Katamaran%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Adler_Jet_%28Katamaran%29.webm/1280px-Adler_Jet_%28Katamaran%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo"
+      },
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Adler_Jet_%28Katamaran%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Adler_Jet_(Katamaran).webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151488325",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2024-08-15 04:44:58",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Adler Jet (Katamaran)",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Adler Jet (ship, 2003)|Self-published work",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Die Adler Jet verkehrt seit 2022 unter anderem zwischen Helgoland und Norderney. Hier sieht man den Katamaran auf der Strecke von Helgoland nach Norderney, mit westlichem Kurs.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2022-07-16",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Rhetos\" title=\"User:Rhetos\">Rhetos</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 151565619,
+    "ns": 6,
+    "title": "File:Hubble Reveals Ultra-Relativistic Jet (SVS14220 JET WIDE MP4).webm",
+    "index": 5,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 14116599,
+      "width": 1920,
+      "height": 1080,
+      "duration": 106.824,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Hubble_Reveals_Ultra-Relativistic_Jet_%28SVS14220_JET_WIDE_MP4%29.webm/960px-Hubble_Reveals_Ultra-Relativistic_Jet_%28SVS14220_JET_WIDE_MP4%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Hubble_Reveals_Ultra-Relativistic_Jet_%28SVS14220_JET_WIDE_MP4%29.webm/1280px-Hubble_Reveals_Ultra-Relativistic_Jet_%28SVS14220_JET_WIDE_MP4%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo"
+      },
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Hubble_Reveals_Ultra-Relativistic_Jet_%28SVS14220_JET_WIDE_MP4%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Hubble_Reveals_Ultra-Relativistic_Jet_(SVS14220_JET_WIDE_MP4).webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151565619",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2024-08-17 20:13:06",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Hubble Reveals Ultra-Relativistic Jet (SVS14220 JET WIDE MP4)",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "PD NASA|Astrophysical jets|Video display resolution 1920 x 1080|NASA videos in 2022|NASA SVS files uploaded by OptimusPrimeBot",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Master VersionHorizontal version. This is for use on any YouTube or non-YouTube platform where you want to display the video horizontally.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "12 October 2022, 14:55:00 (upload date)",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://svs.gsfc.nasa.gov/14220\">Hubble Reveals Ultra-Relativistic Jet</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "NASA's Scientific Visualization Studio - KBR Wyle Services, LLC/Paul Morris, Cassandra Morris, ADNET Systems, Inc./Aaron E. Lepsch",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 151565623,
+    "ns": 6,
+    "title": "File:Hubble Reveals Ultra-Relativistic Jet (SVS14220 JET VERT MP4).webm",
+    "index": 6,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 14093211,
+      "width": 1080,
+      "height": 1920,
+      "duration": 106.824,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Hubble_Reveals_Ultra-Relativistic_Jet_%28SVS14220_JET_VERT_MP4%29.webm/960px-Hubble_Reveals_Ultra-Relativistic_Jet_%28SVS14220_JET_VERT_MP4%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 1138,
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Hubble_Reveals_Ultra-Relativistic_Jet_%28SVS14220_JET_VERT_MP4%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Hubble_Reveals_Ultra-Relativistic_Jet_(SVS14220_JET_VERT_MP4).webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151565623",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2024-08-17 20:13:13",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Hubble Reveals Ultra-Relativistic Jet (SVS14220 JET VERT MP4)",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "PD NASA|Astrophysical jets|Video display resolution 1080 x 1920|NASA videos in 2022|NASA SVS files uploaded by OptimusPrimeBot",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Vertical VersionThis vertical version of the episode is for IGTV or Snapchat. The IGTV episode can be pulled into Instagram Stories and the regular Instagram feed.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "12 October 2022, 14:55:00 (upload date)",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://svs.gsfc.nasa.gov/14220\">Hubble Reveals Ultra-Relativistic Jet</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "NASA's Scientific Visualization Studio - KBR Wyle Services, LLC/Paul Morris, Cassandra Morris, ADNET Systems, Inc./Aaron E. Lepsch",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 194268278,
+    "ns": 6,
+    "title": "File:Blue jet captured by Andreas Mogensen (ESA).ogg",
+    "index": 8,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1206995,
+      "width": 1920,
+      "height": 1080,
+      "duration": 3.32,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Blue_jet_captured_by_Andreas_Mogensen_%28ESA%29.ogg/960px-Blue_jet_captured_by_Andreas_Mogensen_%28ESA%29.ogg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Blue_jet_captured_by_Andreas_Mogensen_%28ESA%29.ogg/1280px-Blue_jet_captured_by_Andreas_Mogensen_%28ESA%29.ogg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo"
+      },
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Blue_jet_captured_by_Andreas_Mogensen_%28ESA%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Blue_jet_captured_by_Andreas_Mogensen_(ESA).ogg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/194268278",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2026-06-21 13:07:02",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Blue jet captured by Andreas Mogensen (ESA)",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "CC-BY-SA-3.0-IGO|Content created by the European Space Agency|Blue jets (lightning)",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "An excerpt of real-time footage from the ISS Cupola, September 2015. ESA astronaut Andreas Mogensen captures lightning activity, including a blue jet phenomenon, over India. Audio narration and music have been removed.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2015-09",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.esa.int/ESA_Multimedia/Videos/2016/04/Red_sprites_and_blue_jets\">https://www.esa.int/ESA_Multimedia/Videos/2016/04/Red_sprites_and_blue_jets</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Andreas Mogensen, ESA",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0 igo",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 3.0 igo",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Attribution": {
+        "value": "ESA, <a rel=\"nofollow\" class=\"external text\" href=\"https://creativecommons.org/licenses/by-sa/3.0/igo/\">CC BY-SA 3.0 IGO</a>",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "application/ogg"
+     }
+    ]
+   }
+  ]
+ }
+}

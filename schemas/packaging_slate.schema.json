@@ -1,0 +1,276 @@
+{
+  "$defs": {
+    "AudienceProposition": {
+      "properties": {
+        "thesis": {
+          "description": "the video's editorial thesis in one sentence",
+          "title": "Thesis",
+          "type": "string"
+        },
+        "audience": {
+          "description": "who this video will satisfy (the qualified click)",
+          "title": "Audience",
+          "type": "string"
+        },
+        "promise": {
+          "description": "what they get by clicking, in 12 words or fewer",
+          "title": "Promise",
+          "type": "string"
+        },
+        "must_deliver": {
+          "description": "scenes/facts in the cut that any package may promise",
+          "items": {
+            "type": "string"
+          },
+          "title": "Must Deliver",
+          "type": "array"
+        },
+        "must_not_imply": {
+          "description": "things the video does not deliver",
+          "items": {
+            "type": "string"
+          },
+          "title": "Must Not Imply",
+          "type": "array"
+        },
+        "verified_figures": {
+          "description": "numbers checked against primary sources (studio.verified_data); the only numbers a title or thumbnail may show",
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Figures",
+          "type": "array"
+        }
+      },
+      "required": [
+        "thesis",
+        "audience",
+        "promise"
+      ],
+      "title": "AudienceProposition",
+      "type": "object"
+    },
+    "ConceptScore": {
+      "properties": {
+        "concept_id": {
+          "title": "Concept Id",
+          "type": "string"
+        },
+        "scores": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "criterion -> 0..2 for each of CRITERIA",
+          "title": "Scores",
+          "type": "object"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "hard_fails": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Hard Fails",
+          "type": "array"
+        },
+        "flags": {
+          "description": "deterministic findings from code checks",
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "concept_id",
+        "scores"
+      ],
+      "title": "ConceptScore",
+      "type": "object"
+    },
+    "CriticReview": {
+      "properties": {
+        "scores": {
+          "items": {
+            "$ref": "#/$defs/ConceptScore"
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "reject_all": {
+          "default": false,
+          "title": "Reject All",
+          "type": "boolean"
+        },
+        "missing_proposition": {
+          "default": "",
+          "title": "Missing Proposition",
+          "type": "string"
+        },
+        "suggested_archetypes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggested Archetypes",
+          "type": "array"
+        },
+        "escalate_thesis": {
+          "default": false,
+          "description": "the thesis itself can't be packaged: send back to director",
+          "title": "Escalate Thesis",
+          "type": "boolean"
+        },
+        "favourite": {
+          "default": "",
+          "title": "Favourite",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scores"
+      ],
+      "title": "CriticReview",
+      "type": "object"
+    },
+    "ThumbConcept": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "archetype": {
+          "description": "A01-A20 from knowledge/thumbnail_archetypes.json",
+          "title": "Archetype",
+          "type": "string"
+        },
+        "proposition": {
+          "description": "why click, in 12 words or fewer; differs per concept",
+          "title": "Proposition",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "thumbnail_text": {
+          "default": "",
+          "description": "optional; must add information the title lacks",
+          "title": "Thumbnail Text",
+          "type": "string"
+        },
+        "visual": {
+          "description": "what is in the frame, the focal point and what the eye reads first",
+          "title": "Visual",
+          "type": "string"
+        },
+        "asset_route": {
+          "description": "generated|authentic_photo|isolated_composite|illustration|typographic|chart|map|document|frame_from_cut",
+          "title": "Asset Route",
+          "type": "string"
+        },
+        "asset_needs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Asset Needs",
+          "type": "array"
+        },
+        "delivers_in_cut": {
+          "description": "which scene or fact in the video pays this off",
+          "title": "Delivers In Cut",
+          "type": "string"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "real_person_likeness": {
+          "default": false,
+          "description": "a recognisable real person would appear",
+          "title": "Real Person Likeness",
+          "type": "boolean"
+        },
+        "generated_text_in_image": {
+          "default": false,
+          "description": "the image model would have to render words",
+          "title": "Generated Text In Image",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "archetype",
+        "proposition",
+        "title",
+        "visual",
+        "asset_route",
+        "delivers_in_cut"
+      ],
+      "title": "ThumbConcept",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "video_id": {
+      "default": "",
+      "title": "Video Id",
+      "type": "string"
+    },
+    "proposition": {
+      "$ref": "#/$defs/AudienceProposition"
+    },
+    "rounds": {
+      "default": 1,
+      "title": "Rounds",
+      "type": "integer"
+    },
+    "concepts": {
+      "items": {
+        "$ref": "#/$defs/ThumbConcept"
+      },
+      "title": "Concepts",
+      "type": "array"
+    },
+    "review": {
+      "$ref": "#/$defs/CriticReview"
+    },
+    "shortlist": {
+      "description": "up to 3 concept ids, upload order",
+      "items": {
+        "type": "string"
+      },
+      "title": "Shortlist",
+      "type": "array"
+    },
+    "verdict": {
+      "default": "approve",
+      "description": "approve | reject_all | escalate",
+      "title": "Verdict",
+      "type": "string"
+    },
+    "new_direction": {
+      "default": "",
+      "title": "New Direction",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposition",
+    "concepts",
+    "review"
+  ],
+  "title": "PackagingSlate",
+  "type": "object"
+}

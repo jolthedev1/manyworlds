@@ -1,0 +1,145 @@
+{
+  "id": "minimal-figure",
+  "name": "Minimal figure cartoon",
+  "family": "cartoon",
+  "summary": "Deliberately simple drawings: stick or bean figures, flat colour, thick confident lines, white or single-colour backgrounds. The comedy and clarity come from writing, timing, sound and what is drawn, not detail. Generated drawings are kept as clean vector-like plates so they can be posed, swapped and timed to the joke.",
+  "audience_experience": "Fast, funny, disarming; the viewer relaxes and follows a surprisingly dense argument.",
+  "suits": [
+    "history comedy",
+    "explainers",
+    "what-if formats",
+    "shorts"
+  ],
+  "media_strategy": "generated_led",
+  "palette": {
+    "white": "#FFFFFF",
+    "line": "#111111",
+    "red": "#E63946",
+    "blue": "#457B9D",
+    "yellow": "#FFD166",
+    "green": "#06A77D"
+  },
+  "composition": "Centred figure, one prop, huge negative space; scale jokes (tiny figure, giant object); consistent eye-level horizon line.",
+  "camera_language": "Static frames, hard cuts on beats; snap zooms for emphasis; holds for deadpan.",
+  "characters": "One recurring figure per role with a single distinguishing prop or colour (hat, tie); expression by eyebrows and mouth only; character sheet with 6-8 poses.",
+  "motion": "Pose-to-pose swaps on the beat, squash-and-stretch on entrances, 2-frame shakes for impact; never smooth tweening of the body.",
+  "combining": "Real photos appear as framed 'pictures' the figures point at; maps and charts are drawn in the same thick line.",
+  "recipe": {
+    "style_prefix": "minimal cartoon, simple stick figure with round head, thick even black outlines, flat colours, plain white background, no shading",
+    "subject_template": "{subject} {action}, {environment} drawn as one or two simple props",
+    "palette_words": "black line, one or two flat spot colours",
+    "light": "none",
+    "texture": "none",
+    "avoid": [
+      "shading",
+      "gradients",
+      "detailed backgrounds",
+      "text",
+      "logos",
+      "real people's likeness",
+      "realistic anatomy"
+    ],
+    "camera": "flat frontal, full figure, centred"
+  },
+  "models": [
+    {
+      "role": "hero_still",
+      "endpoint": "openai/gpt-image-2",
+      "family": "gpt_image",
+      "est_usd": 0.053,
+      "why": "follows exact staging instructions; set quality=medium explicitly",
+      "verify": true
+    },
+    {
+      "role": "bulk_still",
+      "endpoint": "blackforestlabs/flux-3/klein/text-to-image/lora",
+      "family": "flux",
+      "est_usd": 0.012,
+      "why": "cheap with a trained figure LoRA",
+      "verify": true
+    },
+    {
+      "role": "vector",
+      "endpoint": "fal-ai/recraft/vectorize",
+      "family": "recraft",
+      "est_usd": 0.01,
+      "why": "turn approved drawings into clean SVG for posing",
+      "verify": true
+    },
+    {
+      "role": "i2v",
+      "endpoint": "fal-ai/minimax/hailuo-2.3-fast/standard/image-to-video",
+      "family": "hailuo",
+      "est_usd": 0.19,
+      "why": "rarely needed: motion is pose swaps",
+      "verify": true
+    }
+  ],
+  "consistency": [
+    "character_sheet",
+    "custom_lora",
+    "prompt_recipe"
+  ],
+  "lora_notes": "The look is easy; the recurring character is the hard part. Build a character sheet first; once the character is fixed, train a Qwen-Image-2512 character LoRA on ~20 approved poses (studio.lora, plan stage S2) and stack it with the style at 0.6-0.8.",
+  "typography": {
+    "heading": "'Patrick Hand', 'Comic Neue', sans-serif",
+    "body": "'Nunito', Arial, sans-serif",
+    "numeric": "'Nunito', Arial, sans-serif",
+    "caption_preset": "playful",
+    "notes": "Labels hand-lettered in feel but set in a real font; captions small and occasional."
+  },
+  "graphics": {
+    "background": "white",
+    "accent": "#E63946",
+    "accent_2": "#457B9D",
+    "negative": "#E63946",
+    "text": "#111111",
+    "muted": "#8D99AE",
+    "surface": "#F1F1F1",
+    "line_weight": 6.0,
+    "corner_radius": 10.0,
+    "grain": 0.0,
+    "motion": "pop and snap; charts drawn as thick-line doodles",
+    "notes": "Graphics match the figure's line weight."
+  },
+  "sound": {
+    "music": "light, often absent; comedic stings",
+    "sfx": "cartoon pops, record scratch used sparingly, quick whooshes",
+    "ambience": "none",
+    "silence": "deadpan silence is the main comedic tool"
+  },
+  "references": [
+    {
+      "title": "Sam O'Nella Academy (channel)",
+      "creator": "",
+      "url": "",
+      "medium": "YouTube",
+      "rights": "study only",
+      "positive": true,
+      "traits": "crude drawings, absurdist asides, tight edit",
+      "why_it_works": "simplicity puts all attention on timing and writing"
+    },
+    {
+      "title": "History Matters (channel)",
+      "creator": "",
+      "url": "",
+      "medium": "YouTube",
+      "rights": "study only",
+      "positive": true,
+      "traits": "minimal figures, short answers to one question",
+      "why_it_works": "clarity and brevity"
+    }
+  ],
+  "strengths": [
+    "cheapest style",
+    "fast to produce",
+    "great for comedy and clarity"
+  ],
+  "weaknesses": [
+    "lives or dies on writing and timing",
+    "poor at conveying real places or evidence",
+    "easy to look generic without a recurring character"
+  ],
+  "est_usd_per_video": 1.4,
+  "parents": []
+}

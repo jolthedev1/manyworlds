@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// Usage: node render.mjs <plan.json> <out.mp4> [--public <dir>] [--concurrency N] [--crf N]
+import {renderMedia, selectComposition} from '@remotion/renderer';
+import fs from 'node:fs';
+import path from 'node:path';
+import {BROWSER, ROOT, bundleProject, loadPlan, parseArgs} from './scripts/common.mjs';
+
+async function main() {
+  const {pos, flags} = parseArgs(process.argv.slice(2));
+  if (pos.length < 2) {
+    console.error('usage: node render.mjs <plan.json> <out.mp4> [--public <dir>] [--concurrency N] [--crf N]');
+    process.exit(2);
+  }
+  const [planPath, outPath] = pos.map((p) => path.resolve(p));
+  const publicDir = path.resolve(typeof flags.public === 'string' ? flags.public : path.join(ROOT, 'public'));
+  const concurrency = Math.min(8, Math.max(1, parseInt(flags.concurrency ?? '3', 10)));
+  const crf = flags.crf !== undefined ? parseInt(flags.crf, 10) : 18;
+
+  const plan = loadPlan(planPath, publicDir);
+  fs.mkdirSync(path.dirname(outPath), {recursive: true});
+  const t0 = Date.now();
+  const secs = () => ((Date.now() - t0) / 1000).toFixed(1);
+
+  console.log(`[render] ${plan.video_id}: ${plan.beats.length} beats, ${plan.duration_frames} frames @ ${plan.fps} fps (${plan.width}x${plan.height})`);
+  const serveUrl = await bundleProject(publicDir);
+  console.log(`[render] bundled in ${secs()}s`);
+
+  const composition = await selectComposition({
+    serveUrl,
+    id: 'Video',
+    inputProps: plan,
+    browserExecutable: BROWSER,
+    logLevel: 'error',
+  });
+
+  let lastPct = -1;
+  await renderMedia({
+    composition,
+    serveUrl,
+    codec: 'h264',
+    crf,
+    pixelFormat: 'yuv420p',
+    imageFormat: 'jpeg',
+    jpegQuality: 92,
+    audioCodec: 'aac',
+    outputLocation: outPath,
+    inputProps: plan,
+    concurrency,
+    browserExecutable: BROWSER,
+    logLevel: 'error',
+    chromiumOptions: {gl: 'swangle'},
+    onProgress: ({progress, renderedFrames, encodedFrames}) => {
+      const pct = Math.floor(progress * 10) * 10;
+      if (pct !== lastPct) {
+        lastPct = pct;
+        console.log(`[render] ${String(pct).padStart(3)}%  rendered ${renderedFrames}/${composition.durationInFrames}, encoded ${encodedFrames}  ${secs()}s`);
+      }
+    },
+  });
+  console.log(`[render] done in ${secs()}s -> ${outPath}`);
+}
+
+main().catch((err) => {
+  console.error(`[render] FAILED: ${err?.stack ?? err}`);
+  process.exit(1);
+});

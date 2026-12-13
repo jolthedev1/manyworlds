@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 128824221,
+    "ns": 6,
+    "title": "File:2023-01-21 CebuPac 5J954 Night Landing.webm",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=The Night Landing of Cebu Pacific Flight 5J954 last January 21, 2023 from the NAIA Terminal 3. Music is the Royalty-free \u201cCreative Minds\u201d by Bensound}}\n|date=2023-01-21\n|source={{own}}\n|author=[[User:RoyKabanlit|RoyKabanlit]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Cebu Pacific]]\n[[Category:Ninoy Aquino International Airport Terminal 3]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

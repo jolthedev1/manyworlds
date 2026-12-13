@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 24917716,
+    "ns": 6,
+    "title": "File:Cockpit of airbus.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "== {{int:filedesc}} ==\n\n{{information\n| description = {{en|1=<br/>\n:Image title: Cockpit of airbus\n:Image from Public domain images website, http://www.public-domain-image.com/full-image/transportation-vehicles-public-domain-images-pictures/aeroplanes-aircrafts-public-domain-images-pictures/cockpit-of-airbus.jpg.html}}\n| source = http://www.public-domain-image.com/public-domain-images-pictures-free-stock-photos/transportation-vehicles-public-domain-images-pictures/aeroplanes-aircrafts-public-domain-images-pictures/cockpit-of-airbus.jpg\n| author = Andrew McMillan\n| date = Not given\n*Transferred by [[User:F\u00e6|F\u00e6]] on 2013-03-01\n| permission = This file is in public domain, not copyrighted, no rights reserved, free for any use. You can use this picture for any use including commercial purposes without the prior written permission and without fee or obligation.\n}}\n== {{int:license-header}} ==\n{{PD-author|1=Andrew McMillan}}\n\n[[Category:Images uploaded by F\u00e6]]\n[[Category:Public-domain-image.com]]\n[[Category:Cockpits of Airbus airliners]]\n[[Category:Coca-Cola light]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

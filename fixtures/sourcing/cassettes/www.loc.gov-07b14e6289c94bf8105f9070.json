@@ -1,0 +1,795 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": null,
+  "next": null,
+  "of": 3,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 3",
+  "to": 3,
+  "total": 1
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.121834/",
+    "file:///natlib/afc2001001/registry/mets/24/loc.natlib.afc2001001.121834.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.121834.xml",
+    "http://www.loc.gov/resource/afc2001001.121834.ph0039001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "sheaffer, michael k."
+   ],
+   "contributor_interviewer": [
+    "sheaffer, michael k."
+   ],
+   "contributor_veteran": [
+    "sheaffer, michael k."
+   ],
+   "date": "1986",
+   "dates": [
+    "[1986 TO 2006]"
+   ],
+   "description": [
+    "Lieutenant Colonel, Army, Persian Gulf War, 1991 - Fort Riley, Kansas; Fort McPherson, Georgia; Florida; Washington, DC; Korea; Germany; Saudi Arabia; Kuwait."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:57:30.733Z",
+   "group": [
+    "veterans-mets-06",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.121834/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/1218/121834/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:1218:121834:ph0039001/full/pct:6.25/0/default.jpg#h=259&w=321",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:1218:121834:ph0039001/full/pct:12.5/0/default.jpg#h=518&w=643",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:1218:121834:ph0039001/full/pct:25/0/default.jpg#h=1036&w=1287",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:1218:121834:ph0039001/full/pct:50/0/default.jpg#h=2072&w=2575",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:1218:121834:ph0039001/full/pct:100/0/default.jpg#h=4144&w=5150"
+   ],
+   "index": 1,
+   "item": {
+    "birth_place": "Frankfurt",
+    "branch": "Army",
+    "caption": "Michael Sheaffer at time of service [ca. 1990 - 1991].",
+    "collection_number": "AFC/2001/001/121834",
+    "contributor_names": [
+     "Sheaffer, Michael K."
+    ],
+    "gender": "Male",
+    "materials": [
+     "Photograph: Original photographic print [127 items] -- Photographs (collected 1990-1991)",
+     "Computer File: Flash Drive [1 item] -- Electronic file of photograph (collected 2021-08-08; 2021-08-08)",
+     "Manuscript: Printed matter [2 items] -- Typewritten document (collected 1990-1991)",
+     "Photograph: Photocopy of Photographic Print [1 item] -- Photographs (collected 1991-02-22)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/24/loc.natlib.afc2001001.121834.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.121834.xml"
+    ],
+    "pow": "Unknown",
+    "rank": "Lieutenant Colonel",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "battles_campaigns": "Operation Desert Storm",
+      "branch_of_service": "Army",
+      "dates_of_service": "1986-2006",
+      "entrance_into_service": "Commissioned",
+      "highest_rank": "Lieutenant Colonel",
+      "location_of_service": "Fort Riley, Kansas; Fort McPherson, Georgia; Florida; Washington, DC; Korea; Germany; Saudi Arabia; Kuwait",
+      "location_of_service--_country": "Georgia",
+      "location_of_service--_state": "Georgia; Kansas; Washington",
+      "military_status": "veteran",
+      "unit_of_service": "1st Battalion, 34th Armor Regiment, 1st Brigade, 1st Infantry Division; Headquarters Company, 2nd Infantry Division; FORSCOM (US Army Forces Command)",
+      "war_or_conflict": "Persian Gulf War, 1991"
+     }
+    ],
+    "service_location": "Fort Riley, Kansas; Fort McPherson, Georgia; Florida; Washington, DC; Korea; Germany; Saudi Arabia; Kuwait",
+    "state_of_residence_at_time_of_collection_donation": "Washington (D.C.)",
+    "status": "veteran",
+    "subject_headings": [
+     "Sheaffer, Michael K.",
+     "Persian Gulf War, 1991 -- Personal Narratives",
+     "United States. Army."
+    ],
+    "unit": "1st Battalion, 34th Armor Regiment, 1st Brigade, 1st Infantry Division; Headquarters Company, 2nd Infantry Division; FORSCOM (US Army Forces Command)",
+    "war": "Persian Gulf War, 1991"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "fort mcpherson, georgia",
+    "washington, dc",
+    "fort riley, kansas",
+    "washington d.c.",
+    "korea",
+    "germany",
+    "kuwait",
+    "saudi arabia",
+    "florida"
+   ],
+   "location_home": [
+    "washington d.c."
+   ],
+   "location_service": [
+    "fort riley, kansas",
+    "fort mcpherson, georgia",
+    "florida",
+    "washington, dc",
+    "korea",
+    "germany",
+    "saudi arabia",
+    "kuwait"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/121834",
+    "2022-06-22",
+    "2026-03-17"
+   ],
+   "number_collection": [
+    "afc/2001/001/121834"
+   ],
+   "number_date_created": [
+    "2022-06-22"
+   ],
+   "number_date_modified": [
+    "2026-03-17"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing",
+    "personal narrative",
+    "software, e-resource",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "veterans history project collection",
+    "american folklife center"
+   ],
+   "resources": [
+    {
+     "caption": "Photo Album",
+     "files": 127,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:1218:121834:ph0039001/full/pct:6.25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.121834.ph0039001/"
+    }
+   ],
+   "shelf_id": "vhp:Sheaffer, Michael K.",
+   "subject": [
+    "veteran",
+    "operation desert storm",
+    "forscom (us army forces command)",
+    "sheaffer, michael k.",
+    "2nd infantry division",
+    "1st battalion, 34th armor regiment, 1st brigade, 1st infantry division",
+    "original photographic print",
+    "persian gulf war",
+    "army",
+    "headquarters company, 2nd infantry division",
+    "united states. army",
+    "lieutenant colonel",
+    "male",
+    "1st infantry division",
+    "commissioned",
+    "personal narratives",
+    "persian gulf war, 1991"
+   ],
+   "subject_battles": [
+    "operation desert storm"
+   ],
+   "subject_branch": [
+    "army"
+   ],
+   "subject_conflict": [
+    "persian gulf war, 1991"
+   ],
+   "subject_entrance": [
+    "commissioned"
+   ],
+   "subject_format": [
+    "original photographic print"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "lieutenant colonel",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "1st battalion, 34th armor regiment, 1st brigade, 1st infantry division",
+    "headquarters company, 2nd infantry division",
+    "forscom (us army forces command)",
+    "1st infantry division",
+    "2nd infantry division"
+   ],
+   "timestamp": "2026-11-30T01:16:34.994Z",
+   "title": "Michael K. Sheaffer Collection",
+   "url": "https://www.loc.gov/item/afc2001001.121834/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.79394/",
+    "file:///natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml",
+    "http://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "roberts, arthur edwin",
+    "mcguckin, briana",
+    "central connecticut state university",
+    "rogers, owen"
+   ],
+   "contributor_interviewer": [
+    "rogers, owen"
+   ],
+   "contributor_organization": [
+    "central connecticut state university"
+   ],
+   "contributor_veteran": [
+    "roberts, arthur edwin"
+   ],
+   "date": "1961",
+   "dates": [
+    "[1961 TO 1971]",
+    "[1969 TO 1972]"
+   ],
+   "description": [
+    "Staff Sergeant, Air Force, Vietnam War, 1961-1975 - Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California. Staff Sergeant, Air Force, Cold War - Pennsylvania."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T20:38:48.909Z",
+   "group": [
+    "veterans-mets-03",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.79394/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0793/079394/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg#h=332&w=484",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:50/0/default.jpg#h=665&w=969",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:100/0/default.jpg#h=1331&w=1938"
+   ],
+   "index": 2,
+   "item": {
+    "birth_place": "McPherson, Kansas",
+    "blurb": "After being turned down by the Army because he was color blind, Staff Sergeant Arthur E. Roberts enlisted in the Air Force--only to find that many options for specialized service were still out of bounds. Fortunately, in what he describes as a \"fairy godmother moment,\" he was able to train in photography, as it was nearly all done in black and white. This specialty would guide his future career: after spending two years in Japan, he served at Westover Air Force Base in Chicopee, Massachusetts, working twelve-hour shifts in a top secret environment developing film from Corona spy satellites. Transferring to Tan Son Nhut Air Base in Vietnam, he served with a photo reconnaissance unit, processing intelligence photos of North Vietnam, Laos, and Cambodia.",
+    "branch": "Air Force; Air Force",
+    "caption": "Arthur Roberts [detail from video]",
+    "collection_number": "AFC/2001/001/79394",
+    "contributor_names": [
+     "Central Connecticut State University",
+     "Roberts, Arthur Edwin",
+     "McGuckin, Briana",
+     "Rogers, Owen"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: DVD [1 item] -- Oral history interview (collected 2011-07-14)",
+     "Photograph: Digital print [2 items] -- Photographs (collected 2011)",
+     "Manuscript: Military Papers [9 items] -- Typewritten document (collected 1965-1988)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2012-10-12)",
+     "Video: DVD [1 item] -- Reference copy (collected 2011-07-14; 2011-07-18)",
+     "Photograph: Copy photographic print [1 item] -- Photographs (collected unknown)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "rank": "Staff Sergeant; Staff Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1961-1971",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California",
+      "location_of_service--_state": "California; Colorado; Massachusetts",
+      "military_status": "veteran",
+      "service_history_note": "While in Vietnam the veteran met Pat Sajak, a young Army disc jockey who would go on to host the TV show \"Wheel of Fortune.\"",
+      "unit_of_service": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron",
+      "war_or_conflict": "Vietnam War, 1961-1975"
+     },
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1969-1972",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "Pennsylvania",
+      "military_status": "veteran",
+      "unit_of_service": "193rd Special Operations Group, Pennsylvania Air National Guard",
+      "war_or_conflict": "Cold War"
+     }
+    ],
+    "service_location": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California; also: Pennsylvania",
+    "state_of_residence_at_time_of_collection_donation": "Connecticut",
+    "status": "veteran",
+    "subject_headings": [
+     "Roberts, Arthur Edwin",
+     "Vietnam War, 1961-1975 -- Personal Narratives",
+     "United States. Air Force.",
+     "Cold War -- Personal Narratives",
+     "United States. Air Force."
+    ],
+    "teaser": "\"The first month we did a million feet of film, and it went up from there--that's how many missions we were flying.\" (Video interview, 38:51)",
+    "unit": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron; 193rd Special Operations Group, Pennsylvania Air National Guard",
+    "war": "Vietnam War, 1961-1975; Cold War"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "japan",
+    "lowry air force base, colorado",
+    "westover air force base, massachusetts",
+    "pennsylvania",
+    "beale air force base, california",
+    "vietnam",
+    "connecticut"
+   ],
+   "location_home": [
+    "connecticut"
+   ],
+   "location_service": [
+    "lowry air force base, colorado",
+    "japan",
+    "westover air force base, massachusetts",
+    "vietnam",
+    "beale air force base, california",
+    "pennsylvania"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/79394",
+    "2011-08-26",
+    "2025-06-17"
+   ],
+   "number_collection": [
+    "afc/2001/001/79394"
+   ],
+   "number_date_created": [
+    "2011-08-26"
+   ],
+   "number_date_modified": [
+    "2025-06-17"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "veterans history project collection",
+    "vietnam war: looking back",
+    "american folklife center"
+   ],
+   "partof_serving_our_voices": [
+    "vietnam war: looking back"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 5193,
+     "end": "01:26:33.3",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/mv0001.xml",
+     "height": 480,
+     "id": "id2",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 01:26:33.3",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+     "uuid": "service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/afc2001001_079394_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, [Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Roberts, Arthur Edwin",
+   "subject": [
+    "roberts, arthur edwin",
+    "veteran",
+    "air force",
+    "pennsylvania air national guard",
+    "vietnam war, 1961-1975",
+    "interview transcript",
+    "staff sergeant",
+    "460th reconnaissance technician squadron",
+    "digital print",
+    "vietnam war",
+    "united states. air force",
+    "6594th test squadron",
+    "9th strategic wing",
+    "white",
+    "personal narratives",
+    "cold war",
+    "male",
+    "193rd special operations group, pennsylvania air national guard"
+   ],
+   "subject_branch": [
+    "air force"
+   ],
+   "subject_conflict": [
+    "vietnam war, 1961-1975",
+    "cold war"
+   ],
+   "subject_format": [
+    "digital print",
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "staff sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "6594th test squadron",
+    "9th strategic wing",
+    "460th reconnaissance technician squadron",
+    "193rd special operations group, pennsylvania air national guard",
+    "pennsylvania air national guard"
+   ],
+   "timestamp": "2026-11-30T04:02:06.356Z",
+   "title": "Arthur Edwin Roberts Collection",
+   "url": "https://www.loc.gov/item/afc2001001.79394/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.02051/",
+    "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.02051.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.02051.xml",
+    "http://www.loc.gov/resource/afc2001001.02051.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.02051.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.02051.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.02051.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "rowe, kenneth a.",
+    "wendell l. springston",
+    "byers, donald j.",
+    "virginia air and space center"
+   ],
+   "contributor_interviewer": [
+    "wendell l. springston",
+    "byers, donald j."
+   ],
+   "contributor_organization": [
+    "virginia air and space center"
+   ],
+   "contributor_veteran": [
+    "rowe, kenneth a."
+   ],
+   "date": "1942",
+   "dates": [
+    "[1942 TO 1963]"
+   ],
+   "description": [
+    "Army Air Forces/Corps, World War, 1939-1945 - United States; European Theater; Philippines. Air Force, Korean War, 1950-1953 - Philippines."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:21:04.684Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.02051/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0020/002051/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/full/pct:100/0/default.jpg#h=480&w=720"
+   ],
+   "index": 3,
+   "item": {
+    "birth_place": "Kenosha, Wisconsin",
+    "branch": "Army Air Forces/Corps; Air Force",
+    "caption": "Kenneth Rowe, 2002",
+    "collection_number": "AFC/2001/001/2051",
+    "contributor_names": [
+     "Wendell L. Springston",
+     "Virginia Air and Space Center",
+     "Byers, Donald J.",
+     "Rowe, Kenneth A."
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: Digital Betacam [2 items] -- Digitized Copy (collected unknown)",
+     "Video: Digital Betacam [1 item] -- Digitized Copy (collected unknown)",
+     "Manuscript: Transcript [1 item] -- Transcription of audio recording (collected 2002-05-08)",
+     "Manuscript: Memoir [1 item] --  (collected 2000)",
+     "Audio: Audio Cassette [3 items] -- Oral history interview (collected 2002-05-08)",
+     "Photograph: Photocopy of Photographic Print [1 item] -- Portrait (collected 1944)",
+     "Video: Hi-8/Digital 8 [3 items] -- Oral history interview (collected 2002-05-08)",
+     "Audio: CD [1 item] -- Reference copy (collected 2002-05-08; 2006-11-09)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.02051.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.02051.xml"
+    ],
+    "place": [
+     "United States"
+    ],
+    "pow": "Yes",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army Air Forces/Corps",
+      "dates_of_service": "1942-1963",
+      "location_of_service": "United States; European Theater; Philippines",
+      "military_status": "veteran",
+      "prisoner_of_war": "Yes",
+      "unit_of_service": "854th Bomb Squadron, 491st Bomb Group",
+      "war_or_conflict": "World War, 1939-1945"
+     },
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1942-1963",
+      "location_of_service": "Philippines",
+      "military_status": "veteran",
+      "service_history_note": "The veteran served as an Aircraft Maintenance Officer in the Philippines with the Air Material Command Depot during the Korean War.",
+      "war_or_conflict": "Korean War, 1950-1953"
+     }
+    ],
+    "service_location": "United States; European Theater; Philippines; also: Philippines",
+    "state_of_residence_at_time_of_collection_donation": "Virginia",
+    "status": "veteran",
+    "subject_headings": [
+     "Rowe, Kenneth A.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army Air Forces/Corps.",
+     "Prisoner of War -- United States",
+     "Korean War, 1950-1953 -- Personal Narratives",
+     "United States. Air Force."
+    ],
+    "unit": "854th Bomb Squadron, 491st Bomb Group",
+    "war": "World War, 1939-1945; Korean War, 1950-1953"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "european theater",
+    "united states",
+    "virginia",
+    "philippines"
+   ],
+   "location_home": [
+    "virginia"
+   ],
+   "location_service": [
+    "united states",
+    "european theater",
+    "philippines",
+    "philippines"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2002-10-09",
+    "pow",
+    "afc/2001/001/2051",
+    "2026-07-31"
+   ],
+   "number_collection": [
+    "afc/2001/001/2051"
+   ],
+   "number_date_created": [
+    "2002-10-09"
+   ],
+   "number_date_modified": [
+    "2026-07-31"
+   ],
+   "number_pow": [
+    "pow"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "sound recording",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "veterans history project collection",
+    "american folklife center"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:10.0",
+     "caption": "Interview / Recording",
+     "duration": 3476,
+     "end": "00:57:56.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:57:56.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.02051.mv0001001/",
+     "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 3459,
+     "end": "00:57:38.0",
+     "files": 1,
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:57:38.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.02051.mv0002001/",
+     "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:01.0",
+     "caption": "Interview / Recording",
+     "duration": 931,
+     "end": "00:15:31.0",
+     "files": 1,
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:15:31.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.02051.mv0003001/",
+     "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: Veteran during interview",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/full/pct:100/0/default.jpg",
+     "resource_label": "Photos, [Front]: Veteran during interview",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.02051.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Rowe, Kenneth A.",
+   "subject": [
+    "veteran",
+    "united states",
+    "air force",
+    "prisoner of war",
+    "korean war, 1950-1953",
+    "memoirs",
+    "interview transcript",
+    "world war, 1939-1945",
+    "korean war",
+    "united states. army air forces/corps",
+    "army air forces/corps",
+    "united states. air force",
+    "rowe, kenneth a.",
+    "854th bomb squadron, 491st bomb group",
+    "personal narratives",
+    "491st bomb group",
+    "male",
+    "world war"
+   ],
+   "subject_branch": [
+    "army air forces/corps",
+    "air force"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945",
+    "korean war, 1950-1953"
+   ],
+   "subject_format": [
+    "interview transcript",
+    "memoirs"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "854th bomb squadron, 491st bomb group",
+    "491st bomb group"
+   ],
+   "timestamp": "2026-11-30T01:56:26.346Z",
+   "title": "Kenneth A. Rowe Collection",
+   "url": "https://www.loc.gov/item/afc2001001.02051/"
+  }
+ ]
+}

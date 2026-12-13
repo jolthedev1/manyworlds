@@ -1,0 +1,362 @@
+{
+ "schema_version": "1.0",
+ "video_id": "demo-v15",
+ "proposition": {
+  "thesis": "A major US airline's loyalty programme is worth more than the airline that flies the planes: it is a bank that sells miles, and flying is the loss-leader.",
+  "audience": "viewers of business explainers who enjoy hidden-mechanism stories about familiar companies",
+  "promise": "see why your miles matter more to the airline than your ticket",
+  "must_deliver": [
+   "chart: loyalty programme valuation vs airline market value (2020 filing)",
+   "credit-card partner payments explained",
+   "airport and cabin B-roll"
+  ],
+  "must_not_imply": [
+   "airline is going bankrupt",
+   "miles are a scam"
+  ],
+  "verified_figures": []
+ },
+ "rounds": 1,
+ "concepts": [
+  {
+   "id": "c1",
+   "archetype": "A02",
+   "proposition": "A chart where the smaller part outweighs the whole company",
+   "title": "The Airline Is Worth Less Than Its Own Miles",
+   "thumbnail_text": "2020 FILING",
+   "visual": "Two code-drawn bars on a dark field. A short grey bar labelled with a small plane glyph sits beside a towering gold bar labelled with a miles glyph. The eye reads the height gap first, then the small date tag.",
+   "asset_route": "chart",
+   "asset_needs": [
+    "Loyalty-programme valuation and airline market value figures sourced from the 2020 filing and a dated market-cap source",
+    "Code-drawn chart in channel palette",
+    "Rights-ledger entry citing both data sources"
+   ],
+   "delivers_in_cut": "The valuation chart comparing the programme to the airline's market value, as drawn from the 2020 filing",
+   "risks": [
+    "Market cap varies by date; the chart must state the comparison date",
+    "The 2020 context of pandemic-era loan collateral must not read as the airline going under"
+   ],
+   "real_person_likeness": false,
+   "generated_text_in_image": false
+  },
+  {
+   "id": "c2",
+   "archetype": "A10",
+   "proposition": "The plane runs on credit cards, made visible",
+   "title": "Your Credit Card Is Quietly Flying This Plane",
+   "thumbnail_text": "",
+   "visual": "A generated airliner wing seen from a cabin window. The wing's surface is subtly a blank, unbranded credit card with a chip and stripe. The chip on the wing reads first, then the sky beyond.",
+   "asset_route": "generated",
+   "asset_needs": [
+    "Image-model render of a wing as a blank card with no logos and no text",
+    "Small purposeful test of 3 variants within budget",
+    "Rights-ledger entry with model and prompt"
+   ],
+   "delivers_in_cut": "The credit-card partner payments segment, where banks buy miles from the airline",
+   "risks": [
+    "The metaphor must decode in one second, so test it at small size",
+    "The model may render bank logos or numbers; reject any such render"
+   ],
+   "real_person_likeness": false,
+   "generated_text_in_image": false
+  },
+  {
+   "id": "c3",
+   "archetype": "A11",
+   "proposition": "See the money machine hidden inside an airline",
+   "title": "How Your Airline Quietly Became a Bank",
+   "thumbnail_text": "",
+   "visual": "A flat illustrated cutaway of a jet. The passenger deck is small and dim, and the cargo hold below is a lit bank vault where coins flow in from a card. The eye goes to the glowing vault first.",
+   "asset_route": "illustration",
+   "asset_needs": [
+    "Original illustration in the channel's own style",
+    "Rights-ledger entry for the illustration"
+   ],
+   "delivers_in_cut": "The mechanism explainer: the bank sells miles to card partners, and the cash arrives before any seat is flown",
+   "risks": [
+    "The word 'quietly' must not tip into implying deception or a scam",
+    "Illustration style must stay original and not echo any explainer channel's look"
+   ],
+   "real_person_likeness": false,
+   "generated_text_in_image": false
+  },
+  {
+   "id": "c4",
+   "archetype": "A20",
+   "proposition": "A familiar place, reframed as a story about money",
+   "title": "Flying Was Never the Real Business",
+   "thumbnail_text": "the seat isn't the product",
+   "visual": "A frame from the cut's airport B-roll: a wide, dusk-lit gate window with a parked jet and a lone traveller silhouette, unidentifiable, seen from behind. The eye reads the jet's glow, then the line of text.",
+   "asset_route": "frame_from_cut",
+   "asset_needs": [
+    "Licensed or originally shot airport B-roll already in the cut",
+    "Grade and crop pass",
+    "Rights-ledger entry for the footage"
+   ],
+   "delivers_in_cut": "The opening airport and cabin B-roll sequence that sets up the thesis",
+   "risks": [
+    "The traveller must be unrecognisable, or a model release must be on file",
+    "Moody framing must not suggest decline or bankruptcy"
+   ],
+   "real_person_likeness": false,
+   "generated_text_in_image": false
+  },
+  {
+   "id": "c5",
+   "archetype": "A15",
+   "proposition": "The surprising reason cheap seats still make sense",
+   "title": "Why Airlines Can Afford to Lose Money on Your Seat",
+   "thumbnail_text": "LOSS-LEADER",
+   "visual": "Pure typography. The heavy word LOSS-LEADER in the channel typeface over a muted, code-drawn seat-row pattern. The word is the only focal point.",
+   "asset_route": "typographic",
+   "asset_needs": [
+    "Channel typeface licence confirmed in the rights ledger",
+    "Code-drawn background pattern"
+   ],
+   "delivers_in_cut": "The thesis section explaining flying as the loss-leader that feeds the miles business",
+   "risks": [
+    "The cut must back up the loss-leader framing so the claim is not overstated",
+    "Typographic hooks are weaker with casual audiences, so A/B it against c1"
+   ],
+   "real_person_likeness": false,
+   "generated_text_in_image": false
+  },
+  {
+   "id": "c6",
+   "archetype": "A07",
+   "proposition": "The proof, straight from the company's own paperwork",
+   "title": "The Filing That Revealed What an Airline Is Really Worth",
+   "thumbnail_text": "",
+   "visual": "A tight crop of the public 2020 filing page, recreated cleanly by code from the source. The valuation line is highlighted in gold and the rest is blurred. The eye reads the highlight first.",
+   "asset_route": "document",
+   "asset_needs": [
+    "Public 2020 filing obtained from the regulator's site, not from video platforms",
+    "Code-typeset recreation or a clean crop",
+    "Rights-ledger entry citing the filing"
+   ],
+   "delivers_in_cut": "The moment the cut shows the 2020 filing and its programme valuation",
+   "risks": [
+    "The highlighted figure must match the filing exactly",
+    "Avoid framing that suggests a leaked or damning document"
+   ],
+   "real_person_likeness": false,
+   "generated_text_in_image": false
+  },
+  {
+   "id": "c7",
+   "archetype": "A04",
+   "proposition": "Why the airline really wants you holding its card",
+   "title": "Why Your Airline Wants You to Get Its Credit Card",
+   "thumbnail_text": "paid before you fly",
+   "visual": "A generated blank, unbranded co-brand-style card on a black void, lit like a gold bullion bar, with a faint contrail curling off its edge. The card reads first, then the text.",
+   "asset_route": "generated",
+   "asset_needs": [
+    "Image-model render of a blank card with no logos and no characters",
+    "Code overlay for the text",
+    "Rights-ledger entry with prompt"
+   ],
+   "delivers_in_cut": "The credit-card partner payments explainer: banks prepay for miles, making each swipe revenue for the airline",
+   "risks": [
+    "Must not read as an endorsement or a warning against the cards",
+    "The model may hallucinate card numbers or brands; reject those renders"
+   ],
+   "real_person_likeness": false,
+   "generated_text_in_image": false
+  },
+  {
+   "id": "c8",
+   "archetype": "A09",
+   "proposition": "One absurd figure: the miles outweigh the whole airline",
+   "title": "Your Miles Matter More to Them Than Your Ticket",
+   "thumbnail_text": "$22B vs $9B",
+   "visual": "A licensed stock airliner cut out and composited small in the corner. Huge code-set figures dominate the frame, with the larger one in gold. The number gap reads first.",
+   "asset_route": "isolated_composite",
+   "asset_needs": [
+    "Licensed stock airliner photo with livery removed or generic",
+    "Background removal",
+    "Figures verified against the 2020 filing and a dated market-cap source",
+    "Rights-ledger entries for the photo and the data"
+   ],
+   "delivers_in_cut": "The valuation chart scene contrasting the programme's value with the airline's market value",
+   "risks": [
+    "The figures are placeholders until checked against the filing; update them if they differ",
+    "Must not imply the airline is near bankruptcy"
+   ],
+   "real_person_likeness": false,
+   "generated_text_in_image": false
+  }
+ ],
+ "review": {
+  "scores": [
+   {
+    "concept_id": "c1",
+    "scores": {
+     "thesis_fidelity": 2,
+     "truthfulness": 2,
+     "proposition_clarity": 2,
+     "single_idea": 2,
+     "tension": 2,
+     "title_complementarity": 2,
+     "audience_fit": 2,
+     "originality": 1,
+     "feasibility": 2,
+     "channel_grammar": 2,
+     "small_size": 2
+    },
+    "notes": "Strongest slate entry. The part-outweighs-whole bar gap is the thesis in one glance, and it uses a must-deliver asset. The title states the claim and the bars prove it. Keep the plane and miles glyphs large; at 168x94 the date tag is decorative. State the market-cap date in the cut and keep the pandemic-collateral context neutral.",
+    "hard_fails": [],
+    "flags": []
+   },
+   {
+    "concept_id": "c2",
+    "scores": {
+     "thesis_fidelity": 1,
+     "truthfulness": 2,
+     "proposition_clarity": 1,
+     "single_idea": 2,
+     "tension": 1,
+     "title_complementarity": 2,
+     "audience_fit": 2,
+     "originality": 2,
+     "feasibility": 1,
+     "channel_grammar": 2,
+     "small_size": 0
+    },
+    "notes": "Original metaphor, but a wing whose surface is 'subtly' a card will not decode at thumbnail size. A chip on a wing is a few pixels. It expresses the card-revenue mechanism rather than the valuation or bank thesis. Image models are also unlikely to hold both a convincing wing and a convincing card.",
+    "hard_fails": [],
+    "flags": []
+   },
+   {
+    "concept_id": "c3",
+    "scores": {
+     "thesis_fidelity": 2,
+     "truthfulness": 2,
+     "proposition_clarity": 2,
+     "single_idea": 2,
+     "tension": 2,
+     "title_complementarity": 2,
+     "audience_fit": 2,
+     "originality": 2,
+     "feasibility": 2,
+     "channel_grammar": 2,
+     "small_size": 1
+    },
+    "notes": "The 'airline became a bank' thesis is made literal, and the hidden-mechanism cutaway suits this audience. Simplify it: one glowing vault, a dim cabin, a single card. Drop the coin flow detail, which mushes at small size. 'Quietly' is acceptable but borderline against the must-not-imply 'scam'.",
+    "hard_fails": [],
+    "flags": []
+   },
+   {
+    "concept_id": "c4",
+    "scores": {
+     "thesis_fidelity": 1,
+     "truthfulness": 2,
+     "proposition_clarity": 1,
+     "single_idea": 2,
+     "tension": 1,
+     "title_complementarity": 1,
+     "audience_fit": 1,
+     "originality": 0,
+     "feasibility": 2,
+     "channel_grammar": 1,
+     "small_size": 1
+    },
+    "notes": "The image is a topic thumbnail that any airline video could use; only the text carries the thesis. The lowercase four-word line is weak at small size. A dusk silhouette leans toward a decline mood, which is a risk against the must-not-imply 'bankrupt'. Feasible and cheap, but not distinctive.",
+    "hard_fails": [],
+    "flags": []
+   },
+   {
+    "concept_id": "c5",
+    "scores": {
+     "thesis_fidelity": 2,
+     "truthfulness": 1,
+     "proposition_clarity": 1,
+     "single_idea": 2,
+     "tension": 1,
+     "title_complementarity": 1,
+     "audience_fit": 1,
+     "originality": 1,
+     "feasibility": 2,
+     "channel_grammar": 2,
+     "small_size": 2
+    },
+    "notes": "It names the thesis word, but 'loss-leader' is jargon with no visual tension. The title generalises to all 'Airlines', which overreaches a single-airline case; narrow it. The title and text repeat the same idea.",
+    "hard_fails": [],
+    "flags": []
+   },
+   {
+    "concept_id": "c6",
+    "scores": {
+     "thesis_fidelity": 1,
+     "truthfulness": 2,
+     "proposition_clarity": 1,
+     "single_idea": 2,
+     "tension": 1,
+     "title_complementarity": 1,
+     "audience_fit": 1,
+     "originality": 1,
+     "feasibility": 2,
+     "channel_grammar": 2,
+     "small_size": 0
+    },
+    "notes": "At 168x94 a blurred page with a gold highlight shows that a document exists, not what it says. The proposition is only legible through the title. 'Revealed' in the title tips toward a leak or exposé framing, which the risks themselves warn against.",
+    "hard_fails": [],
+    "flags": []
+   },
+   {
+    "concept_id": "c7",
+    "scores": {
+     "thesis_fidelity": 1,
+     "truthfulness": 2,
+     "proposition_clarity": 2,
+     "single_idea": 2,
+     "tension": 1,
+     "title_complementarity": 2,
+     "audience_fit": 2,
+     "originality": 1,
+     "feasibility": 2,
+     "channel_grammar": 2,
+     "small_size": 2
+    },
+    "notes": "The card-as-bullion image reads cleanly, and 'paid before you fly' adds the prepayment mechanism. However, the title-plus-card pairing is close to a generic co-brand-card explainer. It is a solid secondary for the credit-card segment.",
+    "hard_fails": [],
+    "flags": []
+   },
+   {
+    "concept_id": "c8",
+    "scores": {
+     "thesis_fidelity": 2,
+     "truthfulness": 1,
+     "proposition_clarity": 2,
+     "single_idea": 2,
+     "tension": 2,
+     "title_complementarity": 2,
+     "audience_fit": 2,
+     "originality": 1,
+     "feasibility": 2,
+     "channel_grammar": 1,
+     "small_size": 2
+    },
+    "notes": "This is the most legible expression of the absurd gap, and the title delivers the promise verbatim. The figures are self-declared placeholders, so they must not ship until verified against the filing and a dated market-cap source. It duplicates c1's proposition. A stock jet composite is a weaker fit for the code-drawn house grammar than c1's chart.",
+    "hard_fails": [
+     "truthfulness"
+    ],
+    "flags": [
+     "figure '$22B' is not among the verified figures",
+     "figure '$9B' is not among the verified figures"
+    ]
+   }
+  ],
+  "reject_all": false,
+  "missing_proposition": "",
+  "suggested_archetypes": [],
+  "escalate_thesis": false,
+  "favourite": "c1"
+ },
+ "shortlist": [
+  "c1",
+  "c7",
+  "c3"
+ ],
+ "verdict": "approve",
+ "new_direction": ""
+}

@@ -1,0 +1,2264 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=airport+terminal+night&sp=2",
+  "next": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=airport+terminal+night&sp=2",
+  "of": 9,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   },
+   {
+    "number": 2,
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=airport+terminal+night&sp=2"
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 8",
+  "to": 8,
+  "total": 2
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2021637349/",
+    "http://www.loc.gov/item/2021637349/",
+    "http://www.loc.gov/pictures/item/2021637349/",
+    "https://www.loc.gov/pictures/collection/krb/item/2021637349/",
+    "http://www.loc.gov/pictures/collection/krb/item/2021637349/",
+    "https://hdl.loc.gov/loc.pnp/ds.14448",
+    "https://hdl.loc.gov/loc.pnp/ds.14448",
+    "http://www.loc.gov/resource/ds.14448/",
+    "http://lccn.loc.gov/2021637349"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "yamasaki, minoru",
+    "balthazar korab studios, ltd"
+   ],
+   "date": "1961-01-01",
+   "dates": [
+    "1961"
+   ],
+   "description": [
+    "1 photograph : color transparency ; film width 35mm (slide format)"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-01T22:18:59.956Z",
+   "group": [
+    "krb",
+    "catalog-split-05",
+    "catalog",
+    "korab",
+    "main-catalog-split-05",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2021637349/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448_150px.jpg#h=106&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448r.jpg#h=454&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448v.jpg#h=727&w=1024"
+   ],
+   "index": 1,
+   "item": {
+    "call_number": "KORAB F1324, no. 8 [P&P]",
+    "contributor_names": [
+     "Yamasaki, Minoru, 1912-1986, architect "
+    ],
+    "contributors": [
+     "Balthazar Korab Studios, Ltd., photographer.",
+     "Yamasaki, Minoru, 1912-1986, architect."
+    ],
+    "control_number": "2021637349",
+    "created": "2021-08-06T17:05:12Z",
+    "created_published": "1961.",
+    "created_published_date": "1961.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Balthazar%20Korab%20Studios%2C%20Ltd.&co=krb",
+      "role": "photographer",
+      "title": "Balthazar Korab Studios, Ltd."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Yamasaki%2C%20Minoru%2C%201912-1986&co=krb",
+      "role": "architect",
+      "title": "Yamasaki, Minoru, 1912-1986"
+     }
+    ],
+    "date": "1961.",
+    "digital_id": [
+     "ds 14448 https://hdl.loc.gov/loc.pnp/ds.14448"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Architectural%20photographs--1960-1970.&co=krb",
+      "title": "Architectural photographs--1960-1970."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Night%20photographs--1960-1970.&co=krb",
+      "title": "Night photographs--1960-1970."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Slides--Color--1960-1970.&co=krb",
+      "title": "Slides--Color--1960-1970."
+     }
+    ],
+    "genre": [
+     "Night photographs--1960-1970",
+     "Architectural photographs--1960-1970",
+     "Slides--Color--1960-1970"
+    ],
+    "id": "2021637349",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2021637349/",
+    "location": [
+     "Saudi Arabia--Dhahran"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/2021637349/marc/",
+    "medium": [
+     "1 photograph : color transparency ; film width 35mm (slide format)"
+    ],
+    "medium_brief": "1 photograph :",
+    "mediums": [
+     "1 photograph : color transparency ; film width 35mm (slide format)"
+    ],
+    "modified": "2021-08-06T17:05:14Z",
+    "notes": [
+     "Title devised by Library staff.",
+     "Purchase; Balthazar Korab Ltd; 2011; (DLC/PP-2011:125).",
+     "General information about the Korab collection is available at: https://hdl.loc.gov/loc.pnp/pp.krb",
+     "Forms part of: Balthazar Korab collection."
+    ],
+    "other_control_numbers": [
+     "21944151"
+    ],
+    "other_title": [
+     "[King Abdulaziz Air Base, Dhahran, Saudi Arabia]. [Exterior]. [Arches]. [Night view]"
+    ],
+    "part_of": "Balthazar Korab collection",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Saudi%20Arabia--Dhahran&co=krb",
+      "longitude": "",
+      "title": "Saudi Arabia--Dhahran"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+    "reproduction_number": "LC-DIG-ds-14448 (digital file from original)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/ds.14448"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+    "rights_information": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448r.jpg",
+    "sort_date": "1961",
+    "source_collection": [
+     "Balthazar Korab collection"
+    ],
+    "source_created": "2021-03-15T00:00:00Z",
+    "source_modified": "2021-07-15T14:18:49Z",
+    "subject_headings": [
+     "Ma\u1e6d\u0101r al-Malik \u02bbAbd al-\u02bbAz\u012bz al-Dawl\u012b--1960-1970.",
+     "Airport terminals--Saudi Arabia--Dhahran--1960-1970.",
+     "Pointed arches--Saudi Arabia--Dhahran--1960-1970.",
+     "Saudi Arabia--Dhahran"
+    ],
+    "subjects": [
+     "Ma\u1e6d\u0101r al-Malik \u02bbAbd al-\u02bbAz\u012bz al-Dawl\u012b--1960-1970",
+     "Airport terminals--Saudi Arabia--Dhahran--1960-1970",
+     "Pointed arches--Saudi Arabia--Dhahran--1960-1970"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448_150px.jpg",
+    "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Exterior]. [Arches]. [Night view]"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "saudi arabia",
+    "dhahran"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2021637349",
+    "2021-07-15t14:18:49",
+    "http://www.loc.gov/item/21944151",
+    "sheet"
+   ],
+   "number_carrier_type": [
+    "sheet"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21944151"
+   ],
+   "number_lccn": [
+    "2021637349"
+   ],
+   "number_source_modified": [
+    "2021-07-15t14:18:49"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "other_title": [
+    "[King Abdulaziz Air Base, Dhahran, Saudi Arabia]."
+   ],
+   "partof": [
+    "korab collection",
+    "prints & photographs online catalog (library of congress)",
+    "catalog",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=krb&pk=2021637349&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "digital file from original",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448_150px.jpg",
+     "url": "https://www.loc.gov/resource/ds.14448/"
+    }
+   ],
+   "shelf_id": "KORAB F1324, no. 8 [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "slides",
+    "color",
+    "night photographs",
+    "airport terminals",
+    "saudi arabia",
+    "dhahran",
+    "architectural photographs",
+    "pointed arches",
+    "ma\u1e6d\u0101r al-malik \u02bbabd al-\u02bbaz\u012bz al-dawl\u012b"
+   ],
+   "timestamp": "2022-04-29T05:32:06.407Z",
+   "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Exterior]. [Arches]. [Night view]",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2021637349/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2021637337/",
+    "http://www.loc.gov/item/2021637337/",
+    "http://www.loc.gov/pictures/item/2021637337/",
+    "https://www.loc.gov/pictures/collection/krb/item/2021637337/",
+    "http://www.loc.gov/pictures/collection/krb/item/2021637337/",
+    "https://hdl.loc.gov/loc.pnp/ds.14438",
+    "https://hdl.loc.gov/loc.pnp/ds.14438",
+    "http://www.loc.gov/resource/ds.14438/",
+    "http://lccn.loc.gov/2021637337"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "yamasaki, minoru",
+    "balthazar korab studios, ltd"
+   ],
+   "date": "1980-01-01",
+   "dates": [
+    "1980"
+   ],
+   "description": [
+    "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-01T22:18:59.956Z",
+   "group": [
+    "krb",
+    "catalog-split-02",
+    "catalog",
+    "korab",
+    "main-catalog-split-02",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2021637337/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg#h=121&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438r.jpg#h=517&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438v.jpg#h=827&w=1024"
+   ],
+   "index": 2,
+   "item": {
+    "call_number": "KORAB F1295, no. 8 [P&P]",
+    "contributor_names": [
+     "Yamasaki, Minoru, 1912-1986, architect "
+    ],
+    "contributors": [
+     "Balthazar Korab Studios, Ltd., photographer.",
+     "Yamasaki, Minoru, 1912-1986, architect."
+    ],
+    "control_number": "2021637337",
+    "created": "2021-08-06T06:18:46Z",
+    "created_published": "1980.",
+    "created_published_date": "1980.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Balthazar%20Korab%20Studios%2C%20Ltd.&co=krb",
+      "role": "photographer",
+      "title": "Balthazar Korab Studios, Ltd."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Yamasaki%2C%20Minoru%2C%201912-1986&co=krb",
+      "role": "architect",
+      "title": "Yamasaki, Minoru, 1912-1986"
+     }
+    ],
+    "date": "1980.",
+    "digital_id": [
+     "ds 14438 https://hdl.loc.gov/loc.pnp/ds.14438"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Architectural%20photographs--1980.&co=krb",
+      "title": "Architectural photographs--1980."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Night%20photographs--1980.&co=krb",
+      "title": "Night photographs--1980."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Transparencies--Color--1980.&co=krb",
+      "title": "Transparencies--Color--1980."
+     }
+    ],
+    "genre": [
+     "Night photographs--1980",
+     "Architectural photographs--1980",
+     "Transparencies--Color--1980"
+    ],
+    "id": "2021637337",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2021637337/",
+    "location": [
+     "Saudi Arabia--Dhahran"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/2021637337/marc/",
+    "medium": [
+     "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)"
+    ],
+    "medium_brief": "1 photograph :",
+    "mediums": [
+     "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)"
+    ],
+    "modified": "2021-08-06T06:18:48Z",
+    "notes": [
+     "Title devised by Library staff.",
+     "Purchase; Balthazar Korab Ltd; 2011; (DLC/PP-2011:125).",
+     "General information about the Korab collection is available at: https://hdl.loc.gov/loc.pnp/pp.krb",
+     "Forms part of: Balthazar Korab collection."
+    ],
+    "other_control_numbers": [
+     "21936023"
+    ],
+    "other_title": [
+     "[King Abdulaziz Air Base, Dhahran, Saudi Arabia]. [Royal Reception Pavilion]. [Exterior]. [Night view]"
+    ],
+    "part_of": "Balthazar Korab collection",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Saudi%20Arabia--Dhahran&co=krb",
+      "longitude": "",
+      "title": "Saudi Arabia--Dhahran"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+    "reproduction_number": "LC-DIG-ds-14438 (digital file from original)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/ds.14438"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+    "rights_information": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438r.jpg",
+    "sort_date": "1980",
+    "source_collection": [
+     "Balthazar Korab collection"
+    ],
+    "source_created": "2021-03-11T00:00:00Z",
+    "source_modified": "2021-07-15T14:19:13Z",
+    "subject_headings": [
+     "Ma\u1e6d\u0101r al-Malik \u02bbAbd al-\u02bbAz\u012bz al-Dawl\u012b--1980.",
+     "Airports--Saudi Arabia--Dhahran--1980.",
+     "Pavilions (Facilities)--Saudi Arabia--Dhahran--1980.",
+     "Saudi Arabia--Dhahran"
+    ],
+    "subjects": [
+     "Ma\u1e6d\u0101r al-Malik \u02bbAbd al-\u02bbAz\u012bz al-Dawl\u012b--1980",
+     "Airports--Saudi Arabia--Dhahran--1980",
+     "Pavilions (Facilities)--Saudi Arabia--Dhahran--1980"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+    "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Royal Reception Pavilion]. [Exterior]. [Night view]"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "saudi arabia",
+    "dhahran"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2021637337",
+    "http://www.loc.gov/item/21936023",
+    "2021-07-15t14:19:13",
+    "sheet"
+   ],
+   "number_carrier_type": [
+    "sheet"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21936023"
+   ],
+   "number_lccn": [
+    "2021637337"
+   ],
+   "number_source_modified": [
+    "2021-07-15t14:19:13"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "other_title": [
+    "[King Abdulaziz Air Base, Dhahran, Saudi Arabia]."
+   ],
+   "partof": [
+    "korab collection",
+    "prints & photographs online catalog (library of congress)",
+    "catalog",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=krb&pk=2021637337&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "digital file from original",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+     "url": "https://www.loc.gov/resource/ds.14438/"
+    }
+   ],
+   "shelf_id": "KORAB F1295, no. 8 [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "color",
+    "transparencies",
+    "night photographs",
+    "pavilions (facilities)",
+    "saudi arabia",
+    "dhahran",
+    "architectural photographs",
+    "ma\u1e6d\u0101r al-malik \u02bbabd al-\u02bbaz\u012bz al-dawl\u012b",
+    "airports"
+   ],
+   "timestamp": "2022-04-29T05:32:06.407Z",
+   "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Royal Reception Pavilion]. [Exterior]. [Night view]",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2021637337/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2020714541/",
+    "http://www.loc.gov/item/2020714541/",
+    "http://www.loc.gov/pictures/item/2020714541/",
+    "https://www.loc.gov/pictures/collection/krb/item/2020714541/",
+    "http://www.loc.gov/pictures/collection/krb/item/2020714541/",
+    "https://hdl.loc.gov/loc.pnp/ppem.00706",
+    "https://hdl.loc.gov/loc.pnp/ppem.00706",
+    "http://www.loc.gov/resource/ppem.00706/",
+    "http://lccn.loc.gov/2020714541"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "saarinen, eero",
+    "balthazar korab studios, ltd"
+   ],
+   "date": "1964-01-01",
+   "dates": [
+    "1964"
+   ],
+   "description": [
+    "1 photograph : digital, tiff file, b&w."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-01T22:18:54.604Z",
+   "group": [
+    "krb",
+    "catalog-split-10",
+    "catalog",
+    "korab",
+    "main-catalog-split-10",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2020714541/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg#h=150&w=126",
+    "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706r.jpg#h=640&w=539",
+    "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706v.jpg#h=1024&w=863"
+   ],
+   "index": 3,
+   "item": {
+    "call_number": "LC-DIG-ppem- 00706 (ONLINE) [P&P]",
+    "contributor_names": [
+     "Saarinen, Eero, 1910-1961, architect "
+    ],
+    "contributors": [
+     "Balthazar Korab Studios, Ltd., photographer.",
+     "Saarinen, Eero, 1910-1961, architect."
+    ],
+    "control_number": "2020714541",
+    "created": "2020-11-10T08:56:59Z",
+    "created_published": "[1964]",
+    "created_published_date": "[1964]",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Balthazar%20Korab%20Studios%2C%20Ltd.&co=krb",
+      "role": "photographer",
+      "title": "Balthazar Korab Studios, Ltd."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Saarinen%2C%20Eero%2C%201910-1961&co=krb",
+      "role": "architect",
+      "title": "Saarinen, Eero, 1910-1961"
+     }
+    ],
+    "date": "[1964]",
+    "digital_id": [
+     "ppem 00706 https://hdl.loc.gov/loc.pnp/ppem.00706"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Architectural%20photographs--1960-1970.&co=krb",
+      "title": "Architectural photographs--1960-1970."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Digital%20photographs--1960-1970.&co=krb",
+      "title": "Digital photographs--1960-1970."
+     }
+    ],
+    "genre": [
+     "Architectural photographs--1960-1970",
+     "Digital photographs--1960-1970"
+    ],
+    "id": "2020714541",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2020714541/",
+    "location": [
+     "New York (State)--New York"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/2020714541/marc/",
+    "medium": [
+     "1 photograph : digital, tiff file, b&w."
+    ],
+    "medium_brief": "1 photograph :",
+    "mediums": [
+     "1 photograph : digital, tiff file, b&w."
+    ],
+    "modified": "2020-11-10T08:57:01Z",
+    "notes": [
+     "Title devised by Library staff.",
+     "Digital file from optical disc titled \"B. Korab Portfolio '07, \u266dKorab Ltd.\" originally in KORAB F3107.",
+     "TIFF file created in 2020 by LC as a service copy from original JPG.",
+     "Materials originally from folder \"AIA 150 Book Disk + thumbnails + building list + papers.\" Discs were originally grouped with materials for the \"Great Architecture of Michigan\" book, and were intended as handouts to visitors.",
+     "Purchase; Balthazar Korab Ltd; 2011; (DLC/PP-2011:125).",
+     "General information about the Korab collection is available at: https://hdl.loc.gov/loc.pnp/pp.krb",
+     "Forms part of: Balthazar Korab collection."
+    ],
+    "other_control_numbers": [
+     "21714033"
+    ],
+    "part_of": "Balthazar Korab collection",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=krb",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+    "reproduction_number": "LC-DIG-ppem-00706 (digital file from original)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/ppem.00706"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+    "rights_information": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706r.jpg",
+    "sort_date": "1964",
+    "source_collection": [
+     "Balthazar Korab collection"
+    ],
+    "source_created": "2020-08-28T00:00:00Z",
+    "source_modified": "2020-11-09T12:04:32Z",
+    "subject_headings": [
+     "Trans World Airlines Terminal (New York, N.Y.)",
+     "Airport terminals--New York (State)--New York--1960-1970.",
+     "Interiors--New York (State)--New York--1960-1970.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Trans World Airlines Terminal (New York, N.Y.)",
+     "Airport terminals--New York (State)--New York--1960-1970",
+     "Interiors--New York (State)--New York--1960-1970"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+    "title": "[TWA Terminal, New York, New York. Interior. View from the mezzanine level at night]"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2020-11-09t12:04:32",
+    "http://www.loc.gov/item/21714033",
+    "2020714541",
+    "online resource"
+   ],
+   "number_carrier_type": [
+    "online resource"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21714033"
+   ],
+   "number_lccn": [
+    "2020714541"
+   ],
+   "number_source_modified": [
+    "2020-11-09t12:04:32"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "korab collection",
+    "prints & photographs online catalog (library of congress)",
+    "catalog",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=krb&pk=2020714541&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "digital file from original",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+     "url": "https://www.loc.gov/resource/ppem.00706/"
+    }
+   ],
+   "shelf_id": "LC-DIG-ppem- 00706 (ONLINE) [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "new york",
+    "interiors",
+    "airport terminals",
+    "trans world airlines terminal (new york, n.y.)",
+    "architectural photographs",
+    "digital photographs",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-29T05:27:51.470Z",
+   "title": "[TWA Terminal, New York, New York. Interior. View from the mezzanine level at night]",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2020714541/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2006675247/",
+    "http://www.loc.gov/item/2006675247/",
+    "http://www.loc.gov/pictures/item/2006675247/",
+    "https://www.loc.gov/pictures/collection/highsm/item/2006675247/",
+    "http://www.loc.gov/pictures/collection/highsm/item/2006675247/",
+    "http://www.loc.gov/resource/pplot.13725/",
+    "https://hdl.loc.gov/loc.pnp/pplot.13725",
+    "http://lccn.loc.gov/2006675247"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "highsmith, carol m."
+   ],
+   "date": "2005-01-01",
+   "dates": [
+    "2005"
+   ],
+   "description": [
+    "119 transparencies : color ; 4 x 5 in. | Photographs show chiefly buildings in Los Angeles and the surrounding area. Specific sites in Los Angeles include 1000 Wilshire Building, 777 Tower at Citicorp Plaza, ABC Entertainment Center, Ahmanson Center Theater, Mark Taper Forum and Dorothy Chandler Pavilion at the Los Angeles Performing Arts Center, Angeles-Rosedale Cemetery, Bradbury Building, Bullocks-Wilshire Department Store building, the canals in Venice, Capitol Records Tower, Chapman Market, City Hall, Coca Cola Bottling plant, Crossroads of the World, Darkroom Store, Department of Public Works, Douglas Building Lofts, Fox Westwood Village Theater (earlier called the Mann Village Theater), Grand Central Market, Hollyhock House, Holmby Hall, Homer Laughlin Building, International Tower, Irvine/Byrne Building, Kentucky Fried Chicken, Los Angeles Convention Center, Los Angeles County Court House, Los Angeles County Museum of Art, Los Angeles Farmer's Market, Los Angeles International Airport, Los Angeles Public Library, Los Angeles rail yards, Mann Bruin Theater, Mann's Chinese Theatre (formerly Grauman's), May Company Department Store building, Mayan Theater, Merle Norman Building, Million Dollar Theater, National Homeless Plan Campaign housing, Pacific Design Center, Renaissance Building in Venice, Roxie Theater, Staples Center, Tail-o-the-Pup, Union Passenger Terminal, United Artists Theatre, Walt Disney Concert Hall, Simon Rodia's Towers (formerly Watts Towers), Westin Bonaventure Hotel, White Log Coffee Shops, and Wiltern Theater (formerly Warner Brothers Theater). Also includes new construction in Anaheim, the City Hall in Beverly Hills, Bethlehem Baptist Church in Compton, St. Mark's Episcopal Church in Glendale, the Academy Theater and Randy's Donuts in Inglewood, condominiums in Newport Beach, the Central Library, Police Department and Gamble House in Pasadena, Diamond Ranch High School in Pomona, Victoria Gardens in Rancho Cucamonga, Grot in Redondo Beach, Majestic Ventura Theatre in Ventura, and Rae's Restaurant, Santa Monica Pier and Woodlawn Cemetery in Santa Monica. Also sites in Long Beach including California State University, the Federal Court House, Koffee Pot Caf\u00e9, Security Trust and Savings Building, Silver Fox, St. Anthony's Roman Catholic Church, The Pike at Rainbow Harbor and Villa Riviera. Includes sites in the Los Angeles neighborhoods of Bel Air, Century City, Hollywood, McArthur Park West, Venice, Watts, and Westwood Village."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-08-31T02:43:20.883Z",
+   "group": [
+    "highsm",
+    "catalog-split-07",
+    "catalog",
+    "carol-m-highsmith",
+    "main-catalog-split-07",
+    "main-catalog"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/2006675247/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297_150px.jpg#h=150&w=121",
+    "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297t.gif#h=150&w=121",
+    "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297r.jpg#h=640&w=518",
+    "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297v.jpg#h=1024&w=829"
+   ],
+   "index": 4,
+   "item": {
+    "call_number": "LOT 13725 (ONLINE) [P&P]",
+    "contributors": [
+     "Highsmith, Carol M., 1946- photographer, donor."
+    ],
+    "control_number": "2006675247",
+    "created": "2016-04-20T16:06:56Z",
+    "created_published": "2005.",
+    "created_published_date": "2005.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Highsmith%2C%20Carol%20M.%2C%201946-&co=highsm",
+      "role": "photographer",
+      "title": "Highsmith, Carol M., 1946-"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Highsmith%2C%20Carol%20M.%2C%201946-&co=highsm",
+      "role": "donor",
+      "title": "Highsmith, Carol M., 1946-"
+     }
+    ],
+    "date": "2005.",
+    "digital_id": [
+     "pplot 13725 //hdl.loc.gov/loc.pnp/pplot.13725"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Transparencies--Color--2000-2010.&co=highsm",
+      "title": "Transparencies--Color--2000-2010."
+     }
+    ],
+    "genre": [
+     "Transparencies--Color--2000-2010"
+    ],
+    "id": "2006675247",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2006675247/",
+    "location": [
+     "California",
+     "California--Long Beach",
+     "Anaheim (Calif.)",
+     "Beverly Hills (Calif.)",
+     "Compton (Calif.)",
+     "Glendale (Calif.)",
+     "Inglewood (Calif.)",
+     "Long Beach (Calif.)",
+     "Los Angeles (Calif.)",
+     "Newport Beach (Calif.)",
+     "Pasadena (Calif.)",
+     "Pomona (Calif.)",
+     "Rancho Cucamonga (Calif.)",
+     "Redondo Beach (Calif.)",
+     "Santa Monica (Calif.)",
+     "Ventura (Calif.)"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/2006675247/marc/",
+    "medium": [
+     "119 transparencies : color ; 4 x 5 in."
+    ],
+    "medium_brief": "119 transparencies :",
+    "mediums": [
+     "119 transparencies : color ; 4 x 5 in."
+    ],
+    "modified": "2016-04-20T16:06:56Z",
+    "notes": [
+     "Arrangement: Arranged by photographer-assigned transparency number. The corresponding digital id numbers used for reproduction requests range from LC-DIG-pplot-13725-01297 to -01421.",
+     "LOT title devised by Library staff.",
+     "Color transparencies filed in series LC-HS503.",
+     "Item captions supplied by photographer.",
+     "Photographed as part of an assignment for the Urban Land Institute.",
+     "Available for viewing as online digital files made by the photographer from the original transparencies.",
+     "Forms part of the Carol M. Highsmith Archive.",
+     "Gift; Carol M. Highsmith; 2005; (DLC/PP-2002:038-2)."
+    ],
+    "other_control_numbers": [
+     "14265092"
+    ],
+    "part_of": "Highsmith, Carol M., 1946- Carol M. Highsmith Archive.",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California&co=highsm",
+      "longitude": "",
+      "title": "California"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Long%20Beach&co=highsm",
+      "longitude": "",
+      "title": "California--Long Beach"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Anaheim&co=highsm",
+      "longitude": "",
+      "title": "California--Anaheim"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Beverly%20Hills&co=highsm",
+      "longitude": "",
+      "title": "California--Beverly Hills"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Compton&co=highsm",
+      "longitude": "",
+      "title": "California--Compton"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Glendale&co=highsm",
+      "longitude": "",
+      "title": "California--Glendale"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Inglewood%20&co=highsm",
+      "longitude": "",
+      "title": "California--Inglewood "
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Long%20Beach&co=highsm",
+      "longitude": "",
+      "title": "California--Long Beach"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Los%20Angeles&co=highsm",
+      "longitude": "",
+      "title": "California--Los Angeles"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Newport%20Beach&co=highsm",
+      "longitude": "",
+      "title": "California--Newport Beach"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Pasadena&co=highsm",
+      "longitude": "",
+      "title": "California--Pasadena"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Pomona&co=highsm",
+      "longitude": "",
+      "title": "California--Pomona"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Rancho%20Cucamonga%20&co=highsm",
+      "longitude": "",
+      "title": "California--Rancho Cucamonga "
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Redondo%20Beach&co=highsm",
+      "longitude": "",
+      "title": "California--Redondo Beach"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Santa%20Monica&co=highsm",
+      "longitude": "",
+      "title": "California--Santa Monica"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Ventura&co=highsm",
+      "longitude": "",
+      "title": "California--Ventura"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-DIG-pplot-13725 (digital files from original negatives)",
+    "resource_links": [
+     "//hdl.loc.gov/loc.pnp/pplot.13725"
+    ],
+    "rights_advisory": "No known restrictions on publication.",
+    "rights_information": "No known restrictions on publication.",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725_150px.jpg",
+    "service_medium": "//memory.loc.gov/pp/notdig.gif",
+    "sort_date": "2005",
+    "source_collection": [
+     "Highsmith, Carol M., 1946- Carol M. Highsmith Archive."
+    ],
+    "source_created": "2006-02-14T00:00:00Z",
+    "source_modified": "2009-08-25T15:04:59Z",
+    "subject_headings": [
+     "Architecture--California--2000-2010.",
+     "Cemeteries--California--2000-2010.",
+     "Churches--California--2000-2010.",
+     "Commercial facilities--California--2000-2010.",
+     "Cultural facilities--California--2000-2010.",
+     "Dwellings--California--2000-2010.",
+     "Educational facilities--California--2000-2010.",
+     "Government facilities--California--2000-2010.",
+     "Mimetic buildings--California--2000-2010.",
+     "Mosaics--California--Long Beach--2000-2010.",
+     "Social & civic facilities--California--2000-2010.",
+     "Sports & recreation facilities--California--2000-2010.",
+     "Anaheim (Calif.)--2000-2010.",
+     "Beverly Hills (Calif.)--2000-2010.",
+     "Compton (Calif.)--2000-2010.",
+     "Glendale (Calif.)--2000-2010.",
+     "Inglewood (Calif.)--2000-2010.",
+     "Long Beach (Calif.)--2000-2010.",
+     "Los Angeles (Calif.)--2000-2010.",
+     "Newport Beach (Calif.)--2000-2010.",
+     "Pasadena (Calif.)--2000-2010.",
+     "Pomona (Calif.)--2000-2010.",
+     "Rancho Cucamonga (Calif.)--2000-2010.",
+     "Redondo Beach (Calif.)--2000-2010.",
+     "Santa Monica (Calif.)--2000-2010.",
+     "Ventura (Calif.)--2000-2010.",
+     "California",
+     "California--Long Beach"
+    ],
+    "subjects": [
+     "Architecture--California--2000-2010",
+     "Cemeteries--California--2000-2010",
+     "Churches--California--2000-2010",
+     "Commercial facilities--California--2000-2010",
+     "Cultural facilities--California--2000-2010",
+     "Dwellings--California--2000-2010",
+     "Educational facilities--California--2000-2010",
+     "Government facilities--California--2000-2010",
+     "Mimetic buildings--California--2000-2010",
+     "Mosaics--California--Long Beach--2000-2010",
+     "Social & civic facilities--California--2000-2010",
+     "Sports & recreation facilities--California--2000-2010",
+     "Anaheim (Calif.)--2000-2010",
+     "Beverly Hills (Calif.)--2000-2010",
+     "Compton (Calif.)--2000-2010",
+     "Glendale (Calif.)--2000-2010",
+     "Inglewood (Calif.)--2000-2010",
+     "Long Beach (Calif.)--2000-2010",
+     "Los Angeles (Calif.)--2000-2010",
+     "Newport Beach (Calif.)--2000-2010",
+     "Pasadena (Calif.)--2000-2010",
+     "Pomona (Calif.)--2000-2010",
+     "Rancho Cucamonga (Calif.)--2000-2010",
+     "Redondo Beach (Calif.)--2000-2010",
+     "Santa Monica (Calif.)--2000-2010",
+     "Ventura (Calif.)--2000-2010"
+    ],
+    "summary": "Photographs show chiefly buildings in Los Angeles and the surrounding area. Specific sites in Los Angeles include 1000 Wilshire Building, 777 Tower at Citicorp Plaza, ABC Entertainment Center, Ahmanson Center Theater, Mark Taper Forum and Dorothy Chandler Pavilion at the Los Angeles Performing Arts Center, Angeles-Rosedale Cemetery, Bradbury Building, Bullocks-Wilshire Department Store building, the canals in Venice, Capitol Records Tower, Chapman Market, City Hall, Coca Cola Bottling plant, Crossroads of the World, Darkroom Store, Department of Public Works, Douglas Building Lofts, Fox Westwood Village Theater (earlier called the Mann Village Theater), Grand Central Market, Hollyhock House, Holmby Hall, Homer Laughlin Building, International Tower, Irvine/Byrne Building, Kentucky Fried Chicken, Los Angeles Convention Center, Los Angeles County Court House, Los Angeles County Museum of Art, Los Angeles Farmer's Market, Los Angeles International Airport, Los Angeles Public Library, Los Angeles rail yards, Mann Bruin Theater, Mann's Chinese Theatre (formerly Grauman's), May Company Department Store building, Mayan Theater, Merle Norman Building, Million Dollar Theater, National Homeless Plan Campaign housing, Pacific Design Center, Renaissance Building in Venice, Roxie Theater, Staples Center, Tail-o-the-Pup, Union Passenger Terminal, United Artists Theatre, Walt Disney Concert Hall, Simon Rodia's Towers (formerly Watts Towers), Westin Bonaventure Hotel, White Log Coffee Shops, and Wiltern Theater (formerly Warner Brothers Theater).\nAlso includes new construction in Anaheim, the City Hall in Beverly Hills, Bethlehem Baptist Church in Compton, St. Mark's Episcopal Church in Glendale, the Academy Theater and Randy's Donuts in Inglewood, condominiums in Newport Beach, the Central Library, Police Department and Gamble House in Pasadena, Diamond Ranch High School in Pomona, Victoria Gardens in Rancho Cucamonga, Grot in Redondo Beach, Majestic Ventura Theatre in Ventura, and Rae's Restaurant, Santa Monica Pier and Woodlawn Cemetery in Santa Monica. Also sites in Long Beach including California State University, the Federal Court House, Koffee Pot Caf\u00e9, Security Trust and Savings Building, Silver Fox, St. Anthony's Roman Catholic Church, The Pike at Rainbow Harbor and Villa Riviera. Includes sites in the Los Angeles neighborhoods of Bel Air, Century City, Hollywood, McArthur Park West, Venice, Watts, and Westwood Village.",
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725_150px.jpg",
+    "title": "Photographs of buildings in Los Angeles, California and the surrounding area"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "glendale",
+    "redondo beach",
+    "long beach",
+    "ventura",
+    "compton",
+    "los angeles",
+    "pasadena",
+    "beverly hills",
+    "pomona",
+    "rancho cucamonga",
+    "inglewood",
+    "california",
+    "santa monica",
+    "newport beach",
+    "anaheim"
+   ],
+   "mime_type": [
+    "image/gif"
+   ],
+   "number": [
+    "2006675247",
+    "2009-08-25t15:04:59",
+    "http://www.loc.gov/item/14265092"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/14265092"
+   ],
+   "number_lccn": [
+    "2006675247"
+   ],
+   "number_source_modified": [
+    "2009-08-25t15:04:59"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "highsmith (carol m.) archive",
+    "prints & photographs online catalog (library of congress)",
+    "catalog",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=highsm&pk=2006675247&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>\nSome images in this collection are described in groups; others are \ndescribed individually. In some cases, all of the images in the \ngroup display online, in other cases they do not.\n</p>\n\n<p>\nYou can download online images yourself.  Alternatively, you can \npurchase copies of various types.\n</p>\n\n<ol>\n<p>\t\n<strong><li>Determine whether the desired materials can be retrieved \nonline.</strong>\n</p>\n<ul>\n<p>\t\n<li>Look in the <strong>Medium</strong> field above to determine whether\n the description is for one photograph or more than one.</li>\n </p>\n <p>\n<li>If the description is for a single item and it is displaying, \nyou can download or purchase a print.  Cite the number that begins \nwith &quot;LC-DIG...&quot; when purchasing copies through Library of \nCongress Duplication Services.\n</p>\n<p>\n<li>If the description is for more than one item and there is \na &quot;Click for more images&quot; icon displaying, select that. \nIndividual images will display; you can download or purchase prints. \nCite the number that begins with &quot;LC-DIG...&quot; when purchasing \ncopies through Library of Congress Duplication Services.\n</p>\n<p>\n<li>If the description is for more than one item and there is no\n &quot;Click for more images&quot; icon displaying, return to the\n  &quot;About this Item&quot; tab and select the &quot;<i>Check for \n  online items from this group</i>&quot; link.  Then select the \n  \"Obtaining Copies\" tab for any retrieved items that are of interest.\n</p>\n</ul>\n</li>\n\n<p>\n<strong><li>If the images do not display online</strong> -- Select images for reproduction through one of these methods:\n</p>\n<ul>\n<p>\t\n<li>Visit the Prints &amp; Photographs Reading Room and request to view \nthe group (general information about service in the reading room is \navailable at: <a href=\"//www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>).</li>  \n</p>\n<p>\n<li>P&amp;P reading room staff can provide up to 15 photocopies of items \nper calendar year. (Color images cannot be photocopied.) For assistance,\n see our <a href=\"//www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page. OR</li>\n</p>\n<p>\n<li>Hire a freelance researcher to do further selection for you \n(a list of researchers is available at: \n<a href=\"//www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</p>\n</ul>\n</li>\n</ol>\n\n<p>\n<strong>Purchasing Copies</strong>\n</p>\n\n<p>\nLibrary of Congress Duplication Services can make copies of various \ntypes from images in Prints & Photographs Division Collections.  \nPrice lists, contact information, and order forms are available on the \n<a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.\n</p>\n\n<p>\nCarol M. Highsmith sells prints of her photographs at: <a href=\"http://photographsamerica.com/\">http://photographsamerica.com/</a> .\n</p>  \n\n\n\n\n        ",
+   "resources": [
+    {
+     "caption": "digital files from original negatives and transparencies",
+     "files": 120,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/pplot/13700/13725/01297_150px.jpg",
+     "url": "https://www.loc.gov/resource/pplot.13725/"
+    }
+   ],
+   "shelf_id": "LOT 13725 (ONLINE) [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "compton (calif.)",
+    "color",
+    "santa monica (calif.)",
+    "glendale (calif.)",
+    "beverly hills (calif.)",
+    "long beach",
+    "rancho cucamonga (calif.)",
+    "cultural facilities",
+    "government facilities",
+    "anaheim (calif.)",
+    "mosaics",
+    "educational facilities",
+    "long beach (calif.)",
+    "los angeles (calif.)",
+    "redondo beach (calif.)",
+    "architecture",
+    "transparencies",
+    "pasadena (calif.)",
+    "newport beach (calif.)",
+    "dwellings",
+    "inglewood (calif.)",
+    "social & civic facilities",
+    "ventura (calif.)",
+    "mimetic buildings",
+    "pomona (calif.)",
+    "commercial facilities",
+    "churches",
+    "cemeteries",
+    "sports & recreation facilities",
+    "california"
+   ],
+   "timestamp": "2022-04-23T11:00:27.613Z",
+   "title": "Photographs of buildings in Los Angeles, California and the surrounding area",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2006675247/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.26678/",
+    "file:///natlib/afc2001001/registry/mets/05/loc.natlib.afc2001001.26678.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.26678.xml",
+    "http://www.loc.gov/resource/afc2001001.26678.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.26678.ph0001001/",
+    "http://www.loc.gov/resource/afc2001001.26678.pm0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "daughters of the american revolution, sacramento chapter",
+    "green, marjorie j.",
+    "parker, sandra",
+    "gehrig, robert george"
+   ],
+   "contributor_interviewer": [
+    "green, marjorie j."
+   ],
+   "contributor_organization": [
+    "daughters of the american revolution, sacramento chapter"
+   ],
+   "contributor_veteran": [
+    "gehrig, robert george"
+   ],
+   "date": "1950",
+   "dates": [
+    "[1950 TO 1954]"
+   ],
+   "description": [
+    "Petty Officer Third Class, Navy, Korean War, 1950-1953 - Hawaii; Alameda, California."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T18:12:33.116Z",
+   "group": [
+    "veterans-mets-01",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.26678/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0266/026678/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0266:026678:ph0001001/full/pct:25/0/default.jpg#h=261&w=385",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0266:026678:ph0001001/full/pct:50/0/default.jpg#h=523&w=771",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0266:026678:ph0001001/full/pct:100/0/default.jpg#h=1047&w=1543"
+   ],
+   "index": 5,
+   "item": {
+    "birth_place": "Oxnard, California",
+    "branch": "Navy",
+    "caption": "Robert Gehrig at time of service, on radio watch",
+    "collection_number": "AFC/2001/001/26678",
+    "contributor_names": [
+     "Green, Marjorie J.",
+     "Gehrig, Robert George",
+     "Parker, Sandra",
+     "Daughters of the American Revolution, Sacramento Chapter"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2005-02-03)",
+     "Photograph: Digital print [12 items] -- Photographs (collected 1951-1953)",
+     "Manuscript: Creative works [1 item] -- Typewritten document (collected unknown)",
+     "Video: DVD [1 item] -- Oral history interview (collected 2005-02-03; 2005-02-05)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/05/loc.natlib.afc2001001.26678.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.26678.xml"
+    ],
+    "pow": "Unknown",
+    "rank": "Petty Officer Third Class",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Navy",
+      "dates_of_service": "1950-1954",
+      "entrance_into_service": "Enlisted",
+      "highest_rank": "Petty Officer Third Class",
+      "location_of_service": "Hawaii; Alameda, California",
+      "location_of_service--_state": "California",
+      "military_status": "veteran",
+      "unit_of_service": "Flight Radio Section, Air Transport Squadron",
+      "war_or_conflict": "Korean War, 1950-1953"
+     }
+    ],
+    "service_location": "Hawaii; Alameda, California",
+    "state_of_residence_at_time_of_collection_donation": "California",
+    "status": "veteran",
+    "subject_headings": [
+     "Gehrig, Robert George",
+     "Korean War, 1950-1953 -- Personal Narratives",
+     "United States. Navy."
+    ],
+    "unit": "Flight Radio Section, Air Transport Squadron",
+    "war": "Korean War, 1950-1953"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "alameda, california",
+    "california",
+    "hawaii"
+   ],
+   "location_home": [
+    "california"
+   ],
+   "location_service": [
+    "hawaii",
+    "alameda, california"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2005-05-20",
+    "afc/2001/001/26678",
+    "2025-12-16"
+   ],
+   "number_collection": [
+    "afc/2001/001/26678"
+   ],
+   "number_date_created": [
+    "2005-05-20"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0266:026678:afc2001001_026678_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 2888,
+     "end": "00:48:07.9",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0266/026678/mv0001.xml",
+     "height": 480,
+     "id": "id14",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0266:026678:afc2001001_026678_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0266:026678:afc2001001_026678_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:48:07.9",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.26678.mv0001001/",
+     "uuid": "service:vhp:0266:026678:afc2001001_026678_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0266/026678/afc2001001_026678_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0266:026678:afc2001001_026678_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 12,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0266:026678:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.26678.ph0001001/"
+    },
+    {
+     "caption": "\"To the 35th Fighter Group\"",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0266:026678:pm0001001/full/pct:12.5/0/default.jpg",
+     "resource_label": "\"To the 35th Fighter Group\"",
+     "type": "other",
+     "url": "https://www.loc.gov/resource/afc2001001.26678.pm0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Gehrig, Robert George",
+   "subject": [
+    "personal narratives",
+    "digital print",
+    "korean war",
+    "flight radio section, air transport squadron",
+    "petty officer third class",
+    "air transport squadron",
+    "korean war, 1950-1953",
+    "interview transcript",
+    "veteran",
+    "creative works",
+    "gehrig, robert george",
+    "male",
+    "enlisted",
+    "united states. navy",
+    "navy"
+   ],
+   "subject_branch": [
+    "navy"
+   ],
+   "subject_conflict": [
+    "korean war, 1950-1953"
+   ],
+   "subject_entrance": [
+    "enlisted"
+   ],
+   "subject_format": [
+    "interview transcript",
+    "digital print",
+    "creative works"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "petty officer third class",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "flight radio section, air transport squadron",
+    "air transport squadron"
+   ],
+   "timestamp": "2026-11-30T01:32:36.952Z",
+   "title": "Robert George Gehrig Collection",
+   "url": "https://www.loc.gov/item/afc2001001.26678/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.00001/",
+    "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.00001.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.00001.xml",
+    "http://www.loc.gov/resource/afc2001001.00001.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.00001.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.00001.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "library of congress",
+    "hopkins, edward wallace",
+    "hopkins, martha e."
+   ],
+   "contributor_interviewer": [
+    "hopkins, martha e."
+   ],
+   "contributor_organization": [
+    "library of congress"
+   ],
+   "contributor_veteran": [
+    "hopkins, edward wallace"
+   ],
+   "date": "1943",
+   "dates": [
+    "[1943 TO 1946]"
+   ],
+   "description": [
+    "Sergeant, Army, World War, 1939-1945 - European Theater."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T23:11:28.793Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.00001/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0000/000001/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0000:000001:ph0001001/full/pct:25/0/default.jpg#h=530&w=401",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0000:000001:ph0001001/full/pct:50/0/default.jpg#h=1061&w=803",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0000:000001:ph0001001/full/pct:100/0/default.jpg#h=2123&w=1607"
+   ],
+   "index": 6,
+   "item": {
+    "birth_place": "Brewster, New York",
+    "blurb": "The day World War II came to an official end, Edward Hopkins and his antiaircraft crew were taking no chances, picking off a German plane whose intentions weren't clear. Hopkins was in Austria at the time, attached to Patton's Third Army, which had been famously diverted from driving straight on into Berlin for the end of the war. His postwar experiences included supervising German civilians as they cleaned up the Dachau death camp and visiting the grave of his brother in France, who had been killed in action there.",
+    "branch": "Army",
+    "caption": "Sgt. Edward W. Hopkins, Camp Croft, S.C. [1944]",
+    "collection_number": "AFC/2001/001/1",
+    "contributor_names": [
+     "Hopkins, Martha E.",
+     "Library of Congress",
+     "Hopkins, Edward Wallace"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Photograph: Photocopy of Photographic Print [2 items] -- Photographs (collected 1943-2000)",
+     "Video: Digital Betacam [1 item] -- Digitized Copy (collected 2001-07-21)",
+     "Video: VHS [1 item] -- Oral history interview (collected 2001-07-21)",
+     "Computer File: DVD [ item] --  (collected unknown)",
+     "Computer File: Floppy Disk [1 item] -- Electronic file of manuscript (collected 2001-07-21)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2001-07-21)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.00001.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.00001.xml"
+    ],
+    "pow": "Unknown",
+    "rank": "Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army",
+      "dates_of_service": "1943-1946",
+      "entrance_into_service": "Drafted",
+      "highest_rank": "Sergeant",
+      "location_of_service": "European Theater",
+      "military_status": "veteran",
+      "unit_of_service": "Battery A, 411th Anti-Aircraft Artillery Gun Battalion, 3rd Army; Training Cadre, Camp Croft",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "European Theater",
+    "state_of_residence_at_time_of_collection_donation": "Virginia",
+    "status": "veteran",
+    "subject_headings": [
+     "Hopkins, Edward Wallace",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army."
+    ],
+    "teaser": "\"Truman was giving his speech about the war being over and suddenly the German planes came over, and we shot one of them down.\" (Video Interview, Part 2, 2:21)",
+    "unit": "Battery A, 411th Anti-Aircraft Artillery Gun Battalion, 3rd Army; Training Cadre, Camp Croft",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "virginia",
+    "european theater"
+   ],
+   "location_home": [
+    "virginia"
+   ],
+   "location_service": [
+    "european theater"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/1",
+    "2002-04-15",
+    "2025-03-03"
+   ],
+   "number_collection": [
+    "afc/2001/001/1"
+   ],
+   "number_date_created": [
+    "2002-04-15"
+   ],
+   "number_date_modified": [
+    "2025-03-03"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "software, e-resource",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "ve-day",
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "partof_serving_our_voices": [
+    "ve-day"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0000:000001:afc2001001_000001_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 2927,
+     "end": "00:48:47.5",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0000/000001/mv0001.xml",
+     "height": 480,
+     "id": "idm1115550856",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0000:000001:afc2001001_000001_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0000:000001:afc2001001_000001_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:48:47.5",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.00001.mv0001001/",
+     "uuid": "service:vhp:0000:000001:afc2001001_000001_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0000/000001/afc2001001_000001_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0000:000001:afc2001001_000001_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0000:000001:afc2001001_000001_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 2656,
+     "end": "00:44:16.8",
+     "files": 1,
+     "height": 480,
+     "id": "idm1115550728",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0000:000001:afc2001001_000001_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0000:000001:afc2001001_000001_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:44:16.8",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.00001.mv0002001/",
+     "uuid": "service:vhp:0000:000001:afc2001001_000001_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0000/000001/afc2001001_000001_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0000:000001:afc2001001_000001_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 4,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0000:000001:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.00001.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Hopkins, Edward Wallace",
+   "subject": [
+    "sergeant",
+    "personal narratives",
+    "world war",
+    "male",
+    "hopkins, edward wallace",
+    "veteran",
+    "interview transcript",
+    "drafted",
+    "battery a, 411th anti-aircraft artillery gun battalion, 3rd army",
+    "3rd army",
+    "united states. army",
+    "camp croft",
+    "world war, 1939-1945",
+    "training cadre, camp croft",
+    "army"
+   ],
+   "subject_branch": [
+    "army"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_entrance": [
+    "drafted"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "battery a, 411th anti-aircraft artillery gun battalion, 3rd army",
+    "training cadre, camp croft",
+    "3rd army",
+    "camp croft"
+   ],
+   "timestamp": "2026-11-30T00:48:23.475Z",
+   "title": "Edward Wallace Hopkins Collection",
+   "url": "https://www.loc.gov/item/afc2001001.00001/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.09218/",
+    "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09218.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09218.xml",
+    "http://www.loc.gov/resource/afc2001001.09218.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.09218.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.09218.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.09218.mv0004001/",
+    "http://www.loc.gov/resource/afc2001001.09218.mv0005001/",
+    "http://www.loc.gov/resource/afc2001001.09218.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "americans remembered, inc",
+    "swanson, gary w.",
+    "babcock, robert o.",
+    "berg, warren h."
+   ],
+   "contributor_interviewer": [
+    "swanson, gary w."
+   ],
+   "contributor_organization": [
+    "americans remembered, inc"
+   ],
+   "contributor_veteran": [
+    "berg, warren h."
+   ],
+   "date": "1942",
+   "dates": [
+    "[1942 TO 1945]"
+   ],
+   "description": [
+    "Army Air Forces/Corps, World War, 1939-1945 - England; France; Germany; European Theater."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T16:20:22.589Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.09218/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0092/009218/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0092:009218:ph0001001/full/pct:100/0/default.jpg#h=357&w=493"
+   ],
+   "index": 7,
+   "item": {
+    "birth_place": "New Ulm, Minnesota",
+    "blurb": "For Army Air Corps Captain Warren Berg, flying on D-Day served as a precursor to greater challenges yet to come. June 6th, 1944 was his twenty-first mission, leading the last wave of planes over Normandy before ground troops landed. Sixteen bombing runs later, on the ominous date of January 13th, 1945, he was shot down over Germany. Interned in Stalag XIII-D from early February to April, he was forced to march nearly a hundred miles toward Munich before his eventual liberation by Allied troops on April 29th, 1945. Returning home, he spent nearly forty years training pilots for TWA Airlines.",
+    "branch": "Army Air Forces/Corps",
+    "caption": "Warren Berg, 2003",
+    "collection_number": "AFC/2001/001/9218",
+    "contributor_names": [
+     "Berg, Warren H.",
+     "Swanson, Gary W.",
+     "Babcock, Robert O.",
+     "Americans Remembered, Inc."
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2012-04-12)",
+     "Video: DVD [1 item] -- Oral history interview (collected 2003-06-26; 1999-12-31)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09218.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09218.xml"
+    ],
+    "place": [
+     "United States"
+    ],
+    "pow": "Yes",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army Air Forces/Corps",
+      "dates_of_service": "1942-1945",
+      "location_of_service": "England; France; Germany; European Theater",
+      "military_status": "veteran",
+      "prisoner_of_war": "Yes",
+      "unit_of_service": "413th Bomb Squadron, 96th Bomb Group, 8th Air Force",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "England; France; Germany; European Theater",
+    "state_of_residence_at_time_of_collection_donation": "Missouri",
+    "status": "veteran",
+    "subject_headings": [
+     "Berg, Warren H.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army Air Forces/Corps.",
+     "Prisoner of War -- United States"
+    ],
+    "teaser": "\"At that moment I saw a big flash right out of the left of the wing\u2026\" (Video interview, 7:29, 3rd segment of recording)",
+    "unit": "413th Bomb Squadron, 96th Bomb Group, 8th Air Force",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "european theater",
+    "united states",
+    "england",
+    "missouri",
+    "germany",
+    "france"
+   ],
+   "location_home": [
+    "missouri"
+   ],
+   "location_service": [
+    "england",
+    "france",
+    "germany",
+    "european theater"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/9218",
+    "pow",
+    "2025-12-16",
+    "2004-02-10"
+   ],
+   "number_collection": [
+    "afc/2001/001/9218"
+   ],
+   "number_date_created": [
+    "2004-02-10"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "number_pow": [
+    "pow"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "d-day beyond the beach",
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "partof_serving_our_voices": [
+    "d-day beyond the beach"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1181,
+     "end": "00:19:41.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0092/009218/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:19:41.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09218.mv0001001/",
+     "uuid": "service:vhp:0092:009218:afc2001001_009218_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009218/afc2001001_009218_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1249,
+     "end": "00:20:49.0",
+     "files": 1,
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:20:49.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09218.mv0002001/",
+     "uuid": "service:vhp:0092:009218:afc2001001_009218_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009218/afc2001001_009218_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1263,
+     "end": "00:21:03.0",
+     "files": 1,
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:21:03.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09218.mv0003001/",
+     "uuid": "service:vhp:0092:009218:afc2001001_009218_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009218/afc2001001_009218_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0004001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1258,
+     "end": "00:20:58.0",
+     "files": 1,
+     "height": 480,
+     "id": "id6",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0004001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0004001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:20:58.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09218.mv0004001/",
+     "uuid": "service:vhp:0092:009218:afc2001001_009218_mv0004001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009218/afc2001001_009218_mv0004001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0004001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0005001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1562,
+     "end": "00:05:56.7",
+     "files": 1,
+     "height": 480,
+     "id": "id7",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0005001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0005001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:05:56.7",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09218.mv0005001/",
+     "uuid": "service:vhp:0092:009218:afc2001001_009218_mv0005001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009218/afc2001001_009218_mv0005001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009218:afc2001001_009218_mv0005001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: Warren Berg",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0092:009218:ph0001001/full/pct:100/0/default.jpg",
+     "resource_label": "Photos, [Front]: Warren Berg",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.09218.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Berg, Warren H.",
+   "subject": [
+    "army air forces/corps",
+    "personal narratives",
+    "berg, warren h.",
+    "world war",
+    "413th bomb squadron, 96th bomb group, 8th air force",
+    "united states",
+    "veteran",
+    "interview transcript",
+    "prisoner of war",
+    "united states. army air forces/corps",
+    "male",
+    "8th air force",
+    "world war, 1939-1945"
+   ],
+   "subject_branch": [
+    "army air forces/corps"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "413th bomb squadron, 96th bomb group, 8th air force",
+    "8th air force"
+   ],
+   "timestamp": "2026-11-30T03:35:14.776Z",
+   "title": "Warren H. Berg Collection",
+   "url": "https://www.loc.gov/item/afc2001001.09218/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.09214/",
+    "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09214.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09214.xml",
+    "http://www.loc.gov/resource/afc2001001.09214.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.09214.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.09214.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.09214.mv0004001/",
+    "http://www.loc.gov/resource/afc2001001.09214.mv0005001/",
+    "http://www.loc.gov/resource/afc2001001.09214.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "americans remembered, inc",
+    "babcock, robert o.",
+    "swanson, gary w.",
+    "allen, william s."
+   ],
+   "contributor_interviewer": [
+    "swanson, gary w."
+   ],
+   "contributor_organization": [
+    "americans remembered, inc"
+   ],
+   "contributor_veteran": [
+    "allen, william s."
+   ],
+   "date": "1941",
+   "dates": [
+    "[1941 TO 1946]"
+   ],
+   "description": [
+    "Staff Sergeant, Army, World War, 1939-1945 - St. Joseph, Missouri; Fort Lewis, Washington; Philippines."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:38:34.444Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.09214/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0092/009214/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0092:009214:ph0001001/full/pct:100/0/default.jpg#h=460&w=611"
+   ],
+   "index": 8,
+   "item": {
+    "birth_place": "Union Star, Missouri",
+    "blurb": "Army Sergeant William Allen had a front-row seat for America's entry into World War II. He was stationed at Clark Field in the Philippines when Japanese forces attacked at the same time they were hitting Pearl Harbor. Four months later, U.S. forces on the islands had to surrender to the Japanese, and Allen joined thousands of GIs and Filipinos on the Bataan Death March. Miraculously avoiding illness, Allen kept his spirits up, volunteering for work details in order to get better rations. He survived transport to Japan in one of the notorious hell ships, and war's end found him working in railroad yards north of Tokyo.",
+    "branch": "Army",
+    "caption": "William Allen",
+    "collection_number": "AFC/2001/001/9214",
+    "contributor_names": [
+     "Babcock, Robert O.",
+     "Swanson, Gary W.",
+     "Allen, William S.",
+     "Americans Remembered, Inc."
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2012-03-27)",
+     "Video: DVD [1 item] -- Oral history interview (collected 2003-05-20; 1999-12-31)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09214.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09214.xml"
+    ],
+    "place": [
+     "United States"
+    ],
+    "pow": "Yes",
+    "rank": "Staff Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army",
+      "dates_of_service": "1941-1946",
+      "entrance_into_service": "Enlisted",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "St. Joseph, Missouri; Fort Lewis, Washington; Philippines",
+      "location_of_service--_state": "Washington; Missouri",
+      "military_status": "veteran",
+      "prisoner_of_war": "Yes",
+      "service_history_note": "The veteran  is a Bataan Death March survivor.",
+      "unit_of_service": "Company B, 194th Tank Battalion",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "St. Joseph, Missouri; Fort Lewis, Washington; Philippines",
+    "state_of_residence_at_time_of_collection_donation": "Missouri",
+    "status": "veteran",
+    "subject_headings": [
+     "Allen, William S.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army.",
+     "Prisoner of War -- United States"
+    ],
+    "teaser": "\"My mental attitude was better than other POWs who were sick with malaria and dysentery.\" (Video Interview)",
+    "unit": "Company B, 194th Tank Battalion",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "st. joseph, missouri",
+    "fort lewis, washington",
+    "united states",
+    "philippines",
+    "missouri"
+   ],
+   "location_home": [
+    "missouri"
+   ],
+   "location_service": [
+    "st. joseph, missouri",
+    "fort lewis, washington",
+    "philippines"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2004-02-10",
+    "2025-12-16",
+    "pow",
+    "afc/2001/001/9214"
+   ],
+   "number_collection": [
+    "afc/2001/001/9214"
+   ],
+   "number_date_created": [
+    "2004-02-10"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "number_pow": [
+    "pow"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "pows in japan",
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "partof_serving_our_voices": [
+    "pows in japan"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 970,
+     "end": "00:18:28.0",
+     "files": 1,
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:18:28.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09214.mv0002001/",
+     "uuid": "service:vhp:0092:009214:afc2001001_009214_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009214/afc2001001_009214_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 973,
+     "end": "00:16:13.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0092/009214/mv0001.xml",
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:16:13.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09214.mv0001001/",
+     "uuid": "service:vhp:0092:009214:afc2001001_009214_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009214/afc2001001_009214_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 969,
+     "end": "00:16:10.0",
+     "files": 1,
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:16:10.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09214.mv0003001/",
+     "uuid": "service:vhp:0092:009214:afc2001001_009214_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009214/afc2001001_009214_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0004001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 956,
+     "end": "00:16:09.0",
+     "files": 1,
+     "height": 480,
+     "id": "id6",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0004001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0004001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:16:09.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09214.mv0004001/",
+     "uuid": "service:vhp:0092:009214:afc2001001_009214_mv0004001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009214/afc2001001_009214_mv0004001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0004001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0005001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1108,
+     "end": "00:15:56.0",
+     "files": 1,
+     "height": 480,
+     "id": "id7",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0005001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0005001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:15:56.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09214.mv0005001/",
+     "uuid": "service:vhp:0092:009214:afc2001001_009214_mv0005001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009214/afc2001001_009214_mv0005001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009214:afc2001001_009214_mv0005001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: William Allen",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0092:009214:ph0001001/full/pct:100/0/default.jpg",
+     "resource_label": "Photos, [Front]: William Allen",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.09214.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Allen, William S.",
+   "subject": [
+    "personal narratives",
+    "world war",
+    "male",
+    "united states",
+    "staff sergeant",
+    "interview transcript",
+    "veteran",
+    "company b, 194th tank battalion",
+    "prisoner of war",
+    "194th tank battalion",
+    "allen, william s.",
+    "united states. army",
+    "enlisted",
+    "world war, 1939-1945",
+    "army"
+   ],
+   "subject_branch": [
+    "army"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_entrance": [
+    "enlisted"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "staff sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "company b, 194th tank battalion",
+    "194th tank battalion"
+   ],
+   "timestamp": "2026-11-30T03:35:14.776Z",
+   "title": "William S. Allen Collection",
+   "url": "https://www.loc.gov/item/afc2001001.09214/"
+  }
+ ]
+}

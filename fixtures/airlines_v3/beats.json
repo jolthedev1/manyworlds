@@ -1,0 +1,749 @@
+{
+ "acts": [
+  {
+   "id": "cold_open",
+   "name": "The desert, 2020",
+   "start_beat": "c01",
+   "music": "tense"
+  },
+  {
+   "id": "stakes",
+   "name": "Nothing to pledge",
+   "start_beat": "s01",
+   "music": "tense"
+  },
+  {
+   "id": "mystery",
+   "name": "Something you can't touch",
+   "start_beat": "m01",
+   "music": "curious"
+  },
+  {
+   "id": "reveal",
+   "name": "The collateral",
+   "start_beat": "r01",
+   "music": "reveal"
+  },
+  {
+   "id": "escalation",
+   "name": "Airlines sell miles",
+   "start_beat": "e01",
+   "music": "drive"
+  },
+  {
+   "id": "payoff",
+   "name": "The real business",
+   "start_beat": "p01",
+   "music": "resolve"
+  }
+ ],
+ "beats": [
+  {
+   "id": "c01",
+   "span": "June 2020.",
+   "role": "hook",
+   "intent": "Drop straight into the stillness of 2020.",
+   "shot": {
+    "type": "ai_i2v",
+    "prompt_or_query": "rows of grounded airliners parked in desert storage at dusk, no logos, no text",
+    "camera": {
+     "move": "parallax"
+    },
+    "overlay": {
+     "kind": "date_stamp",
+     "text": "June 2020"
+    }
+   },
+   "source_class": "ai_video",
+   "source_reason": "cold open hero: slow drift over the storage field sets the mood"
+  },
+  {
+   "id": "c02",
+   "span": "Hundreds of jets sit in the desert, wingtip to wingtip.",
+   "role": "hook",
+   "intent": "Scale of the shutdown: jets packed wingtip to wingtip.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "aerial view of airliners packed wingtip to wingtip on a desert airfield, no logos, no text",
+    "camera": {
+     "move": "push_in",
+     "from": 1.0,
+     "to": 1.1
+    }
+   },
+   "transition_in": "crossfade",
+   "source_class": "real_broll",
+   "source_reason": "real place: aircraft storage in the desert"
+  },
+  {
+   "id": "c03",
+   "span": "United Airlines is burning cash every single day.",
+   "role": "setup",
+   "intent": "Name the protagonist over an empty terminal.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "empty airport terminal at night, dark departure board, no logos, no text",
+    "camera": {
+     "move": "pan_left"
+    },
+    "graphic_overlays": [
+     {
+      "on": "United",
+      "graphic": {
+       "component": "lower_third",
+       "props": {
+        "title": "United Airlines",
+        "subtitle": "Summer 2020 \u00b7 burning cash daily"
+       }
+      }
+     }
+    ]
+   },
+   "source_class": "real_broll",
+   "source_reason": "real place: an empty terminal"
+  },
+  {
+   "id": "c04",
+   "span": "So it goes to Wall Street and asks for billions.",
+   "role": "setup",
+   "intent": "Where the money is: towers and a trading floor.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "glass office towers at night with a lit trading floor, no logos, no text",
+    "camera": {
+     "move": "pan_right"
+    }
+   },
+   "transition_in": "crossfade",
+   "source_class": "real_broll",
+   "source_reason": "real place: financial district at night"
+  },
+  {
+   "id": "c05",
+   "span": "The lenders want collateral.",
+   "role": "open_loop",
+   "intent": "The term sheet's empty collateral line: the question of the video.",
+   "shot": {
+    "type": "motion_graphic",
+    "graphic": {
+     "component": "document",
+     "props": {
+      "title": "Summary of Terms",
+      "issuer": "Secured term loan \u00b7 recreation",
+      "page_label": "Page 1 of 14",
+      "lines": [
+       "Borrower: the airline",
+       "Facility: senior secured term loan",
+       "Amount: to be agreed",
+       "Collateral: see Schedule A",
+       "Covenants: minimum liquidity"
+      ],
+      "highlight": {
+       "line": 3,
+       "text": "Collateral"
+      },
+      "source": "Illustrative recreation"
+     }
+    },
+    "backdrop": {
+     "type": "stock",
+     "query": "dim boardroom table with loan papers under a desk lamp at night, no logos, no text",
+     "dim": 0.6,
+     "blur": 0.0,
+     "fallback": [
+      "ai_still"
+     ]
+    }
+   },
+   "sync": [
+    {
+     "on": "collateral.",
+     "event": "highlight"
+    }
+   ],
+   "source_class": "evidence",
+   "source_reason": "the term sheet's collateral line is the question of the video"
+  },
+  {
+   "id": "s01",
+   "span": "Normally that means planes.",
+   "role": "context",
+   "intent": "Obvious collateral #1: the planes.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "wide dim aircraft hangar with a parked airliner, no logos, no text",
+    "camera": {
+     "move": "push_in",
+     "from": 1.0,
+     "to": 1.1
+    }
+   },
+   "energy": "high",
+   "cut_snap": "stress",
+   "transition_in": "whip",
+   "source_class": "real_broll",
+   "source_reason": "real object: hangar"
+  },
+  {
+   "id": "s02",
+   "span": "Engines.",
+   "role": "context",
+   "intent": "Obvious collateral #2.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "extreme close-up of jet engine fan blades, no logos, no text",
+    "camera": {
+     "move": "static"
+    }
+   },
+   "energy": "high",
+   "cut_snap": "stress",
+   "source_class": "real_broll",
+   "source_reason": "real object: engine"
+  },
+  {
+   "id": "s03",
+   "span": "Landing slots.",
+   "role": "context",
+   "intent": "Obvious collateral #3.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "runway approach lights at dusk, no logos, no text",
+    "camera": {
+     "move": "pan_left"
+    }
+   },
+   "energy": "high",
+   "source_class": "real_broll",
+   "source_reason": "real place: runway lights"
+  },
+  {
+   "id": "s04",
+   "span": "But nobody wants a grounded jet in a pandemic.",
+   "role": "escalation",
+   "intent": "Why none of that works: idle, covered engines.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "jet engine wrapped in a protective cover inside a dim hangar, no logos, no text",
+    "camera": {
+     "move": "push_in",
+     "from": 1.0,
+     "to": 1.1
+    }
+   },
+   "source_class": "real_broll",
+   "source_reason": "real object: covered engine"
+  },
+  {
+   "id": "s05",
+   "span": "If this loan fails, United runs out of runway.",
+   "role": "escalation",
+   "intent": "Stakes: the end of the runway, into darkness.",
+   "shot": {
+    "type": "ai_still",
+    "prompt_or_query": "runway at night with lights receding into darkness, no logos, no text",
+    "camera": {
+     "move": "pull_out"
+    }
+   },
+   "picture_offset": 0.4,
+   "source_class": "ai_still",
+   "source_reason": "metaphor ('runs out of runway'): no camera captured it"
+  },
+  {
+   "id": "m01",
+   "span": "So United offers something else.",
+   "role": "open_loop",
+   "intent": "A hand, a boarding pass: something small.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "close-up of hands holding a paper boarding pass at an airport gate, no logos, no text",
+    "camera": {
+     "move": "push_in",
+     "from": 1.0,
+     "to": 1.1
+    }
+   },
+   "source_class": "real_broll",
+   "source_reason": "real object: a boarding pass in hand"
+  },
+  {
+   "id": "m02",
+   "span": "Something you can't even touch.",
+   "role": "open_loop",
+   "intent": "Intangible: the pass dissolves into light.",
+   "shot": {
+    "type": "ai_i2v",
+    "prompt_or_query": "a boarding pass on a dark table dissolving into soft particles of light, cinematic, no logos, no text",
+    "camera": {
+     "move": "push_in"
+    }
+   },
+   "source_class": "ai_video",
+   "source_reason": "act break hero: the pass dissolving is a concept, animated"
+  },
+  {
+   "id": "m03",
+   "span": "And the lenders say yes.",
+   "role": "evidence",
+   "intent": "The deal made the papers; hold in silence.",
+   "shot": {
+    "type": "motion_graphic",
+    "graphic": {
+     "component": "headline",
+     "props": {
+      "publication": "The Financial Ledger",
+      "headline": "Lenders back airline's unusual $6.8 billion loan",
+      "deck": "The collateral is not aircraft",
+      "date": "June 2020",
+      "style": "newspaper",
+      "highlight": "unusual",
+      "source": "Illustrative recreation; generic masthead"
+     }
+    },
+    "backdrop": {
+     "type": "stock",
+     "query": "folded newspapers on a desk in morning light, no logos, no text",
+     "dim": 0.45,
+     "blur": 4,
+     "fallback": [
+      "ai_still"
+     ]
+    }
+   },
+   "energy": "hold",
+   "sync": [
+    {
+     "on": "yes.",
+     "event": "highlight"
+    }
+   ],
+   "source_class": "evidence",
+   "source_reason": "the deal made the papers: headline recreation"
+  },
+  {
+   "id": "r01",
+   "span": "The collateral is its frequent flyer program.",
+   "role": "payoff",
+   "intent": "The reveal: a loyalty card glowing in the dark.",
+   "shot": {
+    "type": "ai_i2v",
+    "prompt_or_query": "a glowing loyalty membership card on a dark table, cinematic, rim light, no logos, no text",
+    "camera": {
+     "move": "push_in"
+    }
+   },
+   "energy": "hold",
+   "transition_in": "dip_to_black",
+   "source_class": "ai_video",
+   "source_reason": "the reveal: hero shot of a loyalty card, no real brand"
+  },
+  {
+   "id": "r02",
+   "span": "Appraisers put MileagePlus at about $22 billion.",
+   "role": "evidence",
+   "intent": "The number lands on 'billion'.",
+   "shot": {
+    "type": "ai_still",
+    "prompt_or_query": "macro of a membership card edge with gold bokeh, no logos, no text",
+    "camera": {
+     "move": "push_in"
+    },
+    "graphic_overlays": [
+     {
+      "on": "$22",
+      "graphic": {
+       "component": "number_callout",
+       "props": {
+        "value": 22,
+        "from": 0,
+        "prefix": "$",
+        "suffix": "B",
+        "decimals": 0,
+        "label": "MileagePlus, appraised",
+        "position": "left"
+       }
+      }
+     }
+    ]
+   },
+   "sync": [
+    {
+     "on": "billion.",
+     "event": "land"
+    }
+   ],
+   "picture_offset": 0.9,
+   "source_class": "ai_still",
+   "source_reason": "concept: a card with the appraisal number"
+  },
+  {
+   "id": "r03",
+   "span": "That's more than the whole airline is worth on the stock market.",
+   "role": "evidence",
+   "intent": "The share price slide that makes the gap real.",
+   "shot": {
+    "type": "motion_graphic",
+    "graphic": {
+     "component": "ticker",
+     "props": {
+      "symbol": "UAL",
+      "name": "United Airlines Holdings",
+      "price": 35.0,
+      "change_pct": -60.0,
+      "points": [
+       88,
+       84,
+       70,
+       42,
+       30,
+       24,
+       28,
+       35
+      ],
+      "date": "June 2020",
+      "source": "Illustrative; verify against exchange data"
+     }
+    },
+    "backdrop": {
+     "type": "stock",
+     "query": "blurred trading screens in a dark room, no logos, no text",
+     "dim": 0.6,
+     "blur": 8,
+     "fallback": [
+      "ai_still"
+     ]
+    }
+   },
+   "sync": [
+    {
+     "on": "market.",
+     "event": "land"
+    }
+   ],
+   "picture_offset": 0.3,
+   "source_class": "evidence",
+   "source_reason": "share price: ticker"
+  },
+  {
+   "id": "e01",
+   "span": "How can points",
+   "role": "escalation",
+   "intent": "Fast: the gate.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "busy airport gate with travellers, motion blur, no logos, no text",
+    "camera": {
+     "move": "pan_right"
+    }
+   },
+   "energy": "high",
+   "cut_snap": "stress",
+   "source_class": "real_broll",
+   "source_reason": "real place: busy gate"
+  },
+  {
+   "id": "e02",
+   "span": "be worth more",
+   "role": "escalation",
+   "intent": "Fast: the card terminal.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "glowing card payment terminal close-up, no logos, no text",
+    "camera": {
+     "move": "static"
+    }
+   },
+   "energy": "high",
+   "cut_snap": "stress",
+   "source_class": "real_broll",
+   "source_reason": "real object: card terminal"
+  },
+  {
+   "id": "e03",
+   "span": "than planes?",
+   "role": "escalation",
+   "intent": "Fast: a phone wallet.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "smartphone wallet screen over a passport, close-up, no logos, no text",
+    "camera": {
+     "move": "static"
+    }
+   },
+   "energy": "high",
+   "source_class": "real_broll",
+   "source_reason": "real object: phone wallet"
+  },
+  {
+   "id": "e04",
+   "span": "Because airlines don't give miles away.",
+   "role": "context",
+   "intent": "The crowd: millions of members.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "busy departures hall wide shot with travellers, no logos, no text",
+    "camera": {
+     "move": "pan_left"
+    }
+   },
+   "transition_in": "whip",
+   "source_class": "real_broll",
+   "source_reason": "real place: departures hall"
+  },
+  {
+   "id": "e05",
+   "span": "They sell them.",
+   "role": "payoff",
+   "intent": "Miles turned into money.",
+   "shot": {
+    "type": "ai_still",
+    "prompt_or_query": "glowing coins pouring from the silhouette of an airliner, stylized illustration, no logos, no text",
+    "camera": {
+     "move": "push_in"
+    }
+   },
+   "source_class": "ai_still",
+   "source_reason": "concept: miles turned into money"
+  },
+  {
+   "id": "e06",
+   "span": "Banks buy them by the boatload, then hand them to card customers.",
+   "role": "evidence",
+   "intent": "Who buys: a card tapped on a reader.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "credit card tapped on a payment reader, close-up, no logos, no text",
+    "camera": {
+     "move": "push_in",
+     "from": 1.0,
+     "to": 1.1
+    }
+   },
+   "source_class": "real_broll",
+   "source_reason": "real action: card tapped on a reader"
+  },
+  {
+   "id": "e07a",
+   "span": "In 2024, Delta said",
+   "role": "evidence",
+   "intent": "Set up the second company: a different airline's apron at night.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "night airport apron with a taxiing airliner, lights reflecting on wet tarmac, no logos, no text",
+    "camera": {
+     "move": "pan_left"
+    }
+   },
+   "transition_in": "crossfade",
+   "source_class": "real_broll",
+   "source_reason": "real place: an airport apron at night"
+  },
+  {
+   "id": "e07",
+   "span": "its American Express deal brought in more than $7 billion.",
+   "role": "evidence",
+   "intent": "The proof, highlighted on the number as it is spoken.",
+   "shot": {
+    "type": "motion_graphic",
+    "graphic": {
+     "component": "news_card",
+     "props": {
+      "kind": "wire",
+      "outlet": "Wire report",
+      "speaker": "Delta Air Lines",
+      "text": "Delta says its American Express partnership brought in more than $7 billion in 2024.",
+      "date": "2024",
+      "highlight": "more than $7 billion",
+      "source": "Company statement; verify before publishing"
+     }
+    },
+    "backdrop": {
+     "type": "stock",
+     "query": "night airport apron with aircraft lights, bokeh, no logos, no text",
+     "dim": 0.65,
+     "blur": 6,
+     "fallback": [
+      "ai_still"
+     ]
+    }
+   },
+   "sync": [
+    {
+     "on": "$7",
+     "event": "highlight"
+    }
+   ],
+   "source_class": "evidence",
+   "source_reason": "the claim, as a wire card"
+  },
+  {
+   "id": "p01",
+   "span": "Flying is a brutal business.",
+   "role": "context",
+   "intent": "The hard part: a cockpit in rain.",
+   "shot": {
+    "type": "ai_still",
+    "prompt_or_query": "airliner cockpit at night on approach through rain, instrument glow, no logos, no text",
+    "camera": {
+     "move": "push_in",
+     "from": 1.0,
+     "to": 1.1
+    }
+   },
+   "transition_in": "crossfade",
+   "source_class": "ai_still",
+   "source_reason": "a cockpit approach in a storm: unsafe to film, stylised"
+  },
+  {
+   "id": "p02",
+   "span": "Fuel, crews and jets eat almost every fare.",
+   "role": "context",
+   "intent": "Costs: refuelling at night.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "fuel truck refuelling an airliner at night, no logos, no text",
+    "camera": {
+     "move": "pan_right"
+    }
+   },
+   "source_class": "real_broll",
+   "source_reason": "real action: refuelling"
+  },
+  {
+   "id": "p03a",
+   "span": "Miles are different.",
+   "role": "payoff",
+   "intent": "The turn: from heavy metal to something weightless.",
+   "shot": {
+    "type": "ai_still",
+    "prompt_or_query": "a single boarding pass floating in warm light above a dark runway, stylized, no logos, no text",
+    "camera": {
+     "move": "push_in"
+    }
+   },
+   "source_class": "ai_still",
+   "source_reason": "concept: weightless promise"
+  },
+  {
+   "id": "p03",
+   "span": "Cash up front, for a promise the airline controls.",
+   "role": "payoff",
+   "intent": "The model in one picture: cash flows in, miles flow out.",
+   "shot": {
+    "type": "motion_graphic",
+    "graphic": {
+     "component": "route_map",
+     "props": {
+      "title": "Who pays whom",
+      "points": [
+       {
+        "x": 0.18,
+        "y": 0.62,
+        "label": "Bank"
+       },
+       {
+        "x": 0.5,
+        "y": 0.34,
+        "label": "Airline"
+       },
+       {
+        "x": 0.82,
+        "y": 0.62,
+        "label": "You"
+       }
+      ],
+      "routes": [
+       {
+        "from": 0,
+        "to": 1,
+        "tone": "positive"
+       },
+       {
+        "from": 1,
+        "to": 2,
+        "dashed": true
+       }
+      ],
+      "region_label": "Cash in, miles out"
+     }
+    },
+    "backdrop": {
+     "type": "ai_still",
+     "query": "dark stylized night map texture with faint grid lines, no logos, no text",
+     "dim": 0.3,
+     "blur": 0.0,
+     "fallback": [
+      "ai_still"
+     ]
+    }
+   },
+   "sync": [
+    {
+     "on": "Cash",
+     "event": "reveal",
+     "target": "0"
+    },
+    {
+     "on": "promise",
+     "event": "reveal",
+     "target": "1"
+    }
+   ],
+   "source_class": "graphic",
+   "source_reason": "the money flow, drawn"
+  },
+  {
+   "id": "p04",
+   "span": "That's why the lenders said yes.",
+   "role": "payoff",
+   "intent": "Loop closed: the parked jets again, now at dawn.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "rows of parked airliners at dawn, warm sunrise light, no logos, no text",
+    "camera": {
+     "move": "push_in",
+     "from": 1.0,
+     "to": 1.1
+    }
+   },
+   "energy": "hold",
+   "transition_in": "crossfade",
+   "source_class": "real_broll",
+   "source_reason": "real place: parked jets at dawn"
+  },
+  {
+   "id": "x01",
+   "span": "Next time you board, look around.",
+   "role": "outro",
+   "intent": "Back to the viewer: a cabin boarding.",
+   "shot": {
+    "type": "stock",
+    "prompt_or_query": "airplane cabin aisle as passengers board, warm light, no logos, no text",
+    "camera": {
+     "move": "push_in",
+     "from": 1.0,
+     "to": 1.1
+    }
+   },
+   "source_class": "real_broll",
+   "source_reason": "real place: boarding a cabin"
+  },
+  {
+   "id": "x02",
+   "span": "You're sitting inside a bank with wings.",
+   "role": "outro",
+   "intent": "The title line, held.",
+   "shot": {
+    "type": "ai_still",
+    "prompt_or_query": "airplane cabin interior in warm light, overhead bins shaped like vault doors, stylized, no logos, no text",
+    "camera": {
+     "move": "push_in"
+    }
+   },
+   "energy": "hold",
+   "source_class": "ai_still",
+   "source_reason": "concept: a cabin that is a bank"
+  }
+ ]
+}

@@ -1,0 +1,856 @@
+{
+ "item": {
+  "_version_": 1883244544963641347,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.45490/",
+   "file:///natlib/afc2001001/registry/mets/09/loc.natlib.afc2001001.45490.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.45490.xml",
+   "http://www.loc.gov/resource/afc2001001.45490.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.45490.ph0001001/"
+  ],
+  "birth_place": "New Vienna, Ohio",
+  "branch": "Army",
+  "campaigns": [],
+  "caption": "Richard Davis [2005]",
+  "collection_number": "AFC/2001/001/45490",
+  "contributor_interviewer": [
+   "carpenter, jordan",
+   "o'connor, jesse",
+   "ethan brockman"
+  ],
+  "contributor_names": [
+   "Carpenter, Jordan",
+   "O'Connor, Jesse",
+   "Ethan Brockman",
+   "Davis, Richard Dale",
+   "Federspiel, Bridget M.",
+   "Stivers School for the Arts"
+  ],
+  "contributor_organization": [
+   "stivers school for the arts"
+  ],
+  "contributor_veteran": [
+   "davis, richard dale"
+  ],
+  "contributors": [
+   {
+    "carpenter, jordan": "https://www.loc.gov/search/?fa=contributor:carpenter,+jordan&fo=json"
+   },
+   {
+    "davis, richard dale": "https://www.loc.gov/search/?fa=contributor:davis,+richard+dale&fo=json"
+   },
+   {
+    "ethan brockman": "https://www.loc.gov/search/?fa=contributor:ethan+brockman&fo=json"
+   },
+   {
+    "federspiel, bridget m.": "https://www.loc.gov/search/?fa=contributor:federspiel,+bridget+m.&fo=json"
+   },
+   {
+    "o'connor, jesse": "https://www.loc.gov/search/?fa=contributor:o%27connor,+jesse&fo=json"
+   },
+   {
+    "stivers school for the arts": "https://www.loc.gov/search/?fa=contributor:stivers+school+for+the+arts&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "carpenter, jordan": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:carpenter,+jordan&fo=json"
+   },
+   {
+    "ethan brockman": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:ethan+brockman&fo=json"
+   },
+   {
+    "o'connor, jesse": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:o%27connor,+jesse&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "stivers school for the arts": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:stivers+school+for+the+arts&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "davis, richard dale": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:davis,+richard+dale&fo=json"
+   }
+  ],
+  "description": [
+   "Specialist Four, Army, Vietnam War, 1961-1975 - Dak To, Vietnam; Pleiku, Vietnam; Firebase 14, Vietnam."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T17:08:34.854Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/09/loc.natlib.afc2001001.45490.xml#veterans-mets-02"
+  ],
+  "format": [
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   },
+   {
+    "software, e-resource": "https://www.loc.gov/search/?fa=original_format:software,+e-resource&fo=json"
+   }
+  ],
+  "gender": "Male",
+  "group": [
+   "veterans-mets-02",
+   "veterans-mets"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/afc2001001.45490/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.45490/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0454/045490/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0001001/full/pct:100/0/default.jpg#h=319&w=321"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "New Vienna, Ohio",
+   "branch": "Army",
+   "caption": "Richard Davis [2005]",
+   "collection_number": "AFC/2001/001/45490",
+   "contributor_names": [
+    "Carpenter, Jordan",
+    "O'Connor, Jesse",
+    "Ethan Brockman",
+    "Davis, Richard Dale",
+    "Federspiel, Bridget M.",
+    "Stivers School for the Arts"
+   ],
+   "gender": "Male",
+   "materials": [
+    "Video: DVD [1 item] -- Oral history interview (collected 2005-11-05)",
+    "Manuscript: Transcript [1 item] -- Typewritten document (collected 2005)",
+    "Computer File: CD [1 item] -- Multiple types of electronic files (collected 2005-12-27)",
+    "Photograph: Digital print [6 items] -- Photographs (collected 1968-2005)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/09/loc.natlib.afc2001001.45490.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.45490.xml"
+   ],
+   "pow": "Unknown",
+   "rank": "Specialist Four",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "Army",
+     "entrance_into_service": "Drafted",
+     "highest_rank": "Specialist Four",
+     "location_of_service": "Dak To, Vietnam; Pleiku, Vietnam; Firebase 14, Vietnam",
+     "location_of_service--_country": "Vietnam",
+     "military_status": "veteran",
+     "unit_of_service": "6th Battalion, 14th Field Artillery Regiment; I Field Force, Vietnam",
+     "war_or_conflict": "Vietnam War, 1961-1975"
+    }
+   ],
+   "service_location": "Dak To, Vietnam; Pleiku, Vietnam; Firebase 14, Vietnam",
+   "state_of_residence_at_time_of_collection_donation": "Ohio",
+   "status": "veteran",
+   "subject_headings": [
+    "Davis, Richard Dale",
+    "Vietnam War, 1961-1975 -- Personal Narratives",
+    "United States. Army."
+   ],
+   "unit": "6th Battalion, 14th Field Artillery Regiment; I Field Force, Vietnam",
+   "war": "Vietnam War, 1961-1975"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "ohio",
+   "dak to, vietnam",
+   "firebase 14, vietnam",
+   "pleiku, vietnam"
+  ],
+  "location_home": [
+   "ohio"
+  ],
+  "location_service": [
+   "dak to, vietnam",
+   "pleiku, vietnam",
+   "firebase 14, vietnam"
+  ],
+  "locations": [
+   {
+    "dak to, vietnam": "https://www.loc.gov/search/?fa=location:dak+to,+vietnam&fo=json"
+   },
+   {
+    "firebase 14, vietnam": "https://www.loc.gov/search/?fa=location:firebase+14,+vietnam&fo=json"
+   },
+   {
+    "ohio": "https://www.loc.gov/search/?fa=location:ohio&fo=json"
+   },
+   {
+    "pleiku, vietnam": "https://www.loc.gov/search/?fa=location:pleiku,+vietnam&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "ohio": "https://www.loc.gov/collections/veterans-history/?fa=location_home:ohio&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "dak to, vietnam": "https://www.loc.gov/collections/veterans-history/?fa=location_service:dak+to,+vietnam&fo=json"
+   },
+   {
+    "firebase 14, vietnam": "https://www.loc.gov/collections/veterans-history/?fa=location_service:firebase+14,+vietnam&fo=json"
+   },
+   {
+    "pleiku, vietnam": "https://www.loc.gov/collections/veterans-history/?fa=location_service:pleiku,+vietnam&fo=json"
+   }
+  ],
+  "materials": [
+   "Video: DVD [1 item] -- Oral history interview (collected 2005-11-05)",
+   "Manuscript: Transcript [1 item] -- Typewritten document (collected 2005)",
+   "Computer File: CD [1 item] -- Multiple types of electronic files (collected 2005-12-27)",
+   "Photograph: Digital print [6 items] -- Photographs (collected 1968-2005)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "2025-12-16",
+   "2007-05-14",
+   "afc/2001/001/45490"
+  ],
+  "number_collection": [
+   "afc/2001/001/45490"
+  ],
+  "number_date_created": [
+   "2007-05-14"
+  ],
+  "number_date_modified": [
+   "2025-12-16"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "film, video",
+   "photo, print, drawing",
+   "personal narrative",
+   "software, e-resource",
+   "manuscript/mixed material"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/09/loc.natlib.afc2001001.45490.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.45490.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 181400,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "pow": "Unknown",
+  "rank": "Specialist Four",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 2257,
+    "end": "00:37:37.1",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/mv0001.xml",
+    "height": 480,
+    "id": "id7",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 00:37:37.1",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.45490.mv0001001/",
+    "uuid": "service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/afc2001001_045490_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "Photo Album",
+    "files": 5,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0001001/full/pct:100/0/default.jpg",
+    "resource_label": "Photos, Photo Album",
+    "type": "photos",
+    "url": "https://www.loc.gov/resource/afc2001001.45490.ph0001001/"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.923986,
+  "service_history": [
+   {
+    "branch_of_service": "Army",
+    "entrance_into_service": "Drafted",
+    "highest_rank": "Specialist Four",
+    "location_of_service": "Dak To, Vietnam; Pleiku, Vietnam; Firebase 14, Vietnam",
+    "location_of_service--_country": "Vietnam",
+    "military_status": "veteran",
+    "unit_of_service": "6th Battalion, 14th Field Artillery Regiment; I Field Force, Vietnam",
+    "war_or_conflict": "Vietnam War, 1961-1975"
+   }
+  ],
+  "service_location": "Dak To, Vietnam; Pleiku, Vietnam; Firebase 14, Vietnam",
+  "shard": "01",
+  "shelf_id": "vhp:Davis, Richard Dale",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "Ohio",
+  "status": "veteran",
+  "subject": [
+   "davis, richard dale",
+   "i field force, vietnam",
+   "specialist four",
+   "vietnam",
+   "digital print",
+   "personal narratives",
+   "14th field artillery regiment",
+   "interview transcript",
+   "vietnam war",
+   "veteran",
+   "united states. army",
+   "male",
+   "army",
+   "vietnam war, 1961-1975",
+   "drafted",
+   "6th battalion, 14th field artillery regiment"
+  ],
+  "subject_branch": [
+   "army"
+  ],
+  "subject_conflict": [
+   "vietnam war, 1961-1975"
+  ],
+  "subject_entrance": [
+   "drafted"
+  ],
+  "subject_format": [
+   "interview transcript",
+   "digital print"
+  ],
+  "subject_gender": [
+   "male"
+  ],
+  "subject_headings": [
+   "Davis, Richard Dale",
+   "Vietnam War, 1961-1975 -- Personal Narratives",
+   "United States. Army."
+  ],
+  "subject_rank": [
+   "specialist four",
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subject_unit": [
+   "6th battalion, 14th field artillery regiment",
+   "i field force, vietnam",
+   "14th field artillery regiment",
+   "vietnam"
+  ],
+  "subjects": [
+   {
+    "14th field artillery regiment": "https://www.loc.gov/search/?fa=subject:14th+field+artillery+regiment&fo=json"
+   },
+   {
+    "6th battalion, 14th field artillery regiment": "https://www.loc.gov/search/?fa=subject:6th+battalion,+14th+field+artillery+regiment&fo=json"
+   },
+   {
+    "army": "https://www.loc.gov/search/?fa=subject:army&fo=json"
+   },
+   {
+    "davis, richard dale": "https://www.loc.gov/search/?fa=subject:davis,+richard+dale&fo=json"
+   },
+   {
+    "digital print": "https://www.loc.gov/search/?fa=subject:digital+print&fo=json"
+   },
+   {
+    "drafted": "https://www.loc.gov/search/?fa=subject:drafted&fo=json"
+   },
+   {
+    "i field force, vietnam": "https://www.loc.gov/search/?fa=subject:i+field+force,+vietnam&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "male": "https://www.loc.gov/search/?fa=subject:male&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "specialist four": "https://www.loc.gov/search/?fa=subject:specialist+four&fo=json"
+   },
+   {
+    "united states. army": "https://www.loc.gov/search/?fa=subject:united+states.+army&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/search/?fa=subject:vietnam&fo=json"
+   },
+   {
+    "vietnam war": "https://www.loc.gov/search/?fa=subject:vietnam+war&fo=json"
+   },
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/search/?fa=subject:vietnam+war,+1961-1975&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "army": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:army&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:vietnam+war,+1961-1975&fo=json"
+   }
+  ],
+  "subjects_entrance": [
+   {
+    "drafted": "https://www.loc.gov/collections/veterans-history/?fa=subject_entrance:drafted&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "digital print": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:digital+print&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "male": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:male&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "specialist four": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:specialist+four&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "subjects_unit": [
+   {
+    "14th field artillery regiment": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:14th+field+artillery+regiment&fo=json"
+   },
+   {
+    "6th battalion, 14th field artillery regiment": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:6th+battalion,+14th+field+artillery+regiment&fo=json"
+   },
+   {
+    "i field force, vietnam": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:i+field+force,+vietnam&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:vietnam&fo=json"
+   }
+  ],
+  "timestamp": "2026-11-30T01:25:49.860Z",
+  "title": "Richard Dale Davis Collection",
+  "unit": "6th Battalion, 14th Field Artillery Regiment; I Field Force, Vietnam",
+  "url": "https://www.loc.gov/item/afc2001001.45490/",
+  "war": "Vietnam War, 1961-1975"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 2257,
+   "end": "00:37:37.1",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 2257,
+      "format": {
+       "bit_rate": "898974",
+       "duration": "2257.281444",
+       "filename": "/service/vhp/0454/045490/afc2001001_045490_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "253654796",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2015-11-20T21:33:17.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "801422",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "2257.255000",
+        "duration_ts": 67717650,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "67650",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2015-11-20T21:33:17.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "93626",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "2257.281429",
+        "duration_ts": 99546111,
+        "index": 1,
+        "nb_frames": "97213",
+        "profile": "LC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "44100",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2015-11-20T21:33:17.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/44100"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/afc2001001_045490_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/mv0001.xml",
+   "height": 480,
+   "id": "id7",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 00:37:37.1",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.45490.mv0001001/",
+   "uuid": "service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/afc2001001_045490_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "Photo Album",
+   "files": [
+    [
+     {
+      "height": 319,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/ph0001001.jp2",
+      "width": 321
+     },
+     {
+      "height": 319,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0001001/full/pct:100/0/default.jpg",
+      "width": 321
+     },
+     {
+      "caption": "[Front]: Veteran holding an eight inch artillery shell with 155 inch shell and 105 inch shell in front of a self-propelled artillery vehicle, Vietnam [1968]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 319,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/ph0002001.jp2",
+      "width": 321
+     },
+     {
+      "height": 319,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0002001/full/pct:100/0/default.jpg",
+      "width": 321
+     },
+     {
+      "caption": "[Front]: Veteran standing next to an M60 machine gun and sandbags, Dak To, Vietnam [1968]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 382,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0003001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/ph0003001.jp2",
+      "width": 582
+     },
+     {
+      "height": 382,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0003001/full/pct:100/0/default.jpg",
+      "width": 582
+     },
+     {
+      "caption": "[Front]: Contemporary photographs of the Veteran [2005]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 800,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0004001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/ph0004001.jp2",
+      "width": 595
+     },
+     {
+      "height": 800,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0004001/full/pct:100/0/default.jpg",
+      "width": 595
+     },
+     {
+      "height": 400,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0004001/full/pct:50/0/default.jpg",
+      "width": 297
+     },
+     {
+      "caption": "[Front]: Veteran in an Army jacket with slogan on the back [2005]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 787,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0005001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/ph0005001.jp2",
+      "width": 598
+     },
+     {
+      "height": 787,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0005001/full/pct:100/0/default.jpg",
+      "width": 598
+     },
+     {
+      "height": 393,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0005001/full/pct:50/0/default.jpg",
+      "width": 299
+     },
+     {
+      "caption": "[Front]: Veteran's Army uniform [2005]",
+      "mimetype": "application/json"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0001001/full/pct:100/0/default.jpg",
+   "resource_label": "Photos, Photo Album",
+   "type": "photos",
+   "url": "https://www.loc.gov/resource/afc2001001.45490.ph0001001/"
+  }
+ ]
+}

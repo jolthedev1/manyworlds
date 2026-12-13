@@ -1,0 +1,913 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 8,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 4766750,
+    "ns": 6,
+    "title": "File:Bristol Britannia Cockpit REJS.jpg",
+    "index": 5,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 525296,
+      "width": 1504,
+      "height": 1000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bristol_Britannia_Cockpit_REJS.jpg/960px-Bristol_Britannia_Cockpit_REJS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 426,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bristol_Britannia_Cockpit_REJS.jpg/1280px-Bristol_Britannia_Cockpit_REJS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bristol_Britannia_Cockpit_REJS.jpg/960px-Bristol_Britannia_Cockpit_REJS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 426,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bristol_Britannia_Cockpit_REJS.jpg/1280px-Bristol_Britannia_Cockpit_REJS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Bristol_Britannia_Cockpit_REJS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Bristol_Britannia_Cockpit_REJS.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4766750",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2008-09-11 18:50:00",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Bristol Britannia Cockpit REJS",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Bristol Britannia at Imperial War Museum Duxford|Cockpits of airliners of the United Kingdom",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "The cockpit of the Bristol Britannia 312 <i>G-AOVT</i> at the Imperial War Museum, Duxford, photographed by Robin Stevens on 26 May 2007.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2008-09-11",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Ian_Dunster&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Ian Dunster (page does not exist)\">Ian Dunster</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 2.0 uk",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 2.0 uk",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/2.0/uk/deed.en",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-2.0-uk",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 6312891,
+    "ns": 6,
+    "title": "File:Cockpit Deux-Ponts (MAA).jpg",
+    "index": 7,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 2377520,
+      "width": 3872,
+      "height": 2592,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Cockpit_Deux-Ponts_%28MAA%29.jpg/960px-Cockpit_Deux-Ponts_%28MAA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 428,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Cockpit_Deux-Ponts_%28MAA%29.jpg/1280px-Cockpit_Deux-Ponts_%28MAA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Cockpit_Deux-Ponts_%28MAA%29.jpg/960px-Cockpit_Deux-Ponts_%28MAA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 428,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Cockpit_Deux-Ponts_%28MAA%29.jpg/1280px-Cockpit_Deux-Ponts_%28MAA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Cockpit_Deux-Ponts_%28MAA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cockpit_Deux-Ponts_(MAA).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6312891",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2009-03-22 18:45:41",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Cockpit Deux-Ponts (MAA)",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "GFDL|Taken with Pentax K10D|CC-BY-SA-3.0,2.5,2.0,1.0|License migration redundant|Self-published work|Cockpits of airliners|Images by Duch.seb - Planes|Cockpits of aircraft of France|Cockpits of military transport aircraft|Br\u00e9guet 763 Deux-Ponts at Ailes Anciennes Toulouse",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Cockpit of the Breguet 765 \"Deux-Ponts\" being restored at the association Ailes Anciennes de Toulouse (France).",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2009-03-21",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Duch.seb\" class=\"mw-redirect\" title=\"User:Duch.seb\">Duch.seb</a>",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "Copyleft",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-3.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 10232256,
+    "ns": 6,
+    "title": "File:In the cockpit.jpg",
+    "index": 3,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 617298,
+      "width": 2848,
+      "height": 1446,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/In_the_cockpit.jpg/960px-In_the_cockpit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 325,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/In_the_cockpit.jpg/1280px-In_the_cockpit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/In_the_cockpit.jpg/960px-In_the_cockpit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 325,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/In_the_cockpit.jpg/1280px-In_the_cockpit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/In_the_cockpit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:In_the_cockpit.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/10232256",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2010-05-03 18:16:49",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "In the cockpit",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Pakistan International Airlines|Mountain puzzle|Cockpits of airliners|Flickr images reviewed by FlickreviewR|Files from Guilhem Vellut Flickr stream|Karakoram Ranges (Pakistan)|Aerial photographs of the Karakoram",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "In the cockpit of a PIA aircraft. The views are on a flight of Air Safari of the Himalaya Mountains.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2005-10-23 10:00",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/22539273@N00/55895492/\">In the cockpit</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/22539273@N00\">Guilhem Vellut</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 2.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 24917716,
+    "ns": 6,
+    "title": "File:Cockpit of airbus.jpg",
+    "index": 4,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 429318,
+      "width": 2272,
+      "height": 1704,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cockpit_of_airbus.jpg/960px-Cockpit_of_airbus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 480,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cockpit_of_airbus.jpg/1280px-Cockpit_of_airbus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cockpit_of_airbus.jpg/960px-Cockpit_of_airbus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 480,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cockpit_of_airbus.jpg/1280px-Cockpit_of_airbus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Cockpit_of_airbus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cockpit_of_airbus.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24917716",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2013-03-01 02:09:10",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Cockpit of airbus",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "PD-author|Images uploaded by F\u00e6|Public-domain-image.com|Coca-Cola light|Cockpits of Airbus airliners",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "<br>\n<dl><dd>Image title: Cockpit of airbus</dd>\n<dd>Image from Public domain images website, <a rel=\"nofollow\" class=\"external free\" href=\"http://www.public-domain-image.com/full-image/transportation-vehicles-public-domain-images-pictures/aeroplanes-aircrafts-public-domain-images-pictures/cockpit-of-airbus.jpg.html\">http://www.public-domain-image.com/full-image/transportation-vehicles-public-domain-images-pictures/aeroplanes-aircrafts-public-domain-images-pictures/cockpit-of-airbus.jpg.html</a></dd></dl>",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "<p>Not given\n</p>\n<ul><li>Transferred by <a href=\"//commons.wikimedia.org/wiki/User:F%C3%A6\" title=\"User:F\u00e6\">F\u00e6</a> on 2013-03-01</li></ul>",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://www.public-domain-image.com/public-domain-images-pictures-free-stock-photos/transportation-vehicles-public-domain-images-pictures/aeroplanes-aircrafts-public-domain-images-pictures/cockpit-of-airbus.jpg\">http://www.public-domain-image.com/public-domain-images-pictures-free-stock-photos/transportation-vehicles-public-domain-images-pictures/aeroplanes-aircrafts-public-domain-images-pictures/cockpit-of-airbus.jpg</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Andrew McMillan",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "This file is in public domain, not copyrighted, no rights reserved, free for any use. You can use this picture for any use including commercial purposes without the prior written permission and without fee or obligation.",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 35424360,
+    "ns": 6,
+    "title": "File:Britten-Norman Islander of Sky High - cockpit 19923.jpg",
+    "index": 8,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 159744,
+      "width": 960,
+      "height": 1280,
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Britten-Norman_Islander_of_Sky_High_-_cockpit_19923.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "thumbwidth": 640,
+      "thumbheight": 853,
+      "thumbattribs": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Britten-Norman_Islander_of_Sky_High_-_cockpit_19923.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 853
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Britten-Norman_Islander_of_Sky_High_-_cockpit_19923.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Britten-Norman_Islander_of_Sky_High_-_cockpit_19923.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/35424360",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2014-09-17 00:43:30",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Britten-Norman Islander of Sky High - cockpit 19923",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Self-published work|Cockpits of aircraft of the United Kingdom|Britten-Norman Islander of Sky High|Cockpits of airliners of the United Kingdom",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "sky high",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2014-09-16 20:39:42",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Cap.victorcruz&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Cap.victorcruz (page does not exist)\">Cap.victorcruz</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 49463425,
+    "ns": 6,
+    "title": "File:NC8407 Ford 4-AT Tri-Motor MD1.jpg",
+    "index": 6,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 7325892,
+      "width": 5148,
+      "height": 3648,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/NC8407_Ford_4-AT_Tri-Motor_MD1.jpg/960px-NC8407_Ford_4-AT_Tri-Motor_MD1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 454,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/NC8407_Ford_4-AT_Tri-Motor_MD1.jpg/1280px-NC8407_Ford_4-AT_Tri-Motor_MD1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/NC8407_Ford_4-AT_Tri-Motor_MD1.jpg/960px-NC8407_Ford_4-AT_Tri-Motor_MD1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 454,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/NC8407_Ford_4-AT_Tri-Motor_MD1.jpg/1280px-NC8407_Ford_4-AT_Tri-Motor_MD1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/NC8407_Ford_4-AT_Tri-Motor_MD1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:NC8407_Ford_4-AT_Tri-Motor_MD1.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49463425",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2016-11-08 17:35:29",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "NC8407 Ford 4-AT Tri-Motor MD1",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Featured pictures of Maryland|Taken with Canon EOS 6D and Canon EF 17-40mm F4L USM|Self-published work|Window reflections|Cockpits of aircraft of the United States|June 2016 in Maryland|Files with coordinates missing SDC location of creation|United States photographs taken on 2016-06-14|2016 at Frederick Municipal Airport (Maryland)|Featured pictures of airplanes|Aircraft in the United States photographed in 2016|Cockpits of airliners of the United States|NC8407 (interior)|Aircraft at Frederick Municipal Airport (Maryland)|Featured pictures by Acroterion",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "quality|featured",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "39.416389",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-77.379444",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Ford 4-AT Tri-Motor NC8407 at Frederick Airport, Maryland, USA. (The spots on the windshield are insects that the airplane caught up with)",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "Taken on\u00a014 June 2016",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Acroterion\" title=\"User:Acroterion\">Acroterion</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 145899708,
+    "ns": 6,
+    "title": "File:Cockpit Convair Coronado Luzern.jpg",
+    "index": 2,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 3381947,
+      "width": 2798,
+      "height": 3192,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cockpit_Convair_Coronado_Luzern.jpg/960px-Cockpit_Convair_Coronado_Luzern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 730,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cockpit_Convair_Coronado_Luzern.jpg/1280px-Cockpit_Convair_Coronado_Luzern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cockpit_Convair_Coronado_Luzern.jpg/960px-Cockpit_Convair_Coronado_Luzern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 730,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cockpit_Convair_Coronado_Luzern.jpg/1280px-Cockpit_Convair_Coronado_Luzern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Cockpit_Convair_Coronado_Luzern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cockpit_Convair_Coronado_Luzern.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/145899708",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2024-02-28 01:56:15",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Cockpit Convair Coronado Luzern",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Self-published work|Files with coordinates missing SDC location of creation|Convair CV-990 at Verkehrshaus|Cockpits of Convair airliners",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "47.052458",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "8.336506",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Convair 990 Coronado HB-ICC cockpit at the Swiss Museum of Transport in Luzern.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2022-12-06 12:04:26",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Emdx&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Emdx (page does not exist)\">Emdx</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 165082146,
+    "ns": 6,
+    "title": "File:Cockpit of the Bristol Britannia airliner at Aerospace Bristol - geograph.org.uk - 7666726.jpg",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 152169,
+      "width": 1024,
+      "height": 776,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg/960px-Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 485,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/7/78/Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg/960px-Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 485,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/7/78/Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/165082146",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2025-05-12 01:02:54",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Cockpit of the Bristol Britannia airliner at Aerospace Bristol - geograph.org.uk - 7666726",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Images from Geograph Britain and Ireland|Charlton Hayes",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "51.523337",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-2.578656",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Cockpit of the Bristol Britannia airliner at Aerospace Bristol\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg#ooui-php-4\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2023-11-23",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.geograph.org.uk/photo/7666726\">Geograph Britain and Ireland</a>\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg#P7482\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.geograph.org.uk/profile/13112\">Peter Evans</a>\u00a0<span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Cockpit_of_the_Bristol_Britannia_airliner_at_Aerospace_Bristol_-_geograph.org.uk_-_7666726.jpg#P170\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 2.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Attribution": {
+        "value": "<i>Cockpit of the Bristol Britannia airliner at Aerospace Bristol</i> by\u00a0Peter Evans",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   }
+  ]
+ }
+}

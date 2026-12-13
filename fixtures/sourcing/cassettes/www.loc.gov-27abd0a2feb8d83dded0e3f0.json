@@ -1,0 +1,428 @@
+{
+ "item": {
+  "_version_": 1731419252190085120,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/2020714541/",
+   "http://www.loc.gov/item/2020714541/",
+   "http://www.loc.gov/pictures/item/2020714541/",
+   "https://www.loc.gov/pictures/collection/krb/item/2020714541/",
+   "http://www.loc.gov/pictures/collection/krb/item/2020714541/",
+   "https://hdl.loc.gov/loc.pnp/ppem.00706",
+   "https://hdl.loc.gov/loc.pnp/ppem.00706",
+   "http://www.loc.gov/resource/ppem.00706/",
+   "http://lccn.loc.gov/2020714541"
+  ],
+  "call_number": "LC-DIG-ppem- 00706 (ONLINE) [P&P]",
+  "campaigns": [],
+  "contributor_names": [
+   "Balthazar Korab Studios, Ltd., photographer",
+   "Saarinen, Eero, 1910-1961, architect"
+  ],
+  "contributors": [
+   {
+    "balthazar korab studios, ltd": "https://www.loc.gov/search/?fa=contributor:balthazar+korab+studios,+ltd&fo=json"
+   },
+   {
+    "saarinen, eero": "https://www.loc.gov/search/?fa=contributor:saarinen,+eero&fo=json"
+   }
+  ],
+  "control_number": "",
+  "created": "2020-11-10T08:56:59Z",
+  "created_published": [
+   "[1964]"
+  ],
+  "created_published_date": "[1964]",
+  "date": "1964-01-01",
+  "dates": [
+   {
+    "1964": "https://www.loc.gov/search/?dates=1964/1964&fo=json"
+   }
+  ],
+  "description": [
+   "1 photograph : digital, tiff file, b&w."
+  ],
+  "digital_id": [
+   "ppem 00706 https://hdl.loc.gov/loc.pnp/ppem.00706"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2021-09-01T22:18:54.604Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/krb/item/2020714541/#krb",
+   "http://lccn.loc.gov/2020714541#catalog-split-10"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "format_headings": [
+   "Architectural photographs--1960-1970.",
+   "Digital photographs--1960-1970."
+  ],
+  "genre": [
+   "Architectural photographs--1960-1970",
+   "Digital photographs--1960-1970"
+  ],
+  "group": [
+   "krb",
+   "catalog-split-10",
+   "catalog",
+   "korab",
+   "main-catalog-split-10",
+   "main-catalog"
+  ],
+  "hassegments": false,
+  "id": "http://www.loc.gov/item/2020714541/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg#h=150&w=126",
+   "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706r.jpg#h=640&w=539",
+   "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706v.jpg#h=1024&w=863"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "LC-DIG-ppem- 00706 (ONLINE) [P&P]",
+   "contributor_names": [
+    "Saarinen, Eero, 1910-1961, architect "
+   ],
+   "contributors": [
+    "Balthazar Korab Studios, Ltd., photographer.",
+    "Saarinen, Eero, 1910-1961, architect."
+   ],
+   "control_number": "2020714541",
+   "created": "2020-11-10T08:56:59Z",
+   "created_published": "[1964]",
+   "created_published_date": "[1964]",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Balthazar%20Korab%20Studios%2C%20Ltd.&co=krb",
+     "role": "photographer",
+     "title": "Balthazar Korab Studios, Ltd."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Saarinen%2C%20Eero%2C%201910-1961&co=krb",
+     "role": "architect",
+     "title": "Saarinen, Eero, 1910-1961"
+    }
+   ],
+   "date": "[1964]",
+   "digital_id": [
+    "ppem 00706 https://hdl.loc.gov/loc.pnp/ppem.00706"
+   ],
+   "display_offsite": true,
+   "format": [
+    "still image"
+   ],
+   "formats": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=format&q=Architectural%20photographs--1960-1970.&co=krb",
+     "title": "Architectural photographs--1960-1970."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=format&q=Digital%20photographs--1960-1970.&co=krb",
+     "title": "Digital photographs--1960-1970."
+    }
+   ],
+   "genre": [
+    "Architectural photographs--1960-1970",
+    "Digital photographs--1960-1970"
+   ],
+   "id": "2020714541",
+   "language": [
+    "eng"
+   ],
+   "link": "https://www.loc.gov/pictures/item/2020714541/",
+   "location": [
+    "New York (State)--New York"
+   ],
+   "marc": "https://www.loc.gov/pictures/item/2020714541/marc/",
+   "medium": [
+    "1 photograph : digital, tiff file, b&w."
+   ],
+   "medium_brief": "1 photograph :",
+   "mediums": [
+    "1 photograph : digital, tiff file, b&w."
+   ],
+   "modified": "2020-11-10T08:57:01Z",
+   "notes": [
+    "Title devised by Library staff.",
+    "Digital file from optical disc titled \"B. Korab Portfolio '07, \u266dKorab Ltd.\" originally in KORAB F3107.",
+    "TIFF file created in 2020 by LC as a service copy from original JPG.",
+    "Materials originally from folder \"AIA 150 Book Disk + thumbnails + building list + papers.\" Discs were originally grouped with materials for the \"Great Architecture of Michigan\" book, and were intended as handouts to visitors.",
+    "Purchase; Balthazar Korab Ltd; 2011; (DLC/PP-2011:125).",
+    "General information about the Korab collection is available at: https://hdl.loc.gov/loc.pnp/pp.krb",
+    "Forms part of: Balthazar Korab collection."
+   ],
+   "other_control_numbers": [
+    "21714033"
+   ],
+   "part_of": "Balthazar Korab collection",
+   "place": [
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=krb",
+     "longitude": "",
+     "title": "New York (State)--New York"
+    }
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+   "reproduction_number": "LC-DIG-ppem-00706 (digital file from original)",
+   "resource_links": [
+    "https://hdl.loc.gov/loc.pnp/ppem.00706"
+   ],
+   "rights_advisory": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+   "rights_information": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+   "service_medium": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706r.jpg",
+   "sort_date": "1964",
+   "source_collection": [
+    "Balthazar Korab collection"
+   ],
+   "source_created": "2020-08-28T00:00:00Z",
+   "source_modified": "2020-11-09T12:04:32Z",
+   "subject_headings": [
+    "Trans World Airlines Terminal (New York, N.Y.)",
+    "Airport terminals--New York (State)--New York--1960-1970.",
+    "Interiors--New York (State)--New York--1960-1970.",
+    "New York (State)--New York"
+   ],
+   "subjects": [
+    "Trans World Airlines Terminal (New York, N.Y.)",
+    "Airport terminals--New York (State)--New York--1960-1970",
+    "Interiors--New York (State)--New York--1960-1970"
+   ],
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+   "title": "[TWA Terminal, New York, New York. Interior. View from the mezzanine level at night]"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "library_of_congress_control_number": "2020714541",
+  "link": "https://www.loc.gov/pictures/item/2020714541/",
+  "location": [
+   "new york"
+  ],
+  "locations": [
+   {
+    "new york": "https://www.loc.gov/search/?fa=location:new+york&fo=json"
+   }
+  ],
+  "marc": "https://www.loc.gov/pictures/item/2020714541/marc/",
+  "medium": [
+   "1 photograph : digital, tiff file, b&w."
+  ],
+  "medium_brief": "1 photograph :",
+  "mime_type": [
+   "image/gif",
+   "image/jpg",
+   "image/tif"
+  ],
+  "modified": "2020-11-10T08:57:01Z",
+  "notes": [
+   "Title devised by Library staff.",
+   "Digital file from optical disc titled \"B. Korab Portfolio '07, \u266dKorab Ltd.\" originally in KORAB F3107.",
+   "TIFF file created in 2020 by LC as a service copy from original JPG.",
+   "Materials originally from folder \"AIA 150 Book Disk + thumbnails + building list + papers.\" Discs were originally grouped with materials for the \"Great Architecture of Michigan\" book, and were intended as handouts to visitors.",
+   "Purchase; Balthazar Korab Ltd; 2011; (DLC/PP-2011:125).",
+   "General information about the Korab collection is available at: https://hdl.loc.gov/loc.pnp/pp.krb",
+   "Forms part of: Balthazar Korab collection."
+  ],
+  "number": [
+   "2020-11-09t12:04:32",
+   "http://www.loc.gov/item/21714033",
+   "2020714541",
+   "online resource"
+  ],
+  "number_carrier_type": [
+   "online resource"
+  ],
+  "number_former_id": [
+   "http://www.loc.gov/item/21714033"
+  ],
+  "number_lccn": [
+   "2020714541"
+  ],
+  "number_source_modified": [
+   "2020-11-09t12:04:32"
+  ],
+  "online_format": [
+   "image"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_control_numbers": [
+   "21714033"
+  ],
+  "other_formats": [
+   {
+    "label": "MARCXML Record",
+    "link": "https://lccn.loc.gov/2020714541/marcxml"
+   },
+   {
+    "label": "MODS Record",
+    "link": "https://lccn.loc.gov/2020714541/mods"
+   },
+   {
+    "label": "Dublin Core Record",
+    "link": "https://lccn.loc.gov/2020714541/dc"
+   }
+  ],
+  "partof": [
+   {
+    "count": 2507,
+    "title": "korab collection",
+    "url": "https://www.loc.gov/collections/korab/?fo=json"
+   },
+   {
+    "count": 908166,
+    "title": "prints & photographs online catalog (library of congress)",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+%26+photographs+online+catalog+%28library+of+congress%29&fo=json"
+   },
+   {
+    "count": 1163704,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   },
+   {
+    "count": 1903040,
+    "title": "catalog",
+    "url": "https://www.loc.gov/search/?fa=partof:catalog&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=krb",
+    "longitude": "",
+    "title": "New York (State)--New York"
+   }
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=krb&pk=2020714541&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print"
+  ],
+  "reproduction_number": "LC-DIG-ppem-00706 (digital file from original)",
+  "reproductions": [],
+  "resource_links": [
+   "https://hdl.loc.gov/loc.pnp/ppem.00706"
+  ],
+  "resources": [
+   {
+    "caption": "digital file from original",
+    "files": 1,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+    "url": "https://www.loc.gov/resource/ppem.00706/"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/598_kora.html\">Balthazar Korab Archive at the Library of Congress - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+  "rights_information": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+  "score": 19.481674,
+  "shard": "00",
+  "shelf_id": "LC-DIG-ppem- 00706 (ONLINE) [P&P]",
+  "site": [
+   "pictures",
+   "catalog"
+  ],
+  "sort_date": "1964",
+  "source_collection": "Balthazar Korab collection",
+  "source_created": "2020-08-28T00:00:00Z",
+  "source_modified": "2020-11-09T12:04:32Z",
+  "subject": [
+   "new york",
+   "interiors",
+   "airport terminals",
+   "trans world airlines terminal (new york, n.y.)",
+   "architectural photographs",
+   "digital photographs",
+   "new york (state)"
+  ],
+  "subject_headings": [
+   "Trans World Airlines Terminal (New York, N.Y.)",
+   "Airport terminals--New York (State)--New York--1960-1970",
+   "Interiors--New York (State)--New York--1960-1970"
+  ],
+  "subjects": [
+   {
+    "airport terminals": "https://www.loc.gov/search/?fa=subject:airport+terminals&fo=json"
+   },
+   {
+    "architectural photographs": "https://www.loc.gov/search/?fa=subject:architectural+photographs&fo=json"
+   },
+   {
+    "digital photographs": "https://www.loc.gov/search/?fa=subject:digital+photographs&fo=json"
+   },
+   {
+    "interiors": "https://www.loc.gov/search/?fa=subject:interiors&fo=json"
+   },
+   {
+    "new york": "https://www.loc.gov/search/?fa=subject:new+york&fo=json"
+   },
+   {
+    "new york (state)": "https://www.loc.gov/search/?fa=subject:new+york+%28state%29&fo=json"
+   },
+   {
+    "trans world airlines terminal (new york, n.y.)": "https://www.loc.gov/search/?fa=subject:trans+world+airlines+terminal+%28new+york,+n.y.%29&fo=json"
+   }
+  ],
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+  "timestamp": "2022-04-29T05:27:51.470Z",
+  "title": "[TWA Terminal, New York, New York. Interior. View from the mezzanine level at night]",
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/2020714541/"
+ },
+ "resources": [
+  {
+   "caption": "digital file from original",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 1513936,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/ppem/00700/00706u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 89493,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+      "width": 126
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 142257,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706r.jpg",
+      "width": 539
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 411172,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706v.jpg",
+      "width": 863
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/ppem/00700/00706_150px.jpg",
+   "url": "https://www.loc.gov/resource/ppem.00706/"
+  }
+ ]
+}

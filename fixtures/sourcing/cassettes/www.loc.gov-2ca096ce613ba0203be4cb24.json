@@ -1,0 +1,729 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": null,
+  "next": null,
+  "of": 3,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 3",
+  "to": 3,
+  "total": 1
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2019696356/",
+    "http://www.loc.gov/item/2019696356/",
+    "http://www.loc.gov/pictures/item/2019696356/",
+    "https://www.loc.gov/pictures/collection/matpc/item/2019696356/",
+    "http://www.loc.gov/pictures/collection/matpc/item/2019696356/",
+    "https://hdl.loc.gov/loc.pnp/matpc.03061",
+    "https://hdl.loc.gov/loc.pnp/matpc.03061",
+    "http://www.loc.gov/resource/matpc.03061/",
+    "http://lccn.loc.gov/2019696356"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "american colony (jerusalem). photo department"
+   ],
+   "date": "1931-01-01",
+   "dates": [
+    "1931"
+   ],
+   "description": [
+    "1 negative : glass, dry plate ; 5 x 7 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-01T21:00:02.833Z",
+   "group": [
+    "matpc",
+    "catalog-split-15",
+    "catalog",
+    "g-eric-edith-matson",
+    "main-catalog-split-15",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2019696356/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg#h=150&w=111",
+    "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061t.gif#h=150&w=111",
+    "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061r.jpg#h=640&w=472",
+    "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061v.jpg#h=1024&w=755"
+   ],
+   "index": 1,
+   "item": {
+    "call_number": "LC-M32- 4233 [P&P]",
+    "contributors": [
+     "American Colony (Jerusalem). Photo Department, photographer."
+    ],
+    "control_number": "2019696356",
+    "created": "2020-01-14T09:27:24Z",
+    "created_published": "[1931 Oct.]",
+    "created_published_date": "[1931 Oct.]",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=American%20Colony%20%28Jerusalem%29.%20Photo%20Department&co=matpc",
+      "role": "photographer",
+      "title": "American Colony (Jerusalem). Photo Department"
+     }
+    ],
+    "date": "[1931 Oct.]",
+    "digital_id": [
+     "matpc 03061 https://hdl.loc.gov/loc.pnp/matpc.03061"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Dry%20plate%20negatives.&co=matpc",
+      "title": "Dry plate negatives."
+     }
+    ],
+    "genre": [
+     "Dry plate negatives"
+    ],
+    "id": "2019696356",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2019696356/",
+    "marc": "https://www.loc.gov/pictures/item/2019696356/marc/",
+    "medium": [
+     "1 negative : glass, dry plate ; 5 x 7 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : glass, dry plate ; 5 x 7 in."
+    ],
+    "modified": "2020-01-14T09:27:24Z",
+    "notes": [
+     "Title from: Catalogue of photographs & lantern slides ... [1936?]",
+     "Caption continues from catalog: Air route from the sea of Galiliee following the Jordan Valley down to the Dead Sea, Jericho, etc.",
+     "On negative: 8.",
+     "On negative sleeve: 30, 38-41, 52, 88, 31.",
+     "Date from Matson LOT cards.",
+     "General information about the G. Eric and Edith Matson Photograph Collection is available at:  https://hdl.loc.gov/loc.pnp/pp.matpc",
+     "Gift; Episcopal Home; 1978."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2019696356",
+     "https://www.loc.gov/item/mpc2004004994/PP"
+    ],
+    "other_control_numbers": [
+     "21361238",
+     "mpc2004004994/PP"
+    ],
+    "part_of": "Matson photograph collection",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Israel--Tsema%E1%B8%A5&co=matpc",
+      "longitude": "",
+      "title": "Israel--Tsema\u1e25"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+    "reproduction_number": "LC-DIG-matpc-03061 (digital file from original)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/matpc.03061"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information see: \"G. Eric and Edith Matson Photograph Collection,\" https://hdl.loc.gov/loc.pnp/res.258.mats",
+    "rights_information": "No known restrictions on publication. For information see: \"G. Eric and Edith Matson Photograph Collection,\" https://hdl.loc.gov/loc.pnp/res.258.mats",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061r.jpg",
+    "sort_date": "1931",
+    "source_collection": [
+     "Matson photograph collection"
+    ],
+    "source_created": "2004-04-08T00:00:00Z",
+    "source_modified": "2020-01-07T13:39:00Z",
+    "subject_headings": [
+     "Passenger quarters.",
+     "Airplanes.",
+     "Israel--Tsema\u1e25.",
+     "Israel--Tsema\u1e25"
+    ],
+    "subjects": [
+     "Passenger quarters",
+     "Airplanes",
+     "Israel--Tsema\u1e25"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+    "title": "Air views of Palestine. Aircrafts etc. of the Imperial Airways Ltd., on the Sea of Galilee and at Semakh. Flying boats's passenger cabin. Luxurious interior"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "tsema\u1e25",
+    "israel"
+   ],
+   "location_city": [
+    "tsema\u1e25"
+   ],
+   "location_country": [
+    "israel"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "http://www.loc.gov/item/21361238",
+    "2020-01-07t13:39:00",
+    "http://www.loc.gov/item/mpc2004004994/pp",
+    "2019696356",
+    "http://www.loc.gov/item/2019696356"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21361238",
+    "http://www.loc.gov/item/mpc2004004994/pp",
+    "http://www.loc.gov/item/2019696356"
+   ],
+   "number_lccn": [
+    "2019696356"
+   ],
+   "number_source_modified": [
+    "2020-01-07t13:39:00"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "catalog",
+    "matson (g. eric and edith) photograph collection",
+    "prints & photographs online catalog (library of congress)",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=matpc&pk=2019696356&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>\nFor preservation reasons, original negatives in the Matson Photograph\n  Collection are not used for producing photographic\n  copies. The Library arranged to digitize the negatives at a high \n  resolution that is sufficient for most publication\n  purposes. \n</p>\n<p>\n Photographic prints in the collection have been copied in various \n ways over the years and may or may not have been digitized at high \n resolution.\n</p> \n <p> \n You can download images yourself. Alternatively, you can purchase \n copies of various types through Library of Congress Duplication \n Services.\n</p>\n \n<p>  \nFor photographic prints:\n</p>\n\n<ol>\n\t\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of \nthe digital image partially depend on whether it was made from the \noriginal or an intermediate such as a copy negative or transparency. \nIf the Reproduction Number field above includes a reproduction number \nthat starts with LC-DIG..., then there is a digital image that was \nmade directly from the original and is of sufficient resolution for \nmost publication purposes. \n</p>\n\n<p>\t\n<li><strong>If there is information listed in the Reproduction Number \nfield above:</strong> You can use the reproduction number to purchase \na copy from Duplication Services. It will be made from the source \nlisted in the parentheses after the number. If only black-and-white \n(&quot;b&amp;w&quot;) sources are listed and you desire a copy showing \ncolor or tint (assuming the original has any), you will need to order \nphotography of the original in color. Order photography of the original \nby citing the Call Number listed above and including the catalog record\n (&quot;About This Item&quot;) with your request. \n</p>\t\n\n<p>\n<li><strong>If there is no information listed in the Reproduction Number\n field above:</strong> The original will have to be photographed by \n Duplication Services. Order photography of the original by citing \n the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request. \n</p>\t\n</ol>\n\n<p>\nPrice lists, contact information, and order forms are available on the \n<a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.\n</p>\n\n",
+   "resources": [
+    {
+     "caption": "digital file from original",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+     "url": "https://www.loc.gov/resource/matpc.03061/"
+    }
+   ],
+   "shelf_id": "LC-M32- 4233 [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "airplanes",
+    "dry plate negatives",
+    "tsema\u1e25",
+    "israel",
+    "passenger quarters"
+   ],
+   "timestamp": "2022-04-27T05:14:09.574Z",
+   "title": "Air views of Palestine. Aircrafts etc. of the Imperial Airways Ltd., on the Sea of Galilee and at Semakh. Flying boats's passenger cabin. Luxurious interior",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2019696356/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/pictures/collection/hec/item/2016889638/",
+    "http://www.loc.gov/item/2016889638/",
+    "http://www.loc.gov/pictures/item/2016889638/",
+    "https://hdl.loc.gov/loc.pnp/hec.35769",
+    "http://www.loc.gov/resource/hec.35769/",
+    "http://lccn.loc.gov/2016889638"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "harris & ewing"
+   ],
+   "date": "1929-01-01",
+   "dates": [
+    "1929"
+   ],
+   "description": [
+    "1 negative : glass ; 4 x 5 in. or smaller"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-01T22:39:00.075Z",
+   "group": [
+    "hec",
+    "catalog-split-03",
+    "catalog",
+    "harris-ewing",
+    "main-catalog-split-03",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2016889638/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/hec/35700/35769_150px.jpg#h=116&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/hec/35700/35769t.gif#h=116&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/hec/35700/35769r.jpg#h=496&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/hec/35700/35769v.jpg#h=793&w=1024"
+   ],
+   "index": 2,
+   "item": {
+    "call_number": "LC-H2- B-3912 [P&P]",
+    "contributors": [
+     "Harris & Ewing, photographer."
+    ],
+    "control_number": "2016889638",
+    "created": "2018-01-17T19:46:43Z",
+    "created_published": "1929 March 24.",
+    "created_published_date": "1929 March 24.",
+    "creators": [
+     {
+      "link": "//www.loc.gov/pictures/related/?fi=name&q=Harris%20%26%20Ewing&co=hec",
+      "role": "photographer",
+      "title": "Harris & Ewing"
+     }
+    ],
+    "date": "1929 March 24.",
+    "digital_id": [
+     "hec 35769 //hdl.loc.gov/loc.pnp/hec.35769"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "//www.loc.gov/pictures/related/?fi=format&q=Glass%20negatives.&co=hec",
+      "title": "Glass negatives."
+     }
+    ],
+    "genre": [
+     "Glass negatives"
+    ],
+    "id": "2016889638",
+    "language": [
+     "eng"
+    ],
+    "link": "//www.loc.gov/pictures/item/2016889638/",
+    "marc": "//www.loc.gov/pictures/item/2016889638/marc/",
+    "medium": [
+     "1 negative : glass ; 4 x 5 in. or smaller"
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : glass ; 4 x 5 in. or smaller"
+    ],
+    "modified": "2018-01-17T19:46:43Z",
+    "notes": [
+     "Title from unverified caption data on negative or negative sleeve.",
+     "On sleeve: Watch Your Credit Line.",
+     "Gift; Harris & Ewing, Inc. 1955.",
+     "General information about the Harris & Ewing Collection is available at http://hdl.loc.gov/loc.pnp/pp.hec",
+     "Temp. note: Batch seven."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2016889638",
+     "https://www.loc.gov/item/hec2013005805"
+    ],
+    "other_control_numbers": [
+     "20266245",
+     "hec2013005805"
+    ],
+    "part_of": "Harris & Ewing photograph collection",
+    "place": [
+     {
+      "latitude": "",
+      "link": "//www.loc.gov/pictures/related/?fi=place&q=United%20States&co=hec",
+      "longitude": "",
+      "title": "United States"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "reproduction_number": "LC-DIG-hec-35769 (digital file from original negative)",
+    "resource_links": [
+     "//hdl.loc.gov/loc.pnp/hec.35769"
+    ],
+    "rights_advisory": "No known restrictions on publication. For more information, see Harris & Ewing Photographs - Rights and Restrictions Information https://www.loc.gov/rr/print/res/140_harr.html",
+    "rights_information": "No known restrictions on publication. For more information, see Harris & Ewing Photographs - Rights and Restrictions Information https://www.loc.gov/rr/print/res/140_harr.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/hec/35700/35769_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/hec/35700/35769r.jpg",
+    "sort_date": "1929",
+    "source_collection": [
+     "Harris & Ewing photograph collection"
+    ],
+    "source_created": "2013-04-04T00:00:00Z",
+    "source_modified": "2018-01-10T12:27:20Z",
+    "subject_headings": [
+     "United States.",
+     "United States"
+    ],
+    "subjects": [
+     "United States"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/hec/35700/35769_150px.jpg",
+    "title": "Government plane completely equipped for testing radio and lighting. Captain F.C. Hingsburg, Chief of the Airways Division of the United States Department of Commerce, and a Government airplane that has been completely oufitted as a flying laboratory for testing radio and lighting systems along the country's airways. The radio equipment, for example, includes a transmitting set and two receivers, the pilot or passenger can plug in for radio reception at several convenient points throughout the cabin of the plane"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "united states"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "http://www.loc.gov/item/20266245",
+    "http://www.loc.gov/item/2016889638",
+    "2018-01-10t12:27:20",
+    "2016889638",
+    "http://www.loc.gov/item/hec2013005805"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/20266245",
+    "http://www.loc.gov/item/hec2013005805",
+    "http://www.loc.gov/item/2016889638"
+   ],
+   "number_lccn": [
+    "2016889638"
+   ],
+   "number_source_modified": [
+    "2018-01-10t12:27:20"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "catalog",
+    "harris & ewing collection",
+    "prints & photographs online catalog (library of congress)",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "//www.loc.gov/pictures/related/?&co=hec&pk=2016889638&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//lcweb.loc.gov/preserv/pds/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "digital file from original negative",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/hec/35700/35769_150px.jpg",
+     "url": "https://www.loc.gov/resource/hec.35769/"
+    }
+   ],
+   "shelf_id": "LC-H2- B-3912 [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "glass negatives",
+    "united states"
+   ],
+   "timestamp": "2023-01-23T23:05:39.313Z",
+   "title": "Government plane completely equipped for testing radio and lighting. Captain F.C. Hingsburg, Chief of the Airways Division of the United States Department of Commerce, and a Government airplane that has been completely oufitted as a flying laboratory for testing radio and lighting systems along the country's airways. The radio equipment, for example, includes a transmitting set and two receivers, the pilot or passenger can plug in for radio reception at several convenient points throughout the cabin of the plane",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2016889638/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.20943/",
+    "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.20943.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.20943.xml",
+    "http://www.loc.gov/resource/afc2001001.20943.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.20943.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.20943.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.20943.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "buffington, patrick adams",
+    "bowen, sarah",
+    "willie, michael lloyd",
+    "wrcb-tv channel 3"
+   ],
+   "contributor_interviewer": [
+    "willie, michael lloyd"
+   ],
+   "contributor_organization": [
+    "wrcb-tv channel 3"
+   ],
+   "contributor_veteran": [
+    "buffington, patrick adams"
+   ],
+   "date": "1941",
+   "dates": [
+    "[1941 TO 1947]"
+   ],
+   "description": [
+    "Boatswain's Mate, Navy, World War, 1939-1945 - Camp Bradford, Virginia; Norfolk, Virginia; Jacksonville, Florida; Bermuda; Guantanamo Bay, Cuba."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:18:00.195Z",
+   "group": [
+    "veterans-mets-01",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.20943/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0209/020943/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0209:020943:ph0001001/full/pct:25/0/default.jpg#h=457&w=303",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0209:020943:ph0001001/full/pct:50/0/default.jpg#h=914&w=606",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0209:020943:ph0001001/full/pct:100/0/default.jpg#h=1829&w=1213"
+   ],
+   "index": 3,
+   "item": {
+    "birth_place": "Tennessee",
+    "branch": "Navy",
+    "caption": "Patrick Buffington [1941]",
+    "collection_number": "AFC/2001/001/20943",
+    "contributor_names": [
+     "Willie, Michael Lloyd",
+     "WRCB-TV Channel 3",
+     "Bowen, Sarah",
+     "Buffington, Patrick Adams"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2013-09-15)",
+     "Photograph: Copy photographic print [1 item] --  (collected unknown)",
+     "Video: Betacam SP [3 items] -- Oral history interview (collected 2004-03-02)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.20943.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.20943.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "rank": "Boatswain's Mate",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Navy",
+      "dates_of_service": "1941-1947",
+      "highest_rank": "Boatswain's Mate",
+      "location_of_service": "Camp Bradford, Virginia; Norfolk, Virginia; Jacksonville, Florida; Bermuda; Guantanamo Bay, Cuba",
+      "location_of_service--_country": "Cuba",
+      "location_of_service--_state": "Virginia; Florida",
+      "military_status": "veteran",
+      "unit_of_service": "USS John P. Gray (APD 74); USS Kline (DE 687)",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "Camp Bradford, Virginia; Norfolk, Virginia; Jacksonville, Florida; Bermuda; Guantanamo Bay, Cuba",
+    "state_of_residence_at_time_of_collection_donation": "Georgia",
+    "status": "veteran",
+    "subject_headings": [
+     "Buffington, Patrick Adams",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Navy."
+    ],
+    "unit": "USS John P. Gray (APD 74); USS Kline (DE 687)",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "bermuda",
+    "guantanamo bay, cuba",
+    "norfolk, virginia",
+    "georgia",
+    "jacksonville, florida",
+    "camp bradford, virginia"
+   ],
+   "location_home": [
+    "georgia"
+   ],
+   "location_service": [
+    "camp bradford, virginia",
+    "norfolk, virginia",
+    "jacksonville, florida",
+    "bermuda",
+    "guantanamo bay, cuba"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2024-10-21",
+    "afc/2001/001/20943",
+    "2005-01-07"
+   ],
+   "number_collection": [
+    "afc/2001/001/20943"
+   ],
+   "number_date_created": [
+    "2005-01-07"
+   ],
+   "number_date_modified": [
+    "2024-10-21"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1762,
+     "end": "00:29:22.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0209/020943/mv0001.xml",
+     "height": 480,
+     "id": "id2",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:29:22.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20943.mv0001001/",
+     "uuid": "service:vhp:0209:020943:afc2001001_020943_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0209/020943/afc2001001_020943_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1741,
+     "end": "00:29:00.0",
+     "files": 1,
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:29:00.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20943.mv0002001/",
+     "uuid": "service:vhp:0209:020943:afc2001001_020943_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0209/020943/afc2001001_020943_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1814,
+     "end": "00:30:12.5",
+     "files": 1,
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:30:12.5",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20943.mv0003001/",
+     "uuid": "service:vhp:0209:020943:afc2001001_020943_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0209/020943/afc2001001_020943_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020943:afc2001001_020943_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 2,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0209:020943:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.20943.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Buffington, Patrick Adams",
+   "subject": [
+    "white",
+    "uss kline (de 687)",
+    "navy",
+    "buffington, patrick adams",
+    "united states. navy",
+    "personal narratives",
+    "boatswain's mate",
+    "interview transcript",
+    "world war, 1939-1945",
+    "veteran",
+    "male",
+    "world war",
+    "uss john p. gray (apd 74)"
+   ],
+   "subject_branch": [
+    "navy"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "boatswain's mate",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "uss john p. gray (apd 74)",
+    "uss kline (de 687)"
+   ],
+   "timestamp": "2026-11-30T00:54:00.338Z",
+   "title": "Patrick Adams Buffington Collection",
+   "url": "https://www.loc.gov/item/afc2001001.20943/"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 57711260,
+    "ns": 6,
+    "title": "File:F101 - T-9 Jet Engine Test Cell.ogv",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=B-roll of the T-9 jet engine test cell. Also available in high definition}}\n|date=2013-08-12\n|source=https://www.dvidshub.net/video/298616/t-9-jet-engine-test-cell\n|author=Timothy Kirchner\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{PD-USGov-Military-Air Force}}\n{{LicenseReview|site=https://www.dvidshub.net/video/298616/t-9-jet-engine-test-cell|user=Daphne Lantier|date=2017-04-13}}\n\n[[Category:Videos of General Electric F101]]\n[[Category:Video display resolution 1280 x 720]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

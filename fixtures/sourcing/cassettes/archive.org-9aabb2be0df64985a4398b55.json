@@ -1,0 +1,415 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn721804.ca.archive.org",
+    "dir": "/0/items/gov.archives.arc.27676"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn721804.ca.archive.org",
+    "dir": "/0/items/gov.archives.arc.27676"
+   }
+  ]
+ },
+ "created": 1797028867,
+ "d1": "dn600202.us.archive.org",
+ "dir": "/0/items/gov.archives.arc.27676",
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1711904486",
+   "size": "2466",
+   "md5": "6c7cf3fc2ebc20c08431e0cc4ce11e4b",
+   "crc32": "a56d23c0",
+   "sha1": "5c47443f006656a98ac96d355b8a6f07923d30cd",
+   "format": "Item Tile"
+  },
+  {
+   "name": "gov.archives.arc.27676.gif",
+   "source": "derivative",
+   "format": "Animated GIF",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "0c75912c719bdb5e224cccaaf22a1dc9",
+   "mtime": "1272134753",
+   "size": "197092",
+   "crc32": "368d4993",
+   "sha1": "9a91c15a69bae4a67154d9cb0d035f8153ae0a78"
+  },
+  {
+   "name": "gov.archives.arc.27676.mpeg",
+   "source": "original",
+   "format": "MPEG2",
+   "md5": "87b3cb6f564e4efefe45a9dd88efb9a0",
+   "mtime": "1272134482",
+   "size": "690224404",
+   "crc32": "d7ab40d8",
+   "sha1": "c01f582071196b06e6b5ab6387c3da82dac9d7c4",
+   "length": "667.67",
+   "height": "480",
+   "width": "640"
+  },
+  {
+   "name": "gov.archives.arc.27676.mpeg_meta.txt",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "a10fa32e6cf51de4499729a8cd11ac8d",
+   "mtime": "1272134482",
+   "size": "1830",
+   "crc32": "7eeded8",
+   "sha1": "6b706c85a0bb0142c4e4e4b33503bd08a224349e"
+  },
+  {
+   "name": "gov.archives.arc.27676.ogv",
+   "source": "derivative",
+   "format": "Ogg Video",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "ee4af6c715b56321f2b237a18d083321",
+   "mtime": "1272136061",
+   "size": "54696242",
+   "crc32": "d8fab248",
+   "sha1": "e5f5c3abc0168446514520148d95cb614f524889",
+   "length": "667.63",
+   "height": "304",
+   "width": "400"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "974b2a757ecb94f5011c890db465c6d5",
+   "mtime": "1272134616",
+   "size": "1671",
+   "crc32": "f70cc9b7",
+   "sha1": "74786d41f0b67c58b3279e9d3b973e0e2db69123"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000030.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "085317b85037d4601a1ac1b10ae05a74",
+   "mtime": "1272134618",
+   "size": "1713",
+   "crc32": "47bfe1bb",
+   "sha1": "0fc06e807a407fdd33a769ed4b07fe58d676ced9"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000060.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "58042dfe46a47745494f0bdb3fbbe20f",
+   "mtime": "1272134621",
+   "size": "2193",
+   "crc32": "52423890",
+   "sha1": "788f4de3af6eed4bc7d0db2229e22594bb4489fc"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000090.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "1e058b5ffed0b5e520973ab6c24e74eb",
+   "mtime": "1272134624",
+   "size": "3815",
+   "crc32": "512667b5",
+   "sha1": "225ffbc82578e7e50745e58092daac1308f7c0b3"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000120.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "b6acedd470d5989847286ee77f42c49a",
+   "mtime": "1272134627",
+   "size": "3350",
+   "crc32": "65664494",
+   "sha1": "a7b49ce970175b8e110a3cefafaf15690fdb4e5b"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000150.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "0b5ebcf043ac64fe351b2dc6484bfb7a",
+   "mtime": "1272134630",
+   "size": "2627",
+   "crc32": "2cfcb453",
+   "sha1": "d6759a29036849d5660d1079afc4c5b094d60d6e"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000180.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "1c98f74f3c0c40dcececf7148b547e26",
+   "mtime": "1272134633",
+   "size": "2260",
+   "crc32": "70fcada9",
+   "sha1": "f9d50e3ead350b133f58beb149b96c2cfef57f29"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000210.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "e4b6c57ab022297fddb920609048d409",
+   "mtime": "1272134636",
+   "size": "2489",
+   "crc32": "78d90931",
+   "sha1": "20896e0b850a281253eed82ff39d0a9a2138da1c"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000240.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "52cade1fbcbb9cacf1681e5f4212ed20",
+   "mtime": "1272134639",
+   "size": "2633",
+   "crc32": "f750c32a",
+   "sha1": "0d5c9c19700e69a1ad121562ff3b96f3727e8043"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000270.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "bf846c79c3acf1d90f81d47dac38ee17",
+   "mtime": "1272134642",
+   "size": "2544",
+   "crc32": "508c2040",
+   "sha1": "914377947082bd64e355bc9712c7c950bbae5187"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000300.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "1d2ed54c6389a247fc91d6bb9a4058fd",
+   "mtime": "1272134645",
+   "size": "2678",
+   "crc32": "4fb544cf",
+   "sha1": "b1c665b2dfbef5c20a803ee09c1b02db16f8bec3"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000330.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "622ed82678ceb68c8a8d7a5ff18b5d1a",
+   "mtime": "1272134648",
+   "size": "3168",
+   "crc32": "4a228fd1",
+   "sha1": "81b2e011c6128a323ae9eca402293068b69a3652"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000360.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "2680d3fb09f2c319e2d159f7080b23d8",
+   "mtime": "1272134651",
+   "size": "2756",
+   "crc32": "4543b949",
+   "sha1": "a6cf8f5c3cfbd981cd0bc3c95cbf049577a1dc31"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000390.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "0bb0861a9e6e9c847422fd5b73e77cdc",
+   "mtime": "1272134654",
+   "size": "2760",
+   "crc32": "72536867",
+   "sha1": "46e757f2866118605a23c52eaa886b2cd5a58824"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000420.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "dfc23772db8cc7a730b83a643134839d",
+   "mtime": "1272134657",
+   "size": "2835",
+   "crc32": "a5b68732",
+   "sha1": "3cfce44ec8663a7bccd1182580affc27a931f65c"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000450.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "d0eaa121aa9e470e998ab9494ac0f234",
+   "mtime": "1272134660",
+   "size": "3139",
+   "crc32": "94009155",
+   "sha1": "ef11ae03c539ef4e57d49e259331471d03f106ab"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000480.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "89752ea0515b0b0f7c4ab90fec2930c2",
+   "mtime": "1272134663",
+   "size": "3376",
+   "crc32": "82756ca6",
+   "sha1": "44cb6fd0a503d5dfeaf25d0b4010d6d38d4084d8"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000510.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "f1209a45dac6ab4e4571456ec24a9306",
+   "mtime": "1272134666",
+   "size": "2711",
+   "crc32": "578aac9c",
+   "sha1": "ca05e55a066f9bf359965316330610d4703a64ff"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000540.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "233968cc10972c57af950a5de4fb89df",
+   "mtime": "1272134669",
+   "size": "3168",
+   "crc32": "c33658c0",
+   "sha1": "ce75a327aab9b7169e1de1543e6f379416a13152"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000570.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "3f12f3fc8c4f9759d0934ad6347f1568",
+   "mtime": "1272134672",
+   "size": "2958",
+   "crc32": "220d21e6",
+   "sha1": "b000c3fbb098b7498121f9aa7e8388dec29946cf"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000600.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "93176e509a664a49541f275f294857d4",
+   "mtime": "1272134675",
+   "size": "3276",
+   "crc32": "ce7a882f",
+   "sha1": "a4b27a8bb64bee677cb0255157d5597aa23840a0"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000630.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "5527375902f93c90be190dd1a5048b58",
+   "mtime": "1272134678",
+   "size": "2455",
+   "crc32": "17f0af51",
+   "sha1": "9af0d64e81cadba563363db97deb9439fa1ba15f"
+  },
+  {
+   "name": "gov.archives.arc.27676.thumbs/gov.archives.arc.27676_000660.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "b0f77231cceecc1dc55d035917a64a56",
+   "mtime": "1272134681",
+   "size": "3021",
+   "crc32": "6b167ad6",
+   "sha1": "d99556d8d1e44783aa520d5e078d0a6baaed05f1"
+  },
+  {
+   "name": "gov.archives.arc.27676_512kb.mp4",
+   "source": "derivative",
+   "format": "512Kb MPEG4",
+   "original": "gov.archives.arc.27676.mpeg",
+   "md5": "c0274f367ce4b956e6c327d79f1c633a",
+   "mtime": "1272135620",
+   "size": "45333034",
+   "crc32": "13314716",
+   "sha1": "5f8b3955cde41de659707125266059349e8dcb25",
+   "length": "667.64",
+   "height": "240",
+   "width": "320"
+  },
+  {
+   "name": "gov.archives.arc.27676_archive.torrent",
+   "source": "metadata",
+   "btih": "eb05df7196a43ccb618c735e012265e69dcb076f",
+   "mtime": "1464143357",
+   "size": "32263",
+   "md5": "7e54486a6761ac74ca51b2a419f1a1f0",
+   "crc32": "4f506f40",
+   "sha1": "2464ac20dffa58ad6f4ce38a509234a4798f996d",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "gov.archives.arc.27676_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "2b73422c78b93507d2f7f5aa5d3cba3e",
+   "summation": "md5"
+  },
+  {
+   "name": "gov.archives.arc.27676_meta.xml",
+   "source": "original",
+   "format": "Metadata",
+   "mtime": "1464143354",
+   "size": "1903",
+   "md5": "18461a55802b9f8c885fd0aab9a20636",
+   "crc32": "821754a0",
+   "sha1": "c789b7b1c16b4a58dded0f526eb588c16711e10b"
+  }
+ ],
+ "files_count": 32,
+ "item_last_updated": 1711904486,
+ "item_size": 790552830,
+ "metadata": {
+  "identifier": "gov.archives.arc.27676",
+  "creator": "National Archives and Records Administration",
+  "credits": "Uploaded by Public.Resource.Org",
+  "date": "1957",
+  "description": "Department of Defense. Department of the Army. Office of the Deputy Chief of Staff for Operations. U.S. Army Audiovisual Center. (ca. 1974 - 05/15/1984)<br /><br />ARC Identifier 27676 / Local Identifier 111-LC-41131 1957<br /><br />Visit of Queen Elizabeth of England, Washington, D.C.<br /><br />10/17/1957 - Arrival of the plane Columbine at the Washington National Airport. LS, Queen, Prince Philip and others leave the plane. HFs, members of the diplomatic corps are presented to the Queen. Pres. Eisenhower accompanies the royal couple as they greet members of the diplomatic corps. A speech of welcome by Pres. Eisenhower and then an answer to the welcome by the Queen. A man representing the Board of Commissioners of the District presents the Queen with keys to the city. The Queen expresses her appreciation. Departure of the couple, the Pres. and others from airport. (Noted in some of this ftge is Sec. of State John F. Dulles, Gen. Nathan F. Twining, etc.)<br /><br />DVD Copied by Thomas Gideon.",
+  "language": "English",
+  "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "mediatype": "movies",
+  "subject": "archives.gov;public.resource.org",
+  "title": "Visit of Queen Elizabeth of England, Washington, D.C.",
+  "collection": [
+   "FedFlix",
+   "usgovfilms",
+   "newsandpublicaffairs"
+  ],
+  "publicdate": "2010-04-24 18:41:05",
+  "uploader": "carl@media.org",
+  "addeddate": "2010-04-24 18:41:05",
+  "backup_location": "ia903605_10"
+ },
+ "server": "dn600202.us.archive.org",
+ "simplelists": {
+  "solo_manifest": {
+   "solo_manifest_dn600202": {
+    "sys_changed_by": {
+     "source": "task",
+     "task_id": "5416589828"
+    },
+    "sys_last_changed": "2026-06-04 14:16:53.351516"
+   }
+  }
+ },
+ "solo": true,
+ "uniq": 427566298,
+ "workable_servers": [
+  "dn600202.us.archive.org"
+ ]
+}

@@ -1,0 +1,1197 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn711203.ca.archive.org",
+    "dir": "/0/items/industrial-america-steel-factories-hands"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn711203.ca.archive.org",
+    "dir": "/0/items/industrial-america-steel-factories-hands"
+   }
+  ]
+ },
+ "created": 1797029338,
+ "d1": "ia601407.us.archive.org",
+ "d2": "ia801407.us.archive.org",
+ "dir": "/32/items/industrial-america-steel-factories-hands",
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1792468514",
+   "size": "8455",
+   "md5": "4379238fe752ab835fa3782ebec2cdeb",
+   "crc32": "9fd6342f",
+   "sha1": "6d4f911b9b1edaf92046a62d2f5b76835da2a042",
+   "format": "Item Tile"
+  },
+  {
+   "name": "ind-01.jpg",
+   "source": "original",
+   "mtime": "1792468393",
+   "size": "1671335",
+   "md5": "a08c202b85c119d7b77d47a143bbae92",
+   "crc32": "4b9e5396",
+   "sha1": "937af26298fcebdc002007c6a07856d85100fc50",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-01_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-01.jpg",
+   "mtime": "1792468928",
+   "size": "7541",
+   "md5": "54ec0fad6cda68d15f645352014b0d39",
+   "crc32": "a144d464",
+   "sha1": "0d9adcf0710704b5c339a5e88e77f6f5d3c635d0"
+  },
+  {
+   "name": "ind-02.jpg",
+   "source": "original",
+   "mtime": "1792468398",
+   "size": "1463988",
+   "md5": "d511f164d5cd18af72c00f569a95564a",
+   "crc32": "a5f60122",
+   "sha1": "28c5a7fdbde7ed78a63cb4f2092c4b960e639944",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-02_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-02.jpg",
+   "mtime": "1792468934",
+   "size": "8080",
+   "md5": "1d9440b72a9ea0c05385f82811639c67",
+   "crc32": "30ed1b9e",
+   "sha1": "5836619d259ffc011b7e02cfed0d1c6c1738aa1c"
+  },
+  {
+   "name": "ind-03.jpg",
+   "source": "original",
+   "mtime": "1792468404",
+   "size": "2032854",
+   "md5": "1c86f13649019c7686e3a4911087b137",
+   "crc32": "907cd4d6",
+   "sha1": "f53ac695f1e3d63719958d8595bf39b4db60a6e0",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-03_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-03.jpg",
+   "mtime": "1792468946",
+   "size": "8378",
+   "md5": "6a5d1dde0698c438da4c6b42255d5026",
+   "crc32": "6ff1e58c",
+   "sha1": "9939ab952da0823e21113888651a5ca42c1a66ce"
+  },
+  {
+   "name": "ind-04.jpg",
+   "source": "original",
+   "mtime": "1792468412",
+   "size": "1250263",
+   "md5": "4bf1a6c2e6c055962a42b3f9fb19682a",
+   "crc32": "1a933236",
+   "sha1": "aa39d68ec1f08b1f3a657cd15fab8dc12a53b64f",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-04_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-04.jpg",
+   "mtime": "1792468954",
+   "size": "7137",
+   "md5": "ec646b7ab4ecd62bdd6e7d285d9d8e98",
+   "crc32": "4e8449d5",
+   "sha1": "84cf6c32862a5c863d10b9a7716021529d89f354"
+  },
+  {
+   "name": "ind-05.jpg",
+   "source": "original",
+   "mtime": "1792468417",
+   "size": "1705412",
+   "md5": "3dbe8c5da82383f7d1c60fffbb19fbd6",
+   "crc32": "b7caa5ab",
+   "sha1": "8f3e4468b2da96383f185620e4a190a9a051e6ed",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-05_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-05.jpg",
+   "mtime": "1792468958",
+   "size": "8591",
+   "md5": "67fad7ccb5e255fbc78e44b64048d562",
+   "crc32": "12ab4459",
+   "sha1": "03ffa99d1af6959b5f6f3af505e891154bacc166"
+  },
+  {
+   "name": "ind-06.jpg",
+   "source": "original",
+   "mtime": "1792468423",
+   "size": "2504602",
+   "md5": "451ce57ad9be901cb5b5657c1e5e52f7",
+   "crc32": "e06fef44",
+   "sha1": "21be9166ca237983f7c2e5fec2fb0cd6bf6c6b41",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-06_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-06.jpg",
+   "mtime": "1792468965",
+   "size": "19253",
+   "md5": "c0d8b79def76191a5d27ae43fc488bf1",
+   "crc32": "0279f69c",
+   "sha1": "471e6747054ff12d5c8acb46cc434d34ea03e6cd"
+  },
+  {
+   "name": "ind-07.jpg",
+   "source": "original",
+   "mtime": "1792468428",
+   "size": "6689061",
+   "md5": "62565b8d11afb7a68ad1e6c1cd672ec0",
+   "crc32": "d31737ac",
+   "sha1": "dbb3a2a9b98497e2e1eb8365bff577c6607dacd4",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-07_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-07.jpg",
+   "mtime": "1792468973",
+   "size": "13191",
+   "md5": "9f9822d10cabec1db1557ad1c8a075e2",
+   "crc32": "1b053746",
+   "sha1": "a24e647d9c002293c76a1953197233b179ad0524"
+  },
+  {
+   "name": "ind-08.jpg",
+   "source": "original",
+   "mtime": "1792468432",
+   "size": "1585157",
+   "md5": "404c7ff92578a0b0124a816643245ef1",
+   "crc32": "67cf2d19",
+   "sha1": "123516523c48ebac974409f8d3972e765551320d",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-08_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-08.jpg",
+   "mtime": "1792468992",
+   "size": "8073",
+   "md5": "9c0b78247404545fad0da69026450c9e",
+   "crc32": "b6551b1d",
+   "sha1": "2a94684947f86f362748fbde9fcb9c8a007a47e9"
+  },
+  {
+   "name": "ind-09.jpg",
+   "source": "original",
+   "mtime": "1792468439",
+   "size": "1556094",
+   "md5": "328a99346b23961088a2b7ab3ca83fbd",
+   "crc32": "47dea11e",
+   "sha1": "1e7594531709681baed54601337451c433b33061",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-09_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-09.jpg",
+   "mtime": "1792469002",
+   "size": "8293",
+   "md5": "506ab68ea0d54a9b53d438bfa48c801d",
+   "crc32": "ec3b1af0",
+   "sha1": "51d31b8c9742a9057b0092725eee9ea2f2467504"
+  },
+  {
+   "name": "ind-10.jpg",
+   "source": "original",
+   "mtime": "1792468446",
+   "size": "1064389",
+   "md5": "f1a9e2f418405257f634dfe2e0fadd2a",
+   "crc32": "5004c799",
+   "sha1": "0236f3d2afdf79ccd7fc480f545e22e8cbd3103f",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-10_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-10.jpg",
+   "mtime": "1792469009",
+   "size": "5944",
+   "md5": "f4395ae33dd5c606aa89f826019cbc46",
+   "crc32": "817b5b8f",
+   "sha1": "02189342ae77b74883f8ef8a4f2511823b40ff72"
+  },
+  {
+   "name": "ind-11.jpg",
+   "source": "original",
+   "mtime": "1792468815",
+   "size": "1581534",
+   "md5": "dc735ee3380a2d2b1c3fd704c562affa",
+   "crc32": "c65c5013",
+   "sha1": "475dc77acf37e99695dcec912a8a58537a2d75f8",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-11_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-11.jpg",
+   "mtime": "1792471569",
+   "size": "8215",
+   "md5": "8a1057a74cbd1722d25114d5764a256d",
+   "crc32": "f0d9a4da",
+   "sha1": "f28d1d1a7bb0589a7a12801bd0f9fda709cbc1eb"
+  },
+  {
+   "name": "ind-12.jpg",
+   "source": "original",
+   "mtime": "1792468818",
+   "size": "1260614",
+   "md5": "9dd3e0529f10b0574e219dddea501669",
+   "crc32": "64fc90b8",
+   "sha1": "40cfdeef09eb9d014ae0068a5d512fb420ae3c56",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-12_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-12.jpg",
+   "mtime": "1792471578",
+   "size": "7095",
+   "md5": "014a58a06aa1755d086a0bbdf3a6e529",
+   "crc32": "382bfbd6",
+   "sha1": "f6a0d0a8186f7dc030f99d3e2403c197f39aca5a"
+  },
+  {
+   "name": "ind-13.jpg",
+   "source": "original",
+   "mtime": "1792469460",
+   "size": "1143328",
+   "md5": "d7e3050a72e5b7b60debbef72e72e3b0",
+   "crc32": "efe32490",
+   "sha1": "b88ada3d59f8f2a63dbecffae28bbc39cae91964",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-13_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-13.jpg",
+   "mtime": "1792471587",
+   "size": "7839",
+   "md5": "42cc6ea9ec7fd4b3c9aa972a69e1e04d",
+   "crc32": "835b7f95",
+   "sha1": "9933784eceb420d5b9edee34bc92412792ba795f"
+  },
+  {
+   "name": "ind-14.jpg",
+   "source": "original",
+   "mtime": "1792469464",
+   "size": "2703163",
+   "md5": "e93e66885f62add8b9d28077487b3869",
+   "crc32": "bf69f8d8",
+   "sha1": "3c71e1fa41d7c9ead80fa2564aed3b4313f98412",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-14_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-14.jpg",
+   "mtime": "1792471595",
+   "size": "8798",
+   "md5": "930f024ee334eaca79ebf9160c15ca6f",
+   "crc32": "ff081fce",
+   "sha1": "ba89791b03a1ccb69460a6195517d192fb5bd06c"
+  },
+  {
+   "name": "ind-15.jpg",
+   "source": "original",
+   "mtime": "1792469468",
+   "size": "1956060",
+   "md5": "6e429b99ed7c631e8115ef38e4d52981",
+   "crc32": "d29a3f83",
+   "sha1": "5d2b2d79876452b5438d2f6e6047f7ddce10caa5",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-15_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-15.jpg",
+   "mtime": "1792471604",
+   "size": "7817",
+   "md5": "4cd610cd340debe6fb02a0db02e2681c",
+   "crc32": "0d76cce8",
+   "sha1": "592d6de5f42d7cfa397c0aa2f5c55a6885f92693"
+  },
+  {
+   "name": "ind-16.jpg",
+   "source": "original",
+   "mtime": "1792469472",
+   "size": "1439288",
+   "md5": "c9692c671503b70c7a5ff54e3a514fa2",
+   "crc32": "70aef972",
+   "sha1": "b61af53220927f13ce434e87ee9ba854fba84356",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-16_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-16.jpg",
+   "mtime": "1792471611",
+   "size": "7700",
+   "md5": "6dc8745de4fafd20f3ac0a388815d30c",
+   "crc32": "3c72bf95",
+   "sha1": "493b0f566068696eab2744d20ad50b9cd3a261c9"
+  },
+  {
+   "name": "ind-17.jpg",
+   "source": "original",
+   "mtime": "1792469475",
+   "size": "1731851",
+   "md5": "b6b51924b8a1b32521aad3cf8744e746",
+   "crc32": "addc89f4",
+   "sha1": "d48c16b9b24509d6770a019cf97f53e0203fe981",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-17_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-17.jpg",
+   "mtime": "1792471619",
+   "size": "9500",
+   "md5": "7afe2cc8990a17d662f2d5b6bdf129b4",
+   "crc32": "29959aa4",
+   "sha1": "4d5be67d54ee55a3fd0bca5f0e0b6e53aff599a8"
+  },
+  {
+   "name": "ind-18.jpg",
+   "source": "original",
+   "mtime": "1792469478",
+   "size": "1476444",
+   "md5": "20898cbf9941b679dd60432df034e9c6",
+   "crc32": "ad80ac24",
+   "sha1": "f2d903d4c76094e28c6ed51a289216c4274d97cf",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-18_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-18.jpg",
+   "mtime": "1792471626",
+   "size": "8596",
+   "md5": "2c795a6e1e3edc5f2b9d87648d06e1b4",
+   "crc32": "daf3f0b6",
+   "sha1": "7f8f75d876149f943e893c110d20f2a80bfb787d"
+  },
+  {
+   "name": "ind-19.jpg",
+   "source": "original",
+   "mtime": "1792469482",
+   "size": "1285330",
+   "md5": "201d48f1d620b759b81be639fbbc1c42",
+   "crc32": "229f377d",
+   "sha1": "f946254148f138c60451b3ab5c53294913b53072",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-19_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-19.jpg",
+   "mtime": "1792471637",
+   "size": "7058",
+   "md5": "12ce6112096b139a6de36d91f93be82e",
+   "crc32": "50fbc1cf",
+   "sha1": "d10204d309b05b8db91d7237fd81fdee80c0124d"
+  },
+  {
+   "name": "ind-20.jpg",
+   "source": "original",
+   "mtime": "1792469964",
+   "size": "399509",
+   "md5": "c8a2bd7ea72467f35093252a0d80e1f6",
+   "crc32": "c9a1d65b",
+   "sha1": "a262dd0c6097ec3a82722f8f6d2d921cf5ccea71",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-20_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-20.jpg",
+   "mtime": "1792471647",
+   "size": "5273",
+   "md5": "b468bff8d348180d62cf42f1fc3a6b09",
+   "crc32": "44c6e9c2",
+   "sha1": "0ab670617c3fa08e6fe2534166816ca3f4b83555"
+  },
+  {
+   "name": "ind-21.jpg",
+   "source": "original",
+   "mtime": "1792469967",
+   "size": "158164",
+   "md5": "9d8c7901f12e24ea987223007b95245e",
+   "crc32": "f4f7e9e0",
+   "sha1": "bc56557b4f1cfa2e242115a533b9539c47a953c2",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-21_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-21.jpg",
+   "mtime": "1792471657",
+   "size": "5584",
+   "md5": "99d78a5c1af41595f7fbb3501e44818b",
+   "crc32": "3623f316",
+   "sha1": "c9356ab642f4e9f2053b12dc9a42b61047126cdd"
+  },
+  {
+   "name": "ind-22.jpg",
+   "source": "original",
+   "mtime": "1792469973",
+   "size": "1795473",
+   "md5": "822b92a5ffb8db4ef8203c18ca438871",
+   "crc32": "85f67071",
+   "sha1": "f3d26467b0350a946ba6f0fee75048e18754bc12",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-22_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-22.jpg",
+   "mtime": "1792471664",
+   "size": "8878",
+   "md5": "130bc1fe5039c63ad20b1cb66d89bff0",
+   "crc32": "4214c627",
+   "sha1": "a56ba2d981c8e5c8d2ab6eb00bb15cde5ef209f6"
+  },
+  {
+   "name": "ind-23.jpg",
+   "source": "original",
+   "mtime": "1792469977",
+   "size": "1772360",
+   "md5": "12f8d053985db123c0d0180145368016",
+   "crc32": "74f3fb3f",
+   "sha1": "62d1c8d1a57602b69b9706ad3af6beaba1b674d4",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-23_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-23.jpg",
+   "mtime": "1792471672",
+   "size": "8908",
+   "md5": "3f29bbace7f9b1aa4e2a224033eec510",
+   "crc32": "bc99e36e",
+   "sha1": "a23d0951f13f1af94253e44738c86166bd32fdbb"
+  },
+  {
+   "name": "ind-24.jpg",
+   "source": "original",
+   "mtime": "1792470906",
+   "size": "2159547",
+   "md5": "b36b6f09abfc695bf70d246a49776b2c",
+   "crc32": "0a7338f8",
+   "sha1": "75d93ba0c8760df0f3dbb5302250400f0e72c312",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-24_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-24.jpg",
+   "mtime": "1792471685",
+   "size": "8410",
+   "md5": "1e24f04686a46366a1b3f67da91ac051",
+   "crc32": "448389ac",
+   "sha1": "71771f6f8f22282f9c630443a0702b442c99bbf8"
+  },
+  {
+   "name": "ind-25.jpg",
+   "source": "original",
+   "mtime": "1792470911",
+   "size": "2119214",
+   "md5": "3d8e606650efb0281bd71f18df5d3181",
+   "crc32": "3d779e23",
+   "sha1": "aa75ecd71039437f3a5943729ceceaa2c03ae020",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-25_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-25.jpg",
+   "mtime": "1792471697",
+   "size": "9699",
+   "md5": "8e2e7fb2cb7265807c4bb6901c18d27b",
+   "crc32": "d781983b",
+   "sha1": "c44e05f3e88d86359be8d6bbe4b8023dd2d9396a"
+  },
+  {
+   "name": "ind-26.jpg",
+   "source": "original",
+   "mtime": "1792471237",
+   "size": "1797408",
+   "md5": "93c5fdedea084a6063ccedd7eb022b55",
+   "crc32": "f250ff7e",
+   "sha1": "539db9f471f53803e0d2d8395ae6db86d507a05d",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-26_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-26.jpg",
+   "mtime": "1792473953",
+   "size": "9665",
+   "md5": "d5353c4f4def89e84d5a060d107e13f0",
+   "crc32": "4eb31dc0",
+   "sha1": "c54143b8090b0014466b672fccded35b4ba7457b"
+  },
+  {
+   "name": "ind-27.jpg",
+   "source": "original",
+   "mtime": "1792471245",
+   "size": "1848709",
+   "md5": "8ba03f2e437846698842ba2d03589647",
+   "crc32": "657c38c4",
+   "sha1": "a50122b3fbdfd925c6146d0679079430079ad991",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-27_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-27.jpg",
+   "mtime": "1792473966",
+   "size": "7525",
+   "md5": "b25f73a7d3acd5e4ab22def0480588c3",
+   "crc32": "40f300b1",
+   "sha1": "6ddbbd9b55f16697f54f365c72c19041d203458a"
+  },
+  {
+   "name": "ind-28.jpg",
+   "source": "original",
+   "mtime": "1792471249",
+   "size": "1463956",
+   "md5": "bbc6aeb689046e942913c323708bed6d",
+   "crc32": "12d304aa",
+   "sha1": "2e67d2697c5d79fc94923c5a798da9e1c4a585d5",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-28_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-28.jpg",
+   "mtime": "1792473970",
+   "size": "7238",
+   "md5": "f191ed06f7836c5d9351a43465dea283",
+   "crc32": "06a5aece",
+   "sha1": "d78209b029c2ec6deeb6f2b2df261c5fa6c3bf35"
+  },
+  {
+   "name": "ind-29.jpg",
+   "source": "original",
+   "mtime": "1792471253",
+   "size": "2607313",
+   "md5": "7bf8c3590124dd637dd8e9ab2dff8da2",
+   "crc32": "b4f3b8b8",
+   "sha1": "70e5681bc0b7a7d263a2f46f57d95206fbd624be",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-29_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-29.jpg",
+   "mtime": "1792473977",
+   "size": "9224",
+   "md5": "779917a64356d11a4860aa895ba6c49a",
+   "crc32": "4cae8ae1",
+   "sha1": "ce18985242167769167bd82323a9631d1f668fef"
+  },
+  {
+   "name": "ind-30.jpg",
+   "source": "original",
+   "mtime": "1792471261",
+   "size": "2738712",
+   "md5": "d3e09a546cf2664d74bd963ed822dcf2",
+   "crc32": "69fe5962",
+   "sha1": "9151770af34a49bd7b718a90ae3f0c82b7023dbe",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-30_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-30.jpg",
+   "mtime": "1792473987",
+   "size": "9002",
+   "md5": "af33af35130cd49119bf7cbf1667dfd6",
+   "crc32": "23c22537",
+   "sha1": "f5883c004689c56a08e9e6c8e428218461e3346a"
+  },
+  {
+   "name": "ind-31.jpg",
+   "source": "original",
+   "mtime": "1792471265",
+   "size": "1212672",
+   "md5": "704784b26c5c61a78b0453a94f2ea56c",
+   "crc32": "43c7e3f2",
+   "sha1": "22d1868f22513aa6f76f36ffc9bbcaab849de28a",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-31_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-31.jpg",
+   "mtime": "1792474007",
+   "size": "7913",
+   "md5": "e6fc037918cd7e6b7f0934e90192635e",
+   "crc32": "a401cf6a",
+   "sha1": "31b7ef64a9e01cc023e4d4fcb4ee3ce1d3377967"
+  },
+  {
+   "name": "ind-32.jpg",
+   "source": "original",
+   "mtime": "1792471287",
+   "size": "1516762",
+   "md5": "a54fb5fb5e1be2236a0248feaea44c61",
+   "crc32": "ed98498d",
+   "sha1": "28aef2b1eb8ad2eac1e216036e5066d5c7b47aed",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-32_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-32.jpg",
+   "mtime": "1792474024",
+   "size": "9352",
+   "md5": "fb852d4133b2dcb10b5717821631100f",
+   "crc32": "403114f2",
+   "sha1": "17ad358cbfaa656bbd2cd06debd5b6149ad02865"
+  },
+  {
+   "name": "ind-33.jpg",
+   "source": "original",
+   "mtime": "1792471293",
+   "size": "1235812",
+   "md5": "a7c24b4c2a7824ec43d29c4409caf941",
+   "crc32": "0baf1ee5",
+   "sha1": "9a37738d7d24bbfa3b69da4efac83adf364a1219",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-33_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-33.jpg",
+   "mtime": "1792474035",
+   "size": "8663",
+   "md5": "cbeda055233c19efa4c155e4edd5c58e",
+   "crc32": "e3c7bcb6",
+   "sha1": "8486ff246155c53714badf96a0814900016c5f91"
+  },
+  {
+   "name": "ind-34.jpg",
+   "source": "original",
+   "mtime": "1792471298",
+   "size": "1750064",
+   "md5": "a6299a479a2ae5ab34956d75ee705359",
+   "crc32": "73448635",
+   "sha1": "e6af21d7a5d3f0b789a1b1044c6812c2646b5c7c",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-34_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-34.jpg",
+   "mtime": "1792474042",
+   "size": "9682",
+   "md5": "17cc94eb3357b35bb918e87c059e5fbc",
+   "crc32": "5813a814",
+   "sha1": "49bf1fa4685f9862e481ac186a391d85877f52a2"
+  },
+  {
+   "name": "ind-35.jpg",
+   "source": "original",
+   "mtime": "1792471302",
+   "size": "1787333",
+   "md5": "e1a52b23e24413d3a5c9148709fbf65a",
+   "crc32": "cb7e8888",
+   "sha1": "b83a68a7c2fd66ed4e2800d50445b59daa658b24",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-35_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-35.jpg",
+   "mtime": "1792474052",
+   "size": "8379",
+   "md5": "3eade6008210946c0145bf28ae0a7000",
+   "crc32": "ae012b70",
+   "sha1": "3160e077627a6676ee916fbd60fc5190bea56028"
+  },
+  {
+   "name": "ind-36.jpg",
+   "source": "original",
+   "mtime": "1792471309",
+   "size": "3203232",
+   "md5": "6c736d747de87a684fcdaedea2d024f5",
+   "crc32": "7b0b7799",
+   "sha1": "5a6f0a6184abd3a7e889f17bc35c056651e2e7bb",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-36_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-36.jpg",
+   "mtime": "1792474075",
+   "size": "11975",
+   "md5": "7fbf640abd0953dea1e7bc2cd2720317",
+   "crc32": "b7121adb",
+   "sha1": "a8ad85e6b5742147c0e6739edbfd47ba04a6538f"
+  },
+  {
+   "name": "ind-37.jpg",
+   "source": "original",
+   "mtime": "1792471319",
+   "size": "3130030",
+   "md5": "730fc37ac83ac4410a234cfbf293f7a5",
+   "crc32": "ae9baa41",
+   "sha1": "d65e8f7e5612188235e41b1f822081df04895bb6",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-37_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-37.jpg",
+   "mtime": "1792474085",
+   "size": "9981",
+   "md5": "c9b1e564e9b10b43053d4b5f2640b020",
+   "crc32": "0b3a422f",
+   "sha1": "007de628b9783d0676c418b38ff1b6cc8241ec07"
+  },
+  {
+   "name": "ind-38.jpg",
+   "source": "original",
+   "mtime": "1792471325",
+   "size": "1457084",
+   "md5": "f67314d9810e3ec5988b0d188068bfa1",
+   "crc32": "1b93a154",
+   "sha1": "1bb1432dcc6e9b0b7e857373a9c3da44011c5c6b",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-38_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-38.jpg",
+   "mtime": "1792474091",
+   "size": "7966",
+   "md5": "8388b38e24467e6c6387f6daac5ee7b6",
+   "crc32": "123a5720",
+   "sha1": "7420bf1a35746a2f1425b15fbda911ef2454cb53"
+  },
+  {
+   "name": "ind-39.jpg",
+   "source": "original",
+   "mtime": "1792471330",
+   "size": "1885718",
+   "md5": "2d0585b992bba3386d14af00014f64cd",
+   "crc32": "321a08d1",
+   "sha1": "3861baab36ce1aa59644be7e4436bee9ab89c759",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-39_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-39.jpg",
+   "mtime": "1792474103",
+   "size": "9709",
+   "md5": "27229af2582a0491ebd46cb4974c7413",
+   "crc32": "f3ae848b",
+   "sha1": "f3344ce0974c8fdf8d9464285bcd04c1605e049a"
+  },
+  {
+   "name": "ind-40.jpg",
+   "source": "original",
+   "mtime": "1792471337",
+   "size": "3269160",
+   "md5": "d58d5f739cecafc4b7d7a9bd793b3619",
+   "crc32": "e4329f65",
+   "sha1": "3ffcf743e6caf9df28f2115ea29dd8b154ffeefc",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-40_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-40.jpg",
+   "mtime": "1792474109",
+   "size": "8878",
+   "md5": "94fe3a5880ce69665f1ba053318484b4",
+   "crc32": "f0936622",
+   "sha1": "86a8fe42c1ca44f25801a07bf657e6d51100bd87"
+  },
+  {
+   "name": "ind-41.jpg",
+   "source": "original",
+   "mtime": "1792473600",
+   "size": "2162187",
+   "md5": "b8245d13cf7cdef53056a043e0c8b065",
+   "crc32": "f526b596",
+   "sha1": "5ca8286ae3ec011634dfb249eeb15800376a676c",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-41_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-41.jpg",
+   "mtime": "1792474865",
+   "size": "10275",
+   "md5": "8201edcde68b2bb3c5064214fbe617fc",
+   "crc32": "00bd045c",
+   "sha1": "3596bab9db7fe86f08c34d589e0e74f7dbaa5aaa"
+  },
+  {
+   "name": "ind-42.jpg",
+   "source": "original",
+   "mtime": "1792473604",
+   "size": "2158002",
+   "md5": "b78410580ba3615b212d1eed69cfad3e",
+   "crc32": "dbca22cf",
+   "sha1": "a5c435b7177fcb58bfadb6d6ce5f37413d426200",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-42_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-42.jpg",
+   "mtime": "1792474872",
+   "size": "10877",
+   "md5": "669864aff247706fba833ace8a40287d",
+   "crc32": "0f18e02b",
+   "sha1": "dd50fb1db406567182f96dd0ce93b1f762719ff9"
+  },
+  {
+   "name": "ind-43.jpg",
+   "source": "original",
+   "mtime": "1792473618",
+   "size": "2546523",
+   "md5": "61603b96f92ae106f2adfbdae5880af5",
+   "crc32": "92f77b24",
+   "sha1": "bfdee9a341a654d61cfbbe1927ce6397cffbe383",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-43_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-43.jpg",
+   "mtime": "1792474883",
+   "size": "9350",
+   "md5": "8f22bff87005a779a0a242a41272eeff",
+   "crc32": "78839646",
+   "sha1": "2645ed5ab21d6820572cfa2ab6719f0fb05e1a95"
+  },
+  {
+   "name": "ind-44.jpg",
+   "source": "original",
+   "mtime": "1792473623",
+   "size": "1714004",
+   "md5": "060209357c9ea5d37c1ed2a7a2056ed4",
+   "crc32": "72ab1516",
+   "sha1": "08c267344e56904a28b1eb7a38d3fc076c04ce64",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-44_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-44.jpg",
+   "mtime": "1792474892",
+   "size": "8018",
+   "md5": "5bc182343c0cacde25999759a15888b5",
+   "crc32": "02d60c81",
+   "sha1": "90d97f40bb0f9fc4d5f786be2a2321f48f42a393"
+  },
+  {
+   "name": "ind-45.jpg",
+   "source": "original",
+   "mtime": "1792473628",
+   "size": "514884",
+   "md5": "79f0062a06e9925eb0eac86934e06976",
+   "crc32": "fc7225a9",
+   "sha1": "4905b801a57ac944fd32ea2b0128d4defedbcf88",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-45_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-45.jpg",
+   "mtime": "1792474898",
+   "size": "8769",
+   "md5": "164cfc2c527d6a005531a79260a2a73b",
+   "crc32": "d851d5b1",
+   "sha1": "e2b3bfba6e45513fcde62dab23be0b88757f44e1"
+  },
+  {
+   "name": "ind-46.jpg",
+   "source": "original",
+   "mtime": "1792473632",
+   "size": "1205082",
+   "md5": "240cb811d4f3cb697f96818bf2dd4109",
+   "crc32": "be04daa3",
+   "sha1": "5b3aac97487a77788d6dd54668c854ae4b68379c",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-46_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-46.jpg",
+   "mtime": "1792474916",
+   "size": "7973",
+   "md5": "c3358f4d132c410d24877cc5c22f8e11",
+   "crc32": "de610673",
+   "sha1": "d2d253e1053bc7c9436d74bad404d652e01ab7c5"
+  },
+  {
+   "name": "ind-47.jpg",
+   "source": "original",
+   "mtime": "1792473635",
+   "size": "1272060",
+   "md5": "0c03c59aa3ff85b129441cdf6254acc9",
+   "crc32": "fef5e35d",
+   "sha1": "9f3936ab7f4351bd5562975b751538e18e09eba7",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-47_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-47.jpg",
+   "mtime": "1792474931",
+   "size": "11479",
+   "md5": "8a1a9c511ec598ba74a5ca074bb8a3dc",
+   "crc32": "8c8a3846",
+   "sha1": "963a8448689df9c8197d75eee223c18df443f548"
+  },
+  {
+   "name": "ind-48.jpg",
+   "source": "original",
+   "mtime": "1792473638",
+   "size": "1685636",
+   "md5": "f71e83ebfcf27c48c67ae8e3d3567bbd",
+   "crc32": "7dddb1fb",
+   "sha1": "fb3fd18ae363600764a26b238ea5be6f4e196ae2",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-48_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-48.jpg",
+   "mtime": "1792474947",
+   "size": "7778",
+   "md5": "bef0b6dcb19b684442692e5d4a0154fe",
+   "crc32": "c809e08f",
+   "sha1": "e54e6be4aaec653a85d2b2d3bd13ae1d4fa381bd"
+  },
+  {
+   "name": "ind-49.jpg",
+   "source": "original",
+   "mtime": "1792473640",
+   "size": "1715190",
+   "md5": "470503005daa220fa4f03e4bd4e9115e",
+   "crc32": "fec975fc",
+   "sha1": "ead1614f799a02c56efea803a68b05031b64f24e",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-49_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-49.jpg",
+   "mtime": "1792474955",
+   "size": "8439",
+   "md5": "f5d9334f589907dd7ffc980ec6af1819",
+   "crc32": "573d97f4",
+   "sha1": "9d23c8a87f1da439df18aaee7cd2bb0afd29aaa1"
+  },
+  {
+   "name": "ind-50.jpg",
+   "source": "original",
+   "mtime": "1792473644",
+   "size": "1632301",
+   "md5": "4d27e4bf78a228a46702e40af1668701",
+   "crc32": "82764f03",
+   "sha1": "d528df3fe15de9b3a7b02dd9621d4b7cb9a06ea8",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-50_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-50.jpg",
+   "mtime": "1792474962",
+   "size": "7850",
+   "md5": "4f8de2ea1847b343a80642edbeea5e36",
+   "crc32": "7fce6805",
+   "sha1": "aa619abd330bee72c954bc31c7336a4afb26eec2"
+  },
+  {
+   "name": "ind-51.jpg",
+   "source": "original",
+   "mtime": "1792473650",
+   "size": "1611448",
+   "md5": "4d8bda9a793ee6076ef61cc77717331b",
+   "crc32": "eeea2158",
+   "sha1": "267b4497b958f9fc4c4aae677c255635d997390d",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-51_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-51.jpg",
+   "mtime": "1792474970",
+   "size": "9362",
+   "md5": "6c408171e4b06a229170c3ddbb2fe462",
+   "crc32": "b35785e4",
+   "sha1": "c8a306c2d078334b7374383576826bada4061202"
+  },
+  {
+   "name": "ind-52.jpg",
+   "source": "original",
+   "mtime": "1792473653",
+   "size": "1431784",
+   "md5": "7e96c9c7021f4befe254604ff710982f",
+   "crc32": "c1ca49e3",
+   "sha1": "1a651fe9ffa638b174a75e1dd165cb9cc96e9f2f",
+   "format": "JPEG"
+  },
+  {
+   "name": "ind-52_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "ind-52.jpg",
+   "mtime": "1792474985",
+   "size": "8667",
+   "md5": "47c697f177b2460e5cfdf2f5da3425d2",
+   "crc32": "e40e0554",
+   "sha1": "2348546dd825aeeef67859ac45198dfe595a4c8e"
+  },
+  {
+   "name": "industrial-america-steel-factories-hands_archive.torrent",
+   "source": "metadata",
+   "btih": "71410c8fad7c50b547bbda989536381f43a4fe2b",
+   "mtime": "1792475041",
+   "size": "23131",
+   "md5": "a4799f604a5f7ba76e160f0bb29c3ade",
+   "crc32": "5df8b483",
+   "sha1": "d5795933f2788876c63c29f247e5a721f5e7a602",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "industrial-america-steel-factories-hands_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "f882d9f63b3cdff3c021292256967a11",
+   "summation": "md5"
+  },
+  {
+   "name": "industrial-america-steel-factories-hands_meta.sqlite",
+   "source": "original",
+   "mtime": "1792474307",
+   "size": "282624",
+   "md5": "465d34cfeab86f2428a2577cd5533159",
+   "crc32": "634e27e5",
+   "sha1": "27ef5b1b04ca86242a096778c6c04d40dd4935da",
+   "format": "Metadata"
+  },
+  {
+   "name": "industrial-america-steel-factories-hands_meta.xml",
+   "source": "original",
+   "mtime": "1792469165",
+   "size": "13744",
+   "md5": "8caacdf33a8c0ca29d3019c2086f5752",
+   "crc32": "8e5ce5aa",
+   "sha1": "ef52b49d5f96d704f9f386597499a898e6009227",
+   "format": "Metadata"
+  },
+  {
+   "name": "sources.txt",
+   "source": "original",
+   "mtime": "1792468373",
+   "size": "17827",
+   "md5": "7ef5185183eedefaece4da2562ecf005",
+   "crc32": "9de5a906",
+   "sha1": "c23dca16cc51b3a11688dc3087663edf588ec5c0",
+   "format": "Text",
+   "viruscheck": "1792469165"
+  }
+ ],
+ "files_count": 110,
+ "item_last_updated": 1792475045,
+ "item_size": 95861721,
+ "metadata": {
+  "identifier": "industrial-america-steel-factories-hands",
+  "mediatype": "image",
+  "collection": "opensource_image",
+  "description": "Industrial America: Steel, Factories and the Hands That Built It\n\n52 public-domain photographs of industrial America: Pittsburgh steel in full \u2014 Jones &amp; Laughlin's Bessemer building, open hearths and Morgan crane, Stanley Kubrick's steelworker silhouetted against molten steel, and a vat of pig iron pouring; the blast furnaces \u2014 Carrie No. 7 at Homestead, Duquesne along the Monongahela, Bethlehem's furnace 'A', the Edgar Thomson ore yard, a furnace tapped in 1901, Bethlehem's Lackawanna plant on Lake Erie, a Bessemer converter blowing at Republic Steel in Youngstown, and the panoramic Indiana Steel mills at Gary; the mills' other workforce in Lewis Hine's portraits \u2014 spinners and doffers in Georgia, North Carolina and New Orleans cotton mills and a knitting-mill crew in Ontario; coal and copper \u2014 miners in Harlan County, West Virginia and Pennsylvania, and the Anselmo and Badger State headframes at Butte; and wartime production \u2014 Kaiser and Richmond shipyard workers, a P-39 Airacobra assembly line, women producing munitions at Scarborough, a Chrysler machinist, a glass worker, Minneapolis flour mills, and the turbine rooms that powered the factories.\n\nAll photographs are public domain or CC0. Sources for every photo are listed below and in the bundled sources.txt file.\n\n1. Jones &amp; Laughlin Steel, Pittsburgh \u2014 east elevation of the Bessemer building\n    https://commons.wikimedia.org/wiki/File:CENTER-_EAST_ELEVATION_OF_BESSEMER_BUILDING;_LEFT-_CHARGING_HOUSE,_ELEVATED_FROM_HOT_METAL_BRIDGE,_LOOKING_SW._-_Jones_and_Laughlin_Steel_Corporation,_Pittsburgh_Works,_Morgan_HAER_PA,2-PITBU,62A-11.tif\n2. Jones &amp; Laughlin Steel, Pittsburgh \u2014 open hearth and Bessemer building from the hot metal bridge\n    https://commons.wikimedia.org/wiki/File:GENERAL_VIEW_OF_OPEN_HEARTH_AND_BESSEMER_BUILDING_FROM_HOT_METAL_BRIDGE,_LOOKING_SW._-_Jones_and_Laughlin_Steel_Corporation,_Pittsburgh_Works,_Morgan_Billet_Mill_Engine,_550_HAER_PA,2-PITBU,62A-31.tif\n3. In the mill district of Pittsburgh, Pennsylvania (FSA)\n    https://commons.wikimedia.org/wiki/File:In_the_mill_district_of_Pittsburgh,_Pennsylvania_(fsa.8c29020).tif\n4. Jones and Laughlin steel mills, Pittsburgh, Pennsylvania\n    https://commons.wikimedia.org/wiki/File:Jones_and_Laughlin_steel_mills,_Pittsburgh,_Pa._(det.4a10414).tif\n5. Morgan crane in the overhead building, Jones &amp; Laughlin Steel, Pittsburgh, c. 1910\n    https://commons.wikimedia.org/wiki/File:MORGAN_CRANE_IN_OVERHEAD_BUILDING_(CA._1910),_LOOKING_SOUTH._-_Jones_and_Laughlin_Steel_Corporation,_Pittsburgh_Works,_Morgan_Billet_Mill_Engine,_550_feet_north_of_East_Carson_HAER_PA,2-PITBU,62A-25.tif\n6. Mill district, Pittsburgh \u2014 steel mills above the houses\n    https://commons.wikimedia.org/wiki/File:Mill_District_-_Pittsburgh.jpg\n7. Steelworker with molten steel (photograph by Stanley Kubrick)\n    https://commons.wikimedia.org/wiki/File:Stanley_Kubrick_-_Steelworker_with_molten_steel_cph.3d02357.jpg\n8. Vat of molten pig iron poured into an open hearth furnace, Jones &amp; Laughlin Steel, Pittsburgh\n    https://commons.wikimedia.org/wiki/File:Photograph_of_a_Vat_of_Molten_Pig_Iron_Being_Poured_into_a_Open_Hearth_Furnace_at_the_Jones_and_Laughlin_Steel_Company,_Pittsburgh,_Pennsy_-_NARA_-_535922.jpg\n9. Carrie Furnace No. 7, U.S. Steel Homestead Works\n    https://commons.wikimedia.org/wiki/File:Carrie_Furnace_No._7,_U.S._Steel_Homestead_Works,_Blast_Furnace_Plant,_Along_Monongahela_River,_Homestead_(Allegheny_County,_Pennsylvania).jpg\n10. Blast furnace plant along the Monongahela River, U.S. Steel Duquesne Works\n    https://commons.wikimedia.org/wiki/File:GENERAL_NORTHEN_VIEW_OF_THE_BLAST_FURNACE_PLANT_ALONG_THE_MONONGAHELA_RIVER._(Jet_Lowe)_-_U.S._Steel_Duquesne_Works,_Blast_Furnace_Plant,_Along_Monongahela_River,_Duquesne,_HAER_PA,2-DUQU,3A-2.tif\n11. Blast furnace 'A', Bethlehem Steel\n    https://commons.wikimedia.org/wiki/File:General_view_of_blast_furnace_%22A%22;_looking_southeast;_The_building_to_the_right_is_the_crucible_steel_building_-_Bethlehem_Steel_Corporation,_South_Bethlehem_Works,_Blast_Furnace_HAER_PA,48-BETH,19D-2.tif\n12. Ore yard and blast furnaces Nos. 3, 5 and 6, U.S. Steel Edgar Thomson Works\n    https://commons.wikimedia.org/wiki/File:Looking_east_at_the_ore_yard_and_blast_furnaces_no._3,_no._5,_and_no._6._-_U.S._Steel_Edgar_Thomson_Works,_Blast_Furnace_Plant,_Along_Monongahela_River,_Braddock,_Allegheny_County,_HAER_PA,2-BRAD,2A-2.tif\n13. Blast furnaces Nos. 5 and 6 with trestle and gondola cars, Edgar Thomson Works\n    https://commons.wikimedia.org/wiki/File:Looking_southeast_at_blast_furnaces_no._5_and_no._6_with_blast_furnace_trestle_and_Gondola_Railroad_cars_in_foreground._-_U.S._Steel_Edgar_Thomson_Works,_Blast_Furnace_Plant,_Along_HAER_PA,2-BRAD,2A-6.tif\n14. Blast furnace being tapped at an iron plant, 1901\n    https://commons.wikimedia.org/wiki/File:Photocopy_of_photograph._IRON_PLANT,_BLAST_FURNACE_BEING_TAPPED,_1901._(From_the_university_of_Washington_Northwest_collection,_Seattle,_WA)_-_Irondale_Iron_and_Steel_Plant,_HAER_WASH,16-PORTO.V,1-26.tif\n15. 45-foot mill ingot stripper crane with a steelworker for scale, U.S. Steel Homestead Works\n    https://commons.wikimedia.org/wiki/File:45%27_MILL_INGOT_STRIPPER_CRANE,_WITH_STEELWORKER_FOR_SCALE._-_U.S._Steel_Homestead_Works,_45%22_Plate_Mill,_Along_Monongahela_River,_Homestead,_Allegheny_County,_PA_HAER_PA,2-HOME,2B-5.tif\n16. Bethlehem Steel Lackawanna Plant \u2014 rolling mill interior\n    https://commons.wikimedia.org/wiki/File:Bethlehem_Steel_Corporation,_Lackawanna_Plant,_Route_5_on_Lake_Erie,_Buffalo,_Erie_County,_NY_HAER_NY,15-LACK,1-107.tif\n17. Bethlehem Steel Lackawanna Plant \u2014 coils and rolling machinery\n    https://commons.wikimedia.org/wiki/File:Bethlehem_Steel_Corporation,_Lackawanna_Plant,_Route_5_on_Lake_Erie,_Buffalo,_Erie_County,_NY_HAER_NY,15-LACK,1-153.tif\n18. Bethlehem Steel Lackawanna Plant \u2014 blast furnaces along the canal\n    https://commons.wikimedia.org/wiki/File:Bethlehem_Steel_Corporation,_Lackawanna_Plant,_Route_5_on_Lake_Erie,_Buffalo,_Erie_County,_NY_HAER_NY,15-LACK,1-55.tif\n19. Molten iron blown in a Bessemer converter, Republic Steel, Youngstown, Ohio\n    https://commons.wikimedia.org/wiki/File:A_scene_in_a_steel_mill,_Republic_Steel,_Youngstown,_Ohio._Molten_iron_is_blown_in_an_Eastern_Bessemer_converter_to_change_it_to_steel_for_war_essentials_LCCN2017878216.tif\n20. Indiana Steel Company's big mills, Gary, Indiana (panorama)\n    https://commons.wikimedia.org/wiki/File:Indiana_Steel_Co.%27s_big_mills,_Gary,_Ind_LCCN2007662110.tif\n21. Indiana Steel Company mills, Gary, Indiana (panorama)\n    https://commons.wikimedia.org/wiki/File:Indiana_Steel_Co._Mills_-2,_Gary,_Ind_LCCN2007662139.tif\n22. A little spinner in the Globe Cotton Mill, Augusta, Georgia (Lewis Hine)\n    https://commons.wikimedia.org/wiki/File:A_little_spinner_in_Globe_Cotton_Mill._Augusta,_Ga._The_overseer_admitted_she_was_regularly_employed._LOC_nclc.05395.jpg\n23. Beaumont Knitting Mill workers, Glen Williams, Ontario, 1893\n    https://commons.wikimedia.org/wiki/File:Beaumont_Knitting_Mill_workers_-_Glen_Williams,_Ontario_-_1893.jpg\n24. Doffers, 14 and 15 years old, Indian Orchard Cotton Mill (Lewis Hine)\n    https://commons.wikimedia.org/wiki/File:Doffers_-_Boss_said_14_and_15_years_old._Indian_Orchard_Cotton_Mill._LOC_nclc.03104.jpg\n25. Lane Cotton Mill workers, New Orleans, 1913\n    https://commons.wikimedia.org/wiki/File:Lane_Cotton_Mill_Workers_New_Orleans_1913.jpg\n26. Little spinner in the Globe Cotton Mill, Augusta, Georgia (Lewis Hine)\n    https://commons.wikimedia.org/wiki/File:Little_spinner_in_Globe_Cotton_Mill,_Augusta,_Georgia,_nclc.01641.jpg\n27. Noon hour, Manchester Cotton Mill, Macon, Georgia (Lewis Hine)\n    https://commons.wikimedia.org/wiki/File:Noon_hour,_Manchester_Cotton_Mill,_Macon,_Ga._See_photos_517_to_520._LOC_cph.3b13188.jpg\n28. One of the youngest turners at work in the Crescent Hosiery Mill (Lewis Hine)\n    https://commons.wikimedia.org/wiki/File:One_of_the_youngest_turners_at_work_in_the_Crescent_Hosiery_Mill._LOC_nclc.02967.jpg\n29. Some of the workers in the Pickett Cotton Mill, High Point, North Carolina (Lewis Hine)\n    https://commons.wikimedia.org/wiki/File:Some_of_the_workers_in_the_Pickett_Cotton_Mill,_High_Point,_N.C.,_but_could_not_get_the_smallest_ones_into_the_picture._LOC_nclc.02693.jpg\n30. A miner, P.V. &amp; K. Coal Company, Clover Mine, Lejunior, Kentucky\n    https://commons.wikimedia.org/wiki/File:A_miner._P_V_%26_K_Coal_Company,_Clover_Mine,_Lejunior,_Harlan_County,_Kentucky._-_NARA_-_541294.jpg\n31. Coal miner, Mullens Smokeless Coal Company, Harmco, West Virginia\n    https://commons.wikimedia.org/wiki/File:Coal_miner._Mullens_Smokeless_Coal_Company,_Mullens_Mine,_Harmco,_Wyoming_County,_West_Virginia._-_NARA_-_540667.jpg\n32. Harry Fain, coal loader, Inland Steel Company, Wheelwright, Kentucky\n    https://commons.wikimedia.org/wiki/File:Harry_Fain,_coal_loader._Inland_Steel_Company,_Wheelwright_%5E1_%26_2_Mines,_Wheelwright,_Floyd_County,_Kentucky._-_NARA_-_541452_-_cropped_and_restored.jpg\n33. Miner, Gilliam Coal and Coke Company, Gilliam, West Virginia\n    https://commons.wikimedia.org/wiki/File:Miner._Gilliam_Coal_and_Coke_Company,_Gilliam_Mine,_Gilliam,_McDowell_County,_West_Virginia._-_NARA_-_540803.jpg\n34. Miner working in a coal mine\n    https://commons.wikimedia.org/wiki/File:Miner_working_in_coal_mine_LCCN94508888.jpg\n35. Pennsylvania coal miner, 1942\n    https://commons.wikimedia.org/wiki/File:Pennsylvania_coal_miner,_a_black_face,_1942.jpg\n36. African American worker at the Richmond Shipyards\n    https://commons.wikimedia.org/wiki/File:African_American_worker_Richmond_Shipyards.jpg\n37. Workers at the Kaiser Shipyards, Richmond, California\n    https://commons.wikimedia.org/wiki/File:Workers_at_the_Kaiser_Shipyards_(b5ff127b-1dd8-b71b-0b18-ffa60bbed0dc).jpg\n38. Day shift at the Richmond, California shipyards leaving the ferry, San Francisco\n    https://commons.wikimedia.org/wiki/File:Workers_on_the_day_shift_at_the_Richmond,_California_shipyards_leaving_the_ferry_in_San_Francisco_fsa8b08495u.jpg\n39. Factory workers at machinery (1)\n    https://commons.wikimedia.org/wiki/File:Factory_LCCN2016878483.jpg\n40. Factory workers at machinery (2)\n    https://commons.wikimedia.org/wiki/File:Factory_LCCN2016878484.jpg\n41. Factory worker at a large press\n    https://commons.wikimedia.org/wiki/File:Factory_LCCN2016878487.jpg\n42. Airacobra P-39 assembly line\n    https://commons.wikimedia.org/wiki/File:Airacobra_P39_Assembly_LOC_02902u.jpg\n43. Women producing munitions in the GECO munitions factory, Scarborough\n    https://commons.wikimedia.org/wiki/File:Women_producing_munitions_in_GECO_Munitons_factory,_Scarborough_(I0028233).tif\n44. Chrysler factory worker on 40mm barrel production\n    https://commons.wikimedia.org/wiki/File:Chrysler_factory_40mm_barrel_production_LOC_fsa_8e11025.jpg\n45. Factory workers, c. 1910\n    https://commons.wikimedia.org/wiki/File:Factory_workers_(approximately_1910)_-_DPLA_-_12737a137dc3b45bc5a1b871b500bce2.jpg\n46. Glass factory worker Rob Kidd\n    https://commons.wikimedia.org/wiki/File:Photograph_of_Glass_Factory_Worker_Rob_Kidd_-_NARA_-_523439.jpg\n47. Flour mills and railroad cars, Minneapolis, 1939\n    https://commons.wikimedia.org/wiki/File:Flour_mills-railroad_cars-Minneapolis-1939.jpg\n48. Anselmo Mineyard, Butte, Montana, looking northwest\n    https://commons.wikimedia.org/wiki/File:ANSELMO_MINEYARD_LOOKING_NORTHWEST_FROM_NEAR_THE_CORNER_OF_COPPER_AND_JACKSON_STREETS_-_Butte_Mineyards,_Anselmo_Mine,_Butte,_Silver_Bow_County,_MT_HAER_MONT,47-BUT.V,1-A-9.tif\n49. Badger State headframe and mineyard, Butte, Montana, looking southeast\n    https://commons.wikimedia.org/wiki/File:BADGER_STATE_HEADFRAME_AND_MINEYARD_LOOKING_SOUTHEAST_-_Butte_Mineyards,_Badger_State_Mine,_Butte,_Silver_Bow_County,_MT_HAER_MONT,47-BUT.V,1-I-4.tif\n50. Headframe of the Badger State Mine, Butte, Montana, looking northwest\n    https://commons.wikimedia.org/wiki/File:HEADFRAME_OF_THE_BADGER_STATE_HEADFRAME_LOOKING_NORTHWEST_-_Butte_Mineyards,_Badger_State_Mine,_Butte,_Silver_Bow_County,_MT_HAER_MONT,47-BUT.V,1-I-8.tif\n51. Turbine generator hall interior\n    https://commons.wikimedia.org/wiki/File:INTERIOR,_MAIN_BUILDING,_LOOKING_SOUTH,_SHOWING_TWO_TURBINE_GENERATOR_SETS_(FOREGROUND)_AND_AN_AIR_COMPRESSOR_(BACKGROUND)_-_Central_Power_Station,_Puget_Sound_Naval_Shipyard,_HABS_WASH,18-BREM,1-10.tif\n52. Turbine room, Kelly-Springfield Tire Plant power house, Cumberland, Maryland\n    https://commons.wikimedia.org/wiki/File:VIEW_NORTH_OF_POWER_HOUSE_INTERIOR,_TURBINE_ROOM_-_Kelly-Springfield_Tire_Plant,_Power_House,_701_Kelly_Road,_Cumberland,_Allegany_County,_MD_HAER_MD,1-CUMB,4B-4.tif",
+  "language": "eng",
+  "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "scanner": "Internet Archive HTML5 Uploader 1.7.0",
+  "subject": "industrial America; steel mills; blast furnaces; factories; coal miners; textile mills; Lewis Hine; Pittsburgh; shipyards; industrial workers; manufacturing history; photography; public domain",
+  "title": "Industrial America: Steel, Factories and the Hands That Built It",
+  "uploader": "hamclam09@gmail.com",
+  "publicdate": "2026-10-20 03:53:42",
+  "addeddate": "2026-10-20 03:53:42",
+  "curation": "[curator]validator@archive.org[/curator][date]20261020040605[/date][comment]checked for malware[/comment]"
+ },
+ "server": "ia801407.us.archive.org",
+ "uniq": 1469329994,
+ "workable_servers": [
+  "ia801407.us.archive.org",
+  "ia601407.us.archive.org"
+ ]
+}

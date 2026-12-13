@@ -1,0 +1,1482 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": null,
+  "next": null,
+  "of": 7,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 7",
+  "to": 7,
+  "total": 1
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/14020572",
+    "http://www.loc.gov/item/14020572/",
+    "http://www.loc.gov/resource/gdcmassbookdig.ourphiladelphia00penn/",
+    "https://www.loc.gov/pictures/item/14020572/",
+    "http://www.loc.gov/pictures/item/14020572/",
+    "https://hdl.loc.gov/loc.gdc/scd0001.00143119348",
+    "http://www.loc.gov/resource/scd0001.00143119348/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "lessing j. rosenwald reference collection (library of congress) dlc",
+    "pennell, joseph",
+    "pennell, elizabeth robins",
+    "lessing j. rosenwald reference collection (library of congress)"
+   ],
+   "date": "1914",
+   "dates": [
+    "1914"
+   ],
+   "description": [
+    "xiv, 552 p. : ill. ; 26 cm."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-08-16T05:53:39.313Z",
+   "group": [
+    "paprika-iabooks",
+    "pp_other",
+    "catalog-split-05",
+    "catalog",
+    "prints-and-photographs-other",
+    "main-catalog-split-05"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/14020572/",
+   "image_url": [
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:ourphiladelphia00penn:ourphiladelphia00penn_0011/full/pct:12.5/0/default.jpg",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:ourphiladelphia00penn:ourphiladelphia00penn_0011/full/pct:12.5/0/default.jpg#h=445&w=309",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:ourphiladelphia00penn:ourphiladelphia00penn_0011/full/pct:25.0/0/default.jpg#h=890&w=619",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:ourphiladelphia00penn:ourphiladelphia00penn_0011/full/pct:50.0/0/default.jpg#h=1780&w=1239",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:ourphiladelphia00penn:ourphiladelphia00penn_0011/full/pct:100.0/0/default.jpg#h=3560&w=2479"
+   ],
+   "index": 1,
+   "item": {
+    "call_number": "F158.5 .P372 Pennell (STORED OFF SITE - advance notice needed) [P&P] Copy 5  Pennell (STORED OFF SITE - advance notice needed) [P&P] Copy 6  [General Collections] Copy 1",
+    "contributor_names": [
+     "Pennell, Joseph, 1857-1926.,  ",
+     "Lessing J. Rosenwald Reference Collection (Library of Congress) DLC,  "
+    ],
+    "contributors": [
+     "Pennell, Elizabeth Robins, 1855-1936.",
+     "Pennell, Joseph, 1857-1926.",
+     "Lessing J. Rosenwald Reference Collection (Library of Congress)"
+    ],
+    "control_number": "14020572",
+    "created": "2019-09-17T16:35:17Z",
+    "created_published": "Philadelphia and London : J. B. Lippincott Co., 1914.",
+    "created_published_date": "1914.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Pennell%2C%20Elizabeth%20Robins%2C%201855-1936.",
+      "role": "",
+      "title": "Pennell, Elizabeth Robins, 1855-1936."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Pennell%2C%20Joseph%2C%201857-1926.",
+      "role": "",
+      "title": "Pennell, Joseph, 1857-1926."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Lessing%20J.%20Rosenwald%20Reference%20Collection%20%28Library%20of%20Congress%29%20DLC",
+      "role": "",
+      "title": "Lessing J. Rosenwald Reference Collection (Library of Congress) DLC"
+     }
+    ],
+    "date": "1914.",
+    "format": [
+     "text"
+    ],
+    "id": "14020572",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/14020572/",
+    "location": [
+     "Philadelphia (Pa.)"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/14020572/marc/",
+    "medium": [
+     "xiv, 552 p. : ill. ; 26 cm."
+    ],
+    "medium_brief": "xiv, 552 p. :",
+    "mediums": [
+     "xiv, 552 p. : ill. ; 26 cm."
+    ],
+    "modified": "2019-09-17T16:35:17Z",
+    "notes": [
+     "Title page printed in red and black.",
+     "Cover: Our Philadelphia by E. Robins Pennell and Ioseph [sic] Pennell.",
+     "Includes index.",
+     "Publisher's advertisements for other titles by the Pennells are on the page preceding the frontispiece.",
+     "LC copy rebound in library buckram.",
+     "LC Copy 5 forms part of the personal library materials in the Joseph and Elizabeth Robins Pennell Collection.",
+     "LC Copy 6 forms part of the personal library materials in the Joseph and Elizabeth Robins Pennell Collection.  Copy in white fabric-patterned box with lift-off lid with illustration and additional title: \"The Pennells' Philadelphia, 105 Special Drawings by Joseph Pennell\"; and an additional subtitle: \"A book of Personal Experiences more entertaining than a Novel. The story of a Life and of a City of Surprises.\"  The leaves are partially unopened.",
+     "LC copy is copyright deposit: no. a 387575, date stamped Nov. 19, 1914.",
+     "Also available in digital form.",
+     "Gift of Lessing J. Rosenwald, 1943-1975.",
+     "LAC brd 2019-05-29 no edits (1 card)"
+    ],
+    "other_control_numbers": [
+     "10110895"
+    ],
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Pennsylvania--Philadelphia",
+      "longitude": "",
+      "title": "Pennsylvania--Philadelphia"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Pennsylvania--Philadelphia",
+      "longitude": "",
+      "title": "Pennsylvania--Philadelphia"
+     },
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Pennsylvania--Philadelphia",
+      "longitude": "",
+      "title": "Pennsylvania--Philadelphia"
+     }
+    ],
+    "raw_collections": [
+     "massdig",
+     "pennbk",
+     "pp",
+     "rblacfederal",
+     "sloan"
+    ],
+    "service_low": "https://memory.loc.gov/pp/notdig.gif",
+    "service_medium": "https://memory.loc.gov/pp/notdig.gif",
+    "sort_date": "1914",
+    "source_created": "1983-03-31T00:00:00Z",
+    "source_modified": "2019-05-29T14:55:30Z",
+    "stmt_of_responsibility": "described by Elizabeth Robins Pennell ; illustrated with one hundred & five lithographs by Joseph Pennell.",
+    "subject_headings": [
+     "Philadelphia (Pa.)--Social life and customs.",
+     "Philadelphia (Pa.)--Description and travel.",
+     "Philadelphia (Pa.)--Pictorial works.",
+     "Pennell, Elizabeth Robins,--1855-1936.",
+     "Lithography, American.",
+     "Pennsylvania--Philadelphia"
+    ],
+    "subjects": [
+     "Philadelphia (Pa.)--Social life and customs",
+     "Philadelphia (Pa.)--Description and travel",
+     "Philadelphia (Pa.)--Pictorial works",
+     "Pennell, Elizabeth Robins,--1855-1936",
+     "Lithography, American"
+    ],
+    "thumb_gallery": "https://www.loc.gov/pictures/images/item/notdigitized_buttons140X120.png",
+    "title": "Our Philadelphia /"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "philadelphia",
+    "pennsylvania"
+   ],
+   "mime_type": [
+    "text/xml",
+    "image/jpeg",
+    "image/jp2",
+    "application/pdf",
+    "application/json",
+    "text/plain"
+   ],
+   "number": [
+    "14020572",
+    "http://www.loc.gov/item/10110895",
+    "2019-05-29t14:55:30"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/10110895"
+   ],
+   "number_lccn": [
+    "14020572"
+   ],
+   "number_source_modified": [
+    "2019-05-29t14:55:30"
+   ],
+   "online_format": [
+    "online text",
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing",
+    "book"
+   ],
+   "partof": [
+    "selected digitized books",
+    "prints and photographs division",
+    "catalog",
+    "general collections"
+   ],
+   "resources": [
+    {
+     "files": 576,
+     "fulltext_derivative": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/ourphiladelphia00penn/ourphiladelphia00penn.text.json",
+     "image": "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:ourphiladelphia00penn:ourphiladelphia00penn_0011/full/pct:12.5/0/default.jpg",
+     "paprika_resource_path": "/sets/gdcmassbookdig/ourphiladelphia00penn",
+     "pdf": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/ourphiladelphia00penn/ourphiladelphia00penn.pdf",
+     "representative_index": 10,
+     "schemaVersion": "v1",
+     "text_file": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/ourphiladelphia00penn/ourphiladelphia00penn.text.txt",
+     "url": "https://www.loc.gov/resource/gdcmassbookdig.ourphiladelphia00penn/",
+     "version": 7
+    }
+   ],
+   "shelf_id": "https://repo.loc.gov/access/public/gdcmassbookdig/ourphiladelphia00penn/.resource.json",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "philadelphia (pa.)",
+    "lithography, american",
+    "pennell, elizabeth robins",
+    "pictorial works",
+    "description and travel",
+    "social life and customs"
+   ],
+   "timestamp": "2025-08-16T06:44:25.096Z",
+   "title": "Our Philadelphia /",
+   "type": [
+    "still image"
+   ],
+   "url": "https://www.loc.gov/item/14020572/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/09024461",
+    "http://www.loc.gov/item/09024461/",
+    "http://www.loc.gov/resource/gdcmassbookdig.newnewyorkcommen00vandy/",
+    "https://www.loc.gov/pictures/item/09024461/",
+    "http://www.loc.gov/pictures/item/09024461/",
+    "https://hdl.loc.gov/loc.gdc/scd0001.00142218562",
+    "http://www.loc.gov/resource/scd0001.00142218562/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "pennell, joseph",
+    "van dyke, john charles"
+   ],
+   "date": "1909",
+   "dates": [
+    "1909"
+   ],
+   "description": [
+    "xv, 425 p., 25, 98 leaves of plates : ill. ; 22 cm."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-08-11T07:31:42.325Z",
+   "group": [
+    "paprika-iabooks",
+    "pp_other",
+    "catalog-split-10",
+    "catalog",
+    "prints-and-photographs-other",
+    "main-catalog-split-10"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/09024461/",
+   "image_url": [
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:newnewyorkcommen00vandy:newnewyorkcommen00vandy_0011/full/pct:12.5/0/default.jpg",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:newnewyorkcommen00vandy:newnewyorkcommen00vandy_0011/full/pct:12.5/0/default.jpg#h=389&w=256",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:newnewyorkcommen00vandy:newnewyorkcommen00vandy_0011/full/pct:25.0/0/default.jpg#h=778&w=513",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:newnewyorkcommen00vandy:newnewyorkcommen00vandy_0011/full/pct:50.0/0/default.jpg#h=1557&w=1026",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:newnewyorkcommen00vandy:newnewyorkcommen00vandy_0011/full/pct:100.0/0/default.jpg#h=3115&w=2052"
+   ],
+   "index": 2,
+   "item": {
+    "call_number": "F128.5 .V24 Pennell (STORED OFF SITE - advance notice needed) [P&P]  [General Collections] Copy 1",
+    "contributor_names": [
+     "Pennell, Joseph, 1857-1926.,  "
+    ],
+    "contributors": [
+     "Van Dyke, John Charles, 1856-1932.",
+     "Pennell, Joseph, 1857-1926."
+    ],
+    "control_number": "09024461",
+    "created": "2019-01-29T05:44:16Z",
+    "created_published": "New York : Macmillan Co., 1909.",
+    "created_published_date": "1909.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Van%20Dyke%2C%20John%20Charles%2C%201856-1932.",
+      "role": "",
+      "title": "Van Dyke, John Charles, 1856-1932."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Pennell%2C%20Joseph%2C%201857-1926.",
+      "role": "",
+      "title": "Pennell, Joseph, 1857-1926."
+     }
+    ],
+    "date": "1909.",
+    "format": [
+     "text"
+    ],
+    "id": "09024461",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/09024461/",
+    "location": [
+     "New York (N.Y.)"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/09024461/marc/",
+    "medium": [
+     "xv, 425 p., 25, 98 leaves of plates : ill. ; 22 cm."
+    ],
+    "medium_brief": "xv, 425 p., 25, 98 leaves of plates :",
+    "mediums": [
+     "xv, 425 p., 25, 98 leaves of plates : ill. ; 22 cm."
+    ],
+    "modified": "2019-01-29T05:44:16Z",
+    "notes": [
+     "LC copy 4 forms part of the personal library materials in the Joseph and Elizabeth Robins Pennell Collection.",
+     "Also available in digital form."
+    ],
+    "other_control_numbers": [
+     "7752154"
+    ],
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York--New%20York",
+      "longitude": "",
+      "title": "New York--New York"
+     }
+    ],
+    "raw_collections": [
+     "cdsdistr",
+     "massdig",
+     "oclc",
+     "pennbk",
+     "pp",
+     "replacement",
+     "sloan"
+    ],
+    "service_low": "https://memory.loc.gov/pp/notdig.gif",
+    "service_medium": "https://memory.loc.gov/pp/notdig.gif",
+    "sort_date": "1909",
+    "source_created": "1976-05-18T00:00:00Z",
+    "source_modified": "2019-01-24T10:21:00Z",
+    "stmt_of_responsibility": "by John C. Van Dyke ; illustrated by Joseph Pennell.",
+    "subject_headings": [
+     "New York (N.Y.)--Description and travel.",
+     "New York--New York"
+    ],
+    "subjects": [
+     "New York (N.Y.)--Description and travel"
+    ],
+    "thumb_gallery": "https://www.loc.gov/pictures/images/item/notdigitized_buttons140X120.png",
+    "title": "The new New York : a commentary on the place and the people /"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "new york city"
+   ],
+   "mime_type": [
+    "text/xml",
+    "image/jpeg",
+    "image/jp2",
+    "text/plain",
+    "application/json",
+    "application/pdf"
+   ],
+   "number": [
+    "2019-01-24t10:21:00",
+    "2181821",
+    "http://www.loc.gov/item/7752154",
+    "09024461"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/7752154"
+   ],
+   "number_lccn": [
+    "09024461"
+   ],
+   "number_oclc": [
+    "2181821"
+   ],
+   "number_source_modified": [
+    "2019-01-24t10:21:00"
+   ],
+   "online_format": [
+    "online text",
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing",
+    "book"
+   ],
+   "partof": [
+    "selected digitized books",
+    "prints and photographs division",
+    "catalog",
+    "general collections"
+   ],
+   "resources": [
+    {
+     "files": 756,
+     "fulltext_derivative": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/newnewyorkcommen00vandy/newnewyorkcommen00vandy.text.json",
+     "image": "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:newnewyorkcommen00vandy:newnewyorkcommen00vandy_0011/full/pct:12.5/0/default.jpg",
+     "paprika_resource_path": "/sets/gdcmassbookdig/newnewyorkcommen00vandy",
+     "pdf": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/newnewyorkcommen00vandy/newnewyorkcommen00vandy.pdf",
+     "representative_index": 10,
+     "schemaVersion": "v1",
+     "text_file": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/newnewyorkcommen00vandy/newnewyorkcommen00vandy.text.txt",
+     "url": "https://www.loc.gov/resource/gdcmassbookdig.newnewyorkcommen00vandy/",
+     "version": 6
+    }
+   ],
+   "shelf_id": "https://repo.loc.gov/access/public/gdcmassbookdig/newnewyorkcommen00vandy/.resource.json",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "new york (n.y.)",
+    "description and travel"
+   ],
+   "timestamp": "2025-08-11T11:35:19.365Z",
+   "title": "The new New York : a commentary on the place and the people /",
+   "type": [
+    "still image"
+   ],
+   "url": "https://www.loc.gov/item/09024461/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/18015276",
+    "http://www.loc.gov/item/18015276/",
+    "http://www.loc.gov/resource/gdcmassbookdig.marketstreetphil00jack/",
+    "http://www.loc.gov/resource/gdcmassbookdig.marketstreetphil00jacks/",
+    "https://www.loc.gov/pictures/item/18015276/",
+    "http://www.loc.gov/pictures/item/18015276/",
+    "https://hdl.loc.gov/loc.gdc/scd0001.00143144781",
+    "http://www.loc.gov/resource/scd0001.00143144781/",
+    "https://hdl.loc.gov/loc.gdc/scd0001.00143144793",
+    "http://www.loc.gov/resource/scd0001.00143144793/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "woodrow wilson collection (library of congress) dlc",
+    "jackson, joseph",
+    "woodrow wilson collection (library of congress)"
+   ],
+   "date": "1918",
+   "dates": [
+    "1918"
+   ],
+   "description": [
+    "xv, 233 p. front., plates, ports., plans, facsims. 27 cm."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-11-26T08:17:59.892Z",
+   "group": [
+    "paprika-iabooks",
+    "pp_other",
+    "catalog-split-14",
+    "catalog",
+    "prints-and-photographs-other",
+    "main-catalog-split-14"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/18015276/",
+   "image_url": [
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:marketstreetphil00jack:marketstreetphil00jack_0013/full/pct:12.5/0/default.jpg",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:marketstreetphil00jack:marketstreetphil00jack_0013/full/pct:12.5/0/default.jpg#h=341&w=232",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:marketstreetphil00jack:marketstreetphil00jack_0013/full/pct:25.0/0/default.jpg#h=683&w=464",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:marketstreetphil00jack:marketstreetphil00jack_0013/full/pct:50.0/0/default.jpg#h=1367&w=928",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:marketstreetphil00jack:marketstreetphil00jack_0013/full/pct:100.0/0/default.jpg#h=2734&w=1856"
+   ],
+   "index": 3,
+   "item": {
+    "call_number": "F158.67.M34 J2 Pennell (STORED OFF SITE - advance notice needed) [P&P] XII/5 Jackson 1918 Copy 1 \u201cHonorable Woodrow Wilson. With the appreciation and regards of the author, Joseph Jackson. March 1921\u201d is written on one of the book's first pages. [General ",
+    "contributor_names": [
+     "Woodrow Wilson Collection (Library of Congress) DLC,  "
+    ],
+    "contributors": [
+     "Jackson, Joseph, 1867-1946.",
+     "Woodrow Wilson Collection (Library of Congress)"
+    ],
+    "control_number": "18015276",
+    "created": "2021-12-28T06:37:44Z",
+    "created_published": "Philadelphia, Joseph Jackson, 1918.",
+    "created_published_date": "1918.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Jackson%2C%20Joseph%2C%201867-1946.",
+      "role": "",
+      "title": "Jackson, Joseph, 1867-1946."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Woodrow%20Wilson%20Collection%20%28Library%20of%20Congress%29%20DLC",
+      "role": "",
+      "title": "Woodrow Wilson Collection (Library of Congress) DLC"
+     }
+    ],
+    "date": "1918.",
+    "format": [
+     "text"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Authors%27%20presentation%20copies%20%28Provenance%29--DLC",
+      "title": "Authors' presentation copies (Provenance)--DLC"
+     }
+    ],
+    "genre": [
+     "Authors' presentation copies (Provenance)--DLC"
+    ],
+    "id": "18015276",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/18015276/",
+    "location": [
+     "Philadelphia (Pa.)--Market street"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/18015276/marc/",
+    "medium": [
+     "xv, 233 p. front., plates, ports., plans, facsims. 27 cm."
+    ],
+    "medium_brief": "xv, 233 p.",
+    "mediums": [
+     "xv, 233 p. front., plates, ports., plans, facsims. 27 cm."
+    ],
+    "modified": "2021-12-28T06:37:44Z",
+    "notes": [
+     "First published as a serial in the Sunday magazine of the Public ledger, during 1914 and 1915. cf. Pref.",
+     "\"No. 237 of an edition limited to four hundred copies.\"",
+     "LC copy 3 is no. 78.",
+     "LC copy 3 forms part of the personal library materials in the Joseph and Elizabeth Robins Pennell Collection.",
+     "Also available in digital form.",
+     "LAC ael 2021-12-21 update (3 cards)"
+    ],
+    "other_control_numbers": [
+     "8716252"
+    ],
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Pennsylvania--Philadelphia",
+      "longitude": "",
+      "title": "Pennsylvania--Philadelphia"
+     }
+    ],
+    "raw_collections": [
+     "cdsdistr",
+     "massdig",
+     "oclc",
+     "pennbk",
+     "pp",
+     "rblacfederal",
+     "replacement",
+     "sloan"
+    ],
+    "service_low": "https://memory.loc.gov/pp/notdig.gif",
+    "service_medium": "https://memory.loc.gov/pp/notdig.gif",
+    "sort_date": "1918",
+    "source_created": "1977-08-15T00:00:00Z",
+    "source_modified": "2021-12-21T12:46:13Z",
+    "stmt_of_responsibility": "by Joseph Jackson...",
+    "subject_headings": [
+     "Philadelphia (Pa.)--Streets--Market street.",
+     "Pennsylvania--Philadelphia"
+    ],
+    "subjects": [
+     "Philadelphia (Pa.)--Streets--Market street"
+    ],
+    "thumb_gallery": "https://www.loc.gov/pictures/images/item/notdigitized_buttons140X120.png",
+    "title": "Market street, Philadelphia; the most historic highway in America, its merchants and its story,"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "philadelphia",
+    "market street",
+    "pennsylvania"
+   ],
+   "mime_type": [
+    "text/xml",
+    "image/jpeg",
+    "image/jp2",
+    "text/plain",
+    "application/json",
+    "application/pdf"
+   ],
+   "number": [
+    "http://www.loc.gov/item/8716252",
+    "18015276",
+    "2021-12-21t12:46:13",
+    "3189006"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/8716252"
+   ],
+   "number_lccn": [
+    "18015276"
+   ],
+   "number_oclc": [
+    "3189006"
+   ],
+   "number_source_modified": [
+    "2021-12-21t12:46:13"
+   ],
+   "online_format": [
+    "online text",
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing",
+    "book"
+   ],
+   "partof": [
+    "selected digitized books",
+    "prints and photographs division",
+    "catalog",
+    "general collections"
+   ],
+   "resources": [
+    {
+     "caption": "Copy 1",
+     "files": 480,
+     "fulltext_derivative": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/marketstreetphil00jack/marketstreetphil00jack.text.json",
+     "image": "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:marketstreetphil00jack:marketstreetphil00jack_0013/full/pct:12.5/0/default.jpg",
+     "order": 1,
+     "paprika_resource_path": "/sets/gdcmassbookdig/marketstreetphil00jack",
+     "pdf": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/marketstreetphil00jack/marketstreetphil00jack.pdf",
+     "representative_index": 12,
+     "schemaVersion": "v1",
+     "text_file": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/marketstreetphil00jack/marketstreetphil00jack.text.txt",
+     "url": "https://www.loc.gov/resource/gdcmassbookdig.marketstreetphil00jack/",
+     "version": 8
+    },
+    {
+     "caption": "Copy 2",
+     "files": 482,
+     "fulltext_derivative": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/marketstreetphil00jacks/marketstreetphil00jacks.text.json",
+     "image": "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:marketstreetphil00jacks:marketstreetphil00jacks_0013/full/pct:12.5/0/default.jpg",
+     "order": 2,
+     "paprika_resource_path": "/sets/gdcmassbookdig/marketstreetphil00jacks",
+     "pdf": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/marketstreetphil00jacks/marketstreetphil00jacks.pdf",
+     "representative_index": 12,
+     "schemaVersion": "v1",
+     "text_file": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/marketstreetphil00jacks/marketstreetphil00jacks.text.txt",
+     "url": "https://www.loc.gov/resource/gdcmassbookdig.marketstreetphil00jacks/",
+     "version": 8
+    }
+   ],
+   "shelf_id": "https://repo.loc.gov/access/public/gdcmassbookdig/marketstreetphil00jack/.resource.json",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "dlc",
+    "market street",
+    "philadelphia (pa.)",
+    "authors' presentation copies (provenance)",
+    "streets"
+   ],
+   "timestamp": "2025-11-26T12:10:15.128Z",
+   "title": "Market street, Philadelphia; the most historic highway in America, its merchants and its story,",
+   "type": [
+    "still image"
+   ],
+   "url": "https://www.loc.gov/item/18015276/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/19016611",
+    "http://www.loc.gov/item/19016611/",
+    "http://www.loc.gov/resource/gdcmassbookdig.americanredcross01davi/",
+    "https://www.loc.gov/pictures/item/19016611/",
+    "http://www.loc.gov/pictures/item/19016611/",
+    "https://hdl.loc.gov/loc.gdc/scd0001.00209133465",
+    "http://www.loc.gov/resource/scd0001.00209133465/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "davison, henry pomeroy"
+   ],
+   "date": "1919",
+   "dates": [
+    "1919"
+   ],
+   "description": [
+    "xii, 303 p., [40] leaves of plates : ill. ; 21 cm."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-07-03T07:19:54.530Z",
+   "group": [
+    "paprika-iabooks",
+    "pp_other",
+    "catalog-split-09",
+    "catalog",
+    "prints-and-photographs-other",
+    "main-catalog-split-09"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/19016611/",
+   "image_url": [
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:americanredcross01davi:americanredcross01davi_0009/full/pct:12.5/0/default.jpg",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:americanredcross01davi:americanredcross01davi_0009/full/pct:12.5/0/default.jpg#h=470&w=277",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:americanredcross01davi:americanredcross01davi_0009/full/pct:25.0/0/default.jpg#h=940&w=554",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:americanredcross01davi:americanredcross01davi_0009/full/pct:50.0/0/default.jpg#h=1880&w=1109",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:americanredcross01davi:americanredcross01davi_0009/full/pct:100.0/0/default.jpg#h=3760&w=2218"
+   ],
+   "index": 4,
+   "item": {
+    "call_number": "D629.U6 D25 Pennell (STORED OFF SITE - advance notice needed) [P&P]",
+    "contributors": [
+     "Davison, Henry Pomeroy, 1867-1922. [from old catalog]"
+    ],
+    "control_number": "19016611",
+    "created": "2019-01-01T05:48:05Z",
+    "created_published": "New York : Macmillan, 1919.",
+    "created_published_date": "1919.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Davison%2C%20Henry%20Pomeroy%2C%201867-1922.%20%5Bfrom%20old%20catalog%5D",
+      "role": "",
+      "title": "Davison, Henry Pomeroy, 1867-1922. [from old catalog]"
+     }
+    ],
+    "date": "1919.",
+    "format": [
+     "text"
+    ],
+    "id": "19016611",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/19016611/",
+    "marc": "https://www.loc.gov/pictures/item/19016611/marc/",
+    "medium": [
+     "xii, 303 p., [40] leaves of plates : ill. ; 21 cm."
+    ],
+    "medium_brief": "xii, 303 p., [40] leaves of plates :",
+    "mediums": [
+     "xii, 303 p., [40] leaves of plates : ill. ; 21 cm."
+    ],
+    "modified": "2019-01-01T05:48:05Z",
+    "notes": [
+     "Copy 3 forms part of the personal library materials in the Joseph and Elizabeth Robins Pennell Collection.",
+     "Also available in digital form."
+    ],
+    "other_control_numbers": [
+     "14483479"
+    ],
+    "raw_collections": [
+     "massdig",
+     "pennbk",
+     "pp",
+     "sloan"
+    ],
+    "service_low": "https://memory.loc.gov/pp/notdig.gif",
+    "service_medium": "https://memory.loc.gov/pp/notdig.gif",
+    "sort_date": "1919",
+    "source_created": "2006-08-05T00:00:00Z",
+    "source_modified": "2018-12-28T12:03:50Z",
+    "stmt_of_responsibility": "by Henry P. Davison.",
+    "subject_headings": [
+     "World War, 1914-1918--War work--Red Cross.",
+     "American National Red Cross."
+    ],
+    "subjects": [
+     "World War, 1914-1918--War work--Red Cross",
+     "American National Red Cross"
+    ],
+    "thumb_gallery": "https://www.loc.gov/pictures/images/item/notdigitized_buttons140X120.png",
+    "title": "The American Red Cross in the great war /"
+   },
+   "language": [
+    "english"
+   ],
+   "mime_type": [
+    "text/xml",
+    "image/jpeg",
+    "image/jp2",
+    "application/pdf",
+    "application/json",
+    "text/plain"
+   ],
+   "number": [
+    "2018-12-28t12:03:50",
+    "http://www.loc.gov/item/14483479",
+    "19016611"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/14483479"
+   ],
+   "number_lccn": [
+    "19016611"
+   ],
+   "number_source_modified": [
+    "2018-12-28t12:03:50"
+   ],
+   "online_format": [
+    "online text",
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing",
+    "book"
+   ],
+   "partof": [
+    "selected digitized books",
+    "prints and photographs division",
+    "catalog",
+    "general collections"
+   ],
+   "resources": [
+    {
+     "files": 412,
+     "fulltext_derivative": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/americanredcross01davi/americanredcross01davi.text.json",
+     "image": "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:americanredcross01davi:americanredcross01davi_0009/full/pct:12.5/0/default.jpg",
+     "paprika_resource_path": "/sets/gdcmassbookdig/americanredcross01davi",
+     "pdf": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/americanredcross01davi/americanredcross01davi.pdf",
+     "representative_index": 8,
+     "schemaVersion": "v1",
+     "text_file": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/americanredcross01davi/americanredcross01davi.text.txt",
+     "url": "https://www.loc.gov/resource/gdcmassbookdig.americanredcross01davi/",
+     "version": 6
+    }
+   ],
+   "shelf_id": "https://repo.loc.gov/access/public/gdcmassbookdig/americanredcross01davi/.resource.json",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "war work",
+    "american national red cross",
+    "red cross",
+    "world war"
+   ],
+   "timestamp": "2025-07-03T10:24:13.195Z",
+   "title": "The American Red Cross in the great war /",
+   "type": [
+    "still image"
+   ],
+   "url": "https://www.loc.gov/item/19016611/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/01010935",
+    "http://www.loc.gov/item/01010935/",
+    "https://search.catalog.loc.gov/instances/3bb43789-3b2c-53fe-9772-0c0751d2b33a",
+    "http://www.loc.gov/resource/gdc.00538951900/",
+    "https://hdl.loc.gov/loc.gdc/gdcscd.00538951900",
+    "https://www.loc.gov/pictures/item/01010935/",
+    "http://www.loc.gov/pictures/item/01010935/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "thomson, david croal"
+   ],
+   "date": "1900",
+   "dates": [
+    "1900"
+   ],
+   "description": [
+    "LC copy 3 forms part of the personal library materials in the Joseph and Elizabeth Robins Pennell Collection. Also available in digital form on the Library of Congress Web site. Microfilm. Washington, D.C., Library of Congress."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-05-06T07:25:17.098Z",
+   "group": [
+    "paprika-gdc",
+    "gdc/scd",
+    "catalog-split-03",
+    "catalog",
+    "pp_other",
+    "general-collections-scan-on-demand-new",
+    "main-catalog-split-03",
+    "prints-and-photographs-other"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/01010935/",
+   "image_url": [
+    "https://tile.loc.gov/image-services/iiif/public:gdc:00538951900:0008/full/pct:12.5/0/default.jpg",
+    "https://tile.loc.gov/image-services/iiif/public:gdc:00538951900:0008/full/pct:12.5/0/default.jpg#h=509&w=401",
+    "https://tile.loc.gov/image-services/iiif/public:gdc:00538951900:0008/full/pct:25.0/0/default.jpg#h=1018&w=802",
+    "https://tile.loc.gov/image-services/iiif/public:gdc:00538951900:0008/full/pct:50.0/0/default.jpg#h=2037&w=1604",
+    "https://tile.loc.gov/image-services/iiif/public:gdc:00538951900:0008/full/pct:100.0/0/default.jpg#h=4075&w=3208"
+   ],
+   "index": 5,
+   "item": {
+    "call_number": [
+     "N6450 .A78",
+     "Microfilm 73646 N"
+    ],
+    "contributors": [
+     "Thomson, David Croal, 1855-1930, ed"
+    ],
+    "control_number": "01010935",
+    "created": "2026-04-21T05:30:06Z",
+    "created_published": [
+     "London, H. Virtue & co., limited, 1900."
+    ],
+    "created_published_date": "1900.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Thomson%2C%20David%20Croal%2C%201855-1930",
+      "role": "ed",
+      "title": "Thomson, David Croal, 1855-1930"
+     }
+    ],
+    "date": "1900",
+    "digital_id": [
+     "https://hdl.loc.gov/loc.gdc/gdcscd.00538951900"
+    ],
+    "format": [
+     "text"
+    ],
+    "id": "01010935",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/01010935/",
+    "marc": "https://www.loc.gov/pictures/item/01010935/marc/",
+    "medium": [
+     "viii, 376 p. illus., pl. fol."
+    ],
+    "medium_brief": "viii, 376 p.",
+    "mediums": [
+     "viii, 376 p. illus., pl. fol."
+    ],
+    "modified": "2026-04-21T05:30:06Z",
+    "notes": [
+     "LC copy 3 forms part of the personal library materials in the Joseph and Elizabeth Robins Pennell Collection.",
+     "Also available in digital form on the Library of Congress Web site.",
+     "Microfilm. Washington, D.C., Library of Congress."
+    ],
+    "raw_collections": [
+     "gdc",
+     "pennbk",
+     "pp",
+     "scd"
+    ],
+    "service_low": "https://memory.loc.gov/pp/notdig.gif",
+    "service_medium": "https://memory.loc.gov/pp/notdig.gif",
+    "sort_date": "1900",
+    "source_created": "1990-09-27T00:00:00Z",
+    "source_modified": "2026-04-14T19:55:51Z",
+    "thumb_gallery": "https://www.loc.gov/pictures/images/item/notdigitized_buttons140X120.png",
+    "title": "Fifty years of art, 1849-1899, being articles and illustrations selected from \"The Art journal.\""
+   },
+   "language": [
+    "english"
+   ],
+   "mime_type": [
+    "text/xml",
+    "image/jpeg",
+    "image/jp2",
+    "application/pdf",
+    "application/json",
+    "text/plain"
+   ],
+   "number": [
+    "http://www.loc.gov/resource/gdcscd.00538951900",
+    "2026-04-14t19:55:51.200000",
+    "01010935"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/resource/gdcscd.00538951900"
+   ],
+   "number_lccn": [
+    "01010935"
+   ],
+   "number_source_modified": [
+    "2026-04-14t19:55:51.200000"
+   ],
+   "online_format": [
+    "online text",
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "book",
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "selected digitized books",
+    "prints and photographs division",
+    "catalog",
+    "general collections"
+   ],
+   "resources": [
+    {
+     "files": 420,
+     "former_urls": 1,
+     "fulltext_derivative": "https://tile.loc.gov/storage-services/public/gdc/00538951900/00538951900.text.json",
+     "image": "https://tile.loc.gov/image-services/iiif/public:gdc:00538951900:0008/full/pct:12.5/0/default.jpg",
+     "paprika_resource_path": "/sets/gdc/00538951900",
+     "pdf": "https://tile.loc.gov/storage-services/public/gdc/00538951900/00538951900.pdf",
+     "representative_index": 7,
+     "schemaVersion": "v1",
+     "text_file": "https://tile.loc.gov/storage-services/public/gdc/00538951900/00538951900.text.txt",
+     "url": "https://www.loc.gov/resource/gdc.00538951900/",
+     "version": 2
+    }
+   ],
+   "shelf_id": "N6450 .A78 Microfilm 73646 N",
+   "site": [
+    "catalog",
+    "pictures"
+   ],
+   "timestamp": "2026-05-06T07:41:47.214Z",
+   "title": "Fifty years of art, 1849-1899, being articles and illustrations selected from \"The Art journal.\"",
+   "type": [
+    "text"
+   ],
+   "url": "https://www.loc.gov/item/01010935/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/35034276",
+    "http://www.loc.gov/item/35034276/",
+    "http://www.loc.gov/resource/gdcmassbookdig.villagefarmcott00clea/",
+    "https://www.loc.gov/pictures/item/35034276/",
+    "http://www.loc.gov/pictures/item/35034276/",
+    "https://www.loc.gov/pictures/collection/casebk/item/35034276/",
+    "http://www.loc.gov/pictures/collection/casebk/item/35034276/",
+    "https://hdl.loc.gov/loc.gdc/scd0001.00212279912",
+    "http://www.loc.gov/resource/scd0001.00212279912/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "backus, samuel d.",
+    "cleaveland, henry w. (henry william)",
+    "backus, william d."
+   ],
+   "date": "1856",
+   "dates": [
+    "1856"
+   ],
+   "description": [
+    "1 p. l., xii, 189 p. illus., XXIV pl. (incl. front., plans) 24 cm."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-08-29T06:59:53.608Z",
+   "group": [
+    "paprika-iabooks",
+    "casebk",
+    "catalog-split-14",
+    "catalog",
+    "case-books",
+    "main-catalog-split-14"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/35034276/",
+   "image_url": [
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:villagefarmcott00clea:villagefarmcott00clea_0011/full/pct:12.5/0/default.jpg",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:villagefarmcott00clea:villagefarmcott00clea_0011/full/pct:12.5/0/default.jpg#h=507&w=301",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:villagefarmcott00clea:villagefarmcott00clea_0011/full/pct:25.0/0/default.jpg#h=1015&w=603",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:villagefarmcott00clea:villagefarmcott00clea_0011/full/pct:50.0/0/default.jpg#h=2030&w=1206",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:villagefarmcott00clea:villagefarmcott00clea_0011/full/pct:100.0/0/default.jpg#h=4061&w=2413"
+   ],
+   "index": 6,
+   "item": {
+    "call_number": "NA7207 .C6 Case X [P&P] Copy 3  [General Collections] Copy 1  [General Collections] Copy 2",
+    "contributor_names": [
+     "Backus, William D., joint author ",
+     "Backus, Samuel D., joint author "
+    ],
+    "contributors": [
+     "Cleaveland, Henry W. (Henry William)",
+     "Backus, William D. joint author.",
+     "Backus, Samuel D. joint author."
+    ],
+    "control_number": "35034276",
+    "created": "2019-02-19T06:01:48Z",
+    "created_published": "New York, D. Appleton and Company, 1856.",
+    "created_published_date": "1856.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Cleaveland%2C%20Henry%20W.%20%28Henry%20William%29&co=casebk",
+      "role": "",
+      "title": "Cleaveland, Henry W. (Henry William)"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Backus%2C%20William%20D.&co=casebk",
+      "role": "joint author",
+      "title": "Backus, William D."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Backus%2C%20Samuel%20D.&co=casebk",
+      "role": "joint author",
+      "title": "Backus, Samuel D."
+     }
+    ],
+    "date": "1856.",
+    "format": [
+     "text"
+    ],
+    "id": "35034276",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/35034276/",
+    "location": [
+     "United States"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/35034276/marc/",
+    "medium": [
+     "1 p. l., xii, 189 p. illus., XXIV pl. (incl. front., plans) 24 cm."
+    ],
+    "medium_brief": "1 p. l., xii, 189 p.",
+    "mediums": [
+     "1 p. l., xii, 189 p. illus., XXIV pl. (incl. front., plans) 24 cm."
+    ],
+    "modified": "2019-02-19T06:01:48Z",
+    "notes": [
+     "Added t.-p. engraved, with vignette.",
+     "Also available in digital form."
+    ],
+    "other_control_numbers": [
+     "8766622"
+    ],
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=United%20States&co=casebk",
+      "longitude": "",
+      "title": "United States"
+     }
+    ],
+    "service_low": "//memory.loc.gov/pp/notdig.gif",
+    "service_medium": "//memory.loc.gov/pp/notdig.gif",
+    "sort_date": "1856",
+    "source_created": "1975-01-21T00:00:00Z",
+    "source_modified": "2019-02-13T10:29:01Z",
+    "stmt_of_responsibility": "By Henry W. Cleaveland, William Backus, and Samuel D. Backus.",
+    "subject_headings": [
+     "Architecture, Domestic--United States.",
+     "Cottages.",
+     "United States"
+    ],
+    "subjects": [
+     "Architecture, Domestic--United States",
+     "Cottages"
+    ],
+    "thumb_gallery": "https://www.loc.gov/pictures/images/item/notdigitized_buttons140X120.png",
+    "title": "Village and farm cottages. The requirements of American village homes considered and suggested; with designs for such houses of moderate cost."
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "united states"
+   ],
+   "mime_type": [
+    "text/xml",
+    "image/jpeg",
+    "image/jp2",
+    "text/plain",
+    "application/json",
+    "application/pdf"
+   ],
+   "number": [
+    "http://www.loc.gov/item/8766622",
+    "35034276",
+    "2019-02-13t10:29:01",
+    "1146793"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/8766622"
+   ],
+   "number_lccn": [
+    "35034276"
+   ],
+   "number_oclc": [
+    "1146793"
+   ],
+   "number_source_modified": [
+    "2019-02-13t10:29:01"
+   ],
+   "online_format": [
+    "online text",
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing",
+    "book"
+   ],
+   "partof": [
+    "case books",
+    "general collections",
+    "catalog",
+    "prints and photographs division",
+    "selected digitized books"
+   ],
+   "resources": [
+    {
+     "files": 262,
+     "fulltext_derivative": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/villagefarmcott00clea/villagefarmcott00clea.text.json",
+     "image": "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:villagefarmcott00clea:villagefarmcott00clea_0011/full/pct:12.5/0/default.jpg",
+     "paprika_resource_path": "/sets/gdcmassbookdig/villagefarmcott00clea",
+     "pdf": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/villagefarmcott00clea/villagefarmcott00clea.pdf",
+     "representative_index": 10,
+     "schemaVersion": "v1",
+     "text_file": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/villagefarmcott00clea/villagefarmcott00clea.text.txt",
+     "url": "https://www.loc.gov/resource/gdcmassbookdig.villagefarmcott00clea/",
+     "version": 6
+    }
+   ],
+   "shelf_id": "https://repo.loc.gov/access/public/gdcmassbookdig/villagefarmcott00clea/.resource.json",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "cottages",
+    "architecture, domestic"
+   ],
+   "timestamp": "2025-08-29T11:38:10.853Z",
+   "title": "Village and farm cottages. The requirements of American village homes considered and suggested; with designs for such houses of moderate cost.",
+   "type": [
+    "still image"
+   ],
+   "url": "https://www.loc.gov/item/35034276/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/19000869",
+    "http://www.loc.gov/item/19000869/",
+    "http://www.loc.gov/resource/gdcmassbookdig.bookofphiladelph00shac/",
+    "https://www.loc.gov/pictures/item/19000869/",
+    "http://www.loc.gov/pictures/item/19000869/",
+    "https://hdl.loc.gov/loc.gdc/scd0001.00143141998",
+    "http://www.loc.gov/resource/scd0001.00143141998/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "shackleton, robert"
+   ],
+   "date": "1918",
+   "dates": [
+    "1918"
+   ],
+   "description": [
+    "5 p. l., 413 p. col. front., illus., plates. 21 cm."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-07-19T06:55:02.568Z",
+   "group": [
+    "paprika-iabooks",
+    "pp_other",
+    "catalog-split-01",
+    "catalog",
+    "prints-and-photographs-other",
+    "main-catalog-split-01"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/19000869/",
+   "image_url": [
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:bookofphiladelph00shac:bookofphiladelph00shac_0009/full/pct:12.5/0/default.jpg",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:bookofphiladelph00shac:bookofphiladelph00shac_0009/full/pct:12.5/0/default.jpg#h=339&w=221",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:bookofphiladelph00shac:bookofphiladelph00shac_0009/full/pct:25.0/0/default.jpg#h=679&w=443",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:bookofphiladelph00shac:bookofphiladelph00shac_0009/full/pct:50.0/0/default.jpg#h=1359&w=886",
+    "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:bookofphiladelph00shac:bookofphiladelph00shac_0009/full/pct:100.0/0/default.jpg#h=2719&w=1773"
+   ],
+   "index": 7,
+   "item": {
+    "call_number": "F158.5 .S19 Pennell (STORED OFF SITE - advance notice needed) [P&P]  [General Collections] Copy 1",
+    "contributors": [
+     "Shackleton, Robert, 1860-1923."
+    ],
+    "control_number": "19000869",
+    "created": "2019-01-22T06:29:26Z",
+    "created_published": "Philadelphia, The Penn Publishing Company, 1918.",
+    "created_published_date": "1918.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Shackleton%2C%20Robert%2C%201860-1923.",
+      "role": "",
+      "title": "Shackleton, Robert, 1860-1923."
+     }
+    ],
+    "date": "1918.",
+    "format": [
+     "text"
+    ],
+    "id": "19000869",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/19000869/",
+    "location": [
+     "Philadelphia (Pa.)"
+    ],
+    "marc": "https://www.loc.gov/pictures/item/19000869/marc/",
+    "medium": [
+     "5 p. l., 413 p. col. front., illus., plates. 21 cm."
+    ],
+    "medium_brief": "5 p. l., 413 p.",
+    "mediums": [
+     "5 p. l., 413 p. col. front., illus., plates. 21 cm."
+    ],
+    "modified": "2019-01-22T06:29:26Z",
+    "notes": [
+     "LC copy 3 forms part of the personal library materials in the Joseph and Elizabeth Robins Pennell Collection.",
+     "Also available in digital form."
+    ],
+    "other_control_numbers": [
+     "7312625"
+    ],
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Pennsylvania--Philadelphia",
+      "longitude": "",
+      "title": "Pennsylvania--Philadelphia"
+     }
+    ],
+    "raw_collections": [
+     "cdsdistr",
+     "massdig",
+     "oclc",
+     "pennbk",
+     "pp",
+     "replacement",
+     "sloan"
+    ],
+    "service_low": "https://memory.loc.gov/pp/notdig.gif",
+    "service_medium": "https://memory.loc.gov/pp/notdig.gif",
+    "sort_date": "1918",
+    "source_created": "1976-06-08T00:00:00Z",
+    "source_modified": "2019-01-19T10:20:35Z",
+    "stmt_of_responsibility": "by Robert Shackleton ... illustrated with photographs and with drawings by R.L. Boyer and Herbert Pullinger.",
+    "subject_headings": [
+     "Philadelphia (Pa.)--Description and travel.",
+     "Pennsylvania--Philadelphia"
+    ],
+    "subjects": [
+     "Philadelphia (Pa.)--Description and travel"
+    ],
+    "thumb_gallery": "https://www.loc.gov/pictures/images/item/notdigitized_buttons140X120.png",
+    "title": "The book of Philadelphia,"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "philadelphia",
+    "pennsylvania"
+   ],
+   "mime_type": [
+    "text/xml",
+    "image/jpeg",
+    "image/jp2",
+    "text/plain",
+    "application/json",
+    "application/pdf"
+   ],
+   "number": [
+    "2019-01-19t10:20:35",
+    "2217518",
+    "19000869",
+    "http://www.loc.gov/item/7312625"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/7312625"
+   ],
+   "number_lccn": [
+    "19000869"
+   ],
+   "number_oclc": [
+    "2217518"
+   ],
+   "number_source_modified": [
+    "2019-01-19t10:20:35"
+   ],
+   "online_format": [
+    "online text",
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing",
+    "book"
+   ],
+   "partof": [
+    "selected digitized books",
+    "prints and photographs division",
+    "catalog",
+    "general collections"
+   ],
+   "resources": [
+    {
+     "files": 472,
+     "fulltext_derivative": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/bookofphiladelph00shac/bookofphiladelph00shac.text.json",
+     "image": "https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:bookofphiladelph00shac:bookofphiladelph00shac_0009/full/pct:12.5/0/default.jpg",
+     "paprika_resource_path": "/sets/gdcmassbookdig/bookofphiladelph00shac",
+     "pdf": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/bookofphiladelph00shac/bookofphiladelph00shac.pdf",
+     "representative_index": 6,
+     "schemaVersion": "v1",
+     "text_file": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/bookofphiladelph00shac/bookofphiladelph00shac.text.txt",
+     "url": "https://www.loc.gov/resource/gdcmassbookdig.bookofphiladelph00shac/",
+     "version": 6
+    }
+   ],
+   "shelf_id": "https://repo.loc.gov/access/public/gdcmassbookdig/bookofphiladelph00shac/.resource.json",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "philadelphia (pa.)",
+    "description and travel"
+   ],
+   "timestamp": "2025-07-19T09:04:27.661Z",
+   "title": "The book of Philadelphia,",
+   "type": [
+    "still image"
+   ],
+   "url": "https://www.loc.gov/item/19000869/"
+  }
+ ]
+}

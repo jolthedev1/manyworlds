@@ -1,0 +1,10 @@
+{
+ "collection": {
+  "version": "1.1",
+  "href": "http://images-api.nasa.gov/search?q=credit+card+payment+terminal&media_type=image&page_size=8",
+  "items": [],
+  "metadata": {
+   "total_hits": 0
+  }
+ }
+}

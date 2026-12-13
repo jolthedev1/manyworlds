@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "property_id": "ledger-tales",
+  "name": "Ledger Tales",
+  "premise": "Witty histories of money and airlines",
+  "style_id": "editorial-ink",
+  "style_why": "fits: explainer, history, witty",
+  "alternatives": [
+    "minimal-figure (4): fits: explainer, history",
+    "paper-cutout (4): fits: explainer, history",
+    "isometric-miniature (2): fits: explainer"
+  ],
+  "consistency": [
+    "style_reference",
+    "character_sheet",
+    "post_process"
+  ],
+  "consistency_why": "reference images keep palette and mark-making stable for cents; character sheets keep recurring figures on-model; a custom LoRA pays for itself at this volume",
+  "adapters": [
+    {
+      "kind": "style",
+      "subject": "Editorial ink",
+      "trigger": "ltzx_style",
+      "base_model": "qwen-image-2512",
+      "stage": "S1",
+      "est_usd": 15.42,
+      "needs": [
+        "3-10 approved seed images that define the look",
+        "approval of stage S1"
+      ]
+    },
+    {
+      "kind": "character",
+      "subject": "a stout accountant narrator",
+      "trigger": "ltzx_narrator1",
+      "base_model": "qwen-image-2512",
+      "stage": "S2",
+      "est_usd": 18.27,
+      "needs": [
+        "a character sheet approved by you",
+        "approval of stage S2"
+      ]
+    }
+  ],
+  "caption_preset": "editorial",
+  "heading_font": "'Playfair Display', Georgia, serif",
+  "body_font": "'Libre Franklin', Arial, sans-serif",
+  "palette": {
+    "paper": "#F1E8D6",
+    "ink": "#1D1B19",
+    "wash_red": "#C2412D",
+    "wash_blue": "#3E5C76",
+    "ochre": "#C99A3B"
+  },
+  "sound": "music: pizzicato, woodwinds, light jazz piano; wry; sfx: pen scratches, paper slides, rubber stamps, a single comedic sting at most per minute; ambience: quiet room tone",
+  "recurring_elements": [],
+  "packaging": {
+    "max_words": 3,
+    "text_side": "left",
+    "text_colour": "#FFFFFF",
+    "highlight_colour": "#C2412D",
+    "ground": "#1D1B19",
+    "font": "'Playfair Display', Georgia, serif",
+    "subject_scale": "one subject, filling 40-60% of the frame",
+    "rules": [
+      "one subject, one idea: readable at phone size (168 px wide)",
+      "text sits opposite the subject and never in the bottom-right corner (timestamp)",
+      "the title and the thumbnail say different things; together they make the promise",
+      "same type, palette and framing grammar across the property so the channel is recognisable"
+    ]
+  },
+  "est_usd_per_video": 3.0,
+  "setup_usd": 33.69,
+  "distinctiveness": [],
+  "open_decisions": [
+    "approve LoRA stage S1 (~$15, cap $25) for the Editorial ink look",
+    "approve 3-10 reference images that define the look (they anchor references and any LoRA)"
+  ]
+}

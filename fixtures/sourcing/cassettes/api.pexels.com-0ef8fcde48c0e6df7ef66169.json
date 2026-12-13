@@ -1,0 +1,158 @@
+{
+ "page": 1,
+ "per_page": 8,
+ "total_results": 2,
+ "url": "https://api-server.pexels.com/search/videos/airport%20terminal%20night/",
+ "videos": [
+  {
+   "id": 9000101,
+   "width": 3840,
+   "height": 2160,
+   "duration": 18,
+   "full_res": null,
+   "tags": [],
+   "url": "https://www.pexels.com/video/synthetic-fixture-airport-terminal-at-night-timelapse-9000101/",
+   "image": "https://images.pexels.com/videos/9000101/synthetic-fixture-airport-terminal-at-night-timelapse-9000101.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200",
+   "avg_color": null,
+   "user": {
+    "id": 8000101,
+    "name": "Synthetic Fixture V0",
+    "url": "https://www.pexels.com/@synthetic-fixture-v0"
+   },
+   "video_files": [
+    {
+     "id": 7000001,
+     "quality": "uhd",
+     "file_type": "video/mp4",
+     "width": 3840,
+     "height": 2160,
+     "fps": 25.0,
+     "link": "https://videos.pexels.com/video-files/9000101/synthetic-fixture-9000101_3840_2160_25fps.mp4",
+     "size": 24883200
+    },
+    {
+     "id": 7000002,
+     "quality": "hd",
+     "file_type": "video/mp4",
+     "width": 1920,
+     "height": 1080,
+     "fps": 25.0,
+     "link": "https://videos.pexels.com/video-files/9000101/synthetic-fixture-9000101_1920_1080_25fps.mp4",
+     "size": 6220800
+    },
+    {
+     "id": 7000003,
+     "quality": "hd",
+     "file_type": "video/mp4",
+     "width": 1280,
+     "height": 720,
+     "fps": 25.0,
+     "link": "https://videos.pexels.com/video-files/9000101/synthetic-fixture-9000101_1280_720_25fps.mp4",
+     "size": 2764800
+    },
+    {
+     "id": 7000004,
+     "quality": "sd",
+     "file_type": "video/mp4",
+     "width": 640,
+     "height": 360,
+     "fps": 25.0,
+     "link": "https://videos.pexels.com/video-files/9000101/synthetic-fixture-9000101_640_360_25fps.mp4",
+     "size": 691200
+    }
+   ],
+   "video_pictures": [
+    {
+     "id": 6000001,
+     "nr": 0,
+     "picture": "https://images.pexels.com/videos/9000101/pictures/preview-0.jpeg"
+    },
+    {
+     "id": 6000002,
+     "nr": 1,
+     "picture": "https://images.pexels.com/videos/9000101/pictures/preview-1.jpeg"
+    },
+    {
+     "id": 6000003,
+     "nr": 2,
+     "picture": "https://images.pexels.com/videos/9000101/pictures/preview-2.jpeg"
+    }
+   ]
+  },
+  {
+   "id": 9000102,
+   "width": 3840,
+   "height": 2160,
+   "duration": 12,
+   "full_res": null,
+   "tags": [],
+   "url": "https://www.pexels.com/video/synthetic-fixture-passengers-walking-in-terminal-9000102/",
+   "image": "https://images.pexels.com/videos/9000102/synthetic-fixture-passengers-walking-in-terminal-9000102.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200",
+   "avg_color": null,
+   "user": {
+    "id": 8000102,
+    "name": "Synthetic Fixture V1",
+    "url": "https://www.pexels.com/@synthetic-fixture-v1"
+   },
+   "video_files": [
+    {
+     "id": 7000011,
+     "quality": "uhd",
+     "file_type": "video/mp4",
+     "width": 3840,
+     "height": 2160,
+     "fps": 25.0,
+     "link": "https://videos.pexels.com/video-files/9000102/synthetic-fixture-9000102_3840_2160_25fps.mp4",
+     "size": 24883200
+    },
+    {
+     "id": 7000012,
+     "quality": "hd",
+     "file_type": "video/mp4",
+     "width": 1920,
+     "height": 1080,
+     "fps": 25.0,
+     "link": "https://videos.pexels.com/video-files/9000102/synthetic-fixture-9000102_1920_1080_25fps.mp4",
+     "size": 6220800
+    },
+    {
+     "id": 7000013,
+     "quality": "hd",
+     "file_type": "video/mp4",
+     "width": 1280,
+     "height": 720,
+     "fps": 25.0,
+     "link": "https://videos.pexels.com/video-files/9000102/synthetic-fixture-9000102_1280_720_25fps.mp4",
+     "size": 2764800
+    },
+    {
+     "id": 7000014,
+     "quality": "sd",
+     "file_type": "video/mp4",
+     "width": 640,
+     "height": 360,
+     "fps": 25.0,
+     "link": "https://videos.pexels.com/video-files/9000102/synthetic-fixture-9000102_640_360_25fps.mp4",
+     "size": 691200
+    }
+   ],
+   "video_pictures": [
+    {
+     "id": 6000011,
+     "nr": 0,
+     "picture": "https://images.pexels.com/videos/9000102/pictures/preview-0.jpeg"
+    },
+    {
+     "id": 6000012,
+     "nr": 1,
+     "picture": "https://images.pexels.com/videos/9000102/pictures/preview-1.jpeg"
+    },
+    {
+     "id": 6000013,
+     "nr": 2,
+     "picture": "https://images.pexels.com/videos/9000102/pictures/preview-2.jpeg"
+    }
+   ]
+  }
+ ]
+}

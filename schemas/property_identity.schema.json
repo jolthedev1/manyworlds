@@ -1,0 +1,254 @@
+{
+  "$defs": {
+    "AdapterKind": {
+      "enum": [
+        "style",
+        "character",
+        "motif",
+        "video"
+      ],
+      "title": "AdapterKind",
+      "type": "string"
+    },
+    "ConsistencyMechanism": {
+      "enum": [
+        "prompt_recipe",
+        "style_reference",
+        "pretrained_lora",
+        "custom_lora",
+        "character_sheet",
+        "post_process"
+      ],
+      "title": "ConsistencyMechanism",
+      "type": "string"
+    },
+    "PlannedAdapter": {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/AdapterKind"
+        },
+        "subject": {
+          "description": "the style, or the character's description",
+          "title": "Subject",
+          "type": "string"
+        },
+        "trigger": {
+          "title": "Trigger",
+          "type": "string"
+        },
+        "base_model": {
+          "title": "Base Model",
+          "type": "string"
+        },
+        "stage": {
+          "description": "experiment stage it belongs to (docs/LORA_EXPERIMENT_PLAN.md)",
+          "title": "Stage",
+          "type": "string"
+        },
+        "est_usd": {
+          "minimum": 0,
+          "title": "Est Usd",
+          "type": "number"
+        },
+        "needs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Needs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "subject",
+        "trigger",
+        "base_model",
+        "stage",
+        "est_usd"
+      ],
+      "title": "PlannedAdapter",
+      "type": "object"
+    },
+    "ThumbnailGrammar": {
+      "properties": {
+        "max_words": {
+          "default": 3,
+          "title": "Max Words",
+          "type": "integer"
+        },
+        "text_side": {
+          "default": "left",
+          "description": "left | right: text sits opposite the subject",
+          "title": "Text Side",
+          "type": "string"
+        },
+        "text_colour": {
+          "title": "Text Colour",
+          "type": "string"
+        },
+        "highlight_colour": {
+          "title": "Highlight Colour",
+          "type": "string"
+        },
+        "ground": {
+          "description": "colour behind text when the image is busy",
+          "title": "Ground",
+          "type": "string"
+        },
+        "font": {
+          "title": "Font",
+          "type": "string"
+        },
+        "subject_scale": {
+          "default": "one subject, filling 40-60% of the frame",
+          "title": "Subject Scale",
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text_colour",
+        "highlight_colour",
+        "ground",
+        "font"
+      ],
+      "title": "ThumbnailGrammar",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "property_id": {
+      "title": "Property Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "premise": {
+      "title": "Premise",
+      "type": "string"
+    },
+    "style_id": {
+      "title": "Style Id",
+      "type": "string"
+    },
+    "style_why": {
+      "title": "Style Why",
+      "type": "string"
+    },
+    "alternatives": {
+      "description": "other cards considered, with the reason they lost",
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "consistency": {
+      "items": {
+        "$ref": "#/$defs/ConsistencyMechanism"
+      },
+      "title": "Consistency",
+      "type": "array"
+    },
+    "consistency_why": {
+      "title": "Consistency Why",
+      "type": "string"
+    },
+    "adapters": {
+      "items": {
+        "$ref": "#/$defs/PlannedAdapter"
+      },
+      "title": "Adapters",
+      "type": "array"
+    },
+    "caption_preset": {
+      "title": "Caption Preset",
+      "type": "string"
+    },
+    "heading_font": {
+      "title": "Heading Font",
+      "type": "string"
+    },
+    "body_font": {
+      "title": "Body Font",
+      "type": "string"
+    },
+    "palette": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Palette",
+      "type": "object"
+    },
+    "sound": {
+      "title": "Sound",
+      "type": "string"
+    },
+    "recurring_elements": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Recurring Elements",
+      "type": "array"
+    },
+    "packaging": {
+      "$ref": "#/$defs/ThumbnailGrammar"
+    },
+    "est_usd_per_video": {
+      "minimum": 0,
+      "title": "Est Usd Per Video",
+      "type": "number"
+    },
+    "setup_usd": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Setup Usd",
+      "type": "number"
+    },
+    "distinctiveness": {
+      "description": "how it stays clear of named channels",
+      "items": {
+        "type": "string"
+      },
+      "title": "Distinctiveness",
+      "type": "array"
+    },
+    "open_decisions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Decisions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "property_id",
+    "name",
+    "premise",
+    "style_id",
+    "style_why",
+    "consistency",
+    "consistency_why",
+    "caption_preset",
+    "heading_font",
+    "body_font",
+    "sound",
+    "packaging",
+    "est_usd_per_video"
+  ],
+  "title": "PropertyIdentity",
+  "type": "object"
+}

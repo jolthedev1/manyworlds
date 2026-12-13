@@ -1,0 +1,613 @@
+{
+  "video_id": "demo-container-shipping",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_frames": 1218,
+  "palette": {
+    "background": "#0E0F12",
+    "surface": "#1A1C22",
+    "text": "#F3F1EA",
+    "muted": "#9A9890",
+    "accent": "#E8B44A",
+    "accent_2": "#4FA3A5",
+    "negative": "#D9614C"
+  },
+  "typography": {
+    "heading": "Caladea, Georgia, 'Times New Roman', serif",
+    "body": "Inter, 'Helvetica Neue', Arial, sans-serif",
+    "numeric": "'Inter Display', Inter, 'Helvetica Neue', Arial, sans-serif"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "start_frame": 0,
+      "duration_frames": 78,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "title_card",
+        "props": {
+          "kicker": "Chapter One",
+          "title": "The Box That Shrank the World",
+          "subtitle": "How a steel container rewired global trade"
+        }
+      },
+      "overlay": null,
+      "transition_in": "hard_cut",
+      "credit": null
+    },
+    {
+      "id": "b02",
+      "start_frame": 78,
+      "duration_frames": 66,
+      "kind": "image",
+      "src": "demo/harbor.jpg",
+      "camera": {
+        "move": "push_in",
+        "start_scale": 1.0,
+        "end_scale": 1.14,
+        "ease": "easeInOut"
+      },
+      "graphic": null,
+      "overlay": {
+        "kind": "date_stamp",
+        "text": "1956",
+        "subtext": "Port Newark, New Jersey"
+      },
+      "transition_in": "crossfade",
+      "credit": "Illustration: demo asset (procedural)"
+    },
+    {
+      "id": "b03",
+      "start_frame": 144,
+      "duration_frames": 78,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "big_number",
+        "props": {
+          "kicker": "Seaborne trade",
+          "value": 80,
+          "suffix": "%",
+          "label": "of world trade by volume travels by sea",
+          "context": "Most of it, by value, inside a standard steel box.",
+          "source": "Source: UNCTAD Review of Maritime Transport (illustrative)"
+        }
+      },
+      "overlay": null,
+      "transition_in": "whip",
+      "credit": null
+    },
+    {
+      "id": "b04",
+      "start_frame": 222,
+      "duration_frames": 66,
+      "kind": "image",
+      "src": "demo/skyline.jpg",
+      "camera": {
+        "move": "pan_right",
+        "start_scale": 1.15,
+        "end_scale": 1.15,
+        "ease": "easeInOut"
+      },
+      "graphic": null,
+      "overlay": {
+        "kind": "lower_third",
+        "text": "Malcom McLean",
+        "subtext": "Trucking entrepreneur"
+      },
+      "transition_in": "dip_to_black",
+      "credit": null
+    },
+    {
+      "id": "b05",
+      "start_frame": 288,
+      "duration_frames": 96,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "bar_chart",
+        "props": {
+          "kicker": "Throughput, 2023",
+          "title": "The world's busiest container ports",
+          "subtitle": "Million twenty-foot equivalent units (TEU)",
+          "bars": [
+            {
+              "label": "Shanghai",
+              "value": 49.2,
+              "highlight": true
+            },
+            {
+              "label": "Singapore",
+              "value": 39.0
+            },
+            {
+              "label": "Ningbo-Zhoushan",
+              "value": 35.3
+            },
+            {
+              "label": "Shenzhen",
+              "value": 29.9
+            },
+            {
+              "label": "Qingdao",
+              "value": 28.8
+            },
+            {
+              "label": "Rotterdam",
+              "value": 13.4
+            }
+          ],
+          "decimals": 1,
+          "source": "Source: port authorities (illustrative figures)"
+        }
+      },
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": null
+    },
+    {
+      "id": "b06",
+      "start_frame": 384,
+      "duration_frames": 57,
+      "kind": "video",
+      "src": "demo/harbor-drift.mp4",
+      "camera": {
+        "move": "parallax",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": null,
+      "overlay": {
+        "kind": "location",
+        "text": "Rotterdam",
+        "subtext": "51.92° N  4.48° E"
+      },
+      "transition_in": "hard_cut",
+      "credit": null
+    },
+    {
+      "id": "b07",
+      "start_frame": 441,
+      "duration_frames": 111,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "line_chart",
+        "props": {
+          "kicker": "Four decades of growth",
+          "title": "Global container throughput",
+          "subtitle": "Million TEU handled per year",
+          "x_labels": [
+            "1980",
+            "1985",
+            "1990",
+            "1995",
+            "2000",
+            "2005",
+            "2010",
+            "2015",
+            "2020",
+            "2023"
+          ],
+          "series": [
+            {
+              "name": "World",
+              "points": [
+                39,
+                57,
+                85,
+                137,
+                225,
+                377,
+                545,
+                680,
+                815,
+                866
+              ]
+            },
+            {
+              "name": "Europe",
+              "points": [
+                15,
+                20,
+                28,
+                40,
+                58,
+                82,
+                98,
+                108,
+                112,
+                114
+              ]
+            }
+          ],
+          "annotations": [
+            {
+              "index": 5.7,
+              "label": "2009 crash"
+            }
+          ],
+          "source": "Source: illustrative series for demo"
+        }
+      },
+      "overlay": null,
+      "transition_in": "whip",
+      "credit": null
+    },
+    {
+      "id": "b08",
+      "start_frame": 552,
+      "duration_frames": 57,
+      "kind": "image",
+      "src": "demo/desert.jpg",
+      "camera": {
+        "move": "pull_out",
+        "start_scale": 1.18,
+        "end_scale": 1.0,
+        "ease": "easeOut"
+      },
+      "graphic": null,
+      "overlay": {
+        "kind": "stat",
+        "text": "$14T",
+        "subtext": "goods shipped by container each year (illustrative)"
+      },
+      "transition_in": "crossfade",
+      "credit": null
+    },
+    {
+      "id": "b09",
+      "start_frame": 609,
+      "duration_frames": 111,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "timeline",
+        "props": {
+          "kicker": "The rise of the box",
+          "title": "From one ship to a global system",
+          "events": [
+            {
+              "date": "1956",
+              "label": "Ideal X sails",
+              "detail": "58 containers, Newark to Houston"
+            },
+            {
+              "date": "1966",
+              "label": "First transatlantic service"
+            },
+            {
+              "date": "1968",
+              "label": "ISO size standard",
+              "detail": "20 ft and 40 ft boxes"
+            },
+            {
+              "date": "1984",
+              "label": "Double-stack rail"
+            },
+            {
+              "date": "2006",
+              "label": "Emma Maersk",
+              "detail": "~15,000 TEU"
+            },
+            {
+              "date": "2021",
+              "label": "Ever Given blocks Suez"
+            }
+          ]
+        }
+      },
+      "overlay": null,
+      "transition_in": "hard_cut",
+      "credit": null
+    },
+    {
+      "id": "b10",
+      "start_frame": 720,
+      "duration_frames": 84,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "quote",
+        "props": {
+          "text": "The container didn't just make shipping cheaper. It made distance almost irrelevant.",
+          "author": "A. Example",
+          "role": "Port historian (demo quote)",
+          "year": 2019
+        }
+      },
+      "overlay": null,
+      "transition_in": "dip_to_black",
+      "credit": null
+    },
+    {
+      "id": "b11",
+      "start_frame": 804,
+      "duration_frames": 93,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "comparison",
+        "props": {
+          "kicker": "Cost to load one ton, 1956",
+          "left": {
+            "label": "Loose cargo",
+            "value": 5.86,
+            "prefix": "$",
+            "caption": "Break-bulk, loaded by hand"
+          },
+          "right": {
+            "label": "Container",
+            "value": 0.16,
+            "prefix": "$",
+            "caption": "Ideal X's first voyage"
+          },
+          "verdict": "A 97% drop, overnight."
+        }
+      },
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": null
+    },
+    {
+      "id": "b12",
+      "start_frame": 897,
+      "duration_frames": 57,
+      "kind": "image",
+      "src": "demo/archive.jpg",
+      "camera": {
+        "move": "pan_left",
+        "start_scale": 1.12,
+        "end_scale": 1.12,
+        "ease": "linear"
+      },
+      "graphic": null,
+      "overlay": {
+        "kind": "source_credit",
+        "text": "Source: demo archive",
+        "subtext": "procedural texture"
+      },
+      "transition_in": "whip",
+      "credit": "Document: illustrative"
+    },
+    {
+      "id": "b13",
+      "start_frame": 954,
+      "duration_frames": 114,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "map_pins",
+        "props": {
+          "kicker": "Trade lanes",
+          "title": "The arteries of global trade",
+          "pins": [
+            {
+              "x": 0.79,
+              "y": 0.43,
+              "label": "Shanghai",
+              "sublabel": "49.2M TEU",
+              "emphasis": true
+            },
+            {
+              "x": 0.72,
+              "y": 0.64,
+              "label": "Singapore",
+              "sublabel": "39.0M TEU"
+            },
+            {
+              "x": 0.5,
+              "y": 0.34,
+              "label": "Rotterdam",
+              "sublabel": "13.4M TEU",
+              "label_side": "top"
+            },
+            {
+              "x": 0.15,
+              "y": 0.47,
+              "label": "Los Angeles",
+              "sublabel": "8.6M TEU"
+            },
+            {
+              "x": 0.28,
+              "y": 0.4,
+              "label": "New York",
+              "sublabel": "7.8M TEU"
+            },
+            {
+              "x": 0.6,
+              "y": 0.52,
+              "label": "Jebel Ali",
+              "sublabel": "14.5M TEU",
+              "label_side": "bottom"
+            }
+          ],
+          "arcs": [
+            {
+              "from": 0,
+              "to": 3
+            },
+            {
+              "from": 1,
+              "to": 2
+            },
+            {
+              "from": 0,
+              "to": 1,
+              "tone": "accent_2"
+            },
+            {
+              "from": 2,
+              "to": 4,
+              "tone": "accent_2"
+            }
+          ],
+          "region_label": "Schematic · not to scale"
+        }
+      },
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": null
+    },
+    {
+      "id": "b14",
+      "start_frame": 1068,
+      "duration_frames": 102,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "bullet_list",
+        "props": {
+          "kicker": "Why the box won",
+          "title": "Three quiet advantages",
+          "items": [
+            {
+              "text": "One size, every mode",
+              "detail": "Ship, rail and truck share a single standard"
+            },
+            {
+              "text": "Sealed at the factory",
+              "detail": "Theft and damage fell sharply"
+            },
+            {
+              "text": "Cranes, not crews",
+              "detail": "A ship turns around in a day, not a week"
+            }
+          ]
+        }
+      },
+      "overlay": null,
+      "transition_in": "hard_cut",
+      "credit": null
+    },
+    {
+      "id": "b15",
+      "start_frame": 1170,
+      "duration_frames": 48,
+      "kind": "video",
+      "src": "demo/harbor-drift.mp4",
+      "camera": {
+        "move": "push_in",
+        "start_scale": 1.0,
+        "end_scale": 1.1,
+        "ease": "easeOut"
+      },
+      "graphic": null,
+      "overlay": null,
+      "transition_in": "dip_to_black",
+      "credit": "Footage: demo clip (procedural)"
+    }
+  ],
+  "captions": [
+    {
+      "start_frame": 15,
+      "end_frame": 141,
+      "text": "In 1956, a converted tanker left Newark with 58 metal boxes on deck."
+    },
+    {
+      "start_frame": 147,
+      "end_frame": 273,
+      "text": "Today, most of what you own spent part of its life inside one."
+    },
+    {
+      "start_frame": 279,
+      "end_frame": 405,
+      "text": "The idea came from a trucker who hated waiting at the docks."
+    },
+    {
+      "start_frame": 411,
+      "end_frame": 537,
+      "text": "The busiest ports now move tens of millions of boxes a year."
+    },
+    {
+      "start_frame": 543,
+      "end_frame": 669,
+      "text": "And the growth curve barely flinched, even after 2009."
+    },
+    {
+      "start_frame": 675,
+      "end_frame": 801,
+      "text": "One standard, a few decades, and distance stopped mattering."
+    },
+    {
+      "start_frame": 807,
+      "end_frame": 933,
+      "text": "Loading costs collapsed almost overnight."
+    },
+    {
+      "start_frame": 939,
+      "end_frame": 1065,
+      "text": "The map of trade was redrawn around a handful of mega-ports."
+    },
+    {
+      "start_frame": 1071,
+      "end_frame": 1197,
+      "text": "So why did the box win so completely?"
+    }
+  ],
+  "burn_in_captions": true,
+  "audio": [
+    {
+      "src": "demo/music-bed.m4a",
+      "start_frame": 0,
+      "volume": 0.6
+    }
+  ]
+}

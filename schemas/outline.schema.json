@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "ArcStage": {
+      "description": "v1.1: the story arc every outline follows, in this order.",
+      "enum": [
+        "cold_open",
+        "stakes",
+        "mystery",
+        "reveal",
+        "escalation",
+        "payoff",
+        "exit"
+      ],
+      "title": "ArcStage",
+      "type": "string"
+    },
+    "OpenLoop": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "opens_in": {
+          "description": "section id",
+          "title": "Opens In",
+          "type": "string"
+        },
+        "closes_in": {
+          "description": "section id",
+          "title": "Closes In",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "opens_in",
+        "closes_in"
+      ],
+      "title": "OpenLoop",
+      "type": "object"
+    },
+    "OutlineSection": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "purpose": {
+          "description": "hook, open loop, escalation, payoff ...",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "beats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Beats",
+          "type": "array"
+        },
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArcStage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.1 arc stage"
+        },
+        "scene": {
+          "default": "",
+          "description": "v1.1: the specific scene, person and moment this section shows",
+          "title": "Scene",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "beats"
+      ],
+      "title": "OutlineSection",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "idea_id": {
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "hook": {
+      "title": "Hook",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/OutlineSection"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "open_loops": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Loops",
+      "type": "array"
+    },
+    "payoff": {
+      "title": "Payoff",
+      "type": "string"
+    },
+    "loops": {
+      "description": "v1.1: structured open loops",
+      "items": {
+        "$ref": "#/$defs/OpenLoop"
+      },
+      "title": "Loops",
+      "type": "array"
+    }
+  },
+  "required": [
+    "idea_id",
+    "hook",
+    "sections",
+    "payoff"
+  ],
+  "title": "Outline",
+  "type": "object"
+}

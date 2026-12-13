@@ -1,0 +1,19 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 274,
+  "params": {
+   "query": "(((text:airliner OR text:airliner OR text__reviews:airliner)(text:cockpit OR text:cockpit OR text__reviews:cockpit)) OR (text:&quot;airliner cockpit&quot; OR text:&quot;airliner cockpit&quot; OR text__reviews:&quot;airliner cockpit&quot;)) AND mediatype:image AND licenseurl:*publicdomain*",
+   "qin": "(airliner cockpit) AND mediatype:(image) AND licenseurl:(*publicdomain*)",
+   "fields": "identifier,title,description,creator,date,year,subject,licenseurl,mediatype,collection,runtime",
+   "wt": "json",
+   "rows": 8,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 0,
+  "start": 0,
+  "docs": []
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "continue": {
+  "iistart": "2013-06-25T19:50:28Z",
+  "continue": "||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 26875150,
+    "ns": 6,
+    "title": "File:Boeing 747-430, Lufthansa AN0242846.jpg",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 369751,
+      "width": 1024,
+      "height": 664,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Boeing_747-430%2C_Lufthansa_AN0242846.jpg/960px-Boeing_747-430%2C_Lufthansa_AN0242846.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 415,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Boeing_747-430%2C_Lufthansa_AN0242846.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Boeing_747-430%2C_Lufthansa_AN0242846.jpg/960px-Boeing_747-430%2C_Lufthansa_AN0242846.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 415,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Boeing_747-430%2C_Lufthansa_AN0242846.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Boeing_747-430%2C_Lufthansa_AN0242846.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Boeing_747-430,_Lufthansa_AN0242846.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/26875150",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2013-06-27 05:26:14",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Boeing 747-430, Lufthansa AN0242846",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "GFDL-1.2|Photos by Konstantin von Wedelstaedt|Images uploaded by F\u00e6|Items with VRTS permission confirmed|Images with infobox aircraft|D-ABTK (aircraft)|Files uploaded in cooperation with blocked accounts|Boeing 747-400 in 2002|Boeing 747-400 of Lufthansa at Frankfurt Airport|June 2002 at Frankfurt Airport|Aircraft in Germany photographed in June 2002",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<div class=\"fn value\">\nKonstantin von Wedelstaedt</div>",
+        "source": "commons-desc-page"
+       },
+       "ImageDescription": {
+        "value": "The second newest 744 in the fleet now wears the name of the city of Kiel, as the last aircraft to be named so is now parked in the desert (D-ABZD).",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2 June 2002",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<ul><li>Gallery page <a rel=\"nofollow\" class=\"external free\" href=\"http://www.airliners.net/photo/Lufthansa/Boeing-747-430/0242846/L\">http://www.airliners.net/photo/Lufthansa/Boeing-747-430/0242846/L</a></li>\n<li>Photo <a rel=\"nofollow\" class=\"external free\" href=\"http://cdn-www.airliners.net/aviation-photos/photos/6/4/8/0242846.jpg\">http://cdn-www.airliners.net/aviation-photos/photos/6/4/8/0242846.jpg</a></li></ul>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "GFDL 1.2",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "GNU Free Documentation License 1.2",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   }
+  ]
+ }
+}

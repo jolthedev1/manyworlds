@@ -1,0 +1,1659 @@
+{
+ "item": {
+  "_version_": 1883243674100301824,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.21125/",
+   "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.21125.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.21125.xml",
+   "http://www.loc.gov/resource/afc2001001.21125.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.21125.ph0001001/",
+   "http://www.loc.gov/resource/afc2001001.21125.pm0001001/",
+   "http://www.loc.gov/resource/afc2001001.21125.pm0002001/"
+  ],
+  "birth_place": "Los Angeles, California",
+  "branch": "Army Air Forces/Corps",
+  "campaigns": [],
+  "caption": "Henry Jimenez, England [10/21/1944]",
+  "collection_number": "AFC/2001/001/21125",
+  "contributor_interviewer": [
+   "cuevas, olivia",
+   "donna jimenez"
+  ],
+  "contributor_names": [
+   "Jimenez, Henry C.",
+   "Cuevas, Olivia",
+   "U.S. House of Representatives/David Dreier",
+   "Dreier, David",
+   "Donna Jimenez"
+  ],
+  "contributor_organization": [
+   "u.s. house of representatives/david dreier"
+  ],
+  "contributor_veteran": [
+   "jimenez, henry c."
+  ],
+  "contributors": [
+   {
+    "cuevas, olivia": "https://www.loc.gov/search/?fa=contributor:cuevas,+olivia&fo=json"
+   },
+   {
+    "donna jimenez": "https://www.loc.gov/search/?fa=contributor:donna+jimenez&fo=json"
+   },
+   {
+    "dreier, david": "https://www.loc.gov/search/?fa=contributor:dreier,+david&fo=json"
+   },
+   {
+    "jimenez, henry c.": "https://www.loc.gov/search/?fa=contributor:jimenez,+henry+c.&fo=json"
+   },
+   {
+    "u.s. house of representatives/david dreier": "https://www.loc.gov/search/?fa=contributor:u.s.+house+of+representatives/david+dreier&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "cuevas, olivia": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:cuevas,+olivia&fo=json"
+   },
+   {
+    "donna jimenez": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:donna+jimenez&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "u.s. house of representatives/david dreier": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:u.s.+house+of+representatives/david+dreier&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "jimenez, henry c.": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:jimenez,+henry+c.&fo=json"
+   }
+  ],
+  "date": "1942",
+  "dates": [
+   {
+    "1942 to 1945": "https://www.loc.gov/search/?dates=1942/1945&fo=json"
+   }
+  ],
+  "description": [
+   "Corporal, Army Air Forces/Corps, World War, 1939-1945 - England; European Theater."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T18:24:55.269Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.21125.xml#veterans-mets-01"
+  ],
+  "format": [
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   },
+   {
+    "software, e-resource": "https://www.loc.gov/search/?fa=original_format:software,+e-resource&fo=json"
+   }
+  ],
+  "gender": "Male",
+  "group": [
+   "veterans-mets-01",
+   "veterans-mets"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/afc2001001.21125/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.21125/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:25/0/default.jpg#h=568&w=426",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:50/0/default.jpg#h=1136&w=852",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:100/0/default.jpg#h=2272&w=1704"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "Los Angeles, California",
+   "branch": "Army Air Forces/Corps",
+   "caption": "Henry Jimenez, England [10/21/1944]",
+   "collection_number": "AFC/2001/001/21125",
+   "contributor_names": [
+    "Jimenez, Henry C.",
+    "Cuevas, Olivia",
+    "U.S. House of Representatives/David Dreier",
+    "Dreier, David",
+    "Donna Jimenez"
+   ],
+   "gender": "Male",
+   "materials": [
+    "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2004)",
+    "Computer File: CD [1 item] -- Electronic file of photograph (collected 2004; 2004-10-21)",
+    "Video: Hi-8/Digital 8 [1 item] -- Oral history interview (collected 2004; 2004)",
+    "Manuscript: Military Papers [1 item] -- Typewritten document (collected 1945-12-27)",
+    "Photograph: Copy photographic print [30 items] -- Photographs (collected 1942-1945)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.21125.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.21125.xml"
+   ],
+   "pow": "Unknown",
+   "race": "Hispanic",
+   "rank": "Corporal",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "Army Air Forces/Corps",
+     "dates_of_service": "1942-1945",
+     "entrance_into_service": "Drafted",
+     "highest_rank": "Corporal",
+     "location_of_service": "England; European Theater",
+     "military_status": "veteran",
+     "unit_of_service": "353rd Fighter Group, 8th Air Force; 418th Bomb Squadron",
+     "war_or_conflict": "World War, 1939-1945"
+    }
+   ],
+   "service_location": "England; European Theater",
+   "state_of_residence_at_time_of_collection_donation": "California",
+   "status": "veteran",
+   "subject_headings": [
+    "Jimenez, Henry C.",
+    "World War, 1939-1945 -- Personal Narratives",
+    "United States. Army Air Forces/Corps."
+   ],
+   "unit": "353rd Fighter Group, 8th Air Force; 418th Bomb Squadron",
+   "war": "World War, 1939-1945"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "england",
+   "california",
+   "european theater"
+  ],
+  "location_home": [
+   "california"
+  ],
+  "location_service": [
+   "england",
+   "european theater"
+  ],
+  "locations": [
+   {
+    "california": "https://www.loc.gov/search/?fa=location:california&fo=json"
+   },
+   {
+    "england": "https://www.loc.gov/search/?fa=location:england&fo=json"
+   },
+   {
+    "european theater": "https://www.loc.gov/search/?fa=location:european+theater&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "california": "https://www.loc.gov/collections/veterans-history/?fa=location_home:california&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "england": "https://www.loc.gov/collections/veterans-history/?fa=location_service:england&fo=json"
+   },
+   {
+    "european theater": "https://www.loc.gov/collections/veterans-history/?fa=location_service:european+theater&fo=json"
+   }
+  ],
+  "materials": [
+   "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2004)",
+   "Computer File: CD [1 item] -- Electronic file of photograph (collected 2004; 2004-10-21)",
+   "Video: Hi-8/Digital 8 [1 item] -- Oral history interview (collected 2004; 2004)",
+   "Manuscript: Military Papers [1 item] -- Typewritten document (collected 1945-12-27)",
+   "Photograph: Copy photographic print [30 items] -- Photographs (collected 1942-1945)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "2005-01-05",
+   "afc/2001/001/21125",
+   "2025-12-16"
+  ],
+  "number_collection": [
+   "afc/2001/001/21125"
+  ],
+  "number_date_created": [
+   "2005-01-05"
+  ],
+  "number_date_modified": [
+   "2025-12-16"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "software, e-resource",
+   "manuscript/mixed material",
+   "personal narrative",
+   "film, video",
+   "photo, print, drawing"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.21125.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.21125.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 5,
+    "title": "hispanic american",
+    "url": "https://www.loc.gov/search/?fa=partof:hispanic+american&fo=json"
+   },
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 182254,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "partof_serving_our_voices": [
+   "hispanic american"
+  ],
+  "pow": "Unknown",
+  "race": "Hispanic",
+  "rank": "Corporal",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 1882,
+    "end": "00:31:22.0",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/mv0001.xml",
+    "height": 480,
+    "id": "id38",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 00:31:22.0",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.21125.mv0001001/",
+    "uuid": "service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/afc2001001_021125_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "Photo Album",
+    "files": 35,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:25/0/default.jpg",
+    "resource_label": "Photos, Photo Album",
+    "type": "photos",
+    "url": "https://www.loc.gov/resource/afc2001001.21125.ph0001001/"
+   },
+   {
+    "caption": "Honorable Discharge Certificate",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0001001/full/pct:25/0/default.jpg",
+    "resource_label": "Official, Honorable Discharge Certificate",
+    "type": "official",
+    "url": "https://www.loc.gov/resource/afc2001001.21125.pm0001001/"
+   },
+   {
+    "caption": "DD-214",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0002001/full/pct:25/0/default.jpg",
+    "resource_label": "Official, DD-214",
+    "type": "official",
+    "url": "https://www.loc.gov/resource/afc2001001.21125.pm0002001/"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.858362,
+  "service_history": [
+   {
+    "branch_of_service": "Army Air Forces/Corps",
+    "dates_of_service": "1942-1945",
+    "entrance_into_service": "Drafted",
+    "highest_rank": "Corporal",
+    "location_of_service": "England; European Theater",
+    "military_status": "veteran",
+    "unit_of_service": "353rd Fighter Group, 8th Air Force; 418th Bomb Squadron",
+    "war_or_conflict": "World War, 1939-1945"
+   }
+  ],
+  "service_location": "England; European Theater",
+  "shard": "01",
+  "shelf_id": "vhp:Jimenez, Henry C.",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "California",
+  "status": "veteran",
+  "subject": [
+   "personal narratives",
+   "world war, 1939-1945",
+   "male",
+   "united states. army air forces/corps",
+   "interview transcript",
+   "418th bomb squadron",
+   "hispanic",
+   "drafted",
+   "veteran",
+   "corporal",
+   "353rd fighter group, 8th air force",
+   "jimenez, henry c.",
+   "world war",
+   "army air forces/corps",
+   "8th air force"
+  ],
+  "subject_branch": [
+   "army air forces/corps"
+  ],
+  "subject_conflict": [
+   "world war, 1939-1945"
+  ],
+  "subject_entrance": [
+   "drafted"
+  ],
+  "subject_format": [
+   "interview transcript"
+  ],
+  "subject_gender": [
+   "male"
+  ],
+  "subject_headings": [
+   "Jimenez, Henry C.",
+   "World War, 1939-1945 -- Personal Narratives",
+   "United States. Army Air Forces/Corps."
+  ],
+  "subject_race": [
+   "hispanic"
+  ],
+  "subject_rank": [
+   "corporal",
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subject_unit": [
+   "353rd fighter group, 8th air force",
+   "418th bomb squadron",
+   "8th air force"
+  ],
+  "subjects": [
+   {
+    "353rd fighter group, 8th air force": "https://www.loc.gov/search/?fa=subject:353rd+fighter+group,+8th+air+force&fo=json"
+   },
+   {
+    "418th bomb squadron": "https://www.loc.gov/search/?fa=subject:418th+bomb+squadron&fo=json"
+   },
+   {
+    "8th air force": "https://www.loc.gov/search/?fa=subject:8th+air+force&fo=json"
+   },
+   {
+    "army air forces/corps": "https://www.loc.gov/search/?fa=subject:army+air+forces/corps&fo=json"
+   },
+   {
+    "corporal": "https://www.loc.gov/search/?fa=subject:corporal&fo=json"
+   },
+   {
+    "drafted": "https://www.loc.gov/search/?fa=subject:drafted&fo=json"
+   },
+   {
+    "hispanic": "https://www.loc.gov/search/?fa=subject:hispanic&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "jimenez, henry c.": "https://www.loc.gov/search/?fa=subject:jimenez,+henry+c.&fo=json"
+   },
+   {
+    "male": "https://www.loc.gov/search/?fa=subject:male&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "united states. army air forces/corps": "https://www.loc.gov/search/?fa=subject:united+states.+army+air+forces/corps&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "world war": "https://www.loc.gov/search/?fa=subject:world+war&fo=json"
+   },
+   {
+    "world war, 1939-1945": "https://www.loc.gov/search/?fa=subject:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "army air forces/corps": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:army+air+forces/corps&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "world war, 1939-1945": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_entrance": [
+   {
+    "drafted": "https://www.loc.gov/collections/veterans-history/?fa=subject_entrance:drafted&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "male": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:male&fo=json"
+   }
+  ],
+  "subjects_race": [
+   {
+    "hispanic": "https://www.loc.gov/collections/veterans-history/?fa=subject_race:hispanic&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "corporal": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:corporal&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "subjects_unit": [
+   {
+    "353rd fighter group, 8th air force": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:353rd+fighter+group,+8th+air+force&fo=json"
+   },
+   {
+    "418th bomb squadron": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:418th+bomb+squadron&fo=json"
+   },
+   {
+    "8th air force": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:8th+air+force&fo=json"
+   }
+  ],
+  "timestamp": "2026-11-30T01:12:00.100Z",
+  "title": "Henry C. Jimenez Collection",
+  "unit": "353rd Fighter Group, 8th Air Force; 418th Bomb Squadron",
+  "url": "https://www.loc.gov/item/afc2001001.21125/",
+  "war": "World War, 1939-1945"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 1882,
+   "end": "00:31:22.0",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 1882,
+      "format": {
+       "bit_rate": "902633",
+       "duration": "1882.752000",
+       "filename": "/service/vhp/0211/021125/afc2001001_021125_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "212429489",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2014-03-01T05:24:46.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "804418",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "1882.647433",
+        "duration_ts": 56479423,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "56423",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2014-03-01T05:24:46.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "94732",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "1882.752000",
+        "duration_ts": 45186048,
+        "index": 1,
+        "nb_frames": "44127",
+        "profile": "HE-AAC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2014-03-01T05:24:46.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/24000"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/afc2001001_021125_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/mv0001.xml",
+   "height": 480,
+   "id": "id38",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 00:31:22.0",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.21125.mv0001001/",
+   "uuid": "service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/afc2001001_021125_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "Photo Album",
+   "files": [
+    [
+     {
+      "height": 2272,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0001001.jp2",
+      "width": 1704
+     },
+     {
+      "height": 2272,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:100/0/default.jpg",
+      "width": 1704
+     },
+     {
+      "height": 1136,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:50/0/default.jpg",
+      "width": 852
+     },
+     {
+      "height": 568,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:25/0/default.jpg",
+      "width": 426
+     },
+     {
+      "caption": "[Front]: Color digital print of Henry Jimenez at time of interview",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 780,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0002001.jp2",
+      "width": 1284
+     },
+     {
+      "height": 780,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0002001/full/pct:100/0/default.jpg",
+      "width": 1284
+     },
+     {
+      "height": 390,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0002001/full/pct:50/0/default.jpg",
+      "width": 642
+     },
+     {
+      "caption": "[Front]: b/w digital print of veteran [bottom row, far right] and several unidentified men standing in front of an airplane",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 498,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0003001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0003001.jp2",
+      "width": 792
+     },
+     {
+      "height": 498,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0003001/full/pct:100/0/default.jpg",
+      "width": 792
+     },
+     {
+      "caption": "[Front]: b/w digital print; on left, a P-51 fighter taxis down a runway; on the right, the nose cone and gun turret on a B-17 bomber",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 762,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0004001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0004001.jp2",
+      "width": 516
+     },
+     {
+      "height": 762,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0004001/full/pct:100/0/default.jpg",
+      "width": 516
+     },
+     {
+      "height": 381,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0004001/full/pct:50/0/default.jpg",
+      "width": 258
+     },
+     {
+      "caption": "[Front]: b/w digital print of veteran [center] and two unidentified men standing on a water break at a beach",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 516,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0005001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0005001.jp2",
+      "width": 792
+     },
+     {
+      "height": 516,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0005001/full/pct:100/0/default.jpg",
+      "width": 792
+     },
+     {
+      "height": 258,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0005001/full/pct:50/0/default.jpg",
+      "width": 396
+     },
+     {
+      "caption": "[Front]: b/w digital print; on left, a C-47 transport on a runway; on the right, Jimenez sitting on the edge of the cockpit of a P-51 fighter",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1074,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0006001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0006001.jp2",
+      "width": 774
+     },
+     {
+      "height": 1074,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0006001/full/pct:100/0/default.jpg",
+      "width": 774
+     },
+     {
+      "height": 537,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0006001/full/pct:50/0/default.jpg",
+      "width": 387
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez, England [10/21/1944]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1062,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0007001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0007001.jp2",
+      "width": 774
+     },
+     {
+      "height": 1062,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0007001/full/pct:100/0/default.jpg",
+      "width": 774
+     },
+     {
+      "height": 531,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0007001/full/pct:50/0/default.jpg",
+      "width": 387
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez and Lagatta, kneeling in front of a quonsett hut [10/22/1944]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 2796,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0008001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0008001.jp2",
+      "width": 1920
+     },
+     {
+      "height": 2796,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0008001/full/pct:100/0/default.jpg",
+      "width": 1920
+     },
+     {
+      "height": 1398,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0008001/full/pct:50/0/default.jpg",
+      "width": 960
+     },
+     {
+      "height": 699,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0008001/full/pct:25/0/default.jpg",
+      "width": 480
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez in uniform",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 426,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0009001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0009001.jp2",
+      "width": 294
+     },
+     {
+      "height": 426,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0009001/full/pct:100/0/default.jpg",
+      "width": 294
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez standing in front of a quonsett hut",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 468,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0010001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0010001.jp2",
+      "width": 312
+     },
+     {
+      "height": 468,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0010001/full/pct:100/0/default.jpg",
+      "width": 312
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez kneeling in front of a door",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 510,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0011001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0011001.jp2",
+      "width": 402
+     },
+     {
+      "height": 510,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0011001/full/pct:100/0/default.jpg",
+      "width": 402
+     },
+     {
+      "caption": "[Front]: b/w digital print of unidentified soldiers standing around a jeep",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 972,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0012001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0012001.jp2",
+      "width": 1752
+     },
+     {
+      "height": 972,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0012001/full/pct:100/0/default.jpg",
+      "width": 1752
+     },
+     {
+      "height": 486,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0012001/full/pct:50/0/default.jpg",
+      "width": 876
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez sitting atop a military vehicle of some kind",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 774,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0013001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0013001.jp2",
+      "width": 516
+     },
+     {
+      "height": 774,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0013001/full/pct:100/0/default.jpg",
+      "width": 516
+     },
+     {
+      "height": 387,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0013001/full/pct:50/0/default.jpg",
+      "width": 258
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 420,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0014001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0014001.jp2",
+      "width": 678
+     },
+     {
+      "height": 420,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0014001/full/pct:100/0/default.jpg",
+      "width": 678
+     },
+     {
+      "caption": "[Front]: b/w digital print; composite photo of a plane taxiing down a runway and a fighter named the Honey III with an unidentified soldier kneeling on the wing",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 420,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0015001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0015001.jp2",
+      "width": 672
+     },
+     {
+      "height": 420,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0015001/full/pct:100/0/default.jpg",
+      "width": 672
+     },
+     {
+      "caption": "[Front]: b/w digital print; composite photo of unidentified soldiers posing with an airplane",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1014,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0016001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0016001.jp2",
+      "width": 750
+     },
+     {
+      "height": 1014,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0016001/full/pct:100/0/default.jpg",
+      "width": 750
+     },
+     {
+      "height": 507,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0016001/full/pct:50/0/default.jpg",
+      "width": 375
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez posing on a C-64",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1122,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0017001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0017001.jp2",
+      "width": 858
+     },
+     {
+      "height": 1122,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0017001/full/pct:100/0/default.jpg",
+      "width": 858
+     },
+     {
+      "height": 561,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0017001/full/pct:50/0/default.jpg",
+      "width": 429
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez in the cockpit of an airplane",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 426,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0018001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0018001.jp2",
+      "width": 678
+     },
+     {
+      "height": 426,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0018001/full/pct:100/0/default.jpg",
+      "width": 678
+     },
+     {
+      "caption": "[Front]: b/w digital print; on the left, two unidentified soldiers pose with a fuel truck; on the right, Henry Jimenez poses on a C-64",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 780,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0019001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0019001.jp2",
+      "width": 1302
+     },
+     {
+      "height": 780,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0019001/full/pct:100/0/default.jpg",
+      "width": 1302
+     },
+     {
+      "height": 390,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0019001/full/pct:50/0/default.jpg",
+      "width": 651
+     },
+     {
+      "caption": "[Front]: b/w digital print of veteran [bottom row, far right] and several unidentified men standing in front of an airplane",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1020,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0020001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0020001.jp2",
+      "width": 660
+     },
+     {
+      "height": 1020,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0020001/full/pct:100/0/default.jpg",
+      "width": 660
+     },
+     {
+      "height": 510,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0020001/full/pct:50/0/default.jpg",
+      "width": 330
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez [1943]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1002,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0021001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0021001.jp2",
+      "width": 672
+     },
+     {
+      "height": 1002,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0021001/full/pct:100/0/default.jpg",
+      "width": 672
+     },
+     {
+      "height": 501,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0021001/full/pct:50/0/default.jpg",
+      "width": 336
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez [center, rear] and unidentified men standing in front of a truck, the open doors of a quonsett behind them",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 516,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0022001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0022001.jp2",
+      "width": 378
+     },
+     {
+      "height": 516,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0022001/full/pct:100/0/default.jpg",
+      "width": 378
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez sitting on the wing of a plane",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 456,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0023001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0023001.jp2",
+      "width": 312
+     },
+     {
+      "height": 456,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0023001/full/pct:100/0/default.jpg",
+      "width": 312
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez in front of a plane",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 516,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0024001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0024001.jp2",
+      "width": 390
+     },
+     {
+      "height": 516,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0024001/full/pct:100/0/default.jpg",
+      "width": 390
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez, the motor pool in the background",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 420,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0025001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0025001.jp2",
+      "width": 300
+     },
+     {
+      "height": 420,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0025001/full/pct:100/0/default.jpg",
+      "width": 300
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez [center] and two unidentified men standing in front of a Mustang",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 984,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0026001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0026001.jp2",
+      "width": 1698
+     },
+     {
+      "height": 984,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0026001/full/pct:100/0/default.jpg",
+      "width": 1698
+     },
+     {
+      "height": 492,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0026001/full/pct:50/0/default.jpg",
+      "width": 849
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez [2nd from left] and unidentified men stnading in front of fuel tankers",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 2328,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0027001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0027001.jp2",
+      "width": 2952
+     },
+     {
+      "height": 2328,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0027001/full/pct:100/0/default.jpg",
+      "width": 2952
+     },
+     {
+      "height": 1164,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0027001/full/pct:50/0/default.jpg",
+      "width": 1476
+     },
+     {
+      "height": 582,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0027001/full/pct:25/0/default.jpg",
+      "width": 738
+     },
+     {
+      "height": 291,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0027001/full/pct:12.5/0/default.jpg",
+      "width": 369
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez [kneeling, front] and unidentified men",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 516,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0028001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0028001.jp2",
+      "width": 312
+     },
+     {
+      "height": 516,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0028001/full/pct:100/0/default.jpg",
+      "width": 312
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez in the cockpit of a P-47",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 726,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0029001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0029001.jp2",
+      "width": 468
+     },
+     {
+      "height": 726,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0029001/full/pct:100/0/default.jpg",
+      "width": 468
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez [left] and an unidentified man sitting on a bench",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1692,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0030001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0030001.jp2",
+      "width": 2400
+     },
+     {
+      "height": 1692,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0030001/full/pct:100/0/default.jpg",
+      "width": 2400
+     },
+     {
+      "height": 846,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0030001/full/pct:50/0/default.jpg",
+      "width": 1200
+     },
+     {
+      "height": 423,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0030001/full/pct:25/0/default.jpg",
+      "width": 600
+     },
+     {
+      "caption": "[Front]: b/w digital print of Henry Jimenez [third from left] and unidentified men standing in front of a U.S. Army truck",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 522,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0031001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0031001.jp2",
+      "width": 702
+     },
+     {
+      "height": 522,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0031001/full/pct:100/0/default.jpg",
+      "width": 702
+     },
+     {
+      "height": 261,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0031001/full/pct:50/0/default.jpg",
+      "width": 351
+     },
+     {
+      "caption": "[Front]: b/w digital print of two photos of Jimenez on a P-51",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1140,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0032001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0032001.jp2",
+      "width": 858
+     },
+     {
+      "height": 1140,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0032001/full/pct:100/0/default.jpg",
+      "width": 858
+     },
+     {
+      "height": 570,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0032001/full/pct:50/0/default.jpg",
+      "width": 429
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez [right] and an unidentified man in front of a fuel tanker [1/22/1945]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 1122,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0033001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0033001.jp2",
+      "width": 852
+     },
+     {
+      "height": 1122,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0033001/full/pct:100/0/default.jpg",
+      "width": 852
+     },
+     {
+      "height": 561,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0033001/full/pct:50/0/default.jpg",
+      "width": 426
+     },
+     {
+      "caption": "[Front]: b/w digital print of Jimenez [2nd from left, standing] and unidentified men and an airplane [1/22/1945]",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 516,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0034001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0034001.jp2",
+      "width": 792
+     },
+     {
+      "height": 516,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0034001/full/pct:100/0/default.jpg",
+      "width": 792
+     },
+     {
+      "height": 258,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0034001/full/pct:50/0/default.jpg",
+      "width": 396
+     },
+     {
+      "caption": "[Front]: b/w digital print; at left, Jimenez standing in front of a Piper Cub; at right, an unidentified man inside the cockpit of a P-51 Mustang",
+      "mimetype": "application/json"
+     }
+    ],
+    [
+     {
+      "height": 372,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0035001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0035001.jp2",
+      "width": 528
+     },
+     {
+      "height": 372,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0035001/full/pct:100/0/default.jpg",
+      "width": 528
+     },
+     {
+      "caption": "[Front]: b/w digital print of an airfield, captioned by the veteran: \"working the line\"",
+      "mimetype": "application/json"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:25/0/default.jpg",
+   "resource_label": "Photos, Photo Album",
+   "type": "photos",
+   "url": "https://www.loc.gov/resource/afc2001001.21125.ph0001001/"
+  },
+  {
+   "caption": "Honorable Discharge Certificate",
+   "files": [
+    [
+     {
+      "height": 1323,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/pm0001001.jp2",
+      "width": 1026
+     },
+     {
+      "height": 1323,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0001001/full/pct:100/0/default.jpg",
+      "width": 1026
+     },
+     {
+      "height": 661,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0001001/full/pct:50/0/default.jpg",
+      "width": 513
+     },
+     {
+      "height": 330,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0001001/full/pct:25/0/default.jpg",
+      "width": 256
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0001001/full/pct:25/0/default.jpg",
+   "resource_label": "Official, Honorable Discharge Certificate",
+   "type": "official",
+   "url": "https://www.loc.gov/resource/afc2001001.21125.pm0001001/"
+  },
+  {
+   "caption": "DD-214",
+   "files": [
+    [
+     {
+      "height": 1557,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/pm0002001.jp2",
+      "width": 1170
+     },
+     {
+      "height": 1557,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0002001/full/pct:100/0/default.jpg",
+      "width": 1170
+     },
+     {
+      "height": 778,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0002001/full/pct:50/0/default.jpg",
+      "width": 585
+     },
+     {
+      "height": 389,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0002001/full/pct:25/0/default.jpg",
+      "width": 292
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0002001/full/pct:25/0/default.jpg",
+   "resource_label": "Official, DD-214",
+   "type": "official",
+   "url": "https://www.loc.gov/resource/afc2001001.21125.pm0002001/"
+  }
+ ]
+}

@@ -1,0 +1,432 @@
+{
+ "item": {
+  "_version_": 1731237196158992384,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/2019696356/",
+   "http://www.loc.gov/item/2019696356/",
+   "http://www.loc.gov/pictures/item/2019696356/",
+   "https://www.loc.gov/pictures/collection/matpc/item/2019696356/",
+   "http://www.loc.gov/pictures/collection/matpc/item/2019696356/",
+   "https://hdl.loc.gov/loc.pnp/matpc.03061",
+   "https://hdl.loc.gov/loc.pnp/matpc.03061",
+   "http://www.loc.gov/resource/matpc.03061/",
+   "http://lccn.loc.gov/2019696356"
+  ],
+  "call_number": "LC-M32- 4233 [P&P]",
+  "campaigns": [],
+  "contributor_names": [
+   "American Colony (Jerusalem). Photo Department, photographer"
+  ],
+  "contributors": [
+   {
+    "american colony (jerusalem). photo department": "https://www.loc.gov/search/?fa=contributor:american+colony+%28jerusalem%29.+photo+department&fo=json"
+   }
+  ],
+  "control_number": "",
+  "created": "2020-01-14T09:27:24Z",
+  "created_published": [
+   "[1931 Oct.]"
+  ],
+  "created_published_date": "[1931 Oct.]",
+  "date": "1931-01-01",
+  "dates": [
+   {
+    "1931": "https://www.loc.gov/search/?dates=1931/1931&fo=json"
+   }
+  ],
+  "description": [
+   "1 negative : glass, dry plate ; 5 x 7 in."
+  ],
+  "digital_id": [
+   "matpc 03061 https://hdl.loc.gov/loc.pnp/matpc.03061"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2021-09-01T21:00:02.833Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/matpc/item/2019696356/#matpc",
+   "http://lccn.loc.gov/2019696356#catalog-split-15"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "format_headings": [
+   "Dry plate negatives."
+  ],
+  "genre": [
+   "Dry plate negatives"
+  ],
+  "group": [
+   "matpc",
+   "catalog-split-15",
+   "catalog",
+   "g-eric-edith-matson",
+   "main-catalog-split-15",
+   "main-catalog"
+  ],
+  "hassegments": false,
+  "id": "http://www.loc.gov/item/2019696356/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg#h=150&w=111",
+   "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061t.gif#h=150&w=111",
+   "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061r.jpg#h=640&w=472",
+   "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061v.jpg#h=1024&w=755"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "LC-M32- 4233 [P&P]",
+   "contributors": [
+    "American Colony (Jerusalem). Photo Department, photographer."
+   ],
+   "control_number": "2019696356",
+   "created": "2020-01-14T09:27:24Z",
+   "created_published": "[1931 Oct.]",
+   "created_published_date": "[1931 Oct.]",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=American%20Colony%20%28Jerusalem%29.%20Photo%20Department&co=matpc",
+     "role": "photographer",
+     "title": "American Colony (Jerusalem). Photo Department"
+    }
+   ],
+   "date": "[1931 Oct.]",
+   "digital_id": [
+    "matpc 03061 https://hdl.loc.gov/loc.pnp/matpc.03061"
+   ],
+   "display_offsite": true,
+   "format": [
+    "still image"
+   ],
+   "formats": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=format&q=Dry%20plate%20negatives.&co=matpc",
+     "title": "Dry plate negatives."
+    }
+   ],
+   "genre": [
+    "Dry plate negatives"
+   ],
+   "id": "2019696356",
+   "language": [
+    "eng"
+   ],
+   "link": "https://www.loc.gov/pictures/item/2019696356/",
+   "marc": "https://www.loc.gov/pictures/item/2019696356/marc/",
+   "medium": [
+    "1 negative : glass, dry plate ; 5 x 7 in."
+   ],
+   "medium_brief": "1 negative :",
+   "mediums": [
+    "1 negative : glass, dry plate ; 5 x 7 in."
+   ],
+   "modified": "2020-01-14T09:27:24Z",
+   "notes": [
+    "Title from: Catalogue of photographs & lantern slides ... [1936?]",
+    "Caption continues from catalog: Air route from the sea of Galiliee following the Jordan Valley down to the Dead Sea, Jericho, etc.",
+    "On negative: 8.",
+    "On negative sleeve: 30, 38-41, 52, 88, 31.",
+    "Date from Matson LOT cards.",
+    "General information about the G. Eric and Edith Matson Photograph Collection is available at:  https://hdl.loc.gov/loc.pnp/pp.matpc",
+    "Gift; Episcopal Home; 1978."
+   ],
+   "number_former_id": [
+    "https://www.loc.gov/item/2019696356",
+    "https://www.loc.gov/item/mpc2004004994/PP"
+   ],
+   "other_control_numbers": [
+    "21361238",
+    "mpc2004004994/PP"
+   ],
+   "part_of": "Matson photograph collection",
+   "place": [
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=Israel--Tsema%E1%B8%A5&co=matpc",
+     "longitude": "",
+     "title": "Israel--Tsema\u1e25"
+    }
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+   "reproduction_number": "LC-DIG-matpc-03061 (digital file from original)",
+   "resource_links": [
+    "https://hdl.loc.gov/loc.pnp/matpc.03061"
+   ],
+   "rights_advisory": "No known restrictions on publication. For information see: \"G. Eric and Edith Matson Photograph Collection,\" https://hdl.loc.gov/loc.pnp/res.258.mats",
+   "rights_information": "No known restrictions on publication. For information see: \"G. Eric and Edith Matson Photograph Collection,\" https://hdl.loc.gov/loc.pnp/res.258.mats",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+   "service_medium": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061r.jpg",
+   "sort_date": "1931",
+   "source_collection": [
+    "Matson photograph collection"
+   ],
+   "source_created": "2004-04-08T00:00:00Z",
+   "source_modified": "2020-01-07T13:39:00Z",
+   "subject_headings": [
+    "Passenger quarters.",
+    "Airplanes.",
+    "Israel--Tsema\u1e25.",
+    "Israel--Tsema\u1e25"
+   ],
+   "subjects": [
+    "Passenger quarters",
+    "Airplanes",
+    "Israel--Tsema\u1e25"
+   ],
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+   "title": "Air views of Palestine. Aircrafts etc. of the Imperial Airways Ltd., on the Sea of Galilee and at Semakh. Flying boats's passenger cabin. Luxurious interior"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "library_of_congress_control_number": "2019696356",
+  "link": "https://www.loc.gov/pictures/item/2019696356/",
+  "location": [
+   "israel",
+   "tsema\u1e25"
+  ],
+  "location_city": [
+   "tsema\u1e25"
+  ],
+  "location_country": [
+   "israel"
+  ],
+  "locations": [
+   {
+    "israel": "https://www.loc.gov/search/?fa=location:israel&fo=json"
+   },
+   {
+    "tsema\u1e25": "https://www.loc.gov/search/?fa=location:tsema%E1%B8%A5&fo=json"
+   }
+  ],
+  "locations_city": [
+   {
+    "tsema\u1e25": "https://www.loc.gov/search/?fa=location_city:tsema%E1%B8%A5&fo=json"
+   }
+  ],
+  "locations_country": [
+   {
+    "israel": "https://www.loc.gov/search/?fa=location_country:israel&fo=json"
+   }
+  ],
+  "marc": "https://www.loc.gov/pictures/item/2019696356/marc/",
+  "medium": [
+   "1 negative : glass, dry plate ; 5 x 7 in."
+  ],
+  "medium_brief": "1 negative :",
+  "mime_type": [
+   "image/gif",
+   "image/jpg",
+   "image/tif"
+  ],
+  "modified": "2020-01-14T09:27:24Z",
+  "notes": [
+   "Title from: Catalogue of photographs & lantern slides ... [1936?]",
+   "Caption continues from catalog: Air route from the sea of Galiliee following the Jordan Valley down to the Dead Sea, Jericho, etc.",
+   "On negative: 8.",
+   "On negative sleeve: 30, 38-41, 52, 88, 31.",
+   "Date from Matson LOT cards.",
+   "General information about the G. Eric and Edith Matson Photograph Collection is available at:  https://hdl.loc.gov/loc.pnp/pp.matpc",
+   "Gift; Episcopal Home; 1978."
+  ],
+  "number": [
+   "http://www.loc.gov/item/21361238",
+   "http://www.loc.gov/item/mpc2004004994/pp",
+   "2019696356",
+   "http://www.loc.gov/item/2019696356",
+   "2020-01-07t13:39:00"
+  ],
+  "number_former_id": [
+   "http://www.loc.gov/item/21361238",
+   "http://www.loc.gov/item/mpc2004004994/pp",
+   "http://www.loc.gov/item/2019696356"
+  ],
+  "number_lccn": [
+   "2019696356"
+  ],
+  "number_source_modified": [
+   "2020-01-07t13:39:00"
+  ],
+  "online_format": [
+   "image"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_control_numbers": [
+   "21361238",
+   "mpc2004004994/PP"
+  ],
+  "other_formats": [
+   {
+    "label": "MARCXML Record",
+    "link": "https://lccn.loc.gov/2019696356/marcxml"
+   },
+   {
+    "label": "MODS Record",
+    "link": "https://lccn.loc.gov/2019696356/mods"
+   },
+   {
+    "label": "Dublin Core Record",
+    "link": "https://lccn.loc.gov/2019696356/dc"
+   }
+  ],
+  "partof": [
+   {
+    "count": 22061,
+    "title": "matson (g. eric and edith) photograph collection",
+    "url": "https://www.loc.gov/collections/g-eric-and-edith-matson-photographs/?fo=json"
+   },
+   {
+    "count": 908166,
+    "title": "prints & photographs online catalog (library of congress)",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+%26+photographs+online+catalog+%28library+of+congress%29&fo=json"
+   },
+   {
+    "count": 1163704,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   },
+   {
+    "count": 1903040,
+    "title": "catalog",
+    "url": "https://www.loc.gov/search/?fa=partof:catalog&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=Israel--Tsema%E1%B8%A5&co=matpc",
+    "longitude": "",
+    "title": "Israel--Tsema\u1e25"
+   }
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=matpc&pk=2019696356&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print"
+  ],
+  "reproduction_number": "LC-DIG-matpc-03061 (digital file from original)",
+  "reproductions": [],
+  "resource_links": [
+   "https://hdl.loc.gov/loc.pnp/matpc.03061"
+  ],
+  "resources": [
+   {
+    "caption": "digital file from original",
+    "files": 1,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+    "url": "https://www.loc.gov/resource/matpc.03061/"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/258_mats.html\">G. Eric and Edith Matson Photograph Collection - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on publication. For information see: \"G. Eric and Edith Matson Photograph Collection,\" https://hdl.loc.gov/loc.pnp/res.258.mats",
+  "rights_information": "No known restrictions on publication. For information see: \"G. Eric and Edith Matson Photograph Collection,\" https://hdl.loc.gov/loc.pnp/res.258.mats",
+  "score": 19.481674,
+  "shard": "00",
+  "shelf_id": "LC-M32- 4233 [P&P]",
+  "site": [
+   "pictures",
+   "catalog"
+  ],
+  "sort_date": "1931",
+  "source_collection": "Matson photograph collection",
+  "source_created": "2004-04-08T00:00:00Z",
+  "source_modified": "2020-01-07T13:39:00Z",
+  "subject": [
+   "dry plate negatives",
+   "israel",
+   "tsema\u1e25",
+   "passenger quarters",
+   "airplanes"
+  ],
+  "subject_headings": [
+   "Passenger quarters",
+   "Airplanes",
+   "Israel--Tsema\u1e25"
+  ],
+  "subjects": [
+   {
+    "airplanes": "https://www.loc.gov/search/?fa=subject:airplanes&fo=json"
+   },
+   {
+    "dry plate negatives": "https://www.loc.gov/search/?fa=subject:dry+plate+negatives&fo=json"
+   },
+   {
+    "israel": "https://www.loc.gov/search/?fa=subject:israel&fo=json"
+   },
+   {
+    "passenger quarters": "https://www.loc.gov/search/?fa=subject:passenger+quarters&fo=json"
+   },
+   {
+    "tsema\u1e25": "https://www.loc.gov/search/?fa=subject:tsema%E1%B8%A5&fo=json"
+   }
+  ],
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+  "timestamp": "2022-04-27T05:14:09.574Z",
+  "title": "Air views of Palestine. Aircrafts etc. of the Imperial Airways Ltd., on the Sea of Galilee and at Semakh. Flying boats's passenger cabin. Luxurious interior",
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/2019696356/"
+ },
+ "resources": [
+  {
+   "caption": "digital file from original",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 24890332,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/matpc/03000/03061u.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 4969,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+      "width": 111
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/gif",
+      "size": 18066,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061t.gif",
+      "width": 111
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 51420,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061r.jpg",
+      "width": 472
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 108568,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061v.jpg",
+      "width": 755
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/matpc/03000/03061_150px.jpg",
+   "url": "https://www.loc.gov/resource/matpc.03061/"
+  }
+ ]
+}

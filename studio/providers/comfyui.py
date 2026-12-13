@@ -1,0 +1,178 @@
+"""Self-hosted image generation through ComfyUI (direct server or RunPod serverless worker-comfyui).
+
+    STUDIO_IMAGE=comfyui:<workflow>       e.g. comfyui:qwen2512-t2i
+    COMFYUI_URL=http://127.0.0.1:8188     direct server (private network / SSH tunnel only)
+    RUNPOD_COMFY_ENDPOINT=<endpoint id>   or a RunPod serverless endpoint (key injected by the proxy
+                                          for api.runpod.ai; RUNPOD_API_KEY may be a placeholder)
+    STUDIO_COMFY_USD_PER_IMAGE=0.012      estimate for cost logs (research: $0.003-0.016)
+
+Workflows are versioned files in `workflows/<name>/`: `workflow_api.json` (exported from ComfyUI in
+API format) and `manifest.json` naming the input slots to patch, the output node, and every model
+file with its licence. A workflow whose models aren't all commercially cleared is refused, so a
+research-only checkpoint can't reach production by accident. The generation record carries the
+workflow name and version, so every image can be reproduced.
+
+UNVERIFIED against a live server from this environment (no ComfyUI or RunPod here); request shapes
+follow ComfyUI's server.py (POST /prompt, GET /history/{id}, GET /view) and worker-comfyui's README.
+Security: never expose ComfyUI publicly (no auth); no ComfyUI-Manager, no custom nodes unless vetted.
+"""
+
+from __future__ import annotations
+
+import base64
+import copy
+import json
+import os
+import time
+import urllib.parse
+import urllib.request
+import uuid
+from pathlib import Path
+from typing import Callable
+
+from pydantic import BaseModel, Field
+
+from ..schemas.shotlist import Generation
+from .base import GeneratedMedia, ImageProvider, ProviderNotConfigured
+
+WORKFLOWS = Path(__file__).resolve().parents[2] / "workflows"
+
+
+class ModelFile(BaseModel):
+    file: str
+    licence: str
+    commercial_ok: bool
+    sha256: str = ""
+
+
+class Manifest(BaseModel):
+    name: str
+    version: str
+    purpose: str = ""
+    inputs: dict[str, str] = Field(description="slot -> 'node_id.inputs.field' (prompt, seed, width, height, lora...)")
+    output_node: str
+    models: list[ModelFile]
+    custom_nodes: list[str] = Field(default_factory=list, description="must be empty or vetted")
+    notes: str = ""
+
+
+def load_workflow(name: str, root: Path | None = None) -> tuple[Manifest, dict]:
+    d = (root or WORKFLOWS) / name
+    m = Manifest.model_validate_json((d / "manifest.json").read_text())
+    graph = json.loads((d / "workflow_api.json").read_text())
+    blocked = [f.file for f in m.models if not f.commercial_ok]
+    if blocked:
+        raise ProviderNotConfigured(f"workflow {name}: models not cleared for commercial use: {', '.join(blocked)}")
+    for slot, path in m.inputs.items():
+        node = path.split(".")[0]
+        if node not in graph:
+            raise ValueError(f"workflow {name}: input '{slot}' points at missing node {node}")
+    return m, graph
+
+
+def patch(graph: dict, manifest: Manifest, values: dict) -> dict:
+    g = copy.deepcopy(graph)
+    for slot, v in values.items():
+        if v is None or slot not in manifest.inputs:
+            continue
+        node, _, field = manifest.inputs[slot].split(".", 2)
+        g[node]["inputs"][field] = v
+    return g
+
+
+# ---------------------------------------------------------------- transports
+
+class DirectComfy:
+    """A ComfyUI server reachable on a private address."""
+
+    def __init__(self, url: str, http: Callable | None = None, poll_s: float = 1.5, timeout_s: float = 600):
+        self.url, self.poll_s, self.timeout_s = url.rstrip("/"), poll_s, timeout_s
+        self.http = http or self._http
+
+    def _http(self, method: str, path: str, body: dict | None = None) -> bytes:
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(self.url + path, data=data, method=method,
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.read()
+
+    def run(self, graph: dict, output_node: str) -> list[bytes]:
+        pid = str(uuid.uuid4())  # our id: idempotent resubmits and per-job cancel
+        res = json.loads(self.http("POST", "/prompt", {"prompt": graph, "client_id": "studio", "prompt_id": pid}))
+        if res.get("node_errors"):
+            raise RuntimeError(f"ComfyUI rejected the workflow: {res['node_errors']}")
+        deadline = time.time() + self.timeout_s
+        while time.time() < deadline:
+            hist = json.loads(self.http("GET", f"/history/{pid}"))
+            if pid in hist:
+                entry = hist[pid]
+                if entry.get("status", {}).get("status_str") == "error":
+                    raise RuntimeError(f"ComfyUI job failed: {entry['status'].get('messages')}")
+                imgs = entry.get("outputs", {}).get(output_node, {}).get("images", [])
+                return [self.http("GET", "/view?" + urllib.parse.urlencode(
+                    {"filename": i["filename"], "subfolder": i.get("subfolder", ""), "type": i.get("type", "output")}))
+                    for i in imgs]
+            time.sleep(self.poll_s)
+        self.http("POST", "/interrupt", {"prompt_id": pid})
+        raise TimeoutError("ComfyUI job timed out")
+
+
+class RunPodComfy:
+    """RunPod serverless endpoint running worker-comfyui (images returned base64)."""
+
+    def __init__(self, endpoint: str, http: Callable | None = None):
+        self.endpoint = endpoint
+        self.http = http or self._http
+
+    def _http(self, body: dict) -> dict:
+        req = urllib.request.Request(f"https://api.runpod.ai/v2/{self.endpoint}/runsync", data=json.dumps(body).encode(),
+                                     method="POST", headers={"Content-Type": "application/json", "Authorization":
+                                                             f"Bearer {os.environ.get('RUNPOD_API_KEY', 'proxy-injected')}"})
+        with urllib.request.urlopen(req, timeout=900) as r:
+            return json.loads(r.read())
+
+    def run(self, graph: dict, output_node: str) -> list[bytes]:
+        res = self.http({"input": {"workflow": graph}})
+        if res.get("status") != "COMPLETED":
+            raise RuntimeError(f"RunPod job {res.get('id')}: {res.get('status')} {res.get('error', '')}")
+        out = res.get("output", {})
+        return [base64.b64decode(i["data"]) for i in out.get("images", []) if i.get("type") == "base64"]
+
+
+def transport_from_env():
+    if os.environ.get("RUNPOD_COMFY_ENDPOINT"):
+        return RunPodComfy(os.environ["RUNPOD_COMFY_ENDPOINT"])
+    if os.environ.get("COMFYUI_URL"):
+        return DirectComfy(os.environ["COMFYUI_URL"])
+    raise ProviderNotConfigured("set COMFYUI_URL or RUNPOD_COMFY_ENDPOINT for STUDIO_IMAGE=comfyui:*")
+
+
+# ---------------------------------------------------------------- provider
+
+class ComfyImageProvider(ImageProvider):
+    def __init__(self, workflow: str, *, transport=None, usd_per_image: float | None = None, root: Path | None = None):
+        self.manifest, self.graph = load_workflow(workflow, root)
+        self.transport = transport or transport_from_env()
+        self.usd = usd_per_image if usd_per_image is not None else float(os.environ.get("STUDIO_COMFY_USD_PER_IMAGE", "0.012"))
+        self.name = f"comfyui:{workflow}@{self.manifest.version}"
+
+    def estimate_usd(self, width, height):
+        return self.usd
+
+    def generate(self, prompt, out, *, width, height, seed, negative_prompt=None, style=None, lora=None,
+                 lora_strength=None):
+        g = patch(self.graph, self.manifest, {"prompt": prompt, "negative": negative_prompt, "seed": seed,
+                                              "width": width, "height": height, "lora": lora,
+                                              "lora_strength": lora_strength})
+        images = self.transport.run(g, self.manifest.output_node)
+        if not images:
+            raise RuntimeError(f"{self.name}: no image returned")
+        out = Path(out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(images[0])
+        gen = Generation(provider="comfyui", model=f"{self.manifest.name}@{self.manifest.version}", prompt=prompt,
+                         negative_prompt=negative_prompt, seed=seed,
+                         params={"width": width, "height": height, "style": style, "lora": lora,
+                                 "lora_strength": lora_strength,
+                                 "models": [f"{m.file} ({m.licence})" for m in self.manifest.models]})
+        return GeneratedMedia(out, gen, self.usd)

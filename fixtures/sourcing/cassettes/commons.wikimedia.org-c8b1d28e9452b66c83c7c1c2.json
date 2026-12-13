@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 165082146,
+    "ns": 6,
+    "title": "File:Cockpit of the Bristol Britannia airliner at Aerospace Bristol - geograph.org.uk - 7666726.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "{{Geograph from structured data}}\n[[Category:Charlton Hayes]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

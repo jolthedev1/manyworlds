@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.1",
+  "video_id": "demo-v11-vertical",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_frames": 216,
+  "palette": {
+    "background": "#0E0F12",
+    "surface": "#1A1C22",
+    "text": "#F3F1EA",
+    "muted": "#9A9890",
+    "accent": "#E8B44A",
+    "accent_2": "#4FA3A5",
+    "negative": "#D9614C"
+  },
+  "typography": {
+    "heading": "Caladea, Georgia, 'Times New Roman', serif",
+    "body": "Inter, 'Helvetica Neue', Arial, sans-serif",
+    "numeric": "'Inter Display', Inter, 'Helvetica Neue', Arial, sans-serif"
+  },
+  "beats": [
+    {
+      "id": "n02",
+      "start_frame": 0,
+      "duration_frames": 120,
+      "kind": "image",
+      "src": "demo/harbor.jpg",
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": null,
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": "Illustration: demo asset (procedural)",
+      "backdrop": null,
+      "graphic_overlays": [
+        {
+          "component": "lower_third",
+          "start_frame": 6,
+          "duration_frames": 56,
+          "props": {
+            "title": "Dana Okafor",
+            "subtitle": "Chief Executive · Northwind (fictional)"
+          }
+        },
+        {
+          "component": "number_callout",
+          "start_frame": 52,
+          "duration_frames": null,
+          "props": {
+            "value": 41,
+            "suffix": "%",
+            "label": "fall in spot container rates in ten weeks",
+            "position": "right"
+          }
+        }
+      ],
+      "sync": [
+        {
+          "frame": 72,
+          "event": "land",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "start_frame": 120,
+      "duration_frames": 96,
+      "kind": "graphic",
+      "src": null,
+      "camera": {
+        "move": "static",
+        "start_scale": 1.0,
+        "end_scale": 1.0,
+        "ease": "easeInOut"
+      },
+      "graphic": {
+        "component": "big_number",
+        "props": {
+          "kicker": "Debt maturing",
+          "value": 2.4,
+          "prefix": "$",
+          "suffix": "B",
+          "label": "due within eighteen months",
+          "context": "More than the company's entire market value.",
+          "source": "Illustrative figure"
+        }
+      },
+      "overlay": null,
+      "transition_in": "crossfade",
+      "credit": null,
+      "backdrop": {
+        "kind": "image",
+        "src": "demo/desert.jpg",
+        "dim": 0.68,
+        "blur": 6,
+        "camera": {
+          "move": "pull_out",
+          "start_scale": 1.12,
+          "end_scale": 1.0,
+          "ease": "easeInOut"
+        }
+      },
+      "graphic_overlays": [],
+      "sync": [
+        {
+          "frame": 32,
+          "event": "land",
+          "target": null
+        },
+        {
+          "frame": 32,
+          "event": "hit",
+          "target": null
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start_frame": 8,
+      "end_frame": 118,
+      "text": "Its chief executive had watched spot rates fall forty-one percent in ten weeks.",
+      "words": [
+        {
+          "text": "Its",
+          "start_frame": 8,
+          "end_frame": 15
+        },
+        {
+          "text": "chief",
+          "start_frame": 15,
+          "end_frame": 23
+        },
+        {
+          "text": "executive",
+          "start_frame": 23,
+          "end_frame": 33
+        },
+        {
+          "text": "had",
+          "start_frame": 33,
+          "end_frame": 40
+        },
+        {
+          "text": "watched",
+          "start_frame": 40,
+          "end_frame": 50
+        },
+        {
+          "text": "spot",
+          "start_frame": 50,
+          "end_frame": 57
+        },
+        {
+          "text": "rates",
+          "start_frame": 57,
+          "end_frame": 65
+        },
+        {
+          "text": "fall",
+          "start_frame": 65,
+          "end_frame": 72
+        },
+        {
+          "text": "forty-one",
+          "start_frame": 72,
+          "end_frame": 83
+        },
+        {
+          "text": "percent",
+          "start_frame": 83,
+          "end_frame": 92
+        },
+        {
+          "text": "in",
+          "start_frame": 92,
+          "end_frame": 99
+        },
+        {
+          "text": "ten",
+          "start_frame": 99,
+          "end_frame": 105
+        },
+        {
+          "text": "weeks.",
+          "start_frame": 105,
+          "end_frame": 114
+        }
+      ]
+    },
+    {
+      "start_frame": 128,
+      "end_frame": 214,
+      "text": "Two point four billion dollars, due within eighteen months.",
+      "words": [
+        {
+          "text": "Two",
+          "start_frame": 128,
+          "end_frame": 135
+        },
+        {
+          "text": "point",
+          "start_frame": 135,
+          "end_frame": 144
+        },
+        {
+          "text": "four",
+          "start_frame": 144,
+          "end_frame": 152
+        },
+        {
+          "text": "billion",
+          "start_frame": 152,
+          "end_frame": 162
+        },
+        {
+          "text": "dollars,",
+          "start_frame": 162,
+          "end_frame": 173
+        },
+        {
+          "text": "due",
+          "start_frame": 173,
+          "end_frame": 180
+        },
+        {
+          "text": "within",
+          "start_frame": 180,
+          "end_frame": 189
+        },
+        {
+          "text": "eighteen",
+          "start_frame": 189,
+          "end_frame": 200
+        },
+        {
+          "text": "months.",
+          "start_frame": 200,
+          "end_frame": 210
+        }
+      ]
+    }
+  ],
+  "burn_in_captions": true,
+  "caption_style": "word_highlight",
+  "texture": {
+    "grain": 0.07,
+    "vignette": 0.4,
+    "drift": true,
+    "motion_blur": true
+  },
+  "audio": [
+    {
+      "src": "demo/music-bed.m4a",
+      "start_frame": 0,
+      "volume": 0.5
+    }
+  ]
+}

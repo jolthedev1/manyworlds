@@ -1,0 +1,401 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn710300.ca.archive.org",
+    "dir": "/0/items/NPC-11742"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn710300.ca.archive.org",
+    "dir": "/0/items/NPC-11742"
+   }
+  ]
+ },
+ "created": 1797028193,
+ "d1": "dn801207.us.archive.org",
+ "dir": "/0/items/NPC-11742",
+ "files": [
+  {
+   "name": "NPC-11742.mov",
+   "source": "original",
+   "mtime": "1473298094",
+   "size": "590182387",
+   "md5": "286f8fa132820bbbe4d67d2e5eb1e7d1",
+   "crc32": "1a3deb55",
+   "sha1": "60a7ceb99dd9a0997887ffaa409f509b2cbcfe8f",
+   "format": "QuickTime",
+   "length": "612.51",
+   "height": "720",
+   "width": "1280"
+  },
+  {
+   "name": "NPC-11742.mp4",
+   "source": "derivative",
+   "format": "h.264",
+   "original": "NPC-11742.mov",
+   "mtime": "1473299768",
+   "size": "54109605",
+   "md5": "49c8c252afec7860f8c7f8d58cf16b72",
+   "crc32": "5b42f833",
+   "sha1": "dd48ce31a950d983dff7ffcea95645a107c841ee",
+   "length": "612.51",
+   "height": "360",
+   "width": "640"
+  },
+  {
+   "name": "NPC-11742.ogv",
+   "source": "derivative",
+   "format": "Ogg Video",
+   "original": "NPC-11742.mov",
+   "mtime": "1473300686",
+   "size": "39646169",
+   "md5": "7ad31e0c6ceffe164667ac870aaeca1d",
+   "crc32": "c04ea328",
+   "sha1": "abff2e72caae1993e9229705d3d1ebcbf126971b",
+   "length": "612.48",
+   "height": "300",
+   "width": "532"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298174",
+   "size": "5075",
+   "md5": "a440bf185b0d0f0b5ae78abf432ee653",
+   "crc32": "d4e24982",
+   "sha1": "b333be4a40c6566e970a728e5590aaa37fe2b0ca"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000057.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298186",
+   "size": "5320",
+   "md5": "33f5e5e282b62ade38674799415b29c8",
+   "crc32": "845af148",
+   "sha1": "096cbf433000d10442c4e44de356a29ad3e0be08"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000087.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298197",
+   "size": "6055",
+   "md5": "86e1cdd4f359b4b09d753c3d479cf88b",
+   "crc32": "fe6f1f10",
+   "sha1": "a3d53d88f1c73f18ba11749672d1b62fce99179d"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000117.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298208",
+   "size": "4608",
+   "md5": "627fe040fd5f7ad5f76ed41229fd4fa4",
+   "crc32": "6fafafd7",
+   "sha1": "ddd61806fb228b914cd3a79358162a128a1b1ec3"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000147.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298218",
+   "size": "4005",
+   "md5": "3c374d7527d17dafbde30a3f32597997",
+   "crc32": "87a46374",
+   "sha1": "2d10a575ea6872ca3062beeef2ad659ec7644873"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000177.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298231",
+   "size": "3481",
+   "md5": "4ca8543c51d50f6d3708fca07733c3fc",
+   "crc32": "87170330",
+   "sha1": "495ffb0cee7b3548372bf39e9c836a0cb9933807"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000207.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298243",
+   "size": "2906",
+   "md5": "0ef61dafb767c8a3a6c620366c5d13ac",
+   "crc32": "a4c22d9c",
+   "sha1": "bd7f07c22c9124bbee0e0e49389ffc95b592de41"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000237.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298253",
+   "size": "4061",
+   "md5": "1eb6d7c37e1a64dd3355612393a84888",
+   "crc32": "7cf810aa",
+   "sha1": "d82d855f1f0f7efb6151630b08274b8516090ff6"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000267.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298264",
+   "size": "3268",
+   "md5": "da435df181959cd6c3bfd91792b4343e",
+   "crc32": "6f65a64b",
+   "sha1": "dc0a069c184da751faa23bc2c4b5234c331ec8e7"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000297.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298275",
+   "size": "5568",
+   "md5": "ffb2f21dd18046fedbaa1d116fd8c382",
+   "crc32": "35e356cf",
+   "sha1": "0e7f4cdebf3ca532b6b2b3061abeb38a9953342c"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000327.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298286",
+   "size": "3087",
+   "md5": "d3606d31d13bbe6300bd85f1225ea5eb",
+   "crc32": "be46967a",
+   "sha1": "9cd7b3e7010738ee257f0a0b1705a5f226d6112a"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000357.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298297",
+   "size": "5559",
+   "md5": "06cd566b7b24e77cc8150fbd2de21444",
+   "crc32": "56f960de",
+   "sha1": "021c9fb3a14be6b56477d6fc6ec303ab5fa23b52"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000387.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298309",
+   "size": "2868",
+   "md5": "6f5b4ea604b3457d5492bf3beb4ee5be",
+   "crc32": "eb1931cb",
+   "sha1": "90f87d8c3855b0f6cc64a7892e2f58375901d1ae"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000417.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298319",
+   "size": "2681",
+   "md5": "410b80c93f5ff643503894496ccff6f5",
+   "crc32": "0d899383",
+   "sha1": "73a9a4fac0cc16eb62a669bf0bb1feec36d5f761"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000447.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298328",
+   "size": "4310",
+   "md5": "57787b5e921afb0d5048d4fd03893dc1",
+   "crc32": "9ac0bb96",
+   "sha1": "6fd088dad20acd1471c594c69ed819f711431cc8"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000477.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298339",
+   "size": "4656",
+   "md5": "4ae2698919e51b36e1397be29fbafc71",
+   "crc32": "3a2f2a56",
+   "sha1": "8f334dfecc6a084c0631b270ad362e29ac5b71f1"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000507.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298350",
+   "size": "2435",
+   "md5": "7b5612e9014da059ee26db8084870e10",
+   "crc32": "8bc3e469",
+   "sha1": "aacbc7531d7f46a225d8f9d6ead02595d28ea3ea"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000537.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298360",
+   "size": "3263",
+   "md5": "0fdcc7dd1a3cb662c46a9f79c9697258",
+   "crc32": "2d1fc30a",
+   "sha1": "1c81d89500e34f5dc0050d72a10361022fb991ff"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000567.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298370",
+   "size": "3488",
+   "md5": "9f25d5d2b7652d6e13bbfe6aca8d6be4",
+   "crc32": "98bb79ac",
+   "sha1": "6e1020d404fd502d9c3bd7a2e40541b2dec67e12"
+  },
+  {
+   "name": "NPC-11742.thumbs/NPC-11742_000597.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "NPC-11742.mov",
+   "mtime": "1473298381",
+   "size": "1379",
+   "md5": "d7c08f756727e805579f125fc24cad06",
+   "crc32": "44e9a577",
+   "sha1": "1e78a87fbdbdb8b21a01207510696ee7b58ef88b"
+  },
+  {
+   "name": "NPC-11742_archive.torrent",
+   "source": "metadata",
+   "btih": "5b30c8c86add043f9cc5cbb00d9a09692e8de99f",
+   "mtime": "1772435790",
+   "size": "28210",
+   "md5": "3ad7ad6cc9884a1ce5f13db5aa1bbbb9",
+   "crc32": "fba1f278",
+   "sha1": "1076fe93699ec0fe4fccf01de351d863c051ac6d",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "NPC-11742_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "f7f93610244e5026e5050c8d3829b85d",
+   "summation": "md5"
+  },
+  {
+   "name": "NPC-11742_meta.sqlite",
+   "source": "original",
+   "mtime": "1473298123",
+   "size": "24576",
+   "md5": "69c720a914294b65b20dc3c01e690aad",
+   "crc32": "e1adf989",
+   "sha1": "50ea9f6e1db4166cce4d7af176cefd7f7ec65dbb",
+   "format": "Metadata"
+  },
+  {
+   "name": "NPC-11742_meta.xml",
+   "source": "original",
+   "mtime": "1772435786",
+   "size": "3515",
+   "format": "Metadata",
+   "md5": "1b75ead6dcd45ade323a62dff33d627e",
+   "crc32": "a7583ceb",
+   "sha1": "bbcc567f59bc8839931ddac6d1a9d39648fc196c"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1772421677",
+   "size": "6573",
+   "md5": "9fb7581cf785400d30e700a9c2bb3aa1",
+   "crc32": "e0f9e1f2",
+   "sha1": "56f57c15c90523b1c7f14b9c51284b7e3586b08a",
+   "format": "Item Tile",
+   "rotation": "0"
+  }
+ ],
+ "files_count": 28,
+ "item_last_updated": 1772435791,
+ "item_size": 684079108,
+ "metadata": {
+  "identifier": "NPC-11742",
+  "mediatype": "movies",
+  "collection": [
+   "wwIIarchive",
+   "folkscanomy_history",
+   "folkscanomy"
+  ],
+  "creator": "United States. Navy",
+  "date": "1945",
+  "description": "<div>United States Naval Photographic Center film #11742 \u00a0National Archives description \"1) CU Aviation ordnanceman loading 50 cal. machine gun magazine.2) MS Many aviation ordnancemen loading 50 cal. machine gun.3) MStoCU Destroyer coming alongside.4) MS to CU Transfer of supplies while underway.5) CU Barber shop.6) CU F6F (Cougar) landing and flipping over; several other aircraft approach for landing and flips over (SV).7) AV Smoke columns rising from shore bombing.8) CU Plane captain turning propeller.9) CU Pilot in the cockpit of an F6F.10) HS Jeep upside down on the hangar deck elevator; men using fire hose for fire.11) CU Cougar noses over on landing.12) MS Task Force under air attack; much flak in sky.13) CU-MS F6F lands and is spotted forward on the flight deck.14) MS Planes are spotted aft in preparation for take off.15) LS Japanese plane crosses sky after much anti-aircraft fire; 20 and 40mm tracers are in view.16) LS Japanese plane dives toward the sea aflame.17) LS Sunset as battleship crosses the horizon; aircraft circling and making landings aboard the battleship.18) MS-CU F6F crashes into the island structure on landing.QUALITY: FAIR\" \nNational Archives Identifier: <a href=\"http://research.archives.gov/description/79130\" rel=\"ugc nofollow\">79130</a></div>\n\nAs always, any error or typo is mine and if you enjoy my uploads or if you intend to make $ or otherwise profit from these files, please consider making a donation to a veteran's charity of your choice and/or Archive.org itself. Thanks. :)",
+  "language": "eng",
+  "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "scanner": "Internet Archive HTML5 Uploader 1.6.3",
+  "subject": [
+   "WWII",
+   "World War, 1939-1945",
+   "United States. Navy",
+   "World War II",
+   "Hellcat (Fighter Plane)",
+   "World War, 1939-1945 -- Naval Operations, American",
+   "Kamikaze Pilots -- Japan",
+   "World War, 1939-1945 -- Aerial Operations, American",
+   "United States. -- Navy -- Aviation",
+   "WWII In Color",
+   "Haircut",
+   "USS Hornet (CV-17)",
+   "World War, 1939-1945 -- Aerial Operations, Japanese",
+   "USS Hornet",
+   "Aviation Ground Crews"
+  ],
+  "title": "USS Hornet (CV-17) Flight Deck Activities & Japanese Attack, 1945",
+  "publicdate": "2016-09-08 01:28:15",
+  "uploader": "jillytmd@gmail.com",
+  "addeddate": "2016-09-08 01:28:15",
+  "identifier-access": "http://archive.org/details/NPC-11742",
+  "identifier-ark": "ark:/13960/t4gn32s3h",
+  "repub_state": "4",
+  "year": "1945",
+  "sound": "silent",
+  "color": "color",
+  "runtime": "10:12",
+  "backup_location": "ia906206_11",
+  "ia_orig__runtime": "10 minutes 12 seconds",
+  "collection_added": [
+   "additional_collections",
+   "folkscanomy_history",
+   "folkscanomy"
+  ]
+ },
+ "server": "dn801207.us.archive.org",
+ "simplelists": {
+  "solo_manifest": {
+   "solo_manifest_dn801207": {
+    "sys_changed_by": {
+     "source": "task",
+     "task_id": "5448516248"
+    },
+    "sys_last_changed": "2026-06-18 10:35:17.244639"
+   }
+  }
+ },
+ "solo": true,
+ "uniq": 1137159476,
+ "workable_servers": [
+  "dn801207.us.archive.org"
+ ]
+}

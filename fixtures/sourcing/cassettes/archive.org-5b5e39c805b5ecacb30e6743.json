@@ -1,0 +1,390 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn720304.ca.archive.org",
+    "dir": "/0/items/wall-street-warriors-s-3-e-10-the-final-bell"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn720304.ca.archive.org",
+    "dir": "/0/items/wall-street-warriors-s-3-e-10-the-final-bell"
+   }
+  ]
+ },
+ "created": 1797027844,
+ "d1": "dn600202.us.archive.org",
+ "dir": "/0/items/wall-street-warriors-s-3-e-10-the-final-bell",
+ "files": [
+  {
+   "name": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "source": "original",
+   "mtime": "1592063381",
+   "size": "259288445",
+   "md5": "136010b60de1424e12cdc7fa261ee478",
+   "crc32": "885a7db9",
+   "sha1": "d956689c4d6a76c0083e91fb0384282a03371e46",
+   "format": "MPEG4",
+   "length": "1449.13",
+   "height": "720",
+   "width": "1280"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1613788989",
+   "size": "9288",
+   "md5": "1b60b913b3e33f550fc2e7f38775a5f5",
+   "crc32": "2cd60d16",
+   "sha1": "a43d78132f0d214a2eba65ccfa52268893be2d65",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592063966",
+   "size": "43184",
+   "md5": "19af1d99b9307a3eeb595f6dfcfa0820",
+   "crc32": "2b2cb2fe",
+   "sha1": "9201809d33b0866641df6007391392b3cbc14aae"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000114.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592063995",
+   "size": "62389",
+   "md5": "2f8a7d93210d5321e5613f6cb299de1b",
+   "crc32": "24c49d17",
+   "sha1": "a25a9fdee524dbbc3b0828e937eda86dde60aeef"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000174.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064024",
+   "size": "33624",
+   "md5": "1fde053dcc2b74a2d03f0e9d9922269d",
+   "crc32": "736166e1",
+   "sha1": "35d180dfec2777cdd4723a6807e042ad1932a491"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000236.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064051",
+   "size": "35197",
+   "md5": "0e65e84bedab3a611f2094fc4c29ff28",
+   "crc32": "31841cf1",
+   "sha1": "87b0fa3be504b57bb0dd5978b20c4bd80edeea0c"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000294.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064076",
+   "size": "30372",
+   "md5": "a748670ae7aed32dfe4d760146b11f30",
+   "crc32": "53f6ce4c",
+   "sha1": "72c81b5e8c98c4685a4c01e342448379c7b438bc"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000354.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064103",
+   "size": "58559",
+   "md5": "855dac24c3e827c227f4b8e04e34893b",
+   "crc32": "00efda33",
+   "sha1": "ca8d83d666e58a6a25aa7f147432b86330dbc44c"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000414.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064130",
+   "size": "87291",
+   "md5": "9bb235d9a0097d1e65429c4d4ccad936",
+   "crc32": "2fb3c3e1",
+   "sha1": "d790e65353710269020db6af42ba1fcc2061e3bc"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000475.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064155",
+   "size": "64290",
+   "md5": "e48816365fe81a863146df774724fbf1",
+   "crc32": "55b8ac34",
+   "sha1": "ffc0d4b4bfe900629d85de169c2c72decd89db3f"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000535.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064182",
+   "size": "45659",
+   "md5": "5c8e245a2b203807d4132df8f661798c",
+   "crc32": "73067333",
+   "sha1": "1af6cb50e1c9ddc07e9c72c29ca834c48cfb8483"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000595.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064208",
+   "size": "37915",
+   "md5": "6a582940fce034e33f5bef9ddf9c29fb",
+   "crc32": "384daf53",
+   "sha1": "300a87b02b19ae4ae7272f66f7b5bee2cd5358e1"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000654.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064235",
+   "size": "65463",
+   "md5": "5b12457ee74624bb23f3bea6e0c24a7f",
+   "crc32": "b37a55a1",
+   "sha1": "00ec3f1fff864307f28e9e30c89bc96b1d724b52"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000715.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064263",
+   "size": "59639",
+   "md5": "8d85c3adecca5731e43d847a50fdafa1",
+   "crc32": "6f7b4478",
+   "sha1": "b80ddd7e321d87ad8cd506aabd6399497817eeb5"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000776.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064291",
+   "size": "26596",
+   "md5": "ac805dff1fb4b4f7c0952f4c46763774",
+   "crc32": "b38ba641",
+   "sha1": "cedd1997c70da33f7b7e8ad56e7d2172a0999eb7"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000834.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064315",
+   "size": "47131",
+   "md5": "40261743e64e4a16f1e5e9650c86bbcc",
+   "crc32": "b6a09d2e",
+   "sha1": "0be59fb1470eb752d1d7b355cb9c0e5d87e5cc53"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000894.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064342",
+   "size": "22862",
+   "md5": "15cac5990960aa44a16b6e3fe899d324",
+   "crc32": "3621d8ac",
+   "sha1": "ff7474df848b773f5d780a31c9dc6615ce7e00ea"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_000957.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064369",
+   "size": "40655",
+   "md5": "361ad89c3c56075af1014b1e7aa9c87c",
+   "crc32": "5d47a581",
+   "sha1": "f870a1be09bd8da4db03bcfa44e0f1974a21ef42"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_001014.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064395",
+   "size": "25346",
+   "md5": "785a06716a91334a6f4bb21f452903d7",
+   "crc32": "6b6692b1",
+   "sha1": "0bd7f1ee155f2d31793a0e36ca68657fe5057e9b"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_001074.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064423",
+   "size": "47370",
+   "md5": "2b9e453d66591bc04e3711766e4bd1ff",
+   "crc32": "5d7bf816",
+   "sha1": "2b93052fb87ae3d76e9fba45450546d089cc4999"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_001135.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064451",
+   "size": "23586",
+   "md5": "51217a4f2d4fa8f9cafcb4f7ed84915e",
+   "crc32": "eaa9a947",
+   "sha1": "5befd80643dd632e6f03b1605899e63d171981c2"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_001194.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064479",
+   "size": "30300",
+   "md5": "a235595a0121986d8b76fa272f9a3f1c",
+   "crc32": "7d6226e5",
+   "sha1": "6b6751ae3789036dcf3632c373dba3f6458447dc"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_001255.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064507",
+   "size": "72692",
+   "md5": "906a19cbdc9826e76b1684668af73ce5",
+   "crc32": "34e01f50",
+   "sha1": "a1284b762f2580e6ba23876d610b3ce0d2641650"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_001315.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064535",
+   "size": "45945",
+   "md5": "42705a14cfac8166b4a78b8778412d00",
+   "crc32": "c700a890",
+   "sha1": "2574c74fc7bcbcddb419ada68b5c78dc33f8a572"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_001375.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064562",
+   "size": "56866",
+   "md5": "ba3b9fce0a8d495ef8662b39f7a7ef4c",
+   "crc32": "02be2bcc",
+   "sha1": "bb7ca0c0604a2896ed76af5b7a4e7d5f5623d461"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell.thumbs/Wall Street Warriors S3E10 - The Final Bell_001434.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Wall Street Warriors S3E10 - The Final Bell.mp4",
+   "mtime": "1592064587",
+   "size": "17649",
+   "md5": "08cbc05b181db32930025447fe04c617",
+   "crc32": "3937ffd6",
+   "sha1": "15c9777cbe161a15f786222ec40c378ba8476a0f"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell_archive.torrent",
+   "source": "metadata",
+   "btih": "c5a212d1adf5723ec29f680a630db412bba7ed80",
+   "mtime": "1613788991",
+   "size": "11990",
+   "md5": "0e7d7e3b1c867b63bc0a1eff72995713",
+   "crc32": "577c61e7",
+   "sha1": "535c59fbafcdd04661b2eabd75667215e0e709aa",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "c328de561d14888e383dc3a6c4305efa",
+   "summation": "md5"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell_meta.sqlite",
+   "source": "original",
+   "mtime": "1592063646",
+   "size": "12288",
+   "md5": "2fa419d517c2b84c6a7d3cf06bb677e9",
+   "crc32": "30024738",
+   "sha1": "540baab619e06c75e129001e70ae06868f36e1a5",
+   "format": "Metadata"
+  },
+  {
+   "name": "wall-street-warriors-s-3-e-10-the-final-bell_meta.xml",
+   "source": "original",
+   "mtime": "1780744135",
+   "size": "13286",
+   "md5": "cc2bbff551e78a98654cc936517946da",
+   "crc32": "274e03a2",
+   "sha1": "92d11269a11a70a6919aceba535d009896ef50d0",
+   "format": "Metadata"
+  }
+ ],
+ "files_count": 30,
+ "item_last_updated": 1780744137,
+ "item_size": 260415877,
+ "metadata": {
+  "identifier": "wall-street-warriors-s-3-e-10-the-final-bell",
+  "mediatype": "movies",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "creator": "MOJO HD",
+  "date": "2008-10",
+  "description": "<div><i><b>Wall Street Warriors is a documentary and reality TV series that details the lives of various Wall Street entrepreneurs.</b></i></div><div><i><b><br /></b></i></div><div><i><b>Season 3 was released online only and has 10 episodes. To date, this is the end of the series.<br /></b></i></div><div><i><b><br /></b></i></div><div><i><b>==========</b></i></div><div><i><b><br /></b></i></div><div><i><b>Desperation racks the minds of the floor traders as the markets pass \n10-year lows and whispers of a new \"depression\" sweep over the crowd. \nDoug explains how this is a historic day and he has never seen anything \nlike it before. The mania in the trading pits reaches such intensity \nthat firms are throwing all their staff into the maelstrom.  \nMeanwhile, Rich Tag has lunch with an uber-wealthy investor where they \ntry to figure out what's going on in the market and how they can profit \nfrom it.\nPhil calls his brother, Ken, in Miami.  They discuss what to do about \nthis market and where to put their client's money.  Next, we learn \nPhil's assistant, Beth, is quitting. It's a painful loss for Phil but \nthere are no hard feelings as they part ways. \nKristi and the staff at Think or swim are dealing with this dramatic \nmarket drop and panicked investors.  Things are so bad that no one on \nKristi's staff has had any time off in a long time.\nIn the end, we do a season wrap-up with the whole cast as they discuss \nthe victories and losses of this last dramatic year.  They also try to \nsee into their future and the future of Wall Street.</b></i></div><div><i><b><br /></b></i></div><div><i><b>==========</b></i></div><div><i><b>Wall Street Warriors Where are They Now?</b></i><p class=\"entry-meta\">January 3, 2018 by James Kelly<span class=\"entry-author\"><a href=\"https://pennystockwhizzkid.com/author/jameskelly/\" class=\"entry-author-link\" rel=\"ugc nofollow\"><span class=\"entry-author-name\"></span></a></span><span class=\"entry-comments-link\"></span> </p></div><div><i><b>https://pennystockwhizzkid.com/wall-street-warriors-where-are-they-now/ (retrieved June 13, 2020)</b></i></div><div><i><b><br /></b></i></div><div><span><strong>Season 1</strong></span>\n<h4><br /><u><span><strong></strong></span></u></h4><h4><u><span><strong>Guy De Chimay</strong></span></u></h4>\n<p>Things haven\u2019t been going too well for poor old Guy, pronounced \u201cgee\u201d\n which is an Irish slang word for vagina. The former hedge fund manager \nwas <span style=\"color:#000000;\"><a style=\"color:#000000;\" href=\"http://www.bloomberg.com/news/2011-03-23/money-manager-de-chimay-sentenced-to-3-to-9-years-for-fraud-1-.html\" rel=\"ugc nofollow\">indicted by the SEC</a></span>\n in 2010 for running a Ponzi scheme. He lured in investors by claiming \nhe had links to the Chimay Royal Belgian Family, stealing $7 million \ndollars to pay for his divorce and his expensive lifestyle in the \nHamptons. ($7 million is a small sum in relative to the $20 Billion \nPonzi scheme run by Bernie Madoff). On <span style=\"color:#333333;\">Wall Street Warriors</span>\n he seemed like a smooth operator and was rated in the top five hedge \nfund managers in New York. He also spread a story that he turned $2 \nmillion in $100 million, which now we know was all a load of bullcrap.</p>\n\n<h4><br /><span><strong></strong></span></h4><h4><u><span><strong>Alex Gerchik</strong></span></u></h4>\n<p>Alex\u00a0acted like a big shot on the show, as if he was god\u2019s gift to \nWall Street during the days when even a monkey could make money day \ntrading.\u00a0Gerchik used a simple strategy that involved buying baskets of \nstocks premarket when the S&P gapped down. In 2002, the strategy \nstopped working and apparently Gerchik was never able to consistently \nmake money again.\u00a0He used the reality show\u2019s fame as a platform to\u00a0sell \ntrading courses and has become nothing more than a snake oil salesman. \nCurrently, he is the\u00a0president of the Gerchik & Co, a Forex \nbrokerage company.</p><p><br /></p>\n<h4><u><span><strong>Sandra Navidi</strong></span></u></h4>\n<p>On WSW she worked for Muzinich & Company, an asset management \ncompany where she schmoozed with high net worth clients. When Navidi \nwasn\u2019t closing $500 million dollar deals she was playing polo in the \nHampton\u2019s. Since then she left the position and is currently the CEO of \nBeyondGlobal, an international strategic consultancy firm. Ten years \nlater and Navidi is aging well but still has the same awful hairstyle.</p><p><br /></p>\n<h4><u><span><strong>Timothy Sykes</strong></span></u></h4>\n<p>Tim Sykes was arguably the most controversial character on the show \nand appeared in five out of the six episodes. After the show aired, \nSykes closed his short-biased hedge fund after losing 35% of his fund by\n investing instead of trading. Tim revealed in a blog post that he was \ndrunk during scenes and admitted parts of the show were staged. Example \nthe scene where he kicked over the fan had to be re-shot seven times! \nThe show\u2019s popularity led to thousands of aspiring traders emailing him \nto ask about penny stocks. Sykes started an educational business, \nteaching people how to make money short selling penny stocks. His \nteaching business has been a resounding and sells close to $20 million \nworth of products each year. Take a quick peek at his Instagram account \nand you\u2019ll notice he\u2019s living the life everyone dreams of, posting \nphotos of exotic holidays, stacks of cash and flashy cars to inspire \nstudents.</p><p><br /></p>\n\n<h4><u><span><strong>Bob Nunn</strong></span></u></h4>\n<p>Former marine Bob is an AMEX specialist and all round nice guy, full \nof banter. Fun fact, he once threw a $3,000 PC monitor at someone. \nAccording to his LinkedIn profile, he\u2019s currently working as a Sales and\n Finance Specialist at Motion Kia. Seems like the type of guy I wouldn\u2019t\n mind sharing a beer with.</p>\n<h4><br /><u><span><strong></strong></span></u></h4><h4><u><span><strong>Parker Quillen</strong></span></u></h4>\n<p>Parker is still a hedge fund manager for Quilcap.</p>\n<h4><br /><u><span><strong></strong></span></u></h4><h4><u><span><strong>Jill DiLosa</strong></span></u></h4>\n<p>By the age of 27, Jill made enough money as a hedge fund analyst to \nretire, probably the most uninteresting character on the show.</p>\n<h3><br /><span><strong></strong></span></h3><h3><span><strong>Season 2\u00a0</strong></span></h3>\n<h4><br /><span><strong></strong></span></h4><h4><span><strong>Laetitia Vaval</strong></span></h4>\n<p>It turns out Laetitia was actually an actress hired from Craigslist. \nDuring the show, Laetitia was a college graduate looking to start a new \ncareer as a trader. She worked at SMB Capital for a few weeks and then \njoined a Forex broker as an intern. It was pretty obvious from the start\n she didn\u2019t have the potential to become a successful trader due to a \nlack of confidence. Currently, she works as a Project Manager at IOM \u2013 \nUN Migration.</p><p><br /></p>\n<h4><u><span><strong>Brett Hickey</strong></span></u></h4>\n<p>This young slick Canadian ran a private equity fund called Aegis \nCapital. During the show, he was looking to invest in a Caribbean Resort\n and Luxury helicopter service. Aegis Capital shut down, so I doubt \nBrett is driving around in a Ferrari anymore. As of on now Brett is \nstill a keen philanthropist and is a Senior Managing Director at Star \nMountain Capital. Fun fact, Brett\u2019s lawyer emailed me so I had to remove\n what I previously wrote about him.</p><p><br /></p>\n<h4><u><span><strong>Lance Cooley + Jim Ayers</strong></span></u></h4>\n<p>They both worked at Chicago Investment Group as stockbrokers, on WSW \nthey were promoting SNDK to their clients, which ended up a disaster. \nSan Disk plunged from $52 to $5.07 and since has rallied back to $97. \nThese boiler room guys were hands down the most entertaining people in \nthe series. Both have moved on, Lance is a Sales Representative at \nLiberty Mutual Insurance and Jim is Head of Sales at Lombard Street \nResearch.</p>\n<h4><br /><span><strong></strong></span></h4><h4><u><span><strong>Jessica Pearson</strong></span></u></h4>\n<p>Jessica is still a broker/president at Jcot Options. Apart from her \nLinkedin profile, there is virtually zero information about her on the \ninternet.</p>\n<h4><br /><span><strong></strong></span></h4><h4><u><span><strong>Larry Alintoff</strong></span></u></h4>\n<p>Larry was a commodity trader that traded orange juice futures on the \nfloor of the New York stock exchange.\u00a0WSW captured the final days of pit\n traders due to the move to electronic trading. At the moment Larry is \nCIO\u00a0at The Toro Fund.</p><p><br /></p>\n<h3><span><strong>Season 3</strong></span></h3>\n<p>Season 3 was shot in late 2008, but despite its popularity, no TV \nstation was willing to pick it up. <br /></p><br /></div><div>\n<h4><u><span>Ken and Philip Brisard</span></u></h4>\n<p>Stockbrokers Ken and Philip Brisard were the highlights of Season 3. \nThese hustlers ran a small brokerage firm out of a tiny rented office. \nThey liked to dress in flashy suits and act like big shots. In reality, \nthe Brisard brothers had no clue what they were doing. It turns out both\n guys are no longer brokers because FINRA permanently banned them. They \nwere proven guilty of selling unregistered securities to investors.</p><p><br /></p>\n<h4><u><span>Richard Taglianetti</span></u></h4>\n<p>Known as the man with the money, Rich Taglianetti also featured in \nthe first season. His job was to look for undiscovered hedge fund \nmanagers and introduce them to wealthy investors. He had the pleasure of\n meeting former playmate, Natalia Sokolova to discuss investment \nopportunities in Russia and later attempted to recruit her. Taglianetti \nis still a Senior Managing Director at Corinthian Partners LLC.</p><p><br /></p>\n<h4><u><span>Tony Battista</span></u></h4>\n<p>Battista was a floor trader on the CBOE for 22 years and is a highly \nregarded options trader. During the filming, he was an instructor for \nThinkorswim, educating and recruiting new customers. The Italian \nAmerican is now co-host of Tastytrade with Tom Sinsoff (the guy who \nnever takes off that grey hat).</p></div><div><i><b><br /></b></i></div><div><i><b><br /></b></i></div>",
+  "language": "eng",
+  "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "scanner": "Internet Archive HTML5 Uploader 1.6.4",
+  "subject": "Wall Street",
+  "title": "Wall Street Warriors S3E10 - The Final Bell",
+  "uploader": "wswfan@yandex.com",
+  "publicdate": "2020-06-13 15:52:00",
+  "addeddate": "2020-06-13 15:52:00",
+  "curation": "[curator]validator@archive.org[/curator][date]20200613155505[/date][comment]checked for malware[/comment]",
+  "year": "2008",
+  "sound": "sound",
+  "color": "color"
+ },
+ "server": "dn600202.us.archive.org",
+ "simplelists": {
+  "solo_manifest": {
+   "solo_manifest_dn600202": {
+    "sys_changed_by": {
+     "source": "task",
+     "task_id": "5421128791"
+    },
+    "sys_last_changed": "2026-06-06 11:09:04.023255"
+   }
+  }
+ },
+ "solo": true,
+ "uniq": 1153722526,
+ "workable_servers": [
+  "dn600202.us.archive.org"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "Word": {
+      "properties": {
+        "word": {
+          "title": "Word",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0.0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "minimum": 0.0,
+          "title": "End",
+          "type": "number"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "word",
+        "start",
+        "end"
+      ],
+      "title": "Word",
+      "type": "object"
+    }
+  },
+  "description": "words.json: one entry per spoken word, in order.",
+  "properties": {
+    "audio_file": {
+      "title": "Audio File",
+      "type": "string"
+    },
+    "duration": {
+      "title": "Duration",
+      "type": "number"
+    },
+    "words": {
+      "items": {
+        "$ref": "#/$defs/Word"
+      },
+      "title": "Words",
+      "type": "array"
+    },
+    "method": {
+      "description": "e.g. chunked-tts, whisperx",
+      "title": "Method",
+      "type": "string"
+    }
+  },
+  "required": [
+    "audio_file",
+    "duration",
+    "words",
+    "method"
+  ],
+  "title": "WordAlignment",
+  "type": "object"
+}

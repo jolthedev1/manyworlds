@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 145899708,
+    "ns": 6,
+    "title": "File:Cockpit Convair Coronado Luzern.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "=={{int:filedesc}}==\n{{Information\n|description={{fr|1=Vue du poste de pilotage du Conver 990 Coronado du Mus\u00e9e des Transports de Suisse \u00e0 Luzern.}}\n{{en|1=Convair 990 Coronado HB-ICC cockpit at the Swiss Museum of Transport in Luzern.}}\n|date=2022-12-06 12:04:26\n|source={{own}}\n|author=[[User:Emdx|Emdx]]\n|permission=\n|other versions=\n}}\n{{Location|47.052458|8.336506}}\n\n=={{int:license-header}}==\n{{self|cc-by-4.0}}\n\n[[Category:Convair CV-990 at Verkehrshaus]]\n[[Category:Cockpits of Convair airliners]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

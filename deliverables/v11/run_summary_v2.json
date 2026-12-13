@@ -1,0 +1,290 @@
+{
+  "video": "/home/user/studio/runs/airlines_v2/videos/biz-0001/biz-0001.mp4",
+  "contact_sheet": "/home/user/studio/runs/airlines_v2/videos/biz-0001/contact_sheet.jpg",
+  "contact_sheet_beats": "/home/user/studio/runs/airlines_v2/videos/biz-0001/contact_sheet_beats.jpg",
+  "captions_srt": "/home/user/studio/runs/airlines_v2/videos/biz-0001/captions.srt",
+  "duration_s": 86.58,
+  "beats": 31,
+  "voice": {
+    "provider": "espeak-ng",
+    "method": "espeak-ng:line+syllable-weight",
+    "test_only": true
+  },
+  "qc_passed": true,
+  "qc_issues": [
+    {
+      "check": "shot_variety",
+      "severity": "minor",
+      "message": "26/31 beats are ai_still",
+      "send_back_to": "shot_list",
+      "beat_id": null,
+      "at_seconds": null
+    }
+  ],
+  "qc_metrics": {
+    "duration_s": 86.571,
+    "lufs": -14.38,
+    "true_peak": -0.96,
+    "visual_changes_per_min": 29.8,
+    "share_text_card": 0.0,
+    "share_graphic": 0.186,
+    "share_composited_graphic": 0.186,
+    "share_real_media": 0.0,
+    "share_stylized": 0.814,
+    "slide_frame_share": 0.049,
+    "dead_frames": 2.0,
+    "dead_runs": 2.0,
+    "longest_dead_s": 0.25,
+    "relevance_mean": -1.0
+  },
+  "relevance_run": false,
+  "watchability": "not run (needs credentials and reference videos)",
+  "sound": {
+    "music": [
+      [
+        "tense",
+        0.0,
+        15.39
+      ],
+      [
+        "tense",
+        15.39,
+        27.39
+      ],
+      [
+        "curious",
+        27.39,
+        34.56
+      ],
+      [
+        "reveal",
+        34.56,
+        47.0
+      ],
+      [
+        "drive",
+        47.0,
+        65.84
+      ],
+      [
+        "resolve",
+        65.84,
+        86.58
+      ]
+    ],
+    "sfx": [
+      [
+        "whoosh",
+        1.73,
+        "c02 crossfade"
+      ],
+      [
+        "whoosh",
+        9.53,
+        "c04 crossfade"
+      ],
+      [
+        "riser",
+        12.99,
+        "into act stakes"
+      ],
+      [
+        "whoosh",
+        15.14,
+        "s01 whip"
+      ],
+      [
+        "sub_drop",
+        15.39,
+        "act stakes lands"
+      ],
+      [
+        "riser",
+        24.99,
+        "into act mystery"
+      ],
+      [
+        "sub_drop",
+        27.39,
+        "act mystery lands"
+      ],
+      [
+        "riser",
+        32.16,
+        "into act reveal"
+      ],
+      [
+        "sub_drop",
+        34.56,
+        "act reveal lands"
+      ],
+      [
+        "hit",
+        42.06,
+        "r02 reveal"
+      ],
+      [
+        "riser",
+        44.6,
+        "into act escalation"
+      ],
+      [
+        "hit",
+        45.78,
+        "r03 reveal"
+      ],
+      [
+        "sub_drop",
+        47.0,
+        "act escalation lands"
+      ],
+      [
+        "whoosh",
+        49.68,
+        "e04 whip"
+      ],
+      [
+        "whoosh",
+        58.51,
+        "e07a crossfade"
+      ],
+      [
+        "riser",
+        63.44,
+        "into act payoff"
+      ],
+      [
+        "whoosh",
+        65.59,
+        "p01 crossfade"
+      ],
+      [
+        "sub_drop",
+        65.84,
+        "act payoff lands"
+      ],
+      [
+        "hit",
+        73.34,
+        "p03 reveal"
+      ],
+      [
+        "whoosh",
+        76.63,
+        "p04 crossfade"
+      ],
+      [
+        "hit",
+        82.37,
+        "x02 reveal"
+      ]
+    ],
+    "silences": [
+      [
+        33.8,
+        35.37
+      ]
+    ]
+  },
+  "cost_usd": 0.0,
+  "cost_breakdown": [
+    {
+      "agent": "generation",
+      "provider": "placeholder",
+      "model": "stand-in-plate-horizon",
+      "unit": "image",
+      "quantity": 22.0,
+      "usd": 0.0,
+      "calls": 22
+    },
+    {
+      "agent": "generation",
+      "provider": "placeholder",
+      "model": "stand-in-plate-interior",
+      "unit": "image",
+      "quantity": 9.0,
+      "usd": 0.0,
+      "calls": 9
+    },
+    {
+      "agent": "voice_director",
+      "provider": "espeak-ng",
+      "model": "espeak-ng-en-us",
+      "unit": "seconds",
+      "quantity": 86.58,
+      "usd": 0.0,
+      "calls": 1
+    }
+  ],
+  "route": {
+    "est_usd": 0.0,
+    "downgraded": []
+  },
+  "asset_log": [
+    "c01: no stock match for 'rows of grounded airliners parked in desert storage at dusk, no logos, no text'; trying fallback ['ai_still']",
+    "c02: no stock match for 'aerial view of airliners packed wingtip to wingtip on a desert airfield, no logos, no text'; trying fallback ['ai_still']",
+    "c03: no stock match for 'empty airport terminal at night, dark departure board, no logos, no text'; trying fallback ['ai_still']",
+    "c04: no stock match for 'glass office towers at night with a lit trading floor, no logos, no text'; trying fallback ['ai_still']",
+    "c05: backdrop no stock match for 'dim boardroom table with loan papers under a desk lamp at night, no logos, no text'",
+    "s01: no stock match for 'wide dim aircraft hangar with a parked airliner, no logos, no text'; trying fallback ['ai_still']",
+    "s02: no stock match for 'extreme close-up of jet engine fan blades, no logos, no text'; trying fallback ['ai_still']",
+    "s03: no stock match for 'runway approach lights at dusk, no logos, no text'; trying fallback ['ai_still']",
+    "s04: no stock match for 'jet engine wrapped in a protective cover inside a dim hangar, no logos, no text'; trying fallback ['ai_still']",
+    "s05: no stock match for 'runway at night with lights receding into darkness, no logos, no text'; trying fallback ['ai_still']",
+    "m01: no stock match for 'close-up of hands holding a paper boarding pass at an airport gate, no logos, no text'; trying fallback ['ai_still']",
+    "m03: backdrop no stock match for 'folded newspapers on a desk in morning light, no logos, no text'",
+    "r03: backdrop no stock match for 'blurred trading screens in a dark room, no logos, no text'",
+    "e01: no stock match for 'busy airport gate with travellers, motion blur, no logos, no text'; trying fallback ['ai_still']",
+    "e02: no stock match for 'glowing card payment terminal close-up, no logos, no text'; trying fallback ['ai_still']",
+    "e03: no stock match for 'smartphone wallet screen over a passport, close-up, no logos, no text'; trying fallback ['ai_still']",
+    "e04: no stock match for 'busy departures hall wide shot with travellers, no logos, no text'; trying fallback ['ai_still']",
+    "e06: no stock match for 'credit card tapped on a payment reader, close-up, no logos, no text'; trying fallback ['ai_still']",
+    "e07a: no stock match for 'night airport apron with a taxiing airliner, lights reflecting on wet tarmac, no logos, no text'; trying fallback ['ai_still']",
+    "e07: backdrop no stock match for 'night airport apron with aircraft lights, bokeh, no logos, no text'",
+    "p01: no stock match for 'airliner cockpit at night on approach through rain, instrument glow, no logos, no text'; trying fallback ['ai_still']",
+    "p02: no stock match for 'fuel truck refuelling an airliner at night, no logos, no text'; trying fallback ['ai_still']",
+    "p04: no stock match for 'rows of parked airliners at dawn, warm sunrise light, no logos, no text'; trying fallback ['ai_still']",
+    "x01: no stock match for 'airplane cabin aisle as passengers board, warm light, no logos, no text'; trying fallback ['ai_still']"
+  ],
+  "timings_s": {
+    "voice": 1.6,
+    "shot_list": 0.0,
+    "assets": 147.8,
+    "render": 492.1,
+    "total": 696.7
+  },
+  "state": "review",
+  "final_types": {
+    "c01": "ai_still",
+    "c02": "ai_still",
+    "c03": "ai_still",
+    "c04": "ai_still",
+    "c05": "motion_graphic/document+backdrop",
+    "s01": "ai_still",
+    "s02": "ai_still",
+    "s03": "ai_still",
+    "s04": "ai_still",
+    "s05": "ai_still",
+    "m01": "ai_still",
+    "m02": "ai_still",
+    "m03": "motion_graphic/headline+backdrop",
+    "r01": "ai_still",
+    "r02": "ai_still",
+    "r03": "motion_graphic/ticker+backdrop",
+    "e01": "ai_still",
+    "e02": "ai_still",
+    "e03": "ai_still",
+    "e04": "ai_still",
+    "e05": "ai_still",
+    "e06": "ai_still",
+    "e07a": "ai_still",
+    "e07": "motion_graphic/news_card+backdrop",
+    "p01": "ai_still",
+    "p02": "ai_still",
+    "p03a": "ai_still",
+    "p03": "motion_graphic/route_map+backdrop",
+    "p04": "ai_still",
+    "x01": "ai_still",
+    "x02": "ai_still"
+  }
+}

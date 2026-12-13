@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 170497680,
+    "ns": 6,
+    "title": "File:Southend Airport terminal at night - geograph.org.uk - 7936595.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "{{Geograph from structured data}}\n[[Category:London Southend Airport terminal building]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn710900.ca.archive.org",
+    "dir": "/0/items/rockettomarsdisney1946"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn710900.ca.archive.org",
+    "dir": "/0/items/rockettomarsdisney1946"
+   }
+  ]
+ },
+ "created": 1797029341,
+ "d1": "dn601201.us.archive.org",
+ "dir": "/0/items/rockettomarsdisney1946",
+ "files": [
+  {
+   "name": "Rocket To Mars (Disney 1946).afpk",
+   "source": "derivative",
+   "format": "Columbia Peaks",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577910210",
+   "size": "85440",
+   "md5": "dc109fcfb429ead31925c0c775a41574",
+   "crc32": "27e02f01",
+   "sha1": "931635ff0adcda288dba727130464b7192883c4c"
+  },
+  {
+   "name": "Rocket To Mars (Disney 1946).mp4",
+   "source": "derivative",
+   "format": "h.264",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909773",
+   "size": "41548519",
+   "md5": "95c6fc00a3d0919648fcb9e4f7aa0ce4",
+   "crc32": "aed5b469",
+   "sha1": "3920d63bf9ee2f3ffa4f4fcdada5463c0421dd1d",
+   "length": "403.26",
+   "height": "480",
+   "width": "640"
+  },
+  {
+   "name": "Rocket To Mars (Disney 1946).ogv",
+   "source": "derivative",
+   "format": "Ogg Video",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577910182",
+   "size": "31094960",
+   "md5": "02867789f5f58e23d37749f3baa6135b",
+   "crc32": "5d627e03",
+   "sha1": "c460ffa2a64d88d46425c3454196c397509f7cfa",
+   "length": "403.24",
+   "height": "300",
+   "width": "400"
+  },
+  {
+   "name": "Rocket To Mars (Disney 1946).wmv",
+   "source": "original",
+   "mtime": "1577909062",
+   "size": "74824047",
+   "md5": "d240170d18e4cd780452c637f090c323",
+   "crc32": "9b5a6b90",
+   "sha1": "819cd6822076ddce6cffd7583017329f9ba116c3",
+   "format": "Windows Media",
+   "length": "403.24",
+   "height": "576",
+   "width": "768"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1613639146",
+   "size": "9345",
+   "md5": "44cf9665426946c50e3b132996e160f1",
+   "crc32": "5f6e9e78",
+   "sha1": "e0f9933009e4f67b22a74592ec3bcd4cca19e538",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000001.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909118",
+   "size": "44500",
+   "md5": "8e8356d1b70b9e6574104df4c5495088",
+   "crc32": "87b719a5",
+   "sha1": "ee0740ce6f6b8463c8996159819c871a51c40915"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000059.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909124",
+   "size": "52149",
+   "md5": "33bb2f66922947c869af4a06577c1ccb",
+   "crc32": "53c21dfd",
+   "sha1": "64d8d1991d46b237a1412345cc619a69a46bd233"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000087.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909130",
+   "size": "33044",
+   "md5": "ca5f30e7c84cea64491dbc9e01f7ca23",
+   "crc32": "89460e2c",
+   "sha1": "c2f59c86359f4add1118537ffcfdacfaccef8f97"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000119.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909135",
+   "size": "45070",
+   "md5": "80db1f77c2b65a91d9c1cb67137328f1",
+   "crc32": "2568becc",
+   "sha1": "79ed98b2f0ee328f610dafb1cb093a0f475821b6"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000148.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909141",
+   "size": "23315",
+   "md5": "121643ebc6c926b285d935a9b1e1ed28",
+   "crc32": "2009a672",
+   "sha1": "c3a5c7479d3f7f5b944e80c4336fb19c9022c613"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000178.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909148",
+   "size": "46637",
+   "md5": "47659f5d48d07db59f560f9a0d867b72",
+   "crc32": "2bf9579b",
+   "sha1": "e5917b39d2ee17c64dd9d7b419d560f41ad0649b"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000209.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909154",
+   "size": "32216",
+   "md5": "1f3e6334a8e3fc51b507fafb95bec217",
+   "crc32": "e8718d05",
+   "sha1": "c0e27cd421dd5a2d968501d81ecd5d434a519122"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000238.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909160",
+   "size": "46257",
+   "md5": "0cc4a48e19fb195670ae501987f1806f",
+   "crc32": "6b173120",
+   "sha1": "cf3777d5c18326e19d07db4703838663ac5c8303"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000268.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909166",
+   "size": "38360",
+   "md5": "705441a942432df77b0fdefcace5c541",
+   "crc32": "cf2ff8b7",
+   "sha1": "8893ce571ce16693d50d552150c173eaa5f3106a"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000298.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909172",
+   "size": "40954",
+   "md5": "efd8cfa90a5d0645ac15aa2620e7cac5",
+   "crc32": "b8f01347",
+   "sha1": "6667a11bf399215aaad219d3e544c50f908b0ca0"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000329.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909178",
+   "size": "28324",
+   "md5": "fe8b485b84ea57842b9bf5d170be5d67",
+   "crc32": "94715715",
+   "sha1": "a1e7796229b85884c991fb44061a8bace142ffe4"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000358.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909184",
+   "size": "31972",
+   "md5": "f71dd0182fdc36a63f46243cef2fac34",
+   "crc32": "2755f60a",
+   "sha1": "50a93c9bb817995e4da72f280e3b6c21663845be"
+  },
+  {
+   "name": "rockettomarsdisney1946.thumbs/Rocket To Mars (Disney 1946)_000389.jpg",
+   "source": "derivative",
+   "format": "Thumbnail",
+   "original": "Rocket To Mars (Disney 1946).wmv",
+   "mtime": "1577909190",
+   "size": "39060",
+   "md5": "7ad3c81501cafa2e21e067f1dad65988",
+   "crc32": "efe39deb",
+   "sha1": "936a2cbd3d1c67e351a71fd981ac2ad804b11a96"
+  },
+  {
+   "name": "rockettomarsdisney1946_archive.torrent",
+   "source": "metadata",
+   "btih": "0a23e0c6c2cb9afa504eab14f72e6ba591cf4306",
+   "mtime": "1613639147",
+   "size": "8080",
+   "md5": "fcbb0dc2ef8da15ff357d2be68214a57",
+   "crc32": "8f8aa67d",
+   "sha1": "31c9906c4d93e3afee94a5738f4342f4a1da689e",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "rockettomarsdisney1946_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "d37eddd57742878ab5b097391cc9aff1",
+   "summation": "md5"
+  },
+  {
+   "name": "rockettomarsdisney1946_meta.sqlite",
+   "source": "original",
+   "mtime": "1577909092",
+   "size": "15360",
+   "format": "Metadata",
+   "md5": "fbffc05f6e09b21a855f9ef6ebaae1d2",
+   "crc32": "64db9878",
+   "sha1": "2f4c2efdeed3d27cda9436d1624e90fa1237bb5b"
+  },
+  {
+   "name": "rockettomarsdisney1946_meta.xml",
+   "source": "original",
+   "mtime": "1781382277",
+   "size": "2100",
+   "format": "Metadata",
+   "md5": "3302ff7631d26b74c483062b0adc2e06",
+   "crc32": "7baf4b25",
+   "sha1": "2be18d5921ebde13906d9b415de2c89a2f5502a7"
+  }
+ ],
+ "files_count": 22,
+ "item_last_updated": 1781382279,
+ "item_size": 148089709,
+ "metadata": {
+  "identifier": "rockettomarsdisney1946",
+  "mediatype": "movies",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "creator": "Bill Tytla & Izs\u00f3 Gary",
+  "date": "2020-01-01",
+  "description": "<div>Rocket To Mars is a original remake version on: Popeye The Sailor cartoon in 1946.</div><div><br /></div><div>Original Date was: August 9th, 1946</div><div><br /></div><div>Plot:</div><div>Gary and Adri pay a visit to the Technical Museum, where a jet-propelled spaceship is exhibited. Although visitors are welcomed to tour the inside of the ship, it is apparently fully fueled and has a hair-trigger ignition that has not been disabled. Innocently, Adri starts the engine, and the ship explodes into motion, right through the walls of the building and into the sky. At the last possible moment, Adri grabs a flagstaff at the peak of a skyscraper and saves herself, while Gary is left aboard to rocket into space by himself.\u00a0</div><div><br /></div><div>CAST:</div><div>Izs\u00f3 Gary - Himself \"Just Like The Voice of: Mickey Mouse (peformed by: Walt Disney & Jimmy Macdonald)\"</div><div>Valint Adrienn - Mae Questel \"Just Like The Voice of: Olive Oly)</div><div>Mars Bluto & Radio: Jackson Beck</div>",
+  "language": "eng",
+  "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "scanner": "Internet Archive HTML5 Uploader 1.6.4",
+  "subject": [
+   "disney",
+   "gary",
+   "cartoon"
+  ],
+  "title": "Rocket To Mars (Disney 1946)",
+  "addeddate": "2020-01-01 20:04:22",
+  "uploader": "izsogergo62@gmail.com",
+  "publicdate": "2020-01-01 20:04:47",
+  "curation": "[curator]validator@archive.org[/curator][date]20200101200458[/date][comment]checked for malware[/comment]",
+  "backup_location": "ia907100_26"
+ },
+ "server": "dn601201.us.archive.org",
+ "simplelists": {
+  "solo_manifest": {
+   "solo_manifest_dn601201": {
+    "sys_changed_by": {
+     "source": "task",
+     "task_id": "5436636777"
+    },
+    "sys_last_changed": "2026-06-13 20:24:49.103008"
+   }
+  }
+ },
+ "solo": true,
+ "uniq": 1912308736,
+ "workable_servers": [
+  "dn601201.us.archive.org"
+ ]
+}

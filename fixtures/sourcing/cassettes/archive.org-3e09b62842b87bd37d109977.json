@@ -1,0 +1,121 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn721904.ca.archive.org",
+    "dir": "/0/items/propix.494134087"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn721904.ca.archive.org",
+    "dir": "/0/items/propix.494134087"
+   }
+  ]
+ },
+ "created": 1797029361,
+ "d1": "ia600508.us.archive.org",
+ "d2": "ia800508.us.archive.org",
+ "dir": "/19/items/propix.494134087",
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1640786622",
+   "size": "7583",
+   "md5": "c61bad83acba7235b838937f0048c785",
+   "crc32": "7bbeb5c0",
+   "sha1": "e6c0b47383e246fc4903f36bd81a5d1bd96496d8",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "nicholas-beazley-nb-8-g-trainer_494134087_o.jpg",
+   "source": "original",
+   "mtime": "1640786576",
+   "size": "83012",
+   "md5": "91bb09c5fd2502d33f8e1358ce41fbc5",
+   "crc32": "38179c8c",
+   "sha1": "4418692e69cea70da34a453689465e113c034dcf",
+   "format": "JPEG",
+   "rotation": "0"
+  },
+  {
+   "name": "nicholas-beazley-nb-8-g-trainer_494134087_o_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "nicholas-beazley-nb-8-g-trainer_494134087_o.jpg",
+   "mtime": "1640786632",
+   "size": "16447",
+   "md5": "a7291cf307bd3b0b646a226f9d518564",
+   "crc32": "39bd15d8",
+   "sha1": "ab8f53a6ed2988adca4e9c8b404c81cdbf8c900f"
+  },
+  {
+   "name": "propix.494134087_archive.torrent",
+   "source": "metadata",
+   "btih": "318c6833469242eb3544e068a0f97e0b0648eb87",
+   "mtime": "1640786634",
+   "size": "2060",
+   "md5": "2e24f35bca18df7d054689b95bcc8ad5",
+   "crc32": "23605dec",
+   "sha1": "2683d00faf0e06ec88b25219172a030693fda144",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "propix.494134087_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "440b8a370b3746b8761b6ee0350bb144",
+   "summation": "md5"
+  },
+  {
+   "name": "propix.494134087_meta.sqlite",
+   "source": "original",
+   "mtime": "1640786591",
+   "size": "20480",
+   "md5": "2f81095f2604791e670bfbc4a0d9da49",
+   "crc32": "45ee63a0",
+   "sha1": "a4b25b852bfa0e8e389f8b4c4f61a32030c624f0",
+   "format": "Metadata"
+  },
+  {
+   "name": "propix.494134087_meta.xml",
+   "source": "original",
+   "mtime": "1640786587",
+   "size": "938",
+   "md5": "47f2816d4d4d89330f450c573714a44d",
+   "crc32": "8c503bda",
+   "sha1": "39a9fd8cc5df0541b181f574874d69f94bdcc383",
+   "format": "Metadata"
+  }
+ ],
+ "files_count": 7,
+ "item_last_updated": 1640786634,
+ "item_size": 130520,
+ "metadata": {
+  "identifier": "propix.494134087",
+  "collection": "propix",
+  "date": "2004-11-06",
+  "description": "<p> <i>SI Neg. 2000-4187. Date: na.</i>..Rear view of Nicholas-Beazley NB-8-G Trainer (r/n NC542Y) in front of a hangar, caption written on photo reverse, \u02bcnote the aspect ratio\u02bc...Credit: unknown (Smithsonian Institution) </p>",
+  "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "mediatype": "image",
+  "scanner": "Internet Archive Python library 2.0.3",
+  "subject": [
+   "Aircraft",
+   "Air and Space",
+   "Smithsonian",
+   "Probably Public Domain"
+  ],
+  "title": "NICHOLAS-BEAZLEY NB-8-G TRAINER",
+  "uploader": "carl@media.org",
+  "publicdate": "2021-12-29 14:03:07",
+  "addeddate": "2021-12-29 14:03:07"
+ },
+ "server": "ia600508.us.archive.org",
+ "uniq": 1418336543,
+ "workable_servers": [
+  "ia600508.us.archive.org",
+  "ia800508.us.archive.org"
+ ]
+}

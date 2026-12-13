@@ -1,0 +1,711 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 45502817,
+    "ns": 6,
+    "title": "File:Controle voor luchtverkeer-520070.ogv",
+    "index": 2,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 24117238,
+      "width": 768,
+      "height": 576,
+      "duration": 134.19102040816327,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Controle_voor_luchtverkeer-520070.ogv/500px-Controle_voor_luchtverkeer-520070.ogv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 480,
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Controle_voor_luchtverkeer-520070.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Controle_voor_luchtverkeer-520070.ogv",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/45502817",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2015-12-08 12:11:56",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Controle voor luchtverkeer; Weeknummer 72-20",
+        "source": "commons-desc-page"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Air traffic control|Artworks without Wikidata item|Unsupported object|Artworks with known accession number|Media from Open Beelden|Ogv videos|GWToolset Batch Upload|SVupload122015|Video display resolution 768 x 576|Videos of Boeing 747|Videos of airliners",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)",
+        "source": "commons-desc-page"
+       },
+       "ImageDescription": {
+        "value": "Controle voor luchtverkeer; Bioscoopjournaals waarin Nederlandse onderwerpen van een bepaalde week worden gepresenteerd.; Het centrale controlecentrum Eurocontrol voor vliegbewegingen bij vliegveld Beek, van waaruit de vliegbewegingen boven het gebied Brussel worden geregeld. Per telex komen de gegevens binnen, die worden doorgegeven aan de vluchtleiding die over het betrokken gebied gaat. Op beeldschermen worden de vliegtuigen zichtbaar gemaakt. Met beelden van opstijgende en dalende vliegtuigen op Schiphol en piloten in een cockpit.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1 May 1972<div style=\"display: none;\">date QS:P571,+1972-05-01T00:00:00Z/11</div>",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "This media file is from the <a href=\"//commons.wikimedia.org/wiki/Commons:Open_Beelden\" title=\"Commons:Open Beelden\">Open Images project</a>, an initiative from the <a rel=\"nofollow\" class=\"external text\" href=\"https://www.beeldengeluid.nl/index.aspx?ChapterID=8532\">Netherlands Institute for Sound and Vision</a> and <a rel=\"nofollow\" class=\"external text\" href=\"https://www.kl.nl/en\">Kennisland</a>.",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "<div class=\"responsive-license-cc layouttemplate licensetpl\" dir=\"ltr\" lang=\"en\"><div class=\"rlicense-icons\"><span class=\"skin-invert\" typeof=\"mw:File\"><span title=\"w:en:Creative Commons\"><img alt=\"w:en:Creative Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/CC_some_rights_reserved.svg/120px-CC_some_rights_reserved.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"90\" height=\"36\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/CC_some_rights_reserved.svg/250px-CC_some_rights_reserved.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"744\" data-file-height=\"300\"></span></span><br>\n<span class=\"skin-invert\" typeof=\"mw:File\"><span title=\"attribution\"><img alt=\"attribution\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Cc-by_new_white.svg/40px-Cc-by_new_white.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"24\" height=\"24\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Cc-by_new_white.svg/60px-Cc-by_new_white.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"64\" data-file-height=\"64\"></span></span> <span class=\"skin-invert\" typeof=\"mw:File\"><span title=\"share alike\"><img alt=\"share alike\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cc-sa_white.svg/40px-Cc-sa_white.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"24\" height=\"24\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cc-sa_white.svg/60px-Cc-sa_white.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"64\" data-file-height=\"64\"></span></span></div><div class=\"rlicense-text\"><div class=\"rlicense-declaration\">This file is licensed under the <a href=\"https://en.wikipedia.org/wiki/en:Creative_Commons\" class=\"extiw\" title=\"w:en:Creative Commons\">Creative Commons</a> <a href=\"//creativecommons.org/licenses/by-sa/3.0/nl/deed.en\" class=\"extiw\" title=\"creativecommons:by-sa/3.0/nl/deed.en\">Attribution-Share Alike 3.0 Netherlands</a> license.</div><div class=\"rlicense-desc\" style=\"text-align:start;\" lang=\"en\">\n<dl><dd>You are free:\n<ul><li><b>to share</b> \u2013 to copy, distribute and transmit the work</li>\n<li><b>to remix</b> \u2013 to adapt the work</li></ul></dd>\n<dd>Under the following conditions:\n<ul><li><b>attribution</b> \u2013 You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</li>\n<li><b>share alike</b> \u2013 If you remix, transform, or build upon the material, you must distribute your contributions under the <a href=\"https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses\" class=\"extiw\" title=\"ccorg:share-your-work/licensing-considerations/compatible-licenses\">same or compatible license</a> as the original.</li></ul></dd></dl></div><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en</span><span class=\"licensetpl_short\" style=\"display:none;\">CC BY-SA 3.0 nl</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Attribution-Share Alike 3.0 nl</span><span class=\"licensetpl_link_req\" style=\"display:none;\">true</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">true</span></div><div class=\"rlicense-country\"><figure class=\"mw-halign-center mw-image-border noresize\" typeof=\"mw:File\"><span><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Flag_of_the_Netherlands.svg/120px-Flag_of_the_Netherlands.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"90\" height=\"60\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Flag_of_the_Netherlands.svg/250px-Flag_of_the_Netherlands.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"900\" data-file-height=\"600\"></span><figcaption></figcaption></figure></div></div>",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0 nl",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 3.0 nl",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-3.0-nl",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "application/ogg"
+     }
+    ]
+   },
+   {
+    "pageid": 49616762,
+    "ns": 6,
+    "title": "File:Test of the AN-158 in Latin America.webm",
+    "index": 7,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 17124303,
+      "width": 1280,
+      "height": 720,
+      "duration": 184.761,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Test_of_the_AN-158_in_Latin_America.webm/960px-Test_of_the_AN-158_in_Latin_America.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Test_of_the_AN-158_in_Latin_America.webm/1280px-Test_of_the_AN-158_in_Latin_America.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo"
+      },
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Test_of_the_AN-158_in_Latin_America.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Test_of_the_AN-158_in_Latin_America.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49616762",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2016-06-21 08:58:47",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Test of the AN-158 in Latin America",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Files from external sources with reviewed licenses|Videos from YouTube|Videos of 2013|Uploaded with video2commons|Media by Antonov Company|Videos from YouTube by channel (assorted)|Videos of Antonov An-158|CU-T1712 (aircraft)",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Test of the Antonov AN-158 at alpine terrains of Latin America\nThe Antonov AN\u2212158 regional jet is intended to carry up to 99 passengers. It is designed on a basis of AN\u2212148 regional jet. The AN-158 has high commonality with its predecessor, in particular, they have common main systems, engines, cockpit and flight control system, MRO, flight crew training system. Comfort level of these airplanes\u2019 cockpits corresponds to the most modern airliners, their characteristics and safety level meets current and prospective world standards and requirements.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2013-11-18",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<bdi lang=\"en\" dir=\"ltr\"><a href=\"//commons.wikimedia.org/wiki/Commons:YouTube_files\" title=\"Commons:YouTube files\">YouTube</a>: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/watch?v=hGI60hEJELc\"><bdi lang=\"\">\u0412\u0438\u043f\u0440\u043e\u0431\u0443\u0432\u0430\u043d\u043d\u044f \u0410\u043d\u0442\u043e\u043d\u043e\u0432 \u0410\u041d-158 \u0432 \u041b\u0430\u0442\u0438\u043d\u0441\u044c\u043a\u0456\u0439 \u0410\u043c\u0435\u0440\u0438\u0446\u0456/Test of the AN-158 at at Latin America</bdi></a> \u2013 View/save archived versions on <a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/*/https://www.youtube.com/watch?v=hGI60hEJELc\">archive.org</a></bdi>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/channel/UCxFpKbAuDgd3uyun8HhukyA\">Antonov Company</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution 3.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Attribution": {
+        "value": "Antonov Company",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/3.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-3.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 84555748,
+    "ns": 6,
+    "title": "File:NEDERLAND - AMERIKA DOOR DE LUCHT - DE EERSTE KLM VLUCHT AMSTERDAM NEW-YORK-PGM4011882.webm",
+    "index": 4,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 38542579,
+      "width": 720,
+      "height": 576,
+      "duration": 274.021,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/NEDERLAND_-_AMERIKA_DOOR_DE_LUCHT_-_DE_EERSTE_KLM_VLUCHT_AMSTERDAM_NEW-YORK-PGM4011882.webm/500px-NEDERLAND_-_AMERIKA_DOOR_DE_LUCHT_-_DE_EERSTE_KLM_VLUCHT_AMSTERDAM_NEW-YORK-PGM4011882.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 512,
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/NEDERLAND_-_AMERIKA_DOOR_DE_LUCHT_-_DE_EERSTE_KLM_VLUCHT_AMSTERDAM_NEW-YORK-PGM4011882.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:NEDERLAND_-_AMERIKA_DOOR_DE_LUCHT_-_DE_EERSTE_KLM_VLUCHT_AMSTERDAM_NEW-YORK-PGM4011882.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/84555748",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2019-12-02 16:40:38",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "<div class=\"fn\">\nNEDERLAND - AMERIKA DOOR DE LUCHT - DE EERSTE KLM VLUCHT AMSTERDAM NEW-YORK-</div>",
+        "source": "commons-desc-page"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Author died more than 70 years ago public domain images|Artworks without Wikidata item|Unsupported object|Artworks with known accession number|Media from Open Beelden|CC-PD-Mark|GWToolset Batch Upload|Polygoonjournaal in 1946|PH-TAR (aircraft)|PH-TAS (aircraft)|Videos of airplanes|Videos of airliners|Videos of aircraft cabins|SVupload122019",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<div class=\"fn value\">\nPolygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)</div>",
+        "source": "commons-desc-page"
+       },
+       "ImageDescription": {
+        "value": "<div class=\"description\">\nNEDERLAND - AMERIKA DOOR DE LUCHT - DE EERSTE KLM LIJNVLUCHT AMSTERDAM NEW-YORK; Weekjournaal van Polygoon Hollands Nieuws van week 22 uit 1946.; De KLM opent een geregelde luchtdienst tussen Nederland en Amerika. Van Schiphol vertrekt de Douglas DC-4 Skymaster PH-TAR \"Rotterdam\" voor de eerste vlucht naar New York. SHOTS: - adhv prenten en een oude zeekaart wordt de tocht van het schip \"De Halve Maan\" van Nederland naar Amerika en de stichting van de kolonie Nieuw Amsterdam aan de monding van de Hudson in 1609 gevisualiseerd; - vertrek van Schiphol: ext. vliegtuig; gezagvoerder Evert van Dijk praat met KLM-directeur H. Martin; passagiers gaan aan boord, oa Polygoon-cameraman van Neerlands Nieuws; bemanning poseert; vliegtuig stijgt op; - tijdens de vlucht: div. luchtopnames: vliegveld Schiphol, landschap, wolkendek, IJmuiden, Nederlandse en Schotse kustlijn, zonsondergang boven de wolken, Vrijheidsbeeld, hangbrug over baai; wolkenkrabbers; shots van vleugels en motoren met draaiende propellers; int. vliegtuig: bemanning in de cockpit; radioverslaggever praat in microfoon; passagiers in de cabine: praten met elkaar, kijken uit de ramen, krijgen een kop thee geserveerd, slapen wat; - tussenlanding op het vliegveld Prestwick waar het vliegtuig wordt bijgetankt en weer vertrekt; - passagiers verlaten in Amerika het vliegtuig; - tussen alle shots door gemonteerd: vliegshots en landing van een andere Skymaster, de PH-TAS.</div>",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "27 May 1946<div style=\"display: none;\">date QS:P571,+1946-05-27T00:00:00Z/11</div>",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "This media file is from the <a href=\"//commons.wikimedia.org/wiki/Commons:Open_Beelden\" title=\"Commons:Open Beelden\">Open Images project</a>, an initiative from the <a rel=\"nofollow\" class=\"external text\" href=\"https://www.beeldengeluid.nl/index.aspx?ChapterID=8532\">Netherlands Institute for Sound and Vision</a> and <a rel=\"nofollow\" class=\"external text\" href=\"https://www.kl.nl/en\">Kennisland</a>.",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 70 years or fewer</b>.\n</p>\n<hr>\n<span typeof=\"mw:File\"><span><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\">\u00a0Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Jamaica has 95 years, Colombia has 80 years, and Guatemala and Samoa have 75 years. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href=\"https://en.wikipedia.org/wiki/rule_of_the_shorter_term\" class=\"extiw\" title=\"w:rule of the shorter term\">rule of the shorter term</a>. Honduras has a general copyright term of 75 years, but it <i>does</i> implement the rule of the shorter term. Copyright may extend on works created by French who died for France in <a href=\"https://en.wikipedia.org/wiki/World_War_II\" class=\"extiw\" title=\"w:World War II\">World War II</a> (<a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/France\" title=\"Commons:Copyright rules by territory/France\">more information</a>), Russians who served in <a href=\"https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)\" class=\"extiw\" title=\"w:Eastern Front (World War II)\">the Eastern Front of World War II</a> (known as the Great Patriotic War in Russia) and posthumously <a href=\"https://en.wikipedia.org/wiki/Rehabilitation_(Soviet)\" class=\"extiw\" title=\"w:Rehabilitation (Soviet)\">rehabilitated</a> victims of Soviet repressions (<a href=\"//commons.wikimedia.org/wiki/Template:PD-Russia\" title=\"Template:PD-Russia\">more information</a>).</div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 84581109,
+    "ns": 6,
+    "title": "File:Steeds sneller- proefvlucht met de Convair.webm",
+    "index": 5,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 19633874,
+      "width": 768,
+      "height": 576,
+      "duration": 140.019,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Steeds_sneller-_proefvlucht_met_de_Convair.webm/500px-Steeds_sneller-_proefvlucht_met_de_Convair.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 480,
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Steeds_sneller-_proefvlucht_met_de_Convair.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Steeds_sneller-_proefvlucht_met_de_Convair.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/84581109",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2019-12-03 10:27:08",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "<div class=\"fn\">\nSteeds sneller: proefvlucht met de Convair-Weekjournaal van Polygoon Hollands Nieuws van week 51 uit 1948</div>",
+        "source": "commons-desc-page"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Author died more than 70 years ago public domain images|Artworks without Wikidata item|Unsupported object|Media from Open Beelden|CC-PD-Mark|GWToolset Batch Upload|KLM aircraft at Amsterdam Airport Schiphol|Polygoonjournaal in 1948|Convair CV-240 of KLM|Videos of aircraft landings|PD-old missing SDC copyright status|Videos of airliners|SVupload122019",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<div class=\"fn value\">\nPolygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)</div>",
+        "source": "commons-desc-page"
+       },
+       "ImageDescription": {
+        "value": "<div class=\"description\">\nSteeds sneller: proefvlucht met de Convair; De KLM heeft een nieuw passagiersvliegtuig in gebruik genomen, de Convair. SHOTS: - op het platform van Schiphol taxiet een Convair, de PH-TEE, naderbij en stopt; - de bemanning gaat van boord; de gezagvoerder, Van Ulsen, vertelt iets over de prestaties van het vliegtuig; de hoofdinstructeur(?), Sluiter(?), vermeldt technische details; - ext. en int. vliegtuig tijdens vliegtocht en landing; luchtopnames vanuit cockpit tijdens aanvliegen van landingsbaan Schiphol.;</div>",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1 December 1948<div style=\"display: none;\">date QS:P571,+1948-12-01T00:00:00Z/11</div>",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "This media file is from the <a href=\"//commons.wikimedia.org/wiki/Commons:Open_Beelden\" title=\"Commons:Open Beelden\">Open Images project</a>, an initiative from the <a rel=\"nofollow\" class=\"external text\" href=\"https://www.beeldengeluid.nl/index.aspx?ChapterID=8532\">Netherlands Institute for Sound and Vision</a> and <a rel=\"nofollow\" class=\"external text\" href=\"https://www.kl.nl/en\">Kennisland</a>.",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 70 years or fewer</b>.\n</p>\n<hr>\n<span typeof=\"mw:File\"><span><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\">\u00a0Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Jamaica has 95 years, Colombia has 80 years, and Guatemala and Samoa have 75 years. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href=\"https://en.wikipedia.org/wiki/rule_of_the_shorter_term\" class=\"extiw\" title=\"w:rule of the shorter term\">rule of the shorter term</a>. Honduras has a general copyright term of 75 years, but it <i>does</i> implement the rule of the shorter term. Copyright may extend on works created by French who died for France in <a href=\"https://en.wikipedia.org/wiki/World_War_II\" class=\"extiw\" title=\"w:World War II\">World War II</a> (<a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/France\" title=\"Commons:Copyright rules by territory/France\">more information</a>), Russians who served in <a href=\"https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)\" class=\"extiw\" title=\"w:Eastern Front (World War II)\">the Eastern Front of World War II</a> (known as the Great Patriotic War in Russia) and posthumously <a href=\"https://en.wikipedia.org/wiki/Rehabilitation_(Soviet)\" class=\"extiw\" title=\"w:Rehabilitation (Soviet)\">rehabilitated</a> victims of Soviet repressions (<a href=\"//commons.wikimedia.org/wiki/Template:PD-Russia\" title=\"Template:PD-Russia\">more information</a>).</div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 85529903,
+    "ns": 6,
+    "title": "File:De Boeing Stratocruiser voor het eerst op Schiphol-PGM4012053.webm",
+    "index": 6,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 18168779,
+      "width": 768,
+      "height": 576,
+      "duration": 130.058,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/De_Boeing_Stratocruiser_voor_het_eerst_op_Schiphol-PGM4012053.webm/500px-De_Boeing_Stratocruiser_voor_het_eerst_op_Schiphol-PGM4012053.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 480,
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/De_Boeing_Stratocruiser_voor_het_eerst_op_Schiphol-PGM4012053.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:De_Boeing_Stratocruiser_voor_het_eerst_op_Schiphol-PGM4012053.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/85529903",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2020-01-02 09:43:09",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "<div class=\"fn\">\nDe Boeing Stratocruiser voor het eerst op Schiphol-</div>",
+        "source": "commons-desc-page"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Author died more than 70 years ago public domain images|Artworks without Wikidata item|Unsupported object|Artworks with known accession number|Media from Open Beelden|CC-PD-Mark|GWToolset Batch Upload|Polygoonjournaal in 1949|Videos of aircraft landings|Videos of starts in aviation|Videos of airplanes|American Overseas Airlines aircraft at Amsterdam Airport Schiphol|Videos of airliners|Videos of aircraft cabins|Flagship Europe (aircraft)|SVupload01012020",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<div class=\"fn value\">\nPolygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)</div>",
+        "source": "commons-desc-page"
+       },
+       "ImageDescription": {
+        "value": "<div class=\"description\">\nDe Boeing Stratocruiser voor het eerst op Schiphol; Weekjournaal van Polygoon Hollands Nieuws van week 36 uit 1949.; Het 'vlaggeschip' van de American Overseas Airlines, de Boeing 'Stratocruiser', een zeer groot passagiersvliegtuig, bezoekt Schiphol. Met een aantal Nederlandse genodigden maakt het vliegtuig een vlucht boven Nederland. SHOTS: - Vliegtuig staat op het platform; grote publieke belangstelling op een afstandje achter een hek; - shots vliegtuig: oa motoren, vleugelspanwijdte, neus, neuswiel, passagierscabine op bovendek, bar op benedendek, instrumentenpaneel in de cockpit; - genodigden komen aan boord, oa de burgemeester van Amsterdam, A.J. d'Ailly, en de minister van Verkeer en Waterstaat, D.G.W. Spitzen; - vliegtuig taxiet weg, start en landt; - shots tijdens de vliegtocht: passagiers in de cabine; uitzicht uit de ramen op de vleugel tijdens opstijgen; luchtopnames van havenstad en andere grote stad; piloten in de cockpit.</div>",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "29 August 1949<div style=\"display: none;\">date QS:P571,+1949-08-29T00:00:00Z/11</div>",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "This media file is from the <a href=\"//commons.wikimedia.org/wiki/Commons:Open_Beelden\" title=\"Commons:Open Beelden\">Open Images project</a>, an initiative from the <a rel=\"nofollow\" class=\"external text\" href=\"https://www.beeldengeluid.nl/index.aspx?ChapterID=8532\">Netherlands Institute for Sound and Vision</a> and <a rel=\"nofollow\" class=\"external text\" href=\"https://www.kl.nl/en\">Kennisland</a>.",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 70 years or fewer</b>.\n</p>\n<hr>\n<span typeof=\"mw:File\"><span><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\">\u00a0Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Jamaica has 95 years, Colombia has 80 years, and Guatemala and Samoa have 75 years. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href=\"https://en.wikipedia.org/wiki/rule_of_the_shorter_term\" class=\"extiw\" title=\"w:rule of the shorter term\">rule of the shorter term</a>. Honduras has a general copyright term of 75 years, but it <i>does</i> implement the rule of the shorter term. Copyright may extend on works created by French who died for France in <a href=\"https://en.wikipedia.org/wiki/World_War_II\" class=\"extiw\" title=\"w:World War II\">World War II</a> (<a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/France\" title=\"Commons:Copyright rules by territory/France\">more information</a>), Russians who served in <a href=\"https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)\" class=\"extiw\" title=\"w:Eastern Front (World War II)\">the Eastern Front of World War II</a> (known as the Great Patriotic War in Russia) and posthumously <a href=\"https://en.wikipedia.org/wiki/Rehabilitation_(Soviet)\" class=\"extiw\" title=\"w:Rehabilitation (Soviet)\">rehabilitated</a> victims of Soviet repressions (<a href=\"//commons.wikimedia.org/wiki/Template:PD-Russia\" title=\"Template:PD-Russia\">more information</a>).</div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 88212046,
+    "ns": 6,
+    "title": "File:Rondvlucht.webm",
+    "index": 3,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 9116919,
+      "width": 768,
+      "height": 576,
+      "duration": 67.015,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Rondvlucht.webm/500px-Rondvlucht.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 480,
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Rondvlucht.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Rondvlucht.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/88212046",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2020-03-17 14:02:29",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "<div class=\"fn\">\nRondvlucht-PGM4011212</div>",
+        "source": "commons-desc-page"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Author died more than 70 years ago public domain images|Artworks without Wikidata item|Unsupported object|Artworks with known accession number|Media from Open Beelden|CC-PD-Mark|GWToolset Batch Upload|Polygoonjournaal in 1932|PD-old missing SDC copyright status|Videos of airliners|PH-AET (aircraft)|SVupload17032020|PH-AED (aircraft)",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<div class=\"fn value\">\nPolygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)</div>",
+        "source": "commons-desc-page"
+       },
+       "ImageDescription": {
+        "value": "<div class=\"description\">\nRondvlucht; Weekjournaal van Polygoon Hollands Nieuws van week 18 uit 1932.; Rondvlucht boven Nederland. SHOTS: -vliegtuigen: geparkeerd; PH-AET taxiet voorbij; startende motor; -passagiers gaan aan boord en van boord; -gashandles en instrumenten cockpit; -vliegshots: motor en landingsgestel; vliegtuigschaduw; luchtopname Maastricht.</div>",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "25 April 1932<div style=\"display: none;\">date QS:P571,+1932-04-25T00:00:00Z/11</div>",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "This media file is from the <a href=\"//commons.wikimedia.org/wiki/Commons:Open_Beelden\" title=\"Commons:Open Beelden\">Open Images project</a>, an initiative from the <a rel=\"nofollow\" class=\"external text\" href=\"https://www.beeldengeluid.nl/index.aspx?ChapterID=8532\">Netherlands Institute for Sound and Vision</a> and <a rel=\"nofollow\" class=\"external text\" href=\"https://www.kl.nl/en\">Kennisland</a>.",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 70 years or fewer</b>.\n</p>\n<hr>\n<span typeof=\"mw:File\"><span><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\">\u00a0Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Jamaica has 95 years, Colombia has 80 years, and Guatemala and Samoa have 75 years. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href=\"https://en.wikipedia.org/wiki/rule_of_the_shorter_term\" class=\"extiw\" title=\"w:rule of the shorter term\">rule of the shorter term</a>. Honduras has a general copyright term of 75 years, but it <i>does</i> implement the rule of the shorter term. Copyright may extend on works created by French who died for France in <a href=\"https://en.wikipedia.org/wiki/World_War_II\" class=\"extiw\" title=\"w:World War II\">World War II</a> (<a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/France\" title=\"Commons:Copyright rules by territory/France\">more information</a>), Russians who served in <a href=\"https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)\" class=\"extiw\" title=\"w:Eastern Front (World War II)\">the Eastern Front of World War II</a> (known as the Great Patriotic War in Russia) and posthumously <a href=\"https://en.wikipedia.org/wiki/Rehabilitation_(Soviet)\" class=\"extiw\" title=\"w:Rehabilitation (Soviet)\">rehabilitated</a> victims of Soviet repressions (<a href=\"//commons.wikimedia.org/wiki/Template:PD-Russia\" title=\"Template:PD-Russia\">more information</a>).</div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   },
+   {
+    "pageid": 88220852,
+    "ns": 6,
+    "title": "File:Aankomst van de Snip.webm",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 12146363,
+      "width": 720,
+      "height": 576,
+      "duration": 85.057,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Aankomst_van_de_Snip.webm/500px-Aankomst_van_de_Snip.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+      "thumbwidth": 640,
+      "thumbheight": 512,
+      "thumbattribs": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Aankomst_van_de_Snip.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Aankomst_van_de_Snip.webm",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/88220852",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2020-03-17 16:24:02",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "<div class=\"fn\">\nAankomst van de Snip-PGM4011344</div>",
+        "source": "commons-desc-page"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Author died more than 70 years ago public domain images|PH-AIS (aircraft)|Artworks without Wikidata item|Unsupported object|Artworks with known accession number|Media from Open Beelden|CC-PD-Mark|GWToolset Batch Upload|Polygoonjournaal in 1934|Videos of airliners|SVupload17032020",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<div class=\"fn value\">\nPolygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)</div>",
+        "source": "commons-desc-page"
+       },
+       "ImageDescription": {
+        "value": "<div class=\"description\">\nAankomst van de Snip; Weekjournaal van Polygoon Hollands Nieuws van week 51 uit 1934.; KLM-vliegtuig met luchtpost op doorreis naar Nederlands-Indi\u00eb maakt een tussenlanding op het vliegveld Casablanca in Marokko. SHOTS: -Div. shots van driemotorig Fokker vliegtuig PH-AIS: taxiet terwijl mensen meelopen 21'; -div. shots van de bemanning van het vliegtuig: zwaait achter raam van cockpit; verlaat vliegtuig; schudt handen 10'; deelt handtekeningen uit 14'; poseert v\u00f3\u00f3r de Snip 9', ontvangt bloemen 12'; -monteurs vullen onder toezicht van piloten de brandstoftanks in de vleugels 5' 00:13:15 vliegtuigbemanning poseert tegen achtergrond vliegtuig 7; zie Annotaties.</div>",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "17 December 1934<div style=\"display: none;\">date QS:P571,+1934-12-17T00:00:00Z/11</div>",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "This media file is from the <a href=\"//commons.wikimedia.org/wiki/Commons:Open_Beelden\" title=\"Commons:Open Beelden\">Open Images project</a>, an initiative from the <a rel=\"nofollow\" class=\"external text\" href=\"https://www.beeldengeluid.nl/index.aspx?ChapterID=8532\">Netherlands Institute for Sound and Vision</a> and <a rel=\"nofollow\" class=\"external text\" href=\"https://www.kl.nl/en\">Kennisland</a>.",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 70 years or fewer</b>.\n</p>\n<hr>\n<span typeof=\"mw:File\"><span><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\">\u00a0Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Jamaica has 95 years, Colombia has 80 years, and Guatemala and Samoa have 75 years. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href=\"https://en.wikipedia.org/wiki/rule_of_the_shorter_term\" class=\"extiw\" title=\"w:rule of the shorter term\">rule of the shorter term</a>. Honduras has a general copyright term of 75 years, but it <i>does</i> implement the rule of the shorter term. Copyright may extend on works created by French who died for France in <a href=\"https://en.wikipedia.org/wiki/World_War_II\" class=\"extiw\" title=\"w:World War II\">World War II</a> (<a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/France\" title=\"Commons:Copyright rules by territory/France\">more information</a>), Russians who served in <a href=\"https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)\" class=\"extiw\" title=\"w:Eastern Front (World War II)\">the Eastern Front of World War II</a> (known as the Great Patriotic War in Russia) and posthumously <a href=\"https://en.wikipedia.org/wiki/Rehabilitation_(Soviet)\" class=\"extiw\" title=\"w:Rehabilitation (Soviet)\">rehabilitated</a> victims of Soviet repressions (<a href=\"//commons.wikimedia.org/wiki/Template:PD-Russia\" title=\"Template:PD-Russia\">more information</a>).</div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "video/webm"
+     }
+    ]
+   }
+  ]
+ }
+}

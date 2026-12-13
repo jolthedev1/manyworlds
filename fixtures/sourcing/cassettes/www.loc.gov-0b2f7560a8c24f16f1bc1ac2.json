@@ -1,0 +1,1817 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=trading+floor+stock+exchange&sp=4",
+  "next": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=trading+floor+stock+exchange&sp=2",
+  "of": 60,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   },
+   {
+    "number": 2,
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=trading+floor+stock+exchange&sp=2"
+   },
+   {
+    "number": 3,
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=trading+floor+stock+exchange&sp=3"
+   },
+   {
+    "number": "...",
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=trading+floor+stock+exchange&sp=4"
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 8",
+  "to": 8,
+  "total": 8
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2018727881/",
+    "http://www.loc.gov/item/2018727881/",
+    "http://www.loc.gov/pictures/item/2018727881/",
+    "https://www.loc.gov/pictures/collection/gsc/item/2018727881/",
+    "http://www.loc.gov/pictures/collection/gsc/item/2018727881/",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a23951",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a23951",
+    "http://www.loc.gov/resource/gsc.5a23951/",
+    "http://lccn.loc.gov/2018727881"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "gottscho-schleisner, inc"
+   ],
+   "date": "1955-01-01",
+   "dates": [
+    "1955"
+   ],
+   "description": [
+    "1 negative : safety ; 4x5 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-25T12:56:56.052Z",
+   "group": [
+    "gsc",
+    "catalog-split-12",
+    "catalog",
+    "gottscho-schleisner",
+    "main-catalog-split-12",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2018727881/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23951_150px.jpg#h=117&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23951t.gif#h=117&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23951r.jpg#h=420&w=538"
+   ],
+   "index": 1,
+   "item": {
+    "call_number": "LC-G613- 68219-A [P&P]",
+    "contributors": [
+     "Gottscho-Schleisner, Inc., photographer."
+    ],
+    "control_number": "2018727881",
+    "created": "2021-09-21T07:30:59Z",
+    "created_published": "1955 Oct. 11.",
+    "created_published_date": "1955 Oct. 11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gottscho-Schleisner%2C%20Inc.&co=gsc",
+      "role": "photographer",
+      "title": "Gottscho-Schleisner, Inc."
+     }
+    ],
+    "date": "1955 Oct. 11.",
+    "digital_id": [
+     "gsc 5a23951 https://hdl.loc.gov/loc.pnp/gsc.5a23951"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Acetate%20negatives.&co=gsc",
+      "title": "Acetate negatives."
+     }
+    ],
+    "genre": [
+     "Acetate negatives"
+    ],
+    "id": "2018727881",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2018727881/",
+    "marc": "https://www.loc.gov/pictures/item/2018727881/marc/",
+    "medium": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "modified": "2021-09-21T07:31:01Z",
+    "notes": [
+     "Item title devised.",
+     "Credit line: Gottscho-Schleisner Collection, Library of Congress, Prints and Photographs Division.",
+     "General information about the Gottscho-Schleisner Collection is available at: https://hdl.loc.gov/loc.pnp/pp.gsc",
+     "Forms part of: Gottscho-Schleisner Collection (Library of Congress)",
+     "Temp. note: Batch two."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2018727881",
+     "https://www.loc.gov/item/gsc1994005657/PP"
+    ],
+    "other_control_numbers": [
+     "21161018",
+     "gsc1994005657/PP"
+    ],
+    "part_of": "Gottscho-Schleisner Collection (Library of Congress)",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=gsc",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-G613-T-68219-A (interpositive)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/gsc.5a23951"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "rights_information": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23951_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23951r.jpg",
+    "sort_date": "1955",
+    "source_collection": [
+     "Gottscho-Schleisner Collection (Library of Congress)"
+    ],
+    "source_created": "1993-07-27T00:00:00Z",
+    "source_modified": "2021-09-14T15:33:03Z",
+    "subject_headings": [
+     "Stock exchanges.",
+     "United States--New York (State)--New York.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Stock exchanges",
+     "United States--New York (State)--New York"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23951_150px.jpg",
+    "title": "New York Stock Exchange. Trading floor I"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "united states",
+    "new york (state)"
+   ],
+   "location_city": [
+    "new york"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "location_state": [
+    "new york (state)"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2021-09-14t15:33:03",
+    "http://www.loc.gov/item/2018727881",
+    "2018727881",
+    "http://www.loc.gov/item/gsc1994005657/pp",
+    "http://www.loc.gov/item/21161018"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21161018",
+    "http://www.loc.gov/item/gsc1994005657/pp",
+    "http://www.loc.gov/item/2018727881"
+   ],
+   "number_lccn": [
+    "2018727881"
+   ],
+   "number_source_modified": [
+    "2021-09-14t15:33:03"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints and photographs division",
+    "gottscho-schleisner collection",
+    "american memory",
+    "prints & photographs online catalog (library of congress)",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=gsc&pk=2018727881&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "intermediary roll film",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23951_150px.jpg",
+     "url": "https://www.loc.gov/resource/gsc.5a23951/"
+    }
+   ],
+   "shelf_id": "LC-G613- 68219-A [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "stock exchanges",
+    "acetate negatives",
+    "new york",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-27T09:56:01.566Z",
+   "title": "New York Stock Exchange. Trading floor I",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2018727881/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2018727884/",
+    "http://www.loc.gov/item/2018727884/",
+    "http://www.loc.gov/pictures/item/2018727884/",
+    "https://www.loc.gov/pictures/collection/gsc/item/2018727884/",
+    "http://www.loc.gov/pictures/collection/gsc/item/2018727884/",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30025",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30025",
+    "http://www.loc.gov/resource/gsc.5a30025/",
+    "http://lccn.loc.gov/2018727884"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "gottscho-schleisner, inc"
+   ],
+   "date": "1955-01-01",
+   "dates": [
+    "1955"
+   ],
+   "description": [
+    "1 negative : safety ; 4x5 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-25T13:11:41.542Z",
+   "group": [
+    "gsc",
+    "catalog-split-15",
+    "catalog",
+    "gottscho-schleisner",
+    "main-catalog-split-15",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2018727884/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30025_150px.jpg#h=147&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30025t.gif#h=147&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30025r.jpg#h=420&w=429"
+   ],
+   "index": 2,
+   "item": {
+    "call_number": "LC-G613- 68220-B [P&P]",
+    "contributors": [
+     "Gottscho-Schleisner, Inc., photographer."
+    ],
+    "control_number": "2018727884",
+    "created": "2021-09-21T06:15:35Z",
+    "created_published": "1955 Oct. 11.",
+    "created_published_date": "1955 Oct. 11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gottscho-Schleisner%2C%20Inc.&co=gsc",
+      "role": "photographer",
+      "title": "Gottscho-Schleisner, Inc."
+     }
+    ],
+    "date": "1955 Oct. 11.",
+    "digital_id": [
+     "gsc 5a30025 https://hdl.loc.gov/loc.pnp/gsc.5a30025"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Acetate%20negatives.&co=gsc",
+      "title": "Acetate negatives."
+     }
+    ],
+    "genre": [
+     "Acetate negatives"
+    ],
+    "id": "2018727884",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2018727884/",
+    "marc": "https://www.loc.gov/pictures/item/2018727884/marc/",
+    "medium": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "modified": "2021-09-21T06:15:37Z",
+    "notes": [
+     "Item title devised.",
+     "Credit line: Gottscho-Schleisner Collection, Library of Congress, Prints and Photographs Division.",
+     "General information about the Gottscho-Schleisner Collection is available at: https://hdl.loc.gov/loc.pnp/pp.gsc",
+     "Forms part of: Gottscho-Schleisner Collection (Library of Congress)",
+     "Temp. note: Batch two."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2018727884",
+     "https://www.loc.gov/item/gsc1994005660/PP"
+    ],
+    "other_control_numbers": [
+     "21161021",
+     "gsc1994005660/PP"
+    ],
+    "part_of": "Gottscho-Schleisner Collection (Library of Congress)",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=gsc",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-G613-T-68220-B (interpositive)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/gsc.5a30025"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "rights_information": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30025_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30025r.jpg",
+    "sort_date": "1955",
+    "source_collection": [
+     "Gottscho-Schleisner Collection (Library of Congress)"
+    ],
+    "source_created": "1993-07-27T00:00:00Z",
+    "source_modified": "2021-09-14T15:33:03Z",
+    "subject_headings": [
+     "Stock exchanges.",
+     "United States--New York (State)--New York.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Stock exchanges",
+     "United States--New York (State)--New York"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30025_150px.jpg",
+    "title": "New York Stock Exchange. Trading floor II"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "united states",
+    "new york (state)"
+   ],
+   "location_city": [
+    "new york"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "location_state": [
+    "new york (state)"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2021-09-14t15:33:03",
+    "http://www.loc.gov/item/2018727884",
+    "2018727884",
+    "http://www.loc.gov/item/21161021",
+    "http://www.loc.gov/item/gsc1994005660/pp"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21161021",
+    "http://www.loc.gov/item/gsc1994005660/pp",
+    "http://www.loc.gov/item/2018727884"
+   ],
+   "number_lccn": [
+    "2018727884"
+   ],
+   "number_source_modified": [
+    "2021-09-14t15:33:03"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints and photographs division",
+    "gottscho-schleisner collection",
+    "american memory",
+    "prints & photographs online catalog (library of congress)",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=gsc&pk=2018727884&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "intermediary roll film",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30025_150px.jpg",
+     "url": "https://www.loc.gov/resource/gsc.5a30025/"
+    }
+   ],
+   "shelf_id": "LC-G613- 68220-B [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "stock exchanges",
+    "acetate negatives",
+    "new york",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-27T09:56:01.566Z",
+   "title": "New York Stock Exchange. Trading floor II",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2018727884/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2018727885/",
+    "http://www.loc.gov/item/2018727885/",
+    "http://www.loc.gov/pictures/item/2018727885/",
+    "https://www.loc.gov/pictures/collection/gsc/item/2018727885/",
+    "http://www.loc.gov/pictures/collection/gsc/item/2018727885/",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30026",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30026",
+    "http://www.loc.gov/resource/gsc.5a30026/",
+    "http://lccn.loc.gov/2018727885"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "gottscho-schleisner, inc"
+   ],
+   "date": "1955-01-01",
+   "dates": [
+    "1955"
+   ],
+   "description": [
+    "1 negative : safety ; 4x5 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-25T13:00:46.350Z",
+   "group": [
+    "gsc",
+    "catalog-split-00",
+    "catalog",
+    "gottscho-schleisner",
+    "main-catalog-split-00",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2018727885/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30026_150px.jpg#h=148&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30026t.gif#h=148&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30026r.jpg#h=420&w=426"
+   ],
+   "index": 3,
+   "item": {
+    "call_number": "LC-G613- 68221-A [P&P]",
+    "contributors": [
+     "Gottscho-Schleisner, Inc., photographer."
+    ],
+    "control_number": "2018727885",
+    "created": "2021-09-21T07:01:44Z",
+    "created_published": "1955 Oct. 11.",
+    "created_published_date": "1955 Oct. 11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gottscho-Schleisner%2C%20Inc.&co=gsc",
+      "role": "photographer",
+      "title": "Gottscho-Schleisner, Inc."
+     }
+    ],
+    "date": "1955 Oct. 11.",
+    "digital_id": [
+     "gsc 5a30026 https://hdl.loc.gov/loc.pnp/gsc.5a30026"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Acetate%20negatives.&co=gsc",
+      "title": "Acetate negatives."
+     }
+    ],
+    "genre": [
+     "Acetate negatives"
+    ],
+    "id": "2018727885",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2018727885/",
+    "marc": "https://www.loc.gov/pictures/item/2018727885/marc/",
+    "medium": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "modified": "2021-09-21T07:01:46Z",
+    "notes": [
+     "Item title devised.",
+     "Credit line: Gottscho-Schleisner Collection, Library of Congress, Prints and Photographs Division.",
+     "General information about the Gottscho-Schleisner Collection is available at: https://hdl.loc.gov/loc.pnp/pp.gsc",
+     "Forms part of: Gottscho-Schleisner Collection (Library of Congress)",
+     "Temp. note: Batch two."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2018727885",
+     "https://www.loc.gov/item/gsc1994005661/PP"
+    ],
+    "other_control_numbers": [
+     "21161022",
+     "gsc1994005661/PP"
+    ],
+    "part_of": "Gottscho-Schleisner Collection (Library of Congress)",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=gsc",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-G613-T-68221-A (interpositive)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/gsc.5a30026"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "rights_information": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30026_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30026r.jpg",
+    "sort_date": "1955",
+    "source_collection": [
+     "Gottscho-Schleisner Collection (Library of Congress)"
+    ],
+    "source_created": "1993-07-27T00:00:00Z",
+    "source_modified": "2021-09-14T15:33:03Z",
+    "subject_headings": [
+     "Stock exchanges.",
+     "United States--New York (State)--New York.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Stock exchanges",
+     "United States--New York (State)--New York"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30026_150px.jpg",
+    "title": "New York Stock Exchange. Trading floor III"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "united states",
+    "new york (state)"
+   ],
+   "location_city": [
+    "new york"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "location_state": [
+    "new york (state)"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2021-09-14t15:33:03",
+    "http://www.loc.gov/item/gsc1994005661/pp",
+    "http://www.loc.gov/item/21161022",
+    "http://www.loc.gov/item/2018727885",
+    "2018727885"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21161022",
+    "http://www.loc.gov/item/gsc1994005661/pp",
+    "http://www.loc.gov/item/2018727885"
+   ],
+   "number_lccn": [
+    "2018727885"
+   ],
+   "number_source_modified": [
+    "2021-09-14t15:33:03"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints and photographs division",
+    "gottscho-schleisner collection",
+    "american memory",
+    "prints & photographs online catalog (library of congress)",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=gsc&pk=2018727885&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "intermediary roll film",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30026_150px.jpg",
+     "url": "https://www.loc.gov/resource/gsc.5a30026/"
+    }
+   ],
+   "shelf_id": "LC-G613- 68221-A [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "stock exchanges",
+    "acetate negatives",
+    "new york",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-27T09:56:01.566Z",
+   "title": "New York Stock Exchange. Trading floor III",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2018727885/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2018727887/",
+    "http://www.loc.gov/item/2018727887/",
+    "http://www.loc.gov/pictures/item/2018727887/",
+    "https://www.loc.gov/pictures/collection/gsc/item/2018727887/",
+    "http://www.loc.gov/pictures/collection/gsc/item/2018727887/",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30028",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30028",
+    "http://www.loc.gov/resource/gsc.5a30028/",
+    "http://lccn.loc.gov/2018727887"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "gottscho-schleisner, inc"
+   ],
+   "date": "1955-01-01",
+   "dates": [
+    "1955"
+   ],
+   "description": [
+    "1 negative : safety ; 4x5 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-25T12:18:35.862Z",
+   "group": [
+    "gsc",
+    "catalog-split-02",
+    "catalog",
+    "gottscho-schleisner",
+    "main-catalog-split-02",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2018727887/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30028_150px.jpg#h=146&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30028t.gif#h=146&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30028r.jpg#h=420&w=431"
+   ],
+   "index": 4,
+   "item": {
+    "call_number": "LC-G613- 68222-A [P&P]",
+    "contributors": [
+     "Gottscho-Schleisner, Inc., photographer."
+    ],
+    "control_number": "2018727887",
+    "created": "2021-09-21T11:34:40Z",
+    "created_published": "1955 Oct. 11.",
+    "created_published_date": "1955 Oct. 11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gottscho-Schleisner%2C%20Inc.&co=gsc",
+      "role": "photographer",
+      "title": "Gottscho-Schleisner, Inc."
+     }
+    ],
+    "date": "1955 Oct. 11.",
+    "digital_id": [
+     "gsc 5a30028 https://hdl.loc.gov/loc.pnp/gsc.5a30028"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Acetate%20negatives.&co=gsc",
+      "title": "Acetate negatives."
+     }
+    ],
+    "genre": [
+     "Acetate negatives"
+    ],
+    "id": "2018727887",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2018727887/",
+    "marc": "https://www.loc.gov/pictures/item/2018727887/marc/",
+    "medium": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "modified": "2021-09-21T11:34:42Z",
+    "notes": [
+     "Item title devised.",
+     "Credit line: Gottscho-Schleisner Collection, Library of Congress, Prints and Photographs Division.",
+     "General information about the Gottscho-Schleisner Collection is available at: https://hdl.loc.gov/loc.pnp/pp.gsc",
+     "Forms part of: Gottscho-Schleisner Collection (Library of Congress)",
+     "Temp. note: Batch two."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2018727887",
+     "https://www.loc.gov/item/gsc1994005663/PP"
+    ],
+    "other_control_numbers": [
+     "21161024",
+     "gsc1994005663/PP"
+    ],
+    "part_of": "Gottscho-Schleisner Collection (Library of Congress)",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=gsc",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-G613-T-68222-A (interpositive)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/gsc.5a30028"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "rights_information": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30028_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30028r.jpg",
+    "sort_date": "1955",
+    "source_collection": [
+     "Gottscho-Schleisner Collection (Library of Congress)"
+    ],
+    "source_created": "1993-07-27T00:00:00Z",
+    "source_modified": "2021-09-14T15:33:03Z",
+    "subject_headings": [
+     "Stock exchanges.",
+     "United States--New York (State)--New York.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Stock exchanges",
+     "United States--New York (State)--New York"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30028_150px.jpg",
+    "title": "New York Stock Exchange. Trading floor IV"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "united states",
+    "new york (state)"
+   ],
+   "location_city": [
+    "new york"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "location_state": [
+    "new york (state)"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2021-09-14t15:33:03",
+    "http://www.loc.gov/item/gsc1994005663/pp",
+    "2018727887",
+    "http://www.loc.gov/item/21161024",
+    "http://www.loc.gov/item/2018727887"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21161024",
+    "http://www.loc.gov/item/gsc1994005663/pp",
+    "http://www.loc.gov/item/2018727887"
+   ],
+   "number_lccn": [
+    "2018727887"
+   ],
+   "number_source_modified": [
+    "2021-09-14t15:33:03"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints and photographs division",
+    "gottscho-schleisner collection",
+    "american memory",
+    "prints & photographs online catalog (library of congress)",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=gsc&pk=2018727887&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "intermediary roll film",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30028_150px.jpg",
+     "url": "https://www.loc.gov/resource/gsc.5a30028/"
+    }
+   ],
+   "shelf_id": "LC-G613- 68222-A [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "stock exchanges",
+    "acetate negatives",
+    "new york",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-27T09:56:01.566Z",
+   "title": "New York Stock Exchange. Trading floor IV",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2018727887/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2018727892/",
+    "http://www.loc.gov/item/2018727892/",
+    "http://www.loc.gov/pictures/item/2018727892/",
+    "https://www.loc.gov/pictures/collection/gsc/item/2018727892/",
+    "http://www.loc.gov/pictures/collection/gsc/item/2018727892/",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30033",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30033",
+    "http://www.loc.gov/resource/gsc.5a30033/",
+    "http://lccn.loc.gov/2018727892"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "gottscho-schleisner, inc"
+   ],
+   "date": "1955-01-01",
+   "dates": [
+    "1955"
+   ],
+   "description": [
+    "1 negative : safety ; 4x5 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-25T12:36:18.797Z",
+   "group": [
+    "gsc",
+    "catalog-split-14",
+    "catalog",
+    "gottscho-schleisner",
+    "main-catalog-split-14",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2018727892/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30033_150px.jpg#h=148&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30033t.gif#h=148&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30033r.jpg#h=420&w=426"
+   ],
+   "index": 5,
+   "item": {
+    "call_number": "LC-G613- 68224-B [P&P]",
+    "contributors": [
+     "Gottscho-Schleisner, Inc., photographer."
+    ],
+    "control_number": "2018727892",
+    "created": "2021-09-21T08:58:59Z",
+    "created_published": "1955 Oct. 11.",
+    "created_published_date": "1955 Oct. 11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gottscho-Schleisner%2C%20Inc.&co=gsc",
+      "role": "photographer",
+      "title": "Gottscho-Schleisner, Inc."
+     }
+    ],
+    "date": "1955 Oct. 11.",
+    "digital_id": [
+     "gsc 5a30033 https://hdl.loc.gov/loc.pnp/gsc.5a30033"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Acetate%20negatives.&co=gsc",
+      "title": "Acetate negatives."
+     }
+    ],
+    "genre": [
+     "Acetate negatives"
+    ],
+    "id": "2018727892",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2018727892/",
+    "marc": "https://www.loc.gov/pictures/item/2018727892/marc/",
+    "medium": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "modified": "2021-09-21T08:59:00Z",
+    "notes": [
+     "Item title devised.",
+     "Credit line: Gottscho-Schleisner Collection, Library of Congress, Prints and Photographs Division.",
+     "General information about the Gottscho-Schleisner Collection is available at: https://hdl.loc.gov/loc.pnp/pp.gsc",
+     "Forms part of: Gottscho-Schleisner Collection (Library of Congress)",
+     "Temp. note: Batch two."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2018727892",
+     "https://www.loc.gov/item/gsc1994005668/PP"
+    ],
+    "other_control_numbers": [
+     "21161029",
+     "gsc1994005668/PP"
+    ],
+    "part_of": "Gottscho-Schleisner Collection (Library of Congress)",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=gsc",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-G613-T-68224-B (interpositive)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/gsc.5a30033"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "rights_information": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30033_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30033r.jpg",
+    "sort_date": "1955",
+    "source_collection": [
+     "Gottscho-Schleisner Collection (Library of Congress)"
+    ],
+    "source_created": "1993-07-27T00:00:00Z",
+    "source_modified": "2021-09-14T15:33:04Z",
+    "subject_headings": [
+     "Stock exchanges.",
+     "United States--New York (State)--New York.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Stock exchanges",
+     "United States--New York (State)--New York"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30033_150px.jpg",
+    "title": "New York Stock Exchange. Trading floor VI"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "united states",
+    "new york (state)"
+   ],
+   "location_city": [
+    "new york"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "location_state": [
+    "new york (state)"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "http://www.loc.gov/item/21161029",
+    "2018727892",
+    "http://www.loc.gov/item/gsc1994005668/pp",
+    "http://www.loc.gov/item/2018727892",
+    "2021-09-14t15:33:04"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21161029",
+    "http://www.loc.gov/item/gsc1994005668/pp",
+    "http://www.loc.gov/item/2018727892"
+   ],
+   "number_lccn": [
+    "2018727892"
+   ],
+   "number_source_modified": [
+    "2021-09-14t15:33:04"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints and photographs division",
+    "gottscho-schleisner collection",
+    "american memory",
+    "prints & photographs online catalog (library of congress)",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=gsc&pk=2018727892&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "intermediary roll film",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30033_150px.jpg",
+     "url": "https://www.loc.gov/resource/gsc.5a30033/"
+    }
+   ],
+   "shelf_id": "LC-G613- 68224-B [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "stock exchanges",
+    "acetate negatives",
+    "new york",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-27T09:56:01.566Z",
+   "title": "New York Stock Exchange. Trading floor VI",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2018727892/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2018727894/",
+    "http://www.loc.gov/item/2018727894/",
+    "http://www.loc.gov/pictures/item/2018727894/",
+    "https://www.loc.gov/pictures/collection/gsc/item/2018727894/",
+    "http://www.loc.gov/pictures/collection/gsc/item/2018727894/",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30035",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30035",
+    "http://www.loc.gov/resource/gsc.5a30035/",
+    "http://lccn.loc.gov/2018727894"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "gottscho-schleisner, inc"
+   ],
+   "date": "1955-01-01",
+   "dates": [
+    "1955"
+   ],
+   "description": [
+    "1 negative : safety ; 4x5 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-25T12:56:56.052Z",
+   "group": [
+    "gsc",
+    "catalog-split-00",
+    "catalog",
+    "gottscho-schleisner",
+    "main-catalog-split-00",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2018727894/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30035_150px.jpg#h=148&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30035t.gif#h=148&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30035r.jpg#h=420&w=427"
+   ],
+   "index": 6,
+   "item": {
+    "call_number": "LC-G613- 68225-B [P&P]",
+    "contributors": [
+     "Gottscho-Schleisner, Inc., photographer."
+    ],
+    "control_number": "2018727894",
+    "created": "2021-09-21T07:31:03Z",
+    "created_published": "1955 Oct. 11.",
+    "created_published_date": "1955 Oct. 11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gottscho-Schleisner%2C%20Inc.&co=gsc",
+      "role": "photographer",
+      "title": "Gottscho-Schleisner, Inc."
+     }
+    ],
+    "date": "1955 Oct. 11.",
+    "digital_id": [
+     "gsc 5a30035 https://hdl.loc.gov/loc.pnp/gsc.5a30035"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Acetate%20negatives.&co=gsc",
+      "title": "Acetate negatives."
+     }
+    ],
+    "genre": [
+     "Acetate negatives"
+    ],
+    "id": "2018727894",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2018727894/",
+    "marc": "https://www.loc.gov/pictures/item/2018727894/marc/",
+    "medium": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "modified": "2021-09-21T07:31:04Z",
+    "notes": [
+     "Item title devised.",
+     "Credit line: Gottscho-Schleisner Collection, Library of Congress, Prints and Photographs Division.",
+     "General information about the Gottscho-Schleisner Collection is available at: https://hdl.loc.gov/loc.pnp/pp.gsc",
+     "Forms part of: Gottscho-Schleisner Collection (Library of Congress)",
+     "Temp. note: Batch two."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2018727894",
+     "https://www.loc.gov/item/gsc1994005670/PP"
+    ],
+    "other_control_numbers": [
+     "21161031",
+     "gsc1994005670/PP"
+    ],
+    "part_of": "Gottscho-Schleisner Collection (Library of Congress)",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=gsc",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-G613-T-68225-B (interpositive)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/gsc.5a30035"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "rights_information": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30035_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30035r.jpg",
+    "sort_date": "1955",
+    "source_collection": [
+     "Gottscho-Schleisner Collection (Library of Congress)"
+    ],
+    "source_created": "1993-07-27T00:00:00Z",
+    "source_modified": "2021-09-14T15:33:04Z",
+    "subject_headings": [
+     "Stock exchanges.",
+     "United States--New York (State)--New York.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Stock exchanges",
+     "United States--New York (State)--New York"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30035_150px.jpg",
+    "title": "New York Stock Exchange. Trading floor VII"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "united states",
+    "new york (state)"
+   ],
+   "location_city": [
+    "new york"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "location_state": [
+    "new york (state)"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "http://www.loc.gov/item/gsc1994005670/pp",
+    "http://www.loc.gov/item/2018727894",
+    "2021-09-14t15:33:04",
+    "2018727894",
+    "http://www.loc.gov/item/21161031"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21161031",
+    "http://www.loc.gov/item/gsc1994005670/pp",
+    "http://www.loc.gov/item/2018727894"
+   ],
+   "number_lccn": [
+    "2018727894"
+   ],
+   "number_source_modified": [
+    "2021-09-14t15:33:04"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints and photographs division",
+    "gottscho-schleisner collection",
+    "american memory",
+    "prints & photographs online catalog (library of congress)",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=gsc&pk=2018727894&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "intermediary roll film",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30035_150px.jpg",
+     "url": "https://www.loc.gov/resource/gsc.5a30035/"
+    }
+   ],
+   "shelf_id": "LC-G613- 68225-B [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "stock exchanges",
+    "acetate negatives",
+    "new york",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-27T09:56:01.566Z",
+   "title": "New York Stock Exchange. Trading floor VII",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2018727894/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2018727882/",
+    "http://www.loc.gov/item/2018727882/",
+    "http://www.loc.gov/pictures/item/2018727882/",
+    "https://www.loc.gov/pictures/collection/gsc/item/2018727882/",
+    "http://www.loc.gov/pictures/collection/gsc/item/2018727882/",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a23952",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a23952",
+    "http://www.loc.gov/resource/gsc.5a23952/",
+    "http://lccn.loc.gov/2018727882"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "gottscho-schleisner, inc"
+   ],
+   "date": "1955-01-01",
+   "dates": [
+    "1955"
+   ],
+   "description": [
+    "1 negative : safety ; 4x5 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-25T13:18:33.241Z",
+   "group": [
+    "gsc",
+    "catalog-split-13",
+    "catalog",
+    "gottscho-schleisner",
+    "main-catalog-split-13",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2018727882/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23952_150px.jpg#h=117&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23952t.gif#h=117&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23952r.jpg#h=420&w=537"
+   ],
+   "index": 7,
+   "item": {
+    "call_number": "LC-G613- 68219-C [P&P]",
+    "contributors": [
+     "Gottscho-Schleisner, Inc., photographer."
+    ],
+    "control_number": "2018727882",
+    "created": "2021-09-21T05:36:56Z",
+    "created_published": "1955 Oct. 11.",
+    "created_published_date": "1955 Oct. 11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gottscho-Schleisner%2C%20Inc.&co=gsc",
+      "role": "photographer",
+      "title": "Gottscho-Schleisner, Inc."
+     }
+    ],
+    "date": "1955 Oct. 11.",
+    "digital_id": [
+     "gsc 5a23952 https://hdl.loc.gov/loc.pnp/gsc.5a23952"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Acetate%20negatives.&co=gsc",
+      "title": "Acetate negatives."
+     }
+    ],
+    "genre": [
+     "Acetate negatives"
+    ],
+    "id": "2018727882",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2018727882/",
+    "marc": "https://www.loc.gov/pictures/item/2018727882/marc/",
+    "medium": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "modified": "2021-09-21T05:36:57Z",
+    "notes": [
+     "Item title devised.",
+     "Credit line: Gottscho-Schleisner Collection, Library of Congress, Prints and Photographs Division.",
+     "General information about the Gottscho-Schleisner Collection is available at: https://hdl.loc.gov/loc.pnp/pp.gsc",
+     "Forms part of: Gottscho-Schleisner Collection (Library of Congress)",
+     "Temp. note: Batch two."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2018727882",
+     "https://www.loc.gov/item/gsc1994005658/PP"
+    ],
+    "other_control_numbers": [
+     "21161019",
+     "gsc1994005658/PP"
+    ],
+    "part_of": "Gottscho-Schleisner Collection (Library of Congress)",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=gsc",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-G613-T-68219-C (interpositive)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/gsc.5a23952"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "rights_information": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23952_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23952r.jpg",
+    "sort_date": "1955",
+    "source_collection": [
+     "Gottscho-Schleisner Collection (Library of Congress)"
+    ],
+    "source_created": "1993-07-27T00:00:00Z",
+    "source_modified": "2021-09-14T15:33:03Z",
+    "subject_headings": [
+     "Stock exchanges.",
+     "United States--New York (State)--New York.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Stock exchanges",
+     "United States--New York (State)--New York"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23952_150px.jpg",
+    "title": "New York Stock Exchange. Trading floor I"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "united states",
+    "new york (state)"
+   ],
+   "location_city": [
+    "new york"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "location_state": [
+    "new york (state)"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2021-09-14t15:33:03",
+    "http://www.loc.gov/item/2018727882",
+    "2018727882",
+    "http://www.loc.gov/item/21161019",
+    "http://www.loc.gov/item/gsc1994005658/pp"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21161019",
+    "http://www.loc.gov/item/gsc1994005658/pp",
+    "http://www.loc.gov/item/2018727882"
+   ],
+   "number_lccn": [
+    "2018727882"
+   ],
+   "number_source_modified": [
+    "2021-09-14t15:33:03"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints and photographs division",
+    "gottscho-schleisner collection",
+    "american memory",
+    "prints & photographs online catalog (library of congress)",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=gsc&pk=2018727882&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "intermediary roll film",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a23000/5a23900/5a23952_150px.jpg",
+     "url": "https://www.loc.gov/resource/gsc.5a23952/"
+    }
+   ],
+   "shelf_id": "LC-G613- 68219-C [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "stock exchanges",
+    "acetate negatives",
+    "new york",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-27T09:56:01.566Z",
+   "title": "New York Stock Exchange. Trading floor I",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2018727882/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2018727883/",
+    "http://www.loc.gov/item/2018727883/",
+    "http://www.loc.gov/pictures/item/2018727883/",
+    "https://www.loc.gov/pictures/collection/gsc/item/2018727883/",
+    "http://www.loc.gov/pictures/collection/gsc/item/2018727883/",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30024",
+    "https://hdl.loc.gov/loc.pnp/gsc.5a30024",
+    "http://www.loc.gov/resource/gsc.5a30024/",
+    "http://lccn.loc.gov/2018727883"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "gottscho-schleisner, inc"
+   ],
+   "date": "1955-01-01",
+   "dates": [
+    "1955"
+   ],
+   "description": [
+    "1 negative : safety ; 4x5 in."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2021-09-25T12:44:14.243Z",
+   "group": [
+    "gsc",
+    "catalog-split-14",
+    "catalog",
+    "gottscho-schleisner",
+    "main-catalog-split-14",
+    "main-catalog"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2018727883/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30024_150px.jpg#h=148&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30024t.gif#h=148&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30024r.jpg#h=420&w=427"
+   ],
+   "index": 8,
+   "item": {
+    "call_number": "LC-G613- 68220-A [P&P]",
+    "contributors": [
+     "Gottscho-Schleisner, Inc., photographer."
+    ],
+    "control_number": "2018727883",
+    "created": "2021-09-21T08:21:55Z",
+    "created_published": "1955 Oct. 11.",
+    "created_published_date": "1955 Oct. 11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gottscho-Schleisner%2C%20Inc.&co=gsc",
+      "role": "photographer",
+      "title": "Gottscho-Schleisner, Inc."
+     }
+    ],
+    "date": "1955 Oct. 11.",
+    "digital_id": [
+     "gsc 5a30024 https://hdl.loc.gov/loc.pnp/gsc.5a30024"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Acetate%20negatives.&co=gsc",
+      "title": "Acetate negatives."
+     }
+    ],
+    "genre": [
+     "Acetate negatives"
+    ],
+    "id": "2018727883",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2018727883/",
+    "marc": "https://www.loc.gov/pictures/item/2018727883/marc/",
+    "medium": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "medium_brief": "1 negative :",
+    "mediums": [
+     "1 negative : safety ; 4x5 in."
+    ],
+    "modified": "2021-09-21T08:21:56Z",
+    "notes": [
+     "Item title devised.",
+     "Credit line: Gottscho-Schleisner Collection, Library of Congress, Prints and Photographs Division.",
+     "General information about the Gottscho-Schleisner Collection is available at: https://hdl.loc.gov/loc.pnp/pp.gsc",
+     "Forms part of: Gottscho-Schleisner Collection (Library of Congress)",
+     "Temp. note: Batch two."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/2018727883",
+     "https://www.loc.gov/item/gsc1994005659/PP"
+    ],
+    "other_control_numbers": [
+     "21161020",
+     "gsc1994005659/PP"
+    ],
+    "part_of": "Gottscho-Schleisner Collection (Library of Congress)",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York%20%28State%29--New%20York&co=gsc",
+      "longitude": "",
+      "title": "New York (State)--New York"
+     }
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+    "reproduction_number": "LC-G613-T-68220-A (interpositive)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/gsc.5a30024"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "rights_information": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30024_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30024r.jpg",
+    "sort_date": "1955",
+    "source_collection": [
+     "Gottscho-Schleisner Collection (Library of Congress)"
+    ],
+    "source_created": "1993-07-27T00:00:00Z",
+    "source_modified": "2021-09-14T15:33:03Z",
+    "subject_headings": [
+     "Stock exchanges.",
+     "United States--New York (State)--New York.",
+     "New York (State)--New York"
+    ],
+    "subjects": [
+     "Stock exchanges",
+     "United States--New York (State)--New York"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30024_150px.jpg",
+    "title": "New York Stock Exchange. Trading floor II"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "united states",
+    "new york (state)"
+   ],
+   "location_city": [
+    "new york"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "location_state": [
+    "new york (state)"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "2021-09-14t15:33:03",
+    "http://www.loc.gov/item/21161020",
+    "2018727883",
+    "http://www.loc.gov/item/2018727883",
+    "http://www.loc.gov/item/gsc1994005659/pp"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/21161020",
+    "http://www.loc.gov/item/gsc1994005659/pp",
+    "http://www.loc.gov/item/2018727883"
+   ],
+   "number_lccn": [
+    "2018727883"
+   ],
+   "number_source_modified": [
+    "2021-09-14t15:33:03"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints and photographs division",
+    "gottscho-schleisner collection",
+    "american memory",
+    "prints & photographs online catalog (library of congress)",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=gsc&pk=2018727883&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<p>If an image is displaying, you can download it yourself. (Some images \ndisplay only as thumbnails outside the Library of Congress because of rights \nconsiderations, but you have access to larger size images on site.)\n</p>\n\n<p>  \nAlternatively, you can purchase copies of various types through Library \nof Congress Duplication Services</a>.\n</p>\n\n<p> \n<ol>\n<p>\n<li><strong>If a digital image is displaying:</strong> The qualities of the digital image \npartially depend on whether it was made from the original or an \nintermediate such as a copy negative or transparency. If the Reproduction \nNumber field above includes a reproduction number that starts with \nLC-DIG..., then there is a digital image that was made directly \nfrom the original and is of sufficient resolution for most publication\n purposes.\n</li> \n</p>\n\n<li><strong>If there is information listed in the Reproduction Number field above:</strong> \nYou can use the reproduction number to purchase a copy from Duplication \nServices.  It will be made from the source listed in the parentheses after\n the number.  \n<p> \nIf only black-and-white (&quot;b&w&quot;) sources are listed and you \n desire a copy showing color or tint (assuming the original has any), \n you can generally purchase a quality copy of the original in color by \n citing the Call Number listed above and including the catalog record \n (&quot;About This Item&quot;) with your request.\n </p>\n</li>\n\n<li><strong>If there is no information listed in the Reproduction Number field \nabove:</strong> You can generally purchase a quality copy through \nDuplication Services. Cite the Call Number listed above and include the catalog record (&quot;About This Item&quot;) with \n your request.\n</li>\n</ol>\n</p>\n\n<p> \nPrice lists, contact information, and order forms are available on the\n <a href=\"//www.loc.gov/duplicationservices/\">Duplication Services Web site</a>.  \n</p>\n\n\n\n",
+   "resources": [
+    {
+     "caption": "intermediary roll film",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/gsc/5a30000/5a30000/5a30024_150px.jpg",
+     "url": "https://www.loc.gov/resource/gsc.5a30024/"
+    }
+   ],
+   "shelf_id": "LC-G613- 68220-A [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "united states",
+    "stock exchanges",
+    "acetate negatives",
+    "new york",
+    "new york (state)"
+   ],
+   "timestamp": "2022-04-27T09:56:01.566Z",
+   "title": "New York Stock Exchange. Trading floor II",
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2018727883/"
+  }
+ ]
+}

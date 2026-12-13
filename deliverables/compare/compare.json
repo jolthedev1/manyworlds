@@ -1,0 +1,70 @@
+{
+  "before": {
+    "run": "runs/airlines",
+    "schema_version": "1.0",
+    "duration_s": 67.9,
+    "beats": 18,
+    "avg_shot_s": 3.77,
+    "visual_changes_per_min": 19.4,
+    "text_card_share": 0.551,
+    "graphic_share": 0.668,
+    "composited_graphic_share": 0.0,
+    "real_media_share": 0.0,
+    "stylized_share": 0.332,
+    "slide_frame_share": 0.621,
+    "dead_runs": 9,
+    "longest_dead_s": 0.5,
+    "dead_seconds": 2.75,
+    "relevance_mean": "not run (no Claude credentials)",
+    "integrated_lufs": -14.4,
+    "voice": {
+      "provider": "espeak-ng",
+      "method": "chunked"
+    },
+    "acts": 0,
+    "word_synced_moments": 0,
+    "overlays_on_media": 0,
+    "sfx_cues": 0,
+    "beat_types": {
+      "ai_still": 6,
+      "motion_graphic": 11,
+      "ai_i2v": 1
+    },
+    "qc_passed": true,
+    "real_media_note": "library/ is empty: real-media beats fell back to stand-in stills"
+  },
+  "after": {
+    "run": "runs/airlines_v2",
+    "schema_version": "1.1",
+    "duration_s": 86.6,
+    "beats": 31,
+    "avg_shot_s": 2.79,
+    "visual_changes_per_min": 29.8,
+    "text_card_share": 0.0,
+    "graphic_share": 0.186,
+    "composited_graphic_share": 0.186,
+    "real_media_share": 0.0,
+    "stylized_share": 0.814,
+    "slide_frame_share": 0.049,
+    "dead_runs": 2,
+    "longest_dead_s": 0.25,
+    "dead_seconds": 0.5,
+    "relevance_mean": "not run (no Claude credentials)",
+    "integrated_lufs": -14.38,
+    "voice": {
+      "provider": "espeak-ng",
+      "method": "espeak-ng:line+syllable-weight",
+      "test_only": true
+    },
+    "acts": 6,
+    "word_synced_moments": 7,
+    "overlays_on_media": 2,
+    "sfx_cues": 21,
+    "beat_types": {
+      "ai_still": 26,
+      "motion_graphic": 5
+    },
+    "qc_passed": true,
+    "real_media_note": "library/ is empty: real-media beats fell back to stand-in stills"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "AdapterKind": {
+      "enum": [
+        "style",
+        "character",
+        "motif",
+        "video"
+      ],
+      "title": "AdapterKind",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "base_model": {
+      "description": "family + version, e.g. 'qwen-image-2512', 'flux-3-klein', 'wan-2.2'",
+      "title": "Base Model",
+      "type": "string"
+    },
+    "trainer": {
+      "description": "endpoint or tool, e.g. 'fal-ai/qwen-image-2512-trainer-v2' or 'ai-toolkit'",
+      "title": "Trainer",
+      "type": "string"
+    },
+    "inference_endpoint": {
+      "description": "where the adapter is used",
+      "title": "Inference Endpoint",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/AdapterKind"
+    },
+    "trigger": {
+      "title": "Trigger",
+      "type": "string"
+    },
+    "steps": {
+      "exclusiveMinimum": 0,
+      "title": "Steps",
+      "type": "integer"
+    },
+    "rank": {
+      "default": 16,
+      "exclusiveMinimum": 0,
+      "title": "Rank",
+      "type": "integer"
+    },
+    "learning_rate": {
+      "default": 0.0001,
+      "exclusiveMinimum": 0,
+      "title": "Learning Rate",
+      "type": "number"
+    },
+    "resolution": {
+      "default": 1024,
+      "title": "Resolution",
+      "type": "integer"
+    },
+    "batch_size": {
+      "default": 1,
+      "title": "Batch Size",
+      "type": "integer"
+    },
+    "caption_dropout": {
+      "default": 0.05,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Caption Dropout",
+      "type": "number"
+    },
+    "est_usd": {
+      "minimum": 0,
+      "title": "Est Usd",
+      "type": "number"
+    },
+    "est_minutes": {
+      "minimum": 0,
+      "title": "Est Minutes",
+      "type": "number"
+    },
+    "licence_note": {
+      "default": "",
+      "description": "commercial terms of base model and trainer",
+      "title": "Licence Note",
+      "type": "string"
+    },
+    "verify": {
+      "default": true,
+      "description": "prices/endpoints from research, not confirmed live",
+      "title": "Verify",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "base_model",
+    "trainer",
+    "inference_endpoint",
+    "kind",
+    "trigger",
+    "steps",
+    "est_usd",
+    "est_minutes"
+  ],
+  "title": "TrainingConfig",
+  "type": "object"
+}

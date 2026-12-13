@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 10232256,
+    "ns": 6,
+    "title": "File:In the cockpit.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "== {{int:filedesc}} ==\n{{Information\n|Description=In the cockpit of a PIA aircraft. The views are on a flight of Air Safari of the Himalaya Mountains. \n|Source=[https://www.flickr.com/photos/22539273@N00/55895492/ In the cockpit]\n|Date=2005-10-23 10:00\n|Author=[https://www.flickr.com/people/22539273@N00 Guilhem Vellut] \n|Permission=\n|other_versions=\n}}\n\n== {{int:license-header}} ==\n{{cc-by-sa-2.0}}\n{{User:FlickreviewR/reviewed-pass|*_*|https://www.flickr.com/photos/22539273@N00/55895492|18:16, 3 May 2010 (UTC)|cc-by-sa-2.0|}}\n\n[[Category:Aerial photographs of the Karakoram]]\n[[Category:Pakistan International Airlines]]\n[[Category:Cockpits of airliners]]\n[[Category:Mountain puzzle]]\n[[Category:Files from Guilhem Vellut Flickr stream]]\n[[Category:Karakoram Ranges (Pakistan)]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

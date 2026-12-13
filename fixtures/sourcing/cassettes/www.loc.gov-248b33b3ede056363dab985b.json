@@ -1,0 +1,1413 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": null,
+  "next": null,
+  "of": 5,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 5",
+  "to": 5,
+  "total": 1
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.21125/",
+    "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.21125.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.21125.xml",
+    "http://www.loc.gov/resource/afc2001001.21125.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.21125.ph0001001/",
+    "http://www.loc.gov/resource/afc2001001.21125.pm0001001/",
+    "http://www.loc.gov/resource/afc2001001.21125.pm0002001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "jimenez, henry c.",
+    "cuevas, olivia",
+    "u.s. house of representatives/david dreier",
+    "dreier, david",
+    "donna jimenez"
+   ],
+   "contributor_interviewer": [
+    "cuevas, olivia",
+    "donna jimenez"
+   ],
+   "contributor_organization": [
+    "u.s. house of representatives/david dreier"
+   ],
+   "contributor_veteran": [
+    "jimenez, henry c."
+   ],
+   "date": "1942",
+   "dates": [
+    "[1942 TO 1945]"
+   ],
+   "description": [
+    "Corporal, Army Air Forces/Corps, World War, 1939-1945 - England; European Theater."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T18:24:55.269Z",
+   "group": [
+    "veterans-mets-01",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.21125/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0211/021125/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:25/0/default.jpg#h=568&w=426",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:50/0/default.jpg#h=1136&w=852",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:100/0/default.jpg#h=2272&w=1704"
+   ],
+   "index": 1,
+   "item": {
+    "birth_place": "Los Angeles, California",
+    "branch": "Army Air Forces/Corps",
+    "caption": "Henry Jimenez, England [10/21/1944]",
+    "collection_number": "AFC/2001/001/21125",
+    "contributor_names": [
+     "Jimenez, Henry C.",
+     "Cuevas, Olivia",
+     "U.S. House of Representatives/David Dreier",
+     "Dreier, David",
+     "Donna Jimenez"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2004)",
+     "Computer File: CD [1 item] -- Electronic file of photograph (collected 2004; 2004-10-21)",
+     "Video: Hi-8/Digital 8 [1 item] -- Oral history interview (collected 2004; 2004)",
+     "Manuscript: Military Papers [1 item] -- Typewritten document (collected 1945-12-27)",
+     "Photograph: Copy photographic print [30 items] -- Photographs (collected 1942-1945)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.21125.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.21125.xml"
+    ],
+    "pow": "Unknown",
+    "race": "Hispanic",
+    "rank": "Corporal",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army Air Forces/Corps",
+      "dates_of_service": "1942-1945",
+      "entrance_into_service": "Drafted",
+      "highest_rank": "Corporal",
+      "location_of_service": "England; European Theater",
+      "military_status": "veteran",
+      "unit_of_service": "353rd Fighter Group, 8th Air Force; 418th Bomb Squadron",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "England; European Theater",
+    "state_of_residence_at_time_of_collection_donation": "California",
+    "status": "veteran",
+    "subject_headings": [
+     "Jimenez, Henry C.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army Air Forces/Corps."
+    ],
+    "unit": "353rd Fighter Group, 8th Air Force; 418th Bomb Squadron",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "england",
+    "california",
+    "european theater"
+   ],
+   "location_home": [
+    "california"
+   ],
+   "location_service": [
+    "england",
+    "european theater"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2025-12-16",
+    "2005-01-05",
+    "afc/2001/001/21125"
+   ],
+   "number_collection": [
+    "afc/2001/001/21125"
+   ],
+   "number_date_created": [
+    "2005-01-05"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "software, e-resource",
+    "manuscript/mixed material",
+    "personal narrative",
+    "film, video",
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection",
+    "hispanic american"
+   ],
+   "partof_serving_our_voices": [
+    "hispanic american"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1882,
+     "end": "00:31:22.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/mv0001.xml",
+     "height": 480,
+     "id": "id38",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:31:22.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.21125.mv0001001/",
+     "uuid": "service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0211/021125/afc2001001_021125_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0211:021125:afc2001001_021125_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 35,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.21125.ph0001001/"
+    },
+    {
+     "caption": "Honorable Discharge Certificate",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Official, Honorable Discharge Certificate",
+     "type": "official",
+     "url": "https://www.loc.gov/resource/afc2001001.21125.pm0001001/"
+    },
+    {
+     "caption": "DD-214",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0211:021125:pm0002001/full/pct:25/0/default.jpg",
+     "resource_label": "Official, DD-214",
+     "type": "official",
+     "url": "https://www.loc.gov/resource/afc2001001.21125.pm0002001/"
+    }
+   ],
+   "shelf_id": "vhp:Jimenez, Henry C.",
+   "subject": [
+    "united states. army air forces/corps",
+    "hispanic",
+    "jimenez, henry c.",
+    "353rd fighter group, 8th air force",
+    "418th bomb squadron",
+    "personal narratives",
+    "corporal",
+    "interview transcript",
+    "world war, 1939-1945",
+    "veteran",
+    "male",
+    "drafted",
+    "8th air force",
+    "world war",
+    "army air forces/corps"
+   ],
+   "subject_branch": [
+    "army air forces/corps"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_entrance": [
+    "drafted"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "hispanic"
+   ],
+   "subject_rank": [
+    "corporal",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "353rd fighter group, 8th air force",
+    "418th bomb squadron",
+    "8th air force"
+   ],
+   "timestamp": "2026-11-30T01:12:00.100Z",
+   "title": "Henry C. Jimenez Collection",
+   "url": "https://www.loc.gov/item/afc2001001.21125/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.02051/",
+    "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.02051.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.02051.xml",
+    "http://www.loc.gov/resource/afc2001001.02051.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.02051.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.02051.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.02051.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "rowe, kenneth a.",
+    "wendell l. springston",
+    "virginia air and space center",
+    "byers, donald j."
+   ],
+   "contributor_interviewer": [
+    "wendell l. springston",
+    "byers, donald j."
+   ],
+   "contributor_organization": [
+    "virginia air and space center"
+   ],
+   "contributor_veteran": [
+    "rowe, kenneth a."
+   ],
+   "date": "1942",
+   "dates": [
+    "[1942 TO 1963]"
+   ],
+   "description": [
+    "Army Air Forces/Corps, World War, 1939-1945 - United States; European Theater; Philippines. Air Force, Korean War, 1950-1953 - Philippines."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:21:04.684Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.02051/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0020/002051/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/full/pct:100/0/default.jpg#h=480&w=720"
+   ],
+   "index": 2,
+   "item": {
+    "birth_place": "Kenosha, Wisconsin",
+    "branch": "Army Air Forces/Corps; Air Force",
+    "caption": "Kenneth Rowe, 2002",
+    "collection_number": "AFC/2001/001/2051",
+    "contributor_names": [
+     "Wendell L. Springston",
+     "Virginia Air and Space Center",
+     "Byers, Donald J.",
+     "Rowe, Kenneth A."
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: Digital Betacam [2 items] -- Digitized Copy (collected unknown)",
+     "Video: Digital Betacam [1 item] -- Digitized Copy (collected unknown)",
+     "Manuscript: Transcript [1 item] -- Transcription of audio recording (collected 2002-05-08)",
+     "Manuscript: Memoir [1 item] --  (collected 2000)",
+     "Audio: Audio Cassette [3 items] -- Oral history interview (collected 2002-05-08)",
+     "Photograph: Photocopy of Photographic Print [1 item] -- Portrait (collected 1944)",
+     "Video: Hi-8/Digital 8 [3 items] -- Oral history interview (collected 2002-05-08)",
+     "Audio: CD [1 item] -- Reference copy (collected 2002-05-08; 2006-11-09)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.02051.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.02051.xml"
+    ],
+    "place": [
+     "United States"
+    ],
+    "pow": "Yes",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army Air Forces/Corps",
+      "dates_of_service": "1942-1963",
+      "location_of_service": "United States; European Theater; Philippines",
+      "military_status": "veteran",
+      "prisoner_of_war": "Yes",
+      "unit_of_service": "854th Bomb Squadron, 491st Bomb Group",
+      "war_or_conflict": "World War, 1939-1945"
+     },
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1942-1963",
+      "location_of_service": "Philippines",
+      "military_status": "veteran",
+      "service_history_note": "The veteran served as an Aircraft Maintenance Officer in the Philippines with the Air Material Command Depot during the Korean War.",
+      "war_or_conflict": "Korean War, 1950-1953"
+     }
+    ],
+    "service_location": "United States; European Theater; Philippines; also: Philippines",
+    "state_of_residence_at_time_of_collection_donation": "Virginia",
+    "status": "veteran",
+    "subject_headings": [
+     "Rowe, Kenneth A.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army Air Forces/Corps.",
+     "Prisoner of War -- United States",
+     "Korean War, 1950-1953 -- Personal Narratives",
+     "United States. Air Force."
+    ],
+    "unit": "854th Bomb Squadron, 491st Bomb Group",
+    "war": "World War, 1939-1945; Korean War, 1950-1953"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "european theater",
+    "philippines",
+    "united states",
+    "virginia"
+   ],
+   "location_home": [
+    "virginia"
+   ],
+   "location_service": [
+    "united states",
+    "european theater",
+    "philippines",
+    "philippines"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2002-10-09",
+    "afc/2001/001/2051",
+    "pow",
+    "2026-07-31"
+   ],
+   "number_collection": [
+    "afc/2001/001/2051"
+   ],
+   "number_date_created": [
+    "2002-10-09"
+   ],
+   "number_date_modified": [
+    "2026-07-31"
+   ],
+   "number_pow": [
+    "pow"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "sound recording",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:10.0",
+     "caption": "Interview / Recording",
+     "duration": 3476,
+     "end": "00:57:56.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:57:56.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.02051.mv0001001/",
+     "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 3459,
+     "end": "00:57:38.0",
+     "files": 1,
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:57:38.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.02051.mv0002001/",
+     "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:01.0",
+     "caption": "Interview / Recording",
+     "duration": 931,
+     "end": "00:15:31.0",
+     "files": 1,
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:15:31.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.02051.mv0003001/",
+     "uuid": "service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0020/002051/afc2001001_002051_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0020:002051:afc2001001_002051_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: Veteran during interview",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0020:002051:ph0001001/full/pct:100/0/default.jpg",
+     "resource_label": "Photos, [Front]: Veteran during interview",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.02051.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Rowe, Kenneth A.",
+   "subject": [
+    "united states. army air forces/corps",
+    "korean war, 1950-1953",
+    "854th bomb squadron, 491st bomb group",
+    "rowe, kenneth a.",
+    "personal narratives",
+    "interview transcript",
+    "world war, 1939-1945",
+    "united states",
+    "air force",
+    "army air forces/corps",
+    "491st bomb group",
+    "veteran",
+    "male",
+    "memoirs",
+    "world war",
+    "prisoner of war",
+    "united states. air force",
+    "korean war"
+   ],
+   "subject_branch": [
+    "army air forces/corps",
+    "air force"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945",
+    "korean war, 1950-1953"
+   ],
+   "subject_format": [
+    "interview transcript",
+    "memoirs"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "854th bomb squadron, 491st bomb group",
+    "491st bomb group"
+   ],
+   "timestamp": "2026-11-30T01:56:26.346Z",
+   "title": "Kenneth A. Rowe Collection",
+   "url": "https://www.loc.gov/item/afc2001001.02051/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.79394/",
+    "file:///natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml",
+    "http://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "rogers, owen",
+    "mcguckin, briana",
+    "roberts, arthur edwin",
+    "central connecticut state university"
+   ],
+   "contributor_interviewer": [
+    "rogers, owen"
+   ],
+   "contributor_organization": [
+    "central connecticut state university"
+   ],
+   "contributor_veteran": [
+    "roberts, arthur edwin"
+   ],
+   "date": "1961",
+   "dates": [
+    "[1961 TO 1971]",
+    "[1969 TO 1972]"
+   ],
+   "description": [
+    "Staff Sergeant, Air Force, Vietnam War, 1961-1975 - Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California. Staff Sergeant, Air Force, Cold War - Pennsylvania."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T20:38:48.909Z",
+   "group": [
+    "veterans-mets-03",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.79394/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0793/079394/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg#h=332&w=484",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:50/0/default.jpg#h=665&w=969",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:100/0/default.jpg#h=1331&w=1938"
+   ],
+   "index": 3,
+   "item": {
+    "birth_place": "McPherson, Kansas",
+    "blurb": "After being turned down by the Army because he was color blind, Staff Sergeant Arthur E. Roberts enlisted in the Air Force--only to find that many options for specialized service were still out of bounds. Fortunately, in what he describes as a \"fairy godmother moment,\" he was able to train in photography, as it was nearly all done in black and white. This specialty would guide his future career: after spending two years in Japan, he served at Westover Air Force Base in Chicopee, Massachusetts, working twelve-hour shifts in a top secret environment developing film from Corona spy satellites. Transferring to Tan Son Nhut Air Base in Vietnam, he served with a photo reconnaissance unit, processing intelligence photos of North Vietnam, Laos, and Cambodia.",
+    "branch": "Air Force; Air Force",
+    "caption": "Arthur Roberts [detail from video]",
+    "collection_number": "AFC/2001/001/79394",
+    "contributor_names": [
+     "Central Connecticut State University",
+     "Roberts, Arthur Edwin",
+     "McGuckin, Briana",
+     "Rogers, Owen"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: DVD [1 item] -- Oral history interview (collected 2011-07-14)",
+     "Photograph: Digital print [2 items] -- Photographs (collected 2011)",
+     "Manuscript: Military Papers [9 items] -- Typewritten document (collected 1965-1988)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2012-10-12)",
+     "Video: DVD [1 item] -- Reference copy (collected 2011-07-14; 2011-07-18)",
+     "Photograph: Copy photographic print [1 item] -- Photographs (collected unknown)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "rank": "Staff Sergeant; Staff Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1961-1971",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California",
+      "location_of_service--_state": "California; Colorado; Massachusetts",
+      "military_status": "veteran",
+      "service_history_note": "While in Vietnam the veteran met Pat Sajak, a young Army disc jockey who would go on to host the TV show \"Wheel of Fortune.\"",
+      "unit_of_service": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron",
+      "war_or_conflict": "Vietnam War, 1961-1975"
+     },
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1969-1972",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "Pennsylvania",
+      "military_status": "veteran",
+      "unit_of_service": "193rd Special Operations Group, Pennsylvania Air National Guard",
+      "war_or_conflict": "Cold War"
+     }
+    ],
+    "service_location": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California; also: Pennsylvania",
+    "state_of_residence_at_time_of_collection_donation": "Connecticut",
+    "status": "veteran",
+    "subject_headings": [
+     "Roberts, Arthur Edwin",
+     "Vietnam War, 1961-1975 -- Personal Narratives",
+     "United States. Air Force.",
+     "Cold War -- Personal Narratives",
+     "United States. Air Force."
+    ],
+    "teaser": "\"The first month we did a million feet of film, and it went up from there--that's how many missions we were flying.\" (Video interview, 38:51)",
+    "unit": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron; 193rd Special Operations Group, Pennsylvania Air National Guard",
+    "war": "Vietnam War, 1961-1975; Cold War"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "beale air force base, california",
+    "japan",
+    "vietnam",
+    "westover air force base, massachusetts",
+    "lowry air force base, colorado",
+    "pennsylvania",
+    "connecticut"
+   ],
+   "location_home": [
+    "connecticut"
+   ],
+   "location_service": [
+    "lowry air force base, colorado",
+    "japan",
+    "westover air force base, massachusetts",
+    "vietnam",
+    "beale air force base, california",
+    "pennsylvania"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2025-06-17",
+    "afc/2001/001/79394",
+    "2011-08-26"
+   ],
+   "number_collection": [
+    "afc/2001/001/79394"
+   ],
+   "number_date_created": [
+    "2011-08-26"
+   ],
+   "number_date_modified": [
+    "2025-06-17"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "vietnam war: looking back",
+    "veterans history project collection"
+   ],
+   "partof_serving_our_voices": [
+    "vietnam war: looking back"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 5193,
+     "end": "01:26:33.3",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/mv0001.xml",
+     "height": 480,
+     "id": "id2",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 01:26:33.3",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+     "uuid": "service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/afc2001001_079394_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, [Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Roberts, Arthur Edwin",
+   "subject": [
+    "460th reconnaissance technician squadron",
+    "white",
+    "digital print",
+    "personal narratives",
+    "interview transcript",
+    "vietnam war",
+    "veteran",
+    "pennsylvania air national guard",
+    "cold war",
+    "air force",
+    "male",
+    "roberts, arthur edwin",
+    "vietnam war, 1961-1975",
+    "6594th test squadron",
+    "9th strategic wing",
+    "united states. air force",
+    "193rd special operations group, pennsylvania air national guard",
+    "staff sergeant"
+   ],
+   "subject_branch": [
+    "air force"
+   ],
+   "subject_conflict": [
+    "vietnam war, 1961-1975",
+    "cold war"
+   ],
+   "subject_format": [
+    "digital print",
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "staff sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "6594th test squadron",
+    "9th strategic wing",
+    "460th reconnaissance technician squadron",
+    "193rd special operations group, pennsylvania air national guard",
+    "pennsylvania air national guard"
+   ],
+   "timestamp": "2026-11-30T04:02:06.356Z",
+   "title": "Arthur Edwin Roberts Collection",
+   "url": "https://www.loc.gov/item/afc2001001.79394/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.09773/",
+    "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09773.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09773.xml",
+    "http://www.loc.gov/resource/afc2001001.09773.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.09773.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.09773.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.09773.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "ingvalson, roger dean",
+    "bowen, sarah",
+    "willie, michael lloyd",
+    "wrcb-tv channel 3"
+   ],
+   "contributor_interviewer": [
+    "willie, michael lloyd"
+   ],
+   "contributor_organization": [
+    "wrcb-tv channel 3"
+   ],
+   "contributor_veteran": [
+    "ingvalson, roger dean"
+   ],
+   "date": "1950",
+   "dates": [
+    "[1950 TO 1976]"
+   ],
+   "description": [
+    "Colonel, Air Force, Vietnam War, 1961-1975 - Lackland Air Force Base, Texas; Sheppard Air Force Base, Texas; Keesler Air Force Base, Mississippi; Nellis Air Force Base, Nevada; Oxnard Air Base, California; Iceland; Bunker Hill Air Base, Indiana; Maxwell Air Force Base, Alabama; Turner Air Force Base, Georgia; Eglin Air Force Base, Florida; Seymour Johnson Air Force Base, North Carolina; Kadena Air Base, Okinawa Island (Ryukyu Island); Korat Air Base, Thailand; England Air Force Base in Louisiana; Vietnam."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:54:55.949Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.09773/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0097/009773/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0097:009773:ph0001001/full/pct:100/0/default.jpg#h=472&w=671"
+   ],
+   "index": 4,
+   "item": {
+    "birth_place": "Austin, Minnesota",
+    "blurb": "When Roger Ingvalson was shot down over North Vietnam on May 28, 1968, he was already a veteran pilot, with nearly twenty years in the Air Force and over 100 missions flown in Vietnam. He spent his 40th birthday in captivity and wound up at the notorious Hanoi Hilton. Ingvalson kept his mind busy by studying insects and by communicating with his fellow prisoners through special codes. And he kept his North Vietnamese captors at bay by feeding them false information. He attributes his ability to survive five years of deprivation and isolation to his religious faith.",
+    "branch": "Air Force",
+    "caption": "Roger Ingvalson, 2003",
+    "collection_number": "AFC/2001/001/9773",
+    "contributor_names": [
+     "Willie, Michael Lloyd",
+     "Ingvalson, Roger Dean",
+     "Bowen, Sarah",
+     "WRCB-TV Channel 3"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2003-06-25)",
+     "Video: Betacam SP [3 items] -- Oral history interview (collected 2003-06-25)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09773.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09773.xml"
+    ],
+    "place": [
+     "United States"
+    ],
+    "pow": "Yes",
+    "rank": "Colonel",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1950-1976",
+      "highest_rank": "Colonel",
+      "location_of_service": "Lackland Air Force Base, Texas; Sheppard Air Force Base, Texas; Keesler Air Force Base, Mississippi; Nellis Air Force Base, Nevada; Oxnard Air Base, California; Iceland; Bunker Hill Air Base, Indiana; Maxwell Air Force Base, Alabama; Turner Air Force Base, Georgia; Eglin Air Force Base, Florida; Seymour Johnson Air Force Base, North Carolina; Kadena Air Base, Okinawa Island (Ryukyu Island); Korat Air Base, Thailand; England Air Force Base in Louisiana; Vietnam",
+      "location_of_service--_country": "India; Thailand; Georgia",
+      "location_of_service--_state": "Indiana; Florida; Louisiana; Mississippi; Texas; Alabama; Nevada; California; North Carolina; Georgia",
+      "military_status": "veteran",
+      "prisoner_of_war": "Yes",
+      "service_history_note": "The veteran notes that he was held as a prisoner of war (POW) in Vietnam.",
+      "war_or_conflict": "Vietnam War, 1961-1975"
+     }
+    ],
+    "service_location": "Lackland Air Force Base, Texas; Sheppard Air Force Base, Texas; Keesler Air Force Base, Mississippi; Nellis Air Force Base, Nevada; Oxnard Air Base, California; Iceland; Bunker Hill Air Base, Indiana; Maxwell Air Force Base, Alabama; Turner Air Force Base, Georgia; Eglin Air Force Base, Florida; Seymour Johnson Air Force Base, North Carolina; Kadena Air Base, Okinawa Island (Ryukyu Island); Korat Air Base, Thailand; England Air Force Base in Louisiana; Vietnam",
+    "state_of_residence_at_time_of_collection_donation": "Tennessee",
+    "status": "veteran",
+    "subject_headings": [
+     "Ingvalson, Roger Dean",
+     "Vietnam War, 1961-1975 -- Personal Narratives",
+     "United States. Air Force.",
+     "Prisoner of War -- United States"
+    ],
+    "teaser": "\"It's very important to exercise your mind in prison.\" (Video Interview)",
+    "war": "Vietnam War, 1961-1975"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "nellis air force base, nevada",
+    "bunker hill air base, indiana",
+    "lackland air force base, texas",
+    "vietnam",
+    "tennessee",
+    "oxnard air base, california",
+    "maxwell air force base, alabama",
+    "eglin air force base, florida",
+    "united states",
+    "england air force base in louisiana",
+    "keesler air force base, mississippi",
+    "iceland",
+    "korat air base, thailand",
+    "kadena air base, okinawa island (ryukyu island)",
+    "turner air force base, georgia",
+    "sheppard air force base, texas",
+    "seymour johnson air force base, north carolina"
+   ],
+   "location_home": [
+    "tennessee"
+   ],
+   "location_service": [
+    "lackland air force base, texas",
+    "sheppard air force base, texas",
+    "keesler air force base, mississippi",
+    "nellis air force base, nevada",
+    "oxnard air base, california",
+    "iceland",
+    "bunker hill air base, indiana",
+    "maxwell air force base, alabama",
+    "turner air force base, georgia",
+    "eglin air force base, florida",
+    "seymour johnson air force base, north carolina",
+    "kadena air base, okinawa island (ryukyu island)",
+    "korat air base, thailand",
+    "england air force base in louisiana",
+    "vietnam"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2025-12-16",
+    "2004-03-25",
+    "afc/2001/001/9773",
+    "pow"
+   ],
+   "number_collection": [
+    "afc/2001/001/9773"
+   ],
+   "number_date_created": [
+    "2004-03-25"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "number_pow": [
+    "pow"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "pows in korea or vietnam",
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "partof_serving_our_voices": [
+    "pows in korea or vietnam"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1819,
+     "end": "00:30:19.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:30:19.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09773.mv0001001/",
+     "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1830,
+     "end": "00:30:30.0",
+     "files": 1,
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:30:30.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09773.mv0002001/",
+     "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1846,
+     "end": "00:30:46.0",
+     "files": 1,
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:30:46.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09773.mv0003001/",
+     "uuid": "service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0097/009773/afc2001001_009773_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0097:009773:afc2001001_009773_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: Veteran during interview",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0097:009773:ph0001001/full/pct:100/0/default.jpg",
+     "resource_label": "Photos, [Front]: Veteran during interview",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.09773.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Ingvalson, Roger Dean",
+   "subject": [
+    "colonel",
+    "personal narratives",
+    "interview transcript",
+    "vietnam war",
+    "united states",
+    "air force",
+    "veteran",
+    "male",
+    "ingvalson, roger dean",
+    "vietnam war, 1961-1975",
+    "united states. air force",
+    "prisoner of war"
+   ],
+   "subject_branch": [
+    "air force"
+   ],
+   "subject_conflict": [
+    "vietnam war, 1961-1975"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "colonel",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "timestamp": "2026-11-30T03:39:25.634Z",
+   "title": "Roger Dean Ingvalson Collection",
+   "url": "https://www.loc.gov/item/afc2001001.09773/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.20002/",
+    "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.20002.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.20002.xml",
+    "http://www.loc.gov/resource/afc2001001.20002.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.20002.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.20002.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.20002.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "seesenguth, donald l.",
+    "bowen, sarah",
+    "willie, michael lloyd",
+    "wrcb-tv channel 3"
+   ],
+   "contributor_interviewer": [
+    "willie, michael lloyd"
+   ],
+   "contributor_organization": [
+    "wrcb-tv channel 3"
+   ],
+   "contributor_veteran": [
+    "seesenguth, donald l."
+   ],
+   "date": "1943",
+   "dates": [
+    "[1943 TO 1945]",
+    "[1950 TO 1952]"
+   ],
+   "description": [
+    "Captain, Army Air Forces/Corps, World War, 1939-1945 - England; European Theater. Captain, Air Force, Korean War, 1950-1953 - Yokota Air Base, Japan."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:18:00.195Z",
+   "group": [
+    "veterans-mets-01",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.20002/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0200/020002/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0200:020002:ph0001001/full/pct:12.5/0/default.jpg#h=358&w=289",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0200:020002:ph0001001/full/pct:25/0/default.jpg#h=716&w=578",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0200:020002:ph0001001/full/pct:50/0/default.jpg#h=1432&w=1156",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0200:020002:ph0001001/full/pct:100/0/default.jpg#h=2864&w=2312"
+   ],
+   "index": 5,
+   "item": {
+    "birth_place": "Adams County, Indiana",
+    "branch": "Army Air Forces/Corps; Air Force",
+    "caption": "Donald Seesenguth, Chanute Field, IL [11/1943]",
+    "collection_number": "AFC/2001/001/20002",
+    "contributor_names": [
+     "Willie, Michael Lloyd",
+     "WRCB-TV Channel 3",
+     "Bowen, Sarah",
+     "Seesenguth, Donald L."
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2013-07-07)",
+     "Photograph: Copy photographic print [2 items] -- Portrait (collected 1943)",
+     "Video: Betacam SP [3 items] -- Oral history interview (collected 2004-01-21)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.20002.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.20002.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "rank": "Captain; Captain",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army Air Forces/Corps",
+      "dates_of_service": "1943-1945",
+      "highest_rank": "Captain",
+      "location_of_service": "England; European Theater",
+      "military_status": "veteran",
+      "unit_of_service": "457th Bomb Group, 8th Air Force",
+      "war_or_conflict": "World War, 1939-1945"
+     },
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1950-1952",
+      "highest_rank": "Captain",
+      "location_of_service": "Yokota Air Base, Japan",
+      "location_of_service--_country": "Japan",
+      "military_status": "veteran",
+      "unit_of_service": "91st Reconnaissance Squadron",
+      "war_or_conflict": "Korean War, 1950-1953"
+     }
+    ],
+    "service_location": "England; European Theater; also: Yokota Air Base, Japan",
+    "state_of_residence_at_time_of_collection_donation": "Tennessee",
+    "status": "veteran",
+    "subject_headings": [
+     "Seesenguth, Donald L.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army Air Forces/Corps.",
+     "Korean War, 1950-1953 -- Personal Narratives",
+     "United States. Air Force."
+    ],
+    "unit": "457th Bomb Group, 8th Air Force; 91st Reconnaissance Squadron",
+    "war": "World War, 1939-1945; Korean War, 1950-1953"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "tennessee",
+    "england",
+    "yokota air base, japan",
+    "european theater"
+   ],
+   "location_home": [
+    "tennessee"
+   ],
+   "location_service": [
+    "england",
+    "european theater",
+    "yokota air base, japan"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2025-12-16",
+    "afc/2001/001/20002",
+    "2004-12-02"
+   ],
+   "number_collection": [
+    "afc/2001/001/20002"
+   ],
+   "number_date_created": [
+    "2004-12-02"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1838,
+     "end": "00:30:38.2",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0200/020002/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:30:38.2",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20002.mv0001001/",
+     "uuid": "service:vhp:0200:020002:afc2001001_020002_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0200/020002/afc2001001_020002_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 755,
+     "end": "00:28:36.3",
+     "files": 1,
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:28:36.3",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20002.mv0002001/",
+     "uuid": "service:vhp:0200:020002:afc2001001_020002_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0200/020002/afc2001001_020002_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1169,
+     "end": "00:19:29.6",
+     "files": 1,
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:19:29.6",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20002.mv0003001/",
+     "uuid": "service:vhp:0200:020002:afc2001001_020002_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0200/020002/afc2001001_020002_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0200:020002:afc2001001_020002_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 2,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0200:020002:ph0001001/full/pct:12.5/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.20002.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Seesenguth, Donald L.",
+   "subject": [
+    "united states. army air forces/corps",
+    "white",
+    "korean war, 1950-1953",
+    "captain",
+    "personal narratives",
+    "interview transcript",
+    "world war, 1939-1945",
+    "veteran",
+    "air force",
+    "seesenguth, donald l.",
+    "91st reconnaissance squadron",
+    "male",
+    "8th air force",
+    "457th bomb group, 8th air force",
+    "world war",
+    "army air forces/corps",
+    "united states. air force",
+    "korean war"
+   ],
+   "subject_branch": [
+    "army air forces/corps",
+    "air force"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945",
+    "korean war, 1950-1953"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "captain",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "457th bomb group, 8th air force",
+    "91st reconnaissance squadron",
+    "8th air force"
+   ],
+   "timestamp": "2026-11-30T00:47:44.151Z",
+   "title": "Donald L. Seesenguth Collection",
+   "url": "https://www.loc.gov/item/afc2001001.20002/"
+  }
+ ]
+}

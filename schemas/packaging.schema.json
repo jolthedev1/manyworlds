@@ -1,0 +1,43 @@
+{
+  "properties": {
+    "idea_id": {
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "thumbnail_concept": {
+      "description": "one idea, readable at phone size",
+      "title": "Thumbnail Concept",
+      "type": "string"
+    },
+    "thumbnail_text": {
+      "default": "",
+      "description": "three words or fewer",
+      "maxLength": 40,
+      "title": "Thumbnail Text",
+      "type": "string"
+    },
+    "promise": {
+      "description": "what the viewer is promised; the script must pay this off",
+      "title": "Promise",
+      "type": "string"
+    },
+    "serves_emotional_promise": {
+      "default": "",
+      "description": "v1.1: how title + thumbnail sell the idea's emotional promise",
+      "title": "Serves Emotional Promise",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idea_id",
+    "title",
+    "thumbnail_concept",
+    "promise"
+  ],
+  "title": "PackagingConcept",
+  "type": "object"
+}

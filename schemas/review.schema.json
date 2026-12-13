@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "Stage": {
+      "description": "Per-video pipeline stages, in order.",
+      "enum": [
+        "idea",
+        "packaging",
+        "research",
+        "script",
+        "fact_check",
+        "voice",
+        "shot_list",
+        "asset_plan",
+        "assets",
+        "render",
+        "final_qc",
+        "review",
+        "publish"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "description": "Your watch-through.",
+  "properties": {
+    "video_id": {
+      "title": "Video Id",
+      "type": "string"
+    },
+    "approved": {
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "send_back_to": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Stage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    },
+    "quality_bar_scores": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "criterion id -> 1..5",
+      "title": "Quality Bar Scores",
+      "type": "object"
+    }
+  },
+  "required": [
+    "video_id",
+    "approved"
+  ],
+  "title": "ReviewDecision",
+  "type": "object"
+}

@@ -1,0 +1,1320 @@
+{
+  "$defs": {
+    "Act": {
+      "description": "v1.1: a story act; music changes per act and risers lead into it.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "start_word": {
+          "minimum": 0,
+          "title": "Start Word",
+          "type": "integer"
+        },
+        "music": {
+          "default": "tense",
+          "description": "music mood for the act",
+          "title": "Music",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "start_word"
+      ],
+      "title": "Act",
+      "type": "object"
+    },
+    "Asset": {
+      "properties": {
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "ledger_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ledger Id"
+        },
+        "cost_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Usd"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Generation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "match_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Match Score"
+        },
+        "depicts": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "what the media actually shows (from metadata or vision)",
+          "title": "Depicts"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "why this media was chosen for these words",
+          "title": "Why"
+        },
+        "clip_in": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "seconds into the source clip where the used part starts",
+          "title": "Clip In"
+        },
+        "source_audio": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "the clip's own sound, cut to the beat (for the sound director)",
+          "title": "Source Audio"
+        }
+      },
+      "title": "Asset",
+      "type": "object"
+    },
+    "Backdrop": {
+      "description": "Media a graphic is composited over (v1.1). Graphics over flat black read as slides.",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/ShotType",
+          "default": "stock"
+        },
+        "query": {
+          "description": "what to find or generate for the background",
+          "minLength": 3,
+          "title": "Query",
+          "type": "string"
+        },
+        "dim": {
+          "default": 0.55,
+          "description": "darkening applied under the graphic",
+          "maximum": 0.95,
+          "minimum": 0.0,
+          "title": "Dim",
+          "type": "number"
+        },
+        "blur": {
+          "default": 0.0,
+          "description": "px of background blur",
+          "maximum": 24.0,
+          "minimum": 0.0,
+          "title": "Blur",
+          "type": "number"
+        },
+        "real_entity": {
+          "default": false,
+          "title": "Real Entity",
+          "type": "boolean"
+        },
+        "fallback": {
+          "items": {
+            "$ref": "#/$defs/ShotType"
+          },
+          "title": "Fallback",
+          "type": "array"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "Backdrop",
+      "type": "object"
+    },
+    "Beat": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "words": {
+          "$ref": "#/$defs/WordRange"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/BeatRole",
+          "default": "context"
+        },
+        "intent": {
+          "description": "what the viewer should see and feel",
+          "minLength": 3,
+          "title": "Intent",
+          "type": "string"
+        },
+        "shot": {
+          "$ref": "#/$defs/Shot"
+        },
+        "transition_in": {
+          "$ref": "#/$defs/Transition",
+          "default": "hard_cut"
+        },
+        "sfx": {
+          "items": {
+            "$ref": "#/$defs/Sfx"
+          },
+          "title": "Sfx",
+          "type": "array"
+        },
+        "asset": {
+          "$ref": "#/$defs/Asset"
+        },
+        "visual_cue": {
+          "default": "",
+          "description": "the script's SHOW: cue for these words",
+          "title": "Visual Cue",
+          "type": "string"
+        },
+        "cue_override": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "why the Director did not follow the visual cue",
+          "title": "Cue Override"
+        },
+        "sync": {
+          "items": {
+            "$ref": "#/$defs/SyncPoint"
+          },
+          "title": "Sync",
+          "type": "array"
+        },
+        "cut_snap": {
+          "$ref": "#/$defs/CutSnap",
+          "default": "pause"
+        },
+        "picture_offset": {
+          "default": 0.0,
+          "description": "seconds the picture cut at the END of this beat moves vs the audio boundary: + = picture cuts late (the next line's audio leads: J-cut), - = early (this audio trails: L-cut)",
+          "maximum": 1.5,
+          "minimum": -1.5,
+          "title": "Picture Offset",
+          "type": "number"
+        },
+        "energy": {
+          "$ref": "#/$defs/Energy",
+          "default": "normal"
+        },
+        "backdrop_asset": {
+          "$ref": "#/$defs/Asset"
+        },
+        "act": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Act"
+        },
+        "source_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "planned picture source; inferred from shot.type if omitted"
+        },
+        "source_reason": {
+          "default": "",
+          "description": "one line: why this source class",
+          "title": "Source Reason",
+          "type": "string"
+        },
+        "needs_review": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "set when a person must act, e.g. 'needs licensed news clip'",
+          "title": "Needs Review"
+        },
+        "editorial": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EditorialNote"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "optional editorial intent: purposes, media role, subject"
+        }
+      },
+      "required": [
+        "id",
+        "words",
+        "intent",
+        "shot"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "BeatRole": {
+      "enum": [
+        "hook",
+        "setup",
+        "context",
+        "evidence",
+        "escalation",
+        "open_loop",
+        "payoff",
+        "transition",
+        "outro"
+      ],
+      "title": "BeatRole",
+      "type": "string"
+    },
+    "Camera": {
+      "properties": {
+        "move": {
+          "$ref": "#/$defs/CameraMove",
+          "default": "static"
+        },
+        "from": {
+          "default": 1.0,
+          "maximum": 3.0,
+          "minimum": 0.5,
+          "title": "From",
+          "type": "number"
+        },
+        "to": {
+          "default": 1.0,
+          "maximum": 3.0,
+          "minimum": 0.5,
+          "title": "To",
+          "type": "number"
+        },
+        "ease": {
+          "default": "easeInOut",
+          "enum": [
+            "linear",
+            "easeIn",
+            "easeOut",
+            "easeInOut"
+          ],
+          "title": "Ease",
+          "type": "string"
+        }
+      },
+      "title": "Camera",
+      "type": "object"
+    },
+    "CameraMove": {
+      "enum": [
+        "static",
+        "push_in",
+        "pull_out",
+        "pan_left",
+        "pan_right",
+        "parallax"
+      ],
+      "title": "CameraMove",
+      "type": "string"
+    },
+    "Captions": {
+      "properties": {
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        },
+        "burn_in": {
+          "default": false,
+          "title": "Burn In",
+          "type": "boolean"
+        }
+      },
+      "title": "Captions",
+      "type": "object"
+    },
+    "CutSnap": {
+      "enum": [
+        "pause",
+        "stress"
+      ],
+      "title": "CutSnap",
+      "type": "string"
+    },
+    "EditorialNote": {
+      "description": "Optional per-beat editorial intent (lives on Beat.editorial).",
+      "properties": {
+        "purposes": {
+          "items": {
+            "$ref": "#/$defs/EditorialPurpose"
+          },
+          "title": "Purposes",
+          "type": "array"
+        },
+        "media_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MediaRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "the specific thing that must be on screen, e.g. 'United Airlines 777s parked'",
+          "title": "Subject"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ShotRelation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "why": {
+          "default": "",
+          "description": "one line: why this picture here",
+          "title": "Why",
+          "type": "string"
+        },
+        "reveal_delay": {
+          "default": 0.0,
+          "description": "hold the visual payoff back this many seconds after the cut",
+          "maximum": 3.0,
+          "minimum": 0,
+          "title": "Reveal Delay",
+          "type": "number"
+        }
+      },
+      "title": "EditorialNote",
+      "type": "object"
+    },
+    "EditorialPurpose": {
+      "description": "What a moment is for. A beat can serve several; none is required.",
+      "enum": [
+        "evidence",
+        "explain",
+        "establish",
+        "introduce",
+        "anticipation",
+        "reveal",
+        "emotion",
+        "humor",
+        "metaphor",
+        "transition",
+        "reinforce"
+      ],
+      "title": "EditorialPurpose",
+      "type": "string"
+    },
+    "Energy": {
+      "enum": [
+        "normal",
+        "high",
+        "hold"
+      ],
+      "title": "Energy",
+      "type": "string"
+    },
+    "Entity": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EntityKind",
+          "default": "thing"
+        },
+        "aliases": {
+          "description": "other names the narration or archives use",
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "era": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "when it matters in this story, e.g. '2020' or '1970s'",
+          "title": "Era"
+        },
+        "visual_signatures": {
+          "description": "what makes it recognisable on screen, e.g. 'blue tail with gold globe', 'Willis Tower, Chicago'",
+          "items": {
+            "type": "string"
+          },
+          "title": "Visual Signatures",
+          "type": "array"
+        },
+        "real": {
+          "default": true,
+          "description": "real entities are shown with licensed media, never generated",
+          "title": "Real",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "EntityKind": {
+      "enum": [
+        "company",
+        "person",
+        "place",
+        "product",
+        "event",
+        "organisation",
+        "thing"
+      ],
+      "title": "EntityKind",
+      "type": "string"
+    },
+    "Generation": {
+      "description": "How a generated asset was made, so it can be traced and redone.",
+      "properties": {
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "negative_prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Negative Prompt"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "prompt"
+      ],
+      "title": "Generation",
+      "type": "object"
+    },
+    "Graphic": {
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/GraphicComponent"
+        },
+        "props": {
+          "additionalProperties": true,
+          "title": "Props",
+          "type": "object"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.3: sourced / unsourced / illustrative / recreated; inferred from the component and its source if omitted"
+        }
+      },
+      "required": [
+        "component"
+      ],
+      "title": "Graphic",
+      "type": "object"
+    },
+    "GraphicComponent": {
+      "description": "Components in the coded motion-graphics kit (renderer/src/kit).",
+      "enum": [
+        "title_card",
+        "big_number",
+        "bar_chart",
+        "line_chart",
+        "timeline",
+        "quote",
+        "comparison",
+        "map_pins",
+        "bullet_list",
+        "headline",
+        "document",
+        "news_card",
+        "ticker",
+        "route_map",
+        "lower_third",
+        "number_callout"
+      ],
+      "title": "GraphicComponent",
+      "type": "string"
+    },
+    "MediaRole": {
+      "description": "How the picture relates to the truth of the words. Drives how strict sourcing is.",
+      "enum": [
+        "authentic_evidence",
+        "contextual",
+        "illustrative"
+      ],
+      "title": "MediaRole",
+      "type": "string"
+    },
+    "MusicCue": {
+      "properties": {
+        "track": {
+          "title": "Track",
+          "type": "string"
+        },
+        "start": {
+          "default": 0.0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "duck_under_vo": {
+          "default": true,
+          "title": "Duck Under Vo",
+          "type": "boolean"
+        },
+        "gain_db": {
+          "default": -18.0,
+          "title": "Gain Db",
+          "type": "number"
+        }
+      },
+      "required": [
+        "track"
+      ],
+      "title": "MusicCue",
+      "type": "object"
+    },
+    "Overlay": {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/OverlayKind"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "subtext": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtext"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "title": "Overlay",
+      "type": "object"
+    },
+    "OverlayKind": {
+      "enum": [
+        "date_stamp",
+        "lower_third",
+        "location",
+        "source_credit",
+        "stat"
+      ],
+      "title": "OverlayKind",
+      "type": "string"
+    },
+    "Provenance": {
+      "description": "v1.3: what a graphic's content is, so the viewer can tell evidence from illustration.",
+      "enum": [
+        "sourced",
+        "unsourced",
+        "illustrative",
+        "recreated"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "Sfx": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "offset": {
+          "default": 0.0,
+          "description": "seconds after beat start",
+          "minimum": 0.0,
+          "title": "Offset",
+          "type": "number"
+        },
+        "gain_db": {
+          "default": -12.0,
+          "title": "Gain Db",
+          "type": "number"
+        },
+        "at_word": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.1: land on this word (overrides offset)",
+          "title": "At Word"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Sfx",
+      "type": "object"
+    },
+    "Shot": {
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/ShotType"
+        },
+        "prompt_or_query": {
+          "default": "",
+          "title": "Prompt Or Query",
+          "type": "string"
+        },
+        "style_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Style Ref"
+        },
+        "camera": {
+          "$ref": "#/$defs/Camera"
+        },
+        "overlay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Overlay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "graphic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Graphic"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "backdrop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Backdrop"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.1: media under a motion_graphic"
+        },
+        "graphic_overlays": {
+          "description": "v1.1: overlays on media shots",
+          "items": {
+            "$ref": "#/$defs/TimedGraphic"
+          },
+          "title": "Graphic Overlays",
+          "type": "array"
+        },
+        "fallback": {
+          "items": {
+            "$ref": "#/$defs/ShotType"
+          },
+          "title": "Fallback",
+          "type": "array"
+        },
+        "real_entity": {
+          "default": false,
+          "description": "shows a real brand, logo, place or person: licensed media only, never generated",
+          "title": "Real Entity",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Shot",
+      "type": "object"
+    },
+    "ShotRelation": {
+      "description": "How a shot connects to the one before it (optional craft vocabulary).",
+      "enum": [
+        "continuity",
+        "contrast",
+        "match_cut",
+        "escalation",
+        "conceptual",
+        "new_scene"
+      ],
+      "title": "ShotRelation",
+      "type": "string"
+    },
+    "ShotType": {
+      "enum": [
+        "archival",
+        "stock",
+        "editorial",
+        "ai_still",
+        "ai_i2v",
+        "motion_graphic",
+        "map",
+        "avatar"
+      ],
+      "title": "ShotType",
+      "type": "string"
+    },
+    "SourceClass": {
+      "description": "v1.2: where a beat's picture should come from (the Director's strategic choice).",
+      "enum": [
+        "real_broll",
+        "ai_still",
+        "ai_video",
+        "graphic",
+        "evidence"
+      ],
+      "title": "SourceClass",
+      "type": "string"
+    },
+    "StoryContext": {
+      "description": "What the whole video is about. Built once per video, read by the director, sourcer and critic.",
+      "properties": {
+        "subject": {
+          "description": "the story's main subject, e.g. 'United Airlines'",
+          "title": "Subject",
+          "type": "string"
+        },
+        "logline": {
+          "default": "",
+          "title": "Logline",
+          "type": "string"
+        },
+        "era": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "the story's present, e.g. '2020'",
+          "title": "Era"
+        },
+        "places": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Places",
+          "type": "array"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "key_claims": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Key Claims",
+          "type": "array"
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "title": "StoryContext",
+      "type": "object"
+    },
+    "SyncEvent": {
+      "enum": [
+        "land",
+        "highlight",
+        "reveal",
+        "hit"
+      ],
+      "title": "SyncEvent",
+      "type": "string"
+    },
+    "SyncPoint": {
+      "description": "v1.1: tie an animation moment to a spoken word, so it lands with the voice.",
+      "properties": {
+        "word": {
+          "description": "absolute word index",
+          "minimum": 0,
+          "title": "Word",
+          "type": "integer"
+        },
+        "event": {
+          "$ref": "#/$defs/SyncEvent"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. item index for reveal",
+          "title": "Target"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "resolved: seconds from beat start (word onset)",
+          "title": "At"
+        }
+      },
+      "required": [
+        "word",
+        "event"
+      ],
+      "title": "SyncPoint",
+      "type": "object"
+    },
+    "TimedGraphic": {
+      "description": "An overlay component (lower_third, number_callout) drawn over a media beat (v1.1).",
+      "properties": {
+        "graphic": {
+          "$ref": "#/$defs/Graphic"
+        },
+        "at_word": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "absolute word index it appears on; beat start if omitted",
+          "title": "At Word"
+        },
+        "seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "how long it stays; to the beat end if omitted",
+          "title": "Seconds"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "resolved: seconds from beat start",
+          "title": "At"
+        }
+      },
+      "required": [
+        "graphic"
+      ],
+      "title": "TimedGraphic",
+      "type": "object"
+    },
+    "Transition": {
+      "enum": [
+        "hard_cut",
+        "crossfade",
+        "dip_to_black",
+        "whip"
+      ],
+      "title": "Transition",
+      "type": "string"
+    },
+    "VoRef": {
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "alignment": {
+          "title": "Alignment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "alignment"
+      ],
+      "title": "VoRef",
+      "type": "object"
+    },
+    "WordRange": {
+      "properties": {
+        "from": {
+          "minimum": 0,
+          "title": "From",
+          "type": "integer"
+        },
+        "to": {
+          "description": "inclusive word index",
+          "minimum": 0,
+          "title": "To",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "WordRange",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.3",
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "video_id": {
+      "title": "Video Id",
+      "type": "string"
+    },
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "vo": {
+      "$ref": "#/$defs/VoRef"
+    },
+    "captions": {
+      "$ref": "#/$defs/Captions"
+    },
+    "music": {
+      "items": {
+        "$ref": "#/$defs/MusicCue"
+      },
+      "title": "Music",
+      "type": "array"
+    },
+    "acts": {
+      "items": {
+        "$ref": "#/$defs/Act"
+      },
+      "title": "Acts",
+      "type": "array"
+    },
+    "room_tone": {
+      "default": true,
+      "title": "Room Tone",
+      "type": "boolean"
+    },
+    "story": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StoryContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "v1.3: what the whole video is about"
+    },
+    "beats": {
+      "items": {
+        "$ref": "#/$defs/Beat"
+      },
+      "minItems": 1,
+      "title": "Beats",
+      "type": "array"
+    }
+  },
+  "required": [
+    "video_id",
+    "channel",
+    "vo",
+    "beats"
+  ],
+  "title": "ShotList",
+  "type": "object"
+}

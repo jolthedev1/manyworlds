@@ -1,0 +1,197 @@
+{
+ "video_id": "biz-0001",
+ "channel": "business-trial",
+ "title": "Your Airline Is a Bank With Wings",
+ "voice_id": "REPLACE_WITH_FISH_VOICE_ID",
+ "sections": [
+  {
+   "id": "cold-open",
+   "title": "The desert, 2020",
+   "stage": "cold_open",
+   "music": "tense",
+   "delivery": "hushed, close to the mic, unhurried",
+   "lines": [
+    {
+     "text": "June 2020. Hundreds of jets sit in the desert, wingtip to wingtip.",
+     "direction": "setting a scene",
+     "pause_after": 0.4,
+     "visual_cue": "rows of parked airliners at dusk in desert storage, slow drift"
+    },
+    {
+     "text": "United Airlines is burning cash every single day.",
+     "direction": "flat, worried",
+     "pause_after": 0.3,
+     "visual_cue": "an empty terminal at night, dark departure board; lower third: United Airlines"
+    },
+    {
+     "text": "So it goes to Wall Street and asks for billions.",
+     "direction": "a little dry",
+     "pause_after": 0.3,
+     "visual_cue": "glass towers at night, a lit trading floor"
+    },
+    {
+     "text": "The lenders want collateral.",
+     "direction": "slow, weighty",
+     "pause_after": 0.7,
+     "emphasis": [
+      "collateral"
+     ],
+     "visual_cue": "a term sheet, zoom to the word collateral, highlight it"
+    }
+   ]
+  },
+  {
+   "id": "stakes",
+   "title": "Nothing to pledge",
+   "stage": "stakes",
+   "delivery": "measured, serious",
+   "lines": [
+    {
+     "text": "Normally that means planes. Engines. Landing slots.",
+     "direction": "quick, listing",
+     "pause_after": 0.3,
+     "visual_cue": "fast cuts: a hangar, a covered jet engine, a runway"
+    },
+    {
+     "text": "But nobody wants a grounded jet in a pandemic.",
+     "direction": "matter of fact",
+     "pause_after": 0.3,
+     "visual_cue": "a tarp-covered engine in a dim hangar"
+    },
+    {
+     "text": "If this loan fails, United runs out of runway.",
+     "direction": "low, ominous",
+     "pause_after": 0.8,
+     "visual_cue": "a runway at night fading into darkness"
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "title": "Something you can't touch",
+   "stage": "mystery",
+   "music": "curious",
+   "delivery": "curious, leaning in",
+   "lines": [
+    {
+     "text": "So United offers something else. Something you can't even touch.",
+     "direction": "intrigued",
+     "pause_after": 0.35,
+     "visual_cue": "close-up of hands holding a boarding pass"
+    },
+    {
+     "text": "And the lenders say yes.",
+     "direction": "half a smile",
+     "pause_after": 1.7,
+     "visual_cue": "a newspaper headline about lenders backing an unusual airline deal; hold in silence"
+    }
+   ]
+  },
+  {
+   "id": "reveal",
+   "title": "The collateral",
+   "stage": "reveal",
+   "music": "reveal",
+   "delivery": "quiet, deliberate, every word placed",
+   "lines": [
+    {
+     "text": "The collateral is its frequent flyer program.",
+     "direction": "the reveal, almost whispered",
+     "pause_after": 0.6,
+     "emphasis": [
+      "frequent",
+      "flyer"
+     ],
+     "visual_cue": "a loyalty card glowing on a dark table; hold"
+    },
+    {
+     "text": "Appraisers put MileagePlus at about $22 billion.",
+     "direction": "steady",
+     "pause_after": 0.35,
+     "visual_cue": "the card, a number callout counting to $22B on billion"
+    },
+    {
+     "text": "That's more than the whole airline is worth on the stock market.",
+     "direction": "let it land",
+     "pause_after": 0.9,
+     "visual_cue": "a stock ticker sliding down through 2020"
+    }
+   ]
+  },
+  {
+   "id": "escalation",
+   "title": "Airlines sell miles",
+   "stage": "escalation",
+   "music": "drive",
+   "delivery": "building, quicker, energetic",
+   "lines": [
+    {
+     "text": "How can points be worth more than planes?",
+     "direction": "punchy",
+     "pause_after": 0.3,
+     "visual_cue": "fast cuts: airport gates, a card terminal, a phone wallet"
+    },
+    {
+     "text": "Because airlines don't give miles away. They sell them.",
+     "direction": "a small grin",
+     "pause_after": 0.3,
+     "visual_cue": "a departures hall full of travellers"
+    },
+    {
+     "text": "Banks buy them by the boatload, then hand them to card customers.",
+     "direction": "explaining",
+     "pause_after": 0.3,
+     "visual_cue": "a credit card tapped on a reader, close-up"
+    },
+    {
+     "text": "In 2024, Delta said its American Express deal brought in more than $7 billion.",
+     "direction": "precise, impressed",
+     "pause_after": 0.8,
+     "visual_cue": "wire report card, highlight the $7 billion"
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "title": "The real business",
+   "stage": "payoff",
+   "music": "resolve",
+   "delivery": "warm, conclusive",
+   "lines": [
+    {
+     "text": "Flying is a brutal business. Fuel, crews and jets eat almost every fare.",
+     "direction": "sympathetic",
+     "pause_after": 0.35,
+     "visual_cue": "a cockpit at night on approach through rain"
+    },
+    {
+     "text": "Miles are different. Cash up front, for a promise the airline controls.",
+     "direction": "firm",
+     "pause_after": 0.4,
+     "visual_cue": "route map: bank to airline to you, money flowing one way"
+    },
+    {
+     "text": "That's why the lenders said yes.",
+     "direction": "satisfied, closing the loop",
+     "pause_after": 1.0,
+     "visual_cue": "the parked jets again, now at dawn"
+    }
+   ]
+  },
+  {
+   "id": "exit",
+   "title": "Exit",
+   "stage": "exit",
+   "delivery": "light, conversational",
+   "lines": [
+    {
+     "text": "Next time you board, look around. You're sitting inside a bank with wings.",
+     "direction": "a wink",
+     "pause_after": 0.8,
+     "visual_cue": "a cabin as passengers board, slow push in"
+    }
+   ]
+  }
+ ],
+ "pronunciations": {}
+}

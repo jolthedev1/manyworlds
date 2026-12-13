@@ -1,0 +1,26 @@
+[project]
+name = "studio"
+version = "0.1.0"
+description = "AI production studio: Phase 1 back end (script -> voice -> shot list -> assets -> render -> QC)"
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.8",
+  "numpy",
+  "pillow",
+  "opencv-python-headless",
+  "onnxruntime",
+  "anthropic>=2.20",
+  "jsonschema",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+studio-run = "studio.backend:main"
+
+[tool.setuptools.packages.find]
+include = ["studio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

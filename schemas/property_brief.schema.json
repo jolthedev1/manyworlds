@@ -1,0 +1,108 @@
+{
+  "properties": {
+    "id": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "premise": {
+      "description": "what the property is about and why anyone would watch it",
+      "title": "Premise",
+      "type": "string"
+    },
+    "audience": {
+      "default": "",
+      "title": "Audience",
+      "type": "string"
+    },
+    "tone": {
+      "description": "e.g. wry, calm, urgent, warm",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tone",
+      "type": "array"
+    },
+    "subjects": {
+      "description": "typical topics, e.g. airlines, banking history",
+      "items": {
+        "type": "string"
+      },
+      "title": "Subjects",
+      "type": "array"
+    },
+    "formats": {
+      "description": "e.g. long-form explainer, company history",
+      "items": {
+        "type": "string"
+      },
+      "title": "Formats",
+      "type": "array"
+    },
+    "recurring_characters": {
+      "description": "short descriptions of recurring figures",
+      "items": {
+        "type": "string"
+      },
+      "title": "Recurring Characters",
+      "type": "array"
+    },
+    "videos_per_month": {
+      "default": 4,
+      "minimum": 1,
+      "title": "Videos Per Month",
+      "type": "integer"
+    },
+    "images_per_video": {
+      "default": 40,
+      "minimum": 0,
+      "title": "Images Per Video",
+      "type": "integer"
+    },
+    "budget_usd_per_video": {
+      "default": 5.0,
+      "exclusiveMinimum": 0,
+      "title": "Budget Usd Per Video",
+      "type": "number"
+    },
+    "approved_refs": {
+      "default": 0,
+      "description": "approved images that define the look (owned, commissioned, generated)",
+      "minimum": 0,
+      "title": "Approved Refs",
+      "type": "integer"
+    },
+    "must_not_resemble": {
+      "description": "channels or works to keep clear of",
+      "items": {
+        "type": "string"
+      },
+      "title": "Must Not Resemble",
+      "type": "array"
+    },
+    "style_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "a style card id the owner prefers, if any",
+      "title": "Style Hint"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "premise"
+  ],
+  "title": "PropertyBrief",
+  "type": "object"
+}

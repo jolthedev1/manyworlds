@@ -1,0 +1,25 @@
+{
+  "subject": "United Airlines",
+  "logline": "In 2020 United Airlines borrowed billions against its frequent-flyer program, because the miles business is worth more than flying.",
+  "era": "2020",
+  "places": ["Chicago", "New York (Wall Street)", "US desert aircraft storage (Victorville, Roswell, Marana)"],
+  "entities": [
+    {"name": "United Airlines", "kind": "company", "aliases": ["United", "the airline"], "era": "2020",
+     "visual_signatures": ["blue livery with gold-outlined globe tail", "Boeing 777", "Chicago O'Hare hub"], "real": true},
+    {"name": "MileagePlus", "kind": "product", "aliases": ["frequent flyer program", "miles", "points"], "era": "2020",
+     "visual_signatures": ["co-branded credit card", "boarding pass"], "real": true},
+    {"name": "Delta Air Lines", "kind": "company", "aliases": ["Delta"], "era": "2024",
+     "visual_signatures": ["red and blue tail widget livery"], "real": true},
+    {"name": "American Express", "kind": "company", "aliases": ["Amex"], "era": "2024", "visual_signatures": [], "real": true},
+    {"name": "Wall Street", "kind": "place", "aliases": ["the lenders"], "era": "2020",
+     "visual_signatures": ["Lower Manhattan financial district"], "real": true},
+    {"name": "aircraft storage", "kind": "event", "aliases": ["grounded jets", "jets sit in the desert"], "era": "2020",
+     "visual_signatures": ["rows of parked airliners in desert boneyard"], "real": true}
+  ],
+  "key_claims": [
+    "In June 2020 United Airlines was burning cash daily during the pandemic.",
+    "United raised billions secured by its MileagePlus loyalty program.",
+    "Appraisers valued MileagePlus at about $22 billion, more than United's market value.",
+    "In 2024 Delta said its American Express partnership brought in more than $7 billion."
+  ]
+}

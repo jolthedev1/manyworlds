@@ -1,0 +1,700 @@
+{
+  "$defs": {
+    "Palette": {
+      "properties": {
+        "background": {
+          "default": "#0E0F12",
+          "title": "Background",
+          "type": "string"
+        },
+        "surface": {
+          "default": "#1A1C22",
+          "title": "Surface",
+          "type": "string"
+        },
+        "text": {
+          "default": "#F3F1EA",
+          "title": "Text",
+          "type": "string"
+        },
+        "muted": {
+          "default": "#9A9890",
+          "title": "Muted",
+          "type": "string"
+        },
+        "accent": {
+          "default": "#E8B44A",
+          "title": "Accent",
+          "type": "string"
+        },
+        "accent_2": {
+          "default": "#4FA3A5",
+          "title": "Accent 2",
+          "type": "string"
+        },
+        "negative": {
+          "default": "#D9614C",
+          "title": "Negative",
+          "type": "string"
+        }
+      },
+      "title": "Palette",
+      "type": "object"
+    },
+    "RenderAudio": {
+      "properties": {
+        "src": {
+          "title": "Src",
+          "type": "string"
+        },
+        "start_frame": {
+          "default": 0,
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "volume": {
+          "default": 1.0,
+          "title": "Volume",
+          "type": "number"
+        }
+      },
+      "required": [
+        "src"
+      ],
+      "title": "RenderAudio",
+      "type": "object"
+    },
+    "RenderBackdrop": {
+      "description": "v1.1: media a graphic beat is composited over.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "image",
+            "video"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "src": {
+          "title": "Src",
+          "type": "string"
+        },
+        "dim": {
+          "default": 0.55,
+          "maximum": 0.95,
+          "minimum": 0,
+          "title": "Dim",
+          "type": "number"
+        },
+        "blur": {
+          "default": 0.0,
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Blur",
+          "type": "number"
+        },
+        "camera": {
+          "$ref": "#/$defs/RenderCamera"
+        }
+      },
+      "required": [
+        "kind",
+        "src"
+      ],
+      "title": "RenderBackdrop",
+      "type": "object"
+    },
+    "RenderBeat": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start_frame": {
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "duration_frames": {
+          "exclusiveMinimum": 0,
+          "title": "Duration Frames",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "video",
+            "graphic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "src": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "path relative to the renderer's public dir",
+          "title": "Src"
+        },
+        "camera": {
+          "$ref": "#/$defs/RenderCamera"
+        },
+        "graphic": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "{component, props}",
+          "title": "Graphic"
+        },
+        "overlay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RenderOverlay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "transition_in": {
+          "default": "hard_cut",
+          "title": "Transition In",
+          "type": "string"
+        },
+        "credit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "attribution shown on screen",
+          "title": "Credit"
+        },
+        "backdrop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RenderBackdrop"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "graphic_overlays": {
+          "items": {
+            "$ref": "#/$defs/RenderGraphicOverlay"
+          },
+          "title": "Graphic Overlays",
+          "type": "array"
+        },
+        "sync": {
+          "items": {
+            "$ref": "#/$defs/RenderSync"
+          },
+          "title": "Sync",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "start_frame",
+        "duration_frames",
+        "kind"
+      ],
+      "title": "RenderBeat",
+      "type": "object"
+    },
+    "RenderCamera": {
+      "properties": {
+        "move": {
+          "default": "static",
+          "title": "Move",
+          "type": "string"
+        },
+        "start_scale": {
+          "default": 1.0,
+          "title": "Start Scale",
+          "type": "number"
+        },
+        "end_scale": {
+          "default": 1.0,
+          "title": "End Scale",
+          "type": "number"
+        },
+        "ease": {
+          "default": "easeInOut",
+          "title": "Ease",
+          "type": "string"
+        }
+      },
+      "title": "RenderCamera",
+      "type": "object"
+    },
+    "RenderCaption": {
+      "properties": {
+        "start_frame": {
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "title": "End Frame",
+          "type": "integer"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "words": {
+          "description": "v1.1: for word-highlight captions",
+          "items": {
+            "$ref": "#/$defs/RenderCaptionWord"
+          },
+          "title": "Words",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start_frame",
+        "end_frame",
+        "text"
+      ],
+      "title": "RenderCaption",
+      "type": "object"
+    },
+    "RenderCaptionWord": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "start_frame": {
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "title": "End Frame",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "start_frame",
+        "end_frame"
+      ],
+      "title": "RenderCaptionWord",
+      "type": "object"
+    },
+    "RenderEmphasis": {
+      "description": "v1.2: styled type for a moment the editor chose (a key number, a reveal), timed to the words.",
+      "properties": {
+        "start_frame": {
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "title": "End Frame",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "number",
+            "reveal",
+            "phrase"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "words": {
+          "items": {
+            "$ref": "#/$defs/RenderEmphasisWord"
+          },
+          "title": "Words",
+          "type": "array"
+        },
+        "position": {
+          "default": "lower_left",
+          "enum": [
+            "lower_left",
+            "lower_center",
+            "center",
+            "upper_left"
+          ],
+          "title": "Position",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_frame",
+        "end_frame",
+        "kind",
+        "words"
+      ],
+      "title": "RenderEmphasis",
+      "type": "object"
+    },
+    "RenderEmphasisWord": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "start_frame": {
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "title": "End Frame",
+          "type": "integer"
+        },
+        "key": {
+          "default": false,
+          "title": "Key",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "start_frame",
+        "end_frame"
+      ],
+      "title": "RenderEmphasisWord",
+      "type": "object"
+    },
+    "RenderGraphicOverlay": {
+      "description": "v1.1: lower_third / number_callout over a media (or graphic) beat; frames from beat start.",
+      "properties": {
+        "component": {
+          "title": "Component",
+          "type": "string"
+        },
+        "props": {
+          "additionalProperties": true,
+          "title": "Props",
+          "type": "object"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.2: illustrative / recreated graphics carry an on-screen label",
+          "title": "Provenance"
+        },
+        "start_frame": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "duration_frames": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "to the beat end if omitted",
+          "title": "Duration Frames"
+        }
+      },
+      "required": [
+        "component"
+      ],
+      "title": "RenderGraphicOverlay",
+      "type": "object"
+    },
+    "RenderGraphics": {
+      "description": "v1.2: the property's graphics treatment (from its style card).",
+      "properties": {
+        "line_weight": {
+          "default": 3.0,
+          "description": "px at 1080p for chart lines; 3 = kit default",
+          "exclusiveMinimum": 0,
+          "maximum": 12,
+          "title": "Line Weight",
+          "type": "number"
+        },
+        "corner_radius": {
+          "default": 6.0,
+          "description": "px at 1080p; 6 = kit default",
+          "maximum": 40,
+          "minimum": 0,
+          "title": "Corner Radius",
+          "type": "number"
+        },
+        "motion": {
+          "default": "",
+          "description": "how graphics build (draw-on, slide, stamp ...)",
+          "title": "Motion",
+          "type": "string"
+        },
+        "label_provenance": {
+          "default": true,
+          "description": "show ILLUSTRATIVE / RECREATION tags on such graphics",
+          "title": "Label Provenance",
+          "type": "boolean"
+        }
+      },
+      "title": "RenderGraphics",
+      "type": "object"
+    },
+    "RenderOverlay": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "subtext": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtext"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "title": "RenderOverlay",
+      "type": "object"
+    },
+    "RenderSync": {
+      "description": "v1.1: a word-anchored animation moment, in frames from the beat start.",
+      "properties": {
+        "frame": {
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "event": {
+          "enum": [
+            "land",
+            "highlight",
+            "reveal",
+            "hit"
+          ],
+          "title": "Event",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        }
+      },
+      "required": [
+        "frame",
+        "event"
+      ],
+      "title": "RenderSync",
+      "type": "object"
+    },
+    "RenderTexture": {
+      "description": "v1.1: the finishing layer over the whole frame.",
+      "properties": {
+        "grain": {
+          "default": 0.06,
+          "description": "film grain opacity",
+          "maximum": 0.3,
+          "minimum": 0,
+          "title": "Grain",
+          "type": "number"
+        },
+        "vignette": {
+          "default": 0.35,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Vignette",
+          "type": "number"
+        },
+        "drift": {
+          "default": true,
+          "description": "subtle camera drift on every still, even 'static' ones",
+          "title": "Drift",
+          "type": "boolean"
+        },
+        "motion_blur": {
+          "default": true,
+          "description": "blur on fast camera moves and whips",
+          "title": "Motion Blur",
+          "type": "boolean"
+        }
+      },
+      "title": "RenderTexture",
+      "type": "object"
+    },
+    "Typography": {
+      "properties": {
+        "heading": {
+          "default": "Georgia, Caladea, 'Times New Roman', serif",
+          "title": "Heading",
+          "type": "string"
+        },
+        "body": {
+          "default": "'Helvetica Neue', Inter, Arial, sans-serif",
+          "title": "Body",
+          "type": "string"
+        },
+        "numeric": {
+          "default": "Inter, 'Helvetica Neue', Arial, sans-serif",
+          "title": "Numeric",
+          "type": "string"
+        }
+      },
+      "title": "Typography",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.2",
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "video_id": {
+      "title": "Video Id",
+      "type": "string"
+    },
+    "fps": {
+      "default": 30,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "width": {
+      "default": 1920,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "default": 1080,
+      "title": "Height",
+      "type": "integer"
+    },
+    "duration_frames": {
+      "title": "Duration Frames",
+      "type": "integer"
+    },
+    "palette": {
+      "$ref": "#/$defs/Palette"
+    },
+    "typography": {
+      "$ref": "#/$defs/Typography"
+    },
+    "beats": {
+      "items": {
+        "$ref": "#/$defs/RenderBeat"
+      },
+      "title": "Beats",
+      "type": "array"
+    },
+    "captions": {
+      "items": {
+        "$ref": "#/$defs/RenderCaption"
+      },
+      "title": "Captions",
+      "type": "array"
+    },
+    "burn_in_captions": {
+      "default": false,
+      "title": "Burn In Captions",
+      "type": "boolean"
+    },
+    "caption_style": {
+      "default": "clean",
+      "description": "v1.1: word_highlight = big bold captions with the spoken word lit (Shorts)",
+      "enum": [
+        "clean",
+        "word_highlight"
+      ],
+      "title": "Caption Style",
+      "type": "string"
+    },
+    "caption_preset": {
+      "default": "documentary",
+      "description": "v1.2: caption preset from the style card (documentary, editorial, playful, clean, kinetic)",
+      "title": "Caption Preset",
+      "type": "string"
+    },
+    "emphasis": {
+      "description": "v1.2: editorial emphasis type events",
+      "items": {
+        "$ref": "#/$defs/RenderEmphasis"
+      },
+      "title": "Emphasis",
+      "type": "array"
+    },
+    "graphics": {
+      "$ref": "#/$defs/RenderGraphics",
+      "description": "v1.2: graphics treatment"
+    },
+    "texture": {
+      "$ref": "#/$defs/RenderTexture"
+    },
+    "audio": {
+      "description": "usually one pre-mixed track",
+      "items": {
+        "$ref": "#/$defs/RenderAudio"
+      },
+      "title": "Audio",
+      "type": "array"
+    }
+  },
+  "required": [
+    "video_id",
+    "duration_frames",
+    "palette",
+    "typography",
+    "beats"
+  ],
+  "title": "RenderPlan",
+  "type": "object"
+}

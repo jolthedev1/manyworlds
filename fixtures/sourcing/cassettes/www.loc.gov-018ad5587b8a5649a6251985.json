@@ -1,0 +1,844 @@
+{
+ "item": {
+  "_version_": 1821170773507702784,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/ny1891/",
+   "http://www.loc.gov/item/ny1891/",
+   "http://www.loc.gov/pictures/item/ny1891/",
+   "https://www.loc.gov/pictures/collection/hh/item/ny1891/",
+   "http://www.loc.gov/pictures/collection/hh/item/ny1891/",
+   "https://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891data.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891data.pdf",
+   "https://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891cap.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891cap.pdf",
+   "https://www.loc.gov:8081/pictures/search/?q=photograph: ny1891&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://www.loc.gov:8081/pictures/search/?q=photograph: ny1891&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://www.loc.gov/resource/hhh.ny1891data/",
+   "http://www.loc.gov/resource/hhh.ny1891cap/",
+   "http://www.loc.gov/resource/hhh.ny1891.photos/",
+   "http://www.loc.gov/resource/hhh.ny1891.photos",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202050p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202051p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202052p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202053p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202054p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202055p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202056p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202057p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202058p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202059p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202060p",
+   "http://www.loc.gov/resource/hhh.ny1891.photos.202061p"
+  ],
+  "call_number": "HAER NY-326-AA",
+  "campaigns": [],
+  "contributor_names": [
+   "Historic American Engineering Record, creator"
+  ],
+  "contributors": [
+   {
+    "historic american engineering record": "https://www.loc.gov/search/?fa=contributor:historic+american+engineering+record&fo=json"
+   }
+  ],
+  "control_number": "ny1891",
+  "created": "2016-04-16T06:54:28Z",
+  "created_published": [
+   "Documentation compiled after 1968"
+  ],
+  "created_published_date": "Documentation compiled after 1968",
+  "description": [
+   "Photo(s): 12 | Data Page(s): 6 | Photo Caption Page(s): 2"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2025-01-13T21:17:59.080Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/hh/item/ny1891/#hh-5"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "group": [
+   "hh-5",
+   "habshaer-group-5"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/ny1891/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg#h=121&w=150",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050pr.jpg#h=517&w=640",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050pv.jpg#h=827&w=1024"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "HAER NY-326-AA",
+   "control_number": "ny1891",
+   "created": "2016-04-16T06:54:28Z",
+   "created_published": "Documentation compiled after 1968",
+   "created_published_date": "Documentation compiled after 1968",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+     "role": "creator",
+     "title": "Historic American Engineering Record"
+    }
+   ],
+   "display_offsite": true,
+   "id": "ny1891",
+   "link": "https://www.loc.gov/pictures/item/ny1891/",
+   "medium_brief": "Photo(s): 12, Data Page(s): 6, Photo Caption Page(s): 2",
+   "mediums": [
+    "Photo(s): 12 ",
+    "Data Page(s): 6 ",
+    "Photo Caption Page(s): 2 "
+   ],
+   "modified": "2024-12-13T15:35:52Z",
+   "notes": [
+    "Significance: It provided specialized engine test space in support of the Jet Engine Inspection and Repair Shop. The test cell is a reinforced concrete structure used to house thrust bed and test equipment designed to test-run the engines repaired at Plattsburgh AFB. ",
+    "Survey number: HAER NY-326-AA "
+   ],
+   "other_title": [
+    "Building No. 2820"
+   ],
+   "part_of": "Historic American Engineering Record (Library of Congress)",
+   "part_of_group": "Survey Number ny1891",
+   "place": [
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York--Clinton%20County--Plattsburgh&co=hh",
+     "longitude": "",
+     "title": "New York -- Clinton County -- Plattsburgh"
+    }
+   ],
+   "raw_collections": [
+    "diof",
+    "hh",
+    "survey"
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+   "resource_links": [
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891data.pdf",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891cap.pdf",
+    "https://www.loc.gov:8081/pictures/search/?q=Photograph: ny1891&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+   ],
+   "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg?q=ny1891.photos.202050p&c=12&st=gallery",
+   "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050pr.jpg?q=ny1891.photos.202050p&c=12&st=gallery",
+   "source_created": "1970-01-01T00:00:00Z",
+   "source_modified": "2016-04-16T06:54:00Z",
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg?q=ny1891.photos.202050p&c=12&st=gallery",
+   "title": "Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "link": "https://www.loc.gov/pictures/item/ny1891/",
+  "location": [
+   "new york",
+   "clinton county",
+   "plattsburgh"
+  ],
+  "locations": [
+   {
+    "clinton county": "https://www.loc.gov/search/?fa=location:clinton+county&fo=json"
+   },
+   {
+    "new york": "https://www.loc.gov/search/?fa=location:new+york&fo=json"
+   },
+   {
+    "plattsburgh": "https://www.loc.gov/search/?fa=location:plattsburgh&fo=json"
+   }
+  ],
+  "medium": [
+   "Photo(s): 12 ",
+   "Data Page(s): 6 ",
+   "Photo Caption Page(s): 2 "
+  ],
+  "medium_brief": "Photo(s): 12, Data Page(s): 6, Photo Caption Page(s): 2",
+  "mime_type": [
+   "image/gif",
+   "application/pdf"
+  ],
+  "modified": "2024-12-13T15:35:52Z",
+  "notes": [
+   "Significance: It provided specialized engine test space in support of the Jet Engine Inspection and Repair Shop. The test cell is a reinforced concrete structure used to house thrust bed and test equipment designed to test-run the engines repaired at Plattsburgh AFB. ",
+   "Survey number: HAER NY-326-AA "
+  ],
+  "online_format": [
+   "image",
+   "pdf"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_formats": [],
+  "other_title": [
+   "Building No. 2820"
+  ],
+  "part_of_group": "Survey Number ny1891",
+  "partof": [
+   {
+    "count": 45882,
+    "title": "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "url": "https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?fo=json"
+   },
+   {
+    "count": 419428,
+    "title": "american memory",
+    "url": "https://www.loc.gov/search/?fa=partof:american+memory&fo=json"
+   },
+   {
+    "count": 1163704,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York--Clinton%20County--Plattsburgh&co=hh",
+    "longitude": "",
+    "title": "New York -- Clinton County -- Plattsburgh"
+   }
+  ],
+  "raw_collections": [
+   "diof",
+   "hh",
+   "survey"
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=ny1891&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print"
+  ],
+  "reproductions": [
+   "<h4>If Digital Images Are Displaying</h4>\r\n<p>You can download online images yourself.  Alternatively, you can  purchase copies of various types through Library of Congress Duplication  Services.</p>\r\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/collections/historic-american-buildings-landscapes-and-engineering-records/about-this-collection/technical-information/\">Digitizing the Collection</a> for further details about the digital images).</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number and Item Number that appear under the  photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2). </li>\r\n\t\t<li>If possible, include a printout of the photograph. </li>\r\n\t</ul>\r\n\t<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet  Number (e.g., \"Sheet 1 of 4\"), which appear on the edge of the drawing.  (NOTE: These numbers are visible in the Tiff \"Reference Image\" display.) </li>\r\n\t\t<li>If possible, include a printout of the drawing. </li>\r\n\t</ul>\r\n\t<li><strong>Data Pages</strong></li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number in the catalog record. </li>\r\n\t</ul>\r\n</ul>\r\n<h4>If Digital Images Are Not Displaying</h4>\r\n<p>In the rare case that a digital image for HABS/HAER/HALS  documentation is not displaying online, select images for reproduction  through one of these methods:</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li>Visit the Prints &amp; Photographs Reading Room and request to  view the group (general information about service in the reading room is  available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR </li>\r\n\t<li>P&amp;P reading room staff can provide up to 15 quick copies of  items per calendar year (many original items in the holdings are too old  or fragile to make such copies, but generally HABS/HAER/HALS materials  are in good enough condition to be placed on photocopy machines). For  assistance, see our <a href=\"https://ask.loc.gov/prints-photographs/\">Ask a Librarian</a> page OR </li>\r\n\t<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>). </li>\r\n\t<li>You can purchase copies of various types, including quick  copies, through Library of Congress Duplication Services (price lists,  contact information, and order forms for Library of Congress Duplication  Services are available on the <a href=\"https://www.loc.gov/preserv/pds/\">Duplication Services Web site</a>): </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number listed above. </li>\r\n\t\t<li>Look at the Medium field above. If it lists more than one item: </li>\r\n\t\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t\t<li>The entire group can be ordered as photocopies or high-quality copies. </li>\r\n\t\t\t<li>All the items in a particular medium (e.g., all drawings, all  photographs) can be ordered as photocopies or high-quality copies. </li>\r\n\t\t</ul>\r\n\t</ul>\r\n</ul>\r\n"
+  ],
+  "resource_links": [
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891data.pdf",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891cap.pdf",
+   "https://www.loc.gov:8081/pictures/search/?q=Photograph: ny1891&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+  ],
+  "resources": [
+   {
+    "caption": "Photos from Survey HAER NY-326-AA ",
+    "files": 12,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg",
+    "url": "https://www.loc.gov/resource/hhh.ny1891.photos"
+   },
+   {
+    "caption": "Data Pages from Survey HAER NY-326-AA ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   },
+   {
+    "caption": "Photo Captions from Survey HAER NY-326-AA ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/114_habs.html\">Historic American Buildings Survey/Historic American Engineering Record/Historic American Landscape Survey (HABS/HAER/HALS) Collection - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "score": 18.897936,
+  "shard": "00",
+  "shelf_id": "HAER NY-326-AA",
+  "site": [
+   "pictures"
+  ],
+  "source_collection": "Historic American Engineering Record (Library of Congress)",
+  "source_created": "1970-01-01T00:00:00Z",
+  "source_modified": "2000-01-01T12:00:00Z",
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg?q=ny1891.photos.202050p&c=12&st=gallery",
+  "timestamp": "2025-01-13T21:29:50.122Z",
+  "title": "Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+  "type": [
+   "still image"
+  ],
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/ny1891/"
+ },
+ "resources": [
+  {
+   "caption": "Photos from Survey HAER NY-326-AA ",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22151542,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202050pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4717,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 517,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 46550,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 827,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 117489,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202050p",
+      "mimetype": "application/json",
+      "title": "SOUTH (FRONT) AND EAST (SIDE) ELEVATIONS OF BUILDING. VIEW TO NORTHWEST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22131164,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202051pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4708,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202051p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 524,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 53945,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202051pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 839,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 143495,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202051pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202051p",
+      "mimetype": "application/json",
+      "title": "EAST (SIDE) AND NORTH (REAR) ELEVATIONS OF BUILDING. VIEW TO SOUTHWEST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22193846,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202052pu.tif",
+      "width": 0
+     },
+     {
+      "height": 122,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4783,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202052p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 520,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 54458,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202052pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 832,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 141749,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202052pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202052p",
+      "mimetype": "application/json",
+      "title": "NORTH (REAR) AND EAST (SIDE) ELEVATIONS OF BUILDING. VIEW TO SOUTH - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22444292,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202053pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4508,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202053p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 525,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 54199,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202053pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 840,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 142964,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202053pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202053p",
+      "mimetype": "application/json",
+      "title": "NORTH (REAR) AND WEST (SIDE) ELEVATIONS OF BUILDING. VIEW TO SOUTHEAST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22255798,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202054pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4846,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202054p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 517,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 45392,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202054pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 828,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 110154,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202054pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202054p",
+      "mimetype": "application/json",
+      "title": "OVERHEAD ENTRANCE DOOR INTO ENGINE TEST AREA. VIEW TO NORTHWEST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22152450,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202055pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6321,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202055p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 524,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 65391,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202055pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 838,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 157967,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202055pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202055p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF ENGINE TESTING ROOM. VIEW TO NORTHWEST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22466510,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202056pu.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5863,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202056p_150px.jpg",
+      "width": 119
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 55060,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202056pr.jpg",
+      "width": 508
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 134672,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202056pv.jpg",
+      "width": 813
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202056p",
+      "mimetype": "application/json",
+      "title": "DETAIL OF ENGINE MOUNT AND EXHAUST PORTAL IN ENGINE TESTING ROOM. VIEW TO NORTHWEST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22423202,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202057pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4660,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202057p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 527,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 44889,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202057pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 843,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 109174,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202057pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202057p",
+      "mimetype": "application/json",
+      "title": "DETAIL OF WINDOW BETWEEN ENGINE TESTING ROOM AND CONTROL ROOM. VIEW TO NORTHEAST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22266750,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202058pu.tif",
+      "width": 0
+     },
+     {
+      "height": 122,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5202,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202058p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 520,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 43737,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202058pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 832,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 102171,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202058pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202058p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF CONTROL ROOM. VIEW TO SOUTHWEST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22054150,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202059pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6456,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202059p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 525,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 66975,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202059pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 840,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 161801,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202059pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202059p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF EQUIPMENT ROOM. VIEW TO SOUTHWEST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22219978,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202060pu.tif",
+      "width": 0
+     },
+     {
+      "height": 122,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6429,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202060p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 521,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 67184,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202060pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 833,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 161180,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202060pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202060p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF EQUIPMENT ROOM. VIEW TO NORTHWEST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 22282716,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/photos/202061pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5658,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202061p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 524,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 54721,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202061pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 839,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 135753,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202061pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1891.photos.202061p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF OFFICE. VIEW TO NORTHEAST - Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg",
+   "url": "https://www.loc.gov/resource/hhh.ny1891.photos"
+  },
+  {
+   "caption": "Data Pages from Survey HAER NY-326-AA ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 136130,
+      "type": "data",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891data.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  },
+  {
+   "caption": "Photo Captions from Survey HAER NY-326-AA ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 45648,
+      "type": "cap",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891cap.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  }
+ ]
+}

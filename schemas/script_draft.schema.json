@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "ArcStage": {
+      "description": "v1.1: the story arc every outline follows, in this order.",
+      "enum": [
+        "cold_open",
+        "stakes",
+        "mystery",
+        "reveal",
+        "escalation",
+        "payoff",
+        "exit"
+      ],
+      "title": "ArcStage",
+      "type": "string"
+    },
+    "ScriptLine": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "visual_cue": {
+          "default": "",
+          "description": "v1.1: 'SHOW: ...' what the viewer sees on these words",
+          "title": "Visual Cue",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "description": "v1.1: visual evidence shown",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ScriptLine",
+      "type": "object"
+    },
+    "ScriptSection": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/ScriptLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArcStage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "delivery": {
+          "default": "",
+          "description": "v1.1: how the narrator plays this section",
+          "title": "Delivery",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "lines"
+      ],
+      "title": "ScriptSection",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "idea_id": {
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "draft_id": {
+      "title": "Draft Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/ScriptSection"
+      },
+      "title": "Sections",
+      "type": "array"
+    }
+  },
+  "required": [
+    "idea_id",
+    "draft_id",
+    "title",
+    "sections"
+  ],
+  "title": "ScriptDraft",
+  "type": "object"
+}

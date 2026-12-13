@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 92260664,
+    "ns": 6,
+    "title": "File:Jet engine at Biju Patnaik Aeronautical Museum.webm",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=An old jet engine in display outside Biju Patnaik Aeronautical Museum, Sunabeda, Koraput district, Odisha, India.}}\n|date=2017-12-18\n|source={{own}}\n|author={{Creator:Subhashish Panigrahi}}\n|permission=\n|other versions=\n}}\n{{Location|18.720517|82.846047|heading:21.38784781374219}}\n{{User:Psubhashish/photos}}\n\n=={{int:license-header}}==\n{{cc-by-sa-4.0}}\n\n[[Category:Biju Patnaik Aeronautical Museum]]\n[[Category:Videos of 2017 from Odisha]]\n[[Category:Tumansky R-25]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

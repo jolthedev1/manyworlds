@@ -1,0 +1,956 @@
+{
+ "item": {
+  "_version_": 1821170773308473344,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/ny1880/",
+   "http://www.loc.gov/item/ny1880/",
+   "http://www.loc.gov/pictures/item/ny1880/",
+   "https://www.loc.gov/pictures/collection/hh/item/ny1880/",
+   "http://www.loc.gov/pictures/collection/hh/item/ny1880/",
+   "https://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880data.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880data.pdf",
+   "https://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880cap.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880cap.pdf",
+   "https://www.loc.gov:8081/pictures/search/?q=photograph: ny1880&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://www.loc.gov:8081/pictures/search/?q=photograph: ny1880&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://www.loc.gov/resource/hhh.ny1880data/",
+   "http://www.loc.gov/resource/hhh.ny1880cap/",
+   "http://www.loc.gov/resource/hhh.ny1880.photos/",
+   "http://www.loc.gov/resource/hhh.ny1880.photos",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201977p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201978p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201979p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201980p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201981p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201982p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201983p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201984p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201985p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201986p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201987p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201988p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201989p",
+   "http://www.loc.gov/resource/hhh.ny1880.photos.201990p"
+  ],
+  "call_number": "HAER NY-326-P",
+  "campaigns": [],
+  "contributor_names": [
+   "Historic American Engineering Record, creator"
+  ],
+  "contributors": [
+   {
+    "historic american engineering record": "https://www.loc.gov/search/?fa=contributor:historic+american+engineering+record&fo=json"
+   }
+  ],
+  "control_number": "ny1880",
+  "created": "2016-04-16T06:53:57Z",
+  "created_published": [
+   "Documentation compiled after 1968"
+  ],
+  "created_published_date": "Documentation compiled after 1968",
+  "description": [
+   "Photo(s): 14 | Data Page(s): 6 | Photo Caption Page(s): 2"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2025-01-13T21:17:59.080Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/hh/item/ny1880/#hh-5"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "group": [
+   "hh-5",
+   "habshaer-group-5"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/ny1880/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg#h=121&w=150",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977pr.jpg#h=517&w=640",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977pv.jpg#h=828&w=1024"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "HAER NY-326-P",
+   "control_number": "ny1880",
+   "created": "2016-04-16T06:53:57Z",
+   "created_published": "Documentation compiled after 1968",
+   "created_published_date": "Documentation compiled after 1968",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+     "role": "creator",
+     "title": "Historic American Engineering Record"
+    }
+   ],
+   "display_offsite": true,
+   "id": "ny1880",
+   "link": "https://www.loc.gov/pictures/item/ny1880/",
+   "medium_brief": "Photo(s): 14, Data Page(s): 6, Photo Caption Page(s): 2",
+   "mediums": [
+    "Photo(s): 14 ",
+    "Data Page(s): 6 ",
+    "Photo Caption Page(s): 2 "
+   ],
+   "modified": "2024-12-13T15:35:50Z",
+   "notes": [
+    "Significance: The overall 30,720 square-foot Jet Engine Inspection and Maintenance Shop provided 29,427 square foot of engine inspection and maintenance space and 1,293 square feet of supply and equipment warehouse space dedicated to maintaining jet engines in a constant state of readiness. ",
+    "Survey number: HAER NY-326-P "
+   ],
+   "other_title": [
+    "Building No. 2774"
+   ],
+   "part_of": "Historic American Engineering Record (Library of Congress)",
+   "part_of_group": "Survey Number ny1880",
+   "place": [
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York--Clinton%20County--Plattsburgh&co=hh",
+     "longitude": "",
+     "title": "New York -- Clinton County -- Plattsburgh"
+    }
+   ],
+   "raw_collections": [
+    "diof",
+    "hh",
+    "survey"
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+   "resource_links": [
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880data.pdf",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880cap.pdf",
+    "https://www.loc.gov:8081/pictures/search/?q=Photograph: ny1880&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+   ],
+   "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg?q=ny1880.photos.201977p&c=14&st=gallery",
+   "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977pr.jpg?q=ny1880.photos.201977p&c=14&st=gallery",
+   "source_created": "1970-01-01T00:00:00Z",
+   "source_modified": "2016-04-16T06:53:00Z",
+   "subject_headings": [
+    "maintenance",
+    "military aircraft",
+    "New York -- Clinton County -- Plattsburgh"
+   ],
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg?q=ny1880.photos.201977p&c=14&st=gallery",
+   "title": "Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "link": "https://www.loc.gov/pictures/item/ny1880/",
+  "location": [
+   "plattsburgh",
+   "new york",
+   "clinton county"
+  ],
+  "locations": [
+   {
+    "clinton county": "https://www.loc.gov/search/?fa=location:clinton+county&fo=json"
+   },
+   {
+    "new york": "https://www.loc.gov/search/?fa=location:new+york&fo=json"
+   },
+   {
+    "plattsburgh": "https://www.loc.gov/search/?fa=location:plattsburgh&fo=json"
+   }
+  ],
+  "medium": [
+   "Photo(s): 14 ",
+   "Data Page(s): 6 ",
+   "Photo Caption Page(s): 2 "
+  ],
+  "medium_brief": "Photo(s): 14, Data Page(s): 6, Photo Caption Page(s): 2",
+  "mime_type": [
+   "image/gif",
+   "application/pdf"
+  ],
+  "modified": "2024-12-13T15:35:50Z",
+  "notes": [
+   "Significance: The overall 30,720 square-foot Jet Engine Inspection and Maintenance Shop provided 29,427 square foot of engine inspection and maintenance space and 1,293 square feet of supply and equipment warehouse space dedicated to maintaining jet engines in a constant state of readiness. ",
+   "Survey number: HAER NY-326-P "
+  ],
+  "online_format": [
+   "image",
+   "pdf"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_formats": [],
+  "other_title": [
+   "Building No. 2774"
+  ],
+  "part_of_group": "Survey Number ny1880",
+  "partof": [
+   {
+    "count": 45862,
+    "title": "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "url": "https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?fo=json"
+   },
+   {
+    "count": 369532,
+    "title": "american memory",
+    "url": "https://www.loc.gov/search/?fa=partof:american+memory&fo=json"
+   },
+   {
+    "count": 1161836,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York--Clinton%20County--Plattsburgh&co=hh",
+    "longitude": "",
+    "title": "New York -- Clinton County -- Plattsburgh"
+   }
+  ],
+  "raw_collections": [
+   "diof",
+   "hh",
+   "survey"
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=ny1880&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print"
+  ],
+  "reproductions": [
+   "<h4>If Digital Images Are Displaying</h4>\r\n<p>You can download online images yourself.  Alternatively, you can  purchase copies of various types through Library of Congress Duplication  Services.</p>\r\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/collections/historic-american-buildings-landscapes-and-engineering-records/about-this-collection/technical-information/\">Digitizing the Collection</a> for further details about the digital images).</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number and Item Number that appear under the  photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2). </li>\r\n\t\t<li>If possible, include a printout of the photograph. </li>\r\n\t</ul>\r\n\t<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet  Number (e.g., \"Sheet 1 of 4\"), which appear on the edge of the drawing.  (NOTE: These numbers are visible in the Tiff \"Reference Image\" display.) </li>\r\n\t\t<li>If possible, include a printout of the drawing. </li>\r\n\t</ul>\r\n\t<li><strong>Data Pages</strong></li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number in the catalog record. </li>\r\n\t</ul>\r\n</ul>\r\n<h4>If Digital Images Are Not Displaying</h4>\r\n<p>In the rare case that a digital image for HABS/HAER/HALS  documentation is not displaying online, select images for reproduction  through one of these methods:</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li>Visit the Prints &amp; Photographs Reading Room and request to  view the group (general information about service in the reading room is  available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR </li>\r\n\t<li>P&amp;P reading room staff can provide up to 15 quick copies of  items per calendar year (many original items in the holdings are too old  or fragile to make such copies, but generally HABS/HAER/HALS materials  are in good enough condition to be placed on photocopy machines). For  assistance, see our <a href=\"https://ask.loc.gov/prints-photographs/\">Ask a Librarian</a> page OR </li>\r\n\t<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>). </li>\r\n\t<li>You can purchase copies of various types, including quick  copies, through Library of Congress Duplication Services (price lists,  contact information, and order forms for Library of Congress Duplication  Services are available on the <a href=\"https://www.loc.gov/preserv/pds/\">Duplication Services Web site</a>): </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number listed above. </li>\r\n\t\t<li>Look at the Medium field above. If it lists more than one item: </li>\r\n\t\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t\t<li>The entire group can be ordered as photocopies or high-quality copies. </li>\r\n\t\t\t<li>All the items in a particular medium (e.g., all drawings, all  photographs) can be ordered as photocopies or high-quality copies. </li>\r\n\t\t</ul>\r\n\t</ul>\r\n</ul>\r\n"
+  ],
+  "resource_links": [
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880data.pdf",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880cap.pdf",
+   "https://www.loc.gov:8081/pictures/search/?q=Photograph: ny1880&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+  ],
+  "resources": [
+   {
+    "caption": "Photos from Survey HAER NY-326-P ",
+    "files": 14,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg",
+    "url": "https://www.loc.gov/resource/hhh.ny1880.photos"
+   },
+   {
+    "caption": "Data Pages from Survey HAER NY-326-P ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   },
+   {
+    "caption": "Photo Captions from Survey HAER NY-326-P ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/114_habs.html\">Historic American Buildings Survey/Historic American Engineering Record/Historic American Landscape Survey (HABS/HAER/HALS) Collection - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "score": 18.897936,
+  "shard": "00",
+  "shelf_id": "HAER NY-326-P",
+  "site": [
+   "pictures"
+  ],
+  "source_collection": "Historic American Engineering Record (Library of Congress)",
+  "source_created": "1970-01-01T00:00:00Z",
+  "source_modified": "2000-01-01T12:00:00Z",
+  "subject": [
+   "military aircraft",
+   "maintenance"
+  ],
+  "subject_headings": [
+   "maintenance",
+   "military aircraft",
+   "New York -- Clinton County -- Plattsburgh"
+  ],
+  "subjects": [
+   {
+    "maintenance": "https://www.loc.gov/search/?fa=subject:maintenance&fo=json"
+   },
+   {
+    "military aircraft": "https://www.loc.gov/search/?fa=subject:military+aircraft&fo=json"
+   }
+  ],
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg?q=ny1880.photos.201977p&c=14&st=gallery",
+  "timestamp": "2025-01-13T21:29:50.122Z",
+  "title": "Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+  "type": [
+   "still image"
+  ],
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/ny1880/"
+ },
+ "resources": [
+  {
+   "caption": "Photos from Survey HAER NY-326-P ",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18993400,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201977pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4335,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 517,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 48936,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 828,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 135419,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201977p",
+      "mimetype": "application/json",
+      "title": "EAST (FRONT) AND NORTH (SIDE) ELEVATIONS OF BUILDING. VIEW TO SOUTHWEST. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18854204,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201978pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4908,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201978p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 524,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 58188,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201978pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 839,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 157028,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201978pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201978p",
+      "mimetype": "application/json",
+      "title": "NORTH (SIDE) AND EAST (FRONT) ELEVATIONS OF BUILDING. view TO SOUTH. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18897098,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201979pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4526,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201979p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 517,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 47243,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201979pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 827,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 129073,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201979pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201979p",
+      "mimetype": "application/json",
+      "title": "WEST (REAR) AND NORTH (SIDE) ELEVATIONS OF BUILDING. VIEW TO EAST. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18834560,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201980pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4330,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201980p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 525,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 47017,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201980pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 839,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 129787,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201980pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201980p",
+      "mimetype": "application/json",
+      "title": "WEST (REAR) AND SOUTH (SIDE) ELEVATIONS OF BUILDING. VIEW TO NORTH. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18926114,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201981pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5252,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201981p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 518,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 59113,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201981pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 829,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 150150,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201981pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201981p",
+      "mimetype": "application/json",
+      "title": "DETAIL OF WINDOWS ON EAST (SIDE) ELEVATION OF BUILDING. view TO SOUTH. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18955508,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201982pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6308,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201982p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 526,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 70732,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201982pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 841,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 172893,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201982pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201982p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF MAIN SHOP AREA FROM MEZZANINE. VIEW TO SOUTH. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 19012990,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201983pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6494,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201983p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 517,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 74406,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201983pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 827,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 181785,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201983pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201983p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF MAIN SHOP AREA FROM MEZZANINE. VIEW TO WEST. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18935778,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201984pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5859,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201984p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 526,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 68971,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201984pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 842,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 170483,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201984pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201984p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF MAIN SHOP AREA FROM SHOP FLOOR. VIEW TO NORTHWEST. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18983862,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201985pu.tif",
+      "width": 0
+     },
+     {
+      "height": 122,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5741,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201985p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 521,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 64830,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201985pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 833,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 159639,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201985pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201985p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF MAIN SHOP AREA FROM SHOP FLOOR. VIEW TO SOUTHEAST. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 19032092,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201986pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5795,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201986p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 527,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 65925,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201986pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 843,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 160976,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201986pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201986p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF MAIN SHOP AREA FROM SHOP FLOOR. view TO NORTH. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 19415526,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201987pu.tif",
+      "width": 0
+     },
+     {
+      "height": 122,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 6118,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201987p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 522,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 65804,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201987pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 835,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 161230,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201987pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201987p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF SHOP OFFICE. VIEW TO NORTH. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18955508,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201988pu.tif",
+      "width": 0
+     },
+     {
+      "height": 123,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5822,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201988p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 526,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 55386,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201988pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 841,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 131768,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201988pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201988p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF CORNER OF MAIN SHOP AREA. VIEW TO NORTHEAST. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 19118176,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201989pu.tif",
+      "width": 0
+     },
+     {
+      "height": 150,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 5013,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201989p_150px.jpg",
+      "width": 121
+     },
+     {
+      "height": 640,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 43518,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201989pr.jpg",
+      "width": 518
+     },
+     {
+      "height": 1024,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 101436,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201989pv.jpg",
+      "width": 829
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201989p",
+      "mimetype": "application/json",
+      "title": "DETAIL OF MAIN SHOP AREA. VIEW TO SOUTHEAST. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 18963518,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/photos/201990pu.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 4821,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201990p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 515,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 46351,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201990pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 824,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 114547,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201990pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.ny1880.photos.201990p",
+      "mimetype": "application/json",
+      "title": "INTERIOR OF OFFICE. VIEW TO EAST. - Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+      "use": "caption"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg",
+   "url": "https://www.loc.gov/resource/hhh.ny1880.photos"
+  },
+  {
+   "caption": "Data Pages from Survey HAER NY-326-P ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 140979,
+      "type": "data",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880data.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  },
+  {
+   "caption": "Photo Captions from Survey HAER NY-326-P ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 49432,
+      "type": "cap",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880cap.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  }
+ ]
+}

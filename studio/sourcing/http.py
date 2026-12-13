@@ -1,0 +1,162 @@
+"""HTTP for media sources, with record/replay so sourcing can be tested without network.
+
+STUDIO_SOURCING_HTTP = live (default) | record (live, and save every response) | replay
+STUDIO_SOURCING_CASSETTES = directory of recorded responses (default fixtures/sourcing/cassettes)
+
+Keys never reach a cassette: request keys are built from the URL and the params minus any
+param named in SECRET_PARAMS, and headers are not part of the key.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import http.client
+import json
+import os
+import ssl
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SECRET_PARAMS = {"key", "api_key", "apikey", "token", "access_token"}
+USER_AGENT = "studio-sourcing/0.2 (automated media research; python-urllib)"
+# Platforms whose terms forbid downloading their media: never fetched, whatever a source returns.
+BLOCKED_HOSTS = ("youtube.com", "youtu.be", "googlevideo.com", "tiktok.com", "instagram.com", "facebook.com",
+                 "fbcdn.net", "twitter.com", "x.com", "twimg.com", "vimeo.com", "dailymotion.com")
+
+
+class HttpError(RuntimeError):
+    pass
+
+
+class CassetteMiss(HttpError):
+    pass
+
+
+class BlockedHost(HttpError):
+    pass
+
+
+def check_host(url: str) -> None:
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if any(host == h or host.endswith("." + h) for h in BLOCKED_HOSTS):
+        raise BlockedHost(f"{host}: terms forbid downloading; never fetched")
+
+
+def request_key(url: str, params: dict | None) -> str:
+    p = {k: v for k, v in sorted((params or {}).items()) if k.lower() not in SECRET_PARAMS}
+    u = urllib.parse.urlsplit(url)
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(u.query) if k.lower() not in SECRET_PARAMS]
+    canon = urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, urllib.parse.urlencode(sorted(q)), "")) + "?" + json.dumps(p, default=str)
+    return hashlib.sha256(canon.encode()).hexdigest()[:24]
+
+
+class LiveHttp:
+    """urllib through the environment's proxy; polite per-host spacing and retry on 429/5xx."""
+
+    def __init__(self, min_interval: float = 0.35, timeout: float = 30.0, retries: int = 3):
+        self.min_interval, self.timeout, self.retries = min_interval, timeout, retries
+        self._last: dict[str, float] = {}
+        self._lock = threading.Lock()
+        contact = os.environ.get("STUDIO_HTTP_CONTACT")  # Wikimedia asks bots for a contact
+        self.ua = USER_AGENT if not contact else USER_AGENT.replace("python-urllib", f"python-urllib; {contact}")
+        cafile = os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if Path("/root/.ccr/ca-bundle.crt").exists() else None)
+        self.ctx = ssl.create_default_context(cafile=cafile) if cafile else ssl.create_default_context()
+
+    def _wait(self, host: str) -> None:
+        with self._lock:
+            now = time.monotonic()
+            wait = self._last.get(host, 0) + self.min_interval - now
+            self._last[host] = max(now, self._last.get(host, 0) + self.min_interval)
+        if wait > 0:
+            time.sleep(wait)
+
+    def _fetch(self, url: str, params: dict | None, headers: dict | None, max_bytes: int | None) -> bytes:
+        check_host(url)
+        if params:
+            url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+        host = urllib.parse.urlparse(url).hostname or ""
+        err = None
+        for attempt in range(self.retries):
+            self._wait(host)
+            req = urllib.request.Request(url, headers={"User-Agent": self.ua, **(headers or {})})
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout, context=self.ctx) as r:
+                    check_host(r.geturl())  # a redirect may not land on a blocked platform
+                    data = r.read(max_bytes + 1 if max_bytes else -1)
+                    if max_bytes and len(data) > max_bytes:
+                        raise HttpError(f"{url}: larger than {max_bytes} bytes")
+                    want = r.headers.get("Content-Length")
+                    if want and want.isdigit() and int(want) != len(data) and r.headers.get("Content-Encoding") in (None, "identity"):
+                        raise http.client.IncompleteRead(data, int(want) - len(data))  # retried below
+                    return data
+            except urllib.error.HTTPError as e:
+                err = HttpError(f"{e.code} {e.reason} for {url.split('?')[0]}")
+                if e.code not in (429, 500, 502, 503, 504):
+                    raise err from e
+                time.sleep(min(8.0, 1.5 * 2 ** attempt))
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as e:
+                err = HttpError(f"{getattr(e, 'reason', e)} for {url.split('?')[0]}")
+                time.sleep(min(4.0, 1.0 * 2 ** attempt))
+        raise err or HttpError(url)
+
+    def get_json(self, url: str, params: dict | None = None, headers: dict | None = None):
+        body = self._fetch(url, params, headers, None)
+        try:
+            return json.loads(body)
+        except ValueError as e:
+            raise HttpError(f"not JSON from {url.split('?')[0]}: {body[:120]!r}") from e
+
+    def get_bytes(self, url: str, headers: dict | None = None, max_bytes: int | None = 200_000_000) -> bytes:
+        return self._fetch(url, None, headers, max_bytes)
+
+
+class CassetteHttp:
+    """record: live + save; replay: only what was saved (CassetteMiss otherwise);
+    cache: replay what was saved, go live (and save) only on a miss."""
+
+    def __init__(self, root: Path, mode: str = "replay", live: LiveHttp | None = None):
+        self.root, self.mode = Path(root), mode
+        self.live = live or (LiveHttp() if mode in ("record", "cache") else None)
+        self.root.mkdir(parents=True, exist_ok=True)
+
+    def _path(self, url, params, ext):
+        return self.root / f"{urllib.parse.urlparse(url).hostname}-{request_key(url, params)}{ext}"
+
+    def get_json(self, url, params=None, headers=None):
+        p = self._path(url, params, ".json")
+        if self.mode == "cache" and p.exists():
+            return json.loads(p.read_text())
+        if self.mode == "replay":
+            if not p.exists():
+                raise CassetteMiss(f"no recording for {url.split('?')[0]} {params or ''}")
+            return json.loads(p.read_text())
+        data = self.live.get_json(url, params, headers)
+        text = json.dumps(data, indent=1)
+        if len(text) <= 5_000_000:  # never write a truncated (unparseable) recording
+            p.write_text(text)
+        return data
+
+    def get_bytes(self, url, headers=None, max_bytes=200_000_000):
+        check_host(url)
+        p = self._path(url, None, ".bin")
+        if self.mode == "cache" and p.exists():
+            return p.read_bytes()
+        if self.mode == "replay":
+            if not p.exists():
+                raise CassetteMiss(f"no recording for {url}")
+            return p.read_bytes()
+        data = self.live.get_bytes(url, headers, max_bytes)
+        if len(data) <= 8_000_000:  # keep previews and small files; big downloads are not recorded
+            p.write_bytes(data)
+        return data
+
+
+def http_from_env():
+    mode = os.environ.get("STUDIO_SOURCING_HTTP", "live")
+    root = Path(os.environ.get("STUDIO_SOURCING_CASSETTES", ROOT / "fixtures" / "sourcing" / "cassettes"))
+    return LiveHttp() if mode == "live" else CassetteHttp(root, mode)

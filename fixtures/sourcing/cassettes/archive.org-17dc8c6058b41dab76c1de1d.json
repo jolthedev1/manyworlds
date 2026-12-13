@@ -1,0 +1,121 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn710205.ca.archive.org",
+    "dir": "/0/items/propix.494148463"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn710205.ca.archive.org",
+    "dir": "/0/items/propix.494148463"
+   }
+  ]
+ },
+ "created": 1797029363,
+ "d1": "ia601902.us.archive.org",
+ "d2": "ia801902.us.archive.org",
+ "dir": "/28/items/propix.494148463",
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1640787418",
+   "size": "8107",
+   "md5": "cd680d336a8a973223823b1c19582071",
+   "crc32": "d41573b5",
+   "sha1": "5def84268892438730090a07a173eac10baef73e",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "propix.494148463_archive.torrent",
+   "source": "metadata",
+   "btih": "6969c686fb811fff0653f1fb8338ffaa1814a891",
+   "mtime": "1640787433",
+   "size": "2045",
+   "md5": "2974ae5bea4cdd2e78c0c09070df6873",
+   "crc32": "af17d548",
+   "sha1": "95967e54f1c499956d03800f11da6e0a01e1b16b",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "propix.494148463_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "99074a5b51333a55cee3689105cf77ec",
+   "summation": "md5"
+  },
+  {
+   "name": "propix.494148463_meta.sqlite",
+   "source": "original",
+   "mtime": "1640787385",
+   "size": "20480",
+   "md5": "9f1b37b17271c3a28d3158afdb029935",
+   "crc32": "1bab0560",
+   "sha1": "64aef6af6d6efbbe8ed95533bdf4901791b1424b",
+   "format": "Metadata"
+  },
+  {
+   "name": "propix.494148463_meta.xml",
+   "source": "original",
+   "mtime": "1640787379",
+   "size": "895",
+   "md5": "a6f7fabfdb46ed1de94d832a468e847c",
+   "crc32": "167438fb",
+   "sha1": "40c705078813b496a2aa605eac8e0c0adaf67ffd",
+   "format": "Metadata"
+  },
+  {
+   "name": "zenith-albatross-trimotor_494148463_o.jpg",
+   "source": "original",
+   "mtime": "1640787363",
+   "size": "82647",
+   "md5": "c932d770b64b4d80cd5b28f11c7b3293",
+   "crc32": "fcd34c38",
+   "sha1": "a79d0431f157633378b09cd3e4a3905bdd52f5c0",
+   "format": "JPEG",
+   "rotation": "0"
+  },
+  {
+   "name": "zenith-albatross-trimotor_494148463_o_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "zenith-albatross-trimotor_494148463_o.jpg",
+   "mtime": "1640787431",
+   "size": "18451",
+   "md5": "0a6b1c76a36873cb976c064b5c641773",
+   "crc32": "ca8435a9",
+   "sha1": "300891c08b2023cb09dcf1545df5cd09e737de30"
+  }
+ ],
+ "files_count": 7,
+ "item_last_updated": 1640787433,
+ "item_size": 132625,
+ "metadata": {
+  "identifier": "propix.494148463",
+  "collection": "propix",
+  "date": "2004-11-06",
+  "description": "<p> <i>SI Neg. 2000-1232. Date: na.</i>..Group photo in front of a Zenith Albatross Trimotor in front of the Zenith Aircraft Corporation hangar...Credit: unknown (Smithsonian Institution) </p>",
+  "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "mediatype": "image",
+  "scanner": "Internet Archive Python library 2.0.3",
+  "subject": [
+   "Aircraft",
+   "Air and Space",
+   "Smithsonian",
+   "Probably Public Domain"
+  ],
+  "title": "ZENITH ALBATROSS TRIMOTOR",
+  "uploader": "carl@media.org",
+  "publicdate": "2021-12-29 14:16:19",
+  "addeddate": "2021-12-29 14:16:19"
+ },
+ "server": "ia601902.us.archive.org",
+ "uniq": 958098195,
+ "workable_servers": [
+  "ia601902.us.archive.org",
+  "ia801902.us.archive.org"
+ ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "paper-cutout",
+  "name": "Paper cutout collage",
+  "family": "craft",
+  "summary": "Scenes built from layered paper: torn and cut shapes with real paper texture and soft drop shadows, mixed with halftone photo cutouts. Every element is generated or cut out as its own layer, so the motion engine moves them like a stop-motion stage. The collage logic also makes real archival photos belong.",
+  "audience_experience": "Handmade, playful, tactile; complex ideas feel like a crafted model you can look inside.",
+  "suits": [
+    "economics and systems explainers",
+    "history with archival photos",
+    "science",
+    "personal finance"
+  ],
+  "media_strategy": "generated_led",
+  "palette": {
+    "kraft": "#C8A97E",
+    "cream": "#F4EBDD",
+    "tomato": "#E4572E",
+    "teal": "#2F7F7A",
+    "ink": "#22223B",
+    "mustard": "#F2B33D"
+  },
+  "composition": "Stage-like depth: 3-5 planes (backdrop, midground props, subject, foreground frame); centred subjects, theatrical symmetry; shadows show the layers.",
+  "camera_language": "Parallax trucking across layers, slow zoom into a layer, elements flipping in like pop-up books; occasional top-down 'workbench' shot.",
+  "characters": "Flat paper puppets with jointed limbs (separate layers for arms) so they can gesture; recurring characters from a sheet; real people only as halftone photo cutouts.",
+  "motion": "Stop-motion cadence (12 fps steps) for puppets, smooth parallax for camera; elements enter with a small overshoot and a paper flutter.",
+  "combining": "Archival photos get halftone + cut edge + shadow and sit inside the collage; charts are made of paper strips that grow; footage appears inside a cut-out frame or TV.",
+  "recipe": {
+    "style_prefix": "paper cutout collage diorama, layered cut and torn paper shapes, visible paper fibres, soft drop shadows between layers, handmade craft",
+    "subject_template": "{subject} {action}, {environment}, separate paper layers",
+    "palette_words": "kraft brown, cream, tomato red, deep teal, mustard",
+    "light": "soft top light with gentle drop shadows",
+    "texture": "paper fibre, cut edges, slight halftone on photo elements",
+    "avoid": [
+      "photorealism",
+      "plastic 3D",
+      "glossy surfaces",
+      "text",
+      "logos",
+      "real people's likeness"
+    ],
+    "camera": "straight-on, stage-like, layered depth"
+  },
+  "models": [
+    {
+      "role": "hero_still",
+      "endpoint": "fal-ai/flux-2-pro",
+      "family": "flux",
+      "est_usd": 0.045,
+      "why": "handles layered material descriptions well",
+      "verify": true
+    },
+    {
+      "role": "bulk_still",
+      "endpoint": "recraft/v4/style/text-to-image",
+      "family": "recraft",
+      "est_usd": 0.035,
+      "why": "saved style keeps paper palette consistent",
+      "verify": true
+    },
+    {
+      "role": "edit",
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/edit",
+      "family": "seedream",
+      "est_usd": 0.04,
+      "why": "re-stage the same props in a new arrangement",
+      "verify": true
+    },
+    {
+      "role": "layers",
+      "endpoint": "bytedance/seedream/v5/pro/layerize",
+      "family": "seedream",
+      "est_usd": 0.07,
+      "why": "split a generated scene into layers (verify availability/price)",
+      "verify": true
+    },
+    {
+      "role": "i2v",
+      "endpoint": "fal-ai/minimax/hailuo-2.3-fast/standard/image-to-video",
+      "family": "hailuo",
+      "est_usd": 0.19,
+      "why": "only for hero shots; most motion is ours",
+      "verify": true
+    },
+    {
+      "role": "cutout",
+      "endpoint": "fal-ai/bria/background/remove",
+      "family": "util",
+      "est_usd": 0.018,
+      "why": "subject cutouts for layered parallax and graphics interplay",
+      "verify": true
+    },
+    {
+      "role": "depth",
+      "endpoint": "fal-ai/marigold-v2",
+      "family": "util",
+      "est_usd": 0.03,
+      "why": "better depth than local MiDaS for hero plates; local MiDaS stays the free default",
+      "verify": true
+    }
+  ],
+  "consistency": [
+    "style_reference",
+    "character_sheet",
+    "prompt_recipe",
+    "post_process"
+  ],
+  "lora_notes": "Style references usually suffice; train a LoRA only for a long-running series with recurring puppets.",
+  "typography": {
+    "heading": "'Archivo Black', 'Arial Black', sans-serif",
+    "body": "'Work Sans', Arial, sans-serif",
+    "numeric": "'Archivo Black', 'Arial Black', sans-serif",
+    "caption_preset": "playful",
+    "notes": "Titles on paper labels with a shadow; numbers as big cut-out shapes."
+  },
+  "graphics": {
+    "background": "kraft paper or the scene's backdrop layer",
+    "accent": "#E4572E",
+    "accent_2": "#2F7F7A",
+    "negative": "#E4572E",
+    "text": "#22223B",
+    "muted": "#7D6E5B",
+    "surface": "#F4EBDD",
+    "line_weight": 4.0,
+    "corner_radius": 2.0,
+    "grain": 0.05,
+    "motion": "paper strips grow with a flutter; labels pop on with overshoot",
+    "notes": "Every graphic casts a paper shadow."
+  },
+  "sound": {
+    "music": "plucky marimba, glockenspiel, upright bass",
+    "sfx": "paper rustles, scissor snips, cardboard taps on entrances",
+    "ambience": "warm workshop room tone",
+    "silence": "let a pop-up land in silence"
+  },
+  "references": [
+    {
+      "title": "Terry Gilliam's cutout animation",
+      "creator": "",
+      "url": "",
+      "medium": "animation",
+      "rights": "study only",
+      "positive": true,
+      "traits": "found-photo collage, absurd scale",
+      "why_it_works": "real photos become characters"
+    },
+    {
+      "title": "Pop-up books and paper theatres",
+      "creator": "",
+      "url": "",
+      "medium": "craft",
+      "rights": "study only",
+      "positive": true,
+      "traits": "planes of depth, theatrical framing",
+      "why_it_works": "depth you can read instantly"
+    }
+  ],
+  "strengths": [
+    "layered by design: ideal for our parallax and compositing",
+    "makes archival photos fit",
+    "distinctive"
+  ],
+  "weaknesses": [
+    "fiddly character motion",
+    "layer separation can fail on busy generations",
+    "less suited to grave subjects"
+  ],
+  "est_usd_per_video": 3.5,
+  "parents": []
+}

@@ -1,0 +1,248 @@
+# Morning report: the creative layer (v1.1)
+
+## TL;DR
+
+- **biz-0001 is re-cut** with the new pipeline. Open these first:
+  - `deliverables/v11/biz-0001_v2_preview.mp4` (86.6 s, 31 beats)
+  - `deliverables/v11/contact_sheets_side_by_side.jpg`
+  - `deliverables/v11/compare.md`
+- **It passes the new QC; v1 would not.** v1 had slide-like frames in 62% of its runtime,
+  which is now a blocker. The re-cut has 5%.
+- **Story first, end to end in code.** The chain:
+  - The dossier carries a narrative and visual evidence.
+  - Ideation gives an angle and an emotional promise; packaging is derived from the promise.
+  - The outline follows the arc: cold open, stakes, mystery, reveal, escalation, payoff, exit.
+  - Every script line has a `SHOW:` cue that the Director must honour or explicitly override.
+- **Visual language.**
+  - An evidence kit: headline, document zoom with highlight, news/wire card, ticker, route
+    map, lower third, number callout.
+  - Every graphic sits over a dimmed backdrop.
+  - A texture layer: grain, vignette, drift, motion blur.
+  - Edit grammar: fast runs and holds.
+  - Count-ups and highlights land on the spoken word.
+  - QC enforces the bible's targets: text cards ≤10%, graphics ≤25%.
+- **Sound.**
+  - Music changes per act, with risers and sub drops.
+  - Whooshes, reveal hits and room tone.
+  - Music dips during silences.
+  - J/L cuts.
+- **Voice.** Fish is the default as soon as `FISH_API_KEY` is set. It makes one call per
+  section, with inline `[direction]` tags, and returns word timestamps. espeak is now marked
+  test-only.
+- **Still placeholder.** Same as before, there are no keys here:
+  - The voice is espeak.
+  - Relevance and watchability judges did not run.
+  - `library/` is empty, so every "real media" shot fell back to a graded STAND-IN still. These
+    look moody but are obviously placeholders.
+  - See "Exactly what's needed" below.
+- **Tests and constraints.**
+  - **65 tests pass**, up from 24, including a test for every new QC check and component.
+  - No paid dependency was added.
+  - Contracts gained new optional fields only, with on-read migrations. 1.0 shot lists and
+    render plans still load, and a 1.0 plan renders pixel-identical.
+
+## Before vs after (re-measured with the same v1.1 checks)
+
+| Metric | v1 | v1.1 re-cut | Target |
+|---|---|---|---|
+| Full-screen text cards | 55% of runtime | **0%** | ≤10% |
+| All coded graphics | 67% | **19%** (all composited over media) | ≤25% |
+| Slide-like frames (frame detector) | 62% | **5%** | ≤10% |
+| Dead-frame runs / longest | 9 / 0.5 s | **2 / 0.25 s** | none ≥0.5 s |
+| Relevance (Claude vision) | not run | not run | ≥0.6 (needs credentials) |
+| Average shot | 3.8 s | 2.8 s | |
+| Visual changes / min | 19.4 | 29.8 | |
+| Acts with music changes / word-synced moments / SFX cues | 0 / 0 / 0 | 6 / 7 / 21 | |
+| Loudness | −14.4 LUFS | −14.4 LUFS | −14 ±1 |
+
+Full table: `deliverables/v11/compare.md` / `compare.json`. Regenerate it with
+`python scripts/compare_runs.py runs/airlines runs/airlines_v2`.
+
+**What QC caught during the re-cut, and what I changed:**
+1. The stand-in images for similar prompts were near-duplicates, so asset QC rejected them.
+   - Cause: the plate generator chose its motif from the appended channel style, so every
+     plate became the same window wall.
+   - Fix: it now uses the subject query, and the composition varies by seed. There's a test.
+2. The dead-frame detector flagged 4 s of a near-empty route map waiting for its first
+   reveal. The beat now starts on "Cash", and its backdrop is lighter.
+3. Two holds were under 2.5 s, so I lengthened the pauses.
+4. The $22B callout was on screen for only 0.6 s after landing, so I added a 0.9 s L-cut.
+
+Minor issue left: "26/31 beats are ai_still". That's expected with an empty library; licensed
+media fixes it.
+
+## What changed, by area of the brief
+
+| Brief | Where | Tested how |
+|---|---|---|
+| Narrative and visual_evidence in the dossier | `schemas/creative.py` (`Narrative`, `EvidenceItem`); `agents/creative.py` research prompt and `verify_quotes` | Unit tests. Evidence whose claim fails verification, or whose quote isn't on the page, is dropped. Not run live. |
+| Angle and emotional promise; packaging from the promise | `IdeaCard`, `PackagingConcept.serves_emotional_promise` | FakeLLM |
+| Arc, loops closed in order | `ArcStage`/`ARC_ORDER`, `Outline.arc_problems()`, one corrective outline pass | Unit tests |
+| Writer rules, SHOW cues, judges, banned phrases | `HOUSE_RULES`, `STORY_ARC`, new draft angles, `SCRIPT_CRITERIA`, `script_problems()`; bible banned phrases extended | Unit tests |
+| Director honours or overrides cues | `DIRECTOR_RULES`, `cue_problems()`, cue backstop | Unit tests |
+| Asset priority, backdrops, never real brands/people | Router, `_do_backdrop`, `Backdrop` validator (a real entity can't be generated), ledger checks backdrops | Unit tests |
+| Evidence kit and typed props | `schemas/graphics.py` (16 typed prop models, `extra=forbid`), `renderer/src/kit/*` | Validation tests, plus the renderer's own stills and demo (`renderer/out/demo_v11.mp4`) |
+| Per-channel stylized look | `bible.visual_style`, `style_prompt()`, graded stand-in plates | Unit tests; visually checked |
+| Texture, edit grammar | `RenderTexture`; `Energy` high/hold; QC edit-grammar check | Unit tests and the render |
+| Word-synced counts and highlights; cuts on stress or pauses; J/L cuts | `SyncPoint`, `CutSnap`, `picture_offset`, `resolve_timing()` | Unit tests and the render |
+| SFX, risers, whooshes, room tone, music per act, silences | `studio/sound.py`, `audio.mix(room_tone, music_dips)` | Unit tests and the render (listen to it) |
+| Fish default, per-section delivery, acting syntax | `providers/hosted.py` `FishTTS` on the official `fish-audio-sdk` 1.14.1. Syntax verified from that SDK and the fish-speech README: inline `[tag]`s, model `s3-pro`. | Fake client only (see below) |
+| WhisperX forced alignment | `studio/align.py`, `STUDIO_ALIGNER=whisperx` | The token-mapping part is tested; WhisperX itself is not installed |
+| Captions | Clean `captions.srt` (2×42 chars, 0.8–6 s); `--captions word_highlight --burn-in` for Shorts | Unit tests; renderer has a vertical demo |
+| Relevance check (replaces the vlm_pass stub) | `agents/judges.relevance` (frame at 60% of each beat, batches of 6) | FakeLLM |
+| Slide detector / dead-frame detector | `studio/frames.py`; slide share over the target is a **blocker** | Synthetic-frame tests plus both real renders |
+| Pairwise watchability vs reference videos | `agents/judges.watchability` | FakeLLM; the bible has no references yet |
+| Re-cut, contact sheet, side-by-side QC | `fixtures/airlines_v2/` (`make_beats.py` regenerates `beats.json`), `scripts/compare_runs.py` | This run |
+
+## Exactly what's needed to go from stand-ins to the real thing
+
+| Need | Unlocks | How |
+|---|---|---|
+| `FISH_API_KEY` + narrator voice id | Real narration with per-section acting and exact word timestamps | Set the key; put the voice id in the directed script's `voice_id`. Optionally set `FISH_MODEL`, and `FISH_USD_PER_M_BYTES` for cost logging. The session's network must reach `api.fish.audio`; it is blocked here. |
+| Claude credentials | Relevance check, watchability judge, Director, writers' room | `ant auth login` (or `ANTHROPIC_API_KEY`). The back end picks it up automatically; `--no-vision` skips it. |
+| `FAL_KEY` + an image model | Stylized stills in the channel look instead of stand-in plates | `STUDIO_IMAGE=fal:<model>`, price in `STUDIO_IMAGE_USD` |
+| Licensed stock/editorial | Real media first, then captions and credits from the ledger | Files plus verified licence entries in `library/library.json` |
+| 3–5 reference videos (contact sheets) | Watchability judge | `reference_videos` in the bible |
+| WhisperX (optional) | Exact alignment when the TTS has no timestamps | `pip install whisperx`, Hugging Face access, `STUDIO_ALIGNER=whisperx` |
+| Fact-check of the fixture | Publishing anything like biz-0001 | The ticker points and all evidence cards are labelled illustrative recreations (`fixtures/airlines_v2/NOTE.md`) |
+
+The `fish-audio-sdk` Python package was added; it's free (Apache-2.0). The Fish service itself
+is paid and was already in the spec. Nothing else new is paid.
+
+## Known gaps and caveats
+
+- **Fish is untested against the live API.** docs.fish.audio and api.fish.audio are blocked
+  from this sandbox, so the call is checked only against the SDK's signatures, with an
+  injected fake client. Run it once before trusting the method string and the timestamps.
+- **Relevance is not measured.** The QC slot reports `relevance_mean = -1` until credentials
+  exist.
+- **Render speed is about 2.9 frames/s:** about 8 minutes for 86 s at concurrency 3. Paper
+  noise, backdrop blur and glass plates are probably most of the cost; this hasn't been
+  profiled yet.
+- **Vertical (9:16).** Only captions have a portrait layout. Graphic components render small
+  in 1080×1920.
+- **Renderer contract follow-ups proposed by the renderer work, not yet applied:**
+  - `grain_size`
+  - typed `RenderSync.target` (str|int)
+  - `RenderBackdrop.tint`
+  - `RenderGraphicOverlay.exit_frames`
+  - a `layout: portrait` flag
+  - `headline.page_offset_y`
+- **bullet_list** is unchanged from v1.0 and looks sparse over a backdrop. The Director's rules
+  steer away from it.
+
+---
+
+# Previous round: Phases 1–2 build
+
+### TL;DR
+
+- **What works now.** The back end runs end to end on this machine: directed script → voice →
+  word timings → shot list → asset routing → parallax/graphics → ducked, loudness-normalised
+  mix → Remotion render → final QC. The test video is "Your Airline Is a Bank With Wings":
+  68 s, 18 beats, rendered in about 3 minutes. It passes QC at −14.4 LUFS / −1.0 dBTP, with 19
+  visual changes per minute.
+- **What's placeholder.** Everything runs without keys, so the voice is espeak (robotic) and
+  the images are labelled procedural placeholders. Swapping in Fish TTS and a fal image model
+  is a matter of setting env vars; no code changes are needed.
+- **The creative half** (ideas → packaging → web research → quote verification → outline → 3
+  drafts → pairwise judges → editor/fact-check revision loop → voice direction) is written and
+  tested with a fake model. It has **not** run against the Claude API, because there are no
+  credentials here. The request shape was checked against the SDK with a mock transport.
+- **24 tests pass** (`pytest`).
+- **Not pushed anywhere.** GitHub isn't connected to this session, so the code is in the
+  attached tarball.
+
+### Phase 1: Foundations (done)
+
+The things you said must be right from day one:
+
+| Item | Status |
+|---|---|
+| Shot-list schema + inter-agent formats | Done. Pydantic models, exported JSON Schemas in `schemas/` (a test fails if they drift). Beats are word ranges, so a re-voiced line keeps its beat. |
+| Rights ledger | Done. The render **refuses** any beat without an entry, a mismatched file, or a generated asset without its generation record. Real brands/people can't be generated (enforced in the schema, not the prompt). |
+| Versioned outputs | Done. Every artifact is versioned with sha256 and parent versions. A send-back supersedes everything downstream. |
+| Score + cost logging from video one | Done. Every model call and asset logs USD, and the judges log pairwise preferences. |
+| Simple job queue under the 19 agents | Done. SQLite queue with retries and dead-letter, plus a per-video state machine (3 send-backs per stage, then escalate to you). |
+| Provider-independent job interface | Done. Image/video/TTS/music providers sit behind interfaces chosen by env var. A Runpod worker is just another provider; it isn't built yet. |
+
+### Phase 2: One great video, back end first (mostly done)
+
+- **Voice.** TTS runs per line, with silence trimming, word timings, and voice QC (rate,
+  clipping, text match).
+- **Shot list.**
+  - The Director agent writes two variants and a judge picks one; the kit docs go into its
+    prompt.
+  - For the test video I hand-directed the shot list, so the render could be judged without
+    an LLM.
+- **Asset router.**
+  - Works within budget.
+  - Image-to-video is downgraded to still + 2.5D parallax when it's unavailable or over
+    budget. The parallax is depth-based (MiDaS + OpenCV) and costs almost nothing.
+  - Fallback chain: licensed library → generated still → coded graphic.
+- **Motion-graphics kit (Remotion).** Nine components: title card, big number, bar chart,
+  line chart, timeline, quote, comparison, map pins and bullet list. The renderer also handles
+  camera moves, overlays, credits, burned-in captions and transitions.
+- **Audio.** Music bed with sidechain ducking under the voice, loudnorm to −14 LUFS.
+- **Final QC checks:**
+  - ledger
+  - no cut inside a word
+  - pacing vs the bible
+  - hook pacing
+  - shot variety
+  - duration
+  - loudness / true peak
+  - black frames
+
+### What I'd look at first
+
+1. **The render.** Open `runs/airlines/videos/biz-0001/biz-0001.mp4` and `contact_sheet.jpg`.
+   Judge the motion graphics and pacing, not the placeholder art or the espeak voice. Kit
+   stills are in `renderer/out/stills/`.
+2. **The quality bar** in `fixtures/quality_bar.json` and the channel bible in
+   `fixtures/channel_business.json`. These are my first guess and need your taste.
+3. **The test script.** `fixtures/airlines` is **not fact-checked**. It's a fixture for
+   exercising the pipeline, not something to publish.
+
+### What you need to provide to go further
+
+| Need | For | How |
+|---|---|---|
+| Claude credentials | All creative agents + Director | `ant auth login` (or set `ANTHROPIC_API_KEY`) |
+| `FISH_API_KEY` + a narrator voice id | Real narration | Put the voice id in the bible's `voice_id` and set `STUDIO_TTS=fish` |
+| `FAL_KEY` + model choice | Generated stills / i2v | `STUDIO_IMAGE=fal:<model>`, `STUDIO_VIDEO=fal:<model>` |
+| `YOUTUBE_API_KEY` | Scout outlier search | Env var |
+| Licensed stock/editorial | Business niche real-brand shots | Add files + licenses to `library/library.json` (format in `library/README.md`) |
+| GitHub connection | Pushing this code | Connect GitHub, and I'll push it to a repo of your choosing |
+
+### Known gaps and honest caveats
+
+- **Hosted clients are untested** (`studio/providers/hosted.py`: fal, Fish). They were written
+  from the public API shapes; their hosts aren't on this sandbox's network allowlist. Fish's
+  acting-direction syntax especially needs checking against current docs.
+- **Word timings with espeak are estimated.** They are split by syllable weight inside each
+  line. With Fish, add a forced aligner (WhisperX) for exact timings; the alignment `method`
+  field records which was used.
+- **Visual QC uses deterministic checks only:** blank, blur, near-duplicate. The VLM check is
+  stubbed (`vlm_pass=-1`); it's the natural next addition, using Claude vision.
+- **Graphic props are not schema-validated per component** yet. The renderer validates
+  component names and files, not props. Typed per-component models are a small next step.
+- **Fonts must be installed on the render host.** The defaults now fall back to Caladea/Inter
+  (open-licensed).
+- **Remotion licence.** It's free for individuals and companies with ≤3 employees; larger
+  for-profits need a Company License.
+- **Outline-approval check.** You were still deciding; it isn't built. Adding it means one
+  pause in `writers_room.run` after the outline.
+- **Spec roadmap numbering.** Someone edited the doc's roadmap (Phase 0–4) while I worked. My
+  "Phase 1–2" is their "Phase 0 Foundations + Phase 1 Prove one video". I left their version
+  as is.
+
+### Suggested next steps
+
+1. Add keys (Claude, Fish, fal), then run `writers_room` → `backend --shotlist director` on a
+   real topic. That's the first true end-to-end video, and its cost per finished video comes
+   from `run_summary.json`.
+2. Build a reference set of 5–10 videos you consider the bar, then calibrate the judges against
+   your own pairwise ratings.
+3. Do the Runpod vs hosted cost comparison as one batch through the same job interface.
+4. Add the VLM visual check, typed graphic props, and a WhisperX aligner.

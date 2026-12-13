@@ -1,0 +1,19 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 658,
+  "params": {
+   "query": "(((text:parked OR text:parked OR text__reviews:parked)(text:airliners OR text:airliners OR text__reviews:airliners)(text:desert OR text:desert OR text__reviews:desert)) OR (text:&quot;parked airliners desert&quot; OR text:&quot;parked airliners desert&quot; OR text__reviews:&quot;parked airliners desert&quot;)) AND mediatype:image AND licenseurl:*publicdomain*",
+   "qin": "(parked airliners desert) AND mediatype:(image) AND licenseurl:(*publicdomain*)",
+   "fields": "identifier,title,description,creator,date,year,subject,licenseurl,mediatype,collection,runtime",
+   "wt": "json",
+   "rows": 8,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 0,
+  "start": 0,
+  "docs": []
+ }
+}

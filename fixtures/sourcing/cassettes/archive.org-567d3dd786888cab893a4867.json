@@ -1,0 +1,121 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn710207.ca.archive.org",
+    "dir": "/0/items/propix.494099414"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn710207.ca.archive.org",
+    "dir": "/0/items/propix.494099414"
+   }
+  ]
+ },
+ "created": 1797029362,
+ "d1": "ia902803.us.archive.org",
+ "d2": "ia802803.us.archive.org",
+ "dir": "/21/items/propix.494099414",
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1640783269",
+   "size": "11128",
+   "md5": "86567efbc7df03ebe7f866d96cac7f2c",
+   "crc32": "01bf3ab7",
+   "sha1": "f70659f0fbaf1f0cbc73d10a1d6b9ca66113eed9",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "caudron-type-g4_494099414_o.jpg",
+   "source": "original",
+   "mtime": "1640783213",
+   "size": "111778",
+   "md5": "7a3ad7c4e3d86426175b3306e2548e9e",
+   "crc32": "9bb879c9",
+   "sha1": "3e351790eb81e1334a356925496f3bf43de19dc5",
+   "format": "JPEG",
+   "rotation": "0"
+  },
+  {
+   "name": "caudron-type-g4_494099414_o_thumb.jpg",
+   "source": "derivative",
+   "format": "JPEG Thumb",
+   "original": "caudron-type-g4_494099414_o.jpg",
+   "mtime": "1640783281",
+   "size": "21303",
+   "md5": "403f72288ffd9f021b8e7124de73af7f",
+   "crc32": "aa7dacb8",
+   "sha1": "d3a101731a705acba16693a20f2be48595ef0006"
+  },
+  {
+   "name": "propix.494099414_archive.torrent",
+   "source": "metadata",
+   "btih": "40ec3d4610c68bc5777b3115e72ee6812f29fd3a",
+   "mtime": "1640783283",
+   "size": "2030",
+   "md5": "55ba0b56cd9999903dddcef397cfcc2e",
+   "crc32": "bfc2b1be",
+   "sha1": "96e6fb43109f1a61d0f71b46f0382d6b3d6182fd",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "propix.494099414_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "816fc460ad14bc5a444c8add54b35b9c",
+   "summation": "md5"
+  },
+  {
+   "name": "propix.494099414_meta.sqlite",
+   "source": "original",
+   "mtime": "1640783232",
+   "size": "20480",
+   "md5": "7b548bf5f8ce2f0f8abbd9c359951f99",
+   "crc32": "1d925d44",
+   "sha1": "807ab382a08e58c6ee5bdfaaea88f862d2723be9",
+   "format": "Metadata"
+  },
+  {
+   "name": "propix.494099414_meta.xml",
+   "source": "original",
+   "mtime": "1640783224",
+   "size": "872",
+   "md5": "ad92d4da441165ece93e9b8bfd951e60",
+   "crc32": "5228d5e8",
+   "sha1": "8cf5e6e67a6fe70dd9b1dbacfded82d02250c7a6",
+   "format": "Metadata"
+  }
+ ],
+ "files_count": 7,
+ "item_last_updated": 1640783283,
+ "item_size": 167591,
+ "metadata": {
+  "identifier": "propix.494099414",
+  "collection": "propix",
+  "date": "2004-11-06",
+  "description": "<p> <i>SI Neg. 2000-4769. Date: na.</i>..One-half right front view of Caudron Type G.4 with a SPAD and a hangar in the background...Credit: unknown (Smithsonian Institution) </p>",
+  "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "mediatype": "image",
+  "scanner": "Internet Archive Python library 2.0.3",
+  "subject": [
+   "Aircraft",
+   "Air and Space",
+   "Smithsonian",
+   "Probably Public Domain"
+  ],
+  "title": "CAUDRON Type G.4",
+  "uploader": "carl@media.org",
+  "publicdate": "2021-12-29 13:07:04",
+  "addeddate": "2021-12-29 13:07:04"
+ },
+ "server": "ia802803.us.archive.org",
+ "uniq": 761436653,
+ "workable_servers": [
+  "ia802803.us.archive.org",
+  "ia902803.us.archive.org"
+ ]
+}

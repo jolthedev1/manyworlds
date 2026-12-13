@@ -1,0 +1,66 @@
+{
+ "collection": {
+  "version": "1.1",
+  "href": "http://images-api.nasa.gov/search?q=airport+terminal+night&media_type=image&page_size=8",
+  "items": [
+   {
+    "href": "https://images-assets.nasa.gov/image/iss033e021663/collection.json",
+    "data": [
+     {
+      "center": "JSC",
+      "date_created": "2012-11-15T00:00:00Z",
+      "description": "ISS033-E-021663 (15 Nov. 2012) --- A nighttime view of the Dallas, Texas metropolitan area is featured in this image photographed by an Expedition 33 crew member on the International Space Station. Most metropolitan areas of the western United States are configured over large areas with a regular street grid pattern that is highly recognizable from space, particularly at night. The northern Dallas metropolitan area exhibits this pattern. The north-south and east-west grid pattern of major surface streets is highlighted by orange street lighting, lending a fishnet-like appearance to the urban area. Within this framework, smaller residential and commercial buildings and streets give green-gray stipple patterns to some blocks. The airplane terminals of Dallas-Fort Worth International Airport are lit with golden-yellow lights, and surrounded by relatively dark runways and fields at left. Likewise, the runways of Dallas Love Field at lower center are recognizable by their darkness. Other dark areas within the metro region are open space, parks, and water bodies. Dallas is part of the larger Dallas-Fort Worth-Arlington Metropolitan Statistical Area (population 6,526,548 in 2011) as recognized by the U.S. Census Bureau; to most Texans, it is simply ?DFW? or ?the Metroplex.? Several of the larger urban areas within DFW are visible in this image; Dallas, Garland and Richardson all have populations above 100,000 according to the North Central Texas Council of Governments. While historically the economy of Dallas was based in the oil and cotton industries, today commerce, technology, healthcare, and transportation are the major economic drivers.",
+      "media_type": "image",
+      "nasa_id": "iss033e021663",
+      "title": "Earth Observation taken by the Expedition 33 crew"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/image/iss033e021663/iss033e021663~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 1280,
+      "size": 201000,
+      "height": 851
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/iss033e021663/iss033e021663~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 640,
+      "size": 67000,
+      "height": 425
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/iss033e021663/iss033e021663~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 640,
+      "size": 67000,
+      "height": 425
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/iss033e021663/iss033e021663~large.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 1920,
+      "size": 409000,
+      "height": 1277
+     },
+     {
+      "href": "https://images-assets.nasa.gov/image/iss033e021663/iss033e021663~orig.jpg",
+      "rel": "canonical",
+      "render": "image",
+      "height": 2832,
+      "width": 4256,
+      "size": 2500000
+     }
+    ]
+   }
+  ],
+  "metadata": {
+   "total_hits": 1
+  }
+ }
+}

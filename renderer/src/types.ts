@@ -1,0 +1,166 @@
+// Mirror of studio/schemas/render_plan.py (pydantic, snake_case keys).
+
+export type Palette = {
+  background: string;
+  surface: string;
+  text: string;
+  muted: string;
+  accent: string;
+  accent_2: string;
+  negative: string;
+};
+
+export type Typography = {
+  heading: string;
+  body: string;
+  numeric: string;
+};
+
+export type RenderCamera = {
+  move: string; // static | push_in | pull_out | pan_left | pan_right | parallax
+  start_scale: number;
+  end_scale: number;
+  ease: string; // linear | easeIn | easeOut | easeInOut
+};
+
+export type RenderOverlay = {
+  kind: string; // date_stamp | lower_third | location | source_credit | stat
+  text: string;
+  subtext?: string | null;
+};
+
+export type GraphicSpec = {
+  component: string;
+  props?: Record<string, unknown>;
+  provenance?: string | null; // v1.2: sourced | unsourced | illustrative | recreated
+};
+
+export type RenderBeat = {
+  id: string;
+  start_frame: number;
+  duration_frames: number;
+  kind: 'image' | 'video' | 'graphic';
+  src?: string | null;
+  camera?: Partial<RenderCamera> | null;
+  graphic?: GraphicSpec | null;
+  overlay?: RenderOverlay | null;
+  transition_in?: string; // hard_cut | crossfade | dip_to_black | whip
+  credit?: string | null;
+  // v1.1
+  backdrop?: RenderBackdrop | null;
+  graphic_overlays?: RenderGraphicOverlay[] | null;
+  sync?: RenderSync[] | null;
+};
+
+/** v1.1: media a graphic beat is composited over. */
+export type RenderBackdrop = {
+  kind: 'image' | 'video';
+  src: string;
+  dim?: number; // 0..0.95, default 0.55
+  blur?: number; // px at 1080p, 0..24, default 0
+  camera?: Partial<RenderCamera> | null;
+};
+
+/** v1.1: a word-anchored animation moment, in frames from the beat start. */
+export type SyncEvent = 'land' | 'highlight' | 'reveal' | 'hit';
+export type RenderSync = {
+  frame: number;
+  event: SyncEvent;
+  target?: string | null;
+};
+
+/** v1.1: lower_third / number_callout (or any kit component) over a beat; frames from beat start. */
+export type RenderGraphicOverlay = {
+  component: string;
+  props?: Record<string, unknown>;
+  provenance?: string | null; // v1.2: illustrative | recreated get an on-screen label
+  start_frame?: number;
+  duration_frames?: number | null; // null = to the beat end
+};
+
+export type RenderCaptionWord = {
+  text: string;
+  start_frame: number;
+  end_frame: number;
+};
+
+export type RenderCaption = {
+  start_frame: number;
+  end_frame: number;
+  text: string;
+  words?: RenderCaptionWord[] | null; // v1.1
+};
+
+/** v1.2: styled type for an editor-chosen moment (key number, reveal), timed to the words. */
+export type RenderEmphasisWord = {
+  text: string;
+  start_frame: number;
+  end_frame: number;
+  key?: boolean;
+};
+
+export type RenderEmphasis = {
+  start_frame: number;
+  end_frame: number;
+  kind: 'number' | 'reveal' | 'phrase';
+  words: RenderEmphasisWord[];
+  position?: 'lower_left' | 'lower_center' | 'center' | 'upper_left';
+};
+
+/** v1.1: the finishing layer over the whole frame. */
+export type RenderTexture = {
+  grain?: number; // 0..0.3, default 0.06
+  vignette?: number; // 0..1, default 0.35
+  drift?: boolean; // default true
+  motion_blur?: boolean; // default true
+};
+
+export type RenderAudio = {
+  src: string;
+  start_frame?: number;
+  volume?: number;
+};
+
+/** v1.2: the property's graphics treatment (from its style card). */
+export type RenderGraphics = {
+  line_weight?: number; // px at 1080p; 3 = kit default
+  corner_radius?: number; // px at 1080p; 6 = kit default
+  motion?: string;
+  label_provenance?: boolean;
+};
+
+export type RenderPlan = {
+  schema_version?: '1.0' | '1.1' | '1.2';
+  video_id: string;
+  fps: number;
+  width: number;
+  height: number;
+  duration_frames: number;
+  palette: Palette;
+  typography: Typography;
+  beats: RenderBeat[];
+  captions?: RenderCaption[];
+  burn_in_captions?: boolean;
+  caption_style?: 'clean' | 'word_highlight'; // v1.1
+  caption_preset?: string; // v1.2: documentary | editorial | playful | clean | kinetic
+  emphasis?: RenderEmphasis[] | null; // v1.2
+  graphics?: RenderGraphics | null; // v1.2
+  texture?: RenderTexture | null; // v1.1; absent = no global finishing layer (1.0 look)
+  audio?: RenderAudio[];
+};
+
+export const DEFAULT_PALETTE: Palette = {
+  background: '#0E0F12',
+  surface: '#1A1C22',
+  text: '#F3F1EA',
+  muted: '#9A9890',
+  accent: '#E8B44A',
+  accent_2: '#4FA3A5',
+  negative: '#D9614C',
+};
+
+export const DEFAULT_TYPOGRAPHY: Typography = {
+  heading: "Georgia, 'Times New Roman', serif",
+  body: "'Helvetica Neue', Arial, sans-serif",
+  numeric: "'Helvetica Neue', Arial, sans-serif",
+};

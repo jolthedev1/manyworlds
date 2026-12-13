@@ -1,0 +1,447 @@
+{
+ "item": {
+  "_version_": 1731419520023658496,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/2021637337/",
+   "http://www.loc.gov/item/2021637337/",
+   "http://www.loc.gov/pictures/item/2021637337/",
+   "https://www.loc.gov/pictures/collection/krb/item/2021637337/",
+   "http://www.loc.gov/pictures/collection/krb/item/2021637337/",
+   "https://hdl.loc.gov/loc.pnp/ds.14438",
+   "https://hdl.loc.gov/loc.pnp/ds.14438",
+   "http://www.loc.gov/resource/ds.14438/",
+   "http://lccn.loc.gov/2021637337"
+  ],
+  "call_number": "KORAB F1295, no. 8 [P&P]",
+  "campaigns": [],
+  "contributor_names": [
+   "Balthazar Korab Studios, Ltd., photographer",
+   "Yamasaki, Minoru, 1912-1986, architect"
+  ],
+  "contributors": [
+   {
+    "balthazar korab studios, ltd": "https://www.loc.gov/search/?fa=contributor:balthazar+korab+studios,+ltd&fo=json"
+   },
+   {
+    "yamasaki, minoru": "https://www.loc.gov/search/?fa=contributor:yamasaki,+minoru&fo=json"
+   }
+  ],
+  "control_number": "",
+  "created": "2021-08-06T06:18:46Z",
+  "created_published": [
+   "1980."
+  ],
+  "created_published_date": "1980.",
+  "date": "1980-01-01",
+  "dates": [
+   {
+    "1980": "https://www.loc.gov/search/?dates=1980/1980&fo=json"
+   }
+  ],
+  "description": [
+   "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)"
+  ],
+  "digital_id": [
+   "ds 14438 https://hdl.loc.gov/loc.pnp/ds.14438"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2021-09-01T22:18:59.956Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/krb/item/2021637337/#krb",
+   "http://lccn.loc.gov/2021637337#catalog-split-02"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "format_headings": [
+   "Architectural photographs--1980.",
+   "Night photographs--1980.",
+   "Transparencies--Color--1980."
+  ],
+  "genre": [
+   "Night photographs--1980",
+   "Architectural photographs--1980",
+   "Transparencies--Color--1980"
+  ],
+  "group": [
+   "krb",
+   "catalog-split-02",
+   "catalog",
+   "korab",
+   "main-catalog-split-02",
+   "main-catalog"
+  ],
+  "hassegments": false,
+  "id": "http://www.loc.gov/item/2021637337/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg#h=121&w=150",
+   "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438r.jpg#h=517&w=640",
+   "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438v.jpg#h=827&w=1024"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "KORAB F1295, no. 8 [P&P]",
+   "contributor_names": [
+    "Yamasaki, Minoru, 1912-1986, architect "
+   ],
+   "contributors": [
+    "Balthazar Korab Studios, Ltd., photographer.",
+    "Yamasaki, Minoru, 1912-1986, architect."
+   ],
+   "control_number": "2021637337",
+   "created": "2021-08-06T06:18:46Z",
+   "created_published": "1980.",
+   "created_published_date": "1980.",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Balthazar%20Korab%20Studios%2C%20Ltd.&co=krb",
+     "role": "photographer",
+     "title": "Balthazar Korab Studios, Ltd."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Yamasaki%2C%20Minoru%2C%201912-1986&co=krb",
+     "role": "architect",
+     "title": "Yamasaki, Minoru, 1912-1986"
+    }
+   ],
+   "date": "1980.",
+   "digital_id": [
+    "ds 14438 https://hdl.loc.gov/loc.pnp/ds.14438"
+   ],
+   "display_offsite": true,
+   "format": [
+    "still image"
+   ],
+   "formats": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=format&q=Architectural%20photographs--1980.&co=krb",
+     "title": "Architectural photographs--1980."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=format&q=Night%20photographs--1980.&co=krb",
+     "title": "Night photographs--1980."
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=format&q=Transparencies--Color--1980.&co=krb",
+     "title": "Transparencies--Color--1980."
+    }
+   ],
+   "genre": [
+    "Night photographs--1980",
+    "Architectural photographs--1980",
+    "Transparencies--Color--1980"
+   ],
+   "id": "2021637337",
+   "language": [
+    "eng"
+   ],
+   "link": "https://www.loc.gov/pictures/item/2021637337/",
+   "location": [
+    "Saudi Arabia--Dhahran"
+   ],
+   "marc": "https://www.loc.gov/pictures/item/2021637337/marc/",
+   "medium": [
+    "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)"
+   ],
+   "medium_brief": "1 photograph :",
+   "mediums": [
+    "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)"
+   ],
+   "modified": "2021-08-06T06:18:48Z",
+   "notes": [
+    "Title devised by Library staff.",
+    "Purchase; Balthazar Korab Ltd; 2011; (DLC/PP-2011:125).",
+    "General information about the Korab collection is available at: https://hdl.loc.gov/loc.pnp/pp.krb",
+    "Forms part of: Balthazar Korab collection."
+   ],
+   "other_control_numbers": [
+    "21936023"
+   ],
+   "other_title": [
+    "[King Abdulaziz Air Base, Dhahran, Saudi Arabia]. [Royal Reception Pavilion]. [Exterior]. [Night view]"
+   ],
+   "part_of": "Balthazar Korab collection",
+   "place": [
+    {
+     "latitude": "",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=Saudi%20Arabia--Dhahran&co=krb",
+     "longitude": "",
+     "title": "Saudi Arabia--Dhahran"
+    }
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+   "reproduction_number": "LC-DIG-ds-14438 (digital file from original)",
+   "resource_links": [
+    "https://hdl.loc.gov/loc.pnp/ds.14438"
+   ],
+   "rights_advisory": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+   "rights_information": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+   "service_medium": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438r.jpg",
+   "sort_date": "1980",
+   "source_collection": [
+    "Balthazar Korab collection"
+   ],
+   "source_created": "2021-03-11T00:00:00Z",
+   "source_modified": "2021-07-15T14:19:13Z",
+   "subject_headings": [
+    "Ma\u1e6d\u0101r al-Malik \u02bbAbd al-\u02bbAz\u012bz al-Dawl\u012b--1980.",
+    "Airports--Saudi Arabia--Dhahran--1980.",
+    "Pavilions (Facilities)--Saudi Arabia--Dhahran--1980.",
+    "Saudi Arabia--Dhahran"
+   ],
+   "subjects": [
+    "Ma\u1e6d\u0101r al-Malik \u02bbAbd al-\u02bbAz\u012bz al-Dawl\u012b--1980",
+    "Airports--Saudi Arabia--Dhahran--1980",
+    "Pavilions (Facilities)--Saudi Arabia--Dhahran--1980"
+   ],
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+   "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Royal Reception Pavilion]. [Exterior]. [Night view]"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "library_of_congress_control_number": "2021637337",
+  "link": "https://www.loc.gov/pictures/item/2021637337/",
+  "location": [
+   "saudi arabia",
+   "dhahran"
+  ],
+  "locations": [
+   {
+    "dhahran": "https://www.loc.gov/search/?fa=location:dhahran&fo=json"
+   },
+   {
+    "saudi arabia": "https://www.loc.gov/search/?fa=location:saudi+arabia&fo=json"
+   }
+  ],
+  "marc": "https://www.loc.gov/pictures/item/2021637337/marc/",
+  "medium": [
+   "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)"
+  ],
+  "medium_brief": "1 photograph :",
+  "mime_type": [
+   "image/gif",
+   "image/jpg",
+   "image/tif"
+  ],
+  "modified": "2021-08-06T06:18:48Z",
+  "notes": [
+   "Title devised by Library staff.",
+   "Purchase; Balthazar Korab Ltd; 2011; (DLC/PP-2011:125).",
+   "General information about the Korab collection is available at: https://hdl.loc.gov/loc.pnp/pp.krb",
+   "Forms part of: Balthazar Korab collection."
+  ],
+  "number": [
+   "2021637337",
+   "http://www.loc.gov/item/21936023",
+   "2021-07-15t14:19:13",
+   "sheet"
+  ],
+  "number_carrier_type": [
+   "sheet"
+  ],
+  "number_former_id": [
+   "http://www.loc.gov/item/21936023"
+  ],
+  "number_lccn": [
+   "2021637337"
+  ],
+  "number_source_modified": [
+   "2021-07-15t14:19:13"
+  ],
+  "online_format": [
+   "image"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_control_numbers": [
+   "21936023"
+  ],
+  "other_formats": [
+   {
+    "label": "MARCXML Record",
+    "link": "https://lccn.loc.gov/2021637337/marcxml"
+   },
+   {
+    "label": "MODS Record",
+    "link": "https://lccn.loc.gov/2021637337/mods"
+   },
+   {
+    "label": "Dublin Core Record",
+    "link": "https://lccn.loc.gov/2021637337/dc"
+   }
+  ],
+  "other_title": [
+   "[King Abdulaziz Air Base, Dhahran, Saudi Arabia]."
+  ],
+  "partof": [
+   {
+    "count": 2507,
+    "title": "korab collection",
+    "url": "https://www.loc.gov/collections/korab/?fo=json"
+   },
+   {
+    "count": 908166,
+    "title": "prints & photographs online catalog (library of congress)",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+%26+photographs+online+catalog+%28library+of+congress%29&fo=json"
+   },
+   {
+    "count": 1163704,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   },
+   {
+    "count": 1903040,
+    "title": "catalog",
+    "url": "https://www.loc.gov/search/?fa=partof:catalog&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=Saudi%20Arabia--Dhahran&co=krb",
+    "longitude": "",
+    "title": "Saudi Arabia--Dhahran"
+   }
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=krb&pk=2021637337&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print"
+  ],
+  "reproduction_number": "LC-DIG-ds-14438 (digital file from original)",
+  "reproductions": [],
+  "resource_links": [
+   "https://hdl.loc.gov/loc.pnp/ds.14438"
+  ],
+  "resources": [
+   {
+    "caption": "digital file from original",
+    "files": 1,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+    "url": "https://www.loc.gov/resource/ds.14438/"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/598_kora.html\">Balthazar Korab Archive at the Library of Congress - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+  "rights_information": "No known restrictions on publication. For information see: \"Balthazar Korab collection,\" https://hdl.loc.gov/loc.pnp/res.598.kora",
+  "score": 19.481674,
+  "shard": "00",
+  "shelf_id": "KORAB F1295, no. 8 [P&P]",
+  "site": [
+   "pictures",
+   "catalog"
+  ],
+  "sort_date": "1980",
+  "source_collection": "Balthazar Korab collection",
+  "source_created": "2021-03-11T00:00:00Z",
+  "source_modified": "2021-07-15T14:19:13Z",
+  "subject": [
+   "color",
+   "transparencies",
+   "night photographs",
+   "pavilions (facilities)",
+   "saudi arabia",
+   "dhahran",
+   "architectural photographs",
+   "ma\u1e6d\u0101r al-malik \u02bbabd al-\u02bbaz\u012bz al-dawl\u012b",
+   "airports"
+  ],
+  "subject_headings": [
+   "Ma\u1e6d\u0101r al-Malik \u02bbAbd al-\u02bbAz\u012bz al-Dawl\u012b--1980",
+   "Airports--Saudi Arabia--Dhahran--1980",
+   "Pavilions (Facilities)--Saudi Arabia--Dhahran--1980"
+  ],
+  "subjects": [
+   {
+    "airports": "https://www.loc.gov/search/?fa=subject:airports&fo=json"
+   },
+   {
+    "architectural photographs": "https://www.loc.gov/search/?fa=subject:architectural+photographs&fo=json"
+   },
+   {
+    "color": "https://www.loc.gov/search/?fa=subject:color&fo=json"
+   },
+   {
+    "dhahran": "https://www.loc.gov/search/?fa=subject:dhahran&fo=json"
+   },
+   {
+    "ma\u1e6d\u0101r al-malik \u02bbabd al-\u02bbaz\u012bz al-dawl\u012b": "https://www.loc.gov/search/?fa=subject:ma%E1%B9%AD%C4%81r+al-malik+%CA%BBabd+al-%CA%BBaz%C4%ABz+al-dawl%C4%AB&fo=json"
+   },
+   {
+    "night photographs": "https://www.loc.gov/search/?fa=subject:night+photographs&fo=json"
+   },
+   {
+    "pavilions (facilities)": "https://www.loc.gov/search/?fa=subject:pavilions+%28facilities%29&fo=json"
+   },
+   {
+    "saudi arabia": "https://www.loc.gov/search/?fa=subject:saudi+arabia&fo=json"
+   },
+   {
+    "transparencies": "https://www.loc.gov/search/?fa=subject:transparencies&fo=json"
+   }
+  ],
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+  "timestamp": "2022-04-29T05:32:06.407Z",
+  "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Royal Reception Pavilion]. [Exterior]. [Night view]",
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/2021637337/"
+ },
+ "resources": [
+  {
+   "caption": "digital file from original",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 83897713,
+      "url": "https://tile.loc.gov/storage-services/master/pnp/ds/14400/14438u.tif",
+      "width": 0
+     },
+     {
+      "height": 121,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 86593,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 517,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 108757,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438r.jpg",
+      "width": 640
+     },
+     {
+      "height": 827,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 334505,
+      "url": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438v.jpg",
+      "width": 1024
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14438_150px.jpg",
+   "url": "https://www.loc.gov/resource/ds.14438/"
+  }
+ ]
+}

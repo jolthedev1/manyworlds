@@ -1,0 +1,126 @@
+{
+  "$defs": {
+    "EvalSample": {
+      "properties": {
+        "prompt_id": {
+          "title": "Prompt Id",
+          "type": "string"
+        },
+        "scale": {
+          "title": "Scale",
+          "type": "number"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "style_score": {
+          "description": "similarity to the property's reference look",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Style Score",
+          "type": "number"
+        },
+        "adherence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "does it show the prompt (vision judge)",
+          "title": "Adherence"
+        },
+        "memorized": {
+          "default": false,
+          "description": "near-copy of a training image",
+          "title": "Memorized",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "prompt_id",
+        "scale",
+        "path",
+        "style_score"
+      ],
+      "title": "EvalSample",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "adapter_id": {
+      "title": "Adapter Id",
+      "type": "string"
+    },
+    "samples": {
+      "items": {
+        "$ref": "#/$defs/EvalSample"
+      },
+      "title": "Samples",
+      "type": "array"
+    },
+    "style_consistency": {
+      "default": 0.0,
+      "title": "Style Consistency",
+      "type": "number"
+    },
+    "adherence": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Adherence"
+    },
+    "diversity": {
+      "default": 0.0,
+      "description": "mean pairwise distance between outputs; low = collapse",
+      "title": "Diversity",
+      "type": "number"
+    },
+    "memorized_share": {
+      "default": 0.0,
+      "title": "Memorized Share",
+      "type": "number"
+    },
+    "best_scale": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Best Scale"
+    },
+    "passed": {
+      "default": false,
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "adapter_id"
+  ],
+  "title": "EvalReport",
+  "type": "object"
+}

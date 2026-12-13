@@ -1,0 +1,386 @@
+{
+  "$defs": {
+    "AdapterKind": {
+      "enum": [
+        "style",
+        "character",
+        "motif",
+        "video"
+      ],
+      "title": "AdapterKind",
+      "type": "string"
+    },
+    "AdapterStatus": {
+      "enum": [
+        "planned",
+        "training",
+        "candidate",
+        "active",
+        "retired"
+      ],
+      "title": "AdapterStatus",
+      "type": "string"
+    },
+    "EvalReport": {
+      "properties": {
+        "adapter_id": {
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "samples": {
+          "items": {
+            "$ref": "#/$defs/EvalSample"
+          },
+          "title": "Samples",
+          "type": "array"
+        },
+        "style_consistency": {
+          "default": 0.0,
+          "title": "Style Consistency",
+          "type": "number"
+        },
+        "adherence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adherence"
+        },
+        "diversity": {
+          "default": 0.0,
+          "description": "mean pairwise distance between outputs; low = collapse",
+          "title": "Diversity",
+          "type": "number"
+        },
+        "memorized_share": {
+          "default": 0.0,
+          "title": "Memorized Share",
+          "type": "number"
+        },
+        "best_scale": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Best Scale"
+        },
+        "passed": {
+          "default": false,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "adapter_id"
+      ],
+      "title": "EvalReport",
+      "type": "object"
+    },
+    "EvalSample": {
+      "properties": {
+        "prompt_id": {
+          "title": "Prompt Id",
+          "type": "string"
+        },
+        "scale": {
+          "title": "Scale",
+          "type": "number"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "style_score": {
+          "description": "similarity to the property's reference look",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Style Score",
+          "type": "number"
+        },
+        "adherence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "does it show the prompt (vision judge)",
+          "title": "Adherence"
+        },
+        "memorized": {
+          "default": false,
+          "description": "near-copy of a training image",
+          "title": "Memorized",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "prompt_id",
+        "scale",
+        "path",
+        "style_score"
+      ],
+      "title": "EvalSample",
+      "type": "object"
+    },
+    "TrainingConfig": {
+      "properties": {
+        "base_model": {
+          "description": "family + version, e.g. 'qwen-image-2512', 'flux-3-klein', 'wan-2.2'",
+          "title": "Base Model",
+          "type": "string"
+        },
+        "trainer": {
+          "description": "endpoint or tool, e.g. 'fal-ai/qwen-image-2512-trainer-v2' or 'ai-toolkit'",
+          "title": "Trainer",
+          "type": "string"
+        },
+        "inference_endpoint": {
+          "description": "where the adapter is used",
+          "title": "Inference Endpoint",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/AdapterKind"
+        },
+        "trigger": {
+          "title": "Trigger",
+          "type": "string"
+        },
+        "steps": {
+          "exclusiveMinimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "rank": {
+          "default": 16,
+          "exclusiveMinimum": 0,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "learning_rate": {
+          "default": 0.0001,
+          "exclusiveMinimum": 0,
+          "title": "Learning Rate",
+          "type": "number"
+        },
+        "resolution": {
+          "default": 1024,
+          "title": "Resolution",
+          "type": "integer"
+        },
+        "batch_size": {
+          "default": 1,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "caption_dropout": {
+          "default": 0.05,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Caption Dropout",
+          "type": "number"
+        },
+        "est_usd": {
+          "minimum": 0,
+          "title": "Est Usd",
+          "type": "number"
+        },
+        "est_minutes": {
+          "minimum": 0,
+          "title": "Est Minutes",
+          "type": "number"
+        },
+        "licence_note": {
+          "default": "",
+          "description": "commercial terms of base model and trainer",
+          "title": "Licence Note",
+          "type": "string"
+        },
+        "verify": {
+          "default": true,
+          "description": "prices/endpoints from research, not confirmed live",
+          "title": "Verify",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "base_model",
+        "trainer",
+        "inference_endpoint",
+        "kind",
+        "trigger",
+        "steps",
+        "est_usd",
+        "est_minutes"
+      ],
+      "title": "TrainingConfig",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "description": "<property>-<kind>-<name>",
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "property_id": {
+      "title": "Property Id",
+      "type": "string"
+    },
+    "style_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Style Id"
+    },
+    "character": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Character"
+    },
+    "kind": {
+      "$ref": "#/$defs/AdapterKind"
+    },
+    "trigger": {
+      "title": "Trigger",
+      "type": "string"
+    },
+    "base_model": {
+      "title": "Base Model",
+      "type": "string"
+    },
+    "inference_endpoint": {
+      "title": "Inference Endpoint",
+      "type": "string"
+    },
+    "weights_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Weights Url"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "config": {
+      "$ref": "#/$defs/TrainingConfig"
+    },
+    "eval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EvalReport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "recommended_scale": {
+      "default": 1.0,
+      "exclusiveMinimum": 0,
+      "maximum": 2,
+      "title": "Recommended Scale",
+      "type": "number"
+    },
+    "status": {
+      "$ref": "#/$defs/AdapterStatus",
+      "default": "planned"
+    },
+    "rights": {
+      "default": "",
+      "description": "summary of the dataset's training rights",
+      "title": "Rights",
+      "type": "string"
+    },
+    "cost_usd": {
+      "default": 0.0,
+      "title": "Cost Usd",
+      "type": "number"
+    },
+    "parent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "'<id>@v<n>' this version was retrained from",
+      "title": "Parent"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "property_id",
+    "kind",
+    "trigger",
+    "base_model",
+    "inference_endpoint",
+    "dataset_id",
+    "config"
+  ],
+  "title": "Adapter",
+  "type": "object"
+}

@@ -1,0 +1,395 @@
+"""Sourcing agent: finds the best real media for a beat, autonomously.
+
+    queries -> library (reuse) -> sources in parallel -> licence filter -> previews (parallel)
+    -> technical filter -> rank -> confirm licence -> download -> library + ledger fields
+
+It never downloads from platforms whose terms forbid it, never takes an asset whose licence
+can't be confirmed, and flags beats that need licensed news footage for a person instead of
+searching. Every decision is counted per provider for the sourcing report.
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import re
+import subprocess
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+from PIL import Image
+
+from ..schemas.channel import ChannelBible
+from ..schemas.ledger import LedgerEntry
+from ..schemas.shotlist import Beat, Energy
+from .http import BlockedHost, check_host
+from .library import MediaLibrary, sha256_file
+from .models import LicenseStatus, MediaKind, QuerySet, SourceCandidate
+from .queries import make_queries
+from .rank import Ranked, editorial_gate, rank, technical
+
+TECH_REASONS = ("too small", "portrait", "no preview", "preview unreadable", "blurry", "watermark (", "duplicate of")
+NEWS = re.compile(r"\b(news (footage|clip|broadcast|report)|broadcast footage|tv (news|report)|anchor desk|press conference"
+                  r"|cable news|newscast|on-air)\b", re.I)
+
+
+@dataclass
+class ProviderStats:
+    queries: int = 0
+    results: int = 0
+    license_rejected: int = 0
+    previews: int = 0
+    tech_rejected: int = 0
+    ranked: int = 0
+    won: int = 0
+    errors: list[str] = field(default_factory=list)
+
+
+@dataclass
+class SourcingOutcome:
+    beat_id: str
+    status: str  # sourced | library | flagged | failed
+    reason: str = ""
+    path: str | None = None
+    candidate: dict | None = None
+    score: float | None = None
+    method: str = ""
+    queries: list[str] = field(default_factory=list)
+    candidates_seen: int = 0
+    candidates_reviewed: int = 0
+    rejections: dict[str, int] = field(default_factory=dict)
+    top: list[dict] = field(default_factory=list)
+    stats: dict[str, dict] = field(default_factory=dict)
+    seconds: float = 0.0
+    role: str | None = None
+    must_show: str = ""
+    depicts: str | None = None
+    why: str | None = None
+
+    def to_json(self) -> dict:
+        return asdict(self)
+
+
+class SourcingAgent:
+    def __init__(self, *, sources, http, library: MediaLibrary, workdir: Path, bible: ChannelBible, video_id: str,
+                 llm=None, costs=None, per_query: int = 6, max_previews: int = 14, kinds=("photo", "video"),
+                 story=None):
+        self.sources, self.http, self.library = sources, http, library
+        self.workdir, self.bible, self.video_id, self.llm, self.costs = Path(workdir), bible, video_id, llm, costs
+        self.per_query, self.max_previews = per_query, max_previews
+        self.story = story
+        self.kinds = [MediaKind(k) for k in kinds]
+        self.used_hashes: list[str] = []
+        self.used_titles: list[str] = []
+        self.outcomes: list[SourcingOutcome] = []
+        self.by_name = {s.name: s for s in sources}
+
+    # ---------------- public ----------------
+    def source(self, beat: Beat) -> SourcingOutcome:
+        t0 = time.time()
+        out = self._source(beat)
+        out.seconds = round(time.time() - t0, 2)
+        self.outcomes.append(out)
+        log = self.workdir / "sourcing" / f"{beat.id}.json"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text(json.dumps(out.to_json(), indent=1, default=str))
+        return out
+
+    def ledger_entry(self, beat: Beat, out: SourcingOutcome, asset_uri: str, entry_id: str) -> LedgerEntry:
+        """Everything the licence needs, captured automatically from the winning candidate."""
+        c = SourceCandidate.model_validate(out.candidate)
+        review = c.license_note or None
+        if c.license_status == LicenseStatus.lead:
+            review = (review + "; " if review else "") + "licence is a lead: verify on the source page before publishing"
+        if c.restrictions:
+            review = (review + "; " if review else "") + "restrictions: " + ", ".join(c.restrictions)
+        return LedgerEntry(
+            id=entry_id, video_id=self.video_id, beat_id=beat.id, asset_uri=asset_uri, source_url=c.page_url,
+            source_name=f"{c.provider}" + (f": {c.creator}" if c.creator else ""), license_type=c.license_type,
+            license_detail=" ".join(x for x in [c.license_name, c.license_url or ""] if x).strip(),
+            attribution_text=c.attribution_text, clip_seconds_used=beat.duration if c.kind == MediaKind.video else None,
+            verified=False, notes=f"sourced for '{beat.intent[:80]}'; query '{c.query}'; score {out.score}",
+            provider=c.provider, provider_asset_id=c.provider_id, creator=c.creator, license_url=c.license_url,
+            terms_url=c.terms_url, license_status=c.license_status.value, restrictions=c.restrictions,
+            content_sha256=sha256_file(Path(out.path)) if out.path else None,
+            retrieved_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), review_note=review)
+
+    # ---------------- steps ----------------
+    def _source(self, beat: Beat) -> SourcingOutcome:
+        cue = " ".join([beat.visual_cue, beat.intent, beat.shot.prompt_or_query])
+        if NEWS.search(cue):
+            return SourcingOutcome(beat.id, "flagged", reason="needs licensed news clip (never pulled from video platforms); "
+                                   "recreate with the evidence kit or license the clip")
+        qs = make_queries(beat, llm=self.llm, channel=self.bible.niche, video_id=self.video_id, story=self.story)
+        out = SourcingOutcome(beat.id, "failed", queries=qs.queries, role=qs.role, must_show=" / ".join(
+            qs.must_show[:1] + qs.subject_terms[:3]))
+        mix = self.bible.source_mix
+
+        # 1. library first
+        for kind in self._kinds_for(beat):
+            hits = self.library.search(qs.queries, kind.value, channel=self.bible.id, video_id=self.video_id,
+                                       allow_reuse_in_channel=mix.allow_reuse_in_channel)
+            for sim, item in hits:
+                p = self.library.path(item)
+                if item.get("dhash") and any(_close(item["dhash"], h) for h in self.used_hashes):
+                    continue
+                c = self.library.candidate(item)
+                if c.license_status == LicenseStatus.unconfirmed or c.license_type is None:
+                    continue
+                if editorial_gate(c, qs, vision=False):  # the library holds media for other stories too
+                    continue
+                self._accept(beat, item, c)
+                out.status, out.path, out.candidate, out.score = "library", str(p), c.model_dump(mode="json"), sim
+                out.method, out.reason = "library", f"reused cached asset (similarity {sim})"
+                return out
+
+        # 2. search every source x query x kind in parallel
+        stats = {s.name: ProviderStats() for s in self.sources}
+        tasks = [(s, q, k) for s in self.sources for k in self._kinds_for(beat) if k in s.kinds for q in qs.queries]
+        found: dict[str, SourceCandidate] = {}
+
+        def run(task):
+            s, q, k = task
+            try:
+                return s, s.search(self.http, q, k, self.per_query), None
+            except Exception as e:  # noqa: BLE001 - one source failing never stops the others
+                return s, [], f"{type(e).__name__}: {str(e)[:140]}"
+
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for s, cands, err in ex.map(run, tasks):
+                st = stats[s.name]
+                st.queries += 1
+                if err:
+                    if err not in st.errors:
+                        st.errors.append(err)
+                    continue
+                st.results += len(cands)
+                for c in cands:
+                    found.setdefault(c.key, c)
+        out.candidates_seen = len(found)
+        rej: dict[str, int] = {}
+
+        def reject(c, why):
+            rej[why] = rej.get(why, 0) + 1
+
+        # 3. licence + platform filter (before any preview is fetched)
+        keep = []
+        for c in found.values():
+            if c.license_status == LicenseStatus.unconfirmed or c.license_type is None:
+                stats[c.provider].license_rejected += 1
+                reject(c, "licence not confirmed")
+                continue
+            try:
+                check_host(c.page_url)
+                if c.download_url:
+                    check_host(c.download_url)
+            except BlockedHost:
+                reject(c, "platform forbids downloads")
+                continue
+            keep.append(c)
+        # cheap pre-order by text match so the preview budget goes to likely winners
+        keep.sort(key=lambda c: -_text_match(c, qs))
+        keep = _round_robin(keep, self.max_previews)
+
+        # 4. previews in parallel, then technical filter
+        def fetch(c):
+            try:
+                return c, self._preview(c), None
+            except Exception as e:  # noqa: BLE001
+                return c, None, f"preview failed: {str(e)[:80]}"
+
+        rows: list[Ranked] = []
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for c, path, err in ex.map(fetch, keep):
+                st = stats[c.provider]
+                if err:
+                    reject(c, "preview failed")
+                    st.errors.append(err) if err not in st.errors and len(st.errors) < 5 else None
+                    continue
+                st.previews += 1
+                tech, why = technical(c, path, self.used_hashes)
+                r = Ranked(c, path, tech=tech, rejected=why)
+                if why:
+                    st.tech_rejected += 1
+                    reject(c, why)
+                rows.append(r)
+        out.candidates_reviewed = len(rows)
+
+        # 5. rank
+        ordered, method = rank(rows, beat=beat, qs=qs, bible=self.bible, used_titles=self.used_titles, llm=self.llm,
+                               video_id=self.video_id)
+        out.method = method
+        for r in ordered:
+            if r.rejected is None:
+                stats[r.candidate.provider].ranked += 1
+            elif r.rejected and not r.rejected.startswith(tuple(TECH_REASONS)):
+                reject(r.candidate, r.rejected.split(" (")[0])
+        out.top = [{"key": r.candidate.key, "title": r.candidate.title[:80], "total": r.total, "rejected": r.rejected,
+                    "kind": r.candidate.kind.value, "score": r.score.model_dump() if r.score else None}
+                   for r in ordered[:6]]
+
+        # 6. best acceptable candidate: confirm licence, download, cache
+        for r in ordered:
+            if r.rejected is not None:
+                continue
+            if r.total < mix.min_sourcing_score:
+                break
+            c = r.candidate
+            src = self.by_name.get(c.provider)
+            try:
+                c = src.confirm_license(self.http, c) if src else c
+            except Exception as e:  # noqa: BLE001
+                reject(c, "licence check failed")
+                stats[c.provider].errors.append(f"confirm_license: {str(e)[:80]}")
+                continue
+            if c.license_status == LicenseStatus.unconfirmed or c.license_type is None:
+                reject(c, "licence not confirmed on second check")
+                stats[c.provider].license_rejected += 1
+                continue
+            try:
+                path = self._download(src, c, beat)
+            except Exception as e:  # noqa: BLE001
+                reject(c, "download failed")
+                stats[c.provider].errors.append(f"download: {str(e)[:120]}")
+                continue
+            item = self.library.add(c, path, queries=qs.queries)
+            self._accept(beat, item, c, title=c.title)
+            stats[c.provider].won += 1
+            out.status, out.path = "sourced", str(self.library.path(item))
+            out.candidate, out.score = c.model_dump(mode="json"), r.total
+            out.reason = f"best of {out.candidates_reviewed} reviewed ({method})"
+            out.depicts = _depicts(c)
+            out.why = _why(qs, c, r.total, method)
+            break
+        else:
+            pass
+        if out.status == "failed":
+            best = next((r for r in ordered if r.rejected is None), None)
+            if not found:
+                out.reason = "no results from any source" + _errs(stats)
+            elif best is None:
+                out.reason = f"all {len(found)} candidates rejected ({_top_reasons(rej)})"
+                top = next((r for r in ordered if r.score is not None), None)
+                if top and rej.get("off-topic"):
+                    out.reason += f"; best match scored intent {top.score.intent:.2f} ({top.candidate.title[:50]!r})"
+            elif best.total < mix.min_sourcing_score:
+                out.reason = f"best match scored {best.total:.2f} < {mix.min_sourcing_score:.2f} ({best.candidate.title[:50]!r})"
+            else:
+                out.reason = f"no candidate could be confirmed and downloaded ({_top_reasons(rej)})"
+        out.rejections = rej
+        out.stats = {k: asdict(v) for k, v in stats.items()}
+        return out
+
+    # ---------------- helpers ----------------
+    def _kinds_for(self, beat: Beat) -> list[MediaKind]:
+        # real motion first (B-roll); a held reveal can be a still with a slow push
+        order = [MediaKind.photo, MediaKind.video] if beat.energy == Energy.hold else [MediaKind.video, MediaKind.photo]
+        return [k for k in order if k in self.kinds]
+
+    def _accept(self, beat: Beat, item: dict, c: SourceCandidate, title: str | None = None) -> None:
+        if item.get("dhash"):
+            self.used_hashes.append(item["dhash"])
+        self.used_titles.append((title or c.title)[:60])
+        self.library.mark_used(item, video_id=self.video_id, channel=self.bible.id, beat_id=beat.id)
+
+    def _preview(self, c: SourceCandidate) -> Path:
+        if not c.preview_url:
+            raise ValueError("no preview url")
+        src = self.by_name.get(c.provider)
+        data = self.http.get_bytes(c.preview_url, headers=src.headers() if src else None, max_bytes=8_000_000)
+        p = self.workdir / "sourcing" / "previews" / f"{_safe(c.key)}.jpg"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        if im.width > 768:
+            im = im.resize((768, int(im.height * 768 / im.width)))
+        im.save(p, quality=88)
+        return p
+
+    def _download(self, src, c: SourceCandidate, beat: Beat) -> Path:
+        url = src.resolve_download(self.http, c) if src else c.download_url
+        check_host(url)
+        data = self.http.get_bytes(url, headers=src.headers() if src else None,
+                                   max_bytes=250_000_000 if c.kind == MediaKind.video else 60_000_000)
+        ext = Path(url.split("?")[0]).suffix.lower() or (".mp4" if c.kind == MediaKind.video else ".jpg")
+        if ext not in (".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".mp4", ".mov", ".webm", ".ogv", ".mkv"):
+            ext = ".mp4" if c.kind == MediaKind.video else ".jpg"
+        p = self.workdir / "sourcing" / "files" / f"{_safe(c.key)}{ext}"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+        if c.kind == MediaKind.photo:
+            # Decode the whole file: a truncated download must fail here (and the next candidate be
+            # tried), not in the renderer. Re-save as a clean baseline JPEG either way.
+            try:
+                with Image.open(p) as im:
+                    im.load()
+                    rgb = im.convert("RGB")
+            except Exception as e:  # noqa: BLE001
+                p.unlink(missing_ok=True)
+                raise ValueError(f"downloaded image is corrupt or truncated: {e}") from e
+            p2 = p.with_suffix(".jpg")
+            rgb.save(p2, quality=93)
+            if p2 != p:
+                p.unlink(missing_ok=True)
+            p = p2
+        else:
+            probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                    "stream=width,height", "-of", "csv=p=0", str(p)], capture_output=True, text=True)
+            if probe.returncode != 0 or not probe.stdout.strip():
+                p.unlink(missing_ok=True)
+                raise ValueError(f"downloaded video has no readable video stream: {probe.stderr.strip()[:120]}")
+        return p
+
+
+def _depicts(c: SourceCandidate) -> str:
+    bits = [c.title.strip()]
+    if c.description and c.description.strip().lower() not in c.title.lower():
+        bits.append(re.sub(r"\s+", " ", c.description.strip())[:140])
+    if c.date:
+        bits.append(str(c.date)[:10])
+    return " | ".join(b for b in bits if b)
+
+
+def _why(qs: QuerySet, c: SourceCandidate, score: float, method: str) -> str:
+    role = (qs.role or "contextual").replace("_", " ")
+    subject = ", ".join(qs.must_show[:1] + qs.subject_terms[:3]) or "the beat's intent"
+    return f"{role} shot of {subject}; matched '{c.query}' via {c.provider}; score {score:.2f} ({method})"
+
+
+def _close(a: str, b: str) -> bool:
+    from .library import hamming_hex
+    return hamming_hex(a, b) <= 6
+
+
+def _safe(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_.-]", "_", s)[:120]
+
+
+def _text_match(c: SourceCandidate, qs: QuerySet) -> float:
+    from .queries import content_words
+    ct = set(content_words(c.text()))
+    return max((len(ct & set(content_words(q))) / max(1, len(content_words(q))) for q in qs.queries), default=0.0)
+
+
+def _round_robin(cands: list[SourceCandidate], n: int) -> list[SourceCandidate]:
+    """Take the best few from each provider in turn, so one source can't use the whole preview budget."""
+    by: dict[str, list[SourceCandidate]] = {}
+    for c in cands:
+        by.setdefault(c.provider, []).append(c)
+    out = []
+    while len(out) < n and any(by.values()):
+        for k in list(by):
+            if by[k] and len(out) < n:
+                out.append(by[k].pop(0))
+    return out
+
+
+def _top_reasons(rej: dict[str, int]) -> str:
+    return ", ".join(f"{k} x{v}" for k, v in sorted(rej.items(), key=lambda kv: -kv[1])[:3]) or "none"
+
+
+def _errs(stats: dict[str, ProviderStats]) -> str:
+    e = [f"{k}: {v.errors[0]}" for k, v in stats.items() if v.errors]
+    return f" (errors: {'; '.join(e[:3])})" if e else ""

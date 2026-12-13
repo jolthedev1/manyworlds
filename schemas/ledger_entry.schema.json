@@ -1,0 +1,241 @@
+{
+  "$defs": {
+    "LicenseType": {
+      "enum": [
+        "public_domain",
+        "cc0",
+        "cc_by",
+        "cc_by_sa",
+        "stock_subscription",
+        "stock_per_item",
+        "editorial",
+        "fair_use_commentary",
+        "generated",
+        "owned",
+        "free_stock"
+      ],
+      "title": "LicenseType",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "video_id": {
+      "title": "Video Id",
+      "type": "string"
+    },
+    "beat_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Beat Id"
+    },
+    "asset_uri": {
+      "title": "Asset Uri",
+      "type": "string"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    },
+    "source_name": {
+      "title": "Source Name",
+      "type": "string"
+    },
+    "license_type": {
+      "$ref": "#/$defs/LicenseType"
+    },
+    "license_detail": {
+      "default": "",
+      "description": "license name/version, plan, or model license",
+      "title": "License Detail",
+      "type": "string"
+    },
+    "attribution_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attribution Text"
+    },
+    "clip_seconds_used": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clip Seconds Used"
+    },
+    "commentary_use": {
+      "default": false,
+      "title": "Commentary Use",
+      "type": "boolean"
+    },
+    "verified": {
+      "default": false,
+      "description": "license checked on the source page, not just metadata",
+      "title": "Verified",
+      "type": "boolean"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "provider": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "media source connector, e.g. wikimedia, pexels",
+      "title": "Provider"
+    },
+    "provider_asset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Asset Id"
+    },
+    "creator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Creator"
+    },
+    "license_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "License Url"
+    },
+    "terms_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "the provider's licence/terms page",
+      "title": "Terms Url"
+    },
+    "license_status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "confirmed | lead (see studio/sourcing/models.py)",
+      "title": "License Status"
+    },
+    "restrictions": {
+      "description": "trademark, personality rights, ...",
+      "items": {
+        "type": "string"
+      },
+      "title": "Restrictions",
+      "type": "array"
+    },
+    "content_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Sha256"
+    },
+    "retrieved_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retrieved At"
+    },
+    "review_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "what a person must check before publishing",
+      "title": "Review Note"
+    }
+  },
+  "required": [
+    "id",
+    "video_id",
+    "asset_uri",
+    "source_name",
+    "license_type"
+  ],
+  "title": "LedgerEntry",
+  "type": "object"
+}

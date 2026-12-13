@@ -1,0 +1,1976 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=jet+engine&sp=4",
+  "next": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=jet+engine&sp=2",
+  "of": 229,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   },
+   {
+    "number": 2,
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=jet+engine&sp=2"
+   },
+   {
+    "number": 3,
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=jet+engine&sp=3"
+   },
+   {
+    "number": "...",
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=jet+engine&sp=4"
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 8",
+  "to": 8,
+  "total": 29
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/ny1891/",
+    "http://www.loc.gov/item/ny1891/",
+    "http://www.loc.gov/pictures/item/ny1891/",
+    "https://www.loc.gov/pictures/collection/hh/item/ny1891/",
+    "http://www.loc.gov/pictures/collection/hh/item/ny1891/",
+    "https://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891cap.pdf",
+    "https://www.loc.gov:8081/pictures/search/?q=photograph: ny1891&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov:8081/pictures/search/?q=photograph: ny1891&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.ny1891data/",
+    "http://www.loc.gov/resource/hhh.ny1891cap/",
+    "http://www.loc.gov/resource/hhh.ny1891.photos/",
+    "http://www.loc.gov/resource/hhh.ny1891.photos",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202050p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202051p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202052p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202053p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202054p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202055p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202056p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202057p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202058p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202059p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202060p",
+    "http://www.loc.gov/resource/hhh.ny1891.photos.202061p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "historic american engineering record"
+   ],
+   "description": [
+    "Photo(s): 12 | Data Page(s): 6 | Photo Caption Page(s): 2"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T21:17:59.080Z",
+   "group": [
+    "hh-5",
+    "habshaer-group-5"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/ny1891/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg#h=121&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050pr.jpg#h=517&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050pv.jpg#h=827&w=1024"
+   ],
+   "index": 1,
+   "item": {
+    "call_number": "HAER NY-326-AA",
+    "control_number": "ny1891",
+    "created": "2016-04-16T06:54:28Z",
+    "created_published": "Documentation compiled after 1968",
+    "created_published_date": "Documentation compiled after 1968",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+      "role": "creator",
+      "title": "Historic American Engineering Record"
+     }
+    ],
+    "display_offsite": true,
+    "id": "ny1891",
+    "link": "https://www.loc.gov/pictures/item/ny1891/",
+    "medium_brief": "Photo(s): 12, Data Page(s): 6, Photo Caption Page(s): 2",
+    "mediums": [
+     "Photo(s): 12 ",
+     "Data Page(s): 6 ",
+     "Photo Caption Page(s): 2 "
+    ],
+    "modified": "2024-12-13T15:35:52Z",
+    "notes": [
+     "Significance: It provided specialized engine test space in support of the Jet Engine Inspection and Repair Shop. The test cell is a reinforced concrete structure used to house thrust bed and test equipment designed to test-run the engines repaired at Plattsburgh AFB. ",
+     "Survey number: HAER NY-326-AA "
+    ],
+    "other_title": [
+     "Building No. 2820"
+    ],
+    "part_of": "Historic American Engineering Record (Library of Congress)",
+    "part_of_group": "Survey Number ny1891",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York--Clinton%20County--Plattsburgh&co=hh",
+      "longitude": "",
+      "title": "New York -- Clinton County -- Plattsburgh"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1891/data/ny1891cap.pdf",
+     "https://www.loc.gov:8081/pictures/search/?q=Photograph: ny1891&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg?q=ny1891.photos.202050p&c=12&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050pr.jpg?q=ny1891.photos.202050p&c=12&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2016-04-16T06:54:00Z",
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg?q=ny1891.photos.202050p&c=12&st=gallery",
+    "title": "Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "clinton county",
+    "plattsburgh"
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "american memory",
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=ny1891&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HAER NY-326-AA ",
+     "files": 12,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1891/photos/202050p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.ny1891.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HAER NY-326-AA ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ny1891/"
+    },
+    {
+     "caption": "Photo Captions from Survey HAER NY-326-AA ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ny1891/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 12,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.ny1891.photos/&fo=json&q=jet+engine&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.ny1891.photos/"
+    }
+   ],
+   "shelf_id": "HAER NY-326-AA",
+   "site": [
+    "pictures"
+   ],
+   "timestamp": "2025-01-13T21:29:50.122Z",
+   "title": "Plattsburgh Air Force Base, Jet Engine Test Cell, Colorado Street, Plattsburgh, Clinton County, NY",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/ny1891/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/ny1880/",
+    "http://www.loc.gov/item/ny1880/",
+    "http://www.loc.gov/pictures/item/ny1880/",
+    "https://www.loc.gov/pictures/collection/hh/item/ny1880/",
+    "http://www.loc.gov/pictures/collection/hh/item/ny1880/",
+    "https://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880cap.pdf",
+    "https://www.loc.gov:8081/pictures/search/?q=photograph: ny1880&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov:8081/pictures/search/?q=photograph: ny1880&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.ny1880data/",
+    "http://www.loc.gov/resource/hhh.ny1880cap/",
+    "http://www.loc.gov/resource/hhh.ny1880.photos/",
+    "http://www.loc.gov/resource/hhh.ny1880.photos",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201977p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201978p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201979p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201980p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201981p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201982p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201983p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201984p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201985p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201986p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201987p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201988p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201989p",
+    "http://www.loc.gov/resource/hhh.ny1880.photos.201990p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "historic american engineering record"
+   ],
+   "description": [
+    "Photo(s): 14 | Data Page(s): 6 | Photo Caption Page(s): 2"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T21:17:59.080Z",
+   "group": [
+    "hh-5",
+    "habshaer-group-5"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/ny1880/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg#h=121&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977pr.jpg#h=517&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977pv.jpg#h=828&w=1024"
+   ],
+   "index": 2,
+   "item": {
+    "call_number": "HAER NY-326-P",
+    "control_number": "ny1880",
+    "created": "2016-04-16T06:53:57Z",
+    "created_published": "Documentation compiled after 1968",
+    "created_published_date": "Documentation compiled after 1968",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+      "role": "creator",
+      "title": "Historic American Engineering Record"
+     }
+    ],
+    "display_offsite": true,
+    "id": "ny1880",
+    "link": "https://www.loc.gov/pictures/item/ny1880/",
+    "medium_brief": "Photo(s): 14, Data Page(s): 6, Photo Caption Page(s): 2",
+    "mediums": [
+     "Photo(s): 14 ",
+     "Data Page(s): 6 ",
+     "Photo Caption Page(s): 2 "
+    ],
+    "modified": "2024-12-13T15:35:50Z",
+    "notes": [
+     "Significance: The overall 30,720 square-foot Jet Engine Inspection and Maintenance Shop provided 29,427 square foot of engine inspection and maintenance space and 1,293 square feet of supply and equipment warehouse space dedicated to maintaining jet engines in a constant state of readiness. ",
+     "Survey number: HAER NY-326-P "
+    ],
+    "other_title": [
+     "Building No. 2774"
+    ],
+    "part_of": "Historic American Engineering Record (Library of Congress)",
+    "part_of_group": "Survey Number ny1880",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=New%20York--Clinton%20County--Plattsburgh&co=hh",
+      "longitude": "",
+      "title": "New York -- Clinton County -- Plattsburgh"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1880/data/ny1880cap.pdf",
+     "https://www.loc.gov:8081/pictures/search/?q=Photograph: ny1880&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg?q=ny1880.photos.201977p&c=14&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977pr.jpg?q=ny1880.photos.201977p&c=14&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2016-04-16T06:53:00Z",
+    "subject_headings": [
+     "maintenance",
+     "military aircraft",
+     "New York -- Clinton County -- Plattsburgh"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg?q=ny1880.photos.201977p&c=14&st=gallery",
+    "title": "Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "new york",
+    "clinton county",
+    "plattsburgh"
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "american memory",
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=ny1880&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HAER NY-326-P ",
+     "files": 14,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ny/ny1800/ny1880/photos/201977p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.ny1880.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HAER NY-326-P ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ny1880/"
+    },
+    {
+     "caption": "Photo Captions from Survey HAER NY-326-P ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ny1880/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 14,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.ny1880.photos/&fo=json&q=jet+engine&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.ny1880.photos/"
+    }
+   ],
+   "shelf_id": "HAER NY-326-P",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "military aircraft",
+    "maintenance"
+   ],
+   "timestamp": "2025-01-13T21:29:50.122Z",
+   "title": "Plattsburgh Air Force Base, Jet Engine Inspection & Maintenance Shop, Arizona Avenue, Plattsburgh, Clinton County, NY",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/ny1880/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/ca2001/",
+    "http://www.loc.gov/item/ca2001/",
+    "http://www.loc.gov/pictures/item/ca2001/",
+    "https://www.loc.gov/pictures/collection/hh/item/ca2001/",
+    "http://www.loc.gov/pictures/collection/hh/item/ca2001/",
+    "https://cdn.loc.gov/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: ca2001&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: ca2001&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "https://stage.loc.gov/pictures/search/?q=drawing: ca2001&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=drawing: ca2001&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.ca2001data/",
+    "http://www.loc.gov/resource/hhh.ca2001cap/",
+    "http://www.loc.gov/resource/hhh.ca2001.sheet/",
+    "http://www.loc.gov/resource/hhh.ca2001.photos/",
+    "http://www.loc.gov/resource/hhh.ca2001.photos",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.047503p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.047504p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.047505p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.047506p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.047507p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.047508p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.047509p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.382256p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.382257p",
+    "http://www.loc.gov/resource/hhh.ca2001.photos.382258p",
+    "http://www.loc.gov/resource/hhh.ca2001.sheet",
+    "http://www.loc.gov/resource/hhh.ca2001.sheet.00001a",
+    "http://www.loc.gov/resource/hhh.ca2001.sheet.00002a",
+    "http://www.loc.gov/resource/hhh.ca2001.sheet.00003a",
+    "http://www.loc.gov/resource/hhh.ca2001.sheet.00004a",
+    "http://www.loc.gov/resource/hhh.ca2001.sheet.00005a",
+    "http://www.loc.gov/resource/hhh.ca2001.sheet.00006a"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "deats, david",
+    "structural engineering company",
+    "c.e. howard corporation",
+    "capital westward, inc",
+    "von karman, theodore",
+    "schlosser, bob",
+    "grogan, brian c.",
+    "u.s. department of the air force",
+    "guggenheim aeronautical laboratory/california institute of technology",
+    "u.s. air force",
+    "malina, frank",
+    "croll-reynolds co",
+    "oberth, hermann",
+    "edwards air force base, computer sciences corporation",
+    "tsiolkovsky, konstantin eduardovich",
+    "california institute of technology",
+    "anderson, richard k., jr",
+    "goddard, robert h",
+    "greynald construction company",
+    "frank c. brown & company, inc",
+    "ruane corporation",
+    "hudlow, scott m.",
+    "rittermann, philipp s.",
+    "u.s. army corps of engineers",
+    "historic american engineering record"
+   ],
+   "description": [
+    "Photo(s): 10 | Measured Drawing(s): 6 | Data Page(s): 252 | Photo Caption Page(s): 5"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T19:17:51.848Z",
+   "group": [
+    "hh-1",
+    "habshaer-group-1"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/ca2001/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg#h=121&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503pr.jpg#h=517&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503pv.jpg#h=827&w=1024"
+   ],
+   "index": 3,
+   "item": {
+    "call_number": "HAER CAL,15-BORON.V,1-",
+    "contributor_names": [
+     "Greynald Construction Company,  ",
+     "Ruane Corporation,  ",
+     "U.S. Department of the Air Force,  ",
+     "California Institute of Technology,  ",
+     "U.S. Army Corps of Engineers,  ",
+     "Guggenheim Aeronautical Laboratory/California Institute of Technology,  ",
+     "Tsiolkovsky, Konstantin Eduardovich,  ",
+     "Oberth, Hermann,  ",
+     "Goddard, Robert H,  ",
+     "von Karman, Theodore,  ",
+     "Malina, Frank,  ",
+     "Structural Engineering Company,  ",
+     "C.E. Howard Corporation,  ",
+     "Capital Westward, Inc.,  ",
+     "Croll-Reynolds Co.,  ",
+     "Frank C. Brown & Company, Inc.,  ",
+     "U.S. Air Force, sponsor ",
+     "Edwards Air Force Base, Computer Sciences Corporation, sponsor ",
+     "Hudlow, Scott M., historian ",
+     "Anderson, Richard K., Jr., historian ",
+     "Grogan, Brian C., photographer ",
+     "Anderson, Richard K., Jr., delineator ",
+     "Schlosser, Bob, photographer ",
+     "Deats, David, project assistant ",
+     "Rittermann, Philipp S., photographer "
+    ],
+    "control_number": "ca2001",
+    "created": "2024-05-20T16:45:15Z",
+    "created_published": "Documentation compiled after 1968",
+    "created_published_date": "Documentation compiled after 1968",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+      "role": "creator",
+      "title": "Historic American Engineering Record"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Greynald%20Construction%20Company&co=hh",
+      "role": "",
+      "title": "Greynald Construction Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Ruane%20Corporation&co=hh",
+      "role": "",
+      "title": "Ruane Corporation"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Department%20of%20the%20Air%20Force&co=hh",
+      "role": "",
+      "title": "U.S. Department of the Air Force"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=California%20Institute%20of%20Technology&co=hh",
+      "role": "",
+      "title": "California Institute of Technology"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Army%20Corps%20of%20Engineers&co=hh",
+      "role": "",
+      "title": "U.S. Army Corps of Engineers"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Guggenheim%20Aeronautical%20Laboratory/California%20Institute%20of%20Technology&co=hh",
+      "role": "",
+      "title": "Guggenheim Aeronautical Laboratory/California Institute of Technology"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Tsiolkovsky%2C%20Konstantin%20Eduardovich&co=hh",
+      "role": "",
+      "title": "Tsiolkovsky, Konstantin Eduardovich"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Oberth%2C%20Hermann&co=hh",
+      "role": "",
+      "title": "Oberth, Hermann"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Goddard%2C%20Robert%20H&co=hh",
+      "role": "",
+      "title": "Goddard, Robert H"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=von%20Karman%2C%20Theodore&co=hh",
+      "role": "",
+      "title": "von Karman, Theodore"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Malina%2C%20Frank&co=hh",
+      "role": "",
+      "title": "Malina, Frank"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Structural%20Engineering%20Company&co=hh",
+      "role": "",
+      "title": "Structural Engineering Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=C.E.%20Howard%20Corporation&co=hh",
+      "role": "",
+      "title": "C.E. Howard Corporation"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Capital%20Westward%2C%20Inc.&co=hh",
+      "role": "",
+      "title": "Capital Westward, Inc."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Croll-Reynolds%20Co.&co=hh",
+      "role": "",
+      "title": "Croll-Reynolds Co."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Frank%20C.%20Brown%20%26%20Company%2C%20Inc.&co=hh",
+      "role": "",
+      "title": "Frank C. Brown & Company, Inc."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Air%20Force&co=hh",
+      "role": "sponsor",
+      "title": "U.S. Air Force"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Edwards%20Air%20Force%20Base%2C%20Computer%20Sciences%20Corporation&co=hh",
+      "role": "sponsor",
+      "title": "Edwards Air Force Base, Computer Sciences Corporation"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Hudlow%2C%20Scott%20M.&co=hh",
+      "role": "historian",
+      "title": "Hudlow, Scott M."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Anderson%2C%20Richard%20K.%2C%20Jr.&co=hh",
+      "role": "historian",
+      "title": "Anderson, Richard K., Jr."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Grogan%2C%20Brian%20C.&co=hh",
+      "role": "photographer",
+      "title": "Grogan, Brian C."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Anderson%2C%20Richard%20K.%2C%20Jr.&co=hh",
+      "role": "delineator",
+      "title": "Anderson, Richard K., Jr."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Schlosser%2C%20Bob&co=hh",
+      "role": "photographer",
+      "title": "Schlosser, Bob"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Deats%2C%20David&co=hh",
+      "role": "project assistant",
+      "title": "Deats, David"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Rittermann%2C%20Philipp%20S.&co=hh",
+      "role": "photographer",
+      "title": "Rittermann, Philipp S."
+     }
+    ],
+    "display_offsite": true,
+    "id": "ca2001",
+    "latitude / longitude": "34.9893,-117.87688",
+    "link": "https://www.loc.gov/pictures/item/ca2001/",
+    "medium_brief": "Photo(s): 10, Measured Drawing(s): 6, Data Page(s): 252, Photo Caption Page(s): 5",
+    "mediums": [
+     "Photo(s): 10 ",
+     "Measured Drawing(s): 6 ",
+     "Data Page(s): 252 ",
+     "Photo Caption Page(s): 5 "
+    ],
+    "modified": "2024-12-13T20:11:19Z",
+    "notes": [
+     "Significance: Operated by the California Institute of Technology, the Jet Propulsion Laboratory Edward Facility was the United States' first university-sponsored research and testing facility for the development of liquid-fueled rocket engines and components.  It became a primary national test facility.  Experimental liquid propellant combinations were evaluated here, and later solid fuel rocket motors were built and tested here (including motors for the Space Shuttle).  It was the site for testing interplanetary space probe engines for noted programs such as Pioneer, Ranger, Surveyor, Mariner, Voyager, and Viking. / Operated by the California Institute of Technology, the Jet Propulsion Laboratory Edwards Facility was the United States' first university-sponsored research and testing facility for the development of liquid-fueled rocket engines and components.  It became an important national test facility.  Solid-propellant rocket motors were built and tested at the JPL Edwards Test Station, including Space Shuttle nozzles and motors, Syncom 1, 2, and 3 motors, Application Technology Satellites solid rocket motors, and the solid rocket motors for the Surveyor and Voyager lunar and interplanetary probes. ",
+     "Unprocessed Field note material exists for this structure: N684 ",
+     "Unprocessed Field note material exists for this structure: N193 ",
+     "Survey number: HAER CA-163 ",
+     "Building/structure dates: 1945 Initial Construction ",
+     "Building/structure dates: ca. 1980- ca. 1989 Subsequent Work ",
+     "Building/structure dates: 1957 Subsequent Work ",
+     "Building/structure dates: 1959 Subsequent Work ",
+     "Building/structure dates: 1972 Subsequent Work ",
+     "Building/structure dates: 1961 Subsequent Work ",
+     "Building/structure dates: 1961-1963 Subsequent Work "
+    ],
+    "other_title": [
+     "JPL Edwards Test Station"
+    ],
+    "part_of": "Historic American Engineering Record (Library of Congress)",
+    "part_of_group": "Survey Number ca2001",
+    "place": [
+     {
+      "latitude": "34.9893",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=California--Kern%20County--Boron&co=hh",
+      "longitude": "-117.87688",
+      "title": "California--Kern County--Boron"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca2000/ca2001/data/ca2001cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: ca2001&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true",
+     "https://stage.loc.gov/pictures/search/?q=Drawing: ca2001&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg?q=ca2001.photos.047503p&c=10&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503pr.jpg?q=ca2001.photos.047503p&c=10&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2024-05-20T17:45:00Z",
+    "subject_headings": [
+     "nuclear weapons industry",
+     "rocket propulsion",
+     "rocket engines",
+     "rocket development",
+     "national space program",
+     "space exploration",
+     "military organizations",
+     "test stands",
+     "testing",
+     "California--Kern County--Boron"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg?q=ca2001.photos.047503p&c=10&st=gallery",
+    "title": "Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    34.9893,
+    -117.87688
+   ],
+   "location": [
+    "kern county",
+    "california",
+    "boron"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -117.87688,
+    34.9893
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "american memory",
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=ca2001&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HAER CA-163 ",
+     "files": 10,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/photos/047503p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.ca2001.photos"
+    },
+    {
+     "caption": "Drawings from Survey HAER CA-163 ",
+     "files": 6,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ca/ca2000/ca2001/sheet/00001_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.ca2001.sheet"
+    },
+    {
+     "caption": "Data Pages from Survey HAER CA-163 ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ca2001/"
+    },
+    {
+     "caption": "Photo Captions from Survey HAER CA-163 ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ca2001/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 10,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.ca2001.photos/&fo=json&q=jet+engine&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.ca2001.photos/"
+    },
+    {
+     "count": 6,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.ca2001.sheet/&fo=json&q=jet+engine&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.ca2001.sheet/"
+    }
+   ],
+   "shelf_id": "HAER CAL,15-BORON.V,1-",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "testing",
+    "test stands",
+    "rocket engines",
+    "military organizations",
+    "nuclear weapons industry",
+    "rocket propulsion",
+    "rocket development",
+    "space exploration",
+    "national space program"
+   ],
+   "timestamp": "2025-01-13T19:30:19.876Z",
+   "title": "Jet Propulsion Laboratory Edwards Facility, Edwards Air Force Base, Boron, Kern County, CA",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/ca2001/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/hi0444/",
+    "http://www.loc.gov/item/hi0444/",
+    "http://www.loc.gov/pictures/item/hi0444/",
+    "https://www.loc.gov/pictures/collection/hh/item/hi0444/",
+    "http://www.loc.gov/pictures/collection/hh/item/hi0444/",
+    "https://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: hi0444&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: hi0444&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.hi0444data/",
+    "http://www.loc.gov/resource/hhh.hi0444cap/",
+    "http://www.loc.gov/resource/hhh.hi0444.photos/",
+    "http://www.loc.gov/resource/hhh.hi0444.photos",
+    "http://www.loc.gov/resource/hhh.hi0444.photos.318013p",
+    "http://www.loc.gov/resource/hhh.hi0444.photos.318014p",
+    "http://www.loc.gov/resource/hhh.hi0444.photos.318015p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "u.s. department of the navy",
+    "chicago bridge & iron company",
+    "oeda, glenn",
+    "u.s. navy public works center, pearl harbor, project development branch",
+    "historic american engineering record",
+    "christensen, lynette a."
+   ],
+   "description": [
+    "Photo(s): 3 | Data Page(s): 5 | Photo Caption Page(s): 2"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T20:17:46.937Z",
+   "group": [
+    "hh-2",
+    "habshaer-group-2"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/hi0444/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg#h=121&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013pr.jpg#h=516&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013pv.jpg#h=826&w=1024"
+   ],
+   "index": 4,
+   "item": {
+    "call_number": "HAER HI,2-PEHA,69-",
+    "contributor_names": [
+     "Chicago Bridge & Iron Company,  ",
+     "Christensen, Lynette A., photographer ",
+     "Oeda, Glenn, historian ",
+     "U.S. Department of the Navy, sponsor ",
+     "U.S. Navy Public Works Center, Pearl Harbor, Project Development Branch, sponsor "
+    ],
+    "control_number": "hi0444",
+    "created": "2023-07-18T12:58:00Z",
+    "created_published": "Documentation compiled after 1968",
+    "created_published_date": "Documentation compiled after 1968",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+      "role": "creator",
+      "title": "Historic American Engineering Record"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Chicago%20Bridge%20%26%20Iron%20Company&co=hh",
+      "role": "",
+      "title": "Chicago Bridge & Iron Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Christensen%2C%20Lynette%20A.&co=hh",
+      "role": "photographer",
+      "title": "Christensen, Lynette A."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Oeda%2C%20Glenn&co=hh",
+      "role": "historian",
+      "title": "Oeda, Glenn"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Department%20of%20the%20Navy&co=hh",
+      "role": "sponsor",
+      "title": "U.S. Department of the Navy"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Navy%20Public%20Works%20Center%2C%20Pearl%20Harbor%2C%20Project%20Development%20Branch&co=hh",
+      "role": "sponsor",
+      "title": "U.S. Navy Public Works Center, Pearl Harbor, Project Development Branch"
+     }
+    ],
+    "display_offsite": true,
+    "id": "hi0444",
+    "latitude / longitude": "21.382254,-157.973082",
+    "link": "https://www.loc.gov/pictures/item/hi0444/",
+    "medium_brief": "Photo(s): 3, Data Page(s): 5, Photo Caption Page(s): 2",
+    "mediums": [
+     "Photo(s): 3 ",
+     "Data Page(s): 5 ",
+     "Photo Caption Page(s): 2 "
+    ],
+    "modified": "2024-12-13T19:48:04Z",
+    "notes": [
+     "Significance: The U.S. Naval Base, Pearl Harbor was designated as a National Historic Landmark in 1964; due to the crucial role it played in the Nation's defense during the twentieth century and the calamitous events which occurred on December 7, 1941.  Built in 1951, Tank No. 1 functioned as a part of the Pearl Harbor Naval Base and is an Uncategorized Structure outside the Pearl Harbor National Historic Landmark. ",
+     "Survey number: HAER HI-31 ",
+     "Building/structure dates: 1951 Initial Construction ",
+     "Building/structure dates: 1985 Subsequent Work ",
+     "Building/structure dates: 1988 Subsequent Work ",
+     "National Register of Historic Places NRIS Number: 66000940 "
+    ],
+    "other_title": [
+     "Pearl City Fuel Annex, Tank No. 1\nU.S. Naval Base, Pearl Harbor, Fleet & Industrial Supply Center, Structure No. S93"
+    ],
+    "part_of": "Historic American Engineering Record (Library of Congress)",
+    "part_of_group": "Survey Number hi0444",
+    "place": [
+     {
+      "latitude": "21.382254",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Hawaii--Honolulu%20County--Pearl%20City&co=hh",
+      "longitude": "-157.973082",
+      "title": "Hawaii--Honolulu County--Pearl City"
+     },
+     {
+      "latitude": "21.382254",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Hawaii--Honolulu--Pearl%20Harbor&co=hh",
+      "longitude": "-157.973082",
+      "title": "Hawaii--Honolulu--Pearl Harbor"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0444/data/hi0444cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: hi0444&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg?q=hi0444.photos.318013p&c=3&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013pr.jpg?q=hi0444.photos.318013p&c=3&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2023-07-18T12:57:00Z",
+    "subject_headings": [
+     "naval yards & naval stations",
+     "fuel tanks",
+     "reinforced concrete construction",
+     "steel",
+     "berms",
+     "fuel supply",
+     "military organizations",
+     "Hawaii--Honolulu County--Pearl City"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg?q=hi0444.photos.318013p&c=3&st=gallery",
+    "title": "U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    21.382254,
+    -157.973082
+   ],
+   "location": [
+    "honolulu county",
+    "pearl harbor",
+    "hawaii",
+    "honolulu",
+    "pearl city"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -157.973082,
+    21.382254
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "american memory",
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=hi0444&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HAER HI-31 ",
+     "files": 3,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0444/photos/318013p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.hi0444.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HAER HI-31 ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/hi0444/"
+    },
+    {
+     "caption": "Photo Captions from Survey HAER HI-31 ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/hi0444/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 3,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.hi0444.photos/&fo=json&q=jet+engine&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.hi0444.photos/"
+    }
+   ],
+   "shelf_id": "HAER HI,2-PEHA,69-",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "berms",
+    "fuel supply",
+    "naval yards & naval stations",
+    "reinforced concrete construction",
+    "steel",
+    "fuel tanks",
+    "military organizations"
+   ],
+   "timestamp": "2025-01-13T20:28:21.770Z",
+   "title": "U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/hi0444/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/hi0443/",
+    "http://www.loc.gov/item/hi0443/",
+    "http://www.loc.gov/pictures/item/hi0443/",
+    "https://www.loc.gov/pictures/collection/hh/item/hi0443/",
+    "http://www.loc.gov/pictures/collection/hh/item/hi0443/",
+    "https://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0443/data/hi0443data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0443/data/hi0443data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0443/data/hi0443cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/hi/hi0400/hi0443/data/hi0443cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=photograph: hi0443&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://stage.loc.gov/pictures/search/?q=photograph: hi0443&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.hi0443data/",
+    "http://www.loc.gov/resource/hhh.hi0443cap/",
+    "http://www.loc.gov/resource/hhh.hi0443.photos/",
+    "http://www.loc.gov/resource/hhh.hi0443.photos",
+    "http://www.loc.gov/resource/hhh.hi0443.photos.318010p",
+    "http://www.loc.gov/resource/hhh.hi0443.photos.318011p",
+    "http://www.loc.gov/resource/hhh.hi0443.photos.318012p"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "american bridge company",
+    "u.s. department of the navy",
+    "chicago bridge & iron company",
+    "oeda, glenn",
+    "u.s. navy public works center, pearl harbor, project development branch",
+    "historic american engineering record",
+    "christensen, lynette a."
+   ],
+   "description": [
+    "Photo(s): 3 | Data Page(s): 6 | Photo Caption Page(s): 2"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T20:17:46.937Z",
+   "group": [
+    "hh-2",
+    "habshaer-group-2"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/hi0443/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0443/photos/318010p_150px.jpg#h=120&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0443/photos/318010pr.jpg#h=513&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0443/photos/318010pv.jpg#h=820&w=1024"
+   ],
+   "index": 5,
+   "item": {
+    "call_number": "HAER HI,2-PEHA,68-",
+    "contributor_names": [
+     "American Bridge Company,  ",
+     "Chicago Bridge & Iron Company,  ",
+     "Christensen, Lynette A., photographer ",
+     "U.S. Department of the Navy, sponsor ",
+     "Oeda, Glenn, historian ",
+     "U.S. Navy Public Works Center, Pearl Harbor, Project Development Branch, sponsor "
+    ],
+    "control_number": "hi0443",
+    "created": "2023-07-18T12:57:47Z",
+    "created_published": "Documentation compiled after 1968",
+    "created_published_date": "Documentation compiled after 1968",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+      "role": "creator",
+      "title": "Historic American Engineering Record"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=American%20Bridge%20Company&co=hh",
+      "role": "",
+      "title": "American Bridge Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Chicago%20Bridge%20%26%20Iron%20Company&co=hh",
+      "role": "",
+      "title": "Chicago Bridge & Iron Company"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Christensen%2C%20Lynette%20A.&co=hh",
+      "role": "photographer",
+      "title": "Christensen, Lynette A."
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Department%20of%20the%20Navy&co=hh",
+      "role": "sponsor",
+      "title": "U.S. Department of the Navy"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Oeda%2C%20Glenn&co=hh",
+      "role": "historian",
+      "title": "Oeda, Glenn"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=U.S.%20Navy%20Public%20Works%20Center%2C%20Pearl%20Harbor%2C%20Project%20Development%20Branch&co=hh",
+      "role": "sponsor",
+      "title": "U.S. Navy Public Works Center, Pearl Harbor, Project Development Branch"
+     }
+    ],
+    "display_offsite": true,
+    "id": "hi0443",
+    "latitude / longitude": "21.385717,-157.973568",
+    "link": "https://www.loc.gov/pictures/item/hi0443/",
+    "medium_brief": "Photo(s): 3, Data Page(s): 6, Photo Caption Page(s): 2",
+    "mediums": [
+     "Photo(s): 3 ",
+     "Data Page(s): 6 ",
+     "Photo Caption Page(s): 2 "
+    ],
+    "modified": "2024-12-13T19:48:04Z",
+    "notes": [
+     "Significance: The U.S. Naval Base, Pearl Harbor was designated as a National Historic Landmark in 1964; due to the crucial role it played in the Nation's defense during the twentieth century and the calamitous events which occurred on December 7, 1941.  Built in 1927, Tank No. 3 functioned as a part of the Pearl Harbor Naval Base and is an Uncategorized Structure outside the Pearl Harbor National Historic Landmark. ",
+     "Survey number: HAER HI-30 ",
+     "Building/structure dates: 1927 Initial Construction ",
+     "Building/structure dates: 1944 Subsequent Work ",
+     "Building/structure dates: 1986 Subsequent Work ",
+     "Building/structure dates: after 1995 Demolished ",
+     "National Register of Historic Places NRIS Number: 66000940 "
+    ],
+    "other_title": [
+     "Pearl City Fuel Annex, Tank No. 3\nU.S. Naval Base, Pearl Harbor, Fleet & Industrial Supply Center, Structure No. S88"
+    ],
+    "part_of": "Historic American Engineering Record (Library of Congress)",
+    "part_of_group": "Survey Number hi0443",
+    "place": [
+     {
+      "latitude": "21.385717",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Hawaii--Honolulu%20County--Pearl%20City&co=hh",
+      "longitude": "-157.973568",
+      "title": "Hawaii--Honolulu County--Pearl City"
+     },
+     {
+      "latitude": "21.385717",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Hawaii--Honolulu--Pearl%20Harbor&co=hh",
+      "longitude": "-157.973568",
+      "title": "Hawaii--Honolulu--Pearl Harbor"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0443/data/hi0443data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0400/hi0443/data/hi0443cap.pdf",
+     "https://stage.loc.gov/pictures/search/?q=Photograph: hi0443&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0443/photos/318010p_150px.jpg?q=hi0443.photos.318010p&c=3&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0443/photos/318010pr.jpg?q=hi0443.photos.318010p&c=3&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2023-07-18T12:57:00Z",
+    "subject_headings": [
+     "naval yards & naval stations",
+     "fuel tanks",
+     "military organizations",
+     "steel",
+     "reinforced concrete construction",
+     "berms",
+     "fuel supply",
+     "Hawaii--Honolulu County--Pearl City"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0443/photos/318010p_150px.jpg?q=hi0443.photos.318010p&c=3&st=gallery",
+    "title": "U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    21.385717,
+    -157.973568
+   ],
+   "location": [
+    "honolulu county",
+    "pearl harbor",
+    "hawaii",
+    "honolulu",
+    "pearl city"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -157.973568,
+    21.385717
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "american memory",
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=hi0443&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HAER HI-30 ",
+     "files": 3,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/hi/hi0400/hi0443/photos/318010p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.hi0443.photos"
+    },
+    {
+     "caption": "Data Pages from Survey HAER HI-30 ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/hi0443/"
+    },
+    {
+     "caption": "Photo Captions from Survey HAER HI-30 ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/hi0443/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 3,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.hi0443.photos/&fo=json&q=jet+engine&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.hi0443.photos/"
+    }
+   ],
+   "shelf_id": "HAER HI,2-PEHA,68-",
+   "site": [
+    "pictures"
+   ],
+   "subject": [
+    "berms",
+    "fuel supply",
+    "naval yards & naval stations",
+    "reinforced concrete construction",
+    "steel",
+    "fuel tanks",
+    "military organizations"
+   ],
+   "timestamp": "2025-01-13T20:28:21.770Z",
+   "title": "U.S. Naval Base, Pearl Harbor, Jet Engine Fuel Storage Tank, Lehua Avenue, Pearl City Peninsula, Pearl City, Honolulu County, HI",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/hi0443/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/ut0576/",
+    "http://www.loc.gov/item/ut0576/",
+    "http://www.loc.gov/pictures/item/ut0576/",
+    "https://www.loc.gov/pictures/collection/hh/item/ut0576/",
+    "http://www.loc.gov/pictures/collection/hh/item/ut0576/",
+    "https://cdn.loc.gov/master/pnp/habshaer/ut/ut0500/ut0576/data/ut0576data.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ut/ut0500/ut0576/data/ut0576data.pdf",
+    "https://cdn.loc.gov/master/pnp/habshaer/ut/ut0500/ut0576/data/ut0576cap.pdf",
+    "http://cdn.loc.gov/master/pnp/habshaer/ut/ut0500/ut0576/data/ut0576cap.pdf",
+    "https://www.loc.gov:8081/pictures/search/?q=photograph: ut0576&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov:8081/pictures/search/?q=photograph: ut0576&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "https://www.loc.gov:8081/pictures/search/?q=drawing: ut0576&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov:8081/pictures/search/?q=drawing: ut0576&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+    "http://www.loc.gov/resource/hhh.ut0576data/",
+    "http://www.loc.gov/resource/hhh.ut0576cap/",
+    "http://www.loc.gov/resource/hhh.ut0576.sheet/",
+    "http://www.loc.gov/resource/hhh.ut0576.photos/",
+    "http://www.loc.gov/resource/hhh.ut0576.photos",
+    "http://www.loc.gov/resource/hhh.ut0576.photos.375857p",
+    "http://www.loc.gov/resource/hhh.ut0576.photos.375858p",
+    "http://www.loc.gov/resource/hhh.ut0576.photos.375859p",
+    "http://www.loc.gov/resource/hhh.ut0576.photos.375860p",
+    "http://www.loc.gov/resource/hhh.ut0576.photos.375861p",
+    "http://www.loc.gov/resource/hhh.ut0576.sheet",
+    "http://www.loc.gov/resource/hhh.ut0576.sheet.00001a",
+    "http://www.loc.gov/resource/hhh.ut0576.sheet.00002a",
+    "http://www.loc.gov/resource/hhh.ut0576.sheet.00003a"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "wegman-french, lysa",
+    "historic american engineering record",
+    "dockendorf, richard"
+   ],
+   "description": [
+    "Photo(s): 5 | Measured Drawing(s): 3 | Data Page(s): 6 | Photo Caption Page(s): 1"
+   ],
+   "digitized": true,
+   "extract_timestamp": "2025-01-13T21:17:46.026Z",
+   "group": [
+    "hh-5",
+    "habshaer-group-5"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/ut0576/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ut/ut0500/ut0576/photos/375857p_150px.jpg#h=119&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ut/ut0500/ut0576/photos/375857pr.jpg#h=509&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/habshaer/ut/ut0500/ut0576/photos/375857pv.jpg#h=815&w=1024"
+   ],
+   "index": 6,
+   "item": {
+    "call_number": "HAER UTAH,6-LAY.V,2T-",
+    "contributor_names": [
+     "Wegman-French, Lysa, transmitter ",
+     "Dockendorf, Richard, photographer "
+    ],
+    "control_number": "ut0576",
+    "created": "2016-04-16T07:14:00Z",
+    "created_published": "Documentation compiled after 1968",
+    "created_published_date": "Documentation compiled after 1968",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Engineering%20Record&co=hh",
+      "role": "creator",
+      "title": "Historic American Engineering Record"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Wegman-French%2C%20Lysa&co=hh",
+      "role": "transmitter",
+      "title": "Wegman-French, Lysa"
+     },
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=Dockendorf%2C%20Richard&co=hh",
+      "role": "photographer",
+      "title": "Dockendorf, Richard"
+     }
+    ],
+    "display_offsite": true,
+    "id": "ut0576",
+    "latitude / longitude": "41.11225,-111.97116",
+    "link": "https://www.loc.gov/pictures/item/ut0576/",
+    "medium_brief": "Photo(s): 5, Measured Drawing(s): 3, Data Page(s): 6, Photo Caption Page(s): 1",
+    "mediums": [
+     "Photo(s): 5 ",
+     "Measured Drawing(s): 3 ",
+     "Data Page(s): 6 ",
+     "Photo Caption Page(s): 1 "
+    ],
+    "modified": "2024-12-13T15:36:29Z",
+    "notes": [
+     "Significance: Aircraft engines were completely overhauled at Ogden Air Depot/Ogden Air Materiel Command (OOAMA) Hill Field/Air Force Base, and then tested for safety and effectiveness in the Engine Test Cells, Buildings 267 and 268.  These two buildings provide particularly vivid images of the processes involved in the repair and maintenance of aircraft, a crucial component of Hill Field's overall mission to support Pacific and European theaters of military operation during World War II.  In addition, they contribute to a deeper understanding of the early development of the U.S. Army Air Corps, a branch of the Army which eventually became the U.S. Air Force.  Hill Field was one of only two air depots established in the United States during the tumultuous years immediately preceding World War II. ",
+     "Survey number: HAER UT-85-T ",
+     "Building/structure dates: 1942 Initial Construction "
+    ],
+    "other_title": [
+     "Building 268\nBuilding 114"
+    ],
+    "part_of": "Historic American Engineering Record (Library of Congress)",
+    "part_of_group": "Survey Number ut0576",
+    "place": [
+     {
+      "latitude": "41.11225",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=Utah--Davis%20County--Layton&co=hh",
+      "longitude": "-111.97116",
+      "title": "Utah -- Davis County -- Layton"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "hh",
+     "survey"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+    "resource_links": [
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ut/ut0500/ut0576/data/ut0576data.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/ut/ut0500/ut0576/data/ut0576cap.pdf",
+     "https://www.loc.gov:8081/pictures/search/?q=Photograph: ut0576&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true",
+     "https://www.loc.gov:8081/pictures/search/?q=Drawing: ut0576&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ut/ut0500/ut0576/photos/375857p_150px.jpg?q=ut0576.photos.375857p&c=5&st=gallery",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ut/ut0500/ut0576/photos/375857pr.jpg?q=ut0576.photos.375857p&c=5&st=gallery",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2016-04-16T07:14:00Z",
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ut/ut0500/ut0576/photos/375857p_150px.jpg?q=ut0576.photos.375857p&c=5&st=gallery",
+    "title": "Hill Field, Engine Test No. 2, 5822 Engine Lane, Layton, Davis County, UT"
+   },
+   "language": [
+    "english"
+   ],
+   "latlong": [
+    41.11225,
+    -111.97116
+   ],
+   "location": [
+    "layton",
+    "davis county",
+    "utah"
+   ],
+   "location_str": "",
+   "lonlat": [
+    -111.97116,
+    41.11225
+   ],
+   "mime_type": [
+    "image/gif",
+    "application/pdf"
+   ],
+   "online_format": [
+    "image",
+    "pdf"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "american memory",
+    "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "prints and photographs division"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=ut0576&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+   "resources": [
+    {
+     "caption": "Photos from Survey HAER UT-85-T ",
+     "files": 5,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ut/ut0500/ut0576/photos/375857p_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.ut0576.photos"
+    },
+    {
+     "caption": "Drawings from Survey HAER UT-85-T ",
+     "files": 3,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ut/ut0500/ut0576/sheet/00001_150px.jpg",
+     "url": "https://www.loc.gov/resource/hhh.ut0576.sheet"
+    },
+    {
+     "caption": "Data Pages from Survey HAER UT-85-T ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ut0576/"
+    },
+    {
+     "caption": "Photo Captions from Survey HAER UT-85-T ",
+     "files": 1,
+     "image": "/static/images/original-format/manuscript-mixed-material.svg",
+     "url": "http://www.loc.gov/item/ut0576/"
+    }
+   ],
+   "segments": [
+    {
+     "count": 2,
+     "link": "https://www.loc.gov/photos/?c=8&fa=segmentof:hhh.ut0576.photos/&fo=json&q=jet+engine&st=gallery",
+     "url": "https://www.loc.gov/resource/hhh.ut0576.photos/"
+    }
+   ],
+   "shelf_id": "HAER UTAH,6-LAY.V,2T-",
+   "site": [
+    "pictures"
+   ],
+   "timestamp": "2025-01-13T21:51:10.332Z",
+   "title": "Hill Field, Engine Test No. 2, 5822 Engine Lane, Layton, Davis County, UT",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/ut0576/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2023707798/",
+    "http://www.loc.gov/item/2023707798/",
+    "http://www.loc.gov/pictures/item/2023707798/",
+    "https://hdl.loc.gov/loc.pnp/ppbd.11348",
+    "https://hdl.loc.gov/loc.pnp/ppbd.11348",
+    "http://www.loc.gov/resource/ppbd.11348/",
+    "http://lccn.loc.gov/2023707798"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "mcnally, joe"
+   ],
+   "date": "2003",
+   "dates": [
+    "2003"
+   ],
+   "description": [
+    "1 photograph : digital, tiff file, color."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2023-08-26T12:50:27.729Z",
+   "group": [
+    "pp_other",
+    "catalog-split-13",
+    "catalog",
+    "prints-and-photographs-other",
+    "main-catalog-split-13"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2023707798/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348_150px.jpg#h=98&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348r.jpg#h=418&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348v.jpg#h=668&w=1024"
+   ],
+   "index": 7,
+   "item": {
+    "call_number": "LC-DIG-ppbd- 11348 (ONLINE) [P&P]",
+    "contributors": [
+     "McNally, Joe, 1952- photographer"
+    ],
+    "control_number": "2023707798",
+    "created": "2023-08-22T06:52:59Z",
+    "created_published": "2003-03-11.",
+    "created_published_date": "2003-03-11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=McNally%2C%20Joe%2C%201952-",
+      "role": "photographer",
+      "title": "McNally, Joe, 1952-"
+     }
+    ],
+    "date": "2003-03-11.",
+    "digital_id": [
+     "ppbd 11348 https://hdl.loc.gov/loc.pnp/ppbd.11348"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Digital%20photographs--Color--2000-2010.",
+      "title": "Digital photographs--Color--2000-2010."
+     }
+    ],
+    "genre": [
+     "Digital photographs--Color--2000-2010"
+    ],
+    "id": "2023707798",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2023707798/",
+    "marc": "https://www.loc.gov/pictures/item/2023707798/marc/",
+    "medium": [
+     "1 photograph : digital, tiff file, color."
+    ],
+    "medium_brief": "1 photograph :",
+    "mediums": [
+     "1 photograph : digital, tiff file, color."
+    ],
+    "modified": "2023-08-22T06:53:00Z",
+    "notes": [
+     "Title, date, and keywords based on information provided by the photographer.",
+     "This new GE engine can take a 235-pound Boeing 777 from zero to sixty in six seconds and is being readied to power 777's on flights up to eighteen hours. It has 150 times the thrust of the first jet engines of the 1930's, and its fans are built of weight-saving composites.",
+     "Purchase; Joe McNally; 2007; (DLC/PP-2007:048)."
+    ],
+    "other_control_numbers": [
+     "23290592"
+    ],
+    "part_of": "Future of flying photograph collection",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=United%20States",
+      "longitude": "",
+      "title": "United States"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "mcnf",
+     "pp"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+    "reproduction_number": "LC-DIG-ppbd-11348 (original digital file)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/ppbd.11348"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see \"Joe McNally ...,\" https://hdl.loc.gov/loc.pnp/res.798.mcna",
+    "rights_information": "No known restrictions on publication. For information, see \"Joe McNally ...,\" https://hdl.loc.gov/loc.pnp/res.798.mcna",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348r.jpg",
+    "sort_date": "2003",
+    "source_collection": [
+     "Future of flying photograph collection"
+    ],
+    "source_created": "2023-07-26T00:00:00Z",
+    "source_modified": "2023-08-21T11:02:17Z",
+    "subject_headings": [
+     "United States--.",
+     "airplanes",
+     "Commerical airplanes",
+     "Aviation",
+     "United States"
+    ],
+    "subjects": [
+     "United States",
+     "Airplanes",
+     "Commerical airplanes",
+     "Aviation"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348_150px.jpg",
+    "title": "The world's most powerful jet engine, General Electric's GE90-115B, which could suck all the air out of Madison Square Garden in just two minutes, dwarfs a Boeing technician"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "united states"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "online resource",
+    "http://www.loc.gov/item/23290592",
+    "2023-08-21t11:02:17",
+    "2023707798"
+   ],
+   "number_carrier_type": [
+    "online resource"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/23290592"
+   ],
+   "number_lccn": [
+    "2023707798"
+   ],
+   "number_source_modified": [
+    "2023-08-21t11:02:17"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints & photographs online catalog (library of congress)",
+    "prints and photographs division",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&pk=2023707798&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "",
+   "resources": [
+    {
+     "caption": "original digital file",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348_150px.jpg",
+     "url": "https://www.loc.gov/resource/ppbd.11348/"
+    }
+   ],
+   "shelf_id": "LC-DIG-ppbd- 11348 (ONLINE) [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "commerical airplanes",
+    "united states",
+    "aviation",
+    "airplanes",
+    "color",
+    "digital photographs"
+   ],
+   "timestamp": "2023-08-26T13:14:50.583Z",
+   "title": "The world's most powerful jet engine, General Electric's GE90-115B, which could suck all the air out of Madison Square Garden in just two minutes, dwarfs a Boeing technician",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2023707798/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "https://www.loc.gov/pictures/item/2023707803/",
+    "http://www.loc.gov/item/2023707803/",
+    "http://www.loc.gov/pictures/item/2023707803/",
+    "https://hdl.loc.gov/loc.pnp/ppbd.11358",
+    "https://hdl.loc.gov/loc.pnp/ppbd.11358",
+    "http://www.loc.gov/resource/ppbd.11358/",
+    "http://lccn.loc.gov/2023707803"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "mcnally, joe"
+   ],
+   "date": "2003",
+   "dates": [
+    "2003"
+   ],
+   "description": [
+    "1 photograph : digital, tiff file, color."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2023-08-26T12:44:04.541Z",
+   "group": [
+    "pp_other",
+    "catalog-split-00",
+    "catalog",
+    "prints-and-photographs-other",
+    "main-catalog-split-00"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2023707803/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11358_150px.jpg#h=98&w=150",
+    "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11358r.jpg#h=418&w=640",
+    "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11358v.jpg#h=668&w=1024"
+   ],
+   "index": 8,
+   "item": {
+    "call_number": "LC-DIG-ppbd- 11358 (ONLINE) [P&P]",
+    "contributors": [
+     "McNally, Joe, 1952- photographer"
+    ],
+    "control_number": "2023707803",
+    "created": "2023-08-22T07:55:15Z",
+    "created_published": "2003-03-11.",
+    "created_published_date": "2003-03-11.",
+    "creators": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=name&q=McNally%2C%20Joe%2C%201952-",
+      "role": "photographer",
+      "title": "McNally, Joe, 1952-"
+     }
+    ],
+    "date": "2003-03-11.",
+    "digital_id": [
+     "ppbd 11358 https://hdl.loc.gov/loc.pnp/ppbd.11358"
+    ],
+    "display_offsite": true,
+    "format": [
+     "still image"
+    ],
+    "formats": [
+     {
+      "link": "https://www.loc.gov/pictures/related/?fi=format&q=Digital%20photographs--Color--2000-2010.",
+      "title": "Digital photographs--Color--2000-2010."
+     }
+    ],
+    "genre": [
+     "Digital photographs--Color--2000-2010"
+    ],
+    "id": "2023707803",
+    "language": [
+     "eng"
+    ],
+    "link": "https://www.loc.gov/pictures/item/2023707803/",
+    "marc": "https://www.loc.gov/pictures/item/2023707803/marc/",
+    "medium": [
+     "1 photograph : digital, tiff file, color."
+    ],
+    "medium_brief": "1 photograph :",
+    "mediums": [
+     "1 photograph : digital, tiff file, color."
+    ],
+    "modified": "2023-08-22T07:55:16Z",
+    "notes": [
+     "Title, date, and keywords based on information provided by the photographer.",
+     "This new GE engine can take a 235-pound Boeing 777 from zero to sixty in six seconds and is being readied to power 777's on flights up to eighteen hours. It has 150 times the thrust of the first jet engines of the 1930's, and its fans are built of weight-saving composites.",
+     "Purchase; Joe McNally; 2007; (DLC/PP-2007:048)."
+    ],
+    "other_control_numbers": [
+     "23290597"
+    ],
+    "part_of": "Future of flying photograph collection",
+    "place": [
+     {
+      "latitude": "",
+      "link": "https://www.loc.gov/pictures/related/?fi=place&q=United%20States",
+      "longitude": "",
+      "title": "United States"
+     }
+    ],
+    "raw_collections": [
+     "diof",
+     "mcnf",
+     "pp"
+    ],
+    "repository": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA https://hdl.loc.gov/loc.pnp/pp.print",
+    "reproduction_number": "LC-DIG-ppbd-11358 (original digital file)",
+    "resource_links": [
+     "https://hdl.loc.gov/loc.pnp/ppbd.11358"
+    ],
+    "rights_advisory": "No known restrictions on publication. For information, see \"Joe McNally ...,\" https://hdl.loc.gov/loc.pnp/res.798.mcna",
+    "rights_information": "No known restrictions on publication. For information, see \"Joe McNally ...,\" https://hdl.loc.gov/loc.pnp/res.798.mcna",
+    "service_low": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11358_150px.jpg",
+    "service_medium": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11358r.jpg",
+    "sort_date": "2003",
+    "source_collection": [
+     "Future of flying photograph collection"
+    ],
+    "source_created": "2023-07-26T00:00:00Z",
+    "source_modified": "2023-08-21T11:02:19Z",
+    "subject_headings": [
+     "United States--.",
+     "airplanes",
+     "Commerical airplanes",
+     "Aviation",
+     "United States"
+    ],
+    "subjects": [
+     "United States",
+     "Airplanes",
+     "Commerical airplanes",
+     "Aviation"
+    ],
+    "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11358_150px.jpg",
+    "title": "The world's most powerful jet engine, General Electric's GE90-115B, which could suck all the air out of Madison Square Garden in just two minutes, dwarfs a Boeing technician"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "united states"
+   ],
+   "location_country": [
+    "united states"
+   ],
+   "mime_type": [
+    "image/gif",
+    "image/jpg",
+    "image/tif"
+   ],
+   "number": [
+    "online resource",
+    "2023707803",
+    "http://www.loc.gov/item/23290597",
+    "2023-08-21t11:02:19"
+   ],
+   "number_carrier_type": [
+    "online resource"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/23290597"
+   ],
+   "number_lccn": [
+    "2023707803"
+   ],
+   "number_source_modified": [
+    "2023-08-21t11:02:19"
+   ],
+   "online_format": [
+    "image"
+   ],
+   "original_format": [
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "prints & photographs online catalog (library of congress)",
+    "prints and photographs division",
+    "catalog"
+   ],
+   "related": {
+    "neighbors": "https://www.loc.gov/pictures/related/?&pk=2023707803&st=gallery&sb=call_number#focus"
+   },
+   "reproductions": "",
+   "resources": [
+    {
+     "caption": "original digital file",
+     "files": 1,
+     "image": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11358_150px.jpg",
+     "url": "https://www.loc.gov/resource/ppbd.11358/"
+    }
+   ],
+   "shelf_id": "LC-DIG-ppbd- 11358 (ONLINE) [P&P]",
+   "site": [
+    "pictures",
+    "catalog"
+   ],
+   "subject": [
+    "commerical airplanes",
+    "united states",
+    "aviation",
+    "airplanes",
+    "color",
+    "digital photographs"
+   ],
+   "timestamp": "2023-08-26T13:14:50.583Z",
+   "title": "The world's most powerful jet engine, General Electric's GE90-115B, which could suck all the air out of Madison Square Garden in just two minutes, dwarfs a Boeing technician",
+   "type": [
+    "still image"
+   ],
+   "unrestricted": true,
+   "url": "https://www.loc.gov/item/2023707803/"
+  }
+ ]
+}

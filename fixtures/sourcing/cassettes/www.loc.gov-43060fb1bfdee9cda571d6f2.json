@@ -1,0 +1,539 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": null,
+  "next": null,
+  "of": 2,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 2",
+  "to": 2,
+  "total": 1
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.53062/",
+    "file:///natlib/afc2001001/registry/mets/10/loc.natlib.afc2001001.53062.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.53062.xml",
+    "http://www.loc.gov/resource/afc2001001.53062.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.53062.pm0001001/",
+    "http://www.loc.gov/resource/afc2001001.53062.pm0002001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "japanese-american veterans association (java)",
+    "shima, terry t.",
+    "kim, richard"
+   ],
+   "contributor_interviewer": [
+    "shima, terry t."
+   ],
+   "contributor_organization": [
+    "japanese-american veterans association (java)"
+   ],
+   "contributor_veteran": [
+    "kim, richard"
+   ],
+   "date": "1944",
+   "dates": [
+    "[1944 TO 1946]"
+   ],
+   "description": [
+    "Staff Sergeant, Army, World War, 1939-1945 - China-Burma-India (CBI) Theater; Okinawa Island (Ryukyu Islands); Germany; Fort Bragg, North Carolina; Fort Carson, Colorado; Washington DC. Army, Korean War, 1950-1953. Army, Vietnam War, 1961-1975 - Vietnam."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:21:24.875Z",
+   "group": [
+    "veterans-mets-02",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.53062/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0530/053062/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:12.5/0/default.jpg#h=412&w=316",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:25/0/default.jpg#h=825&w=632",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:50/0/default.jpg#h=1650&w=1264",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:100/0/default.jpg#h=3300&w=2528"
+   ],
+   "index": 1,
+   "item": {
+    "birth_place": "Seoul",
+    "branch": "Army; Army; Army",
+    "caption": "Richard Kim [detail from video]",
+    "collection_number": "AFC/2001/001/53062",
+    "contributor_names": [
+     "Kim, Richard",
+     "Japanese-American Veterans Association (JAVA)",
+     "Shima, Terry T."
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Biography [2 items] -- Typewritten document (collected 2015-08)",
+     "Video: MiniDV [2 items] -- Oral history interview (collected 2006-06-21)",
+     "Manuscript: Civilian Papers [2 items] -- Typewritten document (collected 1949)",
+     "Manuscript: Clippings [2 items] -- Typewritten document (collected 1995-2000)",
+     "Manuscript: Printed matter [2 items] -- Typewritten document (collected unknown)",
+     "Manuscript: Military Papers [1 item] -- Mixed (handwritten and typewritten documents) (collected 1945)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2006-06-21)",
+     "Photograph: Digital print [39 items] -- Photographs (collected 1923-1994)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/10/loc.natlib.afc2001001.53062.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.53062.xml"
+    ],
+    "pow": "Unknown",
+    "race": "Asian",
+    "rank": "Staff Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army",
+      "dates_of_service": "1944-1946",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "China-Burma-India (CBI) Theater; Okinawa Island (Ryukyu Islands); Germany; Fort Bragg, North Carolina; Fort Carson, Colorado; Washington DC",
+      "location_of_service--_country": "China; India",
+      "location_of_service--_state": "North Carolina; Colorado; Washington",
+      "military_status": "veteran",
+      "unit_of_service": "28th Infantry Division; Pennsylvania National Guard; 525th Military Intelligence Group; Army Special Forces",
+      "war_or_conflict": "World War, 1939-1945"
+     },
+     {
+      "branch_of_service": "Army",
+      "military_status": "veteran",
+      "war_or_conflict": "Korean War, 1950-1953"
+     },
+     {
+      "branch_of_service": "Army",
+      "location_of_service": "Vietnam",
+      "military_status": "veteran",
+      "war_or_conflict": "Vietnam War, 1961-1975"
+     }
+    ],
+    "service_location": "China-Burma-India (CBI) Theater; Okinawa Island (Ryukyu Islands); Germany; Fort Bragg, North Carolina; Fort Carson, Colorado; Washington DC; also: Vietnam",
+    "state_of_residence_at_time_of_collection_donation": "Michigan",
+    "status": "veteran",
+    "subject_headings": [
+     "Kim, Richard",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army.",
+     "Korean War, 1950-1953 -- Personal Narratives",
+     "United States. Army.",
+     "Vietnam War, 1961-1975 -- Personal Narratives",
+     "United States. Army."
+    ],
+    "unit": "28th Infantry Division; Pennsylvania National Guard; 525th Military Intelligence Group; Army Special Forces",
+    "war": "World War, 1939-1945; Korean War, 1950-1953; Vietnam War, 1961-1975"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "fort bragg, north carolina",
+    "washington dc",
+    "germany",
+    "okinawa island (ryukyu islands)",
+    "china-burma-india (cbi) theater",
+    "michigan",
+    "fort carson, colorado",
+    "vietnam"
+   ],
+   "location_home": [
+    "michigan"
+   ],
+   "location_service": [
+    "china-burma-india (cbi) theater",
+    "okinawa island (ryukyu islands)",
+    "germany",
+    "fort bragg, north carolina",
+    "fort carson, colorado",
+    "washington dc",
+    "vietnam"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2008-01-31",
+    "afc/2001/001/53062",
+    "2025-12-16"
+   ],
+   "number_collection": [
+    "afc/2001/001/53062"
+   ],
+   "number_date_created": [
+    "2008-01-31"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 7193,
+     "end": "02:01:28.2",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 02:01:28.2",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.53062.mv0001001/",
+     "uuid": "service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/afc2001001_053062_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Comment by George Zellensky, POW, About Rescue",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:12.5/0/default.jpg",
+     "resource_label": "Memoir, Comment by George Zellensky, POW, About Rescue",
+     "type": "memoir",
+     "url": "https://www.loc.gov/resource/afc2001001.53062.pm0001001/"
+    },
+    {
+     "caption": "Carter's One-Man Army",
+     "files": 15,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002001/full/pct:12.5/0/default.jpg",
+     "resource_label": "Memoir, Carter's One-Man Army",
+     "type": "memoir",
+     "url": "https://www.loc.gov/resource/afc2001001.53062.pm0002001/"
+    }
+   ],
+   "shelf_id": "vhp:Kim, Richard",
+   "subject": [
+    "personal narratives",
+    "pennsylvania national guard",
+    "army special forces",
+    "korean war, 1950-1953",
+    "world war, 1939-1945",
+    "world war",
+    "28th infantry division",
+    "staff sergeant",
+    "male",
+    "army",
+    "asian",
+    "korean war",
+    "525th military intelligence group",
+    "interview transcript",
+    "veteran",
+    "united states. army",
+    "vietnam war, 1961-1975",
+    "digital print",
+    "kim, richard",
+    "vietnam war"
+   ],
+   "subject_branch": [
+    "army"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945",
+    "korean war, 1950-1953",
+    "vietnam war, 1961-1975"
+   ],
+   "subject_format": [
+    "interview transcript",
+    "digital print"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "asian"
+   ],
+   "subject_rank": [
+    "staff sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "28th infantry division",
+    "pennsylvania national guard",
+    "525th military intelligence group",
+    "army special forces"
+   ],
+   "timestamp": "2026-11-30T02:51:15.564Z",
+   "title": "Richard Kim Collection",
+   "url": "https://www.loc.gov/item/afc2001001.53062/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.03769/",
+    "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.03769.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.03769.xml",
+    "http://www.loc.gov/resource/afc2001001.03769.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.03769.ph0003001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "perreault, leslie",
+    "winter, ronald",
+    "cathedral high school/lyman memorial high school",
+    "motyka, james"
+   ],
+   "contributor_interviewer": [
+    "motyka, james"
+   ],
+   "contributor_organization": [
+    "cathedral high school/lyman memorial high school"
+   ],
+   "contributor_veteran": [
+    "winter, ronald"
+   ],
+   "date": "1966",
+   "dates": [
+    "[1966 TO 1970]"
+   ],
+   "description": [
+    "Sergeant, Marine Corps, Vietnam War, 1961-1975 - North Carolina; South Carolina; Florida; Virginia; California; Vietnam."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T18:03:18.848Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.03769/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0037/003769/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:25/0/default.jpg#h=308&w=440",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:50/0/default.jpg#h=617&w=880",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:100/0/default.jpg#h=1234&w=1760"
+   ],
+   "index": 2,
+   "item": {
+    "birth_place": "Troy, New York",
+    "blurb": "Ronald Winter didn't take the easy way out when it came to military service. Although he was attending college on a scholarship, he decided to enlist in the Marines, and once he was shipped off to Vietnam, he volunteered for machine gunner duty aboard helicopters. In 13 months, Winter flew 300 missions, and even the mundane supply drops were fraught with a danger he never shirked.",
+    "branch": "Marine Corps",
+    "caption": "Ronald Winter, Phu Bai. November 1969 [detail]",
+    "collection_number": "AFC/2001/001/3769",
+    "contributor_names": [
+     "Motyka, James",
+     "Perreault, Leslie",
+     "Cathedral High School/Lyman Memorial High School",
+     "Winter, Ronald"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: Digital Betacam [1 item] -- Digitized Copy (collected unknown)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected unknown)",
+     "Photograph: Copy photographic print [3 items] -- Photographs (collected 1968)",
+     "Video: VHS [1 item] -- Oral history interview (collected 2003-02-05)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.03769.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.03769.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "rank": "Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Marine Corps",
+      "dates_of_service": "1966-1970",
+      "highest_rank": "Sergeant",
+      "location_of_service": "North Carolina; South Carolina; Florida; Virginia; California; Vietnam",
+      "military_status": "veteran",
+      "service_history_note": "Winter notes that he served as a helicopter gunner on over 300 combat missions.",
+      "unit_of_service": "HMM-161 (Marine Medium Helicopter Squadron), 1st Marine Air Wing",
+      "war_or_conflict": "Vietnam War, 1961-1975"
+     }
+    ],
+    "service_location": "North Carolina; South Carolina; Florida; Virginia; California; Vietnam",
+    "state_of_residence_at_time_of_collection_donation": "Connecticut",
+    "status": "veteran",
+    "subject_headings": [
+     "Winter, Ronald",
+     "Vietnam War, 1961-1975 -- Personal Narratives",
+     "United States. Marine Corps."
+    ],
+    "teaser": "\"If you tell a friend you're going to stand up for a friend, you don't turn your back on them when the going gets a little nasty.\" (Video interview, 29:40)",
+    "unit": "HMM-161 (Marine Medium Helicopter Squadron), 1st Marine Air Wing",
+    "war": "Vietnam War, 1961-1975"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "florida",
+    "north carolina",
+    "virginia",
+    "california",
+    "south carolina",
+    "connecticut",
+    "vietnam"
+   ],
+   "location_home": [
+    "connecticut"
+   ],
+   "location_service": [
+    "north carolina",
+    "south carolina",
+    "florida",
+    "virginia",
+    "california",
+    "vietnam"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/3769",
+    "2025-12-16",
+    "2003-03-17"
+   ],
+   "number_collection": [
+    "afc/2001/001/3769"
+   ],
+   "number_date_created": [
+    "2003-03-17"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "semper fidelis: the u.s. marines",
+    "veterans history project collection"
+   ],
+   "partof_serving_our_voices": [
+    "semper fidelis: the u.s. marines"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:03.0",
+     "caption": "Interview / Recording",
+     "duration": 2465,
+     "end": "00:40:57.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/mv0001.xml",
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:40:57.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.03769.mv0001001/",
+     "uuid": "service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0037/003769/afc2001001_003769_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0037:003769:afc2001001_003769_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 3,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0037:003769:ph0003001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.03769.ph0003001/"
+    }
+   ],
+   "shelf_id": "vhp:Winter, Ronald",
+   "subject": [
+    "personal narratives",
+    "male",
+    "interview transcript",
+    "marine corps",
+    "hmm-161 (marine medium helicopter squadron), 1st marine air wing",
+    "sergeant",
+    "veteran",
+    "white",
+    "vietnam war, 1961-1975",
+    "united states. marine corps",
+    "1st marine air wing",
+    "winter, ronald",
+    "vietnam war"
+   ],
+   "subject_branch": [
+    "marine corps"
+   ],
+   "subject_conflict": [
+    "vietnam war, 1961-1975"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "hmm-161 (marine medium helicopter squadron), 1st marine air wing",
+    "1st marine air wing"
+   ],
+   "timestamp": "2026-11-30T02:25:48.954Z",
+   "title": "Ronald Winter Collection",
+   "url": "https://www.loc.gov/item/afc2001001.03769/"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 580,
+  "params": {
+   "query": "(((text:credit OR text:credit OR text__reviews:credit)(text:card OR text:card OR text__reviews:card)(text:payment OR text:payment OR text__reviews:payment)(text:terminal OR text:terminal OR text__reviews:terminal)) OR (text:&quot;credit card payment terminal&quot; OR text:&quot;credit card payment terminal&quot; OR text__reviews:&quot;credit card payment terminal&quot;)) AND mediatype:movies AND licenseurl:*publicdomain*",
+   "qin": "(credit card payment terminal) AND mediatype:(movies) AND licenseurl:(*publicdomain*)",
+   "fields": "identifier,title,description,creator,date,year,subject,licenseurl,mediatype,collection,runtime",
+   "wt": "json",
+   "rows": 8,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 0,
+  "start": 0,
+  "docs": []
+ }
+}

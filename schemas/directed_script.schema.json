@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "DirectedLine": {
+      "description": "One line of the directed script: what to say and how to say it.",
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "direction": {
+          "default": "",
+          "description": "plain-language acting note, e.g. 'quiet, ominous'",
+          "title": "Direction",
+          "type": "string"
+        },
+        "pause_after": {
+          "default": 0.25,
+          "description": "seconds of silence after the line",
+          "maximum": 3.0,
+          "minimum": 0.0,
+          "title": "Pause After",
+          "type": "number"
+        },
+        "emphasis": {
+          "description": "words to stress",
+          "items": {
+            "type": "string"
+          },
+          "title": "Emphasis",
+          "type": "array"
+        },
+        "visual_cue": {
+          "default": "",
+          "description": "v1.1: the script's SHOW: cue, carried to the Director",
+          "title": "Visual Cue",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DirectedLine",
+      "type": "object"
+    },
+    "DirectedSection": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/DirectedLine"
+          },
+          "minItems": 1,
+          "title": "Lines",
+          "type": "array"
+        },
+        "delivery": {
+          "default": "",
+          "description": "v1.1: section delivery, sent to the TTS as an inline tag",
+          "title": "Delivery",
+          "type": "string"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.1: story-arc stage",
+          "title": "Stage"
+        },
+        "music": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.1: music mood for the act this section starts",
+          "title": "Music"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "lines"
+      ],
+      "title": "DirectedSection",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "video_id": {
+      "title": "Video Id",
+      "type": "string"
+    },
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "voice_id": {
+      "description": "channel narrator voice id",
+      "title": "Voice Id",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/DirectedSection"
+      },
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    },
+    "pronunciations": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "word -> how to say it, applied before TTS",
+      "title": "Pronunciations",
+      "type": "object"
+    }
+  },
+  "required": [
+    "video_id",
+    "channel",
+    "title",
+    "voice_id",
+    "sections"
+  ],
+  "title": "DirectedScript",
+  "type": "object"
+}

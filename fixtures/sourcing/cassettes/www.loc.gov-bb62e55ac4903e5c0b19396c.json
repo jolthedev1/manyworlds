@@ -1,0 +1,721 @@
+{
+ "item": {
+  "_version_": 1821163435301273600,
+  "access_restricted": false,
+  "aka": [
+   "https://www.loc.gov/pictures/item/az0483/",
+   "http://www.loc.gov/item/az0483/",
+   "http://www.loc.gov/pictures/item/az0483/",
+   "https://www.loc.gov/pictures/collection/hh/item/az0483/",
+   "http://www.loc.gov/pictures/collection/hh/item/az0483/",
+   "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0483/data/az0483data.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0483/data/az0483data.pdf",
+   "https://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0483/data/az0483cap.pdf",
+   "http://cdn.loc.gov/master/pnp/habshaer/az/az0400/az0483/data/az0483cap.pdf",
+   "https://stage.loc.gov/pictures/search/?q=photograph: az0483&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://stage.loc.gov/pictures/search/?q=photograph: az0483&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+   "http://www.loc.gov/resource/hhh.az0483data/",
+   "http://www.loc.gov/resource/hhh.az0483cap/",
+   "http://www.loc.gov/resource/hhh.az0483.photos/",
+   "http://www.loc.gov/resource/hhh.az0483.photos",
+   "http://www.loc.gov/resource/hhh.az0483.photos.388590p",
+   "http://www.loc.gov/resource/hhh.az0483.photos.388591p",
+   "http://www.loc.gov/resource/hhh.az0483.photos.388592p",
+   "http://www.loc.gov/resource/hhh.az0483.photos.388593p",
+   "http://www.loc.gov/resource/hhh.az0483.photos.388594p",
+   "http://www.loc.gov/resource/hhh.az0483.photos.388595p",
+   "http://www.loc.gov/resource/hhh.az0483.photos.388596p"
+  ],
+  "call_number": "HABS AZ-208-A",
+  "campaigns": [],
+  "contributor_names": [
+   "Historic American Buildings Survey, creator",
+   "Del & Webb Construction Company",
+   "Flagship Aviation",
+   "Williams Gateway Airport Authority , Owner",
+   "Keane, Melissa, historian",
+   "Corbett, Michael, historian",
+   "Grogan, Brian, photographer"
+  ],
+  "contributors": [
+   {
+    "corbett, michael": "https://www.loc.gov/search/?fa=contributor:corbett,+michael&fo=json"
+   },
+   {
+    "del & webb construction company": "https://www.loc.gov/search/?fa=contributor:del+%26+webb+construction+company&fo=json"
+   },
+   {
+    "flagship aviation": "https://www.loc.gov/search/?fa=contributor:flagship+aviation&fo=json"
+   },
+   {
+    "grogan, brian": "https://www.loc.gov/search/?fa=contributor:grogan,+brian&fo=json"
+   },
+   {
+    "historic american buildings survey": "https://www.loc.gov/search/?fa=contributor:historic+american+buildings+survey&fo=json"
+   },
+   {
+    "keane, melissa": "https://www.loc.gov/search/?fa=contributor:keane,+melissa&fo=json"
+   },
+   {
+    "williams gateway airport authority": "https://www.loc.gov/search/?fa=contributor:williams+gateway+airport+authority&fo=json"
+   }
+  ],
+  "control_number": "az0483",
+  "created": "2024-12-04T10:51:21Z",
+  "created_published": [
+   "Documentation compiled after 1933"
+  ],
+  "created_published_date": "Documentation compiled after 1933",
+  "description": [
+   "Photo(s): 7 | Data Page(s): 10 | Photo Caption Page(s): 1"
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2025-01-13T19:17:43.170Z",
+  "extract_urls": [
+   "http://www.loc.gov/pictures/collection/hh/item/az0483/#hh-0"
+  ],
+  "format": [
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "group": [
+   "hh-0",
+   "habshaer-group-0"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/az0483/",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg#h=120&w=150",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590pr.jpg#h=513&w=640",
+   "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590pv.jpg#h=821&w=1024"
+  ],
+  "index": 1,
+  "item": {
+   "call_number": "HABS AZ-208-A",
+   "contributor_names": [
+    "Del & Webb Construction Company,  ",
+    "Flagship Aviation,  ",
+    "Williams Gateway Airport Authority , Owner ",
+    "Keane, Melissa, historian ",
+    "Corbett, Michael, historian ",
+    "Grogan, Brian, photographer "
+   ],
+   "control_number": "az0483",
+   "created": "2024-12-04T10:51:21Z",
+   "created_published": "Documentation compiled after 1933",
+   "created_published_date": "Documentation compiled after 1933",
+   "creators": [
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+     "role": "creator",
+     "title": "Historic American Buildings Survey"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Del%20%26%20Webb%20Construction%20Company&co=hh",
+     "role": "",
+     "title": "Del & Webb Construction Company"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Flagship%20Aviation&co=hh",
+     "role": "",
+     "title": "Flagship Aviation"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Williams%20Gateway%20Airport%20Authority%20&co=hh",
+     "role": "Owner",
+     "title": "Williams Gateway Airport Authority "
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Keane%2C%20Melissa&co=hh",
+     "role": "historian",
+     "title": "Keane, Melissa"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Corbett%2C%20Michael&co=hh",
+     "role": "historian",
+     "title": "Corbett, Michael"
+    },
+    {
+     "link": "https://www.loc.gov/pictures/related/?fi=name&q=Grogan%2C%20Brian&co=hh",
+     "role": "photographer",
+     "title": "Grogan, Brian"
+    }
+   ],
+   "display_offsite": true,
+   "id": "az0483",
+   "latitude / longitude": "33.3037416116784,-111.668562352679",
+   "link": "https://www.loc.gov/pictures/item/az0483/",
+   "medium_brief": "Photo(s): 7, Data Page(s): 10, Photo Caption Page(s): 1",
+   "mediums": [
+    "Photo(s): 7 ",
+    "Data Page(s): 10 ",
+    "Photo Caption Page(s): 1 "
+   ],
+   "modified": "2024-12-13T20:21:32Z",
+   "notes": [
+    "Significance: Constructed as one of more than on hundred Army Air Corps flying training base built in the United States in the first two years of World War II, Williams Field (Williams Air Force Base after January 1948) served primarily as a basic flying training base from 1941 until its closure in 1993.  This hangar, one of seven in a complex of hangars on the middle and south aprons, contributed to the significant military operations of the base for more than 50 years.  Measuring 122 feet in width, this hangar is a variation of the most common hangar type of World War II and was built during the final expansion of Army Air Forces facilities in 1942.  It illustrates the extensive military construction necessary to meet the demands of training Army Air Corps flyers in World War II, and the subsequent four decades of flying training in the Air Training Command of the U.S. Air Force.  ",
+    "Survey number: HABS AZ-208-A ",
+    "Building/structure dates: 1942 Initial Construction ",
+    "National Register of Historic Places NRIS Number: 64500053 "
+   ],
+   "other_title": [
+    "Williams Gateway Airport, Building S-24"
+   ],
+   "part_of": "Historic American Buildings Survey (Library of Congress)",
+   "part_of_group": "Survey Number az0483",
+   "place": [
+    {
+     "latitude": "33.3037416116784",
+     "link": "https://www.loc.gov/pictures/related/?fi=place&q=Arizona--Maricopa%20County--Mesa&co=hh",
+     "longitude": "-111.668562352679",
+     "title": "Arizona--Maricopa County--Mesa"
+    }
+   ],
+   "raw_collections": [
+    "diof",
+    "hh",
+    "survey"
+   ],
+   "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+   "resource_links": [
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/data/az0483data.pdf",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/data/az0483cap.pdf",
+    "https://stage.loc.gov/pictures/search/?q=Photograph: az0483&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+   ],
+   "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+   "service_low": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg?q=az0483.photos.388590p&c=7&st=gallery",
+   "service_medium": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590pr.jpg?q=az0483.photos.388590p&c=7&st=gallery",
+   "source_created": "1970-01-01T00:00:00Z",
+   "source_modified": "2024-12-04T10:51:00Z",
+   "subject_headings": [
+    "aircraft",
+    "hangars",
+    "Arizona--Maricopa County--Mesa"
+   ],
+   "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg?q=az0483.photos.388590p&c=7&st=gallery",
+   "title": "Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "latitude / longitude": "33.3037416116784,-111.668562352679",
+  "latlong": [
+   33.3037416116784,
+   -111.668562352679
+  ],
+  "link": "https://www.loc.gov/pictures/item/az0483/",
+  "location": [
+   "mesa",
+   "maricopa county",
+   "arizona"
+  ],
+  "location_str": "",
+  "locations": [
+   {
+    "arizona": "https://www.loc.gov/search/?fa=location:arizona&fo=json"
+   },
+   {
+    "maricopa county": "https://www.loc.gov/search/?fa=location:maricopa+county&fo=json"
+   },
+   {
+    "mesa": "https://www.loc.gov/search/?fa=location:mesa&fo=json"
+   }
+  ],
+  "locations_str": [
+   null
+  ],
+  "lonlat": [
+   -111.668562352679,
+   33.3037416116784
+  ],
+  "medium": [
+   "Photo(s): 7 ",
+   "Data Page(s): 10 ",
+   "Photo Caption Page(s): 1 "
+  ],
+  "medium_brief": "Photo(s): 7, Data Page(s): 10, Photo Caption Page(s): 1",
+  "mime_type": [
+   "image/gif",
+   "application/pdf"
+  ],
+  "modified": "2024-12-13T20:21:32Z",
+  "notes": [
+   "Significance: Constructed as one of more than on hundred Army Air Corps flying training base built in the United States in the first two years of World War II, Williams Field (Williams Air Force Base after January 1948) served primarily as a basic flying training base from 1941 until its closure in 1993.  This hangar, one of seven in a complex of hangars on the middle and south aprons, contributed to the significant military operations of the base for more than 50 years.  Measuring 122 feet in width, this hangar is a variation of the most common hangar type of World War II and was built during the final expansion of Army Air Forces facilities in 1942.  It illustrates the extensive military construction necessary to meet the demands of training Army Air Corps flyers in World War II, and the subsequent four decades of flying training in the Air Training Command of the U.S. Air Force.  ",
+   "Survey number: HABS AZ-208-A ",
+   "Building/structure dates: 1942 Initial Construction ",
+   "National Register of Historic Places NRIS Number: 64500053 "
+  ],
+  "online_format": [
+   "image",
+   "pdf"
+  ],
+  "original_format": [
+   "photo, print, drawing"
+  ],
+  "other_formats": [],
+  "other_title": [
+   "Williams Gateway Airport, Building S-24"
+  ],
+  "part_of_group": "Survey Number az0483",
+  "partof": [
+   {
+    "count": 45882,
+    "title": "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+    "url": "https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?fo=json"
+   },
+   {
+    "count": 419428,
+    "title": "american memory",
+    "url": "https://www.loc.gov/search/?fa=partof:american+memory&fo=json"
+   },
+   {
+    "count": 1163704,
+    "title": "prints and photographs division",
+    "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+   }
+  ],
+  "place": [
+   {
+    "latitude": "33.3037416116784",
+    "link": "https://www.loc.gov/pictures/related/?fi=place&q=Arizona--Maricopa%20County--Mesa&co=hh",
+    "longitude": "-111.668562352679",
+    "title": "Arizona--Maricopa County--Mesa"
+   }
+  ],
+  "raw_collections": [
+   "diof",
+   "hh",
+   "survey"
+  ],
+  "related": {
+   "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=az0483&st=gallery&sb=call_number#focus"
+  },
+  "repository": [
+   "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print"
+  ],
+  "reproductions": [
+   "<h4>If Digital Images Are Displaying</h4>\r\n<p>You can download online images yourself.  Alternatively, you can  purchase copies of various types through Library of Congress Duplication  Services.</p>\r\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/collections/historic-american-buildings-landscapes-and-engineering-records/about-this-collection/technical-information/\">Digitizing the Collection</a> for further details about the digital images).</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number and Item Number that appear under the  photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2). </li>\r\n\t\t<li>If possible, include a printout of the photograph. </li>\r\n\t</ul>\r\n\t<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet  Number (e.g., \"Sheet 1 of 4\"), which appear on the edge of the drawing.  (NOTE: These numbers are visible in the Tiff \"Reference Image\" display.) </li>\r\n\t\t<li>If possible, include a printout of the drawing. </li>\r\n\t</ul>\r\n\t<li><strong>Data Pages</strong></li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number in the catalog record. </li>\r\n\t</ul>\r\n</ul>\r\n<h4>If Digital Images Are Not Displaying</h4>\r\n<p>In the rare case that a digital image for HABS/HAER/HALS  documentation is not displaying online, select images for reproduction  through one of these methods:</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li>Visit the Prints &amp; Photographs Reading Room and request to  view the group (general information about service in the reading room is  available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR </li>\r\n\t<li>P&amp;P reading room staff can provide up to 15 quick copies of  items per calendar year (many original items in the holdings are too old  or fragile to make such copies, but generally HABS/HAER/HALS materials  are in good enough condition to be placed on photocopy machines). For  assistance, see our <a href=\"https://ask.loc.gov/prints-photographs/\">Ask a Librarian</a> page OR </li>\r\n\t<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>). </li>\r\n\t<li>You can purchase copies of various types, including quick  copies, through Library of Congress Duplication Services (price lists,  contact information, and order forms for Library of Congress Duplication  Services are available on the <a href=\"https://www.loc.gov/preserv/pds/\">Duplication Services Web site</a>): </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number listed above. </li>\r\n\t\t<li>Look at the Medium field above. If it lists more than one item: </li>\r\n\t\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t\t<li>The entire group can be ordered as photocopies or high-quality copies. </li>\r\n\t\t\t<li>All the items in a particular medium (e.g., all drawings, all  photographs) can be ordered as photocopies or high-quality copies. </li>\r\n\t\t</ul>\r\n\t</ul>\r\n</ul>\r\n"
+  ],
+  "resource_links": [
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/data/az0483data.pdf",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/data/az0483cap.pdf",
+   "https://stage.loc.gov/pictures/search/?q=Photograph: az0483&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+  ],
+  "resources": [
+   {
+    "caption": "Photos from Survey HABS AZ-208-A ",
+    "files": 7,
+    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg",
+    "url": "https://www.loc.gov/resource/hhh.az0483.photos"
+   },
+   {
+    "caption": "Data Pages from Survey HABS AZ-208-A ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   },
+   {
+    "caption": "Photo Captions from Survey HABS AZ-208-A ",
+    "files": 1,
+    "image": "/static/images/original-format/manuscript-mixed-material.svg"
+   }
+  ],
+  "rights": [
+   "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/114_habs.html\">Historic American Buildings Survey/Historic American Engineering Record/Historic American Landscape Survey (HABS/HAER/HALS) Collection - Rights and Restrictions Information</a> </p>\n\n"
+  ],
+  "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+  "score": 19.481674,
+  "shard": "00",
+  "shelf_id": "HABS AZ-208-A",
+  "site": [
+   "pictures"
+  ],
+  "source_collection": "Historic American Buildings Survey (Library of Congress)",
+  "source_created": "1970-01-01T00:00:00Z",
+  "source_modified": "2000-01-01T12:00:00Z",
+  "subject": [
+   "aircraft",
+   "hangars"
+  ],
+  "subject_headings": [
+   "aircraft",
+   "hangars",
+   "Arizona--Maricopa County--Mesa"
+  ],
+  "subjects": [
+   {
+    "aircraft": "https://www.loc.gov/search/?fa=subject:aircraft&fo=json"
+   },
+   {
+    "hangars": "https://www.loc.gov/search/?fa=subject:hangars&fo=json"
+   }
+  ],
+  "thumb_gallery": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg?q=az0483.photos.388590p&c=7&st=gallery",
+  "timestamp": "2025-01-13T19:33:12.376Z",
+  "title": "Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+  "type": [
+   "still image"
+  ],
+  "unrestricted": true,
+  "url": "https://www.loc.gov/item/az0483/"
+ },
+ "resources": [
+  {
+   "caption": "Photos from Survey HABS AZ-208-A ",
+   "files": [
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 79973118,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/photos/388590pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 13525,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 105378,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 251646,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.az0483.photos.388590p",
+      "mimetype": "application/json",
+      "title": "1. Front of building S-24, seen from apron.  Looking 266 degrees W. - Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 80032894,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/photos/388591pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 14667,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388591p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 514,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 136421,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388591pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 822,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 333722,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388591pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.az0483.photos.388591p",
+      "mimetype": "application/json",
+      "title": "2. Perspective view of side and front of building S-24.  Looking 307 degrees NW. - Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 79973118,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/photos/388592pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 15514,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388592p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 131753,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388592pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 308219,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388592pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.az0483.photos.388592p",
+      "mimetype": "application/json",
+      "title": "3. Perspective view of side and rear of building S-24.  Looking 123 degrees SE.  Note door in left rear corner for location of photograph AZ-208-5. - Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 79973118,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/photos/388593pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 17460,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388593p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 171324,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388593pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 384951,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388593pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.az0483.photos.388593p",
+      "mimetype": "application/json",
+      "title": "4. Interior view of buildings S-24.  From SE corner looking 332 degrees NNW. - Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 79973118,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/photos/388594pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 14496,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388594p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 122849,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388594pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 299314,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388594pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.az0483.photos.388594p",
+      "mimetype": "application/json",
+      "title": "5. Insignia painted above door noted in photograph AZ-208-3. - Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 79973118,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/photos/388595pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 13379,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388595p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 94193,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388595pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 222809,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388595pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.az0483.photos.388595p",
+      "mimetype": "application/json",
+      "title": "6. Photograph of drawing for building S-24, dated Jan 1963 (Source:  Williams Air Force Base).  Maint. Field hangar building S-24. - Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+      "use": "caption"
+     }
+    ],
+    [
+     {
+      "height": 0,
+      "levels": 1,
+      "mimetype": "image/tiff",
+      "size": 79973118,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/photos/388596pu.tif",
+      "width": 0
+     },
+     {
+      "height": 120,
+      "levels": 1,
+      "mimetype": "image/jpg",
+      "size": 13992,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388596p_150px.jpg",
+      "width": 150
+     },
+     {
+      "height": 513,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 103921,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388596pr.jpg",
+      "width": 640
+     },
+     {
+      "height": 821,
+      "levels": 1,
+      "mimetype": "image/jpeg",
+      "size": 240602,
+      "type": "bw_photos",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388596pv.jpg",
+      "width": 1024
+     },
+     {
+      "aka": "https://www.loc.gov/resource/hhh.az0483.photos.388596p",
+      "mimetype": "application/json",
+      "title": "7. Photograph of drawing for building S-24, dated 26 May 1983 (Source:  Williams Air Force Base).  Reroof hangars, BLDGS. 24 & 27. - Williams Field, Hangar Complex, Hangar S-24, 6001 South Power Road, Mesa, Maricopa County, AZ",
+      "use": "caption"
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0400/az0483/photos/388590p_150px.jpg",
+   "url": "https://www.loc.gov/resource/hhh.az0483.photos"
+  },
+  {
+   "caption": "Data Pages from Survey HABS AZ-208-A ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 845762,
+      "type": "data",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/data/az0483data.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  },
+  {
+   "caption": "Photo Captions from Survey HABS AZ-208-A ",
+   "files": [
+    [
+     {
+      "height": 1,
+      "levels": 1,
+      "mimetype": "application/pdf",
+      "size": 8190,
+      "type": "cap",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/az/az0400/az0483/data/az0483cap.pdf",
+      "width": 1
+     }
+    ]
+   ],
+   "image": "/static/images/original-format/manuscript-mixed-material.svg"
+  }
+ ]
+}

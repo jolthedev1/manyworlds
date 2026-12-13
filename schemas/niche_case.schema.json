@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "NicheScore": {
+      "properties": {
+        "rpm_estimate_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "estimated creator revenue per 1,000 views",
+          "title": "Rpm Estimate Usd"
+        },
+        "demand": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Demand",
+          "type": "number"
+        },
+        "gap": {
+          "description": "how underserved by existing channels",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Gap",
+          "type": "number"
+        },
+        "style_fit": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Style Fit",
+          "type": "number"
+        },
+        "media_availability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Media Availability",
+          "type": "number"
+        },
+        "rights_risk": {
+          "description": "1 = highest risk",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Rights Risk",
+          "type": "number"
+        }
+      },
+      "required": [
+        "demand",
+        "gap",
+        "style_fit",
+        "media_availability",
+        "rights_risk"
+      ],
+      "title": "NicheScore",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "niche": {
+      "title": "Niche",
+      "type": "string"
+    },
+    "angle": {
+      "description": "the gap this channel fills and its twist",
+      "title": "Angle",
+      "type": "string"
+    },
+    "score": {
+      "$ref": "#/$defs/NicheScore"
+    },
+    "benchmark_channels": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Benchmark Channels",
+      "type": "array"
+    },
+    "evidence": {
+      "description": "outlier videos, search data, links",
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "risks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Risks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "niche",
+    "angle",
+    "score"
+  ],
+  "title": "NicheCase",
+  "type": "object"
+}

@@ -1,0 +1,74 @@
+{
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "working_title": {
+      "title": "Working Title",
+      "type": "string"
+    },
+    "premise": {
+      "title": "Premise",
+      "type": "string"
+    },
+    "format": {
+      "description": "deep dive, countdown, what if, timeline, debate ...",
+      "title": "Format",
+      "type": "string"
+    },
+    "demand_score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Demand Score",
+      "type": "number"
+    },
+    "novelty_score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Novelty Score",
+      "type": "number"
+    },
+    "fit_score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Fit Score",
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "angle": {
+      "default": "",
+      "description": "the specific take: whose story, which moment, what twist",
+      "title": "Angle",
+      "type": "string"
+    },
+    "emotional_promise": {
+      "default": "",
+      "description": "one line: what the viewer will feel or realise by the end",
+      "title": "Emotional Promise",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "channel",
+    "working_title",
+    "premise",
+    "format",
+    "demand_score",
+    "novelty_score",
+    "fit_score"
+  ],
+  "title": "IdeaCard",
+  "type": "object"
+}

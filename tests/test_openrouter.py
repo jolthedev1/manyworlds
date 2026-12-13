@@ -1,0 +1,79 @@
+import json
+
+import pytest
+from pydantic import BaseModel
+
+from studio import llm as L
+
+
+class Out(BaseModel):
+    answer: str
+    n: int
+
+
+class Costs:
+    def __init__(self):
+        self.rows = []
+
+    def log(self, **kw):
+        self.rows.append(kw)
+
+
+def reply(content, cost=0.0123, finish="stop"):
+    return {"model": "anthropic/claude-opus-5.5", "choices": [{"message": {"content": content}, "finish_reason": finish}],
+            "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cost": cost}}
+
+
+def test_model_slug_mapping(monkeypatch):
+    assert L.openrouter_model("claude-opus-5-5") == "anthropic/claude-opus-5.5"
+    assert L.openrouter_model("claude-haiku-5-5") == "anthropic/claude-haiku-5.5"
+    assert L.openrouter_model("google/gemini-x") == "google/gemini-x"
+
+
+def test_structured_request_shape_cost_and_web_plugin(tmp_path):
+    sent = []
+    costs = Costs()
+    img = tmp_path / "a.png"
+    img.write_bytes(b"\x89PNG fake")
+    llm = L.OpenRouterLLM(costs, transport=lambda b: sent.append(b) or reply(json.dumps({"answer": "x", "n": 2})))
+    out = llm.structured(system="sys", prompt="p", schema=Out, agent="researcher", video_id="v1",
+                         tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 12}], images=[img])
+    assert out.n == 2
+    b = sent[0]
+    assert b["response_format"]["json_schema"]["strict"] and b["messages"][0] == {"role": "system", "content": "sys"}
+    assert b["plugins"] == [{"id": "web", "max_results": 10}]
+    assert b["messages"][1]["content"][0]["image_url"]["url"].startswith("data:image/png;base64,")
+    assert costs.rows[0]["provider"] == "openrouter" and costs.rows[0]["usd"] == 0.0123
+
+
+def test_validation_retry_then_success():
+    replies = iter([reply("{not json"), reply(json.dumps({"answer": "ok", "n": 1}))])
+    sent = []
+    llm = L.OpenRouterLLM(transport=lambda b: sent.append(b) or next(replies))
+    assert llm.structured(system="s", prompt="p", schema=Out, agent="a").answer == "ok"
+    assert sent[1]["messages"][-1]["role"] == "user" and "failed validation" in sent[1]["messages"][-1]["content"]
+
+
+def test_errors_and_limits():
+    with pytest.raises(RuntimeError, match="max_tokens"):
+        L.OpenRouterLLM(transport=lambda b: reply("", finish="length")).structured(system="s", prompt="p", schema=Out, agent="a")
+    with pytest.raises(RuntimeError, match="OpenRouter error"):
+        L.OpenRouterLLM(transport=lambda b: {"error": {"code": 402}}).structured(system="s", prompt="p", schema=Out, agent="a")
+
+
+def test_provider_switch(monkeypatch):
+    monkeypatch.setenv("STUDIO_LLM_PROVIDER", "openrouter")
+    assert isinstance(L.make_llm(), L.OpenRouterLLM)
+    monkeypatch.setenv("STUDIO_LLM_PROVIDER", "nope")
+    with pytest.raises(ValueError):
+        L.make_llm()
+
+
+def test_strict_schema_keeps_fields_named_like_keywords():
+    class T(BaseModel):
+        title: str
+        format: str = "x"
+        pattern: int = 0
+    s = L.strict_schema(T)
+    assert set(s["properties"]) == {"title", "format", "pattern"} and s["required"] == ["title", "format", "pattern"]
+    assert "title" not in s  # the schema-level metadata keyword is still dropped

@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 198283782,
+    "ns": 6,
+    "title": "File:Cutaway centrifugal compressor jet engine. Lone Star Flight Museum 2002-7-AI-2-20A.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Centrifugal compressors, the blue gizmo on the left, were known from piston engine supercharging, before gas turbine engines were created. Gas turbines used internal combustion (in the red tubes inside the blue tubes)  to generate a high pressure flow that drove the power turbine (yellow bit in the middle) and also exhausted at high velocity, red tube, center right.\n\nNote that the airflow makes a 90 degree turn when it come in, another 90 degree turn across the compressors faces, ANOTHER 90 degree turn from the diffuser outside the compressor to the burner cans running left to right, then a 180 degree turn to enter the burners (red bit in blue tubes) and another 180 degree turn to get to the turbine. Whew! 630 degrees, not counting the 90 degree turn from free air to the compressor intake, presuming the engine is moving to the left.}}\n|date=2017-01-14 17:56:11\n|source=https://www.flickr.com/photos/wbaiv/31532021143/\n|author=Bill Abbott\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{cc-by-4.0}}{{FlickreviewR|status=passed|author=wbaiv|sourceurl=https://flickr.com/photos/9998127@N06/31532021143|archive=|reviewdate=2026-08-28 16:21:42|reviewlicense=cc-by-4.0|reviewer=FlickreviewR 2}}\n\n[[Category:Lone Star Flight Museum]]\n[[Category:Sectioned jet engines]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,2167 @@
+{
+ "pagination": {
+  "current": 1,
+  "first": null,
+  "from": 1,
+  "last": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=runway+lights+night&sp=2",
+  "next": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=runway+lights+night&sp=2",
+  "of": 15,
+  "page_list": [
+   {
+    "number": 1,
+    "url": null
+   },
+   {
+    "number": 2,
+    "url": "https://www.loc.gov/photos/?c=8&fa=online-format:image%7Caccess-restricted:false&fo=json&q=runway+lights+night&sp=2"
+   }
+  ],
+  "perpage": 8,
+  "perpage_options": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "previous": null,
+  "results": "1 - 8",
+  "to": 8,
+  "total": 2
+ },
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.45490/",
+    "file:///natlib/afc2001001/registry/mets/09/loc.natlib.afc2001001.45490.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.45490.xml",
+    "http://www.loc.gov/resource/afc2001001.45490.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.45490.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "davis, richard dale",
+    "stivers school for the arts",
+    "federspiel, bridget m.",
+    "carpenter, jordan",
+    "o'connor, jesse",
+    "ethan brockman"
+   ],
+   "contributor_interviewer": [
+    "carpenter, jordan",
+    "o'connor, jesse",
+    "ethan brockman"
+   ],
+   "contributor_organization": [
+    "stivers school for the arts"
+   ],
+   "contributor_veteran": [
+    "davis, richard dale"
+   ],
+   "description": [
+    "Specialist Four, Army, Vietnam War, 1961-1975 - Dak To, Vietnam; Pleiku, Vietnam; Firebase 14, Vietnam."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:08:34.854Z",
+   "group": [
+    "veterans-mets-02",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.45490/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0454/045490/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0001001/full/pct:100/0/default.jpg#h=319&w=321"
+   ],
+   "index": 1,
+   "item": {
+    "birth_place": "New Vienna, Ohio",
+    "branch": "Army",
+    "caption": "Richard Davis [2005]",
+    "collection_number": "AFC/2001/001/45490",
+    "contributor_names": [
+     "Carpenter, Jordan",
+     "O'Connor, Jesse",
+     "Ethan Brockman",
+     "Davis, Richard Dale",
+     "Federspiel, Bridget M.",
+     "Stivers School for the Arts"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: DVD [1 item] -- Oral history interview (collected 2005-11-05)",
+     "Manuscript: Transcript [1 item] -- Typewritten document (collected 2005)",
+     "Computer File: CD [1 item] -- Multiple types of electronic files (collected 2005-12-27)",
+     "Photograph: Digital print [6 items] -- Photographs (collected 1968-2005)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/09/loc.natlib.afc2001001.45490.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.45490.xml"
+    ],
+    "pow": "Unknown",
+    "rank": "Specialist Four",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army",
+      "entrance_into_service": "Drafted",
+      "highest_rank": "Specialist Four",
+      "location_of_service": "Dak To, Vietnam; Pleiku, Vietnam; Firebase 14, Vietnam",
+      "location_of_service--_country": "Vietnam",
+      "military_status": "veteran",
+      "unit_of_service": "6th Battalion, 14th Field Artillery Regiment; I Field Force, Vietnam",
+      "war_or_conflict": "Vietnam War, 1961-1975"
+     }
+    ],
+    "service_location": "Dak To, Vietnam; Pleiku, Vietnam; Firebase 14, Vietnam",
+    "state_of_residence_at_time_of_collection_donation": "Ohio",
+    "status": "veteran",
+    "subject_headings": [
+     "Davis, Richard Dale",
+     "Vietnam War, 1961-1975 -- Personal Narratives",
+     "United States. Army."
+    ],
+    "unit": "6th Battalion, 14th Field Artillery Regiment; I Field Force, Vietnam",
+    "war": "Vietnam War, 1961-1975"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "ohio",
+    "pleiku, vietnam",
+    "dak to, vietnam",
+    "firebase 14, vietnam"
+   ],
+   "location_home": [
+    "ohio"
+   ],
+   "location_service": [
+    "dak to, vietnam",
+    "pleiku, vietnam",
+    "firebase 14, vietnam"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2007-05-14",
+    "2025-12-16",
+    "afc/2001/001/45490"
+   ],
+   "number_collection": [
+    "afc/2001/001/45490"
+   ],
+   "number_date_created": [
+    "2007-05-14"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "software, e-resource",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 2257,
+     "end": "00:37:37.1",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/mv0001.xml",
+     "height": 480,
+     "id": "id7",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:37:37.1",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.45490.mv0001001/",
+     "uuid": "service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0454/045490/afc2001001_045490_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0454:045490:afc2001001_045490_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 5,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0454:045490:ph0001001/full/pct:100/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.45490.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Davis, Richard Dale",
+   "subject": [
+    "personal narratives",
+    "male",
+    "interview transcript",
+    "6th battalion, 14th field artillery regiment",
+    "army",
+    "davis, richard dale",
+    "drafted",
+    "veteran",
+    "vietnam",
+    "united states. army",
+    "vietnam war, 1961-1975",
+    "i field force, vietnam",
+    "specialist four",
+    "digital print",
+    "14th field artillery regiment",
+    "vietnam war"
+   ],
+   "subject_branch": [
+    "army"
+   ],
+   "subject_conflict": [
+    "vietnam war, 1961-1975"
+   ],
+   "subject_entrance": [
+    "drafted"
+   ],
+   "subject_format": [
+    "interview transcript",
+    "digital print"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "specialist four",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "6th battalion, 14th field artillery regiment",
+    "i field force, vietnam",
+    "14th field artillery regiment",
+    "vietnam"
+   ],
+   "timestamp": "2026-11-30T01:25:49.860Z",
+   "title": "Richard Dale Davis Collection",
+   "url": "https://www.loc.gov/item/afc2001001.45490/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.31049/",
+    "file:///natlib/afc2001001/registry/mets/06/loc.natlib.afc2001001.31049.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.31049.xml",
+    "http://www.loc.gov/resource/afc2001001.31049.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.31049.ph0001001/",
+    "http://www.loc.gov/resource/afc2001001.31049.pm0002001/",
+    "http://www.loc.gov/resource/afc2001001.31049.pm0003001/",
+    "http://www.loc.gov/resource/afc2001001.31049.pm0004001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "peyton, marylyn e.",
+    "arizona state university, sun city life long learning academy, college of human services",
+    "brown, beverly j."
+   ],
+   "contributor_interviewer": [
+    "brown, beverly j."
+   ],
+   "contributor_organization": [
+    "arizona state university, sun city life long learning academy, college of human services"
+   ],
+   "contributor_veteran": [
+    "peyton, marylyn e."
+   ],
+   "date": "1943",
+   "dates": [
+    "[1943 TO 1944]"
+   ],
+   "description": [
+    "WASP (Women Airforce Service Pilots), World War, 1939-1945 - Sweetwater, Texas; Pecos Air Base, Texas."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:05:37.054Z",
+   "group": [
+    "veterans-mets-01",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.31049/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0310/031049/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:25/0/default.jpg#h=393&w=303",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:50/0/default.jpg#h=787&w=607",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:100/0/default.jpg#h=1574&w=1215"
+   ],
+   "index": 2,
+   "item": {
+    "birth_place": "Kansas City, Missouri",
+    "branch": "WASP (Women Airforce Service Pilots)",
+    "caption": "Detail from a studio photo of Marylyn E. Peyton",
+    "collection_number": "AFC/2001/001/31049",
+    "contributor_names": [
+     "Brown, Beverly J.",
+     "Arizona State University, Sun City Life Long Learning Academy, College of Human Services",
+     "Peyton, Marylyn E."
+    ],
+    "gender": "Female",
+    "materials": [
+     "Photograph: Digital print [6 items] -- Photographs (collected 1943-2004)",
+     "Manuscript: Transcript [1 item] -- Transcription of audio recording (collected 2005-05-24)",
+     "Manuscript: Clippings [1 item] --  (collected 1943-12-07)",
+     "Manuscript: Memoir [1 item] --  (collected 2005)",
+     "Manuscript: Military Papers [2 items] --  (collected 1943-1944)",
+     "Audio: Audio Cassette [1 item] -- Oral history interview (collected 2005-05-10)",
+     "Video: DVD [1 item] -- Oral history interview (collected 2005-05-10; 2005-06-27)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/06/loc.natlib.afc2001001.31049.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.31049.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "WASP (Women Airforce Service Pilots)",
+      "dates_of_service": "1943-1944",
+      "entrance_into_service": "Enlisted",
+      "location_of_service": "Sweetwater, Texas; Pecos Air Base, Texas",
+      "location_of_service--_state": "Texas",
+      "military_status": "veteran",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "Sweetwater, Texas; Pecos Air Base, Texas",
+    "state_of_residence_at_time_of_collection_donation": "Arizona",
+    "status": "veteran",
+    "subject_headings": [
+     "Peyton, Marylyn E.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. WASP (Women Airforce Service Pilots)."
+    ],
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "sweetwater, texas",
+    "pecos air base, texas",
+    "arizona"
+   ],
+   "location_home": [
+    "arizona"
+   ],
+   "location_service": [
+    "sweetwater, texas",
+    "pecos air base, texas"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/31049",
+    "2025-12-16",
+    "2005-11-01"
+   ],
+   "number_collection": [
+    "afc/2001/001/31049"
+   ],
+   "number_date_created": [
+    "2005-11-01"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "manuscript/mixed material",
+    "personal narrative",
+    "film, video",
+    "photo, print, drawing",
+    "sound recording"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 4644,
+     "end": "01:17:24.9",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/mv0001.xml",
+     "height": 480,
+     "id": "id11",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 01:17:24.9",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.31049.mv0001001/",
+     "uuid": "service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0310/031049/afc2001001_031049_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0310:031049:afc2001001_031049_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 6,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.31049.ph0001001/"
+    },
+    {
+     "caption": "Letter from Jacqueline Cochran, Director of Women Pilots",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0002001/full/pct:12.5/0/default.jpg",
+     "resource_label": "Official, Letter from Jacqueline Cochran, Director of Women Pilots",
+     "type": "official",
+     "url": "https://www.loc.gov/resource/afc2001001.31049.pm0002001/"
+    },
+    {
+     "caption": "Student pilot report card, \"Best of class\"",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0003001/full/pct:12.5/0/default.jpg",
+     "resource_label": "Official, Student pilot report card, \"Best of class\"",
+     "type": "official",
+     "url": "https://www.loc.gov/resource/afc2001001.31049.pm0003001/"
+    },
+    {
+     "caption": "Untitled memoir",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0310:031049:pm0004001/full/pct:12.5/0/default.jpg",
+     "resource_label": "Memoir, Untitled memoir",
+     "type": "memoir",
+     "url": "https://www.loc.gov/resource/afc2001001.31049.pm0004001/"
+    },
+    {
+     "caption": "Pages from the yearbook of the 2563rd Army Air Forces Base unit, Avenger Field, Sweetwater, Texas [1943]",
+     "resource_label": "Pages from the yearbook of the 2563rd Army Air Forces Base unit, Avenger Field, Sweetwater, Texas [1943]",
+     "type": "other"
+    }
+   ],
+   "shelf_id": "vhp:Peyton, Marylyn E.",
+   "subject": [
+    "personal narratives",
+    "world war, 1939-1945",
+    "enlisted",
+    "interview transcript",
+    "memoirs",
+    "veteran",
+    "white",
+    "united states. wasp (women airforce service pilots)",
+    "wasp (women airforce service pilots)",
+    "world war",
+    "digital print",
+    "peyton, marylyn e.",
+    "female"
+   ],
+   "subject_branch": [
+    "wasp (women airforce service pilots)"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_entrance": [
+    "enlisted"
+   ],
+   "subject_format": [
+    "digital print",
+    "interview transcript",
+    "memoirs"
+   ],
+   "subject_gender": [
+    "female"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "timestamp": "2026-11-30T02:33:53.603Z",
+   "title": "Marylyn E. Peyton Collection",
+   "url": "https://www.loc.gov/item/afc2001001.31049/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.09273/",
+    "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09273.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09273.xml",
+    "http://www.loc.gov/resource/afc2001001.09273.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.09273.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.09273.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.09273.mv0004001/",
+    "http://www.loc.gov/resource/afc2001001.09273.mv0005001/",
+    "http://www.loc.gov/resource/afc2001001.09273.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "swanson, gary w.",
+    "hough, robert j.",
+    "americans remembered, inc",
+    "babcock, robert o."
+   ],
+   "contributor_interviewer": [
+    "swanson, gary w."
+   ],
+   "contributor_organization": [
+    "americans remembered, inc"
+   ],
+   "contributor_veteran": [
+    "hough, robert j."
+   ],
+   "date": "1942",
+   "dates": [
+    "[1942 TO 1945]"
+   ],
+   "description": [
+    "First Lieutenant, Army Air Forces/Corps, World War, 1939-1945 - Pueblo, New Mexico; Albuquerque, New Mexico; Saint Louis, Missouri; Beloit, Wisconsin; Santa Ana, California; Visalia, California; Stockton, California; Chico, California; San Francisco, California; Georgia; Tonopah, Nevada; Hampton, Virginia; Pantelleria, Italy."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:36:16.245Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.09273/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0092/009273/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0092:009273:ph0001001/full/pct:100/0/default.jpg#h=371&w=579"
+   ],
+   "index": 3,
+   "item": {
+    "birth_place": "Fowler, Colorado",
+    "branch": "Army Air Forces/Corps",
+    "caption": "Robert Hough, 2003",
+    "collection_number": "AFC/2001/001/9273",
+    "contributor_names": [
+     "Babcock, Robert O.",
+     "Swanson, Gary W.",
+     "Americans Remembered, Inc.",
+     "Hough, Robert J."
+    ],
+    "gender": "Male",
+    "materials": [
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2013-05-14)",
+     "Video: DVD [1 item] -- Oral history interview (collected 2003-08-28; 1999-12-31)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/01/loc.natlib.afc2001001.09273.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.09273.xml"
+    ],
+    "place": [
+     "United States"
+    ],
+    "pow": "Yes",
+    "rank": "First Lieutenant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army Air Forces/Corps",
+      "dates_of_service": "1942-1945",
+      "entrance_into_service": "Enlisted",
+      "highest_rank": "First Lieutenant",
+      "location_of_service": "Pueblo, New Mexico; Albuquerque, New Mexico; Saint Louis, Missouri; Beloit, Wisconsin; Santa Ana, California; Visalia, California; Stockton, California; Chico, California; San Francisco, California; Georgia; Tonopah, Nevada; Hampton, Virginia; Pantelleria, Italy",
+      "location_of_service--_country": "Mexico; Italy",
+      "location_of_service--_state": "New Mexico; Wisconsin; California; Virginia; Missouri; Nevada",
+      "military_status": "veteran",
+      "prisoner_of_war": "Yes",
+      "unit_of_service": "15th Air Force, 465th Bomb Group, 464th Bomb Squadron",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "Pueblo, New Mexico; Albuquerque, New Mexico; Saint Louis, Missouri; Beloit, Wisconsin; Santa Ana, California; Visalia, California; Stockton, California; Chico, California; San Francisco, California; Georgia; Tonopah, Nevada; Hampton, Virginia; Pantelleria, Italy",
+    "state_of_residence_at_time_of_collection_donation": "Kansas",
+    "status": "veteran",
+    "subject_headings": [
+     "Hough, Robert J.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army Air Forces/Corps.",
+     "Prisoner of War -- United States"
+    ],
+    "unit": "15th Air Force, 465th Bomb Group, 464th Bomb Squadron",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "santa ana, california",
+    "stockton, california",
+    "united states",
+    "visalia, california",
+    "chico, california",
+    "kansas",
+    "saint louis, missouri",
+    "georgia",
+    "albuquerque, new mexico",
+    "tonopah, nevada",
+    "hampton, virginia",
+    "pueblo, new mexico",
+    "beloit, wisconsin",
+    "pantelleria, italy",
+    "san francisco, california"
+   ],
+   "location_home": [
+    "kansas"
+   ],
+   "location_service": [
+    "pueblo, new mexico",
+    "albuquerque, new mexico",
+    "saint louis, missouri",
+    "beloit, wisconsin",
+    "santa ana, california",
+    "visalia, california",
+    "stockton, california",
+    "chico, california",
+    "san francisco, california",
+    "georgia",
+    "tonopah, nevada",
+    "hampton, virginia",
+    "pantelleria, italy"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2004-02-17",
+    "pow",
+    "2025-12-16",
+    "afc/2001/001/9273"
+   ],
+   "number_collection": [
+    "afc/2001/001/9273"
+   ],
+   "number_date_created": [
+    "2004-02-17"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "number_pow": [
+    "pow"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1326,
+     "end": "00:22:06.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0092/009273/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:22:06.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09273.mv0001001/",
+     "uuid": "service:vhp:0092:009273:afc2001001_009273_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009273/afc2001001_009273_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1465,
+     "end": "00:24:25.0",
+     "files": 1,
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:24:25.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09273.mv0002001/",
+     "uuid": "service:vhp:0092:009273:afc2001001_009273_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009273/afc2001001_009273_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1465,
+     "end": "00:24:25.0",
+     "files": 1,
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:24:25.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09273.mv0003001/",
+     "uuid": "service:vhp:0092:009273:afc2001001_009273_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009273/afc2001001_009273_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0004001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1466,
+     "end": "00:24:26.0",
+     "files": 1,
+     "height": 480,
+     "id": "id6",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0004001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0004001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:24:26.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09273.mv0004001/",
+     "uuid": "service:vhp:0092:009273:afc2001001_009273_mv0004001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009273/afc2001001_009273_mv0004001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0004001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0005001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1670,
+     "end": "00:11:47.0",
+     "files": 1,
+     "height": 480,
+     "id": "id7",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0005001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0005001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:11:47.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.09273.mv0005001/",
+     "uuid": "service:vhp:0092:009273:afc2001001_009273_mv0005001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0092/009273/afc2001001_009273_mv0005001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0092:009273:afc2001001_009273_mv0005001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: Robert Hough",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0092:009273:ph0001001/full/pct:100/0/default.jpg",
+     "resource_label": "Photos, [Front]: Robert Hough",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.09273.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Hough, Robert J.",
+   "subject": [
+    "personal narratives",
+    "world war, 1939-1945",
+    "enlisted",
+    "united states. army air forces/corps",
+    "prisoner of war",
+    "united states",
+    "male",
+    "interview transcript",
+    "veteran",
+    "hough, robert j.",
+    "first lieutenant",
+    "15th air force, 465th bomb group, 464th bomb squadron",
+    "464th bomb squadron",
+    "world war",
+    "army air forces/corps"
+   ],
+   "subject_branch": [
+    "army air forces/corps"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_entrance": [
+    "enlisted"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "first lieutenant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "15th air force, 465th bomb group, 464th bomb squadron",
+    "464th bomb squadron"
+   ],
+   "timestamp": "2026-11-30T03:35:52.042Z",
+   "title": "Robert J. Hough Collection",
+   "url": "https://www.loc.gov/item/afc2001001.09273/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.23949/",
+    "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.23949.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.23949.xml",
+    "http://www.loc.gov/resource/afc2001001.23949.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.23949.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.23949.ph0001001/",
+    "http://www.loc.gov/resource/afc2001001.23949.pm0003001/",
+    "http://www.loc.gov/resource/afc2001001.23949.pm0006001/",
+    "http://www.loc.gov/resource/afc2001001.23949.pm0004001/",
+    "http://www.loc.gov/resource/afc2001001.23949.pm0002001/",
+    "http://www.loc.gov/resource/afc2001001.23949.pm0005001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "frum, ellwood lee",
+    "saunders, kelly",
+    "west virginia university school of journalism",
+    "beeson, joel"
+   ],
+   "contributor_interviewer": [
+    "saunders, kelly"
+   ],
+   "contributor_organization": [
+    "west virginia university school of journalism"
+   ],
+   "contributor_veteran": [
+    "frum, ellwood lee"
+   ],
+   "date": "1942",
+   "dates": [
+    "[1942 TO 1945]"
+   ],
+   "description": [
+    "Sergeant, Army Air Forces/Corps, World War, 1939-1945 - England; European Theater."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T18:17:48.698Z",
+   "group": [
+    "veterans-mets-01",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.23949/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0239/023949/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:25/0/default.jpg#h=276&w=426",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:50/0/default.jpg#h=553&w=853",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:100/0/default.jpg#h=1107&w=1707"
+   ],
+   "index": 4,
+   "item": {
+    "birth_place": "Morgantown, West Virginia",
+    "branch": "Army Air Forces/Corps",
+    "caption": "Ellwood Frum in Army Uniform",
+    "collection_number": "AFC/2001/001/23949",
+    "contributor_names": [
+     "West Virginia University School of Journalism",
+     "Saunders, Kelly",
+     "Beeson, Joel",
+     "Frum, Ellwood Lee"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Photograph: Digital print [11 items] -- Photographs (collected unknown)",
+     "Computer File: CD [1 item] -- Electronic file of photograph (collected 2003-10-07)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2003-10-01)",
+     "Manuscript: Correspondence [1 item] -- Handwritten document (collected 1943-07-03)",
+     "Manuscript: Maps [1 item] -- Typewritten document (collected unknown)",
+     "Manuscript: Clippings [1 item] -- Typewritten document (collected unknown)",
+     "Manuscript: Military Papers [1 item] -- Typewritten document (collected 1945-10-11)",
+     "Artifact: Artifact photocopy [1 item] -- Other (collected unknown)",
+     "Video: DVCPRO [2 items] -- Oral history interview (collected 2003-10-01)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.23949.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.23949.xml"
+    ],
+    "pow": "Unknown",
+    "rank": "Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army Air Forces/Corps",
+      "dates_of_service": "1942-1945",
+      "highest_rank": "Sergeant",
+      "location_of_service": "England; European Theater",
+      "military_status": "veteran",
+      "unit_of_service": "100th Bomb Group",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "England; European Theater",
+    "state_of_residence_at_time_of_collection_donation": "West Virginia",
+    "status": "veteran",
+    "subject_headings": [
+     "Frum, Ellwood Lee",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army Air Forces/Corps."
+    ],
+    "unit": "100th Bomb Group",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "england",
+    "european theater",
+    "west virginia"
+   ],
+   "location_home": [
+    "west virginia"
+   ],
+   "location_service": [
+    "england",
+    "european theater"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/23949",
+    "2005-03-03",
+    "2025-12-16"
+   ],
+   "number_collection": [
+    "afc/2001/001/23949"
+   ],
+   "number_date_created": [
+    "2005-03-03"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "manuscript/mixed material",
+    "software, e-resource",
+    "3d object",
+    "personal narrative",
+    "film, video",
+    "photo, print, drawing"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 3560,
+     "end": "00:59:16.6",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/mv0001.xml",
+     "height": 480,
+     "id": "id17",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:59:16.6",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.23949.mv0001001/",
+     "uuid": "service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/afc2001001_023949_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 3116,
+     "end": "00:51:52.7",
+     "files": 1,
+     "height": 480,
+     "id": "id18",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:51:52.7",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.23949.mv0002001/",
+     "uuid": "service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0239/023949/afc2001001_023949_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0239:023949:afc2001001_023949_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 11,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.23949.ph0001001/"
+    },
+    {
+     "caption": "Enlisted Record and Report of Separation",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0003001/full/pct:25/0/default.jpg",
+     "resource_label": "Official, Enlisted Record and Report of Separation",
+     "type": "official",
+     "url": "https://www.loc.gov/resource/afc2001001.23949.pm0003001/"
+    },
+    {
+     "caption": "V-Mail to Mrs. Hazel Densmore [7/3/1943]",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0006001/full/pct:25/0/default.jpg",
+     "resource_label": "Personal, V-Mail to Mrs. Hazel Densmore [7/3/1943]",
+     "type": "personal",
+     "url": "https://www.loc.gov/resource/afc2001001.23949.pm0006001/"
+    },
+    {
+     "caption": "Map of England featuring locations of American bases/staging areas",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0004001/full/pct:25/0/default.jpg",
+     "resource_label": "Map, Map of England featuring locations of American bases/staging areas",
+     "type": "map",
+     "url": "https://www.loc.gov/resource/afc2001001.23949.pm0004001/"
+    },
+    {
+     "caption": "Newsclipping: \"Lt. Cope's badly damaged plane\"",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0002001/full/pct:25/0/default.jpg",
+     "resource_label": "Newsclipping: \"Lt. Cope's badly damaged plane\"",
+     "type": "other",
+     "url": "https://www.loc.gov/resource/afc2001001.23949.pm0002001/"
+    },
+    {
+     "caption": "German paper money",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0239:023949:pm0005001/full/pct:25/0/default.jpg",
+     "resource_label": "German paper money",
+     "type": "other",
+     "url": "https://www.loc.gov/resource/afc2001001.23949.pm0005001/"
+    }
+   ],
+   "shelf_id": "vhp:Frum, Ellwood Lee",
+   "subject": [
+    "personal narratives",
+    "world war, 1939-1945",
+    "male",
+    "united states. army air forces/corps",
+    "interview transcript",
+    "maps",
+    "sergeant",
+    "veteran",
+    "100th bomb group",
+    "personal correspondence",
+    "frum, ellwood lee",
+    "world war",
+    "digital print",
+    "army air forces/corps"
+   ],
+   "subject_branch": [
+    "army air forces/corps"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_format": [
+    "digital print",
+    "interview transcript",
+    "personal correspondence",
+    "maps"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "100th bomb group"
+   ],
+   "timestamp": "2026-11-30T01:14:50.490Z",
+   "title": "Ellwood Lee Frum Collection",
+   "url": "https://www.loc.gov/item/afc2001001.23949/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.01579/",
+    "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.01579.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.01579.xml",
+    "http://www.loc.gov/resource/afc2001001.01579.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.01579.ph0001001/",
+    "http://www.loc.gov/resource/afc2001001.01579.pm0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "va healthcare system, new jersey",
+    "battle, lillie",
+    "holinka, michael",
+    "trebus, robert",
+    "donald l. jeka"
+   ],
+   "contributor_interviewer": [
+    "trebus, robert",
+    "donald l. jeka"
+   ],
+   "contributor_organization": [
+    "va healthcare system, new jersey"
+   ],
+   "contributor_veteran": [
+    "holinka, michael"
+   ],
+   "date": "1942",
+   "dates": [
+    "[1942 TO 1945]"
+   ],
+   "description": [
+    "Staff Sergeant, Army Air Forces/Corps, World War, 1939-1945 - England."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T20:50:13.246Z",
+   "group": [
+    "veterans-mets-00",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.01579/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0015/001579/ph0006001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0015:001579:ph0001001/full/pct:25/0/default.jpg#h=297&w=435",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0015:001579:ph0001001/full/pct:50/0/default.jpg#h=594&w=871",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0015:001579:ph0001001/full/pct:100/0/default.jpg#h=1188&w=1743"
+   ],
+   "index": 5,
+   "item": {
+    "birth_place": "Jersey City, New Jersey",
+    "branch": "Army Air Forces/Corps",
+    "caption": "Michael Holinka, 2002",
+    "collection_number": "AFC/2001/001/1579",
+    "contributor_names": [
+     "Trebus, Robert",
+     "Donald L. Jeka",
+     "Battle, Lillie",
+     "VA Healthcare System, New Jersey",
+     "Holinka, Michael"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: Digital Betacam [1 item] -- Digitized Copy (collected unknown)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2014-09-10)",
+     "Manuscript: Correspondence [1 item] --  (collected 1944)",
+     "Photograph: Photocopy of Photographic Print [5 items] -- Photographs (collected 1942-2002)",
+     "Video: VHS [1 item] -- Oral history interview (collected 2002-05-16)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/00/loc.natlib.afc2001001.01579.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.01579.xml"
+    ],
+    "place": [
+     "United States"
+    ],
+    "pow": "Yes",
+    "rank": "Staff Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army Air Forces/Corps",
+      "dates_of_service": "1942-1945",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "England",
+      "military_status": "veteran",
+      "prisoner_of_war": "Yes",
+      "unit_of_service": "525th Bomb Squadron, 379th Bomb Group, 8th Air Force",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "England",
+    "state_of_residence_at_time_of_collection_donation": "New Jersey",
+    "status": "veteran",
+    "subject_headings": [
+     "Holinka, Michael",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army Air Forces/Corps.",
+     "Prisoner of War -- United States"
+    ],
+    "unit": "525th Bomb Squadron, 379th Bomb Group, 8th Air Force",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "england",
+    "united states",
+    "new jersey"
+   ],
+   "location_home": [
+    "new jersey"
+   ],
+   "location_service": [
+    "england"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/1579",
+    "pow",
+    "2025-12-16",
+    "2002-09-03"
+   ],
+   "number_collection": [
+    "afc/2001/001/1579"
+   ],
+   "number_date_created": [
+    "2002-09-03"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "number_pow": [
+    "pow"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0015:001579:afc2001001_001579_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:09.0",
+     "caption": "Interview / Recording",
+     "duration": 4043,
+     "end": "01:07:22.0",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0015/001579/mv0001.xml",
+     "height": 480,
+     "id": "id9",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0015:001579:afc2001001_001579_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0015:001579:afc2001001_001579_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 01:07:22.0",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.01579.mv0001001/",
+     "uuid": "service:vhp:0015:001579:afc2001001_001579_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0015/001579/afc2001001_001579_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0015:001579:afc2001001_001579_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 6,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0015:001579:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.01579.ph0001001/"
+    },
+    {
+     "caption": "Michael Holinka, letter to Mrs. Josephine Owsianik from Major General N. F. Twining.",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0015:001579:pm0001001/full/pct:12.5/0/default.jpg",
+     "resource_label": "Personal, Michael Holinka, letter to Mrs. Josephine Owsianik from Major General N. F. Twining.",
+     "type": "personal",
+     "url": "https://www.loc.gov/resource/afc2001001.01579.pm0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Holinka, Michael",
+   "subject": [
+    "personal narratives",
+    "world war, 1939-1945",
+    "male",
+    "united states. army air forces/corps",
+    "prisoner of war",
+    "united states",
+    "interview transcript",
+    "veteran",
+    "personal correspondence",
+    "525th bomb squadron, 379th bomb group, 8th air force",
+    "holinka, michael",
+    "world war",
+    "army air forces/corps",
+    "8th air force",
+    "staff sergeant"
+   ],
+   "subject_branch": [
+    "army air forces/corps"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_format": [
+    "interview transcript",
+    "personal correspondence"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_rank": [
+    "staff sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "525th bomb squadron, 379th bomb group, 8th air force",
+    "8th air force"
+   ],
+   "timestamp": "2026-11-30T01:39:31.994Z",
+   "title": "Michael Holinka Collection",
+   "url": "https://www.loc.gov/item/afc2001001.01579/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.79394/",
+    "file:///natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml",
+    "http://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "central connecticut state university",
+    "roberts, arthur edwin",
+    "rogers, owen",
+    "mcguckin, briana"
+   ],
+   "contributor_interviewer": [
+    "rogers, owen"
+   ],
+   "contributor_organization": [
+    "central connecticut state university"
+   ],
+   "contributor_veteran": [
+    "roberts, arthur edwin"
+   ],
+   "date": "1961",
+   "dates": [
+    "[1961 TO 1971]",
+    "[1969 TO 1972]"
+   ],
+   "description": [
+    "Staff Sergeant, Air Force, Vietnam War, 1961-1975 - Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California. Staff Sergeant, Air Force, Cold War - Pennsylvania."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T20:38:48.909Z",
+   "group": [
+    "veterans-mets-03",
+    "veterans-mets"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/afc2001001.79394/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0793/079394/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg#h=332&w=484",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:50/0/default.jpg#h=665&w=969",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:100/0/default.jpg#h=1331&w=1938"
+   ],
+   "index": 6,
+   "item": {
+    "birth_place": "McPherson, Kansas",
+    "blurb": "After being turned down by the Army because he was color blind, Staff Sergeant Arthur E. Roberts enlisted in the Air Force--only to find that many options for specialized service were still out of bounds. Fortunately, in what he describes as a \"fairy godmother moment,\" he was able to train in photography, as it was nearly all done in black and white. This specialty would guide his future career: after spending two years in Japan, he served at Westover Air Force Base in Chicopee, Massachusetts, working twelve-hour shifts in a top secret environment developing film from Corona spy satellites. Transferring to Tan Son Nhut Air Base in Vietnam, he served with a photo reconnaissance unit, processing intelligence photos of North Vietnam, Laos, and Cambodia.",
+    "branch": "Air Force; Air Force",
+    "caption": "Arthur Roberts [detail from video]",
+    "collection_number": "AFC/2001/001/79394",
+    "contributor_names": [
+     "Central Connecticut State University",
+     "Roberts, Arthur Edwin",
+     "McGuckin, Briana",
+     "Rogers, Owen"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: DVD [1 item] -- Oral history interview (collected 2011-07-14)",
+     "Photograph: Digital print [2 items] -- Photographs (collected 2011)",
+     "Manuscript: Military Papers [9 items] -- Typewritten document (collected 1965-1988)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2012-10-12)",
+     "Video: DVD [1 item] -- Reference copy (collected 2011-07-14; 2011-07-18)",
+     "Photograph: Copy photographic print [1 item] -- Photographs (collected unknown)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/15/loc.natlib.afc2001001.79394.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.79394.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "rank": "Staff Sergeant; Staff Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1961-1971",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California",
+      "location_of_service--_state": "California; Colorado; Massachusetts",
+      "military_status": "veteran",
+      "service_history_note": "While in Vietnam the veteran met Pat Sajak, a young Army disc jockey who would go on to host the TV show \"Wheel of Fortune.\"",
+      "unit_of_service": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron",
+      "war_or_conflict": "Vietnam War, 1961-1975"
+     },
+     {
+      "branch_of_service": "Air Force",
+      "dates_of_service": "1969-1972",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "Pennsylvania",
+      "military_status": "veteran",
+      "unit_of_service": "193rd Special Operations Group, Pennsylvania Air National Guard",
+      "war_or_conflict": "Cold War"
+     }
+    ],
+    "service_location": "Lowry Air Force Base, Colorado; Japan; Westover Air Force Base, Massachusetts; Vietnam; Beale Air Force Base, California; also: Pennsylvania",
+    "state_of_residence_at_time_of_collection_donation": "Connecticut",
+    "status": "veteran",
+    "subject_headings": [
+     "Roberts, Arthur Edwin",
+     "Vietnam War, 1961-1975 -- Personal Narratives",
+     "United States. Air Force.",
+     "Cold War -- Personal Narratives",
+     "United States. Air Force."
+    ],
+    "teaser": "\"The first month we did a million feet of film, and it went up from there--that's how many missions we were flying.\" (Video interview, 38:51)",
+    "unit": "6594th Test Squadron; 9th Strategic Wing; 460th Reconnaissance Technician Squadron; 193rd Special Operations Group, Pennsylvania Air National Guard",
+    "war": "Vietnam War, 1961-1975; Cold War"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "lowry air force base, colorado",
+    "westover air force base, massachusetts",
+    "pennsylvania",
+    "beale air force base, california",
+    "japan",
+    "connecticut",
+    "vietnam"
+   ],
+   "location_home": [
+    "connecticut"
+   ],
+   "location_service": [
+    "lowry air force base, colorado",
+    "japan",
+    "westover air force base, massachusetts",
+    "vietnam",
+    "beale air force base, california",
+    "pennsylvania"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "afc/2001/001/79394",
+    "2011-08-26",
+    "2025-06-17"
+   ],
+   "number_collection": [
+    "afc/2001/001/79394"
+   ],
+   "number_date_created": [
+    "2011-08-26"
+   ],
+   "number_date_modified": [
+    "2025-06-17"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "vietnam war: looking back",
+    "veterans history project collection"
+   ],
+   "partof_serving_our_voices": [
+    "vietnam war: looking back"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 5193,
+     "end": "01:26:33.3",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/mv0001.xml",
+     "height": 480,
+     "id": "id2",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 01:26:33.3",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.79394.mv0001001/",
+     "uuid": "service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0793/079394/afc2001001_079394_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0793:079394:afc2001001_079394_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "[Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0793:079394:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, [Front]: Color, Arthur Edwin Roberts the day of his interview for the Veterans History Project at the Simsbury Public Library, Simsbury, Connecticut and photographed by Owen Rogers [7/14/2011]",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.79394.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Roberts, Arthur Edwin",
+   "subject": [
+    "pennsylvania air national guard",
+    "personal narratives",
+    "roberts, arthur edwin",
+    "male",
+    "interview transcript",
+    "9th strategic wing",
+    "460th reconnaissance technician squadron",
+    "veteran",
+    "white",
+    "6594th test squadron",
+    "193rd special operations group, pennsylvania air national guard",
+    "air force",
+    "vietnam war, 1961-1975",
+    "cold war",
+    "digital print",
+    "united states. air force",
+    "vietnam war",
+    "staff sergeant"
+   ],
+   "subject_branch": [
+    "air force"
+   ],
+   "subject_conflict": [
+    "vietnam war, 1961-1975",
+    "cold war"
+   ],
+   "subject_format": [
+    "digital print",
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "staff sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "6594th test squadron",
+    "9th strategic wing",
+    "460th reconnaissance technician squadron",
+    "193rd special operations group, pennsylvania air national guard",
+    "pennsylvania air national guard"
+   ],
+   "timestamp": "2026-11-30T04:02:06.356Z",
+   "title": "Arthur Edwin Roberts Collection",
+   "url": "https://www.loc.gov/item/afc2001001.79394/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.20967/",
+    "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.20967.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.20967.xml",
+    "http://www.loc.gov/resource/afc2001001.20967.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.20967.mv0002001/",
+    "http://www.loc.gov/resource/afc2001001.20967.mv0003001/",
+    "http://www.loc.gov/resource/afc2001001.20967.ph0001001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "weaver, raymond",
+    "wrcb-tv channel 3",
+    "bowen, sarah",
+    "willie, michael lloyd"
+   ],
+   "contributor_interviewer": [
+    "willie, michael lloyd"
+   ],
+   "contributor_organization": [
+    "wrcb-tv channel 3"
+   ],
+   "contributor_veteran": [
+    "weaver, raymond"
+   ],
+   "date": "1962",
+   "dates": [
+    "[1962 TO 1965]"
+   ],
+   "description": [
+    "Specialist, Army, Cold War - Fort Bragg, North Carolina; Santo Domingo, Dominican Republic; Philippines; Fort Gordon, Georgia."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T17:18:00.195Z",
+   "group": [
+    "veterans-mets-01",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.20967/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0209/020967/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0209:020967:ph0001001/full/pct:25/0/default.jpg#h=591&w=401",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0209:020967:ph0001001/full/pct:50/0/default.jpg#h=1183&w=803",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0209:020967:ph0001001/full/pct:100/0/default.jpg#h=2367&w=1607"
+   ],
+   "index": 7,
+   "item": {
+    "birth_place": "Chattanooga, Tennessee",
+    "branch": "Army",
+    "caption": "Raymond Weaver, Joanna, South Carolina [8/1963]",
+    "collection_number": "AFC/2001/001/20967",
+    "contributor_names": [
+     "Willie, Michael Lloyd",
+     "WRCB-TV Channel 3",
+     "Bowen, Sarah",
+     "Weaver, Raymond"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: DVD [1 item] -- Reference copy (collected 2004-05-13; 2010-01-13)",
+     "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2004-05-13)",
+     "Photograph: Photocopy of Photographic Print [2 items] -- Portrait (collected 1963-1966)",
+     "Video: Betacam SP [3 items] -- Oral history interview (collected 2004-05-13)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/04/loc.natlib.afc2001001.20967.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.20967.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "rank": "Specialist",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "battles_campaigns": "Dominican Civil War",
+      "branch_of_service": "Army",
+      "dates_of_service": "1962-1965",
+      "entrance_into_service": "Enlisted",
+      "highest_rank": "Specialist",
+      "location_of_service": "Fort Bragg, North Carolina; Santo Domingo, Dominican Republic; Philippines; Fort Gordon, Georgia",
+      "location_of_service--_country": "Georgia; Dominica; Dominican Republic",
+      "location_of_service--_state": "North Carolina; Georgia",
+      "military_status": "veteran",
+      "unit_of_service": "Headquarters Company, 1st Battalion, 1st Brigade, 504th Infantry Regiment, 82nd Airborne Division",
+      "war_or_conflict": "Cold War"
+     }
+    ],
+    "service_location": "Fort Bragg, North Carolina; Santo Domingo, Dominican Republic; Philippines; Fort Gordon, Georgia",
+    "state_of_residence_at_time_of_collection_donation": "Tennessee",
+    "status": "veteran",
+    "subject_headings": [
+     "Weaver, Raymond",
+     "Cold War -- Personal Narratives",
+     "United States. Army."
+    ],
+    "unit": "Headquarters Company, 1st Battalion, 1st Brigade, 504th Infantry Regiment, 82nd Airborne Division",
+    "war": "Cold War"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "fort bragg, north carolina",
+    "santo domingo, dominican republic",
+    "philippines",
+    "tennessee",
+    "fort gordon, georgia"
+   ],
+   "location_home": [
+    "tennessee"
+   ],
+   "location_service": [
+    "fort bragg, north carolina",
+    "santo domingo, dominican republic",
+    "philippines",
+    "fort gordon, georgia"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2025-12-16",
+    "2005-01-07",
+    "afc/2001/001/20967"
+   ],
+   "number_collection": [
+    "afc/2001/001/20967"
+   ],
+   "number_date_created": [
+    "2005-01-07"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1833,
+     "end": "00:30:33.6",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0209/020967/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:30:33.6",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20967.mv0001001/",
+     "uuid": "service:vhp:0209:020967:afc2001001_020967_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0209/020967/afc2001001_020967_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0002001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1842,
+     "end": "00:30:42.6",
+     "files": 1,
+     "height": 480,
+     "id": "id4",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0002001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0002001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:30:42.6",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20967.mv0002001/",
+     "uuid": "service:vhp:0209:020967:afc2001001_020967_mv0002001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0209/020967/afc2001001_020967_mv0002001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0002001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0003001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1626,
+     "end": "00:27:06.8",
+     "files": 1,
+     "height": 480,
+     "id": "id5",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0003001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0003001_640x480_800/info.json",
+     "resource_label": "Video, Interview / Recording, 00:27:06.8",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.20967.mv0003001/",
+     "uuid": "service:vhp:0209:020967:afc2001001_020967_mv0003001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0209/020967/afc2001001_020967_mv0003001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0209:020967:afc2001001_020967_mv0003001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Photo Album",
+     "files": 2,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0209:020967:ph0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Photos, Photo Album",
+     "type": "photos",
+     "url": "https://www.loc.gov/resource/afc2001001.20967.ph0001001/"
+    }
+   ],
+   "shelf_id": "vhp:Weaver, Raymond",
+   "subject": [
+    "personal narratives",
+    "male",
+    "enlisted",
+    "interview transcript",
+    "headquarters company, 1st battalion, 1st brigade, 504th infantry regiment, 82nd airborne division",
+    "dominican civil war",
+    "army",
+    "veteran",
+    "white",
+    "82nd airborne division",
+    "weaver, raymond",
+    "specialist",
+    "united states. army",
+    "cold war"
+   ],
+   "subject_battles": [
+    "dominican civil war"
+   ],
+   "subject_branch": [
+    "army"
+   ],
+   "subject_conflict": [
+    "cold war"
+   ],
+   "subject_entrance": [
+    "enlisted"
+   ],
+   "subject_format": [
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "specialist",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "headquarters company, 1st battalion, 1st brigade, 504th infantry regiment, 82nd airborne division",
+    "82nd airborne division"
+   ],
+   "timestamp": "2026-11-30T00:55:10.166Z",
+   "title": "Raymond Weaver Collection",
+   "url": "https://www.loc.gov/item/afc2001001.20967/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://www.loc.gov/item/afc2001001.38025/",
+    "file:///natlib/afc2001001/registry/mets/07/loc.natlib.afc2001001.38025.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.38025.xml",
+    "http://www.loc.gov/resource/afc2001001.38025.mv0001001/",
+    "http://www.loc.gov/resource/afc2001001.38025.pm0001001/",
+    "http://www.loc.gov/resource/afc2001001.38025.pm0003001/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "lausanne collegiate school",
+    "vaddadi, sameer",
+    "witt, gary",
+    "armour, benjamin j."
+   ],
+   "contributor_interviewer": [
+    "vaddadi, sameer"
+   ],
+   "contributor_organization": [
+    "lausanne collegiate school"
+   ],
+   "contributor_veteran": [
+    "armour, benjamin j."
+   ],
+   "date": "1943",
+   "dates": [
+    "[1943 TO 1945]"
+   ],
+   "description": [
+    "Staff Sergeant, Army, World War, 1939-1945 - Fort Hood, Texas; Korea; Da Nang, Vietnam."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-29T18:59:23.690Z",
+   "group": [
+    "veterans-mets-01",
+    "veterans-mets"
+   ],
+   "hassegments": true,
+   "id": "http://www.loc.gov/item/afc2001001.38025/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/vhp/0380/038025/ph0001001i.jpg",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0380:038025:pm0001001/full/pct:25/0/default.jpg#h=474&w=467",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0380:038025:pm0001001/full/pct:50/0/default.jpg#h=948&w=935",
+    "https://tile.loc.gov/image-services/iiif/service:vhp:0380:038025:pm0001001/full/pct:100/0/default.jpg#h=1896&w=1870"
+   ],
+   "index": 8,
+   "item": {
+    "birth_place": "Shelby County, Tennessee",
+    "branch": "Army",
+    "caption": "Benjamin Armour [detail from video]",
+    "collection_number": "AFC/2001/001/38025",
+    "contributor_names": [
+     "Witt, Gary",
+     "Lausanne Collegiate School",
+     "Armour, Benjamin J.",
+     "Vaddadi, Sameer"
+    ],
+    "gender": "Male",
+    "materials": [
+     "Video: DVD [1 item] -- Oral history interview (collected 2003-11-14; 2003-12-31)",
+     "Manuscript: Biography [1 item] -- Typewritten document (collected unknown)",
+     "Manuscript: Creative works [1 item] -- Typewritten document (collected unknown)",
+     "Manuscript: Unit histories [1 item] -- Typewritten document (collected unknown)",
+     "Photograph: Copy photographic print [3 items] -- Photographs (collected 1945-03)",
+     "Manuscript: Transcript [1 item] -- Typewritten document (collected 2004-09-25)"
+    ],
+    "other_formats": [
+     "file:///natlib/afc2001001/registry/mets/07/loc.natlib.afc2001001.38025.xml",
+     "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.38025.xml"
+    ],
+    "pow": "Unknown",
+    "race": "White",
+    "rank": "Staff Sergeant",
+    "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+    "service_history": [
+     {
+      "branch_of_service": "Army",
+      "dates_of_service": "1943-1945",
+      "highest_rank": "Staff Sergeant",
+      "location_of_service": "Fort Hood, Texas; Korea; Da Nang, Vietnam",
+      "location_of_service--_country": "Vietnam",
+      "location_of_service--_state": "Texas",
+      "military_status": "veteran",
+      "unit_of_service": "661st Tank Destroyer Battalion, 69th Division, 1st Army",
+      "war_or_conflict": "World War, 1939-1945"
+     }
+    ],
+    "service_location": "Fort Hood, Texas; Korea; Da Nang, Vietnam",
+    "state_of_residence_at_time_of_collection_donation": "Tennessee",
+    "status": "veteran",
+    "subject_headings": [
+     "Armour, Benjamin J.",
+     "World War, 1939-1945 -- Personal Narratives",
+     "United States. Army."
+    ],
+    "unit": "661st Tank Destroyer Battalion, 69th Division, 1st Army",
+    "war": "World War, 1939-1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "korea",
+    "da nang, vietnam",
+    "fort hood, texas",
+    "tennessee"
+   ],
+   "location_home": [
+    "tennessee"
+   ],
+   "location_service": [
+    "fort hood, texas",
+    "korea",
+    "da nang, vietnam"
+   ],
+   "method": "mets_filesec",
+   "mime_type": [
+    "text/xml",
+    "video/mp4",
+    "image/jpeg",
+    "image/jp2"
+   ],
+   "number": [
+    "2025-12-16",
+    "afc/2001/001/38025",
+    "2006-05-26"
+   ],
+   "number_collection": [
+    "afc/2001/001/38025"
+   ],
+   "number_date_created": [
+    "2006-05-26"
+   ],
+   "number_date_modified": [
+    "2025-12-16"
+   ],
+   "online_format": [
+    "online text",
+    "video",
+    "image"
+   ],
+   "original_format": [
+    "film, video",
+    "photo, print, drawing",
+    "personal narrative",
+    "manuscript/mixed material"
+   ],
+   "partof": [
+    "american folklife center",
+    "veterans history project collection"
+   ],
+   "resources": [
+    {
+     "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0380:038025:afc2001001_038025_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+     "begin": "00:00:00.0",
+     "caption": "Interview / Recording",
+     "duration": 1576,
+     "end": "00:26:16.7",
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0380/038025/mv0001.xml",
+     "height": 480,
+     "id": "id3",
+     "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0380:038025:afc2001001_038025_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0380:038025:afc2001001_038025_mv0001001_640x480_800/info.json",
+     "resource_label": "Video with Transcript, Interview / Recording, 00:26:16.7",
+     "type": "video",
+     "url": "https://www.loc.gov/resource/afc2001001.38025.mv0001001/",
+     "uuid": "service:vhp:0380:038025:afc2001001_038025_mv0001001_640x480_800",
+     "video": "https://tile.loc.gov/storage-services/service/vhp/0380/038025/afc2001001_038025_mv0001001_640x480_800.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0380:038025:afc2001001_038025_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+     "width": 640
+    },
+    {
+     "caption": "Unit history - Combat Chronicle, 69th Infantry Division",
+     "files": 1,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0380:038025:pm0001001/full/pct:25/0/default.jpg",
+     "resource_label": "Unit history - Combat Chronicle, 69th Infantry Division",
+     "type": "other",
+     "url": "https://www.loc.gov/resource/afc2001001.38025.pm0001001/"
+    },
+    {
+     "caption": "Benjamin J. Armour, Jr., Military Career Synopsis",
+     "files": 3,
+     "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0380:038025:pm0003001/full/pct:12.5/0/default.jpg",
+     "resource_label": "Benjamin J. Armour, Jr., Military Career Synopsis",
+     "type": "other",
+     "url": "https://www.loc.gov/resource/afc2001001.38025.pm0003001/"
+    }
+   ],
+   "shelf_id": "vhp:Armour, Benjamin J.",
+   "subject": [
+    "personal narratives",
+    "world war, 1939-1945",
+    "male",
+    "interview transcript",
+    "creative works",
+    "1st army",
+    "army",
+    "veteran",
+    "661st tank destroyer battalion, 69th division, 1st army",
+    "white",
+    "united states. army",
+    "armour, benjamin j.",
+    "world war",
+    "unit histories",
+    "staff sergeant"
+   ],
+   "subject_branch": [
+    "army"
+   ],
+   "subject_conflict": [
+    "world war, 1939-1945"
+   ],
+   "subject_format": [
+    "creative works",
+    "unit histories",
+    "interview transcript"
+   ],
+   "subject_gender": [
+    "male"
+   ],
+   "subject_race": [
+    "white"
+   ],
+   "subject_rank": [
+    "staff sergeant",
+    "veteran"
+   ],
+   "subject_status": [
+    "veteran"
+   ],
+   "subject_unit": [
+    "661st tank destroyer battalion, 69th division, 1st army",
+    "1st army"
+   ],
+   "timestamp": "2026-11-30T03:26:28.784Z",
+   "title": "Benjamin J. Armour Collection",
+   "url": "https://www.loc.gov/item/afc2001001.38025/"
+  }
+ ]
+}

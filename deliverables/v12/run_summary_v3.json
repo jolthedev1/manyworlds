@@ -1,0 +1,5170 @@
+{
+  "video": "/home/user/studio/runs/airlines_v3/videos/biz-0001/biz-0001.mp4",
+  "contact_sheet": "/home/user/studio/runs/airlines_v3/videos/biz-0001/contact_sheet.jpg",
+  "contact_sheet_beats": "/home/user/studio/runs/airlines_v3/videos/biz-0001/contact_sheet_beats.jpg",
+  "captions_srt": "/home/user/studio/runs/airlines_v3/videos/biz-0001/captions.srt",
+  "duration_s": 86.58,
+  "beats": 31,
+  "voice": {
+    "provider": "espeak-ng",
+    "method": "espeak-ng:line+syllable-weight",
+    "test_only": true
+  },
+  "qc_passed": false,
+  "qc_issues": [
+    {
+      "check": "source_mix",
+      "severity": "major",
+      "message": "real B-roll is 17% of runtime (target 40%-55%)",
+      "send_back_to": "shot_list",
+      "beat_id": null,
+      "at_seconds": null
+    },
+    {
+      "check": "source_mix",
+      "severity": "major",
+      "message": "AI stills + video is 64% of runtime (target 20%-35%)",
+      "send_back_to": "shot_list",
+      "beat_id": null,
+      "at_seconds": null
+    },
+    {
+      "check": "licence_review",
+      "severity": "minor",
+      "message": "c03: loc: Balthazar Korab Studios, Ltd - LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence); licence is a lead: verify on the source page before publishing",
+      "send_back_to": "assets",
+      "beat_id": null,
+      "at_seconds": null
+    },
+    {
+      "check": "licence_review",
+      "severity": "minor",
+      "message": "c04: loc: Harris & Ewing - LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence); licence is a lead: verify on the source page before publishing",
+      "send_back_to": "assets",
+      "beat_id": null,
+      "at_seconds": null
+    },
+    {
+      "check": "licence_review",
+      "severity": "minor",
+      "message": "s01: nasa: NASA - NASA media guidelines: generally not copyrighted; check for third-party credit, NASA insignia and identifiable people; licence is a lead: verify on the source page before publishing",
+      "send_back_to": "assets",
+      "beat_id": null,
+      "at_seconds": null
+    },
+    {
+      "check": "licence_review",
+      "severity": "minor",
+      "message": "s02: loc: Mcnally, Joe - LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence); licence is a lead: verify on the source page before publishing",
+      "send_back_to": "assets",
+      "beat_id": null,
+      "at_seconds": null
+    },
+    {
+      "check": "licence_review",
+      "severity": "minor",
+      "message": "m01: loc: Beard, Daniel Carter - LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence); licence is a lead: verify on the source page before publishing",
+      "send_back_to": "assets",
+      "beat_id": null,
+      "at_seconds": null
+    },
+    {
+      "check": "licence_review",
+      "severity": "minor",
+      "message": "e07 backdrop: nasa: (NASA/Scott Andrews) - NASA media guidelines: generally not copyrighted; check for third-party credit, NASA insignia and identifiable people; licence is a lead: verify on the source page before publishing",
+      "send_back_to": "assets",
+      "beat_id": null,
+      "at_seconds": null
+    },
+    {
+      "check": "attribution",
+      "severity": "minor",
+      "message": "e01: credit in description: \"Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2)\" by Bill Abbott, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+      "send_back_to": "assets",
+      "beat_id": null,
+      "at_seconds": null
+    }
+  ],
+  "qc_metrics": {
+    "duration_s": 86.571,
+    "lufs": -14.38,
+    "true_peak": -0.96,
+    "visual_changes_per_min": 29.8,
+    "share_text_card": 0.0,
+    "share_graphic": 0.186,
+    "share_composited_graphic": 0.186,
+    "share_real_media": 0.172,
+    "share_stylized": 0.642,
+    "slide_frame_share": 0.012,
+    "dead_frames": 2.0,
+    "dead_runs": 2.0,
+    "longest_dead_s": 0.25,
+    "mix_real_broll": 0.172,
+    "mix_ai": 0.642,
+    "mix_ai_video": 0.093,
+    "mix_graphics": 0.186,
+    "mix_text_card": 0.0,
+    "planned_ai_video": 0.093,
+    "planned_real_broll": 0.506,
+    "planned_evidence": 0.145,
+    "planned_ai_still": 0.215,
+    "planned_graphic": 0.041,
+    "sourced_assets": 8.0,
+    "licences_to_verify": 6.0,
+    "credits_required": 1.0,
+    "relevance_mean": -1.0
+  },
+  "relevance_run": false,
+  "watchability": "not run (needs credentials and reference videos)",
+  "sound": {
+    "music": [
+      [
+        "tense",
+        0.0,
+        15.39
+      ],
+      [
+        "tense",
+        15.39,
+        27.39
+      ],
+      [
+        "curious",
+        27.39,
+        34.56
+      ],
+      [
+        "reveal",
+        34.56,
+        47.0
+      ],
+      [
+        "drive",
+        47.0,
+        65.84
+      ],
+      [
+        "resolve",
+        65.84,
+        86.58
+      ]
+    ],
+    "sfx": [
+      [
+        "whoosh",
+        1.73,
+        "c02 crossfade"
+      ],
+      [
+        "whoosh",
+        9.53,
+        "c04 crossfade"
+      ],
+      [
+        "riser",
+        12.99,
+        "into act stakes"
+      ],
+      [
+        "whoosh",
+        15.14,
+        "s01 whip"
+      ],
+      [
+        "sub_drop",
+        15.39,
+        "act stakes lands"
+      ],
+      [
+        "riser",
+        24.99,
+        "into act mystery"
+      ],
+      [
+        "sub_drop",
+        27.39,
+        "act mystery lands"
+      ],
+      [
+        "riser",
+        32.16,
+        "into act reveal"
+      ],
+      [
+        "sub_drop",
+        34.56,
+        "act reveal lands"
+      ],
+      [
+        "hit",
+        42.06,
+        "r02 reveal"
+      ],
+      [
+        "riser",
+        44.6,
+        "into act escalation"
+      ],
+      [
+        "hit",
+        45.78,
+        "r03 reveal"
+      ],
+      [
+        "sub_drop",
+        47.0,
+        "act escalation lands"
+      ],
+      [
+        "whoosh",
+        49.68,
+        "e04 whip"
+      ],
+      [
+        "whoosh",
+        58.51,
+        "e07a crossfade"
+      ],
+      [
+        "riser",
+        63.44,
+        "into act payoff"
+      ],
+      [
+        "whoosh",
+        65.59,
+        "p01 crossfade"
+      ],
+      [
+        "sub_drop",
+        65.84,
+        "act payoff lands"
+      ],
+      [
+        "hit",
+        73.34,
+        "p03 reveal"
+      ],
+      [
+        "whoosh",
+        76.63,
+        "p04 crossfade"
+      ],
+      [
+        "hit",
+        82.37,
+        "x02 reveal"
+      ]
+    ],
+    "silences": [
+      [
+        33.8,
+        35.37
+      ]
+    ]
+  },
+  "cost_usd": 0.0,
+  "cost_breakdown": [
+    {
+      "agent": "generation",
+      "provider": "placeholder",
+      "model": "stand-in-plate-horizon",
+      "unit": "image",
+      "quantity": 17.0,
+      "usd": 0.0,
+      "calls": 17
+    },
+    {
+      "agent": "generation",
+      "provider": "placeholder",
+      "model": "stand-in-plate-interior",
+      "unit": "image",
+      "quantity": 6.0,
+      "usd": 0.0,
+      "calls": 6
+    },
+    {
+      "agent": "sourcing",
+      "provider": "loc",
+      "model": "public_domain",
+      "unit": "asset",
+      "quantity": 4.0,
+      "usd": 0.0,
+      "calls": 4
+    },
+    {
+      "agent": "sourcing",
+      "provider": "nasa",
+      "model": "public_domain",
+      "unit": "asset",
+      "quantity": 2.0,
+      "usd": 0.0,
+      "calls": 2
+    },
+    {
+      "agent": "sourcing",
+      "provider": "wikimedia",
+      "model": "cc0",
+      "unit": "asset",
+      "quantity": 1.0,
+      "usd": 0.0,
+      "calls": 1
+    },
+    {
+      "agent": "sourcing",
+      "provider": "wikimedia",
+      "model": "cc_by_sa",
+      "unit": "asset",
+      "quantity": 1.0,
+      "usd": 0.0,
+      "calls": 1
+    },
+    {
+      "agent": "voice_director",
+      "provider": "espeak-ng",
+      "model": "espeak-ng-en-us",
+      "unit": "seconds",
+      "quantity": 86.58,
+      "usd": 0.0,
+      "calls": 1
+    }
+  ],
+  "route": {
+    "est_usd": 0.0,
+    "downgraded": [
+      "c01",
+      "m02",
+      "r01"
+    ],
+    "reasons": {
+      "c01": "no video provider: still + parallax",
+      "m02": "no video provider: still + parallax",
+      "r01": "no video provider: still + parallax"
+    }
+  },
+  "cost_by_category": {
+    "ai_stills": 0.0,
+    "stock_media": 0.0,
+    "voice": 0.0,
+    "total": 0.0
+  },
+  "fallbacks": [
+    {
+      "beat": "c02",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: no candidate could be confirmed and downloaded (off-topic x3, licence not confirmed x1, portrait x1)"
+    },
+    {
+      "beat": "s03",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: no candidate could be confirmed and downloaded (licence not confirmed x13, off-topic x5, download failed x5)"
+    },
+    {
+      "beat": "s04",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: all 18 candidates rejected (off-topic x10, licence not confirmed x6, portrait x1); best match scored intent 0.24 (\"Engineers Work on Lunar Trailblazer's HVM\u00b3 Imaging\")"
+    },
+    {
+      "beat": "e03",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: no results from any source"
+    },
+    {
+      "beat": "e04",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: no candidate could be confirmed and downloaded (licence not confirmed x15, off-topic x5, portrait x3)"
+    },
+    {
+      "beat": "e06",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: no candidate could be confirmed and downloaded (licence not confirmed x13, off-topic x9, portrait x2)"
+    },
+    {
+      "beat": "e07a",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: no candidate could be confirmed and downloaded (licence check failed x4, download failed x4, off-topic x3)"
+    },
+    {
+      "beat": "p02",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: all 33 candidates rejected (licence not confirmed x16, off-topic x10, blurry preview x3); best match scored intent 0.34 ('KSC-06pd2701')"
+    },
+    {
+      "beat": "p04",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: no candidate could be confirmed and downloaded (licence not confirmed x11, off-topic x7, download failed x5)"
+    },
+    {
+      "beat": "x01",
+      "from": "stock",
+      "to": "ai_still",
+      "reason": "sourcing: no candidate could be confirmed and downloaded (licence not confirmed x7, off-topic x3, blurry preview x1)"
+    }
+  ],
+  "needs_review": {},
+  "sourcing": {
+    "enabled": true,
+    "sources": [
+      "wikimedia",
+      "loc",
+      "nasa",
+      "archive"
+    ],
+    "skipped_sources": {
+      "pexels": "pexels: PEXELS_API_KEY not set (free key: https://www.pexels.com/api/)",
+      "pixabay": "pixabay: PIXABAY_API_KEY not set (free key: https://pixabay.com/api/docs/)"
+    },
+    "http": "cache",
+    "outcomes": [
+      {
+        "beat_id": "c02",
+        "status": "failed",
+        "reason": "no candidate could be confirmed and downloaded (off-topic x3, licence not confirmed x1, portrait x1)",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "airliners desert airfield",
+          "parked airliners dusk desert storage",
+          "airliners desert dusk",
+          "aerial view airliners desert"
+        ],
+        "candidates_seen": 6,
+        "candidates_reviewed": 5,
+        "rejections": {
+          "licence not confirmed": 1,
+          "portrait": 1,
+          "off-topic": 3,
+          "download failed": 1
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:NASA's Shuttle Carrier Aircraft 905 (front) and 911 (rear).jpg",
+            "title": "NASA's Shuttle Carrier Aircraft 905 (front) and 911 (rear)",
+            "total": 0.8874,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.812,
+              "era_place": 0.9,
+              "style": 0.776,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Boeing KC-135A Stratotanker.jpg",
+            "title": "Boeing KC-135A Stratotanker",
+            "total": 0.7153,
+            "rejected": "off-topic (intent 0.34)",
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.338,
+              "era_place": 0.9,
+              "style": 0.951,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Museum of Flight, Scotland (50977438486).jpg",
+            "title": "Museum of Flight, Scotland (50977438486)",
+            "total": 0.6982,
+            "rejected": "off-topic (intent 0.33)",
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.325,
+              "era_place": 0.9,
+              "style": 0.832,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Chimborazo 2022-12-05.jpg",
+            "title": "Chimborazo 2022-12-05",
+            "total": 0.6874,
+            "rejected": "off-topic (intent 0.33)",
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.325,
+              "era_place": 0.9,
+              "style": 0.724,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Endeavour after STS-126 on SCA over Mojave from above.jpg",
+            "title": "Endeavour after STS-126 on SCA over Mojave from above",
+            "total": 0.0,
+            "rejected": "portrait",
+            "kind": "photo",
+            "score": null
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 6,
+            "license_rejected": 1,
+            "previews": 5,
+            "tech_rejected": 1,
+            "ranked": 1,
+            "won": 0,
+            "errors": [
+              "HttpError: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 26.6
+      },
+      {
+        "beat_id": "c03",
+        "status": "sourced",
+        "reason": "best of 14 reviewed (heuristic)",
+        "path": "library/sourced/loc/2021637349.jpg",
+        "candidate": {
+          "provider": "loc",
+          "provider_id": "2021637349",
+          "kind": "photo",
+          "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Exterior]. [Arches]. [Night view]",
+          "description": "1 photograph : color transparency ; film width 35mm (slide format)",
+          "tags": [
+            "ma\u1e6d\u0101r al-malik \u02bbabd al-\u02bbaz\u012bz al-dawl\u012b",
+            "dhahran",
+            "night photographs",
+            "slides",
+            "architectural photographs",
+            "saudi arabia",
+            "color",
+            "pointed arches",
+            "airport terminals"
+          ],
+          "page_url": "https://www.loc.gov/item/2021637349/",
+          "preview_url": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448r.jpg",
+          "download_url": "https://tile.loc.gov/storage-services/service/pnp/ds/14400/14448v.jpg",
+          "width": 1024,
+          "height": 727,
+          "duration": null,
+          "date": "1961-01-01",
+          "creator": "Balthazar Korab Studios, Ltd",
+          "creator_url": null,
+          "license_type": "public_domain",
+          "license_name": "No known restrictions on publication (LOC)",
+          "license_url": "https://hdl.loc.gov/loc.pnp/res.598.kora",
+          "terms_url": "https://www.loc.gov/legal/understanding-copyright/",
+          "license_status": "lead",
+          "license_note": "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence)",
+          "attribution_text": "Library of Congress, Prints & Photographs Division, LC-DIG-ds-14448 (digital file from original)",
+          "restrictions": [],
+          "query": "airport terminal night",
+          "extra": {
+            "item_url": "https://www.loc.gov/item/2021637349/",
+            "reproduction_number": "LC-DIG-ds-14448 (digital file from original)"
+          }
+        },
+        "score": 0.8136,
+        "method": "heuristic",
+        "queries": [
+          "empty airport terminal night dark departure",
+          "empty terminal night dark departure",
+          "airport terminal departure",
+          "airport terminal night"
+        ],
+        "candidates_seen": 44,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 8,
+          "too small (863px wide)": 1,
+          "blurry preview": 2,
+          "too small (1080px wide)": 1,
+          "off-topic": 5,
+          "download failed": 1,
+          "licence check failed": 1
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Eva Air Taipei Taoyuan Airport TPE 23L departure B777-300ER by Don Ramey Logan.webm",
+            "title": "Eva Air Taipei Taoyuan Airport TPE 23L departure B777-300ER by Don Ramey Logan",
+            "total": 0.9541,
+            "rejected": null,
+            "kind": "video",
+            "score": {
+              "index": 0,
+              "intent": 0.844,
+              "era_place": 0.9,
+              "style": 0.815,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Split-Flap Display at Changi Airport Terminal 2 - October 2023.webm",
+            "title": "Split-Flap Display at Changi Airport Terminal 2 - October 2023",
+            "total": 0.8715,
+            "rejected": null,
+            "kind": "video",
+            "score": {
+              "index": 4,
+              "intent": 0.644,
+              "era_place": 0.9,
+              "style": 0.789,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2021637349",
+            "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Exterior]. [Arches]. [Night ",
+            "total": 0.8136,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.812,
+              "era_place": 0.9,
+              "style": 0.758,
+              "quality": 0.64,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2021637337",
+            "title": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Royal Reception Pavilion]. [",
+            "total": 0.8082,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.812,
+              "era_place": 0.9,
+              "style": 0.704,
+              "quality": 0.64,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2021641114",
+            "title": "[British Prime Minister Winston Churchill coming down the steps of an airplane d",
+            "total": 0.7005,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 9,
+              "intent": 0.531,
+              "era_place": 0.9,
+              "style": 0.751,
+              "quality": 0.64,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Commencement of international flights and ABF operations at Canberra Airport.webm",
+            "title": "Commencement of international flights and ABF operations at Canberra Airport",
+            "total": 0.7852,
+            "rejected": "off-topic (intent 0.47)",
+            "kind": "video",
+            "score": {
+              "index": 8,
+              "intent": 0.475,
+              "era_place": 0.9,
+              "style": 0.602,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 22,
+            "license_rejected": 0,
+            "previews": 4,
+            "tech_rejected": 1,
+            "ranked": 2,
+            "won": 0,
+            "errors": [
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "confirm_license: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php"
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 15,
+            "license_rejected": 8,
+            "previews": 4,
+            "tech_rejected": 1,
+            "ranked": 3,
+            "won": 1,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 2,
+            "license_rejected": 0,
+            "previews": 2,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 8,
+            "license_rejected": 0,
+            "previews": 4,
+            "tech_rejected": 2,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 31.35
+      },
+      {
+        "beat_id": "c04",
+        "status": "sourced",
+        "reason": "best of 14 reviewed (heuristic)",
+        "path": "library/sourced/loc/2016878447.jpg",
+        "candidate": {
+          "provider": "loc",
+          "provider_id": "2016878447",
+          "kind": "photo",
+          "title": "The Mikado's representative, Washington, D.C., September 11. Mr. and Mrs. Hiromitsu Yanagihara, Captain of the Imperial Japanese Navy and Inspector-in-Chief of the Naval Inspectors office snapped at the World Power Conference Banquet at Union Station last night",
+          "description": "1 negative : glass ; 4 x 5 in. or smaller",
+          "tags": [
+            "glass negatives",
+            "district of columbia",
+            "united states",
+            "washington (d.c.)"
+          ],
+          "page_url": "https://www.loc.gov/item/2016878447/",
+          "preview_url": "https://tile.loc.gov/storage-services/service/pnp/hec/33700/33744r.jpg",
+          "download_url": "https://tile.loc.gov/storage-services/service/pnp/hec/33700/33744v.jpg",
+          "width": 1024,
+          "height": 793,
+          "duration": null,
+          "date": "1936-01-01",
+          "creator": "Harris & Ewing",
+          "creator_url": null,
+          "license_type": "public_domain",
+          "license_name": "No known restrictions on publication (LOC)",
+          "license_url": "https://www.loc.gov/rr/print/res/140_harr.html",
+          "terms_url": "https://www.loc.gov/legal/understanding-copyright/",
+          "license_status": "lead",
+          "license_note": "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence)",
+          "attribution_text": "Library of Congress, Prints & Photographs Division, LC-DIG-hec-33744 (digital file from original negative)",
+          "restrictions": [],
+          "query": "glass office night",
+          "extra": {
+            "item_url": "https://www.loc.gov/item/2016878447/",
+            "reproduction_number": "LC-DIG-hec-33744 (digital file from original negative)"
+          }
+        },
+        "score": 0.837,
+        "method": "heuristic",
+        "queries": [
+          "glass office towers night trading floor",
+          "glass towers night trading floor",
+          "glass office towers",
+          "glass office night"
+        ],
+        "candidates_seen": 52,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 8,
+          "too small (815px wide)": 2,
+          "blurry preview": 1,
+          "too small (712px wide)": 1,
+          "off-topic": 4,
+          "download failed": 3
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Illuminated white and purple facade of the office building Rohm Semiconductor in Kyoto, Japan.jpg",
+            "title": "Illuminated white and purple facade of the office building Rohm Semiconductor in",
+            "total": 0.919,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.844,
+              "era_place": 0.9,
+              "style": 0.964,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:M\u00fcnster, LVM -- 2017 -- 6351-7.jpg",
+            "title": "M\u00fcnster, LVM -- 2017 -- 6351-7",
+            "total": 0.9021,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.812,
+              "era_place": 0.9,
+              "style": 0.923,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:HK TST \u6e2f\u5a01\u5927\u5ec8 The Gateway entrance lobby interior night Sept-2013 glass door.JPG",
+            "title": "HK TST \u6e2f\u5a01\u5927\u5ec8 The Gateway entrance lobby interior night Sept-2013 glass door",
+            "total": 0.8891,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.812,
+              "era_place": 0.9,
+              "style": 0.793,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2016878447",
+            "title": "The Mikado's representative, Washington, D.C., September 11. Mr. and Mrs. Hiromi",
+            "total": 0.837,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.812,
+              "era_place": 0.9,
+              "style": 0.992,
+              "quality": 0.64,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Glass office towers of the Faria Lima business district, Pinheiros, S\u00e3o Paulo.jpg",
+            "title": "Glass office towers of the Faria Lima business district, Pinheiros, S\u00e3o Paulo",
+            "total": 0.8363,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.825,
+              "era_place": 0.9,
+              "style": 0.933,
+              "quality": 0.64,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2016818130",
+            "title": "Skyscrapers, looking north towards towers of Woolworth Building and Singer Build",
+            "total": 0.7275,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.644,
+              "era_place": 0.9,
+              "style": 0.869,
+              "quality": 0.64,
+              "variety": 0.8,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 21,
+            "license_rejected": 0,
+            "previews": 5,
+            "tech_rejected": 0,
+            "ranked": 4,
+            "won": 0,
+            "errors": [
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 24,
+            "license_rejected": 8,
+            "previews": 5,
+            "tech_rejected": 3,
+            "ranked": 2,
+            "won": 1,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 13,
+            "license_rejected": 0,
+            "previews": 4,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 32.7
+      },
+      {
+        "beat_id": "c05_bg",
+        "status": "failed",
+        "reason": "all 2 candidates rejected (portrait x1, off-topic x1); best match scored intent 0.03 ('Wikimedia New York City celebrates 20 years of Wik')",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "boardroom table loan papers desk lamp",
+          "term sheet zoom word collateral",
+          "boardroom table loan",
+          "boardroom table night"
+        ],
+        "candidates_seen": 2,
+        "candidates_reviewed": 2,
+        "rejections": {
+          "portrait": 1,
+          "off-topic": 1
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Wikimedia New York City celebrates 20 years of Wikipedia.webm",
+            "title": "Wikimedia New York City celebrates 20 years of Wikipedia",
+            "total": 0.5811,
+            "rejected": "off-topic (intent 0.03)",
+            "kind": "video",
+            "score": {
+              "index": 0,
+              "intent": 0.031,
+              "era_place": 0.75,
+              "style": 0.892,
+              "quality": 0.835,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Pieter Teyler.jpg",
+            "title": "Pieter Teyler",
+            "total": 0.0,
+            "rejected": "portrait",
+            "kind": "photo",
+            "score": null
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 2,
+            "license_rejected": 0,
+            "previews": 2,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": [
+              "HttpError: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php"
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 10.93
+      },
+      {
+        "beat_id": "s01",
+        "status": "sourced",
+        "reason": "best of 14 reviewed (heuristic)",
+        "path": "library/sourced/nasa/EC67-1794.jpg",
+        "candidate": {
+          "provider": "nasa",
+          "provider_id": "EC67-1794",
+          "kind": "photo",
+          "title": "X-15A-2 with full scale ablative and external tanks installed parked in front of hangar",
+          "description": "X-15A-2 with full scale ablative and external tanks installed parked in front of hangar. In June 1967, the X-15A-2 rocket-powered research aircraft received a full-scale ablative coating to protect the craft from the high temperatures associated with hypersonic flight (above Mach 5). This pink eraser-like substance, applied to the X-15A-2 aircraft (56-6671), was then covered with a white sealant coat before flight. This coating would help the #2 aircraft reach the record speed of 4,520 mph (Mach 6.7).",
+          "tags": [
+            "X-15",
+            "rocket-powered research aircraft",
+            "North American Aviation",
+            "XLR-99 rocket engine",
+            "Thiokol Chemical Corp.",
+            "high-speed & high-altitude flight",
+            "B-52 air launch",
+            "4520 mph",
+            "Mach 6.70",
+            "354200 ft (altitude)",
+            "67 miles (altitude)",
+            "flight controls",
+            "reaction controls",
+            "Mercury program",
+            "Gemini program",
+            "Apollo program",
+            "Space Shuttle",
+            "hypersonic flight",
+            "full scale ablative coating",
+            "external tanks"
+          ],
+          "page_url": "https://images.nasa.gov/details/EC67-1794",
+          "preview_url": "https://images-assets.nasa.gov/image/EC67-1794/EC67-1794~small.jpg",
+          "download_url": null,
+          "width": 3000,
+          "height": 2400,
+          "duration": null,
+          "date": "1967-08-04T00:00:00Z",
+          "creator": "NASA",
+          "creator_url": null,
+          "license_type": "public_domain",
+          "license_name": "NASA media (generally not copyrighted)",
+          "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "terms_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "license_status": "lead",
+          "license_note": "NASA media guidelines: generally not copyrighted; check for third-party credit, NASA insignia and identifiable people",
+          "attribution_text": "Credit: NASA",
+          "restrictions": [],
+          "query": "aircraft hangar parked",
+          "extra": {
+            "collection": "https://images-assets.nasa.gov/image/EC67-1794/collection.json",
+            "center": "AFRC",
+            "renditions": {
+              "medium": [
+                1280,
+                1024
+              ],
+              "small": [
+                640,
+                512
+              ],
+              "thumb": [
+                640,
+                512
+              ],
+              "large": [
+                1920,
+                1536
+              ],
+              "orig": [
+                3000,
+                2400
+              ]
+            }
+          }
+        },
+        "score": 0.8715,
+        "method": "heuristic",
+        "queries": [
+          "aircraft hangar parked airliner",
+          "hangar covered jet engine runway",
+          "aircraft hangar parked",
+          "wide shot aircraft hangar"
+        ],
+        "candidates_seen": 46,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 12,
+          "blurry preview": 3,
+          "portrait": 1,
+          "off-topic": 1,
+          "download failed": 2
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Hangar line - Pinal Air Park (13696228343).jpg",
+            "title": "Hangar line - Pinal Air Park (13696228343)",
+            "total": 0.8834,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.825,
+              "era_place": 0.9,
+              "style": 0.684,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Hangar line - Pinal Air Park (13696202675).jpg",
+            "title": "Hangar line - Pinal Air Park (13696202675)",
+            "total": 0.8834,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.825,
+              "era_place": 0.9,
+              "style": 0.684,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:EC67-1794",
+            "title": "X-15A-2 with full scale ablative and external tanks installed parked in front of",
+            "total": 0.8715,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.825,
+              "era_place": 0.9,
+              "style": 0.821,
+              "quality": 0.872,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:VH-NXR (aircraft) Hangar 245, Sydney, 2023.jpg",
+            "title": "VH-NXR (aircraft) Hangar 245, Sydney, 2023",
+            "total": 0.8646,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 8,
+              "intent": 0.781,
+              "era_place": 0.9,
+              "style": 0.672,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:ED08-0067-19",
+            "title": "NASA's SOFIA flying observatory was captured in striking relief during nighttime",
+            "total": 0.7733,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 9,
+              "intent": 0.537,
+              "era_place": 0.9,
+              "style": 0.81,
+              "quality": 1.0,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:GRC-1944-C-05416",
+            "title": "Aircraft in the Flight Research Building at the Aircraft Engine Research Laborat",
+            "total": 0.7613,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.569,
+              "era_place": 0.9,
+              "style": 0.967,
+              "quality": 0.76,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 22,
+            "license_rejected": 2,
+            "previews": 5,
+            "tech_rejected": 1,
+            "ranked": 4,
+            "won": 0,
+            "errors": [
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 10,
+            "license_rejected": 10,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 6,
+            "license_rejected": 0,
+            "previews": 5,
+            "tech_rejected": 0,
+            "ranked": 4,
+            "won": 1,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 8,
+            "license_rejected": 0,
+            "previews": 4,
+            "tech_rejected": 3,
+            "ranked": 1,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 21.95
+      },
+      {
+        "beat_id": "s02",
+        "status": "sourced",
+        "reason": "best of 14 reviewed (heuristic)",
+        "path": "library/sourced/loc/2023707798.jpg",
+        "candidate": {
+          "provider": "loc",
+          "provider_id": "2023707798",
+          "kind": "photo",
+          "title": "The world's most powerful jet engine, General Electric's GE90-115B, which could suck all the air out of Madison Square Garden in just two minutes, dwarfs a Boeing technician",
+          "description": "1 photograph : digital, tiff file, color.",
+          "tags": [
+            "color",
+            "airplanes",
+            "aviation",
+            "united states",
+            "commerical airplanes",
+            "digital photographs"
+          ],
+          "page_url": "https://www.loc.gov/item/2023707798/",
+          "preview_url": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348r.jpg",
+          "download_url": "https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11348v.jpg",
+          "width": 1024,
+          "height": 668,
+          "duration": null,
+          "date": "2003",
+          "creator": "Mcnally, Joe",
+          "creator_url": null,
+          "license_type": "public_domain",
+          "license_name": "No known restrictions on publication (LOC)",
+          "license_url": "https://hdl.loc.gov/loc.pnp/res.798.mcna",
+          "terms_url": "https://www.loc.gov/legal/understanding-copyright/",
+          "license_status": "lead",
+          "license_note": "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence)",
+          "attribution_text": "Library of Congress, Prints & Photographs Division, LC-DIG-ppbd-11348 (original digital file)",
+          "restrictions": [],
+          "query": "jet engine fan",
+          "extra": {
+            "item_url": "https://www.loc.gov/item/2023707798/",
+            "reproduction_number": "LC-DIG-ppbd-11348 (original digital file)"
+          }
+        },
+        "score": 0.769,
+        "method": "heuristic",
+        "queries": [
+          "jet engine fan blades",
+          "hangar covered jet engine runway",
+          "jet engine fan",
+          "close-up jet engine"
+        ],
+        "candidates_seen": 76,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 18,
+          "too small (640px wide)": 1,
+          "blurry preview": 1,
+          "too small (776px wide)": 1,
+          "off-topic": 4,
+          "download failed": 3
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Jet engine no fan blades 1.JPG",
+            "title": "Jet engine no fan blades 1",
+            "total": 0.8582,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.98,
+              "quality": 0.902,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Jet engine no fan blades 2.JPG",
+            "title": "Jet engine no fan blades 2",
+            "total": 0.8487,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.863,
+              "quality": 0.913,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2023707811",
+            "title": "The world's most powerful jet engine, General Electric's GE90-115B, which could ",
+            "total": 0.7854,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.814,
+              "quality": 0.621,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2023707798",
+            "title": "The world's most powerful jet engine, General Electric's GE90-115B, which could ",
+            "total": 0.769,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.537,
+              "quality": 0.64,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:GRC-1956-C-41394",
+            "title": "Rolls Royce Avon RA-14 Engine in the Altitude Wind Tunnel",
+            "total": 0.7405,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.581,
+              "era_place": 0.75,
+              "style": 0.936,
+              "quality": 0.76,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2023707803",
+            "title": "The world's most powerful jet engine, General Electric's GE90-115B, which could ",
+            "total": 0.7335,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.43,
+              "quality": 0.516,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 29,
+            "license_rejected": 1,
+            "previews": 4,
+            "tech_rejected": 2,
+            "ranked": 2,
+            "won": 0,
+            "errors": [
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 22,
+            "license_rejected": 17,
+            "previews": 4,
+            "tech_rejected": 0,
+            "ranked": 3,
+            "won": 1,
+            "errors": [
+              "download: 525 <none> for https://tile.loc.gov/storage-services/service/pnp/ppbd/11300/11366v.jpg"
+            ]
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 16,
+            "license_rejected": 0,
+            "previews": 3,
+            "tech_rejected": 0,
+            "ranked": 2,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 12,
+            "license_rejected": 0,
+            "previews": 3,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 53.25
+      },
+      {
+        "beat_id": "s03",
+        "status": "failed",
+        "reason": "no candidate could be confirmed and downloaded (licence not confirmed x13, off-topic x5, download failed x5)",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "runway approach lights dusk",
+          "hangar covered jet engine runway",
+          "runway approach lights",
+          "runway approach dusk"
+        ],
+        "candidates_seen": 37,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 13,
+          "watermark (bottom-right)": 1,
+          "blurry preview": 3,
+          "off-topic": 5,
+          "download failed": 5
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Runway Approach Lights - geograph.org.uk - 2943437.jpg",
+            "title": "Runway Approach Lights - geograph.org.uk - 2943437",
+            "total": 0.8722,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.781,
+              "era_place": 0.75,
+              "style": 0.973,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Runway approach lights for Heathrow - geograph.org.uk - 4160086.jpg",
+            "title": "Runway approach lights for Heathrow - geograph.org.uk - 4160086",
+            "total": 0.8512,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.781,
+              "era_place": 0.75,
+              "style": 0.838,
+              "quality": 1.0,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Runway Approach Lights - geograph.org.uk - 2857633.jpg",
+            "title": "Runway Approach Lights - geograph.org.uk - 2857633",
+            "total": 0.7876,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 9,
+              "intent": 0.781,
+              "era_place": 0.75,
+              "style": 0.757,
+              "quality": 0.76,
+              "variety": 0.9,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Runway approach lights, Leeds Bradford Airport (geograph 6559878).jpg",
+            "title": "Runway approach lights, Leeds Bradford Airport (geograph 6559878)",
+            "total": 0.764,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.781,
+              "era_place": 0.75,
+              "style": 0.836,
+              "quality": 0.64,
+              "variety": 0.85,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:KCMH Approach Lights for 10L28R 1.jpg",
+            "title": "KCMH Approach Lights for 10L28R 1",
+            "total": 0.7598,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.612,
+              "era_place": 0.75,
+              "style": 0.75,
+              "quality": 1.0,
+              "variety": 0.85,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:KSC00pp1393",
+            "title": "KSC00pp1393",
+            "total": 0.6133,
+            "rejected": "off-topic (intent 0.33)",
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.325,
+              "era_place": 0.75,
+              "style": 0.943,
+              "quality": 0.97,
+              "variety": 0.55,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 14,
+            "license_rejected": 0,
+            "previews": 5,
+            "tech_rejected": 0,
+            "ranked": 5,
+            "won": 0,
+            "errors": [
+              "HttpError: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 20,
+            "license_rejected": 13,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 6,
+            "license_rejected": 0,
+            "previews": 5,
+            "tech_rejected": 2,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 4,
+            "license_rejected": 0,
+            "previews": 4,
+            "tech_rejected": 2,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 66.71
+      },
+      {
+        "beat_id": "s04",
+        "status": "failed",
+        "reason": "all 18 candidates rejected (off-topic x10, licence not confirmed x6, portrait x1); best match scored intent 0.24 (\"Engineers Work on Lunar Trailblazer's HVM\u00b3 Imaging\")",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "jet engine wrapped protective cover hangar",
+          "tarp-covered engine hangar",
+          "jet engine wrapped"
+        ],
+        "candidates_seen": 18,
+        "candidates_reviewed": 12,
+        "rejections": {
+          "licence not confirmed": 6,
+          "portrait": 1,
+          "too small (400px wide)": 1,
+          "off-topic": 10
+        },
+        "top": [
+          {
+            "key": "nasa:PIA25254",
+            "title": "Engineers Work on Lunar Trailblazer's HVM\u00b3 Imaging Spectrometer",
+            "total": 0.6452,
+            "rejected": "off-topic (intent 0.24)",
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.244,
+              "era_place": 0.75,
+              "style": 0.851,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:1964 Ford Thunderbird Hardtop (45635126922).jpg",
+            "title": "1964 Ford Thunderbird Hardtop (45635126922)",
+            "total": 0.6452,
+            "rejected": "off-topic (intent 0.23)",
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.225,
+              "era_place": 0.75,
+              "style": 0.927,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:1965 Ford Thunderbird Convertible (37717119544).jpg",
+            "title": "1965 Ford Thunderbird Convertible (37717119544)",
+            "total": 0.642,
+            "rejected": "off-topic (intent 0.23)",
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.225,
+              "era_place": 0.75,
+              "style": 0.97,
+              "quality": 1.0,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:1964 Ford Thunderbird Convertible (25193281232).jpg",
+            "title": "1964 Ford Thunderbird Convertible (25193281232)",
+            "total": 0.6379,
+            "rejected": "off-topic (intent 0.23)",
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.225,
+              "era_place": 0.75,
+              "style": 0.854,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:1965 Ford Thunderbird Hardtop (26489737170).jpg",
+            "title": "1965 Ford Thunderbird Hardtop (26489737170)",
+            "total": 0.6374,
+            "rejected": "off-topic (intent 0.23)",
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.225,
+              "era_place": 0.75,
+              "style": 0.924,
+              "quality": 1.0,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:1965 Ford Thunderbird Hardtop (30744941007).jpg",
+            "title": "1965 Ford Thunderbird Hardtop (30744941007)",
+            "total": 0.6249,
+            "rejected": "off-topic (intent 0.23)",
+            "kind": "photo",
+            "score": {
+              "index": 9,
+              "intent": 0.225,
+              "era_place": 0.75,
+              "style": 0.949,
+              "quality": 1.0,
+              "variety": 0.85,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 6,
+            "results": 7,
+            "license_rejected": 0,
+            "previews": 7,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "loc": {
+            "queries": 3,
+            "results": 6,
+            "license_rejected": 6,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 6,
+            "results": 5,
+            "license_rejected": 0,
+            "previews": 5,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 6,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 0.16
+      },
+      {
+        "beat_id": "m01",
+        "status": "sourced",
+        "reason": "best of 14 reviewed (heuristic)",
+        "path": "library/sourced/loc/2026160567.jpg",
+        "candidate": {
+          "provider": "loc",
+          "provider_id": "2026160567",
+          "kind": "photo",
+          "title": "[Close-up of hand holding an unidentified object]",
+          "description": "1 photograph : tintype ; plate 82 x 106 mm",
+          "tags": [
+            "tintypes",
+            "hands"
+          ],
+          "page_url": "https://www.loc.gov/item/2026160567/",
+          "preview_url": "https://tile.loc.gov/storage-services/service/pnp/ppmscd/04700/04753r.jpg",
+          "download_url": "https://tile.loc.gov/storage-services/service/pnp/ppmscd/04700/04753v.jpg",
+          "width": 1024,
+          "height": 809,
+          "duration": null,
+          "date": "1860",
+          "creator": "Beard, Daniel Carter",
+          "creator_url": null,
+          "license_type": "public_domain",
+          "license_name": "No known restrictions on publication (LOC)",
+          "license_url": null,
+          "terms_url": "https://www.loc.gov/legal/understanding-copyright/",
+          "license_status": "lead",
+          "license_note": "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence)",
+          "attribution_text": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmscd-04753 (digital file from original)",
+          "restrictions": [],
+          "query": "close-up hands holding",
+          "extra": {
+            "item_url": "https://www.loc.gov/item/2026160567/",
+            "reproduction_number": "LC-DIG-ppmscd-04753 (digital file from original)"
+          }
+        },
+        "score": 0.7387,
+        "method": "heuristic",
+        "queries": [
+          "hands holding paper boarding pass airport",
+          "hands holding boarding pass",
+          "hands holding paper",
+          "close-up hands holding"
+        ],
+        "candidates_seen": 75,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 10,
+          "too small (690px wide)": 1,
+          "too small (640px wide)": 1,
+          "too small (804px wide)": 1,
+          "off-topic": 5,
+          "download failed": 2,
+          "licence check failed": 1
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:36 Hours in Ukraine with Vice President Biden.webm",
+            "title": "36 Hours in Ukraine with Vice President Biden",
+            "total": 0.8958,
+            "rejected": null,
+            "kind": "video",
+            "score": {
+              "index": 3,
+              "intent": 0.844,
+              "era_place": 0.75,
+              "style": 0.934,
+              "quality": 0.799,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Cute little hand holding morning coffee.jpg",
+            "title": "Cute little hand holding morning coffee",
+            "total": 0.8736,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 10,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.863,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Kamala Harris speaks about the American Health Care Act - 2017-07-25.ogv",
+            "title": "Kamala Harris speaks about the American Health Care Act - 2017-07-25",
+            "total": 0.7972,
+            "rejected": null,
+            "kind": "video",
+            "score": {
+              "index": 0,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.631,
+              "quality": 0.484,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2026160567",
+            "title": "[Close-up of hand holding an unidentified object]",
+            "total": 0.7387,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.671,
+              "quality": 0.534,
+              "variety": 0.85,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2026163556",
+            "title": "[Close-up of hand holding a cylindrical object]",
+            "total": 0.7055,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.751,
+              "quality": 0.403,
+              "variety": 0.75,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "archive:clevelandart-1994.195-standing-officer-hol",
+            "title": "Standing Officer Holding a Boar's Spear",
+            "total": 0.6122,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.581,
+              "era_place": 0.75,
+              "style": 0.401,
+              "quality": 0.386,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 25,
+            "license_rejected": 1,
+            "previews": 4,
+            "tech_rejected": 1,
+            "ranked": 3,
+            "won": 0,
+            "errors": [
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "confirm_license: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php"
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 18,
+            "license_rejected": 9,
+            "previews": 4,
+            "tech_rejected": 2,
+            "ranked": 2,
+            "won": 1,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 8,
+            "license_rejected": 0,
+            "previews": 3,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 26,
+            "license_rejected": 0,
+            "previews": 3,
+            "tech_rejected": 0,
+            "ranked": 1,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 53.15
+      },
+      {
+        "beat_id": "m03_bg",
+        "status": "failed",
+        "reason": "all 14 candidates rejected (licence not confirmed x9, off-topic x3, portrait x1); best match scored intent 0.21 ('The late auction at St Eustatia')",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "folded newspapers desk morning",
+          "newspaper headline lenders backing unusual",
+          "folded newspapers desk"
+        ],
+        "candidates_seen": 14,
+        "candidates_reviewed": 4,
+        "rejections": {
+          "licence not confirmed": 9,
+          "portrait": 1,
+          "preview failed": 1,
+          "off-topic": 3
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:The late auction at St Eustatia (BM 1868,0808.4762).jpg",
+            "title": "The late auction at St Eustatia",
+            "total": 0.6017,
+            "rejected": "off-topic (intent 0.21)",
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.213,
+              "era_place": 0.75,
+              "style": 0.615,
+              "quality": 1.0,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "archive:monday-august-18-1913-unsworn-oral-testimony-of-leo-m.-frank-before-the-fulton-c",
+            "title": "200 oral statement of leo m frank",
+            "total": 0.4637,
+            "rejected": "off-topic (intent 0.00)",
+            "kind": "video",
+            "score": {
+              "index": 2,
+              "intent": 0.0,
+              "era_place": 0.75,
+              "style": 0.694,
+              "quality": 0.409,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "archive:james-conley-sworn-for-the-state-thirty-fourth-witness",
+            "title": "James Conley \u2014 Sworn for the State, Thirty-Fourth Witness",
+            "total": 0.4561,
+            "rejected": "off-topic (intent 0.10)",
+            "kind": "video",
+            "score": {
+              "index": 0,
+              "intent": 0.1,
+              "era_place": 0.75,
+              "style": 0.172,
+              "quality": 0.432,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Print, newspaper-periodical (BM 1913,0611.70).jpg",
+            "title": "print, newspaper/periodical",
+            "total": 0.0,
+            "rejected": "portrait",
+            "kind": "photo",
+            "score": null
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 6,
+            "results": 3,
+            "license_rejected": 0,
+            "previews": 2,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": [
+              "preview failed: 429 Your request does not comply with our robot policy, https://w.wiki/4wJS. Ple"
+            ]
+          },
+          "loc": {
+            "queries": 3,
+            "results": 12,
+            "license_rejected": 9,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 6,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 6,
+            "results": 4,
+            "license_rejected": 0,
+            "previews": 2,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 10.91
+      },
+      {
+        "beat_id": "r03_bg",
+        "status": "failed",
+        "reason": "all 10 candidates rejected (licence not confirmed x8, off-topic x2); best match scored intent 0.23 ('DSC 9045 A street vendor in a wide-brimmed hat and')",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "blurred trading screens dark room",
+          "stock ticker sliding down through",
+          "blurred trading screens",
+          "blurred trading dark"
+        ],
+        "candidates_seen": 10,
+        "candidates_reviewed": 2,
+        "rejections": {
+          "licence not confirmed": 8,
+          "off-topic": 2
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:DSC 9045 A street vendor in a wide-brimmed hat and mask prepares food at his cart while a customer waits nearby on a scooter in a bustling evening market.jpg",
+            "title": "DSC 9045 A street vendor in a wide-brimmed hat and mask prepares food at his car",
+            "total": 0.6531,
+            "rejected": "off-topic (intent 0.23)",
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.231,
+              "era_place": 0.75,
+              "style": 0.982,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Sleek Amtrak Cascades Train passing Boulevard Park. (36213460892).jpg",
+            "title": "Sleek Amtrak Cascades Train passing Boulevard Park. (36213460892)",
+            "total": 0.6239,
+            "rejected": "off-topic (intent 0.12)",
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.125,
+              "era_place": 0.85,
+              "style": 0.964,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 3,
+            "license_rejected": 1,
+            "previews": 2,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "loc": {
+            "queries": 4,
+            "results": 12,
+            "license_rejected": 7,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 15.79
+      },
+      {
+        "beat_id": "e01",
+        "status": "sourced",
+        "reason": "best of 12 reviewed (heuristic)",
+        "path": "library/sourced/wikimedia/File_Busy_day_at_the_cargo_end_of_the_airport_Boeing_777-200__747-400__438960257.jpg",
+        "candidate": {
+          "provider": "wikimedia",
+          "provider_id": "File:Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2).jpg",
+          "kind": "photo",
+          "title": "Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2)",
+          "description": "Here's a 747 arriving on the south/north runways, recently arrived KAL 777 heading for the gate, China Airlines Cargo 747-400 heading for takeoff. We were at the trolley station at the rental car area north of the terminal, or possibly in the parking structure for same. _16_0017",
+          "tags": [
+            "Flickr images reviewed by File Upload Bot (Magnus Manske)",
+            "Photographs by Bill Abbott",
+            "B-18705 (aircraft)",
+            "Boeing 777-200ER of Korean Air",
+            "Boeing aircraft at San Francisco International Airport"
+          ],
+          "page_url": "https://commons.wikimedia.org/wiki/File:Busy_day_at_the_cargo_end_of_the_airport_Boeing_777-200,_747-400_(4389602571)_(2).jpg",
+          "preview_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Busy_day_at_the_cargo_end_of_the_airport_Boeing_777-200%2C_747-400_%284389602571%29_%282%29.jpg/960px-Busy_day_at_the_cargo_end_of_the_airport_Boeing_777-200%2C_747-400_%284389602571%29_%282%29.jpg",
+          "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Busy_day_at_the_cargo_end_of_the_airport_Boeing_777-200%2C_747-400_%284389602571%29_%282%29.jpg",
+          "width": 1536,
+          "height": 1024,
+          "duration": null,
+          "date": "2007-01-13 15:54",
+          "creator": "Bill Abbott",
+          "creator_url": "https://www.flickr.com/people/9998127@N06",
+          "license_type": "cc_by_sa",
+          "license_name": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "terms_url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+          "license_status": "confirmed",
+          "license_note": "Commons metadata (CC BY-SA 2.0) cross-checked: file page licence template matches (cc_by_sa)",
+          "attribution_text": "\"Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2)\" by Bill Abbott, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+          "restrictions": [],
+          "query": "airport gate busy",
+          "extra": {
+            "pageid": 28489189,
+            "mime": "image/jpeg",
+            "license_code": "cc-by-sa-2.0",
+            "size": 351914,
+            "usage_terms": "Creative Commons Attribution-Share Alike 2.0"
+          }
+        },
+        "score": 0.7445,
+        "method": "heuristic",
+        "queries": [
+          "busy airport gate travellers motion blur",
+          "airport gates card terminal phone",
+          "airport gate travellers",
+          "airport gate busy"
+        ],
+        "candidates_seen": 17,
+        "candidates_reviewed": 12,
+        "rejections": {
+          "licence not confirmed": 3,
+          "portrait": 1,
+          "blurry preview": 2,
+          "preview failed": 2,
+          "too small (640px wide)": 1,
+          "off-topic": 4,
+          "download failed": 3
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Another busy 717 heads for gate - crop (4931545084) (3).jpg",
+            "title": "Another busy 717 heads for gate - crop (4931545084) (3)",
+            "total": 0.8813,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.812,
+              "era_place": 0.9,
+              "style": 0.715,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Travellers playing cards at Hongqiao Airport.jpg",
+            "title": "Travellers playing cards at Hongqiao Airport",
+            "total": 0.8629,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.706,
+              "era_place": 0.9,
+              "style": 0.955,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:No1 Traveller Stansted Lounge gate 49.jpg",
+            "title": "No1 Traveller Stansted Lounge gate 49",
+            "total": 0.7909,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.812,
+              "era_place": 0.9,
+              "style": 0.906,
+              "quality": 0.64,
+              "variety": 0.75,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2).jpg",
+            "title": "Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2",
+            "total": 0.7445,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.656,
+              "era_place": 0.9,
+              "style": 0.901,
+              "quality": 0.76,
+              "variety": 0.7,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Funny Shuttle Bus Between Terminals At Dulles Airport (4128589294).jpg",
+            "title": "Funny Shuttle Bus Between Terminals At Dulles Airport (4128589294)",
+            "total": 0.7498,
+            "rejected": "off-topic (intent 0.43)",
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.435,
+              "era_place": 0.9,
+              "style": 0.908,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Tom Bradley International Terminal (TBIT), Los Angeles International Airport (KLAX), El Segundo, California (USA) (38983600244).jpg",
+            "title": "Tom Bradley International Terminal (TBIT), Los Angeles International Airport (KL",
+            "total": 0.7224,
+            "rejected": "off-topic (intent 0.43)",
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.435,
+              "era_place": 0.9,
+              "style": 0.634,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 11,
+            "license_rejected": 0,
+            "previews": 9,
+            "tech_rejected": 2,
+            "ranked": 4,
+            "won": 1,
+            "errors": [
+              "preview failed: 429 Your request does not comply with our robot policy, https://w.wiki/4wJS. Ple",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 3,
+            "license_rejected": 3,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 3,
+            "license_rejected": 0,
+            "previews": 3,
+            "tech_rejected": 2,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 46.21
+      },
+      {
+        "beat_id": "e02",
+        "status": "sourced",
+        "reason": "best of 14 reviewed (heuristic)",
+        "path": "library/sourced/wikimedia/File_LaCuCa_card_reader_-_payment_terminal_at_supermarket_register.jpg.jpg",
+        "candidate": {
+          "provider": "wikimedia",
+          "provider_id": "File:LaCuCa card reader - payment terminal at supermarket register.jpg",
+          "kind": "photo",
+          "title": "LaCuCa card reader - payment terminal at supermarket register",
+          "description": "LaCuCa card reader / payment terminal at supermarket register",
+          "tags": [
+            "CC-Zero",
+            "Payment cards",
+            "Yebisu Garden Place",
+            "Card readers",
+            "Payment terminals",
+            "Self-published work",
+            "Uploaded with Mobile/Android",
+            "Files with coordinates missing SDC location of creation",
+            "Shibuya photographs taken on 2024-01-24",
+            "Point cards in Japan",
+            "Life stores in Tokyo"
+          ],
+          "page_url": "https://commons.wikimedia.org/wiki/File:LaCuCa_card_reader_-_payment_terminal_at_supermarket_register.jpg",
+          "preview_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/LaCuCa_card_reader_-_payment_terminal_at_supermarket_register.jpg/960px-LaCuCa_card_reader_-_payment_terminal_at_supermarket_register.jpg",
+          "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/LaCuCa_card_reader_-_payment_terminal_at_supermarket_register.jpg",
+          "width": 4080,
+          "height": 3072,
+          "duration": null,
+          "date": "24 January 2024, 17:01",
+          "creator": "Syced",
+          "creator_url": "https://commons.wikimedia.org/wiki/User:Syced",
+          "license_type": "cc0",
+          "license_name": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "terms_url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+          "license_status": "confirmed",
+          "license_note": "Commons metadata (CC0) cross-checked: file page licence template matches (cc0)",
+          "attribution_text": "\"LaCuCa card reader - payment terminal at supermarket register\" by Syced, CC0, via Wikimedia Commons",
+          "restrictions": [],
+          "query": "card payment terminal",
+          "extra": {
+            "pageid": 144493404,
+            "mime": "image/jpeg",
+            "license_code": "cc0",
+            "size": 2472014,
+            "usage_terms": "Creative Commons Zero, Public Domain Dedication"
+          }
+        },
+        "score": 0.8641,
+        "method": "heuristic",
+        "queries": [
+          "card payment terminal",
+          "airport gates card terminal phone",
+          "close-up card payment"
+        ],
+        "candidates_seen": 21,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 7,
+          "portrait": 6,
+          "too small (640px wide)": 1,
+          "off-topic": 4
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:LaCuCa card reader - payment terminal at supermarket register.jpg",
+            "title": "LaCuCa card reader - payment terminal at supermarket register",
+            "total": 0.8641,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.821,
+              "era_place": 0.75,
+              "style": 0.807,
+              "quality": 1.0,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Credit card terminal in Laos.jpg",
+            "title": "Credit card terminal in Laos",
+            "total": 0.8603,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.821,
+              "era_place": 0.75,
+              "style": 0.694,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Sign-1230759, Dublin, Ireland.jpg",
+            "title": "Sign-1230759, Dublin, Ireland",
+            "total": 0.8302,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.786,
+              "era_place": 0.75,
+              "style": 0.983,
+              "quality": 1.0,
+              "variety": 0.7,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Patrick Henry Davenport - Portrait Of John Robert Allen.jpg",
+            "title": "Patrick Henry Davenport - Portrait Of John Robert Allen",
+            "total": 0.5828,
+            "rejected": "off-topic (intent 0.15)",
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.15,
+              "era_place": 0.75,
+              "style": 0.843,
+              "quality": 0.88,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "archive:mind_control_France_English",
+            "title": "mind_control_France_English",
+            "total": 0.46,
+            "rejected": "off-topic (intent 0.00)",
+            "kind": "video",
+            "score": {
+              "index": 3,
+              "intent": 0.0,
+              "era_place": 0.75,
+              "style": 0.717,
+              "quality": 0.529,
+              "variety": 0.8,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "archive:monday-august-18-1913-unsworn-oral-testimony-of-leo-m.-frank-before-the-fulton-c",
+            "title": "200 oral statement of leo m frank",
+            "total": 0.4262,
+            "rejected": "off-topic (intent 0.00)",
+            "kind": "video",
+            "score": {
+              "index": 1,
+              "intent": 0.0,
+              "era_place": 0.75,
+              "style": 0.694,
+              "quality": 0.409,
+              "variety": 0.75,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 6,
+            "results": 12,
+            "license_rejected": 1,
+            "previews": 11,
+            "tech_rejected": 7,
+            "ranked": 3,
+            "won": 1,
+            "errors": []
+          },
+          "loc": {
+            "queries": 3,
+            "results": 6,
+            "license_rejected": 6,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 6,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 6,
+            "results": 3,
+            "license_rejected": 0,
+            "previews": 3,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 0.36
+      },
+      {
+        "beat_id": "e03",
+        "status": "failed",
+        "reason": "no results from any source",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "smartphone wallet screen passport",
+          "airport gates card terminal phone",
+          "smartphone wallet screen",
+          "close-up smartphone wallet"
+        ],
+        "candidates_seen": 0,
+        "candidates_reviewed": 0,
+        "rejections": {},
+        "top": [],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "loc": {
+            "queries": 4,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 13.25
+      },
+      {
+        "beat_id": "e04",
+        "status": "failed",
+        "reason": "no candidate could be confirmed and downloaded (licence not confirmed x15, off-topic x5, portrait x3)",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "busy departures hall travellers",
+          "departures hall travellers",
+          "departures hall busy",
+          "wide shot departures hall"
+        ],
+        "candidates_seen": 26,
+        "candidates_reviewed": 11,
+        "rejections": {
+          "licence not confirmed": 15,
+          "portrait": 3,
+          "too small (384px wide)": 1,
+          "too small (640px wide)": 1,
+          "off-topic": 5,
+          "download failed": 1
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:A Glimpse into S\u00e3o Bento Train Station's Artistic Interior (55248750584).jpg",
+            "title": "A Glimpse into S\u00e3o Bento Train Station's Artistic Interior (55248750584)",
+            "total": 0.7736,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.594,
+              "era_place": 0.75,
+              "style": 0.885,
+              "quality": 1.0,
+              "variety": 0.9,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:05.05.26 Washington Union 634.jpg",
+            "title": "05.05.26 Washington Union 634",
+            "total": 0.6902,
+            "rejected": "off-topic (intent 0.33)",
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.325,
+              "era_place": 0.75,
+              "style": 0.977,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:DN Int'l Airport Jetstar Check-in.jpg",
+            "title": "DN Int'l Airport Jetstar Check-in",
+            "total": 0.6588,
+            "rejected": "off-topic (intent 0.34)",
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.338,
+              "era_place": 0.75,
+              "style": 0.911,
+              "quality": 1.0,
+              "variety": 0.8,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Austria-Hungary - with excursions to Cetinje, Belgrade, and Bucharest - handbook for travellers (1911) (14592740728).jpg",
+            "title": "Austria-Hungary - with excursions to Cetinje, Belgrade, and Bucharest - handbook",
+            "total": 0.6091,
+            "rejected": "off-topic (intent 0.29)",
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.294,
+              "era_place": 0.75,
+              "style": 0.44,
+              "quality": 1.0,
+              "variety": 0.9,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Air Mens Memorial St Edward's Leek.jpg",
+            "title": "Air Mens Memorial St Edward's Leek",
+            "total": 0.5347,
+            "rejected": "off-topic (intent 0.00)",
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.0,
+              "era_place": 0.75,
+              "style": 0.722,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Gare Metz d\u00e9cor 21.png",
+            "title": "Gare Metz d\u00e9cor 21",
+            "total": 0.5261,
+            "rejected": "off-topic (intent 0.23)",
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.225,
+              "era_place": 0.75,
+              "style": 0.816,
+              "quality": 0.76,
+              "variety": 0.6,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 13,
+            "license_rejected": 2,
+            "previews": 11,
+            "tech_rejected": 5,
+            "ranked": 1,
+            "won": 0,
+            "errors": [
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 24,
+            "license_rejected": 13,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 13.03
+      },
+      {
+        "beat_id": "e06",
+        "status": "failed",
+        "reason": "no candidate could be confirmed and downloaded (licence not confirmed x13, off-topic x9, portrait x2)",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "credit card tapped payment reader",
+          "credit card tapped reader",
+          "credit card tapped",
+          "close-up credit card"
+        ],
+        "candidates_seen": 54,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 13,
+          "portrait": 2,
+          "watermark (bottom-right)": 1,
+          "too small (615px wide)": 1,
+          "off-topic": 9,
+          "download failed": 1
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Close-up of a woman looking at a credit card while working on her laptop.jpg",
+            "title": "Close-up of a woman looking at a credit card while working on her laptop",
+            "total": 0.8683,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.92,
+              "quality": 0.945,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:OMNY Surpasses 21 Million Taps (50401820917).jpg",
+            "title": "OMNY Surpasses 21 Million Taps (50401820917)",
+            "total": 0.7083,
+            "rejected": "off-topic (intent 0.41)",
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.406,
+              "era_place": 0.75,
+              "style": 0.834,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "archive:the-leo-frank-case-the-lynching-of-a-guilty-man-part-12",
+            "title": "The Leo Frank Case The Lynching Of A Guilty Man Part 12",
+            "total": 0.5,
+            "rejected": "off-topic (intent 0.00)",
+            "kind": "video",
+            "score": {
+              "index": 6,
+              "intent": 0.0,
+              "era_place": 0.75,
+              "style": 0.828,
+              "quality": 0.636,
+              "variety": 0.85,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "archive:the-leo-frank-case-the-lynching-of-a-guilty-man-part-9",
+            "title": "The Leo Frank Case The Lynching Of A Guilty Man Part 9",
+            "total": 0.4944,
+            "rejected": "off-topic (intent 0.00)",
+            "kind": "video",
+            "score": {
+              "index": 4,
+              "intent": 0.0,
+              "era_place": 0.75,
+              "style": 0.787,
+              "quality": 0.591,
+              "variety": 0.9,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2018676199",
+            "title": "At the close of the day. Just up from the shaft. All work below ground in aPenns",
+            "total": 0.4854,
+            "rejected": "off-topic (intent 0.03)",
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.031,
+              "era_place": 0.75,
+              "style": 0.9,
+              "quality": 0.64,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "loc:2017675140",
+            "title": "This close up proves that there can be real contentment in the midst of war",
+            "total": 0.4834,
+            "rejected": "off-topic (intent 0.00)",
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.0,
+              "era_place": 0.75,
+              "style": 0.929,
+              "quality": 0.64,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 34,
+            "license_rejected": 0,
+            "previews": 5,
+            "tech_rejected": 3,
+            "ranked": 1,
+            "won": 0,
+            "errors": [
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 24,
+            "license_rejected": 13,
+            "previews": 4,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 8,
+            "license_rejected": 0,
+            "previews": 5,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 14.59
+      },
+      {
+        "beat_id": "e07a",
+        "status": "failed",
+        "reason": "no candidate could be confirmed and downloaded (licence check failed x4, download failed x4, off-topic x3)",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "night airport apron taxiing airliner lights",
+          "wire report card highlight billion",
+          "airport apron taxiing",
+          "airport apron night"
+        ],
+        "candidates_seen": 16,
+        "candidates_reviewed": 12,
+        "rejections": {
+          "licence not confirmed": 1,
+          "preview failed": 2,
+          "off-topic": 3,
+          "licence check failed": 4,
+          "licence not confirmed on second check": 1,
+          "download failed": 4
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Edinburgh Airport - the apron at night - geograph.org.uk - 5686726.jpg",
+            "title": "Edinburgh Airport - the apron at night - geograph.org.uk - 5686726",
+            "total": 0.8496,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 8,
+              "intent": 0.812,
+              "era_place": 0.85,
+              "style": 0.773,
+              "quality": 1.0,
+              "variety": 0.8,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Airplanes of United Airlines in tarmac at Narita Airport apron at night..JPG",
+            "title": "Airplanes of United Airlines in tarmac at Narita Airport apron at night.",
+            "total": 0.843,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 10,
+              "intent": 0.812,
+              "era_place": 0.65,
+              "style": 0.707,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Shanghai Airlines B-5077 Taxiing at Songshan Airport Apron 20131204.jpg",
+            "title": "Shanghai Airlines B-5077 Taxiing at Songshan Airport Apron 20131204",
+            "total": 0.8246,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.781,
+              "era_place": 0.6,
+              "style": 0.722,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Mandarin Airlines B-16826 Taxiing into Songshan Airport Apron 20140130.jpg",
+            "title": "Mandarin Airlines B-16826 Taxiing into Songshan Airport Apron 20140130",
+            "total": 0.8155,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.781,
+              "era_place": 0.65,
+              "style": 0.556,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Far Eastern Air Transport MD-83 B-28011 Taxiing at Taipei Songshan Airport Apron 20120114.jpg",
+            "title": "Far Eastern Air Transport MD-83 B-28011 Taxiing at Taipei Songshan Airport Apron",
+            "total": 0.8036,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.781,
+              "era_place": 0.55,
+              "style": 0.662,
+              "quality": 1.0,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Kotoka International Airport apron by night.JPG",
+            "title": "Kotoka International Airport apron by night",
+            "total": 0.7941,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 11,
+              "intent": 0.812,
+              "era_place": 0.4,
+              "style": 0.593,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 12,
+            "license_rejected": 1,
+            "previews": 9,
+            "tech_rejected": 0,
+            "ranked": 9,
+            "won": 0,
+            "errors": [
+              "HttpError: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php",
+              "preview failed: 429 Your request does not comply with our robot policy, https://w.wiki/4wJS. Ple",
+              "confirm_license: 429 Too many requests (f061ab2) for https://commons.wikimedia.org/w/api.php",
+              "confirm_license: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "confirm_license: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php",
+              "confirm_license: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 1,
+            "license_rejected": 1,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 3,
+            "license_rejected": 0,
+            "previews": 3,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 110.27
+      },
+      {
+        "beat_id": "e07_bg",
+        "status": "sourced",
+        "reason": "best of 13 reviewed (heuristic)",
+        "path": "library/sourced/nasa/201204270033HQ.jpg",
+        "candidate": {
+          "provider": "nasa",
+          "provider_id": "201204270033HQ",
+          "kind": "photo",
+          "title": "Shuttle Enterprise Flight To New York",
+          "description": "Space shuttle Enterprise, mounted atop a NASA 747 Shuttle Carrier Aircraft (SCA), is seen as it takes off for New York from Washington Dulles International Airport, Friday, April 27, 2012, in Sterling, VA. Enterprise was the first shuttle orbiter built for NASA performing test flights in the atmosphere and was incapable of spaceflight. Originally housed at the Smithsonian's Steven F. Udvar-Hazy Center, Enterprise will be demated from the SCA and placed on a barge that will eventually be moved by tugboat up the Hudson River to the Intrepid Sea, Air & Space Museum in June. Photo Credit: (NASA/Scott Andrews)",
+          "tags": [
+            "747 Shuttle Carrier Aircraft (SCA)",
+            "Apron W",
+            "Enterprise",
+            "Space Shuttle",
+            "Sterling",
+            "Virginia",
+            "Washington Dulles International AIrport",
+            "OV-101"
+          ],
+          "page_url": "https://images.nasa.gov/details/201204270033HQ",
+          "preview_url": "https://images-assets.nasa.gov/image/201204270033HQ/201204270033HQ~small.jpg",
+          "download_url": null,
+          "width": 5701,
+          "height": 3801,
+          "duration": null,
+          "date": "2012-04-27T00:00:00Z",
+          "creator": "(NASA/Scott Andrews)",
+          "creator_url": null,
+          "license_type": "public_domain",
+          "license_name": "NASA media (generally not copyrighted)",
+          "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "terms_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "license_status": "lead",
+          "license_note": "NASA media guidelines: generally not copyrighted; check for third-party credit, NASA insignia and identifiable people",
+          "attribution_text": "Credit: NASA/(NASA/Scott Andrews)",
+          "restrictions": [],
+          "query": "airport apron aircraft",
+          "extra": {
+            "collection": "https://images-assets.nasa.gov/image/201204270033HQ/collection.json",
+            "center": "HQ",
+            "renditions": {
+              "medium": [
+                1280,
+                853
+              ],
+              "small": [
+                640,
+                426
+              ],
+              "thumb": [
+                640,
+                426
+              ],
+              "large": [
+                1920,
+                1280
+              ],
+              "orig": [
+                5701,
+                3801
+              ]
+            }
+          }
+        },
+        "score": 0.867,
+        "method": "heuristic",
+        "queries": [
+          "night airport apron aircraft lights",
+          "wire report card highlight billion",
+          "airport apron aircraft",
+          "airport apron night"
+        ],
+        "candidates_seen": 32,
+        "candidates_reviewed": 13,
+        "rejections": {
+          "licence not confirmed": 7,
+          "portrait": 2,
+          "preview failed": 1
+        },
+        "top": [
+          {
+            "key": "nasa:201204270033HQ",
+            "title": "Shuttle Enterprise Flight To New York",
+            "total": 0.867,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.75,
+              "era_place": 0.9,
+              "style": 0.82,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:201204270019HQ",
+            "title": "Shuttle Enterprise Flight To New York",
+            "total": 0.8607,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.75,
+              "era_place": 0.9,
+              "style": 0.757,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:JP \u6c96\u7e69 Okinawa \u90a3\u9738\u6a5f\u5834 Naha Airport \u505c\u6a5f\u576a Airport apron February 2026 N13P 08.jpg",
+            "title": "JP \u6c96\u7e69 Okinawa \u90a3\u9738\u6a5f\u5834 Naha Airport \u505c\u6a5f\u576a Airport apron February 2026 N13P 08",
+            "total": 0.8516,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.75,
+              "era_place": 0.9,
+              "style": 0.666,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Apron or Ramp internacional airport \"El Dorado\", Bogot\u00e1, Colombia.jpg",
+            "title": "Apron or Ramp internacional airport \"El Dorado\", Bogot\u00e1, Colombia",
+            "total": 0.8474,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.75,
+              "era_place": 0.9,
+              "style": 0.924,
+              "quality": 1.0,
+              "variety": 0.8,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Apron or Ramp internacional airport \"Bonilla Arag\u00f3n\", Cali, Colombia.jpg",
+            "title": "Apron or Ramp internacional airport \"Bonilla Arag\u00f3n\", Cali, Colombia",
+            "total": 0.8419,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.75,
+              "era_place": 0.9,
+              "style": 0.869,
+              "quality": 1.0,
+              "variety": 0.8,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Edinburgh Airport - the apron at night - geograph.org.uk - 5686726.jpg",
+            "title": "Edinburgh Airport - the apron at night - geograph.org.uk - 5686726",
+            "total": 0.8323,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 8,
+              "intent": 0.75,
+              "era_place": 0.9,
+              "style": 0.773,
+              "quality": 1.0,
+              "variety": 0.8,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 19,
+            "license_rejected": 0,
+            "previews": 7,
+            "tech_rejected": 1,
+            "ranked": 6,
+            "won": 0,
+            "errors": [
+              "preview failed: 429 Your request does not comply with our robot policy, https://w.wiki/4wJS. Ple"
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 7,
+            "license_rejected": 7,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 6,
+            "license_rejected": 0,
+            "previews": 6,
+            "tech_rejected": 1,
+            "ranked": 5,
+            "won": 1,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 11.48
+      },
+      {
+        "beat_id": "p02",
+        "status": "failed",
+        "reason": "all 33 candidates rejected (licence not confirmed x16, off-topic x10, blurry preview x3); best match scored intent 0.34 ('KSC-06pd2701')",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "fuel truck refuelling airliner night",
+          "cockpit night approach through rain",
+          "fuel truck refuelling",
+          "fuel truck night"
+        ],
+        "candidates_seen": 33,
+        "candidates_reviewed": 14,
+        "rejections": {
+          "licence not confirmed": 16,
+          "blurry preview": 3,
+          "watermark (tiled)": 1,
+          "off-topic": 10
+        },
+        "top": [
+          {
+            "key": "nasa:KSC-06pd2701",
+            "title": "KSC-06pd2701",
+            "total": 0.6393,
+            "rejected": "off-topic (intent 0.34)",
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.338,
+              "era_place": 0.75,
+              "style": 0.641,
+              "quality": 1.0,
+              "variety": 0.85,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:KSC-08pd1502",
+            "title": "KSC-08pd1502",
+            "total": 0.6247,
+            "rejected": "off-topic (intent 0.34)",
+            "kind": "photo",
+            "score": {
+              "index": 8,
+              "intent": 0.338,
+              "era_place": 0.75,
+              "style": 0.795,
+              "quality": 1.0,
+              "variety": 0.65,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:KSC-20181003-PH_GEB01_0047",
+            "title": "RRM3 Move from SSPF to PHSF",
+            "total": 0.6228,
+            "rejected": "off-topic (intent 0.21)",
+            "kind": "photo",
+            "score": {
+              "index": 9,
+              "intent": 0.213,
+              "era_place": 0.75,
+              "style": 0.826,
+              "quality": 1.0,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:KSC-06pd2702",
+            "title": "KSC-06pd2702",
+            "total": 0.6217,
+            "rejected": "off-topic (intent 0.34)",
+            "kind": "photo",
+            "score": {
+              "index": 6,
+              "intent": 0.338,
+              "era_place": 0.75,
+              "style": 0.765,
+              "quality": 1.0,
+              "variety": 0.65,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:KSC-20181030-PH_CSH01_0085",
+            "title": "CRS-16 RRM3 Move to SpaceX Facility ",
+            "total": 0.6156,
+            "rejected": "off-topic (intent 0.21)",
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.213,
+              "era_place": 0.75,
+              "style": 0.829,
+              "quality": 1.0,
+              "variety": 0.9,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:KSC-20181030-PH_CSH01_0045",
+            "title": "CRS-16 RRM3 Move to SpaceX Facility ",
+            "total": 0.6152,
+            "rejected": "off-topic (intent 0.21)",
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.213,
+              "era_place": 0.75,
+              "style": 0.9,
+              "quality": 1.0,
+              "variety": 0.85,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 1,
+            "license_rejected": 0,
+            "previews": 1,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": [
+              "HttpError: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php"
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 18,
+            "license_rejected": 16,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 9,
+            "license_rejected": 0,
+            "previews": 7,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 7,
+            "license_rejected": 0,
+            "previews": 6,
+            "tech_rejected": 4,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 13.84
+      },
+      {
+        "beat_id": "p04",
+        "status": "failed",
+        "reason": "no candidate could be confirmed and downloaded (licence not confirmed x11, off-topic x7, download failed x5)",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "parked airliners dawn sunrise",
+          "parked jets again now dawn",
+          "parked airliners",
+          "parked airliners dawn"
+        ],
+        "candidates_seen": 29,
+        "candidates_reviewed": 13,
+        "rejections": {
+          "licence not confirmed": 11,
+          "too small (822px wide)": 1,
+          "preview failed": 1,
+          "off-topic": 7,
+          "download failed": 5
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Scandinavian airliners Oslo Gardermoen 2024 (01).jpg",
+            "title": "Scandinavian airliners Oslo Gardermoen 2024 (01)",
+            "total": 0.8829,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.956,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Airliners Kuala Lumpur 2026 (07).jpg",
+            "title": "Airliners Kuala Lumpur 2026 (07)",
+            "total": 0.8339,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 7,
+              "intent": 0.781,
+              "era_place": 0.75,
+              "style": 0.74,
+              "quality": 1.0,
+              "variety": 0.9,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Airliners Nairobi 2025 (01).jpg",
+            "title": "Airliners Nairobi 2025 (01)",
+            "total": 0.8065,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 5,
+              "intent": 0.812,
+              "era_place": 0.75,
+              "style": 0.642,
+              "quality": 1.0,
+              "variety": 0.7,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Airliners parked at Mehrabad Airport runway.jpg",
+            "title": "Airliners parked at Mehrabad Airport runway",
+            "total": 0.7848,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.781,
+              "era_place": 0.75,
+              "style": 0.819,
+              "quality": 0.64,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Airliners Kuala Lumpur 2026 (01).jpg",
+            "title": "Airliners Kuala Lumpur 2026 (01)",
+            "total": 0.7772,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 9,
+              "intent": 0.781,
+              "era_place": 0.75,
+              "style": 0.623,
+              "quality": 1.0,
+              "variety": 0.6,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "nasa:KSC-2012-2004",
+            "title": "KSC-2012-2004",
+            "total": 0.6686,
+            "rejected": "off-topic (intent 0.33)",
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.325,
+              "era_place": 0.75,
+              "style": 0.924,
+              "quality": 0.956,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 8,
+            "results": 12,
+            "license_rejected": 0,
+            "previews": 7,
+            "tech_rejected": 0,
+            "ranked": 5,
+            "won": 0,
+            "errors": [
+              "HttpError: 429 Too Many Requests for https://commons.wikimedia.org/w/api.php",
+              "preview failed: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disru",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail ",
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 4,
+            "results": 13,
+            "license_rejected": 11,
+            "previews": 1,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 8,
+            "results": 5,
+            "license_rejected": 0,
+            "previews": 5,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 8,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 78.19
+      },
+      {
+        "beat_id": "x01",
+        "status": "failed",
+        "reason": "no candidate could be confirmed and downloaded (licence not confirmed x7, off-topic x3, blurry preview x1)",
+        "path": null,
+        "candidate": null,
+        "score": null,
+        "method": "heuristic",
+        "queries": [
+          "airplane cabin aisle passengers board",
+          "cabin passengers board push",
+          "airplane cabin aisle"
+        ],
+        "candidates_seen": 15,
+        "candidates_reviewed": 8,
+        "rejections": {
+          "licence not confirmed": 7,
+          "blurry preview": 1,
+          "too small (974px wide)": 1,
+          "too small (800px wide)": 1,
+          "off-topic": 3,
+          "licence not confirmed on second check": 1,
+          "download failed": 1
+        },
+        "top": [
+          {
+            "key": "wikimedia:File:Airplane aisle during flight (Unsplash).jpg",
+            "title": "Airplane aisle during flight (Unsplash)",
+            "total": 0.8814,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 1,
+              "intent": 0.781,
+              "era_place": 0.9,
+              "style": 0.84,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:DFC 5870 A flight attendant prepares drinks behind the onboard caf\u00e9 counter as passengers move through the cabin.jpg",
+            "title": "DFC 5870 A flight attendant prepares drinks behind the onboard caf\u00e9 counter as p",
+            "total": 0.7748,
+            "rejected": null,
+            "kind": "photo",
+            "score": {
+              "index": 0,
+              "intent": 0.512,
+              "era_place": 0.9,
+              "style": 0.85,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Flight - Flickr - hernanpba.jpg",
+            "title": "Flight - Flickr - hernanpba",
+            "total": 0.5755,
+            "rejected": "off-topic (intent 0.28)",
+            "kind": "photo",
+            "score": {
+              "index": 4,
+              "intent": 0.281,
+              "era_place": 0.9,
+              "style": 0.831,
+              "quality": 1.0,
+              "variety": 0.3,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Lotus Europa (29970237816).jpg",
+            "title": "Lotus Europa (29970237816)",
+            "total": 0.5571,
+            "rejected": "off-topic (intent 0.01)",
+            "kind": "photo",
+            "score": {
+              "index": 3,
+              "intent": 0.013,
+              "era_place": 0.75,
+              "style": 0.894,
+              "quality": 1.0,
+              "variety": 1.0,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "wikimedia:File:Loss of 'the Tayleur' Australian packet-ship, off Lambay Island ILN-1854-0128-0019.jpg",
+            "title": "Loss of \"the Tayleur\" Australian packet-ship, off Lambay Island",
+            "total": 0.5445,
+            "rejected": "off-topic (intent 0.20)",
+            "kind": "photo",
+            "score": {
+              "index": 2,
+              "intent": 0.2,
+              "era_place": 0.75,
+              "style": 0.575,
+              "quality": 0.76,
+              "variety": 0.95,
+              "watermark_or_logo": false,
+              "wrong_entity": false,
+              "why": "metadata + pixels (no vision model)"
+            }
+          },
+          {
+            "key": "archive:FreedomH1956",
+            "title": "Freedom Highway (Part I)",
+            "total": 0.0,
+            "rejected": "blurry preview",
+            "kind": "video",
+            "score": null
+          }
+        ],
+        "stats": {
+          "wikimedia": {
+            "queries": 6,
+            "results": 7,
+            "license_rejected": 1,
+            "previews": 7,
+            "tech_rejected": 2,
+            "ranked": 2,
+            "won": 0,
+            "errors": [
+              "download: 429 Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail "
+            ]
+          },
+          "loc": {
+            "queries": 3,
+            "results": 7,
+            "license_rejected": 7,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "nasa": {
+            "queries": 6,
+            "results": 0,
+            "license_rejected": 0,
+            "previews": 0,
+            "tech_rejected": 0,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          },
+          "archive": {
+            "queries": 6,
+            "results": 1,
+            "license_rejected": 0,
+            "previews": 1,
+            "tech_rejected": 1,
+            "ranked": 0,
+            "won": 0,
+            "errors": []
+          }
+        },
+        "seconds": 12.92
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "id": "lg_41d10203a44e",
+      "video_id": "biz-0001",
+      "beat_id": "c01",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/c01.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still c01_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_42d09c5fcdb4",
+      "video_id": "biz-0001",
+      "beat_id": "c02",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/c02.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still c02_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_e33ba0a5abd8",
+      "video_id": "biz-0001",
+      "beat_id": "c03",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/sourced/c03.jpg",
+      "source_url": "https://www.loc.gov/item/2021637349/",
+      "source_name": "loc: Balthazar Korab Studios, Ltd",
+      "license_type": "public_domain",
+      "license_detail": "No known restrictions on publication (LOC) https://hdl.loc.gov/loc.pnp/res.598.kora",
+      "attribution_text": "Library of Congress, Prints & Photographs Division, LC-DIG-ds-14448 (digital file from original)",
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "sourced for 'Name the protagonist over an empty terminal.'; query 'airport terminal night'; score 0.8136",
+      "provider": "loc",
+      "provider_asset_id": "2021637349",
+      "creator": "Balthazar Korab Studios, Ltd",
+      "license_url": "https://hdl.loc.gov/loc.pnp/res.598.kora",
+      "terms_url": "https://www.loc.gov/legal/understanding-copyright/",
+      "license_status": "lead",
+      "restrictions": [],
+      "content_sha256": "c02bace05d8fb8ff6dfb6e785048a6814d0e3e2338a48a3a5abba3cfa0796b26",
+      "retrieved_at": "2026-12-12T01:09:49+00:00",
+      "review_note": "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence); licence is a lead: verify on the source page before publishing"
+    },
+    {
+      "id": "lg_8b2c0ebbf865",
+      "video_id": "biz-0001",
+      "beat_id": "c04",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/sourced/c04.jpg",
+      "source_url": "https://www.loc.gov/item/2016878447/",
+      "source_name": "loc: Harris & Ewing",
+      "license_type": "public_domain",
+      "license_detail": "No known restrictions on publication (LOC) https://www.loc.gov/rr/print/res/140_harr.html",
+      "attribution_text": "Library of Congress, Prints & Photographs Division, LC-DIG-hec-33744 (digital file from original negative)",
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "sourced for 'Where the money is: towers and a trading floor.'; query 'glass office night'; score 0.837",
+      "provider": "loc",
+      "provider_asset_id": "2016878447",
+      "creator": "Harris & Ewing",
+      "license_url": "https://www.loc.gov/rr/print/res/140_harr.html",
+      "terms_url": "https://www.loc.gov/legal/understanding-copyright/",
+      "license_status": "lead",
+      "restrictions": [],
+      "content_sha256": "77530cda673e0a2067a12d7a674ef82e2abfb5510a892d05ef38458f52eb0fd2",
+      "retrieved_at": "2026-12-12T01:10:21+00:00",
+      "review_note": "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence); licence is a lead: verify on the source page before publishing"
+    },
+    {
+      "id": "lg_823b6eab4237",
+      "video_id": "biz-0001",
+      "beat_id": "c05",
+      "asset_uri": "graphic://c05",
+      "source_url": null,
+      "source_name": "studio",
+      "license_type": "owned",
+      "license_detail": "",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "coded motion graphic",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_e95ab857c100",
+      "video_id": "biz-0001",
+      "beat_id": "c05",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/c05_bg_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-interior output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still c05_bg_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_7354fb4e4f76",
+      "video_id": "biz-0001",
+      "beat_id": "s01",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/sourced/s01.jpg",
+      "source_url": "https://images.nasa.gov/details/EC67-1794",
+      "source_name": "nasa: NASA",
+      "license_type": "public_domain",
+      "license_detail": "NASA media (generally not copyrighted) https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution_text": "Credit: NASA",
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "sourced for 'Obvious collateral #1: the planes.'; query 'aircraft hangar parked'; score 0.8715",
+      "provider": "nasa",
+      "provider_asset_id": "EC67-1794",
+      "creator": "NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "terms_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_status": "lead",
+      "restrictions": [],
+      "content_sha256": "a903ca013fc200f86e20a133f3a5ce323edffc00922d18728ab4b346c1e09889",
+      "retrieved_at": "2026-12-12T01:10:55+00:00",
+      "review_note": "NASA media guidelines: generally not copyrighted; check for third-party credit, NASA insignia and identifiable people; licence is a lead: verify on the source page before publishing"
+    },
+    {
+      "id": "lg_4112ed940573",
+      "video_id": "biz-0001",
+      "beat_id": "s02",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/sourced/s02.jpg",
+      "source_url": "https://www.loc.gov/item/2023707798/",
+      "source_name": "loc: Mcnally, Joe",
+      "license_type": "public_domain",
+      "license_detail": "No known restrictions on publication (LOC) https://hdl.loc.gov/loc.pnp/res.798.mcna",
+      "attribution_text": "Library of Congress, Prints & Photographs Division, LC-DIG-ppbd-11348 (original digital file)",
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "sourced for 'Obvious collateral #2.'; query 'jet engine fan'; score 0.769",
+      "provider": "loc",
+      "provider_asset_id": "2023707798",
+      "creator": "Mcnally, Joe",
+      "license_url": "https://hdl.loc.gov/loc.pnp/res.798.mcna",
+      "terms_url": "https://www.loc.gov/legal/understanding-copyright/",
+      "license_status": "lead",
+      "restrictions": [],
+      "content_sha256": "3541738d58a0619848b6fef4ee22de2e8eed18d33a78163eafd9173fe1b5d5a9",
+      "retrieved_at": "2026-12-12T01:11:48+00:00",
+      "review_note": "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence); licence is a lead: verify on the source page before publishing"
+    },
+    {
+      "id": "lg_94a257c840db",
+      "video_id": "biz-0001",
+      "beat_id": "s03",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/s03.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still s03_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_684c6b5c22fa",
+      "video_id": "biz-0001",
+      "beat_id": "s04",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/s04.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still s04_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_b01faa712721",
+      "video_id": "biz-0001",
+      "beat_id": "s05",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/s05_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still s05_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_62ef70cc0a5e",
+      "video_id": "biz-0001",
+      "beat_id": "m01",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/sourced/m01.jpg",
+      "source_url": "https://www.loc.gov/item/2026160567/",
+      "source_name": "loc: Beard, Daniel Carter",
+      "license_type": "public_domain",
+      "license_detail": "No known restrictions on publication (LOC)",
+      "attribution_text": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmscd-04753 (digital file from original)",
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "sourced for 'A hand, a boarding pass: something small.'; query 'close-up hands holding'; score 0.7387",
+      "provider": "loc",
+      "provider_asset_id": "2026160567",
+      "creator": "Beard, Daniel Carter",
+      "license_url": null,
+      "terms_url": "https://www.loc.gov/legal/understanding-copyright/",
+      "license_status": "lead",
+      "restrictions": [],
+      "content_sha256": "2f6d961994f1b79fa2c2d19ea25aae3ef883ddf04d86dad1ba5f779fd7e97e44",
+      "retrieved_at": "2026-12-12T01:13:57+00:00",
+      "review_note": "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence); licence is a lead: verify on the source page before publishing"
+    },
+    {
+      "id": "lg_3696285c8113",
+      "video_id": "biz-0001",
+      "beat_id": "m02",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/m02.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still m02_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_7f150cc20e9e",
+      "video_id": "biz-0001",
+      "beat_id": "m03",
+      "asset_uri": "graphic://m03",
+      "source_url": null,
+      "source_name": "studio",
+      "license_type": "owned",
+      "license_detail": "",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "coded motion graphic",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_0d454d90f31e",
+      "video_id": "biz-0001",
+      "beat_id": "m03",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/m03_bg_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-interior output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still m03_bg_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_2bde1dd65b86",
+      "video_id": "biz-0001",
+      "beat_id": "r01",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/r01.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still r01_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_2c4910ba4966",
+      "video_id": "biz-0001",
+      "beat_id": "r02",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/r02_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still r02_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_7eaae2d27783",
+      "video_id": "biz-0001",
+      "beat_id": "r03",
+      "asset_uri": "graphic://r03",
+      "source_url": null,
+      "source_name": "studio",
+      "license_type": "owned",
+      "license_detail": "",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "coded motion graphic",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_e3d9839fb506",
+      "video_id": "biz-0001",
+      "beat_id": "r03",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/r03_bg_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-interior output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still r03_bg_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_e474b08e87db",
+      "video_id": "biz-0001",
+      "beat_id": "e01",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/sourced/e01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Busy_day_at_the_cargo_end_of_the_airport_Boeing_777-200,_747-400_(4389602571)_(2).jpg",
+      "source_name": "wikimedia: Bill Abbott",
+      "license_type": "cc_by_sa",
+      "license_detail": "CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0",
+      "attribution_text": "\"Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2)\" by Bill Abbott, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), via Wikimedia Commons",
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "sourced for 'Fast: the gate.'; query 'airport gate busy'; score 0.7445",
+      "provider": "wikimedia",
+      "provider_asset_id": "File:Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2).jpg",
+      "creator": "Bill Abbott",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "terms_url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "license_status": "confirmed",
+      "restrictions": [],
+      "content_sha256": "fda9c26bdba2577e99469d0ccfaf6f8525cb1c86ddf8ed66d074c1bc5eb0a4cf",
+      "retrieved_at": "2026-12-12T01:15:21+00:00",
+      "review_note": "Commons metadata (CC BY-SA 2.0) cross-checked: file page licence template matches (cc_by_sa)"
+    },
+    {
+      "id": "lg_f06af11ca86b",
+      "video_id": "biz-0001",
+      "beat_id": "e02",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/sourced/e02.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LaCuCa_card_reader_-_payment_terminal_at_supermarket_register.jpg",
+      "source_name": "wikimedia: Syced",
+      "license_type": "cc0",
+      "license_detail": "CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attribution_text": "\"LaCuCa card reader - payment terminal at supermarket register\" by Syced, CC0, via Wikimedia Commons",
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "sourced for 'Fast: the card terminal.'; query 'card payment terminal'; score 0.8641",
+      "provider": "wikimedia",
+      "provider_asset_id": "File:LaCuCa card reader - payment terminal at supermarket register.jpg",
+      "creator": "Syced",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "terms_url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "license_status": "confirmed",
+      "restrictions": [],
+      "content_sha256": "a870f23b9b9e7b86f39315fd6847c824f86a89a7df5f1e2b12672a20d6255e94",
+      "retrieved_at": "2026-12-12T01:15:21+00:00",
+      "review_note": "Commons metadata (CC0) cross-checked: file page licence template matches (cc0)"
+    },
+    {
+      "id": "lg_0f8eac95e1be",
+      "video_id": "biz-0001",
+      "beat_id": "e03",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/e03.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still e03_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_dcceeaee5137",
+      "video_id": "biz-0001",
+      "beat_id": "e04",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/e04.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-interior output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still e04_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_7b8dffca0727",
+      "video_id": "biz-0001",
+      "beat_id": "e05",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/e05_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still e05_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_8f93a2b0eb9c",
+      "video_id": "biz-0001",
+      "beat_id": "e06",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/e06.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still e06_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_c481b4aa0412",
+      "video_id": "biz-0001",
+      "beat_id": "e07a",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/e07a.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still e07a_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_dfffcdf8ad86",
+      "video_id": "biz-0001",
+      "beat_id": "e07",
+      "asset_uri": "graphic://e07",
+      "source_url": null,
+      "source_name": "studio",
+      "license_type": "owned",
+      "license_detail": "",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "coded motion graphic",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_a659f4e73bb7",
+      "video_id": "biz-0001",
+      "beat_id": "e07",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/sourced/e07_bg.jpg",
+      "source_url": "https://images.nasa.gov/details/201204270033HQ",
+      "source_name": "nasa: (NASA/Scott Andrews)",
+      "license_type": "public_domain",
+      "license_detail": "NASA media (generally not copyrighted) https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution_text": "Credit: NASA/(NASA/Scott Andrews)",
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "sourced for 'The proof, highlighted on the number as it is spoken.'; query 'airport apron aircraft'; score 0.867",
+      "provider": "nasa",
+      "provider_asset_id": "201204270033HQ",
+      "creator": "(NASA/Scott Andrews)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "terms_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_status": "lead",
+      "restrictions": [],
+      "content_sha256": "cdfa8643ca3c7c165f8165d0444a2594d47b958bb126cd48a771790620971e12",
+      "retrieved_at": "2026-12-12T01:18:24+00:00",
+      "review_note": "NASA media guidelines: generally not copyrighted; check for third-party credit, NASA insignia and identifiable people; licence is a lead: verify on the source page before publishing"
+    },
+    {
+      "id": "lg_199b1224ca77",
+      "video_id": "biz-0001",
+      "beat_id": "p01",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/p01_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still p01_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_d7935a58991d",
+      "video_id": "biz-0001",
+      "beat_id": "p02",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/p02.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still p02_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_ad8cc068fbc2",
+      "video_id": "biz-0001",
+      "beat_id": "p03a",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/p03a_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still p03a_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_52ad0fe210ae",
+      "video_id": "biz-0001",
+      "beat_id": "p03",
+      "asset_uri": "graphic://p03",
+      "source_url": null,
+      "source_name": "studio",
+      "license_type": "owned",
+      "license_detail": "",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "coded motion graphic",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_13eb8f141564",
+      "video_id": "biz-0001",
+      "beat_id": "p03",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/p03_bg_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still p03_bg_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_83f1979efde6",
+      "video_id": "biz-0001",
+      "beat_id": "p04",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/p04.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-horizon output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still p04_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_0fc633a9a094",
+      "video_id": "biz-0001",
+      "beat_id": "x01",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/clips/x01.mp4",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-interior output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still x01_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    },
+    {
+      "id": "lg_44850196c1b4",
+      "video_id": "biz-0001",
+      "beat_id": "x02",
+      "asset_uri": "/home/user/studio/runs/airlines_v3/videos/biz-0001/work/assets/stills/x02_a0.jpg",
+      "source_url": null,
+      "source_name": "placeholder",
+      "license_type": "generated",
+      "license_detail": "placeholder/stand-in-plate-interior output",
+      "attribution_text": null,
+      "clip_seconds_used": null,
+      "commentary_use": false,
+      "verified": false,
+      "notes": "still x02_a0.jpg",
+      "provider": null,
+      "provider_asset_id": null,
+      "creator": null,
+      "license_url": null,
+      "terms_url": null,
+      "license_status": null,
+      "restrictions": [],
+      "content_sha256": null,
+      "retrieved_at": null,
+      "review_note": null
+    }
+  ],
+  "asset_log": [
+    "c02: sourcing: no candidate could be confirmed and downloaded (off-topic x3, licence not confirmed x1, portrait x1); trying fallback ['ai_still', 'motion_graphic']",
+    "c05: backdrop sourcing: all 2 candidates rejected (portrait x1, off-topic x1); best match scored intent 0.03 ('Wikimedia New York City celebrates 20 years of Wik')",
+    "s03: sourcing: no candidate could be confirmed and downloaded (licence not confirmed x13, off-topic x5, download failed x5); trying fallback ['ai_still', 'motion_graphic']",
+    "s04: sourcing: all 18 candidates rejected (off-topic x10, licence not confirmed x6, portrait x1); best match scored intent 0.24 (\"Engineers Work on Lunar Trailblazer's HVM\u00b3 Imaging\"); trying fallback ['ai_still', 'motion_graphic']",
+    "m03: backdrop sourcing: all 14 candidates rejected (licence not confirmed x9, off-topic x3, portrait x1); best match scored intent 0.21 ('The late auction at St Eustatia')",
+    "r03: backdrop sourcing: all 10 candidates rejected (licence not confirmed x8, off-topic x2); best match scored intent 0.23 ('DSC 9045 A street vendor in a wide-brimmed hat and')",
+    "e03: sourcing: no results from any source; trying fallback ['ai_still', 'motion_graphic']",
+    "e04: sourcing: no candidate could be confirmed and downloaded (licence not confirmed x15, off-topic x5, portrait x3); trying fallback ['ai_still', 'motion_graphic']",
+    "e06: sourcing: no candidate could be confirmed and downloaded (licence not confirmed x13, off-topic x9, portrait x2); trying fallback ['ai_still', 'motion_graphic']",
+    "e07a: sourcing: no candidate could be confirmed and downloaded (licence check failed x4, download failed x4, off-topic x3); trying fallback ['ai_still', 'motion_graphic']",
+    "p02: sourcing: all 33 candidates rejected (licence not confirmed x16, off-topic x10, blurry preview x3); best match scored intent 0.34 ('KSC-06pd2701'); trying fallback ['ai_still', 'motion_graphic']",
+    "p04: sourcing: no candidate could be confirmed and downloaded (licence not confirmed x11, off-topic x7, download failed x5); trying fallback ['ai_still', 'motion_graphic']",
+    "x01: sourcing: no candidate could be confirmed and downloaded (licence not confirmed x7, off-topic x3, blurry preview x1); trying fallback ['ai_still', 'motion_graphic']"
+  ],
+  "timings_s": {
+    "voice": 1.0,
+    "shot_list": 0.0,
+    "assets": 704.5,
+    "render": 307.4,
+    "total": 1047.7
+  },
+  "state": "final_qc",
+  "final_types": {
+    "c01": "ai_i2v",
+    "c02": "ai_still",
+    "c03": "stock",
+    "c04": "stock",
+    "c05": "motion_graphic/document+backdrop",
+    "s01": "stock",
+    "s02": "stock",
+    "s03": "ai_still",
+    "s04": "ai_still",
+    "s05": "ai_still",
+    "m01": "stock",
+    "m02": "ai_i2v",
+    "m03": "motion_graphic/headline+backdrop",
+    "r01": "ai_i2v",
+    "r02": "ai_still",
+    "r03": "motion_graphic/ticker+backdrop",
+    "e01": "stock",
+    "e02": "stock",
+    "e03": "ai_still",
+    "e04": "ai_still",
+    "e05": "ai_still",
+    "e06": "ai_still",
+    "e07a": "ai_still",
+    "e07": "motion_graphic/news_card+backdrop",
+    "p01": "ai_still",
+    "p02": "ai_still",
+    "p03a": "ai_still",
+    "p03": "motion_graphic/route_map+backdrop",
+    "p04": "ai_still",
+    "x01": "ai_still",
+    "x02": "ai_still"
+  }
+}

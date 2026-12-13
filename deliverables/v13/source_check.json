@@ -1,0 +1,414 @@
+{
+ "story": {
+  "subject": "United Airlines",
+  "logline": "In 2020 United Airlines borrowed billions against its frequent-flyer program, because the miles business is worth more than flying.",
+  "era": "2020",
+  "places": [
+   "Chicago",
+   "New York (Wall Street)",
+   "US desert aircraft storage (Victorville, Roswell, Marana)"
+  ],
+  "entities": [
+   {
+    "name": "United Airlines",
+    "kind": "company",
+    "aliases": [
+     "United",
+     "the airline"
+    ],
+    "era": "2020",
+    "visual_signatures": [
+     "blue livery with gold-outlined globe tail",
+     "Boeing 777",
+     "Chicago O'Hare hub"
+    ],
+    "real": true
+   },
+   {
+    "name": "MileagePlus",
+    "kind": "product",
+    "aliases": [
+     "frequent flyer program",
+     "miles",
+     "points"
+    ],
+    "era": "2020",
+    "visual_signatures": [
+     "co-branded credit card",
+     "boarding pass"
+    ],
+    "real": true
+   },
+   {
+    "name": "Delta Air Lines",
+    "kind": "company",
+    "aliases": [
+     "Delta"
+    ],
+    "era": "2024",
+    "visual_signatures": [
+     "red and blue tail widget livery"
+    ],
+    "real": true
+   },
+   {
+    "name": "American Express",
+    "kind": "company",
+    "aliases": [
+     "Amex"
+    ],
+    "era": "2024",
+    "visual_signatures": [],
+    "real": true
+   },
+   {
+    "name": "Wall Street",
+    "kind": "place",
+    "aliases": [
+     "the lenders"
+    ],
+    "era": "2020",
+    "visual_signatures": [
+     "Lower Manhattan financial district"
+    ],
+    "real": true
+   },
+   {
+    "name": "aircraft storage",
+    "kind": "event",
+    "aliases": [
+     "grounded jets",
+     "jets sit in the desert"
+    ],
+    "era": "2020",
+    "visual_signatures": [
+     "rows of parked airliners in desert boneyard"
+    ],
+    "real": true
+   }
+  ],
+  "key_claims": [
+   "In June 2020 United Airlines was burning cash daily during the pandemic.",
+   "United raised billions secured by its MileagePlus loyalty program.",
+   "Appraisers valued MileagePlus at about $22 billion, more than United's market value.",
+   "In 2024 Delta said its American Express partnership brought in more than $7 billion."
+  ]
+ },
+ "skipped": {
+  "pexels": "pexels: PEXELS_API_KEY not set (free key: https://www.pexels.com/api/)",
+  "pixabay": "pixabay: PIXABAY_API_KEY not set (free key: https://pixabay.com/api/docs/)"
+ },
+ "beats": [
+  {
+   "beat": "c02",
+   "words": "Hundreds of jets sit in the desert, wingtip to wingtip.",
+   "role": "contextual",
+   "must_show": "aircraft storage / parked / airliners / desert",
+   "queries": [
+    "aircraft storage parked airliners",
+    "airliners desert airfield",
+    "parked airliners dusk desert storage",
+    "airliners desert dusk",
+    "aerial view airliners desert"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (not a picture of parked / airliners / desert x3, licence not confirmed x1, portrait x1)",
+   "before": null
+  },
+  {
+   "beat": "c03",
+   "words": "United Airlines is burning cash every single day.",
+   "role": "contextual",
+   "must_show": "United Airlines / terminal / departure / board",
+   "queries": [
+    "United Airlines terminal departure",
+    "empty airport terminal night dark departure",
+    "empty terminal night dark departure",
+    "airport terminal departure",
+    "airport terminal night"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (licence not confirmed x8, not a picture of terminal / departure / board x5, anachronism x3)",
+   "before": "[Dhahran Airport Terminal, Dhahran, Saudi Arabia]. [Exterior]. [Arches]. [Night view]"
+  },
+  {
+   "beat": "c04",
+   "words": "So it goes to Wall Street and asks for billions.",
+   "role": "contextual",
+   "must_show": "Wall Street / glass / towers / trading",
+   "queries": [
+    "Wall Street glass towers",
+    "glass office towers night trading floor",
+    "glass towers night trading floor",
+    "glass office towers",
+    "glass office night"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (licence not confirmed x12, not a picture of glass / towers / trading x5, download failed x4)",
+   "before": "The Mikado's representative, Washington, D.C., September 11. Mr. and Mrs. Hiromitsu Yanagihara, Captain of the Imperial Japanese Navy and Inspector-in-Chief of the Naval Inspectors office snapped at the World Power Conference Banquet at Union Station last night"
+  },
+  {
+   "beat": "s01",
+   "words": "Normally that means planes.",
+   "role": "contextual",
+   "must_show": "hangar / covered / jet",
+   "queries": [
+    "aircraft hangar parked airliner",
+    "hangar covered jet engine runway",
+    "aircraft hangar parked",
+    "wide shot aircraft hangar"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (licence not confirmed x12, not a picture of hangar / covered / jet x5, blurry preview x3)",
+   "before": "X-15A-2 with full scale ablative and external tanks installed parked in front of hangar"
+  },
+  {
+   "beat": "s02",
+   "words": "Engines.",
+   "role": "contextual",
+   "must_show": "hangar / covered / jet",
+   "queries": [
+    "jet engine fan blades",
+    "hangar covered jet engine runway",
+    "jet engine fan",
+    "close-up jet engine"
+   ],
+   "status": "sourced",
+   "pick": "The world's most powerful jet engine, General Electric's GE90-115B, which could suck all the air out of Madison Square Garden in just two minutes, dwarfs a Boeing technician",
+   "depicts": "The world's most powerful jet engine, General Electric's GE90-115B, which could suck all the air out of Madison Square Garden in just two minutes, dwarfs a Boeing technician | 1 photograph : digital, tiff file, color. | 2003",
+   "why": "contextual shot of hangar, covered, jet; matched 'jet engine fan' via loc; score 0.79 (heuristic)",
+   "reason": "best of 14 reviewed (heuristic)",
+   "before": "The world's most powerful jet engine, General Electric's GE90-115B, which could suck all the air out of Madison Square Garden in just two minutes, dwarfs a Boeing technician"
+  },
+  {
+   "beat": "s03",
+   "words": "Landing slots.",
+   "role": "contextual",
+   "must_show": "hangar / covered / jet",
+   "queries": [
+    "runway approach lights dusk",
+    "hangar covered jet engine runway",
+    "runway approach lights",
+    "runway approach dusk"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "all 40 candidates rejected (licence not confirmed x13, not a picture of hangar / covered / jet x10, blurry preview x3)",
+   "before": null
+  },
+  {
+   "beat": "s04",
+   "words": "But nobody wants a grounded jet in a pandemic.",
+   "role": "contextual",
+   "must_show": "tarp-covered / engine / hangar",
+   "queries": [
+    "jet engine wrapped protective cover hangar",
+    "tarp-covered engine hangar",
+    "jet engine wrapped"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "all 18 candidates rejected (not a picture of tarp-covered / engine / hangar x10, licence not confirmed x6, portrait x1)",
+   "before": null
+  },
+  {
+   "beat": "m01",
+   "words": "So United offers something else.",
+   "role": "contextual",
+   "must_show": "United Airlines / hands / holding / boarding",
+   "queries": [
+    "United Airlines hands holding",
+    "hands holding paper boarding pass airport",
+    "hands holding boarding pass",
+    "hands holding paper",
+    "close-up hands holding"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (licence not confirmed x13, not a picture of hands / holding / boarding x5, download failed x4)",
+   "before": "[Close-up of hand holding an unidentified object]"
+  },
+  {
+   "beat": "e01",
+   "words": "How can points",
+   "role": "contextual",
+   "must_show": "MileagePlus / airport / gates / card",
+   "queries": [
+    "MileagePlus airport gates",
+    "busy airport gate travellers motion blur",
+    "airport gates card terminal phone",
+    "airport gate travellers",
+    "airport gate busy"
+   ],
+   "status": "sourced",
+   "pick": "Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2)",
+   "depicts": "Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2) | Here's a 747 arriving on the south/north runways, recently arrived KAL 777 heading for the gate, China Airlines Cargo 747-400 heading for ta | 2007-01-13",
+   "why": "contextual shot of MileagePlus, airport, gates, card; matched 'airport gate busy' via wikimedia; score 0.79 (heuristic)",
+   "reason": "best of 12 reviewed (heuristic)",
+   "before": "Busy day at the cargo end of the airport Boeing 777-200, 747-400 (4389602571) (2)"
+  },
+  {
+   "beat": "e02",
+   "words": "be worth more",
+   "role": "contextual",
+   "must_show": "airport / gates / card",
+   "queries": [
+    "card payment terminal",
+    "airport gates card terminal phone",
+    "close-up card payment"
+   ],
+   "status": "sourced",
+   "pick": "LaCuCa card reader - payment terminal at supermarket register",
+   "depicts": "LaCuCa card reader - payment terminal at supermarket register | LaCuCa card reader / payment terminal at supermarket register | 24 January",
+   "why": "contextual shot of airport, gates, card; matched 'card payment terminal' via wikimedia; score 0.87 (heuristic)",
+   "reason": "best of 14 reviewed (heuristic)",
+   "before": "LaCuCa card reader - payment terminal at supermarket register"
+  },
+  {
+   "beat": "e03",
+   "words": "than planes?",
+   "role": "contextual",
+   "must_show": "airport / gates / card",
+   "queries": [
+    "smartphone wallet screen passport",
+    "airport gates card terminal phone",
+    "smartphone wallet screen",
+    "close-up smartphone wallet"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no results from any source",
+   "before": null
+  },
+  {
+   "beat": "e04",
+   "words": "Because airlines don't give miles away.",
+   "role": "contextual",
+   "must_show": "MileagePlus / departures / hall / travellers",
+   "queries": [
+    "MileagePlus departures hall",
+    "busy departures hall travellers",
+    "departures hall travellers",
+    "departures hall busy",
+    "wide shot departures hall"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (licence not confirmed x15, not a picture of departures / hall / travellers x4, portrait x3)",
+   "before": null
+  },
+  {
+   "beat": "e06",
+   "words": "Banks buy them by the boatload, then hand them to card customers.",
+   "role": "contextual",
+   "must_show": "credit / card / tapped",
+   "queries": [
+    "credit card tapped payment reader",
+    "credit card tapped reader",
+    "credit card tapped",
+    "close-up credit card"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (licence not confirmed x13, not a picture of credit / card / tapped x8, portrait x2)",
+   "before": null
+  },
+  {
+   "beat": "e07a",
+   "words": "In 2024, Delta said",
+   "role": "authentic_evidence",
+   "must_show": "Delta Air Lines / wire / report / card",
+   "queries": [
+    "Delta Air Lines wire report",
+    "Delta Air Lines red and blue tail widget livery",
+    "night airport apron taxiing airliner lights",
+    "wire report card highlight billion",
+    "airport apron taxiing"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "all 15 candidates rejected (doesn't show Delta Air Lines x9, licence not confirmed x4, too small (352px wide) x1)",
+   "before": null
+  },
+  {
+   "beat": "p02",
+   "words": "Fuel, crews and jets eat almost every fare.",
+   "role": "contextual",
+   "must_show": "cockpit / approach / through",
+   "queries": [
+    "fuel truck refuelling airliner night",
+    "cockpit night approach through rain",
+    "fuel truck refuelling",
+    "fuel truck night"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "all 45 candidates rejected (licence not confirmed x16, not a picture of cockpit / approach / through x6, preview failed x5)",
+   "before": null
+  },
+  {
+   "beat": "p04",
+   "words": "That's why the lenders said yes.",
+   "role": "contextual",
+   "must_show": "Wall Street / parked / jets / again",
+   "queries": [
+    "Wall Street parked jets",
+    "parked airliners dawn sunrise",
+    "parked jets again now dawn",
+    "parked airliners",
+    "parked airliners dawn"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (licence not confirmed x11, not a picture of parked / jets / again x7, download failed x5)",
+   "before": null
+  },
+  {
+   "beat": "x01",
+   "words": "Next time you board, look around.",
+   "role": "contextual",
+   "must_show": "cabin / passengers / board",
+   "queries": [
+    "airplane cabin aisle passengers board",
+    "cabin passengers board push",
+    "airplane cabin aisle"
+   ],
+   "status": "failed",
+   "pick": null,
+   "depicts": null,
+   "why": null,
+   "reason": "no candidate could be confirmed and downloaded (licence not confirmed x7, not a picture of cabin / passengers / board x2, blurry preview x1)",
+   "before": null
+  }
+ ]
+}

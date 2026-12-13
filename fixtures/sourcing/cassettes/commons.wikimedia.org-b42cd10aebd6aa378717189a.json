@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 157512203,
+    "ns": 6,
+    "title": "File:Various aircraft at Terminal A and Terminal B at Logan International Airport at night Dec 2024.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Various aircraft at Terminal A and Terminal B at Logan International Airport at night, as seen from the Terminal B parking garage}}\n|date=2024-12-30 17:51:47\n|source={{own}}\n|author=[[User:4300streetcar|4300streetcar]]\n|permission=\n|other versions=\n}}\n{{Location|42.36323|-71.01928}}\n\n=={{int:license-header}}==\n{{self|cc-by-4.0}}\n\n[[Category:December 2024 at Logan International Airport]]\n[[Category:Views from the Terminal B parking garage (Logan International Airport)]]\n[[Category:Airbus A321 of Delta Air Lines]]\n[[Category:N403YX (aircraft)]]\n[[Category:Boston night skylines]]\n[[Category:Boston skyline in the 2020s]]\n[[Category:MassDOT Ventilation Building 7]]\n[[Category:Aircraft in the United States photographed in 2024]]\n[[Category:Airbus A321 at night]][[Category:Photographs by User:4300streetcar]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

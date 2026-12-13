@@ -1,0 +1,925 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 8,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 23460068,
+    "ns": 6,
+    "title": "File:Runway 16R, Narita Airport (4055519259).jpg",
+    "index": 4,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 118799,
+      "width": 1200,
+      "height": 800,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Runway_16R%2C_Narita_Airport_%284055519259%29.jpg/960px-Runway_16R%2C_Narita_Airport_%284055519259%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Runway_16R%2C_Narita_Airport_%284055519259%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Runway_16R%2C_Narita_Airport_%284055519259%29.jpg/960px-Runway_16R%2C_Narita_Airport_%284055519259%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 427,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Runway_16R%2C_Narita_Airport_%284055519259%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Runway_16R%2C_Narita_Airport_%284055519259%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Runway_16R,_Narita_Airport_(4055519259).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23460068",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2012-12-31 05:34:29",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Runway 16R, Narita Airport (4055519259)",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Taken with Canon EOS 50D|Flickr images reviewed by File Upload Bot (Magnus Manske)|Narita International Airport at night|Runway lights|Photographs by Kentaro Iemoto|Narita International Airport Runway A",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Runway 16R, Narita Airport",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2009-10-29 18:22",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/kentaroiemoto/4055519259/\">Runway 16R, Narita Airport</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/28573791@N08\">Kentaro Iemoto</a> from Tokyo, Japan",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 2.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 40880455,
+    "ns": 6,
+    "title": "File:JAL night view (9358884106).jpg",
+    "index": 7,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1269872,
+      "width": 1600,
+      "height": 1067,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/JAL_night_view_%289358884106%29.jpg/960px-JAL_night_view_%289358884106%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/JAL_night_view_%289358884106%29.jpg/1280px-JAL_night_view_%289358884106%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/JAL_night_view_%289358884106%29.jpg/960px-JAL_night_view_%289358884106%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 427,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/JAL_night_view_%289358884106%29.jpg/1280px-JAL_night_view_%289358884106%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/JAL_night_view_%289358884106%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:JAL_night_view_(9358884106).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/40880455",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2015-06-10 14:32:29",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "JAL night view (9358884106)",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Airport lighting|Photos uploaded from Flickr by F\u00e6 using a script|Flickr images reviewed by FlickreviewR|JA8978 (aircraft)|2013 at Osaka International Airport|Aircraft at night|Runway lights|Boeing 777-200 of Japan Airlines at Osaka International Airport|Photographs by Ken H.|Osaka International Airport at night",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Japan Airlines Boeing 777 lining up for take off at Osaka International Airport",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2013-07-19 19:43:59",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/fireballsg72/9358884106/\">https://www.flickr.com/photos/fireballsg72/9358884106/</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/43543422@N05\">Ken H / @chippyho</a>",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "At the time of upload, the image license was automatically confirmed using the Flickr <a href=\"https://en.wikipedia.org/wiki/API\" class=\"extiw\" title=\"en:API\">API</a>. For more information see <a href=\"//commons.wikimedia.org/wiki/User:F%C3%A6/Flickr_API_detail\" title=\"User:F\u00e6/Flickr API detail\">Flickr API detail</a>.",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 2.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 40880470,
+    "ns": 6,
+    "title": "File:JAL night landing at Osaka International Airport.jpg",
+    "index": 6,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1071018,
+      "width": 1600,
+      "height": 1067,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/JAL_night_landing_at_Osaka_International_Airport.jpg/960px-JAL_night_landing_at_Osaka_International_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/JAL_night_landing_at_Osaka_International_Airport.jpg/1280px-JAL_night_landing_at_Osaka_International_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/JAL_night_landing_at_Osaka_International_Airport.jpg/960px-JAL_night_landing_at_Osaka_International_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 427,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/JAL_night_landing_at_Osaka_International_Airport.jpg/1280px-JAL_night_landing_at_Osaka_International_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/JAL_night_landing_at_Osaka_International_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:JAL_night_landing_at_Osaka_International_Airport.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/40880470",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2015-06-10 14:32:58",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "JAL night landing at Osaka International Airport",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Taken with Canon EOS 7D|Airport lighting|Photos uploaded from Flickr by F\u00e6 using a script|Flickr images reviewed by FlickreviewR|2013 at Osaka International Airport|Aircraft at night|Runway lights|Photographs by Ken H.|Boeing 767 of Japan Airlines at Osaka International Airport|Osaka International Airport at night",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Description needed.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2013-07-19 19:26:23",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/fireballsg72/9356107699/\">https://www.flickr.com/photos/fireballsg72/9356107699/</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/43543422@N05\">Ken H / @chippyho</a>",
+        "source": "commons-desc-page"
+       },
+       "Permission": {
+        "value": "At the time of upload, the image license was automatically confirmed using the Flickr <a href=\"https://en.wikipedia.org/wiki/API\" class=\"extiw\" title=\"en:API\">API</a>. For more information see <a href=\"//commons.wikimedia.org/wiki/User:F%C3%A6/Flickr_API_detail\" title=\"User:F\u00e6/Flickr API detail\">Flickr API detail</a>.",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 2.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 50867950,
+    "ns": 6,
+    "title": "File:Runway lights (16304931130).jpg",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 4144473,
+      "width": 3587,
+      "height": 2557,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Runway_lights_%2816304931130%29.jpg/960px-Runway_lights_%2816304931130%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 456,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Runway_lights_%2816304931130%29.jpg/1280px-Runway_lights_%2816304931130%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Runway_lights_%2816304931130%29.jpg/960px-Runway_lights_%2816304931130%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 456,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Runway_lights_%2816304931130%29.jpg/1280px-Runway_lights_%2816304931130%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Runway_lights_%2816304931130%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Runway_lights_(16304931130).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50867950",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2016-08-24 17:52:15",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Runway lights (16304931130)",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Taken with Nikon D4S|Night|Joint Base Charleston|PD US Air Force|Flickr images reviewed by FlickreviewR|Photographs by the United States Air Force|Runway lights|437th Operations Support Squadron",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Senior Airman Kathryn Raethel, 437th Operations Support Squadron airfield management technician, drives the entire length of the flightline during her night shifts, looking for any damaged runway lights or directional signs used by aircraft Feb. 9, 2015, at Joint Base Charleston, S.C. Whenever an in-flight emergency occurs, the base operations office is notified and begins informing several different agencies to handle the situation. (U.S. Air Force photo by Senior Airman Dennis Sloan/Released)",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2015-02-09 04:24",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/usairforce/16304931130/\">Runway lights</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/39513508@N06\">US Air Force</a> from USA",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 157246888,
+    "ns": 6,
+    "title": "File:JetBlue A321neo landing in the fog over Runway 22L lights at Boston.jpg",
+    "index": 3,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 7589549,
+      "width": 6000,
+      "height": 4000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg/960px-JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg/1280px-JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg/960px-JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 427,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg/1280px-JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/157246888",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2024-12-29 06:35:35",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "JetBlue A321neo landing in the fog over Runway 22L lights at Boston",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Self-published work|Fog in Boston|Aerodynamic condensation|Files with coordinates missing SDC location of creation|Airbus A321neo in 2024|Airbus A321neo at night|Aircraft in the United States photographed in 2024|Wingtip vortices|Runway lights|Airbus A321neo of JetBlue Airways at Logan International Airport|Airbus A321neo landings|Taken with Nikon Z 8 and Nikkor Z 50mm f/1.8 S|Airbus A321neo on final approach at Logan International Airport|Blue Raise Me Up (aircraft)|December 2024 at Logan International Airport|Photographs by User:4300streetcar",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "42.381840",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-70.998690",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "JetBlue Airways Airbus A321neo N2044J, on flight 1878 from Sint Maarten, over the runway lights for Runway 22L at Boston Logan International Airport. There are wingtip vortices from the flap edges, and aerodynamic condensation over the wings.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2024-12-28 22:34:22",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:4300streetcar\" title=\"User:4300streetcar\">4300streetcar</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 157247099,
+    "ns": 6,
+    "title": "File:Delta A220-100 landing in the fog on Runway 22L at Boston.jpg",
+    "index": 5,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 7602001,
+      "width": 6000,
+      "height": 4000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg/960px-Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg/1280px-Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg/960px-Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 427,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg/1280px-Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Delta_A220-100_landing_in_the_fog_on_Runway_22L_at_Boston.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/157247099",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2024-12-29 06:27:54",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Delta A220-100 landing in the fog on Runway 22L at Boston",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Self-published work|Night in Boston|Fog in Boston|Aerodynamic condensation|Files with coordinates missing SDC location of creation|Airbus A220 at night|Wingtip vortices|Runway lights|Airbus A220-100 of Delta Air Lines at Logan International Airport|N137DU (aircraft)|Taken with Nikon Z 8 and Nikkor Z 50mm f/1.8 S|December 2024 at Logan International Airport|Photographs by User:4300streetcar",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "42.381840",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-70.998690",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Delta Air Lines Airbus A220-100 N137DU, on flight 303 from Dallas, on approach to Runway 22L at Boston Logan International Airport. There are wingtip vortices from the flap edges, and aerodynamic condensation over the wings.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2024-12-28 22:33:01",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:4300streetcar\" title=\"User:4300streetcar\">4300streetcar</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 157247440,
+    "ns": 6,
+    "title": "File:JetBlue A321neo landing in the fog over Runway 22L lights at Boston cropped.jpg",
+    "index": 2,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 11501515,
+      "width": 7564,
+      "height": 4255,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg/960px-JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 360,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg/1280px-JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg/960px-JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 360,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg/1280px-JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:JetBlue_A321neo_landing_in_the_fog_over_Runway_22L_lights_at_Boston_cropped.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/157247440",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2024-12-29 06:39:03",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "JetBlue A321neo landing in the fog over Runway 22L lights at Boston cropped",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Self-published work|Night in Boston|Fog in Boston|Aerodynamic condensation|Files with coordinates missing SDC location of creation|Airbus A321neo in 2024|Airbus A321neo at night|Aircraft in the United States photographed in 2024|Wingtip vortices|Runway lights|Airbus A321neo of JetBlue Airways at Logan International Airport|Airbus A321neo landings|Taken with Nikon Z 8 and Nikkor Z 50mm f/1.8 S|Airbus A321neo on final approach at Logan International Airport|Blue Raise Me Up (aircraft)|December 2024 at Logan International Airport|Photographs by User:4300streetcar",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "42.381840",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-70.998690",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "JetBlue Airways Airbus A321neo N2044J, on flight 1878 from Sint Maarten, over the runway lights for Runway 22L at Boston Logan International Airport. There are wingtip vortices from the flap edges, and aerodynamic condensation over the wings.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2024-12-28 22:34:22",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:4300streetcar\" title=\"User:4300streetcar\">4300streetcar</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 163224251,
+    "ns": 6,
+    "title": "File:JetBlue Airbus A321 landing lights in the fog December 2024.jpg",
+    "index": 8,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 3726446,
+      "width": 4000,
+      "height": 3000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg/960px-JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 480,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg/1280px-JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg/960px-JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 480,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg/1280px-JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:JetBlue_Airbus_A321_landing_lights_in_the_fog_December_2024.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/163224251",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2025-04-06 00:26:32",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "JetBlue Airbus A321 landing lights in the fog December 2024",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Aircraft landing lights|Self-published work|Night in Boston|Bottom views of aircraft|Fog in Boston|Files with coordinates missing SDC location of creation|Airbus A321 on final approach|Airbus A321 of JetBlue Airways at Logan International Airport|Taken with Nikon Z 8 and Nikkor Z 50mm f/1.8 S|December 2024 at Logan International Airport|Photographs by User:4300streetcar",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "42.383210",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-70.997000",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "A JetBlue Airbus A321 on final approach to runway 22L at Boston at night",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2024-12-28 22:15:39",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:4300streetcar\" title=\"User:4300streetcar\">4300streetcar</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   }
+  ]
+ }
+}

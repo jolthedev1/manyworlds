@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+runs/
+data/*.onnx
+renderer/node_modules/
+renderer/out/
+renderer/public/videos/
+*.pyc
+.pytest_cache/
+# rendered media and source bundles stay out of git
+*.mp4
+*.tar.gz
+*.tgz
+*.wav
+# downloaded third-party media (re-fetchable; rights tracked in library/library.json and the ledger)
+library/sourced/
+# local mirror of the private Notion workspace (python -m studio.notion_sync pull)
+knowledge/notion/

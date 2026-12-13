@@ -1,0 +1,365 @@
+{
+  "$defs": {
+    "Actor": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "description": "who they are in this story",
+          "title": "Role",
+          "type": "string"
+        },
+        "want": {
+          "default": "",
+          "description": "what they were trying to do",
+          "title": "Want",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "real_person": {
+          "default": true,
+          "description": "real, living people get extra scrutiny and are never generated",
+          "title": "Real Person",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "Claim": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "supporting_quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "passage from a fetched source that supports the claim",
+          "title": "Supporting Quote"
+        },
+        "contested": {
+          "default": false,
+          "title": "Contested",
+          "type": "boolean"
+        },
+        "sensitive": {
+          "default": false,
+          "description": "politics or a real, living person",
+          "title": "Sensitive",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "source_ids"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "EvidenceItem": {
+      "description": "v1.1: something the viewer can SEE that proves a claim (on-screen evidence).",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "text": {
+          "default": "",
+          "description": "exact headline / filing passage / quote, verbatim from the source",
+          "title": "Text",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "for photo/footage leads: what it shows, where to license it",
+          "title": "Description",
+          "type": "string"
+        },
+        "publication": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "license_note": {
+          "default": "",
+          "description": "who owns it; Wikimedia/other licenses are leads to verify",
+          "title": "License Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "claim_id",
+        "source_url"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "headline",
+        "filing",
+        "earnings_call",
+        "report",
+        "chart_data",
+        "photo_lead",
+        "footage_lead",
+        "map"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "Narrative": {
+      "description": "v1.1: the story the facts tell, so the writer has scenes, not a fact list.",
+      "properties": {
+        "actors": {
+          "items": {
+            "$ref": "#/$defs/Actor"
+          },
+          "title": "Actors",
+          "type": "array"
+        },
+        "crisis_moment": {
+          "description": "the scene to open on: a specific moment, place and person",
+          "title": "Crisis Moment",
+          "type": "string"
+        },
+        "stakes": {
+          "description": "what could be lost, and for whom",
+          "title": "Stakes",
+          "type": "string"
+        },
+        "mystery": {
+          "default": "",
+          "description": "the question the viewer can't stop asking",
+          "title": "Mystery",
+          "type": "string"
+        },
+        "twist": {
+          "description": "the reveal that reframes everything",
+          "title": "Twist",
+          "type": "string"
+        },
+        "timeline": {
+          "items": {
+            "$ref": "#/$defs/StoryEvent"
+          },
+          "title": "Timeline",
+          "type": "array"
+        },
+        "claim_ids": {
+          "description": "claims the narrative rests on",
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "crisis_moment",
+        "stakes",
+        "twist"
+      ],
+      "title": "Narrative",
+      "type": "object"
+    },
+    "Source": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publisher"
+        },
+        "fetched": {
+          "default": false,
+          "title": "Fetched",
+          "type": "boolean"
+        },
+        "fetched_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fetched At"
+        },
+        "reliability": {
+          "default": "unrated",
+          "description": "primary, reputable_secondary, weak, unrated",
+          "title": "Reliability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "StoryEvent": {
+      "properties": {
+        "date": {
+          "title": "Date",
+          "type": "string"
+        },
+        "what": {
+          "title": "What",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "date",
+        "what"
+      ],
+      "title": "StoryEvent",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "idea_id": {
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "narrative": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Narrative"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "visual_evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Visual Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "idea_id",
+    "summary",
+    "claims",
+    "sources"
+  ],
+  "title": "Dossier",
+  "type": "object"
+}

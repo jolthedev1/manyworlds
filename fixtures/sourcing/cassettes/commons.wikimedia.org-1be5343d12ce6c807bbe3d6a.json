@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 12358905,
+    "ns": 6,
+    "title": "File:F100 F-15 engine.JPG",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "== {{int:filedesc}} ==\n{{Information\n|Description={{en|1=An afterburner glows on an F-15 Eagle engine following a repair during an engine test run November 10, 2010, at the Florida Air National Guard base in Jacksonville International Airport, Fla. }}\n|Source=123232730\n|Author=Shelley Gill\n|Date=2010-11-20\n|Permission=\n|other_versions=\n}}\n== {{int:license-header}} ==\n{{PD-USGov-Military-Air_Force}}\n\n{{Assessments|fawiki=1|fawiki-nom=F100 F-15 engine.JPG}}\n\n[[Category:Pratt & Whitney F100]]\n[[Category:Afterburners]]\n[[Category:125th Fighter Wing (Florida Air National Guard)]]\n[[Category:Aircraft engine testbeds]]\n[[Category:Aircraft engine detuners]]\n[[Category:Shock diamonds]]\n[[Category:2009 in aviation in the United States]]\n[[Category:Taken with Nikon D300s]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

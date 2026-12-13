@@ -1,0 +1,334 @@
+"""One wrapper for every LLM call: structured output validated by the artifact's pydantic
+schema, cost logging, refusal handling and server-side fallbacks.
+
+Not yet exercised against the live API from this environment (no credentials here);
+the agents are tested with FakeLLM. Credentials: `ant auth login`, or set
+ANTHROPIC_API_KEY.
+
+Models are config:
+  STUDIO_MODEL        writer, director, researcher (default claude-opus-5-5)
+  STUDIO_JUDGE_MODEL  judges. The spec calls for a different model family from the
+                      writer; plug another provider in behind LLM to do that.
+  STUDIO_EFFORT       default effort (high)
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import os
+from typing import Any, Protocol, TypeVar
+
+from pydantic import BaseModel, ValidationError
+
+from .costlog import CostLog
+
+M = TypeVar("M", bound=BaseModel)
+
+# $ per million tokens (input, output); keep in sync with current pricing.
+PRICES = {
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-fable-5-2": (8.00, 40.00),
+}
+
+
+class LLMRefused(RuntimeError):
+    pass
+
+
+def image_blocks(images) -> list[dict]:
+    """JPEG/PNG files -> base64 image content blocks (vision input)."""
+    import base64
+    from pathlib import Path as _P
+    out = []
+    for im in images or []:
+        p = _P(im)
+        media = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+        out.append({"type": "image", "source": {"type": "base64", "media_type": media,
+                                                "data": base64.b64encode(p.read_bytes()).decode()}})
+    return out
+
+
+class LLM(Protocol):
+    def structured(self, *, system: str, prompt: str, schema: type[M], agent: str, video_id: str | None = None,
+                   effort: str | None = None, tools: list[dict] | None = None, model: str | None = None, images: list | None = None) -> M: ...
+
+
+def strict_schema(model: type[BaseModel]) -> dict:
+    """Pydantic JSON schema -> a schema structured outputs accepts: $refs inlined, every
+    property required (optional ones already allow null), no extra properties, and
+    constraint keywords dropped (pydantic re-checks them after the call)."""
+    raw = model.model_json_schema()
+    defs = raw.pop("$defs", {})
+    drop = {"title", "default", "minLength", "maxLength", "minimum", "maximum", "exclusiveMinimum",
+            "exclusiveMaximum", "minItems", "maxItems", "pattern", "format", "examples"}
+
+    def walk(node: Any) -> Any:
+        if isinstance(node, dict):
+            if "$ref" in node:
+                return walk(copy.deepcopy(defs[node["$ref"].split("/")[-1]]))
+            if node.get("type") == "object" and "properties" not in node:
+                # free-form dict: strict mode only allows closed objects, so carry it as a JSON string
+                return {"type": "string", "description": (node.get("description", "") + " (a JSON object, encoded as a string)").strip()}
+            if "const" in node:
+                node = {**{k: v for k, v in node.items() if k != "const"}, "enum": [node["const"]]}
+            # keys under "properties" are field names, not schema keywords: never drop those
+            out = {k: ({pk: walk(pv) for pk, pv in v.items()} if k == "properties" and isinstance(v, dict) else walk(v))
+                   for k, v in node.items() if k not in drop}
+            if out.get("type") == "object" and "properties" in out:
+                out["required"] = list(out["properties"])
+                out["additionalProperties"] = False
+            return out
+        if isinstance(node, list):
+            return [walk(x) for x in node]
+        return node
+
+    return walk(raw)
+
+
+def decode_free_dicts(data: Any, model: type[BaseModel]) -> Any:
+    """Undo strict_schema's string encoding of free-form dicts, guided by the pydantic schema."""
+    raw = model.model_json_schema()
+    defs = raw.pop("$defs", {})
+
+    def walk(d: Any, node: dict) -> Any:
+        if "$ref" in node:
+            node = defs[node["$ref"].split("/")[-1]]
+        if "anyOf" in node:
+            for branch in node["anyOf"]:
+                b = defs[branch["$ref"].split("/")[-1]] if "$ref" in branch else branch
+                if b.get("type") == "null" and d is None:
+                    return d
+                if b.get("type") == "object" and isinstance(d, (dict, str)) or b.get("type") == "array" and isinstance(d, list):
+                    return walk(d, b)
+            return d
+        if node.get("type") == "object":
+            if "properties" not in node:
+                if isinstance(d, str):
+                    try:
+                        return json.loads(d) if d.strip() else {}
+                    except json.JSONDecodeError:
+                        return d
+                return d
+            if isinstance(d, dict):
+                return {k: walk(v, node["properties"][k]) if k in node["properties"] else v for k, v in d.items()}
+        if node.get("type") == "array" and isinstance(d, list) and "items" in node:
+            return [walk(x, node["items"]) for x in d]
+        return d
+
+    return walk(data, raw)
+
+
+def final_text(content) -> str:
+    """Text after the last tool block: with server tools, earlier text is commentary between searches."""
+    last_tool = max((i for i, b in enumerate(content) if b.type != "text" and b.type != "thinking"), default=-1)
+    return "".join(b.text for b in content[last_tool + 1:] if b.type == "text")
+
+
+class ClaudeLLM:
+    def __init__(self, costs: CostLog | None = None):
+        import anthropic
+        self.client = anthropic.Anthropic()
+        self.costs = costs
+        self.model = os.environ.get("STUDIO_MODEL", "claude-opus-5-5")
+        self.effort = os.environ.get("STUDIO_EFFORT", "high")
+
+    def structured(self, *, system, prompt, schema, agent, video_id=None, effort=None, tools=None, model=None,
+                   images=None):
+        import anthropic
+        model = model or self.model
+        content = image_blocks(images) + [{"type": "text", "text": prompt}] if images else prompt
+        messages = [{"role": "user", "content": content}]
+        last_err = None
+        attempt, continues = 0, 0
+        while True:
+            kwargs = dict(
+                model=model,
+                max_tokens=64000,
+                system=system,
+                messages=messages,
+                thinking={"type": "adaptive"},
+                output_config={"effort": effort or self.effort,
+                               "format": {"type": "json_schema", "schema": strict_schema(schema)}},
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+            )
+            if tools:
+                kwargs["tools"] = tools
+            try:
+                with self.client.beta.messages.stream(**kwargs) as stream:
+                    resp = stream.get_final_message()
+            except anthropic.RateLimitError:
+                raise
+            except anthropic.APIStatusError as e:
+                raise RuntimeError(f"{agent}: API error {e.status_code}: {e.message}") from e
+            self._log_cost(resp, agent, video_id)
+            if resp.stop_reason == "refusal":
+                raise LLMRefused(f"{agent}: refused ({getattr(resp.stop_details, 'category', None)})")
+            if resp.stop_reason == "max_tokens":
+                raise RuntimeError(f"{agent}: hit max_tokens")
+            if resp.stop_reason == "pause_turn" and continues < 5:
+                # long server-tool (web search/fetch) turn: send it back unchanged to let it continue
+                continues += 1
+                messages = messages + [{"role": "assistant", "content": resp.content}]
+                continue
+            text = final_text(resp.content)
+            try:
+                return schema.model_validate(decode_free_dicts(json.loads(text), schema))
+            except (ValidationError, json.JSONDecodeError) as e:
+                last_err = e
+                if attempt == 1:
+                    break
+                attempt += 1
+                # history is passed back unchanged (thinking blocks included): edited history is rejected
+                messages = messages + [
+                    {"role": "assistant", "content": resp.content},
+                    {"role": "user", "content": f"That output failed validation:\n{e}\nReturn the corrected JSON."},
+                ]
+        raise RuntimeError(f"{agent}: output failed validation twice: {last_err}")
+
+    def _log_cost(self, resp, agent, video_id):
+        if not self.costs:
+            return
+        u = resp.usage
+        pin, pout = PRICES.get(resp.model, PRICES["claude-opus-5-5"])
+        tin = (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0) * 1.25 \
+            + (getattr(u, "cache_read_input_tokens", 0) or 0) * 0.1
+        usd = (tin * pin + (u.output_tokens or 0) * pout) / 1e6
+        self.costs.log(video_id=video_id, agent=agent, provider="anthropic", model=resp.model, unit="tokens",
+                       quantity=(u.input_tokens or 0) + (u.output_tokens or 0), usd=round(usd, 6),
+                       input_tokens=u.input_tokens, output_tokens=u.output_tokens)
+
+
+class FakeLLM:
+    """Deterministic stand-in for tests: returns canned outputs per agent, in order."""
+
+    def __init__(self, responses: dict[str, list[dict | BaseModel]]):
+        self.responses = {k: list(v) for k, v in responses.items()}
+        self.calls: list[dict] = []
+
+    def structured(self, *, system, prompt, schema, agent, video_id=None, effort=None, tools=None, model=None,
+                   images=None):
+        self.calls.append({"agent": agent, "system": system, "prompt": prompt, "tools": tools, "model": model,
+                           "images": [str(i) for i in images or []]})
+        queue = self.responses.get(agent)
+        if not queue:
+            raise AssertionError(f"FakeLLM has no response left for {agent}")
+        r = queue.pop(0)
+        return schema.model_validate(r.model_dump() if isinstance(r, BaseModel) else r)
+
+
+def dumps(obj: Any) -> str:
+    if isinstance(obj, BaseModel):
+        return obj.model_dump_json(indent=1, by_alias=True)
+    return json.dumps(obj, indent=1, default=str)
+
+
+# ---------------------------------------------------------------- OpenRouter
+
+def openrouter_model(model: str) -> str:
+    """claude-opus-5-5 -> anthropic/claude-opus-5.5 (OpenRouter's naming). Override per role with
+    STUDIO_OPENROUTER_MODEL / STUDIO_OPENROUTER_JUDGE_MODEL when the slug differs."""
+    if "/" in model:
+        return model
+    import re as _re
+    return "anthropic/" + _re.sub(r"-(\d+)-(\d+)$", r"-\1.\2", model)
+
+
+class OpenRouterLLM:
+    """The same `structured` contract through OpenRouter's OpenAI-compatible API.
+
+    The key is injected by the network proxy (OPENROUTER_API_KEY may hold a placeholder). Server
+    tools: web_search maps to OpenRouter's web plugin (results arrive as url_citation annotations,
+    which we append for the schema step); web_fetch has no equivalent, so the researcher relies on
+    search results plus our own fetchers. Thinking blocks are not round-tripped; a validation retry
+    re-sends the text answer only.
+    """
+
+    URL = "https://openrouter.ai/api/v1/chat/completions"
+
+    def __init__(self, costs: CostLog | None = None, transport=None):
+        self.costs = costs
+        self.model = os.environ.get("STUDIO_OPENROUTER_MODEL") or openrouter_model(
+            os.environ.get("STUDIO_MODEL", "claude-opus-5-5"))
+        self.effort = os.environ.get("STUDIO_EFFORT", "high")
+        self.transport = transport or self._post
+
+    def _post(self, body: dict) -> dict:
+        import urllib.request
+        req = urllib.request.Request(self.URL, data=json.dumps(body).encode(), method="POST", headers={
+            "Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', 'proxy-injected')}",
+            "Content-Type": "application/json", "X-Title": "studio"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.loads(r.read())
+
+    @staticmethod
+    def _images(images) -> list[dict]:
+        return [{"type": "image_url", "image_url": {"url": f"data:{b['source']['media_type']};base64,{b['source']['data']}"}}
+                for b in image_blocks(images)]
+
+    def structured(self, *, system, prompt, schema, agent, video_id=None, effort=None, tools=None, model=None,
+                   images=None):
+        model = openrouter_model(model) if model else self.model
+        user = self._images(images) + [{"type": "text", "text": prompt}] if images else prompt
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        body = {"model": model, "messages": messages, "max_tokens": 64000, "usage": {"include": True},
+                "reasoning": {"effort": {"max": "high", "xhigh": "high"}.get(effort or self.effort, effort or self.effort)},
+                "response_format": {"type": "json_schema",
+                                    "json_schema": {"name": schema.__name__, "strict": True, "schema": strict_schema(schema)}}}
+        if tools:
+            names = {t.get("name") for t in tools}
+            if "web_search" in names:
+                ws = next(t for t in tools if t.get("name") == "web_search")
+                body["plugins"] = [{"id": "web", "max_results": min(10, ws.get("max_uses", 5))}]
+        last_err = None
+        for attempt in range(2):
+            resp = self.transport(body)
+            if "error" in resp:
+                raise RuntimeError(f"{agent}: OpenRouter error {resp['error']}")
+            self._log_cost(resp, agent, video_id, model)
+            choice = resp["choices"][0]
+            if choice.get("finish_reason") in ("content_filter",) or choice.get("native_finish_reason") == "refusal":
+                raise LLMRefused(f"{agent}: refused")
+            if choice.get("finish_reason") == "length":
+                raise RuntimeError(f"{agent}: hit max_tokens")
+            text = choice["message"].get("content") or ""
+            try:
+                return schema.model_validate(decode_free_dicts(json.loads(text), schema))
+            except (ValidationError, json.JSONDecodeError) as e:
+                last_err = e
+                body = {**body, "messages": body["messages"] + [
+                    {"role": "assistant", "content": text},
+                    {"role": "user", "content": f"That output failed validation:\n{e}\nReturn the corrected JSON."}]}
+        raise RuntimeError(f"{agent}: output failed validation twice: {last_err}")
+
+    def _log_cost(self, resp, agent, video_id, model):
+        if not self.costs:
+            return
+        u = resp.get("usage") or {}
+        usd = u.get("cost")
+        if usd is None:  # fall back to list prices for the underlying model
+            pin, pout = PRICES.get(model.split("/")[-1].replace(".", "-"), PRICES["claude-opus-5-5"])
+            usd = ((u.get("prompt_tokens") or 0) * pin + (u.get("completion_tokens") or 0) * pout) / 1e6
+        self.costs.log(video_id=video_id, agent=agent, provider="openrouter", model=resp.get("model", model),
+                       unit="tokens", quantity=(u.get("prompt_tokens") or 0) + (u.get("completion_tokens") or 0),
+                       usd=round(float(usd), 6), input_tokens=u.get("prompt_tokens"),
+                       output_tokens=u.get("completion_tokens"))
+
+
+def make_llm(costs: CostLog | None = None):
+    """STUDIO_LLM_PROVIDER = openrouter | anthropic. Default: anthropic when Anthropic credentials are
+    configured, otherwise OpenRouter (the owner's existing account)."""
+    p = os.environ.get("STUDIO_LLM_PROVIDER")
+    if p is None:
+        from pathlib import Path as _P
+        has_anthropic = (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
+                         or _P.home().joinpath(".config/anthropic").exists())
+        p = "anthropic" if has_anthropic else "openrouter"
+    if p == "openrouter":
+        return OpenRouterLLM(costs)
+    if p == "anthropic":
+        return ClaudeLLM(costs)
+    raise ValueError(f"unknown STUDIO_LLM_PROVIDER {p!r}")

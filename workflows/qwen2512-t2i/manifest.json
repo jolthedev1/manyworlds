@@ -1,0 +1,16 @@
+{
+  "name": "qwen2512-t2i",
+  "version": "0.1.0",
+  "purpose": "Text-to-image on Qwen-Image-2512 with an optional style LoRA (strength 0 = off). Core nodes only.",
+  "inputs": {"prompt": "6.inputs.text", "negative": "7.inputs.text", "seed": "9.inputs.seed",
+             "width": "8.inputs.width", "height": "8.inputs.height",
+             "lora": "4.inputs.lora_name", "lora_strength": "4.inputs.strength_model"},
+  "output_node": "11",
+  "models": [
+    {"file": "qwen_image_2512_fp8_e4m3fn.safetensors", "licence": "Apache-2.0", "commercial_ok": true},
+    {"file": "qwen_2.5_vl_7b_fp8_scaled.safetensors", "licence": "Apache-2.0", "commercial_ok": true},
+    {"file": "qwen_image_vae.safetensors", "licence": "Apache-2.0", "commercial_ok": true}
+  ],
+  "custom_nodes": [],
+  "notes": "Graph follows ComfyUI's Qwen-Image template (Comfy-Org repackaged fp8 files). Unverified against a live server: export from ComfyUI v0.48.x in API format and replace this file on first deployment, keeping the manifest slots. Fill sha256 values when the files are on the volume."
+}

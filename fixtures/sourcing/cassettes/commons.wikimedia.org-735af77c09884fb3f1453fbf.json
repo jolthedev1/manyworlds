@@ -1,0 +1,24 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 0,
+    "ns": 6,
+    "title": "File:Synthetic fixture license mismatch.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Synthetic fixture}}\n|source={{own}}\n|author=[[User:Synthetic]]\n}}\n\n=={{int:license-header}}==\n{{cc-by-nc-sa-2.0}}\n"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "_synthetic_fixture": "hand-made page for tests"
+}

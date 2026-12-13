@@ -1,0 +1,23 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 154151520,
+    "ns": 6,
+    "title": "File:Rolls Royce Avon Mk 203 Jet Engine at Visvesvaraya Museum.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "content": "== {{int:filedesc}} ==\n{{Information\n|description={{en|1=An exhibit of a Rolls Royce Avon Mk 203 Jet Engine at the Engine Room, Visvesvaraya Industrial and Technological Museum (VITM), Bangalore, India.}}\n|source={{own}}\n|author=[[User:Kaartic|Kaartic]]\n|date={{According to Exif data|2024-09-15}}\n}}\n{{Location|12.975750000432441|77.59747512691348}}\n\n== {{int:license-header}} ==\n{{self|cc-by-sa-4.0}}\n\n{{Uploaded from Mobile|platform=Android|version=5.1.0~7b0b60483}}\n\n[[Category:Exhibits]]\n[[Category:Rolls-Royce Avon]]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

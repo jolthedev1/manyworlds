@@ -1,0 +1,30 @@
+{
+  "video_id": "biz-0001",
+  "channel": "business-trial",
+  "title": "Your Airline Is a Bank With Wings",
+  "voice_id": "REPLACE_WITH_FISH_VOICE_ID",
+  "sections": [
+    {"id": "hook", "title": "Hook", "lines": [
+      {"text": "In the summer of 2020, United Airlines had parked most of its planes.", "direction": "calm, setting a scene", "pause_after": 0.3},
+      {"text": "To survive, it borrowed $6.8 billion.", "direction": "matter of fact", "pause_after": 0.35},
+      {"text": "But the collateral was not its jets.", "direction": "slower, a hint of intrigue", "pause_after": 0.45},
+      {"text": "It was its frequent flyer program.", "direction": "the reveal, quiet", "pause_after": 0.8}
+    ]},
+    {"id": "valuation", "title": "Worth more than the airline", "lines": [
+      {"text": "Appraisers valued MileagePlus at about $22 billion.", "direction": "steady", "pause_after": 0.3},
+      {"text": "That was more than the entire airline was worth on the stock market.", "direction": "let it land", "pause_after": 0.5},
+      {"text": "So how can a points program be worth more than the company that runs it?", "direction": "genuinely curious", "pause_after": 0.8}
+    ]},
+    {"id": "selling-miles", "title": "Airlines sell miles", "lines": [
+      {"text": "Because airlines don't just give miles away. They sell them.", "direction": "a small smile", "pause_after": 0.35},
+      {"text": "Banks buy miles by the billions and hand them to credit card customers.", "direction": "explaining", "pause_after": 0.35},
+      {"text": "In 2024, Delta said its partnership with American Express brought in more than $7 billion.", "direction": "precise", "pause_after": 0.7}
+    ]},
+    {"id": "payoff", "title": "The real business", "lines": [
+      {"text": "Flying planes is a hard way to make money. Fuel, labor and aircraft eat most of every fare.", "direction": "sympathetic", "pause_after": 0.35},
+      {"text": "Selling miles is different. It is cash up front, for a promise the airline controls.", "direction": "firm", "pause_after": 0.5},
+      {"text": "So the next time you fly, look around the cabin. You are sitting inside a bank that happens to own airplanes.", "direction": "warm, closing", "pause_after": 0.6}
+    ]}
+  ],
+  "pronunciations": {}
+}

@@ -1,0 +1,19 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 915,
+  "params": {
+   "query": "(((text:airplane OR text:airplane OR text__reviews:airplane)(text:cabin OR text:cabin OR text__reviews:cabin)(text:passengers OR text:passengers OR text__reviews:passengers)) OR (text:&quot;airplane cabin passengers&quot; OR text:&quot;airplane cabin passengers&quot; OR text__reviews:&quot;airplane cabin passengers&quot;)) AND mediatype:image AND licenseurl:*publicdomain*",
+   "qin": "(airplane cabin passengers) AND mediatype:(image) AND licenseurl:(*publicdomain*)",
+   "fields": "identifier,title,description,creator,date,year,subject,licenseurl,mediatype,collection,runtime",
+   "wt": "json",
+   "rows": 8,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 0,
+  "start": 0,
+  "docs": []
+ }
+}

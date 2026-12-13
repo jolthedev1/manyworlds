@@ -1,0 +1,453 @@
+{
+ "collection": {
+  "version": "1.1",
+  "href": "http://images-api.nasa.gov/search?q=aircraft+hangar&media_type=video&page_size=8",
+  "items": [
+   {
+    "href": "https://images-assets.nasa.gov/video/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse/collection.json",
+    "data": [
+     {
+      "center": "GRC",
+      "date_created": "2025-07-01T00:00:00Z",
+      "description": "Inside the Hangar and Manufacturing Facility at NASA\u2019s Glenn Research Center, this time-lapse video shows the disassembly and departure of the S-3B Viking aircraft to its final destination to a museum in Florida. After more than a decade of supporting research missions at NASA\u2019s Glenn Research Center in Cleveland, the aircraft is departing for a new and distinguished role. It is being transferred to the National POW/MIA Memorial and Museum in Jacksonville, Florida, where it will be displayed in honor of all Prisoners of War, those Missing in Action, and the families who continue to seek the return of their loved ones.  ",
+      "keywords": [
+       "S-3B Viking",
+       "NASA Glenn Research Center",
+       "Aircraft",
+       "Hangar",
+       "time-lapse"
+      ],
+      "location": "GRC",
+      "media_type": "video",
+      "nasa_id": "NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse",
+      "photographer": "Jordan Cochran",
+      "title": "NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse",
+      "album": [
+       "2025_NASA_Videographer_of_the_Year_Winners"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/video/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse~large.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 800,
+      "size": 53585,
+      "height": 450
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 400,
+      "size": 21897,
+      "height": 225
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 200,
+      "size": 7583,
+      "height": 112
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 300,
+      "size": 13416,
+      "height": 168
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse/NASA\u2019s S-3B Viking Aircraft Disassembly Time-lapse.srt",
+      "rel": "captions"
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/video/NHQ20221110ARMD01/collection.json",
+    "data": [
+     {
+      "center": "HQ",
+      "date_created": "2022-11-10T00:00:00Z",
+      "description": "In this episode of The Quiet Crew, you\u2019ll meet civil engineer Bryan Watters and learn about his role on the Quesst mission. Bryan has been supporting the mission by managing the restoration and modernization of hangar 4826 \u2014 the future home of the X-59 aircraft. He is part of the crew on a mission to transform aviation as NASA and communities in the U.S. work together to verify that the X-59\u2019s quiet, supersonic design can turn a sonic boom into a sonic thump. This new technology, along with a potential change in regulations, will allow airliners to fly faster over land, cutting passenger travel time in half without disturbing people on the ground.",
+      "description_508": "In this episode of The Quiet Crew, you\u2019ll meet civil engineer Bryan Watters and learn about his role on the Quesst mission. Bryan has been supporting the mission by managing the restoration and modernization of hangar 4826 \u2014 the future home of the X-59 aircraft. He is part of the crew on a mission to transform aviation as NASA and communities in the U.S. work together to verify that the X-59\u2019s quiet, supersonic design can turn a sonic boom into a sonic thump. This new technology, along with a potential change in regulations, will allow airliners to fly faster over land, cutting passenger travel time in half without disturbing people on the ground.",
+      "keywords": [
+       "Quesst",
+       "X-59",
+       "X59",
+       "supersonic",
+       "quiet supersonic",
+       "Quiet Crew",
+       "The Quiet Crew",
+       "AFRC"
+      ],
+      "media_type": "video",
+      "nasa_id": "NHQ20221110ARMD01",
+      "title": "NASA\u2019s The Quiet Crew | Bryan Watters"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/video/NHQ20221110ARMD01/NHQ20221110ARMD01~large.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 800,
+      "size": 55000,
+      "height": 450
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/NHQ20221110ARMD01/NHQ20221110ARMD01~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 400,
+      "size": 25000,
+      "height": 225
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/NHQ20221110ARMD01/NHQ20221110ARMD01~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 200,
+      "size": 8200,
+      "height": 112
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/NHQ20221110ARMD01/NHQ20221110ARMD01~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 300,
+      "size": 15000,
+      "height": 168
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/NHQ20221110ARMD01/NHQ20221110ARMD01.srt",
+      "rel": "captions"
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/video/Open House Media Day 2023/collection.json",
+    "data": [
+     {
+      "center": "LRC",
+      "date_created": "2023-10-16T00:00:00Z",
+      "description": "NASA's Langley Research Center in Hampton, Va. hosted a special preview of its upcoming Open House for members of the media. The Open House preview included stops at four of the facilities that will be open to the public for Open House, as well as an opportunity to talk with Langley researchers, scientists, and engineers about the impact their work is having to inspire a better world.",
+      "description_508": "NASA's Langley Research Center in Hampton, Va. hosted a special preview of its upcoming Open House for members of the media. The Open House preview included stops at four of the facilities that will be open to the public for Open House, as well as an opportunity to talk with Langley researchers, scientists, and engineers about the impact their work is having to inspire a better world.",
+      "keywords": [
+       "NASA Langley Research Center, NASA, LaRC, Open House, Media Day, Media Day Tour, National Transonic Facility, NTF, Structures and Materials Lab, Structural Dynamics Test Laboratory, Aircraft Hangar, Hangar, Solar Sail, Quesst, LOFTID, X-59, EPFD, Unmanned Aircraft"
+      ],
+      "location": "NASA Langley Research Center Hampton, Virginia",
+      "media_type": "video",
+      "nasa_id": "Open House Media Day 2023",
+      "photographer": "Gary Banziger",
+      "title": "NASA Langley Research Center Open House 2023 Media Day "
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/video/Open House Media Day 2023/Open House Media Day 2023~large.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 800,
+      "size": 57000,
+      "height": 450
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/Open House Media Day 2023/Open House Media Day 2023~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 400,
+      "size": 20000,
+      "height": 225
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/Open House Media Day 2023/Open House Media Day 2023~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 200,
+      "size": 8200,
+      "height": 112
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/Open House Media Day 2023/Open House Media Day 2023~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 300,
+      "size": 14000,
+      "height": 168
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/Open House Media Day 2023/Open House Media Day 2023.srt",
+      "rel": "captions"
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/video/GSFC_20160913_ORACLES_m12372_broll05/collection.json",
+    "data": [
+     {
+      "album": [
+       "ORACLES"
+      ],
+      "center": "GSFC",
+      "date_created": "2016-09-13T00:00:00Z",
+      "description": "Southern Africa produces almost a third of the world\u2019s vegetative burning, which sends smoke particles up into the atmosphere, where they eventually mix with stratocumulus clouds over the southeastern Atlantic Ocean. The Observations of Clouds above Aerosols and their Interactions (ORACLES) study is investigating how these particles impact the stratocumulus clouds, which play a key role in both regional and global surface temperatures and precipitation, in order to help improve current climate models.   A team of scientists worked out of Walvis Bay, Nambia, with NASA\u2019s P-3 and ER-2 research aircraft to get first-hand measurements of clouds and aerosols in August-Sept, 2016.",
+      "description_508": "Science Team Post Flight Debriefing. NASA ER-2 Aircraft in Hangar ORACLES Campaign",
+      "keywords": [
+       "Atmospheric Science",
+       "Environmental Science",
+       "Human Geography",
+       "Clouds",
+       "Biomass Burning",
+       "Earth"
+      ],
+      "location": "Goddard Space Flight Center",
+      "media_type": "video",
+      "nasa_id": "GSFC_20160913_ORACLES_m12372_broll05",
+      "secondary_creator": "Matthew R. Radcliff, Jane Peterson, Jefferson Beck, Ellen T. Gray",
+      "title": "ORACLES Campaign: B-Roll 5"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/video/GSFC_20160913_ORACLES_m12372_broll05/GSFC_20160913_ORACLES_m12372_broll05~large.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 800,
+      "size": 39000,
+      "height": 450
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/GSFC_20160913_ORACLES_m12372_broll05/GSFC_20160913_ORACLES_m12372_broll05~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 400,
+      "size": 17000,
+      "height": 225
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/GSFC_20160913_ORACLES_m12372_broll05/GSFC_20160913_ORACLES_m12372_broll05~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 200,
+      "size": 6600,
+      "height": 112
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/GSFC_20160913_ORACLES_m12372_broll05/GSFC_20160913_ORACLES_m12372_broll05~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 300,
+      "size": 12000,
+      "height": 168
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/GSFC_20160913_ORACLES_m12372_broll05/GSFC_20160913_ORACLES_m12372_broll05.vtt",
+      "rel": "captions"
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/video/GRC-2018-CM-0101/collection.json",
+    "data": [
+     {
+      "center": "GRC",
+      "date_created": "2016-06-14T00:00:00Z",
+      "description": "Video highlighting NASA John H. Glenn Research Center\u2019s historical sites entitled, The Evolution of an Historic District.",
+      "description_508": "NASA John H. Glenn Research Center: The Evolution of an Historic District",
+      "keywords": [
+       "GRC-2018-CM-0101",
+       "Historic District",
+       "Cleveland Airport",
+       "Ground Breaking",
+       "The Ohio History Connection",
+       "NACA",
+       "Aircraft",
+       "Apollo",
+       "Community",
+       "John H. Glenn",
+       "Laboratory",
+       "Lewis Research Center",
+       "Plum Brook Station",
+       "Wright Brothers",
+       "Wright Flyer",
+       "Hangar",
+       "Engine Propeller Research",
+       "Main Gate",
+       "George William Lewis",
+       "8x6 Supersonic Wind Tunnel",
+       "Propulsion Systems Laboratory",
+       "10x10 Supersonic Wind Tunnel",
+       "Gimbal Rig",
+       "John F. Kennedy",
+       "Zero G",
+       "Zero Gravity Research Facility",
+       "Abe Silverstein",
+       "NACA",
+       "Aircraft Engine Research Laboratory",
+       "Cleveland"
+      ],
+      "location": "Cleveland, Ohio",
+      "media_type": "video",
+      "nasa_id": "GRC-2018-CM-0101",
+      "photographer": "ITC",
+      "secondary_creator": "NASA Glenn Research Center",
+      "title": "NASA John H. Glenn Research Center: The Evolution of an Historic District"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/video/GRC-2018-CM-0101/GRC-2018-CM-0101~large.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 800,
+      "size": 37000,
+      "height": 450
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/GRC-2018-CM-0101/GRC-2018-CM-0101~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 400,
+      "size": 14000,
+      "height": 225
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/GRC-2018-CM-0101/GRC-2018-CM-0101~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 200,
+      "size": 5600,
+      "height": 112
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/GRC-2018-CM-0101/GRC-2018-CM-0101~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 300,
+      "size": 11000,
+      "height": 168
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/GRC-2018-CM-0101/GRC-2018-CM-0101.srt",
+      "rel": "captions"
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/video/ksc_112304_shuttle_home/collection.json",
+    "data": [
+     {
+      "album": [
+       "Shuttle_Equipment"
+      ],
+      "center": "KSC",
+      "date_created": "2004-11-24T00:00:00Z",
+      "description": "From touch down after a mission -- through processing for the next flight -- to liftoff again -- NASA's Space Shuttle fleet calls the Kennedy Space Center home.   It takes a vast array of facilities and workers to prepare, launch, and land the Shuttles -- a process KSC has handled for more than twenty years.  The first Shuttle flight blasted off from Pad 39-A at KSC on April 12, 1981.  After this successful mission to test the orbiter's major systems, it returned to Earth as scheduled -- landing at  Edwards Air Force Base, Calif. -- with a KSC landing convoy standing by.   The California landing required a return ride to KSC aboard one of the two massive 747 Shuttle Carrier Aircraft.  Those piggy-back flights became less frequent after February 11, 1984, when the first Shuttle touched down at KSC's Shuttle Landing Facility -- one of the world's longest runways.  Since then, primarily weather has kept returning Shuttles from making the roundtrip directly to KSC, since landing here saves both time and money.  But no matter which landing site is used, KSC's skilled crews are on call to handle the returning orbiter.  Landings and launches are the most visibly recognizable Shuttle events at KSC, drawing live coverage by news media from across the country and around the world.  Permanent facilities for the major networks and news organizations are part of the Launch Complex 39 Press Site area, where reporters monitor the huge countdown clock.  Leading up to each mission, flight hardware is prepared at Kennedy Space Center.  Astronauts practice and train while staying in the crew quarters of the Operations and Checkout building.  Launch dress rehearsals are staged that include practice emergency escape plans at the pad.  Between missions, the fleet of orbiters and other flight hardware are constantly undergoing processing by KSC's one-of-a-kind workforce.  After the first two minutes of a Shuttle's climb toward space, the two reusable solid rocket boosters separate from the external tank and parachute back toward Earth for a splash down in the Atlantic Ocean.  Divers aboard two special ships -- known as Liberty Star and Freedom Star -- retrieve the boosters.  The ships tow them back by way of Port Canaveral so the refurbishing process can begin in Hangar AF at Cape Canaveral Air Force Station.  Even the parachutes are recovered from the ocean using large reels and returned to the Parachute Refurbishment Facility where they are washed, dried and stored for reuse.  When a Shuttle returns to KSC, it's met by the Orbiter Convoy -- which normally begins its operations about two hours before the scheduled return.   The convoy consists of about 25 specially designed vehicles or units of a team of around 150 trained personnel.  They help the crew exit the orbiter and 'safe' the vehicle.  They tow it to the Orbiter Processing Facility within hours of landing.  It is here -- in one of the three high bays -- that processing begins for the next mission.  Separate facilities and crews prepare the multitude of components that go into the final integrated launch vehicle.  One is the Thermal Protection System Facility that houses the repair and manufacture of the materials that protect the exterior of each orbiter from the heat of launch and re-entry.  Several facilities accommodate payload processing -- including the Space Station Processing Facility -- which serves as the central preflight check out point for hardware destined for the International Space Station.  The heart of Launch Complex 39 is the huge Vehicle Assembly Building -- one of the largest buildings in the world, and certainly the most recognizable at KSC.  It is in the VAB that all the components -- the orbiter, external tank and solid rocket booster segments -- are assembled before being moved to the launch pad.  Moving at one mile per hour, one of the massive crawler transporters has the heavy task of moving the Mobile Launcher Platform and assembled launch vehicle -- with a combined weight of 12 million pounds -- to one of the two launch pads at Complex 39.  There -- after final preparation -- it awaits liftoff and another mission in space.  'We have a go for main engine start -- 4 -- 3 -- 2 -- 1 -- zero. We have booster ignition and liftoff of the Space Shuttle Discovery as NASA embarks on the final mission \u2026'  And when that mission ends, the orbiter will return to Kennedy Space Center to start the process all over again.",
+      "keywords": [
+       "KSC",
+       "Kennedy_Space_Center",
+       "Space_Shuttle",
+       "orbitor",
+       "processing",
+       "boosters",
+       "launch_pads"
+      ],
+      "media_type": "video",
+      "nasa_id": "ksc_112304_shuttle_home",
+      "photographer": "NASA or National Aeronautics and Space Administration",
+      "title": "KSC-04-S-00376"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/video/ksc_112304_shuttle_home/ksc_112304_shuttle_home~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 200,
+      "size": 2900,
+      "height": 132
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/ksc_112304_shuttle_home/ksc_112304_shuttle_home~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 300,
+      "size": 4400,
+      "height": 198
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/ksc_112304_shuttle_home/ksc_112304_shuttle_home.vtt",
+      "rel": "captions"
+     }
+    ]
+   },
+   {
+    "href": "https://images-assets.nasa.gov/video/HD 049 Mercury_Gemini_Apollo_Resource Reel 1/collection.json",
+    "data": [
+     {
+      "album": [
+       "resource_reel_broll"
+      ],
+      "center": "HQ",
+      "date_created": "2019-05-20T00:00:00Z",
+      "description": "Untitled 01:00:15 \u2013 Mercury Program astronauts: Original Seven astronauts at press conference, in classroom training, in front of  fighter jet and ingressing/egressing aircraft, planes taxi; desert survival training; zero-g training, MASTIF (?) trainer. 01:07:19 \u2013 Mercury Program spacecraft: workers assembling spacecraft, moving spacecraft into hangar, Grissom, Glen, Shepard checking out interior controls. 01:08:57 \u2013 Astronauts getting off an airplane, nice closeups while on runway.  Cut to group touring Cape.  Astronauts water skiing,  01:10:00 \u2013 Workers lowering Mercury capsule from transport vehicle. 01:10:11 \u2013 Shepard suiting up, breakfast, medical check. 01:10:38 \u2013 MR-3 on launchpad, Shepard arrives and goes up elevator; MR on pad, liftoff and ascent, in-cabin view of Shepard, Shepard on deck of recovery vessel. 01:13:46 - Parsley glider 01:14:02 \u2013 Gilruth talking with Grissom, other astronauts in hospital room, MR-4 Grissom suits up, launchpad at night, McDonnell closeout crew sealing capsule door, liftoff, people watching. 01:15:23 \u2013 Holiday Inn sign: Hope and Prayers of Free World are with Col John Glenn; Glenn eating breakfast, suiting up, people at Cape ready to watch launch, Glenn boarding transfer van, ingressing capsule, teenagers in convertible and others on beach watching launch, Mercury Control Center tracking chart and countdown clock; Shepard in control room; MA-6 liftoff and track ascent; people on beach watching; Glenn inside Capsule, MCC tracking map with capsule cutout on screen, recovery ship, parade at Cocoa Beach, Kennedy and Glenn give speeches at welcome event. 01:23:57 \u2013 Scenes from MA-7, 8 and 9: Cooper suits up, brief shot in MCC, MA-? liftoff and ascent, people watching, Schirra onboard film, Earth view, capsule in water with recovery ship approaching, Carpenter on deck of ship greeted, and arriving at Grand Turk medical center.  01:25:14 \u2013 Gemini Program: new astronaut class touring Cape, Armstrong and ? and other new recruits during interview (?), medical checks, classroom training. 01:27:41 \u2013 Gemini capsules on factory floor in scaffolding at McDonnell, workers working on hatch, etc., closeup of model. 01:28:24 \u2013 astronauts water survival, parachute, capsule egress training. 01:28:57 \u2013 Gemini 3 launch, capsule in water, closeups of Grissom and Young as they are hoisted to helicopter, arrive on recovery ship, event with LBJ, ticker tape parade in NYC with Humphry. 01:30:23 \u2013 crew training \u2013 ingress capsule, centrifuge, Ed White wearing EMU training for EVA on air bearing floor, Gemini 4 onboard film: EVA, MCC, McDivitt and White at event college campus, receive medals from LBJ and Humphry. 01:32:58 \u2013 Titan erected from horizontal to vertical, sunset, crew walking out of building, ingress transfer van, ingress Gemini spacecraft, closeout crew seals hatch, launchpad, TV crews, liftoff and ascent, people on beach watching,  01:36:03 - onboard film: Gemini 6 and 7 views of each other during rendezvous. 01:37:10 \u2013 Gemini launch, onboard film during rendezvous, Gemini 7 capsule and crew floating in water during recovery, Borman and Lovell getting off helicopter onto deck of ship, greeted at airport. 01:38:33 \u2013 Gemini 8 crew Armstrong and Scott posing in flight suits, arriving at launchpad, ingressing capsule, Titan launch, onboard views of Agena. 01:39:23 \u2013 Gemini 9 Stafford and Cernan exiting a building, arrival at launchpad, launch, on-orbit views of ATDA. 01:40:28 \u2013 Gemini 10 crew Young and Collins suiting up, Collins training for EVA on air bearing floor, launch, in-cabin on-orbit views, Agena target, Collins\u2019 or possibly Gemini 11 EVA. 01:41:55 \u2013 Gemini 12 Aldrin checking capsule, crew arrival at pad, Walter Cronkite and other newscasters, launch, on-orbit views of Agena, Aldrin\u2019s EVAs. 01:43:51 \u2013 Apollo Program: Astronauts meeting at Spacecraft Checkout Facility; astronauts scuba diving; survival and parachute training; geology field trip; classroom training with large globe. 01:45:58 - Apollo 1 crew Grissom, Chaffee and White suited for test. 01:46:16 \u2013 Saturn 1B Launch Area \u2013 Saturn 1B on launchpad.  Crew ingresses capsule. 01:46:40 \u2013 Apollo 4 and/or AS-202 launch views of stage separation and view out window. 01:51:39 \u2013 Apollo 8 crew Borman, Anders and Lovell posing in suits, centrifuge test, Saturn on launchpad, crew suit up, launch, onboard in-cabin views, lunar surface, Earth still image, crew arrival on recovery ship, parade in Houston. 01:54:32 \u2013 Apollo launch, Apollo 9 crew McDivitt, Scott and Schweickart in-cabin on-orbit.  Views of CM and LM during Earth orbit undock/dock exercise, Schweickart EVA, parachute deploy during re-entry. 01:59:10 \u2013 LM ground tests, dropped from crane (Langley?) 01:59:40 \u2013 Apollo 10 Cernan, Young and Stafford in-cabin views, Earth rise over moon, lunar surface, transposition and dock views, views of CM and LM during lunar orbital rendezvous OPS.",
+      "keywords": [
+       "Mercury",
+       "Gemini",
+       "Apollo",
+       "Resource Reel"
+      ],
+      "media_type": "video",
+      "nasa_id": "HD 049 Mercury_Gemini_Apollo_Resource Reel 1",
+      "title": "Mercury Gemini Apollo Resource Reel 1  SILENT"
+     }
+    ],
+    "links": [
+     {
+      "href": "https://images-assets.nasa.gov/video/HD 049 Mercury_Gemini_Apollo_Resource Reel 1/HD 049 Mercury_Gemini_Apollo_Resource Reel 1~large.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 800,
+      "size": 34000,
+      "height": 450
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/HD 049 Mercury_Gemini_Apollo_Resource Reel 1/HD 049 Mercury_Gemini_Apollo_Resource Reel 1~medium.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 400,
+      "size": 16000,
+      "height": 225
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/HD 049 Mercury_Gemini_Apollo_Resource Reel 1/HD 049 Mercury_Gemini_Apollo_Resource Reel 1~small.jpg",
+      "rel": "alternate",
+      "render": "image",
+      "width": 200,
+      "size": 6400,
+      "height": 112
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/HD 049 Mercury_Gemini_Apollo_Resource Reel 1/HD 049 Mercury_Gemini_Apollo_Resource Reel 1~thumb.jpg",
+      "rel": "preview",
+      "render": "image",
+      "width": 300,
+      "size": 12000,
+      "height": 168
+     },
+     {
+      "href": "https://images-assets.nasa.gov/video/HD 049 Mercury_Gemini_Apollo_Resource Reel 1/HD 049 Mercury_Gemini_Apollo_Resource Reel 1.srt",
+      "rel": "captions"
+     }
+    ]
+   }
+  ],
+  "metadata": {
+   "total_hits": 7
+  }
+ }
+}

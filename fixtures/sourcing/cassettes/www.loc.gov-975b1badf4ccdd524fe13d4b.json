@@ -1,0 +1,1375 @@
+{
+ "item": {
+  "_version_": 1883249916506013697,
+  "access_restricted": false,
+  "aka": [
+   "http://www.loc.gov/item/afc2001001.53062/",
+   "file:///natlib/afc2001001/registry/mets/10/loc.natlib.afc2001001.53062.xml",
+   "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.53062.xml",
+   "http://www.loc.gov/resource/afc2001001.53062.mv0001001/",
+   "http://www.loc.gov/resource/afc2001001.53062.pm0001001/",
+   "http://www.loc.gov/resource/afc2001001.53062.pm0002001/"
+  ],
+  "birth_place": "Seoul",
+  "branch": "Army; Army; Army",
+  "campaigns": [],
+  "caption": "Richard Kim [detail from video]",
+  "collection_number": "AFC/2001/001/53062",
+  "contributor_interviewer": [
+   "shima, terry t."
+  ],
+  "contributor_names": [
+   "Kim, Richard",
+   "Japanese-American Veterans Association (JAVA)",
+   "Shima, Terry T."
+  ],
+  "contributor_organization": [
+   "japanese-american veterans association (java)"
+  ],
+  "contributor_veteran": [
+   "kim, richard"
+  ],
+  "contributors": [
+   {
+    "japanese-american veterans association (java)": "https://www.loc.gov/search/?fa=contributor:japanese-american+veterans+association+%28java%29&fo=json"
+   },
+   {
+    "kim, richard": "https://www.loc.gov/search/?fa=contributor:kim,+richard&fo=json"
+   },
+   {
+    "shima, terry t.": "https://www.loc.gov/search/?fa=contributor:shima,+terry+t.&fo=json"
+   }
+  ],
+  "contributors_interviewer": [
+   {
+    "shima, terry t.": "https://www.loc.gov/collections/veterans-history/?fa=contributor_interviewer:shima,+terry+t.&fo=json"
+   }
+  ],
+  "contributors_organization": [
+   {
+    "japanese-american veterans association (java)": "https://www.loc.gov/collections/veterans-history/?fa=contributor_organization:japanese-american+veterans+association+%28java%29&fo=json"
+   }
+  ],
+  "contributors_veteran": [
+   {
+    "kim, richard": "https://www.loc.gov/collections/veterans-history/?fa=contributor_veteran:kim,+richard&fo=json"
+   }
+  ],
+  "date": "1944",
+  "dates": [
+   {
+    "1944 to 1946": "https://www.loc.gov/search/?dates=1944/1946&fo=json"
+   }
+  ],
+  "description": [
+   "Staff Sergeant, Army, World War, 1939-1945 - China-Burma-India (CBI) Theater; Okinawa Island (Ryukyu Islands); Germany; Fort Bragg, North Carolina; Fort Carson, Colorado; Washington DC. Army, Korean War, 1950-1953. Army, Vietnam War, 1961-1975 - Vietnam."
+  ],
+  "digitized": true,
+  "display_offsite": true,
+  "extract_timestamp": "2026-11-29T17:21:24.875Z",
+  "extract_urls": [
+   "file:///natlib/afc2001001/registry/mets/10/loc.natlib.afc2001001.53062.xml#veterans-mets-02"
+  ],
+  "format": [
+   {
+    "film, video": "https://www.loc.gov/search/?fa=original_format:film,+video&fo=json"
+   },
+   {
+    "manuscript/mixed material": "https://www.loc.gov/search/?fa=original_format:manuscript/mixed+material&fo=json"
+   },
+   {
+    "personal narrative": "https://www.loc.gov/search/?fa=original_format:personal+narrative&fo=json"
+   },
+   {
+    "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+   }
+  ],
+  "gender": "Male",
+  "group": [
+   "veterans-mets-02",
+   "veterans-mets"
+  ],
+  "hassegments": true,
+  "id": "http://www.loc.gov/item/afc2001001.53062/",
+  "iiif_manifest_url": "https://www.loc.gov/item/afc2001001.53062/manifest.json",
+  "image_url": [
+   "https://tile.loc.gov/storage-services/service/vhp/0530/053062/ph0001001i.jpg",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:12.5/0/default.jpg#h=412&w=316",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:25/0/default.jpg#h=825&w=632",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:50/0/default.jpg#h=1650&w=1264",
+   "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:100/0/default.jpg#h=3300&w=2528"
+  ],
+  "index": 1,
+  "item": {
+   "birth_place": "Seoul",
+   "branch": "Army; Army; Army",
+   "caption": "Richard Kim [detail from video]",
+   "collection_number": "AFC/2001/001/53062",
+   "contributor_names": [
+    "Kim, Richard",
+    "Japanese-American Veterans Association (JAVA)",
+    "Shima, Terry T."
+   ],
+   "gender": "Male",
+   "materials": [
+    "Manuscript: Biography [2 items] -- Typewritten document (collected 2015-08)",
+    "Video: MiniDV [2 items] -- Oral history interview (collected 2006-06-21)",
+    "Manuscript: Civilian Papers [2 items] -- Typewritten document (collected 1949)",
+    "Manuscript: Clippings [2 items] -- Typewritten document (collected 1995-2000)",
+    "Manuscript: Printed matter [2 items] -- Typewritten document (collected unknown)",
+    "Manuscript: Military Papers [1 item] -- Mixed (handwritten and typewritten documents) (collected 1945)",
+    "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2006-06-21)",
+    "Photograph: Digital print [39 items] -- Photographs (collected 1923-1994)"
+   ],
+   "other_formats": [
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/10/loc.natlib.afc2001001.53062.xml",
+    "https://tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.53062.xml"
+   ],
+   "pow": "Unknown",
+   "race": "Asian",
+   "rank": "Staff Sergeant",
+   "repository": " Veterans History Project, American Folklife Center, Library of Congress",
+   "service_history": [
+    {
+     "branch_of_service": "Army",
+     "dates_of_service": "1944-1946",
+     "highest_rank": "Staff Sergeant",
+     "location_of_service": "China-Burma-India (CBI) Theater; Okinawa Island (Ryukyu Islands); Germany; Fort Bragg, North Carolina; Fort Carson, Colorado; Washington DC",
+     "location_of_service--_country": "China; India",
+     "location_of_service--_state": "North Carolina; Colorado; Washington",
+     "military_status": "veteran",
+     "unit_of_service": "28th Infantry Division; Pennsylvania National Guard; 525th Military Intelligence Group; Army Special Forces",
+     "war_or_conflict": "World War, 1939-1945"
+    },
+    {
+     "branch_of_service": "Army",
+     "military_status": "veteran",
+     "war_or_conflict": "Korean War, 1950-1953"
+    },
+    {
+     "branch_of_service": "Army",
+     "location_of_service": "Vietnam",
+     "military_status": "veteran",
+     "war_or_conflict": "Vietnam War, 1961-1975"
+    }
+   ],
+   "service_location": "China-Burma-India (CBI) Theater; Okinawa Island (Ryukyu Islands); Germany; Fort Bragg, North Carolina; Fort Carson, Colorado; Washington DC; also: Vietnam",
+   "state_of_residence_at_time_of_collection_donation": "Michigan",
+   "status": "veteran",
+   "subject_headings": [
+    "Kim, Richard",
+    "World War, 1939-1945 -- Personal Narratives",
+    "United States. Army.",
+    "Korean War, 1950-1953 -- Personal Narratives",
+    "United States. Army.",
+    "Vietnam War, 1961-1975 -- Personal Narratives",
+    "United States. Army."
+   ],
+   "unit": "28th Infantry Division; Pennsylvania National Guard; 525th Military Intelligence Group; Army Special Forces",
+   "war": "World War, 1939-1945; Korean War, 1950-1953; Vietnam War, 1961-1975"
+  },
+  "language": [
+   "english"
+  ],
+  "languages": [
+   {
+    "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+   }
+  ],
+  "location": [
+   "washington dc",
+   "vietnam",
+   "okinawa island (ryukyu islands)",
+   "fort carson, colorado",
+   "germany",
+   "china-burma-india (cbi) theater",
+   "michigan",
+   "fort bragg, north carolina"
+  ],
+  "location_home": [
+   "michigan"
+  ],
+  "location_service": [
+   "china-burma-india (cbi) theater",
+   "okinawa island (ryukyu islands)",
+   "germany",
+   "fort bragg, north carolina",
+   "fort carson, colorado",
+   "washington dc",
+   "vietnam"
+  ],
+  "locations": [
+   {
+    "china-burma-india (cbi) theater": "https://www.loc.gov/search/?fa=location:china-burma-india+%28cbi%29+theater&fo=json"
+   },
+   {
+    "fort bragg, north carolina": "https://www.loc.gov/search/?fa=location:fort+bragg,+north+carolina&fo=json"
+   },
+   {
+    "fort carson, colorado": "https://www.loc.gov/search/?fa=location:fort+carson,+colorado&fo=json"
+   },
+   {
+    "germany": "https://www.loc.gov/search/?fa=location:germany&fo=json"
+   },
+   {
+    "michigan": "https://www.loc.gov/search/?fa=location:michigan&fo=json"
+   },
+   {
+    "okinawa island (ryukyu islands)": "https://www.loc.gov/search/?fa=location:okinawa+island+%28ryukyu+islands%29&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/search/?fa=location:vietnam&fo=json"
+   },
+   {
+    "washington dc": "https://www.loc.gov/search/?fa=location:washington+dc&fo=json"
+   }
+  ],
+  "locations_home": [
+   {
+    "michigan": "https://www.loc.gov/collections/veterans-history/?fa=location_home:michigan&fo=json"
+   }
+  ],
+  "locations_service": [
+   {
+    "china-burma-india (cbi) theater": "https://www.loc.gov/collections/veterans-history/?fa=location_service:china-burma-india+%28cbi%29+theater&fo=json"
+   },
+   {
+    "fort bragg, north carolina": "https://www.loc.gov/collections/veterans-history/?fa=location_service:fort+bragg,+north+carolina&fo=json"
+   },
+   {
+    "fort carson, colorado": "https://www.loc.gov/collections/veterans-history/?fa=location_service:fort+carson,+colorado&fo=json"
+   },
+   {
+    "germany": "https://www.loc.gov/collections/veterans-history/?fa=location_service:germany&fo=json"
+   },
+   {
+    "okinawa island (ryukyu islands)": "https://www.loc.gov/collections/veterans-history/?fa=location_service:okinawa+island+%28ryukyu+islands%29&fo=json"
+   },
+   {
+    "vietnam": "https://www.loc.gov/collections/veterans-history/?fa=location_service:vietnam&fo=json"
+   },
+   {
+    "washington dc": "https://www.loc.gov/collections/veterans-history/?fa=location_service:washington+dc&fo=json"
+   }
+  ],
+  "materials": [
+   "Manuscript: Biography [2 items] -- Typewritten document (collected 2015-08)",
+   "Video: MiniDV [2 items] -- Oral history interview (collected 2006-06-21)",
+   "Manuscript: Civilian Papers [2 items] -- Typewritten document (collected 1949)",
+   "Manuscript: Clippings [2 items] -- Typewritten document (collected 1995-2000)",
+   "Manuscript: Printed matter [2 items] -- Typewritten document (collected unknown)",
+   "Manuscript: Military Papers [1 item] -- Mixed (handwritten and typewritten documents) (collected 1945)",
+   "Manuscript: Transcript [1 item] -- Transcription of video recording (collected 2006-06-21)",
+   "Photograph: Digital print [39 items] -- Photographs (collected 1923-1994)"
+  ],
+  "method": "mets_filesec",
+  "mime_type": [
+   "text/xml",
+   "video/mp4",
+   "image/jpeg",
+   "image/jp2"
+  ],
+  "number": [
+   "2025-12-16",
+   "afc/2001/001/53062",
+   "2008-01-31"
+  ],
+  "number_collection": [
+   "afc/2001/001/53062"
+  ],
+  "number_date_created": [
+   "2008-01-31"
+  ],
+  "number_date_modified": [
+   "2025-12-16"
+  ],
+  "online_format": [
+   "online text",
+   "video",
+   "image"
+  ],
+  "original_format": [
+   "film, video",
+   "photo, print, drawing",
+   "personal narrative",
+   "manuscript/mixed material"
+  ],
+  "other_formats": [
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/registry/mets/10/loc.natlib.afc2001001.53062.xml"
+   },
+   {
+    "label": "METSXML Record",
+    "link": "//tile.loc.gov/storage-services/natlib/afc2001001/vhp-stories/mets/loc.natlib.afc2001001.53062.xml"
+   }
+  ],
+  "partof": [
+   {
+    "count": 100527,
+    "title": "veterans history project collection",
+    "url": "https://www.loc.gov/collections/veterans-history-project-collection/?fo=json"
+   },
+   {
+    "count": 182254,
+    "title": "american folklife center",
+    "url": "https://www.loc.gov/search/?fa=partof:american+folklife+center&fo=json"
+   }
+  ],
+  "pow": "Unknown",
+  "race": "Asian",
+  "rank": "Staff Sergeant",
+  "repository": [
+   " Veterans History Project, American Folklife Center, Library of Congress"
+  ],
+  "resources": [
+   {
+    "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+    "begin": "00:00:00.0",
+    "caption": "Interview / Recording",
+    "duration": 7193,
+    "end": "02:01:28.2",
+    "files": 1,
+    "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/mv0001.xml",
+    "height": 480,
+    "id": "id3",
+    "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+    "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/info.json",
+    "resource_label": "Video with Transcript, Interview / Recording, 02:01:28.2",
+    "type": "video",
+    "url": "https://www.loc.gov/resource/afc2001001.53062.mv0001001/",
+    "uuid": "service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800",
+    "video": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/afc2001001_053062_mv0001001_640x480_800.mp4",
+    "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+    "width": 640
+   },
+   {
+    "caption": "Comment by George Zellensky, POW, About Rescue",
+    "files": 1,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:12.5/0/default.jpg",
+    "resource_label": "Memoir, Comment by George Zellensky, POW, About Rescue",
+    "type": "memoir",
+    "url": "https://www.loc.gov/resource/afc2001001.53062.pm0001001/"
+   },
+   {
+    "caption": "Carter's One-Man Army",
+    "files": 15,
+    "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002001/full/pct:12.5/0/default.jpg",
+    "resource_label": "Memoir, Carter's One-Man Army",
+    "type": "memoir",
+    "url": "https://www.loc.gov/resource/afc2001001.53062.pm0002001/"
+   }
+  ],
+  "rights": [
+   "<h2>Using VHP Material in Publication or Exhibition</h2>\n<p>The Veterans History Project (VHP) at the Library of Congress collects, preserves and makes accessible the firsthand recollections of U.S. military veterans who served from World War I through more recent conflicts and peacekeeping missions, so that future generations may hear directly from veterans and better understand what they saw, did and felt during their service. The Veterans History Project Collection includes oral histories along with documentary materials such as original letters, diaries, photographs, and memoirs. </p>\n<p>Veterans and interviewers contribute these materials to the Library for scholarly and educational purposes, retaining any copyright they may hold. <em>Therefore, permission must be obtained before using the interview or other materials in exhibition or publication.</em> Researchers or others who would like to make further use of these materials should <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact the Veterans History Project</a> for assistance. </p>\n<p>As a publicly supported institution, the Library generally does not own rights to material in its collections. Therefore, it does not charge permission fees for use of such material and cannot give or deny permission to publish or otherwise distribute material in its collections. Responsibility for making an independent legal assessment of an item from the Library&rsquo;s collections and for securing any necessary permissions rests with persons desiring to use the item.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact us</a> with questions.</p>\n<h2>Obtaining Copies of VHP Materials</h2>\n<p>In order for VHP materials to be duplicated, we must receive written permission from the interviewee for you to obtain a copy of the recording unless the proposed use is limited to personal use, research, or other uses permissible by copyright law. If the interviewee is deceased, their next-of-kin may grant written permission.</p>\n<p>Please <a href=\"/programs/veterans-history-project/about-this-program/visit-or-contact-us/\">contact VHP</a> for assistance if you need to contact a veteran for permission to use their materials in exhibition or publication, or if you have received permission from the veteran and need access to high-resolution copies of VHP collection materials. </p>\n<h2>Citing VHP Materials</h2>\n<p>Please use the following formats when citing Veterans History Project materials (substituting the appropriate name and collection ID number).</p>\n<h3>Materials as a whole:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Manuscript material:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Memoirs (MS02), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Transcript (MS04), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Correspondence (MS01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Recording:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Audio recording (SR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Video recording (MV01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Photograph:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH01), photographer unknown, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Photographs (PH03-PH14), Ralph Williams photographer, Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Computer file:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Computer file (CF01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n<h3>Artifact:</h3>\n<ul>\n  <li>John P. Snodgrass (AFC 2001/001/[VHP collection]), Artifact (AR01), Veterans History Project Collection, American Folklife Center, Library of Congress.</li>\n</ul>\n"
+  ],
+  "score": 14.923986,
+  "service_history": [
+   {
+    "branch_of_service": "Army",
+    "dates_of_service": "1944-1946",
+    "highest_rank": "Staff Sergeant",
+    "location_of_service": "China-Burma-India (CBI) Theater; Okinawa Island (Ryukyu Islands); Germany; Fort Bragg, North Carolina; Fort Carson, Colorado; Washington DC",
+    "location_of_service--_country": "China; India",
+    "location_of_service--_state": "North Carolina; Colorado; Washington",
+    "military_status": "veteran",
+    "unit_of_service": "28th Infantry Division; Pennsylvania National Guard; 525th Military Intelligence Group; Army Special Forces",
+    "war_or_conflict": "World War, 1939-1945"
+   },
+   {
+    "branch_of_service": "Army",
+    "military_status": "veteran",
+    "war_or_conflict": "Korean War, 1950-1953"
+   },
+   {
+    "branch_of_service": "Army",
+    "location_of_service": "Vietnam",
+    "military_status": "veteran",
+    "war_or_conflict": "Vietnam War, 1961-1975"
+   }
+  ],
+  "service_location": "China-Burma-India (CBI) Theater; Okinawa Island (Ryukyu Islands); Germany; Fort Bragg, North Carolina; Fort Carson, Colorado; Washington DC; also: Vietnam",
+  "shard": "01",
+  "shelf_id": "vhp:Kim, Richard",
+  "site": [],
+  "source_modified": "2000-01-01T12:00:00Z",
+  "state_of_residence_at_time_of_collection_donation": "Michigan",
+  "status": "veteran",
+  "subject": [
+   "korean war, 1950-1953",
+   "personal narratives",
+   "interview transcript",
+   "united states. army",
+   "525th military intelligence group",
+   "asian",
+   "kim, richard",
+   "staff sergeant",
+   "digital print",
+   "korean war",
+   "pennsylvania national guard",
+   "army special forces",
+   "vietnam war",
+   "veteran",
+   "male",
+   "army",
+   "vietnam war, 1961-1975",
+   "world war",
+   "world war, 1939-1945",
+   "28th infantry division"
+  ],
+  "subject_branch": [
+   "army"
+  ],
+  "subject_conflict": [
+   "world war, 1939-1945",
+   "korean war, 1950-1953",
+   "vietnam war, 1961-1975"
+  ],
+  "subject_format": [
+   "interview transcript",
+   "digital print"
+  ],
+  "subject_gender": [
+   "male"
+  ],
+  "subject_headings": [
+   "Kim, Richard",
+   "World War, 1939-1945 -- Personal Narratives",
+   "United States. Army.",
+   "Korean War, 1950-1953 -- Personal Narratives",
+   "United States. Army.",
+   "Vietnam War, 1961-1975 -- Personal Narratives",
+   "United States. Army."
+  ],
+  "subject_race": [
+   "asian"
+  ],
+  "subject_rank": [
+   "staff sergeant",
+   "veteran"
+  ],
+  "subject_status": [
+   "veteran"
+  ],
+  "subject_unit": [
+   "28th infantry division",
+   "pennsylvania national guard",
+   "525th military intelligence group",
+   "army special forces"
+  ],
+  "subjects": [
+   {
+    "28th infantry division": "https://www.loc.gov/search/?fa=subject:28th+infantry+division&fo=json"
+   },
+   {
+    "525th military intelligence group": "https://www.loc.gov/search/?fa=subject:525th+military+intelligence+group&fo=json"
+   },
+   {
+    "army": "https://www.loc.gov/search/?fa=subject:army&fo=json"
+   },
+   {
+    "army special forces": "https://www.loc.gov/search/?fa=subject:army+special+forces&fo=json"
+   },
+   {
+    "asian": "https://www.loc.gov/search/?fa=subject:asian&fo=json"
+   },
+   {
+    "digital print": "https://www.loc.gov/search/?fa=subject:digital+print&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/search/?fa=subject:interview+transcript&fo=json"
+   },
+   {
+    "kim, richard": "https://www.loc.gov/search/?fa=subject:kim,+richard&fo=json"
+   },
+   {
+    "korean war": "https://www.loc.gov/search/?fa=subject:korean+war&fo=json"
+   },
+   {
+    "korean war, 1950-1953": "https://www.loc.gov/search/?fa=subject:korean+war,+1950-1953&fo=json"
+   },
+   {
+    "male": "https://www.loc.gov/search/?fa=subject:male&fo=json"
+   },
+   {
+    "pennsylvania national guard": "https://www.loc.gov/search/?fa=subject:pennsylvania+national+guard&fo=json"
+   },
+   {
+    "personal narratives": "https://www.loc.gov/search/?fa=subject:personal+narratives&fo=json"
+   },
+   {
+    "staff sergeant": "https://www.loc.gov/search/?fa=subject:staff+sergeant&fo=json"
+   },
+   {
+    "united states. army": "https://www.loc.gov/search/?fa=subject:united+states.+army&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/search/?fa=subject:veteran&fo=json"
+   },
+   {
+    "vietnam war": "https://www.loc.gov/search/?fa=subject:vietnam+war&fo=json"
+   },
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/search/?fa=subject:vietnam+war,+1961-1975&fo=json"
+   },
+   {
+    "world war": "https://www.loc.gov/search/?fa=subject:world+war&fo=json"
+   },
+   {
+    "world war, 1939-1945": "https://www.loc.gov/search/?fa=subject:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_branch": [
+   {
+    "army": "https://www.loc.gov/collections/veterans-history/?fa=subject_branch:army&fo=json"
+   }
+  ],
+  "subjects_conflict": [
+   {
+    "korean war, 1950-1953": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:korean+war,+1950-1953&fo=json"
+   },
+   {
+    "vietnam war, 1961-1975": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:vietnam+war,+1961-1975&fo=json"
+   },
+   {
+    "world war, 1939-1945": "https://www.loc.gov/collections/veterans-history/?fa=subject_conflict:world+war,+1939-1945&fo=json"
+   }
+  ],
+  "subjects_format": [
+   {
+    "digital print": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:digital+print&fo=json"
+   },
+   {
+    "interview transcript": "https://www.loc.gov/collections/veterans-history/?fa=subject_format:interview+transcript&fo=json"
+   }
+  ],
+  "subjects_gender": [
+   {
+    "male": "https://www.loc.gov/collections/veterans-history/?fa=subject_gender:male&fo=json"
+   }
+  ],
+  "subjects_race": [
+   {
+    "asian": "https://www.loc.gov/collections/veterans-history/?fa=subject_race:asian&fo=json"
+   }
+  ],
+  "subjects_rank": [
+   {
+    "staff sergeant": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:staff+sergeant&fo=json"
+   },
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_rank:veteran&fo=json"
+   }
+  ],
+  "subjects_status": [
+   {
+    "veteran": "https://www.loc.gov/collections/veterans-history/?fa=subject_status:veteran&fo=json"
+   }
+  ],
+  "subjects_unit": [
+   {
+    "28th infantry division": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:28th+infantry+division&fo=json"
+   },
+   {
+    "525th military intelligence group": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:525th+military+intelligence+group&fo=json"
+   },
+   {
+    "army special forces": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:army+special+forces&fo=json"
+   },
+   {
+    "pennsylvania national guard": "https://www.loc.gov/collections/veterans-history/?fa=subject_unit:pennsylvania+national+guard&fo=json"
+   }
+  ],
+  "timestamp": "2026-11-30T02:51:15.564Z",
+  "title": "Richard Kim Collection",
+  "unit": "28th Infantry Division; Pennsylvania National Guard; 525th Military Intelligence Group; Army Special Forces",
+  "url": "https://www.loc.gov/item/afc2001001.53062/",
+  "war": "World War, 1939-1945; Korean War, 1950-1953; Vietnam War, 1961-1975"
+ },
+ "resources": [
+  {
+   "background": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/full/0/300,0/default.jpg",
+   "begin": "00:00:00.0",
+   "caption": "Interview / Recording",
+   "download_restricted": false,
+   "duration": 7193,
+   "end": "02:01:28.2",
+   "files": [
+    [
+     {
+      "@context": "http://iiif.io/api/av/0/context.json",
+      "@id": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800",
+      "captions": [],
+      "duration": 7193,
+      "format": {
+       "bit_rate": "898484",
+       "duration": "7193.797367",
+       "filename": "/service/vhp/0530/053062/afc2001001_053062_mv0001001_640x480_800.mp4",
+       "format_long_name": "QuickTime / MOV",
+       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+       "nb_programs": 0,
+       "nb_streams": 2,
+       "probe_score": 100,
+       "size": "807939324",
+       "start_time": "0.000000",
+       "tags": {
+        "compatible_brands": "isom",
+        "creation_time": "2015-12-13T08:20:40.000000Z",
+        "major_brand": "mp42",
+        "minor_version": "0"
+       }
+      },
+      "height": 480,
+      "mimetype": "video/mp4",
+      "profile": [
+       "http://iiif.io/api/av/0/level2.json",
+       {
+        "formats": [
+         "jpg",
+         "tif",
+         "jp2",
+         "pdf",
+         "png",
+         "gif",
+         "webp",
+         "mov",
+         "mkv",
+         "avi",
+         "webm",
+         "flv",
+         "mp4",
+         "mpg",
+         "3gp",
+         "ogv",
+         "au",
+         "snd",
+         "mid",
+         "rmi",
+         "mp3",
+         "aif",
+         "aifc",
+         "aiff",
+         "m3u",
+         "ra",
+         "ram",
+         "ogg",
+         "oga",
+         "wav",
+         "m3u8",
+         "ts",
+         "mpegts",
+         "dfxp.xml",
+         "dfxp",
+         "sami",
+         "smi",
+         "scc",
+         "srt",
+         "txt",
+         "vtt"
+        ],
+        "qualities": [
+         "default",
+         "native",
+         "color",
+         "gray",
+         "bitonal"
+        ],
+        "supports": [
+         "baseUriRedirect",
+         "cors",
+         "jsonldMediaType",
+         "mirroring",
+         "regionByPct",
+         "regionByPx",
+         "rotationBy90s",
+         "sizeByWhListed",
+         "sizeByForcedWh",
+         "sizeByH",
+         "sizeByPct",
+         "sizeByW",
+         "sizeByWh"
+        ]
+       }
+      ],
+      "protocol": "http://iiif.io/api/av",
+      "static": [],
+      "streams": [
+       {
+        "avg_frame_rate": "30000/1001",
+        "bit_rate": "800937",
+        "bits_per_raw_sample": "8",
+        "chroma_location": "left",
+        "closed_captions": 0,
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "codec_name": "h264",
+        "codec_tag": "0x31637661",
+        "codec_tag_string": "avc1",
+        "codec_type": "video",
+        "coded_height": 480,
+        "coded_width": 640,
+        "color_range": "tv",
+        "display_aspect_ratio": "4:3",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "7193.753233",
+        "duration_ts": 215812597,
+        "has_b_frames": 1,
+        "height": 480,
+        "index": 0,
+        "is_avc": "true",
+        "level": 30,
+        "nal_length_size": "4",
+        "nb_frames": "215597",
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "r_frame_rate": "30000/1001",
+        "refs": 1,
+        "sample_aspect_ratio": "1:1",
+        "start_pts": 1001,
+        "start_time": "0.033367",
+        "tags": {
+         "creation_time": "2015-12-13T08:20:40.000000Z",
+         "encoder": "AVC Coding",
+         "handler_name": "MP4 Video Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/30000",
+        "width": 640
+       },
+       {
+        "avg_frame_rate": "0/0",
+        "bit_rate": "93625",
+        "bits_per_sample": 0,
+        "channel_layout": "stereo",
+        "channels": 2,
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "codec_name": "aac",
+        "codec_tag": "0x6134706d",
+        "codec_tag_string": "mp4a",
+        "codec_type": "audio",
+        "disposition": {
+         "attached_pic": 0,
+         "clean_effects": 0,
+         "comment": 0,
+         "default": 1,
+         "dub": 0,
+         "forced": 0,
+         "hearing_impaired": 0,
+         "karaoke": 0,
+         "lyrics": 0,
+         "original": 0,
+         "timed_thumbnails": 0,
+         "visual_impaired": 0
+        },
+        "duration": "7193.797347",
+        "duration_ts": 317246463,
+        "index": 1,
+        "nb_frames": "309811",
+        "profile": "LC",
+        "r_frame_rate": "0/0",
+        "sample_fmt": "fltp",
+        "sample_rate": "44100",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "tags": {
+         "creation_time": "2015-12-13T08:20:40.000000Z",
+         "handler_name": "MP4 Sound Media Handler",
+         "language": "eng",
+         "vendor_id": "[0][0][0][0]"
+        },
+        "time_base": "1/44100"
+       }
+      ],
+      "tiles": [
+       {
+        "scaleFactors": [
+         1
+        ],
+        "width": 512
+       }
+      ],
+      "type": "video",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/afc2001001_053062_mv0001001_640x480_800.mp4",
+      "width": 640
+     },
+     {
+      "caption": "Transcript",
+      "mimetype": "text/xml",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/mv0001.xml"
+     }
+    ]
+   ],
+   "fulltext_file": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/mv0001.xml",
+   "height": 480,
+   "id": "id3",
+   "image": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/512,/0/300,0/default.jpg",
+   "info": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/info.json",
+   "resource_label": "Video with Transcript, Interview / Recording, 02:01:28.2",
+   "type": "video",
+   "url": "https://www.loc.gov/resource/afc2001001.53062.mv0001001/",
+   "uuid": "service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800",
+   "video": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/afc2001001_053062_mv0001001_640x480_800.mp4",
+   "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:vhp:0530:053062:afc2001001_053062_mv0001001_640x480_800/full/full/0/full/default.m3u8",
+   "width": 640
+  },
+  {
+   "caption": "Comment by George Zellensky, POW, About Rescue",
+   "files": [
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0001001.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0001001/full/pct:12.5/0/default.jpg",
+   "resource_label": "Memoir, Comment by George Zellensky, POW, About Rescue",
+   "type": "memoir",
+   "url": "https://www.loc.gov/resource/afc2001001.53062.pm0001001/"
+  },
+  {
+   "caption": "Carter's One-Man Army",
+   "files": [
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002001/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002001.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002001/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002001/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002001/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002001/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002002/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002002.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002002/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002002/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002002/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002002/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002003/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002003.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002003/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002003/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002003/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002003/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002004/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002004.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002004/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002004/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002004/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002004/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002005/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002005.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002005/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002005/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002005/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002005/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002006/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002006.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002006/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002006/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002006/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002006/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002007/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002007.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002007/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002007/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002007/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002007/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002008/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002008.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002008/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002008/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002008/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002008/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002009/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002009.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002009/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002009/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002009/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002009/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002010/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002010.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002010/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002010/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002010/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002010/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002011/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002011.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002011/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002011/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002011/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002011/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002012/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002012.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002012/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002012/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002012/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002012/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002013/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002013.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002013/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002013/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002013/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002013/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002014/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002014.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002014/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002014/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002014/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002014/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ],
+    [
+     {
+      "height": 3300,
+      "info": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002015/info.json",
+      "mimetype": "image/jp2",
+      "url": "https://tile.loc.gov/storage-services/service/vhp/0530/053062/pm0002015.jp2",
+      "width": 2528
+     },
+     {
+      "height": 3300,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002015/full/pct:100/0/default.jpg",
+      "width": 2528
+     },
+     {
+      "height": 1650,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002015/full/pct:50/0/default.jpg",
+      "width": 1264
+     },
+     {
+      "height": 825,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002015/full/pct:25/0/default.jpg",
+      "width": 632
+     },
+     {
+      "height": 412,
+      "mimetype": "image/jpeg",
+      "url": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002015/full/pct:12.5/0/default.jpg",
+      "width": 316
+     }
+    ]
+   ],
+   "image": "https://tile.loc.gov/image-services/iiif/service:vhp:0530:053062:pm0002001/full/pct:12.5/0/default.jpg",
+   "resource_label": "Memoir, Carter's One-Man Army",
+   "type": "memoir",
+   "url": "https://www.loc.gov/resource/afc2001001.53062.pm0002001/"
+  }
+ ]
+}

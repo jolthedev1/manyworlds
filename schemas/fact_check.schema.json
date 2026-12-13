@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "ClaimVerdict": {
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Claim Id"
+        },
+        "script_text": {
+          "title": "Script Text",
+          "type": "string"
+        },
+        "verdict": {
+          "description": "supported, unsupported, contradicted, needs_source",
+          "title": "Verdict",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "script_text",
+        "verdict"
+      ],
+      "title": "ClaimVerdict",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "draft_id": {
+      "title": "Draft Id",
+      "type": "string"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "verdicts": {
+      "items": {
+        "$ref": "#/$defs/ClaimVerdict"
+      },
+      "title": "Verdicts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "draft_id",
+    "passed",
+    "verdicts"
+  ],
+  "title": "FactCheckReport",
+  "type": "object"
+}

@@ -1,0 +1,486 @@
+"""v1.2 sourcing: agent, ranking, licence/ledger capture, library cache, QC additions, router caps.
+Offline: an in-memory source and generated preview images."""
+
+from __future__ import annotations
+
+import io
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pytest
+from PIL import Image, ImageDraw, ImageFont
+
+from studio.agents.final_qc import check_source_mix, check_sourced_media, source_mix
+from studio.agents.router import route
+from studio.ledger import RightsLedger
+from studio.llm import FakeLLM
+from studio.schemas.channel import ChannelBible
+from studio.schemas.ledger import LedgerEntry, LicenseType
+from studio.schemas.shotlist import ShotList
+from studio.sourcing.agent import SourcingAgent
+from studio.sourcing.http import BlockedHost, check_host, request_key
+from studio.sourcing.library import HashEmbedder, MediaLibrary, cosine
+from studio.sourcing.models import LicenseStatus, MediaKind, SourceCandidate
+from studio.sourcing.queries import heuristic_queries, make_queries
+from studio.sourcing.sources.base import MediaSource
+from studio.sourcing.watermark import detect
+
+from .conftest import make_alignment
+
+ROOT = Path(__file__).resolve().parent.parent
+BIBLE = ChannelBible.model_validate_json((ROOT / "fixtures" / "channel_business.json").read_text())
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+
+
+def photo(seed: int, w=1280, h=720, mark: str | None = None) -> bytes:
+    """A photo-like test image: graded gradient, soft shapes, fine texture (sharp, no text)."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:h, 0:w] / max(h, w)
+    base = np.stack([40 + 120 * xx + 30 * rng.random(), 50 + 90 * yy, 70 + 60 * (1 - xx)], -1)
+    im = Image.fromarray(np.clip(base + rng.normal(0, 6, base.shape), 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    for _ in range(14):
+        x, y, r = rng.integers(0, w), rng.integers(0, h), rng.integers(20, 160)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=tuple(int(v) for v in rng.integers(30, 220, 3)))
+    if mark:
+        d.text((w * 0.72, h * 0.93), mark, font=ImageFont.truetype(FONT, int(h * 0.03)), fill=(240, 240, 240))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=92)
+    return buf.getvalue()
+
+
+class FakeHttp:
+    def __init__(self, files: dict[str, bytes]):
+        self.files, self.fetched = files, []
+
+    def get_bytes(self, url, headers=None, max_bytes=None):
+        check_host(url)
+        self.fetched.append(url)
+        return self.files[url]
+
+    def get_json(self, url, params=None, headers=None):
+        raise AssertionError("not used")
+
+
+class FakeSource(MediaSource):
+    name = "fakestock"
+    kinds = (MediaKind.photo,)
+
+    def __init__(self, cands, confirm=None):
+        self.cands, self.confirm = cands, confirm or {}
+        self.searched = []
+
+    def search(self, http, query, kind, limit=8):
+        self.searched.append(query)
+        return [c.model_copy(update={"query": query}) for c in self.cands if c.kind == kind][:limit]
+
+    def confirm_license(self, http, c):
+        return c.model_copy(update=self.confirm[c.provider_id]) if c.provider_id in self.confirm else c
+
+
+def cand(pid, title, *, status=LicenseStatus.confirmed, lt=LicenseType.free_stock, attribution=None, url=None, **kw):
+    return SourceCandidate(provider="fakestock", provider_id=pid, kind=MediaKind.photo, title=title,
+                           page_url=f"https://fakestock.test/p/{pid}", preview_url=f"https://fakestock.test/prev/{pid}.jpg",
+                           download_url=url or f"https://fakestock.test/full/{pid}.jpg", width=1920, height=1080,
+                           creator=f"creator {pid}", license_type=lt, license_name="Fake License",
+                           terms_url="https://fakestock.test/license", license_status=status,
+                           attribution_text=attribution, **kw)
+
+
+def a_beat(text="Hundreds of jets sit in the desert", cue="rows of parked airliners in desert storage",
+           query="rows of grounded airliners parked in desert storage at dusk, no logos, no text", **kw):
+    al = make_alignment(4, gap_every=4)
+    sl = ShotList.model_validate({"video_id": "v1", "channel": "c", "vo": {"file": "a", "alignment": "b"},
+                                  "beats": [{"id": "b0", "words": {"from": 0, "to": 3}, "intent": "the scale of the shutdown",
+                                             "visual_cue": cue, "shot": {"type": "stock", "prompt_or_query": query}, **kw}]})
+    b = sl.resolve_timing(al).beats[0]
+    b.text = text
+    return b
+
+
+def make_agent(tmp_path, cands, files, *, llm=None, video_id="v1", bible=BIBLE, library=None, confirm=None):
+    src = FakeSource(cands, confirm)
+    http = FakeHttp(files)
+    lib = library or MediaLibrary(tmp_path / "library")
+    ag = SourcingAgent(sources=[src], http=http, library=lib, workdir=tmp_path / f"work-{video_id}", bible=bible,
+                       video_id=video_id, llm=llm, kinds=("photo",))
+    return ag, src, http, lib
+
+
+def files_for(cands, marks=None):
+    out = {}
+    for i, c in enumerate(cands):
+        out[c.preview_url] = photo(i, 768, 432, (marks or {}).get(c.provider_id))
+        out[c.download_url] = photo(i, 1920, 1080, (marks or {}).get(c.provider_id))
+    return out
+
+
+# ---------- queries ----------
+
+def test_heuristic_queries_are_concrete_and_bounded():
+    qs = heuristic_queries(a_beat(text="In 1974 the desert filled with jets"))
+    assert 3 <= len(qs.queries) <= 5
+    assert all("logos" not in q and "cinematic" not in q for q in qs.queries)
+    assert any("airliners" in q for q in qs.queries) and qs.place == "desert" and qs.era == "1974" and qs.mood == "dusk"
+
+
+def test_llm_queries_merge_with_directors_search():
+    llm = FakeLLM({"sourcing.queries": [{"queries": ["boneyard airliners aerial", "aircraft storage desert"], "era": "2020"}]})
+    qs = make_queries(a_beat(), llm=llm)
+    assert qs.queries[:2] == ["boneyard airliners aerial", "aircraft storage desert"] and qs.era == "2020"
+    assert 3 <= len(qs.queries) <= 5  # topped up with the deterministic ones
+
+
+# ---------- agent: rank, licence, download, ledger ----------
+
+def test_agent_picks_relevant_candidate_and_captures_ledger(tmp_path, conn):
+    cands = [cand("1", "kitten on a sofa", tags=["cat", "pet"]),
+             cand("2", "grounded airliners parked in desert storage", tags=["aircraft", "desert", "storage"],
+                  lt=LicenseType.cc_by, attribution='"Boneyard" by A. Person, CC BY 4.0'),
+             cand("3", "office desk", tags=["desk"])]
+    ag, src, http, lib = make_agent(tmp_path, cands, files_for(cands))
+    b = a_beat()
+    out = ag.source(b)
+    assert out.status == "sourced", out.reason
+    assert out.candidate["provider_id"] == "2" and out.method == "heuristic"
+    assert out.candidates_seen == 3 and out.candidates_reviewed == 3 and 3 <= len(out.queries) <= 5
+    st = out.stats["fakestock"]
+    assert st["won"] == 1 and st["queries"] == len(out.queries) and st["previews"] == 3
+    e = RightsLedger(conn).add(ag.ledger_entry(b, out, out.path, "led1"))
+    assert e.provider == "fakestock" and e.provider_asset_id == "2" and e.creator == "creator 2"
+    assert e.license_type == LicenseType.cc_by and e.attribution_text.startswith('"Boneyard"')
+    assert e.source_url == "https://fakestock.test/p/2" and e.terms_url and e.license_status == "confirmed"
+    assert e.content_sha256 and len(e.content_sha256) == 64 and e.retrieved_at and not e.verified
+    item = lib.items[0]
+    assert item["provider_key"] == "fakestock:2" and len(item["embedding"]) == 256 and item["used_in"][0]["video_id"] == "v1"
+    assert (tmp_path / "work-v1" / "sourcing" / "b0.json").exists()
+
+
+def test_unconfirmed_licence_is_never_previewed_or_downloaded(tmp_path):
+    cands = [cand("1", "grounded airliners parked in desert storage", status=LicenseStatus.unconfirmed, lt=None)]
+    ag, _, http, _ = make_agent(tmp_path, cands, files_for(cands))
+    out = ag.source(a_beat())
+    assert out.status == "failed" and "licence not confirmed" in out.reason
+    assert http.fetched == [] and out.stats["fakestock"]["license_rejected"] == 1
+
+
+def test_second_licence_check_can_reject(tmp_path):
+    cands = [cand("1", "grounded airliners parked in desert storage", status=LicenseStatus.lead, lt=LicenseType.cc_by_sa,
+                  attribution="x, CC BY-SA")]
+    ag, _, http, _ = make_agent(tmp_path, cands, files_for(cands),
+                                confirm={"1": {"license_status": LicenseStatus.unconfirmed, "license_note": "copyvio tag"}})
+    out = ag.source(a_beat())
+    assert out.status == "failed" and "confirmed" in out.reason
+    assert cands[0].download_url not in http.fetched
+
+
+def test_lead_licence_is_used_but_flagged_for_review(tmp_path, conn):
+    cands = [cand("1", "grounded airliners parked in desert storage", status=LicenseStatus.lead,
+                  lt=LicenseType.public_domain, license_note="LOC rights advisory")]
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands))
+    b = a_beat()
+    out = ag.source(b)
+    e = ag.ledger_entry(b, out, out.path, "x")
+    assert out.status == "sourced" and e.license_status == "lead" and "verify" in e.review_note
+
+
+def test_ledger_never_takes_an_unconfirmed_licence():
+    with pytest.raises(ValueError, match="confirmed"):
+        LedgerEntry(id="1", video_id="v", asset_uri="a.jpg", source_url="https://x", source_name="x",
+                    license_type=LicenseType.public_domain, license_status="unconfirmed")
+
+
+def test_blocked_platforms_are_never_fetched(tmp_path):
+    with pytest.raises(BlockedHost):
+        check_host("https://www.youtube.com/watch?v=abc")
+    with pytest.raises(BlockedHost):
+        check_host("https://rr3---sn.googlevideo.com/videoplayback")
+    cands = [cand("1", "grounded airliners parked in desert storage", url="https://youtu.be/abc")]
+    ag, _, http, _ = make_agent(tmp_path, cands, files_for(cands))
+    out = ag.source(a_beat())
+    assert out.status == "failed" and out.rejections.get("platform forbids downloads") == 1 and http.fetched == []
+
+
+def test_secret_params_never_reach_recording_keys():
+    assert request_key("https://pixabay.com/api/", {"q": "jet", "key": "SECRET1"}) == \
+        request_key("https://pixabay.com/api/", {"q": "jet", "key": "OTHER"})
+
+
+def test_watermarked_candidate_is_rejected(tmp_path):
+    cands = [cand("1", "grounded airliners parked in desert storage"),
+             cand("2", "airliners desert storage aircraft parked")]
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands, {"1": "(c) StockAgency 2021 #4471"}))
+    out = ag.source(a_beat())
+    assert out.status == "sourced" and out.candidate["provider_id"] == "2"
+    assert any("watermark" in k for k in out.rejections)
+
+
+def test_news_footage_beats_are_flagged_not_searched(tmp_path):
+    cands = [cand("1", "anchor at desk")]
+    ag, src, http, _ = make_agent(tmp_path, cands, files_for(cands))
+    out = ag.source(a_beat(cue="TV news footage of the bankruptcy announcement"))
+    assert out.status == "flagged" and "licensed news clip" in out.reason and src.searched == []
+
+
+def test_below_threshold_falls_back_with_reason(tmp_path):
+    cands = [cand("1", "kitten on a sofa", tags=["cat"])]
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands))
+    out = ag.source(a_beat())
+    assert out.status == "failed" and "off-topic" in out.reason and "intent" in out.reason
+
+
+# ---------- vision ranking ----------
+
+def test_vision_ranking_overrides_metadata_and_rejects_logos(tmp_path):
+    cands = [cand("1", "grounded airliners parked in desert storage"), cand("2", "aircraft storage desert"),
+             cand("3", "airliners parked desert")]
+    ok = {"intent": 0.9, "era_place": 0.9, "style": 0.8, "quality": 0.9, "variety": 0.9}
+    llm = FakeLLM({"sourcing.queries": [{"queries": ["parked airliners desert", "aircraft boneyard", "airliners storage"]}],
+                   "sourcing.rank": [{"scores": [
+                       {"index": 0, **ok, "watermark_or_logo": True, "why": "big airline logo"},
+                       {"index": 1, "intent": 0.2, "era_place": 0.5, "style": 0.5, "quality": 0.5, "variety": 0.5},
+                       {"index": 2, **ok, "why": "rows of jets, dusk"}]}]})
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands), llm=llm)
+    out = ag.source(a_beat())
+    assert out.method == "vision" and out.status == "sourced"
+    shown = [c for c in llm.calls if c["agent"] == "sourcing.rank"][0]
+    assert len(shown["images"]) == 3
+    # index 0 = first in the shortlist the model saw; whichever that was, the logo one is out and the 0.9 one wins
+    assert out.rejections.get("watermark or logo") == 1
+    assert out.score > 0.8
+
+
+def test_vision_failure_keeps_heuristic_ranking(tmp_path):
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    llm = FakeLLM({"sourcing.queries": [{"queries": ["parked airliners desert"]}]})  # no rank response -> error
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands), llm=llm)
+    out = ag.source(a_beat())
+    assert out.status == "sourced" and out.method.startswith("heuristic (vision failed")
+
+
+# ---------- library: reuse, channel rule, dedupe ----------
+
+def test_library_reuse_across_channels_not_within(tmp_path):
+    cands = [cand("1", "grounded airliners parked in desert storage", tags=["aircraft", "desert"])]
+    files = files_for(cands)
+    lib = MediaLibrary(tmp_path / "library")
+    ag1, *_ = make_agent(tmp_path, cands, files, library=lib, video_id="v1")
+    assert ag1.source(a_beat()).status == "sourced"
+    # same channel, next video: must not reuse; searches again and the only hit is the same asset -> deduped, not re-added
+    ag2, src2, *_ = make_agent(tmp_path, cands, files, library=lib, video_id="v2")
+    out2 = ag2.source(a_beat())
+    assert out2.status != "library" and src2.searched
+    assert len(lib.items) == 1
+    # another channel may reuse it straight from the library
+    other = BIBLE.model_copy(update={"id": "other-channel"})
+    ag3, src3, *_ = make_agent(tmp_path, cands, files, library=lib, video_id="v9", bible=other)
+    out3 = ag3.source(a_beat())
+    assert out3.status == "library" and src3.searched == []
+    assert {u["channel"] for u in lib.items[0]["used_in"]} >= {BIBLE.id, "other-channel"}
+
+
+def test_library_dedupes_resized_copies(tmp_path):
+    lib = MediaLibrary(tmp_path / "lib")
+    a, b = tmp_path / "a.jpg", tmp_path / "b.jpg"
+    a.write_bytes(photo(5, 1920, 1080))
+    Image.open(a).resize((1280, 720)).save(b, quality=80)
+    i1 = lib.add(cand("1", "x"), a, queries=["q"])
+    i2 = lib.add(cand("9", "x"), b, queries=["q2"])
+    assert i1 is i2 and len(lib.items) == 1 and "q2" in i1["queries"]
+
+
+def test_hash_embedder_similarity():
+    e = HashEmbedder()
+    a, b, c = (e.embed_text(t) for t in ("parked airliners desert storage", "airliner parked in the desert", "kitten sofa"))
+    assert cosine(a, b) > 0.4 > cosine(a, c)
+
+
+# ---------- watermark detector ----------
+
+def test_watermark_detector_clean_stamped_and_tiled():
+    clean = np.array(Image.open(io.BytesIO(photo(3))))[:, :, ::-1]
+    assert not detect(clean).flagged
+    stamped = np.array(Image.open(io.BytesIO(photo(3, mark="(c) StockAgency 2021 #4471"))))[:, :, ::-1]
+    r = detect(stamped)
+    assert r.flagged and r.where == "bottom-right"
+    im = Image.open(io.BytesIO(photo(4))).convert("RGBA")
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    f = ImageFont.truetype(FONT, 46)
+    for y in range(-60, 760, 170):
+        for x in range(-80, 1400, 320):
+            d.text((x + (y // 170 % 2) * 150, y), "stockco", font=f, fill=(255, 255, 255, 90))
+    tiled = np.array(Image.alpha_composite(im, lay).convert("RGB"))[:, :, ::-1]
+    assert detect(tiled).flagged
+
+
+# ---------- mix QC, duplicates, router, fallbacks ----------
+
+def mixed_shotlist(types):
+    al = make_alignment(4 * len(types), gap_every=4)
+    beats = []
+    for i, t in enumerate(types):
+        shot = {"type": t, "prompt_or_query": "q"}
+        if t == "motion_graphic":
+            shot["graphic"] = {"component": "ticker", "props": {"symbol": "X", "price": 1}}
+            shot["backdrop"] = {"query": "trading screens"}
+        beats.append({"id": f"b{i}", "words": {"from": 4 * i, "to": 4 * i + 3}, "intent": "show it", "shot": shot})
+    return ShotList.model_validate({"video_id": "v1", "channel": "c", "vo": {"file": "a", "alignment": "b"},
+                                    "beats": beats}).resolve_timing(al)
+
+
+def test_source_mix_shares_and_targets():
+    good = mixed_shotlist(["stock", "stock", "editorial", "stock", "stock", "ai_still", "ai_still", "ai_i2v", "motion_graphic", "motion_graphic"])
+    mix = source_mix(good)
+    assert 0.4 <= mix["real_broll"] <= 0.55 and 0.2 <= mix["ai"] <= 0.35 and 0.15 <= mix["graphics"] <= 0.25
+    assert check_source_mix(good, BIBLE)[0] == []
+    assert good.beats[7].source_class.value == "ai_video" and good.beats[8].source_class.value == "evidence"
+    code_heavy = mixed_shotlist(["motion_graphic"] * 6 + ["ai_still"] * 4)
+    msgs = [i.message for i in check_source_mix(code_heavy, BIBLE)[0]]
+    assert any("real B-roll is 0%" in m for m in msgs) and any("graphics + evidence" in m for m in msgs)
+
+
+def test_source_class_must_match_planned_shot():
+    with pytest.raises(ValueError, match="source_class"):
+        ShotList.model_validate({"video_id": "v", "channel": "c", "vo": {"file": "a", "alignment": "b"},
+                                 "beats": [{"id": "b0", "words": {"from": 0, "to": 1}, "intent": "xyz", "source_class": "real_broll",
+                                            "shot": {"type": "ai_still"}}]})
+
+
+def test_router_caps_ai_video_to_hero_beats_with_reasons():
+    sl = mixed_shotlist(["ai_i2v"] * 6)
+    plan = route(sl, budget_usd=100, still_usd=0.05, i2v_usd_per_s=0.5, i2v_available=True, max_i2v_beats=4, max_i2v_usd=100)
+    assert sum(j.kind == "generate_i2v" for j in plan.jobs) == 4 and len(plan.downgraded) == 2
+    assert all("AI-video beats" in plan.reasons[b] for b in plan.downgraded)
+    plan2 = route(sl, budget_usd=100, still_usd=0.05, i2v_usd_per_s=0.5, i2v_available=False)
+    assert all(j.kind == "generate_still" and j.then_parallax for j in plan2.jobs)
+    assert all("no video provider" in r for r in plan2.reasons.values())
+
+
+def test_fallback_chain_is_logged_with_reasons(tmp_path, conn):
+    from studio.agents.assets import AssetContext, produce_assets
+    from studio.costlog import CostLog
+    from studio.jobqueue import JobQueue
+    from studio.providers.local import PlaceholderImageProvider
+    sl = mixed_shotlist(["stock", "stock"])
+    sl.beats[1].shot.real_entity = True
+    cands = [cand("1", "kitten on a sofa")]
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands))
+    ctx = AssetContext(video_id="v1", shotlist=sl, bible=BIBLE, workdir=tmp_path / "assets", images=PlaceholderImageProvider(),
+                       video=None, ledger=RightsLedger(conn), costs=CostLog(conn), libraries=[], sourcing=ag)
+    plan = route(sl, budget_usd=5, still_usd=0.0, i2v_usd_per_s=0, i2v_available=False)
+    out = produce_assets(ctx, plan, JobQueue(conn))
+    assert out.beats[0].shot.type.value == "ai_still" and out.beats[1].shot.type.value == "motion_graphic"
+    fb = {f["beat"]: f for f in ctx.fallbacks}
+    assert fb["b0"]["to"] == "ai_still" and "sourcing:" in fb["b0"]["reason"]
+    assert fb["b1"]["to"] == "motion_graphic" and "real entity" in fb["b1"]["reason"]
+    assert RightsLedger(conn).check(out) == []  # every asset has a ledger entry before render
+
+
+def test_duplicate_across_channel_videos_is_caught(tmp_path, conn):
+    lib = MediaLibrary(tmp_path / "lib")
+    f = tmp_path / "shot.jpg"
+    f.write_bytes(photo(8, 1920, 1080))
+    item = lib.add(cand("1", "parked jets"), f, queries=["q"])
+    lib.mark_used(item, video_id="biz-0000", channel=BIBLE.id, beat_id="b3")
+    sl = mixed_shotlist(["stock"])
+    ledger = RightsLedger(conn)
+    e = ledger.add(LedgerEntry(id="L1", video_id="v1", beat_id="b0", asset_uri=str(f), source_url="https://x/1",
+                               source_name="fakestock", license_type=LicenseType.free_stock, provider="fakestock",
+                               provider_asset_id="1", license_status="confirmed"))
+    sl.beats[0].asset.uri, sl.beats[0].asset.ledger_id = str(f), e.id
+    issues, metrics = check_sourced_media(sl, BIBLE, ledger, lib)
+    assert any(i.check == "duplicate_in_channel" and "biz-0000" in i.message for i in issues)
+    # a licence confirmed from the provider's own records is not re-listed for review
+    assert metrics["sourced_assets"] == 1 and metrics["licences_to_verify"] == 0
+    assert not any(i.check == "licence_review" for i in issues)
+    ok = BIBLE.model_copy(update={"source_mix": BIBLE.source_mix.model_copy(update={"allow_reuse_in_channel": True})})
+    assert not any(i.check == "duplicate_in_channel" for i in check_sourced_media(sl, ok, ledger, lib)[0])
+
+
+def test_fit_clip_loops_short_footage_to_the_beat(tmp_path):
+    from studio.agents.assets import fit_clip
+    src = tmp_path / "s.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=25:duration=1.2",
+                    str(src)], check=True)
+    out = fit_clip(src, tmp_path / "o.mp4", 2.5)
+    probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height:format=duration",
+                                       "-of", "json", str(out)], capture_output=True, text=True).stdout)
+    assert probe["streams"][0]["width"] == 1920 and probe["streams"][0]["height"] == 1080
+    assert float(probe["format"]["duration"]) == pytest.approx(3.0, abs=0.15)
+
+
+def test_archival_stills_have_lower_width_floor():
+    from studio.sourcing.models import SourceCandidate
+    from studio.sourcing.rank import technical
+    base = dict(provider_id="1", title="t", page_url="https://x/1", preview_url="https://x/p.jpg", download_url="https://x/d.jpg",
+                width=1024, height=760, license_type="public_domain", license_name="PD", license_status="lead")
+    loc = SourceCandidate(provider="loc", kind="photo", **base)
+    stock = SourceCandidate(provider="pexels", kind="photo", **base)
+    assert technical(loc, None, [])[1] == "no preview"
+    assert technical(stock, None, [])[1].startswith("too small")
+
+
+def test_heuristic_discounts_keywords_buried_in_descriptions():
+    from studio.sourcing.models import QuerySet, SourceCandidate
+    from studio.sourcing.rank import heuristic_score
+    qs = QuerySet(queries=["empty airport terminal night"])
+    base = dict(provider="nasa", provider_id="1", kind="photo", page_url="https://x/1", preview_url="https://x/p.jpg",
+                download_url="https://x/d.jpg", width=1920, height=1080, license_type="public_domain",
+                license_name="PD", license_status="lead")
+    titled = SourceCandidate(title="Empty airport terminal at night", **base)
+    buried = SourceCandidate(title="Earth observation", description="Taken at night over an airport and a terminal city, empty sky", **base)
+    a = heuristic_score(0, titled, {}, qs, "the terminal is empty", "")
+    b = heuristic_score(1, buried, {}, qs, "the terminal is empty", "")
+    assert a.intent > 0.7 and b.intent < 0.5
+
+
+def test_cache_mode_replays_then_records(tmp_path):
+    from studio.sourcing.http import CassetteHttp
+
+    class Live:
+        calls = 0
+        def get_json(self, url, params=None, headers=None):
+            Live.calls += 1
+            return {"n": Live.calls}
+        def get_bytes(self, url, headers=None, max_bytes=0):
+            Live.calls += 1
+            return b"x"
+
+    h = CassetteHttp(tmp_path, "cache", live=Live())
+    assert h.get_json("https://api.example.org/s", {"q": "a", "key": "SECRET"}) == {"n": 1}
+    assert h.get_json("https://api.example.org/s", {"q": "a", "key": "OTHER"}) == {"n": 1}  # replayed, secret not in key
+    assert h.get_bytes("https://img.example.org/p.jpg") == b"x" and h.get_bytes("https://img.example.org/p.jpg") == b"x"
+    assert Live.calls == 2
+    assert not any("SECRET" in p.name or "SECRET" in p.read_text(errors="ignore") for p in tmp_path.iterdir())
+
+
+def test_truncated_download_is_rejected_and_next_candidate_used(tmp_path):
+    cands = [cand("1", "grounded airliners parked in desert storage", tags=["desert", "storage", "aircraft"]),
+             cand("2", "airliners parked in desert storage rows", tags=["desert", "storage"])]
+    files = files_for(cands)
+    files[cands[0].download_url] = files[cands[0].download_url][:2000]  # cut off mid-file
+    ag, _, http, lib = make_agent(tmp_path, cands, files)
+    out = ag.source(a_beat())
+    assert out.status == "sourced" and out.candidate["provider_id"] == "2", out.reason
+    assert cands[0].download_url in http.fetched and out.rejections.get("download failed") == 1
+    assert len(lib.items) == 1 and Path(out.path).suffix == ".jpg"
+
+
+def test_qc_lists_leads_for_review_and_cc_credits(tmp_path, conn):
+    sl = mixed_shotlist(["stock", "stock"])
+    ledger = RightsLedger(conn)
+    for i, (lt, st, note) in enumerate([(LicenseType.public_domain, "lead", "LOC rights advisory: verify"),
+                                        (LicenseType.cc_by, "confirmed", None)]):
+        f = tmp_path / f"s{i}.jpg"
+        f.write_bytes(photo(i, 1920, 1080))
+        e = ledger.add(LedgerEntry(id=f"L{i}", video_id="v1", beat_id=f"b{i}", asset_uri=str(f), source_url=f"https://x/{i}",
+                                   source_name="src", license_type=lt, license_status=st, review_note=note,
+                                   attribution_text="Photo by A. Person, CC BY 4.0" if lt == LicenseType.cc_by else None))
+        sl.beats[i].asset.uri, sl.beats[i].asset.ledger_id = str(f), e.id
+    issues, m = check_sourced_media(sl, BIBLE, ledger, None)
+    assert m["licences_to_verify"] == 1 and m["credits_required"] == 1
+    assert [i.message.split(":")[0] for i in issues if i.check == "licence_review"] == ["b0"]
+    assert any(i.check == "attribution" and "A. Person" in i.message for i in issues)

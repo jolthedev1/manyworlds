@@ -1,0 +1,907 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 8,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 10871446,
+    "ns": 6,
+    "title": "File:Jet engine types.png",
+    "index": 8,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 196554,
+      "width": 570,
+      "height": 1291,
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Jet_engine_types.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "thumbwidth": 640,
+      "thumbheight": 1450,
+      "thumbattribs": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Jet_engine_types.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 1450
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Jet_engine_types.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Jet_engine_types.png",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/10871446",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2010-07-13 12:03:14",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Jet engine types",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Self-published work|PD-self|Other images that should use vector graphics|PNG that should use vector graphics|Jet engine schematic diagrams|Derivative versions|Cutaway diagrams of aircraft engines",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "A schematic showing several types of jet engines. Note that the first engine is the only one that only uses jet propulsion; the other ones also transmit some of the generated power from the combustion for use with other propulsion devices (ie propeller, fan, rotor, ...). The schematic was based on the images:\n<ul><li><a class=\"external free\" data-mw-original-href=\"http://commons.wikimedia.org/wiki/File:Turbojet_operation-_axial_flow.png\" href=\"https://commons.wikimedia.org/wiki/File:Turbojet_operation-_axial_flow.png\">http://commons.wikimedia.org/wiki/File:Turbojet_operation-_axial_flow.png</a></li>\n<li><a class=\"external free\" data-mw-original-href=\"http://commons.wikimedia.org/wiki/File:Turbofan_operation_lbp.svg\" href=\"https://commons.wikimedia.org/wiki/File:Turbofan_operation_lbp.svg\">http://commons.wikimedia.org/wiki/File:Turbofan_operation_lbp.svg</a></li>\n<li><a class=\"external free\" data-mw-original-href=\"http://commons.wikimedia.org/wiki/File:Turboprop_operation.png\" href=\"https://commons.wikimedia.org/wiki/File:Turboprop_operation.png\">http://commons.wikimedia.org/wiki/File:Turboprop_operation.png</a></li>\n<li><a class=\"external free\" data-mw-original-href=\"http://commons.wikimedia.org/wiki/File:Turbofan_operation.png\" href=\"https://commons.wikimedia.org/wiki/File:Turbofan_operation.png\">http://commons.wikimedia.org/wiki/File:Turbofan_operation.png</a> (as a basis for the propfan)</li></ul>\nThe list of engine types was chosen based on a schematic in the book \"Lucht en ruimtevaart\" by Hugh Johnstone. A turbojet develops a propulsionary force simply because of the thrust beam. Turbofans add a fan to this, making them more efficient. Turboprops are quite similar to turbofans, yet use a propeller and a mechanical transfer system. Maximum speed is 800km/h. Propfans have propellers with bent blades, hereby being able to generate a speed up to 1000 km/h.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2010-07-12",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:KVDP\" class=\"mw-redirect\" title=\"User:KVDP\">KVDP</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/png"
+     }
+    ]
+   },
+   {
+    "pageid": 12358905,
+    "ns": 6,
+    "title": "File:F100 F-15 engine.JPG",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 769077,
+      "width": 2100,
+      "height": 1275,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/F100_F-15_engine.JPG/960px-F100_F-15_engine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 389,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/F100_F-15_engine.JPG/1280px-F100_F-15_engine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/F100_F-15_engine.JPG/960px-F100_F-15_engine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 389,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/F100_F-15_engine.JPG/1280px-F100_F-15_engine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/F100_F-15_engine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:F100_F-15_engine.JPG",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/12358905",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2010-12-17 19:04:34",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "F100 F-15 engine",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Taken with Nikon D300s|Pratt & Whitney F100|Afterburners|Shock diamonds|125th Fighter Wing (Florida Air National Guard)|Aircraft engine detuners|PD US Air Force|Featured pictures on Wikipedia, Persian|2009 in aviation in the United States|Files with Assessments template missing SDC Commons no value quality assessment|Aircraft engine testbeds",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "An afterburner glows on an F-15 Eagle engine following a repair during an engine test run November 10, 2010, at the Florida Air National Guard base in Jacksonville International Airport, Fla.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2010-11-20",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "123232730",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Shelley Gill",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 29550898,
+    "ns": 6,
+    "title": "File:Jet engine Design 2.jpg",
+    "index": 7,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 3325508,
+      "width": 2448,
+      "height": 3264,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Jet_engine_Design_2.jpg/960px-Jet_engine_Design_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 853,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Jet_engine_Design_2.jpg/1280px-Jet_engine_Design_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Jet_engine_Design_2.jpg/960px-Jet_engine_Design_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 853,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Jet_engine_Design_2.jpg/1280px-Jet_engine_Design_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Jet_engine_Design_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Jet_engine_Design_2.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/29550898",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2013-11-11 05:36:15",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Jet engine Design 2",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Taken with iPhone 4S|Jet engines|Self-published work|Files with coordinates missing SDC location of creation",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "39.220964",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-76.887567",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Jet engine Design 2",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2013-11-10 23:48:44",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:1eagbai&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:1eagbai (page does not exist)\">1eagbai</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-3.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 29551061,
+    "ns": 6,
+    "title": "File:Jet Engine Concept.jpg",
+    "index": 5,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1890429,
+      "width": 2101,
+      "height": 2192,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Jet_Engine_Concept.jpg/960px-Jet_Engine_Concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 668,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Jet_Engine_Concept.jpg/1280px-Jet_Engine_Concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Jet_Engine_Concept.jpg/960px-Jet_Engine_Concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 668,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Jet_Engine_Concept.jpg/1280px-Jet_Engine_Concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Jet_Engine_Concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Jet_Engine_Concept.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/29551061",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2013-11-11 05:53:06",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Jet Engine Concept",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Taken with iPhone 4S|Jet engines|Self-published work|Files with coordinates missing SDC location of creation",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "39.220908",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-76.887536",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Jet Engine Concept",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2013-11-11 00:39:28",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:1eagbai&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:1eagbai (page does not exist)\">1eagbai</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-3.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 104443493,
+    "ns": 6,
+    "title": "File:Rolls-Royce Trent 1000 jet engine.jpg",
+    "index": 6,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 15283853,
+      "width": 8256,
+      "height": 5504,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Rolls-Royce_Trent_1000_jet_engine.jpg/960px-Rolls-Royce_Trent_1000_jet_engine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Rolls-Royce_Trent_1000_jet_engine.jpg/1280px-Rolls-Royce_Trent_1000_jet_engine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Rolls-Royce_Trent_1000_jet_engine.jpg/960px-Rolls-Royce_Trent_1000_jet_engine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 427,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Rolls-Royce_Trent_1000_jet_engine.jpg/1280px-Rolls-Royce_Trent_1000_jet_engine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Rolls-Royce_Trent_1000_jet_engine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_1000_jet_engine.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/104443493",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2021-04-26 22:44:35",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Rolls-Royce Trent 1000 jet engine",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Rolls-Royce Trent 1000|Files with coordinates missing SDC location of creation|Flickr images reviewed by FlickreviewR 2|United States photographs taken on 2019-07-24|Boeing 787 prototype at the Museum of Flight, Seattle|Files from Jorge L\u00e1scar Flickr stream",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "47.519000",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "-122.300000",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "This is the original 787-8 Dreamliner (N787BX, msn 40692) flight test airplane donated by Boeing to the Museum of Flight in Seattle.\n<p>The Dreamliner Boeing donated to the museum is known as ZA003 (N787BX), the third 787-8 produced. The airplane has a unique past, first as part of the 787 flight test and certification program and later circumnavigating the globe several times in 2011 and 2012 during the Dream Tour, which introduced the 787 to more than 68,000 visitors in 23 countries.\n</p>\nZA003's Rolls-Royce Trent 1000 engines have a fan diameter of 112 inches",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "Taken on\u00a024 July 2019, 14:28:39",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/jlascar/48384892401/\">https://www.flickr.com/photos/jlascar/48384892401/</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/8721758@N06\">Jorge L\u00e1scar</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution 2.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/2.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 136002877,
+    "ns": 6,
+    "title": "File:20230815 Gablitzer Altblech Matra (D)Jet Engine Bay D5C 5903.jpg",
+    "index": 2,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 13972402,
+      "width": 5568,
+      "height": 3712,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg/960px-20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg/1280px-20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg/960px-20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 427,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg/1280px-20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/20230815_Gablitzer_Altblech_Matra_%28D%29Jet_Engine_Bay_D5C_5903.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:20230815_Gablitzer_Altblech_Matra_(D)Jet_Engine_Bay_D5C_5903.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/136002877",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2023-08-15 16:32:48",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "20230815 Gablitzer Altblech Matra (D)Jet Engine Bay D5C 5903",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Matra (D)Jet|Uploaded with LrMediaWiki",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "quality",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Matra (D)Jet Engine Bay",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2023-08-15",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Granada\" title=\"User:Granada\">Granada</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 154151520,
+    "ns": 6,
+    "title": "File:Rolls Royce Avon Mk 203 Jet Engine at Visvesvaraya Museum.jpg",
+    "index": 3,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 13828726,
+      "width": 8000,
+      "height": 6000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg/960px-Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 480,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg/1280px-Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg/960px-Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 480,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg/1280px-Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Rolls_Royce_Avon_Mk_203_Jet_Engine_at_Visvesvaraya_Museum.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/154151520",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2024-10-21 19:44:42",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Rolls Royce Avon Mk 203 Jet Engine at Visvesvaraya Museum",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Exhibits|Rolls-Royce Avon|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Photographs taken on 2024-09-15",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "GPSLatitude": {
+        "value": "12.975750",
+        "source": "commons-desc-page"
+       },
+       "GPSLongitude": {
+        "value": "77.597475",
+        "source": "commons-desc-page"
+       },
+       "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "An exhibit of a Rolls Royce Avon Mk 203 Jet Engine at the Engine Room, Visvesvaraya Industrial and Technological Museum (VITM), Bangalore, India.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "15 September 2024\u00a0(according to <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Exif\" class=\"extiw\" title=\"en:Exif\">Exif</a></span> data)",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Kaartic\" title=\"User:Kaartic\">Kaartic</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 198283782,
+    "ns": 6,
+    "title": "File:Cutaway centrifugal compressor jet engine. Lone Star Flight Museum 2002-7-AI-2-20A.jpg",
+    "index": 4,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1794636,
+      "width": 3507,
+      "height": 2230,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg/960px-Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 640,
+      "thumbheight": 407,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg/1280px-Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg/960px-Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 640,
+       "height": 407,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg/1280px-Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/198283782",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2026-08-27 15:32:50",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Cutaway centrifugal compressor jet engine. Lone Star Flight Museum 2002-7-AI-2-20A",
+        "source": "mediawiki-metadata"
+       },
+       "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+       },
+       "Categories": {
+        "value": "Lone Star Flight Museum|Flickr images reviewed by FlickreviewR 2|Sectioned jet engines",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Centrifugal compressors, the blue gizmo on the left, were known from piston engine supercharging, before gas turbine engines were created. Gas turbines used internal combustion (in the red tubes inside the blue tubes)  to generate a high pressure flow that drove the power turbine (yellow bit in the middle) and also exhausted at high velocity, red tube, center right.\nNote that the airflow makes a 90 degree turn when it come in, another 90 degree turn across the compressors faces, ANOTHER 90 degree turn from the diffuser outside the compressor to the burner cans running left to right, then a 180 degree turn to enter the burners (red bit in blue tubes) and another 180 degree turn to get to the turbine. Whew! 630 degrees, not counting the 90 degree turn from free air to the compressor intake, presuming the engine is moving to the left.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2017-01-14 17:56:11",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/wbaiv/31532021143/\">https://www.flickr.com/photos/wbaiv/31532021143/</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Bill Abbott",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "UsageTerms": {
+        "value": "Creative Commons Attribution 4.0",
+        "source": "commons-desc-page"
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   }
+  ]
+ }
+}
