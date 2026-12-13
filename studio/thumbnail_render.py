@@ -231,6 +231,14 @@ def isolated_composite(subject: Path, grammar: ThumbnailGrammar, out: Path, *, t
 
 def generated_prompt(c: ThumbConcept, grammar: ThumbnailGrammar) -> str:
     calm = grammar.text_side
+    if c.move:  # v1.7: an art-directed concept carries its own idea, register and light
+        from .thumbnail_art import vocabulary
+        v = vocabulary()
+        reg = v["registers"].get(c.art_register, {}).get("say", "")
+        key = v["keys"].get(c.key, v["keys"]["mid"])
+        return (f"{c.visual}. The {c.familiar_object or 'subject'} is unmistakable and {c.violation or 'striking'}; one "
+                f"idea, readable as a silhouette at very small size. The {calm} third is calm negative space. "
+                f"{reg}. {key}. {c.lighting_meaning}. No text, letters, logos, signage or real people.")
     return (f"{c.visual}. One focal subject filling {grammar.subject_scale.split(',')[0].replace('one subject', 'about half the frame')}, "
             f"placed away from the {calm}; the {calm} third is calm, uncluttered negative space. Strong single light "
             "source, clear silhouette readable at small size. No text, no letters, no logos, no signage, no real people.")

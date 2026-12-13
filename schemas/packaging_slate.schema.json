@@ -202,6 +202,54 @@
           "description": "the image model would have to render words",
           "title": "Generated Text In Image",
           "type": "boolean"
+        },
+        "move": {
+          "default": "",
+          "description": "M1-M14 from knowledge/thumbnail_moves.json; the visual idea, not a layout",
+          "title": "Move",
+          "type": "string"
+        },
+        "familiar_object": {
+          "default": "",
+          "description": "the everyday thing the viewer already knows that carries the idea",
+          "title": "Familiar Object",
+          "type": "string"
+        },
+        "violation": {
+          "default": "",
+          "description": "what is wrong, impossible or surprising about it",
+          "title": "Violation",
+          "type": "string"
+        },
+        "art_register": {
+          "default": "",
+          "description": "editorial_photo|toy_3d|ink_illustration|paper_collage|cinematic_still|graphic_poster",
+          "title": "Art Register",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "description": "high|mid|low, chosen from the punchline's feeling",
+          "title": "Key",
+          "type": "string"
+        },
+        "lighting_meaning": {
+          "default": "",
+          "description": "what the light says about the story",
+          "title": "Lighting Meaning",
+          "type": "string"
+        },
+        "decode_5_words": {
+          "default": "",
+          "description": "what a viewer gets from the picture alone, without the title, in five words",
+          "title": "Decode 5 Words",
+          "type": "string"
+        },
+        "title_job": {
+          "default": "",
+          "description": "what the title adds that the picture can't show",
+          "title": "Title Job",
+          "type": "string"
         }
       },
       "required": [

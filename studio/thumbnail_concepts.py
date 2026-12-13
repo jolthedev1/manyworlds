@@ -120,6 +120,11 @@ def check(c: ThumbConcept, prop: AudienceProposition, grammar: ThumbnailGrammar 
         flags.append(f"{c.archetype} used in the last 3 uploads")
     if len(_words(c.proposition)) > 12:
         flags.append("proposition longer than 12 words")
+    from .thumbnail_art import cliche_flags  # v1.7 art direction
+    for name in cliche_flags(f"{c.visual} {c.familiar_object} {c.violation}"):
+        flags.append(f"stock metaphor '{name}': find the object only this story has")
+    if c.asset_route in ("chart", "typographic") and not c.move:
+        flags.append("slide risk: chart or type with no visual move reads as a presentation slide")
     return sorted(set(hard)), flags
 
 
@@ -188,7 +193,13 @@ CONCEPT_SYSTEM = (
     "an authentic photo or frame from the cut, an isolated subject composited, illustration, a chart, a map, a "
     "document, pure typography). The thumbnail shows; the title states; they never repeat each other. Every "
     "concept must be paid off by a named scene or fact in the cut. No real person's likeness from an image "
-    "model, no words rendered by an image model, no imitation of other channels' styles.")
+    "model, no words rendered by an image model, no imitation of other channels' styles. For each concept "
+    "name the visual move (M1-M14 in knowledge/thumbnail_moves.json: substitution, X made of Y, scale violation, "
+    "single wrong detail, impossible object, before/after in one object, close-up of an abstract thing, diagram as "
+    "object, juxtaposition, literal idiom, negative-space double read, evidence as object, character in the idea, "
+    "frozen moment), the familiar object, the violation, a register and key, and what the picture alone decodes to "
+    "in five words. A chart or typographic concept needs a move too, or it is a slide. Avoid stock metaphors "
+    "(lightbulb, chess, rocket, money rain, iceberg, puppet strings, handshake, hooded hacker).")
 
 CRITIC_SYSTEM = (
     "You are the packaging critic. Score each concept 0-2 on: " + ", ".join(CRITERIA) + ". Thesis fidelity, "

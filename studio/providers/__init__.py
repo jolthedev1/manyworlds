@@ -1,6 +1,6 @@
 """Provider registry: which implementation backs each job type, chosen by config/env.
 
-STUDIO_IMAGE   = placeholder | fal:<model-id> | fal:auto | comfyui:<workflow>
+STUDIO_IMAGE   = placeholder | fal:<model-id> | fal:auto | comfyui:<workflow> | openrouter:<model-id>
 STUDIO_VIDEO   = none | fal:<model-id>
 STUDIO_TTS     = fish | espeak (default: fish when FISH_API_KEY is set, else espeak as a test fallback)
 STUDIO_ALIGNER = provider | whisperx   (forced alignment; default: the TTS's own timestamps)
@@ -29,6 +29,9 @@ def image_provider(grade: str = "teal-amber") -> ImageProvider:
     if spec.startswith("comfyui:"):  # self-hosted ComfyUI / RunPod serverless (providers/comfyui.py)
         from .comfyui import ComfyImageProvider
         return ComfyImageProvider(spec[8:])
+    if spec.startswith("openrouter:"):  # v1.7: OpenRouter Images API, budget-guarded
+        from .openrouter_image import OpenRouterImageProvider
+        return OpenRouterImageProvider(spec[11:])
     raise ValueError(f"unknown STUDIO_IMAGE {spec}")
 
 

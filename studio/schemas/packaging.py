@@ -38,6 +38,15 @@ class ThumbConcept(BaseModel):
     risks: list[str] = Field(default_factory=list)
     real_person_likeness: bool = Field(False, description="a recognisable real person would appear")
     generated_text_in_image: bool = Field(False, description="the image model would have to render words")
+    # v1.7 art direction (optional; docs/research/THUMBNAIL_CRAFT.md). Empty on concepts from older runs.
+    move: str = Field("", description="M1-M14 from knowledge/thumbnail_moves.json; the visual idea, not a layout")
+    familiar_object: str = Field("", description="the everyday thing the viewer already knows that carries the idea")
+    violation: str = Field("", description="what is wrong, impossible or surprising about it")
+    art_register: str = Field("", description="editorial_photo|toy_3d|ink_illustration|paper_collage|cinematic_still|graphic_poster")
+    key: str = Field("", description="high|mid|low, chosen from the punchline's feeling")
+    lighting_meaning: str = Field("", description="what the light says about the story")
+    decode_5_words: str = Field("", description="what a viewer gets from the picture alone, without the title, in five words")
+    title_job: str = Field("", description="what the title adds that the picture can't show")
 
 
 class ConceptSet(BaseModel):
@@ -81,3 +90,56 @@ class PackagingSlate(BaseModel):
     shortlist: list[str] = Field(default_factory=list, description="up to 3 concept ids, upload order")
     verdict: str = Field("approve", description="approve | reject_all | escalate")
     new_direction: str = ""
+
+
+# ---------------------------------------------------------------- v1.7 thumbnail art direction
+
+class ArtBrief(BaseModel):
+    """What the image model must make, and how our compositor finishes it."""
+    build: str = Field("single", description="single: one image is the whole scene | layered: a background plate plus a "
+                                             "transparent subject that our compositor places, scales and shadows")
+    scene: str = Field(description="the full picture in plain words: subject, setting, the violation, what is lit")
+    subject: str = Field("", description="layered only: the protagonist alone, to be cut out")
+    plate: str = Field("", description="layered only: the background without the protagonist")
+    subject_side: str = Field("right", description="left|right|center: where the protagonist sits")
+    subject_scale: float = Field(0.55, ge=0.15, le=0.95, description="protagonist height as a fraction of the frame")
+    camera: str = Field("", description="lens, angle and crop")
+    palette: list[str] = Field(default_factory=list, description="two or three named colours; one accent reserved for the violation")
+    must_not: list[str] = Field(default_factory=list)
+
+
+class ArtIdea(BaseModel):
+    concept: ThumbConcept
+    punchline: str = Field(description="the feeling plus the fact the viewer should get")
+    why_only_this_video: str = Field(description="why a competitor's video on the same topic couldn't use this picture")
+    brief: ArtBrief
+
+
+class ArtIdeaSet(BaseModel):
+    ideas: list[ArtIdea]
+
+
+ART_CRITERIA = ("idea", "surprise", "decode", "specificity", "title_partnership", "truth", "silhouette",
+                "light_colour", "craft", "register_identity", "feed_presence")
+
+
+class ArtScore(BaseModel):
+    draft_id: str
+    scores: dict[str, int] = Field(description="criterion -> 0..3 for each of ART_CRITERIA")
+    seen_in_5_words: str = Field("", description="what the critic actually decodes at phone size, before reading the title")
+    fix: str = Field("", description="the single change that would most improve it")
+    flags: list[str] = Field(default_factory=list)
+
+    @property
+    def total(self) -> int:
+        return sum(max(0, min(3, self.scores.get(c, 0))) for c in ART_CRITERIA)
+
+    @property
+    def passes(self) -> bool:
+        return self.total >= 22 and self.scores.get("idea", 0) >= 2 and self.scores.get("decode", 0) >= 2
+
+
+class ArtReview(BaseModel):
+    scores: list[ArtScore]
+    favourite: str = ""
+    slate_note: str = Field("", description="what the slate as a whole is missing")
