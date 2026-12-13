@@ -143,14 +143,17 @@ def with_editorial(qs: QuerySet, beat: Beat, story=None) -> QuerySet:
             queries = [q for q in specific if q] + queries
         else:  # context: one specific query, then the generic ones the role allows
             queries = specific[:1] + queries
+    explicit = [q.strip() for q in beat.shot.search if q.strip()]  # the director's searches stay first
     seen, out = set(), []
-    for q in queries:
+    for q in explicit + queries:
         k = q.lower().strip()
         if k and k not in seen:
             seen.add(k)
             out.append(q)
-    return qs.model_copy(update={"queries": out[:5], "role": t["role"], "must_show": t["must_show"],
-                                 "subject_terms": t["subject_terms"], "story_era": t["story_era"]})
+    # what the director searched for is also what the picture may be OF (any-match gate)
+    terms = list(dict.fromkeys(t["subject_terms"] + [w for q in explicit for w in content_words(q)]))
+    return qs.model_copy(update={"queries": out[:max(5, len(explicit))], "role": t["role"], "must_show": t["must_show"],
+                                 "subject_terms": terms, "story_era": t["story_era"]})
 
 
 def _story_line(story) -> str:

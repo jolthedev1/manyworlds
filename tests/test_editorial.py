@@ -127,3 +127,19 @@ def test_annotate_copies_story_onto_shot_list():
     sl = annotate(mixed_shotlist(["stock", "ai_still"]), STORY)
     assert sl.story.subject == "United Airlines" and all(b.editorial is not None for b in sl.beats)
     assert sl.beats[1].editorial.media_role == MediaRole.illustrative
+
+
+def test_director_searches_survive_the_story_queries_and_widen_the_gate():
+    from studio.sourcing.models import SourceCandidate
+    from studio.sourcing.queries import make_queries
+    from studio.sourcing.rank import editorial_gate
+    b = a_beat(text="United Airlines is burning cash every single day.", cue="an empty terminal at night",
+               query="empty airport terminal at night, dark departure board", role="context")
+    b.shot.search = ["United Airlines Boeing 777", "United Airlines terminal O'Hare"]
+    b.editorial = annotate_beat(b, STORY)
+    qs = make_queries(b, story=STORY)
+    assert qs.queries[:2] == ["United Airlines Boeing 777", "United Airlines terminal O'Hare"]
+    plane = SourceCandidate(provider="wikimedia", provider_id="1", kind="photo", title="N223UA United Airlines Boeing 777-222ER EWR",
+                            page_url="https://x/1", preview_url="https://x/p.jpg", download_url="https://x/d.jpg",
+                            width=1600, height=1000, license_type="cc_by_sa", license_name="CC BY-SA", license_status="lead")
+    assert editorial_gate(plane, qs) is None  # what the director searched for counts as the subject
