@@ -361,3 +361,21 @@ studio.lora:  synthetic.bootstrap_plan (Apache edit model) ─▶ dataset.ingest
 | `studio/llm.py` `OpenRouterLLM`, `make_llm` | The same `structured()` contract through OpenRouter (`STUDIO_LLM_PROVIDER`). Web search goes through OpenRouter's web plugin; costs come from OpenRouter's usage.cost. Also fixed: `strict_schema` had been deleting fields named `title` / `format` / `pattern`. | No. Either provider works. |
 | `studio/providers/comfyui.py` + `workflows/` | `STUDIO_IMAGE=comfyui:<workflow>` runs a versioned API-format workflow on a private ComfyUI server or a RunPod serverless worker-comfyui. The manifest names input slots, output node and every model file with its licence. Any model not cleared for commercial use is refused. | No. fal remains a swappable alternative. |
 | `studio/lora/experiment.py`, `train.select_base` | Lean experiment economics (E1 ≈ $2.90, cap $5) with the rejected v1.4 breakdown kept for comparison. The base is ranked on reported quality for the look, with licence as a gate. ai-toolkit configs use Hub repos and cached latents / text embeddings. | Spend gate unchanged. |
+
+## v1.6 (2026-12-13): verified data in the workflow, routed thumbnails, media lanes
+
+- **`studio/data_grounding.py`** connects `verified_data` to production. The research prompt asks for `Claim.data_ref`.
+  - **Research:** `writers_room` runs `ground_dossier` after `verify_quotes`. Confirmed claims gain `Claim.verified` and the dataset as a primary source. Contradicted claims are rewritten to the dataset value. If a dataset is down, the quote-verified claim is kept and logged.
+  - **Script:** `creative.fact_check` runs `number_problems` deterministically. Every spoken number must match the cited claims or their dataset values (3%; bare years and small counts are excluded).
+  - **Charts and graphics:** `chart_for` builds charts straight from a dataset, citation included. The `final_qc(..., figures=)` check, `check_graphic_figures`, fails on-screen numbers the dossier didn't verify.
+  - **Packaging:** `thumbnail_concepts.run(..., dossier=)` fills `AudienceProposition.verified_figures`.
+- **`studio/thumbnail_render.py`** renders each concept by its asset route:
+  - typographic, verified-data chart, ledgered photo/document/frame, generated/illustration, isolated composite;
+  - the isolated-composite cut-out uses alpha, or a depth-seeded GrabCut gated by `matte_problems`.
+  - Every input needs a ledger entry. The output is ledgered as `owned`, naming its inputs.
+  - `critique_renders` runs phone-size QC and flags pairs that share a source or look alike (`thumb.distinct`).
+  - `render_slate` reports concepts it can't render honestly rather than faking them.
+- **Media lanes** (`docs/research/MEDIA_ACCESS_ARCHITECTURE.md`):
+  - A: `sources/storyblocks.py`, the API through a signing relay we own (`tools/storyblocks_relay.py`). Signed params are excluded from cache keys.
+  - B: `sourcing/brokered.py` ingests `handoff.jsonl` from a Claude session using an official vendor MCP. It checks route, licence status and sha256, and stays inside the inbox. `unused_ratio` guards against stockpiling.
+  - `LedgerEntry` gains optional `licensee` and `access_route`. `Claim` gains optional `data_ref` and `verified`. Both are additive; older records load unchanged.
