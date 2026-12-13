@@ -58,6 +58,15 @@ export const cameraAt = (
   return {scale, tx};
 };
 
+/** Push/pull origin: the picture's subject (v1.7), clamped inside the frame so no edge shows.
+ * Pans keep the centre, because their travel is computed from it. */
+export const originOf = (camera: Partial<RenderCamera> | null | undefined): string => {
+  const move = camera?.move ?? 'static';
+  if (move === 'pan_left' || move === 'pan_right') return '50% 50%';
+  const c = (v: unknown) => Math.min(0.85, Math.max(0.15, Number.isFinite(Number(v)) ? Number(v) : 0.5));
+  return `${(c(camera?.focus_x ?? 0.5) * 100).toFixed(1)}% ${(c(camera?.focus_y ?? 0.5) * 100).toFixed(1)}%`;
+};
+
 /** Velocity (px/frame) above which camera motion blur starts, and the blur per extra px. */
 const BLUR_THRESHOLD = 5;
 const BLUR_PER_PX = 0.35;
@@ -109,7 +118,7 @@ export const CameraMove: React.FC<{
       <AbsoluteFill
         style={{
           transform: `translateX(${tx}px) scale(${scale})`,
-          transformOrigin: '50% 50%',
+          transformOrigin: originOf(camera),
           willChange: 'transform',
           filter: blurred ? `url(#${blurId})` : undefined,
         }}

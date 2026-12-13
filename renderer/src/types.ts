@@ -22,6 +22,8 @@ export type RenderCamera = {
   end_scale: number;
   ease: string; // linear | easeIn | easeOut | easeInOut
   delay_frames?: number; // v1.7: hold before the move starts
+  focus_x?: number; // v1.7: push/pull origin 0..1 (the subject)
+  focus_y?: number;
 };
 
 export type RenderOverlay = {

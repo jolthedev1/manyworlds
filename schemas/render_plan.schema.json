@@ -257,6 +257,22 @@
           "minimum": 0,
           "title": "Delay Frames",
           "type": "integer"
+        },
+        "focus_x": {
+          "default": 0.5,
+          "description": "v1.7: push/pull origin, 0..1 across (the picture's subject)",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Focus X",
+          "type": "number"
+        },
+        "focus_y": {
+          "default": 0.5,
+          "description": "v1.7: push/pull origin, 0..1 down",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Focus Y",
+          "type": "number"
         }
       },
       "title": "RenderCamera",

@@ -109,6 +109,15 @@ def srt(captions: list[RenderCaption], fps: int) -> str:
     return "\n".join(f"{i}\n{ts(c.start_frame)} --> {ts(c.end_frame)}\n{c.text}\n" for i, c in enumerate(captions, 1))
 
 
+def _focus(path: Path) -> tuple[float, float]:
+    """The picture's centre of attention, so a push goes into the subject (centre if unreadable)."""
+    from .art.composition import focus_point
+    try:
+        return focus_point(path)
+    except Exception:  # noqa: BLE001  (an odd file must not stop a render)
+        return 0.5, 0.5
+
+
 def _cam(c) -> RenderCamera:
     return RenderCamera(move=c.move.value, start_scale=c.start_scale, end_scale=c.end_scale, ease=c.ease)
 
@@ -167,6 +176,8 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
         rel = Path("videos") / sl.video_id / f"{b.id}{src.suffix}"
         shutil.copy(src, public_dir / rel)
         kind = "video" if src.suffix.lower() in VIDEO_EXT else "image"
+        if kind == "image" and cam.move in ("push_in", "pull_out", "static"):
+            cam.focus_x, cam.focus_y = _focus(src)
         beats.append(RenderBeat(kind=kind, src=rel.as_posix(), **common))
     audio_rel = Path("videos") / sl.video_id / "mix.wav"
     shutil.copy(mixed_audio, public_dir / audio_rel)

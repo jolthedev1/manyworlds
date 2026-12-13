@@ -19,6 +19,8 @@ class RenderCamera(BaseModel):
     end_scale: float = 1.0
     ease: str = "easeInOut"
     delay_frames: int = Field(0, ge=0, description="v1.7: hold the frame this long before the move starts (a reveal)")
+    focus_x: float = Field(0.5, ge=0, le=1, description="v1.7: push/pull origin, 0..1 across (the picture's subject)")
+    focus_y: float = Field(0.5, ge=0, le=1, description="v1.7: push/pull origin, 0..1 down")
 
 
 class RenderOverlay(BaseModel):
