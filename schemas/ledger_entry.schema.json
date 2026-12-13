@@ -227,6 +227,32 @@
       "default": null,
       "description": "what a person must check before publishing",
       "title": "Review Note"
+    },
+    "licensee": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "legal entity named on the licence/plan",
+      "title": "Licensee"
+    },
+    "access_route": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "api | mcp:claude.ai-connector | mcp:claude-code-connector | ...",
+      "title": "Access Route"
     }
   },
   "required": [

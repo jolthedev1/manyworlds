@@ -1,4 +1,4 @@
-"""Paid stock libraries: placeholders only. Each needs a subscription, so none is built.
+"""Paid stock libraries: placeholders only (Storyblocks has a real adapter: storyblocks.py). Each needs a subscription, so none is built.
 
 A paid source is never usable by default: the constructor raises SourceUnavailable. Only with
 both its key env var and STUDIO_ALLOW_PAID_SOURCES=1 does it construct, and then search()
@@ -29,12 +29,6 @@ class _PaidSource(MediaSource):
 
     def resolve_download(self, http, c: SourceCandidate) -> str:
         raise NotImplementedError(MESSAGE)
-
-
-class StoryblocksSource(_PaidSource):
-    name = "storyblocks"
-    key_env = "STORYBLOCKS_API_KEY"
-    terms_url = "https://www.storyblocks.com/license"
 
 
 class Pond5Source(_PaidSource):

@@ -19,14 +19,15 @@ def registry() -> dict[str, type[MediaSource]]:
     from .archive import InternetArchiveSource
     from .loc import LibraryOfCongressSource
     from .nasa import NasaImagesSource
-    from .paid import GettySource, Pond5Source, ShutterstockSource, StoryblocksSource
+    from .paid import GettySource, Pond5Source, ShutterstockSource
+    from .storyblocks import StoryblocksApiSource
     from .pexels import PexelsSource
     from .pixabay import PixabaySource
     from .smithsonian import SmithsonianSource
     from .wikimedia import WikimediaSource
     return {"pexels": PexelsSource, "pixabay": PixabaySource, "wikimedia": WikimediaSource,
             "loc": LibraryOfCongressSource, "nasa": NasaImagesSource, "archive": InternetArchiveSource,
-            "smithsonian": SmithsonianSource, "storyblocks": StoryblocksSource, "pond5": Pond5Source, "shutterstock": ShutterstockSource,
+            "smithsonian": SmithsonianSource, "storyblocks": StoryblocksApiSource, "pond5": Pond5Source, "shutterstock": ShutterstockSource,
             "getty": GettySource}
 
 

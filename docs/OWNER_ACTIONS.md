@@ -1,5 +1,32 @@
 # Owner action list (consolidated)
 
+> **Update 2026-12-13 (v1.6): media access.** Evidence:
+> - `docs/research/MEDIA_ACCESS_ARCHITECTURE.md`
+>
+> Built and waiting on you:
+> - `studio/sourcing/sources/storyblocks.py`: the Storyblocks API adapter, which signs through a relay we own (`tools/storyblocks_relay.py`).
+> - `studio/sourcing/brokered.py`: ingests files that a Claude session fetched through the official Storyblocks, Epidemic or Coverr MCP.
+>
+> Development subscriptions are now in scope. **Each purchase still needs your explicit approval.**
+>
+> | # | Action | Why | Cost | Importance |
+> |---|---|---|---|---|
+> | M1 | **Apply for Storyblocks API test keys** at developer.storyblocks.com/register | Unlimited search plus 5 downloads per media type, to check the adapter's field mapping. Test downloads are not for published videos. | free | High |
+> | M2 | **Approve the Storyblocks subscription on a Business-licence plan**, in the studio entity's name. Then connect the official Storyblocks connector in claude.ai. | Interim lane B. A Claude session sources the clips it places and writes `inbox/<video>/handoff.jsonl`; we ingest and ledger them. This is the MCP's permitted use. Our runtime never calls the MCP. | about $40–60/mo | High |
+> | M3 | **Email Storyblocks** the question in §1.1 of the research doc, plus a request for an API quote | We need written confirmation before running MCP sourcing from API or Agent SDK surfaces unattended. The API is quote-only, priced by libraries × monthly active users. | none | High |
+> | M4 | **Approve Epidemic Sound Pro**, or Business Plus if more than 3 channels. Then create its MCP API key; it would go in as a network secret, offered through the secure form. | Its MCP accepts an account key in a header, so the proxy can inject it. Skip the Partner API: it is for embedding music in other companies' products. | about $17/mo (Pro, annual) | High |
+> | M5 | **Storyblocks relay:** if the API is adopted, deploy `tools/storyblocks_relay.py` on infrastructure you control, with the keys in that host's secret store | The HMAC signature can't come from header injection. The private key must never sit in a studio session. | about $0–5/mo | Medium (after M3) |
+> | M6 | **Free keys:** request NARA and Europeana keys, and allow `api.openverse.org`, `catalog.archives.gov` and `api.europeana.eu` | Archival and public-domain breadth. Adapters come next. | free | Medium |
+> | M7 | Coverr Pro (about $11/mo), once N7 is answered | Contemporary B-roll with an MCP | about $11/mo | Low |
+>
+> Corrections to the v1.5 media file:
+> - The Freesound API is non-commercial unless licensed.
+> - The Jamendo API is non-commercial.
+> - Envato Elements has no API.
+> - Adobe Stock server-to-server access is Enterprise-only.
+>
+> Shared media overhead if M2, M4 and M7 are approved: **about $70–90/mo**.
+
 > **Update 2026-12-13 (v1.5).** This block supersedes the rows it names. Evidence:
 > - `docs/research/MEDIA_PROVIDERS_2026.md`
 > - `docs/research/SELF_HOSTED_MEDIA.md`

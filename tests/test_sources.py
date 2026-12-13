@@ -19,7 +19,7 @@ from studio.sourcing.sources.archive import InternetArchiveSource, licence_for
 from studio.sourcing.sources.base import SourceUnavailable
 from studio.sourcing.sources.loc import LibraryOfCongressSource
 from studio.sourcing.sources.nasa import NasaImagesSource, restrictions_for
-from studio.sourcing.sources.paid import GettySource, Pond5Source, ShutterstockSource, StoryblocksSource
+from studio.sourcing.sources.paid import GettySource, Pond5Source, ShutterstockSource
 from studio.sourcing.sources.pexels import PexelsSource, pick_video_file
 from studio.sourcing.sources.pixabay import PixabaySource
 from studio.sourcing.sources.wikimedia import WikimediaSource, check_wikitext, classify_license
@@ -75,7 +75,7 @@ def test_blocked_hosts_never_fetched(http, url):
         CassetteHttp(CASSETTES, "record").get_bytes(url)  # record mode would go live: still refused
 
 
-@pytest.mark.parametrize("cls", [StoryblocksSource, Pond5Source, ShutterstockSource, GettySource])
+@pytest.mark.parametrize("cls", [Pond5Source, ShutterstockSource, GettySource])
 def test_paid_sources_unavailable(cls, no_keys, monkeypatch):
     with pytest.raises(SourceUnavailable, match="needs a subscription — ask before adding"):
         cls()

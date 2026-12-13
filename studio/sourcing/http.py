@@ -22,7 +22,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SECRET_PARAMS = {"key", "api_key", "apikey", "token", "access_token"}
+SECRET_PARAMS = {"key", "api_key", "apikey", "token", "access_token", "hmac", "expires"}  # signed params vary per call
 USER_AGENT = "studio-sourcing/0.2 (automated media research; python-urllib)"
 # Platforms whose terms forbid downloading their media: never fetched, whatever a source returns.
 BLOCKED_HOSTS = ("youtube.com", "youtu.be", "googlevideo.com", "tiktok.com", "instagram.com", "facebook.com",

@@ -49,6 +49,9 @@ class LedgerEntry(BaseModel):
     content_sha256: str | None = None
     retrieved_at: str | None = None
     review_note: str | None = Field(None, description="what a person must check before publishing")
+    # v1.6: who holds the licence and how the file was obtained (brokered MCP sessions, API, web)
+    licensee: str | None = Field(None, description="legal entity named on the licence/plan")
+    access_route: str | None = Field(None, description="api | mcp:claude.ai-connector | mcp:claude-code-connector | ...")
 
     @model_validator(mode="after")
     def _rules(self) -> "LedgerEntry":
