@@ -16,3 +16,5 @@ renderer/public/videos/
 library/sourced/
 # local mirror of the private Notion workspace (python -m studio.notion_sync pull)
 knowledge/notion/
+# lane-B drops: licensed media fetched by a connector session (rights in the ledger)
+inbox/

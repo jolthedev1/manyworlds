@@ -10,6 +10,8 @@ Nothing here talks to a vendor.
 from __future__ import annotations
 
 import json
+import os
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, Field, ValidationError
@@ -102,5 +104,94 @@ def ingest(inbox: Path, ledger: RightsLedger, video_id: str) -> tuple[list[Ledge
 
 def unused_ratio(ledger: RightsLedger, video_id: str, used_uris: set[str]) -> float:
     """Share of brokered downloads that never reached the cut: keep it low (no stockpiling)."""
-    brokered = [e for e in ledger.for_video(video_id) if (e.access_route or "").startswith("mcp:")]
-    return 0.0 if not brokered else sum(e.asset_uri not in used_uris for e in brokered) / len(brokered)
+    entries = ledger.for_video(video_id)
+    cut_from = {m.group(1) for e in entries for m in [CUT_FROM.search(e.notes or "")] if m}
+    brokered = [e for e in entries if (e.access_route or "").startswith("mcp:") and not CUT_FROM.search(e.notes or "")]
+    return 0.0 if not brokered else sum(e.asset_uri not in used_uris and e.id not in cut_from for e in brokered) / len(brokered)
+
+
+CUT_FROM = re.compile(r"cut from ledger ([^\s;]+)")
+
+
+# --- the work order: what the brokering Claude session is asked to fetch ---------------------------------
+
+def inbox_for(video_id: str) -> Path:
+    """inbox/<video_id>/ (STUDIO_INBOX moves the root). Kept out of git: it holds licensed media."""
+    root = Path(os.environ.get("STUDIO_INBOX", Path(__file__).resolve().parents[2] / "inbox"))
+    return root / video_id
+
+
+WORK_ORDER_RULES = [
+    "Search only through the vendor's own MCP connector in this Claude session; never script its API or reuse its tokens.",
+    "Download at most ONE clip per beat, and only a clip you would put in the cut: no browsing downloads, no stockpiling.",
+    "A beat with no clip that truly shows its subject gets no line: leave it empty and say why in notes.md.",
+    "Prefer real footage of the named subject over generic look-alikes; never pick AI-generated or illustrated clips.",
+    "Record the licence exactly as the connector reports it; write license_status 'confirmed' only if it says the clip is covered by the plan.",
+    "Save each file in this folder and append one JSON line per file to handoff.jsonl (fields below), with its sha256.",
+]
+
+
+def work_order(shotlist, video_id: str, provider: str = "storyblocks") -> dict:
+    """The request for a lane-B session: the real-media beats, what each must show, and how long it runs."""
+    from ..schemas.shotlist import REAL_MEDIA_TYPES
+    from .queries import heuristic_queries, with_editorial
+    beats = []
+    for b in shotlist.beats:
+        if b.shot.type not in REAL_MEDIA_TYPES:
+            continue
+        qs = with_editorial(heuristic_queries(b), b, shotlist.story)
+        ed = b.editorial
+        beats.append({
+            "beat_id": b.id, "seconds": round(b.duration + 1.0, 1), "kind": b.shot.type.value,
+            "narration": b.text, "show": b.visual_cue or b.shot.prompt_or_query,
+            "searches": list(dict.fromkeys([*b.shot.search, *qs.queries]))[:6],
+            "must_show": qs.must_show, "role": ed.media_role.value if ed and ed.media_role else None,
+            "real_entity": b.shot.real_entity})
+    return {"video_id": video_id, "provider": provider, "access_route": "mcp:claude-code-connector",
+            "max_clips": len(beats), "rules": WORK_ORDER_RULES, "beats": beats,
+            "handoff_fields": {k: (f.description or str(f.annotation)) for k, f in HandoffLine.model_fields.items()}}
+
+
+def write_work_order(shotlist, video_id: str, inbox: Path | None = None, provider: str = "storyblocks") -> Path:
+    """Write inbox/<video_id>/request.json and WORK_ORDER.md (the prompt to give the brokering session)."""
+    inbox = inbox or inbox_for(video_id)
+    inbox.mkdir(parents=True, exist_ok=True)
+    wo = work_order(shotlist, video_id, provider)
+    (inbox / "request.json").write_text(json.dumps(wo, indent=1))
+    lines = [f"# Work order: {provider} footage for {video_id}", "",
+             f"Find footage for the {len(wo['beats'])} beats in request.json through the {provider} connector.", "",
+             "Rules:", *[f"- {r}" for r in wo["rules"]], "",
+             "Each handoff.jsonl line has these fields:", *[f"- {k}: {v}" for k, v in wo["handoff_fields"].items()], "",
+             "Beats:"]
+    for b in wo["beats"]:
+        lines.append(f"- {b['beat_id']} ({b['seconds']}s, {b['kind']}): {b['show']}"
+                     + (f" | must show: {', '.join(b['must_show'])}" if b["must_show"] else "")
+                     + f" | try: {'; '.join(b['searches'][:3])}")
+    (inbox / "WORK_ORDER.md").write_text("\n".join(lines) + "\n")
+    return inbox / "request.json"
+
+
+VIDEO_SUFFIXES = (".mp4", ".mov", ".webm", ".mkv")
+
+
+def placements(entries: list[LedgerEntry]) -> dict[str, LedgerEntry]:
+    """beat id -> the brokered file placed there (footage wins over a still when a session sent both)."""
+    out: dict[str, LedgerEntry] = {}
+    for e in entries:
+        if not e.beat_id:
+            continue
+        cur = out.get(e.beat_id)
+        if cur is None or (not cur.asset_uri.lower().endswith(VIDEO_SUFFIXES) and e.asset_uri.lower().endswith(VIDEO_SUFFIXES)):
+            out[e.beat_id] = e
+    return out
+
+
+def collect(video_id: str, ledger: RightsLedger, inbox: Path | None = None) -> tuple[dict[str, LedgerEntry], list[str]]:
+    """Ingest a waiting handoff (if any) and return the placements ledgered for this video so far."""
+    inbox = inbox or inbox_for(video_id)
+    rejected: list[str] = []
+    if (inbox / "handoff.jsonl").is_file():
+        _, rejected = ingest(inbox, ledger, video_id)
+    mine = [e for e in ledger.for_video(video_id) if (e.access_route or "").startswith("mcp:")
+            and Path(e.asset_uri).parent.resolve() == inbox.resolve()]
+    return placements(mine), rejected

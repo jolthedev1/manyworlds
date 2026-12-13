@@ -101,3 +101,50 @@ def test_storyblocks_search_and_download_go_through_relay(monkeypatch):
     assert http.calls[0][1]["user_id"] == "channel-business" and "APIKEY" not in http.calls[0][1]
     assert src.resolve_download(http, c) == "https://cdn.example/clip.mp4?sig=1"
     assert http.calls[1][0].endswith("/stock-item/download/338712345")
+
+
+def test_work_order_asks_only_for_real_media_beats(tmp_path):
+    from tests.test_sourcing import mixed_shotlist
+    sl = mixed_shotlist(["stock", "ai_still", "editorial", "motion_graphic"])
+    sl.beats[0].shot.search = ["boeing 737 assembly line"]
+    brokered.write_work_order(sl, "v1", tmp_path)
+    wo = json.loads((tmp_path / "request.json").read_text())
+    assert [b["beat_id"] for b in wo["beats"]] == ["b0", "b2"] and wo["max_clips"] == 2
+    assert wo["beats"][0]["searches"][0] == "boeing 737 assembly line"
+    assert wo["beats"][0]["seconds"] > sl.beats[0].duration  # headroom to pick the best window
+    md = (tmp_path / "WORK_ORDER.md").read_text()
+    assert "ONE clip per beat" in md and "content_sha256" in md and "b2" in md
+
+
+def test_brokered_footage_is_cut_into_its_beat_with_its_licence(tmp_path, ledger, monkeypatch):
+    import subprocess
+    from studio.agents.assets import AssetContext, produce_assets
+    from studio.agents.router import route
+    from studio.costlog import CostLog
+    from studio.jobqueue import JobQueue
+    from studio.providers.local import PlaceholderImageProvider
+    from tests.test_sourcing import BIBLE, mixed_shotlist
+    sl = mixed_shotlist(["stock", "motion_graphic"])
+    sl.beats[1].shot.backdrop = None
+    inbox = tmp_path / "inbox" / "v1"
+    inbox.mkdir(parents=True)
+    clip = inbox / "SBV-9.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=1280x720:rate=30",
+                    "-t", "6", "-pix_fmt", "yuv420p", str(clip)], check=True)
+    write(inbox, [line(inbox, "SBV-9.mp4", clip.read_bytes(), beat_id="b0"),
+                  line(inbox, "SBV-8.mp4", b"x", beat_id="b0", license_status="pending")])
+    monkeypatch.setenv("STUDIO_INBOX", str(tmp_path / "inbox"))
+    placed, rejected = brokered.collect("v1", ledger)
+    assert list(placed) == ["b0"] and len(rejected) == 1 and "confirmed" in rejected[0]
+    conn = connect(tmp_path / "jobs.sqlite")
+    ctx = AssetContext(video_id="v1", shotlist=sl, bible=BIBLE, workdir=tmp_path / "assets", images=PlaceholderImageProvider(),
+                       video=None, ledger=ledger, costs=CostLog(conn), libraries=[], sourcing=None, brokered=placed)
+    plan = route(sl, budget_usd=5, still_usd=0.0, i2v_usd_per_s=0, i2v_available=False)
+    out = produce_assets(ctx, plan, JobQueue(conn))
+    a = out.beats[0].asset
+    assert a.uri.endswith("b0.mp4") and "storyblocks" in (a.why or "")
+    cut = next(e for e in ledger.for_video("v1") if e.id == a.ledger_id)
+    assert cut.license_type.value == "stock_subscription" and cut.licensee == "Studio Ltd"
+    assert cut.notes.startswith(f"cut from ledger {placed['b0'].id}")
+    assert ledger.check(out) == []
+    assert brokered.unused_ratio(ledger, "v1", {a.uri}) == 0.0  # the inbox original counts as used via its cut

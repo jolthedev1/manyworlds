@@ -237,6 +237,13 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     ctx = AssetContext(video_id=vid, shotlist=sl, bible=bible, workdir=work / "assets", images=images, video=video,
                        ledger=ledger, costs=costs, libraries=[LocalLibrary(library.root)], sourcing=agent,
                        style=style, story=sl.story, adapter=adapter)
+    if sourcing:  # lane B: footage a Claude session fetched through a vendor connector (inbox/<video_id>/)
+        from .sourcing import brokered
+        brokered.write_work_order(sl, vid)
+        ctx.brokered, rejected = brokered.collect(vid, ledger)
+        ctx.log += [f"brokered handoff rejected: {r}" for r in rejected]
+        if ctx.brokered:
+            print(f"lane B: {len(ctx.brokered)} beat(s) placed from the inbox", flush=True)
     sl_assets = produce_assets(ctx, plan, queue)
     v_assets = store.put(vid, "shot_list", sl_assets, created_by="asset_production", parents={"shot_list": v_sl},
                          note="assets filled")

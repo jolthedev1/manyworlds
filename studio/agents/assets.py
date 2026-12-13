@@ -56,6 +56,7 @@ class AssetContext:
     adapter: object | None = None  # v1.4: the property's active style LoRA (studio.schemas.lora.Adapter)
     adapter_for_hero: bool = False  # hero stills use the card's hero model unless the adapter is trusted for them
     data_resolver: object | None = None  # v1.7: DataRef -> points for data_ref charts (default: live fetch)
+    brokered: dict = field(default_factory=dict)  # beat id -> LedgerEntry of a lane-B file placed there
 
     def beat(self, beat_id: str) -> Beat:
         return next(b for b in self.shotlist.beats if b.id == beat_id)
@@ -232,6 +233,8 @@ def fit_clip(src: Path, dest: Path, seconds: float, fps: int = 30, start: float 
 
 def _do_source_real(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "") -> dict:
     kind = job.get("shot_type") or beat.shot.type.value
+    if not tag and beat.id in ctx.brokered:  # lane B: a Claude session already placed licensed footage here
+        return _do_brokered(ctx, beat, job, ctx.brokered[beat.id])
     if ctx.sourcing is not None:  # the agent searches the library first, with reuse/dedupe rules
         return _do_sourcing_agent(ctx, beat, job, tag=tag)
     cand = find(ctx.libraries, job["query"], kind)
@@ -250,6 +253,35 @@ def _do_source_real(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "") 
                                    clip_seconds_used=beat.duration))
     return {"uri": uri, "ledger_id": e.id, "source": cand.source_name, "match_score": cand.score,
             "final_type": kind}
+
+
+def _do_brokered(ctx: AssetContext, beat: Beat, job: dict, src_entry: LedgerEntry) -> dict:
+    """Cut a brokered file to the beat; the cut gets its own ledger entry carrying the source's licence."""
+    src = Path(src_entry.asset_uri)
+    is_video = src.suffix.lower() in (".mp4", ".mov", ".webm", ".mkv")
+    dest = ctx.workdir / "sourced" / f"{beat.id}{'.mp4' if is_video else src.suffix.lower()}"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    clip_in, clip_why, info = None, None, {}
+    if is_video:
+        from ..editorial.clips import best_window
+        w = best_window(src, beat.duration)
+        clip_in, clip_why = w.start, w.why
+        fit_clip(src, dest, beat.duration, ctx.fps, start=w.start, info=info)
+    else:
+        shutil.copy(src, dest)
+    uri = str(dest)
+    if not is_video and job.get("then_parallax"):
+        uri = str(_parallax(ctx, beat, dest, 1))
+    e = ctx.ledger.add(src_entry.model_copy(update={
+        "id": new_id(), "beat_id": beat.id, "asset_uri": uri, "clip_seconds_used": beat.duration,
+        "notes": f"cut from ledger {src_entry.id}; {src_entry.notes}"}))
+    ctx.costs.log(video_id=ctx.video_id, agent="sourcing", provider=e.provider or "brokered", model=e.license_type.value,
+                  unit="asset", quantity=1, usd=0.0, beat=beat.id)
+    return {"uri": uri, "ledger_id": e.id, "source": e.source_name, "match_score": None,
+            "final_type": job.get("shot_type") or beat.shot.type.value, "sourced_by": "brokered",
+            "why": "; ".join(x for x in [f"placed by a {e.provider} connector session", clip_why] if x), "clip_in": clip_in,
+            "source_audio": str(dest.with_suffix(".wav")) if is_video and dest.with_suffix(".wav").exists() else None,
+            "source_audio_preroll": info.get("preroll", 0.0)}
 
 
 def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "") -> dict:
