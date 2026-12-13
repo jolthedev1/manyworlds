@@ -222,8 +222,12 @@ def critique(llm, prop: AudienceProposition, concepts: list[ThumbConcept], *, vi
 
 
 def run(llm, prop: AudienceProposition, *, grammar: ThumbnailGrammar | None = None,
-        recent_archetypes: list[str] | None = None, video_id: str = "", n: int = 8) -> PackagingSlate:
-    """Concept -> critique -> shortlist, with up to MAX_ROUNDS reject-all loops, then escalate."""
+        recent_archetypes: list[str] | None = None, video_id: str = "", n: int = 8, dossier=None) -> PackagingSlate:
+    """Concept -> critique -> shortlist, with up to MAX_ROUNDS reject-all loops, then escalate.
+    With the video's dossier, the proposition's verified_figures come from its checked claims."""
+    if dossier is not None:
+        from .data_grounding import ground_proposition
+        prop = ground_proposition(prop, dossier)
     direction = ""
     for rnd in range(1, MAX_ROUNDS + 1):
         concepts = develop(llm, prop, grammar=grammar, n=n, recent_archetypes=recent_archetypes,

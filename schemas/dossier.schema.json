@@ -79,6 +79,30 @@
           "description": "politics or a real, living person",
           "title": "Sensitive",
           "type": "boolean"
+        },
+        "data_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.6: primary dataset that can confirm this number"
+        },
+        "verified": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerifiedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.6: value confirmed against data_ref by code"
         }
       },
       "required": [
@@ -87,6 +111,33 @@
         "source_ids"
       ],
       "title": "Claim",
+      "type": "object"
+    },
+    "DataRef": {
+      "description": "Where a numeric claim can be checked in a primary dataset (studio.verified_data).",
+      "properties": {
+        "source": {
+          "description": "fred | edgar | wikidata | worldbank",
+          "title": "Source",
+          "type": "string"
+        },
+        "series": {
+          "description": "fred: series id (CPIAUCSL); edgar: CIK:Concept (0000320193:Revenues); wikidata: Qid:Pid (Q90:P1082); worldbank: COUNTRY:INDICATOR (FR:SP.POP.TOTL)",
+          "title": "Series",
+          "type": "string"
+        },
+        "period": {
+          "default": "",
+          "description": "YYYY or YYYY-MM-DD the claim refers to; '' = latest",
+          "title": "Period",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "series"
+      ],
+      "title": "DataRef",
       "type": "object"
     },
     "EvidenceItem": {
@@ -309,6 +360,50 @@
         "what"
       ],
       "title": "StoryEvent",
+      "type": "object"
+    },
+    "VerifiedValue": {
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "period": {
+          "default": "",
+          "title": "Period",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "default": "",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "verdict": {
+          "description": "supported | rounded_ok",
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "url",
+        "verdict"
+      ],
+      "title": "VerifiedValue",
       "type": "object"
     }
   },

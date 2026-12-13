@@ -173,3 +173,11 @@ def test_render_plan_carries_graphics_treatment_and_overlay_provenance(conn, tmp
                     style=get_style("minimal-figure"))
     assert rp.graphics.line_weight == get_style("minimal-figure").graphics.line_weight
     assert rp.beats[1].graphic["provenance"] == "unsourced"
+
+
+def test_graphic_figures_check_flags_numbers_the_dossier_did_not_verify():
+    from studio.agents.final_qc import check_graphic_figures
+    sl = _shotlist(_alignment())  # b1 shows a big_number of 7 (billion)
+    assert check_graphic_figures(sl, ["$7 billion"]) == []
+    issues = check_graphic_figures(sl, ["$22 billion"])
+    assert [(i.check, i.beat_id, i.severity.value) for i in issues] == [("graphic_figures", "b1", "major")]

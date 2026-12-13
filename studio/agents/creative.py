@@ -108,7 +108,11 @@ def research(llm: LLM, idea: IdeaCard, concept: PackagingConcept, *, video_id: s
                 "dated timeline, each tied to claim ids. And list visual_evidence the viewer can SEE: headlines, filing "
                 "excerpts, earnings-call quotes (verbatim text), plus photo and footage leads (what it shows, who "
                 "owns it, where it can be licensed). Every evidence item links to a claim id and its source URL. Treat "
-                "Wikimedia and similar licenses as leads to verify, not clearances."),
+                "Wikimedia and similar licenses as leads to verify, not clearances.\n\n"
+                "NUMBERS: when a claim's number exists in a primary dataset, also give data_ref so code can confirm it: "
+                "fred (series id, e.g. CPIAUCSL), edgar (CIK:us-gaap concept, e.g. 0000320193:Revenues), wikidata "
+                "(Qid:Pid, e.g. Q90:P1082) or worldbank (COUNTRY:INDICATOR, e.g. FR:SP.POP.TOTL), with the period "
+                "(YYYY) the claim refers to. Leave data_ref empty when no dataset holds the number; never guess ids."),
     )
 
 
@@ -320,6 +324,12 @@ def fact_check(llm: LLM, d: ScriptDraft, dossier: Dossier, *, video_id: str) -> 
                 rep.passed = False
                 rep.verdicts.append(ClaimVerdict(claim_id=missing[0], script_text=ln.text, verdict="needs_source",
                                                  note="claim id not in the verified dossier"))
+    # v1.6 deterministic backstop: every number spoken must match the cited claims (or their dataset values)
+    from ..data_grounding import number_problems
+    num = number_problems(d, dossier)
+    if num:
+        rep.passed = False
+        rep.verdicts += num
     rep.passed = rep.passed and all(v.verdict == "supported" for v in rep.verdicts)
     return rep
 

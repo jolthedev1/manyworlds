@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .agents import creative
+from .data_grounding import fetch_series, ground_dossier
 from .costlog import CostLog, ScoreLog
 from .db import connect
 from .llm import LLM
@@ -38,7 +39,7 @@ def pick_idea(ideas):
 
 def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_id: str, past_titles=(),
         reference_titles=(), reference_notes: str = "", n_drafts: int = 3, max_revisions: int = 2,
-        fetch=creative._page_text) -> RoomResult:
+        fetch=creative._page_text, data_resolver=None) -> RoomResult:
     out.mkdir(parents=True, exist_ok=True)
     conn = connect(out / "studio.db")
     store, scores = ArtifactStore(conn, out), ScoreLog(conn)
@@ -59,6 +60,8 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     dossier = creative.research(llm, idea, concept, video_id=video_id)
     dossier, vlog = creative.verify_quotes(dossier, fetch=fetch)
     res.log += vlog
+    dossier, glog = ground_dossier(dossier, resolve=data_resolver or fetch_series)
+    res.log += glog
     store.put(video_id, "dossier", dossier, created_by="researcher", note=f"{len(vlog)} dropped by verification")
     if len(dossier.claims) < 8:
         res.stopped_at = "research: fewer than 8 verified claims"

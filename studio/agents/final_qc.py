@@ -245,6 +245,18 @@ def check_graphic_provenance(sl: ShotList) -> list[Issue]:
     return issues
 
 
+def check_graphic_figures(sl: ShotList, figures: list[str]) -> list[Issue]:
+    """v1.6: numbers drawn on screen must be numbers the dossier verified (data_grounding.figures)."""
+    from ..data_grounding import graphic_figure_problems
+    items = []
+    for b in sl.beats:
+        gs = ([b.shot.graphic] if b.shot.graphic else []) + [o.graphic for o in b.shot.graphic_overlays]
+        items += [(b.id, g.component.value, g.props) for g in gs]
+    return [Issue(check="graphic_figures", severity=Severity.major, beat_id=p.split(":")[0], send_back_to=Stage.shot_list,
+                  message=p, repair="use the dossier's verified figure, or build the chart from its dataset (chart_for)")
+            for p in graphic_figure_problems(items, figures)]
+
+
 def check_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledger: RightsLedger) -> list[Issue]:
     issues: list[Issue] = check_graphic_provenance(sl)
     for p in ledger.check(sl):
@@ -340,8 +352,11 @@ def check_frames(video: Path, bible: ChannelBible) -> tuple[list[Issue], dict[st
 
 
 def final_qc(video: Path, sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledger: RightsLedger, *,
-             script: DirectedScript | None = None, llm=None, workdir: Path | None = None, library=None) -> QCReport:
+             script: DirectedScript | None = None, llm=None, workdir: Path | None = None, library=None,
+             figures: list[str] | None = None) -> QCReport:
     issues = check_plan(sl, alignment, bible, ledger) + check_visual_language(sl, bible, script)
+    if figures is not None:
+        issues += check_graphic_figures(sl, figures)
     mix_issues, mix_metrics = check_source_mix(sl, bible)
     src_issues, src_metrics = check_sourced_media(sl, bible, ledger, library)
     issues += mix_issues + src_issues

@@ -74,6 +74,24 @@ class Source(BaseModel):
     reliability: str = Field("unrated", description="primary, reputable_secondary, weak, unrated")
 
 
+class DataRef(BaseModel):
+    """Where a numeric claim can be checked in a primary dataset (studio.verified_data)."""
+    source: str = Field(description="fred | edgar | wikidata | worldbank")
+    series: str = Field(description="fred: series id (CPIAUCSL); edgar: CIK:Concept (0000320193:Revenues); "
+                                    "wikidata: Qid:Pid (Q90:P1082); worldbank: COUNTRY:INDICATOR (FR:SP.POP.TOTL)")
+    period: str = Field("", description="YYYY or YYYY-MM-DD the claim refers to; '' = latest")
+
+
+class VerifiedValue(BaseModel):
+    value: float
+    unit: str = ""
+    period: str = ""
+    source: str
+    url: str
+    retrieved_at: str = ""
+    verdict: str = Field(description="supported | rounded_ok")
+
+
 class Claim(BaseModel):
     id: str
     text: str
@@ -81,6 +99,8 @@ class Claim(BaseModel):
     supporting_quote: str | None = Field(None, description="passage from a fetched source that supports the claim")
     contested: bool = False
     sensitive: bool = Field(False, description="politics or a real, living person")
+    data_ref: DataRef | None = Field(None, description="v1.6: primary dataset that can confirm this number")
+    verified: VerifiedValue | None = Field(None, description="v1.6: value confirmed against data_ref by code")
 
 
 class Actor(BaseModel):
