@@ -72,7 +72,11 @@ def check_source_mix(sl: ShotList, bible: ChannelBible) -> tuple[list[Issue], di
                             ("graphics", m.graphics, "graphics + evidence")):
         v = mix[key]
         if not rng.min - 1e-9 <= v <= rng.max + 1e-9:
-            issues.append(Issue(check="source_mix", severity=Severity.advisory, send_back_to=Stage.shot_list,
+            # a real-world story told mostly without real pictures is not a style choice: it fails
+            far_short = (key == "real_broll" and bible.media_strategy.value == "authentic_led"
+                         and v < rng.min * REAL_SHORTFALL)
+            issues.append(Issue(check="source_mix", severity=Severity.major if far_short else Severity.advisory,
+                                send_back_to=Stage.assets if far_short else Stage.shot_list,
                                 message=f"{label} is {v:.0%} of runtime (the {strategy} guide is {rng.min:.0%}-{rng.max:.0%})",
                                 repair=_mix_repair(key, v, rng, sl)))
     if mix["text_card"] > m.max_text_card:
@@ -267,8 +271,26 @@ def check_empty_charts(sl: ShotList) -> list[Issue]:
             and not b.shot.graphic.props.get("series")]
 
 
+STAND_IN_PROVIDERS = {"placeholder"}
+REAL_SHORTFALL = 0.5  # authentic-led: real footage under half the guide's minimum is a major issue
+
+
+def check_stand_ins(sl: ShotList) -> list[Issue]:
+    """Stand-in plates exist so the pipeline can run without keys. They are never publishable."""
+    out = []
+    for b in sl.beats:
+        for what, a in (("picture", b.asset), ("backdrop", b.backdrop_asset)):
+            if a.generation is not None and a.generation.provider in STAND_IN_PROVIDERS:
+                out.append(Issue(check="stand_in_media", severity=Severity.blocker, beat_id=b.id, at_seconds=b.start,
+                                 send_back_to=Stage.assets,
+                                 message=f"{b.id}: {what} is a test stand-in plate, not real or generated media",
+                                 repair="source real media for it (more providers or a licensed library), or set "
+                                        "an image model if the beat is meant to be generated"))
+    return out
+
+
 def check_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledger: RightsLedger) -> list[Issue]:
-    issues: list[Issue] = check_graphic_provenance(sl) + check_empty_charts(sl)
+    issues: list[Issue] = check_graphic_provenance(sl) + check_empty_charts(sl) + check_stand_ins(sl)
     for p in ledger.check(sl):
         issues.append(Issue(check="rights_ledger", severity=Severity.blocker, message=p, send_back_to=Stage.assets,
                             beat_id=p.split(":")[0]))

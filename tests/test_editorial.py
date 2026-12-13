@@ -95,13 +95,31 @@ def test_agent_prefers_the_story_subject_and_explains_its_choice(tmp_path):
     assert out.depicts.startswith("United Airlines airliners") and "authentic evidence" in out.why
 
 
-def test_ratio_checks_are_advisory_with_a_repair():
+def test_ratio_checks_are_advisory_except_a_real_story_without_real_pictures():
     from studio.agents.final_qc import check_source_mix
     from .test_sourcing import mixed_shotlist
     sl = mixed_shotlist(["ai_still", "ai_still", "ai_still"])
+    assert BIBLE.media_strategy.value == "authentic_led"
     issues, _ = check_source_mix(sl, BIBLE)
-    assert issues and all(i.severity == Severity.advisory for i in issues)
+    real = [i for i in issues if "real B-roll" in i.message]
+    assert real and real[0].severity == Severity.major  # 0% real footage in a real-world story fails
+    assert all(i.severity == Severity.advisory for i in issues if i not in real)
     assert all(i.repair for i in issues if i.check == "source_mix")
+    from studio.schemas.channel import MediaStrategy
+    illustrated = BIBLE.model_copy(update={"media_strategy": MediaStrategy.generated_led})
+    issues, _ = check_source_mix(sl, illustrated)
+    assert all(i.severity == Severity.advisory for i in issues)
+
+
+def test_stand_in_plates_never_pass():
+    from studio.agents.final_qc import check_stand_ins
+    from studio.schemas.shotlist import Generation
+    from .test_sourcing import mixed_shotlist
+    sl = mixed_shotlist(["ai_still", "stock"])
+    sl.beats[0].asset.generation = Generation(provider="placeholder", model="stand-in-plate-interior", version="2",
+                                              prompt="x", seed=1)
+    issues = check_stand_ins(sl)
+    assert [(i.beat_id, i.severity) for i in issues] == [(sl.beats[0].id, Severity.blocker)]
 
 
 def test_annotate_copies_story_onto_shot_list():
