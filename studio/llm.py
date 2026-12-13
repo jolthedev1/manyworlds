@@ -38,6 +38,33 @@ class LLMRefused(RuntimeError):
     pass
 
 
+class LLMBudgetExceeded(RuntimeError):
+    """STUDIO_LLM_BUDGET_USD is spent: no further model calls in this process."""
+
+
+# A hard cap on model spend per process (one run). Unset = no cap. Callers that have a free
+# fallback (sourcing queries and ranking) catch the error and carry on without the model.
+_SPENT = {"usd": 0.0}
+
+
+def llm_spent() -> float:
+    return _SPENT["usd"]
+
+
+def _guard(agent: str) -> None:
+    cap = os.environ.get("STUDIO_LLM_BUDGET_USD")
+    if cap is not None and _SPENT["usd"] >= float(cap):
+        raise LLMBudgetExceeded(f"{agent}: model budget ${float(cap):.2f} spent (${_SPENT['usd']:.2f})")
+
+
+def _route(agent: str, model: str | None) -> str | None:
+    """Per-role model: sourcing (search writing, picking pictures) runs on STUDIO_SOURCING_MODEL,
+    the mid-tier model by default; it is high-volume, low-stakes work."""
+    if model is None and agent.startswith("sourcing"):
+        return os.environ.get("STUDIO_SOURCING_MODEL", "claude-sonnet-5-5")
+    return model
+
+
 def image_blocks(images) -> list[dict]:
     """JPEG/PNG files -> base64 image content blocks (vision input)."""
     import base64
@@ -137,6 +164,8 @@ class ClaudeLLM:
 
     def structured(self, *, system, prompt, schema, agent, video_id=None, effort=None, tools=None, model=None,
                    images=None):
+        _guard(agent)
+        model = _route(agent, model)
         import anthropic
         model = model or self.model
         content = image_blocks(images) + [{"type": "text", "text": prompt}] if images else prompt
@@ -190,13 +219,14 @@ class ClaudeLLM:
         raise RuntimeError(f"{agent}: output failed validation twice: {last_err}")
 
     def _log_cost(self, resp, agent, video_id):
-        if not self.costs:
-            return
         u = resp.usage
         pin, pout = PRICES.get(resp.model, PRICES["claude-opus-5-5"])
         tin = (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0) * 1.25 \
             + (getattr(u, "cache_read_input_tokens", 0) or 0) * 0.1
         usd = (tin * pin + (u.output_tokens or 0) * pout) / 1e6
+        _SPENT["usd"] += usd
+        if not self.costs:
+            return
         self.costs.log(video_id=video_id, agent=agent, provider="anthropic", model=resp.model, unit="tokens",
                        quantity=(u.input_tokens or 0) + (u.output_tokens or 0), usd=round(usd, 6),
                        input_tokens=u.input_tokens, output_tokens=u.output_tokens)
@@ -271,6 +301,8 @@ class OpenRouterLLM:
 
     def structured(self, *, system, prompt, schema, agent, video_id=None, effort=None, tools=None, model=None,
                    images=None):
+        _guard(agent)
+        model = _route(agent, model)
         model = openrouter_model(model) if model else self.model
         user = self._images(images) + [{"type": "text", "text": prompt}] if images else prompt
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -305,13 +337,14 @@ class OpenRouterLLM:
         raise RuntimeError(f"{agent}: output failed validation twice: {last_err}")
 
     def _log_cost(self, resp, agent, video_id, model):
-        if not self.costs:
-            return
         u = resp.get("usage") or {}
         usd = u.get("cost")
         if usd is None:  # fall back to list prices for the underlying model
             pin, pout = PRICES.get(model.split("/")[-1].replace(".", "-"), PRICES["claude-opus-5-5"])
             usd = ((u.get("prompt_tokens") or 0) * pin + (u.get("completion_tokens") or 0) * pout) / 1e6
+        _SPENT["usd"] += float(usd)
+        if not self.costs:
+            return
         self.costs.log(video_id=video_id, agent=agent, provider="openrouter", model=resp.get("model", model),
                        unit="tokens", quantity=(u.get("prompt_tokens") or 0) + (u.get("completion_tokens") or 0),
                        usd=round(float(usd), 6), input_tokens=u.get("prompt_tokens"),
