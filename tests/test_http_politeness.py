@@ -80,3 +80,20 @@ def test_wikimedia_downloads_the_1920_rendition_of_large_photos():
         "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Airliners_(04).jpg/1920px-Airliners_(04).jpg")
     assert _rendition(orig, 1600, "image/jpeg") == orig  # already small enough
     assert _rendition(orig, 6000, "image/tiff") == orig  # no simple rendition path
+
+
+def test_contact_goes_only_to_hosts_that_ask_for_it(monkeypatch):
+    seen = {}
+
+    def fake_open(req, timeout, context):
+        seen[req.host] = req.get_header("User-agent")
+        return _Resp(b"{}")
+
+    monkeypatch.setenv("STUDIO_HTTP_CONTACT", "someone@example.org")
+    monkeypatch.setattr(h.urllib.request, "urlopen", fake_open)
+    http = h.LiveHttp(min_interval=0)
+    monkeypatch.setattr(http, "_interval", lambda host: 0)
+    http._fetch("https://commons.wikimedia.org/w/api.php", None, None, None)
+    http._fetch("https://images-api.nasa.gov/search", None, None, None)
+    assert "someone@example.org" in seen["commons.wikimedia.org"]
+    assert "someone@example.org" not in seen["images-api.nasa.gov"]

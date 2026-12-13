@@ -26,6 +26,7 @@ SECRET_PARAMS = {"key", "api_key", "apikey", "token", "access_token", "hmac", "e
 USER_AGENT = "studio-sourcing/0.2 (automated media research; python-urllib)"
 # hosts that ask automated clients to go slowly (Wikimedia: serial requests, robot policy w.wiki/4wJS)
 HOST_INTERVAL = {"wikimedia.org": 1.0, "wikipedia.org": 1.0, "loc.gov": 1.0}
+CONTACT_HOSTS = ("wikimedia.org", "wikipedia.org")
 MAX_RETRY_AFTER = 30.0  # longer asked-for waits fail the request (the host stays cooled)
 # Platforms whose terms forbid downloading their media: never fetched, whatever a source returns.
 BLOCKED_HOSTS = ("youtube.com", "youtu.be", "googlevideo.com", "tiktok.com", "instagram.com", "facebook.com",
@@ -65,8 +66,11 @@ class LiveHttp:
         self.min_interval, self.timeout, self.retries = min_interval, timeout, retries
         self._last: dict[str, float] = {}
         self._lock = threading.Lock()
-        contact = os.environ.get("STUDIO_HTTP_CONTACT")  # Wikimedia asks bots for a contact
-        self.ua = USER_AGENT if not contact else USER_AGENT.replace("python-urllib", f"python-urllib; {contact}")
+        # Wikimedia's robot policy asks automated clients for a contact; the owner's address goes to the
+        # hosts that ask for it (CONTACT_HOSTS) and to no one else
+        contact = os.environ.get("STUDIO_HTTP_CONTACT")
+        self.ua = USER_AGENT
+        self.contact_ua = USER_AGENT.replace("python-urllib", f"python-urllib; {contact}") if contact else USER_AGENT
         cafile = os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if Path("/root/.ccr/ca-bundle.crt").exists() else None)
         self.ctx = ssl.create_default_context(cafile=cafile) if cafile else ssl.create_default_context()
 
@@ -96,7 +100,8 @@ class LiveHttp:
         err = None
         for attempt in range(self.retries):
             self._wait(host)
-            req = urllib.request.Request(url, headers={"User-Agent": self.ua, **(headers or {})})
+            ua = self.contact_ua if host.endswith(CONTACT_HOSTS) else self.ua
+            req = urllib.request.Request(url, headers={"User-Agent": ua, **(headers or {})})
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout, context=self.ctx) as r:
                     check_host(r.geturl())  # a redirect may not land on a blocked platform
