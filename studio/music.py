@@ -703,6 +703,8 @@ def _rederive(beat: Beat, words) -> None:
 
 # ---------------------------------------------------------------- licensed library
 
+ANALYSIS_CACHE = ".analysis_cache.json"
+ANALYSIS_VERSION = 2  # bump when analyse_track changes what it finds
 AUDIO_EXT = (".wav", ".mp3", ".flac", ".m4a", ".aac", ".ogg")  # non-WAV is decoded by ffmpeg
 
 
@@ -715,7 +717,8 @@ class LocalMusicLibrary(MusicProvider):
     `creator`, `attribution`, `verified` where they apply): `sound.render_sound` writes each track
     used into the rights ledger before the mix and refuses the render otherwise. Mood comes from the record, else the track's folder name
     (`root/tense/x.wav`), else the first word of the file name (`tense_01.wav`). Intensity comes
-    from the record, else is estimated from the audio. Tempo and downbeats are analysed once.
+    from the record, else is estimated from the audio. Tempo and downbeats are analysed once and
+    kept in `.analysis_cache.json` in the folder (redone when a file's size or time changes).
     """
 
     name = "local-library"
@@ -739,6 +742,7 @@ class LocalMusicLibrary(MusicProvider):
         if (self.root / "library.json").exists():
             shared = json.loads((self.root / "library.json").read_text())
         out = []
+        cache = self._load_cache()
         for p in sorted(q for q in self.root.rglob("*") if q.suffix.lower() in AUDIO_EXT):
             rec = dict(shared.get(p.name, {}))
             side = p.with_suffix(".json")
@@ -749,7 +753,7 @@ class LocalMusicLibrary(MusicProvider):
                 continue
             mood = rec.get("mood") or (p.parent.name if p.parent != self.root else p.stem.split("_")[0].split("-")[0])
             try:
-                tr = analyse_track(p, mood=mood.lower())
+                tr = self._analysed(p, mood.lower(), cache)
             except Exception as e:  # noqa: BLE001
                 self.skipped[p.name] = f"unreadable ({e.__class__.__name__})"
                 continue
@@ -760,7 +764,41 @@ class LocalMusicLibrary(MusicProvider):
             tr.license = str(rec["license"])
             tr.record = rec
             out.append(tr)
+        self._save_cache(cache)
         return out
+
+    # analysis is about a second per track: keep it beside the library, keyed by file state
+    def _load_cache(self) -> dict:
+        try:
+            data = json.loads((self.root / ANALYSIS_CACHE).read_text())
+        except (OSError, ValueError):
+            return {"version": ANALYSIS_VERSION, "tracks": {}, "dirty": False}
+        if data.get("version") != ANALYSIS_VERSION:
+            return {"version": ANALYSIS_VERSION, "tracks": {}, "dirty": True}
+        return {**data, "dirty": False}
+
+    def _save_cache(self, cache: dict) -> None:
+        if not cache.pop("dirty", False):
+            return
+        try:
+            (self.root / ANALYSIS_CACHE).write_text(json.dumps(cache, separators=(",", ":")))
+        except OSError:
+            pass  # a read-only library still works, it just analyses every time
+
+    def _analysed(self, p: Path, mood: str, cache: dict) -> MusicTrack:
+        st = p.stat()
+        key, stamp = p.relative_to(self.root).as_posix(), [st.st_size, st.st_mtime_ns]
+        hit = cache["tracks"].get(key)
+        if hit and hit.get("stamp") == stamp:
+            a = hit["analysis"]
+            return MusicTrack(path=p, bpm=a["bpm"], downbeats=a["downbeats"], duration=a["duration"], mood=mood,
+                              intensity=a["intensity"], beats=a["beats"], beats_per_bar=a["beats_per_bar"])
+        tr = analyse_track(p, mood=mood)
+        cache["tracks"][key] = {"stamp": stamp, "analysis": {
+            "bpm": tr.bpm, "downbeats": tr.downbeats, "duration": tr.duration, "intensity": tr.intensity,
+            "beats": tr.beats, "beats_per_bar": tr.beats_per_bar}}
+        cache["dirty"] = True
+        return tr
 
     def pick(self, mood: str, intensity: float = 0.5, *, seed: int = 0) -> MusicTrack | None:
         cands = [t for t in self.tracks if t.mood == mood.lower()]
@@ -841,7 +879,8 @@ def _library_for(bible: ChannelBible) -> "LocalMusicLibrary | None":
     root = bible.sound.music_library
     if not root or not Path(root).is_dir():
         return None
-    key = (str(Path(root).resolve()), max((q.stat().st_mtime for q in Path(root).rglob("*")), default=0.0))
+    key = (str(Path(root).resolve()), max((q.stat().st_mtime for q in Path(root).rglob("*") if q.name != ANALYSIS_CACHE),
+                                           default=0.0))
     if key not in _LIBRARIES:
         _LIBRARIES[key] = LocalMusicLibrary(Path(root))
     return _LIBRARIES[key]

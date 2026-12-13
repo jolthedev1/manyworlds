@@ -356,3 +356,30 @@ def test_a_downbeat_at_time_zero_is_found(tmp_path, bpm):
     t = analyse_track(p)
     assert t.downbeats[0] == pytest.approx(0.0, abs=0.01)
     assert t.beats[0] == pytest.approx(0.0, abs=0.01)
+
+
+def test_library_analysis_is_cached_and_redone_when_a_file_changes(tmp_path, monkeypatch):
+    import studio.music as music
+    root = _library(tmp_path)
+    first = {t.path.name: (t.bpm, t.downbeats) for t in LocalMusicLibrary(root).tracks}
+    assert (root / music.ANALYSIS_CACHE).exists()
+    calls = []
+    real = music.analyse_track
+    monkeypatch.setattr(music, "analyse_track", lambda p, **kw: calls.append(p.name) or real(p, **kw))
+    again = LocalMusicLibrary(root).tracks
+    assert calls == [] and {t.path.name: (t.bpm, t.downbeats) for t in again} == first
+    assert {t.path.name: t.intensity for t in again} == {"calm.wav": 0.2, "busy.wav": 0.9}  # record still wins
+    click_track(root / "tense" / "calm.wav", bpm=100, seconds=6.0, offset=0.0)  # replaced file
+    LocalMusicLibrary(root).tracks
+    assert calls == ["calm.wav"]
+
+
+def test_library_key_ignores_its_own_cache_file(tmp_path):
+    import studio.music as music
+    from studio.schemas.channel import ChannelBible
+    root = _library(tmp_path)
+    bible = ChannelBible.model_validate(json.loads(open("fixtures/channel_business.json").read()))
+    bible.sound.music_library = str(root)
+    a = music._library_for(bible)
+    a.tracks  # writes the cache
+    assert music._library_for(bible) is a
