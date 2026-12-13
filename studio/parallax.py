@@ -62,6 +62,9 @@ def render_parallax(image: Path, out: Path, *, seconds: float, fps: int = 30, wi
     dx_sign = {"right": 1, "left": -1}.get(direction, 1)
     gx, gy = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
     cx, cy = width / 2, height / 2
+    # loop invariants, hoisted: centred grids, and nearness widened once (the per-frame scalars are
+    # float64, so the maths below runs in float64 either way; results are bit-identical)
+    gx, gy, near = gx - cx, gy - cy, near.astype(np.float64)
     n = max(1, int(round(seconds * fps)))
     out.parent.mkdir(parents=True, exist_ok=True)
     proc = subprocess.Popen(
@@ -74,8 +77,8 @@ def render_parallax(image: Path, out: Path, *, seconds: float, fps: int = 30, wi
             z = zoom[0] + (zoom[1] - zoom[0]) * p
             shift = dx_sign * (p - 0.5) * strength * width  # camera translation in px at nearness 1
             # backward map: where in the source does each output pixel come from
-            mx = (gx - cx) / z + cx - shift * near
-            my = (gy - cy) / z + cy - 0.25 * abs(shift) * near * (p - 0.5)
+            mx = gx / z + cx - shift * near
+            my = gy / z + cy - 0.25 * abs(shift) * near * (p - 0.5)
             frame = cv2.remap(src, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR,
                               borderMode=cv2.BORDER_REFLECT)
             proc.stdin.write(frame.tobytes())
