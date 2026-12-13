@@ -62,25 +62,24 @@ def render_parallax(image: Path, out: Path, *, seconds: float, fps: int = 30, wi
     dx_sign = {"right": 1, "left": -1}.get(direction, 1)
     gx, gy = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
     cx, cy = width / 2, height / 2
-    # loop invariants, hoisted: centred grids, and nearness widened once (the per-frame scalars are
-    # float64, so the maths below runs in float64 either way; results are bit-identical)
-    gx, gy, near = gx - cx, gy - cy, near.astype(np.float64)
+    # centred grids and nearness in float32: each frame's map is then one fused, multithreaded
+    # cv2.addWeighted (a * gx + b * near + c) instead of float64 numpy temporaries (~1e-4 px apart)
+    gx, gy, near = gx - cx, gy - cy, near.astype(np.float32)
     n = max(1, int(round(seconds * fps)))
     out.parent.mkdir(parents=True, exist_ok=True)
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{width}x{height}",
-         "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-         str(out)], stdin=subprocess.PIPE)
+         "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
+         str(out)], stdin=subprocess.PIPE)  # an intermediate (the renderer re-encodes): fast preset, low CRF
     try:
         for i in range(n):
             p = _ease(i / max(1, n - 1))
             z = zoom[0] + (zoom[1] - zoom[0]) * p
             shift = dx_sign * (p - 0.5) * strength * width  # camera translation in px at nearness 1
             # backward map: where in the source does each output pixel come from
-            mx = gx / z + cx - shift * near
-            my = gy / z + cy - 0.25 * abs(shift) * near * (p - 0.5)
-            frame = cv2.remap(src, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR,
-                              borderMode=cv2.BORDER_REFLECT)
+            mx = cv2.addWeighted(gx, 1 / z, near, -shift, cx)
+            my = cv2.addWeighted(gy, 1 / z, near, -0.25 * abs(shift) * (p - 0.5), cy)
+            frame = cv2.remap(src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
             proc.stdin.write(frame.tobytes())
     finally:
         proc.stdin.close()
