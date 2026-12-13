@@ -9,7 +9,6 @@ Nothing here talks to a vendor.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 
@@ -17,6 +16,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from ..ledger import RightsLedger, new_id
 from ..schemas.ledger import LedgerEntry, LicenseType
+from .library import sha256_file
 
 # vendor -> routes its terms accept for this lane (see MEDIA_ACCESS_ARCHITECTURE.md §2-4)
 ALLOWED_ROUTES = {
@@ -48,12 +48,7 @@ class HandoffLine(BaseModel):
     restrictions: list[str] = Field(default_factory=list)
 
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+sha256 = sha256_file  # public alias kept for callers of brokered.sha256
 
 
 def problems(line: HandoffLine, inbox: Path) -> list[str]:
