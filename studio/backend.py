@@ -259,8 +259,13 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
 
     # Final QC (vision judges only with credentials)
     llm = _vision_llm(costs) if vision else None
+    figs = None  # v1.7: on-screen numbers must be ones the research verified, when the dossier is available
+    if (fixture / "dossier.json").exists():
+        from .data_grounding import figures as verified_figures
+        from .schemas.creative import Dossier
+        figs = verified_figures(Dossier.model_validate_json((fixture / "dossier.json").read_text()))
     report = final_qc(video_out, sl_assets, voice.alignment, bible, ledger, script=script, llm=llm,
-                      workdir=work / "qc", library=library)
+                      workdir=work / "qc", library=library, figures=figs)
     store.put(vid, "qc_report", report, created_by="final_qc")
     if report.passed:
         sm.advance(vid, Stage.final_qc)

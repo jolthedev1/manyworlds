@@ -56,6 +56,7 @@ class AmbienceCue:
     fade_out: float
     beat_id: str
     why: str = ""
+    skip: float = 0.0  # seconds to drop from the start of the file so the sound lines up with the picture
 
 
 @dataclass
@@ -78,7 +79,8 @@ def plan_sound(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, *, m
         for i, act in enumerate(acts):
             a0 = 0.0 if i == 0 else (act.start or 0.0)
             a1 = (acts[i + 1].start or end) if i + 1 < len(acts) else end
-            mood = act.music or snd.music_by_stage.get(act.id, "tense")
+            mood = (act.music or snd.music_by_stage.get(act.id) or snd.music_by_stage.get(act.name.lower().replace(" ", "_"))
+                    or "tense")
             plan.music.append(MusicCue(mood, a0, a1, act.id))
             if i > 0 and snd.act_risers:
                 plan.sfx.append(Cue("riser", max(0.0, a0 - 2.4), snd.sfx_gain_db - 4, f"into act {act.id}"))
@@ -154,12 +156,13 @@ def _plan_ambience(plan: SoundPlan, sl: ShotList, snd) -> None:
         lead = 0.0
         if EditorialPurpose.establish in purposes or b.picture_offset or (prev and prev.asset.source_audio is None
                                                                           and b.duration >= 3):
-            lead = min(0.6, b.start)
+            lead = min(0.6, b.start, b.asset.source_audio_preroll)  # only as much lead as the clip's own pre-roll
         gain = snd.source_audio_db
         breath = [s for s in plan.silences if s[0] < b.end and s[1] > b.start]
         if breath:
             gain += 8  # the narration pauses: let the footage speak
         plan.ambience.append(AmbienceCue(Path(src), round(b.start - lead, 3), gain, fade_in=max(0.15, lead),
+                                         skip=round(b.asset.source_audio_preroll - lead, 3),
                                          fade_out=0.25, beat_id=b.id,
                                          why=f"{b.id}: {why}" + (f", J-cut {lead:.1f}s" if lead else "")
                                              + (", lifted in a pause" if breath else "")))
@@ -255,12 +258,14 @@ def synth_music(mood: str, seconds: float, out: Path, *, seed: int = 7, fade: fl
     return out
 
 
-def _fade(src: Path, out: Path, fade_in: float, fade_out: float) -> Path:
+def _fade(src: Path, out: Path, fade_in: float, fade_out: float, skip: float = 0.0) -> Path:
     from .providers.local import read_wav
     x, _ = read_wav(src)
     x = x.astype(np.float32)
     if x.ndim > 1:
         x = x.mean(axis=1)
+    if skip > 0:
+        x = x[int(skip * SR):]
     n = len(x)
     a, b = min(n, int(fade_in * SR)), min(n, int(fade_out * SR))
     if a:
@@ -291,7 +296,7 @@ def render_sound(plan: SoundPlan, workdir: Path, bible: ChannelBible, duration: 
         sfx.append(SfxPlacement(cache[c.kind], c.at, c.gain_db))
     for k, a in enumerate(plan.ambience):
         faded = workdir / f"amb_{k:02d}_{a.beat_id}.wav"
-        _fade(a.path, faded, a.fade_in, a.fade_out)
+        _fade(a.path, faded, a.fade_in, a.fade_out, a.skip)
         sfx.append(SfxPlacement(faded, max(0.0, a.at), a.gain_db))
     room = None
     if plan.room_tone_db is not None:

@@ -17,8 +17,8 @@
           "type": "integer"
         },
         "music": {
-          "default": "tense",
-          "description": "music mood for the act",
+          "default": "",
+          "description": "music mood for the act; empty: the bible's music_by_stage decides",
           "title": "Music",
           "type": "string"
         },
@@ -170,6 +170,13 @@
           "default": null,
           "description": "the clip's own sound, cut to the beat (for the sound director)",
           "title": "Source Audio"
+        },
+        "source_audio_preroll": {
+          "default": 0.0,
+          "description": "v1.7: seconds of the clip's sound before clip_in at the start of source_audio, so a J-cut can lead with the right sound",
+          "minimum": 0,
+          "title": "Source Audio Preroll",
+          "type": "number"
         }
       },
       "title": "Asset",

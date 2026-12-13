@@ -67,8 +67,10 @@ def _owned(ctx: AssetContext, beat: Beat, uri: str, note: str) -> LedgerEntry:
 
 def _parallax(ctx: AssetContext, beat: Beat, still: Path, seed: int) -> Path:
     clip = ctx.workdir / "clips" / f"{beat.id}.mp4"
+    ids = [b.id for b in ctx.shotlist.beats]
+    k = ids.index(beat.id) if beat.id in ids else seed  # alternate along the cut so stills don't all drift one way
     render_parallax(still, clip, seconds=beat.duration + 0.5, fps=ctx.fps,
-                    direction="right" if seed % 2 else "left")
+                    direction="right" if k % 2 else "left")
     return clip
 
 
@@ -93,7 +95,11 @@ def _do_generate_still(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
         from ..art.brief import brief_for
         from ..art.prompts import compile_request
         target = beat if not query else beat.model_copy(update={"shot": beat.shot.model_copy(update={"prompt_or_query": query})})
-        brief = brief_for(target, ctx.style, ctx.story)
+        ids = [b.id for b in ctx.shotlist.beats]  # v1.7: neighbours give the brief its fit and continuity
+        k = ids.index(beat.id) if beat.id in ids else -1
+        prev = ctx.shotlist.beats[k - 1] if k > 0 else None
+        nxt = ctx.shotlist.beats[k + 1] if 0 <= k < len(ids) - 1 else None
+        brief = brief_for(target, ctx.style, ctx.story, prev=prev, nxt=nxt)
         hero = beat.shot.type == ShotType.ai_i2v or beat.energy == Energy.hold or beat.role.value in ("hook", "payoff")
         adapter = ctx.adapter if (ctx.adapter is not None and (not hero or ctx.adapter_for_hero)) else None
         req = compile_request(brief, ctx.style, "hero_still" if hero else "bulk_still", adapter=adapter)
@@ -162,7 +168,11 @@ def _do_i2v(ctx: AssetContext, beat: Beat, job: dict) -> dict:
     return {**still, "uri": str(clip), "ledger_id": e.id, "final_type": ShotType.ai_still.value}
 
 
-def fit_clip(src: Path, dest: Path, seconds: float, fps: int = 30, start: float | None = None) -> Path:
+AUDIO_PREROLL = 0.6  # seconds of a clip's own sound kept before the picture, for J-cuts
+
+
+def fit_clip(src: Path, dest: Path, seconds: float, fps: int = 30, start: float | None = None,
+             info: dict | None = None) -> Path:
     """A sourced video, cut to the beat: 1920x1080 fill, constant frame rate, no audio. Starts at
     `start` (the editor's chosen window), else a little in (skips leaders and title cards); loops a
     clip that is shorter than the beat. The clip's own sound is kept beside it as `<dest>.wav`."""
@@ -184,8 +194,13 @@ def fit_clip(src: Path, dest: Path, seconds: float, fps: int = 30, start: float 
                     "-vf", f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps={fps},format=yuv420p",
                     "-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", str(dest)], check=True)
     # authentic sound: keep the clip's own audio (if any) for the sound director; never mixed by default
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{need:.2f}",
-                    "-vn", "-ac", "2", "-ar", "48000", str(dest.with_suffix(".wav"))], capture_output=True)
+    # the sound starts up to AUDIO_PREROLL before the picture, so a J-cut hears the place's own sound in sync
+    pre = 0.0 if loop else min(AUDIO_PREROLL, start)
+    if info is not None:
+        info["preroll"] = round(pre, 3)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *loop, "-ss", f"{start - pre:.2f}", "-i", str(src),
+                    "-t", f"{need + pre:.2f}", "-vn", "-ac", "2", "-ar", "48000", str(dest.with_suffix(".wav"))],
+                   capture_output=True)
     return dest
 
 
@@ -232,12 +247,12 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
     src = Path(out.path)
     is_video = src.suffix.lower() in (".mp4", ".mov", ".webm", ".ogv", ".mkv")
     dest = ctx.workdir / "sourced" / f"{beat.id}{tag}{'.mp4' if is_video else src.suffix.lower()}"
-    clip_in, clip_why = None, None
+    clip_in, clip_why, clip_info = None, None, {}
     if is_video:
         from ..editorial.clips import best_window
         w = best_window(src, beat.duration)
         clip_in, clip_why = w.start, w.why
-        fit_clip(src, dest, beat.duration, ctx.fps, start=w.start)
+        fit_clip(src, dest, beat.duration, ctx.fps, start=w.start, info=clip_info)
     else:
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(src, dest)
@@ -250,7 +265,8 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
     return {"uri": uri, "ledger_id": e.id, "source": e.source_name, "match_score": out.score,
             "final_type": job.get("shot_type") or beat.shot.type.value, "sourced_by": out.status,
             "depicts": out.depicts, "why": "; ".join(x for x in [out.why, clip_why] if x) or None, "clip_in": clip_in,
-            "source_audio": str(dest.with_suffix(".wav")) if is_video and dest.with_suffix(".wav").exists() else None}
+            "source_audio": str(dest.with_suffix(".wav")) if is_video and dest.with_suffix(".wav").exists() else None,
+            "source_audio_preroll": clip_info.get("preroll", 0.0)}
 
 
 def _do_backdrop(ctx: AssetContext, beat: Beat, job: dict) -> dict:
@@ -330,7 +346,8 @@ def produce_assets(ctx: AssetContext, plan: RoutePlan, queue: JobQueue) -> ShotL
         b.asset = Asset(uri=r["uri"], source=r.get("source"), ledger_id=r["ledger_id"], cost_usd=r.get("cost_usd", 0.0),
                         generation=Generation(**r["generation"]) if r.get("generation") else None,
                         match_score=r.get("match_score"), depicts=r.get("depicts"), why=r.get("why"),
-                        clip_in=r.get("clip_in"), source_audio=r.get("source_audio"))
+                        clip_in=r.get("clip_in"), source_audio=r.get("source_audio"),
+                        source_audio_preroll=r.get("source_audio_preroll", 0.0))
         if b.id in ctx.flags:
             b.needs_review = ctx.flags[b.id]
         bd = backdrops.get(b.id)

@@ -484,3 +484,15 @@ def test_qc_lists_leads_for_review_and_cc_credits(tmp_path, conn):
     assert m["licences_to_verify"] == 1 and m["credits_required"] == 1
     assert [i.message.split(":")[0] for i in issues if i.check == "licence_review"] == ["b0"]
     assert any(i.check == "attribution" and "A. Person" in i.message for i in issues)
+
+
+def test_hero_motion_goes_to_the_story_moments_not_the_shortest_beats():
+    from studio.agents.router import hero_priority
+    from studio.schemas.editorial import EditorialNote
+    sl = mixed_shotlist(["ai_i2v"] * 4)
+    sl.beats[3].editorial = EditorialNote(purposes=["reveal"])  # the reveal is the last, and not the shortest
+    plan = route(sl, budget_usd=100, still_usd=0.05, i2v_usd_per_s=0.5, i2v_available=True, max_i2v_beats=1,
+                 max_i2v_usd=100)
+    kept = [j.beat_id for j in plan.jobs if j.kind == "generate_i2v"]
+    assert kept == [sl.beats[3].id]
+    assert hero_priority(sl.beats[3]) > hero_priority(sl.beats[1])

@@ -49,6 +49,22 @@ def mentions_real_entity(beat: Beat) -> bool:
     return beat.shot.real_entity or beat.shot.type == ShotType.editorial
 
 
+def hero_priority(beat: Beat, act_starts: set[int] = frozenset()) -> int:
+    """How much a beat deserves AI motion: story role, act boundary, held energy and reveal purpose."""
+    from ..schemas.editorial import EditorialPurpose
+    score = {"hook": 4, "payoff": 4}.get(beat.role.value, 0)
+    if beat.words.start in act_starts:
+        score += 2
+    if beat.energy.value == "hold":
+        score += 2
+    purposes = set(beat.editorial.purposes) if beat.editorial else set()
+    if EditorialPurpose.reveal in purposes:
+        score += 3
+    elif EditorialPurpose.anticipation in purposes:
+        score += 1
+    return score
+
+
 def route(shotlist: ShotList, *, budget_usd: float, still_usd: float, i2v_usd_per_s: float,
           i2v_available: bool, max_i2v_beats: int | None = None, max_i2v_usd: float | None = None) -> RoutePlan:
     jobs: list[AssetJob] = []
@@ -95,8 +111,11 @@ def route(shotlist: ShotList, *, budget_usd: float, still_usd: float, i2v_usd_pe
         for j in i2v:
             downgrade(j, "no video provider: still + parallax")
         i2v = []
-    # Hero caps from the bible: keep the shortest hero beats (cheapest motion per beat) within count and spend.
-    keep = sorted(i2v, key=lambda j: j.seconds)
+    # Hero caps from the bible: motion goes to the moments the viewer remembers (hook, reveal, payoff, act
+    # starts, held beats) first; among equals, the shorter beat (cheaper motion) wins.
+    by_id = {b.id: b for b in shotlist.beats}
+    act_starts = {a.start_word for a in shotlist.acts}
+    keep = sorted(i2v, key=lambda j: (-hero_priority(by_id[j.beat_id], act_starts), j.seconds))
     spend = 0.0
     for n, j in enumerate(keep):
         motion = j.est_usd - still_usd

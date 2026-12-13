@@ -294,6 +294,8 @@ class Asset(BaseModel):
     why: str | None = Field(None, description="why this media was chosen for these words")
     clip_in: float | None = Field(None, ge=0, description="seconds into the source clip where the used part starts")
     source_audio: str | None = Field(None, description="the clip's own sound, cut to the beat (for the sound director)")
+    source_audio_preroll: float = Field(0.0, ge=0, description="v1.7: seconds of the clip's sound before clip_in at the "
+                                         "start of source_audio, so a J-cut can lead with the right sound")
 
 
 class WordRange(BaseModel):
@@ -380,7 +382,7 @@ class Act(BaseModel):
     id: str
     name: str
     start_word: int = Field(ge=0)
-    music: str = Field("tense", description="music mood for the act")
+    music: str = Field("", description="music mood for the act; empty: the bible's music_by_stage decides")
     start: float | None = None
 
 
