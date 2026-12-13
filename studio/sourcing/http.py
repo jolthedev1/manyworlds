@@ -24,6 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SECRET_PARAMS = {"key", "api_key", "apikey", "token", "access_token", "hmac", "expires"}  # signed params vary per call
 USER_AGENT = "studio-sourcing/0.2 (automated media research; python-urllib)"
+# hosts that ask automated clients to go slowly (Wikimedia: serial requests, robot policy w.wiki/4wJS)
+HOST_INTERVAL = {"wikimedia.org": 1.0, "wikipedia.org": 1.0, "loc.gov": 1.0}
+MAX_RETRY_AFTER = 60.0
 # Platforms whose terms forbid downloading their media: never fetched, whatever a source returns.
 BLOCKED_HOSTS = ("youtube.com", "youtu.be", "googlevideo.com", "tiktok.com", "instagram.com", "facebook.com",
                  "fbcdn.net", "twitter.com", "x.com", "twimg.com", "vimeo.com", "dailymotion.com")
@@ -67,11 +70,19 @@ class LiveHttp:
         cafile = os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if Path("/root/.ccr/ca-bundle.crt").exists() else None)
         self.ctx = ssl.create_default_context(cafile=cafile) if cafile else ssl.create_default_context()
 
+    def _interval(self, host: str) -> float:
+        return max(self.min_interval, next((v for k, v in HOST_INTERVAL.items() if host.endswith(k)), 0.0))
+
+    def _cool(self, host: str, seconds: float) -> None:
+        with self._lock:
+            self._last[host] = max(self._last.get(host, 0), time.monotonic() + seconds)
+
     def _wait(self, host: str) -> None:
+        gap = self._interval(host)
         with self._lock:
             now = time.monotonic()
-            wait = self._last.get(host, 0) + self.min_interval - now
-            self._last[host] = max(now, self._last.get(host, 0) + self.min_interval)
+            wait = self._last.get(host, 0) + gap - now
+            self._last[host] = max(now, self._last.get(host, 0) + gap)
         if wait > 0:
             time.sleep(wait)
 
@@ -98,7 +109,12 @@ class LiveHttp:
                 err = HttpError(f"{e.code} {e.reason} for {url.split('?')[0]}")
                 if e.code not in (429, 500, 502, 503, 504):
                     raise err from e
-                time.sleep(min(8.0, 1.5 * 2 ** attempt))
+                pause = min(8.0, 1.5 * 2 ** attempt)
+                if e.code == 429:  # the whole host cools down, not just this thread, as long as it asks
+                    after = (e.headers.get("Retry-After") or "") if e.headers else ""
+                    pause = min(MAX_RETRY_AFTER, float(after)) if after.isdigit() else max(pause, 5.0 * 2 ** attempt)
+                    self._cool(host, pause)
+                time.sleep(pause)
             except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as e:
                 err = HttpError(f"{getattr(e, 'reason', e)} for {url.split('?')[0]}")
                 time.sleep(min(4.0, 1.0 * 2 ** attempt))

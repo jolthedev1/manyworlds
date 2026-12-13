@@ -412,15 +412,18 @@ def test_fit_clip_loops_short_footage_to_the_beat(tmp_path):
     assert float(probe["format"]["duration"]) == pytest.approx(3.0, abs=0.15)
 
 
-def test_archival_stills_have_lower_width_floor():
+def test_photos_have_a_lower_width_floor_than_video():
+    """Real photos run framed or under a move, so 1024px (LOC scans, Flickr via Openverse) is usable;
+    footage plays full frame and needs more."""
     from studio.sourcing.models import SourceCandidate
     from studio.sourcing.rank import technical
     base = dict(provider_id="1", title="t", page_url="https://x/1", preview_url="https://x/p.jpg", download_url="https://x/d.jpg",
                 width=1024, height=760, license_type="public_domain", license_name="PD", license_status="lead")
-    loc = SourceCandidate(provider="loc", kind="photo", **base)
-    stock = SourceCandidate(provider="pexels", kind="photo", **base)
-    assert technical(loc, None, [])[1] == "no preview"
-    assert technical(stock, None, [])[1].startswith("too small")
+    for provider in ("loc", "openverse", "pexels"):
+        assert technical(SourceCandidate(provider=provider, kind="photo", **base), None, [])[1] == "no preview"
+    assert technical(SourceCandidate(provider="pexels", kind="video", **base), None, [])[1].startswith("too small")
+    small = SourceCandidate(provider="openverse", kind="photo", **{**base, "width": 640})
+    assert technical(small, None, [])[1].startswith("too small")
 
 
 def test_heuristic_discounts_keywords_buried_in_descriptions():

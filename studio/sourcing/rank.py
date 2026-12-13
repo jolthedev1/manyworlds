@@ -42,12 +42,14 @@ class Ranked:
     tech: dict = field(default_factory=dict)
 
 
-ARCHIVAL = {"loc", "nasa", "archive", "wikimedia"}
-ARCHIVAL_MIN_WIDTH = 1000  # archival stills run framed / with a camera move; 1024px LOC scans are the norm
+PHOTO_MIN_WIDTH = 1000  # stills run framed or under a camera move; 1024px is the norm for LOC scans and
+                        # Flickr photos via Openverse, and editorial channels use real photos at that size
+VIDEO_MIN_WIDTH = 1280
 
 
 def min_width_for(c: SourceCandidate) -> int:
-    return ARCHIVAL_MIN_WIDTH if c.provider in ARCHIVAL and str(c.kind.value if hasattr(c.kind, "value") else c.kind) == "photo" else 1280
+    kind = str(c.kind.value if hasattr(c.kind, "value") else c.kind)
+    return PHOTO_MIN_WIDTH if kind == "photo" else VIDEO_MIN_WIDTH
 
 
 def technical(c: SourceCandidate, preview: Path | None, used_hashes: list[str], *, min_width: int | None = None) -> tuple[dict, str | None]:
