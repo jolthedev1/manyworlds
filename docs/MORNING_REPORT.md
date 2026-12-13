@@ -38,7 +38,7 @@
   - **Stand-in plates fail QC.** A placeholder picture or backdrop is now a blocker. For a real-world story, real B-roll under half the bible's minimum is a major issue, sent back to the asset stage.
   - **Sourcing fixes found in real runs.** Hosts that return 429 get a cooldown, and a long Retry-After fails fast instead of sleeping. Wikimedia is fetched as 1920 px renditions with a contact header, and only Wikimedia hosts receive the contact. Photos need at least 1000 px wide. The director's `shot.search` queries lead, and they widen the subject gate.
   - **Model spend:** each run has a hard cap (`STUDIO_LLM_BUDGET_USD`), and sourcing calls use the mid-tier model.
-  - **Lane B (Storyblocks through Claude):** each run writes a work order to `inbox/<video_id>/`. A Claude session with the Storyblocks connector fills it, and the next run cuts those clips into their beats with the licence in the ledger. See `docs/STORYBLOCKS_LANE_B.md`.
+  - **Lane B (Storyblocks through Claude):** each run writes a work order to `inbox/<video_id>/`. You fill it with clips you download from storyblocks.com yourself (or later the Storyblocks API, once access is granted), and the next run cuts those clips into their beats with the licence in the ledger. See `docs/STORYBLOCKS_LANE_B.md`.
 - **Tests: 345 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 

@@ -4,8 +4,7 @@
 >
 > | # | Action | Unblocks | Importance |
 > |---|---|---|---|
-> | S1 | **Add the Storyblocks custom connector** in claude.ai (`https://mcp.storyblocks.com/mcp`) and sign in with the paid account | Lane B: a Claude session fetches the footage for each video's work order (`docs/STORYBLOCKS_LANE_B.md`) | **Critical** for real B-roll |
-> | S2 | **Send the Storyblocks email** (draft provided in the session): ask for written confirmation of agent use through Claude Code, plus an API quote | Certainty on the terms; an API route if they offer one | High |
+> | S1 | **Send the Storyblocks email** asking for API pricing, and whether software you run for yourself may call their MCP | The automated Storyblocks route; until then, download clips yourself into the work-order folder (`docs/STORYBLOCKS_LANE_B.md`) | **Critical** for real B-roll |
 >
 > **Update 2026-12-13 (v1.7): current list.** This block is the live list; the older blocks below remain as evidence.
 > Done since v1.6: hosts `i.ytimg.com`, `catalog.archives.gov`, `api.europeana.eu`, `api.openverse.org`, `api.dvidshub.net` allowed; Openverse adapter live (anonymous); NARA, Europeana and DVIDS adapters built and waiting on keys. The YouTube Data API key was declined; public view counts are used instead.
