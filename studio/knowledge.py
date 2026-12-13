@@ -78,8 +78,15 @@ def load(root: Path | None = None) -> list[Entry]:
     for p in sorted(root.rglob("*.md")):
         if p.name.lower() == "readme.md":
             continue
-        out.append(parse(p.read_text(), str(p)))
+        st = p.stat()
+        key = (str(p), st.st_mtime_ns, st.st_size)  # an edited file is re-read
+        if key not in _PARSED:
+            _PARSED[key] = parse(p.read_text(), str(p))
+        out.append(_PARSED[key])
     return out
+
+
+_PARSED: dict[tuple[str, int, int], Entry] = {}
 
 
 def lookup(decision_point: str, *, tags: list[str] | None = None, entries: list[Entry] | None = None,

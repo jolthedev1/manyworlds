@@ -55,7 +55,18 @@ SERIF_FALLBACK = ["/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"]
 
 def font_file(stack: str, weight: int = 700) -> tuple[str, bool]:
     """Vendored file for the first family in a CSS stack we have, nearest weight; else a system bold
-    of the same generic kind (substituted=True)."""
+    of the same generic kind (substituted=True). Cached per fonts-folder state."""
+    stamp = FONTS.stat().st_mtime_ns if FONTS.exists() else 0
+    key = (stack, weight, stamp)
+    if key not in _FONT_CACHE:
+        _FONT_CACHE[key] = _font_file(stack, weight)
+    return _FONT_CACHE[key]
+
+
+_FONT_CACHE: dict[tuple[str, int, int], tuple[str, bool]] = {}
+
+
+def _font_file(stack: str, weight: int) -> tuple[str, bool]:
     fams = [f.strip().strip("'\"") for f in stack.split(",") if f.strip()]
     for fam in fams:
         slug = re.sub(r"\s+", "-", fam.lower())
