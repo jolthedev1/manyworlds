@@ -126,3 +126,16 @@ def test_render_plan_carries_reveal_frame_and_delays_overlays():
     rb = RenderBeat(id="x", start_frame=0, duration_frames=90, kind="image", src="a.png",
                     camera=RenderCamera(move="push_in", delay_frames=18), reveal_frame=18)
     assert rb.reveal_frame == 18 and rb.camera.delay_frames == 18
+
+
+def test_reveal_is_held_even_when_the_director_chose_the_move():
+    """The hold before a payoff is its own decision: a director-set pan keeps its move and still waits."""
+    r = _beat(0, editorial={"purposes": ["reveal"]},
+              shot={"type": "ai_still", "prompt_or_query": "x", "camera": {"move": "pan_left"}})
+    set_by_director = _beat(1, editorial={"purposes": ["reveal"], "reveal_delay": 0.0})
+    short = _beat(2, editorial={"purposes": ["reveal"]}, start=8.0, end=9.0)
+    out, dec = realize(_sl([r, set_by_director, short]))
+    assert out.beats[0].shot.camera.move == CameraMove.pan_left
+    assert out.beats[0].editorial.reveal_delay > 0 and any("b0: reveal held" in d for d in dec)
+    assert out.beats[1].editorial.reveal_delay == 0.0  # the director said no hold
+    assert out.beats[2].editorial.reveal_delay == 0.0  # too short to wait

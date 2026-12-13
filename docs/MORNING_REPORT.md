@@ -24,7 +24,13 @@
 - **Charts from real data:** the director can now ask for a chart by dataset (for example FRED CPI from 2015)
   instead of typing numbers. Code plots it with its citation, and QC blocks an empty chart. The writer's
   per-section music now reaches the score. Backdrops under graphics no longer all make the same push.
-- **Tests: 314 pass.** Every new component has tests; the renderer typechecks.
+- **Follow-up pass (after the push):**
+  - **Credits:** the description's credits block is now generated from the ledger (`description_credits.txt`).
+  - **Music:** beats at t=0 are found; 24-bit and MP3/FLAC tracks are read. Library tracks are resampled to the mix rate, where a 44.1 kHz track used to play about 9% fast.
+  - **Bug fixed:** a fresh clone (library index committed, media not) crashed the render on the first missing file. An offline end-to-end run found it.
+  - **Speed:** knowledge and font lookups are cached.
+  - **Dropped:** a global motion "pace" setting, because it would desync the word-synced graphics.
+- **Tests: 324 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration

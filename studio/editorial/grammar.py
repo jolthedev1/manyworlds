@@ -71,32 +71,30 @@ def _transition(prev: Beat, beat: Beat, rel: R, *, last: bool) -> T:
     return T.hard_cut
 
 
-def _camera(beat: Beat, prev_move: M | None) -> tuple[Camera, float] | None:
-    """(camera, reveal_delay) for a still the director left on the default static frame."""
+def _camera(beat: Beat, prev_move: M | None) -> Camera | None:
+    """The move for a still the director left on the default static frame."""
     if beat.shot.type not in STILL_TYPES and beat.shot.type not in GENERATED_TYPES:
         return None
     if beat.shot.type == ShotType.ai_i2v:
         return None  # generated motion already moves
     video_like = beat.shot.type in REAL_MEDIA_TYPES and beat.shot.type != ShotType.archival
     ps = set(_note(beat).purposes)
-    d = _dur(beat)
     if P.reveal in ps or beat.energy == Energy.hold:
-        delay = REVEAL_DELAY if d >= 3.0 else 0.0
-        return Camera(move=M.push_in, start_scale=1.0, end_scale=1.06, ease="easeOut"), delay
+        return Camera(move=M.push_in, start_scale=1.0, end_scale=1.06, ease="easeOut")
     if video_like:
         return None  # footage carries its own motion; a push on top of it only adds wobble
     if P.anticipation in ps or P.emotion in ps:
-        return Camera(move=M.push_in, start_scale=1.0, end_scale=1.08, ease="easeInOut"), 0.0
+        return Camera(move=M.push_in, start_scale=1.0, end_scale=1.08, ease="easeInOut")
     if P.evidence in ps:
-        return Camera(move=M.push_in, start_scale=1.02, end_scale=1.10, ease="easeOut"), 0.0  # lean in to read it
+        return Camera(move=M.push_in, start_scale=1.02, end_scale=1.10, ease="easeOut")  # lean in to read it
     if P.establish in ps:
         if prev_move == M.pull_out:
-            return Camera(move=M.pan_right, start_scale=1.12, end_scale=1.12), 0.0
-        return Camera(move=M.pull_out, start_scale=1.12, end_scale=1.0, ease="easeOut"), 0.0
+            return Camera(move=M.pan_right, start_scale=1.12, end_scale=1.12)
+        return Camera(move=M.pull_out, start_scale=1.12, end_scale=1.0, ease="easeOut")
     move = M.pan_left if prev_move != M.pan_left else M.pan_right
     if beat.energy == Energy.high:
-        return Camera(move=M.push_in, start_scale=1.0, end_scale=1.05, ease="linear"), 0.0
-    return Camera(move=move, start_scale=1.12, end_scale=1.12), 0.0
+        return Camera(move=M.push_in, start_scale=1.0, end_scale=1.05, ease="linear")
+    return Camera(move=move, start_scale=1.12, end_scale=1.12)
 
 
 def realize(sl: ShotList) -> tuple[ShotList, list[str]]:
@@ -131,15 +129,17 @@ def realize(sl: ShotList) -> tuple[ShotList, list[str]]:
             b.picture_offset = REVEAL_LINGER
             decisions.append(f"{b.id}: reveal lingers +{REVEAL_LINGER}s")
         if "camera" not in b.shot.model_fields_set and b.shot.camera.move == M.static:
-            got = _camera(b, prev_move)
-            if got is not None:
-                cam, delay = got
+            cam = _camera(b, prev_move)
+            if cam is not None:
                 b.shot.camera = cam
                 b.shot.model_fields_set.discard("camera")
                 decisions.append(f"{b.id}: camera {cam.move.value} {cam.start_scale:.2f}->{cam.end_scale:.2f}")
-                if delay and note.reveal_delay == 0.0:
-                    note.reveal_delay = delay
-                    decisions.append(f"{b.id}: reveal held {delay}s")
+        # the hold before a payoff is its own decision: it applies whoever chose the camera
+        if ((P.reveal in note.purposes or b.energy == Energy.hold) and _dur(b) >= 3.0
+                and b.shot.type != ShotType.ai_i2v and "reveal_delay" not in note.model_fields_set
+                and note.reveal_delay == 0.0):
+            note.reveal_delay = REVEAL_DELAY
+            decisions.append(f"{b.id}: reveal held {REVEAL_DELAY}s")
         prev_move = b.shot.camera.move
         b.editorial = note
     return out, decisions

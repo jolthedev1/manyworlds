@@ -297,7 +297,11 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     (out / "videos" / vid / "critic_notes.md").write_text(notes_markdown(notes, vid))
     from .ledger import description_credits
     credits = description_credits(ledger, vid)
-    (out / "videos" / vid / "description_credits.txt").write_text(credits)
+    credits_file = out / "videos" / vid / "description_credits.txt"
+    if credits:
+        credits_file.write_text(credits)
+    else:  # no empty file to paste, and no stale credits from an earlier render
+        credits_file.unlink(missing_ok=True)
     timings["total"] = time.time() - t0
     summary = {
         "description_credits": credits or "none required",
