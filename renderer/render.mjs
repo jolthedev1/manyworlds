@@ -2,6 +2,7 @@
 // Usage: node render.mjs <plan.json> <out.mp4> [--public <dir>] [--concurrency N] [--crf N]
 import {renderMedia, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {BROWSER, ROOT, bundleProject, loadPlan, parseArgs} from './scripts/common.mjs';
 
@@ -13,7 +14,9 @@ async function main() {
   }
   const [planPath, outPath] = pos.map((p) => path.resolve(p));
   const publicDir = path.resolve(typeof flags.public === 'string' ? flags.public : path.join(ROOT, 'public'));
-  const concurrency = Math.min(8, Math.max(1, parseInt(flags.concurrency ?? '3', 10)));
+  // default: every core but one (the encoder needs it); 3 on a 4-core machine, as before
+  const cores = (os.availableParallelism?.() ?? os.cpus().length) || 4;
+  const concurrency = Math.min(8, Math.max(1, parseInt(flags.concurrency ?? String(cores - 1), 10)));
   const crf = flags.crf !== undefined ? parseInt(flags.crf, 10) : 18;
 
   const plan = loadPlan(planPath, publicDir);
