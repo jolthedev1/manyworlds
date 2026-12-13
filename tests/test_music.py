@@ -232,8 +232,9 @@ def _library(tmp_path):
     click_track(root / "tense" / "busy.wav", bpm=120, seconds=8.0, offset=0.0)
     click_track(root / "tense" / "pirated.wav", bpm=100, seconds=8.0)
     (root / "library.json").write_text(json.dumps({
-        "calm.wav": {"license": "CC-BY 4.0, Test Composer", "intensity": 0.2},
-        "busy.wav": {"license": "library licence #42", "intensity": 0.9}}))
+        "calm.wav": {"license": "CC-BY 4.0, Test Composer", "intensity": 0.2, "license_type": "cc_by",
+                     "source_url": "https://example.org/calm", "attribution": "Calm by Test Composer (CC BY 4.0)"},
+        "busy.wav": {"license": "library licence #42", "intensity": 0.9, "source_url": "https://example.org/busy"}}))
     return root
 
 
@@ -268,7 +269,16 @@ def test_render_sound_uses_the_library_and_keeps_dropouts(timed, tmp_path):
     root = _library(tmp_path)
     bible = BIBLE.model_copy(update={"sound": BIBLE.sound.model_copy(update={"music_library": str(root)})})
     plan = plan_sound(sl, al, bible)
-    args = render_sound(plan, tmp_path / "snd", bible, sl.duration)
+    import pytest
+    from studio.ledger import RenderBlocked, RightsLedger
+    from studio.db import connect
+    with pytest.raises(RenderBlocked, match="no rights ledger"):
+        render_sound(plan, tmp_path / "snd0", bible, sl.duration)
+    ledger = RightsLedger(connect(tmp_path / "s.db"))
+    args = render_sound(plan, tmp_path / "snd", bible, sl.duration, ledger=ledger, video_id="v1")
+    entries = ledger.for_video("v1")
+    assert entries and all(e.source_url and e.license_detail for e in entries)
+    assert all(e.review_note for e in entries)  # unverified licences are flagged for a person
     assert args["duck"]["ratio"] == bible.sound.duck_ratio
     mix = _mixdown(args["music"], sl.duration)
     whole = _rms(mix[: int(sl.duration * SR)])

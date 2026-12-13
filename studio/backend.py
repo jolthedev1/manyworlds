@@ -251,7 +251,7 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
                            + ", ".join(f"{m.beat_id}|{m.next_id} {m.shift:+.3f}s" for m in moves))
     snd = plan_sound(sl_assets, voice.alignment, bible)
     mixed = mix(Path(voice.alignment.audio_file), work / "audio" / "mix.wav", duration=sl_assets.duration,
-                **render_sound(snd, work / "audio", bible, sl_assets.duration))
+                **render_sound(snd, work / "audio", bible, sl_assets.duration, ledger=ledger, video_id=vid))
     public = RENDERER / "public"
     # Captions are an editorial decision: full CC always ships as SRT/VTT; what is burned in is chosen here
     from .captions import plan_captions, vtt

@@ -85,6 +85,7 @@ class MusicTrack:
     beats: list[float] = field(default_factory=list)
     beats_per_bar: int = BEATS_PER_BAR
     license: str = ""
+    record: dict = field(default_factory=dict)  # the track's licence record (source, creator, license_type ...)
 
 
 def _onset_envelope(x: np.ndarray, sr: int, n: int = 1024, hop: int = 256) -> tuple[np.ndarray, float]:
@@ -529,7 +530,8 @@ def synth_bed(mood: str, seconds: float, out: Path, *, seed: int = 7, intensity:
 
 
 def render_score(plan: ScorePlan, workdir: Path, bible: ChannelBible, *,
-                 library: "LocalMusicLibrary | None" = None) -> list[tuple[Path, float, float]]:
+                 library: "LocalMusicLibrary | None" = None,
+                 used: list | None = None) -> list[tuple[Path, float, float]]:
     """Render the score: one file per act as (path, start seconds, gain dB), the shape mix() takes.
 
     Acts overlap only around their first downbeat (the crossfade) and in the button's decay.
@@ -550,6 +552,8 @@ def render_score(plan: ScorePlan, workdir: Path, bible: ChannelBible, *,
         track = library.pick(act.mood, _mean_intensity(plan, act)) if library else None
         if track is not None:
             x, src = _shape_track(plan, act, track, t0, t1), track.path.name
+            if used is not None:
+                used.append((track, act.mood, round(t0, 3), round(t1 - t0, 3)))
         else:
             x, src = _render_act(plan, act, t0, t1, rng), "synth"
         rendered.append((x, t0, act.mood, src))
@@ -663,7 +667,9 @@ class LocalMusicLibrary(MusicProvider):
 
     Each track needs a license record: a sidecar `<name>.json` ({"license": ..., "mood": ...,
     "intensity": 0..1}) or an entry in a folder-level `library.json` ({"<file name>": {...}}).
-    Tracks without one are never used. Mood comes from the record, else the track's folder name
+    Tracks without one are never used. Rendering also needs `source_url` (and `license_type`,
+    `creator`, `attribution`, `verified` where they apply): `sound.render_sound` writes each track
+    used into the rights ledger before the mix and refuses the render otherwise. Mood comes from the record, else the track's folder name
     (`root/tense/x.wav`), else the first word of the file name (`tense_01.wav`). Intensity comes
     from the record, else is estimated from the audio. Tempo and downbeats are analysed once.
     """
@@ -708,6 +714,7 @@ class LocalMusicLibrary(MusicProvider):
             if rec.get("bpm"):
                 tr.bpm = float(rec["bpm"])
             tr.license = str(rec["license"])
+            tr.record = rec
             out.append(tr)
         return out
 

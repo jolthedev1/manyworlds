@@ -237,15 +237,47 @@ def _fade(src: Path, out: Path, fade_in: float, fade_out: float, skip: float = 0
     return out
 
 
-def render_sound(plan: SoundPlan, workdir: Path, bible: ChannelBible, duration: float) -> dict:
-    """Synthesize the plan's assets. Returns mix() arguments: music, sfx, room_tone, dips."""
+def _ledger_tracks(used: list, ledger, video_id: str | None) -> list:
+    from .ledger import RenderBlocked, new_id
+    from .schemas.ledger import LedgerEntry, LicenseType
+    if ledger is None or not video_id:
+        raise RenderBlocked([f"music: licensed track {t.path.name} used with no rights ledger" for t, *_ in used])
+    entries = []
+    for track, mood, at, seconds in used:
+        rec = track.record or {}
+        lt = rec.get("license_type", "stock_subscription")
+        try:
+            lt = LicenseType(lt)
+        except ValueError:
+            raise RenderBlocked([f"music: {track.path.name} has unknown license_type '{lt}'"]) from None
+        if not rec.get("source_url"):
+            raise RenderBlocked([f"music: {track.path.name} has no source_url in its licence record"])
+        entries.append(ledger.add(LedgerEntry(
+            id=new_id(), video_id=video_id, asset_uri=str(track.path), source_url=rec.get("source_url"),
+            source_name=rec.get("source", "local music library"), license_type=lt, license_detail=track.license,
+            creator=rec.get("creator"), license_url=rec.get("license_url"), clip_seconds_used=seconds,
+            attribution_text=rec.get("attribution"), verified=bool(rec.get("verified", False)),
+            notes=f"music bed, mood {mood}, from {at:.1f}s",
+            review_note=None if rec.get("verified") else "confirm the music licence covers this channel and platform")))
+    return entries
+
+
+def render_sound(plan: SoundPlan, workdir: Path, bible: ChannelBible, duration: float, *,
+                 ledger=None, video_id: str | None = None) -> dict:
+    """Synthesize the plan's assets. Returns mix() arguments: music, sfx, room_tone, dips.
+
+    Licensed library tracks are third-party assets: each one used gets a rights-ledger entry here,
+    before the mix, and a render that uses one without a ledger is refused."""
     from .audio import SfxPlacement
 
     workdir.mkdir(parents=True, exist_ok=True)
     score = plan.score
     if score is None and plan.music:  # a hand-built plan: score its music cues as acts
         score = plan_score(_NoBeats(duration), bible, spans=[(m.act, m.mood, m.start, m.end) for m in plan.music])
-    music = render_score(score, workdir, bible) if score else []
+    used: list = []
+    music = render_score(score, workdir, bible, used=used) if score else []
+    if used:
+        _ledger_tracks(used, ledger, video_id)
     cache: dict[str, Path] = {}
     sfx = []
     for c in plan.sfx:
