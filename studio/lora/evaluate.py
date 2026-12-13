@@ -13,14 +13,21 @@ Protocol:
 from __future__ import annotations
 
 import itertools
-from pathlib import Path
 
+import cv2
 import numpy as np
 from pydantic import BaseModel, Field
 
 from ..schemas.lora import Adapter, AdapterKind, Dataset, EvalPrompt, EvalReport, EvalSample
-from ..sourcing.library import dhash_file, hamming_hex
+from ..sourcing.library import dhash_img, hamming_hex
 from .features import cos, structure_vector, style_similarity, style_vector
+
+
+def _read(path: str) -> np.ndarray:
+    img = cv2.imread(str(path))
+    if img is None:
+        raise ValueError(f"unreadable image {path}")
+    return img
 
 HELD_OUT_SUBJECTS = ["a lighthouse on a cliff", "two people sharing an umbrella", "a fox in tall grass",
                      "a cargo ship at a crowded port", "a chef plating food", "a bicycle leaning on a wall",
@@ -74,11 +81,14 @@ def score(adapter: Adapter, ds: Dataset, samples: list[tuple[EvalPrompt, float, 
     """samples: (prompt, scale, image path). Returns the report with best scale and pass/fail."""
     refs = [style_vector(p) for p in ref_paths]
     train = [(i.dhash, structure_vector(i.path)) for i in ds.usable()]
-    vecs = [style_vector(p) for _, _, p in samples]
+    imgs = [_read(p) for _, _, p in samples]  # decode each sample once for all three descriptors
+    vecs = [style_vector(im) for im in imgs]
     sims = style_similarity(vecs, refs)
     out: list[EvalSample] = []
-    for (ep, sc, p), s in zip(samples, sims):
-        dh, sv = dhash_file(Path(p)), structure_vector(p)
+    svs = []
+    for (ep, sc, p), im, s in zip(samples, imgs, sims):
+        dh, sv = dhash_img(im), structure_vector(im)
+        svs.append(sv)
         mem = any(hamming_hex(dh, d) <= 5 or cos(sv, tv) > 0.97 for d, tv in train)
         out.append(EvalSample(prompt_id=ep.id, scale=sc, path=p, style_score=round(s, 3), memorized=mem))
     if llm is not None:
@@ -110,7 +120,7 @@ def score(adapter: Adapter, ds: Dataset, samples: list[tuple[EvalPrompt, float, 
         st = float(np.mean([s.style_score for s in ss]))
         ad = [s.adherence for s in ss if s.adherence is not None]
         adh = float(np.mean(ad)) if ad else None
-        struct = [structure_vector(s.path) for s in ss]
+        struct = [sv for s, sv in zip(out, svs) if s.scale == sc]
         div = float(np.mean([1 - cos(a, b) for a, b in itertools.combinations(struct, 2)])) if len(struct) > 1 else 0.0
         mem = float(np.mean([s.memorized for s in ss]))
         per_scale[sc] = (st, adh, div, mem)
