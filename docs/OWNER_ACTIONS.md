@@ -1,5 +1,12 @@
 # Owner action list (consolidated)
 
+> **Update 2026-12-13 (real footage first).** Done: `live.staticflickr.com` allowed (P7). A Wikimedia contact is set as an environment variable, not in the repo; it goes only to Wikimedia hosts. Model spend is approved with a hard cap per run (`STUDIO_LLM_BUDGET_USD`); sourcing uses the mid-tier model (`STUDIO_SOURCING_MODEL`). Stand-in plates now fail QC.
+>
+> | # | Action | Unblocks | Importance |
+> |---|---|---|---|
+> | S1 | **Add the Storyblocks custom connector** in claude.ai (`https://mcp.storyblocks.com/mcp`) and sign in with the paid account | Lane B: a Claude session fetches the footage for each video's work order (`docs/STORYBLOCKS_LANE_B.md`) | **Critical** for real B-roll |
+> | S2 | **Send the Storyblocks email** (draft provided in the session): ask for written confirmation of agent use through Claude Code, plus an API quote | Certainty on the terms; an API route if they offer one | High |
+>
 > **Update 2026-12-13 (v1.7): current list.** This block is the live list; the older blocks below remain as evidence.
 > Done since v1.6: hosts `i.ytimg.com`, `catalog.archives.gov`, `api.europeana.eu`, `api.openverse.org`, `api.dvidshub.net` allowed; Openverse adapter live (anonymous); NARA, Europeana and DVIDS adapters built and waiting on keys. The YouTube Data API key was declined; public view counts are used instead.
 >

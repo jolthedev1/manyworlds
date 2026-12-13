@@ -34,7 +34,12 @@
   - **Packaging judge:** the writers' room checks all 12 title/thumbnail concepts against the packager's rules and an editor picks one with a reason, instead of always taking the first.
   - **Speed:** parallax is 2.4x faster, so the offline assets stage went from 146 s to 51 s. The music library's analysis is cached on disk. The Remotion render (about 430 s for 87 s of video on 4 cores) is now the main cost; it now uses every core but one.
   - **Testing:** `--plan-only` runs everything but the video render, and a new integration test runs it offline on a two-act cut.
-- **Tests: 332 pass.** Every new component has tests; the renderer typechecks.
+- **Real footage first (after your note on the blue/orange plates):**
+  - **Stand-in plates fail QC.** A placeholder picture or backdrop is now a blocker. For a real-world story, real B-roll under half the bible's minimum is a major issue, sent back to the asset stage.
+  - **Sourcing fixes found in real runs.** Hosts that return 429 get a cooldown, and a long Retry-After fails fast instead of sleeping. Wikimedia is fetched as 1920 px renditions with a contact header, and only Wikimedia hosts receive the contact. Photos need at least 1000 px wide. The director's `shot.search` queries lead, and they widen the subject gate.
+  - **Model spend:** each run has a hard cap (`STUDIO_LLM_BUDGET_USD`), and sourcing calls use the mid-tier model.
+  - **Lane B (Storyblocks through Claude):** each run writes a work order to `inbox/<video_id>/`. A Claude session with the Storyblocks connector fills it, and the next run cuts those clips into their beats with the licence in the ledger. See `docs/STORYBLOCKS_LANE_B.md`.
+- **Tests: 345 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
