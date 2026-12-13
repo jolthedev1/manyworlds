@@ -54,7 +54,7 @@ def _common(cs: list[SourceCandidate], provider: str, kind: MediaKind):
 def test_registry_has_all_connectors():
     reg = registry()
     assert set(reg) == {"pexels", "pixabay", "wikimedia", "loc", "nasa", "archive", "smithsonian",
-                        "storyblocks", "pond5", "shutterstock", "getty"}
+                        "storyblocks", "pond5", "shutterstock", "getty", "openverse", "europeana", "nara", "dvids"}
     assert all(reg[n].free for n in ("pexels", "pixabay", "wikimedia", "loc", "nasa", "archive"))
     assert not any(reg[n].free for n in ("storyblocks", "pond5", "shutterstock", "getty"))
 

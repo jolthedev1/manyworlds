@@ -11,7 +11,7 @@ import os
 
 from .base import MediaSource, SourceUnavailable
 
-FREE = ["pexels", "pixabay", "wikimedia", "loc", "nasa", "archive", "smithsonian"]
+FREE = ["pexels", "pixabay", "wikimedia", "loc", "nasa", "archive", "smithsonian", "openverse"]
 PAID = ["storyblocks", "pond5", "shutterstock", "getty"]
 
 
@@ -21,6 +21,10 @@ def registry() -> dict[str, type[MediaSource]]:
     from .nasa import NasaImagesSource
     from .paid import GettySource, Pond5Source, ShutterstockSource
     from .storyblocks import StoryblocksApiSource
+    from .dvids import DvidsSource
+    from .europeana import EuropeanaSource
+    from .nara import NaraSource
+    from .openverse import OpenverseSource
     from .pexels import PexelsSource
     from .pixabay import PixabaySource
     from .smithsonian import SmithsonianSource
@@ -28,7 +32,8 @@ def registry() -> dict[str, type[MediaSource]]:
     return {"pexels": PexelsSource, "pixabay": PixabaySource, "wikimedia": WikimediaSource,
             "loc": LibraryOfCongressSource, "nasa": NasaImagesSource, "archive": InternetArchiveSource,
             "smithsonian": SmithsonianSource, "storyblocks": StoryblocksApiSource, "pond5": Pond5Source, "shutterstock": ShutterstockSource,
-            "getty": GettySource}
+            "getty": GettySource, "openverse": OpenverseSource, "europeana": EuropeanaSource, "nara": NaraSource,
+            "dvids": DvidsSource}
 
 
 def sources_from_env(names: str | None = None) -> tuple[list[MediaSource], dict[str, str]]:
