@@ -109,7 +109,7 @@ def lean() -> list[Plan]:
                _pod("upload LoRAs + grids, idle buffer, terminate (not stop) the pod", 15, gpu),
                Line(item="container disk 200 GB x ~2.5 h", usd=DISK_USD),
                Line(item="local embedding pre-filters (style similarity, memorisation): CPU, free", usd=0.0),
-               Line(item=f"vision-judge notes on 24 blind pairs (decision is the art director's)",
+               Line(item="vision-judge notes on 24 blind pairs (decision is the art director's)",
                     usd=round(24 * JUDGE_USD_PER_PAIR, 2))],
         cap_usd=5.0)
     e2 = Plan(

@@ -67,7 +67,6 @@ DISCIPLINE_POINTS = {
     "Audience": ["founder", "critic", "packaging"],
     "Art direction": ["image_director", "founder", "packaging"],
 }
-EVIDENCE = tuple(EVIDENCE_KIND)
 # Contributions an agent may make without the owner: never "Owner directive", never "Production-proven".
 AGENT_EVIDENCE = ("Hypothesis", "Reported", "Researched", "Tested")
 

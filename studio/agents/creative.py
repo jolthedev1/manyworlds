@@ -187,7 +187,7 @@ def outline(llm: LLM, idea: IdeaCard, concept: PackagingConcept, dossier: Dossie
         ol = llm.structured(
             agent="writer.outline", schema=Outline, video_id=video_id,
             system=f"You are the head writer of a documentary YouTube channel.\n{HOUSE_RULES}",
-            prompt=f"Fix these structural problems in the outline and return it whole:\n- " + "\n- ".join(problems)
+            prompt="Fix these structural problems in the outline and return it whole:\n- " + "\n- ".join(problems)
                    + f"\n\n{STORY_ARC}\n\nOutline:\n{dumps(ol)}")
     return ol
 
