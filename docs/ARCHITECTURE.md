@@ -421,3 +421,8 @@ studio.lora:  synthetic.bootstrap_plan (Apache edit model) ─▶ dataset.ingest
 - **Ranker style score** follows the channel grade (`GRADE_TARGETS`) instead of a fixed teal-amber look.
 - **Thumbnail vocabulary:** hypothesis moves M15 (cutaway) and M16 (interface frame). Ideation now flags a
   picture that repeats its title and a close-up with no identifying feature.
+- **Data charts:** a `line_chart` may give `data_ref` ({source, series, start}) instead of numbers; the
+  asset stage plots it from the dataset with the citation (`chart_for`). Unreachable data flags the beat,
+  and plan QC blocks an empty chart.
+- **Act moods** inherit the script section's `music` when the director leaves an act's mood empty, and
+  graphic backdrops vary their camera (the beat's own, or alternating push/pull into the backdrop's subject).

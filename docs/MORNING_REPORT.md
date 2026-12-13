@@ -20,7 +20,11 @@
   recorded as MW-K-023. **A second slate needs your approval (P1).**
 - **Cleanup:** dead code removed, one hex-colour parser instead of three, faster parallax and LoRA scoring.
   Fixed bugs: music mood ignoring the act, a hard-coded style score, QC figures, the parallax direction,
-  J-cut sync, hero-shot priority. **Tests: 309 pass** (279 at the start of the night).
+  J-cut sync, hero-shot priority.
+- **Charts from real data:** the director can now ask for a chart by dataset (for example FRED CPI from 2015)
+  instead of typing numbers. Code plots it with its citation, and QC blocks an empty chart. The writer's
+  per-section music now reaches the score. Backdrops under graphics no longer all make the same push.
+- **Tests: 314 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
