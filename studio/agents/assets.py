@@ -416,6 +416,8 @@ def produce_assets(ctx: AssetContext, plan: RoutePlan, queue: JobQueue) -> ShotL
         if "deferred" in r:
             deferred.append((job.payload, time.monotonic() + float(r["deferred"])))
             ctx.log.append(f"{beat.id}: held back ({r['failed']}); retried after the other beats")
+            log.info("%s: held back - a host asked us to wait %.0fs; retried after the other beats", beat.id,
+                     float(r["deferred"]))
             return {"deferred": r["deferred"]}
         (backdrops if job.payload["kind"] == "backdrop" else results)[beat.id] = r
         return {k: v for k, v in r.items() if k != "generation"}
