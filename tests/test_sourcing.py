@@ -762,6 +762,48 @@ def test_slow_sources_cannot_starve_a_fast_one_of_threads(tmp_path):
     assert out.status == "sourced"
 
 
+def test_with_plenty_in_hand_a_slow_host_is_not_waited_for(tmp_path):
+    """Seen live: every beat waited the full 75s deadline for a rate-limited Wikimedia while Pixabay
+    had returned 60 candidates in seconds. With enough candidates after the soft wait, move on."""
+    import threading
+    import time
+    cands = [cand(str(i), f"grounded airliners parked in desert storage {i}") for i in range(6)]
+    ag, src, *_ = make_agent(tmp_path, cands, files_for(cands))
+    release = threading.Event()
+
+    class Slow(type(src)):
+        def search(self, http, q, k, n):
+            release.wait(10)
+            return []
+
+    slow = Slow(cands, None)
+    slow.name = "slowarchive"
+    ag.by_name[slow.name] = slow
+    ag.sources.append(slow)
+    ag.search_deadline, ag.enough_after_s, ag.enough_candidates = 8.0, 0.2, 3
+    t = time.monotonic()
+    try:
+        out = ag.source(a_beat())
+    finally:
+        release.set()
+    assert out.status == "sourced" and time.monotonic() - t < 4
+    assert any("not waited for" in e for e in out.stats["slowarchive"]["errors"])
+    # thin results: the same slow host IS waited for, up to the hard deadline
+    ag2, src2, *_ = make_agent(tmp_path / "b", cands[:1], files_for(cands[:1]))
+    slow2 = Slow(cands, None)
+    slow2.name = "slowarchive"
+    ag2.by_name[slow2.name] = slow2
+    ag2.sources.append(slow2)
+    release.clear()
+    ag2.search_deadline, ag2.enough_after_s, ag2.enough_candidates = 1.0, 0.1, 3
+    t = time.monotonic()
+    try:
+        out2 = ag2.source(a_beat())
+    finally:
+        release.set()
+    assert time.monotonic() - t >= 0.9, (out2.status, out2.method, out2.reason, out2.stats)
+
+
 def test_preview_slots_go_to_hosts_that_will_answer_now(tmp_path):
     """A host in a long rate-limit penalty only gets leftover preview slots, so the budget is not spent
     on previews that will fail (seen live: Wikimedia's 10-minute penalty, 'preview failed x8')."""

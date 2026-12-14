@@ -18,8 +18,8 @@ import os
 import re
 import subprocess
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from concurrent.futures import TimeoutError as FuturesTimeout
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor
+from concurrent.futures import wait as futures_wait
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -106,6 +106,10 @@ class SourcingAgent:
         self.outcomes: list[SourcingOutcome] = []
         self.by_name = {s.name: s for s in sources}
         self.search_deadline = float(os.environ.get("STUDIO_SEARCH_DEADLINE_S", "75"))
+        # with this many candidates in hand after this long, a slow host is not waited for (its late
+        # answers still land in the cache); thin results wait the full deadline
+        self.enough_after_s = float(os.environ.get("STUDIO_SEARCH_ENOUGH_S", "20"))
+        self.enough_candidates = int(os.environ.get("STUDIO_SEARCH_ENOUGH_N", "30"))
 
     # ---------------- public ----------------
     def can_prefetch(self) -> bool:
@@ -243,15 +247,26 @@ class SourcingAgent:
         # a shared worker another source needed. Interleaved, so every source's best query starts first.
         ex = ThreadPoolExecutor(max_workers=max(1, min(SEARCH_THREADS, len(tasks))))
         futs = {ex.submit(run, t): t for t in tasks}
-        try:
-            done = list(as_completed(futs, timeout=self.search_deadline))
-        except FuturesTimeout:  # a slow or rate-limited host never holds a beat hostage: use what arrived
-            done = [f for f in futs if f.done()]
-            for f, (s, q, _k) in futs.items():
-                if not f.done():
-                    msg = f"timed out after {self.search_deadline:.0f}s (search deadline)"
-                    if msg not in stats[s.name].errors:
-                        stats[s.name].errors.append(msg)
+        started, pending, done, keys = time.monotonic(), set(futs), [], set()
+        while pending:  # a slow or rate-limited host never holds a beat hostage: use what arrived
+            now, have = time.monotonic(), len(keys)
+            hard_left, soft_left = stop_at - now, started + self.enough_after_s - now
+            if hard_left <= 0 or (have >= self.enough_candidates and soft_left <= 0):
+                break
+            wait_s = hard_left if have < self.enough_candidates else min(hard_left, soft_left)
+            got, pending = futures_wait(pending, timeout=wait_s, return_when=FIRST_COMPLETED)
+            for f in got:
+                done.append(f)
+                keys.update(c.key for c in f.result()[1])  # distinct pictures, not repeat hits
+        have = len(keys)
+        if pending:
+            enough = have >= self.enough_candidates and time.monotonic() < stop_at
+            msg = (f"not waited for after {self.enough_after_s:.0f}s ({have} candidates already)" if enough
+                   else f"timed out after {self.search_deadline:.0f}s (search deadline)")
+            for f in pending:
+                s = futs[f][0]
+                if msg not in stats[s.name].errors:
+                    stats[s.name].errors.append(msg)
         ex.shutdown(wait=False, cancel_futures=True)  # stragglers finish in the background (and fill the cache)
         done_set = set(done)
         for s, cands, err in (f.result() for f in futs if f in done_set):  # task order: deterministic ranking
