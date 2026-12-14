@@ -280,6 +280,7 @@ def test_the_judge_is_asked_again_about_pictures_it_skipped(tmp_path):
     calls = [c for c in llm.calls if c["agent"] == "sourcing.rank"]
     assert method == "vision" and len(calls) == 2 and len(calls[1]["images"]) == 2
     assert "Return exactly 3 scores" in calls[0]["prompt"]
+    assert "composites" in calls[0]["prompt"]  # stock photo-manipulations are not documentary footage
     assert ordered[0].score.intent == 0.9 and ordered[0].rejected is None
 
 

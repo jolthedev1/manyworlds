@@ -160,7 +160,9 @@ RANK_PROMPT = """You pick B-roll for one beat of a {channel} documentary. Score 
 - intent: does it show what the narrator is saying and the SHOW cue? (concrete match, not vibes)
 - era_place: right era and place for the beat (e.g. no modern jets in a 1970s beat){era}
 - style: fits the channel look: {style}
-- quality: sharp, well exposed, no compression damage, usable full-screen at 1080p
+- quality: sharp, well exposed, no compression damage, usable full-screen at 1080p. Documentary B-roll
+  must look like real camera footage: score obvious composites, photo-manipulations, pasted-in objects,
+  digital art, 3D renders, heavy HDR and fake skies below 0.3 on quality (unless the beat asks for an illustration)
 - variety: different from the shots already used (described below)
 Flag watermark_or_logo only for an OVERLAY: a watermark, stock-site stamp, broadcaster or channel bug,
 burned-in caption or lower third added on top of the picture. Logos that are part of the real scene
