@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest"]
+mechanism = ["manim>=0.19", "fonttools", "brotli"]  # v2.0 mechanism kit (needs Pango/Cairo libs)
 
 [project.scripts]
 studio-run = "studio.backend:main"

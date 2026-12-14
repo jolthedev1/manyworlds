@@ -1,4 +1,4 @@
-# Manim: should the studio use it?
+# Manim: mechanism beats
 
 [ManimGL](https://github.com/3b1b/manim) is the animation engine 3Blue1Brown wrote for its own videos
 (MIT licence). [Manim Community](https://www.manim.community/) (ManimCE) is the community fork, with
@@ -35,14 +35,46 @@ render plan. Manim is better at one thing Remotion is not: **mathematical motion
 
 These are the "explain the mechanism" beats in ModernMBA- and Wendover-style videos.
 
-The integration shape, if we build it:
+## Built: the `mechanism` graphic (v2.0)
 
-1. A `manim` graphics kind in the shot list. Its props name a scene template ("flow", "breakdown",
-   "morph_number", "curve_shift") plus data, never free-form code from the model.
-2. A renderer step renders each such beat to a transparent or paper-backed clip at the beat's length.
-   The clip is ledgered as self-made, with the data source behind it.
-3. Remotion places it like any other clip, under the brand bug and captions.
+The mechanism kit is not a second pipeline. It is one more graphic component in the shot list,
+filled by the director and placed by Remotion like every other graphic.
 
-Templates, not model-written scenes: generated Manim code is slow to debug and would break the
-brand. Pick **ManimCE** for the pipeline (Cairo renderer, no display server, stable API). Use ManimGL
-for interactive prototyping.
+- **Schema:** `component: "mechanism"`, with `MechanismProps` in `studio/schemas/graphics.py`.
+  - The props pick one of five templates and carry its data. The director never writes animation code.
+  - Each template checks its own data.
+  - A mechanism showing figures follows the same provenance rules as a chart: sourced, unsourced or
+    illustrative.
+  - A diagram without figures carries no data claim.
+
+  | Template | What it shows | Data |
+  |---|---|---|
+  | `flow` | money or goods moving between parties: arrows draw, tokens travel, the last stop gets the pen ring | nodes, edges |
+  | `breakdown` | a whole splitting into its parts; the highlighted part is circled | whole_label, parts |
+  | `cycle` | a reinforcing loop | 3–6 steps |
+  | `transform` | an expression rearranging step by step | steps |
+  | `curve_shift` | supply and demand curves moving to a new equilibrium | curves, axis labels |
+
+- **Scenes:** `studio/mechanism/scenes.py` holds the ManimCE scenes.
+  - They draw on a transparent background in the brand's colours and fonts (`theme_from`). Fonts are
+    converted from the renderer's woff2 files.
+  - The scenes are timed to the beat: they hold before the first move until the beat's reveal, and
+    finish with a short hold.
+- **Render:** `studio/mechanism/render.py` runs Manim in a subprocess and writes a transparent VP9
+  WebM. The clip is cached by props, theme, timing and scene code (`STUDIO_MECH_CACHE`).
+  - On a CPU, a 7 s 1080p beat renders in about 20–25 s.
+  - `build_plan` renders each mechanism beat into the video's stage.
+  - The clip needs no separate ledger entry: like every coded graphic, it is ledgered as self-made
+    through `graphic://`.
+- **Compositing:** Remotion's `Mechanism` kit component draws the brand page, the header and the
+  source line, then places the clip on top. A mechanism therefore cannot drift from the rest of the kit.
+- **Setup:** install with `pip install -e '.[mechanism]'` plus `libpango1.0-dev libcairo2-dev`.
+  `python -m studio doctor` warns when Manim is missing.
+- **Director rule:** use a mechanism only where the narration explains how something works.
+  - Use it a few times per video at most, and never two in a row.
+  - It is the full-screen beat; it takes no backdrop.
+
+Next templates worth adding, when a story needs them: a timeline with eras, a stacked comparison
+that rebuilds, and a waterfall (start → adds and subtracts → end).
+
+The ManimGL demo stays in `tools/manim/` for prototyping new templates interactively.

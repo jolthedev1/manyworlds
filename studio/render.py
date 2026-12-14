@@ -137,6 +137,17 @@ def _cam(c) -> RenderCamera:
     return RenderCamera(move=c.move.value, start_scale=c.start_scale, end_scale=c.end_scale, ease=c.ease)
 
 
+def _mechanism_clip(b, props, bible, palette, typography, over_media, stage, public_dir, fps, width, height,
+                    seconds, delay) -> str:
+    """v2.0: render the beat's mechanism (Manim, transparent, cached by content) into the stage and
+    return its public path. Self-made like every coded graphic, so it needs no ledger entry of its own."""
+    from .mechanism.render import render_mechanism, theme_from
+    theme = theme_from(bible, palette, typography, over_media=over_media)
+    clip = render_mechanism({k: v for k, v in props.items() if k != "clip"}, theme, seconds, stage, delay=delay,
+                            fps=fps, width=width, height=height)
+    return clip.relative_to(public_dir).as_posix()
+
+
 def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledger: RightsLedger, *,
                mixed_audio: Path, public_dir: Path, fps: int = 30, width: int = 1920, height: int = 1080,
                caption_style: str = "clean", burn_in: bool | None = None, caption_plan=None, style=None) -> RenderPlan:
@@ -184,8 +195,11 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
                 backdrop = RenderBackdrop(kind="video" if bsrc.suffix.lower() in VIDEO_EXT else "image",
                                           src=brel.as_posix(), dim=b.shot.backdrop.dim, blur=b.shot.backdrop.blur,
                                           camera=_backdrop_cam(b, len(beats), bsrc, rf))
-            beats.append(RenderBeat(kind="graphic", graphic=b.shot.graphic.model_dump(mode="json"), backdrop=backdrop,
-                                    **common))
+            graphic = b.shot.graphic.model_dump(mode="json")
+            if graphic["component"] == "mechanism":
+                graphic["props"]["clip"] = _mechanism_clip(b, graphic["props"], bible, palette, typography, backdrop is not None,
+                                                           stage, public_dir, fps, width, height, dur / fps, rf / fps)
+            beats.append(RenderBeat(kind="graphic", graphic=graphic, backdrop=backdrop, **common))
             continue
         src = Path(b.asset.uri)
         rel = Path("videos") / sl.video_id / f"{b.id}{src.suffix}"

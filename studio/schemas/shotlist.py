@@ -95,6 +95,8 @@ class GraphicComponent(str, Enum):
     route_map = "route_map"
     lower_third = "lower_third"
     number_callout = "number_callout"
+    # mechanism kit (v2.0): animated explanations rendered by Manim
+    mechanism = "mechanism"
 
 
 class Provenance(str, Enum):
@@ -116,7 +118,11 @@ def infer_provenance(component: str, props: dict) -> "Provenance | None":
     src = str(props.get("source") or "").lower()
     if component in RECREATED_COMPONENTS:
         return Provenance.recreated
-    if component not in DATA_COMPONENTS:
+    if component == "mechanism":
+        from .graphics import MechanismProps
+        if not MechanismProps.model_validate(props).has_figures():
+            return None  # a diagram of how something works, not data
+    elif component not in DATA_COMPONENTS:
         return None
     if any(h in src for h in HEDGE):
         return Provenance.illustrative

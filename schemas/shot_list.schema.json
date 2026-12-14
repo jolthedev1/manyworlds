@@ -765,7 +765,8 @@
         "ticker",
         "route_map",
         "lower_third",
-        "number_callout"
+        "number_callout",
+        "mechanism"
       ],
       "title": "GraphicComponent",
       "type": "string"

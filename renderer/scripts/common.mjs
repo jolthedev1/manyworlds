@@ -14,10 +14,12 @@ export const KIT_COMPONENTS = [
   'quote', 'comparison', 'map_pins', 'bullet_list',
   // v1.1
   'headline', 'document', 'news_card', 'ticker', 'route_map', 'lower_third', 'number_callout',
+  // v2: Manim-rendered mechanism clip (props.clip)
+  'mechanism',
 ];
 
 const SYNC_EVENTS = ['land', 'highlight', 'reveal', 'hit'];
-const MEDIA_PROP_KEYS = ['background_src', 'map_src'];
+const MEDIA_PROP_KEYS = ['background_src', 'map_src', 'clip'];
 
 /** Parse `positional... --flag value --bool` style args. */
 export function parseArgs(argv) {

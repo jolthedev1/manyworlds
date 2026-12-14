@@ -47,6 +47,10 @@ def check_tools() -> list[Check]:
     out.append(Check("tools", "depth model", OK if depth.is_file() else WARN,
                      "data/midas_small.onnx" if depth.is_file() else "missing: parallax moves fall back to flat pans",
                      "" if depth.is_file() else "see README Setup (MiDaS small, one download)"))
+    from .mechanism.render import available as mech_ok
+    out.append(Check("tools", "mechanism kit (Manim)", OK if mech_ok() else WARN,
+                     "manim importable" if mech_ok() else "missing: the director cannot use mechanism beats",
+                     "" if mech_ok() else "apt install libpango1.0-dev libcairo2-dev; pip install -e '.[mechanism]'"))
     for mod, why in (("cv2", "parallax, frame checks"), ("numpy", "everything"), ("pydantic", "schemas")):
         try:
             __import__(mod)

@@ -16,6 +16,7 @@ import {NewsCard} from './NewsCard';
 import {NumberCallout} from './NumberCallout';
 import {RouteMap} from './RouteMap';
 import {Ticker} from './Ticker';
+import {Mechanism} from './Mechanism';
 import {useTheme} from './theme';
 
 export {ThemeProvider, useTheme} from './theme';
@@ -44,6 +45,8 @@ export const KIT: Record<string, KitComponent> = {
   // v1.1 overlays (normally used in beat.graphic_overlays)
   lower_third: LowerThird,
   number_callout: NumberCallout,
+  // v2.0 mechanism kit (Manim clip under the shared header)
+  mechanism: Mechanism,
 };
 
 const Unknown: React.FC<{name: string}> = ({name}) => {

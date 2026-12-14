@@ -276,6 +276,82 @@ class NumberCalloutProps(_Props):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
+# ---------- mechanism kit (v2.0): animated explanations rendered by Manim ----------
+
+class MechNode(_Props):
+    id: str = Field(min_length=1, max_length=24)
+    label: str = Field(min_length=1, max_length=28)
+    value: str | None = Field(None, max_length=16, description="shown under the label, e.g. '$12bn'")
+
+
+class MechEdge(_Props):
+    from_: str = Field(alias="from")
+    to: str
+    label: str | None = Field(None, max_length=24, description="what moves: 'fares', 'jet fuel', '$4 per seat'")
+    weight: float = Field(1.0, gt=0, le=10, description="relative size of the flow: thicker line, more tokens")
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+
+class MechPart(_Props):
+    label: str = Field(min_length=1, max_length=28)
+    value: Num = Field(gt=0)
+    highlight: bool = False
+
+
+class MechCurve(_Props):
+    label: str = Field(min_length=1, max_length=16, description="'Demand', 'Supply'")
+    slope: Literal["up", "down"]
+    shift: float = Field(0.0, ge=-0.5, le=0.5, description="how far the curve moves (fraction of the axis); 0 = static")
+
+
+MECH_TEMPLATES = ("flow", "breakdown", "cycle", "transform", "curve_shift")
+
+
+class MechanismProps(_Sourced):
+    """How something works, animated: money or goods moving between parties (flow), a whole splitting
+    into its parts (breakdown), a reinforcing loop (cycle), an expression rearranging step by step
+    (transform), or curves shifting to a new equilibrium (curve_shift). The director fills a template
+    with data; it never writes animation code."""
+
+    template: Literal["flow", "breakdown", "cycle", "transform", "curve_shift"]
+    nodes: list[MechNode] = Field(default_factory=list, max_length=7, description="flow and cycle: the parties or stages")
+    edges: list[MechEdge] = Field(default_factory=list, max_length=10, description="flow: what moves between nodes")
+    whole_label: str | None = Field(None, max_length=32, description="breakdown: what is being split, e.g. 'One $100 ticket'")
+    unit: str | None = Field(None, max_length=6, description="breakdown: value prefix such as '$'")
+    parts: list[MechPart] = Field(default_factory=list, max_length=7, description="breakdown: the parts of the whole")
+    steps: list[str] = Field(default_factory=list, max_length=6, description="cycle: the stages, in order; transform: each "
+                             "line of the expression as it rearranges, e.g. 'Revenue - Costs = Profit'")
+    x_label: str | None = Field(None, max_length=16, description="curve_shift: e.g. 'Seats'")
+    y_label: str | None = Field(None, max_length=16, description="curve_shift: e.g. 'Price'")
+    curves: list[MechCurve] = Field(default_factory=list, max_length=3, description="curve_shift")
+
+    @model_validator(mode="after")
+    def _template_data(self) -> "MechanismProps":
+        t = self.template
+        if t == "flow":
+            ids = {n.id for n in self.nodes}
+            if len(self.nodes) < 2 or not self.edges:
+                raise ValueError("flow needs at least 2 nodes and 1 edge")
+            bad = [e for e in self.edges if e.from_ not in ids or e.to not in ids or e.from_ == e.to]
+            if bad:
+                raise ValueError(f"flow edges must join two different known nodes: {[(e.from_, e.to) for e in bad]}")
+        elif t == "breakdown" and (len(self.parts) < 2 or not self.whole_label):
+            raise ValueError("breakdown needs whole_label and at least 2 parts")
+        elif t == "cycle" and not 3 <= len(self.steps or self.nodes) <= 6:
+            raise ValueError("cycle needs 3-6 steps")
+        elif t == "transform" and len(self.steps) < 2:
+            raise ValueError("transform needs at least 2 steps")
+        elif t == "curve_shift" and (not self.curves or not any(c.shift for c in self.curves)):
+            raise ValueError("curve_shift needs at least one curve that shifts")
+        return self
+
+    def has_figures(self) -> bool:
+        """True when the template shows numbers (then it is held to the sourcing rules of data graphics)."""
+        import re
+        return bool(self.parts) or any(n.value and re.search(r"\d", n.value) for n in self.nodes) \
+            or any(e.label and re.search(r"\d", e.label) for e in self.edges)
+
+
 class GraphicLayer(str, Enum):
     card = "card"          # full-screen text card when on a flat background
     chart = "chart"        # data visual
@@ -300,6 +376,7 @@ PROPS: dict[str, tuple[type[_Props], GraphicLayer]] = {
     "route_map": (RouteMapProps, GraphicLayer.evidence),
     "lower_third": (LowerThirdProps, GraphicLayer.overlay),
     "number_callout": (NumberCalloutProps, GraphicLayer.overlay),
+    "mechanism": (MechanismProps, GraphicLayer.chart),
 }
 
 

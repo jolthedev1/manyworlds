@@ -49,6 +49,14 @@ SAMPLE: list[tuple[str, int, dict]] = [
         "kicker": "Collateral offered", "left": {"label": "Planes", "value": 0, "prefix": "", "caption": "Parked in the desert"},
         "right": {"label": "Miles", "value": 21.9, "prefix": "$", "suffix": "B", "caption": "Appraised value"},
         "verdict": "Lenders took the miles."}}),
+    ("mechanism", 180, {"component": "mechanism", "props": {
+        "kicker": "Follow the money", "title": "Where a $100 fare goes", "template": "flow",
+        "source": "Illustrative split", "nodes": [
+            {"id": "p", "label": "Passenger", "value": "$100"}, {"id": "a", "label": "Airline"},
+            {"id": "f", "label": "Fuel supplier", "value": "$25"}, {"id": "g", "label": "Airports & taxes", "value": "$18"}],
+        "edges": [{"from": "p", "to": "a", "label": "fare", "weight": 3},
+                  {"from": "a", "to": "f", "label": "jet fuel", "weight": 1.5},
+                  {"from": "a", "to": "g", "label": "fees", "weight": 1}]}}),
     ("quote", 105, {"component": "quote", "props": {
         "text": "An airline is a bank that happens to fly.",
         "author": "Line Item", "role": "a working summary"}}),
@@ -64,6 +72,11 @@ def board_plan(bible: ChannelBible, public_dir: Path, *, footage: Path | None = 
     for bid, frames, graphic in SAMPLE:
         g = json.loads(json.dumps(graphic).replace("{chapter}", chapter))
         validate_props(g["component"], g["props"])
+        if g["component"] == "mechanism":  # v2.0: the Manim clip under the shared header
+            from .mechanism.render import render_mechanism, theme_from
+            clip = render_mechanism(validate_props("mechanism", g["props"]), theme_from(bible), frames / FPS,
+                                    public_dir / "brand-board")
+            g["props"]["clip"] = clip.relative_to(public_dir).as_posix()
         beats.append(RenderBeat(id=bid, start_frame=t, duration_frames=frames, kind="graphic", graphic=g))
         t += frames
     if footage is not None:

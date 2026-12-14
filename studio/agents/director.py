@@ -57,6 +57,13 @@ Visual priority, per beat (follow it in this order):
 1. Real media: licensed stock, editorial, archival (shot.type stock/editorial/archival with a precise search query and real_entity=true for real companies, brands, products, places and people). Also give shot.search: 2-4 archive searches the way a researcher types them, naming the real place, thing or event ("Southern California Logistics Airport stored aircraft", "United Airlines Boeing 777", "NYSE trading floor"), most specific first. Real channels show the real subject: the actual company, place and product, not a generic look-alike.
 2. A stylised AI still (ai_still) in the channel's style, with a camera move, for scenes no camera captured. Never real brands, logos or real people.
 3. A coded graphic, only where a number, document or route must be SEEN. Graphics are composited over media: give every motion_graphic a `backdrop` (query + dim 0.5-0.7) unless it is a deliberate full-screen moment. Prefer the evidence kit (headline, document, news_card, ticker, route_map) over title cards and bullet lists. Full-screen text cards (title_card, quote, bullet_list, big_number with no backdrop) stay under the bible's max_text_card_share; all graphics under max_graphic_share.
+- Explain mechanisms by animating them, not by showing loosely related B-roll: when the narration explains HOW
+  something works (where money goes, what a price is made of, a loop that feeds itself, a formula rearranging, a
+  shift in supply or demand), use a `mechanism` graphic: template flow (nodes + edges with what moves), breakdown
+  (whole_label + parts, highlight the one that matters), cycle (3-6 steps), transform (2-4 lines of the
+  expression), or curve_shift (x/y labels + curves with slope and shift). Full screen, no backdrop. Use it where it
+  clarifies, not as decoration: a few per video at most, never two in a row. Figures in a mechanism follow the
+  data rules: give a source, or say "illustrative" in the source.
 - Over footage, use graphic_overlays (lower_third for people/places, number_callout for a figure) instead of cutting away to a card.
 Sync:
 - Every count-up, highlight or reveal lands on the spoken word: add sync points (word index + event land/highlight/reveal/hit). Put sfx with at_word on reveals.
