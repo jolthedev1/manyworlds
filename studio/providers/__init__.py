@@ -11,6 +11,7 @@ Prices for hosted models come from STUDIO_IMAGE_USD / STUDIO_VIDEO_USD_PER_S.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 from .base import (GeneratedMedia, ImageProvider, MusicProvider, ProviderNotConfigured, SpeechResult,
                    TTSProvider, VideoProvider)
@@ -51,8 +52,13 @@ def tts_provider(model: str | None = None) -> TTSProvider:
     if spec == "espeak":
         return EspeakTTS()
     if spec == "fish":
+        from .base import CachedTTS
         from .hosted import FishTTS
-        return FishTTS(os.environ.get("FISH_MODEL") or model or "s3-pro")
+        tts = FishTTS(os.environ.get("FISH_MODEL") or model or "s3-pro")
+        if os.environ.get("STUDIO_TTS_CACHE", "1") == "0":
+            return tts
+        root = os.environ.get("STUDIO_TTS_CACHE_DIR") or Path(__file__).resolve().parents[2] / "data" / "tts_cache"
+        return CachedTTS(tts, root)  # paid narration is never bought twice
     raise ValueError(f"unknown STUDIO_TTS {spec}")
 
 

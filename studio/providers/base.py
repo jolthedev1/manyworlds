@@ -70,3 +70,44 @@ class MusicProvider(ABC):
     @abstractmethod
     def bed(self, mood: str, seconds: float, out: Path, *, seed: int, intensity: float = 0.5) -> GeneratedMedia:
         """A music bed for `mood`, `seconds` long; `intensity` (0..1) picks a calmer or busier one."""
+
+
+class CachedTTS(TTSProvider):
+    """Reuses narration already paid for: a unit with the same provider, model, voice, text and direction
+    is copied from disk at no cost. A rerun after a crash, or a re-cut that keeps the script, never pays the
+    voice provider twice. Free test voices (espeak) are not cached."""
+
+    def __init__(self, inner: TTSProvider, root: Path):
+        self.inner, self.root = inner, Path(root)
+        self.name, self.model = inner.name, inner.model
+        self.test_only, self.returns_timestamps = inner.test_only, inner.returns_timestamps
+        self.supports_inline_tags = inner.supports_inline_tags
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.hits = self.misses = 0
+
+    def __getattr__(self, name):  # tagged(), estimate_usd() ... of the wrapped provider
+        return getattr(self.inner, name)
+
+    def _key(self, text: str, voice_id: str, direction: str) -> str:
+        import hashlib
+        return hashlib.sha256("\0".join([self.inner.name, self.inner.model, voice_id or "", direction, text]).encode()).hexdigest()[:32]
+
+    def synthesize(self, text: str, out: Path, *, voice_id: str, direction: str = "") -> SpeechResult:
+        import json
+        import shutil
+        k = self._key(text, voice_id, direction)
+        wav, meta = self.root / f"{k}.wav", self.root / f"{k}.json"
+        if wav.exists() and meta.exists():
+            m = json.loads(meta.read_text())
+            Path(out).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(wav, out)
+            self.hits += 1
+            return SpeechResult(path=Path(out), duration=m["duration"], cost_usd=0.0, provider=m["provider"],
+                                model=m["model"], words=[tuple(w) for w in m["words"]] if m.get("words") is not None else None)
+        self.misses += 1
+        res = self.inner.synthesize(text, out, voice_id=voice_id, direction=direction)
+        shutil.copy(res.path, wav.with_suffix(".tmp"))
+        wav.with_suffix(".tmp").replace(wav)
+        meta.write_text(json.dumps({"duration": res.duration, "provider": res.provider, "model": res.model,
+                                    "words": [list(w) for w in res.words] if res.words is not None else None}))
+        return res
