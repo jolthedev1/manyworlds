@@ -26,6 +26,22 @@ start-up (a shell export always wins). Nothing at run time depends on the Claude
 
 ## Run
 
+**A real video on your own machine** (keys in `.env`, see Setup):
+
+```bash
+python -m studio.doctor --live            # fix anything marked FAIL first
+# 1. pictures first: sources real footage and photos, writes the plan, no render (minutes, cents of model spend)
+python -m studio.backend fixtures/airlines_v2 --bible fixtures/channel_business.json --out runs/real --plan-only
+#    progress prints one line per beat; then open runs/real/videos/biz-0001/sourcing_contact.jpg:
+#    each beat's pick (source, licence, score) or why nothing qualified, with the nearest miss
+#    beats that lost their pictures to a rate limit are retried at the end of the run (STUDIO_DEFER_WAIT_S)
+#    footage you licensed yourself (Storyblocks): python -m studio.sourcing.brokered add ... (docs/STORYBLOCKS_LANE_B.md)
+# 2. the same command without --plan-only renders, runs QC and the critic (picks are reused from the library)
+python -m studio.backend fixtures/airlines_v2 --bible fixtures/channel_business.json --out runs/real
+```
+
+**Demos and fixtures:**
+
 ```bash
 # Back end on the hand-directed fixture (no keys needed; placeholder images, espeak voice)
 python -m studio.backend fixtures/airlines --bible fixtures/channel_business.json --out runs/airlines
