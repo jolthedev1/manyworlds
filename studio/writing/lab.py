@@ -274,14 +274,20 @@ def tighten(llm: LLM, bible: ChannelBible, d: ScriptDraft, target: int, *, video
     callbacks and buttons stay; restatement, scene-setting the picture already shows, and second examples go."""
     text, where = _numbered(d)
     have = words(d)
-    r = llm.structured(agent="writer.tighten", schema=PunchUp, video_id=video_id, effort="high",
+    # one pass cuts at most a third: halving a script in one go (seen live, 1,109 -> 578) cut the narrator's
+    # character lines and the set-ups callbacks depend on; a second pass can take the rest
+    target = max(target, round(have * 0.67))
+    # medium effort: choosing cuts is selection, and at high effort the model spent its whole allowance
+    # deliberating over a 68-line script (seen live: 32k tokens, no answer)
+    r = llm.structured(agent="writer.tighten", schema=PunchUp, video_id=video_id, effort="medium",
                        system=WRITER_SYSTEM.format(voice=voice_brief(bible)),
                        prompt=(f"Script (numbered lines), {have} words:\n{text}\n\nIt must come in at about {target} words "
                                f"(cut about {have - target}). Return line edits: new_text \"\" cuts the line, or a shorter "
                                "version of it. Cut in this order: lines that restate an earlier point; scene-setting the "
                                "picture will show anyway; a second example where one makes the point; asides that don't pay "
                                "off. Keep: the cold open's hook, every line a later callback depends on, the reveal, each "
-                               "section's final button, and the funniest lines. The story must still read as one piece."))
+                               "section's final button, and the funniest lines. The story must still read as one piece. Decide quickly: "
+                               "at most 40 edits, each 'why' in three words or fewer."))
     out = d.model_copy(deep=True)
     cut, n = set(), 0
     for e in r.edits:

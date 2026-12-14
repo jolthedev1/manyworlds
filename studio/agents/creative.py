@@ -18,7 +18,7 @@ from ..llm import LLM, dumps
 from ..schemas.channel import ChannelBible
 from ..schemas.creative import (ClaimVerdict, Dossier, FactCheckReport, IdeaCard, Outline, PackagingConcept, PairwiseVerdict,
                                 ScriptDraft)
-from ..schemas.voice import DirectedScript
+from ..schemas.voice import DirectedLine, DirectedScript, DirectedSection
 
 WEB_TOOLS = [
     {"type": "web_search_20260318", "name": "web_search", "max_uses": 12},
@@ -399,36 +399,60 @@ def fact_check(llm: LLM, d: ScriptDraft, dossier: Dossier, *, video_id: str) -> 
     return rep
 
 
+class _LineDirection(BaseModel):
+    line: int = Field(description="global line number, as numbered in the script")
+    direction: str = Field("", description="plain-language acting note, a few words")
+    pause_after: float = Field(0.25, ge=0.0, le=3.0)
+    emphasis: list[str] = Field(default_factory=list, description="words from this line to stress")
+
+
+class _SectionDirection(BaseModel):
+    id: str
+    delivery: str = Field("", description="a few words, sent to the TTS as an inline tag")
+
+
+class VoiceDirection(BaseModel):
+    sections: list[_SectionDirection] = Field(default_factory=list)
+    lines: list[_LineDirection] = Field(default_factory=list)
+
+
 def direct_voice(llm: LLM, d: ScriptDraft, bible: ChannelBible, *, video_id: str) -> DirectedScript:
-    ds = llm.structured(
-        agent="voice_director", schema=DirectedScript, video_id=video_id,
-        system=("You direct a narrator. Keep the script's words exactly; add plain-language acting notes, pauses "
+    """The voice director returns notes by line number; the directed script is built here from the draft's own
+    words, so direction can never change what is said (asking the model to copy the script back failed live
+    on a 68-line script: one changed word and the whole run stopped)."""
+    numbered, k = [], 0
+    for sec in d.sections:
+        note = f" writer's note: {sec.delivery}" if sec.delivery else ""
+        numbered.append(f"[section {sec.id}{f' ({sec.stage.value})' if sec.stage else ''}]{note}")
+        for ln in sec.lines:
+            numbered.append(f"{k}: {ln.text}")
+            k += 1
+    vd = llm.structured(
+        agent="voice_director", schema=VoiceDirection, video_id=video_id,
+        system=("You direct a narrator. For each line give a plain-language acting note, the pause after it "
                 "(0.2-1.2 s; up to 2.5 s for a deliberate silence before or after a reveal) and the words to stress. "
                 "Give every section a delivery note (it becomes an inline tag for the TTS, so keep it to a few words, "
-                "e.g. 'urgent, low', 'quiet, ominous', 'wry'). Vary delivery by section; reveals get space. Copy each "
-                "line's visual_cue through unchanged."),
-        prompt=(f"Narrator persona: {bible.narrator_persona}\nDelivery: {bible.delivery_direction}\n"
-                f"Pronunciations: {dumps(bible.pronunciations)}\n\nScript:\n{dumps(d)}\n\n"
-                f"Return the directed script. video_id='{video_id}', channel='{bible.id}', title='{d.title}', "
-                f"voice_id='{bible.voice_id}'. One line per sentence or short sentence pair."),
+                "e.g. 'urgent, low', 'quiet, ominous', 'wry'). Vary delivery by section; reveals get space. Refer to "
+                "lines by number; never rewrite them."),
+        prompt=(f"Narrator persona: {bible.narrator_persona}\nDelivery: {bible.delivery_direction}\n\n"
+                f"Script (numbered lines):\n" + "\n".join(numbered)),
     )
-    if ds.plain_text().split() != d.text().split():
-        raise ValueError("voice director changed the script's words")
-    # backstop: visual cues travel with the words even if the model dropped them
-    cues = [(ln.text.split(), ln.visual_cue) for sec in d.sections for ln in sec.lines if ln.visual_cue]
-    words = ds.plain_text().split()
-    pos, starts = 0, []
-    for ln in ds.all_lines():
-        starts.append(pos)
-        pos += len(ln.text.split())
-    wpos = 0
-    for toks, cue in cues:
-        for k in range(wpos, len(words) - len(toks) + 1):
-            if words[k:k + len(toks)] == toks:
-                wpos = k + len(toks)
-                idx = max(i for i, st in enumerate(starts) if st <= k)
-                line = ds.all_lines()[idx]
-                if not line.visual_cue:
-                    line.visual_cue = cue
-                break
-    return ds
+    by_line = {x.line: x for x in vd.lines}
+    by_sec = {x.id: x.delivery for x in vd.sections}
+    sections, k = [], 0
+    for sec in d.sections:
+        lines = []
+        for ln in sec.lines:
+            x = by_line.get(k)
+            words = set(re.findall(r"[\w'$%.-]+", ln.text.lower()))
+            lines.append(DirectedLine(text=ln.text, visual_cue=ln.visual_cue,
+                                      direction=x.direction if x else "",
+                                      pause_after=x.pause_after if x else 0.25,
+                                      emphasis=[w for w in (x.emphasis if x else []) if w.lower() in words]))
+            k += 1
+        if lines:
+            sections.append(DirectedSection(id=sec.id, title=sec.title, lines=lines,
+                                            delivery=by_sec.get(sec.id) or sec.delivery[:60],
+                                            stage=sec.stage.value if sec.stage else None))
+    return DirectedScript(video_id=video_id, channel=bible.id, title=d.title, voice_id=bible.voice_id,
+                          sections=sections)

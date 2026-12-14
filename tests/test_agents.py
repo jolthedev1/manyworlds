@@ -78,14 +78,19 @@ def test_fact_check_backstop_catches_unknown_claim_ids():
     assert not rep.passed and rep.verdicts[-1].verdict == "needs_source"
 
 
-def test_direct_voice_must_keep_words():
+def test_direct_voice_cannot_change_the_words():
     d = draft("A")
-    ds = {"video_id": "v", "channel": BIBLE.id, "title": "T", "voice_id": "x",
-          "sections": [{"id": "s1", "title": "Open", "lines": [{"text": "United borrowed billions."}]}]}
-    with pytest.raises(ValueError):
-        creative.direct_voice(FakeLLM({"voice_director": [ds]}), d, BIBLE, video_id="v")
-    ds["sections"][0]["lines"][0]["text"] = d.text()
-    assert creative.direct_voice(FakeLLM({"voice_director": [ds]}), d, BIBLE, video_id="v").plain_text() == d.text()
+    notes = {"sections": [{"id": d.sections[0].id, "delivery": "wry"}],
+             "lines": [{"line": 0, "direction": "flat", "pause_after": 0.8, "emphasis": ["billion", "not-in-line"]},
+                       {"line": 99, "direction": "ignored"}]}
+    llm = FakeLLM({"voice_director": [notes]})
+    ds = creative.direct_voice(llm, d, BIBLE, video_id="v")
+    assert ds.plain_text().split() == d.text().split()          # built from the draft, not copied back
+    first = ds.all_lines()[0]
+    assert first.direction == "flat" and first.pause_after == 0.8
+    assert first.emphasis == ["billion"]                       # stress only words the line has
+    assert ds.sections[0].delivery == "wry" and ds.voice_id == BIBLE.voice_id
+    assert "0: " in llm.calls[0]["prompt"]                      # the director sees numbered lines
 
 
 def test_director_resolves_timing_and_judge_picks():

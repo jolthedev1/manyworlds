@@ -56,9 +56,8 @@ def fake(fact_check_passes=True, first_outline=None):
         "writer.draft": [draft("d1"), draft("d2"), draft("d3"), draft("d1r1")],
         "script_editor": [review, review],
         "fact_checker": [fc_ok] if fact_check_passes else [fc_fail, fc_ok],
-        "voice_director": [{"video_id": "v1", "channel": BIBLE.id, "title": "T", "voice_id": "x",
-                            "sections": [{"id": "s1", "title": "Open", "delivery": "urgent, low",
-                                          "lines": [{"text": "Fact one is true."}]}]}],
+        "voice_director": [{"sections": [{"id": "s1", "delivery": "urgent, low"}],
+                            "lines": [{"line": 0, "direction": "steady"}]}],
     }
     for c in creative.SCRIPT_CRITERIA:
         resp[f"judge.{c}"] = [v() for _ in range(3)]
