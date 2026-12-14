@@ -110,6 +110,61 @@
           },
           "title": "Rules",
           "type": "array"
+        },
+        "treatment": {
+          "default": "overlay",
+          "description": "overlay | paper_strip",
+          "title": "Treatment",
+          "type": "string"
+        },
+        "paper": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paper"
+        },
+        "ink": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ink"
+        },
+        "pen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pen"
+        },
+        "mark": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "channel name for the corner mark; None = no mark",
+          "title": "Mark"
         }
       },
       "required": [

@@ -83,7 +83,11 @@ def _text(base: Path, c: ThumbConcept, grammar: ThumbnailGrammar, out: Path, sid
     if not c.thumbnail_text.strip():
         Image.open(base).convert("RGB").save(out, quality=92)
         return None
-    hl = max(c.thumbnail_text.split(), key=len)
+    words = c.thumbnail_text.split()
+    hl = next((w for w in words if vd.parse_number(w) is not None), max(words, key=len))
+    if grammar.treatment == "paper_strip":  # v1.9 brand
+        from .brand import paper_strip
+        return paper_strip(base, c.thumbnail_text, grammar, out, highlight=hl, side=side)
     return render_thumbnail(base, c.thumbnail_text, grammar, out, highlight=hl, side=side)
 
 
@@ -115,6 +119,12 @@ def typographic(c: ThumbConcept, grammar: ThumbnailGrammar, out: Path) -> Path:
             y += int(size * 1.02)
     # a single rule in the highlight colour anchors the block (the property's one graphic device)
     d.rectangle([int(W * 0.075), int(H * 0.90), int(W * 0.075) + 140, int(H * 0.90) + 12], fill=_rgb(grammar.highlight_colour))
+    if grammar.mark:  # v1.9 brand: the channel mark on every thumbnail
+        from .brand import mark
+        rgba = img.convert("RGBA")
+        mark(rgba, grammar.mark, _rgb(grammar.ink or grammar.text_colour), _rgb(grammar.pen or grammar.highlight_colour),
+             paper=_rgb(grammar.paper or grammar.ground))
+        img = rgba.convert("RGB")
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, quality=92)
     return out

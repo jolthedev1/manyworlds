@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, useCurrentFrame} from 'remotion';
 import {Beat} from './beats/Beat';
 import {Captions, WordCaptions} from './beats/Captions';
 import {EmphasisCaptions} from './beats/Emphasis';
@@ -8,11 +8,12 @@ import {KitGraphic} from './kit';
 import {ProvenanceTag} from './kit/Provenance';
 import {FastGrain, resolveSrc} from './kit/common';
 import {BeatContextProvider} from './kit/sync';
+import {ChannelBug} from './kit/Brand';
 import {loadVendoredFonts} from './kit/fonts';
 
 loadVendoredFonts();
 import {ResolvedTexture, ThemeProvider} from './kit/theme';
-import {RenderPlan} from './types';
+import {RenderBeat, RenderPlan} from './types';
 
 /**
  * v1.1 finishing layer. A plan with `texture` (or schema_version "1.1", which implies the
@@ -31,6 +32,19 @@ export const resolveTexture = (plan: RenderPlan): ResolvedTexture | null => {
     drift: t.drift ?? true,
     motion_blur: t.motion_blur ?? true,
   };
+};
+
+/** v1.9: true while a full-screen graphic sits on the brand's paper page. */
+export const onPaperAt = (plan: RenderPlan, beats: RenderBeat[], frame: number): boolean => {
+  if (plan.brand?.card !== 'paper') return false;
+  const b = beats.find((x) => frame >= x.start_frame && frame < x.start_frame + x.duration_frames);
+  return Boolean(b && b.kind === 'graphic' && !b.backdrop?.src);
+};
+
+/** The global vignette, kept off the paper page (a dark falloff makes paper look dirty). */
+const PictureVignette: React.FC<{strength: number; plan: RenderPlan; beats: RenderBeat[]}> = ({strength, plan, beats}) => {
+  const frame = useCurrentFrame();
+  return <VignetteLayer strength={onPaperAt(plan, beats, frame) ? 0 : strength} />;
 };
 
 const VignetteLayer: React.FC<{strength: number}> = ({strength}) =>
@@ -54,6 +68,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
       captionSafe={showCaptions}
       texture={texture}
       graphics={plan.graphics}
+      brand={plan.brand ?? null}
     >
       <AbsoluteFill style={{backgroundColor: '#000'}}>
         {/* Pictures */}
@@ -69,7 +84,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
         ))}
 
         {/* v1.1 texture: vignette sits on the picture, under every text layer */}
-        {texture ? <VignetteLayer strength={texture.vignette} /> : null}
+        {texture ? <PictureVignette strength={texture.vignette} plan={plan} beats={beats} /> : null}
 
         {/* Overlays and credits, above every picture */}
         {beats.map((beat) =>
@@ -123,6 +138,9 @@ export const Video: React.FC<RenderPlan> = (plan) => {
 
         {/* v1.1 texture: animated grain over the whole picture, under the captions */}
         {texture && texture.grain > 0 ? <FastGrain opacity={texture.grain} /> : null}
+
+        {/* v1.9 channel mark, under captions, over the picture */}
+        {plan.brand?.bug !== false && plan.brand ? <ChannelBug beats={beats} /> : null}
 
         {/* v1.2 editorial emphasis: styled type for a key number or reveal, never over full subtitles */}
         {!showCaptions && plan.emphasis?.length ? (

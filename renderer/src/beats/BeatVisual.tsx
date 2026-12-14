@@ -4,7 +4,7 @@ import {KitGraphic} from '../kit';
 import {ProvenanceTag} from '../kit/Provenance';
 import {alpha, luminance, resolveSrc} from '../kit/common';
 import {BeatContextProvider, useSync} from '../kit/sync';
-import {useTheme} from '../kit/theme';
+import {PaperTheme, useTheme} from '../kit/theme';
 import {RenderBackdrop, RenderBeat} from '../types';
 import {CameraMove, StillDrift} from './Camera';
 
@@ -90,7 +90,14 @@ export const BeatVisual: React.FC<{beat: RenderBeat}> = ({beat}) => {
     ) : (
       <AbsoluteFill>
         {backdrop ? <BackdropMedia backdrop={backdrop} seed={beat.id} duration={duration} /> : null}
-        <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
+        {backdrop ? (
+          <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
+        ) : (
+          // v1.9: a full-screen graphic sits on the brand's page (a no-op without a paper brand)
+          <PaperTheme>
+            <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
+          </PaperTheme>
+        )}
         <ProvenanceTag provenance={beat.graphic.provenance} />
       </AbsoluteFill>
     );

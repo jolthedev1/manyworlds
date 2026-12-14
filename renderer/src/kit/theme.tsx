@@ -1,6 +1,6 @@
 import React, {createContext, useContext} from 'react';
 import {useVideoConfig} from 'remotion';
-import {DEFAULT_PALETTE, DEFAULT_TYPOGRAPHY, Palette, RenderGraphics, RenderTexture, Typography} from '../types';
+import {DEFAULT_PALETTE, DEFAULT_TYPOGRAPHY, Palette, RenderBrand, RenderGraphics, RenderTexture, Typography} from '../types';
 
 /** v1.2 graphics treatment as multipliers on the kit's authored values (1 = kit default). */
 export type GraphicsScale = {line: number; radius: number; labels: boolean};
@@ -24,6 +24,10 @@ type ThemeValue = {
   /** v1.1 global finishing layer, or null (1.0 look: each kit card has its own grain). */
   texture: ResolvedTexture | null;
   g: GraphicsScale;
+  /** v1.9 channel identity, or null (neutral kit). */
+  brand: RenderBrand | null;
+  /** True inside a full-screen graphic drawn on the brand's paper card. */
+  paper: boolean;
 };
 
 const ThemeContext = createContext<ThemeValue>({
@@ -32,6 +36,8 @@ const ThemeContext = createContext<ThemeValue>({
   captionSafe: false,
   texture: null,
   g: DEFAULT_G,
+  brand: null,
+  paper: false,
 });
 
 export const ThemeProvider: React.FC<{
@@ -41,14 +47,17 @@ export const ThemeProvider: React.FC<{
   captionSafe?: boolean;
   texture?: ResolvedTexture | null;
   graphics?: RenderGraphics | null;
+  brand?: RenderBrand | null;
   children: React.ReactNode;
-}> = ({palette, typography, captionSafe = false, texture = null, graphics = null, children}) => {
+}> = ({palette, typography, captionSafe = false, texture = null, graphics = null, brand = null, children}) => {
   const value: ThemeValue = {
     palette: {...DEFAULT_PALETTE, ...(palette ?? {})},
     type: {...DEFAULT_TYPOGRAPHY, ...(typography ?? {})},
     captionSafe,
     texture,
     g: resolveGraphics(graphics),
+    brand: brand ?? null,
+    paper: false,
   };
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
@@ -64,4 +73,40 @@ export const useTheme = () => {
   // Lowest y (in 1080-reference units) that kit content may use.
   const bottom = ctx.captionSafe ? 840 : 970;
   return {...ctx, u, width, height, fps, bottom};
+};
+
+/** The brand's paper colours with defaults. */
+export const paperColours = (brand: RenderBrand | null) => ({
+  paper: brand?.paper?.paper ?? '#EEE8DC',
+  surface: brand?.paper?.surface ?? '#F6F2EA',
+  ink: brand?.paper?.ink ?? '#17191E',
+  muted: brand?.paper?.muted ?? '#6E6A62',
+  rule: brand?.paper?.rule ?? '#CFC6B4',
+  margin: brand?.paper?.margin ?? brand?.pen ?? '#D8452B',
+});
+
+/**
+ * v1.9: a full-screen graphic on a brand with `card: "paper"` is drawn on the paper page: the
+ * palette is re-pointed (background = paper, text = ink, accent = pen) so every kit component
+ * follows without knowing about brands. Over footage (backdrop/overlays) nothing changes.
+ */
+export const PaperTheme: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const ctx = useContext(ThemeContext);
+  if (!ctx.brand || ctx.brand.card !== 'paper') return <>{children}</>;
+  const c = paperColours(ctx.brand);
+  const pen = ctx.brand.pen ?? c.margin;
+  const value: ThemeValue = {
+    ...ctx,
+    paper: true,
+    palette: {
+      ...ctx.palette,
+      background: c.paper,
+      surface: c.surface,
+      text: c.ink,
+      muted: c.muted,
+      accent: pen,
+      negative: pen,
+    },
+  };
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };

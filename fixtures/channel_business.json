@@ -1,6 +1,6 @@
 {
   "id": "business-trial",
-  "name": "Working title: Business Trial Channel",
+  "name": "Line Item",
   "niche": "business and strategy: how industries and companies actually make money",
   "angle": "Every episode finds the business hiding inside a familiar one (the bank inside the airline, the landlord inside the fast-food chain) and proves it with filings and numbers.",
   "narrator_persona": "A calm, dry analyst who enjoys the reveal; never hypes, never sneers.",
@@ -145,6 +145,49 @@
       "A 27-year-old analyst who watches business YouTube at 1.25x on the train. Leaves the moment a line explains something they already know or the narrator sounds like a press release.",
       "A curious 40-year-old with no finance background. Stays for people and stakes; leaves when it turns into numbers without a reason to care.",
       "A sceptical 19-year-old who has seen a hundred 'the hidden business of X' videos. Wants the angle nobody else has and a narrator with a personality; leaves at the first cliche."
+    ]
+  },
+  "palette": {
+    "background": "#121418",
+    "surface": "#1C1F24",
+    "text": "#F4EFE4",
+    "muted": "#A49E92",
+    "accent": "#E0532F",
+    "accent_2": "#3F8F7C",
+    "negative": "#E0532F"
+  },
+  "typography": {
+    "heading": "'Libre Franklin', 'Helvetica Neue', Inter, Arial, sans-serif",
+    "body": "'Libre Franklin', 'Helvetica Neue', Inter, Arial, sans-serif",
+    "numeric": "'DM Mono', 'JetBrains Mono', 'Courier New', monospace",
+    "heading_weight": 700,
+    "heading_tracking": "-0.025em"
+  },
+  "brand": {
+    "name": "Line Item",
+    "tagline": "The business behind the business, read from the filings.",
+    "concept": "The analyst's desk: every graphic is a page from a credit analyst's pad (warm paper, ink type, ledger rules, a red margin) and a red pen circles the one number that matters. Footage stays cinematic; the page is where the receipts live.",
+    "card": "paper",
+    "paper": {
+      "paper": "#EEE8DC",
+      "surface": "#F6F2EA",
+      "ink": "#17191E",
+      "muted": "#6E6A62",
+      "rule": "#CFC6B4",
+      "margin": "#D8452B"
+    },
+    "pen": "#D8452B",
+    "pen_marks": true,
+    "hand_font": "'Patrick Hand', cursive",
+    "bug": true,
+    "bug_corner": "top_right",
+    "chapter_label": "Item",
+    "thumbnail_rules": [
+      "one real subject photo, cut out or full-bleed, on the left 55%",
+      "a torn paper strip carries at most 3 ink words; the key number circled in red pen",
+      "the Line Item tick mark in the top-left corner, always",
+      "palette: paper, ink and pen red only; no other text colours",
+      "no arrows, emoji or shocked faces"
     ]
   }
 }

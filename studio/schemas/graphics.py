@@ -28,6 +28,8 @@ class _Header(_Props):
 
 class _Sourced(_Header):
     source: str | None = None
+    pen_note: str | None = Field(None, max_length=40, description="v1.9: short handwritten note by the pen mark "
+                                 "on the key figure (brands with pen marks only)")
 
 
 # ---------- original kit ----------
@@ -51,6 +53,7 @@ class BigNumberProps(_Props):
     context: str | None = None
     source: str | None = None
     tone: Tone | None = None
+    pen_note: str | None = Field(None, max_length=40, description="v1.9: handwritten note by the pen mark")
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 

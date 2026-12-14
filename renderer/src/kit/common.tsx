@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
 } from 'remotion';
 import {useTransparent} from './sync';
-import {useTheme} from './theme';
+import {paperColours, useTheme} from './theme';
 
 // ---------------------------------------------------------------- helpers
 
@@ -299,10 +299,11 @@ export const Backdrop: React.FC<{
   duration: number;
   children: React.ReactNode;
 }> = ({image, imageOpacity = 0.35, lift = {x: 50, y: 42}, duration, children}) => {
-  const {palette, texture} = useTheme();
+  const {palette, texture, paper} = useTheme();
   const transparent = useTransparent();
   const frame = useCurrentFrame();
   const drift = interpolate(frame, [0, Math.max(1, duration)], [1.04, 1.1]);
+  if (paper && !transparent) return <PaperPage duration={duration}>{children}</PaperPage>;
   if (transparent) {
     return (
       <AbsoluteFill style={{overflow: 'hidden'}}>
@@ -521,5 +522,195 @@ export const FastGrain: React.FC<{opacity: number}> = ({opacity}) => {
         imageRendering: 'pixelated',
       }}
     />
+  );
+};
+
+// ---------------------------------------------------------------- v1.9 brand: paper page + pen
+
+/**
+ * The brand's paper page: warm stock, ledger rules, a red margin line, fibre grain and a soft
+ * warm falloff at the edges. Static apart from a very slow drift of the rules (the page breathes,
+ * it never swims).
+ */
+export const PaperPage: React.FC<{duration: number; children: React.ReactNode}> = ({duration, children}) => {
+  const {brand, u, width, height} = useTheme();
+  const frame = useCurrentFrame();
+  const c = paperColours(brand);
+  const shift = interpolate(frame, [0, Math.max(1, duration)], [0, -10]) * u;
+  const step = 54 * u;
+  const rules = Math.ceil(height / step) + 2;
+  const marginX = 150 * u;
+  return (
+    <AbsoluteFill style={{backgroundColor: c.paper, overflow: 'hidden'}}>
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse 70% 70% at 48% 42%, ${alpha(c.surface, 0.9)} 0%, ${alpha(c.paper, 0)} 72%)`,
+        }}
+      />
+      <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
+        {Array.from({length: rules}).map((_, i) => (
+          <line key={i} x1={0} x2={width} y1={i * step + shift + 30 * u} y2={i * step + shift + 30 * u}
+            stroke={alpha(c.rule, 0.55)} strokeWidth={1.2 * u} />
+        ))}
+        <line x1={marginX} x2={marginX} y1={0} y2={height} stroke={alpha(c.margin, 0.55)} strokeWidth={2 * u} />
+        <line x1={marginX + 7 * u} x2={marginX + 7 * u} y1={0} y2={height} stroke={alpha(c.margin, 0.35)} strokeWidth={1.2 * u} />
+      </svg>
+      {children}
+      <AbsoluteFill
+        style={{
+          pointerEvents: 'none',
+          background: `radial-gradient(ellipse 85% 80% at 50% 48%, rgba(70,50,20,0) 60%, rgba(70,50,20,0.16) 100%)`,
+        }}
+      />
+      <Grain opacity={0.1} />
+    </AbsoluteFill>
+  );
+};
+
+/** Deterministic wobble so every pen mark looks hand-drawn but renders identically each time. */
+const wob = (seed: number, i: number) => {
+  const x = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453;
+  return x - Math.floor(x) - 0.5;
+};
+
+/** True when the brand wants pen marks on this (paper) graphic. */
+export const usePen = (): {on: boolean; colour: string; font: string} => {
+  const {brand, paper} = useTheme();
+  const on = Boolean(brand && paper && brand.pen_marks !== false);
+  return {on, colour: brand?.pen ?? '#D8452B', font: brand?.hand_font ?? "'Patrick Hand', cursive"};
+};
+
+/**
+ * A hand-drawn ellipse that draws itself around a figure (SVG units of the 1920x1080 viewBox).
+ * About 1.15 turns, the overshoot crossing the start like a real pen circle.
+ */
+export const PenCircle: React.FC<{cx: number; cy: number; rx: number; ry: number; delay: number; seed?: number;
+  colour?: string; width?: number; scaleFree?: boolean}> = ({cx, cy, rx, ry, delay, seed = 3, colour, width = 5, scaleFree}) => {
+  const frame = useCurrentFrame();
+  const pen = usePen();
+  const clipId = useSafeId('penc');
+  const p = progress(frame, delay, 16, easeInOut);
+  if (p <= 0) return null;
+  const n = 48;
+  const turns = 1.15;
+  const start = -2.2 + wob(seed, 0) * 0.4;
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = start + (i / n) * turns * Math.PI * 2;
+    const r = 1 + wob(seed, i) * 0.05 + (i / n) * 0.06;
+    pts.push([cx + Math.cos(t) * rx * r, cy + Math.sin(t) * ry * r * (1 + wob(seed, i + 99) * 0.03)]);
+  }
+  if (scaleFree) {
+    // Non-uniformly scaled box (HTML PenMark): dash lengths are unreliable there, so the full
+    // stroke is revealed by a growing pie wedge instead.
+    const sweep = Math.min(Math.PI * 2 + 0.01, p * turns * Math.PI * 2);
+    const R = Math.max(rx, ry) * 3;
+    const wedge: [number, number][] = [[cx, cy]];
+    for (let a = 0; a <= sweep; a += 0.12) wedge.push([cx + Math.cos(start + a) * R, cy + Math.sin(start + a) * R]);
+    wedge.push([cx + Math.cos(start + sweep) * R, cy + Math.sin(start + sweep) * R]);
+    return (
+      <g>
+        <clipPath id={clipId}><path d={`${pathFrom(wedge)} Z`} /></clipPath>
+        <path d={pathFrom(pts)} fill="none" stroke={colour ?? pen.colour} strokeWidth={width} strokeLinecap="round"
+          strokeLinejoin="round" opacity={0.92} vectorEffect="non-scaling-stroke" clipPath={`url(#${clipId})`} />
+      </g>
+    );
+  }
+  return (
+    <path d={pathFrom(pts)} fill="none" stroke={colour ?? pen.colour} strokeWidth={width} strokeLinecap="round"
+      strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} opacity={0.92} />
+  );
+};
+
+/** A quick hand underline (slightly rising, slightly bowed) under a figure. */
+export const PenUnderline: React.FC<{x0: number; x1: number; y: number; delay: number; seed?: number; colour?: string;
+  width?: number; scaleFree?: boolean; bow?: number}> = ({x0, x1, y, delay, seed = 5, colour, width = 6, scaleFree, bow = 1}) => {
+  const frame = useCurrentFrame();
+  const pen = usePen();
+  const clipId = useSafeId('penu');
+  const p = progress(frame, delay, 10, easeOut);
+  if (p <= 0) return null;
+  const n = 16;
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= n; i++) {
+    const f = i / n;
+    pts.push([x0 + (x1 - x0) * f, y + (-f * 8 + Math.sin(f * Math.PI) * 6 + wob(seed, i) * 2.5) * bow]);
+  }
+  if (scaleFree) {
+    const reveal = x0 - 4 + (x1 - x0 + 8) * p;
+    return (
+      <g>
+        <clipPath id={clipId}><rect x={Math.min(x0, x1) - 50} y={y - 200} width={reveal - Math.min(x0, x1) + 50} height={400} /></clipPath>
+        <path d={pathFrom(pts)} fill="none" stroke={colour ?? pen.colour} strokeWidth={width} strokeLinecap="round"
+          opacity={0.92} vectorEffect="non-scaling-stroke" clipPath={`url(#${clipId})`} />
+      </g>
+    );
+  }
+  return (
+    <path d={pathFrom(pts)} fill="none" stroke={colour ?? pen.colour} strokeWidth={width} strokeLinecap="round"
+      pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} opacity={0.92} />
+  );
+};
+
+/** A short handwritten note beside a pen mark, written in after the mark lands. */
+export const PenNote: React.FC<{x: number; y: number; text?: string | null; delay: number; anchor?: 'start' | 'end';
+  rotate?: number; size?: number}> = ({x, y, text, delay, anchor = 'start', rotate = -4, size = 46}) => {
+  const frame = useCurrentFrame();
+  const pen = usePen();
+  if (!text || !pen.on) return null;
+  const chars = text.length;
+  const p = progress(frame, delay, Math.max(8, chars * 1.1), (t) => t);
+  const shown = text.slice(0, Math.ceil(chars * p));
+  return (
+    <text x={x} y={y} textAnchor={anchor} fontFamily={pen.font} fontSize={size} fill={pen.colour}
+      transform={`rotate(${rotate} ${x} ${y})`} opacity={p > 0 ? 0.95 : 0}>
+      {shown}
+    </text>
+  );
+};
+
+/**
+ * Pen mark around (circle) or under (underline) an HTML figure, plus an optional handwritten note
+ * to its right. A plain pass-through when the brand has no pen marks or the graphic is not on paper.
+ */
+export const PenMark: React.FC<{
+  kind?: 'circle' | 'underline';
+  delay: number;
+  seed?: number;
+  note?: string | null;
+  noteSize?: number;
+  /** right of the figure (default) or under it, for figures near the frame's right edge */
+  noteSide?: 'right' | 'below';
+  children: React.ReactNode;
+}> = ({kind = 'circle', delay, seed = 7, note, noteSize = 44, noteSide = 'right', children}) => {
+  const frame = useCurrentFrame();
+  const {u} = useTheme();
+  const pen = usePen();
+  if (!pen.on) return <>{children}</>;
+  const noteP = progress(frame, delay + 14, Math.max(8, (note?.length ?? 0) * 1.1), (t) => t);
+  const shown = note ? note.slice(0, Math.ceil(note.length * noteP)) : '';
+  return (
+    <span style={{position: 'relative', display: 'inline-block'}}>
+      {children}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"
+        style={{position: 'absolute', left: '-13%', top: kind === 'circle' ? '-26%' : '0%', width: '126%',
+          height: kind === 'circle' ? '152%' : '112%', overflow: 'visible', pointerEvents: 'none'}}>
+        {kind === 'circle' ? (
+          <PenCircle cx={50} cy={50} rx={48} ry={46} delay={delay} seed={seed} width={5.5 * u} scaleFree />
+        ) : (
+          <PenUnderline x0={8} x1={94} y={96} delay={delay} seed={seed} width={7 * u} scaleFree bow={0.6} />
+        )}
+      </svg>
+      {note ? (
+        <span style={{position: 'absolute', ...(noteSide === 'below'
+          ? {left: '-6%', top: kind === 'circle' ? '135%' : '125%'}
+          : {left: '112%', top: kind === 'circle' ? '-30%' : '-10%'}), whiteSpace: 'nowrap',
+          fontFamily: pen.font, fontSize: noteSize * u, color: pen.colour, transform: 'rotate(-5deg)',
+          transformOrigin: 'left center', letterSpacing: 0, fontWeight: 400, lineHeight: 1, textAlign: 'left',
+          fontVariantNumeric: 'normal'}}>
+          {shown}
+        </span>
+      ) : null}
+    </span>
   );
 };

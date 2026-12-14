@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from .channel import Palette, Typography
+from .channel import Brand, Palette, Typography
 
 
 class RenderCamera(BaseModel):
@@ -149,4 +149,5 @@ class RenderPlan(BaseModel):
     emphasis: list[RenderEmphasis] = Field(default_factory=list, description="v1.2: editorial emphasis type events")
     graphics: RenderGraphics = Field(default_factory=RenderGraphics, description="v1.2: graphics treatment")
     texture: RenderTexture = Field(default_factory=RenderTexture)
+    brand: Brand | None = Field(None, description="v1.9: channel identity kit (paper cards, pen marks, corner mark)")
     audio: list[RenderAudio] = Field(default_factory=list, description="usually one pre-mixed track")

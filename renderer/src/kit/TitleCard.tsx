@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {Backdrop, Kicker, Rise, Rule, WordReveal, str} from './common';
+import {Backdrop, Kicker, PenMark, Rise, Rule, WordReveal, str, usePen} from './common';
 import {useTheme} from './theme';
 
 export type TitleCardProps = {
@@ -15,8 +15,12 @@ export const TitleCard: React.FC<{props: TitleCardProps; duration: number}> = ({
   props,
   duration,
 }) => {
-  const {palette, type, u} = useTheme();
+  const {palette, type, u, brand, paper} = useTheme();
+  const pen = usePen();
   const title = str(props.title, 'Untitled');
+  // v1.9: on a paper brand, "ITEM 02" becomes the channel's chapter mark: a big ledger number, circled.
+  const label = (brand?.chapter_label ?? '').trim();
+  const m = paper && label ? new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+(\\d{1,3})\\s*$`, 'i').exec(str(props.kicker)) : null;
   const align = props.align === 'left' ? 'left' : 'center';
   const long = title.length > 38;
   const fontSize = (long ? 92 : 124) * u;
@@ -31,7 +35,18 @@ export const TitleCard: React.FC<{props: TitleCardProps; duration: number}> = ({
           textAlign: align,
         }}
       >
-        {props.kicker ? <Kicker text={props.kicker} delay={2} /> : null}
+        {m ? (
+          <Rise delay={0} distance={14}>
+            <div style={{display: 'flex', alignItems: 'baseline', gap: 26 * u, marginBottom: 6 * u}}>
+              <div style={{fontFamily: type.body, fontWeight: 700, fontSize: 26 * u, letterSpacing: '0.24em',
+                textTransform: 'uppercase', color: palette.muted}}>{label}</div>
+              <div style={{fontFamily: type.numeric, fontWeight: 500, fontSize: 150 * u, lineHeight: 1, color: palette.text,
+                letterSpacing: '-0.04em'}}>
+                {pen.on ? <PenMark kind="circle" delay={14} seed={21}>{m[1].padStart(2, '0')}</PenMark> : m[1].padStart(2, '0')}
+              </div>
+            </div>
+          </Rise>
+        ) : props.kicker ? <Kicker text={props.kicker} delay={2} /> : null}
         <Rule
           width={align === 'center' ? 120 : 96}
           delay={6}
@@ -43,8 +58,8 @@ export const TitleCard: React.FC<{props: TitleCardProps; duration: number}> = ({
             fontFamily: type.heading,
             fontSize,
             lineHeight: 1.06,
-            fontWeight: 400,
-            letterSpacing: '-0.015em',
+            fontWeight: type.heading_weight ?? 400,
+            letterSpacing: type.heading_tracking ?? '-0.015em',
             color: palette.text,
             maxWidth: 1450 * u,
             textWrap: 'balance',

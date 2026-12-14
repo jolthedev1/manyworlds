@@ -1,5 +1,91 @@
 {
   "$defs": {
+    "Brand": {
+      "description": "v1.9: the channel's identity as one kit, so charts, cards, captions, the corner mark and the\nthumbnails read as the same channel. A bible without it renders the neutral kit look.",
+      "properties": {
+        "name": {
+          "description": "the channel name as it appears on screen",
+          "title": "Name",
+          "type": "string"
+        },
+        "tagline": {
+          "default": "",
+          "title": "Tagline",
+          "type": "string"
+        },
+        "concept": {
+          "default": "",
+          "description": "the idea behind the look, in a sentence (briefs the art director)",
+          "title": "Concept",
+          "type": "string"
+        },
+        "card": {
+          "default": "dark",
+          "description": "what full-screen graphics sit on",
+          "enum": [
+            "paper",
+            "dark"
+          ],
+          "title": "Card",
+          "type": "string"
+        },
+        "paper": {
+          "$ref": "#/$defs/PaperCard"
+        },
+        "pen": {
+          "default": "#D8452B",
+          "description": "the signature mark colour: circles, underlines, ticks",
+          "title": "Pen",
+          "type": "string"
+        },
+        "pen_marks": {
+          "default": true,
+          "description": "hand-drawn circles/underlines on the key figure of a chart",
+          "title": "Pen Marks",
+          "type": "boolean"
+        },
+        "hand_font": {
+          "default": "'Patrick Hand', 'Comic Neue', cursive",
+          "description": "font for pen notes",
+          "title": "Hand Font",
+          "type": "string"
+        },
+        "bug": {
+          "default": true,
+          "description": "small channel mark in a corner of every frame",
+          "title": "Bug",
+          "type": "boolean"
+        },
+        "bug_corner": {
+          "default": "top_right",
+          "enum": [
+            "top_left",
+            "top_right"
+          ],
+          "title": "Bug Corner",
+          "type": "string"
+        },
+        "chapter_label": {
+          "default": "",
+          "description": "word before chapter numbers on chapter cards, e.g. ITEM",
+          "title": "Chapter Label",
+          "type": "string"
+        },
+        "thumbnail_rules": {
+          "description": "brand rules every thumbnail follows",
+          "items": {
+            "type": "string"
+          },
+          "title": "Thumbnail Rules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Brand",
+      "type": "object"
+    },
     "MediaStrategy": {
       "description": "Which modality leads this property. Guides the editor; it is not a quota.",
       "enum": [
@@ -94,6 +180,43 @@
         }
       },
       "title": "Palette",
+      "type": "object"
+    },
+    "PaperCard": {
+      "description": "v1.9: the light 'page' full-screen graphics sit on (charts, numbers, chapter cards).",
+      "properties": {
+        "paper": {
+          "default": "#EEE8DC",
+          "title": "Paper",
+          "type": "string"
+        },
+        "surface": {
+          "default": "#F6F2EA",
+          "title": "Surface",
+          "type": "string"
+        },
+        "ink": {
+          "default": "#17191E",
+          "title": "Ink",
+          "type": "string"
+        },
+        "muted": {
+          "default": "#6E6A62",
+          "title": "Muted",
+          "type": "string"
+        },
+        "rule": {
+          "default": "#CFC6B4",
+          "title": "Rule",
+          "type": "string"
+        },
+        "margin": {
+          "default": "#D8452B",
+          "title": "Margin",
+          "type": "string"
+        }
+      },
+      "title": "PaperCard",
       "type": "object"
     },
     "Range": {
@@ -362,6 +485,34 @@
           "default": "Inter, 'Helvetica Neue', Arial, sans-serif",
           "title": "Numeric",
           "type": "string"
+        },
+        "heading_weight": {
+          "anyOf": [
+            {
+              "maximum": 900,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.9: title weight (None = 400, the serif look)",
+          "title": "Heading Weight"
+        },
+        "heading_tracking": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.9: title letter-spacing, e.g. -0.02em",
+          "title": "Heading Tracking"
         }
       },
       "title": "Typography",
@@ -665,6 +816,18 @@
       ],
       "default": null,
       "description": "the narrator as a character (script lab); None = persona line only"
+    },
+    "brand": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Brand"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "the channel identity kit; None = neutral kit look"
     }
   },
   "required": [

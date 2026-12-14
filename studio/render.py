@@ -211,6 +211,7 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
                                                       for w in e.words])
                                 for e in (caption_plan.emphasis if caption_plan and caption_plan.mode == "emphasis" else [])],
                       texture=RenderTexture(**bible.texture.model_dump()),
+                      brand=bible.brand,
                       audio=[RenderAudio(src=audio_rel.as_posix())])
 
 

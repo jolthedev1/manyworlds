@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
 import {alpha} from '../kit/common';
-import {useTheme} from '../kit/theme';
+import {paperColours, useTheme} from '../kit/theme';
 import {RenderOverlay} from '../types';
 
 /** Entrance (spring) x exit (fade over last 8 frames). */
@@ -31,8 +31,37 @@ const Scrim: React.FC<{corner: 'tl' | 'bl'; opacity: number}> = ({corner, opacit
   );
 };
 
+/**
+ * v1.9 paper-brand lower third: a torn-edge paper tab with ink type and the pen margin, so a name
+ * over footage is visibly the same page the charts are drawn on.
+ */
+const PaperLowerThird: React.FC<{text: string; sub?: string; enter: number; exit: number}> = ({text, sub, enter, exit}) => {
+  const {brand, type, u} = useTheme();
+  const c = paperColours(brand);
+  const pen = brand?.pen ?? c.margin;
+  const tear = 'polygon(0 0, 100% 0, 98.6% 18%, 100% 36%, 98.9% 55%, 100% 74%, 98.7% 90%, 100% 100%, 0 100%)';
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', left: 110 * u, bottom: 230 * u, opacity: exit,
+        transform: `translateY(${(1 - enter) * 30 * u}px) rotate(${-0.6 * enter}deg)`, transformOrigin: 'left bottom'}}>
+        <div style={{position: 'relative', background: c.paper, clipPath: tear, opacity: enter,
+          padding: `${16 * u}px ${56 * u}px ${16 * u}px ${44 * u}px`,
+          boxShadow: `0 ${12 * u}px ${30 * u}px rgba(0,0,0,0.45)`}}>
+          <div style={{position: 'absolute', left: 18 * u, top: 0, bottom: 0, width: 2.4 * u, background: alpha(pen, 0.8)}} />
+          <div style={{fontFamily: type.heading, fontWeight: type.heading_weight ?? 400, letterSpacing: type.heading_tracking ?? 0,
+            fontSize: 50 * u, color: c.ink, lineHeight: 1.08, whiteSpace: 'nowrap'}}>{text}</div>
+          {sub ? (
+            <div style={{fontFamily: type.body, fontSize: 21 * u, fontWeight: 600, letterSpacing: '0.13em',
+              textTransform: 'uppercase', color: c.muted, marginTop: 8 * u, whiteSpace: 'nowrap'}}>{sub}</div>
+          ) : null}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const BeatOverlay: React.FC<{overlay: RenderOverlay; duration: number}> = ({overlay, duration}) => {
-  const {palette, type, u} = useTheme();
+  const {palette, type, u, brand} = useTheme();
   const {enter, exit} = useInOut(duration);
   const o = enter * exit;
   const text = overlay.text ?? '';
@@ -141,6 +170,7 @@ export const BeatOverlay: React.FC<{overlay: RenderOverlay; duration: number}> =
       );
 
     case 'lower_third':
+      if (brand?.card === 'paper') return <PaperLowerThird text={text} sub={sub} enter={enter} exit={exit} />;
       return (
         <AbsoluteFill>
           <Scrim corner="bl" opacity={o} />

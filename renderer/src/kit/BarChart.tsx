@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {
   Backdrop,
+  PenMark,
   SourceNote,
   alpha,
   decimalsOf,
@@ -28,6 +29,7 @@ export type BarChartProps = {
   decimals?: number;
   max?: number;
   source?: string;
+  pen_note?: string; // v1.9
 };
 
 export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({props, duration}) => {
@@ -142,7 +144,14 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {formatNumber(b.value * p, decimals, prefix, suffix)}
+                  {b.highlight ? (
+                    <PenMark kind="circle" delay={first + i * stagger + growDur + 2} seed={i + 11} note={props.pen_note}
+                      noteSide={x0 + w + 260 + (props.pen_note?.length ?? 0) * 20 > 1840 ? 'below' : 'right'}>
+                      {formatNumber(b.value * p, decimals, prefix, suffix)}
+                    </PenMark>
+                  ) : (
+                    formatNumber(b.value * p, decimals, prefix, suffix)
+                  )}
                 </div>
               </React.Fragment>
             );

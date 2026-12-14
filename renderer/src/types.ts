@@ -14,6 +14,8 @@ export type Typography = {
   heading: string;
   body: string;
   numeric: string;
+  heading_weight?: number; // v1.9: 400 = the kit's serif look; heavy grotesk brands use 700-800
+  heading_tracking?: string; // v1.9: letter-spacing for titles, e.g. '-0.02em'
 };
 
 export type RenderCamera = {
@@ -133,6 +135,20 @@ export type RenderGraphics = {
   label_provenance?: boolean;
 };
 
+/** v1.9: the channel identity kit. */
+export type RenderBrand = {
+  name: string;
+  tagline?: string;
+  card?: 'paper' | 'dark';
+  paper?: {paper?: string; surface?: string; ink?: string; muted?: string; rule?: string; margin?: string};
+  pen?: string;
+  pen_marks?: boolean;
+  hand_font?: string;
+  bug?: boolean;
+  bug_corner?: 'top_left' | 'top_right';
+  chapter_label?: string;
+};
+
 export type RenderPlan = {
   schema_version?: '1.0' | '1.1' | '1.2';
   video_id: string;
@@ -150,6 +166,7 @@ export type RenderPlan = {
   emphasis?: RenderEmphasis[] | null; // v1.2
   graphics?: RenderGraphics | null; // v1.2
   texture?: RenderTexture | null; // v1.1; absent = no global finishing layer (1.0 look)
+  brand?: RenderBrand | null; // v1.9
   audio?: RenderAudio[];
 };
 

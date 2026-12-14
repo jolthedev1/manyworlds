@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -22,6 +23,8 @@ class Typography(BaseModel):
     heading: str = "Georgia, Caladea, 'Times New Roman', serif"
     body: str = "'Helvetica Neue', Inter, Arial, sans-serif"
     numeric: str = "Inter, 'Helvetica Neue', Arial, sans-serif"
+    heading_weight: int | None = Field(None, ge=100, le=900, description="v1.9: title weight (None = 400, the serif look)")
+    heading_tracking: str | None = Field(None, description="v1.9: title letter-spacing, e.g. -0.02em")
 
 
 class PacingTargets(BaseModel):
@@ -139,6 +142,35 @@ class VoiceProfile(BaseModel):
     audience: list[str] = Field(default_factory=list, description="viewer personas for the panel: who they are, when they leave")
 
 
+class PaperCard(BaseModel):
+    """v1.9: the light 'page' full-screen graphics sit on (charts, numbers, chapter cards)."""
+
+    paper: str = "#EEE8DC"
+    surface: str = "#F6F2EA"
+    ink: str = "#17191E"
+    muted: str = "#6E6A62"
+    rule: str = "#CFC6B4"
+    margin: str = "#D8452B"
+
+
+class Brand(BaseModel):
+    """v1.9: the channel's identity as one kit, so charts, cards, captions, the corner mark and the
+    thumbnails read as the same channel. A bible without it renders the neutral kit look."""
+
+    name: str = Field(description="the channel name as it appears on screen")
+    tagline: str = ""
+    concept: str = Field("", description="the idea behind the look, in a sentence (briefs the art director)")
+    card: Literal["paper", "dark"] = Field("dark", description="what full-screen graphics sit on")
+    paper: PaperCard = Field(default_factory=PaperCard)
+    pen: str = Field("#D8452B", description="the signature mark colour: circles, underlines, ticks")
+    pen_marks: bool = Field(True, description="hand-drawn circles/underlines on the key figure of a chart")
+    hand_font: str = Field("'Patrick Hand', 'Comic Neue', cursive", description="font for pen notes")
+    bug: bool = Field(True, description="small channel mark in a corner of every frame")
+    bug_corner: Literal["top_left", "top_right"] = "top_right"
+    chapter_label: str = Field("", description="word before chapter numbers on chapter cards, e.g. ITEM")
+    thumbnail_rules: list[str] = Field(default_factory=list, description="brand rules every thumbnail follows")
+
+
 class ChannelBible(BaseModel):
     id: str
     name: str
@@ -172,6 +204,8 @@ class ChannelBible(BaseModel):
     style: str | None = Field(None, description="style card id from styles/ (the property's artistic identity)")
     # v1.8
     voice: VoiceProfile | None = Field(None, description="the narrator as a character (script lab); None = persona line only")
+    # v1.9
+    brand: Brand | None = Field(None, description="the channel identity kit; None = neutral kit look")
 
 
 class QualityCriterion(BaseModel):

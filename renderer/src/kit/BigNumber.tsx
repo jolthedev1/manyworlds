@@ -5,6 +5,7 @@ import {
   Kicker,
   Rise,
   Rule,
+  PenMark,
   SourceNote,
   decimalsOf,
   formatNumber,
@@ -26,6 +27,7 @@ export type BigNumberProps = {
   context?: string;
   source?: string;
   tone?: 'accent' | 'accent_2' | 'negative' | 'text';
+  pen_note?: string; // v1.9
 };
 
 /** Small overshoot pop right after a count lands (0 before, peaks ~4 frames after). */
@@ -86,8 +88,10 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
             }}
           >
             {/* Invisible final value reserves the width so the counter never jitters. */}
-            <span style={{visibility: 'hidden'}}>{finalText}</span>
-            <span style={{position: 'absolute', left: 0, right: 0, top: 0}}>{text}</span>
+            <PenMark kind="underline" delay={end + 4} note={props.pen_note} noteSize={56}>
+              <span style={{visibility: 'hidden'}}>{finalText}</span>
+              <span style={{position: 'absolute', left: 0, right: 0, top: 0}}>{text}</span>
+            </PenMark>
           </div>
         </Rise>
         <Rule width={84} delay={14} origin="center" color={palette.muted} thickness={2} style={{margin: `${34 * u}px 0 ${30 * u}px`, opacity: 0.6}} />

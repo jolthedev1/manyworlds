@@ -22,7 +22,8 @@ export const ChartHeader: React.FC<{
             fontFamily: type.heading,
             fontSize: 62 * u,
             lineHeight: 1.1,
-            letterSpacing: '-0.01em',
+            fontWeight: type.heading_weight ?? 400,
+            letterSpacing: type.heading_tracking ?? '-0.01em',
             color: palette.text,
           }}
         >

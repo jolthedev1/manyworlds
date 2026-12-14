@@ -2,6 +2,9 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {
   Backdrop,
+  PenCircle,
+  PenNote,
+  usePen,
   SourceNote,
   alpha,
   decimalsOf,
@@ -35,6 +38,7 @@ export type LineChartProps = {
   y_max?: number;
   annotations?: LineAnnotation[];
   source?: string;
+  pen_note?: string; // v1.9
 };
 
 export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
@@ -44,6 +48,7 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
   const {palette, type, fps, bottom, g} = useTheme();
   const frame = useCurrentFrame();
   const gradId = useSafeId('lcg');
+  const pen = usePen();
 
   const series = (Array.isArray(props.series) ? props.series : [])
     .slice(0, 4)
@@ -280,6 +285,22 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
               </g>
             );
           })}
+          {/* v1.9 brand pen: circle the headline series' final figure, note beside it */}
+          {pen.on && ends[0] && ends[0].p >= 1 ? (() => {
+            const e = ends[0];
+            const ly = labelY.get(0) ?? e.y;
+            const label = formatNumber(e.value, decimals, prefix, suffix);
+            const w = label.length * 23 + 20;
+            const t0 = drawStart + drawDur + 2;
+            const below = ly < Y0 + 120;
+            return (
+              <g>
+                <PenCircle cx={e.x + 30 + w / 2 - 10} cy={ly + 4} rx={w / 2 + 18} ry={44} delay={t0} seed={9} />
+                <PenNote x={Math.min(e.x + 30 + w + 30, 1890)} y={below ? ly + 110 : ly - 56} text={props.pen_note}
+                  delay={t0 + 14} anchor={e.x + 30 + w + 30 > 1700 ? 'end' : 'start'} />
+              </g>
+            );
+          })() : null}
         </svg>
       </AbsoluteFill>
       <SourceNote text={props.source} />
