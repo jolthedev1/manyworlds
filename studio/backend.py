@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -92,10 +93,9 @@ def carry_cues(sl: ShotList, script: DirectedScript) -> ShotList:
         for bt in covering:
             if not cue or bt.visual_cue or bt.cue_override:
                 continue
-            directed = bool((bt.shot.prompt_or_query or "").strip() or bt.shot.search)
-            if len(covering) > 1 and directed:
-                continue
-            bt.visual_cue = cue
+            own = re.split(r",\s*no (?:logos|text)", bt.shot.prompt_or_query or "")[0].strip() or \
+                (bt.shot.search[0] if bt.shot.search else "")
+            bt.visual_cue = own if (len(covering) > 1 and own) else cue
     return sl
 
 

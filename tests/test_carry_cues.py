@@ -13,5 +13,5 @@ def test_split_line_keeps_each_beats_own_direction(monkeypatch):
     carry_cues(sl, script=None)
     cues = [b.visual_cue for b in sl.beats]
     assert cues[0] == "hangar with covered jet engines"
-    assert not cues[1] and not cues[2]  # directed beats of a split line keep their own pictures
+    assert cues[1] == "runway approach lights at dusk" and cues[2] == "q"  # their own direction, not the line's
     assert cues[3] == "a boardroom table"  # a line with one beat: its cue is that beat's picture
