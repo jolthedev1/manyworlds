@@ -304,6 +304,30 @@ class OpenRouterLLM:
         with urllib.request.urlopen(req, timeout=600) as r:
             return json.loads(r.read())
 
+    TRANSIENT = {408, 429, 500, 502, 503, 504}
+    RETRY_PAUSES = (2.0, 8.0)  # then give up: callers have free fallbacks or report the gap
+
+    def _send(self, body: dict) -> dict:
+        """transport() with bounded retries on temporary failures (rate limits, gateway errors, dropped
+        connections); permanent errors (bad request, no credit, refusal) are returned or raised at once."""
+        import time as _time
+        import urllib.error
+        for pause in (*self.RETRY_PAUSES, None):
+            try:
+                resp = self.transport(body)
+            except urllib.error.HTTPError as e:
+                if e.code not in self.TRANSIENT or pause is None:
+                    raise
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                if pause is None:
+                    raise RuntimeError(f"OpenRouter unreachable: {e}") from e
+            else:
+                code = (resp.get("error") or {}).get("code") if isinstance(resp.get("error"), dict) else None
+                if code not in self.TRANSIENT or pause is None:
+                    return resp
+            _time.sleep(pause)
+        raise AssertionError("unreachable")
+
     @staticmethod
     def _images(images) -> list[dict]:
         return [{"type": "image_url", "image_url": {"url": f"data:{b['source']['media_type']};base64,{b['source']['data']}"}}
@@ -327,7 +351,7 @@ class OpenRouterLLM:
                 body["plugins"] = [{"id": "web", "max_results": min(10, ws.get("max_uses", 5))}]
         last_err = None
         for attempt in range(2):
-            resp = self.transport(body)
+            resp = self._send(body)
             if "error" in resp:
                 raise RuntimeError(f"{agent}: OpenRouter error {resp['error']}")
             self._log_cost(resp, agent, video_id, model)

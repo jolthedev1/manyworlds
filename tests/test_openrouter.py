@@ -82,3 +82,28 @@ def test_strict_schema_keeps_fields_named_like_keywords():
     s = L.strict_schema(T)
     assert set(s["properties"]) == {"title", "format", "pattern"} and s["required"] == ["title", "format", "pattern"]
     assert "title" not in s  # the schema-level metadata keyword is still dropped
+
+
+def test_temporary_failures_are_retried_and_permanent_ones_are_not(monkeypatch):
+    import io
+    import urllib.error
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    seq = [urllib.error.HTTPError("u", 502, "Bad Gateway", None, io.BytesIO()), {"error": {"code": 429}},
+           reply('{"answer": "ok", "n": 1}')]
+
+    def flaky(body):
+        r = seq.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    assert L.OpenRouterLLM(transport=flaky).structured(system="s", prompt="p", schema=Out, agent="a").n == 1
+    calls = []
+
+    def broke(body):
+        calls.append(1)
+        return {"error": {"code": 402, "message": "no credit"}}
+
+    with pytest.raises(RuntimeError, match="402"):
+        L.OpenRouterLLM(transport=broke).structured(system="s", prompt="p", schema=Out, agent="a")
+    assert len(calls) == 1  # no credit is not retried
