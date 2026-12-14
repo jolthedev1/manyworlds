@@ -213,10 +213,14 @@ class SourcingAgent:
         tasks = interleave(per_source)
         found: dict[str, SourceCandidate] = {}
 
+        stop_at = time.monotonic() + self.search_deadline
+        until = getattr(self.http, "deadline", None)
+
         def run(task):
             s, q, k = task
             try:
-                return s, s.search(self.http, q, k, self.per_query), None
+                with until(stop_at) if until else contextlib.nullcontext():
+                    return s, s.search(self.http, q, k, self.per_query), None
             except Exception as e:  # noqa: BLE001 - one source failing never stops the others
                 return s, [], f"{type(e).__name__}: {str(e)[:140]}"
 

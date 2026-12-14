@@ -246,3 +246,23 @@ def test_background_work_does_not_sleep_on_a_rate_limit(monkeypatch):
         http._fetch("https://commons.wikimedia.org/w/api.php", None, None, None)
     assert not [s for s in slept if s >= 5]  # it let go of the host instead of waiting out the 429
     assert http._last["commons.wikimedia.org"] > time.monotonic() + 20  # but the host's cooldown is honoured
+
+
+def test_a_search_past_its_deadline_lets_go_of_a_busy_host():
+    """Seen live: at a beat's deadline the stragglers kept queueing on Wikimedia's only slot, into the
+    next beats, until no Wikimedia search finished at all. With a deadline they give up instead."""
+    import pytest
+    http = h.LiveHttp()
+    host = "commons.wikimedia.org"
+    sem = http._slot(host)
+    sem.acquire()  # busy
+    t0 = time.monotonic()
+    with http.deadline(time.monotonic() + 0.2), pytest.raises(h.DeadlinePassed):
+        http._acquire(host)
+    assert time.monotonic() - t0 < 1.0 and not http._fg_waiting.get(host)
+    sem.release()
+    http._last[host] = time.monotonic() + 30  # paced: next request allowed in 30s
+    with http.deadline(time.monotonic() + 5), pytest.raises(h.DeadlinePassed):
+        http._wait(host)
+    with http.deadline(time.monotonic() + 5):  # a free host within the deadline works as usual
+        http._acquire("images-api.nasa.gov").release()

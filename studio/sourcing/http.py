@@ -46,6 +46,10 @@ class HttpError(RuntimeError):
     pass
 
 
+class DeadlinePassed(Exception):
+    """The caller's deadline passed before the request could be made (not a host failure)."""
+
+
 class YieldedToForeground(Exception):
     """A background request stepped aside for foreground work on the same host (not an error)."""
 
@@ -121,8 +125,35 @@ class LiveHttp:
         finally:
             self._local.bg = prev
 
+    @contextlib.contextmanager
+    def deadline(self, at: float):
+        """Requests made inside this block give up (DeadlinePassed) rather than queue for a host slot or
+        a pacing gap past monotonic time `at`. A search the caller has stopped waiting for must not keep
+        a slow host's only slot busy for the next beat."""
+        prev = getattr(self._local, "deadline", None)
+        self._local.deadline = at
+        try:
+            yield
+        finally:
+            self._local.deadline = prev
+
+    def _left(self) -> float | None:
+        at = getattr(self._local, "deadline", None)
+        return None if at is None else at - time.monotonic()
+
     def _acquire(self, host: str) -> threading.Semaphore:
         sem = self._slot(host)
+        left = self._left()
+        if left is not None:  # foreground with a deadline: wait for the slot only while it still matters
+            with self._lock:
+                self._fg_waiting[host] = self._fg_waiting.get(host, 0) + 1
+            try:
+                if left <= 0 or not sem.acquire(timeout=left):
+                    raise DeadlinePassed(f"{host}: deadline passed while queued")
+            finally:
+                with self._lock:
+                    self._fg_waiting[host] -= 1
+            return sem
         if getattr(self._local, "bg", False):
             while True:
                 if self._fg_waiting.get(host, 0):
@@ -181,6 +212,9 @@ class LiveHttp:
             wait = self._last.get(host, 0) + gap - now
             if wait > self._max_wait(host):  # the host is in a long cooldown it asked for: don't queue behind it
                 raise HttpError(f"{host} asked us to wait {wait:.0f}s more")
+            left = self._left()
+            if left is not None and wait > left:
+                raise DeadlinePassed(f"{host}: next request allowed in {wait:.0f}s, after the deadline")
             self._last[host] = max(now, self._last.get(host, 0) + gap)
         if wait > 0:
             time.sleep(wait)
@@ -356,6 +390,10 @@ class CachedHttp:
 
     def background(self):
         return getattr(self.live, "background", contextlib.nullcontext)()
+
+    def deadline(self, at: float):
+        f = getattr(self.live, "deadline", None)
+        return f(at) if f else contextlib.nullcontext()
 
 
 def http_from_env():
