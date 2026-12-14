@@ -267,6 +267,22 @@ def test_a_candidate_the_judge_skipped_cannot_win_on_keywords(tmp_path):
     assert judged and out.candidate["provider_id"] == judged[0]["key"].split(":")[-1]
 
 
+def test_the_judge_is_asked_again_about_pictures_it_skipped(tmp_path):
+    """Seen live: shown 8 previews, the judge scored one; the four best (empty terminals) were never
+    judged and lost at the 0.3 cap. Skipped pictures now get a second look, and can win."""
+    from studio.sourcing.models import QuerySet
+    from studio.sourcing.rank import Ranked, rank
+    sc = {"era_place": 0.8, "style": 0.8, "quality": 0.8, "variety": 0.8}
+    rows = [Ranked(cand(str(i), f"airport terminal {i}"), preview=tmp_path / f"{i}.jpg", tech={}) for i in range(3)]
+    llm = FakeLLM({"sourcing.rank": [{"scores": [{"index": 0, "intent": 0.4, **sc}]},
+                                     {"scores": [{"index": 0, "intent": 0.9, **sc}, {"index": 1, "intent": 0.5, **sc}]}]})
+    ordered, method = rank(rows, beat=a_beat(), qs=QuerySet(queries=["airport terminal"]), bible=BIBLE, used_titles=[], llm=llm)
+    calls = [c for c in llm.calls if c["agent"] == "sourcing.rank"]
+    assert method == "vision" and len(calls) == 2 and len(calls[1]["images"]) == 2
+    assert "Return exactly 3 scores" in calls[0]["prompt"]
+    assert ordered[0].score.intent == 0.9 and ordered[0].rejected is None
+
+
 def test_scraping_the_floors_is_not_enough(tmp_path):
     """Seen live: a WWII P-40 won a 2020 hangar beat at intent 0.3 / era 0.3 ('WWII fighter, not an
     airliner'). Real good picks score 0.6+; the floors now sit between the two."""

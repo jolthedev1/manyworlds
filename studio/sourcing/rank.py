@@ -180,7 +180,10 @@ Intent: {intent}
 SHOW: {cue}
 Already used in this video: {used}
 Candidates (index: provider, title, date):
-{listing}"""
+{listing}
+
+Return exactly {n} scores, one for EVERY candidate (indexes 0 to {last}), including the weak ones:
+a candidate you skip cannot be used."""
 
 
 def vision_scores(llm, rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str], video_id: str | None) -> list[CandidateScore]:
@@ -192,7 +195,8 @@ def vision_scores(llm, rows: list[Ranked], *, beat, qs: QuerySet, bible, used_ti
                                 intent=beat.intent, cue=beat.visual_cue or "-",
                                 used="; ".join(used_titles[-12:]) or "nothing yet", listing=listing,
                                 must=(", ".join(qs.must_show[:2]) + ": " if qs.must_show else "") + (" ".join(qs.subject_terms) or beat.intent),
-                                role=qs.role or "contextual", story_era=qs.story_era or "unknown")
+                                role=qs.role or "contextual", story_era=qs.story_era or "unknown",
+                                n=len(rows), last=len(rows) - 1)
     out = llm.structured(system="You are a documentary picture editor choosing B-roll. Judge only what you can see.",
                          prompt=prompt, schema=RankBatch, agent="sourcing.rank", video_id=video_id, effort="low",
                          images=[r.preview for r in rows])
@@ -257,13 +261,14 @@ def rank(rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str
         shortlist = sorted(live, key=lambda r: -r.total)[:max_vision]
         try:
             seen: set[int] = set()
-            for s in vision_scores(llm, shortlist, beat=beat, qs=qs, bible=bible, used_titles=used_titles, video_id=video_id):
-                if s.index in seen:  # a repeated index: keep the first verdict
-                    continue
-                seen.add(s.index)
-                r = shortlist[s.index]
-                r.score = s
-                r.total = total(s, r.candidate.kind)
+
+            def apply(i: int, s: CandidateScore) -> None:
+                if i in seen:  # a repeated index: keep the first verdict
+                    return
+                seen.add(i)
+                r = shortlist[i]
+                r.score = s.model_copy(update={"index": i})
+                r.total = total(r.score, r.candidate.kind)
                 if s.watermark_or_logo:
                     r.rejected = "watermark or overlay (vision)"
                 elif s.wrong_entity:
@@ -271,6 +276,17 @@ def rank(rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str
                         r.rejected = "wrong real entity (vision)"
                     else:  # a representative shot naming someone else visibly: usable, ranked lower
                         r.total = round(r.total * WRONG_ENTITY_CONTEXT_FACTOR, 4)
+
+            for s in vision_scores(llm, shortlist, beat=beat, qs=qs, bible=bible, used_titles=used_titles, video_id=video_id):
+                apply(s.index, s)
+            missing = [i for i in range(len(shortlist)) if i not in seen]
+            if missing and seen:  # the judge skipped some: ask once more about just those
+                try:
+                    for s in vision_scores(llm, [shortlist[i] for i in missing], beat=beat, qs=qs, bible=bible,
+                                           used_titles=used_titles, video_id=video_id):
+                        apply(missing[s.index], s)
+                except Exception:  # noqa: BLE001 - the first verdicts stand; the rest stay capped below
+                    pass
             if not seen:
                 raise ValueError("the judge returned no usable verdicts")
             judged = {id(shortlist[i]) for i in seen}
