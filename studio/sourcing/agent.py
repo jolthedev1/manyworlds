@@ -243,7 +243,7 @@ class SourcingAgent:
             c = r.candidate
             src = self.by_name.get(c.provider)
             try:
-                c = src.confirm_license(self.http, c) if src else c
+                c = self._patient(lambda: src.confirm_license(self.http, c)) if src else c
             except Exception as e:  # noqa: BLE001
                 reject(c, "licence check failed")
                 stats[c.provider].errors.append(f"confirm_license: {str(e)[:80]}")
@@ -253,7 +253,7 @@ class SourcingAgent:
                 stats[c.provider].license_rejected += 1
                 continue
             try:
-                path = self._download(src, c, beat)
+                path = self._patient(lambda: self._download(src, c, beat))
             except Exception as e:  # noqa: BLE001
                 reject(c, "download failed")
                 stats[c.provider].errors.append(f"download: {str(e)[:120]}")
@@ -287,6 +287,25 @@ class SourcingAgent:
         return out
 
     # ---------------- helpers ----------------
+    PATIENCE_S = 90.0  # how long a chosen picture is worth waiting for, per step
+
+    def _patient(self, fn):
+        """Run fn; if a rate limit stops it, wait out the host's cooldown once and try again.
+
+        A real run lost its best picture (the right airport, the right year) to a rate-limited licence check:
+        the winner is the one candidate worth waiting for. Outages and refusals are not retried."""
+        from .http import HostDown, HttpError
+        try:
+            return fn()
+        except HttpError as e:
+            msg = str(e)
+            if isinstance(e, HostDown) or not ("429" in msg or "wait" in msg):
+                raise
+            m = re.search(r"wait (\d+)s", msg)
+            pause = min(self.PATIENCE_S, float(m.group(1)) + 1 if m else 15.0)
+            time.sleep(pause)
+            return fn()
+
     def _kinds_for(self, beat: Beat) -> list[MediaKind]:
         # real motion first (B-roll); a held reveal can be a still with a slow push
         order = [MediaKind.photo, MediaKind.video] if beat.energy == Energy.hold else [MediaKind.video, MediaKind.photo]

@@ -153,8 +153,11 @@ RANK_PROMPT = """You pick B-roll for one beat of a {channel} documentary. Score 
 Flag watermark_or_logo only for an OVERLAY: a watermark, stock-site stamp, broadcaster or channel bug,
 burned-in caption or lower third added on top of the picture. Logos that are part of the real scene
 (aircraft livery, shop signs, products, the subject's own branding) are NOT overlays: they are often
-exactly what the beat needs. Flag wrong_entity if it clearly shows a different real company, place or
-person than the words name (e.g. another airline's livery dominates the frame). Be strict: a generic
+exactly what the beat needs. Flag wrong_entity if what is VISIBLE clearly shows a different real company,
+place or person than the words name (e.g. another airline's livery dominates the frame). For contextual
+shots a representative scene of the same kind (another desert storage yard, another trading floor) is
+normal documentary practice: flag it only when visible branding or a recognisable landmark contradicts
+the words, never from the title alone. Be strict: a generic
 photo that merely shares a keyword should score low on intent.
 
 Beat {id}: "{words}"
@@ -190,6 +193,7 @@ def total(s: CandidateScore, kind: MediaKind) -> float:
 
 
 ANACHRONISM_YEARS = 20
+WRONG_ENTITY_CONTEXT_FACTOR = 0.85
 
 
 def _year(text: str | None) -> int | None:
@@ -247,7 +251,10 @@ def rank(rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str
                 if s.watermark_or_logo:
                     r.rejected = "watermark or overlay (vision)"
                 elif s.wrong_entity:
-                    r.rejected = "wrong real entity (vision)"
+                    if qs.role == "authentic_evidence":  # evidence must be the named subject itself
+                        r.rejected = "wrong real entity (vision)"
+                    else:  # a representative shot naming someone else visibly: usable, ranked lower
+                        r.total = round(r.total * WRONG_ENTITY_CONTEXT_FACTOR, 4)
             for r in live:  # not shown to the model: can't win on metadata alone
                 if r not in shortlist:
                     r.total = min(r.total, 0.3)

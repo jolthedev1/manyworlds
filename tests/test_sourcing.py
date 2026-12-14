@@ -541,3 +541,72 @@ def test_a_failed_thumbnail_falls_back_to_the_photo_itself(tmp_path):
     out = ag.source(a_beat())
     assert out.status == "sourced"
     assert http.fetched.count(cands[0].download_url) >= 1
+
+
+def test_a_rate_limited_licence_check_waits_for_the_winner(tmp_path, monkeypatch):
+    """The best picture is the one worth waiting for: a 429 on its licence check is retried once."""
+    import studio.sourcing.agent as agent_mod
+    from studio.sourcing.http import HttpError
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, src, http, _ = make_agent(tmp_path, cands, files_for(cands))
+    calls, slept = [], []
+    real = src.confirm_license
+
+    def flaky(h, c):
+        calls.append(1)
+        if len(calls) == 1:
+            raise HttpError("429 for https://commons.wikimedia.org/w/api.php: host asks to wait 12s")
+        return real(h, c)
+
+    monkeypatch.setattr(src, "confirm_license", flaky)
+    monkeypatch.setattr(agent_mod.time, "sleep", lambda s: slept.append(s))
+    out = ag.source(a_beat())
+    assert out.status == "sourced" and len(calls) == 2 and slept == [13.0]
+
+
+def test_an_outage_is_not_waited_for(tmp_path, monkeypatch):
+    from studio.sourcing.http import HostDown
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, src, *_ = make_agent(tmp_path, cands, files_for(cands))
+
+    def down(h, c):
+        raise HostDown("commons.wikimedia.org is failing")
+
+    monkeypatch.setattr(src, "confirm_license", down)
+    out = ag.source(a_beat())
+    assert out.status == "failed" and out.rejections.get("licence check failed") == 1
+
+
+def test_a_representative_place_is_fine_for_context_but_not_for_evidence(tmp_path):
+    from studio.schemas.editorial import EditorialNote
+    cands = [cand("1", "aircraft boneyard aerial"), cand("2", "airliners parked desert")]
+    ok = {"intent": 0.8, "era_place": 0.8, "style": 0.8, "quality": 0.8, "variety": 0.8}
+
+    def run(role):
+        llm = FakeLLM({"sourcing.queries": [{"queries": ["aircraft boneyard aerial", "airliners parked desert", "storage"]}],
+                       "sourcing.rank": [{"scores": [{"index": 0, **ok, "wrong_entity": True, "why": "AMARG, not Victorville"},
+                                                     {"index": 1, **ok, "wrong_entity": True, "why": "AMARG again"}]}]})
+        ag, *_ = make_agent(tmp_path / role, cands, files_for(cands), llm=llm)
+        beat = a_beat(editorial=EditorialNote(purposes=["establish"], media_role=role, subject="Victorville storage yard"))
+        return ag.source(beat)
+
+    assert run("contextual").status == "sourced"  # ranked a little lower, still usable
+    ev = run("authentic_evidence")
+    assert ev.status == "failed" and ev.rejections.get("wrong real entity") == 2
+
+
+def test_contact_sheet_shows_picks_and_misses(tmp_path):
+    import json as _json
+    from PIL import Image as _Image
+    from studio.sourcing.contact import sheet
+    assets = tmp_path / "assets"
+    (assets / "sourcing" / "previews").mkdir(parents=True)
+    pick = tmp_path / "pick.jpg"
+    _Image.new("RGB", (1920, 1080), (90, 120, 160)).save(pick)
+    (assets / "sourcing" / "b0.json").write_text(_json.dumps({"beat_id": "b0", "status": "sourced", "path": str(pick), "score": 0.7,
+        "candidate": {"key": "nasa:1", "provider": "nasa", "title": "Runway at night", "license_name": "NASA media"}}))
+    (assets / "sourcing" / "b1.json").write_text(_json.dumps({"beat_id": "b1", "status": "failed",
+        "reason": "best match scored 0.41 < 0.45", "top": [{"key": "wikimedia:File:X.jpg", "title": "X"}]}))
+    res = sheet(assets, tmp_path / "sheet.jpg")
+    assert res["beats"] == 2 and res["found"] == 1 and res["by_source"] == {"nasa": 1}
+    assert _Image.open(tmp_path / "sheet.jpg").width > 1000
