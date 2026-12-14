@@ -9,6 +9,7 @@ param named in SECRET_PARAMS, and headers are not part of the key.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import http.client
 import json
@@ -43,6 +44,10 @@ BLOCKED_HOSTS = ("youtube.com", "youtu.be", "googlevideo.com", "tiktok.com", "in
 
 class HttpError(RuntimeError):
     pass
+
+
+class YieldedToForeground(Exception):
+    """A background request stepped aside for foreground work on the same host (not an error)."""
 
 
 class HostDown(HttpError):
@@ -81,6 +86,8 @@ class LiveHttp:
         self._slots: dict[str, threading.Semaphore] = {}
         self._fails: dict[str, int] = {}
         self._down_until: dict[str, float] = {}
+        self._fg_waiting: dict[str, int] = {}  # foreground requests queued per host (background yields to them)
+        self._local = threading.local()
         # Wikimedia's robot policy asks automated clients for a contact; the owner's address goes to the
         # hosts that ask for it (CONTACT_HOSTS) and to no one else
         contact = os.environ.get("STUDIO_HTTP_CONTACT")
@@ -101,6 +108,38 @@ class LiveHttp:
                 n = next((v for k, v in HOST_CONCURRENCY.items() if host.endswith(k)), DEFAULT_CONCURRENCY)
                 self._slots[host] = threading.Semaphore(n)
             return self._slots[host]
+
+    @contextlib.contextmanager
+    def background(self):
+        """Requests made inside this block are background work (cache warming): they never make a
+        foreground request wait for a host slot. While anything in the foreground is queued for a host,
+        background requests to it give up at once (YieldedToForeground) instead of taking the slot."""
+        prev = getattr(self._local, "bg", False)
+        self._local.bg = True
+        try:
+            yield
+        finally:
+            self._local.bg = prev
+
+    def _acquire(self, host: str) -> threading.Semaphore:
+        sem = self._slot(host)
+        if getattr(self._local, "bg", False):
+            while True:
+                if self._fg_waiting.get(host, 0):
+                    raise YieldedToForeground(host)
+                if sem.acquire(timeout=0.2):
+                    if self._fg_waiting.get(host, 0):  # someone arrived while we were getting it
+                        sem.release()
+                        raise YieldedToForeground(host)
+                    return sem
+        with self._lock:
+            self._fg_waiting[host] = self._fg_waiting.get(host, 0) + 1
+        try:
+            sem.acquire()
+        finally:
+            with self._lock:
+                self._fg_waiting[host] -= 1
+        return sem
 
     def _check_up(self, host: str) -> None:
         until = self._down_until.get(host, 0.0)
@@ -152,7 +191,8 @@ class LiveHttp:
             url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
         host = urllib.parse.urlparse(url).hostname or ""
         self._check_up(host)
-        with self._slot(host):
+        sem = self._acquire(host)
+        try:
             self._check_up(host)  # it may have gone down while we queued
             try:
                 data = self._attempts(url, host, headers, max_bytes)
@@ -162,6 +202,8 @@ class LiveHttp:
                 raise
             self._ok(host)
             return data
+        finally:
+            sem.release()
 
     def _attempts(self, url: str, host: str, headers: dict | None, max_bytes: int | None) -> bytes:
         err = None
@@ -309,6 +351,9 @@ class CachedHttp:
 
     def unavailable_for(self, url: str) -> float:
         return self.live.unavailable_for(url)
+
+    def background(self):
+        return getattr(self.live, "background", contextlib.nullcontext)()
 
 
 def http_from_env():

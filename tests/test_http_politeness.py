@@ -207,3 +207,30 @@ def test_unavailable_for_reports_long_penalties_and_outages_only():
     for _ in range(h.BREAKER_FAILURES):
         http._failed("images-api.nasa.gov")
     assert http.unavailable_for("https://images-api.nasa.gov/search") > 0
+
+
+def test_background_work_yields_a_host_to_the_foreground(monkeypatch):
+    """Seen live: three cache-warming threads queued on Wikimedia's single slot while the beat being
+    worked on waited behind them for its licence check."""
+    import threading
+    import pytest
+    http = h.LiveHttp()
+    host = "commons.wikimedia.org"
+    sem = http._slot(host)
+    sem.acquire()  # someone (background) is using the only slot
+    got = []
+    fg = threading.Thread(target=lambda: got.append(http._acquire(host)))
+    fg.start()
+    for _ in range(50):
+        if http._fg_waiting.get(host):
+            break
+        time.sleep(0.01)
+    with http.background():  # a new background request sees the queued foreground one and steps aside
+        with pytest.raises(h.YieldedToForeground):
+            http._acquire(host)
+    sem.release()
+    fg.join(2)
+    assert got and not http._fg_waiting.get(host)  # the foreground request got the slot
+    got[0].release()
+    with http.background():  # nobody waiting: background work proceeds normally
+        http._acquire(host).release()

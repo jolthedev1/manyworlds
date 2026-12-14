@@ -10,6 +10,7 @@ searching. Every decision is counted per provider for the sourcing report.
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import logging
@@ -119,7 +120,13 @@ class SourcingAgent:
             return None
         ex = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="prefetch")
 
+        quiet = getattr(self.http, "background", contextlib.nullcontext)
+
         def warm(beat: Beat) -> None:
+            with quiet():
+                _warm(beat)
+
+        def _warm(beat: Beat) -> None:
             try:
                 qs = make_queries(beat, llm=self.llm, channel=self.bible.niche, video_id=self.video_id, story=self.story)
                 for s in self.sources:
