@@ -257,3 +257,23 @@ The pilot also checks them against a live worker for the first time.
     the modality mix and the media strategy.
   - The plan carries a generation-cost estimate per video, at the section 3 rates, and a stated
     advantage. It flags a risk when the estimate exceeds the budget.
+
+## 10. Built (v2.0): sharper 2.5D depth
+
+- **Depth model:** `studio/parallax.py` now prefers **Depth Anything 3 Mono-Large** (Apache-2.0) over
+  MiDaS small.
+  - Fetch it with `python -m studio.parallax fetch`. The download is about 690 MB, sha256-checked.
+  - We use an fp16 ONNX build with the model's sky head folded in.
+- **Speed:** on 4 CPU cores, about 5–10 s per still at 518 px, against 0.1–0.4 s for MiDaS. For
+  40 stills that is about 5 minutes of CPU per video, at no money cost.
+- **Quality:** object edges are sharp, and floors, skies and background figures separate correctly.
+  MiDaS gives soft blobs.
+- **Edge handling:** the sharp depth is snapped to the picture's edges with a guided filter, and the
+  foreground is grown by a few pixels. A moving near edge then carries its own pixels instead of
+  tearing the background.
+- **Settings:** `STUDIO_DEPTH_MODEL` selects a model and `STUDIO_DEPTH_SIZE` sets the resolution
+  (252, 364, 518, 728 or 1036).
+- **Not yet built from the 2.5D plan:**
+  - layered subject isolation with clean plates (needs a commercially licensed matting model);
+  - depth-of-field racks;
+  - procedural atmospherics.

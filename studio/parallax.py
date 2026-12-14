@@ -1,13 +1,21 @@
 """2.5D parallax: move a still with a virtual camera, using an estimated depth map.
 
-Depth comes from MiDaS v2.1 small (MIT license, ONNX, data/midas_small.onnx). Near
-pixels move more than far ones; sampling is backward-mapped so there are no holes, and
-amplitude is kept small so stretching stays invisible. No warping or flicker, which is
-the point: motion that reads as documentary camera work, not AI video.
+Depth model, best available first (STUDIO_DEPTH_MODEL overrides with a path):
+- Depth Anything 3 Mono-Large (Apache-2.0; ONNX fp16 build with the sky head folded in,
+  data/da3mono_large_fp16.onnx): sharp object edges, correct floors and skies. About 5 s per still
+  at 518 px on 4 CPU cores. Its depth is snapped to the picture's edges with a guided filter, and
+  the foreground is grown slightly so a moving edge carries its own pixels instead of tearing the
+  background.
+- MiDaS v2.1 small (MIT, data/midas_small.onnx): fast and soft; blurred so edges never tear.
+
+Near pixels move more than far ones. Sampling is backward-mapped, so there are no holes, and the
+amplitude is kept small so stretching stays invisible. There is no warping or flicker, which is the
+point: motion that reads as documentary camera work, not AI video.
 """
 
 from __future__ import annotations
 
+import os
 import subprocess
 from functools import lru_cache
 from pathlib import Path
@@ -15,31 +23,103 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-MODEL = Path(__file__).resolve().parent.parent / "data" / "midas_small.onnx"
+DATA = Path(__file__).resolve().parent.parent / "data"
+MODEL = DATA / "midas_small.onnx"
+DA3 = DATA / "da3mono_large_fp16.onnx"
+DA3_URL = ("https://huggingface.co/Jens-Duttke/Depth-Anything-3-MONO-ONNX/resolve/main/"
+           "da-v3-mono-large_fp16_opset21_optimized.onnx")
+DA3_SHA256 = "33f7e4e609bb13ba7874edcc274a92a6ca5cbea8d1c54abeb1dbb2e7441fb764"
+DA3_SIZES = (252, 364, 518, 728, 1036)  # the only input sizes the DA3 build accepts
 
 
-@lru_cache(maxsize=1)
-def _session():
+def depth_model() -> Path | None:
+    """The depth model parallax will use: STUDIO_DEPTH_MODEL, else DA3 Mono-Large, else MiDaS small."""
+    env = os.environ.get("STUDIO_DEPTH_MODEL")
+    if env:
+        return Path(env)
+    return next((m for m in (DA3, MODEL) if m.is_file()), None)
+
+
+@lru_cache(maxsize=2)
+def _session(path: str):
     import onnxruntime as ort
-    if not MODEL.exists():
-        raise FileNotFoundError(f"{MODEL} missing; download model-small.onnx from the MiDaS v2_1 GitHub release")
-    return ort.InferenceSession(str(MODEL), providers=["CPUExecutionProvider"])
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = os.cpu_count() or 4
+    return ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
 
 
-def estimate_depth(img_bgr: np.ndarray) -> np.ndarray:
-    """Returns nearness in [0, 1] (1 = closest), same size as the image."""
-    sess = _session()
+def _is_da3(path: Path) -> bool:
+    return "da3" in path.name.lower() or "depth-anything-3" in path.name.lower()
+
+
+def _infer(sess, img_bgr: np.ndarray, size: int) -> np.ndarray:
     inp = sess.get_inputs()[0]
-    size = inp.shape[2] if isinstance(inp.shape[2], int) else 256
     rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
-    x = cv2.resize(rgb, (size, size), interpolation=cv2.INTER_CUBIC)
+    x = cv2.resize(rgb, (size, size), interpolation=cv2.INTER_AREA)
     x = (x - np.array([0.485, 0.456, 0.406])) / np.array([0.229, 0.224, 0.225])
-    x = x.transpose(2, 0, 1)[None].astype(np.float32)
-    out = sess.run(None, {inp.name: x})[0].squeeze()
-    out = cv2.resize(out, (img_bgr.shape[1], img_bgr.shape[0]), interpolation=cv2.INTER_CUBIC)
+    dtype = np.float16 if "float16" in inp.type else np.float32
+    x = x.transpose(2, 0, 1)[None].astype(dtype)
+    out = sess.run(None, {inp.name: x})[0].squeeze().astype(np.float32)
+    return cv2.resize(out, (img_bgr.shape[1], img_bgr.shape[0]), interpolation=cv2.INTER_CUBIC)
+
+
+def guided_filter(guide: np.ndarray, src: np.ndarray, radius: int, eps: float = 1e-3) -> np.ndarray:
+    """He et al. guided filter (grey guide): smooths src inside regions, keeps the guide's edges."""
+    g = guide.astype(np.float32)
+    s = src.astype(np.float32)
+    k = (2 * radius + 1, 2 * radius + 1)
+    box = lambda a: cv2.boxFilter(a, -1, k, borderType=cv2.BORDER_REFLECT)  # noqa: E731
+    mg, ms = box(g), box(s)
+    a = (box(g * s) - mg * ms) / (box(g * g) - mg * mg + eps)
+    b = ms - a * mg
+    return box(a) * g + box(b)
+
+
+def refine_depth(near: np.ndarray, img_bgr: np.ndarray) -> np.ndarray:
+    """Snap a sharp depth map to the picture's edges and grow the foreground a few pixels, so a near
+    edge drags its own pixels when the camera moves rather than smearing the background behind it."""
+    w = img_bgr.shape[1]
+    grow = max(1, w // 320)
+    near = cv2.dilate(near, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * grow + 1, 2 * grow + 1)))
+    guide = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+    near = guided_filter(guide, near, radius=max(2, w // 160), eps=2e-3)
+    return np.clip(near, 0.0, 1.0)
+
+
+def estimate_depth(img_bgr: np.ndarray, model: Path | None = None) -> np.ndarray:
+    """Returns nearness in [0, 1] (1 = closest), same size as the image."""
+    model = model or depth_model()
+    if model is None or not Path(model).is_file():
+        raise FileNotFoundError(f"no depth model: put DA3 Mono-Large at {DA3} (python -m studio.parallax fetch) "
+                                f"or MiDaS small at {MODEL}")
+    sess = _session(str(model))
+    if _is_da3(Path(model)):
+        size = int(os.environ.get("STUDIO_DEPTH_SIZE", "518"))
+        size = min(DA3_SIZES, key=lambda s: abs(s - size))
+        out = _infer(sess, img_bgr, size)
+        lo, hi = np.percentile(out, (1, 99.5))  # disparity 0..5, sky 0: robust range, not a stray pixel
+        near = np.clip((out - lo) / (hi - lo + 1e-9), 0.0, 1.0)
+        return refine_depth(near, img_bgr)
+    inp = sess.get_inputs()[0]
+    out = _infer(sess, img_bgr, inp.shape[2] if isinstance(inp.shape[2], int) else 256)
     out = (out - out.min()) / (out.max() - out.min() + 1e-9)
     # soften edges so foreground objects don't tear
     return cv2.GaussianBlur(out, (0, 0), sigmaX=max(2, img_bgr.shape[1] / 400))
+
+
+def fetch_da3(dest: Path = DA3) -> Path:
+    """Download DA3 Mono-Large (Apache-2.0, ~690 MB) from Hugging Face and verify its checksum."""
+    import hashlib
+    import urllib.request
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".part")
+    urllib.request.urlretrieve(DA3_URL, tmp)
+    digest = hashlib.sha256(tmp.read_bytes()).hexdigest()
+    if digest != DA3_SHA256:
+        tmp.unlink()
+        raise RuntimeError(f"DA3 checksum mismatch ({digest}); not installed")
+    tmp.replace(dest)
+    return dest
 
 
 def _ease(t: np.ndarray | float) -> float:
@@ -86,3 +166,11 @@ def render_parallax(image: Path, out: Path, *, seconds: float, fps: int = 30, wi
         if proc.wait() != 0:
             raise RuntimeError("ffmpeg failed encoding parallax clip")
     return out
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["fetch"]:
+        print(fetch_da3())
+    else:
+        print("usage: python -m studio.parallax fetch   # download DA3 Mono-Large depth (Apache-2.0)")

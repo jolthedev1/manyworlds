@@ -43,10 +43,15 @@ def check_tools() -> list[Check]:
     nm = ROOT / "renderer" / "node_modules"
     out.append(Check("tools", "renderer deps", OK if nm.is_dir() else FAIL,
                      "installed" if nm.is_dir() else "renderer/node_modules missing", "" if nm.is_dir() else "cd renderer && npm ci"))
-    depth = ROOT / "data" / "midas_small.onnx"
-    out.append(Check("tools", "depth model", OK if depth.is_file() else WARN,
-                     "data/midas_small.onnx" if depth.is_file() else "missing: parallax moves fall back to flat pans",
-                     "" if depth.is_file() else "see README Setup (MiDaS small, one download)"))
+    from .parallax import DA3, depth_model
+    depth = depth_model()
+    if depth is not None and depth.is_file():
+        best = depth == DA3 or "da3" in depth.name.lower()
+        out.append(Check("tools", "depth model", OK if best else WARN, f"data/{depth.name}",
+                         "" if best else "sharper 2.5D: python -m studio.parallax fetch (DA3 Mono-Large, Apache-2.0)"))
+    else:
+        out.append(Check("tools", "depth model", WARN, "missing: parallax moves fall back to flat pans",
+                         "python -m studio.parallax fetch (DA3 Mono-Large, Apache-2.0, ~690 MB)"))
     from .mechanism.render import available as mech_ok
     out.append(Check("tools", "mechanism kit (Manim)", OK if mech_ok() else WARN,
                      "manim importable" if mech_ok() else "missing: the director cannot use mechanism beats",
