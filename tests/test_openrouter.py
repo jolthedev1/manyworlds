@@ -212,3 +212,14 @@ def test_length_error_reports_reasoning_share():
     llm = L.OpenRouterLLM(transport=lambda b: resp)
     with pytest.raises(RuntimeError, match="900 of them reasoning"):
         llm.structured(system="s", prompt="p", schema=Out, agent="director")
+
+
+def test_invalid_answer_is_logged_and_kept(tmp_path, monkeypatch, caplog):
+    monkeypatch.setenv("STUDIO_DEBUG_DIR", str(tmp_path))
+    answers = iter([reply('{"answer": "x"}'), reply(json.dumps({"answer": "x", "n": 3}))])
+    llm = L.OpenRouterLLM(transport=lambda b: next(answers))
+    with caplog.at_level("WARNING", logger="studio.llm"):
+        assert llm.structured(system="s", prompt="p", schema=Out, agent="director").n == 3
+    assert "failed validation" in caplog.text
+    kept = list(tmp_path.glob("director-*.txt"))
+    assert kept and '{"answer": "x"}' in kept[0].read_text()

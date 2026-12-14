@@ -1,3 +1,43 @@
+# Status, December 14 (later): a brand, a script lab, one command, and a live director that broke
+
+## Done and committed (not pushed)
+
+- **Brand: "Line Item", the analyst's desk.** Charts and graphics sit on ledger paper with a red
+  margin. A red pen circles the number that matters and writes a short note. Chapter cards read
+  "Item 02". A tick-box channel bug sits on screen; lower thirds are torn-paper tabs. Thumbnails are a
+  real photo with a torn paper strip, circled word and corner mark. Defined once in the channel bible
+  (`brand`); the brand board (`python -m studio.brand_board`) renders the whole system on one sheet.
+- **Script lab:** the writing harness now writes to the target length. It counts words against the
+  runtime and tightens a draft that runs long, cutting at most a third per pass. Voice direction can no
+  longer change the words.
+- **One command:** `python -m studio.make "topic"` runs script lab, production and branded thumbnails.
+- **Image generation:** Seedream 5.5 via OpenRouter works ($0.02 per image). See
+  [IMAGE_STRATEGY.md](IMAGE_STRATEGY.md) for when a rented GPU starts to pay off (about 1,000+ images
+  a month) and on LoRAs (per style, not per channel).
+
+## What the live end-to-end run exposed (all fixed, with tests)
+
+The AI director had never run live through OpenRouter: earlier real runs used the rule-based shot
+list. Its first live runs failed four ways:
+
+1. **HTTP 400:** structured outputs refuse a schema with more than 16 nullable/union fields; the shot
+   list has 55. Such schemas now go in the prompt (compact, with references), in plain JSON mode,
+   still validated by pydantic.
+2. **Cut off at 32k output tokens:** the director gets 64k. Parallel judging keeps the smaller cap.
+3. **Cut off at 64k:** the prompt said every property was required, so it wrote thousands of nulls. It
+   now leaves optional fields out. A cut-off answer reports how much of it was reasoning.
+4. **Rejected answers left no trace:** now logged, and kept in `STUDIO_DEBUG_DIR` when set.
+
+New knob: `STUDIO_DIRECTOR_VARIANTS=1` directs once instead of twice-and-compare (about a third of
+the director's cost).
+
+## Blocked: the OpenRouter balance is nearly spent
+
+About $3.40 of $167 is left. HTTP 402 stopped the last run at the director's retry. A full video needs
+roughly $3–5 of model spend, so the proof video waits for a top-up. Top-ups are your call.
+
+---
+
 # Status, December 14: real B-roll works
 
 ## Where it stands

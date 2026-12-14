@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import copy
 import json
+import logging
 import os
 import re
 from typing import Any, Protocol, TypeVar
@@ -23,6 +24,8 @@ from typing import Any, Protocol, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from .costlog import CostLog
+
+log = logging.getLogger("studio.llm")
 
 M = TypeVar("M", bound=BaseModel)
 
@@ -195,6 +198,19 @@ def parse_json(text: str) -> Any:
         return json.loads(m.group(0))
 
 
+def note_invalid(agent: str, text: str, err: Exception) -> None:
+    """A rejected answer is the expensive kind (the retry resends everything): log why, and keep the raw
+    text in STUDIO_DEBUG_DIR when set, so the failure can be studied without paying for it again."""
+    log.warning("%s: answer failed validation: %s", agent, str(err)[:800])
+    d = os.environ.get("STUDIO_DEBUG_DIR")
+    if d:
+        import pathlib
+        import time as _t
+        p = pathlib.Path(d)
+        p.mkdir(parents=True, exist_ok=True)
+        (p / f"{agent}-{int(_t.time())}.txt").write_text(f"{err}\n\n---\n{text}")
+
+
 def decode_free_dicts(data: Any, model: type[BaseModel]) -> Any:
     """Undo strict_schema's string encoding of free-form dicts, guided by the pydantic schema."""
     raw = model.model_json_schema()
@@ -292,6 +308,7 @@ class ClaudeLLM:
                 return schema.model_validate(decode_free_dicts(parse_json(text), schema))
             except (ValidationError, json.JSONDecodeError) as e:
                 last_err = e
+                note_invalid(agent, text, e)
                 if attempt == 1:
                     break
                 attempt += 1
@@ -466,6 +483,7 @@ class OpenRouterLLM:
                 return schema.model_validate(decode_free_dicts(parse_json(text), schema))
             except (ValidationError, json.JSONDecodeError) as e:
                 last_err = e
+                note_invalid(agent, text, e)
                 body = {**body, "messages": body["messages"] + [
                     {"role": "assistant", "content": text},
                     {"role": "user", "content": f"That output failed validation:\n{e}\nReturn the corrected JSON."}]}
