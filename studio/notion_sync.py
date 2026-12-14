@@ -328,5 +328,7 @@ def contribute(draft: Draft, *, transport: Transport = _http, existing: list[Rec
 
 if __name__ == "__main__":  # python -m studio.notion_sync [pull|age]
     import sys
+    from .config import load_env
+    load_env()
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pull"
     print(json.dumps(pull() if cmd == "pull" else {"age_hours": age_hours()}, indent=2))

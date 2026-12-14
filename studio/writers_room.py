@@ -112,6 +112,8 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
 
 
 def main():
+    from .config import load_env
+    load_env()  # .env on the owner's machine; never overrides what is already set
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--bible", type=Path, required=True)
     ap.add_argument("--opportunities", type=Path, required=True, help="Scout output or notes (text)")

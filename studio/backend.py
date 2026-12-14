@@ -358,6 +358,8 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
 
 
 def main():
+    from .config import load_env
+    load_env()  # .env on the owner's machine; never overrides what is already set
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("fixture", type=Path)
     ap.add_argument("--bible", type=Path, required=True)
