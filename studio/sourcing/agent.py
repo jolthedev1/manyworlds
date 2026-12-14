@@ -302,7 +302,15 @@ class SourcingAgent:
         if not c.preview_url:
             raise ValueError("no preview url")
         src = self.by_name.get(c.provider)
-        data = self.http.get_bytes(c.preview_url, headers=src.headers() if src else None, max_bytes=8_000_000)
+        try:
+            data = self.http.get_bytes(c.preview_url, headers=src.headers() if src else None, max_bytes=8_000_000)
+        except Exception:
+            # a thumbnail service can fail while the photo itself is fine (Openverse answers 424 when its
+            # upstream thumbnailer is down): look at the photo instead, if it is small enough to preview
+            if c.kind != MediaKind.photo or not c.download_url or c.download_url == c.preview_url:
+                raise
+            check_host(c.download_url)
+            data = self.http.get_bytes(c.download_url, headers=src.headers() if src else None, max_bytes=8_000_000)
         p = self.workdir / "sourcing" / "previews" / f"{_safe(c.key)}.jpg"
         p.parent.mkdir(parents=True, exist_ok=True)
         im = Image.open(io.BytesIO(data)).convert("RGB")

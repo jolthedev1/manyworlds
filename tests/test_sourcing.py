@@ -530,3 +530,14 @@ def test_rubric_keeps_logos_that_belong_to_the_scene():
     assert "livery" in RANK_PROMPT and "OVERLAY" in RANK_PROMPT
     for model in (CandidateScore, ShotVerdict):
         assert "NOT overlays" in model.model_fields["watermark_or_logo"].description
+
+
+def test_a_failed_thumbnail_falls_back_to_the_photo_itself(tmp_path):
+    """Openverse answers 424 when its thumbnailer is down; the photo is still there to look at."""
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    files = files_for(cands)
+    del files[cands[0].preview_url]  # FakeHttp raises KeyError: the thumbnail service failed
+    ag, _, http, _ = make_agent(tmp_path, cands, files)
+    out = ag.source(a_beat())
+    assert out.status == "sourced"
+    assert http.fetched.count(cands[0].download_url) >= 1
