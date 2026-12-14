@@ -7,7 +7,7 @@ from studio.schemas.channel import ChannelBible
 from studio.schemas.creative import Dossier, Outline, ScriptDraft
 
 BIBLE = ChannelBible.model_validate_json(
-    (Path(__file__).resolve().parent.parent / "fixtures" / "channel_business.json").read_text())
+    (Path(__file__).resolve().parent.parent / "fixtures" / "channel_business.json").read_text()).model_copy(update={"voice": None})  # the classic draft path; the lab has its own tests
 
 PAGE = " ".join(f"fact number {i} is documented here in full." for i in range(10)) + \
     " Headline: Airline pledges its loyalty program for cash."

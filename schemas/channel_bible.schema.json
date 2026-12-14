@@ -449,6 +449,79 @@
       },
       "title": "VisualTargets",
       "type": "object"
+    },
+    "VoiceProfile": {
+      "description": "v1.8: the narrator as a character, shown rather than described. A list of rules produces safe,\naverage prose; a person with a point of view, a sense of humour and example paragraphs does not.",
+      "properties": {
+        "character": {
+          "description": "who the narrator is, in a paragraph: history, temperament, what they love",
+          "title": "Character",
+          "type": "string"
+        },
+        "worldview": {
+          "description": "what they believe about the subject; the opinion that gives lines their edge",
+          "title": "Worldview",
+          "type": "string"
+        },
+        "humor": {
+          "description": "what kind of funny, how often, and what they never joke about",
+          "title": "Humor",
+          "type": "string"
+        },
+        "moves": {
+          "description": "signature moves, each with a one-line example",
+          "items": {
+            "type": "string"
+          },
+          "title": "Moves",
+          "type": "array"
+        },
+        "rhythm": {
+          "default": "",
+          "description": "how sentences move: lengths, where the short ones land, how a section ends",
+          "title": "Rhythm",
+          "type": "string"
+        },
+        "loves": {
+          "description": "words, images and kinds of detail the voice reaches for",
+          "items": {
+            "type": "string"
+          },
+          "title": "Loves",
+          "type": "array"
+        },
+        "avoids": {
+          "description": "habits that kill the voice (beyond banned phrases)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Avoids",
+          "type": "array"
+        },
+        "exemplars": {
+          "description": "original paragraphs in the voice, on other topics",
+          "items": {
+            "type": "string"
+          },
+          "title": "Exemplars",
+          "type": "array"
+        },
+        "audience": {
+          "description": "viewer personas for the panel: who they are, when they leave",
+          "items": {
+            "type": "string"
+          },
+          "title": "Audience",
+          "type": "array"
+        }
+      },
+      "required": [
+        "character",
+        "worldview",
+        "humor"
+      ],
+      "title": "VoiceProfile",
+      "type": "object"
     }
   },
   "properties": {
@@ -580,6 +653,18 @@
       "default": null,
       "description": "style card id from styles/ (the property's artistic identity)",
       "title": "Style"
+    },
+    "voice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VoiceProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "the narrator as a character (script lab); None = persona line only"
     }
   },
   "required": [

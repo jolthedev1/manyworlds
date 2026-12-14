@@ -82,6 +82,8 @@ def _route(agent: str, model: str | None) -> str | None:
         return os.environ.get("STUDIO_CREATIVE_MODEL", "claude-fable-5-2")
     if agent.startswith("sourcing"):
         return os.environ.get("STUDIO_SOURCING_MODEL", "claude-sonnet-5-5")
+    if agent.startswith("panel."):  # the script lab's viewer panel: many quick judgements
+        return os.environ.get("STUDIO_PANEL_MODEL", "claude-sonnet-5-5")
     return None
 
 

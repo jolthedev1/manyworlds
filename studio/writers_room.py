@@ -78,12 +78,19 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     ol = creative.outline(llm, idea, concept, dossier, bible, video_id=video_id)
     store.put(video_id, "outline", ol, created_by="writer.outline", note="; ".join(ol.arc_problems()) or "arc ok")
 
-    drafts = [creative.draft(llm, ol, dossier, bible, video_id=video_id, draft_id=f"d{i + 1}",
-                             angle=creative.DRAFT_ANGLES[i % len(creative.DRAFT_ANGLES)]) for i in range(n_drafts)]
-    for d in drafts:
-        store.put(video_id, "script_draft", d, created_by="writer.draft", note=d.draft_id)
-    best, wins = creative.pick_best(llm, drafts, reference_notes, video_id=video_id, scores=scores)
-    res.log.append(f"judges: {dict(wins)} -> {best.draft_id}")
+    use_lab = bible.voice is not None  # v1.8: the script lab, when the channel has a voice to write in
+    if use_lab:
+        from .writing import lab
+        best, rep = lab.write(llm, bible, ol, dossier, title=concept.title, video_id=video_id)
+        store.put(video_id, "script_draft", best, created_by="writer.lab", note="; ".join(rep.log))
+        res.log += [f"lab: {x}" for x in rep.log]
+    else:
+        drafts = [creative.draft(llm, ol, dossier, bible, video_id=video_id, draft_id=f"d{i + 1}",
+                                 angle=creative.DRAFT_ANGLES[i % len(creative.DRAFT_ANGLES)]) for i in range(n_drafts)]
+        for d in drafts:
+            store.put(video_id, "script_draft", d, created_by="writer.draft", note=d.draft_id)
+        best, wins = creative.pick_best(llm, drafts, reference_notes, video_id=video_id, scores=scores)
+        res.log.append(f"judges: {dict(wins)} -> {best.draft_id}")
 
     for attempt in range(max_revisions + 1):
         review = creative.edit_review(llm, best, bible, reference_notes, video_id=video_id)
@@ -98,8 +105,11 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
             return res
         notes = review.line_edits + rules + [f"remove banned phrase '{b}'" for b in banned] + [
             f"fact check: '{v.script_text}' is {v.verdict}. {v.note}" for v in fc.verdicts if v.verdict != "supported"]
-        best = creative.draft(llm, ol, dossier, bible, video_id=video_id, draft_id=f"{best.draft_id}r{attempt + 1}",
-                              angle="revision", edits=notes)
+        if use_lab:
+            best = lab.revise(llm, bible, best, dossier, notes, video_id=video_id, draft_id=f"{best.draft_id}r{attempt + 1}")
+        else:
+            best = creative.draft(llm, ol, dossier, bible, video_id=video_id, draft_id=f"{best.draft_id}r{attempt + 1}",
+                                  angle="revision", edits=notes)
         store.put(video_id, "script_draft", best, created_by="writer.draft", note="revision")
     sm.advance(video_id, Stage.script)
     sm.advance(video_id, Stage.fact_check)

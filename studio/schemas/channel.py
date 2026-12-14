@@ -124,6 +124,21 @@ class MediaStrategy(str, Enum):
     balanced = "balanced"
 
 
+class VoiceProfile(BaseModel):
+    """v1.8: the narrator as a character, shown rather than described. A list of rules produces safe,
+    average prose; a person with a point of view, a sense of humour and example paragraphs does not."""
+
+    character: str = Field(description="who the narrator is, in a paragraph: history, temperament, what they love")
+    worldview: str = Field(description="what they believe about the subject; the opinion that gives lines their edge")
+    humor: str = Field(description="what kind of funny, how often, and what they never joke about")
+    moves: list[str] = Field(default_factory=list, description="signature moves, each with a one-line example")
+    rhythm: str = Field("", description="how sentences move: lengths, where the short ones land, how a section ends")
+    loves: list[str] = Field(default_factory=list, description="words, images and kinds of detail the voice reaches for")
+    avoids: list[str] = Field(default_factory=list, description="habits that kill the voice (beyond banned phrases)")
+    exemplars: list[str] = Field(default_factory=list, description="original paragraphs in the voice, on other topics")
+    audience: list[str] = Field(default_factory=list, description="viewer personas for the panel: who they are, when they leave")
+
+
 class ChannelBible(BaseModel):
     id: str
     name: str
@@ -155,6 +170,8 @@ class ChannelBible(BaseModel):
     # v1.3
     media_strategy: MediaStrategy = Field(MediaStrategy.authentic_led, description="which modality leads; guidance, not a quota")
     style: str | None = Field(None, description="style card id from styles/ (the property's artistic identity)")
+    # v1.8
+    voice: VoiceProfile | None = Field(None, description="the narrator as a character (script lab); None = persona line only")
 
 
 class QualityCriterion(BaseModel):
