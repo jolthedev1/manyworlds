@@ -21,3 +21,4 @@ inbox/
 data/http_cache/
 # local settings and keys (never committed; see .env.example)
 .env
+data/llm_cache/

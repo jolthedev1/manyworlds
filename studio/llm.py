@@ -361,7 +361,74 @@ class OpenRouterLLM:
                        output_tokens=u.get("completion_tokens"))
 
 
+# Calls whose answer depends only on their inputs (no creative variety wanted): a rerun of the same video,
+# or a beat whose words, cue and candidate previews are unchanged, reuses the earlier answer at no cost.
+CACHE_AGENTS = ("sourcing.queries", "sourcing.rank", "editorial.context")
+
+
+class CachedLLM:
+    """Disk cache in front of a provider for CACHE_AGENTS. The key covers provider, model, effort, system,
+    prompt, schema and the bytes of every image, so any change to what the model would see is a miss.
+    STUDIO_LLM_CACHE=0 turns it off; STUDIO_LLM_CACHE_DIR moves it (default data/llm_cache)."""
+
+    def __init__(self, inner, root):
+        from pathlib import Path as _P
+        self.inner, self.root = inner, _P(root)
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.hits = self.misses = 0
+
+    def __getattr__(self, name):  # costs, model, effort ... of the wrapped provider
+        return getattr(self.inner, name)
+
+    def _key(self, agent, system, prompt, schema, effort, model, images) -> str:
+        import hashlib
+        from pathlib import Path as _P
+        h = hashlib.sha256()
+        for part in (type(self.inner).__name__, _route(agent, model) or getattr(self.inner, "model", ""),
+                     effort or getattr(self.inner, "effort", ""), agent, system, prompt,
+                     json.dumps(schema.model_json_schema(), sort_keys=True)):
+            h.update(str(part).encode())
+            h.update(b"\0")
+        for im in images or []:
+            h.update(_P(im).read_bytes() if not isinstance(im, (bytes, bytearray)) else bytes(im))
+        return h.hexdigest()[:32]
+
+    def structured(self, *, system, prompt, schema, agent, video_id=None, effort=None, tools=None, model=None,
+                   images=None):
+        if tools or agent not in CACHE_AGENTS:
+            return self.inner.structured(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id,
+                                         effort=effort, tools=tools, model=model, images=images)
+        try:
+            f = self.root / f"{agent}-{self._key(agent, system, prompt, schema, effort, model, images)}.json"
+        except OSError:  # an image path that can't be read: let the provider report it
+            f = None
+        if f is not None and f.exists():
+            try:
+                out = schema.model_validate_json(f.read_text())
+                self.hits += 1
+                return out
+            except ValidationError:
+                pass
+        self.misses += 1
+        out = self.inner.structured(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id,
+                                    effort=effort, tools=tools, model=model, images=images)
+        if f is not None:
+            tmp = f.with_suffix(".tmp")
+            tmp.write_text(out.model_dump_json())
+            tmp.replace(f)
+        return out
+
+
 def make_llm(costs: CostLog | None = None):
+    llm = _make_provider(costs)
+    if os.environ.get("STUDIO_LLM_CACHE", "1") == "0":
+        return llm
+    from pathlib import Path as _P
+    root = os.environ.get("STUDIO_LLM_CACHE_DIR") or _P(__file__).resolve().parents[1] / "data" / "llm_cache"
+    return CachedLLM(llm, root)
+
+
+def _make_provider(costs: CostLog | None = None):
     """STUDIO_LLM_PROVIDER = openrouter | anthropic. Default: anthropic when Anthropic credentials are
     configured, otherwise OpenRouter (the owner's existing account)."""
     p = os.environ.get("STUDIO_LLM_PROVIDER")

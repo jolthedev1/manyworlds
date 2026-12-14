@@ -62,3 +62,20 @@ def test_part_of_the_cap_is_kept_for_the_checks_after_the_render(monkeypatch):
     monkeypatch.setitem(llm._SPENT, "usd", 1.0)
     with pytest.raises(llm.LLMBudgetExceeded):
         _client([]).structured(system="s", prompt="p", schema=Out, agent="qc.relevance")
+
+
+def test_deterministic_calls_are_cached_and_creative_ones_are_not(tmp_path, monkeypatch):
+    monkeypatch.delenv("STUDIO_LLM_BUDGET_USD", raising=False)
+    sent = []
+    c = llm.CachedLLM(_client(sent), tmp_path)
+    img = tmp_path / "p.jpg"
+    img.write_bytes(b"\xff\xd8 preview one")
+    call = dict(system="s", prompt="beat b1: jets in the desert", schema=Out, agent="sourcing.rank", images=[img])
+    assert c.structured(**call).ok and c.structured(**call).ok
+    assert len(sent) == 1 and c.hits == 1  # the rerun cost nothing
+    img.write_bytes(b"\xff\xd8 preview two")  # a different picture is a different question
+    c.structured(**call)
+    assert len(sent) == 2
+    c.structured(system="s", prompt="p", schema=Out, agent="director")
+    c.structured(system="s", prompt="p", schema=Out, agent="director")
+    assert len(sent) == 4  # creative calls are never replayed

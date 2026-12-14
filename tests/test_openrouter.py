@@ -61,9 +61,14 @@ def test_errors_and_limits():
         L.OpenRouterLLM(transport=lambda b: {"error": {"code": 402}}).structured(system="s", prompt="p", schema=Out, agent="a")
 
 
-def test_provider_switch(monkeypatch):
+def test_provider_switch(monkeypatch, tmp_path):
     monkeypatch.setenv("STUDIO_LLM_PROVIDER", "openrouter")
+    monkeypatch.setenv("STUDIO_LLM_CACHE", "0")
     assert isinstance(L.make_llm(), L.OpenRouterLLM)
+    monkeypatch.setenv("STUDIO_LLM_CACHE", "1")
+    monkeypatch.setenv("STUDIO_LLM_CACHE_DIR", str(tmp_path))
+    wrapped = L.make_llm()
+    assert isinstance(wrapped, L.CachedLLM) and isinstance(wrapped.inner, L.OpenRouterLLM)
     monkeypatch.setenv("STUDIO_LLM_PROVIDER", "nope")
     with pytest.raises(ValueError):
         L.make_llm()
