@@ -245,6 +245,13 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
         if ctx.brokered:
             print(f"lane B: {len(ctx.brokered)} beat(s) placed from the inbox", flush=True)
     sl_assets = produce_assets(ctx, plan, queue)
+    sourcing_sheet = None
+    if agent is not None and (work / "assets" / "sourcing").is_dir():  # what was found, and why not where nothing was
+        from .sourcing.contact import sheet as sourcing_contact
+        try:
+            sourcing_sheet = sourcing_contact(work / "assets", out / "videos" / vid / "sourcing_contact.jpg", title=vid)
+        except Exception as e:  # noqa: BLE001 - a review aid; never fails the run
+            sourcing_sheet = {"error": str(e)[:200]}
     v_assets = store.put(vid, "shot_list", sl_assets, created_by="asset_production", parents={"shot_list": v_sl},
                          note="assets filled")
     sm.advance(vid, Stage.assets)
@@ -283,7 +290,8 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
                 "duration_s": round(sl_assets.duration, 2),
                 "music": [(m.mood, round(m.start, 2), round(m.end, 2)) for m in snd.music],
                 "ledger": [e.model_dump(mode="json") for e in ledger.for_video(vid)],
-                "cost_usd": costs.video_total(vid),
+                "cost_usd": costs.video_total(vid), "sourcing_contact": sourcing_sheet,
+                "hosts_down": agent.http.health() if agent and hasattr(agent.http, "health") else {},
                 "timings_s": {k: round(v, 1) for k, v in timings.items()}}
     video_out = out / "videos" / vid / f"{vid}.mp4"
     render(rplan, video_out, public_dir=public, plan_path=work / "render_plan.json")
@@ -349,6 +357,7 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
         "sourcing": {"enabled": agent is not None, "sources": [s.name for s in agent.sources] if agent else [],
                      "skipped_sources": skipped, "http": os.environ.get("STUDIO_SOURCING_HTTP", "live"),
                      "hosts_down": agent.http.health() if agent and hasattr(agent.http, "health") else {},
+                     "contact_sheet": sourcing_sheet,
                      "outcomes": [o.to_json() for o in agent.outcomes] if agent else []},
         "ledger": [e.model_dump(mode="json") for e in ledger.for_video(vid)],
         "asset_log": ctx.log, "timings_s": {k: round(v, 1) for k, v in timings.items()},
