@@ -336,6 +336,12 @@ class SourcingAgent:
                 reject(c, "download failed")
                 stats[c.provider].errors.append(f"download: {str(e)[:120]}")
                 continue
+            if c.kind == MediaKind.video:
+                bad = self._unusable_footage(path, beat, c, r, qs, mix.min_sourcing_score)
+                if bad:
+                    reject(c, bad.split(":")[0])
+                    stats[c.provider].errors.append(f"footage: {bad[:120]}")
+                    continue
             item = self.library.add(c, path, queries=qs.queries)
             self._accept(beat, item, c, title=c.title)
             stats[c.provider].won += 1
@@ -383,6 +389,38 @@ class SourcingAgent:
             pause = min(self.PATIENCE_S, float(m.group(1)) + 1 if m else 15.0)
             time.sleep(pause)
             return fn()
+
+    def _unusable_footage(self, path: Path, beat: Beat, c: SourceCandidate, row, qs: QuerySet,
+                          min_score: float) -> str | None:
+        """The poster frame was judged; the footage was not. Archive films open on black leader and title
+        cards, and a poster can be the one good frame. Look at the window we would actually use: reject it
+        if no window is real footage, and (with a vision model) if its middle frame misses the beat."""
+        from ..editorial.clips import best_window
+        w = best_window(path, beat.duration)
+        if "slate" in w.why or "dark" in w.why:
+            return f"no usable footage: {w.why}"
+        if self.llm is None:
+            return None
+        frame = self.workdir / "sourcing" / "previews" / f"{_safe(c.key)}_frame.jpg"
+        t = w.start + beat.duration / 2
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(path), "-frames:v", "1",
+                        "-vf", "scale=768:-2", str(frame)], capture_output=True)
+        if not frame.exists():
+            return None  # can't look: keep the poster's verdict
+        check = Ranked(candidate=c, preview=frame, tech=dict(row.tech))
+        try:
+            ordered, method = rank([check], beat=beat, qs=qs, bible=self.bible, used_titles=self.used_titles,
+                                   llm=self.llm, video_id=self.video_id, max_vision=1)
+        except Exception:  # noqa: BLE001 - a judge failure keeps the poster's verdict
+            return None
+        if method == "heuristic":
+            return None
+        v = ordered[0]
+        if v.rejected and not v.rejected.startswith(tuple(TECH_REASONS)):
+            return f"footage misses the beat: {v.rejected} (frame at {t:.1f}s)"
+        if v.total < min_score:
+            return f"footage misses the beat: scored {v.total:.2f} on a frame at {t:.1f}s (poster scored {row.total:.2f})"
+        return None
 
     def _kinds_for(self, beat: Beat) -> list[MediaKind]:
         # real motion first (B-roll); a held reveal can be a still with a slow push

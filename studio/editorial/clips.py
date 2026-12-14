@@ -56,6 +56,20 @@ def frame_stats(frames: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return sharp, diff
 
 
+def frame_looks(frames: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Per-frame brightness and flatness (share of pixels within a few levels of the frame's median):
+    a leader is dark; a title card or slate is a flat field with a little sharp text on it."""
+    bright = frames.mean(axis=(1, 2))
+    med = np.median(frames.reshape(len(frames), -1), axis=1)[:, None, None]
+    flat = (np.abs(frames - med) < 6).mean(axis=(1, 2))
+    return bright, flat
+
+
+DARK = 20.0      # mean level (0-255) below which a frame is leader/black
+FROZEN = 0.25    # median frame difference below which nothing moves (a slate, a freeze frame, a still)
+SLATE_FLAT = 0.7  # a frozen frame this flat is a title card, not a locked-off shot
+
+
 def best_window(path: Path, seconds: float, *, fps: float = 4.0) -> Window:
     dur = probe_duration(path)
     need = seconds + 0.5
@@ -65,6 +79,7 @@ def best_window(path: Path, seconds: float, *, fps: float = 4.0) -> Window:
     if len(frames) < 3:
         return Window(min(dur * 0.15, dur - need), 0.0, 0.0, 0.0, False, "could not sample frames")
     sharp, diff = frame_stats(frames)
+    bright, flat = frame_looks(frames)
     cut_thresh = max(18.0, float(np.median(diff[1:]) * 6 + 4))
     cuts = diff > cut_thresh
     span = max(1, int(round(need * fps)))
@@ -78,10 +93,18 @@ def best_window(path: Path, seconds: float, *, fps: float = 4.0) -> Window:
         # alive but steady: some motion is good; shaky/whip pans are not
         m_score = 1.0 - min(1.0, abs(motion - 3.0) / 9.0)
         edge = 0.15 if (t0 < dur * 0.06 or t0 + need > dur * 0.97) else 0.0
-        score = 0.55 * float(s_norm[i:j].mean()) + 0.35 * m_score - (0.6 if win_cut else 0.0) - edge
+        dark = float((bright[i:j] < DARK).mean())  # share of the window that is leader/black
+        frozen = motion < FROZEN
+        slate = frozen and float(flat[i:j].mean()) > SLATE_FLAT
+        score = (0.55 * float(s_norm[i:j].mean()) + 0.35 * m_score - (0.6 if win_cut else 0.0) - edge
+                 - 0.6 * dark - (0.3 if frozen else 0.0) - (0.3 if slate else 0.0))
         if best is None or score > best.score:
+            flags = [f for f, on in (("dark", dark > 0.3), ("frozen", frozen and not slate), ("looks like a slate", slate))
+                     if on]
             best = Window(round(t0, 2), round(score, 3), round(float(sharp[i:j].mean()), 2), round(motion, 2), win_cut,
-                          "")
+                          "; ".join(flags))
+    flags = best.why
     best.why = (f"window at {best.start:.1f}s of {dur:.1f}s: sharpness {best.sharpness}, motion {best.motion}"
-                + ("; contains a cut (no clean window)" if best.has_cut else "; no internal cut"))
+                + ("; contains a cut (no clean window)" if best.has_cut else "; no internal cut")
+                + (f"; best available is {flags}" if flags else ""))
     return best
