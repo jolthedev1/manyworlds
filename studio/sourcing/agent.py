@@ -75,6 +75,18 @@ class SourcingOutcome:
         return asdict(self)
 
 
+SEARCH_THREADS = 48
+
+
+def interleave(groups: list[list]) -> list:
+    """Round-robin merge: [[a1,a2],[b1],[c1,c2]] -> [a1,b1,c1,a2,c2]."""
+    out, i = [], 0
+    while any(i < len(g) for g in groups):
+        out += [g[i] for g in groups if i < len(g)]
+        i += 1
+    return out
+
+
 class SourcingAgent:
     def __init__(self, *, sources, http, library: MediaLibrary, workdir: Path, bible: ChannelBible, video_id: str,
                  llm=None, costs=None, per_query: int = 6, max_previews: int = 14, kinds=("photo", "video"),
@@ -184,8 +196,9 @@ class SourcingAgent:
 
         # 2. search every source x query x kind in parallel
         stats = {s.name: ProviderStats() for s in self.sources}
-        tasks = [(s, q, k) for s in self.sources for k in self._kinds_for(beat) if k in s.kinds
-                 for q in qs.queries[:s.max_queries or None]]
+        per_source = [[(s, q, k) for k in self._kinds_for(beat) if k in s.kinds
+                       for q in qs.queries[:s.max_queries or None]] for s in self.sources]
+        tasks = interleave(per_source)
         found: dict[str, SourceCandidate] = {}
 
         def run(task):
@@ -195,7 +208,10 @@ class SourcingAgent:
             except Exception as e:  # noqa: BLE001 - one source failing never stops the others
                 return s, [], f"{type(e).__name__}: {str(e)[:140]}"
 
-        ex = ThreadPoolExecutor(max_workers=8)
+        # One thread per task: the per-host slots in the HTTP layer set the real concurrency, so a host
+        # that is slow or pacing us (one connection, seconds apart) can only hold its own queries, never
+        # a shared worker another source needed. Interleaved, so every source's best query starts first.
+        ex = ThreadPoolExecutor(max_workers=max(1, min(SEARCH_THREADS, len(tasks))))
         futs = {ex.submit(run, t): t for t in tasks}
         try:
             done = list(as_completed(futs, timeout=self.search_deadline))
@@ -251,7 +267,7 @@ class SourcingAgent:
                 return c, None, f"preview failed: {str(e)[:80]}"
 
         rows: list[Ranked] = []
-        with ThreadPoolExecutor(max_workers=8) as ex:
+        with ThreadPoolExecutor(max_workers=max(1, min(SEARCH_THREADS, len(keep)))) as ex:
             for c, path, err in ex.map(fetch, keep):
                 st = stats[c.provider]
                 if err:

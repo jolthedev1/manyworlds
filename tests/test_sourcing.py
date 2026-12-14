@@ -668,3 +668,33 @@ def test_prefetch_warms_searches_without_choosing_anything(tmp_path):
     ex.shutdown(wait=True)
     assert calls and lib.search(["grounded airliners"], "photo", channel="c", video_id="v9", allow_reuse_in_channel=True) == []
     assert ag.outcomes == []
+
+
+def test_slow_sources_cannot_starve_a_fast_one_of_threads(tmp_path):
+    """Several paced or stalled sources listed first, with more queries than a small pool has threads:
+    the fast source's queries must still start before the deadline."""
+    import threading
+    from studio.sourcing.agent import interleave
+    assert interleave([["a1", "a2"], ["b1"], ["c1", "c2"]]) == ["a1", "b1", "c1", "a2", "c2"]
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, src, *_ = make_agent(tmp_path, cands, files_for(cands))
+    release = threading.Event()
+
+    class Slow(type(src)):
+        def search(self, http, q, k, n):
+            release.wait(5)
+            return []
+
+    slows = []
+    for i in range(4):
+        s = Slow(cands, None)
+        s.name = f"slow{i}"
+        slows.append(s)
+        ag.by_name[s.name] = s
+    ag.sources[:0] = slows  # listed before the fast one
+    ag.search_deadline = 0.5
+    try:
+        out = ag.source(a_beat())
+    finally:
+        release.set()
+    assert out.status == "sourced"
