@@ -350,6 +350,25 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
             "source_audio_preroll": clip_info.get("preroll", 0.0)}
 
 
+def _no_image_model(ctx: AssetContext) -> bool:
+    """Only the test stand-in generator is configured: a 'generated' beat would ship a stand-in plate."""
+    return getattr(ctx.images, "name", "") == "placeholder" and ctx.sourcing is not None
+
+
+def _stock_instead(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "") -> dict:
+    """With no image model, a beat directed as a generated still gets real stock for the same idea:
+    what documentary channels use for abstract lines (a loyalty card, coins, a boarding pass)."""
+    if tag:
+        return _do_source_real(ctx, beat, job, tag=tag)
+    r = _do_sourcing_agent(ctx, beat, {**job, "shot_type": ShotType.stock.value})
+    if "failed" not in r:
+        ctx.fallbacks.append({"beat": beat.id, "from": beat.shot.type.value, "to": ShotType.stock.value,
+                              "reason": "no image model configured: real stock for the same idea"})
+        beat.shot.type = ShotType.stock
+        r = {**r, "final_type": ShotType.stock.value}
+    return r
+
+
 def _do_backdrop(ctx: AssetContext, beat: Beat, job: dict) -> dict:
     """Media under a composited graphic: real media, else a stylised still, else none (flat)."""
     bd = beat.shot.backdrop
@@ -360,6 +379,10 @@ def _do_backdrop(ctx: AssetContext, beat: Beat, job: dict) -> dict:
         ctx.log.append(f"{beat.id}: backdrop {r['failed']}")
     if job.get("allow_generated", True) and (bd.type in (ShotType.ai_still, ShotType.ai_i2v)
                                               or ShotType.ai_still.value in job.get("fallback", [])):
+        if bd.type in (ShotType.ai_still, ShotType.ai_i2v) and _no_image_model(ctx) and bd.query:
+            r = _stock_instead(ctx, beat, job, tag="_bg")
+            if "failed" not in r or "deferred" in r:
+                return r
         r = _do_generate_still(ctx, beat, job, tag="_bg", query=bd.query)
         if "failed" not in r:
             return r
@@ -371,6 +394,11 @@ def _with_fallback(ctx: AssetContext, beat: Beat, job: dict) -> dict:
     kind = job["kind"]
     if kind == "backdrop":
         return _do_backdrop(ctx, beat, job)
+    if kind in ("generate_still", "generate_i2v") and _no_image_model(ctx):
+        r = _stock_instead(ctx, beat, job)
+        if "failed" not in r or "deferred" in r:
+            return r
+        ctx.log.append(f"{beat.id}: no image model and no stock for the idea ({r['failed']})")
     res = {"coded_graphic": lambda: _do_coded(ctx, beat),
            "generate_still": lambda: _do_generate_still(ctx, beat, job),
            "generate_i2v": lambda: _do_i2v(ctx, beat, job),

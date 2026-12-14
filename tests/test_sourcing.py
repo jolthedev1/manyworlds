@@ -934,3 +934,27 @@ def test_a_rerun_of_the_same_video_keeps_each_beats_pick(tmp_path):
     assert again.candidate["provider_id"] == "1"
     ag3, src3, *_ = make_agent(tmp_path, cands, files, library=lib, video_id="v2")  # another video: not this rule
     assert ag3.source(a_beat()).reason != again.reason
+
+
+def test_with_no_image_model_a_generated_beat_gets_real_stock_not_a_stand_in(tmp_path, conn):
+    """Seen live: six abstract beats ('a glowing loyalty card', 'coins') were directed as generated
+    stills; with no image model they rendered as stand-in plates and QC blocked the video. Documentary
+    channels use stock for those lines, so stock is tried first."""
+    from studio.agents.assets import AssetContext, produce_assets
+    from studio.costlog import CostLog
+    from studio.jobqueue import JobQueue
+    from studio.providers.local import PlaceholderImageProvider
+    sl = mixed_shotlist(["ai_still"])
+    b = sl.beats[0]
+    b.intent = b.visual_cue = "a loyalty membership card on a table"
+    b.shot.prompt_or_query = "a glowing loyalty membership card on a dark table, cinematic, rim light, no logos"
+    cands = [cand("1", "loyalty membership card on a table", tags=["card", "membership", "loyalty"])]
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands))
+    ctx = AssetContext(video_id="v1", shotlist=sl, bible=BIBLE, workdir=tmp_path / "assets", images=PlaceholderImageProvider(),
+                       video=None, ledger=RightsLedger(conn), costs=CostLog(conn), libraries=[], sourcing=ag)
+    plan = route(sl, budget_usd=5, still_usd=0.0, i2v_usd_per_s=0, i2v_available=False)
+    out = produce_assets(ctx, plan, JobQueue(conn))
+    assert out.beats[0].shot.type.value == "stock"
+    assert ctx.fallbacks and ctx.fallbacks[0]["to"] == "stock" and "no image model" in ctx.fallbacks[0]["reason"]
+    entry = [e for e in ctx.ledger.for_video("v1") if e.beat_id == "b0"][0]
+    assert entry.source_name != "placeholder"
