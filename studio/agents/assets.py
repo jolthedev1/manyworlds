@@ -324,7 +324,19 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
         fit_clip(src, dest, beat.duration, ctx.fps, start=w.start, info=clip_info)
     else:
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(src, dest)
+        from ..editorial.framing import frame_still, needs_framing
+        try:
+            from PIL import Image as _Image
+            with _Image.open(src) as _im:
+                size = _im.size
+        except Exception:  # noqa: BLE001
+            size = (0, 0)
+        if needs_framing(*size):  # portrait or square: shown whole on a blurred plate, never cropped
+            dest = dest.with_suffix(".jpg")
+            frame_still(src, dest)
+            clip_why = f"framed: a {size[0]}x{size[1]} photo shown whole on a blurred plate"
+        else:
+            shutil.copy(src, dest)
     uri = str(dest)
     if not tag and not is_video and job.get("then_parallax"):
         uri = str(_parallax(ctx, beat, dest, 1))

@@ -46,6 +46,7 @@ class Ranked:
 PHOTO_MIN_WIDTH = 1000  # stills run framed or under a camera move; 1024px is the norm for LOC scans and
                         # Flickr photos via Openverse, and editorial channels use real photos at that size
 VIDEO_MIN_WIDTH = 1280
+FRAMED_MIN_HEIGHT = 900  # a portrait or square photo fills 86% of a 1080 frame's height
 MIN_JUDGEABLE_PREVIEW = 320  # narrower previews (Internet Archive video thumbnails are 180px) skip the blur test
 NEUTRAL_SHARPNESS = 200.0
 
@@ -56,10 +57,15 @@ def min_width_for(c: SourceCandidate) -> int:
 
 
 def technical(c: SourceCandidate, preview: Path | None, used_hashes: list[str], *, min_width: int | None = None) -> tuple[dict, str | None]:
+    from ..editorial.framing import needs_framing
     min_width = min_width or min_width_for(c)
-    if c.width and c.width < min_width:
+    framed = c.kind == MediaKind.photo and needs_framing(c.width, c.height)
+    if framed:  # shown whole on a blurred plate (editorial.framing): it needs height, not width
+        if c.height < FRAMED_MIN_HEIGHT:
+            return {}, f"too small ({c.height}px tall, framed)"
+    elif c.width and c.width < min_width:
         return {}, f"too small ({c.width}px wide)"
-    if c.width and c.height and c.height > c.width:
+    if c.width and c.height and c.height > c.width and c.kind != MediaKind.photo:
         return {}, "portrait"
     if preview is None:
         return {}, "no preview"
