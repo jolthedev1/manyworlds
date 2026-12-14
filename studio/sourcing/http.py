@@ -230,6 +230,8 @@ class LiveHttp:
                     after = (e.headers.get("Retry-After") or "") if e.headers else ""
                     pause = float(after) if after.isdigit() else max(pause, 5.0 * 2 ** attempt)
                     self._cool(host, pause)
+                    if getattr(self._local, "bg", False):  # warm-up work never sleeps on a slot: let it go
+                        raise YieldedToForeground(f"{host}: rate limited ({pause:.0f}s)") from e
                     if pause > self._max_wait(host):  # a long penalty: give up on this one, try other candidates
                         raise HttpError(f"429 for {url.split('?')[0]}: host asks to wait {pause:.0f}s") from e
                 time.sleep(pause)

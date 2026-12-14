@@ -234,3 +234,15 @@ def test_background_work_yields_a_host_to_the_foreground(monkeypatch):
     got[0].release()
     with http.background():  # nobody waiting: background work proceeds normally
         http._acquire(host).release()
+
+
+def test_background_work_does_not_sleep_on_a_rate_limit(monkeypatch):
+    import pytest
+    slept = []
+    monkeypatch.setattr(h.urllib.request, "urlopen", lambda req, timeout, context: (_ for _ in ()).throw(_err(429, 30)))
+    monkeypatch.setattr(h.time, "sleep", lambda s: slept.append(s))
+    http = h.LiveHttp()
+    with http.background(), pytest.raises(h.YieldedToForeground):
+        http._fetch("https://commons.wikimedia.org/w/api.php", None, None, None)
+    assert not [s for s in slept if s >= 5]  # it let go of the host instead of waiting out the 429
+    assert http._last["commons.wikimedia.org"] > time.monotonic() + 20  # but the host's cooldown is honoured
