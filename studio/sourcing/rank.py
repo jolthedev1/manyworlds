@@ -249,7 +249,11 @@ def rank(rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str
     if llm is not None and live:
         shortlist = sorted(live, key=lambda r: -r.total)[:max_vision]
         try:
+            seen: set[int] = set()
             for s in vision_scores(llm, shortlist, beat=beat, qs=qs, bible=bible, used_titles=used_titles, video_id=video_id):
+                if s.index in seen:  # a repeated index: keep the first verdict
+                    continue
+                seen.add(s.index)
                 r = shortlist[s.index]
                 r.score = s
                 r.total = total(s, r.candidate.kind)
@@ -260,8 +264,11 @@ def rank(rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str
                         r.rejected = "wrong real entity (vision)"
                     else:  # a representative shot naming someone else visibly: usable, ranked lower
                         r.total = round(r.total * WRONG_ENTITY_CONTEXT_FACTOR, 4)
-            for r in live:  # not shown to the model: can't win on metadata alone
-                if r not in shortlist:
+            if not seen:
+                raise ValueError("the judge returned no usable verdicts")
+            judged = {id(shortlist[i]) for i in seen}
+            for r in live:  # not shown to the model, or skipped by it: can't win on metadata alone
+                if id(r) not in judged:
                     r.total = min(r.total, 0.3)
             method = "vision"
         except Exception as e:  # noqa: BLE001 - a failed vision call leaves the heuristic ranking

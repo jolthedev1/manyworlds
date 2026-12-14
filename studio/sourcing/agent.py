@@ -415,7 +415,7 @@ class SourcingAgent:
                                    llm=self.llm, video_id=self.video_id, max_vision=1)
         except Exception:  # noqa: BLE001 - a judge failure keeps the poster's verdict
             return None
-        if method == "heuristic":
+        if not method.startswith("vision"):  # the judge didn't look: keep the poster's verdict
             return None
         v = ordered[0]
         if v.rejected and not v.rejected.startswith(tuple(TECH_REASONS)):

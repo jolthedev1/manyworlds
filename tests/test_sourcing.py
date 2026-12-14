@@ -252,6 +252,21 @@ def test_vision_ranking_overrides_metadata_and_rejects_overlays(tmp_path):
     assert out.score > 0.8
 
 
+def test_a_candidate_the_judge_skipped_cannot_win_on_keywords(tmp_path):
+    """The model returned a verdict for only one of the pictures it was shown (and repeated it): the
+    unjudged ones keep no keyword score high enough to beat what was actually looked at."""
+    cands = [cand("1", "grounded airliners parked in desert storage rows dusk"), cand("2", "aircraft in storage")]
+    ok = {"era_place": 0.7, "style": 0.7, "quality": 0.7, "variety": 0.7}
+    llm = FakeLLM({"sourcing.queries": [{"queries": ["parked airliners desert"]}],
+                   "sourcing.rank": [{"scores": [{"index": 1, "intent": 0.6, **ok},
+                                                 {"index": 1, "intent": 0.0, **ok}]}]})
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands), llm=llm)
+    out = ag.source(a_beat())
+    assert out.method == "vision" and out.status == "sourced"
+    judged = [t for t in out.top if t["score"] and t["score"]["intent"] == 0.6]
+    assert judged and out.candidate["provider_id"] == judged[0]["key"].split(":")[-1]
+
+
 def test_vision_failure_keeps_heuristic_ranking(tmp_path):
     cands = [cand("1", "grounded airliners parked in desert storage")]
     llm = FakeLLM({"sourcing.queries": [{"queries": ["parked airliners desert"]}]})  # no rank response -> error
