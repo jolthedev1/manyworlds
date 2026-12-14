@@ -177,3 +177,20 @@ def test_search_responses_are_cached_on_disk_with_an_expiry(tmp_path):
     f = next(tmp_path.iterdir())
     os.utime(f, (time.time() - 2 * 86400,) * 2)  # expired
     assert c.get_json("https://api.example.org/search", {"q": "jets"}) == {"n": 2}
+
+
+def test_rate_limits_never_trip_the_breaker(monkeypatch):
+    """A 429 means the host is up and has set a pace: the cooldown handles it, the host stays in the run."""
+    import pytest
+
+    def fake_open(req, timeout, context):
+        raise _err(429, retry_after=600)
+
+    monkeypatch.setattr(h.urllib.request, "urlopen", fake_open)
+    monkeypatch.setattr(h.time, "sleep", lambda s: None)
+    http = h.LiveHttp(min_interval=0)
+    for _ in range(h.BREAKER_FAILURES + 2):
+        with pytest.raises(h.HttpError):
+            http._fetch("https://api.openverse.org/v1/images/", None, None, None)
+    assert http.health() == {}
+    assert http._max_wait("commons.wikimedia.org") > http._max_wait("api.openverse.org")  # worth waiting for

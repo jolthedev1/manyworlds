@@ -29,10 +29,13 @@ HOST_INTERVAL = {"wikimedia.org": 1.0, "wikipedia.org": 1.0, "loc.gov": 1.0, "op
 # hosts that rate-limit parallel clients hard: one request in flight at a time (others wait their turn)
 HOST_CONCURRENCY = {"wikimedia.org": 1, "wikipedia.org": 1, "loc.gov": 1, "openverse.org": 1}
 DEFAULT_CONCURRENCY = 4
-# a host that keeps failing (5xx, timeouts, long rate-limit penalties) is skipped for a while instead of retried
+# a host that keeps failing (5xx, timeouts, refused connections) is skipped for a while instead of retried.
+# Rate limits (429) don't count: the host is up and has said how long to wait, which the cooldown honours.
 BREAKER_FAILURES, BREAKER_SECONDS = 3, 300.0
 CONTACT_HOSTS = ("wikimedia.org", "wikipedia.org")
 MAX_RETRY_AFTER = 30.0  # longer asked-for waits fail the request (the host stays cooled)
+# hosts worth waiting longer for: Wikimedia is the richest free source and asks for 10-60 s pauses
+HOST_MAX_RETRY_AFTER = {"wikimedia.org": 75.0}
 # Platforms whose terms forbid downloading their media: never fetched, whatever a source returns.
 BLOCKED_HOSTS = ("youtube.com", "youtu.be", "googlevideo.com", "tiktok.com", "instagram.com", "facebook.com",
                  "fbcdn.net", "twitter.com", "x.com", "twimg.com", "vimeo.com", "dailymotion.com")
@@ -89,6 +92,9 @@ class LiveHttp:
     def _interval(self, host: str) -> float:
         return max(self.min_interval, next((v for k, v in HOST_INTERVAL.items() if host.endswith(k)), 0.0))
 
+    def _max_wait(self, host: str) -> float:
+        return next((v for k, v in HOST_MAX_RETRY_AFTER.items() if host.endswith(k)), MAX_RETRY_AFTER)
+
     def _slot(self, host: str) -> threading.Semaphore:
         with self._lock:
             if host not in self._slots:
@@ -125,7 +131,7 @@ class LiveHttp:
         with self._lock:
             now = time.monotonic()
             wait = self._last.get(host, 0) + gap - now
-            if wait > MAX_RETRY_AFTER:  # the host is in a long cooldown it asked for: don't queue behind it
+            if wait > self._max_wait(host):  # the host is in a long cooldown it asked for: don't queue behind it
                 raise HttpError(f"{host} asked us to wait {wait:.0f}s more")
             self._last[host] = max(now, self._last.get(host, 0) + gap)
         if wait > 0:
@@ -142,7 +148,7 @@ class LiveHttp:
             try:
                 data = self._attempts(url, host, headers, max_bytes)
             except HttpError as e:
-                if not _client_error(e):
+                if _outage(e):
                     self._failed(host)
                 raise
             self._ok(host)
@@ -173,7 +179,7 @@ class LiveHttp:
                     after = (e.headers.get("Retry-After") or "") if e.headers else ""
                     pause = float(after) if after.isdigit() else max(pause, 5.0 * 2 ** attempt)
                     self._cool(host, pause)
-                    if pause > MAX_RETRY_AFTER:  # a long penalty: give up on this one, try other candidates
+                    if pause > self._max_wait(host):  # a long penalty: give up on this one, try other candidates
                         raise HttpError(f"429 for {url.split('?')[0]}: host asks to wait {pause:.0f}s") from e
                 time.sleep(pause)
             except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as e:
@@ -192,10 +198,12 @@ class LiveHttp:
         return self._fetch(url, None, headers, max_bytes)
 
 
-def _client_error(e: HttpError) -> bool:
-    """A 4xx other than 429 is about the request (bad id, gone), not the host's health."""
-    m = str(e)[:3]
-    return m.isdigit() and m.startswith("4") and m != "429"
+def _outage(e: HttpError) -> bool:
+    """Is the host down (5xx, timeout, refused)? A 4xx is about the request; a 429 is a pace the host set."""
+    m = str(e)
+    if m[:3].isdigit():
+        return m[0] == "5"
+    return "asked us to wait" not in m and "host asks to wait" not in m
 
 
 class CassetteHttp:
