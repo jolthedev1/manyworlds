@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import io
 import json
+import logging
 import os
 import re
 import subprocess
@@ -31,6 +32,8 @@ from .http import BlockedHost, check_host
 from .library import MediaLibrary, sha256_file
 from .models import LicenseStatus, MediaKind, QuerySet, SourceCandidate
 from .queries import make_queries
+
+log = logging.getLogger("studio")
 from .rank import Ranked, editorial_gate, rank, technical
 
 TECH_REASONS = ("too small", "portrait", "no preview", "preview unreadable", "blurry", "watermark (", "duplicate of")
@@ -142,6 +145,7 @@ class SourcingAgent:
         log = self.workdir / "sourcing" / f"{beat.id}.json"
         log.parent.mkdir(parents=True, exist_ok=True)
         log.write_text(json.dumps(out.to_json(), indent=1, default=str))
+        _progress(beat, out)
         return out
 
     def ledger_entry(self, beat: Beat, out: SourcingOutcome, asset_uri: str, entry_id: str) -> LedgerEntry:
@@ -490,3 +494,13 @@ def _top_reasons(rej: dict[str, int]) -> str:
 def _errs(stats: dict[str, ProviderStats]) -> str:
     e = [f"{k}: {v.errors[0]}" for k, v in stats.items() if v.errors]
     return f" (errors: {'; '.join(e[:3])})" if e else ""
+
+
+def _progress(beat: Beat, out: SourcingOutcome) -> None:
+    """One line per beat, so whoever runs the studio can see it working (and why a beat failed)."""
+    if out.status in ("sourced", "library"):
+        c = out.candidate or {}
+        log.info("sourcing %s: %s from %s (score %s, %.0fs) - %s", beat.id, out.status, c.get("provider", "?"),
+                 out.score, out.seconds or 0, (c.get("title") or "")[:70])
+    else:
+        log.warning("sourcing %s: %s after %.0fs - %s", beat.id, out.status, out.seconds or 0, (out.reason or "")[:160])

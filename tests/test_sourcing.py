@@ -712,3 +712,12 @@ def test_preview_slots_go_to_hosts_that_will_answer_now(tmp_path):
     out = ag.source(a_beat())
     assert out.status == "sourced"
     assert not penalised & set(http.fetched)  # only the two answering hosts were asked
+
+
+def test_each_beat_reports_progress(tmp_path, caplog):
+    import logging
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, *_ = make_agent(tmp_path, cands, files_for(cands))
+    with caplog.at_level(logging.INFO, logger="studio"):
+        ag.source(a_beat())
+    assert any("sourcing b0: sourced from fakestock" in r.getMessage() for r in caplog.records)

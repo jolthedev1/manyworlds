@@ -8,11 +8,14 @@ everything after it, so a fix reruns only what depends on it.
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 from datetime import datetime, timezone
 
 from .schemas.qc import STAGE_ORDER, Stage
 from .store import ArtifactStore
+
+log = logging.getLogger("studio")
 
 # Which artifact kinds each stage produces; used to supersede on send-back.
 STAGE_ARTIFACTS: dict[Stage, list[str]] = {
@@ -66,6 +69,8 @@ class VideoStateMachine:
         nxt = STAGE_ORDER[idx + 1] if idx + 1 < len(STAGE_ORDER) else None
         hist = st["history"] + [_event("completed", completed, note)]
         self._save(video_id, nxt.value if nxt else completed.value, "ready" if nxt else "done", hist)
+        log.info("%s: %s done%s -> %s", video_id, completed.value, f" ({note})" if note else "",
+                 nxt.value if nxt else "finished")
         return nxt
 
     def send_back(self, video_id: str, target: Stage, reason: str, *, by: str) -> None:

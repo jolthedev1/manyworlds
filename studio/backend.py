@@ -377,6 +377,17 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     return summary
 
 
+def setup_logging() -> None:
+    """Progress lines on stderr (the JSON summary stays alone on stdout). STUDIO_LOG_LEVEL=WARNING quiets it."""
+    import logging
+    import sys
+    level = os.environ.get("STUDIO_LOG_LEVEL", "INFO").upper()
+    logging.basicConfig(level=getattr(logging, level, logging.INFO), stream=sys.stderr,
+                        format="%(asctime)s %(levelname).1s %(message)s", datefmt="%H:%M:%S")
+    for noisy in ("urllib3", "PIL", "httpx"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+
+
 def main():
     from .config import load_env
     load_env()  # .env on the owner's machine; never overrides what is already set
@@ -394,6 +405,7 @@ def main():
     ap.add_argument("--no-sourcing", action="store_true", help="local library only (no sourcing agent)")
     ap.add_argument("--plan-only", action="store_true", help="stop at the render plan: no video render, QC or critic")
     a = ap.parse_args()
+    setup_logging()
     print(json.dumps(run(a.fixture, a.bible, a.out, budget_usd=a.budget, shotlist_mode=a.shotlist,
                          beats_file=a.beats, caption_style=a.captions, burn_in=a.burn_in or None,
                          vision=not a.no_vision, sourcing=not a.no_sourcing, plan_only=a.plan_only), indent=2))
