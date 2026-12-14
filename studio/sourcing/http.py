@@ -197,6 +197,18 @@ class LiveHttp:
     def get_bytes(self, url: str, headers: dict | None = None, max_bytes: int | None = 200_000_000) -> bytes:
         return self._fetch(url, None, headers, max_bytes)
 
+    def post_form(self, url: str, data: dict, headers: dict | None = None) -> dict:
+        """A form POST answered with JSON (token endpoints). Not cached, not retried."""
+        check_host(url)
+        req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(), method="POST",
+                                     headers={"User-Agent": self.ua, "Content-Type": "application/x-www-form-urlencoded",
+                                              **(headers or {})})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout, context=self.ctx) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            raise HttpError(f"{e.code} {e.reason} for {url}") from e
+
 
 def _outage(e: HttpError) -> bool:
     """Is the host down (5xx, timeout, refused)? A 4xx is about the request; a 429 is a pace the host set."""
@@ -279,6 +291,9 @@ class CachedHttp:
 
     def get_bytes(self, url, headers=None, max_bytes=200_000_000):
         return self.live.get_bytes(url, headers, max_bytes)
+
+    def post_form(self, url, data, headers=None):
+        return self.live.post_form(url, data, headers)
 
     def health(self) -> dict[str, str]:
         return self.live.health()

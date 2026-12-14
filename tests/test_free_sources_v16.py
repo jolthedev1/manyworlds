@@ -95,3 +95,38 @@ def test_dvids_needs_relay_and_excludes_third_party(monkeypatch):
     assert c.provider_id == "video:1" and "endorsement" in c.restrictions[0]
     assert http.calls[0][0] == "https://relay.example/dvids/search" and "api_key" not in http.calls[0][1]
     assert src.resolve_download(http, c) == "https://cdn/hd.mp4"
+
+
+def test_openverse_token_is_minted_renewed_and_sent_to_the_api_only(monkeypatch):
+    from studio.sourcing.sources.openverse import API, TOKEN_URL, OpenverseSource
+    import studio.sourcing.sources.openverse as ov
+
+    class Http:
+        def __init__(self):
+            self.posts, self.gets = [], []
+
+        def post_form(self, url, data, headers=None):
+            self.posts.append((url, data["grant_type"]))
+            return {"access_token": f"tok{len(self.posts)}", "expires_in": 3600}
+
+        def get_json(self, url, params=None, headers=None):
+            self.gets.append((url, headers))
+            return {"results": [{"id": "a", "url": "https://live.staticflickr.com/1/a.jpg", "license": "by",
+                                 "title": "Jet", "thumbnail": "https://api.openverse.org/v1/images/a/thumb/"}]}
+
+    now = [1000.0]
+    monkeypatch.setattr(ov.time, "time", lambda: now[0])
+    src, http = OpenverseSource("id", "secret"), Http()
+    assert src.max_queries == 4
+    c = src.search(http, "jet", MediaKind.photo)[0]
+    src.search(http, "jet 2", MediaKind.photo)
+    assert http.posts == [(TOKEN_URL, "client_credentials")]  # one mint, reused
+    assert all(u == API and h == {"Authorization": "Bearer tok1"} for u, h in http.gets)
+    assert src.headers() == {}  # never attached to downloads from live.staticflickr.com
+    assert c.download_url.startswith("https://live.staticflickr.com/")
+    now[0] += 3400  # within five minutes of expiry: renewed
+    src.search(http, "jet 3", MediaKind.photo)
+    assert len(http.posts) == 2 and http.gets[-1][1] == {"Authorization": "Bearer tok2"}
+    anon = OpenverseSource(None, None)
+    monkeypatch.delenv("OPENVERSE_CLIENT_ID", raising=False)
+    assert OpenverseSource().max_queries == 2 and anon._auth(http) == {}
