@@ -139,6 +139,15 @@ def live_checks() -> list[Check]:
             out.append(Check("live", "openrouter key", OK, "key accepted" + (f"; ${left:.2f} left on its limit" if isinstance(left, (int, float)) else "")))
         except Exception as e:  # noqa: BLE001
             out.append(Check("live", "openrouter key", FAIL, f"rejected or unreachable: {str(e)[:100]}", "check OPENROUTER_API_KEY"))
+    if os.environ.get("FISH_API_KEY") or os.environ.get("STUDIO_TTS") == "fish":
+        try:  # the account balance: free, and proves the key works without synthesizing anything
+            d = http.get_json("https://api.fish.audio/wallet/self/api-credit",
+                              headers={"Authorization": f"Bearer {os.environ.get('FISH_API_KEY', 'proxy-injected')}"})
+            credit = float(d.get("credit") or d.get("available_credit") or 0)
+            out.append(Check("live", "fish key", OK if credit > 0.5 else WARN, f"key accepted; ${credit:.2f} credit"
+                             + ("" if credit > 0.5 else " (top up before a long video)")))
+        except Exception as e:  # noqa: BLE001
+            out.append(Check("live", "fish key", FAIL, f"rejected or unreachable: {str(e)[:100]}", "check FISH_API_KEY"))
     from .sourcing.models import MediaKind
     from .sourcing.sources import sources_from_env
     for s in sources_from_env()[0]:
