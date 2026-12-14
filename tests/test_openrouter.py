@@ -130,3 +130,15 @@ def test_output_allowance_follows_effort(monkeypatch):
     assert L.max_tokens_for("low") < L.max_tokens_for("medium") < L.max_tokens_for("high") <= 32000
     monkeypatch.setenv("STUDIO_LLM_MAX_TOKENS", "4000")
     assert L.max_tokens_for("high") == 4000
+
+
+def test_creative_work_runs_on_the_most_capable_model_and_sourcing_on_the_mid_tier(monkeypatch):
+    for v in ("STUDIO_CREATIVE_MODEL", "STUDIO_SOURCING_MODEL"):
+        monkeypatch.delenv(v, raising=False)
+    for agent in ("writer.draft", "writer.outline", "script_editor", "director", "ideator", "packaging_concepts"):
+        assert L._route(agent, None) == "claude-fable-5-2", agent
+    assert L._route("sourcing.rank", None) == "claude-sonnet-5-5"
+    assert L._route("qc.critic", None) is None  # the default STUDIO_MODEL
+    assert L._route("writer.draft", "claude-opus-5-5") == "claude-opus-5-5"  # an explicit model wins
+    monkeypatch.setenv("STUDIO_CREATIVE_MODEL", "claude-opus-5-5")
+    assert L._route("director", None) == "claude-opus-5-5"

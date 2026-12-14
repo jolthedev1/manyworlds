@@ -67,12 +67,22 @@ def _guard(agent: str) -> None:
                                 + ("" if limit == cap else f", the rest of ${cap:.2f} is kept for QC") + ")")
 
 
+# The calls that decide whether a video is good: the idea, the story, the words, the direction and
+# the packaging. Few calls per video, so the most capable model costs cents to a dollar or two.
+CREATIVE_AGENTS = ("ideator", "founder", "writer.", "script_editor", "director", "packager", "packaging_concepts")
+
+
 def _route(agent: str, model: str | None) -> str | None:
-    """Per-role model: sourcing (search writing, picking pictures) runs on STUDIO_SOURCING_MODEL,
-    the mid-tier model by default; it is high-volume, low-stakes work."""
-    if model is None and agent.startswith("sourcing"):
+    """Per-role model. Creative work (CREATIVE_AGENTS) runs on STUDIO_CREATIVE_MODEL, the most capable
+    model by default; sourcing (search writing, picking pictures) on STUDIO_SOURCING_MODEL, the
+    mid-tier model, as high-volume, low-stakes work; everything else on STUDIO_MODEL."""
+    if model is not None:
+        return model
+    if agent.startswith(CREATIVE_AGENTS):
+        return os.environ.get("STUDIO_CREATIVE_MODEL", "claude-fable-5-2")
+    if agent.startswith("sourcing"):
         return os.environ.get("STUDIO_SOURCING_MODEL", "claude-sonnet-5-5")
-    return model
+    return None
 
 
 def image_blocks(images) -> list[dict]:
