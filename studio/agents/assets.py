@@ -5,7 +5,9 @@ seeds up to the job's retry cap, then the beat falls back to a cheaper shot type
 from __future__ import annotations
 
 import hashlib
+import logging
 import shutil
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -20,6 +22,8 @@ from ..schemas.shotlist import Asset, Beat, CameraMove, Energy, Generation, Grap
 from .archivist import LocalLibrary, find
 from .router import RoutePlan
 from .visual_qc import check_still
+
+log = logging.getLogger("studio")
 
 
 def stable_seed(*parts) -> int:
@@ -57,6 +61,10 @@ class AssetContext:
     adapter_for_hero: bool = False  # hero stills use the card's hero model unless the adapter is trusted for them
     data_resolver: object | None = None  # v1.7: DataRef -> points for data_ref charts (default: live fetch)
     brokered: dict = field(default_factory=dict)  # beat id -> LedgerEntry of a lane-B file placed there
+    # A beat that failed only because hosts asked us to wait is held back, not given a fallback: after every
+    # other beat, the run waits out what is left of the cooldown (at most this long) and sources it again.
+    defer_wait_s: float = 0.0
+    deferring: bool = False  # set during the first pass when defer_wait_s > 0
 
     def beat(self, beat_id: str) -> Beat:
         return next(b for b in self.shotlist.beats if b.id == beat_id)
@@ -302,6 +310,8 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
         ctx.flags[beat.id] = out.reason
         return {"failed": out.reason, "flagged": True}
     if out.status not in ("sourced", "library"):
+        if out.retry_after and ctx.deferring:
+            return {"failed": f"sourcing: {out.reason}", "deferred": out.retry_after}
         return {"failed": f"sourcing: {out.reason}"}
     src = Path(out.path)
     is_video = src.suffix.lower() in (".mp4", ".mov", ".webm", ".ogv", ".mkv")
@@ -333,7 +343,7 @@ def _do_backdrop(ctx: AssetContext, beat: Beat, job: dict) -> dict:
     bd = beat.shot.backdrop
     if bd.type in (ShotType.stock, ShotType.editorial, ShotType.archival):
         r = _do_source_real(ctx, beat, job, tag="_bg")
-        if "failed" not in r:
+        if "failed" not in r or "deferred" in r:
             return r
         ctx.log.append(f"{beat.id}: backdrop {r['failed']}")
     if job.get("allow_generated", True) and (bd.type in (ShotType.ai_still, ShotType.ai_i2v)
@@ -353,7 +363,7 @@ def _with_fallback(ctx: AssetContext, beat: Beat, job: dict) -> dict:
            "generate_still": lambda: _do_generate_still(ctx, beat, job),
            "generate_i2v": lambda: _do_i2v(ctx, beat, job),
            "source_real": lambda: _do_source_real(ctx, beat, job)}[kind]()
-    if "failed" not in res:
+    if "failed" not in res or "deferred" in res:
         return res
     ctx.log.append(f"{beat.id}: {res['failed']}; trying fallback {job['fallback']}")
     reason = res["failed"]
@@ -386,14 +396,32 @@ def produce_assets(ctx: AssetContext, plan: RoutePlan, queue: JobQueue) -> ShotL
 
     backdrops: dict[str, dict] = {}
 
+    deferred: list[tuple[dict, float]] = []
+
     def handler(job: Job) -> dict:
         beat = ctx.beat(job.payload["beat_id"])
         r = _with_fallback(ctx, beat, job.payload)
+        if "deferred" in r:
+            deferred.append((job.payload, time.monotonic() + float(r["deferred"])))
+            ctx.log.append(f"{beat.id}: held back ({r['failed']}); retried after the other beats")
+            return {"deferred": r["deferred"]}
         (backdrops if job.payload["kind"] == "backdrop" else results)[beat.id] = r
         return {k: v for k, v in r.items() if k != "generation"}
 
     kinds = sorted({f"asset:{j.kind}" for j in plan.jobs})
-    queue.run({k: handler for k in kinds})
+    ctx.deferring = ctx.defer_wait_s > 0 and ctx.sourcing is not None
+    try:
+        queue.run({k: handler for k in kinds})
+    finally:
+        ctx.deferring = False
+    if deferred:  # second pass: hosts that asked us to wait have had the other beats' time to recover
+        pause = min(ctx.defer_wait_s, max(0.0, max(t for _, t in deferred) - time.monotonic()))
+        log.info("%d beat(s) held back for rate-limited hosts; retrying in %.0fs", len(deferred), pause)
+        time.sleep(pause)
+        for payload, _ in deferred:
+            beat = ctx.beat(payload["beat_id"])
+            r = _with_fallback(ctx, beat, payload)
+            (backdrops if payload["kind"] == "backdrop" else results)[beat.id] = r
     dead = [d for d in queue.dead() if d["video_id"] == ctx.video_id]
     if dead:
         raise RuntimeError(f"{len(dead)} asset jobs failed; first error:\n{dead[0]['error']}")

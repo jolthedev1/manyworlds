@@ -74,6 +74,7 @@ class SourcingOutcome:
     must_show: str = ""
     depicts: str | None = None
     why: str | None = None
+    retry_after: float | None = None  # failed only because hosts asked us to wait: worth trying again after this
 
     def to_json(self) -> dict:
         return asdict(self)
@@ -247,6 +248,7 @@ class SourcingAgent:
                 found.setdefault(c.key, c)
         out.candidates_seen = len(found)
         rej: dict[str, int] = {}
+        waits: list[float | None] = []  # cooldowns hosts asked for while we tried candidates
 
         def reject(c, why):
             rej[why] = rej.get(why, 0) + 1
@@ -288,6 +290,7 @@ class SourcingAgent:
                 st = stats[c.provider]
                 if err:
                     reject(c, "preview failed")
+                    waits.append(_asked_wait(err))
                     st.errors.append(err) if err not in st.errors and len(st.errors) < 5 else None
                     continue
                 st.previews += 1
@@ -325,6 +328,7 @@ class SourcingAgent:
             except Exception as e:  # noqa: BLE001
                 reject(c, "licence check failed")
                 stats[c.provider].errors.append(f"confirm_license: {str(e)[:80]}")
+                waits.append(_asked_wait(e))
                 continue
             if c.license_status == LicenseStatus.unconfirmed or c.license_type is None:
                 reject(c, "licence not confirmed on second check")
@@ -335,6 +339,7 @@ class SourcingAgent:
             except Exception as e:  # noqa: BLE001
                 reject(c, "download failed")
                 stats[c.provider].errors.append(f"download: {str(e)[:120]}")
+                waits.append(_asked_wait(e))
                 continue
             if c.kind == MediaKind.video:
                 bad = self._unusable_footage(path, beat, c, r, qs, mix.min_sourcing_score)
@@ -368,6 +373,9 @@ class SourcingAgent:
                 out.reason = f"no candidate could be confirmed and downloaded ({_top_reasons(rej)})"
         out.rejections = rej
         out.stats = {k: asdict(v) for k, v in stats.items()}
+        asked = [w for w in waits if w]
+        if out.status == "failed" and asked:  # a cooldown, not a verdict: the pictures may be fine later
+            out.retry_after = max(asked)
         return out
 
     # ---------------- helpers ----------------
@@ -536,6 +544,12 @@ def _round_robin(cands: list[SourceCandidate], n: int) -> list[SourceCandidate]:
 
 def _top_reasons(rej: dict[str, int]) -> str:
     return ", ".join(f"{k} x{v}" for k, v in sorted(rej.items(), key=lambda kv: -kv[1])[:3]) or "none"
+
+
+def _asked_wait(e) -> float | None:
+    """Seconds a host asked us to wait, from a rate-limit error's text ('... wait 601s ...')."""
+    m = re.search(r"wait (\d+)s", str(e))
+    return float(m.group(1)) if m else None
 
 
 def _errs(stats: dict[str, ProviderStats]) -> str:

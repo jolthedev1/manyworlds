@@ -753,3 +753,63 @@ def test_each_beat_reports_progress(tmp_path, caplog):
     with caplog.at_level(logging.INFO, logger="studio"):
         ag.source(a_beat())
     assert any("sourcing b0: sourced from fakestock" in r.getMessage() for r in caplog.records)
+
+
+def test_a_beat_that_lost_its_picture_to_a_cooldown_is_retried_after_the_others(tmp_path, conn, monkeypatch):
+    """Seen live: the right airport photo (scored 0.71) was lost to Wikimedia's 10-minute penalty and the
+    beat fell back to a graphic. The penalty ends long before the run does: hold the beat, retry it last."""
+    import studio.agents.assets as assets_mod
+    from studio.agents.assets import AssetContext, produce_assets
+    from studio.costlog import CostLog
+    from studio.jobqueue import JobQueue
+    from studio.providers.local import PlaceholderImageProvider
+    from studio.sourcing.http import HttpError
+    sl = mixed_shotlist(["stock", "stock"])
+    for b in sl.beats:
+        b.intent = b.visual_cue = b.shot.prompt_or_query = "grounded airliners parked in desert storage"
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, src, http, _ = make_agent(tmp_path, cands, files_for(cands))
+    penalised = {"on": True}
+    real_get = http.get_bytes
+
+    def get_bytes(url, headers=None, max_bytes=None):
+        if penalised["on"] and url == cands[0].download_url:
+            raise HttpError("fakestock.test asked us to wait 300s more")
+        return real_get(url, headers, max_bytes)
+
+    http.get_bytes = get_bytes
+    slept = []
+
+    def sleep(s):
+        slept.append(s)
+        penalised["on"] = False  # the cooldown ends while we wait
+
+    monkeypatch.setattr(assets_mod.time, "sleep", sleep)
+    ctx = AssetContext(video_id="v1", shotlist=sl, bible=BIBLE, workdir=tmp_path / "assets", images=PlaceholderImageProvider(),
+                       video=None, ledger=RightsLedger(conn), costs=CostLog(conn), libraries=[], sourcing=ag,
+                       defer_wait_s=660)
+    plan = route(sl, budget_usd=5, still_usd=0.0, i2v_usd_per_s=0, i2v_available=False)
+    out = produce_assets(ctx, plan, JobQueue(conn))
+    assert slept and 0 < slept[0] <= 300
+    assert any(b.asset.source and "fake" in b.asset.source.lower() for b in out.beats), [b.asset.source for b in out.beats]
+    held = [o for o in ag.outcomes if o.retry_after]
+    assert held and held[0].retry_after == 300
+    assert RightsLedger(conn).check(out) == []
+
+
+def test_without_deferral_a_cooldown_failure_falls_back_as_before(tmp_path, conn):
+    from studio.agents.assets import AssetContext, produce_assets
+    from studio.costlog import CostLog
+    from studio.jobqueue import JobQueue
+    from studio.providers.local import PlaceholderImageProvider
+    from studio.sourcing.http import HttpError
+    sl = mixed_shotlist(["stock"])
+    sl.beats[0].intent = sl.beats[0].visual_cue = sl.beats[0].shot.prompt_or_query = "grounded airliners parked in desert storage"
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, src, http, _ = make_agent(tmp_path, cands, files_for(cands))
+    http.get_bytes = lambda url, headers=None, max_bytes=None: (_ for _ in ()).throw(HttpError("asked us to wait 300s more"))
+    ctx = AssetContext(video_id="v1", shotlist=sl, bible=BIBLE, workdir=tmp_path / "assets", images=PlaceholderImageProvider(),
+                       video=None, ledger=RightsLedger(conn), costs=CostLog(conn), libraries=[], sourcing=ag)
+    plan = route(sl, budget_usd=5, still_usd=0.0, i2v_usd_per_s=0, i2v_available=False)
+    produce_assets(ctx, plan, JobQueue(conn))
+    assert ctx.fallbacks and ctx.fallbacks[0]["beat"] == "b0"

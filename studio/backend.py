@@ -236,7 +236,8 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
         adapter = Registry().active_for(style.id, property_id=bible.id)
     ctx = AssetContext(video_id=vid, shotlist=sl, bible=bible, workdir=work / "assets", images=images, video=video,
                        ledger=ledger, costs=costs, libraries=[LocalLibrary(library.root)], sourcing=agent,
-                       style=style, story=sl.story, adapter=adapter)
+                       style=style, story=sl.story, adapter=adapter,
+                       defer_wait_s=float(os.environ.get("STUDIO_DEFER_WAIT_S", "660")))
     if sourcing:  # lane B: footage a Claude session fetched through a vendor connector (inbox/<video_id>/)
         from .sourcing import brokered
         brokered.write_work_order(sl, vid)
