@@ -39,7 +39,14 @@
   - **Sourcing fixes found in real runs.** Hosts that return 429 get a cooldown, and a long Retry-After fails fast instead of sleeping. Wikimedia is fetched as 1920 px renditions with a contact header, and only Wikimedia hosts receive the contact. Photos need at least 1000 px wide. The director's `shot.search` queries lead, and they widen the subject gate.
   - **Model spend:** each run has a hard cap (`STUDIO_LLM_BUDGET_USD`), and sourcing calls use the mid-tier model.
   - **Lane B (Storyblocks through Claude):** each run writes a work order to `inbox/<video_id>/`. You fill it with clips you download from storyblocks.com yourself (or later the Storyblocks API, once access is granted), and the next run cuts those clips into their beats with the licence in the ledger. See `docs/STORYBLOCKS_LANE_B.md`.
-- **Tests: 345 pass.** Every new component has tests; the renderer typechecks.
+- **Robustness pass (3-hour autonomous block):**
+  - **Sourcing under rate limits.** Rate-limited hosts get one request at a time. A circuit breaker skips hosts that are actually down; rate limits don't trip it. Search results are cached on disk for a week. Each beat's search phase has a deadline. The winning picture's licence check and download wait out a cooldown instead of losing the picture. A failed thumbnail falls back to the photo itself. Blur isn't judged on 180 px thumbnails.
+  - **Vision judgement.** Logos that belong to the scene (aircraft livery) are no longer "watermarks"; only overlays are. For contextual beats a representative scene of the same kind is allowed; evidence beats must still show the named subject. QC keeps 20% of the model budget. If a judge fails after a render, the render is kept, and a QC check that couldn't run is an issue for a person, never a pass.
+  - **Costs.** Identical sourcing and context model calls are answered from disk, and paid narration (Fish) is never bought twice. A real 17-beat sourcing pass cost about $0.40 in model calls.
+  - **Standalone.** `.env` loading, `.env.example`, and `python -m studio.doctor [--live]`. Openverse registered clients mint and renew their own tokens.
+  - **Review aid.** Every sourcing run writes `sourcing_contact.jpg`: the pick per beat, or why there is none, with the nearest miss.
+  - **Found in this environment, not in the code:** Wikimedia rate-limits the cloud's shared outgoing address (10-minute penalties on its image server). Internet Archive files come from `ia*.us.archive.org` hosts this network blocks. Library of Congress was down (503/525). On your own machine the first two don't apply.
+- **Tests: 371 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
