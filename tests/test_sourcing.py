@@ -813,3 +813,22 @@ def test_without_deferral_a_cooldown_failure_falls_back_as_before(tmp_path, conn
     plan = route(sl, budget_usd=5, still_usd=0.0, i2v_usd_per_s=0, i2v_available=False)
     produce_assets(ctx, plan, JobQueue(conn))
     assert ctx.fallbacks and ctx.fallbacks[0]["beat"] == "b0"
+
+
+def test_vision_era_gate_catches_undated_anachronisms(tmp_path):
+    """Seen live: an undated WWII Arado bomber won a 2020 hangar beat. The judge scored its era 0.15 and
+    said so; the metadata gate couldn't see it (no date). Low vision era now rejects for story beats."""
+    from studio.sourcing.models import QuerySet
+    from studio.sourcing.rank import Ranked, rank
+    rows = [Ranked(cand(str(i), "jet aircraft in a hangar"), preview=tmp_path / f"{i}.jpg", tech={}) for i in range(2)]
+    sc = {"style": 0.7, "quality": 0.7, "variety": 0.7}
+    llm = FakeLLM({"sourcing.rank": [{"scores": [{"index": 0, "intent": 0.4, "era_place": 0.15, **sc},
+                                                 {"index": 1, "intent": 0.4, "era_place": 0.6, **sc}]}]})
+    qs = QuerySet(queries=["jet hangar"], role="contextual", story_era="2020")
+    ordered, method = rank(rows, beat=a_beat(), qs=qs, bible=BIBLE, used_titles=[], llm=llm)
+    by = {r.candidate.provider_id: r.rejected for r in ordered}
+    assert method == "vision" and by["1"] is None and by["0"].startswith("anachronism (vision")
+    illustrative = QuerySet(queries=["jet hangar"], role="illustrative", story_era="2020")
+    rows2 = [Ranked(cand("0", "jet aircraft in a hangar"), preview=tmp_path / "0.jpg", tech={})]
+    llm2 = FakeLLM({"sourcing.rank": [{"scores": [{"index": 0, "intent": 0.6, "era_place": 0.1, **sc}]}]})
+    assert rank(rows2, beat=a_beat(), qs=illustrative, bible=BIBLE, used_titles=[], llm=llm2)[0][0].rejected is None

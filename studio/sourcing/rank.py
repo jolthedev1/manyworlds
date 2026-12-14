@@ -29,6 +29,7 @@ WEIGHTS = {"intent": 0.40, "era_place": 0.15, "style": 0.10, "quality": 0.20, "v
 VIDEO_BONUS = 0.05
 MIN_INTENT = 0.3  # a sharp, pretty, off-topic picture never wins on quality alone
 MIN_INTENT_HEURISTIC = 0.5  # without eyes on the picture, ask for a much clearer metadata match
+MIN_ERA_VISION = 0.2  # the judge sees the wrong era (a WWII bomber for a 2020 hangar beat): the pixels' anachronism gate
 DESC_WEIGHT = 0.4
 
 
@@ -280,5 +281,9 @@ def rank(rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str
     for r in live:
         if r.rejected is None and r.score is not None and r.score.intent < floor:
             r.rejected = f"off-topic (intent {r.score.intent:.2f})"
+        elif (r.rejected is None and r.score is not None and method == "vision"
+              and qs.role in ("contextual", "authentic_evidence") and (qs.era or qs.story_era)
+              and r.score.era_place < MIN_ERA_VISION):  # undated pictures slip past the metadata gate
+            r.rejected = f"anachronism (vision, era {r.score.era_place:.2f})"
     ordered = sorted(rows, key=lambda r: (r.rejected is not None, -r.total))
     return ordered, method
