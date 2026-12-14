@@ -610,3 +610,26 @@ def test_contact_sheet_shows_picks_and_misses(tmp_path):
     res = sheet(assets, tmp_path / "sheet.jpg")
     assert res["beats"] == 2 and res["found"] == 1 and res["by_source"] == {"nasa": 1}
     assert _Image.open(tmp_path / "sheet.jpg").width > 1000
+
+
+def test_a_slow_source_never_holds_a_beat_hostage(tmp_path, monkeypatch):
+    import threading
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, src, *_ = make_agent(tmp_path, cands, files_for(cands))
+    release = threading.Event()
+
+    class Slow(type(src)):
+        name = "slowarchive"
+
+        def search(self, http, q, k, n):
+            release.wait(5)
+            return []
+
+    slow = Slow(cands, None)
+    ag.sources.append(slow)
+    ag.by_name[slow.name] = slow
+    ag.search_deadline = 0.3
+    out = ag.source(a_beat())
+    release.set()
+    assert out.status == "sourced"  # the fast source's picture is used
+    assert any("search deadline" in e for e in out.stats["slowarchive"]["errors"])

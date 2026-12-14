@@ -12,10 +12,12 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import re
 import subprocess
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import TimeoutError as FuturesTimeout
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -86,6 +88,7 @@ class SourcingAgent:
         self.used_titles: list[str] = []
         self.outcomes: list[SourcingOutcome] = []
         self.by_name = {s.name: s for s in sources}
+        self.search_deadline = float(os.environ.get("STUDIO_SEARCH_DEADLINE_S", "75"))
 
     # ---------------- public ----------------
     def source(self, beat: Beat) -> SourcingOutcome:
@@ -161,17 +164,29 @@ class SourcingAgent:
             except Exception as e:  # noqa: BLE001 - one source failing never stops the others
                 return s, [], f"{type(e).__name__}: {str(e)[:140]}"
 
-        with ThreadPoolExecutor(max_workers=8) as ex:
-            for s, cands, err in ex.map(run, tasks):
-                st = stats[s.name]
-                st.queries += 1
-                if err:
-                    if err not in st.errors:
-                        st.errors.append(err)
-                    continue
-                st.results += len(cands)
-                for c in cands:
-                    found.setdefault(c.key, c)
+        ex = ThreadPoolExecutor(max_workers=8)
+        futs = {ex.submit(run, t): t for t in tasks}
+        try:
+            done = list(as_completed(futs, timeout=self.search_deadline))
+        except FuturesTimeout:  # a slow or rate-limited host never holds a beat hostage: use what arrived
+            done = [f for f in futs if f.done()]
+            for f, (s, q, _k) in futs.items():
+                if not f.done():
+                    msg = f"timed out after {self.search_deadline:.0f}s (search deadline)"
+                    if msg not in stats[s.name].errors:
+                        stats[s.name].errors.append(msg)
+        ex.shutdown(wait=False, cancel_futures=True)  # stragglers finish in the background (and fill the cache)
+        done_set = set(done)
+        for s, cands, err in (f.result() for f in futs if f in done_set):  # task order: deterministic ranking
+            st = stats[s.name]
+            st.queries += 1
+            if err:
+                if err not in st.errors:
+                    st.errors.append(err)
+                continue
+            st.results += len(cands)
+            for c in cands:
+                found.setdefault(c.key, c)
         out.candidates_seen = len(found)
         rej: dict[str, int] = {}
 
