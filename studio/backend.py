@@ -209,9 +209,11 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
         from .llm import make_llm
         llm = make_llm(costs)
         from .editorial.grammar import realize
-        a, b = (realize(annotate(direct(llm, voice.alignment, bible, video_id=vid, title=script.title, variant=v,
-                                        script=script, story=story), story))[0] for v in VARIANTS)
-        sl, by = pick_shot_list(llm, a, b, video_id=vid), "director"
+        # STUDIO_DIRECTOR_VARIANTS=1 directs once and skips the comparison (about a third of the cost)
+        n = 1 if os.environ.get("STUDIO_DIRECTOR_VARIANTS") == "1" else len(VARIANTS)
+        cands = [realize(annotate(direct(llm, voice.alignment, bible, video_id=vid, title=script.title, variant=v,
+                                         script=script, story=story), story))[0] for v in VARIANTS[:n]]
+        sl, by = (pick_shot_list(llm, *cands, video_id=vid) if n > 1 else cands[0]), "director"
     sl = sl.resolve_timing(voice.alignment)
     sl = annotate(sl, sl.story or story)
     from .music import section_moods

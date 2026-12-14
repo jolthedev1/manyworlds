@@ -161,10 +161,26 @@ def union_count(schema: dict) -> int:
     return n
 
 
-def schema_instructions(schema: dict) -> str:
-    return ("\n\nAnswer with one JSON object and nothing else (no prose, no code fence). It must match this "
-            "JSON schema exactly; every listed property is required, use null where a value does not apply:\n"
-            + json.dumps(schema, separators=(",", ":")))
+def compact_schema(model: type[BaseModel]) -> dict:
+    """The pydantic schema with $defs kept as references (inlining multiplies a nested schema many times)."""
+    drop = {"title", "examples"}
+
+    def walk(node: Any) -> Any:
+        if isinstance(node, dict):
+            return {k: ({pk: walk(pv) for pk, pv in v.items()} if k in ("properties", "$defs") else walk(v))
+                    for k, v in node.items() if k not in drop}
+        if isinstance(node, list):
+            return [walk(x) for x in node]
+        return node
+    return walk(model.model_json_schema())
+
+
+def schema_instructions(model: type[BaseModel]) -> str:
+    # Not "every property required": with dozens of optional fields per item that makes the model write
+    # thousands of nulls (a director shot list overran 64k output tokens that way).
+    return ("\n\nAnswer with one JSON object and nothing else (no prose, no code fence), valid against this "
+            "JSON schema. Give every required property; leave out optional properties that do not apply "
+            "rather than writing null or the default:\n" + json.dumps(compact_schema(model), separators=(",", ":")))
 
 
 def parse_json(text: str) -> Any:
@@ -239,7 +255,7 @@ class ClaudeLLM:
         js = strict_schema(schema)
         in_prompt = union_count(js) > UNION_LIMIT
         if in_prompt:
-            system = system + schema_instructions(js)
+            system = system + schema_instructions(schema)
         while True:
             kwargs = dict(
                 model=model,
@@ -419,7 +435,7 @@ class OpenRouterLLM:
         js = strict_schema(schema)
         in_prompt = union_count(js) > UNION_LIMIT
         if in_prompt:
-            system = system + schema_instructions(js)
+            system = system + schema_instructions(schema)
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         body = {"model": model, "messages": messages, "max_tokens": max_tokens_for(effort or self.effort, agent),
                 "usage": {"include": True},
@@ -441,7 +457,10 @@ class OpenRouterLLM:
             if choice.get("finish_reason") in ("content_filter",) or choice.get("native_finish_reason") == "refusal":
                 raise LLMRefused(f"{agent}: refused")
             if choice.get("finish_reason") == "length":
-                raise RuntimeError(f"{agent}: hit max_tokens")
+                u = resp.get("usage") or {}
+                thought = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
+                raise RuntimeError(f"{agent}: hit max_tokens ({u.get('completion_tokens')} output tokens, "
+                                   f"{thought} of them reasoning)")
             text = choice["message"].get("content") or ""
             try:
                 return schema.model_validate(decode_free_dicts(parse_json(text), schema))

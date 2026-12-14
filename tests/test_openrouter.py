@@ -197,3 +197,18 @@ def test_director_gets_a_larger_output_allowance(monkeypatch):
     assert L.max_tokens_for("high", "director") == 64000
     assert L.max_tokens_for("high", "sourcing.rank") == 32000
     assert L.max_tokens_for("low") == 8000
+
+
+def test_prompt_schema_keeps_refs_and_asks_to_omit_optionals():
+    from studio.agents.director import ShotListCandidate
+    text = L.schema_instructions(ShotListCandidate)
+    assert "$defs" in text and "leave out optional properties" in text
+    assert len(text) < len(json.dumps(L.strict_schema(ShotListCandidate)))
+
+
+def test_length_error_reports_reasoning_share():
+    resp = reply("{", finish="length")
+    resp["usage"]["completion_tokens_details"] = {"reasoning_tokens": 900}
+    llm = L.OpenRouterLLM(transport=lambda b: resp)
+    with pytest.raises(RuntimeError, match="900 of them reasoning"):
+        llm.structured(system="s", prompt="p", schema=Out, agent="director")
