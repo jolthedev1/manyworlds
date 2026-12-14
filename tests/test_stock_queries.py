@@ -67,3 +67,19 @@ def test_a_stock_clip_is_scored_on_the_plain_words_it_was_found_by():
     lo = heuristic_score(0, c, {}, archive_only, "", "neutral").intent
     hi = heuristic_score(0, c, {}, both, "", "neutral").intent
     assert hi > lo and hi >= 0.7
+
+
+def test_an_unjudged_pick_is_flagged_on_the_sheet_and_in_the_summary(tmp_path):
+    import json
+    from PIL import Image
+    from studio.sourcing.contact import sheet
+    assets = tmp_path / "v" / "work" / "assets"
+    (assets / "sourcing").mkdir(parents=True)
+    img = assets / "a.jpg"
+    Image.new("RGB", (640, 360), (90, 90, 90)).save(img)
+    for bid, method in (("b1", "vision"), ("b2", "heuristic (vision failed: HTTP Error 402: Payment Required)")):
+        (assets / "sourcing" / f"{bid}.json").write_text(json.dumps({
+            "beat_id": bid, "status": "sourced", "method": method, "path": str(img), "score": 0.8,
+            "candidate": {"provider": "pixabay", "title": "t", "license_name": "Pixabay Content License"}}))
+    out = sheet(assets, tmp_path / "sheet.jpg")
+    assert out["found"] == 2 and out["unjudged"] == 1

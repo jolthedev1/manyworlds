@@ -102,8 +102,31 @@ def test_temporary_failures_are_retried_and_permanent_ones_are_not(monkeypatch):
 
     def broke(body):
         calls.append(1)
-        return {"error": {"code": 402, "message": "no credit"}}
+        return {"error": {"code": 400, "message": "bad request"}}
+
+    with pytest.raises(RuntimeError, match="400"):
+        L.OpenRouterLLM(transport=broke).structured(system="s", prompt="p", schema=Out, agent="a")
+    assert len(calls) == 1  # a bad request is not retried
+
+
+def test_credit_refusals_are_retried_a_bounded_number_of_times(monkeypatch):
+    # OpenRouter holds credit for every in-flight call's max_tokens: a parallel burst gets 402 while the
+    # account is fine, and it clears in seconds. A truly empty account still fails after the retries.
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    calls = []
+
+    def broke(body):
+        calls.append(body["max_tokens"])
+        return {"error": {"code": 402, "message": "Insufficient credits"}}
 
     with pytest.raises(RuntimeError, match="402"):
-        L.OpenRouterLLM(transport=broke).structured(system="s", prompt="p", schema=Out, agent="a")
-    assert len(calls) == 1  # no credit is not retried
+        L.OpenRouterLLM(transport=broke).structured(system="s", prompt="p", schema=Out, agent="a", effort="low")
+    assert len(calls) == 1 + len(L.OpenRouterLLM.RETRY_PAUSES)
+    assert calls[0] == 8000  # a low-effort judgement does not reserve 64k tokens of credit
+
+
+def test_output_allowance_follows_effort(monkeypatch):
+    monkeypatch.delenv("STUDIO_LLM_MAX_TOKENS", raising=False)
+    assert L.max_tokens_for("low") < L.max_tokens_for("medium") < L.max_tokens_for("high") <= 32000
+    monkeypatch.setenv("STUDIO_LLM_MAX_TOKENS", "4000")
+    assert L.max_tokens_for("high") == 4000

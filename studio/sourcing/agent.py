@@ -579,6 +579,10 @@ def _progress(beat: Beat, out: SourcingOutcome) -> None:
     """One line per beat, so whoever runs the studio can see it working (and why a beat failed)."""
     if out.status in ("sourced", "library"):
         c = out.candidate or {}
+        if "vision failed" in (out.method or ""):  # picked on tags alone: say so, loudly
+            log.warning("sourcing %s: UNJUDGED pick from %s (%s) - %s", beat.id, c.get("provider", "?"),
+                        out.method, (c.get("title") or "")[:70])
+            return
         log.info("sourcing %s: %s from %s (score %s, %.0fs) - %s", beat.id, out.status, c.get("provider", "?"),
                  out.score, out.seconds or 0, (c.get("title") or "")[:70])
     else:

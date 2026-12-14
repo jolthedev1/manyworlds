@@ -273,6 +273,10 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
         if "found" in (sourcing_sheet or {}):
             import logging
             sh = sourcing_sheet
+            if sh.get("unjudged"):
+                logging.getLogger("studio").error(
+                    "sourcing: %d pick(s) were NOT checked by the picture judge (it failed); review the sheet "
+                    "before rendering, or re-run once the model is reachable", sh["unjudged"])
             logging.getLogger("studio").info(
                 "sourcing: real pictures for %d of %d beats %s; why not elsewhere: %s; sheet: %s", sh["found"], sh["beats"],
                 sh["by_source"], ", ".join(f"{k} x{n}" for k, n in sh.get("misses", {}).items()) or "-", sh["sheet"])

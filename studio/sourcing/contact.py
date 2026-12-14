@@ -98,8 +98,9 @@ def tile(assets: Path, o: dict) -> Image.Image:
         im.paste(pic, (0, 0))
     d = ImageDraw.Draw(im)
     f, fb = _font(14), _font(17)
-    head = f"{o.get('beat_id')}  " + ("✓ " + str(cand.get("provider", "")) if ok else "✗ no real picture")
-    d.text((8, TILE_H + 6), head, font=fb, fill=(240, 240, 240) if ok else (255, 150, 150))
+    unjudged = ok and "vision failed" in (o.get("method") or "")
+    head = f"{o.get('beat_id')}  " + (("? UNJUDGED " if unjudged else "✓ ") + str(cand.get("provider", "")) if ok else "✗ no real picture")
+    d.text((8, TILE_H + 6), head, font=fb, fill=(255, 200, 80) if unjudged else (240, 240, 240) if ok else (255, 150, 150))
     if ok:
         lines = [f"{(cand.get('title') or '')[:60]}",
                  f"{(cand.get('license_name') or '')[:46]} · score {o.get('score')}"]
@@ -135,7 +136,8 @@ def sheet(assets: Path, out: Path, title: str = "") -> dict:
         if o.get("status") not in ("sourced", "library"):
             for k, n in (o.get("rejections") or {}).items():
                 misses[k] = misses.get(k, 0) + n
-    return {"sheet": str(out), "beats": len(recs), "found": found,
+    unjudged = sum(o.get("status") in ("sourced", "library") and "vision failed" in (o.get("method") or "") for o in recs)
+    return {"sheet": str(out), "beats": len(recs), "found": found, "unjudged": unjudged,
             "misses": dict(sorted(misses.items(), key=lambda kv: -kv[1])[:6]),
             "by_source": {p: sum((o.get("candidate") or {}).get("provider") == p for o in recs if o.get("status") in ("sourced", "library"))
                           for p in sorted({(o.get("candidate") or {}).get("provider") for o in recs if o.get("candidate")})}}

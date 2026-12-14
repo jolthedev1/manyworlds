@@ -277,6 +277,16 @@ def openrouter_model(model: str) -> str:
     return "anthropic/" + _re.sub(r"-(\d+)-(\d+)$", r"-\1.\2", model)
 
 
+# Output allowance per call, by effort. OpenRouter holds credit for the whole allowance while a call
+# runs, so 64k on every call let ~48 parallel picture judgements tie up a $30 balance (HTTP 402).
+MAX_TOKENS = {"low": 8000, "medium": 16000, "high": 32000}
+
+
+def max_tokens_for(effort: str | None) -> int:
+    env = os.environ.get("STUDIO_LLM_MAX_TOKENS")
+    return int(env) if env else MAX_TOKENS.get(effort or "high", 32000)
+
+
 class OpenRouterLLM:
     """The same `structured` contract through OpenRouter's OpenAI-compatible API.
 
@@ -304,8 +314,10 @@ class OpenRouterLLM:
         with urllib.request.urlopen(req, timeout=600) as r:
             return json.loads(r.read())
 
-    TRANSIENT = {408, 429, 500, 502, 503, 504}
-    RETRY_PAUSES = (2.0, 8.0)  # then give up: callers have free fallbacks or report the gap
+    # 402 included: OpenRouter reserves credit for every in-flight request's max_tokens, so a burst of
+    # parallel calls can be refused for "credit" while the account is fine; it clears in seconds
+    TRANSIENT = {402, 408, 429, 500, 502, 503, 504}
+    RETRY_PAUSES = (3.0, 12.0)  # then give up: callers have free fallbacks or report the gap
 
     def _send(self, body: dict) -> dict:
         """transport() with bounded retries on temporary failures (rate limits, gateway errors, dropped
@@ -340,7 +352,8 @@ class OpenRouterLLM:
         model = openrouter_model(model) if model else self.model
         user = self._images(images) + [{"type": "text", "text": prompt}] if images else prompt
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        body = {"model": model, "messages": messages, "max_tokens": 64000, "usage": {"include": True},
+        body = {"model": model, "messages": messages, "max_tokens": max_tokens_for(effort or self.effort),
+                "usage": {"include": True},
                 "reasoning": {"effort": {"max": "high", "xhigh": "high"}.get(effort or self.effort, effort or self.effort)},
                 "response_format": {"type": "json_schema",
                                     "json_schema": {"name": schema.__name__, "strict": True, "schema": strict_schema(schema)}}}
