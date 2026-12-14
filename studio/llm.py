@@ -51,10 +51,20 @@ def llm_spent() -> float:
     return _SPENT["usd"]
 
 
+QC_RESERVE = 0.2  # share of the cap kept for the checks that run after the render (agents "qc.*")
+
+
 def _guard(agent: str) -> None:
+    """Refuse a call once the cap is spent. Work before the render may use only (1 - reserve) of it, so
+    sourcing can never leave the final QC blind (STUDIO_LLM_QC_RESERVE overrides the share)."""
     cap = os.environ.get("STUDIO_LLM_BUDGET_USD")
-    if cap is not None and _SPENT["usd"] >= float(cap):
-        raise LLMBudgetExceeded(f"{agent}: model budget ${float(cap):.2f} spent (${_SPENT['usd']:.2f})")
+    if cap is None:
+        return
+    cap = float(cap)
+    limit = cap if agent.startswith("qc.") else cap * (1 - float(os.environ.get("STUDIO_LLM_QC_RESERVE", QC_RESERVE)))
+    if _SPENT["usd"] >= limit:
+        raise LLMBudgetExceeded(f"{agent}: model budget spent (${_SPENT['usd']:.2f} of ${limit:.2f}"
+                                + ("" if limit == cap else f", the rest of ${cap:.2f} is kept for QC") + ")")
 
 
 def _route(agent: str, model: str | None) -> str | None:

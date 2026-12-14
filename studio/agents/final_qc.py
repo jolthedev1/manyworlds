@@ -399,28 +399,45 @@ def final_qc(video: Path, sl: ShotList, alignment: WordAlignment, bible: Channel
     metrics.update(frame_metrics)
     metrics.update(mix_metrics)
     metrics.update(src_metrics)
-    if llm is not None:
-        from .judges import relevance
-        verdicts = relevance(llm, video, sl, (workdir or video.parent) / "relevance")
-        scores = [v.score for v in verdicts.values()]
-        metrics["relevance_mean"] = round(sum(scores) / len(scores), 3) if scores else -1.0
-        if scores and metrics["relevance_mean"] < bible.visual_targets.min_relevance:
-            issues.append(Issue(check="relevance", severity=Severity.major, send_back_to=Stage.shot_list,
-                                message=f"mean shot relevance {metrics['relevance_mean']:.2f} "
-                                        f"(min {bible.visual_targets.min_relevance:.2f})"))
-        by_class: dict[str, list[float]] = {}
-        for b in sl.beats:
-            if b.id in verdicts:
-                by_class.setdefault(b.shot.type.value, []).append(verdicts[b.id].score)
-        for k, v in by_class.items():
-            metrics[f"relevance_{k}"] = round(sum(v) / len(v), 3)
-        for bid, v in verdicts.items():
-            if v.watermark_or_logo:
-                issues.append(Issue(check="watermark", severity=Severity.major, beat_id=bid, send_back_to=Stage.assets,
-                                    message=f"{bid}: watermark or overlay (stock stamp, channel bug, burned-in caption) seen by the vision check"))
-            if v.score < 0.4:
-                issues.append(Issue(check="relevance", severity=Severity.minor, beat_id=bid, send_back_to=Stage.assets,
-                                    message=f"{bid}: picture doesn't match the words ({'; '.join(v.problems)[:160]})"))
-    else:
-        metrics["relevance_mean"] = -1.0  # not run: no vision model configured
+    rel_issues, rel_metrics = check_relevance(llm, video, sl, bible, workdir)
+    issues += rel_issues
+    metrics.update(rel_metrics)
     return QCReport.from_issues(sl.video_id, Stage.final_qc, issues + render_issues + frame_issues, metrics)
+
+
+def check_relevance(llm, video: Path, sl: ShotList, bible: ChannelBible, workdir: Path | None = None) -> tuple[list[Issue], dict]:
+    """Vision: does each beat's picture show what its words say? A failed check is an issue, never a pass."""
+    issues: list[Issue] = []
+    metrics: dict = {}
+    if llm is None:
+        metrics["relevance_mean"] = -1.0  # not run: no vision model configured
+        return issues, metrics
+    from .judges import relevance
+    try:
+        verdicts = relevance(llm, video, sl, (workdir or video.parent) / "relevance")
+    except Exception as e:  # noqa: BLE001 - never pass silently: the cut needs a person's look instead
+        verdicts = {}
+        metrics["relevance_error"] = str(e)[:200]
+        issues.append(Issue(check="relevance", severity=Severity.major, send_back_to=Stage.assets,
+                            message=f"the vision relevance check could not run ({str(e)[:120]}); "
+                                    "a person must check that every picture matches its words"))
+    scores = [v.score for v in verdicts.values()]
+    metrics["relevance_mean"] = round(sum(scores) / len(scores), 3) if scores else -1.0
+    if scores and metrics["relevance_mean"] < bible.visual_targets.min_relevance:
+        issues.append(Issue(check="relevance", severity=Severity.major, send_back_to=Stage.shot_list,
+                            message=f"mean shot relevance {metrics['relevance_mean']:.2f} "
+                                    f"(min {bible.visual_targets.min_relevance:.2f})"))
+    by_class: dict[str, list[float]] = {}
+    for b in sl.beats:
+        if b.id in verdicts:
+            by_class.setdefault(b.shot.type.value, []).append(verdicts[b.id].score)
+    for k, v in by_class.items():
+        metrics[f"relevance_{k}"] = round(sum(v) / len(v), 3)
+    for bid, v in verdicts.items():
+        if v.watermark_or_logo:
+            issues.append(Issue(check="watermark", severity=Severity.major, beat_id=bid, send_back_to=Stage.assets,
+                                message=f"{bid}: watermark or overlay (stock stamp, channel bug, burned-in caption) seen by the vision check"))
+        if v.score < 0.4:
+            issues.append(Issue(check="relevance", severity=Severity.minor, beat_id=bid, send_back_to=Stage.assets,
+                                message=f"{bid}: picture doesn't match the words ({'; '.join(v.problems)[:160]})"))
+    return issues, metrics

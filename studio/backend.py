@@ -308,7 +308,10 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     watch = []
     if llm is not None and bible.reference_videos:
         from .agents.judges import watchability
-        watch = [v.model_dump(mode="json") for v in watchability(llm, sheet, script.plain_text(), bible, video_id=vid)]
+        try:
+            watch = [v.model_dump(mode="json") for v in watchability(llm, sheet, script.plain_text(), bible, video_id=vid)]
+        except Exception as e:  # noqa: BLE001 - advisory judge: record why it is missing, keep the run
+            watch = [{"error": str(e)[:200]}]
     # The critic: a selective second look (vision only on the triaged moments) with timestamped repairs
     from .agents.critic import critique, notes_markdown, triage
     notes = critique(sl_assets, triage(sl_assets, report.issues, style_id=bible.style), llm=llm, video=video_out,

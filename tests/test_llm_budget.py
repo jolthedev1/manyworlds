@@ -24,10 +24,13 @@ def test_cap_stops_calls_once_spent(monkeypatch):
     monkeypatch.setenv("STUDIO_LLM_BUDGET_USD", "1.00")
     sent = []
     c = _client(sent)
-    for _ in range(3):  # 0.40 each: 0.00, 0.40, 0.80 are all under the cap when each call starts
+    for _ in range(2):  # 0.40 each: 0.00 and 0.40 start under the pre-render limit (80% of the cap)
         assert c.structured(system="s", prompt="p", schema=Out, agent="writer").ok
     with pytest.raises(llm.LLMBudgetExceeded):
         c.structured(system="s", prompt="p", schema=Out, agent="writer")
+    assert c.structured(system="s", prompt="p", schema=Out, agent="qc.relevance").ok  # 0.80 < 1.00: QC's share
+    with pytest.raises(llm.LLMBudgetExceeded):
+        c.structured(system="s", prompt="p", schema=Out, agent="qc.relevance")
     assert len(sent) == 3 and llm.llm_spent() == pytest.approx(1.20)
 
 
@@ -48,3 +51,14 @@ def test_sourcing_runs_on_the_mid_tier_model(monkeypatch):
     c.structured(system="s", prompt="p", schema=Out, agent="sourcing.queries", model="claude-opus-5-5")  # explicit wins
     assert sent[0] == "anthropic/claude-sonnet-5.5"
     assert sent[1] == c.model and sent[2] == "anthropic/claude-opus-5.5"
+
+
+def test_part_of_the_cap_is_kept_for_the_checks_after_the_render(monkeypatch):
+    monkeypatch.setenv("STUDIO_LLM_BUDGET_USD", "1.00")
+    monkeypatch.setitem(llm._SPENT, "usd", 0.85)  # past 80%: sourcing and writing stop...
+    with pytest.raises(llm.LLMBudgetExceeded, match="kept for QC"):
+        _client([]).structured(system="s", prompt="p", schema=Out, agent="sourcing.rank")
+    assert _client([]).structured(system="s", prompt="p", schema=Out, agent="qc.relevance").ok  # ...QC still runs
+    monkeypatch.setitem(llm._SPENT, "usd", 1.0)
+    with pytest.raises(llm.LLMBudgetExceeded):
+        _client([]).structured(system="s", prompt="p", schema=Out, agent="qc.relevance")

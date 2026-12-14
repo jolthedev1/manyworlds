@@ -175,10 +175,13 @@ def critique(sl: ShotList, suspects: list[Suspect], *, llm=None, video: Path | N
                                              if by_id[s.beat_id].editorial else "")
             + f" | shows: {by_id[s.beat_id].asset.depicts or by_id[s.beat_id].shot.type.value} | triage: {'; '.join(s.reasons)}"
             for i, s in enumerate(look))
-        res = llm.structured(agent="qc.critic", schema=CriticNotes, video_id=sl.video_id, images=frames, effort="low",
-                             system=CRITIC_SYSTEM + knowledge.brief("critic", tags=["b-roll", "contrast"]),
-                             prompt=f"Story: {(sl.story.subject + ". " + sl.story.logline) if sl.story else ''}\n\n{listing}\n\n"
-                                    f"Return one note per image (beat_id and at_seconds as given).")
+        try:
+            res = llm.structured(agent="qc.critic", schema=CriticNotes, video_id=sl.video_id, images=frames, effort="low",
+                                 system=CRITIC_SYSTEM + knowledge.brief("critic", tags=["b-roll", "contrast"]),
+                                 prompt=f"Story: {(sl.story.subject + ". " + sl.story.logline) if sl.story else ''}\n\n{listing}\n\n"
+                                        f"Return one note per image (beat_id and at_seconds as given).")
+        except Exception:  # noqa: BLE001 - a finished render is never lost to the critic: template notes below
+            res = CriticNotes(notes=[])
         for n in res.notes:
             if n.beat_id in by_id:
                 n.seen = True

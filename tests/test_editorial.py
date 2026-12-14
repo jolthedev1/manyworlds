@@ -10,6 +10,7 @@ from studio.sourcing.models import LicenseStatus, MediaKind, QuerySet, SourceCan
 from studio.sourcing.queries import make_queries
 from studio.sourcing.rank import editorial_gate
 
+from .conftest import make_alignment, make_shotlist
 from .test_sourcing import BIBLE, a_beat, cand, files_for, make_agent
 
 SCRIPT = ("In June 2020 United Airlines was burning forty million dollars a day. United needed cash. "
@@ -143,3 +144,18 @@ def test_director_searches_survive_the_story_queries_and_widen_the_gate():
                             page_url="https://x/1", preview_url="https://x/p.jpg", download_url="https://x/d.jpg",
                             width=1600, height=1000, license_type="cc_by_sa", license_name="CC BY-SA", license_status="lead")
     assert editorial_gate(plane, qs) is None  # what the director searched for counts as the subject
+
+
+def test_a_vision_check_that_cannot_run_is_an_issue_not_a_pass(tmp_path, monkeypatch):
+    import studio.agents.judges as judges
+    from studio.agents.final_qc import check_relevance
+    sl = make_shotlist().resolve_timing(make_alignment())
+
+    def broke(*a, **k):
+        raise RuntimeError("model budget spent")
+
+    monkeypatch.setattr(judges, "relevance", broke)
+    issues, metrics = check_relevance(object(), tmp_path / "v.mp4", sl, BIBLE)
+    assert metrics["relevance_mean"] == -1.0 and "budget" in metrics["relevance_error"]
+    assert any(i.check == "relevance" and i.severity.value == "major" and "person must check" in i.message for i in issues)
+    assert check_relevance(None, tmp_path / "v.mp4", sl, BIBLE) == ([], {"relevance_mean": -1.0})

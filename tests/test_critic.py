@@ -66,3 +66,17 @@ def test_vision_reviews_only_the_triaged_frames(tmp_path, monkeypatch):
     assert by["b1"].seen and "O'Hare" in by["b1"].repair_detail
     assert "b2" not in by  # the critic said keep
     assert any(not n.seen for n in notes)  # the rest still get triage notes
+
+
+def test_a_failed_vision_call_never_loses_the_render(tmp_path, monkeypatch):
+    sl = _sl()
+    sus = triage(sl, [])
+    import studio.agents.judges as judges
+    monkeypatch.setattr(judges, "frame_at", lambda video, t, out, width=768: out)
+
+    class Broke:
+        def structured(self, **kw):
+            raise RuntimeError("model budget spent")
+
+    notes = critique(sl, sus, llm=Broke(), video=tmp_path / "v.mp4", max_frames=2)
+    assert notes and not any(n.seen for n in notes)  # template notes for every suspect, nothing claimed as seen
