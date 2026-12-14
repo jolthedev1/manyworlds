@@ -186,6 +186,20 @@ class SourcingAgent:
             qs.must_show[:1] + qs.subject_terms[:3]))
         mix = self.bible.source_mix
 
+        # 0. this beat's own pick from an earlier run of this video (plan-only, then render): keep it
+        prev = getattr(self.library, "previous_pick", None)
+        hit = prev(self.video_id, beat.id, qs.queries) if prev else None
+        if hit is not None:
+            sim, item = hit
+            c = self.library.candidate(item)
+            if c.license_type is not None:
+                self._accept(beat, item, c)
+                out.status, out.path, out.candidate = "library", str(self.library.path(item)), c.model_dump(mode="json")
+                out.score, out.method = sim, "library"
+                out.reason = "this beat's pick from an earlier run of this video"
+                out.depicts, out.why = _depicts(c), out.reason
+                return out
+
         # 1. library first
         for kind in self._kinds_for(beat):
             hits = self.library.search(qs.queries, kind.value, channel=self.bible.id, video_id=self.video_id,

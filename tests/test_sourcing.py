@@ -834,3 +834,20 @@ def test_vision_era_gate_catches_undated_anachronisms(tmp_path):
     rows2 = [Ranked(cand("0", "jet aircraft in a hangar"), preview=tmp_path / "0.jpg", tech={})]
     llm2 = FakeLLM({"sourcing.rank": [{"scores": [{"index": 0, "intent": 0.6, "era_place": 0.1, **sc}]}]})
     assert rank(rows2, beat=a_beat(), qs=illustrative, bible=BIBLE, used_titles=[], llm=llm2)[0][0].rejected is None
+
+
+def test_a_rerun_of_the_same_video_keeps_each_beats_pick(tmp_path):
+    """Plan-only first, then the render run: the second run must reuse what the first one chose, not
+    search again (and not reject its own earlier pick as already used in this video)."""
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    files = files_for(cands)
+    lib = MediaLibrary(tmp_path / "library")
+    ag1, *_ = make_agent(tmp_path, cands, files, library=lib, video_id="v1")
+    first = ag1.source(a_beat())
+    assert first.status == "sourced"
+    ag2, src2, *_ = make_agent(tmp_path, cands, files, library=lib, video_id="v1")
+    again = ag2.source(a_beat())
+    assert again.status == "library" and src2.searched == [] and "earlier run" in again.reason
+    assert again.candidate["provider_id"] == "1"
+    ag3, src3, *_ = make_agent(tmp_path, cands, files, library=lib, video_id="v2")  # another video: not this rule
+    assert ag3.source(a_beat()).reason != again.reason

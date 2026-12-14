@@ -139,6 +139,22 @@ class MediaLibrary:
                 out.append((round(sim, 3), it))
         return sorted(out, key=lambda x: -x[0])[:limit]
 
+    def previous_pick(self, video_id: str, beat_id: str, queries: list[str], *, min_similarity: float = 0.45
+                      ) -> tuple[float, dict] | None:
+        """This beat's own pick from an earlier run of the same video (plan-only first, render later), if
+        its file is still here and it still fits the beat's searches (the direction may have changed)."""
+        qv = [self.embedder.embed_text(q) for q in queries]
+        for it in self.items:
+            if not any(u["video_id"] == video_id and u.get("beat_id") == beat_id for u in it.get("used_in", [])):
+                continue
+            if it.get("license_status") == LicenseStatus.unconfirmed.value or not (self.root / it["file"]).exists():
+                continue
+            emb = it.get("embedding")
+            sim = max((cosine(v, emb) for v in qv), default=0.0) if emb else 0.0
+            if sim >= min_similarity:
+                return round(sim, 3), it
+        return None
+
     # ---- add / use ----
     def add(self, c: SourceCandidate, file: Path, *, queries: list[str]) -> dict:
         """Copy a downloaded file into the library (deduped) and index it. Returns the item."""
