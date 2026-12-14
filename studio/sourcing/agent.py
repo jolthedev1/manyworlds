@@ -257,7 +257,12 @@ class SourcingAgent:
             keep.append(c)
         # cheap pre-order by text match so the preview budget goes to likely winners
         keep.sort(key=lambda c: -_text_match(c, qs))
-        keep = _round_robin(keep, self.max_previews)
+        # previews go to hosts that will answer now; a host in a long penalty only gets leftover slots
+        gone = getattr(self.http, "unavailable_for", lambda u: 0.0)
+        ready = [c for c in keep if not (c.preview_url and gone(c.preview_url) > 0)]
+        later = [c for c in keep if c not in ready]
+        keep = _round_robin(ready, self.max_previews)
+        keep += _round_robin(later, self.max_previews - len(keep))
 
         # 4. previews in parallel, then technical filter
         def fetch(c):

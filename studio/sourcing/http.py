@@ -122,6 +122,15 @@ class LiveHttp:
         now = time.monotonic()
         return {h: f"down {t - now:.0f}s more" for h, t in self._down_until.items() if t > now}
 
+    def unavailable_for(self, url: str) -> float:
+        """Seconds this URL's host will refuse us without trying: down (breaker) or in a long cooldown
+        it asked for (a 429 penalty longer than we are willing to queue). 0 means: worth trying now."""
+        host = urllib.parse.urlparse(url).hostname or ""
+        now = time.monotonic()
+        down = self._down_until.get(host, 0.0) - now
+        cool = self._last.get(host, 0.0) - now
+        return max(0.0, down, cool if cool > self._max_wait(host) else 0.0)
+
     def _cool(self, host: str, seconds: float) -> None:
         with self._lock:
             self._last[host] = max(self._last.get(host, 0), time.monotonic() + seconds)
@@ -297,6 +306,9 @@ class CachedHttp:
 
     def health(self) -> dict[str, str]:
         return self.live.health()
+
+    def unavailable_for(self, url: str) -> float:
+        return self.live.unavailable_for(url)
 
 
 def http_from_env():

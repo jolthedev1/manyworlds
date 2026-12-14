@@ -194,3 +194,16 @@ def test_rate_limits_never_trip_the_breaker(monkeypatch):
             http._fetch("https://api.openverse.org/v1/images/", None, None, None)
     assert http.health() == {}
     assert http._max_wait("commons.wikimedia.org") > http._max_wait("api.openverse.org")  # worth waiting for
+
+
+def test_unavailable_for_reports_long_penalties_and_outages_only():
+    http = h.LiveHttp()
+    url = "https://upload.wikimedia.org/x.jpg"
+    assert http.unavailable_for(url) == 0.0
+    http._cool("upload.wikimedia.org", 20)  # a short pace we would queue for: still worth trying
+    assert http.unavailable_for(url) == 0.0
+    http._cool("upload.wikimedia.org", 600)  # a penalty longer than we wait: skip
+    assert 500 < http.unavailable_for(url) <= 600
+    for _ in range(h.BREAKER_FAILURES):
+        http._failed("images-api.nasa.gov")
+    assert http.unavailable_for("https://images-api.nasa.gov/search") > 0

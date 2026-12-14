@@ -698,3 +698,17 @@ def test_slow_sources_cannot_starve_a_fast_one_of_threads(tmp_path):
     finally:
         release.set()
     assert out.status == "sourced"
+
+
+def test_preview_slots_go_to_hosts_that_will_answer_now(tmp_path):
+    """A host in a long rate-limit penalty only gets leftover preview slots, so the budget is not spent
+    on previews that will fail (seen live: Wikimedia's 10-minute penalty, 'preview failed x8')."""
+    cands = [cand(str(i), "grounded airliners parked in desert storage") for i in range(6)]
+    files = files_for(cands)
+    ag, src, http, _ = make_agent(tmp_path, cands, files)
+    penalised = {c.preview_url for c in cands[:4]}
+    http.unavailable_for = lambda u: 600.0 if u in penalised else 0.0
+    ag.max_previews = 2
+    out = ag.source(a_beat())
+    assert out.status == "sourced"
+    assert not penalised & set(http.fetched)  # only the two answering hosts were asked
