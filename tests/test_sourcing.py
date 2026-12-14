@@ -283,6 +283,18 @@ def test_the_judge_is_asked_again_about_pictures_it_skipped(tmp_path):
     assert ordered[0].score.intent == 0.9 and ordered[0].rejected is None
 
 
+def test_the_judge_sees_every_preview_not_a_tag_score_top_8(tmp_path):
+    from studio.sourcing.models import QuerySet
+    from studio.sourcing.rank import Ranked, rank
+    sc = {"era_place": 0.8, "style": 0.8, "quality": 0.8, "variety": 0.8}
+    rows = [Ranked(cand(str(i), "airport terminal gate departure" if i < 11 else "seats"), preview=tmp_path / f"{i}.jpg", tech={})
+            for i in range(12)]
+    verdicts = [{"index": i, "intent": 0.2, **sc} for i in range(12)]
+    llm = FakeLLM({"sourcing.rank": [{"scores": verdicts}]})
+    rank(rows, beat=a_beat(), qs=QuerySet(queries=["airport terminal"]), bible=BIBLE, used_titles=[], llm=llm)
+    assert len([c for c in llm.calls if c["agent"] == "sourcing.rank"][0]["images"]) == 12
+
+
 def test_scraping_the_floors_is_not_enough(tmp_path):
     """Seen live: a WWII P-40 won a 2020 hangar beat at intent 0.3 / era 0.3 ('WWII fighter, not an
     airliner'). Real good picks score 0.6+; the floors now sit between the two."""

@@ -249,8 +249,11 @@ def editorial_gate(c: SourceCandidate, qs: QuerySet, *, vision: bool = False) ->
 
 
 def rank(rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str], llm=None,
-         video_id: str | None = None, max_vision: int = 8) -> tuple[list[Ranked], str]:
-    """Fill score/total/rejected; return rows best first, and the method used."""
+         video_id: str | None = None, max_vision: int = 16) -> tuple[list[Ranked], str]:
+    """Fill score/total/rejected; return rows best first, and the method used.
+
+    The judge sees every preview that passed the technical checks (the agent fetches at most 14):
+    seen live, a top-8 cut by tag score left the four best pictures of a beat unjudged."""
     live = [r for r in rows if r.rejected is None]
     beat_text = " ".join([beat.text, beat.visual_cue, beat.intent])
     for i, r in enumerate(live):
