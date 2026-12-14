@@ -244,7 +244,15 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
         ctx.log += [f"brokered handoff rejected: {r}" for r in rejected]
         if ctx.brokered:
             print(f"lane B: {len(ctx.brokered)} beat(s) placed from the inbox", flush=True)
-    sl_assets = produce_assets(ctx, plan, queue)
+    warm = None
+    if agent is not None:  # search for the beats to come while each beat is judged (caches only; nothing chosen)
+        from .schemas.shotlist import REAL_MEDIA_TYPES
+        warm = agent.prefetch([b for b in sl.beats if b.shot.type in REAL_MEDIA_TYPES and b.id not in ctx.brokered])
+    try:
+        sl_assets = produce_assets(ctx, plan, queue)
+    finally:
+        if warm is not None:
+            warm.shutdown(wait=False, cancel_futures=True)
     sourcing_sheet = None
     if agent is not None and (work / "assets" / "sourcing").is_dir():  # what was found, and why not where nothing was
         from .sourcing.contact import sheet as sourcing_contact

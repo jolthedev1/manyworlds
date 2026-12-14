@@ -91,6 +91,37 @@ class SourcingAgent:
         self.search_deadline = float(os.environ.get("STUDIO_SEARCH_DEADLINE_S", "75"))
 
     # ---------------- public ----------------
+    def can_prefetch(self) -> bool:
+        """Only when the search writing is answered from a cache (or not used): a warm-up must never pay twice."""
+        return hasattr(self.http, "hits") and (self.llm is None or type(self.llm).__name__ == "CachedLLM")
+
+    def prefetch(self, beats: list[Beat], workers: int = 3) -> ThreadPoolExecutor | None:
+        """Warm the caches for beats still to come: write their searches and run them in the background.
+
+        Nothing is chosen or downloaded here; the serial pass later finds its searches already answered.
+        Per-host limits still hold (same HTTP client). Returns the executor (shut it down when done)."""
+        if not self.can_prefetch() or not beats:
+            return None
+        ex = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="prefetch")
+
+        def warm(beat: Beat) -> None:
+            try:
+                qs = make_queries(beat, llm=self.llm, channel=self.bible.niche, video_id=self.video_id, story=self.story)
+                for s in self.sources:
+                    for k in self._kinds_for(beat):
+                        if k in s.kinds:
+                            for q in qs.queries[:s.max_queries or None]:
+                                try:
+                                    s.search(self.http, q, k, self.per_query)
+                                except Exception:  # noqa: BLE001 - a warm-up miss costs nothing
+                                    pass
+            except Exception:  # noqa: BLE001
+                pass
+
+        for b in beats:
+            ex.submit(warm, b)
+        return ex
+
     def source(self, beat: Beat) -> SourcingOutcome:
         t0 = time.time()
         out = self._source(beat)

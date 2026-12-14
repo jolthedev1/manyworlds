@@ -79,3 +79,24 @@ def test_deterministic_calls_are_cached_and_creative_ones_are_not(tmp_path, monk
     c.structured(system="s", prompt="p", schema=Out, agent="director")
     c.structured(system="s", prompt="p", schema=Out, agent="director")
     assert len(sent) == 4  # creative calls are never replayed
+
+
+def test_the_same_question_asked_twice_at_once_is_paid_once(tmp_path, monkeypatch):
+    import threading
+    import time as _t
+    monkeypatch.delenv("STUDIO_LLM_BUDGET_USD", raising=False)
+    sent = []
+
+    def slow(body):
+        sent.append(1)
+        _t.sleep(0.2)
+        return {"model": body["model"], "choices": [{"finish_reason": "stop", "message": {"content": json.dumps({"ok": True})}}],
+                "usage": {"cost": 0.01}}
+
+    c = llm.CachedLLM(llm.OpenRouterLLM(transport=slow), tmp_path)
+    res = []
+    ts = [threading.Thread(target=lambda: res.append(c.structured(system="s", prompt="same", schema=Out,
+                                                                  agent="sourcing.queries"))) for _ in range(4)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert len(sent) == 1 and len(res) == 4 and all(r.ok for r in res)

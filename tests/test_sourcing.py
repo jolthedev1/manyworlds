@@ -647,3 +647,24 @@ def test_blur_is_not_judged_on_a_tiny_thumbnail(tmp_path):
     big = tmp_path / "big.jpg"
     _Image.fromarray(_np.full((432, 768, 3), 128, _np.uint8)).save(big)
     assert technical(c, big, [])[1] == "blurry preview"
+
+
+def test_prefetch_warms_searches_without_choosing_anything(tmp_path):
+    from studio.sourcing.http import CachedHttp
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, src, http, lib = make_agent(tmp_path, cands, files_for(cands))
+    assert not ag.can_prefetch()  # a plain client has no cache: warming would only double the requests
+    calls = []
+    real = src.search
+    src.search = lambda h, q, k, n: calls.append(q) or real(h, q, k, n)
+
+    class Live:
+        def get_json(self, *a, **k):
+            return {}
+
+    ag.http = CachedHttp(Live(), tmp_path / "cache")
+    ag.http.get_bytes = http.get_bytes
+    ex = ag.prefetch([a_beat()])
+    ex.shutdown(wait=True)
+    assert calls and lib.search(["grounded airliners"], "photo", channel="c", video_id="v9", allow_reuse_in_channel=True) == []
+    assert ag.outcomes == []

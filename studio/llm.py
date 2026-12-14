@@ -376,6 +376,9 @@ class CachedLLM:
         self.inner, self.root = inner, _P(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.hits = self.misses = 0
+        import threading
+        self._lock = threading.Lock()
+        self._inflight: dict[str, threading.Event] = {}  # the same question asked twice at once is paid once
 
     def __getattr__(self, name):  # costs, model, effort ... of the wrapped provider
         return getattr(self.inner, name)
@@ -402,20 +405,45 @@ class CachedLLM:
             f = self.root / f"{agent}-{self._key(agent, system, prompt, schema, effort, model, images)}.json"
         except OSError:  # an image path that can't be read: let the provider report it
             f = None
-        if f is not None and f.exists():
+        if f is None:
+            return self.inner.structured(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id,
+                                         effort=effort, tools=tools, model=model, images=images)
+        while True:
+            hit = self._read(f, schema)
+            if hit is not None:
+                return hit
+            with self._lock:
+                ev = self._inflight.get(f.name)
+                if ev is None:
+                    import threading
+                    ev = self._inflight[f.name] = threading.Event()
+                    mine = True
+                else:
+                    mine = False
+            if not mine:  # someone is asking this right now: wait for their answer, then read it
+                ev.wait(600)
+                continue
             try:
-                out = schema.model_validate_json(f.read_text())
-                self.hits += 1
+                self.misses += 1
+                out = self.inner.structured(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id,
+                                            effort=effort, tools=tools, model=model, images=images)
+                tmp = f.with_suffix(f".{id(ev)}.tmp")
+                tmp.write_text(out.model_dump_json())
+                tmp.replace(f)
                 return out
-            except ValidationError:
-                pass
-        self.misses += 1
-        out = self.inner.structured(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id,
-                                    effort=effort, tools=tools, model=model, images=images)
-        if f is not None:
-            tmp = f.with_suffix(".tmp")
-            tmp.write_text(out.model_dump_json())
-            tmp.replace(f)
+            finally:
+                with self._lock:
+                    self._inflight.pop(f.name, None)
+                ev.set()
+
+    def _read(self, f, schema):
+        if not f.exists():
+            return None
+        try:
+            out = schema.model_validate_json(f.read_text())
+        except (ValidationError, OSError):
+            return None
+        self.hits += 1
         return out
 
 
