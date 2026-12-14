@@ -56,8 +56,11 @@
   - **Vision on footage, not just the poster.** The clip chooser now pushes down black leader, frozen frames and title cards (a slate is sharp and still, so it used to win), and names them. A downloaded video whose best window is still a slate is rejected, and the next candidate is tried. With a vision model, a frame from the window we would actually use is judged against the beat (one image call per video winner).
   - **A cooldown is not a verdict.** A beat whose best pictures were lost only because a host asked us to wait is held back. It is retried after the other beats, once the penalty has passed (`STUDIO_DEFER_WAIT_S`). Before, it fell back to a graphic. Seen live: the right airport photo scored 0.71 and was lost to Wikimedia's 10-minute penalty.
   - **The judge's own era verdict counts.** An undated WWII bomber won a 2020 hangar beat although the judge scored its era 0.15. Contextual and evidence beats now reject pictures the judge places in the wrong era, even when the metadata has no date. A candidate the judge skipped can no longer win on keywords.
+  - **Portrait and square photos are framed, not thrown away.** Archive portraits, documents and many news photos are not 16:9, so they used to be rejected. They are now shown whole on a blurred, darkened copy of themselves, as explainer channels do.
+  - **Each beat hunts for its own picture.** A script line split into several beats ("Planes. Engines. Landing slots.") used to give all of them the line's one SHOW cue, so "runway approach lights" was searched as "hangar". Each directed beat now keeps its own direction.
+  - **A search past its deadline lets go.** With one thread per search, stragglers kept queueing on Wikimedia's only slot into the next beats. The HTTP layer now honours the beat's deadline.
   - **Progress you can see.** Each stage and each beat prints one line on stderr ("sourcing c01: sourced from openverse (score 0.53) - Southern California Logistics Airport", or why it failed). `STUDIO_LOG_LEVEL=WARNING` quiets it.
-- **Tests: 392 pass.** Every new component has tests; the renderer typechecks.
+- **Tests: 397 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
