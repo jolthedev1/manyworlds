@@ -1,3 +1,34 @@
+# Status, December 14: real B-roll works
+
+## Where it stands
+
+- **Real modern B-roll, judged by eye.** With Pixabay's free API (video and photo), the airlines video
+  gets checked real pictures for 17 of 24 beats (run 12). That was 10 of 24 from free archives alone.
+  Every pick was looked at by the vision judge; the contact sheet marks any pick it never saw as UNJUDGED.
+- **Fast enough.** About 10–40 s per beat, down from 60–200 s. A slow archive is no longer waited for
+  once there are 30+ candidates in hand.
+- **Real voice.** Fish narrated the whole script for $0.024. Sourcing with vision judging costs about
+  $0.90 of LLM per 24-beat video.
+- **Misses, and why.** The 7 misses are story-specific scenes: desert storage in 2020, the airline's own
+  aircraft, a trading floor. These come from Wikimedia (rate-limited on the build machine, fine on
+  yours) or from Storyblocks clips you drop into the inbox.
+
+## Fixed this round, because live runs exposed it
+
+1. Stock libraries got archive searches ("Pinal Airpark stored aircraft"). They now get plain-word
+   `stock_queries`.
+2. The run reserved 64k output tokens per call. Parallel judging tied up the whole OpenRouter balance,
+   and 23 of 24 judgements failed (HTTP 402) **silently**. The allowance now follows effort, 402 is
+   retried, and an unjudged pick is logged as an error.
+3. The judge saw only a tag-score top 8, so the best pictures went unjudged. It now sees every preview
+   and is asked again about any it skips.
+4. Composites, photo-manipulations and renders now score low: documentary B-roll must look like footage.
+
+See [BROLL_SOURCING.md](BROLL_SOURCING.md) for where these channels get footage and how the studio
+maps to it. Tests: 411 pass.
+
+---
+
 # Overnight (v1.7 continued): the edit, the score and the thumbnail brain
 
 ## TL;DR
