@@ -24,7 +24,7 @@ class ShotVerdict(BaseModel):
     score: float = Field(ge=0, le=1, description="1 = clearly shows what the words and intent need")
     matches_words: bool
     reads_as_slide: bool = Field(description="full-screen text on a flat background")
-    watermark_or_logo: bool = Field(False, description="v1.2: a visible watermark or prominent brand logo in sourced media")
+    watermark_or_logo: bool = Field(False, description="v1.2: a watermark, stock-site stamp, broadcaster or channel bug, burned-in caption/lower third or other overlay added on top of the picture. Logos that are part of the real scene (aircraft livery, shop signs, products, the subject's own branding) are NOT overlays")
     problems: list[str] = Field(default_factory=list)
 
 
@@ -58,7 +58,7 @@ def relevance(llm: LLM, video: Path, sl: ShotList, workdir: Path, *, batch: int 
                     "intends? Sourced B-roll (stock/editorial/archival) must show the actual thing being said, the right "
                     "era and place, not just a loosely related image. Stand-in plates labelled STAND-IN count as "
                     "placeholders: judge their composition and intent, not their art. Flag frames that read as a slide "
-                    "(text on a flat background), and any visible watermark or prominent brand logo."),
+                    "(text on a flat background), and any overlay added on top of the picture (watermark, stock stamp, channel bug, burned-in caption); logos that belong to the real scene, such as an aircraft's livery, are not overlays."),
             prompt=f"{listing}\n\nReturn one verdict per image, beat_id as given.")
         for v in res.verdicts:
             out[v.beat_id] = v

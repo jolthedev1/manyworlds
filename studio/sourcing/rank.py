@@ -150,8 +150,11 @@ RANK_PROMPT = """You pick B-roll for one beat of a {channel} documentary. Score 
 - style: fits the channel look: {style}
 - quality: sharp, well exposed, no compression damage, usable full-screen at 1080p
 - variety: different from the shots already used (described below)
-Flag watermark_or_logo if a watermark is visible or a brand logo is prominent; flag wrong_entity if it
-clearly shows a different real company, place or person than the words name. Be strict: a generic
+Flag watermark_or_logo only for an OVERLAY: a watermark, stock-site stamp, broadcaster or channel bug,
+burned-in caption or lower third added on top of the picture. Logos that are part of the real scene
+(aircraft livery, shop signs, products, the subject's own branding) are NOT overlays: they are often
+exactly what the beat needs. Flag wrong_entity if it clearly shows a different real company, place or
+person than the words name (e.g. another airline's livery dominates the frame). Be strict: a generic
 photo that merely shares a keyword should score low on intent.
 
 Beat {id}: "{words}"
@@ -242,7 +245,7 @@ def rank(rows: list[Ranked], *, beat, qs: QuerySet, bible, used_titles: list[str
                 r.score = s
                 r.total = total(s, r.candidate.kind)
                 if s.watermark_or_logo:
-                    r.rejected = "watermark or logo (vision)"
+                    r.rejected = "watermark or overlay (vision)"
                 elif s.wrong_entity:
                     r.rejected = "wrong real entity (vision)"
             for r in live:  # not shown to the model: can't win on metadata alone

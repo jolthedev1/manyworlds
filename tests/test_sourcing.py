@@ -233,13 +233,13 @@ def test_below_threshold_falls_back_with_reason(tmp_path):
 
 # ---------- vision ranking ----------
 
-def test_vision_ranking_overrides_metadata_and_rejects_logos(tmp_path):
+def test_vision_ranking_overrides_metadata_and_rejects_overlays(tmp_path):
     cands = [cand("1", "grounded airliners parked in desert storage"), cand("2", "aircraft storage desert"),
              cand("3", "airliners parked desert")]
     ok = {"intent": 0.9, "era_place": 0.9, "style": 0.8, "quality": 0.9, "variety": 0.9}
     llm = FakeLLM({"sourcing.queries": [{"queries": ["parked airliners desert", "aircraft boneyard", "airliners storage"]}],
                    "sourcing.rank": [{"scores": [
-                       {"index": 0, **ok, "watermark_or_logo": True, "why": "big airline logo"},
+                       {"index": 0, **ok, "watermark_or_logo": True, "why": "stock-site watermark across the frame"},
                        {"index": 1, "intent": 0.2, "era_place": 0.5, "style": 0.5, "quality": 0.5, "variety": 0.5},
                        {"index": 2, **ok, "why": "rows of jets, dusk"}]}]})
     ag, *_ = make_agent(tmp_path, cands, files_for(cands), llm=llm)
@@ -248,7 +248,7 @@ def test_vision_ranking_overrides_metadata_and_rejects_logos(tmp_path):
     shown = [c for c in llm.calls if c["agent"] == "sourcing.rank"][0]
     assert len(shown["images"]) == 3
     # index 0 = first in the shortlist the model saw; whichever that was, the logo one is out and the 0.9 one wins
-    assert out.rejections.get("watermark or logo") == 1
+    assert out.rejections.get("watermark or overlay") == 1
     assert out.score > 0.8
 
 
@@ -520,3 +520,13 @@ def test_director_searches_lead_the_queries():
     qs = heuristic_queries(b).queries
     assert qs[:2] == ["Southern California Logistics Airport stored aircraft", "Victorville aircraft boneyard"]
     assert any("airliner" in q for q in qs[2:])  # the derived searches stay as a safety net
+
+
+def test_rubric_keeps_logos_that_belong_to_the_scene():
+    """An airline story needs liveries: only overlays (stamps, channel bugs, burned-in captions) are rejected."""
+    from studio.agents.judges import ShotVerdict
+    from studio.sourcing.models import CandidateScore
+    from studio.sourcing.rank import RANK_PROMPT
+    assert "livery" in RANK_PROMPT and "OVERLAY" in RANK_PROMPT
+    for model in (CandidateScore, ShotVerdict):
+        assert "NOT overlays" in model.model_fields["watermark_or_logo"].description

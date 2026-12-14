@@ -77,7 +77,7 @@ class CandidateScore(BaseModel):
     style: float = Field(ge=0, le=1, description="fits the channel's visual style")
     quality: float = Field(ge=0, le=1, description="resolution, focus, no compression damage")
     variety: float = Field(ge=0, le=1, description="different from the other shots in the video")
-    watermark_or_logo: bool = Field(False, description="visible watermark, or a prominent brand logo")
+    watermark_or_logo: bool = Field(False, description="a watermark, stock-site stamp, broadcaster or channel bug, burned-in caption/lower third or other overlay added on top of the picture. Logos that are part of the real scene (aircraft livery, shop signs, products, the subject's own branding) are NOT overlays")
     wrong_entity: bool = Field(False, description="shows a different real company, place or person than the words")
     why: str = ""
 

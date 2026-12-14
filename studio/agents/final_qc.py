@@ -417,7 +417,7 @@ def final_qc(video: Path, sl: ShotList, alignment: WordAlignment, bible: Channel
         for bid, v in verdicts.items():
             if v.watermark_or_logo:
                 issues.append(Issue(check="watermark", severity=Severity.major, beat_id=bid, send_back_to=Stage.assets,
-                                    message=f"{bid}: watermark or prominent logo seen by the vision check"))
+                                    message=f"{bid}: watermark or overlay (stock stamp, channel bug, burned-in caption) seen by the vision check"))
             if v.score < 0.4:
                 issues.append(Issue(check="relevance", severity=Severity.minor, beat_id=bid, send_back_to=Stage.assets,
                                     message=f"{bid}: picture doesn't match the words ({'; '.join(v.problems)[:160]})"))
