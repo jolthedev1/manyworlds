@@ -201,3 +201,79 @@ def collect(video_id: str, ledger: RightsLedger, inbox: Path | None = None) -> t
     mine = [e for e in ledger.for_video(video_id) if (e.access_route or "").startswith(BROKERED_PREFIXES)
             and Path(e.asset_uri).parent.resolve() == inbox.resolve()]
     return placements(mine), rejected
+
+
+# --- adding your own downloads ------------------------------------------------------------------------
+
+VENDOR_DEFAULTS = {
+    "storyblocks": {"license_type": "stock_subscription", "license_detail": "Storyblocks subscription licence",
+                    "terms_url": "https://www.storyblocks.com/license"},
+}
+
+
+def add_download(video_id: str, file: Path, *, beat_id: str, asset_id: str, source_url: str, licensee: str,
+                 provider: str = "storyblocks", inbox: Path | None = None, license_detail: str | None = None,
+                 query: str = "", editorial: bool = False, talent_released: bool | None = None) -> dict:
+    """Copy a clip you downloaded under your own licence into the video's inbox and record its handoff line.
+
+    The licence is recorded as confirmed because you downloaded it yourself under your plan; the route says
+    so (web:subscriber-download), and ingest still checks the file's hash. One clip per beat: adding a second
+    file for the same beat replaces neither, so the cut takes footage over a still and the first otherwise."""
+    from datetime import datetime, timezone
+    import shutil
+    inbox = inbox or inbox_for(video_id)
+    inbox.mkdir(parents=True, exist_ok=True)
+    src = Path(file)
+    if not src.is_file():
+        raise FileNotFoundError(src)
+    dest = inbox / f"{provider}-{asset_id}{src.suffix.lower()}"
+    if src.resolve() != dest.resolve():
+        shutil.copy(src, dest)
+    d = VENDOR_DEFAULTS.get(provider, {})
+    line = HandoffLine(
+        provider=provider, access_route="web:subscriber-download", provider_asset_id=asset_id, source_url=source_url,
+        media_kind="video" if dest.suffix in VIDEO_SUFFIXES else "photo",
+        license_type=LicenseType(d.get("license_type", "stock_subscription")),
+        license_detail=license_detail or d.get("license_detail", f"{provider} licence"), licensee=licensee,
+        terms_url=d.get("terms_url", source_url), license_status="confirmed",
+        retrieved_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), file=dest.name,
+        content_sha256=sha256(dest), beat_id=beat_id, query=query, is_editorial=editorial,
+        has_talent_released=talent_released, agent_session="owner download")
+    with (inbox / "handoff.jsonl").open("a") as f:
+        f.write(line.model_dump_json() + "\n")
+    return line.model_dump(mode="json")
+
+
+def main(argv=None) -> None:
+    import argparse
+    ap = argparse.ArgumentParser(prog="python -m studio.sourcing.brokered",
+                                 description="Lane B: add clips you downloaded under your own licence to a video's inbox.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("add", help="add one downloaded file for one beat")
+    a.add_argument("video_id")
+    a.add_argument("file", type=Path)
+    a.add_argument("--beat", required=True, help="beat id from WORK_ORDER.md, e.g. c01")
+    a.add_argument("--asset-id", required=True, help="the vendor's id for the clip")
+    a.add_argument("--url", required=True, help="the clip's page on the vendor's site")
+    a.add_argument("--licensee", default=os.environ.get("STUDIO_LICENSEE", ""), help="name on your plan (or STUDIO_LICENSEE)")
+    a.add_argument("--provider", default="storyblocks")
+    a.add_argument("--query", default="")
+    a.add_argument("--editorial", action="store_true", help="editorial-use-only clip")
+    o = sub.add_parser("order", help="print the video's work order")
+    o.add_argument("video_id")
+    args = ap.parse_args(argv)
+    from ..config import load_env
+    load_env()
+    if args.cmd == "order":
+        p = inbox_for(args.video_id) / "WORK_ORDER.md"
+        print(p.read_text() if p.exists() else f"no work order yet: run the pipeline once for {args.video_id}")
+        return
+    if len(args.licensee) < 2:
+        raise SystemExit("--licensee (or STUDIO_LICENSEE in .env): the name on your plan")
+    print(json.dumps(add_download(args.video_id, args.file, beat_id=args.beat, asset_id=args.asset_id, source_url=args.url,
+                                  licensee=args.licensee, provider=args.provider, query=args.query,
+                                  editorial=args.editorial), indent=1))
+
+
+if __name__ == "__main__":
+    main()

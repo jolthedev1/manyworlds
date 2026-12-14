@@ -8,10 +8,17 @@ two legitimate routes. A third, optional route needs a person in a Claude app.
    needs API access from Storyblocks and a small relay we host, because their HMAC key must not sit in the
    pipeline. Once both exist, Storyblocks is searched like any other source.
 2. **Your own downloads (works today, no API).** Each run writes `inbox/<video_id>/WORK_ORDER.md`: the real-footage
-   shots, their length, what each must show and searches to try. Download the clips you want from
-   storyblocks.com, which your licence covers. Put them in that folder and add one `handoff.jsonl` line per file
-   with `"access_route": "web:subscriber-download"`. The next run checks each file and its sha256, ledgers it, and
-   cuts it into its shot.
+   shots, their length, what each must show and searches to try (`python -m studio.sourcing.brokered order <video_id>`
+   prints it). Download the clips you want from storyblocks.com, which your licence covers, then add each one:
+
+   ```bash
+   python -m studio.sourcing.brokered add biz-0001 ~/Downloads/clip.mp4 --beat c01 \
+       --asset-id SBV-338 --url https://www.storyblocks.com/video/stock/... --licensee "Your Ltd"
+   ```
+
+   That copies the file into the inbox and writes its handoff line (route `web:subscriber-download`, the licence,
+   the sha256). Set `STUDIO_LICENSEE` in `.env` to skip `--licensee`. The next run checks each file, ledgers it
+   and cuts it into its shot.
 3. **Optional: a Claude app session with the connector** (`mcp:claude.ai-connector` / `mcp:claude-code-connector`).
    This route fills the same work order and needs a person in a Claude or ChatGPT app. The platform never
    depends on it.

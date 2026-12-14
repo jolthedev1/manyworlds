@@ -159,3 +159,17 @@ def test_owner_downloads_from_the_vendor_site_are_a_standalone_route(tmp_path, l
     placed, rejected = brokered.collect("v1", ledger)
     assert placed["b07"].access_route == "web:subscriber-download"
     assert len(rejected) == 1 and "not permitted" in rejected[0]
+
+
+def test_owner_adds_a_download_with_one_command(tmp_path, ledger, monkeypatch):
+    monkeypatch.setenv("STUDIO_INBOX", str(tmp_path / "inbox"))
+    clip = tmp_path / "Downloads" / "airport-at-dawn.mp4"
+    clip.parent.mkdir()
+    clip.write_bytes(b"real clip bytes")
+    brokered.main(["add", "v1", str(clip), "--beat", "c01", "--asset-id", "SBV-338", "--url",
+                   "https://www.storyblocks.com/video/stock/airport-at-dawn", "--licensee", "Studio Ltd"])
+    placed, rejected = brokered.collect("v1", ledger)
+    assert rejected == [] and placed["c01"].access_route == "web:subscriber-download"
+    e = placed["c01"]
+    assert e.license_type.value == "stock_subscription" and e.licensee == "Studio Ltd"
+    assert e.asset_uri.endswith("storyblocks-SBV-338.mp4") and e.content_sha256
