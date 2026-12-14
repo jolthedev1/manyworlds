@@ -386,7 +386,9 @@ class SourcingAgent:
             if isinstance(e, HostDown) or not ("429" in msg or "wait" in msg):
                 raise
             m = re.search(r"wait (\d+)s", msg)
-            pause = min(self.PATIENCE_S, float(m.group(1)) + 1 if m else 15.0)
+            pause = float(m.group(1)) + 1 if m else 15.0
+            if pause > self.PATIENCE_S:  # waiting less than the host asked for would only fail again
+                raise
             time.sleep(pause)
             return fn()
 

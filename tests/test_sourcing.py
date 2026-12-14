@@ -564,6 +564,23 @@ def test_a_rate_limited_licence_check_waits_for_the_winner(tmp_path, monkeypatch
     assert out.status == "sourced" and len(calls) == 2 and slept == [13.0]
 
 
+def test_a_penalty_longer_than_our_patience_is_not_waited_for(tmp_path, monkeypatch):
+    """Waiting 90s on a host that asked for 600s only fails again: move to the next candidate at once."""
+    import studio.sourcing.agent as agent_mod
+    from studio.sourcing.http import HttpError
+    cands = [cand("1", "grounded airliners parked in desert storage")]
+    ag, src, *_ = make_agent(tmp_path, cands, files_for(cands))
+    slept = []
+
+    def penalised(h, c):
+        raise HttpError("429 for https://commons.wikimedia.org/w/api.php: host asks to wait 601s")
+
+    monkeypatch.setattr(src, "confirm_license", penalised)
+    monkeypatch.setattr(agent_mod.time, "sleep", lambda s: slept.append(s))
+    out = ag.source(a_beat())
+    assert out.status == "failed" and slept == []
+
+
 def test_an_outage_is_not_waited_for(tmp_path, monkeypatch):
     from studio.sourcing.http import HostDown
     cands = [cand("1", "grounded airliners parked in desert storage")]
