@@ -249,7 +249,52 @@ class LabReport:
     replaced_lines: int = 0
     before: Liveliness | None = None
     after: Liveliness | None = None
+    target_words: int = 0
+    final_words: int = 0
     log: list[str] = field(default_factory=list)
+
+
+WPM = 155  # narration pace (Fish s3 at the channel's delivery), words per minute
+
+
+def word_budget(bible: ChannelBible, n_sections: int) -> tuple[int, int]:
+    """(total words, words per section) for the channel's target runtime. Without a budget every section
+    is written 'complete' and a 4-minute plan comes back at 7 (seen live)."""
+    lo, hi = bible.pacing.runtime_minutes
+    total = round((lo + hi) / 2 * WPM)
+    return total, max(25, round(total / max(1, n_sections)))
+
+
+def words(d: ScriptDraft) -> int:
+    return sum(len(strip_show(ln.text).split()) for sec in d.sections for ln in sec.lines)
+
+
+def tighten(llm: LLM, bible: ChannelBible, d: ScriptDraft, target: int, *, video_id: str | None) -> tuple[ScriptDraft, int]:
+    """Cut to length with line edits: whole lines cut (empty text) or shortened. Facts that carry the story,
+    callbacks and buttons stay; restatement, scene-setting the picture already shows, and second examples go."""
+    text, where = _numbered(d)
+    have = words(d)
+    r = llm.structured(agent="writer.tighten", schema=PunchUp, video_id=video_id, effort="high",
+                       system=WRITER_SYSTEM.format(voice=voice_brief(bible)),
+                       prompt=(f"Script (numbered lines), {have} words:\n{text}\n\nIt must come in at about {target} words "
+                               f"(cut about {have - target}). Return line edits: new_text \"\" cuts the line, or a shorter "
+                               "version of it. Cut in this order: lines that restate an earlier point; scene-setting the "
+                               "picture will show anyway; a second example where one makes the point; asides that don't pay "
+                               "off. Keep: the cold open's hook, every line a later callback depends on, the reveal, each "
+                               "section's final button, and the funniest lines. The story must still read as one piece."))
+    out = d.model_copy(deep=True)
+    cut, n = set(), 0
+    for e in r.edits:
+        if 0 <= e.line < len(where):
+            si, li = where[e.line]
+            if not e.new_text.strip():
+                cut.add((si, li))
+            else:
+                out.sections[si].lines[li].text = e.new_text.strip()
+            n += 1
+    for si, sec in enumerate(out.sections):
+        sec.lines = [ln for li, ln in enumerate(sec.lines) if (si, li) not in cut] or sec.lines[:1]
+    return out, n
 
 
 def find_engine(llm: LLM, bible: ChannelBible, dossier: Dossier, title: str, *, video_id: str | None,
@@ -269,12 +314,12 @@ def find_engine(llm: LLM, bible: ChannelBible, dossier: Dossier, title: str, *, 
 
 
 def cold_open(llm: LLM, bible: ChannelBible, engine: StoryEngine, dossier: Dossier, *, video_id: str | None,
-              n: int = 8) -> tuple[ColdOpen, list[float]]:
+              n: int = 8, max_words: int = 110) -> tuple[ColdOpen, list[float]]:
     lenses = OPEN_LENSES[:n]
     r = llm.structured(agent="writer.open", schema=ColdOpens, video_id=video_id, effort="high",
                        system=WRITER_SYSTEM.format(voice=voice_brief(bible)),
                        prompt=(f"The story: {dumps(engine)}\n\nResearch:\n{dumps(dossier)}\n\nWrite {len(lenses)} cold opens "
-                               "(the first 15-45 seconds), one per lens, each genuinely different. No throat-clearing, "
+                               f"(the first 15-45 seconds, at most {max_words} words), one per lens, each genuinely different. No throat-clearing, "
                                "no 'in this video'. The last line of each must make leaving feel like a loss.\nLenses:\n- "
                                + "\n- ".join(lenses)))
     opens = r.opens or []
@@ -284,7 +329,8 @@ def cold_open(llm: LLM, bible: ChannelBible, engine: StoryEngine, dossier: Dossi
 
 
 def write_sections(llm: LLM, bible: ChannelBible, ol: Outline, dossier: Dossier, engine: StoryEngine,
-                   opening: ColdOpen, *, video_id: str | None, report: LabReport) -> list[ScriptSection]:
+                   opening: ColdOpen, *, video_id: str | None, report: LabReport,
+                   per_section: int | None = None) -> list[ScriptSection]:
     sections: list[ScriptSection] = []
     so_far = "\n".join(opening.lines)
     for i, sec in enumerate(ol.sections):
@@ -306,6 +352,10 @@ def write_sections(llm: LLM, bible: ChannelBible, ol: Outline, dossier: Dossier,
                                    f"Write section '{sec.id}' (stage {sec.stage.value if sec.stage else ''}; purpose: "
                                    f"{sec.purpose}; scene: {sec.scene}; beats: {'; '.join(sec.beats)}) in TWO variants: "
                                    f"variant 1 {SECTION_MOVES[0]}; variant 2 {SECTION_MOVES[1]}.\n"
+                                   + (f"LENGTH: each variant about {per_section} spoken words (never more than "
+                                      f"{round(per_section * 1.2)}); the whole video has a fixed runtime, so choose the "
+                                      "strongest beats rather than covering all of them.\n" if per_section else "")
+                                   + 
                                    "Each variant must contain at least one MOMENT: a detail, line, joke, reversal or image a "
                                    "viewer would repeat. End on a button: a short line that lands and pulls into the next "
                                    "section. Vary sentence length (some 3 words, some 20). Claim ids on every factual line, "
@@ -334,7 +384,8 @@ def punch_up(llm: LLM, bible: ChannelBible, d: ScriptDraft, dossier: Dossier, *,
                                "targeted line edits, at most one in four lines, each better for a reason: an abstraction "
                                "made specific; a flat line given rhythm or wit in the narrator's voice; a section ending "
                                "given a button; a callback to an earlier image; a line cut to almost nothing because "
-                               "less hits harder. Keep every fact; never add one the research doesn't have."))
+                               "less hits harder. Keep every fact; never add one the research doesn't have. The runtime is "
+                               "fixed: taken together your edits must not make the script longer."))
     out = d.model_copy(deep=True)
     n = 0
     for e in r.edits:
@@ -390,14 +441,26 @@ def write(llm: LLM, bible: ChannelBible, ol: Outline, dossier: Dossier, *, title
     rep = LabReport()
     rep.engine, _ = find_engine(llm, bible, dossier, title, video_id=video_id)
     rep.log.append(f"engine: {rep.engine.lens}: {rep.engine.central_irony}")
-    opening, rep.open_scores = cold_open(llm, bible, rep.engine, dossier, video_id=video_id, n=n_opens)
+    target, per_section = word_budget(bible, len(ol.sections))
+    rep.target_words = target
+    opening, rep.open_scores = cold_open(llm, bible, rep.engine, dossier, video_id=video_id, n=n_opens,
+                                         max_words=max(40, min(110, round(per_section * 1.2))))
     rep.log.append(f"cold open: {opening.lens} (panel {max(rep.open_scores, default=0):.2f})")
-    sections = write_sections(llm, bible, ol, dossier, rep.engine, opening, video_id=video_id, report=rep)
+    sections = write_sections(llm, bible, ol, dossier, rep.engine, opening, video_id=video_id, report=rep,
+                              per_section=per_section)
     d = ScriptDraft(idea_id=ol.idea_id, draft_id=draft_id, title=title, sections=sections)
+    for _ in range(2):  # over by more than 15%: cut to length before polishing, so polish isn't spent on cut lines
+        if words(d) <= target * 1.15:
+            break
+        before = words(d)
+        d, n = tighten(llm, bible, d, target, video_id=video_id)
+        rep.log.append(f"tighten: {before} -> {words(d)} words (target {target}, {n} edits)")
     rep.before = liveliness(d)
     d, rep.punch_edits = punch_up(llm, bible, d, dossier, video_id=video_id)
     d, rep.weak_lines, rep.replaced_lines = retention_pass(llm, bible, d, dossier, video_id=video_id)
     rep.after = liveliness(d)
+    rep.final_words = words(d)
+    rep.log.append(f"length {rep.final_words} words (target {target}, about {rep.final_words / WPM:.1f} min)")
     rep.log.append(f"punch-up {rep.punch_edits} edits; retention: {rep.weak_lines} weak lines, {rep.replaced_lines} replaced; "
                    f"rhythm spread {rep.before.words_stdev} -> {rep.after.words_stdev}")
     for ln in rep.log:

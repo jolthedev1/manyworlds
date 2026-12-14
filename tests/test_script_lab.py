@@ -110,3 +110,32 @@ def test_the_writers_room_uses_the_lab_when_the_channel_has_a_voice(tmp_path):
     src = Path("tests/test_writers_room.py").read_text()
     assert "writer.lab" in Path("studio/writers_room.py").read_text() and "lab.revise" in Path("studio/writers_room.py").read_text()
     assert BIBLE.voice is not None and "model_copy(update={\"voice\": None})" in src
+
+
+def test_the_budget_follows_the_channel_runtime():
+    short = BIBLE.model_copy(update={"pacing": BIBLE.pacing.model_copy(update={"runtime_minutes": (3.0, 4.0)})})
+    total, per = lab.word_budget(short, 9)
+    assert total == round(3.5 * lab.WPM) and per == round(total / 9)
+    assert lab.word_budget(BIBLE, 9)[0] > total  # a 12-20 minute channel gets a long-form budget
+
+
+def test_an_overlong_draft_is_tightened_to_length_before_polish():
+    short = BIBLE.model_copy(update={"pacing": BIBLE.pacing.model_copy(update={"runtime_minutes": (0.05, 0.05)})})
+    llm = make_llm()  # budget: round(0.05 * WPM) = 8 words; the draft has ~16
+    llm.responses["writer.tighten"] = [{"edits": [{"line": 3, "new_text": "", "why": "restates"},
+                                                  {"line": 2, "new_text": "Collateral: miles.", "why": "shorter"}]}]
+    llm.responses["writer.punchup"] = [{"edits": []}]
+    d, rep = lab.write(llm, short, OUTLINE, DOSSIER, title="t", video_id="v1", n_opens=3)
+    texts = [ln.text for s in d.sections for ln in s.lines]
+    assert "Worth about twenty-two billion." not in texts and "Collateral: miles." in texts
+    assert any(x.startswith("tighten:") for x in rep.log) and rep.target_words == 8
+    agents = [c["agent"] for c in llm.calls]
+    assert agents.index("writer.tighten") < agents.index("writer.punchup")
+    sec_prompt = [c for c in llm.calls if c["agent"] == "writer.section"][-1]["prompt"]
+    assert "LENGTH: each variant about" in sec_prompt
+
+
+def test_a_draft_within_budget_is_not_cut():
+    llm = make_llm()
+    d, rep = lab.write(llm, BIBLE, OUTLINE, DOSSIER, title="t", video_id="v1", n_opens=3)
+    assert "writer.tighten" not in [c["agent"] for c in llm.calls] and rep.final_words == lab.words(d)
