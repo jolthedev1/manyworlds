@@ -25,7 +25,12 @@ ROOT = Path(__file__).resolve().parents[2]
 SECRET_PARAMS = {"key", "api_key", "apikey", "token", "access_token", "hmac", "expires"}  # signed params vary per call
 USER_AGENT = "studio-sourcing/0.2 (automated media research; python-urllib)"
 # hosts that ask automated clients to go slowly (Wikimedia: serial requests, robot policy w.wiki/4wJS)
-HOST_INTERVAL = {"wikimedia.org": 1.0, "wikipedia.org": 1.0, "loc.gov": 1.0}
+HOST_INTERVAL = {"wikimedia.org": 1.0, "wikipedia.org": 1.0, "loc.gov": 1.0, "openverse.org": 2.0}
+# hosts that rate-limit parallel clients hard: one request in flight at a time (others wait their turn)
+HOST_CONCURRENCY = {"wikimedia.org": 1, "wikipedia.org": 1, "loc.gov": 1, "openverse.org": 1}
+DEFAULT_CONCURRENCY = 4
+# a host that keeps failing (5xx, timeouts, long rate-limit penalties) is skipped for a while instead of retried
+BREAKER_FAILURES, BREAKER_SECONDS = 3, 300.0
 CONTACT_HOSTS = ("wikimedia.org", "wikipedia.org")
 MAX_RETRY_AFTER = 30.0  # longer asked-for waits fail the request (the host stays cooled)
 # Platforms whose terms forbid downloading their media: never fetched, whatever a source returns.
@@ -34,6 +39,10 @@ BLOCKED_HOSTS = ("youtube.com", "youtu.be", "googlevideo.com", "tiktok.com", "in
 
 
 class HttpError(RuntimeError):
+    pass
+
+
+class HostDown(HttpError):
     pass
 
 
@@ -66,6 +75,9 @@ class LiveHttp:
         self.min_interval, self.timeout, self.retries = min_interval, timeout, retries
         self._last: dict[str, float] = {}
         self._lock = threading.Lock()
+        self._slots: dict[str, threading.Semaphore] = {}
+        self._fails: dict[str, int] = {}
+        self._down_until: dict[str, float] = {}
         # Wikimedia's robot policy asks automated clients for a contact; the owner's address goes to the
         # hosts that ask for it (CONTACT_HOSTS) and to no one else
         contact = os.environ.get("STUDIO_HTTP_CONTACT")
@@ -76,6 +88,33 @@ class LiveHttp:
 
     def _interval(self, host: str) -> float:
         return max(self.min_interval, next((v for k, v in HOST_INTERVAL.items() if host.endswith(k)), 0.0))
+
+    def _slot(self, host: str) -> threading.Semaphore:
+        with self._lock:
+            if host not in self._slots:
+                n = next((v for k, v in HOST_CONCURRENCY.items() if host.endswith(k)), DEFAULT_CONCURRENCY)
+                self._slots[host] = threading.Semaphore(n)
+            return self._slots[host]
+
+    def _check_up(self, host: str) -> None:
+        until = self._down_until.get(host, 0.0)
+        if until > time.monotonic():
+            raise HostDown(f"{host} is failing; skipped for {until - time.monotonic():.0f}s more")
+
+    def _failed(self, host: str) -> None:
+        with self._lock:
+            self._fails[host] = self._fails.get(host, 0) + 1
+            if self._fails[host] >= BREAKER_FAILURES:
+                self._down_until[host] = time.monotonic() + BREAKER_SECONDS
+
+    def _ok(self, host: str) -> None:
+        with self._lock:
+            self._fails[host] = 0
+
+    def health(self) -> dict[str, str]:
+        """Hosts currently skipped by the circuit breaker (for the run summary)."""
+        now = time.monotonic()
+        return {h: f"down {t - now:.0f}s more" for h, t in self._down_until.items() if t > now}
 
     def _cool(self, host: str, seconds: float) -> None:
         with self._lock:
@@ -97,6 +136,19 @@ class LiveHttp:
         if params:
             url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
         host = urllib.parse.urlparse(url).hostname or ""
+        self._check_up(host)
+        with self._slot(host):
+            self._check_up(host)  # it may have gone down while we queued
+            try:
+                data = self._attempts(url, host, headers, max_bytes)
+            except HttpError as e:
+                if not _client_error(e):
+                    self._failed(host)
+                raise
+            self._ok(host)
+            return data
+
+    def _attempts(self, url: str, host: str, headers: dict | None, max_bytes: int | None) -> bytes:
         err = None
         for attempt in range(self.retries):
             self._wait(host)
@@ -140,6 +192,12 @@ class LiveHttp:
         return self._fetch(url, None, headers, max_bytes)
 
 
+def _client_error(e: HttpError) -> bool:
+    """A 4xx other than 429 is about the request (bad id, gone), not the host's health."""
+    m = str(e)[:3]
+    return m.isdigit() and m.startswith("4") and m != "429"
+
+
 class CassetteHttp:
     """record: live + save; replay: only what was saved (CassetteMiss otherwise);
     cache: replay what was saved, go live (and save) only on a miss."""
@@ -181,7 +239,51 @@ class CassetteHttp:
         return data
 
 
+class CachedHttp:
+    """Live HTTP with a disk cache for search responses (JSON only) that expires after `ttl_days`.
+
+    Re-running a video, or a second video on a nearby subject, asks the archives nothing they already answered
+    this week: fewer rate-limit penalties and much faster runs. Media bytes are not cached here (the media
+    library keeps what was chosen). Keys exclude secret params, as cassettes do."""
+
+    def __init__(self, live: LiveHttp, root: Path, ttl_days: float = 7.0):
+        self.live, self.root, self.ttl = live, Path(root), ttl_days * 86400
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.hits = self.misses = 0
+
+    def get_json(self, url, params=None, headers=None):
+        p = self.root / f"{urllib.parse.urlparse(url).hostname}-{request_key(url, params)}.json"
+        if p.exists() and time.time() - p.stat().st_mtime < self.ttl:
+            try:
+                data = json.loads(p.read_text())
+                self.hits += 1
+                return data
+            except ValueError:
+                pass
+        self.misses += 1
+        data = self.live.get_json(url, params, headers)
+        text = json.dumps(data)
+        if len(text) <= 5_000_000:
+            tmp = p.with_suffix(f".{threading.get_ident()}.tmp")
+            tmp.write_text(text)
+            tmp.replace(p)  # atomic: a parallel reader never sees half a file
+        return data
+
+    def get_bytes(self, url, headers=None, max_bytes=200_000_000):
+        return self.live.get_bytes(url, headers, max_bytes)
+
+    def health(self) -> dict[str, str]:
+        return self.live.health()
+
+
 def http_from_env():
+    """STUDIO_SOURCING_HTTP: live (default; search responses cached on disk for STUDIO_HTTP_CACHE_DAYS, 0 = off),
+    record | replay | cache (cassettes, for tests)."""
     mode = os.environ.get("STUDIO_SOURCING_HTTP", "live")
     root = Path(os.environ.get("STUDIO_SOURCING_CASSETTES", ROOT / "fixtures" / "sourcing" / "cassettes"))
-    return LiveHttp() if mode == "live" else CassetteHttp(root, mode)
+    if mode != "live":
+        return CassetteHttp(root, mode)
+    days = float(os.environ.get("STUDIO_HTTP_CACHE_DAYS", "7"))
+    if days <= 0:
+        return LiveHttp()
+    return CachedHttp(LiveHttp(), Path(os.environ.get("STUDIO_HTTP_CACHE", ROOT / "data" / "http_cache")), days)

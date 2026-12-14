@@ -52,7 +52,7 @@ def test_wikimedia_is_spaced_more_than_other_hosts():
     http = h.LiveHttp()
     assert http._interval("commons.wikimedia.org") == 1.0
     assert http._interval("upload.wikimedia.org") == 1.0
-    assert http._interval("api.openverse.org") == http.min_interval
+    assert http._interval("images-api.nasa.gov") == http.min_interval
 
 
 def test_a_long_penalty_fails_fast_instead_of_sleeping(monkeypatch):
@@ -97,3 +97,83 @@ def test_contact_goes_only_to_hosts_that_ask_for_it(monkeypatch):
     http._fetch("https://images-api.nasa.gov/search", None, None, None)
     assert "someone@example.org" in seen["commons.wikimedia.org"]
     assert "someone@example.org" not in seen["images-api.nasa.gov"]
+
+
+def test_a_failing_host_is_skipped_after_repeated_failures(monkeypatch):
+    import pytest
+    calls = []
+
+    def fake_open(req, timeout, context):
+        calls.append(req.host)
+        raise urllib.error.HTTPError(req.full_url, 503, "Service Unavailable", email.message.Message(), io.BytesIO())
+
+    monkeypatch.setattr(h.urllib.request, "urlopen", fake_open)
+    monkeypatch.setattr(h.time, "sleep", lambda s: None)
+    http = h.LiveHttp(min_interval=0, retries=1)
+    monkeypatch.setattr(http, "_interval", lambda host: 0)
+    for _ in range(h.BREAKER_FAILURES):
+        with pytest.raises(h.HttpError, match="503"):
+            http._fetch("https://www.loc.gov/photos/", None, None, None)
+    n = len(calls)
+    with pytest.raises(h.HostDown):
+        http._fetch("https://www.loc.gov/photos/", None, None, None)
+    assert len(calls) == n  # not even attempted
+    assert "www.loc.gov" in http.health()
+    assert "images-api.nasa.gov" not in http.health()  # other hosts unaffected
+
+
+def test_a_missing_item_does_not_count_against_the_host(monkeypatch):
+    import pytest
+
+    def fake_open(req, timeout, context):
+        raise urllib.error.HTTPError(req.full_url, 404, "Not Found", email.message.Message(), io.BytesIO())
+
+    monkeypatch.setattr(h.urllib.request, "urlopen", fake_open)
+    http = h.LiveHttp(min_interval=0)
+    monkeypatch.setattr(http, "_interval", lambda host: 0)
+    for _ in range(h.BREAKER_FAILURES + 1):
+        with pytest.raises(h.HttpError, match="404"):
+            http._fetch("https://images-api.nasa.gov/asset/x", None, None, None)
+    assert http.health() == {}
+
+
+def test_rate_limited_hosts_get_one_request_at_a_time(monkeypatch):
+    import threading
+    live, peak, lock = [0], [0], threading.Lock()
+
+    def fake_open(req, timeout, context):
+        with lock:
+            live[0] += 1
+            peak[0] = max(peak[0], live[0])
+        time.sleep(0.02)
+        with lock:
+            live[0] -= 1
+        return _Resp(b"{}")
+
+    monkeypatch.setattr(h.urllib.request, "urlopen", fake_open)
+    http = h.LiveHttp(min_interval=0)
+    monkeypatch.setattr(http, "_interval", lambda host: 0)
+    ts = [threading.Thread(target=http._fetch, args=("https://commons.wikimedia.org/w/api.php", {"q": i}, None, None))
+          for i in range(6)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert peak[0] == 1
+
+
+def test_search_responses_are_cached_on_disk_with_an_expiry(tmp_path):
+    class Live:
+        n = 0
+
+        def get_json(self, url, params=None, headers=None):
+            Live.n += 1
+            return {"n": Live.n}
+
+    c = h.CachedHttp(Live(), tmp_path, ttl_days=1)
+    a = c.get_json("https://api.example.org/search", {"q": "jets", "api_key": "SECRET"})
+    b = c.get_json("https://api.example.org/search", {"q": "jets", "api_key": "OTHER"})
+    assert a == b == {"n": 1} and c.hits == 1
+    assert not any("SECRET" in f.read_text() or "SECRET" in f.name for f in tmp_path.iterdir())
+    import os
+    f = next(tmp_path.iterdir())
+    os.utime(f, (time.time() - 2 * 86400,) * 2)  # expired
+    assert c.get_json("https://api.example.org/search", {"q": "jets"}) == {"n": 2}

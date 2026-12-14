@@ -150,7 +150,8 @@ class SourcingAgent:
 
         # 2. search every source x query x kind in parallel
         stats = {s.name: ProviderStats() for s in self.sources}
-        tasks = [(s, q, k) for s in self.sources for k in self._kinds_for(beat) if k in s.kinds for q in qs.queries]
+        tasks = [(s, q, k) for s in self.sources for k in self._kinds_for(beat) if k in s.kinds
+                 for q in qs.queries[:s.max_queries or None]]
         found: dict[str, SourceCandidate] = {}
 
         def run(task):

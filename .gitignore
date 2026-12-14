@@ -18,3 +18,4 @@ library/sourced/
 knowledge/notion/
 # lane-B drops: licensed media fetched by a connector session (rights in the ledger)
 inbox/
+data/http_cache/

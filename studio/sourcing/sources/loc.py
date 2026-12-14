@@ -59,6 +59,7 @@ def rights_text(d: dict) -> str:
 
 class LibraryOfCongressSource(MediaSource):
     name = "loc"
+    max_queries = 2  # tight anonymous rate limit
     free = True
     kinds = (MediaKind.photo,)
     terms_url = TERMS

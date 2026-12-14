@@ -17,6 +17,7 @@ class MediaSource(ABC):
     free: bool = True
     kinds: tuple[MediaKind, ...] = (MediaKind.photo,)
     terms_url: str = ""
+    max_queries: int | None = None  # sources with tight rate limits get only the best queries
 
     @abstractmethod
     def search(self, http, query: str, kind: MediaKind, limit: int = 8) -> list[SourceCandidate]:

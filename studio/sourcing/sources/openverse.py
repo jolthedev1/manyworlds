@@ -27,6 +27,7 @@ def attribution(r: dict) -> str:
 
 class OpenverseSource(MediaSource):
     name = "openverse"
+    max_queries = 2  # tight anonymous rate limit
     free = True
     kinds = (MediaKind.photo,)
     terms_url = TERMS
