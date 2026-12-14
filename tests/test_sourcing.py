@@ -267,6 +267,18 @@ def test_a_candidate_the_judge_skipped_cannot_win_on_keywords(tmp_path):
     assert judged and out.candidate["provider_id"] == judged[0]["key"].split(":")[-1]
 
 
+def test_scraping_the_floors_is_not_enough(tmp_path):
+    """Seen live: a WWII P-40 won a 2020 hangar beat at intent 0.3 / era 0.3 ('WWII fighter, not an
+    airliner'). Real good picks score 0.6+; the floors now sit between the two."""
+    from studio.sourcing.models import QuerySet
+    from studio.sourcing.rank import Ranked, rank
+    sc = {"style": 0.7, "quality": 0.8, "variety": 0.8}
+    rows = [Ranked(cand("0", "jet aircraft in a hangar"), preview=tmp_path / "0.jpg", tech={})]
+    llm = FakeLLM({"sourcing.rank": [{"scores": [{"index": 0, "intent": 0.3, "era_place": 0.3, **sc}]}]})
+    qs = QuerySet(queries=["jet hangar"], role="contextual", story_era="2020")
+    assert rank(rows, beat=a_beat(), qs=qs, bible=BIBLE, used_titles=[], llm=llm)[0][0].rejected
+
+
 def test_vision_failure_keeps_heuristic_ranking(tmp_path):
     cands = [cand("1", "grounded airliners parked in desert storage")]
     llm = FakeLLM({"sourcing.queries": [{"queries": ["parked airliners desert"]}]})  # no rank response -> error
@@ -824,8 +836,8 @@ def test_vision_era_gate_catches_undated_anachronisms(tmp_path):
     from studio.sourcing.rank import Ranked, rank
     rows = [Ranked(cand(str(i), "jet aircraft in a hangar"), preview=tmp_path / f"{i}.jpg", tech={}) for i in range(2)]
     sc = {"style": 0.7, "quality": 0.7, "variety": 0.7}
-    llm = FakeLLM({"sourcing.rank": [{"scores": [{"index": 0, "intent": 0.4, "era_place": 0.15, **sc},
-                                                 {"index": 1, "intent": 0.4, "era_place": 0.6, **sc}]}]})
+    llm = FakeLLM({"sourcing.rank": [{"scores": [{"index": 0, "intent": 0.6, "era_place": 0.3, **sc},
+                                                 {"index": 1, "intent": 0.6, "era_place": 0.6, **sc}]}]})
     qs = QuerySet(queries=["jet hangar"], role="contextual", story_era="2020")
     ordered, method = rank(rows, beat=a_beat(), qs=qs, bible=BIBLE, used_titles=[], llm=llm)
     by = {r.candidate.provider_id: r.rejected for r in ordered}

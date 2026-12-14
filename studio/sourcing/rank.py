@@ -27,9 +27,9 @@ from .watermark import detect as detect_watermark
 
 WEIGHTS = {"intent": 0.40, "era_place": 0.15, "style": 0.10, "quality": 0.20, "variety": 0.15}
 VIDEO_BONUS = 0.05
-MIN_INTENT = 0.3  # a sharp, pretty, off-topic picture never wins on quality alone
+MIN_INTENT = 0.45  # a sharp, pretty, off-topic picture never wins on quality alone (real runs: good picks 0.6+, wrong ones <=0.35)
 MIN_INTENT_HEURISTIC = 0.5  # without eyes on the picture, ask for a much clearer metadata match
-MIN_ERA_VISION = 0.2  # the judge sees the wrong era (a WWII bomber for a 2020 hangar beat): the pixels' anachronism gate
+MIN_ERA_VISION = 0.35  # the judge sees the wrong era (a WWII bomber for a 2020 hangar beat): the pixels' anachronism gate
 DESC_WEIGHT = 0.4
 
 
