@@ -633,3 +633,17 @@ def test_a_slow_source_never_holds_a_beat_hostage(tmp_path, monkeypatch):
     release.set()
     assert out.status == "sourced"  # the fast source's picture is used
     assert any("search deadline" in e for e in out.stats["slowarchive"]["errors"])
+
+
+def test_blur_is_not_judged_on_a_tiny_thumbnail(tmp_path):
+    import numpy as _np
+    from PIL import Image as _Image
+    from studio.sourcing.rank import technical
+    c = cand("1", "airliners parked desert")
+    tiny = tmp_path / "tiny.jpg"
+    _Image.fromarray(_np.full((101, 180, 3), 128, _np.uint8)).save(tiny)  # flat: 'blurry' at any size
+    tech, why = technical(c, tiny, [])
+    assert why is None and tech["sharpness_unjudged"]
+    big = tmp_path / "big.jpg"
+    _Image.fromarray(_np.full((432, 768, 3), 128, _np.uint8)).save(big)
+    assert technical(c, big, [])[1] == "blurry preview"

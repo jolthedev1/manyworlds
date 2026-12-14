@@ -45,6 +45,8 @@ class Ranked:
 PHOTO_MIN_WIDTH = 1000  # stills run framed or under a camera move; 1024px is the norm for LOC scans and
                         # Flickr photos via Openverse, and editorial channels use real photos at that size
 VIDEO_MIN_WIDTH = 1280
+MIN_JUDGEABLE_PREVIEW = 320  # narrower previews (Internet Archive video thumbnails are 180px) skip the blur test
+NEUTRAL_SHARPNESS = 200.0
 
 
 def min_width_for(c: SourceCandidate) -> int:
@@ -69,7 +71,10 @@ def technical(c: SourceCandidate, preview: Path | None, used_hashes: list[str], 
     tech = {"sharpness": round(sharp, 1), "luma": round(float(g.mean()) / 255, 3),
             "contrast": round(float(g.std()) / 128, 3), "saturation": round(float(hsv[..., 1].mean()) / 255, 3),
             "dhash": dhash_img(img)}
-    if sharp < 25:
+    if img.shape[1] < MIN_JUDGEABLE_PREVIEW:  # a 180px thumbnail upscaled always looks soft: can't judge blur
+        tech["sharpness"] = NEUTRAL_SHARPNESS
+        tech["sharpness_unjudged"] = True
+    elif sharp < 25:
         return tech, "blurry preview"
     wm = detect_watermark(img)
     tech["watermark"] = {"tiled": wm.tiled, "stamped": wm.stamped}
