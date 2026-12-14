@@ -19,6 +19,7 @@ from dataclasses import asdict, dataclass
 from .config import ROOT, key_state, load_env
 
 OK, WARN, FAIL = "ok", "warn", "fail"
+CONTEMPORARY_SOURCES = {"pixabay", "pexels", "storyblocks", "pond5", "shutterstock", "getty", "openverse"}
 
 
 @dataclass
@@ -114,6 +115,13 @@ def check_pictures() -> list[Check]:
     for name, why in skipped.items():
         out.append(Check("pictures", f"source:{name}", WARN, why))
     names = {s.name for s in sources}
+    modern = names & CONTEMPORARY_SOURCES
+    inbox_has = any((ROOT / "inbox").glob("*/handoff.jsonl")) if (ROOT / "inbox").is_dir() else False
+    out.append(Check("pictures", "contemporary footage", OK if modern else WARN,
+                     f"from {', '.join(sorted(modern))}" if modern else
+                     "no contemporary stock source: the free archives are mostly historical, so modern scenes "
+                     "(today's airports, offices, products) will often find nothing" + (" (own downloads in inbox/)" if inbox_has else ""),
+                     "" if modern else "add PIXABAY_API_KEY (free) and/or your own Storyblocks downloads (docs/STORYBLOCKS_LANE_B.md)"))
     if "wikimedia" in names:
         c = os.environ.get("STUDIO_HTTP_CONTACT")
         out.append(Check("pictures", "wikimedia contact", OK if c else WARN,

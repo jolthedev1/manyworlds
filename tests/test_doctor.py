@@ -43,3 +43,11 @@ def test_doctor_exit_code_reflects_blockers(monkeypatch, capsys):
     assert doctor.main([]) == 1 and "fix it" in capsys.readouterr().out
     monkeypatch.setattr(doctor, "diagnose", lambda live=False: [doctor.Check("x", "y", doctor.OK, "fine")])
     assert doctor.main([]) == 0
+
+
+def test_doctor_warns_when_no_source_has_modern_footage(monkeypatch):
+    monkeypatch.setenv("STUDIO_MEDIA_SOURCES", "nasa,archive")
+    c = next(c for c in doctor.check_pictures() if c.name == "contemporary footage")
+    assert c.status == doctor.WARN and "PIXABAY_API_KEY" in c.fix
+    monkeypatch.setenv("STUDIO_MEDIA_SOURCES", "nasa,openverse")
+    assert next(c for c in doctor.check_pictures() if c.name == "contemporary footage").status == doctor.OK
