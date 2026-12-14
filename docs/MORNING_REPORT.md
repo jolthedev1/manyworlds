@@ -46,7 +46,16 @@
   - **Standalone.** `.env` loading, `.env.example`, and `python -m studio.doctor [--live]`. Openverse registered clients mint and renew their own tokens.
   - **Review aid.** Every sourcing run writes `sourcing_contact.jpg`: the pick per beat, or why there is none, with the nearest miss.
   - **Found in this environment, not in the code:** Wikimedia rate-limits the cloud's shared outgoing address (10-minute penalties on its image server). Internet Archive files come from `ia*.us.archive.org` hosts this network blocks. Library of Congress was down (503/525). On your own machine the first two don't apply.
-- **Tests: 371 pass.** Every new component has tests; the renderer typechecks.
+  - **Found by watching real runs (py-spy, live logs), then fixed:**
+    - A throttled source no longer starves the others. While Wikimedia was in a penalty, NASA and LOC searches never started: they were queued behind it in a shared pool.
+    - Background cache-warming now gives way to the beat being worked on. Before, three warm-up threads held Wikimedia's only slot while the current beat's licence check waited behind them.
+    - Background work releases a rate-limited host instead of sleeping on its slot.
+    - Preview slots go to hosts that will answer now. A host in a long penalty gets only the slots left over.
+    - No waiting on a penalty longer than our patience: waiting 90 s on a host that asked for 600 s would only fail again.
+    - Temporary model-provider failures (429/5xx/dropped connections) are retried twice with backoff. A permanent failure, such as no credit, is not.
+  - **Vision on footage, not just the poster.** The clip chooser now pushes down black leader, frozen frames and title cards (a slate is sharp and still, so it used to win), and names them. A downloaded video whose best window is still a slate is rejected, and the next candidate is tried. With a vision model, a frame from the window we would actually use is judged against the beat (one image call per video winner).
+  - **Progress you can see.** Each stage and each beat prints one line on stderr ("sourcing c01: sourced from openverse (score 0.53) - Southern California Logistics Airport", or why it failed). `STUDIO_LOG_LEVEL=WARNING` quiets it.
+- **Tests: 387 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
