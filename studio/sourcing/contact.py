@@ -50,6 +50,26 @@ def _preview_for(assets: Path, key: str | None) -> Path | None:
     return p if p.is_file() else None
 
 
+def _footage_frame(assets: Path, key: str | None, clip: Path | None) -> Path | None:
+    """The footage itself, not the provider's poster: the frame the judge saw, or the clip's middle."""
+    import subprocess
+    from .agent import _safe
+    if key:
+        judged = assets / "sourcing" / "previews" / f"{_safe(key)}_frame.jpg"
+        if judged.is_file():
+            return judged
+    if clip is None or not clip.is_file():
+        return None
+    out = assets / "sourcing" / "previews" / f"{clip.stem}_sheet.jpg"
+    if not out.is_file():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        from ..editorial.clips import probe_duration
+        t = probe_duration(clip) / 2
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(clip), "-frames:v", "1",
+                        "-vf", "scale=640:-2", str(out)], capture_output=True)
+    return out if out.is_file() else None
+
+
 def records(assets: Path) -> list[dict]:
     out = []
     for f in sorted((assets / "sourcing").glob("*.json")):
@@ -64,7 +84,9 @@ def tile(assets: Path, o: dict) -> Image.Image:
     ok = o.get("status") in ("sourced", "library")
     cand = o.get("candidate") or {}
     pic = _fit(Path(o["path"])) if ok and o.get("path") else None
-    if ok and pic is None:  # a video, or a file not readable as an image: show its preview frame
+    if ok and pic is None:  # a video: show the frame we judged from the footage, else one from the clip
+        pic = _fit(_footage_frame(assets, cand.get("key"), Path(o["path"]) if o.get("path") else None))
+    if ok and pic is None:
         pic = _fit(_preview_for(assets, cand.get("key")))
     best = (o.get("top") or [{}])[0] if not ok else {}
     if not ok:

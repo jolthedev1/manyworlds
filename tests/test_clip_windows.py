@@ -89,3 +89,18 @@ def test_vision_judges_a_frame_of_the_footage_not_just_the_poster(tmp_path):
     assert judge.frames >= 2
     assert out.status == "sourced" and out.candidate["provider_id"] == "1", out.reason
     assert out.rejections.get("footage misses the beat") == 1
+
+
+def test_contact_sheet_shows_footage_for_a_video_pick(tmp_path):
+    import json
+    from PIL import Image
+    from studio.sourcing.contact import sheet
+    clip = _make(tmp_path / "clip.mp4", ["mandelbrot=s=640x360:r=24,trim=duration=4"])
+    assets = tmp_path / "assets"
+    (assets / "sourcing").mkdir(parents=True)
+    (assets / "sourcing" / "b0.json").write_text(json.dumps({"beat_id": "b0", "status": "sourced", "path": str(clip),
+        "score": 0.7, "candidate": {"key": "nasa:v1", "provider": "nasa", "title": "Jets", "license_name": "NASA"}}))
+    res = sheet(assets, tmp_path / "sheet.jpg")
+    assert res["found"] == 1
+    assert list((assets / "sourcing" / "previews").glob("clip_sheet.jpg"))  # a real frame of the footage
+    assert Image.open(tmp_path / "sheet.jpg").width > 300
