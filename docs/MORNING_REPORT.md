@@ -54,8 +54,10 @@
     - No waiting on a penalty longer than our patience: waiting 90 s on a host that asked for 600 s would only fail again.
     - Temporary model-provider failures (429/5xx/dropped connections) are retried twice with backoff. A permanent failure, such as no credit, is not.
   - **Vision on footage, not just the poster.** The clip chooser now pushes down black leader, frozen frames and title cards (a slate is sharp and still, so it used to win), and names them. A downloaded video whose best window is still a slate is rejected, and the next candidate is tried. With a vision model, a frame from the window we would actually use is judged against the beat (one image call per video winner).
+  - **A cooldown is not a verdict.** A beat whose best pictures were lost only because a host asked us to wait is held back. It is retried after the other beats, once the penalty has passed (`STUDIO_DEFER_WAIT_S`). Before, it fell back to a graphic. Seen live: the right airport photo scored 0.71 and was lost to Wikimedia's 10-minute penalty.
+  - **The judge's own era verdict counts.** An undated WWII bomber won a 2020 hangar beat although the judge scored its era 0.15. Contextual and evidence beats now reject pictures the judge places in the wrong era, even when the metadata has no date. A candidate the judge skipped can no longer win on keywords.
   - **Progress you can see.** Each stage and each beat prints one line on stderr ("sourcing c01: sourced from openverse (score 0.53) - Southern California Logistics Airport", or why it failed). `STUDIO_LOG_LEVEL=WARNING` quiets it.
-- **Tests: 387 pass.** Every new component has tests; the renderer typechecks.
+- **Tests: 392 pass.** Every new component has tests; the renderer typechecks.
 - Nothing was bought, published or trained. No new keys were requested.
 
 # Report v1.7: thumbnail art direction, reference study, free archives, LoRA as identity exploration
