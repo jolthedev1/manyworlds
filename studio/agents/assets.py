@@ -65,6 +65,7 @@ class AssetContext:
     # other beat, the run waits out what is left of the cooldown (at most this long) and sources it again.
     defer_wait_s: float = 0.0
     deferring: bool = False  # set during the first pass when defer_wait_s > 0
+    generated: object | None = None  # v2.0: studio.generated_library.GeneratedLibrary (originality + collection)
 
     def beat(self, beat_id: str) -> Beat:
         return next(b for b in self.shotlist.beats if b.id == beat_id)
@@ -157,8 +158,10 @@ def _do_generate_still(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
         if not qc.passed:
             ctx.log.append(f"{beat.id}: still rejected ({'; '.join(qc.reasons)}), attempt {attempt + 1}")
             continue
-        uri = str(g.path)
         gen = g.generation
+        if ctx.generated is not None and not _original(ctx, beat, g.path, gen, prompt, kind="still"):
+            continue
+        uri = str(g.path)
         if not tag and (job.get("then_parallax") or beat.shot.camera.move == CameraMove.parallax):
             uri = str(_parallax(ctx, beat, g.path, seed))
         e = ctx.ledger.add(LedgerEntry(id=new_id(), video_id=ctx.video_id, beat_id=beat.id, asset_uri=uri,
@@ -168,6 +171,24 @@ def _do_generate_still(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
         return {"uri": uri, "ledger_id": e.id, "source": gen.provider, "cost_usd": g.cost_usd,
                 "generation": gen.model_dump(), "final_type": ShotType.ai_still.value}
     return {"failed": "all generated stills rejected"}
+
+
+def _original(ctx: AssetContext, beat: Beat, path: Path, gen, prompt: str, *, kind: str) -> bool:
+    """v2.0: refuse a picture that is the same shot as one already used in another video; record the rest
+    in the studio's generated-media collection."""
+    from ..generated_library import picture_hash
+    h = picture_hash(path)
+    if h is not None:
+        same = ctx.generated.used_elsewhere(h, ctx.video_id)
+        if same:
+            ctx.log.append(f"{beat.id}: generated {kind} repeats {same[0].video_id}/{same[0].beat_id} "
+                           f"(distance {same[0].distance}); not reused across videos")
+            return False
+    ctx.generated.record(channel=ctx.shotlist.channel, video_id=ctx.video_id, beat_id=beat.id, path=path, kind=kind,
+                         prompt=prompt, provider=gen.provider, model=gen.model,
+                         licence=f"{gen.provider}/{gen.model} output (generated, illustrative)",
+                         params={k: v for k, v in (gen.params or {}).items() if k != "brief"}, phash=h)
+    return True
 
 
 def _do_i2v(ctx: AssetContext, beat: Beat, job: dict) -> dict:
@@ -191,6 +212,9 @@ def _do_i2v(ctx: AssetContext, beat: Beat, job: dict) -> dict:
         ctx.costs.log(video_id=ctx.video_id, agent="generation", provider=g.generation.provider,
                       model=g.generation.model, unit="video_second", quantity=beat.duration, usd=g.cost_usd,
                       beat=beat.id)
+        if ctx.generated is not None and not _original(ctx, beat, g.path, g.generation, beat.shot.prompt_or_query,
+                                                       kind="clip"):
+            continue
         e = ctx.ledger.add(LedgerEntry(id=new_id(), video_id=ctx.video_id, beat_id=beat.id, asset_uri=str(g.path),
                                        source_name=g.generation.provider, license_type=LicenseType.generated,
                                        license_detail=g.generation.model))

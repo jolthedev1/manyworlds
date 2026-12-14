@@ -8,6 +8,8 @@ thumbnails and titles follow. It records why each choice was made and what is st
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from .lora import AdapterKind
@@ -29,6 +31,11 @@ class PropertyBrief(BaseModel):
     approved_refs: int = Field(0, ge=0, description="approved images that define the look (owned, commissioned, generated)")
     must_not_resemble: list[str] = Field(default_factory=list, description="channels or works to keep clear of")
     style_hint: str | None = Field(None, description="a style card id the owner prefers, if any")
+    # v2.0
+    evidence: Literal["rich", "partial", "scarce", "none"] = Field(
+        "partial", description="how much authentic footage and imagery of the typical subjects can be obtained "
+                               "free or under our subscriptions: rich (well-filmed modern subjects), partial, scarce "
+                               "(little or poor footage), none (pre-photographic or abstract subjects)")
 
 
 class PlannedAdapter(BaseModel):
@@ -59,6 +66,17 @@ class ThumbnailGrammar(BaseModel):
     mark: str | None = Field(None, description="channel name for the corner mark; None = no mark")
 
 
+class MediaPlan(BaseModel):
+    """v2.0: how a property's videos are made visible, and what that costs. Guidance for the director, not a quota."""
+
+    strategy: str = Field(description="authentic_led | generated_led | graphic_led | balanced")
+    shares: dict[str, float] = Field(description="share of runtime per modality (authentic, generated_still, "
+                                                 "animated_still, generated_video, graphic)")
+    est_media_usd_per_video: float = Field(ge=0, description="generation spend for the planned mix (GPU estimate)")
+    advantage: str = Field(description="why this mix is a strength for this property, or the risk it carries")
+    why: str
+
+
 class PropertyIdentity(BaseModel):
     schema_version: str = "1.0"
     property_id: str
@@ -81,3 +99,4 @@ class PropertyIdentity(BaseModel):
     setup_usd: float = Field(0.0, ge=0)
     distinctiveness: list[str] = Field(default_factory=list, description="how it stays clear of named channels")
     open_decisions: list[str] = Field(default_factory=list)
+    media_plan: MediaPlan | None = Field(None, description="v2.0: modality mix and production economics")

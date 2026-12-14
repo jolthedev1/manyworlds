@@ -22,6 +22,48 @@
       "title": "ConsistencyMechanism",
       "type": "string"
     },
+    "MediaPlan": {
+      "description": "v2.0: how a property's videos are made visible, and what that costs. Guidance for the director, not a quota.",
+      "properties": {
+        "strategy": {
+          "description": "authentic_led | generated_led | graphic_led | balanced",
+          "title": "Strategy",
+          "type": "string"
+        },
+        "shares": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "share of runtime per modality (authentic, generated_still, animated_still, generated_video, graphic)",
+          "title": "Shares",
+          "type": "object"
+        },
+        "est_media_usd_per_video": {
+          "description": "generation spend for the planned mix (GPU estimate)",
+          "minimum": 0,
+          "title": "Est Media Usd Per Video",
+          "type": "number"
+        },
+        "advantage": {
+          "description": "why this mix is a strength for this property, or the risk it carries",
+          "title": "Advantage",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "strategy",
+        "shares",
+        "est_media_usd_per_video",
+        "advantage",
+        "why"
+      ],
+      "title": "MediaPlan",
+      "type": "object"
+    },
     "PlannedAdapter": {
       "properties": {
         "kind": {
@@ -287,6 +329,18 @@
       },
       "title": "Open Decisions",
       "type": "array"
+    },
+    "media_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MediaPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "v2.0: modality mix and production economics"
     }
   },
   "required": [

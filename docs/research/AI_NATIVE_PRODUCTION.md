@@ -236,3 +236,24 @@ The pilot also checks them against a live worker for the first time.
 - **2.5D stack:** github.com/ByteDance-Seed/Depth-Anything-3 · hf.co/Jens-Duttke/Depth-Anything-3-MONO-ONNX · hf.co/apple/DepthPro (LICENSE) · github.com/microsoft/MoGe · hf.co/ZhengPeng7/BiRefNet · hf.co/PramaLLC/BEN2 · hf.co/facebook/sam3 · hf.co/briaai/RMBG-2.0 · github.com/advimman/lama · github.com/BrokenSource/DepthFlow
 - **YouTube policy (secondary):** support.google.com/youtube/answer/1311392 · support.google.com/youtube/answer/14328491 · tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/ · techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/ · kotaku.com (Kurzgesagt misflag)
 - **RPM (secondary):** vidiq.com niche pages · air.io 300-channel RPM study
+
+## 9. Built (v2.0): five modalities, honesty, the generated collection, media economics
+
+- **Modalities** (`studio/editorial/modality.py`): authentic, generated_still, animated_still,
+  generated_video and graphic. Each shot maps to one modality, and the QC reports runtime shares per modality.
+- **Honesty:** a generated beat whose media role is `authentic_evidence` or `contextual` blocks the
+  plan (`generated_honesty`).
+  - Generated shots of real brands, places and people were already refused by the shot-list schema.
+  - The director rules state that generated media is always illustrative.
+- **Generated collection** (`studio/generated_library.py`, table `generated_media`, an additive migration).
+  - Every accepted generated still or clip is recorded with its prompt, model, licence and a
+    perceptual hash.
+  - A picture that is the same shot as one used in another video is refused and regenerated with a new
+    seed, so videos never repeat identical shots to save money. Reuse inside one video stays the
+    editor's call.
+  - `find()` and `stats()` show what the studio owns.
+- **Founder media plan** (`PropertyIdentity.media_plan`):
+  - The new `PropertyBrief.evidence` field (rich, partial, scarce or none) and the look's family set
+    the modality mix and the media strategy.
+  - The plan carries a generation-cost estimate per video, at the section 3 rates, and a stated
+    advantage. It flags a risk when the estimate exceeds the budget.

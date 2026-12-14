@@ -96,6 +96,18 @@
       "default": null,
       "description": "a style card id the owner prefers, if any",
       "title": "Style Hint"
+    },
+    "evidence": {
+      "default": "partial",
+      "description": "how much authentic footage and imagery of the typical subjects can be obtained free or under our subscriptions: rich (well-filmed modern subjects), partial, scarce (little or poor footage), none (pre-photographic or abstract subjects)",
+      "enum": [
+        "rich",
+        "partial",
+        "scarce",
+        "none"
+      ],
+      "title": "Evidence",
+      "type": "string"
     }
   },
   "required": [

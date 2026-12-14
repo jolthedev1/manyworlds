@@ -25,7 +25,7 @@ from .art.theme import _rgb, contrast
 from .lora.experiment import lean
 from .lora.train import select_base
 from .schemas.lora import AdapterKind
-from .schemas.property import PlannedAdapter, PropertyBrief, PropertyIdentity, ThumbnailGrammar
+from .schemas.property import MediaPlan, PlannedAdapter, PropertyBrief, PropertyIdentity, ThumbnailGrammar
 from .schemas.style import ConsistencyMechanism as C, StyleCard
 
 PROPERTIES = Path(__file__).resolve().parent.parent / "properties"
@@ -109,6 +109,31 @@ def _grammar(card: StyleCard, palette: dict[str, str], rules: list[str]) -> Thum
                             font=card.typography.heading, rules=base + rules)
 
 
+ADVANTAGE = {
+    "rich": "real footage exists and audiences expect it: authentic evidence leads; graphics and a few generated "
+            "illustrations carry the ideas footage cannot show",
+    "partial": "a balanced mix: real footage where it is the evidence, graphics and animated illustration for the "
+               "rest, so stock spend stays near zero",
+    "scarce": "little footage exists, so competitors recycle the same stock; original illustration and graphics "
+              "make every video look owned. Generated pictures are always illustrative, never presented as evidence",
+    "none": "no footage of the subject can exist (pre-photographic or abstract): original visuals are the only "
+            "honest option and a distinctive advantage; documents and data are the evidence",
+}
+
+
+def media_plan(brief: PropertyBrief, card: StyleCard) -> MediaPlan:
+    """v2.0: the modality mix for this property and what it costs to generate per video."""
+    from .editorial.modality import media_cost, plan_mix, strategy_for
+    mix = plan_mix(brief.evidence, card.family.value)
+    usd = media_cost(mix, brief.images_per_video)
+    why = (f"subjects' footage is {brief.evidence}; the {card.name} look is {card.family.value}"
+           f"{' (photoreal generated video kept to supporting texture)' if card.family.value == 'photographic' else ''}")
+    advantage = ADVANTAGE[brief.evidence]
+    if usd > brief.budget_usd_per_video:
+        advantage += f". Risk: ${usd:.2f} of generation exceeds the ${brief.budget_usd_per_video:.2f} budget per video"
+    return MediaPlan(strategy=strategy_for(mix), shares=mix, est_media_usd_per_video=usd, advantage=advantage, why=why)
+
+
 def found(brief: PropertyBrief, *, library: dict[str, StyleCard] | None = None, llm=None) -> PropertyIdentity:
     library = library or load_styles()
     ranked = sorted(((score_card(brief, c), c) for c in library.values()), key=lambda t: -t[0][0])
@@ -171,6 +196,7 @@ def found(brief: PropertyBrief, *, library: dict[str, StyleCard] | None = None, 
     if lora_planned:
         per_video = max(0.0, per_video - 0.2)  # bulk stills on the adapter endpoint (see OWNER_ACTIONS economics)
     return PropertyIdentity(
+        media_plan=media_plan(brief, card),
         property_id=brief.id, name=brief.name, premise=brief.premise, style_id=card.id,
         style_why=(choice.why if choice else "; ".join(best_why) or "closest available card"),
         alternatives=alternatives, consistency=plan.mechanisms, consistency_why=plan.why, adapters=adapters,

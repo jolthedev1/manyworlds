@@ -290,7 +290,9 @@ def check_stand_ins(sl: ShotList) -> list[Issue]:
 
 
 def check_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledger: RightsLedger) -> list[Issue]:
-    issues: list[Issue] = check_graphic_provenance(sl) + check_empty_charts(sl) + check_stand_ins(sl)
+    from ..editorial.modality import check_generated_honesty
+    issues: list[Issue] = (check_graphic_provenance(sl) + check_empty_charts(sl) + check_stand_ins(sl)
+                           + check_generated_honesty(sl))
     for p in ledger.check(sl):
         issues.append(Issue(check="rights_ledger", severity=Severity.blocker, message=p, send_back_to=Stage.assets,
                             beat_id=p.split(":")[0]))

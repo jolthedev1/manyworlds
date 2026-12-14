@@ -44,6 +44,10 @@ Editorial thinking (decide like an editor who has read the whole story; these ar
 - Choose the medium per moment: real footage/photos for real-world subjects and evidence; generated imagery for scenes
   no camera captured, metaphors and (in illustrated properties) as the primary medium; coded graphics where a number,
   comparison, map or document must be SEEN; combinations (graphic over footage, overlay on a photo) when both help.
+- Five modalities: authentic footage/evidence; a generated still; an animated generated still (ai_still with
+  camera.move parallax: depth, layers, atmosphere; the cheap workhorse for scenes); generated video (ai_i2v, hero
+  moments); graphics and mechanisms. Generated media is ALWAYS illustrative: never give a generated beat the media
+  role authentic_evidence or contextual, and never let it stand in for what a real place, event or person looked like.
 - Property media strategy: {strategy}. Guide shares for this property (runtime; guidance, never quotas): real footage
   {real_min:.0%}-{real_max:.0%}, generated {ai_min:.0%}-{ai_max:.0%}, graphics+evidence {gfx_min:.0%}-{gfx_max:.0%},
   full-screen text cards rarely (<= {text_max:.0%}). Deviate whenever the story is better for it and say why.
