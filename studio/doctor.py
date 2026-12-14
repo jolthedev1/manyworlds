@@ -111,7 +111,7 @@ def check_pictures() -> list[Check]:
     sources, skipped = sources_from_env()
     out.append(Check("pictures", "media sources", OK if sources else FAIL,
                      ", ".join(s.name for s in sources) or "none usable",
-                     "" if sources else "set STUDIO_MEDIA_SOURCES (e.g. wikimedia,nasa,archive,openverse)"))
+                     "" if sources else "set STUDIO_MEDIA_SOURCES (e.g. pixabay,openverse,wikimedia,nasa)"))
     for name, why in skipped.items():
         out.append(Check("pictures", f"source:{name}", WARN, why))
     names = {s.name for s in sources}

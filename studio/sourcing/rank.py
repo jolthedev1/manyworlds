@@ -130,7 +130,7 @@ def heuristic_score(i: int, c: SourceCandidate, tech: dict, qs: QuerySet, beat_t
     head = {_stem(w) for w in content_words(" ".join([c.title, " ".join(c.tags)]))}
     body = {_stem(w) for w in content_words(c.description)}
     cover = []
-    for q in qs.queries:
+    for q in qs.queries + qs.stock_queries:  # a stock clip is matched on the plain words it was found by
         qw = {_stem(w) for w in content_words(q)}
         if qw:
             cover.append(sum(1.0 if w in head else DESC_WEIGHT if w in body else 0.0 for w in qw) / len(qw))

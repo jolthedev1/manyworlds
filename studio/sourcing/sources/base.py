@@ -18,6 +18,9 @@ class MediaSource(ABC):
     kinds: tuple[MediaKind, ...] = (MediaKind.photo,)
     terms_url: str = ""
     max_queries: int | None = None  # sources with tight rate limits get only the best queries
+    # 'stock': a commercial-style library tagged with plain words (Pixabay, Pexels, Storyblocks): it gets
+    # plain-word queries, never archive proper nouns. 'archive': captioned collections (Wikimedia, LOC...)
+    catalog: str = "archive"
 
     @abstractmethod
     def search(self, http, query: str, kind: MediaKind, limit: int = 8) -> list[SourceCandidate]:

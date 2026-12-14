@@ -41,6 +41,7 @@ def hmac_sign(private_key: str, expires: int, path: str) -> str:
 
 class StoryblocksApiSource(MediaSource):
     name = "storyblocks"
+    catalog = "stock"
     free = False
     kinds = (MediaKind.video, MediaKind.photo)
     terms_url = TERMS

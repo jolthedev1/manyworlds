@@ -32,6 +32,7 @@ def pick_video(videos: dict, max_width: int = 1920) -> tuple[str, dict] | None:
 
 class PixabaySource(MediaSource):
     name = "pixabay"
+    catalog = "stock"
     free = True
     kinds = (MediaKind.photo, MediaKind.video)
     terms_url = TERMS

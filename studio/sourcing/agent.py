@@ -32,7 +32,7 @@ from ..schemas.shotlist import Beat, Energy
 from .http import BlockedHost, check_host
 from .library import MediaLibrary, sha256_file
 from .models import LicenseStatus, MediaKind, QuerySet, SourceCandidate
-from .queries import make_queries
+from .queries import make_queries, queries_for
 
 log = logging.getLogger("studio")
 from .rank import Ranked, editorial_gate, rank, technical
@@ -133,7 +133,7 @@ class SourcingAgent:
                 for s in self.sources:
                     for k in self._kinds_for(beat):
                         if k in s.kinds:
-                            for q in qs.queries[:s.max_queries or None]:
+                            for q in queries_for(qs, s):
                                 try:
                                     s.search(self.http, q, k, self.per_query)
                                 except Exception:  # noqa: BLE001 - a warm-up miss costs nothing
@@ -223,7 +223,7 @@ class SourcingAgent:
         # 2. search every source x query x kind in parallel
         stats = {s.name: ProviderStats() for s in self.sources}
         per_source = [[(s, q, k) for k in self._kinds_for(beat) if k in s.kinds
-                       for q in qs.queries[:s.max_queries or None]] for s in self.sources]
+                       for q in queries_for(qs, s)] for s in self.sources]
         tasks = interleave(per_source)
         found: dict[str, SourceCandidate] = {}
 
@@ -544,7 +544,7 @@ def _safe(s: str) -> str:
 def _text_match(c: SourceCandidate, qs: QuerySet) -> float:
     from .queries import content_words
     ct = set(content_words(c.text()))
-    return max((len(ct & set(content_words(q))) / max(1, len(content_words(q))) for q in qs.queries), default=0.0)
+    return max((len(ct & set(content_words(q))) / max(1, len(content_words(q))) for q in qs.queries + qs.stock_queries), default=0.0)
 
 
 def _round_robin(cands: list[SourceCandidate], n: int) -> list[SourceCandidate]:

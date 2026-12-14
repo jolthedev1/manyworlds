@@ -16,6 +16,7 @@ MESSAGE = "paid source: not built; needs a subscription — ask before adding"
 
 
 class _PaidSource(MediaSource):
+    catalog = "stock"
     free = False
     kinds = (MediaKind.photo, MediaKind.video)
     key_env: str = ""

@@ -88,6 +88,9 @@ class RankBatch(BaseModel):
 
 class QuerySet(BaseModel):
     queries: list[str] = Field(min_length=1, max_length=5)
+    stock_queries: list[str] = Field(default_factory=list, max_length=5, description=
+        "2-4 queries of 1-3 common words, the way a stock library tags the clip ('parked airplanes desert', "
+        "'airplane graveyard'): no proper nouns, no dates, no brand names")
     era: str | None = None
     place: str | None = None
     shot_type: str | None = None

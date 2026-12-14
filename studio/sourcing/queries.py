@@ -33,6 +33,60 @@ PLACES = ("desert", "airport", "terminal", "hangar", "runway", "cockpit", "cabin
           "london", "city", "office", "trading floor", "factory", "port", "harbor", "highway", "street")
 
 
+# stock libraries tag clips with everyday words: the trade term a writer uses rarely matches
+STOCK_WORDS = {"airliner": "airplane", "airliners": "airplanes", "jet": "airplane", "jets": "airplanes",
+               "aircraft": "airplane", "jetliner": "airplane", "jetliners": "airplanes", "airfield": "airport",
+               "skyscrapers": "skyscraper", "equities": "stock market", "boneyard": "graveyard"}
+
+
+def proper_nouns(*texts: str) -> set[str]:
+    """Lower-cased words written with a capital inside a sentence: names a stock library won't tag."""
+    out: set[str] = set()
+    for t in texts:
+        for sent in re.split(r"[.!?:;]\s+|\n", t or ""):
+            toks = re.findall(r"[A-Za-z][A-Za-z'\-]*", sent)
+            out |= {w.lower() for w in toks[1:] if w[0].isupper()}
+            if toks and len(toks) > 1 and toks[0][0].isupper() and toks[0].isupper() and len(toks[0]) > 1:
+                out.add(toks[0].lower())  # an acronym leading the sentence
+    return out
+
+
+def stock_terms(words: list[str], names: set[str]) -> list[str]:
+    out = []
+    for w in words:
+        if w in names:
+            continue
+        w = STOCK_WORDS.get(w, w)
+        if w not in out:
+            out.append(w)
+    return out
+
+
+def heuristic_stock_queries(beat: Beat) -> list[str]:
+    """2-4 plain-word queries for stock libraries, from the Director's description (not the archive searches)."""
+    shot_q = re.split(r",\s*no (logos|text)", beat.shot.prompt_or_query)[0]
+    names = proper_nouns(shot_q, beat.visual_cue, beat.intent, beat.text, *beat.shot.search)
+    core = stock_terms(content_words(shot_q), names)
+    nouns = [w for w in core if w not in MOOD_WORDS and w not in SHOT_WORDS]
+    intent = stock_terms(content_words(beat.intent), names)
+    out: list[str] = []
+    for ws in (nouns[:3], nouns[:2], [nouns[0], nouns[2]] if len(nouns) > 2 else [], intent[:3]):
+        q = " ".join(ws).strip()
+        if q and q not in out:
+            out.append(q)
+    return out[:4]
+
+
+def queries_for(qs: QuerySet, source) -> list[str]:
+    """The queries one source gets: stock libraries the plain-word ones first, archives the named ones."""
+    cap = getattr(source, "max_queries", None)
+    if getattr(source, "catalog", "archive") == "stock" and qs.stock_queries:
+        qq = list(dict.fromkeys(qs.stock_queries + qs.queries[:1]))[:5]
+    else:
+        qq = list(qs.queries)
+    return qq[:cap or None]
+
+
 def _words(text: str) -> list[str]:
     return [w for w in re.findall(r"[a-z0-9][a-z0-9'\-]*", text.lower())]
 
@@ -88,7 +142,8 @@ def heuristic_queries(beat: Beat) -> QuerySet:
         add(content_words(words)[:4])
     explicit = [q.strip() for q in beat.shot.search if q.strip()]  # the director's own searches lead
     qs = list(dict.fromkeys(explicit + qs))[:max(5, len(explicit))]
-    return QuerySet(queries=qs or [beat.intent[:60]], era=era, place=place, shot_type=shot_type, mood=mood)
+    return QuerySet(queries=qs or [beat.intent[:60]], stock_queries=heuristic_stock_queries(beat),
+                    era=era, place=place, shot_type=shot_type, mood=mood)
 
 
 QUERY_PROMPT = """You write stock-footage search queries for one beat of a documentary.
@@ -96,6 +151,9 @@ Return 3-5 queries, each 2-5 words of concrete nouns a stock or archive search e
 (objects, places, actions), most specific first, then broader. Add era/place words only when the
 beat depends on them. Never brand names, logos or real people's names unless the beat is about
 that real thing and needs licensed footage of it. No style words (cinematic, moody).
+Also return stock_queries: 2-4 queries of 1-3 everyday words, the way Pixabay or Storyblocks tag a
+clip ("parked airplanes desert", "airplane graveyard", "stock market screen"): no proper nouns,
+no dates, no trade jargon. These find the generic modern B-roll; `queries` find the specific thing.
 
 Story: {story}
 Beat {id}: spoken words: "{words}"
@@ -184,5 +242,7 @@ def make_queries(beat: Beat, *, llm=None, channel: str = "", video_id: str | Non
             break
         if q not in merged:
             merged.append(q)
-    return base.model_copy(update={"queries": merged[:max(5, len(explicit))], "era": qs.era or base.era, "place": qs.place or base.place,
+    stock = list(dict.fromkeys([q.strip().lower() for q in qs.stock_queries if q.strip()] + base.stock_queries))[:5]
+    return base.model_copy(update={"queries": merged[:max(5, len(explicit))], "stock_queries": stock,
+                                   "era": qs.era or base.era, "place": qs.place or base.place,
                                    "shot_type": qs.shot_type or base.shot_type, "mood": qs.mood or base.mood})

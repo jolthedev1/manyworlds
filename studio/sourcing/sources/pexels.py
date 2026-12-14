@@ -43,6 +43,7 @@ def preview_640(src: dict) -> str | None:
 
 class PexelsSource(MediaSource):
     name = "pexels"
+    catalog = "stock"
     free = True
     kinds = (MediaKind.photo, MediaKind.video)
     terms_url = TERMS
