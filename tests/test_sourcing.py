@@ -638,9 +638,11 @@ def test_contact_sheet_shows_picks_and_misses(tmp_path):
     (assets / "sourcing" / "b0.json").write_text(_json.dumps({"beat_id": "b0", "status": "sourced", "path": str(pick), "score": 0.7,
         "candidate": {"key": "nasa:1", "provider": "nasa", "title": "Runway at night", "license_name": "NASA media"}}))
     (assets / "sourcing" / "b1.json").write_text(_json.dumps({"beat_id": "b1", "status": "failed",
-        "reason": "best match scored 0.41 < 0.45", "top": [{"key": "wikimedia:File:X.jpg", "title": "X"}]}))
+        "reason": "best match scored 0.41 < 0.45", "top": [{"key": "wikimedia:File:X.jpg", "title": "X"}],
+        "rejections": {"anachronism": 3, "off-topic": 1}}))
     res = sheet(assets, tmp_path / "sheet.jpg")
     assert res["beats"] == 2 and res["found"] == 1 and res["by_source"] == {"nasa": 1}
+    assert res["misses"] == {"anachronism": 3, "off-topic": 1}
     assert _Image.open(tmp_path / "sheet.jpg").width > 1000
 
 

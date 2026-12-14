@@ -270,6 +270,12 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
             sourcing_sheet = sourcing_contact(work / "assets", out / "videos" / vid / "sourcing_contact.jpg", title=vid)
         except Exception as e:  # noqa: BLE001 - a review aid; never fails the run
             sourcing_sheet = {"error": str(e)[:200]}
+        if "found" in (sourcing_sheet or {}):
+            import logging
+            sh = sourcing_sheet
+            logging.getLogger("studio").info(
+                "sourcing: real pictures for %d of %d beats %s; why not elsewhere: %s; sheet: %s", sh["found"], sh["beats"],
+                sh["by_source"], ", ".join(f"{k} x{n}" for k, n in sh.get("misses", {}).items()) or "-", sh["sheet"])
     v_assets = store.put(vid, "shot_list", sl_assets, created_by="asset_production", parents={"shot_list": v_sl},
                          note="assets filled")
     sm.advance(vid, Stage.assets)

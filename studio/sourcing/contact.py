@@ -130,7 +130,13 @@ def sheet(assets: Path, out: Path, title: str = "") -> dict:
         canvas.paste(tile(assets, o), (8 + c * (TILE_W + 8), top + r * (TILE_H + CAP_H + 8)))
     out.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out, quality=90)
+    misses: dict[str, int] = {}
+    for o in recs:
+        if o.get("status") not in ("sourced", "library"):
+            for k, n in (o.get("rejections") or {}).items():
+                misses[k] = misses.get(k, 0) + n
     return {"sheet": str(out), "beats": len(recs), "found": found,
+            "misses": dict(sorted(misses.items(), key=lambda kv: -kv[1])[:6]),
             "by_source": {p: sum((o.get("candidate") or {}).get("provider") == p for o in recs if o.get("status") in ("sourced", "library"))
                           for p in sorted({(o.get("candidate") or {}).get("provider") for o in recs if o.get("candidate")})}}
 
