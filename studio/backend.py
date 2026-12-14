@@ -81,12 +81,21 @@ def shotlist_from_spans(spec: dict, script: DirectedScript) -> ShotList:
 
 
 def carry_cues(sl: ShotList, script: DirectedScript) -> ShotList:
-    """Copy each script line's SHOW cue onto the beats covering it, unless the beat set its own."""
+    """Copy each script line's SHOW cue onto the beats covering it, unless the beat set its own.
+
+    A line the director split into several beats ("Planes. Engines. Landing slots.") has one cue for all
+    of them; a beat there that carries its own direction (a query or searches) keeps it, or every beat of
+    the line would hunt for the same picture. Seen live: 'runway approach lights' searched as 'hangar'."""
     from .agents.director import line_ranges
     for a, b, cue in line_ranges(script):
-        for bt in sl.beats:
-            if cue and bt.words.start <= b and bt.words.end >= a and not (bt.visual_cue or bt.cue_override):
-                bt.visual_cue = cue
+        covering = [bt for bt in sl.beats if bt.words.start <= b and bt.words.end >= a]
+        for bt in covering:
+            if not cue or bt.visual_cue or bt.cue_override:
+                continue
+            directed = bool((bt.shot.prompt_or_query or "").strip() or bt.shot.search)
+            if len(covering) > 1 and directed:
+                continue
+            bt.visual_cue = cue
     return sl
 
 
