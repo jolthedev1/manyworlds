@@ -190,3 +190,10 @@ def test_parse_json_tolerates_fence_and_prose():
     assert L.parse_json('Here it is:\n```json\n{"x": {"y": 1}}\n```') == {"x": {"y": 1}}
     with pytest.raises(json.JSONDecodeError):
         L.parse_json("no json here")
+
+
+def test_director_gets_a_larger_output_allowance(monkeypatch):
+    monkeypatch.delenv("STUDIO_LLM_MAX_TOKENS", raising=False)
+    assert L.max_tokens_for("high", "director") == 64000
+    assert L.max_tokens_for("high", "sourcing.rank") == 32000
+    assert L.max_tokens_for("low") == 8000

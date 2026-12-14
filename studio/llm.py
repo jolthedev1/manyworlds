@@ -340,9 +340,16 @@ def openrouter_model(model: str) -> str:
 MAX_TOKENS = {"low": 8000, "medium": 16000, "high": 32000}
 
 
-def max_tokens_for(effort: str | None) -> int:
+# Single large-output calls that never run in parallel bursts: the director writes a whole shot list
+# (40+ beats) after thinking, which overruns 32k and was cut off mid-answer.
+AGENT_MAX_TOKENS = {"director": 64000}
+
+
+def max_tokens_for(effort: str | None, agent: str | None = None) -> int:
     env = os.environ.get("STUDIO_LLM_MAX_TOKENS")
-    return int(env) if env else MAX_TOKENS.get(effort or "high", 32000)
+    if env:
+        return int(env)
+    return AGENT_MAX_TOKENS.get(agent or "", MAX_TOKENS.get(effort or "high", 32000))
 
 
 class OpenRouterLLM:
@@ -414,7 +421,7 @@ class OpenRouterLLM:
         if in_prompt:
             system = system + schema_instructions(js)
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        body = {"model": model, "messages": messages, "max_tokens": max_tokens_for(effort or self.effort),
+        body = {"model": model, "messages": messages, "max_tokens": max_tokens_for(effort or self.effort, agent),
                 "usage": {"include": True},
                 "reasoning": {"effort": {"max": "high", "xhigh": "high"}.get(effort or self.effort, effort or self.effort)},
                 "response_format": {"type": "json_object"} if in_prompt else {
