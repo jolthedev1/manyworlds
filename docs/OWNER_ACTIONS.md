@@ -4,7 +4,8 @@
 >
 > | # | Action | Unblocks | Importance |
 > |---|---|---|---|
-> | S1 | **Send the Storyblocks email** asking for API pricing, and whether software you run for yourself may call their MCP | The automated Storyblocks route; until then, download clips yourself into the work-order folder (`docs/STORYBLOCKS_LANE_B.md`) | **Critical** for real B-roll |
+> | S0 | **Pixabay API key** (free, instant: pixabay.com/api/docs after sign-up) → `PIXABAY_API_KEY` in `.env` | Contemporary stock video and photos under a free licence. The adapter is built, and its hosts are already allowed here. The free archives have almost no 2020s airline footage | **Critical** for real B-roll now |
+| S1 | **Send the Storyblocks email** asking for API pricing, and whether software you run for yourself may call their MCP | The automated Storyblocks route; until then, download clips yourself into the work-order folder (`docs/STORYBLOCKS_LANE_B.md`) | **Critical** for real B-roll |
 >
 > **Update 2026-12-13 (v1.7): current list.** This block is the live list; the older blocks below remain as evidence.
 > Done since v1.6: hosts `i.ytimg.com`, `catalog.archives.gov`, `api.europeana.eu`, `api.openverse.org`, `api.dvidshub.net` allowed; Openverse adapter live (anonymous); NARA, Europeana and DVIDS adapters built and waiting on keys. The YouTube Data API key was declined; public view counts are used instead.
