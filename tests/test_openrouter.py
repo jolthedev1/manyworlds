@@ -142,3 +142,51 @@ def test_creative_work_runs_on_the_most_capable_model_and_sourcing_on_the_mid_ti
     assert L._route("writer.draft", "claude-opus-5-5") == "claude-opus-5-5"  # an explicit model wins
     monkeypatch.setenv("STUDIO_CREATIVE_MODEL", "claude-opus-5-5")
     assert L._route("director", None) == "claude-opus-5-5"
+
+
+class Wide(BaseModel):
+    """More nullable fields than structured outputs will compile."""
+    a0: int | None = None
+    a1: int | None = None
+    a2: int | None = None
+    a3: int | None = None
+    a4: int | None = None
+    a5: int | None = None
+    a6: int | None = None
+    a7: int | None = None
+    a8: int | None = None
+    a9: int | None = None
+    b0: int | None = None
+    b1: int | None = None
+    b2: int | None = None
+    b3: int | None = None
+    b4: int | None = None
+    b5: int | None = None
+    b6: int | None = None
+
+
+def test_union_count():
+    assert L.union_count(L.strict_schema(Out)) == 0
+    assert L.union_count(L.strict_schema(Wide)) == 17 > L.UNION_LIMIT
+
+
+def test_wide_schema_goes_in_the_prompt_not_the_grammar():
+    """The API refuses schemas with more than 16 union fields (the director's shot list has ~55), so those
+    are described in the prompt, sent as plain JSON mode, and still validated by pydantic."""
+    sent = []
+    llm = L.OpenRouterLLM(transport=lambda b: sent.append(b) or reply('```json\n{"a3": 4}\n```'))
+    out = llm.structured(system="sys", prompt="p", schema=Wide, agent="director")
+    assert out.a3 == 4
+    b = sent[0]
+    assert b["response_format"] == {"type": "json_object"}
+    assert '"a0"' in b["messages"][0]["content"] and b["messages"][0]["content"].startswith("sys")
+    # a narrow schema keeps the strict grammar
+    llm = L.OpenRouterLLM(transport=lambda b: sent.append(b) or reply(json.dumps({"answer": "x", "n": 1})))
+    llm.structured(system="sys", prompt="p", schema=Out, agent="director")
+    assert sent[-1]["response_format"]["json_schema"]["strict"]
+
+
+def test_parse_json_tolerates_fence_and_prose():
+    assert L.parse_json('Here it is:\n```json\n{"x": {"y": 1}}\n```') == {"x": {"y": 1}}
+    with pytest.raises(json.JSONDecodeError):
+        L.parse_json("no json here")

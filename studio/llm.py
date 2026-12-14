@@ -17,6 +17,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import re
 from typing import Any, Protocol, TypeVar
 
 from pydantic import BaseModel, ValidationError
@@ -137,6 +138,47 @@ def strict_schema(model: type[BaseModel]) -> dict:
     return walk(raw)
 
 
+# Structured outputs compile the schema into a grammar and refuse one with more than 16 nullable or
+# union-typed fields. Bigger schemas (the director's shot list has ~55) are sent in the prompt instead,
+# with plain JSON output; pydantic still validates the answer and a failure is retried once.
+UNION_LIMIT = 16
+
+
+def union_count(schema: dict) -> int:
+    n = 0
+
+    def walk(node):
+        nonlocal n
+        if isinstance(node, dict):
+            if "anyOf" in node or isinstance(node.get("type"), list):
+                n += 1
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(schema)
+    return n
+
+
+def schema_instructions(schema: dict) -> str:
+    return ("\n\nAnswer with one JSON object and nothing else (no prose, no code fence). It must match this "
+            "JSON schema exactly; every listed property is required, use null where a value does not apply:\n"
+            + json.dumps(schema, separators=(",", ":")))
+
+
+def parse_json(text: str) -> Any:
+    """json.loads that tolerates a code fence or a sentence around the object (prompt-schema mode)."""
+    s = text.strip()
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
+        m = re.search(r"\{.*\}", s, re.S)
+        if not m:
+            raise
+        return json.loads(m.group(0))
+
+
 def decode_free_dicts(data: Any, model: type[BaseModel]) -> Any:
     """Undo strict_schema's string encoding of free-form dicts, guided by the pydantic schema."""
     raw = model.model_json_schema()
@@ -194,6 +236,10 @@ class ClaudeLLM:
         messages = [{"role": "user", "content": content}]
         last_err = None
         attempt, continues = 0, 0
+        js = strict_schema(schema)
+        in_prompt = union_count(js) > UNION_LIMIT
+        if in_prompt:
+            system = system + schema_instructions(js)
         while True:
             kwargs = dict(
                 model=model,
@@ -202,7 +248,7 @@ class ClaudeLLM:
                 messages=messages,
                 thinking={"type": "adaptive"},
                 output_config={"effort": effort or self.effort,
-                               "format": {"type": "json_schema", "schema": strict_schema(schema)}},
+                               **({} if in_prompt else {"format": {"type": "json_schema", "schema": js}})},
                 betas=["server-side-fallback-2026-07-01"],
                 fallbacks="default",
             )
@@ -227,7 +273,7 @@ class ClaudeLLM:
                 continue
             text = final_text(resp.content)
             try:
-                return schema.model_validate(decode_free_dicts(json.loads(text), schema))
+                return schema.model_validate(decode_free_dicts(parse_json(text), schema))
             except (ValidationError, json.JSONDecodeError) as e:
                 last_err = e
                 if attempt == 1:
@@ -363,12 +409,16 @@ class OpenRouterLLM:
         model = _route(agent, model)
         model = openrouter_model(model) if model else self.model
         user = self._images(images) + [{"type": "text", "text": prompt}] if images else prompt
+        js = strict_schema(schema)
+        in_prompt = union_count(js) > UNION_LIMIT
+        if in_prompt:
+            system = system + schema_instructions(js)
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         body = {"model": model, "messages": messages, "max_tokens": max_tokens_for(effort or self.effort),
                 "usage": {"include": True},
                 "reasoning": {"effort": {"max": "high", "xhigh": "high"}.get(effort or self.effort, effort or self.effort)},
-                "response_format": {"type": "json_schema",
-                                    "json_schema": {"name": schema.__name__, "strict": True, "schema": strict_schema(schema)}}}
+                "response_format": {"type": "json_object"} if in_prompt else {
+                    "type": "json_schema", "json_schema": {"name": schema.__name__, "strict": True, "schema": js}}}
         if tools:
             names = {t.get("name") for t in tools}
             if "web_search" in names:
@@ -387,7 +437,7 @@ class OpenRouterLLM:
                 raise RuntimeError(f"{agent}: hit max_tokens")
             text = choice["message"].get("content") or ""
             try:
-                return schema.model_validate(decode_free_dicts(json.loads(text), schema))
+                return schema.model_validate(decode_free_dicts(parse_json(text), schema))
             except (ValidationError, json.JSONDecodeError) as e:
                 last_err = e
                 body = {**body, "messages": body["messages"] + [
