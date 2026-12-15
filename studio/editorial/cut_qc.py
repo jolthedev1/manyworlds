@@ -664,7 +664,8 @@ def _is_kicker(text: str, h_px: float) -> bool:
 
 def layout_metrics(img: np.ndarray, lines, *, component: str = "") -> dict:
     """img: a full-resolution frame of a graphic; lines: ocr_lines(img). Returns body_share (bbox of the
-    content once title/kicker/source are removed, as a share of the frame), hero_px (tallest text),
+    content once title/kicker/source are removed, as a share of the frame), hero_px (tallest OCR text),
+    hero_ink_px (tallest glyph-like ink blob: display numerals OCR misses),
     min_text_px / min_chrome_px (smallest essential / furniture text) and bars (rectangles found)."""
     import cv2
     H, W = img.shape[:2]
@@ -686,39 +687,103 @@ def layout_metrics(img: np.ndarray, lines, *, component: str = "") -> dict:
         body = 0.0
     heights = [bb[3] * scale for _, bb in body_lines if re.search(r"[A-Za-z0-9]", _)]
     chrome_h = [bb[3] * scale for _, bb in chrome if re.search(r"[A-Za-z0-9]", _)]
-    # bars: solid rectangles left once text is masked out
-    mb = m.copy()
-    for _, (x, y, w, h) in lines:
-        mb[max(0, int(y) - pad):int(y + h) + pad, max(0, int(x) - pad):int(x + w) + pad] = 0
-    k = max(3, int(round(9 / scale)))  # axis and grid lines (~3 px) go, bars (>= 10 px) stay
-    mb = cv2.morphologyEx(mb, cv2.MORPH_OPEN, np.ones((k, k), np.uint8))
-    n, _lab, st, _ = cv2.connectedComponentsWithStats(mb, connectivity=8)
-    bars = []
-    for k in range(1, n):
-        x, y, w, h, a = st[k]
-        if a > 0.0015 * W * H and a / float(w * h) > 0.8 and min(w, h) > 6:
-            bars.append((int(x), int(y), int(w), int(h)))
     return {"body_share": round(body, 3), "hero_px": round(max(heights + chrome_h, default=0), 1),
+            "hero_ink_px": round(hero_ink_px(m, scale), 1),
             "min_text_px": round(min(heights, default=0), 1), "min_chrome_px": round(min(chrome_h, default=0), 1),
-            "small_text": [t for t, bb in body_lines if bb[3] * scale < TEXT_MINOR_PX][:4], "bars": bars,
-            "scale": scale}
+            "small_text": [t for t, bb in body_lines if bb[3] * scale < TEXT_MINOR_PX][:4],
+            "bars": find_bars(img, m, scale), "scale": scale}
+
+
+HERO_GLYPH_FILL_MAX = 0.75  # a glyph covers well under its box; a bar, panel or rule covers nearly all of it
+
+
+def hero_ink_px(m: np.ndarray, scale: float) -> float:
+    """Height (px at 1080p) of the tallest glyph-like ink blob in a body mask (chrome already removed).
+    OCR reads a display numeral of ~470 px poorly or not at all, so a big-number card can look as if it
+    had no number; the ink itself does not lie. Solid blocks (bars, panels, rules, a photo) are skipped
+    by their fill: a glyph, or a run of glyphs merged by a glow, covers well under 3/4 of its box."""
+    import cv2
+    H = m.shape[0]
+    n, _lab, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), connectivity=8)
+    best = 0.0
+    for i in range(1, n):
+        x, y, w, h, a = st[i]
+        if h * scale < 40 or h > 0.85 * H or w < 4:
+            continue
+        if a / float(w * h) < HERO_GLYPH_FILL_MAX:
+            best = max(best, h * scale)
+    return best
+
+
+BAR_FILL_MIN = 0.85     # a bar's outline covers >= 85% of its bounding box (holes - text set in it - count)
+BAR_SOLID_MIN = 0.55    # and >= 55% of its pixels sit near its median colour (a photo panel does not)
+
+
+def find_bars(img: np.ndarray, m: np.ndarray, scale: float) -> list[tuple[int, int, int, int]]:
+    """Solid filled rectangles in the ink mask m (full resolution, chrome removed): bars of a bar chart or a
+    comparison, horizontal or vertical, above or below a baseline. Text is not cut out first: a value set
+    inside a thick bar would split it; instead an opening removes strokes, axes and grid lines (~3 px),
+    the outline is taken whole (text inside is a hole and does not count against it), and the blob must be
+    near-rectangular and of one colour."""
+    import cv2
+    H, W = m.shape[:2]
+    k = max(3, int(round(9 / scale)))  # axis and grid lines (~3 px) and type strokes go, bars (>= 10 px) stay
+    mb = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((k, k), np.uint8))
+    contours, _ = cv2.findContours(mb, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    lab = cv2.cvtColor(np.ascontiguousarray(img), cv2.COLOR_BGR2LAB).astype(np.float32)
+    bars = []
+    for c in contours:
+        x, y, w, h = cv2.boundingRect(c)
+        area = cv2.contourArea(c)
+        if min(w, h) <= 6 or area < 0.0015 * W * H or area / float(w * h) < BAR_FILL_MIN:
+            continue
+        if w * h > 0.5 * W * H:  # a full panel, not a bar
+            continue
+        px = lab[y:y + h, x:x + w][mb[y:y + h, x:x + w] > 0]
+        if len(px) > 4000:
+            px = px[:: len(px) // 4000]
+        med = np.median(px, 0)
+        if (np.abs(px - med).max(1) < 18).mean() < BAR_SOLID_MIN:
+            continue
+        bars.append((int(x), int(y), int(w), int(h)))
+    return sorted(bars, key=lambda b: (b[1], b[0]))
+
+
+def _stacked(bars, lo: int, ext: int) -> float:
+    """Share of neighbouring bars (sorted along one axis) that do not overlap along it: 1.0 when the bars
+    are laid out one after another on that axis (rows stack along y, columns along x)."""
+    s = sorted(bars, key=lambda b: b[lo])
+    tol = [0.1 * min(a[ext], b[ext]) for a, b in zip(s, s[1:])]
+    return float(np.mean([b[lo] >= a[lo] + a[ext] - t for (a, b), t in zip(zip(s, s[1:]), tol)]))
+
+
+def _spread(v) -> float:
+    v = np.asarray(v, float)
+    return float(v.std() / max(1.0, v.mean()))
 
 
 def bar_geometry(bars: list[tuple[int, int, int, int]]) -> dict | None:
-    """Thickness against pitch for a run of parallel bars (horizontal or vertical)."""
+    """Thickness against pitch for a run of parallel bars (horizontal or vertical). The orientation comes from
+    the layout, not each bar's shape (a short bar of a vertical chart, or one hanging below the baseline for a
+    negative value, can be wider than tall): rows of horizontal bars do not overlap in y, columns of vertical
+    bars do not overlap in x; if both or neither hold, the thickness is the dimension the bars share."""
     if len(bars) < 2:
         return None
-    horiz = np.median([w / max(1, h) for x, y, w, h in bars]) >= 1
-    if horiz:
-        bars = sorted(bars, key=lambda b: b[1])
-        thick = np.median([b[3] for b in bars])
-        pitch = np.median(np.diff([b[1] + b[3] / 2 for b in bars]))
+    rows, cols = _stacked(bars, 1, 3), _stacked(bars, 0, 2)
+    if rows != cols:
+        horiz = rows > cols
     else:
-        bars = sorted(bars, key=lambda b: b[0])
+        sw, sh = _spread([b[2] for b in bars]), _spread([b[3] for b in bars])
+        horiz = sh < sw if abs(sh - sw) > 0.05 else np.median([w / max(1, h) for x, y, w, h in bars]) >= 1
+    if horiz:
+        centres = sorted(b[1] + b[3] / 2 for b in bars)
+        thick = np.median([b[3] for b in bars])
+    else:
+        centres = sorted(b[0] + b[2] / 2 for b in bars)
         thick = np.median([b[2] for b in bars])
-        pitch = np.median(np.diff([b[0] + b[2] / 2 for b in bars]))
+    pitch = np.median(np.diff(centres))
     return {"orientation": "horizontal" if horiz else "vertical", "thickness": float(thick), "pitch": float(pitch),
-            "ratio": float(thick / pitch) if pitch else 1.0}
+            "ratio": float(thick / pitch) if pitch > 0 else 1.0}
 
 
 def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding]:
@@ -727,8 +792,10 @@ def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding
     props = g.get("props") or {}
     out, bid = [], beat["id"]
     if comp in CARD_COMPONENTS:
-        if comp == "big_number" and metrics["hero_px"] and metrics["hero_px"] < HERO_MIN_PX:
-            out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the number stands {metrics['hero_px']:.0f}px, "
+        # OCR misses display numerals (~470 px); the tallest glyph-like ink blob stands in for them
+        hero = max(metrics["hero_px"], metrics.get("hero_ink_px", 0))
+        if comp == "big_number" and hero and hero < HERO_MIN_PX:
+            out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the number stands {hero:.0f}px, "
                                f"under {HERO_MIN_PX}px", "set the number larger; it is the whole card", "major", bid))
     elif comp not in ("route_map", "map") and metrics["body_share"] < BODY_MIN:
         out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the chart body covers {metrics['body_share']:.0%} of "
@@ -748,11 +815,18 @@ def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding
             out.append(Finding("graphic_fill", t, f"{bid}: {len(metrics['bars'])} of {want} bars are visible late in "
                                "the shot", "check small values still draw a visible bar (min length) and that every "
                                "bar has finished animating by mid-shot", "major", bid))
-        if geo and geo["ratio"] < BAR_RATIO_MIN:
-            out.append(Finding("skinny_bars", t, f"{bid}: bars are {geo['thickness'] * metrics['scale']:.0f}px thick on a "
-                               f"{geo['pitch'] * metrics['scale']:.0f}px pitch ({geo['ratio']:.0%})",
-                               "bars should fill ~60-70% of their row; widen them and put the value label inside or "
-                               "at the bar end in large type", "major", bid, geo))
+    elif comp == "comparison":
+        # the kit draws a comparison as two stacked horizontal bars on a track (the "display" form has none)
+        geo = bar_geometry(metrics["bars"])
+        if geo and geo["orientation"] != "horizontal":
+            geo = None
+    else:
+        geo = None
+    if geo and geo["ratio"] < BAR_RATIO_MIN:
+        out.append(Finding("skinny_bars", t, f"{bid}: bars are {geo['thickness'] * metrics['scale']:.0f}px thick on a "
+                           f"{geo['pitch'] * metrics['scale']:.0f}px pitch ({geo['ratio']:.0%})",
+                           "bars should fill ~60-70% of their row; widen them and put the value label inside or "
+                           "at the bar end in large type", "major", bid, geo))
     return out
 
 

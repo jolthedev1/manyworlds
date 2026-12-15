@@ -244,3 +244,91 @@ def test_script_vs_words_reports_skipped_and_added_lines():
 def test_findings_keep_the_old_positional_shape():
     f = Finding("too_short", 1.0, "x", "y")
     assert (f.check, f.at, f.detail, f.fix, f.severity) == ("too_short", 1.0, "x", "y", "major")
+
+
+# ---------------------------------------------------------------- rebuilt graphics kit (display type, thick bars)
+
+def _hero_card(glyph_scale: float, thick: int):
+    import cv2
+    card = _paper()
+    cv2.putText(card, "JUNE 2020", (860, 110), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (43, 130, 217), 2)
+    cv2.putText(card, "$21.9B", (260, 640), cv2.FONT_HERSHEY_TRIPLEX, glyph_scale, (43, 130, 217), thick, cv2.LINE_AA)
+    card[700:706, 880:1040] = (43, 130, 217)                                  # the accent rule
+    cv2.putText(card, "own price for one piece", (620, 800), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (74, 52, 34), 3)
+    return card
+
+
+def test_big_number_display_numeral_counts_even_when_ocr_misses_it():
+    card = _hero_card(14.0, 55)                       # glyphs ~370 px tall: display type, as the kit sets it
+    lines = [("JUNE 2020", (860, 85, 170, 30)), ("own price for one piece", (620, 765, 560, 45))]
+    m = layout_metrics(card, lines, component="big_number")
+    assert m["hero_px"] < 100 and m["hero_ink_px"] > 300  # OCR saw only the label; the ink has the number
+    beat = {"id": "price", "graphic": {"component": "big_number", "props": {}}}
+    assert graphic_layout_findings(beat, m, 3.0) == []
+
+    small = _hero_card(3.0, 8)                        # a number ~100 px tall is still too small
+    m = layout_metrics(small, lines, component="big_number")
+    f = graphic_layout_findings(beat, m, 3.0)
+    assert [x.check for x in f] == ["graphic_fill"] and m["hero_ink_px"] < 160
+
+    block = _paper()                                  # a solid panel is not a glyph
+    block[200:800, 500:1400] = (43, 130, 217)
+    assert layout_metrics(block, lines, component="big_number")["hero_ink_px"] == 0
+
+
+def test_bar_geometry_reads_orientation_from_layout_not_bar_shape():
+    # a vertical chart: one deep negative bar and one short one hanging below the same baseline
+    geo = bar_geometry([(378, 348, 360, 450), (1206, 348, 362, 50)])
+    assert geo["orientation"] == "vertical" and geo["thickness"] == 361 and geo["ratio"] > 0.4
+    # diverging horizontal bars (negatives left of the axis, a positive right of it)
+    geo = bar_geometry([(314, 324, 828, 92), (314, 508, 828, 92), (700, 692, 442, 92), (1138, 876, 492, 90)])
+    assert geo["orientation"] == "horizontal" and geo["pitch"] == 184 and geo["ratio"] == 0.5
+
+
+def _thick_bars(img, rows, track=True, value_inside=True):
+    import cv2
+    lines = []
+    for i, (y, length, colour) in enumerate(rows):
+        if track:
+            img[y:y + 170, 140:1780] = (184, 210, 222)                        # the pale track behind the bar
+        img[y:y + 170, 140:140 + length] = colour
+        if value_inside:                                                     # a paper-coloured value inside it
+            cv2.putText(img, "$21.9B", (140 + length - 470, y + 130), cv2.FONT_HERSHEY_TRIPLEX, 3.6, (201, 223, 233), 12)
+            lines.append(("$21.9B", (140 + length - 470, y + 30, 440, 110)))
+        cv2.putText(img, f"label {i}", (140, y - 20), cv2.FONT_HERSHEY_SIMPLEX, 1.3, (74, 52, 34), 3)
+        lines.append((f"label {i}", (140, y - 60, 220, 45)))
+    return lines
+
+
+def test_comparison_and_bar_chart_find_thick_bars_with_values_set_inside():
+    img = _paper()
+    img[60:100, 90:600] = 40
+    lines = [("Title", (90, 60, 510, 40))] + _thick_bars(img, [(250, 1640, (43, 130, 217)), (600, 870, (160, 164, 168))])
+    m = layout_metrics(img, lines, component="comparison")
+    assert len(m["bars"]) == 2
+    assert all(160 <= h <= 180 and abs(x - 140) <= 4 for x, y, w, h in m["bars"])
+    beat = {"id": "cmp", "graphic": {"component": "comparison", "props": {}}}
+    assert not [f for f in graphic_layout_findings(beat, m, 2.0) if f.check == "skinny_bars"]
+    beat = {"id": "two", "graphic": {"component": "bar_chart", "props": {"bars": [{}, {}]}}}
+    assert graphic_layout_findings(beat, m, 2.0) == []
+
+
+def test_vertical_bars_below_a_baseline_are_found_and_skinny_ones_flagged():
+    def chart(width):
+        img = _paper()
+        img[60:100, 90:600] = 40
+        img[414:417, 120:1800] = 90                                          # the zero baseline
+        for i, v in enumerate([90, 100, -450, -80, 60]):                     # margins: two up, three down
+            x = 210 + 332 * i
+            y0, y1 = (415 - v, 415) if v > 0 else (415, 415 - v)
+            img[y0:y1, x:x + width] = (43, 130, 217) if i == 2 else (160, 164, 168)
+        return layout_metrics(img, [("Title", (90, 60, 510, 40))], component="bar_chart")
+
+    beat = {"id": "margin", "graphic": {"component": "bar_chart", "props": {"bars": [{}] * 5}}}
+    m = chart(200)
+    geo = bar_geometry(m["bars"])
+    assert len(m["bars"]) == 5 and geo["orientation"] == "vertical" and abs(geo["pitch"] - 332) <= 2
+    assert graphic_layout_findings(beat, m, 4.0) == []
+    m = chart(90)                                     # 90 px columns on a 332 px pitch: 27%
+    f = graphic_layout_findings(beat, m, 4.0)
+    assert len(m["bars"]) == 5 and [x.check for x in f] == ["skinny_bars"]
