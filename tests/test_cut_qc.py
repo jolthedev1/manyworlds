@@ -46,3 +46,201 @@ def test_number_props_accept_pop_counting():
     from studio.schemas.graphics import BarChartProps, BigNumberProps
     assert BigNumberProps.model_validate({"value": 21.9, "label": "x", "count": "pop"}).count == "pop"
     assert BarChartProps.model_validate({"bars": [{"label": "a", "value": 1}], "count": "pop"}).count == "pop"
+
+
+# ---------------------------------------------------------------- second round (owner's v6 review)
+
+from studio.editorial.cut_qc import (Finding, align_captions, asset_reuse, bar_geometry, blank_entry,  # noqa: E402
+                                     caption_burn, caption_timing, document_hold, graphic_layout_findings,
+                                     layout_metrics, motion_artifacts, number_matches, number_plan, number_sync,
+                                     props_numbers, screen_numbers, script_vs_words, spoken_numbers, visual_reuse)
+
+
+def _beat(i, start, dur, **kw):
+    return {"id": i, "start_frame": start, "duration_frames": dur, "kind": kw.pop("kind", "video"), **kw}
+
+
+def test_asset_reuse_traces_rendered_clips_to_their_source_and_honours_callbacks():
+    beats = [_beat("notplane", 0, 30, src="v/notplane.mp4"), _beat("vault", 30, 60, src="v/vault.mp4"),
+             _beat("flying", 90, 60, src="v/flying.mp4"), _beat("themiles", 150, 30, src="v/themiles.mp4")]
+    side = {"notplane": {"kind": "wan", "src": "takeoff"}, "flying": {"kind": "wan", "src": "takeoff"},
+            "vault": {"kind": "wan", "src": "vault"}, "themiles": {"kind": "wan", "src": "vault", "offset": 1.2}}
+    f = asset_reuse(beats, side, 30)
+    assert sorted(x.beat for x in f) == ["flying", "themiles"]
+    assert all(x.check == "asset_reuse" and x.severity == "major" for x in f)
+    assert [x.beat for x in asset_reuse(beats, side, 30, callbacks={"flying"})] == ["themiles"]
+
+
+def test_asset_reuse_catches_a_repeated_graphic_but_not_two_cards_of_one_component():
+    g = lambda title, v: {"component": "bar_chart", "props": {"title": title, "bars": [{"label": "a", "value": v}]}}
+    beats = [_beat("a", 0, 60, kind="graphic", graphic=g("Revenue", 1)), _beat("b", 60, 60, kind="graphic", graphic=g("Debt", 2)),
+             _beat("c", 120, 60, kind="graphic", graphic=g("Revenue", 1))]
+    assert [x.beat for x in asset_reuse(beats, {}, 30)] == ["c"]
+
+
+def test_visual_reuse_flags_near_identical_frame_hashes_only():
+    thumbs = {"a": [0b1010_1100 << 20], "b": [(0b1010_1100 << 20) ^ 0b11], "c": [~(0b1010_1100 << 20) & (2**64 - 1)]}
+    f = visual_reuse(thumbs, {"a": 0, "b": 5, "c": 9})
+    assert [(x.beat, x.data["beats"]) for x in f] == [("b", ["a", "b"])]
+
+
+WORDS = [("In", 0.2, 0.4), ("June", 0.4, 0.7), ("twenty", 0.7, 0.9), ("twenty", 0.9, 1.2), ("United", 1.4, 1.8),
+         ("put", 1.8, 2.0), ("a", 2.0, 2.1), ("price", 2.1, 2.5), ("on", 2.5, 2.7), ("it", 2.7, 3.0),
+         ("About", 4.0, 4.3), ("twenty", 4.3, 4.6), ("two", 4.6, 4.8), ("billion", 4.8, 5.2), ("dollars", 5.2, 5.6)]
+
+
+def _cap(a, b, text, fps=30):
+    return {"start_frame": int(a * fps), "end_frame": int(b * fps), "text": text}
+
+
+def test_captions_align_through_numbers_written_as_digits():
+    caps = [_cap(0.2, 1.3, "In June 2020,"), _cap(1.4, 3.0, "United put a price on it."), _cap(4.0, 5.6, "About $22 billion.")]
+    al = align_captions(caps, WORDS, 30)
+    assert [(round(a, 1), round(b, 1)) for _, a, b in al] == [(0.2, 1.2), (1.4, 3.0), (4.0, 5.6)]
+    assert caption_timing(caps, WORDS, 30) == []
+
+
+def test_caption_timing_flags_drift_and_uncaptioned_speech():
+    shifted = [_cap(0.2, 1.3, "In June 2020,"), _cap(0.9, 2.4, "United put a price on it.")]  # early, leaves early
+    f = caption_timing(shifted, WORDS, 30)
+    checks = {x.check for x in f}
+    assert "caption_sync" in checks and "caption_gap" in checks  # "About twenty two billion dollars" uncaptioned
+    gap = next(x for x in f if x.check == "caption_gap")
+    assert 2.4 <= gap.at <= 4.1 and "has no caption" in gap.detail
+    assert caption_timing([], WORDS, 30)[0].severity == "critical"
+
+
+def test_caption_burn_needs_captions_readable_in_the_lower_third():
+    samples = [(1.0, "In June 2020,", ""), (3.0, "United put a price on it.", "MILEAGEPLUS 8-K"),
+               (5.0, "About $22 billion.", "About $22 billion.")]
+    f = caption_burn(False, samples)
+    assert f and f[0].severity == "critical" and "1 of 3" in f[0].detail and "burn_in_captions is false" in f[0].detail
+    ok = [(t, c, c.upper()) for t, c, _ in samples]
+    assert caption_burn(True, ok) == []
+
+
+def test_spoken_numbers_reads_money_percents_halves_and_years():
+    words = [(w, i * 0.3, i * 0.3 + 0.25) for i, w in enumerate(
+        "about twenty two billion dollars and eleven and a half billion . ninety-seven percent in nineteen eighty one "
+        "and two thousand eight then five point three billion dollars one mile in seven".split())]
+    got = [(n.value, n.unit, n.year) for n in spoken_numbers(words)]
+    assert (22e9, "$", False) in got and (11.5e9, "", False) in got and (97, "%", False) in got
+    assert (1981, "", True) in got and (2008, "", True) in got and (5.3e9, "$", False) in got
+    assert (1, "", False) in got and (7, "", False) in got
+
+
+def test_screen_and_prop_numbers_ignore_dates_and_inherit_chart_suffixes():
+    assert (21.9e9, 21.9) in screen_numbers("$21.9B") and (97.0, 97.0) in screen_numbers("~97%")
+    assert all(v != 26 for v, _ in screen_numbers("United 8-K, June 26, 2020"))
+    pn = props_numbers({"title": "Debt", "value_suffix": "B", "bars": [{"label": "AA", "value": 10.0}],
+                        "source": "8-K, June 26, 2020"})
+    assert (10e9, 10.0) in pn and all(v != 26 for v, _ in pn)
+    ten = spoken_numbers([("American", 0, 0.3), ("ten", 0.3, 0.6)])[-1]
+    assert number_matches(ten, pn)
+    twenty_two = spoken_numbers([(w, i, i + 1) for i, w in enumerate("twenty two billion dollars".split())])[0]
+    assert number_matches(twenty_two, [(21.9e9, 21.9)]) and not number_matches(twenty_two, [(11.5e9, 11.5)])
+
+
+def test_number_sync_wants_the_number_on_screen_when_it_is_said():
+    fps = 30
+    beats = [_beat("doc", 0, 120), _beat("card", 120, 90, kind="graphic",
+                                         graphic={"component": "big_number", "props": {"value": 22, "suffix": "B"}})]
+    early = spoken_numbers([("about", 2.0, 2.2), ("twenty", 2.2, 2.4), ("two", 2.4, 2.6), ("billion", 2.6, 3.0)])
+    pairs = number_plan(early, beats, fps)
+    f = number_sync(pairs, fps, {})
+    assert f and "before card shows it" in f[0].detail
+    onc = spoken_numbers([("about", 4.2, 4.4), ("twenty", 4.4, 4.6), ("two", 4.6, 4.8), ("billion", 4.8, 5.0)])
+    pairs = number_plan(onc, beats, fps)
+    sp = pairs[0][0]
+    assert number_sync(pairs, fps, {("card", sp.start): 0.15}) == []
+    late = number_sync(pairs, fps, {("card", sp.start): 2.0})
+    assert late and late[0].severity == "major" and "readable 2.0s after" in late[0].detail
+    assert "never reads" in number_sync(pairs, fps, {("card", sp.start): None})[0].detail
+
+
+def _paper(h=1080, w=1920):
+    yy, xx = np.mgrid[0:h, 0:w]
+    vign = 1 - 0.25 * (((xx / w - .5) ** 2 + (yy / h - .5) ** 2) * 2)
+    img = np.empty((h, w, 3), np.uint8)
+    for c, v in enumerate((201, 223, 233)):  # BGR of #E9DFC9
+        img[..., c] = (v * vign).astype(np.uint8)
+    return img
+
+
+def test_layout_metrics_measure_body_fill_bars_and_text():
+    sparse = _paper()
+    sparse[60:100, 90:600] = 40                       # title (chrome)
+    sparse[1000:1015, 90:500] = 90                    # source line (chrome)
+    for k in range(3):                                # three skinny bars
+        sparse[420 + 200 * k:470 + 200 * k, 400:900 + 150 * k] = (40, 130, 217)
+    lines = [("Title", (90, 60, 510, 40)), ("SOURCE", (90, 1000, 410, 15)), ("label", (200, 430, 150, 24))]
+    m = layout_metrics(sparse, lines)
+    assert m["min_text_px"] == 24 and len(m["bars"]) == 3
+    geo = bar_geometry(m["bars"])
+    assert geo["orientation"] == "horizontal" and geo["ratio"] < 0.4
+    beat = {"id": "rivals", "graphic": {"component": "bar_chart", "props": {"bars": [{}, {}, {}]}}}
+    checks = {f.check for f in graphic_layout_findings(beat, m, 10.0)}
+    assert {"skinny_bars", "legibility"} <= checks
+
+    strip = _paper()
+    strip[60:100, 90:600] = 40
+    strip[500:560, 100:1800] = 60                     # a thin timeline strip across the middle
+    beat = {"id": "y1981", "graphic": {"component": "timeline", "props": {}}}
+    f = graphic_layout_findings(beat, layout_metrics(strip, [("Title", (90, 60, 510, 40))]), 5.0)
+    assert [x.check for x in f] == ["graphic_fill"]
+
+    full = _paper()
+    full[60:100, 90:600] = 40
+    for k in range(3):                                # fat bars filling the frame
+        full[250 + 250 * k:430 + 250 * k, 300:1200 + 200 * k] = (40, 130, 217)
+    beat = {"id": "ok", "graphic": {"component": "bar_chart", "props": {"bars": [{}, {}, {}]}}}
+    assert graphic_layout_findings(beat, layout_metrics(full, [("Title", (90, 60, 510, 40))]), 1.0) == []
+
+
+def test_blank_entry_flags_cards_that_start_empty():
+    slow = [(0.0, 0.0), (0.1, 0.0), (0.3, 0.002), (0.5, 0.004), (1.0, 0.01), (1.5, 0.03)]
+    f = blank_entry("sales", slow, 0.05, 59.0)
+    assert f and f[0].severity == "major" and f[0].data["t_half"] == 1.5
+    pop = [(0.0, 0.0), (0.1, 0.04), (0.3, 0.05), (0.5, 0.05)]
+    assert blank_entry("number", pop, 0.05, 6.7) == []
+
+
+def test_document_hold_needs_a_still_stretch_after_the_highlight():
+    fps = 30
+    moving = np.full(150, 6.0)
+    moving[100:130] = 0.2                             # a 1 s pause only
+    f = document_hold("swept", moving, fps, 120.0)
+    assert f and f[0].data["still_s"] < 1.5
+    held = np.full(150, 6.0)
+    held[60:120] = 0.3
+    held[90] = 3.0                                    # a one-frame blip does not break the hold
+    assert document_hold("swept", held, fps, 120.0) == []
+    assert document_hold("swept", held, fps, 120.0, after=3.0)  # the hold is before the highlight
+
+
+def test_motion_artifacts_catch_a_mid_clip_jump_and_pass_a_smooth_pan():
+    rng = np.random.default_rng(1)
+    base = (rng.random((180, 420)) * 255).astype(np.uint8)
+    import cv2
+    base = cv2.GaussianBlur(base, (0, 0), 3)
+    pan = np.stack([base[:, i:i + 320] for i in range(0, 80)])
+    d = np.abs(np.diff(pan.astype(np.int16), axis=0)).mean((1, 2))
+    assert [f for f in motion_artifacts("pan", pan, d, 30, 0.0) if "sudden" in f.detail] == []
+    jump = pan.copy()
+    jump[40:] = np.roll(pan[40:], 90, axis=2)[:, ::-1]  # the scene changes shape mid-clip
+    d = np.abs(np.diff(jump.astype(np.int16), axis=0)).mean((1, 2))
+    f = motion_artifacts("melt", jump, d, 30, 10.0)
+    assert any("sudden" in x.detail for x in f)
+
+
+def test_script_vs_words_reports_skipped_and_added_lines():
+    words = [(w, i * 0.3, i * 0.3 + 0.2) for i, w in enumerate("united sold the trip then the banks showed up".split())]
+    script = "United sold the trip. When the trips stopped, it borrowed. Then the banks showed up."
+    f = script_vs_words(script, words)
+    assert any(x.severity == "major" and "trips stopped" in x.detail for x in f)
+    assert script_vs_words("United sold the trip. Then the banks showed up.", words) == []
+
+
+def test_findings_keep_the_old_positional_shape():
+    f = Finding("too_short", 1.0, "x", "y")
+    assert (f.check, f.at, f.detail, f.fix, f.severity) == ("too_short", 1.0, "x", "y", "major")

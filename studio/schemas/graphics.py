@@ -60,7 +60,9 @@ class BigNumberProps(_Props):
 
 class Bar(_Props):
     label: str
-    value: Num = Field(ge=0)
+    # v2.4: negative values are allowed (a drop hangs below / left of the baseline); plans written
+    # before 2.4 (all values >= 0) validate unchanged
+    value: Num = Field(description="the bar's value; negative values hang from the baseline (a fall, a loss)")
     highlight: bool = False
     color: Tone | None = None
 

@@ -9,13 +9,16 @@ import {
   decimalsOf,
   easeInOut,
   easeOut,
+  estLines,
+  estWidth,
   formatNumber,
+  luminance,
   num,
   progress,
   str,
   toneColor,
 } from './common';
-import {ChartHeader} from './Header';
+import {ChartHeader, headerBottom} from './Header';
 import {countEase, countWindow, useSync} from './sync';
 import {useTheme} from './theme';
 
@@ -78,7 +81,7 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
       ? formatNumber(v * (pop ? 1 : t), dec, str(s.prefix), str(s.suffix))
       : str(s.display ?? s.value);
     const finalShown = numeric(s) ? formatNumber(v, dec, str(s.prefix), str(s.suffix)) : shown;
-    const fontSize = (finalShown.length > 8 ? 130 : 200) * u;
+    const fontSize = (finalShown.length > 8 ? 160 : 220) * u;
     const barW = bothNumeric ? (560 * Math.abs(v)) / maxV : 0;
     return (
       <div
@@ -93,7 +96,7 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
           textAlign: 'center',
         }}
       >
-        <Kicker text={str(s.label)} delay={delay} color={color} style={{fontSize: 26 * u, whiteSpace: 'normal'}} />
+        <Kicker text={str(s.label)} delay={delay} color={color} style={{fontSize: 32 * u, whiteSpace: 'normal'}} />
         <Rise delay={delay + 2} distance={20}>
           <div
             style={{
@@ -141,10 +144,10 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
             <div
               style={{
                 fontFamily: type.body,
-                fontSize: 28 * u,
-                lineHeight: 1.4,
+                fontSize: 36 * u,
+                lineHeight: 1.35,
                 color: palette.muted,
-                maxWidth: 560 * u,
+                maxWidth: 640 * u,
                 textWrap: 'balance',
               }}
             >
@@ -155,6 +158,8 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
       </div>
     );
   };
+
+  if (bothNumeric) return <RatioComparison props={props} duration={duration} />;
 
   const vsP = progress(frame, 10, 16);
   const verdictDelay = sync.all('land').length
@@ -208,9 +213,9 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
                 style={{
                   display: 'inline-block',
                   fontFamily: type.heading,
-                  fontSize: 52 * u,
+                  fontSize: 60 * u,
                   color: palette.text,
-                  maxWidth: 1300 * u,
+                  maxWidth: 1500 * u,
                   lineHeight: 1.3,
                   textWrap: 'balance',
                 }}
@@ -222,6 +227,186 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
         ) : null}
       </AbsoluteFill>
       <SourceNote text={props.source} />
+    </Backdrop>
+  );
+};
+
+/**
+ * v2.4: two numeric sides drawn as the ratio itself: two thick bars on one scale that fill the width,
+ * the figures set large inside (or just past) the bar ends, labels above, captions below, and the
+ * verdict as a closing line. Labels and empty tracks are on screen from frame 0; the bars grow (and
+ * a `pop` figure lands) on the default stagger or on the `land` syncs.
+ */
+const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({props, duration}) => {
+  const {palette, type, u, fps, bottom, g} = useTheme();
+  const frame = useCurrentFrame();
+  const sync = useSync();
+  const sides: Array<[ComparisonSide, 'left' | 'right']> = [
+    [props.left ?? {label: ''}, 'left'],
+    [props.right ?? {label: ''}, 'right'],
+  ];
+  const maxV = Math.max(...sides.map(([s]) => Math.abs(num(s.value))), 1e-9);
+  const pop = props.count === 'pop';
+  const countDur = Math.min(1.4 * fps, Math.max(14, duration * 0.35));
+  const win = (delay: number, which: 'left' | 'right') => countWindow(delay, countDur, sync.frameOf('land', which));
+
+  // colours: explicit tones win; otherwise left = accent_2, right = accent, never the same twice
+  const explicit = sides.map(([s]) => (s.tone ? toneColor(palette, s.tone, palette.accent) : null));
+  const colours = sides.map(([, w], i) => explicit[i] ?? (w === 'left' ? palette.accent_2 : palette.accent));
+  if (colours[0] === colours[1]) {
+    const k = explicit[1] && !explicit[0] ? 0 : 1;
+    colours[k] = alpha(palette.text, 0.34);
+  }
+
+  const L = 140;
+  const R = 1780;
+  const hasHeader = Boolean(props.title || props.subtitle || props.kicker);
+  const headerY = hasHeader ? headerBottom(props) + 40 : 80;
+  const labelSize = 46;
+  const capSize = 34;
+  const anyCaption = sides.some(([s]) => Boolean(s.caption));
+  const verdictSize = 60;
+  const verdictH = props.verdict ? 36 + estLines(props.verdict, verdictSize, 1640, 'serif') * verdictSize * 1.2 : 0;
+  const avail = bottom - 10 - headerY - verdictH;
+  const rowFixed = labelSize * 1.2 + 14 + (anyCaption ? 14 + capSize * 1.3 : 0);
+  const rowGap = 54;
+  const T = Math.max(90, Math.min(170, (avail - rowGap - 2 * rowFixed) / 2));
+  const rowH = rowFixed + T;
+  const blockH = 2 * rowH + rowGap + verdictH;
+  const y0 = headerY + Math.max(0, (bottom - 10 - headerY - blockH) / 2);
+  const V = Math.min(132, T * 0.8);
+  const labelIn = progress(frame, 0, 6, easeOut);
+
+  return (
+    <Backdrop duration={duration}>
+      <ChartHeader kicker={props.kicker} title={props.title} subtitle={props.subtitle} />
+      <AbsoluteFill>
+        {sides.map(([s, which], i) => {
+          const [c0, c1] = win(2 + i * 5, which);
+          const synced = sync.frameOf('land', which) !== undefined;
+          const t = progress(frame, c0, c1 - c0, synced ? countEase(true) : easeOut);
+          const popAt = synced ? c1 - 6 : c0 + 2;
+          const popIn = progress(frame, popAt, 6, easeOut);
+          const v = num(s.value);
+          const dec = s.decimals ?? decimalsOf(v);
+          const fin = formatNumber(v, dec, str(s.prefix), str(s.suffix));
+          const shown = formatNumber(v * (pop ? 1 : t), dec, str(s.prefix), str(s.suffix));
+          const W = ((R - L) * Math.abs(v)) / maxV;
+          const valueW = estWidth(fin, V) + 70;
+          const inside = W >= valueW;
+          const top = y0 + i * (rowH + rowGap);
+          const barTop = top + labelSize * 1.2 + 14;
+          const c = colours[i];
+          const onBar = c.startsWith('#') && luminance(c) <= 0.45 ? palette.background : palette.text;
+          const figOpacity = pop ? popIn : Math.min(1, t * 3);
+          return (
+            <React.Fragment key={which}>
+              <div
+                style={{
+                  position: 'absolute',
+                  left: L * u,
+                  top: top * u,
+                  width: (R - L) * u,
+                  fontFamily: type.body,
+                  fontSize: labelSize * u,
+                  fontWeight: 700,
+                  lineHeight: 1.2,
+                  color: palette.text,
+                  whiteSpace: 'nowrap',
+                  opacity: labelIn,
+                }}
+              >
+                {str(s.label)}
+              </div>
+              {/* track: the full scale, so the shorter bar reads as a share of the longer one */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: L * u,
+                  top: barTop * u,
+                  width: (R - L) * u * progress(frame, 0, 10, easeOut),
+                  height: T * u,
+                  background: alpha(palette.text, 0.06),
+                  borderRadius: 4 * u * g.radius,
+                }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  left: L * u,
+                  top: barTop * u,
+                  width: W * t * u,
+                  height: T * u,
+                  background: c,
+                  borderRadius: 4 * u * g.radius,
+                  boxShadow: `0 ${8 * u}px ${24 * u}px ${alpha('#000000', 0.12)}`,
+                }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  ...(inside ? {right: (1920 - (L + W * t) + 34) * u} : {left: (L + W * t + 26) * u}),
+                  top: barTop * u,
+                  height: T * u,
+                  display: 'flex',
+                  alignItems: 'center',
+                  fontFamily: type.numeric,
+                  fontVariantNumeric: 'tabular-nums',
+                  fontSize: V * u,
+                  fontWeight: 700,
+                  letterSpacing: '-0.03em',
+                  lineHeight: 1,
+                  color: inside ? onBar : palette.text,
+                  opacity: figOpacity,
+                  transform: pop ? `scale(${0.92 + 0.08 * popIn})` : undefined,
+                  transformOrigin: inside ? 'right center' : 'left center',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {shown}
+              </div>
+              {s.caption ? (
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: L * u,
+                    top: (barTop + T + 14) * u,
+                    width: (R - L) * u,
+                    fontFamily: type.body,
+                    fontSize: capSize * u,
+                    lineHeight: 1.3,
+                    color: palette.muted,
+                    whiteSpace: 'nowrap',
+                    opacity: progress(frame, 4, 8, easeOut),
+                  }}
+                >
+                  {s.caption}
+                </div>
+              ) : null}
+            </React.Fragment>
+          );
+        })}
+        {props.verdict ? (
+          <div style={{position: 'absolute', left: L * u, width: (R - L) * u, top: (y0 + 2 * rowH + rowGap + 36) * u}}>
+            <Rise delay={sync.all('land').length ? Math.max(win(2, 'left')[1], win(7, 'right')[1]) + 4 : 7 + countDur + 4} distance={16}>
+              <div
+                style={{
+                  fontFamily: type.heading,
+                  fontWeight: type.heading_weight ?? 400,
+                  letterSpacing: type.heading_tracking ?? '-0.01em',
+                  fontSize: verdictSize * u,
+                  lineHeight: 1.2,
+                  color: palette.text,
+                  textWrap: 'balance',
+                }}
+              >
+                {props.verdict}
+              </div>
+            </Rise>
+          </div>
+        ) : null}
+      </AbsoluteFill>
+      <SourceNote text={props.source} delay={8} />
     </Backdrop>
   );
 };

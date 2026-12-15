@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {interpolate, useCurrentFrame} from 'remotion';
 import {
   Backdrop,
   Kicker,
@@ -8,7 +8,12 @@ import {
   PenMark,
   SourceNote,
   decimalsOf,
+  easeOut,
+  estLines,
+  estWidth,
   formatNumber,
+  progress,
+  useQuick,
   num,
   str,
   toneColor,
@@ -40,7 +45,8 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
   props,
   duration,
 }) => {
-  const {palette, type, u, fps} = useTheme();
+  const {palette, type, u, fps, bottom} = useTheme();
+  const pop = props.count === 'pop';
   const frame = useCurrentFrame();
   const value = num(props.value);
   const from = num(props.from, 0);
@@ -50,7 +56,7 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
   // Count-up: ~45% of the beat, between 0.8s and 2s, expo ease-out so it lands softly.
   // v1.1: with a `land` sync the count ends exactly on that frame.
   const sync = useSync();
-  const [start, end] = countWindow(6, Math.min(2 * fps, Math.max(0.8 * fps, duration * 0.45)), sync.frameOf('land'));
+  const [start, end] = countWindow(2, Math.min(2 * fps, Math.max(0.8 * fps, duration * 0.45)), sync.frameOf('land'));
   const countDur = end - start;
   const hit = sync.hit();
   const t = interpolate(frame, [start, end], [0, 1], {
@@ -58,7 +64,6 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
     extrapolateRight: 'clamp',
   });
   const eased = countEase(sync.frameOf('land') !== undefined)(t);
-  const pop = props.count === 'pop';
   const current = pop ? value : from + (value - from) * eased;
   // a pop lands right after the cut, or with a `land` sync in the 6 frames before the spoken word
   const popAt = sync.frameOf('land') !== undefined ? end - 6 : start;
@@ -71,59 +76,87 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
 
   const text = formatNumber(current, decimals, str(props.prefix), str(props.suffix));
   const finalText = formatNumber(value, decimals, str(props.prefix), str(props.suffix));
-  const fontSize = (finalText.length > 9 ? 210 : finalText.length > 6 ? 270 : 330) * u;
+  // v2.4: the figure is fitted to the frame (cap height >= ~300 px at 1080p), not picked from a
+  // 3-step table, and the stack shrinks only if it would not fit above the caption zone.
+  const hasCtx = Boolean(props.context);
+  const labelSize = 62;
+  const labelLines = Math.min(2, estLines(str(props.label), labelSize, 1500, 'serif'));
+  const ctxH = hasCtx ? 18 + estLines(str(props.context), 36, 1300, 'sans') * 36 * 1.4 : 0;
+  const kickH = props.kicker ? 30 * 1.2 + 10 : 0;
+  const otherH = kickH + 64 + labelLines * labelSize * 1.15 + ctxH;
+  const avail = bottom - 50 - 40;
+  const fit = 1640 / Math.max(1, estWidth(finalText, 1) * 0.97);
+  const sizeRef = Math.max(220, Math.min(470, fit, (avail - otherH) / 1.02));
+  const fontSize = sizeRef * u;
+  const quick = useQuick(0, 7);
+  const numIn = pop ? popIn : progress(frame, start, 6, easeOut);
 
   return (
     <Backdrop duration={duration} lift={{x: 50, y: 46}}>
-      <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', textAlign: 'center'}}>
-        {props.kicker ? <Kicker text={props.kicker} delay={0} /> : null}
-        <Rise delay={2} distance={18}>
-          <div
-            style={{
-              position: 'relative',
-              fontFamily: type.numeric,
-              fontSize,
-              fontWeight: 600,
-              letterSpacing: '-0.035em',
-              lineHeight: 1,
-              color,
-              fontVariantNumeric: 'tabular-nums',
-              marginTop: 26 * u,
-              textShadow: `0 0 ${60 * u * landed}px ${color}33`,
-              transform: `scale(${1 + 0.035 * hit + 0.03 * landPop(frame, end)})`,
-            }}
-          >
-            {/* Invisible final value reserves the width so the counter never jitters. */}
-            <PenMark kind="underline" delay={end + 4} note={props.pen_note} noteSize={56}>
-              <span style={{visibility: 'hidden'}}>{finalText}</span>
-              <span style={{position: 'absolute', left: 0, right: 0, top: 0, opacity: popIn, transform: `scale(${0.9 + 0.1 * popIn})`}}>{text}</span>
-            </PenMark>
-          </div>
-        </Rise>
-        <Rule width={84} delay={14} origin="center" color={palette.muted} thickness={2} style={{margin: `${34 * u}px 0 ${30 * u}px`, opacity: 0.6}} />
-        <Rise delay={12}>
-          <div
-            style={{
-              fontFamily: type.heading,
-              fontSize: 58 * u,
-              lineHeight: 1.2,
-              color: palette.text,
-              maxWidth: 1200 * u,
-              textWrap: 'balance',
-            }}
-          >
-            {str(props.label)}
-          </div>
-        </Rise>
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: 40 * u,
+          height: (avail + 10) * u,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+          textAlign: 'center',
+        }}
+      >
+        {props.kicker ? <Kicker text={props.kicker} delay={0} quick /> : null}
+        <div
+          style={{
+            position: 'relative',
+            fontFamily: type.numeric,
+            fontSize,
+            fontWeight: 700,
+            letterSpacing: '-0.035em',
+            lineHeight: 1.02,
+            color,
+            fontVariantNumeric: 'tabular-nums',
+            marginTop: 6 * u,
+            textShadow: `0 0 ${60 * u * landed}px ${color}33`,
+            opacity: numIn,
+            transform: `translateY(${(1 - numIn) * 14 * u}px) scale(${(pop ? 0.94 + 0.06 * popIn : 1) + 0.035 * hit + 0.03 * landPop(frame, end)})`,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {/* Invisible final value reserves the width so the counter never jitters. */}
+          <PenMark kind="underline" delay={end + 4} note={props.pen_note} noteSize={56}>
+            <span style={{visibility: 'hidden'}}>{finalText}</span>
+            <span style={{position: 'absolute', left: 0, right: 0, top: 0}}>{text}</span>
+          </PenMark>
+        </div>
+        <Rule width={140} delay={0} origin="center" color={color} thickness={5} style={{margin: `${18 * u}px 0 ${26 * u}px`}} />
+        <div
+          style={{
+            fontFamily: type.heading,
+            fontSize: labelSize * u,
+            fontWeight: type.heading_weight ?? 400,
+            letterSpacing: type.heading_tracking ?? '-0.01em',
+            lineHeight: 1.15,
+            color: palette.text,
+            maxWidth: 1500 * u,
+            textWrap: 'balance',
+            opacity: quick,
+            transform: `translateY(${(1 - quick) * 12 * u}px)`,
+          }}
+        >
+          {str(props.label)}
+        </div>
         {props.context ? (
-          <Rise delay={20} style={{marginTop: 22 * u}}>
+          <Rise delay={6} style={{marginTop: 18 * u}}>
             <div
               style={{
                 fontFamily: type.body,
-                fontSize: 32 * u,
+                fontSize: 36 * u,
                 color: palette.muted,
-                maxWidth: 1000 * u,
-                lineHeight: 1.45,
+                maxWidth: 1300 * u,
+                lineHeight: 1.4,
                 textWrap: 'balance',
               }}
             >
@@ -131,8 +164,8 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
             </div>
           </Rise>
         ) : null}
-      </AbsoluteFill>
-      <SourceNote text={props.source} />
+      </div>
+      <SourceNote text={props.source} delay={8} />
     </Backdrop>
   );
 };

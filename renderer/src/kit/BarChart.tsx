@@ -7,13 +7,15 @@ import {
   alpha,
   decimalsOf,
   easeOut,
+  estLines,
+  estWidth,
   formatNumber,
   num,
   progress,
   str,
   toneColor,
 } from './common';
-import {ChartHeader} from './Header';
+import {ChartHeader, HEADER, headerBottom} from './Header';
 import {useTheme} from './theme';
 import {useSync} from './sync';
 
@@ -35,89 +37,150 @@ export type BarChartProps = {
   count?: 'roll' | 'pop';
 };
 
+/**
+ * v2.4 bar chart, rebuilt to fill the frame:
+ *  - the plot starts right under the header (measured), not at a fixed line;
+ *  - horizontal, up to 5 bars: each label sits above its bar, so bars run from the left margin
+ *    almost to the right edge, 90-170 px thick, values 56-96 px at the tip;
+ *  - horizontal, 6+ bars: labels in a left column, bars ~64% of the row;
+ *  - vertical: columns 180-360 px wide, values 56-110 px;
+ *  - negative values hang from the baseline (left in horizontal, below in vertical). A legacy
+ *    `value_prefix: "-"` with non-negative values is read as negative values;
+ *  - labels and the baseline are on screen from frame 0, bars start growing at frame 2.
+ */
 export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({props, duration}) => {
   const {palette, type, u, fps, bottom, g} = useTheme();
   const frame = useCurrentFrame();
-  const bars: Bar[] = (Array.isArray(props.bars) ? props.bars : []).slice(0, 12).map((b) => ({
+  let prefix = str(props.value_prefix);
+  const raw = (Array.isArray(props.bars) ? props.bars : []).slice(0, 12).map((b) => ({
     label: str(b?.label),
-    value: Math.max(0, num(b?.value)),
+    value: num(b?.value),
     highlight: Boolean(b?.highlight),
     color: b?.color,
   }));
+  // legacy: "-" written as a prefix on positive values meant a drop; draw it as one
+  const legacyNeg = /^[-−]$/.test(prefix.trim()) && raw.every((b) => b.value >= 0);
+  if (legacyNeg) prefix = '';
+  const bars: Bar[] = raw.map((b) => ({...b, value: legacyNeg ? -b.value : b.value}));
   const n = Math.max(1, bars.length);
   const anyHighlight = bars.some((b) => b.highlight);
-  const max = Math.max(num(props.max, 0), ...bars.map((b) => b.value), 1e-9);
-  const decimals = props.decimals ?? Math.max(0, ...bars.map((b) => decimalsOf(b.value)));
-  const prefix = str(props.value_prefix);
+  const anyNeg = bars.some((b) => b.value < 0);
+  const allNeg = anyNeg && bars.every((b) => b.value <= 0);
+  const given = Math.abs(num(props.max, 0));
+  const posMax = allNeg ? 0 : Math.max(given, ...bars.map((b) => b.value), 0);
+  const negMin = Math.min(allNeg ? -given : 0, ...bars.map((b) => b.value), 0);
+  const span = Math.max(posMax - negMin, 1e-9);
+  const decimals = props.decimals ?? Math.max(0, ...bars.map((b) => decimalsOf(Math.abs(b.value))));
   const suffix = str(props.value_suffix);
   const vertical = props.orientation === 'vertical';
-  const hasHeader = Boolean(props.title || props.subtitle || props.kicker);
+  const fmt = (v: number) => formatNumber(v, decimals, prefix, suffix);
+  const pop = props.count === 'pop';
 
-  // Timing: bars start after the header, staggered; all finished by ~65% of the beat.
-  const first = hasHeader ? 12 : 4;
-  const growDur = Math.min(1.1 * fps, Math.max(14, duration * 0.3));
-  const stagger = Math.min(7, Math.max(2, (duration * 0.65 - first - growDur) / n));
-  // v2.3: a `reveal` sync targeted at a bar's index starts that bar on the spoken word; bars
-  // without one keep the stagger
+  // Timing: bars start almost at once (the labels are already up), staggered; done by ~60%.
+  const first = 2;
+  const growDur = Math.min(0.9 * fps, Math.max(12, duration * 0.25));
+  const stagger = Math.min(7, Math.max(2, (duration * 0.6 - first - growDur) / n));
+  // v2.3: a `reveal` sync targeted at a bar's index starts that bar on the spoken word
   const sync = useSync();
   const startOf = (i: number) => sync.targetFrame('reveal', i) ?? first + i * stagger;
+  // labels and the baseline: readable by frame 3
+  const labelIn = progress(frame, 0, 6, easeOut);
+  const axisIn = progress(frame, 0, 10, easeOut);
 
   const colorFor = (b: Bar) =>
     b.color
       ? toneColor(palette, b.color, palette.accent)
-      : !anyHighlight || b.highlight
-        ? palette.accent
-        : alpha(palette.muted, 0.38);
+      : anyHighlight
+        ? b.highlight
+          ? palette.accent
+          : alpha(palette.text, 0.3)
+        : b.value < 0
+          ? palette.negative
+          : palette.accent;
+  const isStrong = (b: Bar) => !anyHighlight || Boolean(b.highlight);
+  const valueOpacity = (p: number) => (pop ? Math.max(0, p * 2.5 - 1.5) : Math.min(1, p * 1.6));
+  const shown = (b: Bar, p: number) => fmt(b.value * (pop ? 1 : p));
 
-  // Plot area (1920x1080 reference units).
-  const top = hasHeader ? 330 : 170;
+  const top = headerBottom(props) + (props.title || props.kicker ? 64 : 100);
+  const plotBottom = bottom - 6;
+  const L = HEADER.left;
+  const R = 1800;
 
   if (!vertical) {
-    const labelW = 380;
-    const x0 = 140 + labelW + 30;
-    const x1 = 1600;
-    const rowH = (bottom - top) / n;
-    const barH = Math.min(58, rowH * 0.56);
+    const stacked = n <= 5;
+    // rows share the height so the last bar ends on the plot floor (no dead band under the chart)
+    const rowH0 = (plotBottom - top) / n;
+    const gap0 = stacked ? Math.max(36, rowH0 * 0.2) : rowH0 * 0.3;
+    const rowH = n > 1 ? (plotBottom - top + gap0) / n : rowH0;
+    // label / bar / value sizes scale with the room each row has
+    const labelSize = stacked ? Math.max(40, Math.min(46, rowH * 0.2)) : Math.max(32, Math.min(42, rowH * 0.34));
+    const labelBlock = stacked ? labelSize * 1.15 + 10 : 0;
+    const T = Math.max(stacked ? 60 : 28, Math.min(stacked ? 170 : 110, rowH - labelBlock - gap0));
+    const V = Math.max(stacked ? 56 : 40, Math.min(stacked ? 96 : 64, T * 0.66));
+    const labelW = stacked
+      ? 0
+      : // one line when the longest label fits in 460 px, else it wraps to two lines in 460 px
+        Math.min(460, Math.max(...bars.map((b) => estWidth(b.label, labelSize, 'sans') * 1.04)) + 30);
+    const valueW = Math.max(...bars.map((b) => estWidth(fmt(b.value), V))) + 28;
+    // value room on whichever side bars grow towards
+    const x0 = L + labelW + (anyNeg ? valueW : 0);
+    const x1 = R - (allNeg ? 0 : valueW);
+    const scale = (x1 - x0) / span;
+    const baseX = x0 - negMin * scale;
     return (
       <Backdrop duration={duration}>
         <ChartHeader kicker={props.kicker} title={props.title} subtitle={props.subtitle} />
         <AbsoluteFill>
-          {/* baseline */}
           <div
             style={{
               position: 'absolute',
-              left: (x0 - 1) * u,
-              top: (top - 10) * u,
-              width: 2 * u,
-              height: (bottom - top + 10) * u * progress(frame, first - 6, 18),
-              background: alpha(palette.text, 0.35),
+              left: (baseX - 1.5) * u,
+              top: (top - 8) * u,
+              width: 3 * u,
+              height: (rowH * (n - 1) + (stacked ? labelBlock : (rowH - T) / 2) + T - (stacked ? 0 : 0) + 16) * u * axisIn,
+              background: alpha(palette.text, 0.55),
             }}
           />
           {bars.map((b, i) => {
             const p = progress(frame, startOf(i), growDur, easeOut);
-            const cy = top + rowH * (i + 0.5);
-            const w = ((x1 - x0) * b.value) / max;
+            const rowTop = top + rowH * i;
+            const barTop = stacked ? rowTop + labelBlock : rowTop + (rowH - T) / 2;
+            const w = Math.abs(b.value) * scale;
+            const neg = b.value < 0;
             const c = colorFor(b);
-            const strong = !anyHighlight || b.highlight;
+            const strong = isStrong(b);
+            const barLeft = neg ? baseX - w * p : baseX;
+            const tipX = neg ? baseX - w * p : baseX + w * p;
+            const value = shown(b, p);
+            const valueEl = b.highlight ? (
+              <PenMark kind="circle" delay={startOf(i) + growDur + 2} seed={i + 11} note={props.pen_note}
+                noteSide={tipX + estWidth(value, V) + 60 + (props.pen_note?.length ?? 0) * 22 > 1860 ? 'below' : 'right'}>
+                {value}
+              </PenMark>
+            ) : (
+              value
+            );
             return (
               <React.Fragment key={i}>
                 <div
                   style={{
                     position: 'absolute',
-                    left: 140 * u,
-                    width: labelW * u,
-                    top: (cy - 30) * u,
-                    height: 60 * u,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'flex-end',
-                    textAlign: 'right',
+                    ...(stacked
+                      ? // the label sits over its bar, starting at the baseline (ending there for a drop)
+                        neg
+                        ? {right: (1920 - baseX + 22) * u, top: rowTop * u, width: (baseX - L) * u, textAlign: 'right'}
+                        : {left: (baseX + 22) * u, top: rowTop * u, width: (R - baseX - 22) * u}
+                      : {left: L * u, width: (labelW - 24) * u, top: (barTop + T / 2 - labelSize * 1.2) * u,
+                        height: labelSize * 2.4 * u, display: 'flex', alignItems: 'center', justifyContent: 'flex-end',
+                        textAlign: 'right'}),
                     fontFamily: type.body,
-                    fontSize: 30 * u,
-                    fontWeight: strong ? 600 : 400,
-                    color: strong ? palette.text : palette.muted,
-                    opacity: Math.min(1, p * 2),
-                    lineHeight: 1.1,
+                    fontSize: labelSize * u,
+                    fontWeight: strong ? 700 : 500,
+                    lineHeight: 1.15,
+                    color: strong ? palette.text : alpha(palette.text, 0.62),
+                    opacity: labelIn,
+                    whiteSpace: stacked ? 'nowrap' : undefined,
+                    textWrap: 'balance',
                   }}
                 >
                   {b.label}
@@ -125,57 +188,59 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                 <div
                   style={{
                     position: 'absolute',
-                    left: x0 * u,
-                    top: (cy - barH / 2) * u,
-                    height: barH * u,
+                    left: barLeft * u,
+                    top: barTop * u,
+                    height: T * u,
                     width: Math.max(0, w * p) * u,
                     background: c,
-                    borderRadius: `0 ${3 * u * g.radius}px ${3 * u * g.radius}px 0`,
-                    boxShadow: strong ? `0 ${10 * u}px ${30 * u}px ${alpha('#000000', 0.35)}` : undefined,
+                    borderRadius: neg
+                      ? `${4 * u * g.radius}px 0 0 ${4 * u * g.radius}px`
+                      : `0 ${4 * u * g.radius}px ${4 * u * g.radius}px 0`,
+                    boxShadow: strong ? `0 ${8 * u}px ${24 * u}px ${alpha('#000000', 0.12)}` : undefined,
                   }}
                 />
                 <div
                   style={{
                     position: 'absolute',
-                    left: (x0 + w * p + 18) * u,
-                    top: (cy - 30) * u,
-                    height: 60 * u,
+                    ...(neg ? {right: (1920 - tipX + 20) * u} : {left: (tipX + 20) * u}),
+                    top: (barTop + T / 2 - V * 0.62) * u,
+                    height: V * 1.24 * u,
                     display: 'flex',
                     alignItems: 'center',
                     fontFamily: type.numeric,
                     fontVariantNumeric: 'tabular-nums',
-                    fontSize: 32 * u,
-                    fontWeight: 600,
-                    color: strong ? palette.text : palette.muted,
-                    opacity: props.count === 'pop' ? Math.max(0, p * 2.5 - 1.5) : Math.min(1, p * 1.6),
+                    fontSize: V * u,
+                    fontWeight: 700,
+                    letterSpacing: '-0.02em',
+                    color: strong ? (b.highlight ? c : palette.text) : alpha(palette.text, 0.62),
+                    opacity: valueOpacity(p),
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {b.highlight ? (
-                    <PenMark kind="circle" delay={startOf(i) + growDur + 2} seed={i + 11} note={props.pen_note}
-                      noteSide={x0 + w + 260 + (props.pen_note?.length ?? 0) * 20 > 1840 ? 'below' : 'right'}>
-                      {formatNumber(b.value * (props.count === 'pop' ? 1 : p), decimals, prefix, suffix)}
-                    </PenMark>
-                  ) : (
-                    formatNumber(b.value * (props.count === 'pop' ? 1 : p), decimals, prefix, suffix)
-                  )}
+                  {valueEl}
                 </div>
               </React.Fragment>
             );
           })}
         </AbsoluteFill>
-        <SourceNote text={props.source} />
+        <SourceNote text={props.source} delay={6} />
       </Backdrop>
     );
   }
 
   // Vertical columns.
-  const left = 160;
-  const right = 1760;
-  const base = bottom - 70;
-  const colW = (right - left) / n;
-  const barW = Math.min(150, colW * 0.56);
-  const maxH = base - top - 60;
+  const colW = (R - L) / n;
+  const barW = Math.max(Math.min(180, colW * 0.8), Math.min(360, colW * 0.6));
+  const V = Math.max(56, Math.min(110, barW * 0.34, (colW - 30) / Math.max(3, ...bars.map((b) => fmt(b.value).length)) * 1.55));
+  const labelSize = Math.max(34, Math.min(46, colW * 0.09));
+  const labelLines = Math.max(1, ...bars.map((b) => estLines(b.label, labelSize, colW - 24)));
+  const labelZone = labelSize * 1.2 * labelLines + 26;
+  const valueZone = V * 1.15 + 18;
+  const mixed = posMax > 0 && negMin < 0;
+  const topReserve = posMax > 0 ? valueZone : labelZone;
+  const botReserve = mixed ? Math.max(valueZone, labelZone) : negMin < 0 ? valueZone : labelZone;
+  const scale = (plotBottom - top - topReserve - botReserve) / span;
+  const base = top + topReserve + posMax * scale;
   return (
     <Backdrop duration={duration}>
       <ChartHeader kicker={props.kicker} title={props.title} subtitle={props.subtitle} />
@@ -183,30 +248,35 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
         <div
           style={{
             position: 'absolute',
-            left: (left - 20) * u,
-            top: base * u,
-            height: 2 * u,
-            width: (right - left + 40) * u * progress(frame, first - 6, 18),
-            background: alpha(palette.text, 0.35),
+            left: (L - 10) * u,
+            top: (base - 1.5) * u,
+            height: 3 * u,
+            width: (R - L + 20) * u * axisIn,
+            background: alpha(palette.text, 0.55),
           }}
         />
         {bars.map((b, i) => {
           const p = progress(frame, startOf(i), growDur, easeOut);
-          const cx = left + colW * (i + 0.5);
-          const h = (maxH * b.value) / max;
+          const cx = L + colW * (i + 0.5);
+          const h = Math.abs(b.value) * scale;
+          const neg = b.value < 0;
           const c = colorFor(b);
-          const strong = !anyHighlight || b.highlight;
+          const strong = isStrong(b);
+          const tipY = neg ? base + h * p : base - h * p;
           return (
             <React.Fragment key={i}>
               <div
                 style={{
                   position: 'absolute',
                   left: (cx - barW / 2) * u,
-                  top: (base - h * p) * u,
+                  top: (neg ? base : tipY) * u,
                   width: barW * u,
                   height: h * p * u,
                   background: c,
-                  borderRadius: `${3 * u * g.radius}px ${3 * u * g.radius}px 0 0`,
+                  borderRadius: neg
+                    ? `0 0 ${4 * u * g.radius}px ${4 * u * g.radius}px`
+                    : `${4 * u * g.radius}px ${4 * u * g.radius}px 0 0`,
+                  boxShadow: strong ? `0 ${8 * u}px ${24 * u}px ${alpha('#000000', 0.12)}` : undefined,
                 }}
               />
               <div
@@ -214,31 +284,36 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                   position: 'absolute',
                   left: (cx - colW / 2) * u,
                   width: colW * u,
-                  top: (base - h * p - 56) * u,
+                  top: (neg ? tipY + 12 : tipY - V * 1.15 - 8) * u,
+                  lineHeight: 1.15,
                   textAlign: 'center',
                   fontFamily: type.numeric,
                   fontVariantNumeric: 'tabular-nums',
-                  fontSize: 32 * u,
-                  fontWeight: 600,
-                  color: strong ? palette.text : palette.muted,
-                  opacity: props.count === 'pop' ? Math.max(0, p * 2.5 - 1.5) : Math.min(1, p * 1.6),
+                  fontSize: V * u,
+                  fontWeight: 700,
+                  letterSpacing: '-0.02em',
+                  color: strong ? (b.highlight ? c : palette.text) : alpha(palette.text, 0.62),
+                  opacity: valueOpacity(p),
+                  whiteSpace: 'nowrap',
                 }}
               >
-                {formatNumber(b.value * (props.count === 'pop' ? 1 : p), decimals, prefix, suffix)}
+                {shown(b, p)}
               </div>
               <div
                 style={{
                   position: 'absolute',
-                  left: (cx - colW / 2 + 6) * u,
-                  width: (colW - 12) * u,
-                  top: (base + 20) * u,
+                  left: (cx - colW / 2 + 12) * u,
+                  width: (colW - 24) * u,
+                  // the label sits on the other side of the baseline from its bar
+                  ...(neg ? {bottom: (1080 - base + 18) * u} : {top: (base + 18) * u}),
                   textAlign: 'center',
                   fontFamily: type.body,
-                  fontSize: 26 * u,
+                  fontSize: labelSize * u,
                   lineHeight: 1.2,
-                  fontWeight: strong ? 600 : 400,
-                  color: strong ? palette.text : palette.muted,
-                  opacity: Math.min(1, p * 2),
+                  fontWeight: strong ? 700 : 500,
+                  color: strong ? palette.text : alpha(palette.text, 0.62),
+                  opacity: labelIn,
+                  textWrap: 'balance',
                 }}
               >
                 {b.label}
@@ -247,7 +322,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
           );
         })}
       </AbsoluteFill>
-      <SourceNote text={props.source} />
+      <SourceNote text={props.source} delay={6} />
     </Backdrop>
   );
 };

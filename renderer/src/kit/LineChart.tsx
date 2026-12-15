@@ -9,6 +9,7 @@ import {
   alpha,
   decimalsOf,
   easeInOut,
+  estWidth,
   formatNumber,
   niceTicks,
   num,
@@ -19,7 +20,7 @@ import {
   toneColor,
   useSafeId,
 } from './common';
-import {ChartHeader} from './Header';
+import {ChartHeader, headerBottom} from './Header';
 import {useTheme} from './theme';
 
 export type LineSeries = {name?: string; points: number[]; color?: string};
@@ -80,16 +81,20 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
   const hasHeader = Boolean(props.title || props.subtitle || props.kicker);
 
   // Plot area in 1920x1080 viewBox units.
-  const X0 = 250;
-  const X1 = 1560;
-  const Y0 = hasHeader ? 340 : 160;
-  const Y1 = bottom - 80;
+  // v2.4: the plot starts under the (measured) header and runs nearly edge to edge; the right margin
+  // is just wide enough for the end labels.
+  const endW = Math.max(150, ...series.map((s) => estWidth(formatNumber(Math.max(...s.points), decimals, prefix, suffix), 60) + 50));
+  const tickW = Math.max(...ticks.map((t) => estWidth(formatNumber(t, tickDecimals, prefix, suffix), 36))) + 34;
+  const X0 = 140 + tickW;
+  const X1 = 1800 - endW;
+  const Y0 = hasHeader ? headerBottom(props) + 60 : 120;
+  const Y1 = bottom - 70;
   const xAt = (i: number) => X0 + ((X1 - X0) * i) / (count - 1);
   const yAt = (v: number) => Y1 - ((Y1 - Y0) * (v - yMin)) / (yMax - yMin || 1);
 
   // Timing.
-  const axisIn = progress(frame, 4, 20, easeInOut);
-  const drawStart = hasHeader ? 14 : 6;
+  const axisIn = progress(frame, 0, 10, easeInOut);
+  const drawStart = 3;
   const drawDur = Math.min(3.2 * fps, Math.max(20, duration * 0.58));
 
   const colorFor = (i: number, c?: string) =>
@@ -115,7 +120,7 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
   const labelY = new Map<number, number>();
   let lastY = -Infinity;
   for (const e of sorted) {
-    const y = Math.max(e.y, lastY + (series.length > 1 ? 78 : 0));
+    const y = Math.max(e.y, lastY + (series.length > 1 ? 104 : 0));
     labelY.set(e.i, y);
     lastY = y;
   }
@@ -148,7 +153,7 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
           {/* Gridlines + y labels */}
           {ticks.map((t, i) => {
             const y = yAt(t);
-            const p = progress(frame, 2 + i * 2, 22, easeInOut);
+            const p = progress(frame, i, 10, easeInOut);
             return (
               <g key={i} opacity={p}>
                 <line
@@ -156,15 +161,16 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
                   x2={X0 + (X1 - X0 + 40) * p}
                   y1={y}
                   y2={y}
-                  stroke={alpha(palette.text, i === 0 ? 0.35 : 0.09)}
-                  strokeWidth={i === 0 ? 2 : 1.5}
+                  stroke={alpha(palette.text, i === 0 ? 0.55 : 0.12)}
+                  strokeWidth={i === 0 ? 3 : 2}
                 />
                 <text
                   x={X0 - 24}
-                  y={y + 9}
+                  y={y + 12}
                   textAnchor="end"
                   fontFamily={type.numeric}
-                  fontSize={25}
+                  fontSize={36}
+                  fontWeight={600}
                   fill={palette.muted}
                   style={{fontVariantNumeric: 'tabular-nums'}}
                 >
@@ -179,10 +185,11 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
             <text
               key={i}
               x={xAt(i)}
-              y={Y1 + 50}
+              y={Y1 + 52}
               textAnchor="middle"
               fontFamily={type.body}
-              fontSize={25}
+              fontSize={36}
+              fontWeight={500}
               fill={palette.muted}
               opacity={axisIn}
             >
@@ -205,15 +212,15 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
                   y1={Y1}
                   y2={Y0 - 6 + (1 - p) * (Y1 - Y0)}
                   stroke={alpha(palette.text, 0.45)}
-                  strokeWidth={1.5}
-                  strokeDasharray="5 7"
+                  strokeWidth={3}
+                  strokeDasharray="8 10"
                 />
                 <text
                   x={x + 12}
-                  y={Y0 + 18}
+                  y={Y0 + 26}
                   fontFamily={type.body}
-                  fontSize={24}
-                  fontWeight={600}
+                  fontSize={34}
+                  fontWeight={700}
                   letterSpacing="0.04em"
                   fill={palette.text}
                 >
@@ -239,12 +246,12 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
                   d={pathFrom(part)}
                   fill="none"
                   stroke={c}
-                  strokeWidth={(i === 0 ? 6 : 4.5) * g.line}
+                  strokeWidth={(i === 0 ? 10 : 7) * g.line}
                   strokeLinejoin="round"
                   strokeLinecap="round"
                 />
-                <circle cx={head[0]} cy={head[1]} r={20} fill={c} opacity={0.18} />
-                <circle cx={head[0]} cy={head[1]} r={9 * Math.sqrt(g.line)} fill={c} stroke={palette.background} strokeWidth={3} />
+                <circle cx={head[0]} cy={head[1]} r={30} fill={c} opacity={0.18} />
+                <circle cx={head[0]} cy={head[1]} r={14 * Math.sqrt(g.line)} fill={c} stroke={palette.background} strokeWidth={4} />
               </g>
             );
           })}
@@ -260,10 +267,10 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
               <g key={e.i} opacity={o}>
                 <text
                   x={e.x + 30}
-                  y={ly + 12}
+                  y={ly + 18}
                   fontFamily={type.numeric}
-                  fontSize={38}
-                  fontWeight={600}
+                  fontSize={60}
+                  fontWeight={700}
                   fill={palette.text}
                   style={{fontVariantNumeric: 'tabular-nums'}}
                 >
@@ -272,11 +279,11 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
                 {s.name ? (
                   <text
                     x={e.x + 30}
-                    y={pen.on && e.i === 0 ? (ly < Y0 + 120 ? ly - 52 : ly + 84) : ly + 44}
+                    y={pen.on && e.i === 0 ? (ly < Y0 + 120 ? ly - 52 : ly + 100) : ly + 62}
                     fontFamily={type.body}
-                    fontSize={22}
-                    fontWeight={600}
-                    letterSpacing="0.12em"
+                    fontSize={40}
+                    fontWeight={700}
+                    letterSpacing="0.06em"
                     fill={c}
                   >
                     {s.name.toUpperCase()}
@@ -290,12 +297,12 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
             const e = ends[0];
             const ly = labelY.get(0) ?? e.y;
             const label = formatNumber(e.value, decimals, prefix, suffix);
-            const w = label.length * 23 + 20;
+            const w = estWidth(label, 60) + 20;
             const t0 = drawStart + drawDur + 2;
             const below = ly < Y0 + 120;
             return (
               <g>
-                <PenCircle cx={e.x + 30 + w / 2 - 10} cy={ly + 4} rx={w / 2 + 18} ry={44} delay={t0} seed={9} />
+                <PenCircle cx={e.x + 30 + w / 2 - 10} cy={ly} rx={w / 2 + 18} ry={56} delay={t0} seed={9} />
                 <PenNote x={Math.min(e.x + 30 + w + 30, 1890)} y={below ? ly + 110 : ly - 56} text={props.pen_note}
                   delay={t0 + 14} anchor={e.x + 30 + w + 30 > 1700 ? 'end' : 'start'} />
               </g>
@@ -303,7 +310,7 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
           })() : null}
         </svg>
       </AbsoluteFill>
-      <SourceNote text={props.source} />
+      <SourceNote text={props.source} delay={8} />
     </Backdrop>
   );
 };

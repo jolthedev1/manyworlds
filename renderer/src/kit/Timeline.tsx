@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
-import {Backdrop, alpha, easeInOut, progress, str} from './common';
-import {ChartHeader} from './Header';
+import {Backdrop, alpha, easeInOut, easeOut, estLines, estWidth, progress, str} from './common';
+import {ChartHeader, headerBottom} from './Header';
 import {revealFrames, useSync} from './sync';
 import {useTheme} from './theme';
 
@@ -16,7 +16,7 @@ export type TimelineProps = {
 };
 
 export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({props, duration}) => {
-  const {palette, type, u, fps} = useTheme();
+  const {palette, type, u, fps, bottom} = useTheme();
   const frame = useCurrentFrame();
   const events = (Array.isArray(props.events) ? props.events : []).slice(0, 8).map((e) => ({
     date: str(e?.date),
@@ -27,15 +27,30 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
   const hasHeader = Boolean(props.title || props.subtitle || props.kicker);
   const alternate = n > 4;
 
-  const X0 = 200;
-  const X1 = 1720;
-  const axisY = hasHeader ? 640 : 560;
-  const pad = n === 1 ? (X1 - X0) / 2 : 70;
-  const xAt = (i: number) => (n === 1 ? (X0 + X1) / 2 : X0 + pad + ((X1 - X0 - 2 * pad) * i) / (n - 1));
-  const spacing = n > 1 ? (X1 - X0 - 2 * pad) / (n - 1) : 800;
-  const labelW = Math.min(520, alternate ? spacing * 2 - 50 : spacing - 40);
-
-  const lineStart = hasHeader ? 10 : 4;
+  // v2.4 geometry: events sit in equal columns across the full content width, with type sized to the
+  // room each column has (dates 60-84 px, labels 36-46 px), vertically centred under the header.
+  const X0 = 140;
+  const X1 = 1780;
+  const colW = (X1 - X0) / n;
+  const xAt = (i: number) => X0 + colW * (i + 0.5);
+  const labelW = alternate ? Math.min(600, colW * 2 - 50) : Math.min(640, colW - 40);
+  const dateCap = alternate ? 60 : n <= 3 ? 100 : 76;
+  // dates never collide: the longest one fits its column (with a 0.9 non-focus factor of slack)
+  const dateSize = Math.max(44, Math.min(dateCap, (colW - 50) / Math.max(1, ...events.map((e) => estWidth(e.date, 1) * 0.98))));
+  const labelSize = alternate ? 38 : n <= 3 ? 54 : 46;
+  const detailSize = alternate ? 34 : 36;
+  const stem = alternate ? 44 : n <= 3 ? 84 : 64;
+  const linesOf = (t: string, sz: number) => estLines(t, sz, labelW, 'sans');
+  const lblH = Math.max(0, ...events.map((e) => linesOf(e.label, labelSize) * labelSize * 1.25 +
+    (e.detail ? 8 + linesOf(e.detail, detailSize) * detailSize * 1.3 : 0)));
+  const dateH = dateSize * 1.1;
+  const top = hasHeader ? headerBottom(props) + 40 : 80;
+  const avail = bottom - 10 - top;
+  // above the axis: the date (or, alternating, a whole block); below: the label block
+  const aboveH = alternate ? dateH + lblH + stem + 14 : dateH + stem;
+  const belowH = alternate ? dateH + lblH + stem + 14 : lblH + stem + 14;
+  const axisY = top + Math.max(0, (avail - aboveH - belowH) / 2) + aboveH;
+  const lineStart = 2;
   const lineDur = Math.min(4 * fps, Math.max(24, duration * 0.62));
   // Frame at which the default eased line reaches x (inverse of the progress, by search).
   const defaultReach = (x: number) => {
@@ -91,30 +106,30 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
           style={{
             position: 'absolute',
             left: X0 * u,
-            top: (axisY - 1) * u,
-            width: (X1 - X0) * u,
-            height: 2 * u,
-            background: alpha(palette.text, 0.1),
+            top: (axisY - 2) * u,
+            width: (X1 - X0) * u * progress(frame, 0, 8, easeOut),
+            height: 4 * u,
+            background: alpha(palette.text, 0.16),
           }}
         />
         <div
           style={{
             position: 'absolute',
             left: X0 * u,
-            top: (axisY - 1.5) * u,
+            top: (axisY - 3) * u,
             width: (headX - X0) * u,
-            height: 3 * u,
-            background: `linear-gradient(90deg, ${alpha(palette.text, 0.15)} 0%, ${alpha(palette.text, 0.65)} 100%)`,
+            height: 6 * u,
+            background: `linear-gradient(90deg, ${alpha(palette.text, 0.35)} 0%, ${alpha(palette.text, 0.8)} 100%)`,
           }}
         />
         {lineP > 0 && lineP < 1 ? (
           <div
             style={{
               position: 'absolute',
-              left: (headX - 60) * u,
-              top: (axisY - 3) * u,
-              width: 60 * u,
-              height: 6 * u,
+              left: (headX - 80) * u,
+              top: (axisY - 4) * u,
+              width: 80 * u,
+              height: 8 * u,
               borderRadius: 3 * u,
               background: `linear-gradient(90deg, ${alpha(palette.accent, 0)} 0%, ${palette.accent} 100%)`,
               boxShadow: `0 0 ${18 * u}px ${palette.accent}`,
@@ -122,6 +137,23 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
           />
         ) : null}
 
+        {/* v2.4: every event's slot is marked from frame 0 (hollow rings); the line fills them in */}
+        {events.map((_, i) => (
+          <div
+            key={`ghost${i}`}
+            style={{
+              position: 'absolute',
+              left: (xAt(i) - 12) * u,
+              top: (axisY - 12) * u,
+              width: 24 * u,
+              height: 24 * u,
+              borderRadius: '50%',
+              border: `${4 * u}px solid ${alpha(palette.text, 0.28)}`,
+              background: palette.background,
+              opacity: progress(frame, i, 6, easeOut),
+            }}
+          />
+        ))}
         {events.map((e, i) => {
           const x = xAt(i);
           const t0 = reachFrame(x);
@@ -130,16 +162,15 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
           const above = alternate ? i % 2 === 0 : false;
           const isFocus = hl !== undefined && hl !== null ? i === hl : i === latest;
           const nodeColor = isFocus ? palette.accent : palette.text;
-          const r = (isFocus ? 13 : 9) * u;
-          const stem = 44;
+          const r = (isFocus ? 22 : 15) * u;
           const textColor = isFocus ? palette.text : alpha(palette.text, 0.78);
 
           const dateEl = (
             <div
               style={{
                 fontFamily: type.numeric,
-                fontSize: (isFocus ? 44 : 38) * u,
-                fontWeight: 600,
+                fontSize: (isFocus ? dateSize : dateSize * 0.9) * u,
+                fontWeight: 700,
                 letterSpacing: '-0.01em',
                 color: isFocus ? palette.accent : palette.text,
                 fontVariantNumeric: 'tabular-nums',
@@ -153,9 +184,9 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
             <div
               style={{
                 fontFamily: type.body,
-                fontSize: 27 * u,
-                fontWeight: 500,
-                lineHeight: 1.3,
+                fontSize: labelSize * u,
+                fontWeight: isFocus ? 700 : 500,
+                lineHeight: 1.25,
                 color: textColor,
                 marginTop: 8 * u,
                 textWrap: 'balance',
@@ -168,8 +199,8 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
             <div
               style={{
                 fontFamily: type.body,
-                fontSize: 22 * u,
-                lineHeight: 1.35,
+                fontSize: detailSize * u,
+                lineHeight: 1.3,
                 color: palette.muted,
                 marginTop: 6 * u,
                 textWrap: 'balance',
@@ -193,8 +224,8 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
               <div
                 style={{
                   position: 'absolute',
-                  left: (x - 0.75) * u,
-                  width: 1.5 * u,
+                  left: (x - 1.5) * u,
+                  width: 3 * u,
                   top: (above ? axisY - stem * fade : axisY) * u,
                   height: stem * fade * u,
                   background: alpha(palette.text, 0.35),
@@ -210,7 +241,7 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
                   height: r * 2,
                   borderRadius: '50%',
                   background: palette.background,
-                  border: `${3 * u}px solid ${nodeColor}`,
+                  border: `${5 * u}px solid ${nodeColor}`,
                   transform: `scale(${pop})`,
                   boxShadow: isFocus ? `0 0 0 ${8 * u}px ${alpha(palette.accent, 0.16)}` : undefined,
                 }}
@@ -218,7 +249,7 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
                 <div
                   style={{
                     position: 'absolute',
-                    inset: 3 * u,
+                    inset: 5 * u,
                     borderRadius: '50%',
                     background: nodeColor,
                     opacity: isFocus ? 1 : 0.85,
@@ -256,7 +287,7 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
                   <div
                     style={{
                       ...blockStyle,
-                      bottom: `calc(100% - ${(axisY - 36) * u}px)`,
+                      bottom: `calc(100% - ${(axisY - stem) * u}px)`,
                       transform: `translateY(${(1 - fade) * 16 * u}px)`,
                     }}
                   >

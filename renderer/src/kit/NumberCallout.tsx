@@ -1,9 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
 import {landPop} from './BigNumber';
-import {alpha, decimalsOf, formatNumber, num, progress, str, toneColor} from './common';
+import {alpha, decimalsOf, estWidth, formatNumber, num, progress, str, toneColor} from './common';
 import {countEase, countWindow, useSync} from './sync';
-import {useTheme} from './theme';
+import {overFootage, useTheme} from './theme';
 
 export type NumberCalloutProps = {
   value: number;
@@ -43,7 +43,8 @@ export const NumberCallout: React.FC<{props: NumberCalloutProps; duration: numbe
 
   const text = formatNumber(from + (value - from) * t, decimals, str(props.prefix), str(props.suffix));
   const finalText = formatNumber(value, decimals, str(props.prefix), str(props.suffix));
-  const size = (finalText.length > 7 ? 150 : 190) * u;
+  // v2.4: fitted to its 840-px column (was 150/190 px): 200-260 px figures
+  const size = Math.max(150, Math.min(260, 780 / Math.max(1, estWidth(finalText, 1) * 0.97))) * u;
   const cx = pos === 'left' ? 520 : pos === 'right' ? 1400 : 960;
   const cy = captionSafe ? 440 : 480;
   const align = pos === 'center' ? 'center' : 'left';
@@ -54,7 +55,7 @@ export const NumberCallout: React.FC<{props: NumberCalloutProps; duration: numbe
       {/* legibility pool */}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse ${560 * u}px ${380 * u}px at ${cx * u}px ${cy * u}px, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.32) 55%, rgba(0,0,0,0) 100%)`,
+          background: `radial-gradient(ellipse ${640 * u}px ${440 * u}px at ${cx * u}px ${cy * u}px, rgba(0,0,0,0.74) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0) 100%)`,
         }}
       />
       <div
@@ -89,16 +90,17 @@ export const NumberCallout: React.FC<{props: NumberCalloutProps; duration: numbe
           <span style={{visibility: 'hidden'}}>{finalText}</span>
           <span style={{position: 'absolute', left: 0, right: 0, top: 0}}>{text}</span>
         </div>
-        <div style={{width: 110 * u, height: 4 * u, background: tone, margin: `${26 * u}px 0 ${22 * u}px`, transform: `scaleX(${ruleP})`, transformOrigin: align === 'center' ? 'center' : 'left', boxShadow: shadow}} />
+        <div style={{width: 140 * u, height: 6 * u, background: tone, margin: `${26 * u}px 0 ${22 * u}px`, transform: `scaleX(${ruleP})`, transformOrigin: align === 'center' ? 'center' : 'left', boxShadow: shadow}} />
         {props.label ? (
           <div
             style={{
               fontFamily: type.body,
               fontWeight: 600,
-              fontSize: 34 * u,
-              lineHeight: 1.3,
-              color: palette.text,
-              maxWidth: 680 * u,
+              fontSize: 46 * u,
+              lineHeight: 1.25,
+              // v2.4: over footage the label must be the light colour, whatever the palette
+              color: overFootage(palette),
+              maxWidth: 760 * u,
               textWrap: 'balance',
               textShadow: shadow,
               opacity: labelP,

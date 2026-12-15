@@ -416,24 +416,27 @@ def captions():
             prev = times[i - 1] if i else (0.0, 0.0)
             times[i] = (prev[1], prev[1] + 0.2)
     f = lambda t: int(round(t * FPS))
+    from studio.captions import time_display_words
+    from studio.schemas.render_plan import RenderCaptionWord
     caps, k = [], 0
     for sp, sh in zip(spoken, shown):
-        n = len(sp.split()); t0, t1 = times[k][0], times[k + n - 1][1]; k += n
-        words, lines, cur = sh.split(), [], []
-        for w in words:
+        n = len(sp.split())
+        said = [(tok, *times[k + i]) for i, tok in enumerate(sp.split())]; k += n
+        timed = time_display_words(sh.split(), said)
+        lines, cur = [], []
+        for w in timed:  # short lines for big captions: at most 5 words, break after punctuation
             cur.append(w)
-            if (w.endswith(",") and len(cur) >= 3) or len(cur) >= 7:
+            if len(cur) >= 5 or (w[0][-1] in ",.?!;:" and len(cur) >= 2):
                 lines.append(cur); cur = []
         if cur:
-            if lines and len(cur) <= 2:
+            if lines and len(cur) == 1 and len(lines[-1]) < 6:
                 lines[-1] += cur
             else:
                 lines.append(cur)
-        total = sum(len(" ".join(x)) for x in lines); at = t0
         for x in lines:
-            d = (t1 - t0) * len(" ".join(x)) / total
-            caps.append(RenderCaption(start_frame=f(at), end_frame=f(at + d + 0.25), text=" ".join(x)))
-            at += d
+            caps.append(RenderCaption(start_frame=f(x[0][1]), end_frame=f(x[-1][2] + 0.15), text=" ".join(w for w, *_ in x),
+                                      words=[RenderCaptionWord(text=w, start_frame=f(a0), end_frame=max(f(a0) + 1, f(a1)))
+                                             for w, a0, a1 in x]))
     for x, y in zip(caps, caps[1:]):
         x.end_frame = min(x.end_frame, y.start_frame)
     return caps
@@ -539,7 +542,7 @@ def plan(caps):
     pal = Palette(background="#E9DFC9", surface="#DED2B8", text="#22344A", muted="#5E6A72", accent="#D9822B",
                   accent_2="#6E8B74", negative="#A63D2F")
     return RenderPlan(video_id="ep01", fps=FPS, duration_frames=f(DUR), palette=pal, typography=bible.typography,
-                      beats=beats, captions=caps, burn_in_captions=False, caption_preset="documentary",
+                      beats=beats, captions=caps, burn_in_captions=True, caption_style="word_highlight", caption_preset="documentary",
                       audio=[RenderAudio(src="a/mix.wav")])
 
 

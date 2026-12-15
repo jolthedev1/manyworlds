@@ -79,6 +79,46 @@ export const decimalsOf = (n: number): number => {
   return i < 0 ? 0 : Math.min(3, s.length - i - 1);
 };
 
+/**
+ * v2.4: approximate rendered width (in the caller's units) of `text` at `size`. Advance widths are
+ * taken from the vendored Fraunces 600 / Libre Franklin metrics; good to ~5% for figures and short
+ * labels, which is all the kit needs to fit a number to the frame or reserve room for a value label.
+ */
+export const estWidth = (text: string, size: number, kind: 'serif' | 'sans' = 'serif'): number => {
+  const serif = kind === 'serif';
+  let w = 0;
+  for (const ch of text) {
+    if (/[0-9]/.test(ch)) w += serif ? 0.6 : 0.66;
+    else if (ch === '.' || ch === ',' || ch === "'" || ch === ':') w += 0.27;
+    else if (ch === ' ') w += 0.22;
+    else if (ch === '%') w += serif ? 0.8 : 0.93;
+    else if (ch === '$' || ch === '~' || ch === '€' || ch === '£') w += 0.62;
+    else if (ch === '-' || ch === '−' || ch === '(' || ch === ')') w += 0.4;
+    else if (ch === 'M' || ch === 'W' || ch === 'm' || ch === 'w') w += 0.92;
+    else if (/[A-Z]/.test(ch)) w += serif ? 0.71 : 0.68;
+    else if (/[a-z]/.test(ch)) w += serif ? 0.52 : 0.5;
+    else w += 0.6;
+  }
+  return w * size;
+};
+
+/** v2.4: words greedily wrapped to `maxW` at `size`: the number of lines a label will take. */
+export const estLines = (text: string, size: number, maxW: number, kind: 'serif' | 'sans' = 'sans'): number => {
+  const words = text.split(/\s+/).filter(Boolean);
+  if (!words.length) return 0;
+  let lines = 1;
+  let cur = 0;
+  const space = 0.22 * size;
+  for (const w of words) {
+    const ww = estWidth(w, size, kind);
+    if (cur > 0 && cur + space + ww > maxW) {
+      lines += 1;
+      cur = ww;
+    } else cur += (cur > 0 ? space : 0) + ww;
+  }
+  return lines;
+};
+
 export const easeOut = Easing.bezier(0.16, 1, 0.3, 1); // expo-like
 export const easeInOut = Easing.bezier(0.65, 0, 0.35, 1);
 
@@ -106,6 +146,9 @@ export const useEnter = (delay = 0, durationInFrames?: number): number => {
     durationInFrames,
   });
 };
+
+/** v2.4: a fast (8-frame) expo entrance so a cut never lands on an empty card. */
+export const useQuick = (delay = 0, length = 8): number => progress(useCurrentFrame(), delay, length, easeOut);
 
 // ---------------------------------------------------------------- primitives
 
@@ -137,18 +180,22 @@ export const WordReveal: React.FC<{
   delay?: number;
   stagger?: number;
   style?: React.CSSProperties;
-}> = ({text, delay = 0, stagger = 3, style}) => {
+  /** v2.4: words arrive in 8 frames on an expo ease (readable by frame ~3) instead of a slow spring. */
+  quick?: boolean;
+}> = ({text, delay = 0, stagger = 3, style, quick = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useTheme();
   const words = text.split(/\s+/).filter(Boolean);
   return (
     <span style={style}>
       {words.map((w, i) => {
-        const p = spring({
-          frame: frame - delay - i * stagger,
-          fps,
-          config: {damping: 200, stiffness: 120},
-        });
+        const p = quick
+          ? progress(frame, delay + i * stagger, 8, easeOut)
+          : spring({
+              frame: frame - delay - i * stagger,
+              fps,
+              config: {damping: 200, stiffness: 120},
+            });
         return (
           <span
             key={i}
@@ -182,16 +229,21 @@ export const Kicker: React.FC<{
   delay?: number;
   color?: string;
   style?: React.CSSProperties;
-}> = ({text, delay = 0, color, style}) => {
+  /** v2.4: fast entrance (see useQuick). */
+  quick?: boolean;
+}> = ({text, delay = 0, color, style, quick = false}) => {
   const {palette, type, u} = useTheme();
-  const p = useEnter(delay);
+  const spring = useEnter(delay);
+  const fast = useQuick(delay);
+  const p = quick ? fast : spring;
   return (
     <div
       style={{
         fontFamily: type.label ?? type.body,
-        fontSize: (type.label ? 25 : 22) * u,
+        // v2.4: 30 px (was 25/22): a kicker must survive a phone screen
+        fontSize: (type.label ? 30 : 27) * u,
         fontWeight: type.label ? 700 : 600,
-        letterSpacing: `${0.24 * p}em`,
+        letterSpacing: `${0.18 * p}em`,
         textTransform: 'uppercase',
         color: color ?? palette.accent,
         opacity: p,
@@ -245,7 +297,7 @@ export const SourceNote: React.FC<{text?: string; delay?: number}> = ({
         left: 140 * u,
         bottom: 40 * u,
         fontFamily: type.label ?? type.body,
-        fontSize: (type.label ? 21 : 19) * u,
+        fontSize: (type.label ? 24 : 22) * u,
         letterSpacing: type.label ? '0.06em' : '0.02em',
         textTransform: type.label ? 'uppercase' : undefined,
         color: palette.muted,

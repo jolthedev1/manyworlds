@@ -153,6 +153,11 @@ export const WordCaptions: React.FC<{captions: RenderCaption[]}> = ({captions}) 
           textAlign: 'center',
           textWrap: 'balance',
           color: '#FFFFFF',
+          // A soft plate: over a document page an outline alone fights the page's own text
+          background: 'rgba(10,14,20,0.74)',
+          padding: `${10 * cu}px ${28 * cu}px ${14 * cu}px`,
+          borderRadius: 10 * cu,
+          boxShadow: `0 ${6 * cu}px ${28 * cu}px rgba(0,0,0,0.35)`,
         }}
       >
         {page.map((w, i) => {
@@ -172,7 +177,7 @@ export const WordCaptions: React.FC<{captions: RenderCaption[]}> = ({captions}) 
                   paintOrder: 'stroke fill',
                   textShadow: `0 ${4 * cu}px ${18 * cu}px rgba(0,0,0,0.55)`,
                   // Explicit gap: the outline would otherwise eat the word space.
-                  marginRight: i < page.length - 1 ? '0.1em' : 0,
+                  marginRight: i < page.length - 1 ? '0.24em' : 0,
                 }}
               >
                 {w.text}

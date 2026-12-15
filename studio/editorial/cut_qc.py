@@ -1,18 +1,33 @@
-"""Checks on a rendered cut that catch what a human critic caught on episode 01, so they cannot recur:
+"""Checks on a rendered cut that catch what a human critic caught on episode 01, so they cannot recur.
 
+First round (v1-v4 critiques):
 - a graphic that rendered near-empty (a mechanism with no diagram showed 3.8 s of blank page);
 - a shot too short to read (a 1.8 s timeline, a 1 s archive print);
 - a black first frame;
 - a silent tail (the mix ended with the voice and the end card played in dead air);
 - ghosting in a slowed motion clip (frame blending shows a double-exposed hand).
 
-Each check returns findings with a time and a plain fix, the shape the QC critic already uses.
-`check_cut(plan_json, video, audio)` runs them all.
+Second round (the owner's v6 review: "tons of white space, tiny skinny bars, reused graphics, no captions"):
+- asset_reuse: one source plate, clip, print or graphic shown in two beats (callbacks may be allowed);
+- captions: burned-in captions present (OCR in the lower third) and in step with the words spoken;
+- graphic_fill / legibility / skinny_bars: how much of the frame a chart's body uses, the smallest
+  essential text in px at 1080p, and bar thickness against bar pitch;
+- blank_entry: a graphic that sits near-empty for its first frames after the cut;
+- number_sync: a number in the narration that is not on screen when it is spoken;
+- document_hold: a document that never holds still long enough to read;
+- motion_artifacts: morphing / melting in generated clips (sudden changes that motion can't explain,
+  non-rigid flow). Best effort; see `motion_artifacts`.
+
+Each check returns findings with a time, a severity and a plain fix. `check_cut(plan_json, video, audio)`
+runs them all; `studio.editorial.qc_report` adds the vision-model pass and writes the report.
+Every threshold below was tuned on the ep01 v6 cut (1080p, beige paper look); they are named constants.
 """
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+import re
+import subprocess
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +35,7 @@ import numpy as np
 # seconds a viewer needs, by kind. A "punch" is a deliberate rhythm beat: one word or one number the
 # narration is saying at that moment, so it is read at a glance; it still needs more than a flash.
 READ_MIN = {"graphic": 2.5, "evidence": 3.0, "print": 2.0, "punch": 1.2}
+SEVERITY_RANK = {"critical": 0, "major": 1, "minor": 2}
 
 
 @dataclass
@@ -28,7 +44,15 @@ class Finding:
     at: float
     detail: str
     fix: str
+    severity: str = "major"
+    beat: str = ""
+    data: dict = field(default_factory=dict)
 
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+# ----------------------------------------------------------------------------------------- frame access
 
 def frame_at(video: Path, t: float, width: int = 480) -> np.ndarray | None:
     import cv2
@@ -40,6 +64,56 @@ def frame_at(video: Path, t: float, width: int = 480) -> np.ndarray | None:
         return None
     return cv2.resize(im, (width, int(im.shape[0] * width / im.shape[1])))
 
+
+def video_size(video: Path) -> tuple[int, int]:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                          "-of", "csv=p=0", str(video)], capture_output=True, text=True, check=True).stdout
+    w, h = map(int, out.strip().split(",")[:2])
+    return w, h
+
+
+def grab(video: Path, frames, keep) -> dict:
+    """Decode `video` once and call keep(index, bgr_frame) for each frame index in `frames`, at full
+    resolution; returns {index: keep(...)}. Streams, so memory stays at one frame plus what keep returns."""
+    want = sorted({int(f) for f in frames if f >= 0})
+    if not want:
+        return {}
+    w, h = video_size(video)
+    sel = "+".join(f"eq(n\\,{f})" for f in want)
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(video), "-vf", f"select='{sel}'",
+                          "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                         stdout=subprocess.PIPE)
+    out, size = {}, w * h * 3
+    try:
+        for idx in want:
+            buf = p.stdout.read(size)
+            if len(buf) < size:
+                break
+            out[idx] = keep(idx, np.frombuffer(buf, np.uint8).reshape(h, w, 3))
+    finally:
+        p.stdout.close()
+        p.wait()
+    return out
+
+
+def low_stream(video: Path, width: int = 320, height: int = 180) -> np.ndarray:
+    """Every frame, small and grey: (n, height, width) uint8. ep01 (165 s) is 285 MB and 16 s to decode."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(video), "-vf", f"scale={width}:{height}",
+                          "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, height, width)
+
+
+def frame_diffs(low: np.ndarray) -> np.ndarray:
+    """Mean absolute grey difference between consecutive frames (0-255). Grain and drift on a held
+    graphic read ~0.3; a slow push-in ~0.7; a scroll or crash zoom 5-25."""
+    out = np.empty(max(0, len(low) - 1), np.float32)
+    for i in range(0, len(low) - 1, 256):
+        a = low[i:i + 257].astype(np.int16)
+        out[i:i + len(a) - 1] = np.abs(np.diff(a, axis=0)).mean((1, 2))
+    return out
+
+
+# ------------------------------------------------------------------------------- first-round checks
 
 def content_score(im: np.ndarray) -> float:
     """Share of pixels on an edge: a blank page with only a title scores near 0.01, a chart 0.04+."""
@@ -61,21 +135,23 @@ def empty_graphics(beats: list[dict], fps: int, video: Path, min_content: float 
         if c < min_content:
             comp = (b.get("graphic") or {}).get("component", "?")
             out.append(Finding("empty_graphic", round(t, 2), f"{b['id']} ({comp}) is near-empty mid-shot (edge share {c:.3f})",
-                               "check the component's required inputs (a mechanism needs its rendered clip)"))
+                               "check the component's required inputs (a mechanism needs its rendered clip)",
+                               "critical", b["id"]))
     return out
 
 
-def short_shots(shots: list[tuple[str, str, float]]) -> list[Finding]:
+def short_shots(shots: list[tuple[str, str, float]], starts: dict[str, float] | None = None) -> list[Finding]:
     """shots: (id, kind, seconds); kinds without a minimum are ignored."""
-    return [Finding("too_short", 0.0, f"{i} is a {k} on screen {d:.2f} s (needs {READ_MIN[k]} s)",
-                    "anchor the shot to an earlier phrase or merge it with its neighbour")
+    return [Finding("too_short", (starts or {}).get(i, 0.0), f"{i} is a {k} on screen {d:.2f} s (needs {READ_MIN[k]} s)",
+                    "anchor the shot to an earlier phrase or merge it with its neighbour",
+                    "minor" if d >= 0.9 * READ_MIN[k] else "major", i)
             for i, k, d in shots if k in READ_MIN and d < READ_MIN[k]]
 
 
 def black_open(video: Path) -> list[Finding]:
     im = frame_at(video, 0.0)
     if im is not None and float(im.mean()) < 8:
-        return [Finding("black_open", 0.0, "the first frame is black", "start the first shot at frame 0")]
+        return [Finding("black_open", 0.0, "the first frame is black", "start the first shot at frame 0", "major")]
     return []
 
 
@@ -85,7 +161,7 @@ def silent_tail(samples: np.ndarray, rate: int, seconds: float = 2.0, floor_db: 
     if db < floor_db:
         return [Finding("silent_tail", round(len(samples) / rate - seconds, 2),
                         f"the last {seconds:.0f} s average {db:.0f} dBFS",
-                        "pad the voice to the video length in the mix and let the score's cadence ring out")]
+                        "pad the voice to the video length in the mix and let the score's cadence ring out", "major")]
     return []
 
 
@@ -105,16 +181,913 @@ def ghosting(frames: list[np.ndarray], thresh: float = 0.55) -> float:
     return hits / (len(f) - 2)
 
 
-def check_cut(plan_json: Path, video: Path, audio: Path | None = None,
-              kinds: dict[str, str] | None = None) -> list[Finding]:
-    """kinds maps beat id -> editorial kind (graphic/evidence/print/...) when the plan alone can't tell."""
-    plan = json.loads(Path(plan_json).read_text())
+# ------------------------------------------------------------------------------------- asset reuse
+
+def _graphic_identity(g: dict) -> str:
+    props = {k: v for k, v in (g.get("props") or {}).items() if k not in ("count", "draw_seconds")}
+    title = props.get("title")
+    return f"{g.get('component')}:{title}" if title else f"{g.get('component')}:{json.dumps(props, sort_keys=True)}"
+
+
+def asset_keys(beats: list[dict], sidecars: dict[str, dict]) -> dict[str, str]:
+    """beat id -> the source it shows. A rendered clip (v/<id>.mp4) is traced to the plate, take or
+    document it was cut from through its sidecar json ({"kind", "src", "offset", ...}); a graphic is
+    identified by component and title (or all its props when it has no title)."""
+    out = {}
+    for b in beats:
+        side = sidecars.get(b["id"]) or {}
+        if side.get("src"):
+            out[b["id"]] = f"{side.get('kind', 'media')}:{side['src']}"
+        elif b.get("src"):
+            out[b["id"]] = f"file:{b['src']}"
+        elif b.get("graphic"):
+            out[b["id"]] = "graphic:" + _graphic_identity(b["graphic"])
+        if b.get("backdrop") and isinstance(b["backdrop"], dict) and b["backdrop"].get("src"):
+            out[b["id"] + "#backdrop"] = f"file:{b['backdrop']['src']}"
+    return out
+
+
+def asset_reuse(beats: list[dict], sidecars: dict[str, dict], fps: int, callbacks=()) -> list[Finding]:
+    """The same source in two or more beats. `callbacks` names beat ids (or source keys) allowed to repeat
+    an earlier shot on purpose; a beat with "callback": true in the plan is allowed too."""
+    allowed = set(callbacks) | {b["id"] for b in beats if b.get("callback")}
+    starts = {b["id"]: b["start_frame"] / fps for b in beats}
+    groups: dict[str, list[str]] = {}
+    for bid, key in asset_keys(beats, sidecars).items():
+        groups.setdefault(key, []).append(bid)
+    out = []
+    for key, ids in groups.items():
+        ids = sorted(ids, key=lambda i: starts.get(i.split("#")[0], 0))
+        repeats = [i for i in ids[1:] if i.split("#")[0] not in allowed and key not in allowed]
+        if not repeats:
+            continue
+        src = key.split(":", 1)[1]
+        for r in repeats:
+            out.append(Finding("asset_reuse", round(starts[r.split("#")[0]], 2),
+                               f"{r} reuses {src!r} already shown in {ids[0]} at {starts[ids[0].split('#')[0]]:.1f}s",
+                               "source a distinct shot for the second line (a different angle, a real photo, a "
+                               "different document page); mark it a callback only if the script calls back to it",
+                               "major", r.split("#")[0], {"source": key, "beats": ids}))
+    return out
+
+
+def visual_reuse(thumbs: dict[str, list[int]], starts: dict[str, float], max_bits: int = 6,
+                 already: set[frozenset] = frozenset()) -> list[Finding]:
+    """thumbs: beat id -> dHashes of a few frames. Two beats whose closest frames differ by <= max_bits of
+    64 show the same picture even when no metadata says so (a re-exported plate, a duplicated file)."""
+    from ..agents.visual_qc import hamming
+    ids = sorted(thumbs, key=lambda i: starts.get(i, 0))
+    out = []
+    for k, a in enumerate(ids):
+        for b in ids[k + 1:]:
+            if frozenset((a, b)) in already:
+                continue
+            d = min(hamming(x, y) for x in thumbs[a] for y in thumbs[b])
+            if d <= max_bits:
+                out.append(Finding("asset_reuse", round(starts[b], 2),
+                                   f"{b} looks like the same picture as {a} (frame hash distance {d}/64)",
+                                   "replace one of the two with a distinct shot", "major", b, {"beats": [a, b], "bits": d}))
+    return out
+
+
+# ------------------------------------------------------------------------------------------ captions
+
+_TOKEN = re.compile(r"[A-Za-z][A-Za-z']*")
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^a-z']", "", w.lower()).replace("'s", "")
+
+
+def align_captions(captions: list[dict], words: list[tuple[str, float, float]], fps: int):
+    """Map each caption to the spoken words it shows: [(caption, first_word_start, last_word_end)], None
+    when it can't be placed. Captions write numbers as digits ("$22 billion"), the words spell them out,
+    so only the alphabetic tokens are aligned (difflib over the whole film), then each caption's span is
+    extended to the number words around its matched ones."""
+    import difflib
+    cap_tok, owner = [], []
+    for ci, c in enumerate(captions):
+        for m in _TOKEN.finditer(c["text"]):
+            cap_tok.append(_norm(m.group(0)))
+            owner.append(ci)
+    spoken = [_norm(w[0]) for w in words]
+    sm = difflib.SequenceMatcher(None, cap_tok, spoken, autojunk=False)
+    hit: dict[int, list[int]] = {}
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            hit.setdefault(owner[blk.a + k], []).append(blk.b + k)
+    out = []
+    for ci, c in enumerate(captions):
+        idx = hit.get(ci)
+        if not idx:
+            out.append((c, None, None))
+            continue
+        lo, hi = min(idx), max(idx)
+        prev_hi = max(hit.get(ci - 1) or [-1])
+        nxt_lo = min(hit.get(ci + 1) or [len(words)])
+        text = c["text"]
+        if re.match(r"\W*[$\d]", text):  # caption opens with a number: take the number words before
+            while lo - 1 > prev_hi and spoken_number_word(words[lo - 1][0]):
+                lo -= 1
+        if re.search(r"[\d%¢]\W*$", text) or re.search(r"\d\s*(billion|million)\W*$", text):
+            while hi + 1 < nxt_lo and (spoken_number_word(words[hi + 1][0]) or _norm(words[hi + 1][0]) in UNIT_WORDS):
+                hi += 1
+        out.append((c, words[lo][1], words[hi][2]))
+    return out
+
+
+def caption_timing(captions: list[dict], words: list[tuple[str, float, float]], fps: int, *,
+                   lead_max: float = 0.30, lag_max: float = 0.25, gap_max: float = 1.0, cps_max: float = 22.0,
+                   chars_max: int = 84) -> list[Finding]:
+    """Captions against the words: each must come up within lag_max of its first word (not more than
+    lead_max early), stay up until its last word ends, read at <= cps_max characters a second; and no
+    stretch of speech longer than gap_max may go uncaptioned."""
+    out = []
+    if not captions:
+        if words:
+            out.append(Finding("captions", 0.0, "the plan has no captions at all", "build captions from the word "
+                               "alignment (studio.render.captions_from_alignment) and burn them in", "critical"))
+        return out
+    late, early_end, fast = [], [], []
+    for c, w0, w1 in align_captions(captions, words, fps):
+        s, e = c["start_frame"] / fps, c["end_frame"] / fps
+        if w0 is None:
+            continue
+        if s - w0 > lag_max or w0 - s > lead_max:
+            late.append((s, c["text"], s - w0))
+        if e < w1 - 0.1:
+            early_end.append((e, c["text"], w1 - e))
+        if len(c["text"]) / max(0.05, e - s) > cps_max or len(c["text"]) > chars_max:
+            fast.append((s, c["text"], len(c["text"]) / max(0.05, e - s)))
+    off = late + [(e, text, -d) for e, text, d in early_end if (e, text) not in {(x[0], x[1]) for x in late}]
+    if off:
+        worst = max(late or off, key=lambda x: abs(x[2]))
+        n_off = len({x[1] for x in off})
+        out.append(Finding("caption_sync", round(worst[0], 2),
+                           f"{n_off} of {len(captions)} captions are out of step with the voice: {len(late)} start more "
+                           f"than {lag_max:.2f}s late or {lead_max:.2f}s early, {len(early_end)} leave before their last "
+                           f'word; worst "{worst[1]}" by {abs(worst[2]):.2f}s',
+                           "rebuild caption timing from the final (paced) word alignment, not the pre-pacing one",
+                           "major" if n_off > 0.2 * len(captions) else "minor",
+                           data={"examples": [(round(a, 2), t, round(d, 2)) for a, t, d in sorted(off, key=lambda x: -abs(x[2]))[:8]]}))
+    for s, text, r in fast[:8]:
+        out.append(Finding("caption_reading", round(s, 2), f'caption "{text}" needs {r:.0f} characters/s',
+                           f"split it: captions read at <= {cps_max:.0f} chars/s", "minor"))
+    spans = sorted((c["start_frame"] / fps, c["end_frame"] / fps) for c in captions)
+    run_start, last_end = None, None
+    gaps = []
+    for w, ws, we in words:
+        mid = (ws + we) / 2
+        covered = any(a - 0.05 <= mid <= b + 0.05 for a, b in spans)
+        if not covered:
+            run_start = ws if run_start is None else run_start
+            last_end = we
+        elif run_start is not None:
+            if last_end - run_start > gap_max:
+                gaps.append((run_start, last_end))
+            run_start = None
+    if run_start is not None and last_end - run_start > gap_max:
+        gaps.append((run_start, last_end))
+    for a, b in gaps:
+        out.append(Finding("caption_gap", round(a, 2), f"{b - a:.1f}s of narration has no caption",
+                           "caption every spoken line", "major"))
+    return out
+
+
+def _sim(a: str, b: str) -> float:
+    import difflib
+    k = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    a, b = k(a), k(b)
+    if not a or not b:
+        return 0.0
+    m = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    return sum(x.size for x in m.get_matching_blocks()) / len(a)
+
+
+def caption_burn(burn_in: bool, samples: list[tuple[float, str, str]], *, min_sim: float = 0.6,
+                 min_share: float = 0.8) -> list[Finding]:
+    """samples: (t, caption text that should be up, text OCR read in the lower third at t). Burned-in
+    captions must be readable in >= min_share of the samples."""
+    if not samples:
+        return []
+    ok = [s for s in samples if _sim(s[1], s[2]) >= min_sim]
+    share = len(ok) / len(samples)
+    if share >= min_share:
+        return []
+    miss = [s for s in samples if s not in ok]
+    head = "burn_in_captions is false in the plan, and " if not burn_in else ""
+    return [Finding("captions", round(miss[0][0], 2),
+                    f"{head}burned-in captions are visible in {len(ok)} of {len(samples)} sampled caption windows "
+                    f'(e.g. at {miss[0][0]:.1f}s "{miss[0][1]}" is not on screen)',
+                    "set burn_in_captions (shot list captions.burn_in) and re-render; the .srt alone is not enough "
+                    "for a sound-off viewer", "critical", data={"visible": len(ok), "sampled": len(samples)})]
+
+
+# ------------------------------------------------------------------------------- spoken numbers
+
+_UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                     "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_TENS = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if i > 1}
+_SCALES = {"hundred": 100, "thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12}
+UNIT_WORDS = {"percent": "%", "dollars": "$", "dollar": "$", "cents": "¢", "cent": "¢"}
+
+
+def spoken_number_word(w: str) -> bool:
+    w = _norm(w)
+    return w in _UNITS or w in _TENS or w in _SCALES or w == "point"
+
+
+@dataclass
+class SpokenNumber:
+    value: float
+    unit: str          # "%", "$", "¢" or ""
+    scale: float       # 1, 1e3, 1e6, 1e9 (what the speaker said, for mantissa matching)
+    year: bool
+    start: float
+    end: float
+    text: str
+
+
+def spoken_numbers(words: list[tuple[str, float, float]]) -> list[SpokenNumber]:
+    """Numbers in spelled-out narration: "twenty two billion dollars" -> 22e9 $, "eleven and a half
+    billion" -> 11.5e9, "ninety seven percent" -> 97 %, "nineteen eighty one" -> 1981 (year),
+    "two thousand eight" -> 2008 (year), "five point three billion" -> 5.3e9."""
+    toks = [(_norm(p), s, e) for w, s, e in words for p in w.split("-") if _norm(p)]
+    num = lambda t: t in _UNITS or t in _TENS
+    out, i, n = [], 0, len(toks)
+    while i < n:
+        if not num(toks[i][0]):
+            i += 1
+            continue
+        j = i
+        total, cur, scale_seen, k = 0.0, 0.0, 1.0, i
+        while j < n:
+            t = toks[j][0]
+            if num(t):
+                cur += _UNITS.get(t, _TENS.get(t, 0))
+            elif t == "point" and j + 1 < n and toks[j + 1][0] in _UNITS:
+                digits = ""
+                while j + 1 < n and toks[j + 1][0] in _UNITS and _UNITS[toks[j + 1][0]] < 10:
+                    digits += str(_UNITS[toks[j + 1][0]])
+                    j += 1
+                cur += float("0." + digits)
+            elif t == "and" and j + 2 < n and toks[j + 1][0] == "a" and toks[j + 2][0] == "half":
+                cur += 0.5
+                j += 2
+            elif t == "hundred":
+                cur = (cur or 1) * 100
+            elif t in _SCALES:
+                total += (cur or 1) * _SCALES[t]
+                cur, scale_seen = 0.0, max(scale_seen, _SCALES[t])
+                ahead = [x for x, _, _ in toks[j + 1:j + 5]]
+                # "two thousand eight" continues; "eleven and a half billion. One piece" does not
+                if t != "thousand" and not any(x in _SCALES and _SCALES[x] < _SCALES[t] for x in ahead):
+                    j += 1
+                    break
+            else:
+                break
+            j += 1
+        seq = [t for t, _, _ in toks[i:j]]
+        value, year = total + cur, False
+        # "nineteen eighty one", "twenty twenty five": two pairs, the first 10-20, the second >= 10
+        pairs, q = [], 0
+        while q < len(seq) and num(seq[q]):
+            v = _UNITS.get(seq[q], _TENS.get(seq[q], 0))
+            if seq[q] in _TENS and q + 1 < len(seq) and seq[q + 1] in _UNITS and 0 < _UNITS[seq[q + 1]] < 10:
+                v += _UNITS[seq[q + 1]]
+                q += 1
+            pairs.append(v)
+            q += 1
+        if q == len(seq) and len(pairs) == 2 and 10 <= pairs[0] <= 20 and pairs[1] >= 10:
+            value, year = pairs[0] * 100 + pairs[1], True
+        elif seq[:2] == ["two", "thousand"] and 2000 <= value < 2100 and value == int(value):
+            year = True
+        unit, k = "", j
+        if k < n and toks[k][0] in UNIT_WORDS:
+            unit = UNIT_WORDS[toks[k][0]]
+            k += 1
+        out.append(SpokenNumber(float(value), unit, scale_seen, year, toks[i][1], toks[k - 1][2],
+                                " ".join(t for t, _, _ in toks[i:k])))
+        i = max(k, i + 1)
+    return out
+
+
+_SCREEN_NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(billion|million|bn|[BMK](?![a-z])|%|¢)?")
+_SCALE_SUFFIX = {"B": 1e9, "billion": 1e9, "bn": 1e9, "M": 1e6, "million": 1e6, "K": 1e3}
+# "June 26, 2020", "Jun 15": a day of the month is not a figure the narration could be saying
+_DATE = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s*\d{1,2}\b", re.I)
+
+
+def screen_numbers(text: str) -> list[tuple[float, float]]:
+    """(value, mantissa) for numbers in OCR or prop text: "$21.9B" -> (21.9e9, 21.9), "97%" -> (97, 97)."""
+    out = []
+    for m in _SCREEN_NUM.finditer(_DATE.sub(" ", text)):
+        raw = m.group(1).replace(",", "")
+        try:
+            v = float(raw)
+        except ValueError:
+            continue
+        scale = _SCALE_SUFFIX.get(m.group(2) or "", 1.0)
+        out.append((v * scale, v))
+    return out
+
+
+def _suffix_scale(suffix) -> float:
+    s = str(suffix or "").strip()
+    return _SCALE_SUFFIX.get(s, _SCALE_SUFFIX.get(s[:1], 1.0) if s[:1] in "BMK" else 1.0)
+
+
+def props_numbers(props) -> list[tuple[float, float]]:
+    """Numbers a graphic is meant to show: "value" fields scaled by their suffix (or the chart's
+    value_suffix), and numbers written in its strings (titles, labels). Layout numbers (delays, zoom,
+    coordinates, dates) are ignored."""
+    out = []
+
+    def walk(x, suffix=None):
+        if isinstance(x, dict):
+            suffix = x.get("value_suffix", suffix)
+            v = x.get("value")
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                scale = _suffix_scale(x.get("suffix", suffix))
+                out.append((float(v) * scale, float(v)))
+            for k, y in x.items():
+                if k != "value":
+                    walk(y, suffix)
+        elif isinstance(x, list):
+            for y in x:
+                walk(y, suffix)
+        elif isinstance(x, str):
+            out.extend(screen_numbers(x))
+    walk(props or {})
+    return out
+
+
+def number_matches(sp: SpokenNumber, cands: list[tuple[float, float]], rel: float = 0.06) -> bool:
+    """Spoken vs shown, within `rel` ("about twenty two billion" matches $21.9B). Years match exactly.
+    When only one side carries a scale ("American, ten" over "$10.0B"), mantissas are compared."""
+    v = abs(sp.value)
+    mant = v / sp.scale if sp.scale > 1 else v
+    for full, m in cands:
+        full, m = abs(full), abs(m)
+        if sp.year:
+            if full == v:
+                return True
+            continue
+        if v == 0:
+            if full == 0:
+                return True
+            continue
+        if abs(full - v) <= rel * v:
+            return True
+        one_scaled = (sp.scale > 1) != (full != m)
+        if one_scaled and abs(m - mant) <= rel * mant:
+            return True
+        if sp.unit == "¢" and abs(full - v / 100) <= rel * v / 100:  # "2 cents" shown as "$0.02"
+            return True
+    return False
+
+
+def number_plan(numbers: list[SpokenNumber], beats: list[dict], fps: int) -> list[tuple[SpokenNumber, dict]]:
+    """Which graphic is meant to show each spoken number: the graphic beat on screen when it is spoken if
+    its props hold the number, else the nearest graphic whose props hold it (within 12 s). Years and bare
+    small numbers ("one mile in seven") are only checked against the graphic on screen."""
+    graphics = [b for b in beats if b.get("graphic")]
+    pn = {b["id"]: props_numbers(b["graphic"].get("props")) for b in graphics}
+    out = []
+    for sp in numbers:
+        t = sp.start + 0.15
+        on = next((b for b in graphics if b["start_frame"] / fps <= t < (b["start_frame"] + b["duration_frames"]) / fps), None)
+        if on is not None and number_matches(sp, pn[on["id"]]):
+            out.append((sp, on))
+            continue
+        if sp.year or (sp.value < 10 and not sp.unit and sp.scale == 1):
+            continue
+        near = [b for b in graphics if number_matches(sp, pn[b["id"]])]
+        near = [b for b in near if min(abs(b["start_frame"] / fps - t),
+                                       abs((b["start_frame"] + b["duration_frames"]) / fps - t)) < 12]
+        if near:
+            out.append((sp, min(near, key=lambda b: abs(b["start_frame"] / fps - t))))
+    return out
+
+
+def number_sync(pairs: list[tuple[SpokenNumber, dict]], fps: int, seen: dict[tuple[str, float], float | None],
+                lead_ok: float = 0.35) -> list[Finding]:
+    """pairs from number_plan; seen[(beat id, spoken start)] = seconds after the word starts at which OCR
+    first read the number on screen (None: never while that beat was up). The number should be visible
+    by the time it is said (lead_ok of slack)."""
+    out = []
+    for sp, b in pairs:
+        s, e = b["start_frame"] / fps, (b["start_frame"] + b["duration_frames"]) / fps
+        label = f'"{sp.text}" ({sp.value:g}{sp.unit})'
+        if sp.start + 0.15 < s - lead_ok:
+            out.append(Finding("number_sync", round(sp.start, 2), f"{label} is spoken {s - sp.start:.1f}s before "
+                               f"{b['id']} shows it", "cut to the graphic on the number, or move the line", "major", b["id"]))
+            continue
+        if sp.start > e:
+            out.append(Finding("number_sync", round(sp.start, 2), f"{label} is spoken {sp.start - e:.1f}s after "
+                               f"{b['id']} (which shows it) has left the screen", "hold the graphic through the line",
+                               "major", b["id"]))
+            continue
+        lag = seen.get((b["id"], sp.start), "missing")
+        if lag == "missing":
+            continue
+        if lag is None:
+            out.append(Finding("number_sync", round(sp.start, 2), f"{label} is spoken over {b['id']} but OCR never "
+                               "reads it on screen during the beat", "check the graphic draws that value (and that "
+                               "it is large enough to read)", "major", b["id"]))
+        elif lag > lead_ok:
+            out.append(Finding("number_sync", round(sp.start, 2), f"{label} only becomes readable {lag:.1f}s after it "
+                               f"is spoken ({b['id']})", "start the reveal before the word (pop, not a slow count)",
+                               "major" if lag > 1.0 else "minor", b["id"], {"lag": round(lag, 2)}))
+    return out
+
+
+# --------------------------------------------------------------------------- graphic fill & legibility
+
+def bg_residual(img: np.ndarray) -> np.ndarray:
+    """Per-pixel distance from a smooth background (a quadratic surface per channel fitted robustly, so
+    paper colour, vignette and gradients are background and type, marks and pictures are not)."""
+    import cv2
+    h, w = img.shape[:2]
+    s = cv2.resize(img, (160, 90), interpolation=cv2.INTER_AREA).astype(np.float32).reshape(-1, 3)
+    yy, xx = np.mgrid[0:90, 0:160]
+    x, y = (xx / 160 - .5).ravel(), (yy / 90 - .5).ravel()
+    A = np.stack([np.ones_like(x), x, y, x * x, y * y, x * y], 1)
+    keep = np.ones(len(x), bool)
+    for _ in range(4):
+        coef, *_ = np.linalg.lstsq(A[keep], s[keep], rcond=None)
+        res = np.abs(s - A @ coef).max(1)
+        keep = res < max(8.0, float(np.percentile(res[keep], 60)))
+    X = (np.arange(w, dtype=np.float32) / w - .5)[None, :]
+    Y = (np.arange(h, dtype=np.float32) / h - .5)[:, None]
+    out = np.zeros((h, w), np.float32)
+    for c in range(3):
+        a = coef[:, c]
+        bg = a[0] + a[1] * X + a[2] * Y + a[3] * X * X + a[4] * Y * Y + a[5] * X * Y
+        out = np.maximum(out, np.abs(img[..., c].astype(np.float32) - bg))
+    return out
+
+
+INK_THRESHOLD = 24  # residual (0-255) above which a pixel is content, not paper
+
+
+def ink_mask(img: np.ndarray) -> np.ndarray:
+    import cv2
+    m = (bg_residual(img) > INK_THRESHOLD).astype(np.uint8)
+    return cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+
+
+def ink_share(img: np.ndarray) -> float:
+    return float(ink_mask(img).mean())
+
+
+CARD_COMPONENTS = {"big_number", "title_card", "quote", "number_callout", "lower_third", "ticker"}
+BODY_MIN = 0.25         # chart body (title, kicker and source line removed) must cover >= 25% of the frame
+HERO_MIN_PX = 160       # a big-number card's number must stand >= 160 px (box height at 1080p)
+TEXT_MAJOR_PX = 30      # essential text: OCR box height at 1080p (glyph cap height is ~0.7 of it)
+TEXT_MINOR_PX = 34
+CHROME_MIN_PX = 24      # kicker and source lines
+BAR_RATIO_MIN = 0.40    # bar thickness / bar pitch
+
+
+def chrome_lines(lines, H: int):
+    """OCR lines that are frame furniture: the kicker and title block at the top, the source at the bottom."""
+    return [(t, bb) for t, bb in lines if bb[1] + bb[3] > 0.9 * H or bb[1] < 0.16 * H or _is_kicker(t, bb[3] * 1080 / H)]
+
+
+def _is_kicker(text: str, h_px: float) -> bool:
+    """Small letter-spaced capitals ("JUNE 2020", "NEVER SPENT"): a kicker or a column tag, set small on
+    purpose; reported with the furniture, not as an essential label."""
+    letters = [c for c in text if c.isalpha()]
+    return h_px < 40 and len(letters) >= 3 and sum(c.isupper() for c in letters) / len(letters) > 0.9
+
+
+def layout_metrics(img: np.ndarray, lines, *, component: str = "") -> dict:
+    """img: a full-resolution frame of a graphic; lines: ocr_lines(img). Returns body_share (bbox of the
+    content once title/kicker/source are removed, as a share of the frame), hero_px (tallest text),
+    min_text_px / min_chrome_px (smallest essential / furniture text) and bars (rectangles found)."""
+    import cv2
+    H, W = img.shape[:2]
+    scale = 1080 / H
+    small = cv2.resize(img, (960, int(960 * H / W)))
+    m = cv2.resize(ink_mask(small), (W, H), interpolation=cv2.INTER_NEAREST)
+    chrome = chrome_lines(lines, H)
+    body_lines = [(t, bb) for t, bb in lines if (t, bb) not in chrome]
+    pad = int(6 / scale)
+    for _, (x, y, w, h) in chrome:
+        m[max(0, int(y) - pad):int(y + h) + pad, max(0, int(x) - pad):int(x + w) + pad] = 0
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    ys, xs = np.nonzero(m)
+    if len(xs) > 50:
+        x0, x1 = np.percentile(xs, [1, 99])
+        y0, y1 = np.percentile(ys, [1, 99])
+        body = float((x1 - x0) * (y1 - y0) / (W * H))
+    else:
+        body = 0.0
+    heights = [bb[3] * scale for _, bb in body_lines if re.search(r"[A-Za-z0-9]", _)]
+    chrome_h = [bb[3] * scale for _, bb in chrome if re.search(r"[A-Za-z0-9]", _)]
+    # bars: solid rectangles left once text is masked out
+    mb = m.copy()
+    for _, (x, y, w, h) in lines:
+        mb[max(0, int(y) - pad):int(y + h) + pad, max(0, int(x) - pad):int(x + w) + pad] = 0
+    k = max(3, int(round(9 / scale)))  # axis and grid lines (~3 px) go, bars (>= 10 px) stay
+    mb = cv2.morphologyEx(mb, cv2.MORPH_OPEN, np.ones((k, k), np.uint8))
+    n, _lab, st, _ = cv2.connectedComponentsWithStats(mb, connectivity=8)
+    bars = []
+    for k in range(1, n):
+        x, y, w, h, a = st[k]
+        if a > 0.0015 * W * H and a / float(w * h) > 0.8 and min(w, h) > 6:
+            bars.append((int(x), int(y), int(w), int(h)))
+    return {"body_share": round(body, 3), "hero_px": round(max(heights + chrome_h, default=0), 1),
+            "min_text_px": round(min(heights, default=0), 1), "min_chrome_px": round(min(chrome_h, default=0), 1),
+            "small_text": [t for t, bb in body_lines if bb[3] * scale < TEXT_MINOR_PX][:4], "bars": bars,
+            "scale": scale}
+
+
+def bar_geometry(bars: list[tuple[int, int, int, int]]) -> dict | None:
+    """Thickness against pitch for a run of parallel bars (horizontal or vertical)."""
+    if len(bars) < 2:
+        return None
+    horiz = np.median([w / max(1, h) for x, y, w, h in bars]) >= 1
+    if horiz:
+        bars = sorted(bars, key=lambda b: b[1])
+        thick = np.median([b[3] for b in bars])
+        pitch = np.median(np.diff([b[1] + b[3] / 2 for b in bars]))
+    else:
+        bars = sorted(bars, key=lambda b: b[0])
+        thick = np.median([b[2] for b in bars])
+        pitch = np.median(np.diff([b[0] + b[2] / 2 for b in bars]))
+    return {"orientation": "horizontal" if horiz else "vertical", "thickness": float(thick), "pitch": float(pitch),
+            "ratio": float(thick / pitch) if pitch else 1.0}
+
+
+def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding]:
+    g = beat.get("graphic") or {}
+    comp = g.get("component", "?")
+    props = g.get("props") or {}
+    out, bid = [], beat["id"]
+    if comp in CARD_COMPONENTS:
+        if comp == "big_number" and metrics["hero_px"] and metrics["hero_px"] < HERO_MIN_PX:
+            out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the number stands {metrics['hero_px']:.0f}px, "
+                               f"under {HERO_MIN_PX}px", "set the number larger; it is the whole card", "major", bid))
+    elif comp not in ("route_map", "map") and metrics["body_share"] < BODY_MIN:
+        out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the chart body covers {metrics['body_share']:.0%} of "
+                           f"the frame (title and source excluded); the rest is empty paper",
+                           "scale the diagram up to fill the safe area (>= 45% bbox), or give it more data / a "
+                           "picture panel", "major", bid, {"body_share": metrics["body_share"]}))
+    if metrics["min_text_px"] and metrics["min_text_px"] < TEXT_MINOR_PX:
+        sev = "major" if metrics["min_text_px"] < TEXT_MAJOR_PX else "minor"
+        out.append(Finding("legibility", t, f"{bid} ({comp}): smallest label is {metrics['min_text_px']:.0f}px high at "
+                           f"1080p ({', '.join(repr(s) for s in metrics['small_text'][:3])})",
+                           f"labels >= {TEXT_MINOR_PX}px box (~26px cap height); phones shrink 1080p ~3x", sev, bid,
+                           {"min_text_px": metrics["min_text_px"]}))
+    if comp == "bar_chart":
+        want = len(props.get("bars") or [])
+        geo = bar_geometry(metrics["bars"])
+        if want and len(metrics["bars"]) < want:
+            out.append(Finding("graphic_fill", t, f"{bid}: {len(metrics['bars'])} of {want} bars are visible late in "
+                               "the shot", "check small values still draw a visible bar (min length) and that every "
+                               "bar has finished animating by mid-shot", "major", bid))
+        if geo and geo["ratio"] < BAR_RATIO_MIN:
+            out.append(Finding("skinny_bars", t, f"{bid}: bars are {geo['thickness'] * metrics['scale']:.0f}px thick on a "
+                               f"{geo['pitch'] * metrics['scale']:.0f}px pitch ({geo['ratio']:.0%})",
+                               "bars should fill ~60-70% of their row; widen them and put the value label inside or "
+                               "at the bar end in large type", "major", bid, geo))
+    return out
+
+
+def blank_entry(beat_id: str, series: list[tuple[float, float]], settled: float, t0: float, *,
+                frac: float = 0.35, check_at: float = 0.5) -> list[Finding]:
+    """series: (seconds after the cut, ink share). Frames 3-15 (to check_at s) near-empty against the
+    settled content means the viewer sees a blank card after the cut."""
+    if settled <= 0.004:
+        return []
+    by = [(dt, v) for dt, v in series if dt <= check_at + 1e-6]
+    if not by or by[-1][1] >= frac * settled:
+        return []
+    half = next((dt for dt, v in series if dt >= 0.1 and v >= 0.5 * settled), None)
+    sev = "major" if half is None or half >= 1.0 else "minor"
+    when = (f"reaches half its content {half:.1f}s after the cut" if half is not None
+            else f"is still under half its content {series[-1][0]:.1f}s after the cut")
+    return [Finding("blank_entry", round(t0, 2), f"{beat_id} is near-empty for its first {check_at:.1f}s and {when}",
+                    "start the card with its main element already drawn (pop the number, draw the axis and the first "
+                    "bar on frame 0), or cut to it later", sev, beat_id, {"t_half": half})]
+
+
+# --------------------------------------------------------------------------------- documents & motion
+
+def longest_run(mask: np.ndarray) -> tuple[int, int]:
+    """(length, start index) of the longest run of True."""
+    best, best_at, cur, at = 0, 0, 0, 0
+    for i, v in enumerate(mask):
+        if v:
+            if cur == 0:
+                at = i
+            cur += 1
+            if cur > best:
+                best, best_at = cur, at
+        else:
+            cur = 0
+    return best, best_at
+
+
+HOLD_STILL = 1.0   # frame diff under which a document is readable (a slow push-in is ~0.7)
+HOLD_MIN = 1.5     # seconds
+
+
+def document_hold(beat_id: str, diffs: np.ndarray, fps: int, t0: float, after: float = 0.0) -> list[Finding]:
+    """diffs: frame-to-frame differences across the beat. The document must hold still for HOLD_MIN s at
+    some point after `after` s (the highlight)."""
+    skip = int(max(after, 0.3) * fps)
+    seg = diffs[skip:max(skip, len(diffs) - 2)]
+    if len(seg) >= 5:  # one-frame blips (a highlight pulse, grain) don't break a hold
+        from scipy.ndimage import median_filter
+        seg = median_filter(seg, size=5, mode="nearest")
+    n, at = longest_run(seg < HOLD_STILL)
+    if n / fps >= HOLD_MIN:
+        return []
+    moving = float(np.median(diffs)) if len(diffs) else 0.0
+    return [Finding("document_hold", round(t0 + (skip + at) / fps, 2),
+                    f"{beat_id}: the document never holds still {HOLD_MIN:.1f}s to be read (longest still {n / fps:.1f}s, "
+                    f"median motion {moving:.1f})", "land the camera move, then hold the highlighted line >= 1.5 s "
+                    "before the cut", "major" if n / fps < 1.0 else "minor", beat_id, {"still_s": round(n / fps, 2)})]
+
+
+SPIKE_MIN, SPIKE_X = 3.0, 6.0   # an interior frame diff above max(3, 6x the clip median) is a jump
+DEFORM_MAX = 0.18               # 99th pct of |divergence| or |curl| of the flow field at 320x180
+
+
+def flow_stats(a: np.ndarray, b: np.ndarray) -> tuple[float, float]:
+    import cv2
+    f = cv2.calcOpticalFlowFarneback(a, b, None, 0.5, 3, 15, 3, 5, 1.2, 0)
+    div = np.gradient(f[..., 0], axis=1) + np.gradient(f[..., 1], axis=0)
+    curl = np.gradient(f[..., 1], axis=1) - np.gradient(f[..., 0], axis=0)
+    return float(np.percentile(np.abs(div), 99)), float(np.percentile(np.abs(curl), 99))
+
+
+def motion_artifacts(beat_id: str, low: np.ndarray, diffs: np.ndarray, fps: int, t0: float,
+                     edge: int = 15) -> list[Finding]:
+    """Best-effort morph/melt detection for generated clips (low: the beat's grey frames at 320x180).
+
+    - jumps: an interior frame whose change is far above the clip's typical motion (a melt, a pop, a loop
+      seam). Transitions in the first/last `edge` frames (0.5 s; crossfades run 10-12 frames) are ignored.
+    - non-rigid flow: dense optical flow that stretches and swirls (99th percentile divergence or curl);
+      camera moves and rigid object motion keep these low, morphing hands and faces raise them.
+    - ghosting: blended frames (see `ghosting`).
+    Limits: it cannot tell an intended transformation (smoke, water, a dissolve inside the clip) from a
+    morph, misses slow warps under ~1% of the frame per frame, and says nothing about anatomy or text
+    garbling in a still-looking frame; the vision pass covers those."""
+    out = []
+    inner = diffs[edge:len(diffs) - edge]
+    if len(inner) < 6:
+        return out
+    med = float(np.median(inner))
+    spikes = np.nonzero(inner > max(SPIKE_MIN, SPIKE_X * med))[0]
+    if len(spikes):
+        at = t0 + (edge + int(spikes[0])) / fps
+        out.append(Finding("motion_artifacts", round(at, 2), f"{beat_id}: {len(spikes)} sudden frame changes mid-clip "
+                           f"(peak {float(inner.max()):.1f} vs typical {med:.1f}): a melt, pop or loop seam",
+                           "trim the clip before the jump, regenerate the take, or hold a still", "major", beat_id,
+                           {"frames": [int(s) + edge for s in spikes[:10]]}))
+    idx = list(range(edge, len(low) - edge - 1, 3))
+    st = np.array([flow_stats(low[i], low[i + 1]) for i in idx]) if idx else np.zeros((0, 2))
+    if len(st):
+        d, c = float(np.median(st[:, 0])), float(np.median(st[:, 1]))
+        if max(d, c) > DEFORM_MAX:
+            out.append(Finding("motion_artifacts", round(t0, 2), f"{beat_id}: non-rigid motion (flow divergence "
+                               f"{d:.2f}, curl {c:.2f}; rigid moves stay under {DEFORM_MAX})",
+                               "check for warping hands/objects; prefer a parallax still or a real clip", "minor",
+                               beat_id, {"div99": round(d, 3), "curl99": round(c, 3)}))
+    g = ghosting([x for x in low[edge:len(low) - edge]])
+    if g > 0.3:
+        out.append(Finding("motion_artifacts", round(t0, 2), f"{beat_id}: {g:.0%} of frames look blended (ghosting)",
+                           "use the native frame rate or optical-flow interpolation, not frame blending", "major", beat_id))
+    return out
+
+
+# ------------------------------------------------------------------------------------------- runner
+
+def load_sidecars(beats: list[dict], public_dir: Path | None) -> dict[str, dict]:
+    out = {}
+    if public_dir is None:
+        return out
+    for b in beats:
+        if b.get("src"):
+            f = Path(public_dir) / Path(b["src"]).with_suffix(".json")
+            try:
+                out[b["id"]] = json.loads(f.read_text())
+            except (OSError, ValueError):
+                pass
+    return out
+
+
+def load_words(words_json: Path | None) -> list[tuple[str, float, float]]:
+    """[[word, start, end], ...] or a WordAlignment json ({"words": [{"word", "start", "end"}]})."""
+    if words_json is None:
+        return []
+    d = json.loads(Path(words_json).read_text())
+    if isinstance(d, dict):
+        d = d.get("words", [])
+    return [(w["word"], float(w["start"]), float(w["end"])) if isinstance(w, dict) else (w[0], float(w[1]), float(w[2]))
+            for w in d]
+
+
+def editorial_kind(b: dict, sidecars: dict, kinds: dict | None) -> str:
+    if kinds and b["id"] in kinds:
+        return kinds[b["id"]]
+    side = sidecars.get(b["id"]) or {}
+    return side.get("kind") or b["kind"]
+
+
+GENERATED_KINDS = {"wan", "ai_video", "generated", "kling", "veo"}
+
+
+def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: dict[str, str] | None = None, *,
+              words_json: Path | None = None, public_dir: Path | None = None, callbacks=(), ocr: bool = True,
+              log=None) -> list[Finding]:
+    """All deterministic checks. kinds maps beat id -> editorial kind (graphic/evidence/print/wan/punch...)
+    when the plan alone can't tell; otherwise sidecars next to rendered clips (public/v/<id>.json) are
+    read. public_dir defaults to <plan dir>/public. ocr=False skips the OCR checks (captions, legibility,
+    number sync) for a fast pass."""
+    import cv2
+
+    from ..agents.visual_qc import dhash
+    say = log or (lambda *_: None)
+    plan_json, video = Path(plan_json), Path(video)
+    plan = json.loads(plan_json.read_text())
     fps = plan["fps"]
-    out = black_open(video) + empty_graphics(plan["beats"], fps, video)
-    shots = [(b["id"], (kinds or {}).get(b["id"], b["kind"]), b["duration_frames"] / fps) for b in plan["beats"]]
-    out += short_shots(shots)
+    beats = plan["beats"]
+    if public_dir is None and (plan_json.parent / "public").is_dir():
+        public_dir = plan_json.parent / "public"
+    sidecars = load_sidecars(beats, public_dir)
+    words = load_words(words_json)
+    k = {b["id"]: editorial_kind(b, sidecars, kinds) for b in beats}
+    starts = {b["id"]: round(b["start_frame"] / fps, 2) for b in beats}
+
+    out = black_open(video) + empty_graphics(beats, fps, video)
+    out += short_shots([(b["id"], k[b["id"]], b["duration_frames"] / fps) for b in beats], starts)
     if audio is not None:
         from ..providers.local import read_wav
         x, r = read_wav(audio)
         out += silent_tail(x, r)
+
+    # reuse by metadata
+    reuse = asset_reuse(beats, sidecars, fps, callbacks)
+    out += reuse
+    say("low-res pass")
+    low = low_stream(video)
+    diffs = frame_diffs(low)
+
+    # reuse by picture, media beats only (graphics share a template by design)
+    thumbs = {}
+    for b in beats:
+        if b.get("graphic") or b["duration_frames"] < 6:
+            continue
+        s, n = b["start_frame"], b["duration_frames"]
+        thumbs[b["id"]] = [dhash(low[min(len(low) - 1, s + int(n * q))]) for q in (0.3, 0.5, 0.7)]
+    known = {frozenset(f.data["beats"][:2]) for f in reuse if len(f.data.get("beats", [])) >= 2}
+    known |= {frozenset((a, f.beat)) for f in reuse for a in f.data.get("beats", [])}
+    vis = visual_reuse(thumbs, starts, already=known)
+    out += vis
+
+    # documents and generated clips
+    for b in beats:
+        s, n = b["start_frame"], b["duration_frames"]
+        kind = k[b["id"]]
+        seg = diffs[s:s + n - 1]
+        if kind == "evidence":
+            after = 0.0
+            marks = (sidecars.get(b["id"]) or {}).get("marks") or []
+            if marks and words:
+                first = _phrase_time(marks[0][0], words, s / fps, (s + n) / fps)
+                after = max(0.0, first - s / fps) if first is not None else 0.0
+            out += document_hold(b["id"], seg, fps, s / fps, after)
+        if kind in GENERATED_KINDS or (kind == "video" and b["id"] not in sidecars):
+            out += motion_artifacts(b["id"], low[s:s + n], seg, fps, s / fps)
+
+    # graphics: entry, fill, legibility (full-resolution frames)
+    gbeats = [b for b in beats if b.get("graphic")]
+    entry_offsets = [0, 3, 6, 9, 12, 15, 21, 30, 45, 60]
+    want: dict[int, list] = {}
+    for b in gbeats:
+        s, n = b["start_frame"], b["duration_frames"]
+        for o in entry_offsets:
+            if o < n:
+                want.setdefault(s + o, []).append(("entry", b["id"], o))
+        for q in (0.5, 0.7, 0.9):
+            want.setdefault(s + int(n * q), []).append(("settled", b["id"], q))
+        want.setdefault(s + int(n * 0.8), []).append(("layout", b["id"], 0.8))
+
+    # captions: sample lower thirds inside caption windows
+    caps = plan.get("captions") or []
+    cap_samples = []
+    if ocr and caps:
+        pick = caps if plan.get("burn_in_captions") else caps[::max(1, len(caps) // 12)]
+        for c in pick:
+            f = (c["start_frame"] + c["end_frame"]) // 2
+            want.setdefault(f, []).append(("caption", c["text"], f))
+    # numbers
+    numbers = spoken_numbers(words) if words else []
+    npairs = number_plan(numbers, beats, fps) if numbers else []
+    if ocr:
+        for sp, b in npairs:
+            s, e = b["start_frame"], b["start_frame"] + b["duration_frames"]
+            for dt in (0.15, 0.5, 1.0, 2.0):
+                f = int((sp.start + dt) * fps)
+                if s + 2 <= f < e:
+                    want.setdefault(f, []).append(("number", b["id"], sp.start, dt))
+
+    say(f"full-res pass: {len(want)} frames")
+    from .filing import ocr_lines
+
+    def keep(idx, img):
+        res = {}
+        H, W = img.shape[:2]
+        for job in want[idx]:
+            if job[0] in ("entry", "settled"):
+                res.setdefault("ink", ink_share(cv2.resize(img, (640, int(640 * H / W)))))
+            elif job[0] == "layout" and ocr:
+                lines = ocr_lines(img)
+                res["layout"] = (lines, layout_metrics(img, lines,
+                                                       component=next(x for x in gbeats if x["id"] == job[1])["graphic"].get("component", "")))
+            elif job[0] == "caption":
+                crop = img[int(H * 0.66):, :]
+                res["caption"] = " ".join(t for t, _ in ocr_lines(crop))
+            elif job[0] == "number":
+                if "numtext" not in res:
+                    sm = cv2.resize(img, (960, int(960 * H / W)))
+                    sm = sm[: int(sm.shape[0] * 0.85)]  # captions (bottom 15%) would trivially "show" the number
+                    lines = ocr_lines(sm)
+                    res["numtext"] = " ".join(t for t, _ in lines) + " | " + "".join(t for t, _ in lines)
+        return res
+
+    got = grab(video, list(want), keep)
+    say("full-res pass done")
+
+    tiny = []
+    for b in gbeats:
+        s, n = b["start_frame"], b["duration_frames"]
+        series = [(o / fps, got[s + o]["ink"]) for o in entry_offsets if o < n and s + o in got and "ink" in got[s + o]]
+        settled = [got[s + int(n * q)].get("ink", 0) for q in (0.5, 0.7, 0.9) if s + int(n * q) in got]
+        if series and settled and b["graphic"].get("component") != "title_card":  # an end card may fade in
+            out += blank_entry(b["id"], series, float(np.median(settled)), s / fps)
+        lay = (got.get(s + int(n * 0.8)) or {}).get("layout")
+        if lay:
+            out += graphic_layout_findings(b, lay[1], round((s + n * 0.8) / fps, 2))
+            if 0 < lay[1]["min_chrome_px"] < CHROME_MIN_PX:
+                tiny.append((b["id"], lay[1]["min_chrome_px"], round(s / fps, 2)))
+    if tiny:
+        out.append(Finding("legibility", tiny[0][2], f"kicker/source lines are {min(x[1] for x in tiny):.0f}-"
+                           f"{max(x[1] for x in tiny):.0f}px high on {len(tiny)} graphics ({', '.join(x[0] for x in tiny[:6])}"
+                           f"{'...' if len(tiny) > 6 else ''})", f"set kickers and source lines >= {CHROME_MIN_PX}px "
+                           "box (~18px caps); they carry the date and the source", "minor",
+                           data={"beats": [x[0] for x in tiny]}))
+
+    if ocr and caps:
+        samples = [(f / fps, text, got[f].get("caption", "")) for j in want.values() for (kind, text, f) in
+                   [x for x in j if x[0] == "caption"] if f in got]
+        out += caption_burn(bool(plan.get("burn_in_captions")), sorted(samples))
+    if words:
+        out += caption_timing(caps, words, fps)
+    if npairs:
+        seen: dict = {}
+        if ocr:
+            for sp, b in npairs:
+                s, e = b["start_frame"], b["start_frame"] + b["duration_frames"]
+                checks = [(dt, int((sp.start + dt) * fps)) for dt in (0.15, 0.5, 1.0, 2.0)]
+                checks = [(dt, f) for dt, f in checks if s + 2 <= f < e and f in got]
+                if not checks:
+                    continue
+                lag = next((dt for dt, f in checks if number_matches(sp, screen_numbers(got[f].get("numtext", "")))), None)
+                seen[(b["id"], sp.start)] = lag
+        out += number_sync(npairs, fps, seen)
+    return sorted(out, key=lambda f: (SEVERITY_RANK.get(f.severity, 3), f.at))
+
+
+def _phrase_time(phrase: str, words: list[tuple[str, float, float]], lo: float, hi: float) -> float | None:
+    want = [_norm(w) for w in re.split(r"[\s-]+", phrase) if _norm(w)]
+    toks = [(_norm(w), s) for w, s, _ in words if lo - 1 <= s <= hi]
+    for i in range(len(toks) - len(want) + 1):
+        if [t for t, _ in toks[i:i + len(want)]] == want:
+            return toks[i][1]
+    return None
+
+
+def script_vs_words(script: str, words: list[tuple[str, float, float]], min_run: int = 3) -> list[Finding]:
+    """The voice against the script: runs of >= min_run script words the voice never says (a dropped
+    line, a TTS skip) or says that the script doesn't have. Numbers are compared as words on both sides,
+    so the script should be the spoken form (as script.txt is)."""
+    import difflib
+    a = [_norm(t) for t in re.split(r"[\s\-—]+", script) if _norm(t)]
+    b = [_norm(w) for w, _, _ in words]
+    out = []
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op in ("delete", "replace") and i2 - i1 >= min_run:
+            at = words[min(j1, len(words) - 1)][1] if words else 0.0
+            out.append(Finding("script_drift", round(at, 2), f'the voice skips "{" ".join(a[i1:i2])[:120]}"',
+                               "re-voice the line or fix the alignment", "major"))
+        if op in ("insert", "replace") and j2 - j1 >= min_run:
+            out.append(Finding("script_drift", round(words[j1][1], 2), f'the voice says "{" ".join(b[j1:j2])[:120]}", '
+                               "which is not in the script", "re-voice the line or update the script", "minor"))
     return out

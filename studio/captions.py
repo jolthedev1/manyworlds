@@ -164,3 +164,36 @@ def vtt(alignment: WordAlignment) -> str:
         return f"{ms // 3600000:02d}:{ms % 3600000 // 60000:02d}:{ms % 60000 // 1000:02d}.{ms % 1000:03d}"
     return "WEBVTT\n\n" + "\n".join(f"{ts(a)} --> {ts(b)}\n" + "\n".join(lines) + "\n"
                                     for a, b, lines in caption_cues(alignment))
+
+
+def time_display_words(display: list[str], spoken: list[tuple[str, float, float]]) -> list[tuple[str, float, float]]:
+    """Time the words a viewer reads ("$21.9B") from the words the narrator says ("twenty-one point nine
+    billion dollars"). Words that match take the spoken word's time; a run that differs (a numeral for a
+    spoken number) shares the time of the spoken run it replaces, split by length. Both lists cover the
+    same sentence."""
+    import difflib
+    key = lambda w: "".join(ch for ch in w.lower() if ch.isalnum())
+    a, b = [key(w) for w in display], [key(w) for w, _, _ in spoken]
+    out: list[tuple[str, float, float] | None] = [None] * len(display)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            for k in range(i2 - i1):
+                _, s0, e0 = spoken[j1 + k]
+                out[i1 + k] = (display[i1 + k], s0, e0)
+        elif i2 == i1:  # spoken-only words ("dollars"): the previous display word stays up through them
+            if i1 and out[i1 - 1] is not None:
+                w, s0, _ = out[i1 - 1]
+                out[i1 - 1] = (w, s0, spoken[j2 - 1][2])
+        else:
+            if j2 > j1:
+                t0, t1 = spoken[j1][1], spoken[j2 - 1][2]
+            else:  # a display-only word: a zero-length moment at the boundary
+                t0 = spoken[j1 - 1][2] if j1 else (spoken[0][1] if spoken else 0.0)
+                t1 = t0
+            tot = sum(len(display[k]) for k in range(i1, i2)) or 1
+            at = t0
+            for k in range(i1, i2):
+                d = (t1 - t0) * len(display[k]) / tot
+                out[k] = (display[k], at, at + d)
+                at += d
+    return [x for x in out if x is not None]
