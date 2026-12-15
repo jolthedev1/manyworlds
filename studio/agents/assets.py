@@ -76,6 +76,24 @@ def _owned(ctx: AssetContext, beat: Beat, uri: str, note: str) -> LedgerEntry:
                                       source_name="studio", license_type=LicenseType.owned, notes=note))
 
 
+def _finished(ctx: AssetContext, beat: Beat, still: Path, *, sourced: bool, license_type=None,
+              restrictions: list[str] | None = None) -> tuple[Path, str | None]:
+    """v2.1: the property's finishing pass (one printed batch across archive and generated stills).
+    Returns the file to use and a ledger note when the picture was altered."""
+    from ..art.finish import finish_for, finish_still, may_finish
+    f = finish_for(ctx.bible, ctx.style)
+    if f is None or (license_type is not None and not may_finish(license_type, restrictions)):
+        return still, None
+    try:
+        out = finish_still(still, still.with_name(f"{still.stem}_fin.jpg"), f, sourced=sourced)
+    except Exception as exc:  # noqa: BLE001 - a still we can't finish is still usable as it is
+        ctx.log.append(f"{beat.id}: finish skipped ({exc})")
+        return still, None
+    if out is None:
+        return still, None
+    return out, f"modified: {f.sourced or f.mode if sourced else f.mode} finish (tone, paper, crop)"
+
+
 def _parallax(ctx: AssetContext, beat: Beat, still: Path, seed: int) -> Path:
     clip = ctx.workdir / "clips" / f"{beat.id}.mp4"
     ids = [b.id for b in ctx.shotlist.beats]
@@ -161,13 +179,14 @@ def _do_generate_still(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
         gen = g.generation
         if ctx.generated is not None and not _original(ctx, beat, g.path, gen, prompt, kind="still"):
             continue
-        uri = str(g.path)
+        still, mod = _finished(ctx, beat, g.path, sourced=False)
+        uri = str(still)
         if not tag and (job.get("then_parallax") or beat.shot.camera.move == CameraMove.parallax):
-            uri = str(_parallax(ctx, beat, g.path, seed))
+            uri = str(_parallax(ctx, beat, still, seed))
         e = ctx.ledger.add(LedgerEntry(id=new_id(), video_id=ctx.video_id, beat_id=beat.id, asset_uri=uri,
                                        source_name=gen.provider, license_type=LicenseType.generated,
                                        license_detail=f"{gen.provider}/{gen.model} output",
-                                       notes=f"still {g.path.name}"))
+                                       notes=f"still {g.path.name}" + (f"; {mod}" if mod else "")))
         return {"uri": uri, "ledger_id": e.id, "source": gen.provider, "cost_usd": g.cost_usd,
                 "generation": gen.model_dump(), "final_type": ShotType.ai_still.value}
     return {"failed": "all generated stills rejected"}
@@ -340,7 +359,7 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
     src = Path(out.path)
     is_video = src.suffix.lower() in (".mp4", ".mov", ".webm", ".ogv", ".mkv")
     dest = ctx.workdir / "sourced" / f"{beat.id}{tag}{'.mp4' if is_video else src.suffix.lower()}"
-    clip_in, clip_why, clip_info = None, None, {}
+    clip_in, clip_why, clip_info, mod = None, None, {}, None
     if is_video:
         from ..editorial.clips import best_window
         w = best_window(src, beat.duration)
@@ -348,6 +367,11 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
         fit_clip(src, dest, beat.duration, ctx.fps, start=w.start, info=clip_info)
     else:
         dest.parent.mkdir(parents=True, exist_ok=True)
+        cand = out.candidate if isinstance(out.candidate, dict) else {}
+        src, mod = _finished(ctx, beat, src, sourced=True, license_type=cand.get("license_type"),
+                             restrictions=cand.get("restrictions"))
+        if mod:
+            dest = dest.with_suffix(".jpg")
         from ..editorial.framing import frame_still, needs_framing
         try:
             from PIL import Image as _Image
@@ -364,7 +388,10 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
     uri = str(dest)
     if not tag and not is_video and job.get("then_parallax"):
         uri = str(_parallax(ctx, beat, dest, 1))
-    e = ctx.ledger.add(ctx.sourcing.ledger_entry(beat, out, uri, new_id()))
+    e = ctx.sourcing.ledger_entry(beat, out, uri, new_id())
+    if not is_video and mod:
+        e = e.model_copy(update={"notes": f"{e.notes}; {mod}"})
+    e = ctx.ledger.add(e)
     ctx.costs.log(video_id=ctx.video_id, agent="sourcing", provider=e.provider or "library",
                   model=e.license_type.value, unit="asset", quantity=1, usd=0.0, beat=beat.id)
     return {"uri": uri, "ledger_id": e.id, "source": e.source_name, "match_score": out.score,

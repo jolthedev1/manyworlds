@@ -63,14 +63,21 @@ SAMPLE: list[tuple[str, int, dict]] = [
 ]
 
 
-def board_plan(bible: ChannelBible, public_dir: Path, *, footage: Path | None = None) -> RenderPlan:
-    """The board as a render plan; `footage` (an image) shows the over-footage look."""
+def board_plan(bible: ChannelBible, public_dir: Path, *, footage: Path | None = None,
+               plate: Path | None = None) -> RenderPlan:
+    """The board as a render plan; `footage` (an image) shows the over-footage look and `plate` (a
+    finished archival still) the chapter card with a printed picture."""
     chapter = (bible.brand.chapter_label if bible.brand and bible.brand.chapter_label else "Part")
     beats: list[RenderBeat] = []
     captions: list[RenderCaption] = []
     t = 0
     for bid, frames, graphic in SAMPLE:
         g = json.loads(json.dumps(graphic).replace("{chapter}", chapter))
+        if plate is not None and g["component"] in ("title_card", "quote"):
+            rel = Path("brand-board") / f"plate{plate.suffix}"
+            (public_dir / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(plate, public_dir / rel)
+            g["props"]["background_src"] = rel.as_posix()
         validate_props(g["component"], g["props"])
         if g["component"] == "mechanism":  # v2.0: the Manim clip under the shared header
             from .mechanism.render import render_mechanism, theme_from
@@ -108,13 +115,14 @@ def tile(stills: list[Path], out: Path, *, cols: int = 3, width: int = 640) -> P
     return out
 
 
-def render_board(bible: ChannelBible, out: Path, *, footage: Path | None = None) -> Path:
+def render_board(bible: ChannelBible, out: Path, *, footage: Path | None = None,
+                 plate: Path | None = None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     public = out / "public"
     if public.exists():
         shutil.rmtree(public)
     shutil.copytree(RENDERER / "public" / "fonts", public / "fonts")
-    plan = board_plan(bible, public, footage=footage)
+    plan = board_plan(bible, public, footage=footage, plate=plate)
     plan_path = out / "board_plan.json"
     plan_path.write_text(plan.model_dump_json(indent=1, by_alias=True))
     stills = out / "stills"
@@ -129,9 +137,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("bible")
     ap.add_argument("--out", default="out/brand")
     ap.add_argument("--footage", help="an image to show the over-footage look")
+    ap.add_argument("--plate", help="a finished archival still for the chapter and quote cards")
     a = ap.parse_args(argv)
     bible = ChannelBible.model_validate_json(Path(a.bible).read_text())
-    print(render_board(bible, Path(a.out), footage=Path(a.footage) if a.footage else None))
+    print(render_board(bible, Path(a.out), footage=Path(a.footage) if a.footage else None,
+                       plate=Path(a.plate) if a.plate else None))
     return 0
 
 

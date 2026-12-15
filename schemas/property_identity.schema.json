@@ -155,7 +155,7 @@
         },
         "treatment": {
           "default": "overlay",
-          "description": "overlay | paper_strip",
+          "description": "overlay | paper_strip | ledger_plate (v2.1)",
           "title": "Treatment",
           "type": "string"
         },

@@ -20,8 +20,8 @@ export const ChartHeader: React.FC<{
         <div
           style={{
             fontFamily: type.heading,
-            fontSize: 62 * u,
-            lineHeight: 1.1,
+            fontSize: 76 * u,
+            lineHeight: 1.04,
             fontWeight: type.heading_weight ?? 400,
             letterSpacing: type.heading_tracking ?? '-0.01em',
             color: palette.text,

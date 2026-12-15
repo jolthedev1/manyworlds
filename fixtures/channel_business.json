@@ -14,7 +14,7 @@
     "industry map",
     "what if"
   ],
-  "image_style": "cinematic editorial illustration: painterly realism, dramatic low-key light, muted teal and amber grade, film grain; never photoreal people, never logos",
+  "image_style": "nineteenth-century steel engraving: cross-hatched black ink on warm rag paper, one vermilion red element; never photoreal people, never logos",
   "pacing": {
     "avg_shot_seconds": 4.0,
     "hook_shot_seconds": 2.5,
@@ -81,9 +81,9 @@
     "hold_min_shot": 2.5
   },
   "visual_style": {
-    "image_prompt": "cinematic editorial illustration, painterly realism, dramatic low-key lighting, muted teal and amber grade, 35mm film grain, shallow depth of field, no text, no logos, no recognisable people",
-    "negative_prompt": "text, letters, watermark, logo, brand, airline livery, recognisable face, celebrity, cartoon, 3d render, flat vector",
-    "grade": "teal-amber"
+    "image_prompt": "steel-engraving illustration, fine line hatching and cross-hatching, black ink on warm off-white rag paper, a single vermilion red element, deep focus, no text, no logos, no recognisable people",
+    "negative_prompt": "photograph, 3D render, smooth gradients, airbrush, glossy, neon, text, letters, watermark, logo, brand, airline livery, real currency, recognisable face, celebrity",
+    "grade": "mono"
   },
   "reference_videos": [],
   "tts_model": "s3-pro",
@@ -106,7 +106,7 @@
     "allow_reuse_in_channel": false,
     "min_sourcing_score": 0.45
   },
-  "style": "cinematic-documentary",
+  "style": "engraved-ledger",
   "media_strategy": "authentic_led",
   "voice": {
     "character": "A former credit analyst who spent eight years reading other people's annual reports at 2 a.m. and came out of it amused rather than cynical. Has a soft spot for the clever operator and the boring document that gives the whole game away. Talks like someone explaining a great story to a smart friend at a bar: unhurried, precise, a little wry, and visibly enjoying the moment the trick is revealed.",
@@ -157,28 +157,29 @@
     "negative": "#E0532F"
   },
   "typography": {
-    "heading": "'Libre Franklin', 'Helvetica Neue', Inter, Arial, sans-serif",
-    "body": "'Libre Franklin', 'Helvetica Neue', Inter, Arial, sans-serif",
-    "numeric": "'DM Mono', 'JetBrains Mono', 'Courier New', monospace",
+    "heading": "'Fraunces', Georgia, serif",
+    "body": "'Libre Franklin', 'Helvetica Neue', Arial, sans-serif",
+    "numeric": "'Fraunces', Georgia, serif",
     "heading_weight": 700,
-    "heading_tracking": "-0.025em"
+    "heading_tracking": "-0.02em",
+    "label": "'Archivo Narrow', 'Libre Franklin', Arial, sans-serif"
   },
   "brand": {
     "name": "Line Item",
     "tagline": "The business behind the business, read from the filings.",
-    "concept": "The analyst's desk: every graphic is a page from a credit analyst's pad (warm paper, ink type, ledger rules, a red margin) and a red pen circles the one number that matters. Footage stays cinematic; the page is where the receipts live.",
+    "concept": "The paper trail: every graphic is printed matter from the archive the story comes from - rag paper, engraved ink, a serif headline - and a vermilion editor's mark circles the one figure that matters. Archival engravings, filings and period photographs carry the story; they are finished into the same printed object.",
     "card": "paper",
     "paper": {
-      "paper": "#EEE8DC",
-      "surface": "#F6F2EA",
-      "ink": "#17191E",
-      "muted": "#6E6A62",
-      "rule": "#CFC6B4",
-      "margin": "#D8452B"
+      "paper": "#EDE3CE",
+      "surface": "#F4ECDB",
+      "ink": "#1B1A17",
+      "muted": "#6B604E",
+      "rule": "#CDBF9F",
+      "margin": "#B3362B"
     },
-    "pen": "#D8452B",
+    "pen": "#B3362B",
     "pen_marks": true,
-    "hand_font": "'Patrick Hand', cursive",
+    "hand_font": "'Fraunces', Georgia, serif",
     "bug": true,
     "bug_corner": "top_right",
     "chapter_label": "Item",
@@ -188,6 +189,17 @@
       "the Line Item tick mark in the top-left corner, always",
       "palette: paper, ink and pen red only; no other text colours",
       "no arrows, emoji or shocked faces"
-    ]
+    ],
+    "page": "rag",
+    "note_style": "italic",
+    "finish": {
+      "mode": "engraving",
+      "ink": "#1B1A17",
+      "paper": "#EFE6D2",
+      "spot": "#B3362B",
+      "texture": 0.6,
+      "trim": true
+    },
+    "thumbnail": "ledger_plate"
   }
 }

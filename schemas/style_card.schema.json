@@ -444,6 +444,20 @@
       },
       "title": "Parents",
       "type": "array"
+    },
+    "finish": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "v2.1: finishing pass for this style's stills (studio.art.finish.Finish fields); a brand's finish wins",
+      "title": "Finish"
     }
   },
   "required": [

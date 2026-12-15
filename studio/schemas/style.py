@@ -122,6 +122,8 @@ class StyleCard(BaseModel):
     weaknesses: list[str] = Field(default_factory=list)
     est_usd_per_video: float = Field(0.0, ge=0, description="direct generation cost for a ~10 min video, typical use")
     parents: list[str] = Field(default_factory=list, description="cards this one was blended or adapted from")
+    finish: dict | None = Field(None, description="v2.1: finishing pass for this style's stills "
+                                                  "(studio.art.finish.Finish fields); a brand's finish wins")
 
     def model_for(self, role: str) -> ModelChoice | None:
         return next((m for m in self.models if m.role == role), None)

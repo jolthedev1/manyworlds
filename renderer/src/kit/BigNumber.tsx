@@ -65,7 +65,7 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
 
   const text = formatNumber(current, decimals, str(props.prefix), str(props.suffix));
   const finalText = formatNumber(value, decimals, str(props.prefix), str(props.suffix));
-  const fontSize = (finalText.length > 9 ? 200 : 260) * u;
+  const fontSize = (finalText.length > 9 ? 210 : finalText.length > 6 ? 270 : 330) * u;
 
   return (
     <Backdrop duration={duration} lift={{x: 50, y: 46}}>
@@ -99,7 +99,7 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
           <div
             style={{
               fontFamily: type.heading,
-              fontSize: 50 * u,
+              fontSize: 58 * u,
               lineHeight: 1.2,
               color: palette.text,
               maxWidth: 1200 * u,
@@ -114,7 +114,7 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
             <div
               style={{
                 fontFamily: type.body,
-                fontSize: 28 * u,
+                fontSize: 32 * u,
                 color: palette.muted,
                 maxWidth: 1000 * u,
                 lineHeight: 1.45,

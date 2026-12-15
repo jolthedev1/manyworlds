@@ -85,6 +85,9 @@ def _text(base: Path, c: ThumbConcept, grammar: ThumbnailGrammar, out: Path, sid
         return None
     words = c.thumbnail_text.split()
     hl = next((w for w in words if vd.parse_number(w) is not None), max(words, key=len))
+    if grammar.treatment == "ledger_plate":  # v2.1 brand
+        from .brand import ledger_plate
+        return ledger_plate(base, c.thumbnail_text, grammar, out, highlight=hl, side=side)
     if grammar.treatment == "paper_strip":  # v1.9 brand
         from .brand import paper_strip
         return paper_strip(base, c.thumbnail_text, grammar, out, highlight=hl, side=side)

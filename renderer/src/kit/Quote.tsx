@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {Backdrop, Rise, Rule, str, useEnter} from './common';
+import {Backdrop, Plate, Rise, Rule, str, useEnter} from './common';
 import {useTheme} from './theme';
 
 export type QuoteProps = {
@@ -12,12 +12,14 @@ export type QuoteProps = {
 };
 
 export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, duration}) => {
-  const {palette, type, u, fps} = useTheme();
+  const {palette, type, u, fps, paper} = useTheme();
+  // v2.1: on paper the picture is a printed plate on the left; the quote is set larger beside it.
+  const plate = paper && props.background_src ? props.background_src : null;
   const frame = useCurrentFrame();
   const text = str(props.text).replace(/^["“]+|["”]+$/g, '');
   const words = text.split(/\s+/).filter(Boolean);
   const len = text.length;
-  const fontSize = (len < 70 ? 76 : len < 140 ? 62 : len < 220 ? 52 : 44) * u;
+  const fontSize = (len < 70 ? (plate ? 84 : 76) : len < 140 ? 62 : len < 220 ? 52 : 44) * u;
 
   // Words brighten in reading order across ~45% of the beat (max ~3 s).
   const readStart = 8;
@@ -28,7 +30,8 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
 
   return (
     <Backdrop image={props.background_src} duration={duration} imageOpacity={0.3} lift={{x: 35, y: 45}}>
-      <AbsoluteFill style={{justifyContent: 'center', padding: `0 ${260 * u}px 0 ${300 * u}px`}}>
+      {plate ? <Plate src={plate} x={130} y={150} w={560} h={780} duration={duration} focusX={40} /> : null}
+      <AbsoluteFill style={{justifyContent: 'center', padding: plate ? `0 ${150 * u}px 0 ${900 * u}px` : `0 ${260 * u}px 0 ${300 * u}px`}}>
         <div
           style={{
             fontFamily: type.heading,
@@ -37,7 +40,7 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
             fontWeight: Math.min(600, type.heading_weight ?? 400),
             letterSpacing: type.heading_tracking ?? '-0.005em',
             color: palette.text,
-            maxWidth: 1350 * u,
+            maxWidth: (plate ? 870 : 1350) * u,
             textWrap: 'pretty',
             position: 'relative',
           }}
@@ -45,7 +48,7 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
           <div
             style={{
               position: 'absolute',
-              left: -150 * u,
+              left: (plate ? -128 : -150) * u,
               top: -0.55 * fontSize - 40 * u,
               fontFamily: type.heading,
               fontSize: 280 * u,
@@ -76,7 +79,7 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
             <Rise delay={readStart + readDur * 0.6 + 4} distance={12}>
               <div
                 style={{
-                  fontFamily: type.body,
+                  fontFamily: type.label ?? type.body,
                   fontSize: 26 * u,
                   fontWeight: 600,
                   letterSpacing: '0.16em',

@@ -71,7 +71,7 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
       ? formatNumber(v * t, dec, str(s.prefix), str(s.suffix))
       : str(s.display ?? s.value);
     const finalShown = numeric(s) ? formatNumber(v, dec, str(s.prefix), str(s.suffix)) : shown;
-    const fontSize = (finalShown.length > 8 ? 110 : 150) * u;
+    const fontSize = (finalShown.length > 8 ? 130 : 200) * u;
     const barW = bothNumeric ? (560 * Math.abs(v)) / maxV : 0;
     return (
       <div
@@ -200,7 +200,7 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
                 style={{
                   display: 'inline-block',
                   fontFamily: type.heading,
-                  fontSize: 40 * u,
+                  fontSize: 52 * u,
                   color: palette.text,
                   maxWidth: 1300 * u,
                   lineHeight: 1.3,

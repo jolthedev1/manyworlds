@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from studio.brand import mark, paper_strip, thumbnail_grammar
+from studio.brand import ledger_plate, mark, paper_strip, thumbnail_grammar
 from studio.brand_board import SAMPLE, board_plan
 from studio.packaging import H, W, qc_thumbnail
 from studio.schemas.channel import Brand, ChannelBible
@@ -104,7 +104,7 @@ def _photo(path: Path) -> Path:
 
 def test_paper_strip_thumbnail_is_on_brand_and_passes_qc(tmp_path):
     g = thumbnail_grammar(BIBLE)
-    assert g.treatment == "paper_strip" and g.mark == "Line Item" and g.max_words == 3
+    assert g.treatment == "ledger_plate" and g.mark == "Line Item" and g.max_words == 3
     meta = paper_strip(_photo(tmp_path / "p.jpg"), "$21.9B IN MILES", g, tmp_path / "t.jpg", highlight="$21.9B")
     assert qc_thumbnail(meta, g) == []
     img = Image.open(meta.path).convert("RGB")
@@ -156,3 +156,73 @@ def test_mark_draws_on_any_picture():
         mark(img, "Line Item", (23, 25, 30), (216, 69, 43))
         px = img.convert("RGB").getpixel((26, 24))
         assert px == (238, 232, 220)  # the tab's paper, whatever is under it
+
+
+def test_generated_stills_get_the_brand_finish_and_a_ledger_note(conn, tmp_path):
+    from studio.agents.assets import AssetContext, produce_assets
+    from studio.agents.router import route
+    from studio.costlog import CostLog
+    from studio.jobqueue import JobQueue
+    from studio.ledger import RightsLedger
+    from studio.providers.local import PlaceholderImageProvider
+
+    from .test_captions import _alignment, _shotlist
+
+    sl = _shotlist(_alignment())
+    ledger = RightsLedger(conn)
+    plan = route(sl, budget_usd=5, still_usd=0.0, i2v_usd_per_s=0, i2v_available=False)
+    ctx = AssetContext(video_id="v1", shotlist=sl, bible=BIBLE, workdir=tmp_path / "w", images=PlaceholderImageProvider(),
+                       video=None, ledger=ledger, costs=CostLog(conn), libraries=[])
+    produce_assets(ctx, plan, JobQueue(conn))
+    stills = [e for e in ledger.for_video("v1") if e.license_type.value == "generated"]
+    if not stills:
+        pytest.skip("the routed plan produced no generated stills")
+    assert all("engraving finish" in (e.notes or "") for e in stills)
+    assert all("_fin" in Path(e.asset_uri).name or Path(e.asset_uri).suffix == ".mp4" for e in stills)
+
+
+def test_brand_board_plate_goes_on_the_title_and_quote_cards(tmp_path):
+    plate = tmp_path / "plate.jpg"
+    Image.new("RGB", (60, 80), (120, 100, 80)).save(plate)
+    plan = board_plan(BIBLE, tmp_path / "pub", plate=plate)
+    with_plate = [b.graphic["component"] for b in plan.beats if b.graphic and b.graphic["props"].get("background_src")]
+    assert with_plate == ["title_card", "quote"]
+    assert (tmp_path / "pub" / plan.beats[0].graphic["props"]["background_src"]).exists()
+
+
+def test_kit_has_a_paper_plate():
+    kit = (ROOT / "renderer" / "src" / "kit")
+    assert "export const Plate" in (kit / "common.tsx").read_text()
+    for comp in ("TitleCard.tsx", "Quote.tsx"):
+        src = (kit / comp).read_text()
+        assert "<Plate " in src and "paper && props.background_src" in src
+
+
+def test_ledger_plate_thumbnail_passes_qc_with_words_on_paper(tmp_path):
+    g = thumbnail_grammar(BIBLE)
+    meta = ledger_plate(_photo(tmp_path / "p.jpg"), "Sold to zero", g, tmp_path / "t.jpg", highlight="zero")
+    assert qc_thumbnail(meta, g) == [] and not meta.stand_in
+    img = Image.open(meta.path).convert("RGB")
+    region = np.asarray(img.crop(meta.text_box))
+    paper = np.array(Image.new("RGB", (1, 1), g.paper).getpixel((0, 0)))
+    assert (np.abs(region.astype(int) - paper).sum(-1) < 40).mean() > 0.4
+    assert sum(_red(p) for p in region.reshape(-1, 3)[::7]) > 30  # the key word in the pen colour
+    assert meta.text_box[2] < W * 0.6  # words left, plate right
+    right = ledger_plate(_photo(tmp_path / "p.jpg"), "Sold to zero", g, tmp_path / "r.jpg", highlight="zero", side="right")
+    assert right.text_box[0] > W * 0.4
+
+
+def test_ledger_plate_column_widens_for_long_words(tmp_path):
+    g = thumbnail_grammar(BIBLE)
+    short = ledger_plate(None, "The run", g, tmp_path / "a.jpg", highlight="run")
+    long = ledger_plate(None, "Bankruptcy", g, tmp_path / "b.jpg")
+    assert short.stand_in and long.text_box[2] > short.text_box[2]
+    assert short.line_px >= 150  # two short words set very large
+
+
+def test_render_concept_uses_the_brand_thumbnail_layout(tmp_path):
+    from studio.thumbnail_render import _text
+    g = thumbnail_grammar(BIBLE)
+    c = ThumbConcept.model_construct(id="c1", thumbnail_text="Sold to zero", highlight="zero")
+    meta = _text(_photo(tmp_path / "p.jpg"), c, g, tmp_path / "o.jpg", None)
+    assert meta is not None and meta.ground_under_text.upper() == g.paper.upper()

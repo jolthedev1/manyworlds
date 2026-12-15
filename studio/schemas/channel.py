@@ -25,6 +25,7 @@ class Typography(BaseModel):
     numeric: str = "Inter, 'Helvetica Neue', Arial, sans-serif"
     heading_weight: int | None = Field(None, ge=100, le=900, description="v1.9: title weight (None = 400, the serif look)")
     heading_tracking: str | None = Field(None, description="v1.9: title letter-spacing, e.g. -0.02em")
+    label: str | None = Field(None, description="v2.1: kickers, labels and source lines (None = body font)")
 
 
 class PacingTargets(BaseModel):
@@ -165,6 +166,16 @@ class Brand(BaseModel):
     pen: str = Field("#D8452B", description="the signature mark colour: circles, underlines, ticks")
     pen_marks: bool = Field(True, description="hand-drawn circles/underlines on the key figure of a chart")
     hand_font: str = Field("'Patrick Hand', 'Comic Neue', cursive", description="font for pen notes")
+    note_style: Literal["hand", "italic"] = Field("hand", description="v2.1: pen notes as handwriting or as an "
+                                                                       "editor's italic annotation")
+    page: Literal["ruled", "rag"] = Field("ruled", description="v2.1: the paper card: ruled ledger page with a margin "
+                                                                "line, or plain rag stock (fibre, no rules)")
+    finish: dict | None = Field(None, description="v2.1: the finishing pass every still gets so archive pictures "
+                                                   "and generated plates read as one printed batch "
+                                                   "(studio.art.finish.Finish fields: mode, ink, paper, spot, ...)")
+    thumbnail: Literal["paper_strip", "ledger_plate"] = Field(
+        "paper_strip", description="v2.1: thumbnail layout: words on a torn paper strip over the picture, or the "
+                                   "picture printed as a plate beside large words on the channel's paper")
     bug: bool = Field(True, description="small channel mark in a corner of every frame")
     bug_corner: Literal["top_left", "top_right"] = "top_right"
     chapter_label: str = Field("", description="word before chapter numbers on chapter cards, e.g. ITEM")

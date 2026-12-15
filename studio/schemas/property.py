@@ -59,7 +59,7 @@ class ThumbnailGrammar(BaseModel):
     rules: list[str] = Field(default_factory=list)
     # v1.9 brand treatment: "overlay" = words straight on the picture; "paper_strip" = the channel's paper
     # strip with ink words, the key word circled in pen, and the channel mark in a corner
-    treatment: str = Field("overlay", description="overlay | paper_strip")
+    treatment: str = Field("overlay", description="overlay | paper_strip | ledger_plate (v2.1)")
     paper: str | None = None
     ink: str | None = None
     pen: str | None = None

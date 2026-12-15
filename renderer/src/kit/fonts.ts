@@ -11,7 +11,11 @@ const FILES: Record<string, number[]> = {
   'Libre Franklin': [400, 500, 700, 800, 900],
   Nunito: [400, 500, 700, 800, 900],
   Gelasio: [400, 500, 700],
+  Fraunces: [400, 600, 700, 800, 900],
+  'Archivo Narrow': [500, 600, 700],
 };
+// Italic cuts we vendor (v2.1: editor's annotations in Fraunces italic).
+const ITALIC: Record<string, number[]> = {Fraunces: [400, 600, 700]};
 // System families absent from the render machine, served by a metric-compatible OFL twin.
 const ALIASES: Record<string, string> = {Georgia: 'Gelasio'};
 
@@ -27,6 +31,13 @@ export const loadVendoredFonts = () => {
     for (const w of weights) {
       const url = staticFile(`fonts/${slug(family)}-latin-${w}-normal.woff2`);
       const face = new FontFace(family, `url(${url}) format('woff2')`, {weight: String(w), style: 'normal'});
+      loads.push(face.load().then((f) => (document.fonts as unknown as {add: (x: FontFace) => void}).add(f)).catch(() => undefined));
+    }
+  }
+  for (const [family, weights] of Object.entries(ITALIC)) {
+    for (const w of weights) {
+      const url = staticFile(`fonts/${slug(family)}-latin-${w}-italic.woff2`);
+      const face = new FontFace(family, `url(${url}) format('woff2')`, {weight: String(w), style: 'italic'});
       loads.push(face.load().then((f) => (document.fonts as unknown as {add: (x: FontFace) => void}).add(f)).catch(() => undefined));
     }
   }

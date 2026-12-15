@@ -1,0 +1,194 @@
+{
+  "id": "engraved-ledger",
+  "name": "Engraved Ledger",
+  "family": "illustration",
+  "summary": "Nineteenth-century steel engraving and banknote intaglio: dense cross-hatching on warm rag paper with one vermilion spot colour used only for meaning. Generated plates are made to sit beside real public-domain engravings and period photographs, so the archive leads and AI fills the gaps in the same printed hand.",
+  "audience_experience": "Smart, witty, a little old-fashioned: feels authored by a person with opinions rather than assembled.",
+  "suits": [
+    "history",
+    "economics explainers",
+    "politics and policy (neutral)",
+    "essay channels"
+  ],
+  "media_strategy": "generated_led",
+  "palette": {
+    "paper": "#EFE6D2",
+    "ink": "#1B1A17",
+    "wash_red": "#C2412D",
+    "wash_blue": "#3E5C76",
+    "ochre": "#C99A3B",
+    "spot_red": "#B3362B",
+    "banknote_green": "#2F5D50",
+    "sepia": "#8C7A5B"
+  },
+  "composition": "One idea per frame, generous paper margins, characters drawn small against big objects for scale gags; leave a clear quiet zone for type.",
+  "camera_language": "Mostly locked frames; slow pans across wide 'panorama' illustrations; push-ins to details; cuts on the punchline.",
+  "characters": "Simple caricature-free figures: oval heads, dot eyes, expressive hands; recurring narrator figure from a character sheet; never a likeness of a real person (real people appear as photos clipped in).",
+  "motion": "Line draw-on (stroke reveal), wash fills that bleed in, cut-out elements that slide with paper shadows, 12 fps 'on twos' feel for character motion.",
+  "combining": "Archive first: public-domain engravings, filings and period photographs carry the evidence; generated engravings only illustrate (mechanisms, composites, scenes no archive holds). Every still goes through the engraving finish so both read as one printed batch; charts and cards use the same paper, ink and red.",
+  "recipe": {
+    "style_prefix": "steel-engraving illustration in the manner of 19th-century banknote and newspaper engravings: fine parallel line hatching and cross-hatching for all tone, no gradients, no airbrush; black ink on warm off-white rag paper with visible fibres; a single flat spot colour of vermilion red used sparingly on one element only",
+    "subject_template": "{subject} {action}, {environment}; clear foreground, middle ground and background planes, deep focus, full-bleed engraved scene",
+    "palette_words": "black ink on warm rag paper, one vermilion red element",
+    "light": "tone carried only by hatching density; strong directional light from one side",
+    "texture": "paper fibre, slight ink bleed",
+    "avoid": [
+      "photograph",
+      "3D render",
+      "smooth gradients",
+      "airbrushed shading",
+      "glossy",
+      "neon",
+      "saturated colours",
+      "bokeh",
+      "text",
+      "letters",
+      "watermark",
+      "logo",
+      "signature",
+      "modern banknote designs",
+      "real currency",
+      "faces in close-up",
+      "real people's likeness",
+      "inset frame or border"
+    ],
+    "camera": "eye-level or high three-quarter view, deep focus, one clear focal object"
+  },
+  "models": [
+    {
+      "role": "hero_still",
+      "endpoint": "openrouter:bytedance-seed/seedream-5-5",
+      "family": "seedream",
+      "est_usd": 0.02,
+      "why": "tested 2026-12: holds engraving hatching and the single red element at $0.02 an image",
+      "verify": false
+    },
+    {
+      "role": "bulk_still",
+      "endpoint": "openrouter:bytedance-seed/seedream-5-5",
+      "family": "seedream",
+      "est_usd": 0.02,
+      "why": "tested 2026-12: holds engraving hatching and the single red element at $0.02 an image",
+      "verify": false
+    },
+    {
+      "role": "vector",
+      "endpoint": "fal-ai/recraft/v4.1/text-to-vector",
+      "family": "recraft",
+      "est_usd": 0.08,
+      "why": "SVG plates we can animate stroke-by-stroke",
+      "verify": true
+    },
+    {
+      "role": "edit",
+      "endpoint": "fal-ai/bytedance/seedream/v4.5/edit",
+      "family": "seedream",
+      "est_usd": 0.04,
+      "why": "variations of a scene from multiple references",
+      "verify": true
+    },
+    {
+      "role": "i2v",
+      "endpoint": "fal-ai/minimax/hailuo-2.3-fast/standard/image-to-video",
+      "family": "hailuo",
+      "est_usd": 0.19,
+      "why": "stylised motion holds line art better than photoreal-tuned models",
+      "verify": true
+    },
+    {
+      "role": "cutout",
+      "endpoint": "fal-ai/bria/background/remove",
+      "family": "util",
+      "est_usd": 0.018,
+      "why": "subject cutouts for layered parallax and graphics interplay",
+      "verify": true
+    }
+  ],
+  "consistency": [
+    "style_reference",
+    "custom_lora",
+    "character_sheet",
+    "prompt_recipe"
+  ],
+  "lora_notes": "Start with reference edits (Qwen-Image-Edit or the card's edit model) or a Recraft custom style for production frames. For a long-running property, train a Qwen-Image-2512 style LoRA (~$2 per run, Apache-2.0, portable; studio.lora, plan stage S1) once ~20 approved images exist. Never use Recraft outputs as training data: its terms forbid it. Third-party ink LoRAs only with an explicit commercial licence.",
+  "typography": {
+    "heading": "'Playfair Display', Georgia, serif",
+    "body": "'Libre Franklin', Arial, sans-serif",
+    "numeric": "'Libre Franklin', Arial, sans-serif",
+    "caption_preset": "editorial",
+    "notes": "Hand-lettered titles are generated as images only for one-word gags; everything legible is real type."
+  },
+  "graphics": {
+    "background": "paper texture",
+    "accent": "#C2412D",
+    "accent_2": "#3E5C76",
+    "negative": "#C2412D",
+    "text": "#1D1B19",
+    "muted": "#7A7266",
+    "surface": "#E7DCC6",
+    "line_weight": 2.5,
+    "corner_radius": 0.0,
+    "grain": 0.04,
+    "motion": "ink draw-on, stamped numbers, wash fills",
+    "notes": "Charts look hand-ruled: slight wobble, ink dots, washed bars."
+  },
+  "sound": {
+    "music": "pizzicato, woodwinds, light jazz piano; wry",
+    "sfx": "pen scratches, paper slides, rubber stamps, a single comedic sting at most per minute",
+    "ambience": "quiet room tone",
+    "silence": "a beat of silence before the punchline"
+  },
+  "references": [
+    {
+      "title": "Historical political cartoons and engraving (public domain)",
+      "creator": "",
+      "url": "",
+      "medium": "print",
+      "rights": "public domain (verify per item)",
+      "positive": true,
+      "traits": "line economy, hatching, captions in the margin",
+      "why_it_works": "one idea per drawing"
+    },
+    {
+      "title": "The Paint Explainer (channel)",
+      "creator": "",
+      "url": "",
+      "medium": "YouTube",
+      "rights": "study only",
+      "positive": true,
+      "traits": "deliberately simple drawings, deadpan writing",
+      "why_it_works": "the drawing serves the joke; simplicity reads instantly"
+    },
+    {
+      "title": "AI 'ink style' images with photoreal shading",
+      "creator": "",
+      "url": "",
+      "medium": "counterexample",
+      "rights": "study only",
+      "positive": false,
+      "traits": "fake texture over 3D shading",
+      "why_it_works": "it doesn't: illustration needs mark-making logic, not a filter"
+    }
+  ],
+  "strengths": [
+    "distinctive and ownable",
+    "cheap at volume",
+    "graphics and imagery share one world",
+    "great for history with no footage"
+  ],
+  "weaknesses": [
+    "needs a consistency mechanism from day one",
+    "weak at conveying 'this really happened' without clippings",
+    "hands and small text can break"
+  ],
+  "est_usd_per_video": 0.5,
+  "parents": [
+    "editorial-ink"
+  ],
+  "finish": {
+    "mode": "engraving",
+    "ink": "#1B1A17",
+    "paper": "#EFE6D2",
+    "spot": "#B3362B"
+  }
+}

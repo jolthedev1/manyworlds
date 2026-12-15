@@ -35,7 +35,7 @@ def thumbnail_grammar(bible: ChannelBible) -> ThumbnailGrammar | None:
         return None
     return ThumbnailGrammar(max_words=3, text_side="left", text_colour=b.paper.ink, highlight_colour=b.pen,
                             ground=b.paper.paper, font=bible.typography.heading,
-                            rules=BRAND_RULES + list(b.thumbnail_rules), treatment="paper_strip",
+                            rules=BRAND_RULES + list(b.thumbnail_rules), treatment=b.thumbnail,
                             paper=b.paper.paper, ink=b.paper.ink, pen=b.pen, mark=b.name if b.bug else None)
 
 
@@ -158,6 +158,80 @@ def paper_strip(image: Path | None, text: str, grammar: ThumbnailGrammar, out: P
         mark(canvas, grammar.mark, ink, pen, paper=paper)
     out.parent.mkdir(parents=True, exist_ok=True)
     canvas.convert("RGB").save(out, quality=92)
+    return ThumbMeta(path=str(out), text=text, highlight=highlight, side=side, font=Path(fpath).name if fpath else "default",
+                     font_substituted=substituted, text_box=box, line_px=line_h, ground_under_text=_hex(paper),
+                     text_colour=_hex(ink), stand_in=stand_in)
+
+
+def ledger_plate(image: Path | None, text: str, grammar: ThumbnailGrammar, out: Path, *, highlight: str | None = None,
+                 side: str | None = None, seed: int = 3) -> ThumbMeta:
+    """v2.1 "Engraved Ledger" thumbnail: rag paper; the finished archival or engraved plate bleeding off the
+    far edge at full height (local contrast lifted so it still reads at 168 px); two to four words stacked
+    large in heavy serif on the paper, the key word in the pen colour; the channel mark top-left.
+    One picture, one idea, one accent: the paper itself is the brand."""
+    import cv2
+
+    from .art.finish import _paper_texture
+
+    paper, ink, pen = _rgb(grammar.paper or "#EEE8DC"), _rgb(grammar.ink or "#17191E"), _rgb(grammar.pen or "#D8452B")
+    side = side or grammar.text_side
+    tex = _paper_texture(H, W, seed)[..., None]
+    ground = np.clip(np.array(paper, np.float32) * (0.93 + 0.07 * tex), 0, 255)
+    canvas = ground.copy()
+    # the text column is as wide as the words need at a phone-legible size (within 40-58% of the frame)
+    words = text.split()
+    lines = [[w] for w in words] if len(words) <= 3 else _wrap(words)
+    fpath, substituted = font_file(grammar.font, 900)
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    want = ImageFont.truetype(fpath, 210) if fpath else ImageFont.load_default()
+    need = max(probe.textlength(" ".join(ln), font=want) for ln in lines) + 120
+    plate_x = int(min(W * 0.58, max(W * 0.40, need)))
+    stand_in = True
+    if image is not None and Path(image).exists():
+        pic = np.asarray(Image.open(image).convert("RGB"))
+        pw = W - plate_x
+        s = max(pw / pic.shape[1], H / pic.shape[0]) * 1.18  # punch in: fewer, larger marks at phone size
+        pic = cv2.resize(pic, (int(pic.shape[1] * s + 0.5), int(pic.shape[0] * s + 0.5)), interpolation=cv2.INTER_AREA)
+        y0 = max(0, int((pic.shape[0] - H) * 0.55))
+        x0 = max(0, (pic.shape[1] - pw) // 2)
+        pic = pic[y0:y0 + H, x0:x0 + pw]
+        lab = cv2.cvtColor(pic, cv2.COLOR_RGB2LAB)
+        lab[..., 0] = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(4, 4)).apply(lab[..., 0])
+        pic = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB).astype(np.float32)
+        region = canvas[:, plate_x:] if side == "left" else canvas[:, :W - plate_x]
+        region[:] = region * (pic / 255.0)  # multiply: ink sits in the paper
+        stand_in = False
+    img = Image.fromarray(canvas.astype(np.uint8)).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    edge = plate_x if side == "left" else W - plate_x
+    d.line([(edge, 0), (edge, H)], fill=ink + (255,), width=4)
+    d.line([(edge + (10 if side == "left" else -10), 0), (edge + (10 if side == "left" else -10), H)], fill=pen + (255,), width=3)
+    hl = (highlight or "").lower().strip(".,!?")
+    max_w, max_h = plate_x - 110, int(H * 0.70)
+    size = 300
+    while size > 30:
+        f = ImageFont.truetype(fpath, size) if fpath else ImageFont.load_default()
+        widths = [d.textlength(" ".join(ln), font=f) for ln in lines]
+        line_h = int(size * 0.98)
+        if max(widths) <= max_w and line_h * len(lines) <= max_h:
+            break
+        size -= 6
+    block_h = line_h * len(lines)
+    x0 = 62 if side == "left" else W - plate_x + 52
+    y = int((H - block_h) * 0.58)
+    top = y
+    for ln in lines:
+        x = x0
+        for k, w in enumerate(ln):
+            colour = pen if hl and w.lower().strip(".,!?") == hl else ink
+            d.text((x, y - int(size * 0.12)), w, font=f, fill=colour + (255,))
+            x += d.textlength(w + " ", font=f)
+        y += line_h
+    box = (x0, top, x0 + int(max(widths)), top + block_h)
+    if grammar.mark:
+        mark(img, grammar.mark, ink, pen, paper=paper)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(out, quality=92)
     return ThumbMeta(path=str(out), text=text, highlight=highlight, side=side, font=Path(fpath).name if fpath else "default",
                      font_substituted=substituted, text_box=box, line_px=line_h, ground_under_text=_hex(paper),
                      text_colour=_hex(ink), stand_in=stand_in)

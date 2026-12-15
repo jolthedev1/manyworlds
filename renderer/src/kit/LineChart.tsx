@@ -139,7 +139,7 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
           <defs>
             {series.map((s, i) => (
               <linearGradient key={i} id={`${gradId}-${i}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={colorFor(i, s.color)} stopOpacity={i === 0 ? 0.2 : 0.08} />
+                <stop offset="0%" stopColor={colorFor(i, s.color)} stopOpacity={i === 0 ? 0.13 : 0.05} />
                 <stop offset="100%" stopColor={colorFor(i, s.color)} stopOpacity={0} />
               </linearGradient>
             ))}
@@ -272,7 +272,7 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
                 {s.name ? (
                   <text
                     x={e.x + 30}
-                    y={ly + 44}
+                    y={pen.on && e.i === 0 ? (ly < Y0 + 120 ? ly - 52 : ly + 84) : ly + 44}
                     fontFamily={type.body}
                     fontSize={22}
                     fontWeight={600}

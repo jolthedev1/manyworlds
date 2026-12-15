@@ -56,6 +56,14 @@ export const formatNumber = (
   prefix = '',
   suffix = '',
 ): string => {
+  // v2.1: never "0.09M" or "0M": a fraction of a unit steps down (0.09M -> 90K), zero drops the unit
+  const DOWN: Record<string, string> = {T: 'B', B: 'M', M: 'K'};
+  if (value === 0 && DOWN[suffix]) suffix = '';
+  else if (DOWN[suffix] && Math.abs(value) < 1) {
+    value *= 1000;
+    suffix = DOWN[suffix];
+    decimals = Math.max(0, decimals - 3);
+  }
   const sign = value < 0 ? '-' : '';
   const body = Math.abs(value).toLocaleString('en-US', {
     minimumFractionDigits: decimals,
@@ -180,9 +188,9 @@ export const Kicker: React.FC<{
   return (
     <div
       style={{
-        fontFamily: type.body,
-        fontSize: 22 * u,
-        fontWeight: 600,
+        fontFamily: type.label ?? type.body,
+        fontSize: (type.label ? 25 : 22) * u,
+        fontWeight: type.label ? 700 : 600,
         letterSpacing: `${0.24 * p}em`,
         textTransform: 'uppercase',
         color: color ?? palette.accent,
@@ -236,9 +244,10 @@ export const SourceNote: React.FC<{text?: string; delay?: number}> = ({
         position: 'absolute',
         left: 140 * u,
         bottom: 40 * u,
-        fontFamily: type.body,
-        fontSize: 19 * u,
-        letterSpacing: '0.02em',
+        fontFamily: type.label ?? type.body,
+        fontSize: (type.label ? 21 : 19) * u,
+        letterSpacing: type.label ? '0.06em' : '0.02em',
+        textTransform: type.label ? 'uppercase' : undefined,
         color: palette.muted,
         opacity: p * 0.9,
       }}
@@ -536,6 +545,36 @@ export const PaperPage: React.FC<{duration: number; children: React.ReactNode}> 
   const {brand, u, width, height} = useTheme();
   const frame = useCurrentFrame();
   const c = paperColours(brand);
+  const fibreId = useSafeId('fibre');
+  if (brand?.page === 'rag') {
+    // v2.1 rag stock: no ruled lines, no margin. Cloudy formation and long fibres from an SVG
+    // turbulence field (static: paper does not move), a warm deckle falloff, and fine grain.
+    return (
+      <AbsoluteFill style={{backgroundColor: c.paper, overflow: 'hidden'}}>
+        <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
+          <filter id={fibreId} x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency={`${0.9 / u} ${0.012 / u}`} numOctaves={3} seed={11} result="f" />
+            <feColorMatrix in="f" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.16  0 0 0 0.10 0" result="fibres" />
+            <feTurbulence type="fractalNoise" baseFrequency={0.006 / u} numOctaves={4} seed={3} result="c" />
+            <feColorMatrix in="c" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 0.16 0" result="cloud" />
+            <feMerge><feMergeNode in="cloud" /><feMergeNode in="fibres" /></feMerge>
+          </filter>
+          <rect width={width} height={height} filter={`url(#${fibreId})`} />
+        </svg>
+        <AbsoluteFill
+          style={{background: `radial-gradient(ellipse 75% 70% at 46% 44%, ${alpha(c.surface, 0.55)} 0%, ${alpha(c.paper, 0)} 70%)`}}
+        />
+        {children}
+        <AbsoluteFill
+          style={{
+            pointerEvents: 'none',
+            background: `radial-gradient(ellipse 90% 85% at 50% 48%, rgba(60,40,15,0) 55%, rgba(60,40,15,0.22) 100%)`,
+          }}
+        />
+        <Grain opacity={0.06} />
+      </AbsoluteFill>
+    );
+  }
   const shift = interpolate(frame, [0, Math.max(1, duration)], [0, -10]) * u;
   const step = 54 * u;
   const rules = Math.ceil(height / step) + 2;
@@ -567,6 +606,31 @@ export const PaperPage: React.FC<{duration: number; children: React.ReactNode}> 
   );
 };
 
+/**
+ * v2.1 plate: an archival picture printed onto the paper page (multiply, so engraved ink sits in the
+ * stock and the paper shows through the highlights), framed by a thin double rule, pushing in slowly.
+ * Box in 1920x1080 units.
+ */
+export const Plate: React.FC<{src: string; x: number; y: number; w: number; h: number; duration: number;
+  delay?: number; focusX?: number; focusY?: number}> = ({src, x, y, w, h, duration, delay = 4, focusX = 50, focusY = 45}) => {
+  const {u, brand} = useTheme();
+  const frame = useCurrentFrame();
+  const c = paperColours(brand);
+  const p = progress(frame, delay, 18, easeOut);
+  const push = interpolate(frame, [0, Math.max(1, duration)], [1.02, 1.1]);
+  return (
+    <div style={{position: 'absolute', left: x * u, top: y * u, width: w * u, height: h * u, opacity: p}}>
+      <div style={{position: 'absolute', inset: 0, overflow: 'hidden', mixBlendMode: 'multiply'}}>
+        <Img src={resolveSrc(src)} style={{width: '100%', height: '100%', objectFit: 'cover',
+          objectPosition: `${focusX}% ${focusY}%`, transform: `scale(${push})`,
+          transformOrigin: `${focusX}% ${focusY}%`, filter: 'grayscale(0.15) contrast(1.08)'}} />
+      </div>
+      <div style={{position: 'absolute', inset: -14 * u, border: `${1.5 * u}px solid ${alpha(c.ink, 0.75)}`}} />
+      <div style={{position: 'absolute', inset: -20 * u, border: `${0.8 * u}px solid ${alpha(c.ink, 0.45)}`}} />
+    </div>
+  );
+};
+
 /** Deterministic wobble so every pen mark looks hand-drawn but renders identically each time. */
 const wob = (seed: number, i: number) => {
   const x = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453;
@@ -574,10 +638,11 @@ const wob = (seed: number, i: number) => {
 };
 
 /** True when the brand wants pen marks on this (paper) graphic. */
-export const usePen = (): {on: boolean; colour: string; font: string} => {
+export const usePen = (): {on: boolean; colour: string; font: string; italic: boolean} => {
   const {brand, paper} = useTheme();
   const on = Boolean(brand && paper && brand.pen_marks !== false);
-  return {on, colour: brand?.pen ?? '#D8452B', font: brand?.hand_font ?? "'Patrick Hand', cursive"};
+  return {on, colour: brand?.pen ?? '#D8452B', font: brand?.hand_font ?? "'Patrick Hand', cursive",
+    italic: brand?.note_style === 'italic'};
 };
 
 /**
@@ -662,7 +727,8 @@ export const PenNote: React.FC<{x: number; y: number; text?: string | null; dela
   const p = progress(frame, delay, Math.max(8, chars * 1.1), (t) => t);
   const shown = text.slice(0, Math.ceil(chars * p));
   return (
-    <text x={x} y={y} textAnchor={anchor} fontFamily={pen.font} fontSize={size} fill={pen.colour}
+    <text x={x} y={y} textAnchor={anchor} fontFamily={pen.font} fontSize={pen.italic ? size * 0.82 : size}
+      fill={pen.colour} fontStyle={pen.italic ? 'italic' : undefined} fontWeight={pen.italic ? 600 : undefined}
       transform={`rotate(${rotate} ${x} ${y})`} opacity={p > 0 ? 0.95 : 0}>
       {shown}
     </text>
@@ -705,8 +771,9 @@ export const PenMark: React.FC<{
         <span style={{position: 'absolute', ...(noteSide === 'below'
           ? {left: '-6%', top: kind === 'circle' ? '135%' : '125%'}
           : {left: '112%', top: kind === 'circle' ? '-30%' : '-10%'}), whiteSpace: 'nowrap',
-          fontFamily: pen.font, fontSize: noteSize * u, color: pen.colour, transform: 'rotate(-5deg)',
-          transformOrigin: 'left center', letterSpacing: 0, fontWeight: 400, lineHeight: 1, textAlign: 'left',
+          fontFamily: pen.font, fontSize: (pen.italic ? noteSize * 0.82 : noteSize) * u, color: pen.colour,
+          transform: pen.italic ? 'rotate(-2deg)' : 'rotate(-5deg)', fontStyle: pen.italic ? 'italic' : 'normal',
+          transformOrigin: 'left center', letterSpacing: 0, fontWeight: pen.italic ? 600 : 400, lineHeight: 1, textAlign: 'left',
           fontVariantNumeric: 'normal'}}>
           {shown}
         </span>

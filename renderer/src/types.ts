@@ -16,6 +16,7 @@ export type Typography = {
   numeric: string;
   heading_weight?: number; // v1.9: 400 = the kit's serif look; heavy grotesk brands use 700-800
   heading_tracking?: string; // v1.9: letter-spacing for titles, e.g. '-0.02em'
+  label?: string | null; // v2.1: kickers, labels, source lines (default: body)
 };
 
 export type RenderCamera = {
@@ -144,6 +145,8 @@ export type RenderBrand = {
   pen?: string;
   pen_marks?: boolean;
   hand_font?: string;
+  note_style?: 'hand' | 'italic';
+  page?: 'ruled' | 'rag';
   bug?: boolean;
   bug_corner?: 'top_left' | 'top_right';
   chapter_label?: string;

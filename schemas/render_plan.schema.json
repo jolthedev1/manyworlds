@@ -50,6 +50,50 @@
           "title": "Hand Font",
           "type": "string"
         },
+        "note_style": {
+          "default": "hand",
+          "description": "v2.1: pen notes as handwriting or as an editor's italic annotation",
+          "enum": [
+            "hand",
+            "italic"
+          ],
+          "title": "Note Style",
+          "type": "string"
+        },
+        "page": {
+          "default": "ruled",
+          "description": "v2.1: the paper card: ruled ledger page with a margin line, or plain rag stock (fibre, no rules)",
+          "enum": [
+            "ruled",
+            "rag"
+          ],
+          "title": "Page",
+          "type": "string"
+        },
+        "finish": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v2.1: the finishing pass every still gets so archive pictures and generated plates read as one printed batch (studio.art.finish.Finish fields: mode, ink, paper, spot, ...)",
+          "title": "Finish"
+        },
+        "thumbnail": {
+          "default": "paper_strip",
+          "description": "v2.1: thumbnail layout: words on a torn paper strip over the picture, or the picture printed as a plate beside large words on the channel's paper",
+          "enum": [
+            "paper_strip",
+            "ledger_plate"
+          ],
+          "title": "Thumbnail",
+          "type": "string"
+        },
         "bug": {
           "default": true,
           "description": "small channel mark in a corner of every frame",
@@ -764,6 +808,19 @@
           "default": null,
           "description": "v1.9: title letter-spacing, e.g. -0.02em",
           "title": "Heading Tracking"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v2.1: kickers, labels and source lines (None = body font)",
+          "title": "Label"
         }
       },
       "title": "Typography",
