@@ -10,9 +10,9 @@ UNETLoader → ModelSamplingSD3 → Wan22ImageToVideoLatent (start image) → KS
 ## Deploying on RunPod serverless
 
 1. **Image:** the official `runpod/worker-comfyui:<version>-base` with no extra nodes. Avoid community "wan" forks.
-2. **Network volume:** in the same data centre as the endpoint. Models go under `models/diffusion_models`, `models/text_encoders` and `models/vae`.
-   - Fill it once from any pod by downloading the three files.
-   - Or let the template's start command do it on first boot, then hand over to `/start.sh`. The first job then waits for about 18 GB to download.
+2. **Network volume:** in the same data centre as the endpoint. Models go under `models/unet`, `models/clip` and `models/vae`: the folders worker-comfyui scans on the volume (it does not scan `diffusion_models`/`text_encoders`).
+   - Easiest: the template's start command runs a small loader before `/start.sh`. It downloads any missing file, about 18 GB, in roughly 2 minutes on the first boot, then hands over to the worker. Later boots skip it.
+   - Or fill it once from a short-lived pod with the volume mounted at `/workspace`.
 3. **Endpoint:**
    - 24–48 GB GPUs;
    - `workersMin 0`, `workersMax 1`, short idle timeout, so it costs nothing when idle;

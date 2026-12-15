@@ -76,3 +76,32 @@ def measure_loudness(path: Path) -> dict[str, float]:
         raise RuntimeError(f"could not measure loudness of {path}")
     d = json.loads(m.group(0))
     return {"lufs": float(d["input_i"]), "true_peak": float(d["input_tp"])}
+
+
+def insert_pauses(vo: Path, out: Path, words: list[tuple[str, float, float]],
+                  pauses: list[tuple[int, float]]) -> list[tuple[str, float, float]]:
+    """Give a reveal room to land: insert `seconds` of silence before word index `i` for each (i, seconds),
+    cutting at the midpoint of the gap before that word (never inside a word), and shift every later word's
+    timing. Returns the new word timings. The silence is true digital silence; room tone, if any, is laid
+    under the whole mix later, so the pause never sounds like a dropout."""
+    import numpy as np
+    from .providers.local import read_wav, write_wav
+    x, sr = read_wav(vo)
+    cuts = []
+    for i, secs in sorted(pauses):
+        if not 0 < i < len(words) or secs <= 0:
+            raise ValueError(f"pause before word {i} is out of range")
+        t = (words[i - 1][2] + words[i][1]) / 2
+        cuts.append((t, secs))
+    parts, prev = [], 0
+    for t, secs in cuts:
+        k = int(round(t * sr))
+        parts += [x[prev:k], np.zeros(int(round(secs * sr)), np.float32)]
+        prev = k
+    parts.append(x[prev:])
+    write_wav(out, np.concatenate(parts), sr)
+    shifted = []
+    for w, a, b in words:
+        d = sum(secs for t, secs in cuts if t <= a)
+        shifted.append((w, round(a + d, 3), round(b + d, 3)))
+    return shifted

@@ -148,8 +148,11 @@ class FishTTS(TTSProvider):
     returns_timestamps = True
     supports_inline_tags = True
 
-    def __init__(self, model: str = "s3-pro", usd_per_million_bytes: float | None = None, client=None):
+    def __init__(self, model: str = "s3-pro", usd_per_million_bytes: float | None = None, client=None,
+                 speed: float | None = None):
         self.key = os.environ.get("FISH_API_KEY")
+        # delivery pace: top explainer channels read at ~160-180 wpm; Fish's default lands near 130-145
+        self.speed = speed if speed is not None else float(os.environ.get("FISH_SPEED", "1.0"))
         if not self.key and client is None:
             raise ProviderNotConfigured("set FISH_API_KEY to use Fish Audio")
         self.model = model
@@ -171,12 +174,14 @@ class FishTTS(TTSProvider):
 
     def synthesize(self, text, out, *, voice_id, direction=""):
         from fishaudio import TTSConfig
+        from fishaudio.types import Prosody
         body = self.tagged(text, direction)
         res = self.client.tts.convert_with_timestamps(
             text=body, reference_id=voice_id if voice_id and not voice_id.startswith("REPLACE") else None,
             format="wav", language="en", model=self.model,
             # Fish WAV accepts 8/16/24/32/44.1 kHz only (HTTP 400 on 48 kHz); we resample to 48 kHz after
-            config=TTSConfig(format="wav", sample_rate=44100, latency="normal", normalize=True))
+            config=TTSConfig(format="wav", sample_rate=44100, latency="normal", normalize=True,
+                             prosody=Prosody(speed=self.speed) if self.speed != 1.0 else None))
         out.parent.mkdir(parents=True, exist_ok=True)
         raw = out.with_suffix(".fish.wav")
         raw.write_bytes(res.audio)

@@ -14,8 +14,11 @@ file with its licence. A workflow whose models aren't all commercially cleared i
 research-only checkpoint can't reach production by accident. The generation record carries the
 workflow name and version, so every image can be reproduced.
 
-UNVERIFIED against a live server from this environment (no ComfyUI or RunPod here); request shapes
-follow ComfyUI's server.py (POST /prompt, GET /history/{id}, GET /view) and worker-comfyui's README.
+The RunPod path is verified live (Dec 2026): a serverless worker-comfyui 5.10 endpoint on a network
+volume ran workflows/wan22-ti2v end to end. A clip took 2-3 min on a 24-48 GB GPU, about $0.06 for 3 s.
+Slow jobs come back from runsync as IN_QUEUE or IN_PROGRESS, so `_wait` polls /status. A finished
+job's output expires within minutes, so collect it right away. The direct ComfyUI path follows
+server.py (POST /prompt, GET /history/{id}, GET /view) but has not run against a live server here.
 Security: never expose ComfyUI publicly (no auth); no ComfyUI-Manager, no custom nodes unless vetted.
 """
 
@@ -132,22 +135,40 @@ class DirectComfy:
 class RunPodComfy:
     """RunPod serverless endpoint running worker-comfyui (images returned base64)."""
 
-    def __init__(self, endpoint: str, http: Callable | None = None):
-        self.endpoint = endpoint
+    def __init__(self, endpoint: str, http: Callable | None = None, poll: Callable | None = None, poll_s: float = 15,
+                 timeout_s: float = 1800):
+        self.endpoint, self.poll_s, self.timeout_s = endpoint, poll_s, timeout_s
         self.http = http or self._http
+        self.poll = poll or self._status
+
+    def _req(self, url: str, body: dict | None = None) -> dict:
+        req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
+                                     method="POST" if body is not None else "GET",
+                                     headers={"Content-Type": "application/json", "Authorization":
+                                              f"Bearer {os.environ.get('RUNPOD_API_KEY', 'proxy-injected')}"})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.loads(r.read())
 
     def _http(self, body: dict) -> dict:
-        req = urllib.request.Request(f"https://api.runpod.ai/v2/{self.endpoint}/runsync", data=json.dumps(body).encode(),
-                                     method="POST", headers={"Content-Type": "application/json", "Authorization":
-                                                             f"Bearer {os.environ.get('RUNPOD_API_KEY', 'proxy-injected')}"})
-        with urllib.request.urlopen(req, timeout=900) as r:
-            return json.loads(r.read())
+        return self._req(f"https://api.runpod.ai/v2/{self.endpoint}/runsync", body)
+
+    def _status(self, job_id: str) -> dict:
+        return self._req(f"https://api.runpod.ai/v2/{self.endpoint}/status/{job_id}")
+
+    def _wait(self, res: dict) -> dict:
+        """runsync returns after ~90 s with the job still IN_QUEUE/IN_PROGRESS (cold start, long video): keep
+        polling /status until it finishes instead of treating that as a failure."""
+        deadline = time.time() + self.timeout_s
+        while res.get("status") in ("IN_QUEUE", "IN_PROGRESS") and res.get("id") and time.time() < deadline:
+            time.sleep(self.poll_s)
+            res = self.poll(res["id"])
+        return res
 
     def run(self, graph: dict, output_node: str, images: dict[str, bytes] | None = None) -> list[bytes]:
         body: dict = {"workflow": graph}
         if images:  # worker-comfyui writes these into ComfyUI's input folder before queueing
             body["images"] = [{"name": n, "image": base64.b64encode(d).decode()} for n, d in images.items()]
-        res = self.http({"input": body})
+        res = self._wait(self.http({"input": body}))
         if res.get("status") != "COMPLETED":
             raise RuntimeError(f"RunPod job {res.get('id')}: {res.get('status')} {res.get('error', '')}")
         out = res.get("output", {})

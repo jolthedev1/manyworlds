@@ -18,4 +18,4 @@ Run from the repo root with a work dir holding `script.txt` and `shots.json`:
     PYTHONPATH=. python examples/ai_short_miles/build.py <work>      # after generating <work>/raw/*.png and vo.wav
     PYTHONPATH=. python examples/ai_short_miles/plan.py <work> --render
 
-Figures: the June 2020 MileagePlus financing ($6.8B, with the programme appraised at $21.9B, per United's filings). The airline's market value of about $10B at the time is approximate. Every picture is an illustration: no liveries, logos or real people.
+Figures: the June 2020 MileagePlus financing ($6.8B). The $21.9B is United's own valuation (12 × MileagePlus 2019 EBITDA, 8-K of 15 June 2020), not a third-party appraisal; the airline's market value was about $11.5B at the 12 June close. The rendered v30 says "appraisers" and "about ten": both corrected in `script.txt` by the episode fact base (docs/research/episodes/airline_bank_factbase.md). Every picture is an illustration: no liveries, logos or real people.

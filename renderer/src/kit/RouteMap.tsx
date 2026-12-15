@@ -5,9 +5,14 @@ import {Grain, SourceNote, Vignette, alpha, easeInOut, num, partialPolyline, pat
 import {ChartHeader} from './Header';
 import {revealFrames, useSync, useTransparent} from './sync';
 import {useTheme} from './theme';
+import {GeoRouteMap, GeoRouteMapProps} from './GeoRouteMap';
 
 export type RoutePoint = {x: number; y: number; label?: string};
 export type Route = {from: number; to: number; tone?: string; dashed?: boolean};
+/** Geographic mode (real Natural Earth land, projection, great-circle arcs): any of these keys. */
+export const isGeoRouteMap = (p: Record<string, unknown>): boolean =>
+  ['hubs', 'projection', 'view', 'view_to', 'highlight_regions'].some((k) => p?.[k] !== undefined && p?.[k] !== null);
+
 export type RouteMapProps = {
   title?: string;
   subtitle?: string;
@@ -50,7 +55,7 @@ const routePath = (ax: number, ay: number, bx: number, by: number): Array<[numbe
  * stylised graticule. Points pop in as their first route starts; labels are chips.
  * A `reveal` sync with target = route index starts that route on its frame.
  */
-export const RouteMap: React.FC<{props: RouteMapProps; duration: number}> = ({props, duration}) => {
+const PlateRouteMap: React.FC<{props: RouteMapProps; duration: number}> = ({props, duration}) => {
   const {palette, type, u, fps, texture, g} = useTheme();
   const frame = useCurrentFrame();
   const sync = useSync();
@@ -230,3 +235,16 @@ export const RouteMap: React.FC<{props: RouteMapProps; duration: number}> = ({pr
     </AbsoluteFill>
   );
 };
+
+/**
+ * route_map: two modes behind one component name.
+ *  - geographic (v2.2): `hubs` / `projection` / `view` present -> GeoRouteMap (real land, airports by
+ *    IATA code, animated great-circle arcs, camera move between views).
+ *  - plate (v1.1): `points` in 0..1 frame space over `map_src` or a stylised graticule.
+ */
+export const RouteMap: React.FC<{props: RouteMapProps | GeoRouteMapProps; duration: number}> = ({props, duration}) =>
+  isGeoRouteMap(props as Record<string, unknown>) ? (
+    <GeoRouteMap props={props as GeoRouteMapProps} duration={duration} />
+  ) : (
+    <PlateRouteMap props={props as RouteMapProps} duration={duration} />
+  );

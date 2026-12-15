@@ -229,10 +229,13 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
                       audio=[RenderAudio(src=audio_rel.as_posix())])
 
 
-def render(plan: RenderPlan, out: Path, *, public_dir: Path, plan_path: Path) -> Path:
+def render(plan: RenderPlan, out: Path, *, public_dir: Path, plan_path: Path, scale: float | None = None,
+           frames: tuple[int, int] | None = None) -> Path:
+    """Render the plan. `scale` (e.g. 0.5) and `frames` (first, last) make fast previews for review loops."""
     plan_path.parent.mkdir(parents=True, exist_ok=True)
     plan_path.write_text(plan.model_dump_json(indent=2))
     out.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["node", str(RENDERER / "render.mjs"), str(plan_path), str(out), "--public", str(public_dir)],
+    extra = (["--scale", str(scale)] if scale else []) + (["--frames", f"{frames[0]}-{frames[1]}"] if frames else [])
+    subprocess.run(["node", str(RENDERER / "render.mjs"), str(plan_path), str(out), "--public", str(public_dir), *extra],
                    check=True, cwd=RENDERER)
     return out

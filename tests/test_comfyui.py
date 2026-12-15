@@ -123,3 +123,18 @@ def test_registry_builds_comfy_video_provider(monkeypatch):
     monkeypatch.setenv("STUDIO_VIDEO", "comfyui:wan22-ti2v")
     monkeypatch.setenv("RUNPOD_COMFY_ENDPOINT", "ep")
     assert isinstance(video_provider(), cf.ComfyVideoProvider)
+
+
+def test_runpod_polls_until_a_slow_job_completes():
+    states = iter([{"id": "j1", "status": "IN_PROGRESS"},
+                   {"id": "j1", "status": "COMPLETED", "output": {"images": [
+                       {"type": "base64", "data": base64.b64encode(b"VID").decode()}]}}])
+    t = cf.RunPodComfy("ep", http=lambda body: {"id": "j1", "status": "IN_QUEUE"}, poll=lambda j: next(states), poll_s=0)
+    assert t.run({}, "12") == [b"VID"]
+
+
+def test_runpod_failure_after_polling_raises():
+    t = cf.RunPodComfy("ep", http=lambda body: {"id": "j2", "status": "IN_QUEUE"},
+                       poll=lambda j: {"id": "j2", "status": "FAILED", "error": "oom"}, poll_s=0)
+    with pytest.raises(RuntimeError, match="oom"):
+        t.run({}, "12")

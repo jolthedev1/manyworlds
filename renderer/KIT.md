@@ -478,6 +478,25 @@ Route lines drawn between points over a real map plate or a stylised graticule.
 target = route index starts that route. Each point pops in when its first route starts
 (destination points when the line arrives); its chip follows 4 frames later.
 
+### route_map, geographic mode (v2.2)
+
+Any of `hubs`, `projection`, `view`, `view_to`, `highlight_regions` switches to a real map
+(`GeoRouteMap.tsx`): Natural Earth land, lakes, borders and state lines (bundled in
+`public/geo`, built by `scripts/build_geo_assets.py`), drawn as a printed map in the plan palette
+(lighter land, fine ink coast, engraved water lining, faint graticule on the sea).
+
+| prop | type | default | notes |
+|---|---|---|---|
+| `hubs` | `[{code? \| id+lat+lon, label?, size?, label_side?}]` (≤40) | – | `code` = IATA airport (OurAirports, large/medium scheduled). Label defaults to the city; `size` 0.5–2.5 scales the marker. |
+| `routes` | `[{from, to, tone?, dashed?, delay_s?, weight?}]` | required | Ends are hub ids/codes, hub indexes, or any IATA code (drawn as a small destination dot). Great-circle arcs, bowed by `arc_height`. Hub-to-hub trunks draw heavier than spokes. |
+| `projection` | `equal_earth` \| `natural_earth` \| `albers` \| `mercator` | from the view | Albers parallels are fitted to the view (CONUS: ~28/45). World maps are centred on the network (`center_lon` overrides). |
+| `view`, `view_to` | preset \| `{bbox:[w,s,e,n]}` \| `{center:[lon,lat], zoom}` | fit the network | Presets: world, conus, usa, north_america, north_atlantic, europe, east_asia, pacific, south_america, middle_east, africa, oceania. `view_to` moves the camera on a van Wijk smooth-zoom path. |
+| `move_start_s`, `move_seconds` | number? | 32% of beat, ≤3 s | Or a `land` sync with target `camera`. |
+| `draw_seconds` | number? | auto | Window over which routes draw. With `view_to`, routes outside the first view wait for the camera. |
+| `label_mode` | `hubs` \| `all` \| `codes` \| `none` | `hubs` | Labels are placed to avoid each other, markers, arcs, the header and the frame edge; hub names fall back to codes together when the view is too dense. |
+| `highlight_regions` | `[code \| {code, tone}]` | – | ISO country (`US`, `JPN`) or ISO 3166-2 (`US-TX`), tinted `accent_2` by default. |
+| `source` | string? | "Map data: Natural Earth · Airports: OurAirports" | |
+
 ## lower_third
 
 Name / title plate over footage (use in `graphic_overlays`).

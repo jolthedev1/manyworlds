@@ -242,20 +242,129 @@ class RoutePoint(_Props):
 
 
 class Route(_Props):
-    from_: int = Field(alias="from")
-    to: int
+    from_: int | str = Field(alias="from", description="plate mode: index into points; geographic mode: a hub "
+                             "id/code, an IATA airport code, or an index into hubs")
+    to: int | str
     tone: Tone | None = None
     dashed: bool = False
+    delay_s: float | None = Field(None, ge=0, description="v2.2 geographic: start drawing this many seconds into the beat")
+    weight: float | None = Field(None, gt=0, le=3, description="v2.2 geographic: line weight multiplier")
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
+class MapHub(_Props):
+    """v2.2: a hub marker on the geographic route map: an airport by IATA code, or any lat/lon."""
+    code: str | None = Field(None, description="IATA airport code, e.g. 'ORD' (looked up in OurAirports)")
+    id: str | None = Field(None, max_length=24, description="name routes use for a lat/lon point")
+    lat: float | None = Field(None, ge=-90, le=90)
+    lon: float | None = Field(None, ge=-180, le=180)
+    label: str | None = Field(None, max_length=32, description="defaults to the airport's city")
+    size: float = Field(1.0, ge=0.5, le=2.5, description="relative marker size (the network's biggest hub ~1.4)")
+    label_side: Literal["left", "right", "top", "bottom"] | None = None
+
+    @model_validator(mode="after")
+    def _located(self) -> "MapHub":
+        from studio.geo import is_airport_code
+        if self.lat is not None and self.lon is not None:
+            if not (self.id or self.code or self.label):
+                raise ValueError("a lat/lon hub needs an id, code or label")
+            return self
+        if self.lat is not None or self.lon is not None:
+            raise ValueError("give both lat and lon, or neither")
+        if not self.code:
+            raise ValueError("a hub needs an IATA code or lat/lon")
+        if not is_airport_code(self.code):
+            raise ValueError(f"unknown IATA airport code {self.code!r} (large/medium scheduled airports only); "
+                             "give lat/lon instead")
+        return self
+
+
+class MapView(_Props):
+    """v2.2: what the map frames: a bbox [west, south, east, north] in degrees, or a centre and zoom
+    (zoom 1 = the whole world across the frame)."""
+    bbox: list[float] | None = Field(None, min_length=4, max_length=4)
+    center: list[float] | None = Field(None, min_length=2, max_length=2, description="[lon, lat]")
+    zoom: float | None = Field(None, ge=0.5, le=200)
+
+    @model_validator(mode="after")
+    def _one(self) -> "MapView":
+        if (self.bbox is None) == (self.center is None):
+            raise ValueError("a view needs exactly one of bbox or center")
+        if self.bbox is not None:
+            w, s_, e, n = self.bbox
+            if not (-90 <= s_ < n <= 90) or not (-180 <= w <= 360 and -180 <= e <= 360) or w == e:
+                raise ValueError(f"bad bbox {self.bbox}: [west, south, east, north] in degrees")
+        return self
+
+
+class RegionTint(_Props):
+    code: str = Field(description="ISO country (US, USA, JPN) or ISO 3166-2 subdivision (US-TX, CA-ON)")
+    tone: Tone | None = None
+
+
+ViewSpec = Union[str, MapView]
+
+
 class RouteMapProps(_Header):
-    """Route lines drawn over a real map plate (map_src) or a stylised fallback."""
+    """Route lines over a map. Two modes:
+    plate (v1.1): `points` in 0..1 frame space over a map plate (map_src) or a stylised fallback;
+    geographic (v2.2): real Natural Earth land in a proper projection, `hubs` by IATA code or lat/lon,
+    routes drawn on as great-circle arcs, an optional camera move from `view` to `view_to`."""
     map_src: str | None = None
-    points: list[RoutePoint] = Field(min_length=2, max_length=16)
-    routes: list[Route] = Field(min_length=1)
+    points: list[RoutePoint] | None = Field(None, min_length=2, max_length=16)
+    routes: list[Route] = Field(min_length=1, max_length=80)
     region_label: str | None = None
     source: str | None = None
+    # v2.2 geographic mode
+    projection: Literal["equal_earth", "natural_earth", "albers", "mercator"] | None = Field(
+        None, description="world: equal_earth/natural_earth; a country or region: albers; omitted: chosen from the view")
+    view: ViewSpec | None = Field(None, description="preset name (world, conus, north_america, north_atlantic, europe, "
+                                  "east_asia, pacific, ...) or {bbox} / {center, zoom}; omitted: fit the network")
+    view_to: ViewSpec | None = Field(None, description="camera move target (same forms as view)")
+    move_start_s: float | None = Field(None, ge=0)
+    move_seconds: float | None = Field(None, gt=0, le=20)
+    center_lon: float | None = Field(None, ge=-180, le=180, description="central meridian; default: centred on the network")
+    hubs: list[MapHub] | None = Field(None, max_length=40)
+    draw_seconds: float | None = Field(None, gt=0, le=60, description="time over which the routes draw on")
+    arc_height: float | None = Field(None, ge=0, le=0.6, description="how far arcs bow above the great circle")
+    label_mode: Literal["hubs", "all", "codes", "none"] | None = None
+    highlight_regions: list[Union[str, RegionTint]] | None = Field(None, max_length=60)
+
+    def is_geographic(self) -> bool:
+        return any(v is not None for v in (self.hubs, self.projection, self.view, self.view_to, self.highlight_regions))
+
+    @model_validator(mode="after")
+    def _mode(self) -> "RouteMapProps":
+        if not self.is_geographic():
+            if not self.points:
+                raise ValueError("route_map needs points (plate mode) or hubs/view/projection (geographic mode)")
+            return self
+        from studio.geo import VIEW_PRESETS, is_airport_code, region_codes
+        if self.points:
+            raise ValueError("geographic route_map takes hubs (IATA code or lat/lon), not 0..1 points")
+        for v in (self.view, self.view_to):
+            if isinstance(v, str) and v not in VIEW_PRESETS:
+                raise ValueError(f"unknown view {v!r}; one of {sorted(VIEW_PRESETS)} or {{bbox}} / {{center, zoom}}")
+        hubs = self.hubs or []
+        names = {str(x).upper() for h in hubs for x in (h.id, h.code) if x}
+        bad = []
+        for r in self.routes:
+            for ref in (r.from_, r.to):
+                if isinstance(ref, int) or str(ref).isdigit():
+                    if int(ref) >= len(hubs):
+                        bad.append(str(ref))
+                elif str(ref).upper() not in names and not is_airport_code(str(ref)):
+                    bad.append(str(ref))
+            if str(r.from_).upper() == str(r.to).upper():
+                raise ValueError(f"route from {r.from_!r} to itself")
+        if bad:
+            raise ValueError(f"route ends that are neither a hub nor a known IATA airport: {sorted(set(bad))}")
+        known = region_codes()
+        tints = [t if isinstance(t, str) else t.code for t in self.highlight_regions or []]
+        unknown = [t for t in tints if known and t.upper() not in known]
+        if unknown:
+            raise ValueError(f"unknown highlight_regions {unknown}: use ISO country codes (US, JPN) or ISO 3166-2 (US-TX)")
+        return self
 
 
 class LowerThirdProps(_Props):
