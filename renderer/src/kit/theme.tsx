@@ -66,6 +66,19 @@ export const ThemeProvider: React.FC<{
  * Theme plus layout units. All kit sizes are authored for 1920x1080 and multiplied
  * by `u`, so the same plan renders correctly at 1280x720 or 3840x2160.
  */
+/** v2.1: luminance of a #RRGGBB colour (0..1). */
+export const luma = (hex: string): number => {
+  const h = hex.replace('#', '');
+  if (h.length < 6) return 0.5;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/** v2.1: type that sits over footage on a dark plate must be light, whatever the palette (a light
+ * "paper" palette has dark text). The lighter of the palette's text and background colours. */
+export const overFootage = (palette: {text: string; background: string}): string =>
+  luma(palette.text) >= luma(palette.background) ? palette.text : palette.background;
+
 export const useTheme = () => {
   const ctx = useContext(ThemeContext);
   const {width, height, fps} = useVideoConfig();

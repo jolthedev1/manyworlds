@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {useTheme} from '../kit/theme';
+import {overFootage, useTheme} from '../kit/theme';
 import {RenderCaption} from '../types';
 
 /** Burned-in subtitles: lower-center, clean sans, soft dark plate. */
@@ -36,7 +36,7 @@ export const Captions: React.FC<{captions: RenderCaption[]}> = ({captions}) => {
           fontSize: 40 * u,
           fontWeight: 500,
           lineHeight: 1.5,
-          color: palette.text,
+          color: overFootage(palette),
           textAlign: 'center',
           textWrap: 'balance',
         }}

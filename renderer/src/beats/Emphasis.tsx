@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
-import {useTheme} from '../kit/theme';
+import {overFootage, useTheme} from '../kit/theme';
 import {RenderEmphasis} from '../types';
 
 /**
@@ -65,6 +65,11 @@ export const EmphasisCaptions: React.FC<{events: RenderEmphasis[]; preset: strin
           alignItems: 'stretch',
           gap: 20 * u,
           ...(p.plate === 'block' ? {background: 'rgba(8,9,11,0.78)', padding: `${14 * u}px ${24 * u}px`} : {}),
+          // v2.1: a soft scrim so a callout holds over any picture (a bright or same-hue area under it)
+          ...(p.plate === 'bar'
+            ? {background: 'radial-gradient(ellipse 85% 120% at 20% 60%, rgba(8,9,11,0.62), rgba(8,9,11,0) 72%)',
+               padding: `${18 * u}px ${48 * u}px ${18 * u}px ${22 * u}px`, marginLeft: -22 * u}
+            : {}),
         }}
       >
         {p.plate === 'bar' ? (
@@ -78,7 +83,7 @@ export const EmphasisCaptions: React.FC<{events: RenderEmphasis[]; preset: strin
             letterSpacing: p.tracking,
             textTransform: p.upper ? 'uppercase' : 'none',
             lineHeight: 1.15,
-            color: palette.text,
+            color: overFootage(palette),
             textShadow: p.plate === 'block' ? 'none' : `0 ${2 * u}px ${16 * u}px rgba(0,0,0,0.65)`,
             textWrap: 'balance',
             maxWidth: 1200 * u,
@@ -106,7 +111,9 @@ export const EmphasisCaptions: React.FC<{events: RenderEmphasis[]; preset: strin
                     position: 'relative',
                     opacity: t,
                     ...enter,
-                    fontSize: key ? `${p.keyScale}em` : undefined,
+                    // v2.1: a key figure in a number event is the point of the moment: set it large, in the heading face
+                    fontSize: key ? `${p.keyScale * (ev.kind === 'number' ? 2.3 : 1)}em` : undefined,
+                    ...(key && ev.kind === 'number' ? {fontFamily: type.heading, fontWeight: 700, letterSpacing: '-0.02em'} : {}),
                     color: key && p.keyStyle === 'color' ? palette.accent : key && p.keyStyle === 'marker' ? palette.background : undefined,
                     textShadow: key && p.keyStyle === 'marker' ? 'none' : undefined,
                   }}

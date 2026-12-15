@@ -226,3 +226,13 @@ def test_render_concept_uses_the_brand_thumbnail_layout(tmp_path):
     c = ThumbConcept.model_construct(id="c1", thumbnail_text="Sold to zero", highlight="zero")
     meta = _text(_photo(tmp_path / "p.jpg"), c, g, tmp_path / "o.jpg", None)
     assert meta is not None and meta.ground_under_text.upper() == g.paper.upper()
+
+
+def test_overlays_over_footage_use_a_light_ink_on_light_palettes():
+    src = ROOT / "renderer" / "src"
+    theme = (src / "kit" / "theme.tsx").read_text()
+    assert "export const overFootage" in theme and "export const luma" in theme
+    for f in ("Captions.tsx", "Emphasis.tsx"):
+        assert "color: overFootage(palette)" in (src / "beats" / f).read_text()
+    emph = (src / "beats" / "Emphasis.tsx").read_text()
+    assert "ev.kind === 'number' ? 2.3" in emph and "radial-gradient" in emph  # big key figure on a scrim
