@@ -53,3 +53,42 @@ def test_capture_finds_the_quote_and_refuses_a_misquote(tmp_path):
     out = render_filing_shot(cap, tmp_path / "s.mp4", seconds=0.5, fps=10, width=320, height=180,
                              marks=[(0, len(cap.rects), 0.1, 0.2)])
     assert out.stat().st_size > 0
+
+
+def test_end_window_slides_or_widens_so_no_label_is_cut():
+    from studio.editorial.filing import clean_end_window
+    W, H = 3200, 1800
+    focus = (1500, 800, 300, 60)                      # the highlighted phrase, middle column
+    boxes = [(1000, 700, 480, 50), (1820, 700, 480, 50), (1500, 800, 300, 60)]  # neighbouring diagram labels
+    cw, cx = clean_end_window((W, H), focus, 333.0, boxes)
+    x0, x1 = cx - cw / 2, cx + cw / 2
+    assert x0 <= focus[0] and x1 >= focus[0] + focus[2]                     # the phrase stays in view
+    assert not any(b[0] < e < b[0] + b[2] for b in boxes for e in (x0, x1))  # no edge through a label
+    # a long body line is ignored: a push-in on prose always crops lines
+    cw2, _ = clean_end_window((W, H), focus, 400.0, [(0, 800, 3200, 40), (1500, 800, 300, 60)])
+    assert cw2 == 400.0
+
+
+def test_the_push_settles_after_the_last_highlight_and_leaves_a_hold():
+    from studio.editorial.filing import settle_fraction
+    f = settle_fraction(8.0, [(0, 1, 1.0, 0.8), (1, 2, 3.0, 1.0)])     # last stroke ends at 4.0 s
+    assert abs(f * 8.0 - 4.5) < 1e-6
+    assert settle_fraction(4.0, [(0, 1, 3.0, 1.0)]) * 4.0 <= 2.5        # still 1.5 s to read
+    assert settle_fraction(2.0, [(0, 1, 0.1, 0.2)]) >= 0.45             # never a snap
+
+
+def test_dark_edge_bands_are_painted_paper_and_text_is_kept():
+    from studio.editorial.filing import fill_dark_bands
+    page = np.full((200, 300, 3), 250, np.uint8)
+    page[100:104, 20:200] = 10            # a line of text
+    page[-6:] = 30                        # a viewport strip at the bottom
+    out = fill_dark_bands(page)
+    assert out[-6:].min() > 200
+    assert out[100:104, 20:200].max() < 50
+
+
+def test_a_rule_cut_by_the_page_edge_is_painted_out():
+    from studio.editorial.filing import fill_dark_bands
+    page = np.full((200, 300, 3), 250, np.uint8)
+    page[-5:, :160] = 0                   # half-width rule at the very edge
+    assert fill_dark_bands(page)[-5:].min() > 200

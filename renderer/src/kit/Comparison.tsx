@@ -38,6 +38,9 @@ export type ComparisonProps = {
   right: ComparisonSide;
   verdict?: string;
   source?: string;
+  /** 'roll' counts up from zero; 'pop' shows only the true value, landing in with a short scale-in
+   * (evidence-first episodes: a frame never shows a number nobody said). */
+  count?: 'roll' | 'pop';
 };
 
 export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = ({
@@ -67,8 +70,12 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
     const t = progress(frame, c0, c1 - c0, sync.frameOf('land', which) !== undefined ? countEase(true) : easeOut);
     const v = num(s.value);
     const dec = s.decimals ?? decimalsOf(v);
+    const pop = props.count === 'pop';
+    // a pop lands right after the cut, or with a `land` sync in the 6 frames before the spoken word
+    const popAt = sync.frameOf('land', which) !== undefined ? c1 - 6 : delay + 4;
+    const popIn = progress(frame, popAt, 6, easeOut);
     const shown = numeric(s)
-      ? formatNumber(v * t, dec, str(s.prefix), str(s.suffix))
+      ? formatNumber(v * (pop ? 1 : t), dec, str(s.prefix), str(s.suffix))
       : str(s.display ?? s.value);
     const finalShown = numeric(s) ? formatNumber(v, dec, str(s.prefix), str(s.suffix)) : shown;
     const fontSize = (finalShown.length > 8 ? 130 : 200) * u;
@@ -102,7 +109,8 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
             }}
           >
             <span style={{visibility: 'hidden'}}>{finalShown}</span>
-            <span style={{position: 'absolute', left: 0, right: 0, top: 0}}>{shown}</span>
+            <span style={{position: 'absolute', left: 0, right: 0, top: 0,
+              ...(pop && numeric(s) ? {opacity: popIn, transform: `scale(${0.9 + 0.1 * popIn})`} : {})}}>{shown}</span>
           </div>
         </Rise>
         {bothNumeric ? (

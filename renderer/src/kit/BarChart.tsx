@@ -31,6 +31,8 @@ export type BarChartProps = {
   max?: number;
   source?: string;
   pen_note?: string; // v1.9
+  /** 'pop': value labels show only the true value as the bar lands (see Comparison). */
+  count?: 'roll' | 'pop';
 };
 
 export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({props, duration}) => {
@@ -145,17 +147,17 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                     fontSize: 32 * u,
                     fontWeight: 600,
                     color: strong ? palette.text : palette.muted,
-                    opacity: Math.min(1, p * 1.6),
+                    opacity: props.count === 'pop' ? Math.max(0, p * 2.5 - 1.5) : Math.min(1, p * 1.6),
                     whiteSpace: 'nowrap',
                   }}
                 >
                   {b.highlight ? (
                     <PenMark kind="circle" delay={startOf(i) + growDur + 2} seed={i + 11} note={props.pen_note}
                       noteSide={x0 + w + 260 + (props.pen_note?.length ?? 0) * 20 > 1840 ? 'below' : 'right'}>
-                      {formatNumber(b.value * p, decimals, prefix, suffix)}
+                      {formatNumber(b.value * (props.count === 'pop' ? 1 : p), decimals, prefix, suffix)}
                     </PenMark>
                   ) : (
-                    formatNumber(b.value * p, decimals, prefix, suffix)
+                    formatNumber(b.value * (props.count === 'pop' ? 1 : p), decimals, prefix, suffix)
                   )}
                 </div>
               </React.Fragment>
@@ -219,10 +221,10 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                   fontSize: 32 * u,
                   fontWeight: 600,
                   color: strong ? palette.text : palette.muted,
-                  opacity: Math.min(1, p * 1.6),
+                  opacity: props.count === 'pop' ? Math.max(0, p * 2.5 - 1.5) : Math.min(1, p * 1.6),
                 }}
               >
-                {formatNumber(b.value * p, decimals, prefix, suffix)}
+                {formatNumber(b.value * (props.count === 'pop' ? 1 : p), decimals, prefix, suffix)}
               </div>
               <div
                 style={{

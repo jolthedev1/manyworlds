@@ -305,21 +305,25 @@ export const BeatOverlay: React.FC<{overlay: RenderOverlay; duration: number}> =
 
 /** Small attribution line, bottom-left. */
 export const CreditLine: React.FC<{text: string; duration: number}> = ({text, duration}) => {
+  // A backed pill: over a document page a bare credit line collides with the page's own text.
   const {palette, type, u} = useTheme();
   const {enter, exit} = useInOut(duration, 4);
   return (
     <div
       style={{
         position: 'absolute',
-        left: 60 * u,
-        bottom: 44 * u,
-        opacity: enter * exit * 0.85,
+        left: 48 * u,
+        bottom: 36 * u,
+        opacity: enter * exit * 0.95,
         fontFamily: type.body,
-        fontSize: 19 * u,
+        fontSize: 20 * u,
         letterSpacing: '0.03em',
-        color: alpha(palette.text, 0.85),
-        textShadow: shadow,
-        maxWidth: 800 * u,
+        color: alpha(palette.text, 0.9),
+        background: alpha(palette.background, 0.88),
+        padding: `${7 * u}px ${14 * u}px`,
+        borderRadius: 4 * u,
+        boxShadow: `0 ${4 * u}px ${16 * u}px rgba(0,0,0,0.18)`,
+        maxWidth: 1100 * u,
       }}
     >
       {text}

@@ -40,3 +40,9 @@ def test_blended_slow_motion_reads_as_ghosting_and_native_motion_does_not():
     native = keys
     assert ghosting(blended) > 0.3
     assert ghosting(native) < 0.1
+
+
+def test_number_props_accept_pop_counting():
+    from studio.schemas.graphics import BarChartProps, BigNumberProps
+    assert BigNumberProps.model_validate({"value": 21.9, "label": "x", "count": "pop"}).count == "pop"
+    assert BarChartProps.model_validate({"bars": [{"label": "a", "value": 1}], "count": "pop"}).count == "pop"

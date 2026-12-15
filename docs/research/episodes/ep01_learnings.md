@@ -28,6 +28,16 @@
 | Reveal spoiled: "MileagePlus" readable at 0 s, revealed in narration at 20 s | Evidence and the hook were planned separately | The comparison card says "One piece of United". The script owns the reveal, so no graphic names the thing before the narration does |
 | "People kept swiping" | A plausible story laid over a slide that said collections fell 50% | Every causal line is checked against the exhibit on screen at that moment |
 | Thumbnail said "worth more than the airline" | The fact base requires "stock market value" | The thumbnail is checked against the fact base's do-not-say list |
+| Counters rolled through false numbers ("$13.1B vs $0.0" on screen) | Count-up animation interpolates from 0 | Evidence-first numbers `pop`: a frame only ever shows the true value, landing in the last 6 frames of its window (on the spoken word with a `land` sync). make.py sets `count: "pop"` on every number graphic |
+| Documents drifted the whole shot; nobody could read them | The push spanned the full shot | `settle_fraction()`: the push ends 0.5 s after the last highlight and leaves at least 1.5 s still |
+| Frame edges cut diagram labels mid-word ("mer spends") | The end window centred on the phrase only | `clean_end_window()` slides or widens the end crop until no short OCR text box is cut (long prose lines are exempt) |
+| 4 px black bar under the opening 8-K | The captured viewport had a dark strip | `fill_dark_bands()` paints uniform dark edge rows in the page colour |
+| Credits unreadable over document text | A bare text line with a shadow | Credits sit in a backed pill |
+| The climax ("It went up") was a 20 px highlight on a busy slide | The number that carries the turn was left inside the exhibit | The turn gets its own card with the exhibit's figures ($330M to $590M, +80%) landing on the words; the exhibit stays as the proof |
+| Generic furnace art for "burning forty million a day" | Reached for a metaphor before a source | The Q2 2020 release itself, highlighted. Prefer the document that states the number over any illustration of it |
+| Number cards sat blank 1-2 s after every cut (v4) | My own fix: the pop landed at the end of the count window | A pop lands right after the cut unless a `land` sync puts it on a word. Caught by a second, fresh critic, not by me: every fix gets an unanchored review |
+| Narration said partners "kept buying miles" while the slide on screen showed collections down 50% | The line was written from the story, not read off the exhibit | The line now says what the exhibit says (collections halved; redemptions -83%; cancelled award trips paid money back). Any sentence spoken over a document is checked against that document |
+| "What kept it flying was the promise of one" | A bookend line that overclaimed (the loan was one source of cash of several) | "United borrowed against the promise of one." Endings are fact-checked like hooks |
 
 ## Still weak (next)
 

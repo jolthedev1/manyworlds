@@ -19,6 +19,8 @@ import {useTheme} from './theme';
 export type BigNumberProps = {
   value: number;
   from?: number;
+  /** 'pop': show only the true value, landing in with a short scale-in (see Comparison). */
+  count?: 'roll' | 'pop';
   prefix?: string;
   suffix?: string;
   decimals?: number;
@@ -56,7 +58,11 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
     extrapolateRight: 'clamp',
   });
   const eased = countEase(sync.frameOf('land') !== undefined)(t);
-  const current = from + (value - from) * eased;
+  const pop = props.count === 'pop';
+  const current = pop ? value : from + (value - from) * eased;
+  // a pop lands right after the cut, or with a `land` sync in the 6 frames before the spoken word
+  const popAt = sync.frameOf('land') !== undefined ? end - 6 : start;
+  const popIn = pop ? interpolate(frame, [popAt, popAt + 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
   // Settled number glows very slightly when it lands.
   const landed = interpolate(frame, [start + countDur - 4, start + countDur + 10], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -90,7 +96,7 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
             {/* Invisible final value reserves the width so the counter never jitters. */}
             <PenMark kind="underline" delay={end + 4} note={props.pen_note} noteSize={56}>
               <span style={{visibility: 'hidden'}}>{finalText}</span>
-              <span style={{position: 'absolute', left: 0, right: 0, top: 0}}>{text}</span>
+              <span style={{position: 'absolute', left: 0, right: 0, top: 0, opacity: popIn, transform: `scale(${0.9 + 0.1 * popIn})`}}>{text}</span>
             </PenMark>
           </div>
         </Rise>

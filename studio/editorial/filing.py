@@ -112,9 +112,34 @@ def capture_filing(html: Path, phrase: str, workdir: Path, *, viewport=(512, 288
     if not rects:
         raise LookupError(f"phrase not found in {html}: {phrase!r}")
     rects = merge_line_rects([tuple(float(v) * scale for v in q) for q in rects])
+    import cv2
+    img = cv2.imread(str(out))
+    if img is not None:
+        cv2.imwrite(str(out), fill_dark_bands(img))
     cap = FilingCapture(image=out, scale=scale, rects=rects, phrase=phrase)
     out.with_suffix(".json").write_text(json.dumps({"phrase": phrase, "scale": scale, "rects": rects}))
     return cap
+
+
+def fill_dark_bands(img: np.ndarray, max_frac: float = 0.05) -> np.ndarray:
+    """Paint uniform dark rows at the top or bottom edge (a viewport strip, the page's own footer bar)
+    in the page colour: a push-in that reaches the edge otherwise shows a black bar under the text."""
+    img = img.copy()
+    h = img.shape[0]
+    paper = np.median(img[h // 4: 3 * h // 4].reshape(-1, img.shape[2]), axis=0)
+    if paper.mean() < 128:  # a dark page: dark edges belong to it
+        return img
+    for rows in (range(h - 1, h - 1 - int(h * max_frac), -1), range(int(h * max_frac))):
+        for r in rows:
+            row = img[r].astype(np.float32)
+            dark = float((row.mean(axis=-1) < 128).mean())
+            if (row.mean() < 128 and row.std() < 12) or dark > 0.3:  # a strip, or a rule cut by the edge
+                img[r] = paper
+            elif row.mean() < 200:  # the anti-aliased edge between band and page
+                continue
+            else:
+                break
+    return img
 
 
 def sweep_mask(shape: tuple[int, int], rects, progress: float, pad: float = 0.12) -> np.ndarray:
@@ -135,27 +160,69 @@ def sweep_mask(shape: tuple[int, int], rects, progress: float, pad: float = 0.12
     return m
 
 
+def clean_end_window(img_wh: tuple[int, int], focus: tuple[float, float, float, float], w1: float,
+                     boxes: list[tuple[float, float, float, float]], aspect: float = 16 / 9,
+                     long_line: float = 0.6, steps: int = 40) -> tuple[float, float]:
+    """The narrowest end window (width, centre x) at least `w1` wide whose side edges cut no short text
+    box. A frame edge through a label or a diagram box reads as a sloppy crop; an edge through a long
+    body line does not (a push-in on prose always crops lines), so boxes wider than `long_line` of the
+    window are ignored. The phrase stays in view; with no clean width the plain centred window is kept."""
+    W, H = img_wh
+    fx, fy, fw, fh = focus
+    w0 = min(W, H * aspect)
+    cx_pref = fx + fw / 2
+    for k in range(steps + 1):
+        cw = w1 + (w0 - w1) * k / steps
+        ch = cw / aspect
+        y = min(max(0.0, fy + fh / 2 - ch / 2), H - ch)
+        rows = [b for b in boxes if b[1] < y + ch and b[1] + b[3] > y and b[2] < long_line * cw]
+        lo, hi = max(0.0, fx + fw - cw), min(W - cw, fx)   # x range that keeps the phrase in view
+        if lo > hi:
+            continue
+        xs = sorted({min(max(cx_pref - cw / 2, lo), hi)} | {min(max(v, lo), hi) for b in rows
+                                                            for v in (b[0] - 2 - cw, b[0] - 2, b[0] + b[2] + 2 - cw, b[0] + b[2] + 2)},
+                    key=lambda x: abs(x + cw / 2 - cx_pref))
+        for x in xs:
+            if not any(b[0] < e < b[0] + b[2] for b in rows for e in (x, x + cw)):
+                return cw, x + cw / 2
+    return w1, cx_pref
+
+
 def push_window(img_wh: tuple[int, int], focus: tuple[float, float, float, float], t: float,
-                end_fill: float = 0.9, aspect: float = 16 / 9, start_frac: float = 1.0) -> tuple[float, float, float, float]:
+                end_fill: float = 0.9, aspect: float = 16 / 9, start_frac: float = 1.0,
+                boxes: list[tuple[float, float, float, float]] | None = None) -> tuple[float, float, float, float]:
     """The crop window at eased time t in 0..1: from the whole page to a window where the phrase spans
-    `end_fill` of the width, centred on it (clamped to the page)."""
+    `end_fill` of the width, centred on it (clamped to the page). With the page's text `boxes`, the end
+    window is widened or slid just enough that its edges cut no label (see clean_end_window)."""
     W, H = img_wh
     fx, fy, fw, fh = focus
     w0 = min(W, H * aspect)
     w1 = min(w0, max(fw / end_fill, fh * aspect / 0.8, w0 * 0.35))  # keep every highlighted line in view
+    cx1 = fx + fw / 2
+    if boxes:
+        w1, cx1 = clean_end_window(img_wh, focus, w1, boxes, aspect)
     e = t * t * (3 - 2 * t)
     ws = max(w1, w0 * start_frac)  # start_frac < 1 opens already closer, framed on the phrase
     cw = ws + (w1 - ws) * e; ch = cw / aspect
     cx0, cy0 = (W / 2, H / 2) if start_frac >= 1 else (focus[0] + focus[2] / 2, focus[1] + focus[3] / 2)
-    cx1, cy1 = fx + fw / 2, fy + fh / 2
+    cy1 = fy + fh / 2
     cx, cy = cx0 + (cx1 - cx0) * e, cy0 + (cy1 - cy0) * e
     x = min(max(0.0, cx - cw / 2), W - cw); y = min(max(0.0, cy - ch / 2), H - ch)
     return x, y, cw, ch
 
 
+def settle_fraction(seconds: float, marks: list[tuple[int, int, float, float]], after: float = 0.5,
+                    min_hold: float = 1.5) -> float:
+    """Where the push-in should end, as a fraction of the shot: just after the last highlight has
+    swept, but leaving at least `min_hold` seconds still (and never shorter than 45% of the shot, so
+    the move does not snap)."""
+    done = max(t0 + sw for _, _, t0, sw in marks) + after
+    return max(0.45, min(1.0, done / seconds, (seconds - min_hold) / seconds))
+
+
 def render_filing_shot(cap: FilingCapture, out: Path, *, seconds: float, fps: int = 30, width: int = 1920,
                        height: int = 1080, highlight_at: float = 0.8, sweep_s: float = 0.7,
-                       push: tuple[float, float] = (0.0, 1.0), color: str = HIGHLIGHT,
+                       push: tuple[float, float] | None = None, color: str = HIGHLIGHT,
                        end_fill: float = 0.9, vignette: float = 0.18,
                        marks: list[tuple[int, int, float, float]] | None = None, start_frac: float = 1.0) -> Path:
     """Push in on the phrase while a highlighter sweeps it, starting `highlight_at` seconds in.
@@ -163,6 +230,8 @@ def render_filing_shot(cap: FilingCapture, out: Path, *, seconds: float, fps: in
     for separate passages: (first_rect, end_rect, start_s, sweep_s) each, so a second quote on the same
     page lights up when the narrator reaches it."""
     marks = marks or [(0, len(cap.rects), highlight_at, sweep_s)]
+    if push is None:  # settle on the quote and hold it: reading needs a still page
+        push = (0.0, settle_fraction(seconds, marks))
     import cv2
     page = cv2.imread(str(cap.image)).astype(np.float32) / 255.0
     H, W = page.shape[:2]
@@ -188,7 +257,7 @@ def render_filing_shot(cap: FilingCapture, out: Path, *, seconds: float, fps: in
                 last_p = p
             tt = (i / max(1, n - 1) - push[0]) / max(1e-6, push[1] - push[0])
             x, y, cw, ch = push_window((W, H), cap.union(), max(0.0, min(1.0, tt)), end_fill=end_fill,
-                                         start_frac=start_frac)
+                                         start_frac=start_frac, boxes=cap.meta.get("boxes"))
             M = np.float32([[width / cw, 0, -x * width / cw], [0, height / ch, -y * height / ch]])
             f = cv2.warpAffine(marked, M, (width, height), flags=cv2.INTER_AREA if cw > width else cv2.INTER_CUBIC,
                                borderMode=cv2.BORDER_REPLICATE)
@@ -263,12 +332,13 @@ def capture_image(image: Path, phrase: str, workdir: Path, *, upscale: float = 3
     if src is None:
         raise ValueError(f"cannot read {image}")
     big = cv2.resize(src, None, fx=upscale, fy=upscale, interpolation=cv2.INTER_LANCZOS4)
-    rects = locate_phrase(ocr_lines(cv2.resize(src, None, fx=upscale, fy=upscale, interpolation=cv2.INTER_CUBIC)),
-                          phrase)  # OCR the plain upscale: sharpening halos hurt recognition
+    lines = ocr_lines(cv2.resize(src, None, fx=upscale, fy=upscale, interpolation=cv2.INTER_CUBIC))
+    rects = locate_phrase(lines, phrase)  # OCR the plain upscale: sharpening halos hurt recognition
     blur = cv2.GaussianBlur(big, (0, 0), 1.2)
     big = cv2.addWeighted(big, 1.35, blur, -0.35, 0)  # gentle unsharp: low-res exhibits soften when scaled
     out = (workdir / f"{name or Path(image).stem}.png").resolve()
     cv2.imwrite(str(out), big)
     if not rects:
         raise LookupError(f"phrase not found in {image}: {phrase!r}")
-    return FilingCapture(image=out, scale=upscale, rects=rects, phrase=phrase)
+    return FilingCapture(image=out, scale=upscale, rects=rects, phrase=phrase,
+                         meta={"boxes": [list(map(float, b)) for _, b in lines]})

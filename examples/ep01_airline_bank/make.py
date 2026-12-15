@@ -33,7 +33,7 @@ S = Path(sys.argv[1]).resolve()
 HERE = Path(__file__).parent
 PUB = S / "public"
 FPS = 30
-TAIL = 6.0  # after the last word: the end card holds while the score's cadence decays
+TAIL = 8.0  # after the last word: the end card holds (YouTube end screens need 5 s) while the score decays
 
 # ---------------------------------------------------------------- narration: pauses, then anchors
 
@@ -121,6 +121,7 @@ class Shot:
 
 SEC_8K = "United Airlines Holdings 8-K, filed June 15, 2020 (SEC EDGAR)"
 SEC_DECK = "MileagePlus investor presentation, Ex. 99.1 to 8-K, June 15, 2020 (SEC EDGAR)"
+SEC_Q2 = "United Airlines Q2 2020 earnings release, Ex. 99.1 to 8-K, July 21, 2020 (SEC EDGAR)"
 SEC_10K = "United Airlines Holdings 10-K for 2025, filed Feb 12, 2026 (SEC EDGAR)"
 LOC = "Posters: United Air Lines, 1945-1960. Library of Congress"
 
@@ -140,7 +141,7 @@ add(Shot("marketcap", at("As United made that number public"), "graphic", graphi
     "label": "the stock market's price for all of United",
     "context": "$39.66 a share × 290.4 million shares",
     "source": "UAL prospectus supplement (424B5), June 15, 2020"}}))
-add(Shot("compare", at("One piece"), "graphic", graphic={"component": "comparison", "props": {
+add(Shot("compare", at("about eleven and a half billion"), "graphic", graphic={"component": "comparison", "props": {
     "kicker": "June 2020",
     "left": {"label": "One piece of United", "value": 21.9, "prefix": "$", "suffix": "B", "decimals": 1,
              "caption": "United's own valuation (12× 2019 EBITDA)", "tone": "accent"},
@@ -183,7 +184,7 @@ add(Shot("chasebuys", at("Chase has to buy those miles"), "graphic", graphic={"c
 add(Shot("twocents", at("In one example United showed lenders"), "evidence", "slide_2c1c", credit=SEC_DECK,
          marks=[("two cents a mile", (0, 1)), ("about one cent", (1, 2))]))
 add(Shot("sales", at("In twenty nineteen, United sold"), "graphic",
-         sync=[("reveal", 1, "In twenty nineteen"), ("reveal", 0, "More than seventy percent")], graphic={"component": "bar_chart", "props": {
+         sync=[("reveal", 1, "five point three"), ("reveal", 0, "More than seventy percent")], graphic={"component": "bar_chart", "props": {
     "kicker": "2019", "title": "Cash from selling miles: $5.3 billion",
     "bars": [{"label": "Partners (mostly Chase)", "value": 3.8, "highlight": True},
              {"label": "United itself", "value": 1.5}],
@@ -199,11 +200,20 @@ add(Shot("vault", at("United was printing its own currency"), "wan", "vault"))
 # --- spring 2020: the airline stops, the currency does not
 add(Shot("terminal", at("Then came the spring"), "wan", "terminal", transition="crossfade"))
 add(Shot("parked", at("The planes were parked"), "wan", "airfield"))
-add(Shot("furnace", at("United was burning through"), "wan", "furnace"))
+add(Shot("burn", at("United was burning through"), "evidence", "q2_burn", credit=SEC_Q2,
+         marks=[("about forty million dollars of cash a day", None)]))
 add(Shot("covid", at("In April and May"), "evidence", "slide_covid", credit=SEC_DECK,
-         marks=[("ninety-seven percent", (0, 1)), ("It went up", (1, 2))]))
-add(Shot("covid_b", at("Card partners kept buying miles"), "evidence", "slide_covid_b", credit=SEC_DECK,
-         marks=[("Card partners kept buying miles", (0, 1)), ("almost no one", (1, 2))]))
+         marks=[("ninety-seven percent", (0, 1))]))
+add(Shot("cashflow", at("And the program's cash flow"), "graphic",
+         sync=[("land", "left", "cash flow"), ("land", "right", "It went up")], graphic={"component": "comparison", "props": {
+    "kicker": "MileagePlus net cash flow, April and May",
+    "left": {"label": "2019", "value": 330, "prefix": "~$", "suffix": "M", "decimals": 0, "caption": "a normal spring"},
+    "right": {"label": "2020", "value": 590, "prefix": "~$", "suffix": "M", "decimals": 0,
+              "caption": "planes parked", "tone": "accent"},
+    "verdict": "Up about 80%",
+    "source": "MileagePlus investor presentation, slide 27 (8-K, June 15, 2020)"}}))
+add(Shot("covid_b", at("Cash from selling miles fell by half"), "evidence", "slide_covid_b", credit=SEC_DECK,
+         marks=[("almost no one was cashing", (0, 1)), ("cancelled award trips", (1, 2))]))
 
 # --- the pitch: a recession test, a Cayman box, a daily sweep, a tripwire
 add(Shot("recession", at("In the two thousand eight recession"), "graphic",
@@ -234,15 +244,15 @@ add(Shot("loan", at("In return"), "graphic", graphic={"component": "big_number",
     "source": "United 8-K, June 26, 2020"}}))
 add(Shot("rivals", at("Delta followed"), "graphic",
          sync=[("reveal", 0, "Delta followed"), ("reveal", 1, "with nine billion"), ("reveal", 2, "American, ten")], graphic={"component": "bar_chart", "props": {
-    "kicker": "June 2020 - March 2021", "title": "Borrowed against frequent flyer programs: ~$26B",
-    "bars": [{"label": "United MileagePlus", "value": 6.8}, {"label": "Delta SkyMiles", "value": 9.0},
+    "kicker": "June 2020 - March 2021", "title": "Borrowed against frequent flyer programs",
+    "bars": [{"label": "United MileagePlus", "value": 6.8, "highlight": True}, {"label": "Delta SkyMiles", "value": 9.0},
              {"label": "American AAdvantage", "value": 10.0}],
     "value_prefix": "$", "value_suffix": "B", "decimals": 1,
     "source": "Company 8-K filings, 2020-2021"}}))
 add(Shot("repaid", at("United paid its loan back"), "evidence", "repaid", credit=SEC_10K,
          marks=[("paid its loan back", None)]))
 add(Shot("century", at("For almost a century"), "print", "triptych", credit=LOC, transition="crossfade"))
-add(Shot("flying", at("what kept it flying"), "wan", "takeoff", transition="crossfade"))
+add(Shot("flying", at("United borrowed against the promise"), "wan", "takeoff", transition="crossfade"))
 add(Shot("endcard", round(END_WORDS + 1.2, 2), "graphic", transition="crossfade", graphic={
     "component": "title_card", "props": {"kicker": "Line Item", "title": "The Airline That Became a Bank",
                                          "subtitle": "Sources in the description"}}))
@@ -287,7 +297,7 @@ def make_asset(shot: Shot) -> str:
     out = V / f"{shot.id}.mp4"
     stamp = out.with_suffix(".json")
     key = json.dumps({"d": round(d, 3), "kind": shot.kind, "src": shot.src, "offset": shot.offset,
-                      "marks": shot.marks, "dir": shot.direction, "sf": shot.start_frac}, default=str)
+                      "marks": shot.marks, "dir": shot.direction, "sf": shot.start_frac, "v": 2}, default=str)
     if out.exists() and stamp.exists() and stamp.read_text() == key:
         return shot.id  # unchanged since the last build
     if shot.kind == "wan":
@@ -300,7 +310,8 @@ def make_asset(shot: Shot) -> str:
                         zoom=(1.0, 1.06), depth=np.ones((1080, 1920), np.float32))
     elif shot.kind == "evidence":
         meta = json.loads((S / "evid" / f"{shot.src}.cap.json").read_text())
-        cap = FilingCapture(image=Path(meta["image"]), scale=meta["scale"], rects=[tuple(r) for r in meta["rects"]])
+        cap = FilingCapture(image=Path(meta["image"]), scale=meta["scale"], rects=[tuple(r) for r in meta["rects"]],
+                            meta={"boxes": meta.get("boxes")})
         marks = []
         n = len(cap.rects)
         for phrase, rr in shot.marks:
@@ -320,14 +331,15 @@ def captures():
     from studio.editorial.filing import capture_filing, capture_image
     E = S / "evid"; E.mkdir(exist_ok=True)
     jobs = {
+        "q2_burn": ("html", "q2_2020.htm", ["averaged $40 million a day"]),
         "8k_valuation": ("html", "tm2022354d3_8k.htm", ["Multiplying MPH 2019 EBITDA by a factor of 12 equates to "
                                                         "a MileagePlus valuation of approximately $21.9 billion."]),
         "repaid": ("html", "ual-20251231.htm", ["all indebtedness secured by the MileagePlus assets have been fully repaid"]),
         "slide_2c1c": ("img", "slide011.jpg", ["at $0.02 per mile", "United for $0.01 per mile"]),
         "slide_covid": ("img", "slide027.jpg", ["Miles earned on United are down ~97%",
                                                 "Higher net cash flows for MPH over this period"]),
-        "slide_covid_b": ("img", "slide027.jpg", ["However, members are still engaging with United's third parties",
-                                                  "~83% decline in miles redeemed"]),
+        "slide_covid_b": ("img", "slide027.jpg", ["~83% decline in miles redeemed",
+                                                  "~126% increase in miles returned due to cancellations"]),
         "slide_first": ("img", "slide013.jpg", ["First facility to unlock value of an airline loyalty program"]),
         "slide_swept": ("img", "slide031.jpg", ["swept daily into a segregated collection account"]),
         "slide_exit": ("img", "slide033.jpg", ["Exit, termination or cancellation of the MileagePlus program"]),
@@ -341,7 +353,7 @@ def captures():
             cap = (capture_filing if kind == "html" else capture_image)(S / "sec" / f, ph, E, name=name)
             rects += cap.rects
         cj.write_text(json.dumps({"image": str(cap.image), "scale": cap.scale, "rects": rects, "phrases": phrases,
-                                  "file": f}))
+                                  "file": f, "boxes": cap.meta.get("boxes")}))
 
 
 # ---------------------------------------------------------------- sound: score, drop-outs, hits
@@ -365,7 +377,7 @@ def sound() -> Path:
         plan.acts.append(ActScore(name, mood, a, b, bpm, bars, Button(name, b, b, "cadence", "act end")))
         plan.intensity.append(BeatIntensity(name, a, b, v0, v1))
     # the music steps out just before the lines that should land in the clear
-    for ph in ("About twenty-two billion", "It was a frequent flyer program", "It went up", "The miles", "In return"):
+    for ph in ("About twenty-two billion", "It was a frequent flyer program", "The trip", "It went up", "The miles", "In return"):
         t = word_t(ph, 0)
         plan.dropouts.append(Dropout(t - 0.9, t, ph, "let the line land"))
     bible = ChannelBible.model_validate_json(Path("fixtures/channel_business.json").read_text())
@@ -509,6 +521,9 @@ def plan(caps):
         if s.kind == "graphic":
             props = validate_props(s.graphic["component"], s.graphic["props"])
             graphic = s.graphic
+            if s.graphic["component"] in ("big_number", "comparison", "bar_chart"):
+                # evidence first: a frame never shows a number nobody said (no count-up through false values)
+                graphic = {**graphic, "props": {"count": "pop", **graphic["props"]}}
             if s.graphic["component"] == "mechanism":  # Manim draws the diagram into a transparent clip
                 from studio.mechanism.render import render_mechanism, theme_from
                 clip = render_mechanism(props, theme_from(bible, pal, bible.typography), s.end - s.start,
@@ -528,14 +543,18 @@ def plan(caps):
                       audio=[RenderAudio(src="a/mix.wav")])
 
 
-def master(src: Path, out: Path, lufs: float = -14.0, tp: float = -1.0) -> Path:
-    """Two-pass EBU R128 loudness normalisation of the delivered file (video stream copied)."""
+def master(src: Path, out: Path, lufs: float = -14.0, tp: float = -1.5, fade: float = 1.5) -> Path:
+    """Two-pass EBU R128 loudness normalisation of the delivered file (video stream copied), with the
+    last `fade` seconds faded to silence so the film ends on a decay, not a cut."""
     probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af",
                             f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"],
                            capture_output=True, text=True).stderr
     m = json.loads(probe[probe.rindex("{"):probe.rindex("}") + 1])
     af = (f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(src)], capture_output=True, text=True).stdout)
+    af += f",afade=t=out:st={dur - fade:.3f}:d={fade}"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "copy", "-af", af, "-ar", "48000",
                     "-c:a", "aac", "-b:a", "256k", str(out)], check=True)
     return out

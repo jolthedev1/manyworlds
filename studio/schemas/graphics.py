@@ -43,6 +43,7 @@ class TitleCardProps(_Props):
 
 
 class BigNumberProps(_Props):
+    count: Literal["roll", "pop"] | None = Field(None, description="roll counts up from 0; pop shows only the true value (no false numbers on screen)")
     value: Num
     from_: Num | None = Field(None, alias="from")
     prefix: str | None = None
@@ -65,6 +66,7 @@ class Bar(_Props):
 
 
 class BarChartProps(_Sourced):
+    count: Literal["roll", "pop"] | None = Field(None, description="roll counts up from 0; pop shows only the true value (no false numbers on screen)")
     bars: list[Bar] = Field(min_length=1, max_length=12)
     orientation: Literal["horizontal", "vertical"] = "horizontal"
     value_prefix: str | None = None
@@ -142,6 +144,7 @@ class Side(_Props):
 
 
 class ComparisonProps(_Sourced):
+    count: Literal["roll", "pop"] | None = Field(None, description="roll counts up from 0; pop shows only the true value (no false numbers on screen)")
     left: Side
     right: Side
     verdict: str | None = None
