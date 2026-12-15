@@ -81,3 +81,45 @@ def test_env_selection(monkeypatch):
     from studio.providers import image_provider
     monkeypatch.setenv("STUDIO_IMAGE", "comfyui:qwen2512-t2i")
     assert image_provider().name == "comfyui:qwen2512-t2i@0.1.0"
+
+
+def test_wan22_i2v_workflow_is_core_nodes_and_apache_licensed():
+    m, g = cf.load_workflow("wan22-ti2v")
+    assert m.custom_nodes == [] and all(x.commercial_ok and x.licence == "Apache-2.0" for x in m.models)
+    assert g[m.output_node]["class_type"] == "SaveVideo"
+    assert {"image", "prompt", "frames", "seed"} <= set(m.inputs)
+
+
+def test_frames_are_4n_plus_1():
+    for s in (1, 2.5, 3, 5):
+        n = cf.ComfyVideoProvider.frames_for(s)
+        assert (n - 1) % 4 == 0 and abs(n / 24 - s) < 0.2
+
+
+def test_video_provider_sends_start_image_and_writes_clip(tmp_path):
+    from PIL import Image
+    seen = {}
+
+    def runpod(body):
+        seen.update(body["input"])
+        return {"status": "COMPLETED", "output": {"images": [
+            {"filename": "wan22_00001.mp4", "type": "base64", "data": base64.b64encode(b"MP4DATA").decode()}]}}
+
+    img = tmp_path / "still.png"
+    Image.new("RGB", (2048, 1152), (10, 20, 30)).save(img)
+    prov = cf.ComfyVideoProvider("wan22-ti2v", transport=cf.RunPodComfy("ep", http=runpod), usd_per_second=0.02)
+    res = prov.image_to_video(img, "slow push-in", tmp_path / "clip.mp4", seconds=3, seed=9)
+    assert (tmp_path / "clip.mp4").read_bytes() == b"MP4DATA"
+    wf, sent = seen["workflow"], seen["images"][0]
+    assert wf["7"]["inputs"]["image"] == sent["name"] and wf["8"]["inputs"]["length"] == 73
+    assert wf["9"]["inputs"]["seed"] == 9 and wf["5"]["inputs"]["text"] == "slow push-in"
+    with Image.open(__import__("io").BytesIO(base64.b64decode(sent["image"]))) as im:
+        assert im.size == (1280, 704)
+    assert res.generation.params["frames"] == 73 and abs(res.cost_usd - 0.02 * 73 / 24) < 1e-9
+
+
+def test_registry_builds_comfy_video_provider(monkeypatch):
+    from studio.providers import video_provider
+    monkeypatch.setenv("STUDIO_VIDEO", "comfyui:wan22-ti2v")
+    monkeypatch.setenv("RUNPOD_COMFY_ENDPOINT", "ep")
+    assert isinstance(video_provider(), cf.ComfyVideoProvider)

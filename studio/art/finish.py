@@ -40,6 +40,7 @@ class Finish:
     seed: int = 7
     sourced: str | None = None               # mode for sourced stills (None = same as `mode`; "none" = leave them)
     trim: bool = True                        # crop archival mounts and captions off sourced stills first
+    mount: bool = True                       # sourced stills we may not alter are shown as a print on the ground
 
     @classmethod
     def from_style(cls, card) -> "Finish":

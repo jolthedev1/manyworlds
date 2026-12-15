@@ -1,0 +1,16 @@
+{
+  "name": "wan22-ti2v",
+  "version": "0.1.0",
+  "purpose": "Image-to-video on Wan 2.2 TI2V-5B: animates one finished still into a 3 s (73 frames @ 24 fps) hero shot. Core nodes only.",
+  "inputs": {"prompt": "5.inputs.text", "negative": "6.inputs.text", "seed": "9.inputs.seed",
+             "width": "8.inputs.width", "height": "8.inputs.height", "frames": "8.inputs.length",
+             "steps": "9.inputs.steps", "image": "7.inputs.image"},
+  "output_node": "12",
+  "models": [
+    {"file": "wan2.2_ti2v_5B_fp16.safetensors", "licence": "Apache-2.0", "commercial_ok": true},
+    {"file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "licence": "Apache-2.0", "commercial_ok": true},
+    {"file": "wan2.2_vae.safetensors", "licence": "Apache-2.0", "commercial_ok": true}
+  ],
+  "custom_nodes": [],
+  "notes": "Files from Comfy-Org/Wan-2.2 split_files on the network volume under models/{diffusion_models,text_encoders,vae}. Width/height must be multiples of 32; length must be 4n+1. The start image is sent with the job (worker-comfyui `images`) and loaded by name."
+}

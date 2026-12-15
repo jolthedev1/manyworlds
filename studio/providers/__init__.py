@@ -1,7 +1,7 @@
 """Provider registry: which implementation backs each job type, chosen by config/env.
 
 STUDIO_IMAGE   = placeholder | fal:<model-id> | fal:auto | comfyui:<workflow> | openrouter:<model-id>
-STUDIO_VIDEO   = none | fal:<model-id>
+STUDIO_VIDEO   = none | fal:<model-id> | comfyui:<workflow>   (self-hosted, e.g. comfyui:wan22-ti2v)
 STUDIO_TTS     = fish | espeak (default: fish when FISH_API_KEY is set, else espeak as a test fallback)
 STUDIO_ALIGNER = provider | whisperx   (forced alignment; default: the TTS's own timestamps)
 STUDIO_MUSIC_LIBRARY = a folder of licensed music WAVs (each with a license record); unset: synth
@@ -44,6 +44,9 @@ def video_provider() -> VideoProvider | None:
     if spec.startswith("fal:"):
         from .hosted import FalVideoProvider
         return FalVideoProvider(spec[4:], float(os.environ.get("STUDIO_VIDEO_USD_PER_S", "0.10")))
+    if spec.startswith("comfyui:"):
+        from .comfyui import ComfyVideoProvider
+        return ComfyVideoProvider(spec[8:])
     raise ValueError(f"unknown STUDIO_VIDEO {spec}")
 
 

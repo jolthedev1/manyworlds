@@ -1,10 +1,12 @@
 """Self-hosted image generation through ComfyUI (direct server or RunPod serverless worker-comfyui).
 
     STUDIO_IMAGE=comfyui:<workflow>       e.g. comfyui:qwen2512-t2i
+    STUDIO_VIDEO=comfyui:<workflow>       e.g. comfyui:wan22-ti2v (image-to-video; start image sent with the job)
     COMFYUI_URL=http://127.0.0.1:8188     direct server (private network / SSH tunnel only)
     RUNPOD_COMFY_ENDPOINT=<endpoint id>   or a RunPod serverless endpoint (key injected by the proxy
                                           for api.runpod.ai; RUNPOD_API_KEY may be a placeholder)
     STUDIO_COMFY_USD_PER_IMAGE=0.012      estimate for cost logs (research: $0.003-0.016)
+    STUDIO_COMFY_USD_PER_VIDEO_S=0.02     estimate per second of generated video (24 GB GPU, ~2-4 min per 3 s clip)
 
 Workflows are versioned files in `workflows/<name>/`: `workflow_api.json` (exported from ComfyUI in
 API format) and `manifest.json` naming the input slots to patch, the output node, and every model
@@ -90,13 +92,22 @@ class DirectComfy:
         self.http = http or self._http
 
     def _http(self, method: str, path: str, body: dict | None = None) -> bytes:
-        data = json.dumps(body).encode() if body is not None else None
-        req = urllib.request.Request(self.url + path, data=data, method=method,
-                                     headers={"Content-Type": "application/json"})
+        headers = {"Content-Type": "application/json"}
+        if body is not None and body.get("_multipart"):  # /upload/image takes a multipart form
+            b = uuid.uuid4().hex
+            data = (f"--{b}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"{body['name']}\"\r\n"
+                    f"Content-Type: image/png\r\n\r\n").encode() + body["data"] + (
+                    f"\r\n--{b}\r\nContent-Disposition: form-data; name=\"overwrite\"\r\n\r\ntrue\r\n--{b}--\r\n").encode()
+            headers = {"Content-Type": f"multipart/form-data; boundary={b}"}
+        else:
+            data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(self.url + path, data=data, method=method, headers=headers)
         with urllib.request.urlopen(req, timeout=120) as r:
             return r.read()
 
-    def run(self, graph: dict, output_node: str) -> list[bytes]:
+    def run(self, graph: dict, output_node: str, images: dict[str, bytes] | None = None) -> list[bytes]:
+        for name, data in (images or {}).items():  # input images go through ComfyUI's upload route
+            self.http("POST", "/upload/image", {"_multipart": True, "name": name, "data": data})
         pid = str(uuid.uuid4())  # our id: idempotent resubmits and per-job cancel
         res = json.loads(self.http("POST", "/prompt", {"prompt": graph, "client_id": "studio", "prompt_id": pid}))
         if res.get("node_errors"):
@@ -108,7 +119,8 @@ class DirectComfy:
                 entry = hist[pid]
                 if entry.get("status", {}).get("status_str") == "error":
                     raise RuntimeError(f"ComfyUI job failed: {entry['status'].get('messages')}")
-                imgs = entry.get("outputs", {}).get(output_node, {}).get("images", [])
+                node = entry.get("outputs", {}).get(output_node, {})
+                imgs = node.get("images", []) + node.get("videos", []) + node.get("gifs", [])
                 return [self.http("GET", "/view?" + urllib.parse.urlencode(
                     {"filename": i["filename"], "subfolder": i.get("subfolder", ""), "type": i.get("type", "output")}))
                     for i in imgs]
@@ -131,12 +143,17 @@ class RunPodComfy:
         with urllib.request.urlopen(req, timeout=900) as r:
             return json.loads(r.read())
 
-    def run(self, graph: dict, output_node: str) -> list[bytes]:
-        res = self.http({"input": {"workflow": graph}})
+    def run(self, graph: dict, output_node: str, images: dict[str, bytes] | None = None) -> list[bytes]:
+        body: dict = {"workflow": graph}
+        if images:  # worker-comfyui writes these into ComfyUI's input folder before queueing
+            body["images"] = [{"name": n, "image": base64.b64encode(d).decode()} for n, d in images.items()]
+        res = self.http({"input": body})
         if res.get("status") != "COMPLETED":
             raise RuntimeError(f"RunPod job {res.get('id')}: {res.get('status')} {res.get('error', '')}")
         out = res.get("output", {})
-        return [base64.b64decode(i["data"]) for i in out.get("images", []) if i.get("type") == "base64"]
+        # worker-comfyui returns every saved file (SaveImage and SaveVideo alike) in `images`; accept `videos` too
+        items = out.get("images", []) + out.get("videos", [])
+        return [base64.b64decode(i["data"]) for i in items if i.get("type") == "base64"]
 
 
 def transport_from_env():
@@ -176,3 +193,59 @@ class ComfyImageProvider(ImageProvider):
                                  "lora_strength": lora_strength,
                                  "models": [f"{m.file} ({m.licence})" for m in self.manifest.models]})
         return GeneratedMedia(out, gen, self.usd)
+
+
+class ComfyVideoProvider:
+    """Self-hosted image-to-video (e.g. Wan 2.2 TI2V-5B, Apache-2.0) on the same transports.
+
+    The finished still is resized to the workflow's frame (multiples of 32), sent with the job, and the
+    clip comes back as one MP4. Frame count is 4n+1 at the workflow's 24 fps, so `seconds` is rounded."""
+
+    FPS = 24
+
+    def __init__(self, workflow: str, *, transport=None, usd_per_second: float | None = None, root: Path | None = None,
+                 width: int = 1280, height: int = 704):
+        self.manifest, self.graph = load_workflow(workflow, root)
+        for slot in ("image", "prompt", "frames"):
+            if slot not in self.manifest.inputs:
+                raise ValueError(f"workflow {workflow}: an image-to-video workflow needs a '{slot}' input")
+        self.transport = transport or transport_from_env()
+        self.usd = usd_per_second if usd_per_second is not None else float(
+            os.environ.get("STUDIO_COMFY_USD_PER_VIDEO_S", "0.02"))
+        self.width, self.height = width, height
+        self.name = f"comfyui:{workflow}@{self.manifest.version}"
+
+    def estimate_usd(self, seconds: float) -> float:
+        return self.usd * seconds
+
+    @classmethod
+    def frames_for(cls, seconds: float) -> int:
+        n = max(1, round((seconds * cls.FPS - 1) / 4))
+        return 4 * n + 1
+
+    def image_to_video(self, image, prompt, out, *, seconds, seed, negative_prompt=None):
+        import io
+        from PIL import Image, ImageOps
+        from .base import GeneratedMedia
+        with Image.open(image) as im:
+            frame = ImageOps.fit(im.convert("RGB"), (self.width, self.height), Image.LANCZOS)
+        buf = io.BytesIO()
+        frame.save(buf, "PNG")
+        name = f"start_{uuid.uuid4().hex[:8]}.png"
+        frames = self.frames_for(seconds)
+        g = patch(self.graph, self.manifest, {"prompt": prompt, "negative": negative_prompt, "seed": seed,
+                                              "width": self.width, "height": self.height, "frames": frames,
+                                              "image": name})
+        files = self.transport.run(g, self.manifest.output_node, images={name: buf.getvalue()})
+        if not files:
+            raise RuntimeError(f"{self.name}: no video returned")
+        out = Path(out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(files[0])
+        secs = frames / self.FPS
+        gen = Generation(provider="comfyui", model=f"{self.manifest.name}@{self.manifest.version}", prompt=prompt,
+                         negative_prompt=negative_prompt, seed=seed,
+                         params={"seconds": secs, "frames": frames, "width": self.width, "height": self.height,
+                                 "source_image": str(image),
+                                 "models": [f"{m.file} ({m.licence})" for m in self.manifest.models]})
+        return GeneratedMedia(out, gen, self.estimate_usd(secs))

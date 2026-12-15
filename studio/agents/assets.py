@@ -94,6 +94,23 @@ def _finished(ctx: AssetContext, beat: Beat, still: Path, *, sourced: bool, lice
     return out, f"modified: {f.sourced or f.mode if sourced else f.mode} finish (tone, paper, crop)"
 
 
+def _mount_if_unalterable(ctx: AssetContext, beat: Beat, src: Path, dest: Path, cand: dict) -> Path | None:
+    """v2.2: a sourced still the house finish may not touch (BY-SA, editorial, no-derivatives) is mounted
+    unaltered as a print on the property's paper ground, so it sits in the same world as finished plates.
+    The picture itself is only scaled; the ledger keeps its licence and the render keeps its credit."""
+    from ..art.finish import finish_for, may_finish
+    from ..editorial.framing import mount_print
+    f = finish_for(ctx.bible, ctx.style)
+    lt = cand.get("license_type")
+    if f is None or not f.mount or lt is None or may_finish(lt, cand.get("restrictions")):
+        return None
+    try:
+        return mount_print(src, dest.with_suffix(".jpg"), ground=f.paper, ink=f.ink, seed=f.seed)
+    except Exception as exc:  # noqa: BLE001 - fall back to the plain copy
+        ctx.log.append(f"{beat.id}: mount skipped ({exc})")
+        return None
+
+
 def _parallax(ctx: AssetContext, beat: Beat, still: Path, seed: int) -> Path:
     clip = ctx.workdir / "clips" / f"{beat.id}.mp4"
     ids = [b.id for b in ctx.shotlist.beats]
@@ -379,7 +396,10 @@ def _do_sourcing_agent(ctx: AssetContext, beat: Beat, job: dict, *, tag: str = "
                 size = _im.size
         except Exception:  # noqa: BLE001
             size = (0, 0)
-        if needs_framing(*size):  # portrait or square: shown whole on a blurred plate, never cropped
+        mounted = _mount_if_unalterable(ctx, beat, src, dest, cand) if not mod else None
+        if mounted:
+            dest, clip_why = mounted, "mounted: shown unaltered as a print on the house ground (licence forbids the finish)"
+        elif needs_framing(*size):  # portrait or square: shown whole on a blurred plate, never cropped
             dest = dest.with_suffix(".jpg")
             frame_still(src, dest)
             clip_why = f"framed: a {size[0]}x{size[1]} photo shown whole on a blurred plate"

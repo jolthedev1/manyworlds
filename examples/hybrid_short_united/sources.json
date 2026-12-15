@@ -1,0 +1,18 @@
+{
+ "_note": "Real archive pictures in this cut. All three are Library of Congress Prints & Photographs posters with the rights advisory 'No known restrictions on publication. Published without copyright notice.' They are shown unaltered (scaled and trimmed to the poster edge only) as mounted prints.",
+ "posters": {
+  "yosemite": {"title": "Yosemite. United Air Lines", "date": "1945", "loc_item": "https://www.loc.gov/item/2004665776/",
+               "master": "https://tile.loc.gov/storage-services/master/pnp/cph/3g10000/3g11000/3g11900/3g11936u.tif",
+               "call_number": "POS - US .A01, no. 173 (C size) [P&P]"},
+  "hawaii": {"title": "Hawaii - only hours away via Mainliner - United Air Lines", "date": "1950",
+             "loc_item": "https://www.loc.gov/item/2008679042/",
+             "master": "https://tile.loc.gov/storage-services/master/pnp/cph/3g10000/3g13000/3g13600/3g13609u.tif",
+             "call_number": "POS - US .A01, no. 182 (C size) [P&P]"},
+  "newyork": {"title": "New York, United Air Lines / Stan Galli", "date": "1960", "creator": "Stan Galli",
+              "loc_item": "https://www.loc.gov/item/2007676183/",
+              "master": "https://tile.loc.gov/storage-services/master/pnp/cph/3g10000/3g13000/3g13400/3g13498u.tif",
+              "call_number": "POS - US .G3566, no. 2 (C size) [P&P]"}
+ },
+ "crops": {"yosemite": [0.172, 0.112, 0.785, 0.902], "hawaii": [0.180, 0.095, 0.758, 0.926],
+           "newyork": [0.158, 0.106, 0.756, 0.884]}
+}
