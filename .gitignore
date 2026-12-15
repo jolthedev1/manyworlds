@@ -24,3 +24,6 @@ data/http_cache/
 data/llm_cache/
 data/tts_cache/
 .studio-debug/
+
+# local render and review output (brand boards, previews)
+out/
