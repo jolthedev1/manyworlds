@@ -9,12 +9,19 @@ deletion / copyvio / missing-permission tag before calling it *confirmed*.
 Only public domain, CC0, CC BY and CC BY-SA (any version) are accepted; NC/ND, GFDL-only,
 fair use and anything unrecognised stay *unconfirmed*.
 Commons video is WebM/Ogg (no MP4); the renderer must transcode.
+
+browse_category() lists the files in a Commons category (and optionally its subcategories) with
+generator=categorymembers. Categories are curated ("United Airlines check-in counters", "Boeing 777
+of United Airlines", "COVID-19 pandemic impact on aviation") so they are far more precise than full-text
+search, and they don't go through CirrusSearch, which answers "too busy" under load. search()
+retries that busy error a few times before giving up.
 """
 
 from __future__ import annotations
 
 import html
 import re
+import time
 import urllib.parse
 
 from ...schemas.ledger import LicenseType
@@ -31,7 +38,10 @@ CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 # Source templates that carry their licence inside them (no separate licence template on the page).
 WRAPPER_TEMPLATES = {"geograph": LicenseType.cc_by_sa, "geograph-from-structured-data": LicenseType.cc_by_sa,
                      "kremlin.ru": LicenseType.cc_by, "mil.ru": LicenseType.cc_by,
-                     "agência-brasil": LicenseType.cc_by, "agencia-brasil": LicenseType.cc_by}
+                     "agência-brasil": LicenseType.cc_by, "agencia-brasil": LicenseType.cc_by,
+                     # {{YouTube CC-BY}}: imported from a channel that marked the video "Creative Commons
+                     # Attribution" (CC BY 3.0). The file is fetched from Commons, never from YouTube.
+                     "youtube-cc-by": LicenseType.cc_by}
 
 # Templates on a file page that mean "don't use this (yet)".
 PROBLEM_TEMPLATES = ("copyvio", "delete", "deletion request", "speedy", "speedydelete", "speedy delete",
@@ -172,11 +182,25 @@ def _rendition(url: str | None, width: int | None, mime: str | None) -> str | No
     return f"{prefix}thumb/{rest}/{RENDITION_WIDTH}px-{name}"
 
 
+class SearchBusy(HttpError):
+    """CirrusSearch said 'too busy': transient, worth a retry after a short pause."""
+
+
 def _check(data: dict) -> dict:
     if isinstance(data, dict) and data.get("error"):
         e = data["error"]
-        raise HttpError(f"commons API error {e.get('code')}: {e.get('info', '')[:200]}")
+        cls = SearchBusy if "too-busy" in str(e.get("code", "")) else HttpError
+        raise cls(f"commons API error {e.get('code')}: {e.get('info', '')[:200]}")
     return data
+
+
+def _category_title(name: str) -> str:
+    name = name.strip().replace("_", " ")
+    return name if name.lower().startswith("category:") else f"Category:{name}"
+
+
+IMAGEINFO = {"prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "640",
+             "iiextmetadatalanguage": "en"}
 
 
 class WikimediaSource(MediaSource):
@@ -184,20 +208,63 @@ class WikimediaSource(MediaSource):
     free = True
     kinds = (MediaKind.photo, MediaKind.video)
     terms_url = TERMS
+    busy_retries = 3
+    busy_pause = 4.0
+
+    def _get(self, http, params: dict) -> dict:
+        for attempt in range(self.busy_retries + 1):
+            try:
+                return _check(http.get_json(API, params))
+            except SearchBusy:
+                if attempt == self.busy_retries:
+                    raise
+                time.sleep(self.busy_pause * (attempt + 1))
+        raise AssertionError("unreachable")
 
     def search(self, http, query: str, kind: MediaKind, limit: int = 8) -> list[SourceCandidate]:
         ft = "filetype:video" if kind == MediaKind.video else "filetype:bitmap"
         params = {"action": "query", "format": "json", "formatversion": "2", "generator": "search",
                   "gsrsearch": f"{query} {ft}", "gsrnamespace": "6", "gsrlimit": str(max(1, min(limit, 50))),
-                  "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "640",
-                  "iiextmetadatalanguage": "en", "maxlag": "5"}
-        data = _check(http.get_json(API, params))
+                  **IMAGEINFO, "maxlag": "5"}
+        data = self._get(http, params)
         pages = sorted((data.get("query") or {}).get("pages") or [], key=lambda p: p.get("index", 0))
         out = []
         for p in pages:
             c = self._candidate(p, kind, query)
             if c:
                 out.append(c)
+        return out[:limit]
+
+    def subcategories(self, http, category: str, limit: int = 50) -> list[str]:
+        params = {"action": "query", "format": "json", "formatversion": "2", "list": "categorymembers",
+                  "cmtitle": _category_title(category), "cmtype": "subcat", "cmlimit": str(max(1, min(limit, 500))),
+                  "maxlag": "5"}
+        data = self._get(http, params)
+        return [m["title"] for m in (data.get("query") or {}).get("categorymembers") or []]
+
+    def browse_category(self, http, category: str, kind: MediaKind = MediaKind.photo, limit: int = 50,
+                        depth: int = 0, min_width: int = 0) -> list[SourceCandidate]:
+        """Files in a Commons category (depth>0 also walks subcategories, breadth-first), newest
+        uploads first within a category. Candidates are built exactly as search() builds them."""
+        out: list[SourceCandidate] = []
+        seen: set[str] = set()
+        queue, visited = [(_category_title(category), 0)], set()
+        while queue and len(out) < limit:
+            cat, d = queue.pop(0)
+            if cat in visited:
+                continue
+            visited.add(cat)
+            params = {"action": "query", "format": "json", "formatversion": "2", "generator": "categorymembers",
+                      "gcmtitle": cat, "gcmtype": "file", "gcmlimit": str(max(1, min(limit, 500))),
+                      "gcmsort": "timestamp", "gcmdir": "desc", **IMAGEINFO, "maxlag": "5"}
+            data = self._get(http, params)
+            for p in (data.get("query") or {}).get("pages") or []:
+                c = self._candidate(p, kind, cat)
+                if c and c.key not in seen and (c.width or 0) >= min_width:
+                    seen.add(c.key)
+                    out.append(c)
+            if d < depth:
+                queue.extend((sub, d + 1) for sub in self.subcategories(http, cat))
         return out[:limit]
 
     def _candidate(self, p: dict, kind: MediaKind, query: str) -> SourceCandidate | None:
@@ -263,7 +330,7 @@ class WikimediaSource(MediaSource):
             return c
         params = {"action": "query", "format": "json", "formatversion": "2", "prop": "revisions",
                   "rvprop": "content", "rvslots": "main", "titles": c.provider_id, "maxlag": "5"}
-        data = _check(http.get_json(API, params))
+        data = self._get(http, params)
         pages = (data.get("query") or {}).get("pages") or []
         text = ""
         if pages and not pages[0].get("missing"):

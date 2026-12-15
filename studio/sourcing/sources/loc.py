@@ -22,6 +22,8 @@ from .base import MediaSource
 SEARCH = "https://www.loc.gov/photos/"
 TERMS = "https://www.loc.gov/legal/understanding-copyright/"
 ACCEPT = "no known restrictions on publication"
+FULL_FRAME_WIDTH = 1920
+MASTER_MAX_BYTES = 60_000_000  # the agent's photo download cap
 NOTE = "LOC rights advisory: verify (\"No known restrictions on publication\" is the Library's advisory, not a licence)"
 
 
@@ -130,4 +132,15 @@ class LibraryOfCongressSource(MediaSource):
                 if (best.get("width") or 0) >= (c.width or 0):
                     upd.update(download_url=_https(best["url"]), width=best.get("width") or c.width,
                                height=best.get("height") or c.height)
+            # Prints & Photographs serve JPEGs only up to 1024px; the master TIFF (scanned from the
+            # original negative, typically 3-6k px) is what a 1080p frame needs. Take it when the JPEG
+            # tier is too small for a full frame and the master is a sane size to fetch.
+            jpeg_w = upd.get("width") or c.width or 0
+            masters = [f for res in data.get("resources") or [] for grp in res.get("files") or [] for f in grp
+                       if isinstance(f, dict) and f.get("mimetype") == "image/tiff" and f.get("url")
+                       and 0 < (f.get("size") or 0) <= MASTER_MAX_BYTES]
+            if masters and jpeg_w < FULL_FRAME_WIDTH:
+                m = min(masters, key=lambda f: f.get("size") or 0)
+                upd.update(download_url=_https(m["url"]),
+                           extra={**c.extra, "master_tiff": True, "jpeg_width": jpeg_w, "master_bytes": m.get("size")})
         return c.model_copy(update=upd)
