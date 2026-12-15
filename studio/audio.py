@@ -34,7 +34,9 @@ def mix(vo: Path, out: Path, *, music: list[tuple[Path, float, float]] = (), sfx
     if room_tone:
         inputs += ["-stream_loop", "-1", "-i", str(room_tone[0])]
     parts, labels = [], []
-    parts.append("[0:a]aresample=48000,asplit=2[vo][vokey]")
+    # with a duration the voice is padded with silence to it: amix ends with its first input, and an
+    # unpadded voice cut the music's tail (and the end card under it) to dead air
+    parts.append(f"[0:a]aresample=48000{',apad' if duration else ''},asplit=2[vo][vokey]")
     if music:
         mus_labels = []
         for k, (_, start, gain) in enumerate(music, start=1):

@@ -15,6 +15,7 @@ import {
 } from './common';
 import {ChartHeader} from './Header';
 import {useTheme} from './theme';
+import {useSync} from './sync';
 
 export type Bar = {label: string; value: number; highlight?: boolean; color?: string};
 
@@ -54,6 +55,10 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
   const first = hasHeader ? 12 : 4;
   const growDur = Math.min(1.1 * fps, Math.max(14, duration * 0.3));
   const stagger = Math.min(7, Math.max(2, (duration * 0.65 - first - growDur) / n));
+  // v2.3: a `reveal` sync targeted at a bar's index starts that bar on the spoken word; bars
+  // without one keep the stagger
+  const sync = useSync();
+  const startOf = (i: number) => sync.targetFrame('reveal', i) ?? first + i * stagger;
 
   const colorFor = (b: Bar) =>
     b.color
@@ -87,7 +92,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
             }}
           />
           {bars.map((b, i) => {
-            const p = progress(frame, first + i * stagger, growDur, easeOut);
+            const p = progress(frame, startOf(i), growDur, easeOut);
             const cy = top + rowH * (i + 0.5);
             const w = ((x1 - x0) * b.value) / max;
             const c = colorFor(b);
@@ -145,7 +150,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                   }}
                 >
                   {b.highlight ? (
-                    <PenMark kind="circle" delay={first + i * stagger + growDur + 2} seed={i + 11} note={props.pen_note}
+                    <PenMark kind="circle" delay={startOf(i) + growDur + 2} seed={i + 11} note={props.pen_note}
                       noteSide={x0 + w + 260 + (props.pen_note?.length ?? 0) * 20 > 1840 ? 'below' : 'right'}>
                       {formatNumber(b.value * p, decimals, prefix, suffix)}
                     </PenMark>
@@ -184,7 +189,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
           }}
         />
         {bars.map((b, i) => {
-          const p = progress(frame, first + i * stagger, growDur, easeOut);
+          const p = progress(frame, startOf(i), growDur, easeOut);
           const cx = left + colW * (i + 0.5);
           const h = (maxH * b.value) / max;
           const c = colorFor(b);

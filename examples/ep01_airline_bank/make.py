@@ -33,7 +33,7 @@ S = Path(sys.argv[1]).resolve()
 HERE = Path(__file__).parent
 PUB = S / "public"
 FPS = 30
-TAIL = 4.0  # after the last word: the end card holds while the score's cadence decays
+TAIL = 6.0  # after the last word: the end card holds while the score's cadence decays
 
 # ---------------------------------------------------------------- narration: pauses, then anchors
 
@@ -114,6 +114,8 @@ class Shot:
     offset: float = 0.0            # wan: seconds into the clip to start
     direction: str = "right"
     start_frac: float = 1.0        # evidence: how much of the page the push starts on (1 = all of it)
+    sync: list = field(default_factory=list)    # graphics: [(event, target, phrase)] animation moments on words
+    punch: bool = False            # a rhythm beat read at a glance (cut QC allows it to be brief)
     end: float = 0.0
 
 
@@ -127,22 +129,27 @@ add = SHOTS.append
 
 # --- hook: the number first, on the filing that published it
 add(Shot("valuation", at("In June twenty twenty"), "evidence", "8k_valuation", credit=SEC_8K, start_frac=0.62,
-         marks=[("About twenty-two billion", None)]))
+         marks=[("put a price on one piece", None)]))
+add(Shot("number", at("About twenty-two billion"), "graphic", graphic={"component": "big_number", "props": {
+    "value": 21.9, "from": 21.9, "prefix": "$", "suffix": "B", "decimals": 1, "kicker": "June 2020",
+    "label": "United's own price for one piece of itself",
+    "context": "12 × that piece's 2019 earnings (EBITDA)", "source": "United Airlines 8-K, June 15, 2020"}},
+    punch=True))
 add(Shot("marketcap", at("As United made that number public"), "graphic", graphic={"component": "big_number", "props": {
-    "value": 11.5, "prefix": "$", "suffix": "B", "decimals": 1, "kicker": "June 12, 2020",
+    "value": 11.5, "from": 11.5, "prefix": "$", "suffix": "B", "decimals": 1, "kicker": "June 12, 2020",
     "label": "the stock market's price for all of United",
     "context": "$39.66 a share × 290.4 million shares",
     "source": "UAL prospectus supplement (424B5), June 15, 2020"}}))
 add(Shot("compare", at("One piece"), "graphic", graphic={"component": "comparison", "props": {
     "kicker": "June 2020",
-    "left": {"label": "MileagePlus", "value": 21.9, "prefix": "$", "suffix": "B", "decimals": 1,
+    "left": {"label": "One piece of United", "value": 21.9, "prefix": "$", "suffix": "B", "decimals": 1,
              "caption": "United's own valuation (12× 2019 EBITDA)", "tone": "accent"},
     "right": {"label": "All of United's shares", "value": 11.5, "prefix": "$", "suffix": "B", "decimals": 1,
               "caption": "market value, June 12"},
-    "verdict": "One piece, worth nearly twice the whole",
+    "verdict": "1.9× the stock market value of the whole company",
     "source": "United 8-K and 424B5, June 2020"}}))
 add(Shot("notplane", at("Not a plane"), "wan", "takeoff", offset=0.6))
-add(Shot("notroute", at("Not a route"), "graphic", graphic={"component": "route_map", "props": {
+add(Shot("notroute", at("Not a route"), "graphic", punch=True, graphic={"component": "route_map", "props": {
     "projection": "albers", "view": "conus", "label_mode": "none", "draw_seconds": 0.45,
     "hubs": [{"code": c} for c in ("ORD", "DEN", "IAH", "EWR", "SFO", "IAD", "LAX")],
     "routes": [{"from": a, "to": b, "delay_s": 0.05 * k} for k, (a, b) in enumerate(
@@ -151,8 +158,8 @@ add(Shot("notroute", at("Not a route"), "graphic", graphic={"component": "route_
 add(Shot("program", at("It was a frequent flyer program"), "still", "card", transition="crossfade", direction="left"))
 
 # --- history: what United sold for 55 years, then the coupon
-add(Shot("airmail", at("Since a mail plane"), "wan", "airmail", transition="crossfade"))
-add(Shot("posters", at("United had sold one thing"), "print", "triptych", credit=LOC))
+add(Shot("airmail", at("Since its first mail flight"), "wan", "airmail", transition="crossfade"))
+add(Shot("posters", at("United had mostly sold one thing"), "print", "triptych", credit=LOC))
 add(Shot("counter", at("Then, in nineteen eighty-one"), "wan", "counter"))
 add(Shot("y1981", at("American Airlines launched"), "graphic", graphic={"component": "timeline", "props": {
     "kicker": "1981", "title": "The loyalty race",
@@ -175,7 +182,8 @@ add(Shot("chasebuys", at("Chase has to buy those miles"), "graphic", graphic={"c
               {"from": "chase", "to": "ua", "label": "real money", "weight": 2.0}]}}))
 add(Shot("twocents", at("In one example United showed lenders"), "evidence", "slide_2c1c", credit=SEC_DECK,
          marks=[("two cents a mile", (0, 1)), ("about one cent", (1, 2))]))
-add(Shot("sales", at("In twenty nineteen, United sold"), "graphic", graphic={"component": "bar_chart", "props": {
+add(Shot("sales", at("In twenty nineteen, United sold"), "graphic",
+         sync=[("reveal", 1, "In twenty nineteen"), ("reveal", 0, "More than seventy percent")], graphic={"component": "bar_chart", "props": {
     "kicker": "2019", "title": "Cash from selling miles: $5.3 billion",
     "bars": [{"label": "Partners (mostly Chase)", "value": 3.8, "highlight": True},
              {"label": "United itself", "value": 1.5}],
@@ -194,24 +202,25 @@ add(Shot("parked", at("The planes were parked"), "wan", "airfield"))
 add(Shot("furnace", at("United was burning through"), "wan", "furnace"))
 add(Shot("covid", at("In April and May"), "evidence", "slide_covid", credit=SEC_DECK,
          marks=[("ninety-seven percent", (0, 1)), ("It went up", (1, 2))]))
-add(Shot("stillswiping", at("People kept swiping"), "wan", "miles"))
+add(Shot("covid_b", at("Card partners kept buying miles"), "evidence", "slide_covid_b", credit=SEC_DECK,
+         marks=[("Card partners kept buying miles", (0, 1)), ("almost no one", (1, 2))]))
 
 # --- the pitch: a recession test, a Cayman box, a daily sweep, a tripwire
-add(Shot("recession", at("In the two thousand eight recession"), "graphic", graphic={"component": "bar_chart", "props": {
+add(Shot("recession", at("In the two thousand eight recession"), "graphic",
+         sync=[("reveal", 0, "fell nineteen"), ("reveal", 1, "The program's fell two")], graphic={"component": "bar_chart", "props": {
     "kicker": "The 2008-09 recession", "title": "How far revenue fell",
     "bars": [{"label": "United", "value": 19}, {"label": "MileagePlus", "value": 2, "highlight": True}],
     "value_prefix": "-", "value_suffix": "%", "decimals": 0, "orientation": "vertical", "max": 20,
     "source": "MileagePlus investor presentation, June 2020"}}))
-add(Shot("strange", at("So United offered lenders something strange"), "still", "bankhall", direction="right"))
-add(Shot("notplanes", at("Not the planes"), "still", "model"))
-add(Shot("themiles", at("The miles"), "wan", "miles", offset=1.2))
+add(Shot("strange", at("So United offered lenders something strange"), "evidence", "slide_first", credit=SEC_DECK,
+         start_frac=0.7, marks=[("something strange", None)]))
+add(Shot("themiles", at("The miles"), "wan", "vault", offset=1.2))
 add(Shot("cayman_map", at("It moved the MileagePlus brand"), "graphic", graphic={"component": "route_map", "props": {
     "projection": "mercator", "view": {"bbox": [-100, 12, -70, 46]}, "view_to": {"center": [-81.2, 19.4], "zoom": 14},
     "move_start_s": 2.2, "move_seconds": 2.6, "label_mode": "hubs", "draw_seconds": 1.4,
     "hubs": [{"code": "ORD", "label": "United, Chicago"}, {"code": "GCM", "label": "Cayman Islands", "size": 1.4}],
     "routes": [{"from": "ORD", "to": "GCM", "weight": 1.5}],
     "source": "Mileage Plus Intellectual Property Assets, Ltd.: a Cayman company (8-K, June 2020)"}}))
-add(Shot("cayman", at("and pledged it"), "wan", "cayman"))
 add(Shot("swept", at("Every dollar partners paid"), "evidence", "slide_swept", credit=SEC_DECK,
          marks=[("swept, daily", None)]))
 add(Shot("tripwire", at("And if United ever shut the program down"), "evidence", "slide_exit", credit=SEC_DECK,
@@ -223,10 +232,11 @@ add(Shot("loan", at("In return"), "graphic", graphic={"component": "big_number",
     "value": 6.8, "prefix": "$", "suffix": "B", "decimals": 1, "kicker": "June 2020",
     "label": "borrowed against MileagePlus", "context": "$3.8B of notes + a $3.0B term loan",
     "source": "United 8-K, June 26, 2020"}}))
-add(Shot("rivals", at("Delta followed"), "graphic", graphic={"component": "bar_chart", "props": {
+add(Shot("rivals", at("Delta followed"), "graphic",
+         sync=[("reveal", 0, "Delta followed"), ("reveal", 1, "with nine billion"), ("reveal", 2, "American, ten")], graphic={"component": "bar_chart", "props": {
     "kicker": "June 2020 - March 2021", "title": "Borrowed against frequent flyer programs: ~$26B",
     "bars": [{"label": "United MileagePlus", "value": 6.8}, {"label": "Delta SkyMiles", "value": 9.0},
-             {"label": "American AAdvantage", "value": 10.0, "highlight": True}],
+             {"label": "American AAdvantage", "value": 10.0}],
     "value_prefix": "$", "value_suffix": "B", "decimals": 1,
     "source": "Company 8-K filings, 2020-2021"}}))
 add(Shot("repaid", at("United paid its loan back"), "evidence", "repaid", credit=SEC_10K,
@@ -237,6 +247,7 @@ add(Shot("endcard", round(END_WORDS + 1.2, 2), "graphic", transition="crossfade"
     "component": "title_card", "props": {"kicker": "Line Item", "title": "The Airline That Became a Bank",
                                          "subtitle": "Sources in the description"}}))
 
+SHOTS[0].start = 0.0  # no empty first frame
 for a, b in zip(SHOTS, SHOTS[1:]):
     a.end = b.start
 SHOTS[-1].end = DUR
@@ -258,9 +269,9 @@ def wan_fit(src: Path, out: Path, seconds: float, offset: float = 0.0) -> Path:
     clip = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                  str(src)], capture_output=True, text=True).stdout)
     avail = max(0.5, clip - offset)
-    slow = min(2.2, max(1.0, seconds / avail))
+    slow = min(1.35, max(1.0, seconds / avail))
     vf = (f"trim=start={offset},setpts=(PTS-STARTPTS)*{slow:.4f},"
-          f"{'framerate=fps=30:interp_start=0:interp_end=255:scene=100,' if slow > 1.05 else 'fps=30,'}"
+          "fps=30,"
           "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
           f"tpad=stop_mode=clone:stop_duration={max(0.0, seconds - avail * slow) + 0.2:.3f}")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", vf, "-t", f"{seconds + 0.2:.3f}",
@@ -315,6 +326,9 @@ def captures():
         "slide_2c1c": ("img", "slide011.jpg", ["at $0.02 per mile", "United for $0.01 per mile"]),
         "slide_covid": ("img", "slide027.jpg", ["Miles earned on United are down ~97%",
                                                 "Higher net cash flows for MPH over this period"]),
+        "slide_covid_b": ("img", "slide027.jpg", ["However, members are still engaging with United's third parties",
+                                                  "~83% decline in miles redeemed"]),
+        "slide_first": ("img", "slide013.jpg", ["First facility to unlock value of an airline loyalty program"]),
         "slide_swept": ("img", "slide031.jpg", ["swept daily into a segregated collection account"]),
         "slide_exit": ("img", "slide033.jpg", ["Exit, termination or cancellation of the MileagePlus program"]),
     }
@@ -351,7 +365,7 @@ def sound() -> Path:
         plan.acts.append(ActScore(name, mood, a, b, bpm, bars, Button(name, b, b, "cadence", "act end")))
         plan.intensity.append(BeatIntensity(name, a, b, v0, v1))
     # the music steps out just before the lines that should land in the clear
-    for ph in ("About twenty-two billion", "It went up", "The miles", "In return"):
+    for ph in ("About twenty-two billion", "It was a frequent flyer program", "It went up", "The miles", "In return"):
         t = word_t(ph, 0)
         plan.dropouts.append(Dropout(t - 0.9, t, ph, "let the line land"))
     bible = ChannelBible.model_validate_json(Path("fixtures/channel_business.json").read_text())
@@ -371,27 +385,43 @@ def sound() -> Path:
 # ---------------------------------------------------------------- captions, ledger, plan
 
 def captions():
+    """Captions read the way a viewer reads, with numerals ("$22 billion"), timed by the spoken script:
+    script_display.txt has the same sentences as script.txt, so each display sentence takes its spoken
+    sentence's span and is broken into short lines timed in proportion to their length."""
     from studio.schemas.render_plan import RenderCaption
-    toks = [t for t in (HERE / "script.txt").read_text().split()]
+    sent = lambda t: [x.strip() for x in re.split(r"(?<=[.?!])\s+", t.strip()) if x.strip()]
+    spoken, shown = sent((HERE / "script.txt").read_text()), sent((HERE / "script_display.txt").read_text())
+    assert len(spoken) == len(shown), (len(spoken), len(shown))
+    toks = [t for x in spoken for t in x.split()]
     a, b = [norm(t) for t in toks], [norm(w) for w, *_ in WORDS]
-    # align script tokens to spoken words (the TTS splits some numbers): map each script token to a span
-    sm = difflib.SequenceMatcher(None, "\n".join(a).split("\n"), b, autojunk=False)
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     times = [None] * len(toks)
     for blk in sm.get_matching_blocks():
         for k in range(blk.size):
             times[blk.a + k] = (WORDS[blk.b + k][1], WORDS[blk.b + k][2])
-    for i in range(len(times)):  # unmatched tokens borrow their neighbours' times
+    for i in range(len(times)):  # unmatched tokens (numbers the TTS split) borrow their neighbours' times
         if times[i] is None:
             prev = times[i - 1] if i else (0.0, 0.0)
             times[i] = (prev[1], prev[1] + 0.2)
-    caps, cur = [], []
     f = lambda t: int(round(t * FPS))
-    for k, (tok, (t0, t1)) in enumerate(zip(toks, times)):
-        cur.append((tok, t0, t1))
-        if tok[-1] in ".?!" or (tok[-1] == "," and len(cur) >= 4) or len(cur) >= 7 or k == len(toks) - 1:
-            caps.append(RenderCaption(start_frame=f(cur[0][1]), end_frame=f(cur[-1][2] + 0.25),
-                                      text=" ".join(x[0] for x in cur)))
-            cur = []
+    caps, k = [], 0
+    for sp, sh in zip(spoken, shown):
+        n = len(sp.split()); t0, t1 = times[k][0], times[k + n - 1][1]; k += n
+        words, lines, cur = sh.split(), [], []
+        for w in words:
+            cur.append(w)
+            if (w.endswith(",") and len(cur) >= 3) or len(cur) >= 7:
+                lines.append(cur); cur = []
+        if cur:
+            if lines and len(cur) <= 2:
+                lines[-1] += cur
+            else:
+                lines.append(cur)
+        total = sum(len(" ".join(x)) for x in lines); at = t0
+        for x in lines:
+            d = (t1 - t0) * len(" ".join(x)) / total
+            caps.append(RenderCaption(start_frame=f(at), end_frame=f(at + d + 0.25), text=" ".join(x)))
+            at += d
     for x, y in zip(caps, caps[1:]):
         x.end_frame = min(x.end_frame, y.start_frame)
     return caps
@@ -484,7 +514,10 @@ def plan(caps):
                 clip = render_mechanism(props, theme_from(bible, pal, bible.typography), s.end - s.start,
                                         PUB / "mech", delay=0.25, fps=FPS)
                 graphic = {**s.graphic, "props": {**s.graphic["props"], "clip": clip.relative_to(PUB).as_posix()}}
-            beats.append(RenderBeat(kind="graphic", graphic=graphic, **common))
+            from studio.schemas.render_plan import RenderSync
+            sync = [RenderSync(frame=max(0, f(word_t(ph, s.start) - s.start)), event=e, target=str(t))
+                    for e, t, ph in s.sync]
+            beats.append(RenderBeat(kind="graphic", graphic=graphic, sync=sync, **common))
         else:
             beats.append(RenderBeat(kind="video", src=f"v/{s.id}.mp4", **common))
     bible = ChannelBible.model_validate_json(Path("fixtures/channel_business.json").read_text())
@@ -493,6 +526,19 @@ def plan(caps):
     return RenderPlan(video_id="ep01", fps=FPS, duration_frames=f(DUR), palette=pal, typography=bible.typography,
                       beats=beats, captions=caps, burn_in_captions=False, caption_preset="documentary",
                       audio=[RenderAudio(src="a/mix.wav")])
+
+
+def master(src: Path, out: Path, lufs: float = -14.0, tp: float = -1.0) -> Path:
+    """Two-pass EBU R128 loudness normalisation of the delivered file (video stream copied)."""
+    probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af",
+                            f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+    m = json.loads(probe[probe.rindex("{"):probe.rindex("}") + 1])
+    af = (f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "copy", "-af", af, "-ar", "48000",
+                    "-c:a", "aac", "-b:a", "256k", str(out)], check=True)
+    return out
 
 
 if __name__ == "__main__":
@@ -513,6 +559,12 @@ if __name__ == "__main__":
     for s in SHOTS:
         print(f"{s.start:7.2f} {s.end - s.start:5.2f}  {s.kind:9s} {s.id}")
     if "--render" in sys.argv:
-        print(render(rp, S / "ep01.mp4", public_dir=PUB, plan_path=pp))
+        final = master(render(rp, S / "ep01_raw.mp4", public_dir=PUB, plan_path=pp), S / "ep01.mp4")
+        from studio.editorial.cut_qc import check_cut
+        kinds = {s.id: "punch" if s.punch else s.kind for s in SHOTS}
+        findings = check_cut(pp, final, PUB / "a" / "mix.wav", kinds)
+        for f in findings:
+            print(f"QC {f.check:12s} {f.at:6.1f}s  {f.detail}  -> {f.fix}")
+        print(final, "QC clean" if not findings else f"{len(findings)} QC findings")
     elif "--preview" in sys.argv:  # half resolution, for review passes
         print(render(rp, S / "ep01_preview.mp4", public_dir=PUB, plan_path=pp, scale=0.5))
