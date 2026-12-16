@@ -67,3 +67,30 @@ def test_qc_report_markdown_lists_findings_and_vision_rows():
                    {"a": {"t": 0.0, "line": "x", "review": BeatReview(**GOOD).model_dump()}}, {})
     assert "1 critical" in md and "tiny \\| label" in md and "Vision review by beat" in md
     json.dumps([f.as_dict() for f in fs])
+
+
+def test_beat_frames_are_not_reused_across_renders(tmp_path, monkeypatch):
+    """A re-render into the same QC folder must be judged from its own frames, not the last cut's."""
+    import os
+
+    import numpy as np
+
+    from studio.editorial import vision_qc
+    calls = []
+
+    def fake_grab(video, want, keep):
+        calls.append(set(want))
+        for i in want:
+            keep(i, np.zeros((108, 192, 3), np.uint8))
+
+    monkeypatch.setattr(vision_qc, "grab", fake_grab)
+    video = tmp_path / "cut.mp4"
+    video.write_bytes(b"v1")
+    beats = [{"id": "a", "start_frame": 0, "duration_frames": 90}]
+    first = vision_qc.beat_frames(video, beats, 30, tmp_path / "qc")
+    vision_qc.beat_frames(video, beats, 30, tmp_path / "qc")
+    assert len(calls) == 1  # same render: frames reused
+    video.write_bytes(b"v2 longer")
+    os.utime(video, ns=(1, 10**18))
+    second = vision_qc.beat_frames(video, beats, 30, tmp_path / "qc")
+    assert len(calls) == 2 and first["a"][0] != second["a"][0]

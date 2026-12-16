@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
 import {alpha, str, toneColor} from './common';
-import {useTheme} from './theme';
+import {overFootage, useTheme} from './theme';
 
 export type LowerThirdProps = {title: string; subtitle?: string; tone?: string};
 
@@ -49,7 +49,7 @@ export const LowerThird: React.FC<{props: LowerThirdProps; duration: number}> = 
                 fontFamily: type.heading,
                 fontSize: 58 * u,
                 lineHeight: 1.08,
-                color: palette.text,
+                color: overFootage(palette),
                 whiteSpace: 'nowrap',
                 textShadow: shadow,
                 opacity: t1,

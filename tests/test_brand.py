@@ -234,5 +234,7 @@ def test_overlays_over_footage_use_a_light_ink_on_light_palettes():
     assert "export const overFootage" in theme and "export const luma" in theme
     for f in ("Captions.tsx", "Emphasis.tsx"):
         assert "color: overFootage(palette)" in (src / "beats" / f).read_text()
+    for f in ("LowerThird.tsx", "NumberCallout.tsx"):  # name plates and callouts sit on dark scrims too
+        assert "color: overFootage(palette)" in (src / "kit" / f).read_text()
     emph = (src / "beats" / "Emphasis.tsx").read_text()
     assert "ev.kind === 'number' ? 2.3" in emph and "radial-gradient" in emph  # big key figure on a scrim

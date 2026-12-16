@@ -61,9 +61,15 @@ class BeatReview(BaseModel):
 
 def beat_frames(video: Path, beats: list[dict], fps: int, root: Path, width: int = 768) -> dict[str, list[Path]]:
     """2 frames for short beats (< 1.5 s), else 3, at 25/55/85% of the beat; JPEGs under root/frames.
-    Frames are written once and reused (named by frame index)."""
+    Frames are written once per render and reused (named by frame index, in a folder keyed on the video
+    file's size and modification time, so a re-render into the same QC folder is never judged from the
+    previous cut's stale frames)."""
+    import hashlib
+
     import cv2
-    root = Path(root) / "frames"
+    st = Path(video).stat()
+    tag = hashlib.sha1(f"{Path(video).resolve()}|{st.st_size}|{st.st_mtime_ns}".encode()).hexdigest()[:10]
+    root = Path(root) / "frames" / tag
     root.mkdir(parents=True, exist_ok=True)
     plan, want = {}, set()
     for b in beats:
