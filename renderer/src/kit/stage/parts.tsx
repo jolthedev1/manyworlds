@@ -4,6 +4,7 @@ import {Img, interpolate, useCurrentFrame} from 'remotion';
 import {alpha, easeOut, estWidth, progress, resolveSrc, useSafeId} from '../common';
 import {useStage, useTheme} from '../theme';
 import {StageTokens, mix} from './tokens';
+import {arrive, useArrival} from '../../motion/context';
 
 // ---------------------------------------------------------------- measuring type
 
@@ -106,6 +107,7 @@ export const Pill: React.FC<{text: string; tone?: PillTone; size?: number; style
   const fg = tone === 'paper' ? st.base : st.secondary;
   return (
     <div
+      data-accent={tone === 'accent' ? '1' : undefined}
       style={{
         display: 'inline-block',
         background: bg,
@@ -252,4 +254,4 @@ export const FramedPhoto: React.FC<{
 };
 
 /** Entrance used across the Stage: rise + fade on an expo ease, readable within ~6 frames. */
-export const useLand = (delay: number, length = 12): number => progress(useCurrentFrame(), delay, length, easeOut);
+export const useLand = (delay: number, length = 12): number => progress(useCurrentFrame(), arrive(delay, useArrival()), length, easeOut);

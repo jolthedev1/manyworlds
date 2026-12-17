@@ -5,7 +5,7 @@ import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {Label, Pill, measure, useLand} from './parts';
 import {StageBackdrop, seedOf} from './Stage';
-import {slot, useMicro} from '../../motion/context';
+import {slot, useMicro, arrive, useArrival} from '../../motion/context';
 import {sheenLayer} from '../../motion/micro';
 
 export type DocQuoteProps = {
@@ -64,6 +64,7 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
   const st = useStage();
   const {u, fps, captionSafe} = useTheme();
   const frame = useCurrentFrame();
+  const arr = useArrival();
   const sync = useSync();
   const text = str(props.text).trim();
   const thumb = Boolean(props.thumb_src);
@@ -107,8 +108,8 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
   const sheen = micro && q >= 1 ? sheenLayer(frame - hlAt - sweepLen, fps) : null;
   const labelIn = useLand(0, 9);
   const srcIn = useLand(8, 12);
-  const markIn = progress(frame, 2, 14, easeOut);
-  const thumbIn = progress(frame, 3, 14, easeOut);
+  const markIn = progress(frame, arrive(2, arr), 14, easeOut);
+  const thumbIn = progress(frame, arrive(3, arr), 14, easeOut);
   return (
     <StageBackdrop duration={duration} ghost={props.ghost} seed={seedOf(text)} light={{x: thumb ? 40 : 50, y: 44}}>
       <AbsoluteFill>
@@ -124,7 +125,7 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
         ) : null}
         <div {...slot('quote')} style={{position: 'absolute', left: colL * u, top: top * u, width: (colW + 40) * u}}>
           {lines.map((ln, i) => {
-            const li = progress(frame, i * 3, 10, easeOut);
+            const li = progress(frame, arrive(i * 3, arr), 10, easeOut);
             const a = hs >= 0 ? Math.max(hs, ln.start) : -1;
             const b = hs >= 0 ? Math.min(he, ln.end) : -1;
             const has = hs >= 0 && b > a;

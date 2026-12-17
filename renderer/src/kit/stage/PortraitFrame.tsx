@@ -5,7 +5,7 @@ import {revealFrames, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {FramedPhoto, Label, Pill, PillTone, Treatment, useLand} from './parts';
 import {StageBackdrop, seedOf} from './Stage';
-import {useCarryArrival} from '../../motion/context';
+import {useCarryArrival, arrive, useArrival} from '../../motion/context';
 import {mix} from './tokens';
 
 export type StagePill = {text: string; tone?: PillTone};
@@ -47,6 +47,7 @@ const PortraitInner: React.FC<{props: PortraitFrameProps; duration: number}> = (
   const st = useStage();
   const {u, captionSafe} = useTheme();
   const frame = useCurrentFrame();
+  const arr = useArrival();
   const sync = useSync();
   const wall = props.setting === 'wall';
   const pos = props.position ?? 'center';
@@ -60,10 +61,10 @@ const PortraitInner: React.FC<{props: PortraitFrameProps; duration: number}> = (
   const floor = captionSafe ? 860 : 1000;
   const top = Math.max(70, (Math.min(1080, floor + 80) - total) / 2 - (wall ? 10 : 0));
   // v2.6: a portrait carried in (a roster face flying up into the frame) is already in place when it lands
-  const photoIn = useCarryArrival('portrait') !== undefined ? 1 : progress(frame, 0, 14, easeOut);
+  const photoIn = useCarryArrival('portrait') !== undefined ? 1 : progress(frame, arrive(0, arr), 14, easeOut);
   const nameIn = useLand(5, 12);
   const roleIn = useLand(8, 12);
-  const pillAt = revealFrames(pills.map((_, i) => 16 + i * 7), pills.map((_, i) => sync.targetFrame('reveal', i)));
+  const pillAt = revealFrames(pills.map((_, i) => arrive(16 + i * 7, arr)), pills.map((_, i) => sync.targetFrame('reveal', i)));
   const focus = {x: props.focus_x ?? 50, y: props.focus_y ?? 30};
   const brass = `linear-gradient(135deg, ${mix(st.accent, '#FFFFFF', 0.25)} 0%, ${st.accent} 30%, ${st.accentDeep} 62%, ${mix(st.accent, '#FFFFFF', 0.15)} 100%)`;
   const plaque = props.plaque ?? [props.name, props.role].filter(Boolean).join(' · ');

@@ -1,4 +1,5 @@
 import React from 'react';
+import {arrive, useArrival} from '../../motion/context';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {alpha, easeOut, progress} from '../common';
 import {StageTheme, useStage, useTheme} from '../theme';
@@ -40,6 +41,7 @@ const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, 
   const st = useStage();
   const {u, captionSafe} = useTheme();
   const frame = useCurrentFrame();
+  const arr = useArrival();
   const side = props.side ?? (props.title ? 'left' : 'center');
   const polaroid = (props.style ?? 'polaroid') === 'polaroid';
   const ratio = ASPECT[props.aspect ?? 'landscape'];
@@ -59,7 +61,7 @@ const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, 
   const cx = side === 'left' ? 620 : side === 'right' ? 1300 : 960;
   const cy = (Math.min(1080, floor + 60)) / 2 + (props.pill && side === 'center' ? 30 : 0);
   const rot = props.rotate ?? (side === 'right' ? 3 : -3);
-  const p = progress(frame, 0, 13, easeOut);
+  const p = progress(frame, arrive(0, arr), 13, easeOut);
   const drift = interpolate(frame, [0, Math.max(1, duration)], [0, rot > 0 ? 0.5 : -0.5]);
   const titleIn = useLand(6, 12);
   const subIn = useLand(10, 12);

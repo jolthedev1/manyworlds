@@ -65,3 +65,24 @@ export const useCarryArrivalAny = (...names: string[]): number | undefined => {
 
 /** The slot a carry lands on in this scene (undefined when nothing is carried in). */
 export const useCarryTarget = (): string | undefined => useContext(RoleCtx)?.target;
+
+// ---------------------------------------------------------------- arriving composed (v2.7)
+
+/**
+ * A scene that arrives through a camera move, a whip, a slide, an iris or a carry is seen while the
+ * transition runs: it must arrive already composed, not build itself up on screen after the camera has
+ * landed. The incoming scene gets the transition's length `n` here; every unsynced entrance scheduled to
+ * start during the transition or the ~0.8 s after it (delay < n + ARRIVAL_SETTLE: the default build and its
+ * stagger) is moved before the scene appears, so the scene is complete when the camera lands. Entrances synced
+ * to words (a figure landing on its word, a reveal on a name, a highlighter sweep) never pass through here.
+ */
+const ArrivalCtx = createContext<number>(0);
+export const ArrivalProvider: React.FC<{frames: number; children: React.ReactNode}> = ({frames, children}) => (
+  <ArrivalCtx.Provider value={Math.max(0, frames)}>{children}</ArrivalCtx.Provider>
+);
+/** Frames of the transition this scene arrives through (0 = a plain cut: entrances play as designed). */
+export const useArrival = (): number => useContext(ArrivalCtx);
+/** An entrance's start frame after arrival: entrances that would run during the transition move before it. */
+export const ARRIVAL_SETTLE = 24;
+export const arrive = (delay: number, arrival: number): number =>
+  arrival > 0 && delay < arrival + ARRIVAL_SETTLE ? delay - arrival - ARRIVAL_SETTLE : delay;

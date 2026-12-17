@@ -1,4 +1,5 @@
 import React from 'react';
+import {arrive, useArrival} from '../../motion/context';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {alpha, easeOut, progress} from '../common';
 import {revealFrames, useSync} from '../sync';
@@ -30,6 +31,7 @@ export const PortraitRoster: React.FC<{props: PortraitRosterProps; duration: num
 );
 
 const RosterInner: React.FC<{props: PortraitRosterProps; duration: number}> = ({props, duration}) => {
+  const arr = useArrival();
   const st = useStage();
   const {u, captionSafe} = useTheme();
   const frame = useCurrentFrame();
@@ -48,7 +50,7 @@ const RosterInner: React.FC<{props: PortraitRosterProps; duration: number}> = ({
   const floor = captionSafe ? 860 : 1010;
   const top = Math.max(90, (Math.min(1080, floor + 70) - block) / 2) + (props.title ? 70 : 0);
   const anyHi = people.some((p) => p.highlight);
-  const at = revealFrames(people.map((_, i) => 2 + i * 6), people.map((_, i) => sync.targetFrame('reveal', i)));
+  const at = revealFrames(people.map((_, i) => arrive(2 + i * 6, arr)), people.map((_, i) => sync.targetFrame('reveal', i)));
   const allIn = (at[at.length - 1] ?? 0) + 14;
   const settle = anyHi ? progress(frame, allIn, 14, easeOut) : 0;
   const pillAt = revealFrames(pills.map((_, i) => allIn + 2 + i * 7), pills.map((_, i) => sync.targetFrame('reveal', n + i)));
@@ -57,7 +59,7 @@ const RosterInner: React.FC<{props: PortraitRosterProps; duration: number}> = ({
       <AbsoluteFill>
         {props.title ? (
           <Label size={24} color={alpha(st.secondary, 0.82)} tracking={0.26}
-            style={{position: 'absolute', left: 0, right: 0, top: (top - 76) * u, textAlign: 'center', opacity: progress(frame, 0, 10, easeOut)}}>
+            style={{position: 'absolute', left: 0, right: 0, top: (top - 76) * u, textAlign: 'center', opacity: progress(frame, arrive(0, arr), 10, easeOut)}}>
             {props.title}
           </Label>
         ) : null}

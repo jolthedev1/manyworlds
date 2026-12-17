@@ -11,6 +11,7 @@ import {
 import {useTransparent} from './sync';
 import {paperColours, useTheme} from './theme';
 import {StageBackdrop} from './stage/Stage';
+import {arrive, useArrival} from '../motion/context';
 
 // ---------------------------------------------------------------- helpers
 
@@ -140,8 +141,9 @@ export const progress = (
 export const useEnter = (delay = 0, durationInFrames?: number): number => {
   const frame = useCurrentFrame();
   const {fps} = useTheme();
+  const a = useArrival();
   return spring({
-    frame: frame - delay,
+    frame: frame - arrive(delay, a),
     fps,
     config: {damping: 200, mass: 0.9, stiffness: 110},
     durationInFrames,
@@ -149,7 +151,7 @@ export const useEnter = (delay = 0, durationInFrames?: number): number => {
 };
 
 /** v2.4: a fast (8-frame) expo entrance so a cut never lands on an empty card. */
-export const useQuick = (delay = 0, length = 8): number => progress(useCurrentFrame(), delay, length, easeOut);
+export const useQuick = (delay = 0, length = 8): number => progress(useCurrentFrame(), arrive(delay, useArrival()), length, easeOut);
 
 // ---------------------------------------------------------------- primitives
 

@@ -274,7 +274,7 @@ def test_renderer_types_mirror_the_contract():
 
 def test_old_plans_take_the_v1_beat_path():
     beat = _r("beats/Beat.tsx")
-    assert "needsMotion(beat, prev, worlds) ? <MotionBeat" in beat and "const V1Beat" in beat
+    assert "needsMotion(beat, prev, worlds, Boolean(motion)) ? <MotionBeat" in beat and "const V1Beat" in beat
     mb = _r("motion/MotionBeat.tsx")
     assert "export const needsMotion" in mb and "NEW_TRANSITIONS = new Set(['push', 'slide', 'iris'])" in mb
     for kind in TRANSITIONS:

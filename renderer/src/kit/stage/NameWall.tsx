@@ -1,4 +1,5 @@
 import React from 'react';
+import {arrive, useArrival} from '../../motion/context';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {alpha, easeOut, progress, str} from '../common';
 import {useSync} from '../sync';
@@ -34,6 +35,7 @@ const WallInner: React.FC<{props: NameWallProps; duration: number}> = ({props, d
   const st = useStage();
   const {u, fps, captionSafe} = useTheme();
   const frame = useCurrentFrame();
+  const arr = useArrival();
   const sync = useSync();
   const names = (props.names ?? []).map((n) => str(n).toUpperCase()).filter(Boolean);
   const nRows = Math.max(2, Math.min(5, props.rows ?? (names.length > 18 ? 4 : 3)));
@@ -53,7 +55,7 @@ const WallInner: React.FC<{props: NameWallProps; duration: number}> = ({props, d
   const target = portrait ? 960 + 470 : 960;
   const labelIn = useLand(0, 10);
   const subIn = useLand(Math.max(6, tHi + 4), 14);
-  const pIn = progress(frame, 4, 14, easeOut);
+  const pIn = progress(frame, arrive(4, arr), 14, easeOut);
   const plateIn = useLand(10, 10);
   // the portrait print sits inside the wall; the sub-line clears both the rows and the print's nameplate
   const PW = 250;

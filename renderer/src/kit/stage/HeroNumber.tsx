@@ -5,7 +5,7 @@ import {countEase, countWindow, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {Label, Pill, SubLine, fitSize, measure, useLand} from './parts';
 import {StageBackdrop, StageTone, seedOf} from './Stage';
-import {slot, useCarryArrival, useMicro} from '../../motion/context';
+import {slot, useCarryArrival, useMicro, arrive, useArrival} from '../../motion/context';
 import {Sheen} from '../../motion/micro';
 
 export type HeroNumberProps = {
@@ -45,6 +45,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   const st = useStage();
   const {u, fps, captionSafe} = useTheme();
   const frame = useCurrentFrame();
+  const arr = useArrival();
   const sync = useSync();
   const tone: StageTone = props.tone === 'ink' ? 'ink' : 'accent';
   const isWord = props.value === undefined || props.value === null || (props.text && String(props.value) === '');
@@ -68,7 +69,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   }
   // pop: until the word lands the TRUE figure waits faintly in place (never an empty field, never a false
   // number), then hits full strength on the land frame
-  const wait = interpolate(frame, [0, 5], [0, 0.16], {extrapolateRight: 'clamp'});
+  const wait = interpolate(frame, [arrive(0, arr), arrive(0, arr) + 5], [0, 0.16], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const appear = pop
     ? Math.max(wait, interpolate(frame, [land - 3, land], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}))
     : interpolate(frame, [0, 4], [0, 1], {extrapolateRight: 'clamp'});

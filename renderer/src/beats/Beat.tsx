@@ -35,8 +35,8 @@ const DirectionalBlur: React.FC<{id: string; amount: number}> = ({id, amount}) =
 export const Beat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: RenderBeat}> = ({beat, prev, next}) => {
   // v2.6: beats that use the motion-continuity fields (carry, worlds, push/slide/iris) render through
   // MotionBeat; every other beat takes the v1 path below, unchanged
-  const {worlds} = useMotion();
-  return needsMotion(beat, prev, worlds) ? <MotionBeat beat={beat} prev={prev} next={next} /> : <V1Beat beat={beat} prev={prev} next={next} />;
+  const {worlds, motion} = useMotion();
+  return needsMotion(beat, prev, worlds, Boolean(motion)) ? <MotionBeat beat={beat} prev={prev} next={next} /> : <V1Beat beat={beat} prev={prev} next={next} />;
 };
 
 const V1Beat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: RenderBeat}> = ({

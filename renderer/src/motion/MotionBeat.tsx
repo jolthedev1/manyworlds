@@ -13,7 +13,8 @@ import {alpha} from '../kit/common';
 import {mix} from '../kit/stage/tokens';
 import {RenderBeat} from '../types';
 import {CarryFlight} from './carry';
-import {CarryRoleProvider, WorldSceneProvider, useMotion} from './context';
+import {ArrivalProvider, CarryRoleProvider, WorldSceneProvider, useMotion} from './context';
+import {IrisOrigin, irisOriginOf} from './iris';
 import {WorldBackdrop} from './WorldBackdrop';
 import {PAN_EASE, Vec, WorldMember, camAt, camVel} from './world';
 
@@ -34,9 +35,11 @@ const scaleFrames = (frames: number, fps: number) => Math.max(2, Math.round((fra
 const contiguous = (a: RenderBeat | undefined, b: RenderBeat) => Boolean(a && a.start_frame + a.duration_frames === b.start_frame);
 
 /** Does this beat need the v2.6 renderer? (false for every plan without the v2.6 motion fields) */
-export const needsMotion = (beat: RenderBeat, prev: RenderBeat | undefined, worlds: Map<string, WorldMember>): boolean =>
+export const needsMotion = (beat: RenderBeat, prev: RenderBeat | undefined, worlds: Map<string, WorldMember>, houseMotion = false): boolean =>
   worlds.has(beat.id) || Boolean(beat.carry) || beat.transition_frames != null || NEW_TRANSITIONS.has(beat.transition_in ?? '') ||
-  Boolean(prev && contiguous(prev, beat) && worlds.has(prev.id));
+  Boolean(prev && contiguous(prev, beat) && worlds.has(prev.id)) ||
+  // v2.7: with house motion on, every real transition goes through here so its scene arrives composed
+  (houseMotion && (beat.transition_in ?? 'hard_cut') !== 'hard_cut');
 
 /** Previous beat's picture continuing past its end (local time = its duration + our frame). */
 const PrevTail: React.FC<{prev: RenderBeat}> = ({prev}) => (
@@ -147,7 +150,9 @@ export const MotionBeat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: R
   const dipOut = next && next.transition_in === 'dip_to_black' ? interpolate(frame, [d - dip, d], [1, 0], {...clampX, easing: Easing.in(Easing.quad)}) : 1;
 
   const role = carry ? {target: carry.target, arrival: n} : null;
-  const incomingVisual = <BeatVisual beat={beat} />;
+  // v2.7: a scene seen while a transition runs arrives already composed (see ArrivalProvider)
+  const arrival = tailBeat && (kind !== 'hard_cut' || carry) ? n : 0;
+  const incomingVisual = <ArrivalProvider frames={arrival}><BeatVisual beat={beat} /></ArrivalProvider>;
 
   // ---------------------------------------------------------------- a pan inside one world
   if (sameWorld && member && tailMember && tailBeat) {
@@ -179,7 +184,7 @@ export const MotionBeat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: R
   // ---------------------------------------------------------------- a cut between two pictures
   const incoming = member ? (
     <CarryRoleProvider role={role}>
-      <Scene beat={beat} member={member} g={g} />
+      <ArrivalProvider frames={arrival}><Scene beat={beat} member={member} g={g} /></ArrivalProvider>
     </CarryRoleProvider>
   ) : (
     <CarryRoleProvider role={role}>{incomingVisual}</CarryRoleProvider>
@@ -218,7 +223,9 @@ export const MotionBeat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: R
         transformOrigin: '30% 0%',
       };
     } else if (kind === 'iris') {
-      // a ring of the accent opens from the centre: first the accent disc, then the next scene inside it
+      // a ring of the accent opens from the outgoing scene's accent element (v2.7; the frame centre when it has
+      // none): first the accent disc, then the next scene inside it. The origin is measured in the DOM by
+      // IrisOrigin, which rewrites both clip paths each frame; the values below are its centre fallback.
       const cx = width / 2;
       const cy = height * 0.46;
       const R = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy)) * 1.02;
@@ -226,7 +233,7 @@ export const MotionBeat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: R
       const r2 = R * Easing.bezier(0.5, 0, 0.25, 1)(Math.max(0, (t - 0.2) / 0.8));
       const accent = stage || st ? st.accentDeep : '#A24F10';
       between = (
-        <AbsoluteFill style={{clipPath: `circle(${r1}px at ${cx}px ${cy}px)`,
+        <AbsoluteFill data-iris-disc="" style={{clipPath: `circle(${r1}px at ${cx}px ${cy}px)`,
           background: `radial-gradient(ellipse 60% 60% at 50% 46%, ${mix(accent, st.accent, 0.5)} 0%, ${accent} 70%)`}}>
           <AbsoluteFill style={{background: `radial-gradient(circle ${r1}px at ${cx}px ${cy}px, ${alpha('#000000', 0)} 80%, ${alpha('#000000', 0.25)} 100%)`}} />
         </AbsoluteFill>
@@ -256,6 +263,8 @@ export const MotionBeat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: R
         {incoming}
       </div>
       {carry ? <CarryFlight carry={carry} t={t} frame={frame} outRef={outRef} inRef={inRef} clipRef={inRef} /> : null}
+      {active && kind === 'iris' ? <IrisOrigin t={t} outRef={outRef} inRef={inRef} width={width} height={height} /> : null}
     </AbsoluteFill>
   );
 };
+export {irisOriginOf};
