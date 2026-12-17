@@ -4,6 +4,8 @@ import {useSafeId} from '../kit/common';
 import {useTheme} from '../kit/theme';
 import {RenderBeat} from '../types';
 import {BeatVisual} from './BeatVisual';
+import {useMotion} from '../motion/context';
+import {MotionBeat, needsMotion} from '../motion/MotionBeat';
 
 // Transition lengths in frames at 30 fps (scaled for other frame rates).
 export const CROSSFADE_FRAMES = 12;
@@ -30,7 +32,14 @@ const DirectionalBlur: React.FC<{id: string; amount: number}> = ({id, amount}) =
  * past its end) for the first few frames; dip_to_black pairs with a fade-out on the
  * previous beat's last frames.
  */
-export const Beat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: RenderBeat}> = ({
+export const Beat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: RenderBeat}> = ({beat, prev, next}) => {
+  // v2.6: beats that use the motion-continuity fields (carry, worlds, push/slide/iris) render through
+  // MotionBeat; every other beat takes the v1 path below, unchanged
+  const {worlds} = useMotion();
+  return needsMotion(beat, prev, worlds) ? <MotionBeat beat={beat} prev={prev} next={next} /> : <V1Beat beat={beat} prev={prev} next={next} />;
+};
+
+const V1Beat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: RenderBeat}> = ({
   beat,
   prev,
   next,

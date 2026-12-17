@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .channel import Brand, Palette, Typography
 from .stage import RenderStage
@@ -58,6 +58,50 @@ class RenderGraphicOverlay(BaseModel):
     duration_frames: int | None = Field(None, gt=0, description="to the beat end if omitted")
 
 
+# v2.6 motion continuity. The renderer's house transitions: the first four are the v1 set; `push` moves the camera
+# across the Stage to the next scene (one continuous set), `slide` lays the next scene over like a sheet of paper,
+# `iris` opens the next scene through a ring of the accent. Unknown names render as a hard cut.
+TRANSITIONS = ("hard_cut", "crossfade", "dip_to_black", "whip", "push", "slide", "iris")
+
+
+class RenderCarry(BaseModel):
+    """v2.6: a shared element carried across the cut into this beat: the previous scene's `source` slot flies
+    and morphs into this scene's `target` slot (a hero figure into its bar's value, a roster portrait into the
+    portrait frame, a quote's highlight into a hero number). Slot names: studio.motion.CARRY_SLOTS."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source: str = Field(min_length=1, description="slot in the previous scene, e.g. 'figure', 'person:0', 'highlight'")
+    target: str = Field(min_length=1, description="slot in this scene, e.g. 'value:0', 'portrait', 'figure'")
+    reveal: Literal["auto", "expand", "cut"] = Field(
+        "auto", description="how this scene appears around the flight: auto = by transition_in (a hard cut becomes "
+        "a crossfade); expand = it opens out of the carried element; cut = a match cut (the element flies alone)")
+    frames: int | None = Field(None, ge=6, le=45, description="flight length; default: the transition's, else 20")
+
+
+class RenderSequence(BaseModel):
+    """v2.6: consecutive Stage scenes that are ONE continuous camera move: one backdrop (texture, rules, dust,
+    ghost words keep moving across the cuts), the camera drifting through each scene and panning to the next."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    beats: list[str] = Field(min_length=2, description="beat ids, consecutive and contiguous in time")
+    direction: Literal["right", "left", "down", "up"] = "right"
+    drift: float = Field(12.0, ge=0, le=60, description="camera drift during a scene, px/s at 1080p")
+    pan_frames: int = Field(22, ge=8, le=45, description="length of the pan between two scenes")
+
+
+class RenderMotion(BaseModel):
+    """v2.6 house motion. Present = on: nothing on the Stage sits fully still for more than ~2 s (a slow camera
+    creep on every scene, a wandering key light, a sheen across accent highlights). Absent = the v2.5 look."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    micro: bool = Field(True, description="micro-motion on stage scenes (creep, light wander, highlight sheen)")
+    carry_frames: int = Field(20, ge=6, le=45, description="default flight length of a carry")
+
+
 class RenderBeat(BaseModel):
     id: str
     start_frame: int
@@ -75,6 +119,9 @@ class RenderBeat(BaseModel):
     sync: list[RenderSync] = Field(default_factory=list)
     # v1.7
     reveal_frame: int = Field(0, ge=0, description="beat-local frame the payoff lands: the overlay waits until then")
+    # v2.6
+    transition_frames: int | None = Field(None, ge=2, le=45, description="length of transition_in; None = house default")
+    carry: RenderCarry | None = Field(None, description="v2.6: a shared element carried in from the previous scene")
 
 
 class RenderCaptionWord(BaseModel):
@@ -154,3 +201,38 @@ class RenderPlan(BaseModel):
     stage: RenderStage | None = Field(None, description="v2.5: the Stage scene grammar (dark stage, one accent, "
                                       "chapter tag, channel bug); None = the paper/neutral look as before")
     audio: list[RenderAudio] = Field(default_factory=list, description="usually one pre-mixed track")
+    # v2.6 motion continuity (all optional: a plan without them renders exactly as before)
+    sequences: list[RenderSequence] = Field(default_factory=list, description="v2.6: continuous camera moves")
+    motion: RenderMotion | None = Field(None, description="v2.6: house micro-motion; None = the v2.5 look")
+
+    @model_validator(mode="after")
+    def _motion(self) -> "RenderPlan":
+        """v2.6 structure: a carry needs a scene right before it; a sequence is two or more consecutive,
+        contiguous graphic beats (no footage, no backdrop media) and no beat is in two sequences."""
+        if not self.sequences and not any(b.carry for b in self.beats):
+            return self
+        order = sorted(self.beats, key=lambda b: b.start_frame)
+        index = {b.id: i for i, b in enumerate(order)}
+        for i, b in enumerate(order):
+            if b.carry and (i == 0 or order[i - 1].start_frame + order[i - 1].duration_frames != b.start_frame):
+                raise ValueError(f"beat {b.id}: a carry needs a scene ending exactly where this one starts")
+        seen: set[str] = set()
+        for sq in self.sequences:
+            missing = [x for x in sq.beats if x not in index]
+            if missing:
+                raise ValueError(f"sequence {sq.id}: unknown beats {missing}")
+            if seen & set(sq.beats):
+                raise ValueError(f"sequence {sq.id}: beats {sorted(seen & set(sq.beats))} are already in a sequence")
+            seen |= set(sq.beats)
+            ix = [index[x] for x in sq.beats]
+            if ix != list(range(ix[0], ix[0] + len(ix))):
+                raise ValueError(f"sequence {sq.id}: beats must be consecutive, in order")
+            for a, b in zip(sq.beats, sq.beats[1:]):
+                pa, pb = order[index[a]], order[index[b]]
+                if pa.start_frame + pa.duration_frames != pb.start_frame:
+                    raise ValueError(f"sequence {sq.id}: {a} and {b} are not contiguous")
+            for x in sq.beats:
+                bt = order[index[x]]
+                if bt.kind != "graphic" or bt.backdrop is not None:
+                    raise ValueError(f"sequence {sq.id}: {x} is not a Stage scene (graphic beat without backdrop media)")
+        return self

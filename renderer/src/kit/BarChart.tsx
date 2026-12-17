@@ -18,6 +18,8 @@ import {
 import {ChartHeader, HEADER, headerBottom} from './Header';
 import {useTheme} from './theme';
 import {useSync} from './sync';
+import {slot, useCarryTarget, useMicro} from '../motion/context';
+import {Sheen} from '../motion/micro';
 
 export type Bar = {label: string; value: number; highlight?: boolean; color?: string};
 
@@ -75,6 +77,11 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
   const vertical = props.orientation === 'vertical';
   const fmt = (v: number) => formatNumber(v, decimals, prefix, suffix);
   const pop = props.count === 'pop';
+  // v2.6: a value carried in from the previous scene (a hero figure flying into its bar) shows the true value
+  // at full strength when it lands: no count-up, no fade
+  const carried = useCarryTarget();
+  const isCarried = (i: number) => carried === `value:${i}` || (carried === 'highlight' && Boolean(bars[i]?.highlight));
+  const micro = useMicro();
 
   // Timing: bars start almost at once (the labels are already up), staggered; done by ~60%.
   const first = 2;
@@ -151,7 +158,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
             const strong = isStrong(b);
             const barLeft = neg ? baseX - w * p : baseX;
             const tipX = neg ? baseX - w * p : baseX + w * p;
-            const value = shown(b, p);
+            const value = isCarried(i) ? fmt(b.value) : shown(b, p);
             const valueEl = b.highlight ? (
               <PenMark kind="circle" delay={startOf(i) + growDur + 2} seed={i + 11} note={props.pen_note}
                 noteSide={tipX + estWidth(value, V) + 60 + (props.pen_note?.length ?? 0) * 22 > 1860 ? 'below' : 'right'}>
@@ -186,20 +193,25 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                   {b.label}
                 </div>
                 <div
+                  {...slot(`bar:${i}`)}
                   style={{
                     position: 'absolute',
                     left: barLeft * u,
                     top: barTop * u,
                     height: T * u,
                     width: Math.max(0, w * p) * u,
+                    overflow: 'hidden',
                     background: c,
                     borderRadius: neg
                       ? `${4 * u * g.radius}px 0 0 ${4 * u * g.radius}px`
                       : `0 ${4 * u * g.radius}px ${4 * u * g.radius}px 0`,
                     boxShadow: strong ? `0 ${8 * u}px ${24 * u}px ${alpha('#000000', 0.12)}` : undefined,
                   }}
-                />
+                >
+                  {micro && b.highlight && p >= 1 ? <Sheen offset={i * 0.7} /> : null}
+                </div>
                 <div
+                  {...slot(`value:${i}`, b.highlight && 'highlight')}
                   style={{
                     position: 'absolute',
                     ...(neg ? {right: (1920 - tipX + 20) * u} : {left: (tipX + 20) * u}),
@@ -213,7 +225,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                     fontWeight: 700,
                     letterSpacing: '-0.02em',
                     color: strong ? (b.highlight ? c : palette.text) : alpha(palette.text, 0.62),
-                    opacity: valueOpacity(p),
+                    opacity: isCarried(i) ? 1 : valueOpacity(p),
                     whiteSpace: 'nowrap',
                   }}
                 >

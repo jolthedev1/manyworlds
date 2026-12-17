@@ -28,6 +28,8 @@ function nestedMedia(props) {
   const out = [];
   for (const p of Array.isArray(props?.people) ? props.people : []) if (p?.src) out.push(p.src);
   if (props?.portrait?.src) out.push(props.portrait.src);
+  // v2.6: an illustration plate's depth layers
+  for (const l of Array.isArray(props?.layers) ? props.layers : []) if (l?.src) out.push(l.src);
   return out;
 }
 
@@ -101,6 +103,13 @@ export function loadPlan(planPath, publicDir) {
   for (const [id, src] of media) {
     if (/^(https?:|data:)/.test(src)) continue;
     if (!fs.existsSync(path.join(publicDir, src))) errors.push(`${id}: file not found in public dir: ${src}`);
+  }
+  // v2.6 motion: a carry needs the scene right before it; sequences list known beats (the renderer falls
+  // back to plain cuts on anything odd, so these are warnings, not errors)
+  const ids = new Set((plan.beats ?? []).map((b) => b.id));
+  for (const s of plan.sequences ?? []) {
+    const unknown = (s?.beats ?? []).filter((x) => !ids.has(x));
+    if (unknown.length) console.warn(`[plan] sequence ${s?.id}: unknown beats ${unknown.join(', ')} (ignored)`);
   }
   if (errors.length) throw new Error(`Invalid render plan ${planPath}:\n  - ${errors.join('\n  - ')}`);
   return plan;

@@ -397,6 +397,33 @@
           "minimum": 0,
           "title": "Reveal Frame",
           "type": "integer"
+        },
+        "transition_frames": {
+          "anyOf": [
+            {
+              "maximum": 45,
+              "minimum": 2,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "length of transition_in; None = house default",
+          "title": "Transition Frames"
+        },
+        "carry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RenderCarry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v2.6: a shared element carried in from the previous scene"
         }
       },
       "required": [
@@ -509,6 +536,56 @@
         "end_frame"
       ],
       "title": "RenderCaptionWord",
+      "type": "object"
+    },
+    "RenderCarry": {
+      "additionalProperties": false,
+      "description": "v2.6: a shared element carried across the cut into this beat: the previous scene's `source` slot flies\nand morphs into this scene's `target` slot (a hero figure into its bar's value, a roster portrait into the\nportrait frame, a quote's highlight into a hero number). Slot names: studio.motion.CARRY_SLOTS.",
+      "properties": {
+        "source": {
+          "description": "slot in the previous scene, e.g. 'figure', 'person:0', 'highlight'",
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "description": "slot in this scene, e.g. 'value:0', 'portrait', 'figure'",
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "reveal": {
+          "default": "auto",
+          "description": "how this scene appears around the flight: auto = by transition_in (a hard cut becomes a crossfade); expand = it opens out of the carried element; cut = a match cut (the element flies alone)",
+          "enum": [
+            "auto",
+            "expand",
+            "cut"
+          ],
+          "title": "Reveal",
+          "type": "string"
+        },
+        "frames": {
+          "anyOf": [
+            {
+              "maximum": 45,
+              "minimum": 6,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "flight length; default: the transition's, else 20",
+          "title": "Frames"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "RenderCarry",
       "type": "object"
     },
     "RenderEmphasis": {
@@ -674,6 +751,28 @@
       "title": "RenderGraphics",
       "type": "object"
     },
+    "RenderMotion": {
+      "additionalProperties": false,
+      "description": "v2.6 house motion. Present = on: nothing on the Stage sits fully still for more than ~2 s (a slow camera\ncreep on every scene, a wandering key light, a sheen across accent highlights). Absent = the v2.5 look.",
+      "properties": {
+        "micro": {
+          "default": true,
+          "description": "micro-motion on stage scenes (creep, light wander, highlight sheen)",
+          "title": "Micro",
+          "type": "boolean"
+        },
+        "carry_frames": {
+          "default": 20,
+          "description": "default flight length of a carry",
+          "maximum": 45,
+          "minimum": 6,
+          "title": "Carry Frames",
+          "type": "integer"
+        }
+      },
+      "title": "RenderMotion",
+      "type": "object"
+    },
     "RenderOverlay": {
       "properties": {
         "kind": {
@@ -702,6 +801,59 @@
         "text"
       ],
       "title": "RenderOverlay",
+      "type": "object"
+    },
+    "RenderSequence": {
+      "additionalProperties": false,
+      "description": "v2.6: consecutive Stage scenes that are ONE continuous camera move: one backdrop (texture, rules, dust,\nghost words keep moving across the cuts), the camera drifting through each scene and panning to the next.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "beats": {
+          "description": "beat ids, consecutive and contiguous in time",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Beats",
+          "type": "array"
+        },
+        "direction": {
+          "default": "right",
+          "enum": [
+            "right",
+            "left",
+            "down",
+            "up"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "drift": {
+          "default": 12.0,
+          "description": "camera drift during a scene, px/s at 1080p",
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Drift",
+          "type": "number"
+        },
+        "pan_frames": {
+          "default": 22,
+          "description": "length of the pan between two scenes",
+          "maximum": 45,
+          "minimum": 8,
+          "title": "Pan Frames",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "beats"
+      ],
+      "title": "RenderSequence",
       "type": "object"
     },
     "RenderStage": {
@@ -1203,6 +1355,26 @@
       },
       "title": "Audio",
       "type": "array"
+    },
+    "sequences": {
+      "description": "v2.6: continuous camera moves",
+      "items": {
+        "$ref": "#/$defs/RenderSequence"
+      },
+      "title": "Sequences",
+      "type": "array"
+    },
+    "motion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RenderMotion"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "v2.6: house micro-motion; None = the v2.5 look"
     }
   },
   "required": [

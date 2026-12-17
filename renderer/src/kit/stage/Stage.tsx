@@ -8,6 +8,7 @@ import {alpha, FastGrain} from '../common';
 import {useTransparent} from '../sync';
 import {useStage, useTheme} from '../theme';
 import {StageTokens, mix} from './tokens';
+import {useInWorld, useMicro} from '../../motion/context';
 
 // ---------------------------------------------------------------- deterministic helpers
 
@@ -102,12 +103,16 @@ export const StageBackdrop: React.FC<{
   /** light pool centre in % (where the subject stands) */
   light?: {x: number; y: number};
   children?: React.ReactNode;
-}> = ({duration, tone = 'ink', ghost, seed = 7, light = {x: 50, y: 40}, children}) => {
+}> = ({duration, tone = 'ink', ghost, seed = 7, light: light0 = {x: 50, y: 40}, children}) => {
   const st = useStage();
-  const {u, width, height, texture} = useTheme();
+  const {u, width, height, texture, fps} = useTheme();
+  let light = light0;
   const transparent = useTransparent();
   const frame = useCurrentFrame();
-  if (transparent) return <AbsoluteFill>{children}</AbsoluteFill>;
+  // v2.6: inside a continuous-camera world the world draws the set once under every scene
+  const inWorld = useInWorld();
+  const micro = useMicro();
+  if (transparent || inWorld) return <AbsoluteFill>{children}</AbsoluteFill>;
   const g = groundOf(st, tone);
   const t = st.drift ? interpolate(frame, [0, Math.max(1, duration)], [0, 1]) : 0;
   const dir = hash01(seed) > 0.5 ? 1 : -1;
@@ -116,6 +121,20 @@ export const StageBackdrop: React.FC<{
   const farY = -6 * t * u;
   const ruleY = -18 * t * u;
   const tile = mottleTile(seed % 5);
+  // v2.6 house micro-motion: the key light wanders a little and the objects creep toward the camera, so a held
+  // scene is never dead still (a slow push of ~1%, well under cut-QC's document-hold threshold)
+  if (micro) {
+    const secs = frame / fps;
+    light = {x: light.x + 2.2 * Math.sin((secs / 9) * Math.PI * 2 + seed), y: light.y + 1.4 * Math.cos((secs / 11) * Math.PI * 2 + seed * 0.7)};
+  }
+  const creep = micro ? interpolate(frame, [0, Math.max(1, duration)], [0, 1], {extrapolateRight: 'clamp'}) : 0;
+  const objects = micro ? (
+    <AbsoluteFill style={{transform: `translate(${dir * 8 * creep * u}px, ${-4 * creep * u}px) scale(${1 + 0.012 * creep})`, transformOrigin: `${light.x}% ${light.y}%`}}>
+      {children}
+    </AbsoluteFill>
+  ) : (
+    children
+  );
   const step = 46 * u;
   const rules = Math.ceil(height / step) + 2;
   return (
@@ -170,7 +189,7 @@ export const StageBackdrop: React.FC<{
           background: `radial-gradient(ellipse 85% 80% at 50% 46%, ${alpha(g.edge, 0)} 50%, ${alpha(g.edge, 0.55)} 88%, ${alpha(g.edge, 0.85)} 100%)`,
         }}
       />
-      {children}
+      {objects}
       {/* the stage's own grain when the plan has no global finishing layer */}
       {texture ? null : <FastGrain opacity={st.grain} />}
     </AbsoluteFill>

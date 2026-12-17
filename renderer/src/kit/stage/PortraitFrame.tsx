@@ -5,6 +5,7 @@ import {revealFrames, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {FramedPhoto, Label, Pill, PillTone, Treatment, useLand} from './parts';
 import {StageBackdrop, seedOf} from './Stage';
+import {useCarryArrival} from '../../motion/context';
 import {mix} from './tokens';
 
 export type StagePill = {text: string; tone?: PillTone};
@@ -58,7 +59,8 @@ const PortraitInner: React.FC<{props: PortraitFrameProps; duration: number}> = (
   const total = h + 24 + nameBlock + pillBlock;
   const floor = captionSafe ? 860 : 1000;
   const top = Math.max(70, (Math.min(1080, floor + 80) - total) / 2 - (wall ? 10 : 0));
-  const photoIn = progress(frame, 0, 14, easeOut);
+  // v2.6: a portrait carried in (a roster face flying up into the frame) is already in place when it lands
+  const photoIn = useCarryArrival('portrait') !== undefined ? 1 : progress(frame, 0, 14, easeOut);
   const nameIn = useLand(5, 12);
   const roleIn = useLand(8, 12);
   const pillAt = revealFrames(pills.map((_, i) => 16 + i * 7), pills.map((_, i) => sync.targetFrame('reveal', i)));
@@ -83,11 +85,11 @@ const PortraitInner: React.FC<{props: PortraitFrameProps; duration: number}> = (
             // brass-edged frame: an outer gradient moulding around the cream mat
             <div style={{padding: 16 * u, background: brass, boxShadow: `0 ${30 * u}px ${60 * u}px rgba(0,0,0,0.6), 0 ${4 * u}px ${6 * u}px rgba(0,0,0,0.5)`}}>
               <div style={{padding: 4 * u, background: mix(st.base, '#000000', 0.4)}}>
-                <FramedPhoto src={props.src} w={w} h={h} mat={22} treatment={props.treatment ?? 'bw'} focus={focus} duration={duration} shadow={0.4} push={[1.0, 1.04]} />
+                <FramedPhoto slotName="portrait" src={props.src} w={w} h={h} mat={22} treatment={props.treatment ?? 'bw'} focus={focus} duration={duration} shadow={0.4} push={[1.0, 1.04]} />
               </div>
             </div>
           ) : (
-            <FramedPhoto src={props.src} w={w} h={h} mat={12} treatment={props.treatment ?? 'bw'} focus={focus} duration={duration} push={[1.0, 1.04]} />
+            <FramedPhoto slotName="portrait" src={props.src} w={w} h={h} mat={12} treatment={props.treatment ?? 'bw'} focus={focus} duration={duration} push={[1.0, 1.04]} />
           )}
         </div>
         {wall ? (
@@ -110,7 +112,7 @@ const PortraitInner: React.FC<{props: PortraitFrameProps; duration: number}> = (
           </div>
         ) : (
           <div style={{position: 'absolute', left: (cx - 500) * u, width: 1000 * u, top: (top + h + 24 + 30) * u, textAlign: 'center'}}>
-            <div style={{fontFamily: st.serif, fontWeight: 500, fontSize: 60 * u, lineHeight: 1.05, color: st.secondary, opacity: nameIn,
+            <div data-carry="name" style={{fontFamily: st.serif, fontWeight: 500, fontSize: 60 * u, lineHeight: 1.05, color: st.secondary, opacity: nameIn,
               transform: `translateY(${(1 - nameIn) * 12 * u}px)`, letterSpacing: '-0.005em'}}>
               {props.name}
             </div>

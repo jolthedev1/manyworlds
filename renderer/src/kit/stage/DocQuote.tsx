@@ -5,6 +5,8 @@ import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {Label, Pill, measure, useLand} from './parts';
 import {StageBackdrop, seedOf} from './Stage';
+import {slot, useMicro} from '../../motion/context';
+import {sheenLayer} from '../../motion/micro';
 
 export type DocQuoteProps = {
   text: string;
@@ -100,6 +102,9 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
     return p;
   });
 
+  // v2.6 micro-motion: once the sweep has landed, a band of light passes over the highlight every few seconds
+  const micro = useMicro();
+  const sheen = micro && q >= 1 ? sheenLayer(frame - hlAt - sweepLen, fps) : null;
   const labelIn = useLand(0, 9);
   const srcIn = useLand(8, 12);
   const markIn = progress(frame, 2, 14, easeOut);
@@ -117,7 +122,7 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
             <Pill text={props.doc_label} tone="ink" size={26} enter={labelIn} />
           </div>
         ) : null}
-        <div style={{position: 'absolute', left: colL * u, top: top * u, width: (colW + 40) * u}}>
+        <div {...slot('quote')} style={{position: 'absolute', left: colL * u, top: top * u, width: (colW + 40) * u}}>
           {lines.map((ln, i) => {
             const li = progress(frame, i * 3, 10, easeOut);
             const a = hs >= 0 ? Math.max(hs, ln.start) : -1;
@@ -131,11 +136,11 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
                 opacity: li, transform: `translateY(${(1 - li) * 16 * u}px)`}}>
                 {pre}
                 {mid ? (
-                  <span style={{
-                    backgroundImage: `linear-gradient(${st.accentDeep}, ${st.accentDeep})`,
+                  <span {...slot('highlight')} style={{
+                    backgroundImage: sheen ? `${sheen}, linear-gradient(${st.accentDeep}, ${st.accentDeep})` : `linear-gradient(${st.accentDeep}, ${st.accentDeep})`,
                     backgroundRepeat: 'no-repeat',
-                    backgroundSize: `${lineP[i] * 100}% 84%`,
-                    backgroundPosition: '0 70%',
+                    backgroundSize: sheen ? `${lineP[i] * 100}% 84%, ${lineP[i] * 100}% 84%` : `${lineP[i] * 100}% 84%`,
+                    backgroundPosition: sheen ? '0 70%, 0 70%' : '0 70%',
                     boxDecorationBreak: 'clone',
                     padding: `0 ${4 * u}px`,
                     margin: `0 ${-4 * u}px`,
@@ -168,7 +173,7 @@ const PageProp: React.FC<{src: string; mark?: DocQuoteProps['thumb_mark']; focus
   const w = 440;
   const h = 560;
   return (
-    <div style={{position: 'absolute', left: 1360 * u, top: 250 * u, width: w * u, height: h * u, background: '#FBF8F2',
+    <div {...slot('thumb')} style={{position: 'absolute', left: 1360 * u, top: 250 * u, width: w * u, height: h * u, background: '#FBF8F2',
       transform: `rotate(${3 - (1 - p) * 3}deg) translateY(${(1 - p) * 30 * u}px)`, opacity: p,
       boxShadow: `0 ${3 * u}px ${4 * u}px rgba(0,0,0,0.45), 0 ${26 * u}px ${54 * u}px rgba(0,0,0,0.55)`}}>
       <div style={{position: 'absolute', inset: 14 * u, overflow: 'hidden'}}>

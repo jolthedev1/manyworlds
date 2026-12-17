@@ -50,13 +50,38 @@ export type RenderBeat = {
   camera?: Partial<RenderCamera> | null;
   graphic?: GraphicSpec | null;
   overlay?: RenderOverlay | null;
-  transition_in?: string; // hard_cut | crossfade | dip_to_black | whip
+  transition_in?: string; // hard_cut | crossfade | dip_to_black | whip | v2.6: push | slide | iris
   credit?: string | null;
   // v1.1
   backdrop?: RenderBackdrop | null;
   graphic_overlays?: RenderGraphicOverlay[] | null;
   sync?: RenderSync[] | null;
   reveal_frame?: number; // v1.7: beat-local frame the overlay lands
+  transition_frames?: number | null; // v2.6: length of transition_in (null = house default)
+  carry?: RenderCarry | null; // v2.6: a shared element carried in from the previous scene
+};
+
+/** v2.6: the previous scene's `source` slot flies and morphs into this scene's `target` slot. */
+export type RenderCarry = {
+  source: string;
+  target: string;
+  reveal?: 'auto' | 'expand' | 'cut';
+  frames?: number | null;
+};
+
+/** v2.6: consecutive Stage scenes shot as one continuous camera move across one set. */
+export type RenderSequence = {
+  id: string;
+  beats: string[];
+  direction?: 'right' | 'left' | 'down' | 'up';
+  drift?: number; // px/s at 1080p
+  pan_frames?: number;
+};
+
+/** v2.6 house motion: present = micro-motion on the Stage (absent = the v2.5 look). */
+export type RenderMotion = {
+  micro?: boolean;
+  carry_frames?: number;
 };
 
 /** v1.1: media a graphic beat is composited over. */
@@ -191,6 +216,8 @@ export type RenderPlan = {
   brand?: RenderBrand | null; // v1.9
   stage?: RenderStage | null; // v2.5
   audio?: RenderAudio[];
+  sequences?: RenderSequence[]; // v2.6
+  motion?: RenderMotion | null; // v2.6
 };
 
 export const DEFAULT_PALETTE: Palette = {

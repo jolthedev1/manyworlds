@@ -62,16 +62,18 @@ export const Label: React.FC<{children: React.ReactNode; size?: number; color?: 
 };
 
 /** The italic serif sub-line. */
-export const SubLine: React.FC<{children: React.ReactNode; size?: number; color?: string; style?: React.CSSProperties}> = ({
+export const SubLine: React.FC<{children: React.ReactNode; size?: number; color?: string; style?: React.CSSProperties; slotName?: string}> = ({
   children,
   size = 52,
   color,
   style,
+  slotName,
 }) => {
   const st = useStage();
   const {u} = useTheme();
   return (
     <div
+      data-carry={slotName}
       style={{
         fontFamily: st.serif,
         fontStyle: 'italic',
@@ -222,12 +224,15 @@ export const FramedPhoto: React.FC<{
   push?: [number, number];
   bottomMat?: number;
   children?: React.ReactNode;
-}> = ({src, w, h, mat = 12, treatment = 'bw', focus, duration, frameColor, matColor, shadow = 1, push, bottomMat, children}) => {
+  /** v2.6: carry slot name(s) (space-separated) */
+  slotName?: string;
+}> = ({src, w, h, mat = 12, treatment = 'bw', focus, duration, frameColor, matColor, shadow = 1, push, bottomMat, children, slotName}) => {
   const st = useStage();
   const {u} = useTheme();
   const bm = bottomMat ?? mat;
   return (
     <div
+      data-carry={slotName}
       style={{
         position: 'relative',
         width: (w + 2 * mat) * u,

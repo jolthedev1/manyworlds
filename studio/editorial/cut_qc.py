@@ -903,12 +903,31 @@ def flow_stats(a: np.ndarray, b: np.ndarray) -> tuple[float, float]:
     return float(np.percentile(np.abs(div), 99)), float(np.percentile(np.abs(curl), 99))
 
 
+# v2.6 house transitions drawn inside the incoming beat (frames at 30 fps; see renderer/src/motion/MotionBeat.tsx)
+TRANSITION_FRAMES = {"hard_cut": 0, "crossfade": 12, "dip_to_black": 9, "whip": 10, "push": 22, "slide": 16, "iris": 18}
+
+
+def transition_length(beat: dict, plan: dict) -> int:
+    """Frames at the head of `beat` taken by its way in (transition, carry flight or camera pan): designed
+    motion that the jump checks must not read as a pop."""
+    n = TRANSITION_FRAMES.get(beat.get("transition_in") or "hard_cut", 0)
+    carry = beat.get("carry") or {}
+    if carry:
+        n = max(n, ((plan.get("motion") or {}).get("carry_frames") or 20))
+    for sq in plan.get("sequences") or []:
+        if beat["id"] in (sq.get("beats") or [])[1:]:
+            n = max(n, sq.get("pan_frames") or 22)
+    n = carry.get("frames") or beat.get("transition_frames") or n
+    return int(round(n * plan.get("fps", 30) / 30))
+
+
 def motion_artifacts(beat_id: str, low: np.ndarray, diffs: np.ndarray, fps: int, t0: float,
-                     edge: int = 15) -> list[Finding]:
+                     edge: int = 15, head: int | None = None) -> list[Finding]:
     """Best-effort morph/melt detection for generated clips (low: the beat's grey frames at 320x180).
 
     - jumps: an interior frame whose change is far above the clip's typical motion (a melt, a pop, a loop
-      seam). Transitions in the first/last `edge` frames (0.5 s; crossfades run 10-12 frames) are ignored.
+      seam). Transitions in the first/last `edge` frames (0.5 s; crossfades run 10-12 frames) are ignored;
+      `head` widens the start for a longer designed way in (a camera pan, a carry: `transition_length`).
     - non-rigid flow: dense optical flow that stretches and swirls (99th percentile divergence or curl);
       camera moves and rigid object motion keep these low, morphing hands and faces raise them.
     - ghosting: blended frames (see `ghosting`).
@@ -916,17 +935,18 @@ def motion_artifacts(beat_id: str, low: np.ndarray, diffs: np.ndarray, fps: int,
     morph, misses slow warps under ~1% of the frame per frame, and says nothing about anatomy or text
     garbling in a still-looking frame; the vision pass covers those."""
     out = []
-    inner = diffs[edge:len(diffs) - edge]
+    lead = max(edge, (head or 0) + 2)
+    inner = diffs[lead:len(diffs) - edge]
     if len(inner) < 6:
         return out
     med = float(np.median(inner))
     spikes = np.nonzero(inner > max(SPIKE_MIN, SPIKE_X * med))[0]
     if len(spikes):
-        at = t0 + (edge + int(spikes[0])) / fps
+        at = t0 + (lead + int(spikes[0])) / fps
         out.append(Finding("motion_artifacts", round(at, 2), f"{beat_id}: {len(spikes)} sudden frame changes mid-clip "
                            f"(peak {float(inner.max()):.1f} vs typical {med:.1f}): a melt, pop or loop seam",
                            "trim the clip before the jump, regenerate the take, or hold a still", "major", beat_id,
-                           {"frames": [int(s) + edge for s in spikes[:10]]}))
+                           {"frames": [int(s) + lead for s in spikes[:10]]}))
     idx = list(range(edge, len(low) - edge - 1, 3))
     st = np.array([flow_stats(low[i], low[i + 1]) for i in idx]) if idx else np.zeros((0, 2))
     if len(st):
@@ -1041,7 +1061,7 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
                 after = max(0.0, first - s / fps) if first is not None else 0.0
             out += document_hold(b["id"], seg, fps, s / fps, after)
         if kind in GENERATED_KINDS or (kind == "video" and b["id"] not in sidecars):
-            out += motion_artifacts(b["id"], low[s:s + n], seg, fps, s / fps)
+            out += motion_artifacts(b["id"], low[s:s + n], seg, fps, s / fps, head=transition_length(b, plan))
 
     # graphics: entry, fill, legibility (full-resolution frames)
     gbeats = [b for b in beats if b.get("graphic")]

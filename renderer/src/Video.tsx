@@ -12,6 +12,7 @@ import {ChannelBug} from './kit/Brand';
 import {StageChrome} from './kit/stage/Chrome';
 import {resolveStage} from './kit/stage/tokens';
 import {loadVendoredFonts} from './kit/fonts';
+import {MotionProvider} from './motion/context';
 
 loadVendoredFonts();
 import {ResolvedTexture, ThemeProvider} from './kit/theme';
@@ -74,6 +75,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
       brand={plan.brand ?? null}
       stage={stage}
     >
+      <MotionProvider plan={plan} beats={beats}>
       <AbsoluteFill style={{backgroundColor: '#000'}}>
         {/* Pictures */}
         {beats.map((beat, i) => (
@@ -165,6 +167,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
           </Sequence>
         ))}
       </AbsoluteFill>
+      </MotionProvider>
     </ThemeProvider>
   );
 };

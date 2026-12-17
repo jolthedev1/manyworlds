@@ -58,6 +58,7 @@ export const TitleCard: React.FC<{props: TitleCardProps; duration: number}> = ({
           style={{margin: `${30 * u}px 0 ${38 * u}px`}}
         />
         <div
+          data-carry="title"
           style={{
             fontFamily: type.heading,
             fontSize,

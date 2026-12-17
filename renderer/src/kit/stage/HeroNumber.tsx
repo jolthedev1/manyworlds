@@ -5,6 +5,8 @@ import {countEase, countWindow, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {Label, Pill, SubLine, fitSize, measure, useLand} from './parts';
 import {StageBackdrop, StageTone, seedOf} from './Stage';
+import {slot, useCarryArrival, useMicro} from '../../motion/context';
+import {Sheen} from '../../motion/micro';
 
 export type HeroNumberProps = {
   value?: number;
@@ -51,8 +53,10 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   const prefix = str(props.prefix);
   const suffix = str(props.suffix);
   const finalText = isWord ? str(props.text).toUpperCase() : formatNumber(value, decimals, prefix, suffix);
-  const land = sync.frameOf('land') ?? Math.round(Math.min(duration * 0.3, 0.75 * fps));
-  const pop = (props.count ?? 'pop') === 'pop' || isWord;
+  // v2.6: a figure carried in from the previous scene lands where the flight ends (it is already said)
+  const carried = useCarryArrival('figure');
+  const land = carried ?? sync.frameOf('land') ?? Math.round(Math.min(duration * 0.3, 0.75 * fps));
+  const pop = (props.count ?? 'pop') === 'pop' || isWord || carried !== undefined;
 
   // the figure
   let shown = finalText;
@@ -69,8 +73,14 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
     ? Math.max(wait, interpolate(frame, [land - 3, land], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}))
     : interpolate(frame, [0, 4], [0, 1], {extrapolateRight: 'clamp'});
   const kick = spring({frame: frame - (pop ? land - 3 : land), fps, config: {damping: 11, stiffness: 190, mass: 0.7}});
-  const scale = pop ? (frame < land - 3 ? 1 : 1.16 - 0.16 * kick) : frame >= land ? 1 + 0.05 * Math.max(0, 1 - (frame - land) / 8) : 1;
-  const flash = Math.max(0, 1 - Math.abs(frame - land) / 9) * (frame >= land - 1 ? 1 : 0);
+  let scale = pop ? (frame < land - 3 ? 1 : 1.16 - 0.16 * kick) : frame >= land ? 1 + 0.05 * Math.max(0, 1 - (frame - land) / 8) : 1;
+  let flash = Math.max(0, 1 - Math.abs(frame - land) / 9) * (frame >= land - 1 ? 1 : 0);
+  const shownAppear = carried !== undefined ? 1 : appear;
+  if (carried !== undefined) {
+    scale = 1; // the flight is the landing: no second pop
+    flash *= 0.6;
+  }
+  const micro = useMicro();
 
   const fill = isWord ? HERO_FILL.word : HERO_FILL.figure;
   const size = fitSize(finalText, st.display, 1920 * fill, isWord ? HERO_FILL.maxWord : HERO_FILL.maxFigure, 400);
@@ -88,8 +98,9 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
       <AbsoluteFill style={{background: `radial-gradient(ellipse 50% 45% at 50% 47%, ${alpha('#FFFFFF', 0.1 * flash)} 0%, ${alpha('#FFFFFF', 0)} 70%)`}} />
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: bottomSafe * u}}>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-          {props.pill ? <Pill text={props.pill} tone="ink" size={34} enter={pillIn} style={{marginBottom: size * 0.16 * u}} /> : null}
+          {props.pill ? <div {...slot('pill')} style={{marginBottom: size * 0.16 * u}}><Pill text={props.pill} tone="ink" size={34} enter={pillIn} /></div> : null}
           <div
+            {...slot('figure')}
             style={{
               fontFamily: st.display,
               fontSize: size * u,
@@ -97,7 +108,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
               color: tone === 'accent' ? '#FFFCF5' : st.secondary,
               letterSpacing: isWord ? '0.005em' : '-0.02em',
               whiteSpace: 'nowrap',
-              opacity: appear,
+              opacity: shownAppear,
               transform: `scale(${scale})`,
               textShadow: `0 ${6 * u}px ${22 * u}px rgba(0,0,0,${tone === 'accent' ? 0.28 : 0.45})`,
               minWidth: pop ? undefined : figW * u,
@@ -108,7 +119,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
             {shown}
           </div>
           {props.sub ? (
-            <SubLine size={sizeSub} color={st.secondary} style={{marginTop: size * 0.12 * u, opacity: subIn, transform: `translateY(${(1 - subIn) * 16 * u}px)`, maxWidth: 1400 * u, textAlign: 'center'}}>
+            <SubLine slotName="sub" size={sizeSub} color={st.secondary} style={{marginTop: size * 0.12 * u, opacity: subIn, transform: `translateY(${(1 - subIn) * 16 * u}px)`, maxWidth: 1400 * u, textAlign: 'center'}}>
               {props.sub}
             </SubLine>
           ) : null}
@@ -117,7 +128,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
               {props.label}
             </Label>
           ) : null}
-          {props.bar ? <ShareBar value={num(props.bar.value)} label={props.bar.label ?? props.label} p={barIn} width={Math.max(620, figW * 0.8)} tone={tone} /> : null}
+          {props.bar ? <ShareBar value={num(props.bar.value)} label={props.bar.label ?? props.label} p={barIn} width={Math.max(620, figW * 0.8)} tone={tone} micro={micro} /> : null}
         </div>
       </AbsoluteFill>
       {props.source ? (
@@ -130,14 +141,16 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
 };
 
 /** A thick share bar under the figure (e.g. the equity slice of a deal): track, fill, tracked-caps label. */
-const ShareBar: React.FC<{value: number; label?: string; p: number; width: number; tone: StageTone}> = ({value, label, p, width, tone}) => {
+const ShareBar: React.FC<{value: number; label?: string; p: number; width: number; tone: StageTone; micro?: boolean}> = ({value, label, p, width, tone, micro}) => {
   const st = useStage();
   const {u} = useTheme();
   const v = Math.max(0, Math.min(1, value));
   return (
-    <div style={{marginTop: 44 * u, width: width * u, opacity: Math.min(1, p * 3)}}>
+    <div {...slot('bar')} style={{marginTop: 44 * u, width: width * u, opacity: Math.min(1, p * 3)}}>
       <div style={{position: 'relative', height: 30 * u, borderRadius: 15 * u, background: alpha(tone === 'accent' ? '#FFFFFF' : st.secondary, 0.28), overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${v * p * 100}%`, borderRadius: 15 * u, background: tone === 'accent' ? st.base : st.accent}} />
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${v * p * 100}%`, borderRadius: 15 * u, background: tone === 'accent' ? st.base : st.accent, overflow: 'hidden'}}>
+          {micro && p >= 1 ? <Sheen /> : null}
+        </div>
       </div>
       {label ? (
         <Label size={20} color={alpha(st.secondary, 0.9)} style={{marginTop: 14 * u}}>

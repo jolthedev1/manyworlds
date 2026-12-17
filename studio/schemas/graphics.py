@@ -635,6 +635,26 @@ class NameWallProps(_Props):
         return self
 
 
+class PlateLayer(_Props):
+    """v2.6: one depth layer of a plate (studio.plate_depth): far = 0 (opaque), near = 1 (a soft matte)."""
+
+    src: str
+    depth: float = Field(ge=0, le=1)
+
+
+class PlateLight(_Props):
+    """v2.6: a practical light in a plate, in % of the frame. lamp: a warm glow that flickers; window: a small lit
+    window that twinkles; glow: a steady soft glow (a moon, a screen)."""
+
+    kind: Literal["lamp", "window", "glow"] = "lamp"
+    x: float = Field(ge=0, le=100)
+    y: float = Field(ge=0, le=100)
+    r: float = Field(4.0, gt=0, le=40, description="glow radius, % of the frame width")
+    w: float | None = Field(None, ge=0, le=100)
+    h: float | None = Field(None, ge=0, le=100)
+    layer: int | None = Field(None, ge=0, le=7, description="the depth layer it rides (default: the far one)")
+
+
 class IllustrationPlateProps(_Props):
     src: str
     push: Literal["in", "out", "none"] = "in"
@@ -642,6 +662,19 @@ class IllustrationPlateProps(_Props):
     focus_y: float | None = Field(None, ge=0, le=100)
     caption: str | None = Field(None, max_length=40)
     grade: float | None = Field(None, ge=0, le=1, description="strength of the stage grade over the plate (1 = house)")
+    # v2.6 illustration life
+    layers: list[PlateLayer] | None = Field(None, min_length=2, max_length=6,
+                                            description="depth layers far to near (studio.plate_depth.split_plate): "
+                                            "the plate gets a 2.5D dolly instead of the flat push")
+    lights: list[PlateLight] | None = Field(None, max_length=40)
+    motes: bool | None = Field(None, description="dust motes drifting in the light (default: on when there are lamps)")
+    dolly: Literal["in", "out", "left", "right"] | None = Field(None, description="the 2.5D camera move (default: push)")
+
+    @model_validator(mode="after")
+    def _layers_far_to_near(self) -> "IllustrationPlateProps":
+        if self.layers and [x.depth for x in self.layers] != sorted(x.depth for x in self.layers):
+            raise ValueError("plate layers go far to near (depth ascending)")
+        return self
 
 
 STAGE_COMPONENTS = ("hero_number", "portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall",

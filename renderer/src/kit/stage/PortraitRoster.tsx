@@ -68,9 +68,9 @@ const RosterInner: React.FC<{props: PortraitRosterProps; duration: number}> = ({
           return (
             <div key={i} style={{position: 'absolute', left: x * u, top: top * u, width: (w + 24) * u, opacity: pin * dim,
               transform: `translateY(${(1 - pin) * -30 * u}px) rotate(${(1 - pin) * (i % 2 ? 2 : -2)}deg)`, filter: dim < 1 ? `saturate(${dim})` : undefined}}>
-              <FramedPhoto src={p.src} w={w} h={h} mat={12} treatment={props.treatment ?? 'bw'} focus={{x: p.focus_x ?? 50, y: p.focus_y ?? 30}} duration={duration} push={[1.0, 1.03]} />
+              <FramedPhoto slotName={`person:${i}${p.highlight ? ' highlight' : ''}`} src={p.src} w={w} h={h} mat={12} treatment={props.treatment ?? 'bw'} focus={{x: p.focus_x ?? 50, y: p.focus_y ?? 30}} duration={duration} push={[1.0, 1.03]} />
               <div style={{marginTop: 22 * u, textAlign: 'center'}}>
-                <div style={{fontFamily: st.serif, fontWeight: 500, fontSize: nameSize * u, lineHeight: 1.05, color: st.secondary, whiteSpace: 'nowrap'}}>
+                <div data-carry={`name:${i}`} style={{fontFamily: st.serif, fontWeight: 500, fontSize: nameSize * u, lineHeight: 1.05, color: st.secondary, whiteSpace: 'nowrap'}}>
                   {p.name}
                 </div>
                 {p.role ? (

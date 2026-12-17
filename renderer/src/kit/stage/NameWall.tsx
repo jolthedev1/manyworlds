@@ -94,7 +94,7 @@ const WallInner: React.FC<{props: NameWallProps; duration: number}> = ({props, d
                 const isLit = it.hl;
                 return (
                   <React.Fragment key={k}>
-                    <div style={{position: 'absolute', left: lx * u, top: 0, fontFamily: st.display, fontSize: size * u, lineHeight: 1.3, whiteSpace: 'nowrap',
+                    <div data-carry={isLit && it.mid ? 'highlight' : undefined} style={{position: 'absolute', left: lx * u, top: 0, fontFamily: st.display, fontSize: size * u, lineHeight: 1.3, whiteSpace: 'nowrap',
                       color: isLit ? (lit > 0 ? st.accent : alpha(st.secondary, 0.3)) : alpha(st.secondary, 0.3),
                       opacity: isLit ? 0.3 + 0.7 * lit : 1, textShadow: isLit && lit > 0 ? `0 0 ${24 * u * lit}px ${alpha(st.accent, 0.35)}` : undefined}}>
                       {it.t}
@@ -119,7 +119,7 @@ const WallInner: React.FC<{props: NameWallProps; duration: number}> = ({props, d
       {portrait ? (
         <div style={{position: 'absolute', left: (960 - PW / 2 - 14) * u, top: (midY - (PH + 28) / 2 - 24) * u, opacity: pIn,
           transform: `rotate(${-2 + (1 - pIn) * -3}deg) scale(${1.06 - 0.06 * pIn})`}}>
-          <FramedPhoto src={portrait.src} w={PW} h={PH} mat={14} treatment={portrait.treatment ?? 'bw'} focus={{x: 50, y: portrait.focus_y ?? 30}} duration={duration} shadow={1.3} />
+          <FramedPhoto slotName="portrait" src={portrait.src} w={PW} h={PH} mat={14} treatment={portrait.treatment ?? 'bw'} focus={{x: 50, y: portrait.focus_y ?? 30}} duration={duration} shadow={1.3} />
           <div style={{position: 'absolute', left: -200 * u, right: -200 * u, top: (PH + 14 + 18) * u, display: 'flex', justifyContent: 'center'}}>
             <Pill text={[portrait.name, portrait.role].filter(Boolean).join(' \u00B7 ')} tone="paper" size={28} enter={plateIn}
               style={{transform: 'rotate(2deg)'}} />

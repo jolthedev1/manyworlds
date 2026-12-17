@@ -120,7 +120,7 @@ These are typed in `studio/schemas/graphics.py` with `extra="forbid"`:
 | `photo_prop` | `src`, `style` (`polaroid`\|`print`), `aspect`, `rotate` (±6), `side`, `title`, `subtitle`, `caption`, `pill`, `pill_tone`, `treatment`, `focus_x/y`, `ghost` |
 | `doc_quote` | `text` (≤230), `highlight` (must be in the text), `source`, `doc_label`, `thumb_src`, `thumb_mark {x,y,w,h}`, `thumb_focus_y`, `ghost` |
 | `name_wall` | `names[]` (6–48), `highlight` (one of the names), `rows` (2–5), `label`, `sub`, `portrait {src, name, role, treatment}` |
-| `illustration_plate` | `src`, `push` (`in`\|`out`\|`none`), `focus_x/y`, `caption`, `grade` (0..1) |
+| `illustration_plate` | `src`, `push` (`in`\|`out`\|`none`), `focus_x/y`, `caption`, `grade` (0..1); v2.6: `layers[{src, depth}]` (2–6, far to near), `lights[{kind lamp\|window\|glow, x, y, r, w, h, layer}]`, `motes`, `dolly` (`in`\|`out`\|`left`\|`right`) |
 
 Plan-level settings go in `stage`:
 - colours: `base`, `accent`, `secondary`, `muted`;
@@ -132,3 +132,95 @@ Plan-level settings go in `stage`:
 - a light base;
 - an accent that is lost on the stage;
 - an accent identical to the secondary.
+
+## Motion (v2.6): continuity between scenes
+
+Every field below is optional. A plan without them renders exactly as before: it takes the v1 beat path, and
+`tests/test_motion.py` holds golden frames of such a plan (`fixtures/motion/`) that the renderer must reproduce
+pixel for pixel. The director's helpers are in `studio/motion.py`; `check_motion(plan)` lists anything the
+renderer would quietly fall back on.
+
+### The rule: every cut says what connects the two scenes
+
+Pick the transition by the relation between the scenes, not for variety:
+
+| relation | use | how |
+|---|---|---|
+| the same thing, seen again (a number becomes its bar; a highlighted name becomes the portrait; the quoted figure becomes the hero number) | **carry** | `motion.carry(plan, beat, source_slot, target_slot)` |
+| the same argument, next step (21% then 68%; the roster then the CEO) | **one camera move** | `motion.sequence(plan, [ids], direction=...)` |
+| a new piece of evidence laid on the table | `slide` | the next scene slides up over the last like a sheet of paper |
+| a turn in the story, a reveal | `whip` | hard, fast, motion-blurred; at most two a minute |
+| a new chapter | `iris` | the accent disc opens from the centre with the next scene inside it |
+| time passes, a different place | `dip_to_black` or `crossfade` | as before |
+
+`transition_frames` (2–45) overrides any transition's length. Defaults: crossfade 12, dip 9, whip 10,
+slide 16, iris 18, push / pan 22, carry 20 (`plan.motion.carry_frames`).
+
+### Carry (shared element)
+
+`beat.carry = {source, target, reveal, frames}` on the incoming scene: the `source` element of the previous
+scene flies (one eased arc, size interpolated in log space) to where the `target` element of this scene sits,
+crossfading into it, and the target does not play its own entrance. `reveal`:
+- `expand`: the new scene opens out of the flying element (a clip growing from its box to the frame);
+- `cut`: the new scene is there at once, only the element flies;
+- `auto` (default): `expand` on a plain cut, the plan's transition otherwise (inside a camera move: the pan).
+
+Slots (`studio.motion.CARRY_SLOTS`, `data-carry` in the components):
+
+| scene | slots |
+|---|---|
+| `hero_number` | `figure`, `pill`, `sub`, `bar` |
+| `bar_chart` | `value:<i>`, `bar:<i>`, `highlight` (the highlighted bar's value) |
+| `portrait_roster` | `person:<i>`, `name:<i>`, `highlight` (the highlighted person) |
+| `portrait_frame` | `portrait`, `name` |
+| `doc_quote` | `highlight` (the highlighted words), `quote`, `thumb` |
+| `photo_prop` | `photo`, `title` |
+| `name_wall` | `highlight`, `portrait` |
+| `illustration_plate` | `plate` |
+| `title_card` | `title` |
+
+Rules: carry only the same thing (a figure to the same figure, a face to the same face). A carry whose slot is
+missing in either scene renders as the plain transition (and `check_motion` says so). One carry per cut.
+
+### Sequences (one continuous camera move)
+
+`plan.sequences[{id, beats, direction, drift, pan_frames}]` (or `motion.sequence(plan, ids, ...)`): the beats
+are laid side by side on one set (`direction` right/left/down/up) and the camera pans from one to the next
+over `pan_frames`, then keeps drifting (`drift` px/s) while a scene holds. There is one backdrop for the whole
+move: the ink, the key lights, the ledger, the ghost words, the dust and the grain carry on across the cut
+at their own depths (texture slower than the scenes: parallax). An accent-field scene (a hero number, a title)
+is an accent panel on the same set. Scenes ride the camera with a directional motion blur while it moves.
+
+Rules: 2 or more scenes a sequence (keep it to 2–4: a long pan is a slideshow); only Stage scenes (graphic beats without a backdrop); consecutive and contiguous.
+Consecutive `push` transitions between Stage scenes form a sequence on their own (direction right).
+The chapter tag holds steady across a pan or a carry.
+
+### Micro-motion
+
+`plan.motion = {micro: true}` (`motion.house_motion(plan)`): nothing on the stage stands still longer than
+about two seconds, and nothing wobbles or bounces:
+- the key light wanders; the scene's objects creep (a few px and +1.2% over the scene);
+- highlighted bars and hero share bars get a slow sheen every ~4 s; so does the quote highlight after its sweep;
+- plates live (below).
+
+### Living plates (illustration life)
+
+`studio.plate_depth.plate_props(image, public_dir, rel_dir)` gives an `illustration_plate` its depth layers
+(`split_plate`: Depth Anything 3 Mono-Large, Apache-2.0, ONNX on CPU, about 12 s a plate, cached by content)
+and its lit windows. The renderer then dollies through the layers (nearer layers zoom and truck more: 2.5D
+parallax), flickers lamps, breathes glows, twinkles windows (a few go dark and come back) and floats dust motes
+in the lamp light. Without a depth model the plate keeps the house push.
+- The split puts band edges in the gaps of the depth histogram and keeps mattes near-binary; stacked at rest
+  the layers are the original picture. A continuous surface cut by a band (an angled door, a floor) can show a
+  small seam at the end of the dolly: prefer `dolly: "left"`/`"right"` (less zoom) for such plates.
+- Lamp detection is unreliable on generated plates: name lamps in `lights` (`{kind: "lamp", x, y, r, layer}`
+  in % of the frame). Windows are found automatically (warm, small, bright on a dark ground, far away).
+- Plates only: never split a real photograph of a person.
+
+### Checking motion
+
+- `check_motion(plan)` before rendering; `tests/test_motion.py` for the contract.
+- Cut QC knows the designed way into a beat (`cut_qc.transition_length`: the transition, carry or pan length),
+  so a pan or a carry flight is not read as a pop; a jump after it still is.
+- Watch every transition frame by frame around the cut (-3..+25 frames): no blank frame, no element that
+  appears or vanishes on one frame, the frame-diff curve a single smooth hump.

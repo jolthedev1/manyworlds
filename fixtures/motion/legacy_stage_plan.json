@@ -1,0 +1,306 @@
+{
+ "schema_version": "1.2",
+ "video_id": "motion-legacy",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration_frames": 225,
+ "palette": {
+  "background": "#121418",
+  "surface": "#1C1F24",
+  "text": "#F4EFE4",
+  "muted": "#A49E92",
+  "accent": "#E0532F",
+  "accent_2": "#3F8F7C",
+  "negative": "#E0532F"
+ },
+ "typography": {
+  "heading": "'Fraunces', Georgia, serif",
+  "body": "'Libre Franklin', 'Helvetica Neue', Arial, sans-serif",
+  "numeric": "'Fraunces', Georgia, serif",
+  "heading_weight": 700,
+  "heading_tracking": "-0.02em",
+  "label": "'Archivo Narrow', 'Libre Franklin', Arial, sans-serif"
+ },
+ "beats": [
+  {
+   "id": "hero",
+   "start_frame": 0,
+   "duration_frames": 45,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "hero_number",
+    "props": {
+     "value": 21.9,
+     "prefix": "$",
+     "suffix": "B",
+     "decimals": 1,
+     "pill": "June 2020",
+     "sub": "what one part was worth"
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 14,
+     "event": "land",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0
+  },
+  {
+   "id": "quote",
+   "start_frame": 45,
+   "duration_frames": 45,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "doc_quote",
+    "props": {
+     "text": "Multiplying 2019 EBITDA by a factor of 12 equates to a valuation of approximately $21.9 billion.",
+     "highlight": "approximately $21.9 billion",
+     "source": "Form 8-K · June 15, 2020"
+    }
+   },
+   "overlay": null,
+   "transition_in": "crossfade",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 10,
+     "event": "highlight",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0
+  },
+  {
+   "id": "roster",
+   "start_frame": 90,
+   "duration_frames": 45,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "portrait_roster",
+    "props": {
+     "title": "Who runs it",
+     "people": [
+      {
+       "src": "demo/archive.jpg",
+       "name": "A. Archive",
+       "role": "CEO",
+       "highlight": true
+      },
+      {
+       "src": "demo/harbor.jpg",
+       "name": "B. Harbor",
+       "role": "CFO"
+      },
+      {
+       "src": "demo/desert.jpg",
+       "name": "C. Desert",
+       "role": "COO"
+      }
+     ]
+    }
+   },
+   "overlay": null,
+   "transition_in": "whip",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0
+  },
+  {
+   "id": "bars",
+   "start_frame": 135,
+   "duration_frames": 45,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "bar_chart",
+    "props": {
+     "title": "Lent against the miles",
+     "value_prefix": "$",
+     "value_suffix": "B",
+     "decimals": 1,
+     "bars": [
+      {
+       "label": "United",
+       "value": 6.8,
+       "highlight": true
+      },
+      {
+       "label": "Delta",
+       "value": 9.0
+      }
+     ]
+    }
+   },
+   "overlay": null,
+   "transition_in": "dip_to_black",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0
+  },
+  {
+   "id": "plate",
+   "start_frame": 180,
+   "duration_frames": 45,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "illustration_plate",
+    "props": {
+     "src": "demo/skyline.jpg",
+     "caption": "illustration"
+    }
+   },
+   "overlay": null,
+   "transition_in": "crossfade",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0
+  }
+ ],
+ "captions": [],
+ "burn_in_captions": false,
+ "caption_style": "clean",
+ "caption_preset": "documentary",
+ "emphasis": [],
+ "graphics": {
+  "line_weight": 3.0,
+  "corner_radius": 6.0,
+  "motion": "",
+  "label_provenance": true
+ },
+ "texture": {
+  "grain": 0.06,
+  "vignette": 0.35,
+  "drift": true,
+  "motion_blur": true
+ },
+ "brand": {
+  "name": "Line Item",
+  "tagline": "The business behind the business, read from the filings.",
+  "concept": "The paper trail: every graphic is printed matter from the archive the story comes from - rag paper, engraved ink, a serif headline - and a vermilion editor's mark circles the one figure that matters. Archival engravings, filings and period photographs carry the story; they are finished into the same printed object.",
+  "card": "paper",
+  "paper": {
+   "paper": "#EDE3CE",
+   "surface": "#F4ECDB",
+   "ink": "#1B1A17",
+   "muted": "#6B604E",
+   "rule": "#CDBF9F",
+   "margin": "#B3362B"
+  },
+  "pen": "#B3362B",
+  "pen_marks": true,
+  "hand_font": "'Fraunces', Georgia, serif",
+  "note_style": "italic",
+  "page": "rag",
+  "finish": {
+   "mode": "engraving",
+   "ink": "#1B1A17",
+   "paper": "#EFE6D2",
+   "spot": "#B3362B",
+   "texture": 0.6,
+   "trim": true
+  },
+  "thumbnail": "ledger_plate",
+  "bug": true,
+  "bug_corner": "top_right",
+  "chapter_label": "Item",
+  "thumbnail_rules": [
+   "one real subject photo, cut out or full-bleed, on the left 55%",
+   "a torn paper strip carries at most 3 ink words; the key number circled in red pen",
+   "the Line Item tick mark in the top-left corner, always",
+   "palette: paper, ink and pen red only; no other text colours",
+   "no arrows, emoji or shocked faces"
+  ],
+  "stage": null
+ },
+ "stage": {
+  "base": "#0E1520",
+  "accent": "#D9822B",
+  "secondary": "#EDE3CF",
+  "muted": null,
+  "texture": "ledger",
+  "grain": 0.07,
+  "drift": true,
+  "bug": null,
+  "show_bug": true,
+  "chapter_tag": "stage",
+  "charts": true,
+  "chapters": [
+   {
+    "start_frame": 0,
+    "label": "The valuation",
+    "number": 1
+   },
+   {
+    "start_frame": 90,
+    "label": "The people",
+    "number": 2
+   }
+  ]
+ },
+ "audio": []
+}

@@ -76,7 +76,7 @@ const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, 
             transform: `rotate(${rot + drift + (1 - p) * 4}deg) scale(${1.07 - 0.07 * p})`,
           }}
         >
-          <FramedPhoto src={props.src} w={w} h={h} mat={mat} bottomMat={bottom} treatment={props.treatment ?? 'color'}
+          <FramedPhoto slotName="photo" src={props.src} w={w} h={h} mat={mat} bottomMat={bottom} treatment={props.treatment ?? 'color'}
             focus={{x: props.focus_x ?? 50, y: props.focus_y ?? 45}} duration={duration} matColor={polaroid ? '#F4EFE6' : st.secondary}
             shadow={0.6 + 0.6 * p} push={[1.0, 1.05]}>
             {polaroid && props.caption ? (
@@ -102,7 +102,7 @@ const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, 
           >
             {props.pill ? <Pill text={props.pill} tone={props.pill_tone ?? 'accent'} size={28} enter={pillIn} style={{marginBottom: 26 * u}} /> : null}
             {props.title ? (
-              <div style={{fontFamily: st.serif, fontWeight: 500, fontSize: 96 * u, lineHeight: 1.0, color: st.secondary, opacity: titleIn,
+              <div data-carry="title" style={{fontFamily: st.serif, fontWeight: 500, fontSize: 96 * u, lineHeight: 1.0, color: st.secondary, opacity: titleIn,
                 transform: `translateY(${(1 - titleIn) * 14 * u}px)`, letterSpacing: '-0.01em', textWrap: 'balance'}}>
                 {props.title}
               </div>
