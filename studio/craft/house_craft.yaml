@@ -1,0 +1,253 @@
+# House craft rules: machine-readable.
+#
+# Built from docs/research/REFERENCE_CHANNELS.md (data on 25+ channels, pulled 2026-12-17) and
+# docs/research/HOUSE_CRAFT.md (the synthesis, with citations).
+#
+# Loaded by:
+#   studio/craft/__init__.py                 load(), lint(), rubric_total()
+#   studio/script_engine/craft.py            load_craft(): renders this file into writer prompts in key order, so
+#                                            writer-facing sections come first. It reads narration_wpm,
+#                                            banned_phrases and personas from the TOP level; keep those names unique.
+#
+# Evidence tags in "why": data = our channel pulls; cited = HOUSE_CRAFT source; craft = editorial judgement.
+
+version: 1
+narration_wpm: 160
+
+runtime:
+  flagship_minutes: [10, 16]   # mid-rolls need 8+ min; faceless explainers cluster at 13-20 (data)
+  case_file_minutes: [6, 9]    # WSJ-style single-paradox episode; use when the story is thin, never pad
+  never_under_minutes: 6
+  why: "Ep01 at 3:53 is shorter than every reference channel's median and cannot earn mid-rolls (cited: YouTube Help 6175006)."
+
+hook:
+  - Open on a scene, not a summary. A date, a person, a place or object, and a clock running. The mechanism comes later.
+  - "Pay the thumbnail and title promise within 20 seconds: the exact number, object or claim the viewer clicked for."
+  - By 30 seconds, state the central question in plain words. By 45 seconds, raise the stakes past the click (bigger, stranger, or about the viewer).
+  - Put the viewer's own stake in the first minute (their card, their miles, their bank, their city).
+  - No throat-clearing (definitions, background or "to understand this we need to go back") before the first turn.
+  - "Frame 0 moves: the first shot is motion or a document being revealed, never a title card."
+
+structure:
+  - Build each act as a question the viewer now has, answered by a turn that raises the next question (the question ladder). Chronology is the order of evidence, not the structure.
+  - Link beats with "but" or "therefore", never "and then".
+  - Use a counted list ("three reasons") at most once per episode, and only when the count itself is the promise.
+  - "Give the audience the bomb under the table: tell them what could go wrong before the characters solve it (suspense over surprise)."
+  - Around the midpoint, flip something the viewer believed a minute ago.
+  - Escalate scale act by act (one swipe, one company, an industry, the viewer's own wallet).
+  - Every setup is paid off. The last image is the first image, changed.
+  - "Act length: 1.5-3 minutes. A flagship has 4-6 acts, each with its own visual engine (see visual_grammar)."
+
+people:
+  - Every act has a person or institution that wants something and is under pressure. Name them from the documents (signatories, executives, the lender, the regulator, the customer).
+  - "Use quoted filing language as their dialogue: read it like a confession, then translate it."
+  - Give the antagonist a real argument. Explain incentives; no cartoon villains (channel point of view).
+  - Seat the viewer in a decision at least once ("you are the lender").
+
+numbers:
+  - At most one spoken figure per sentence, and three per 20 seconds. The screen carries the rest.
+  - "Every headline number gets one tangible conversion: per day, per person, or against something the viewer knows."
+  - Say numbers the way people do ("about twenty-two billion"). Exact figures go on screen with the source.
+  - "A number earns its place only if it changes the viewer's mind. Cut any number that just decorates."
+
+line_level:
+  rhythm:
+    words_per_sentence_mean: [9, 14]
+    words_per_sentence_stdev_min: 5
+    long_sentence_words: 20          # at least one per ~150 words; let a sentence roll before a short one lands
+    max_consecutive_fragments: 3     # a fragment has fewer than 5 words
+    max_adjacent_questions: 1
+    questions_per_minute_max: 0.7
+  rules:
+    - Write for the ear. Subject first, verb early, concrete nouns, names before pronouns.
+    - Every paragraph contains something a camera could show.
+    - End each paragraph on a button, a short line that pulls forward. Vary the form; it must not always be a fragment.
+    - "Cap contrastive negation ('It wasn't X. It was Y.', 'Not X. Not Y. Z.') at one per script. It is the most recognisable machine-written cadence."
+    - Prefer the specific verb over the adverb, and the object over the abstraction.
+
+humour_and_voice:
+  - "The narrator is a calm, dry analyst who enjoys the trick: precise, unhurried, sceptical, never hyped, never sneering."
+  - "Land one joke every 60-90 seconds: understatement, deadpan juxtaposition, or corporate euphemism translated into plain English."
+  - Plan ironic cutaways (the narration says one thing, the picture shows the dry truth). Write them into the SHOW cue.
+  - Allow opinions once the evidence has earned them. Admit what is unknown in one clause; it buys trust.
+  - Never give investment, legal or financial advice, and never present the narrator as a personal finance expert.
+
+ending:
+  - Answer the central question in one line.
+  - "Leave the viewer something they can see tomorrow: the card in their wallet, the fee on their bill."
+  - Call back to the opening image. No recap, no moral, no "so next time you...".
+  - Hold one second of silence before the end card.
+
+visual_handoff:
+  - Write lines that can be shown. When a number is spoken it is on screen; when a document is quoted it is highlighted.
+  - "Each act names its visual engine in the beat sheet: DOCUMENT, SPINE diagram, MAP, OBJECT, ARCHIVE scene or COUNTER."
+  - Mark ironic cutaways and silences in the script ([CUT: ...], [SILENCE]).
+
+reveal_cadence:
+  click_confirmed_by_s: 20
+  central_question_by_s: 30
+  first_turn_by_s: 45
+  max_gap_between_turns_s: 60
+  target_gap_between_turns_s: [30, 45]
+  midpoint_reversal_fraction: [0.45, 0.55]
+  reengage_marks_s: [180, 360]
+  open_loops_max: 2
+  close_loop_within_s: 300
+  final_turn_in_last_fraction: 0.12
+  why: "Click confirmation and re-engagement marks: leaked MrBeast production guide (authenticity reported, not confirmed). Loop limits: practitioner rule. All are targets to calibrate against our own retention curves."
+
+banned_phrases:
+  - in this video
+  - by the end of this video
+  - welcome back
+  - hey guys
+  - let's get into it
+  - let's dive in
+  - let's break it down
+  - deep dive
+  - before we begin
+  - make sure to subscribe
+  - smash that like
+  - stick around
+  - we'll get there
+  - you might be wondering
+  - have you ever wondered
+  - what if i told you
+  - imagine a world
+  - here's where it gets interesting
+  - but here's the catch
+  - here's the thing
+  - here's the kicker
+  - but that's not all
+  - make no mistake
+  - the answer is simple
+  - the million-dollar question
+  - a perfect storm
+  - a cautionary tale
+  - a stark reminder
+  - sent shockwaves
+  - the stage was set
+  - little did they know
+  - little did anyone know
+  - only time will tell
+  - the rest is history
+  - and the rest, as they say
+  - changed the game
+  - game changer
+  - fast forward
+  - in a shocking turn
+  - plot twist
+  - spoiler alert
+  - let that sink in
+  - needless to say
+  - it's no secret
+  - it's worth noting
+  - in the world of
+  - this is the story of
+
+packaging:
+  order: "Package first. Draft 20 title and thumbnail pairs and pass the saturation check before any script is written."
+  topic_test:
+    - "Mass-familiar subject: the viewer has stood in it, paid it or carried it (data: WSJ hits are Aldi and Chick-fil-A; its duds are flowers and Carhartt)."
+    - "One counter-intuitive operating fact, stated in about eight words (Starbucks is a bank; hotels don't own hotels)."
+    - "A person or rivalry carries it (data: Rockefeller 9.5x, Root Beer Wars 4.2x, Bedroom Trader 18.8x)."
+    - "A primary document holds the proof (filing, court record, hearing, regulator order). This is our moat; slop channels don't read them."
+    - "Unsaturated: passes saturation_check."
+  saturation_check:
+    - Search YouTube by hand (a few page reads, never automated) for the three closest phrasings of the premise.
+    - "If an incumbent has more than 1M views on the same premise within 5 years, pick a different angle or an explicit 'what they missed' angle."
+    - "If 5 or more uploads in the last 6 months share the phrasing and each has fewer than 1K views, it is a slop cluster. Avoid its wording entirely."
+    - "Ep01 failed this check: Wendover has 7.4M on the same premise, and at least 10 recent slop uploads say 'worth more than the airline'."
+  title_formulas:
+    - {name: brand_paradox, template: "Why [familiar brand] [does the opposite of what you'd expect]", example: "Why Starbucks Operates Like a Bank", evidence: "WSJ 2.6x; Marriott 2.8x; Buffets 2.7x"}
+    - {name: stat_then_paradox, template: "[Striking stat]. [Contradiction].", example: "Bars Have 90% Margins. Most Still Go Broke.", evidence: "Modern MBA 2.1x in 3 weeks"}
+    - {name: one_small_thing, template: "The [one small thing] That [ended/built] [big thing]", example: "The One Vote That Ended Tata's Most Powerful Chairman", evidence: "178x; YKK zippers 3.2x"}
+    - {name: underdog_beat_giants, template: "The [small actor] Who [beat/humiliated] [big group]", example: "The Bedroom Trader Who Humiliated Every Banker in Japan", evidence: "MegaloMedia 18.8x"}
+    - {name: entity_verdict, template: "[Powerful entity] Is [one-word verdict].", example: "BlackRock Is Terrifying.", evidence: "MegaloMedia 55.9x"}
+    - {name: person_superlative, template: "[Person]: The [superlative]", example: "Rockefeller: The World's First Billionaire", evidence: "Magnates 9.5x; Business Casual JP Morgan 12.8x"}
+    - {name: canonical_in_n_minutes, template: "[Canonical event] in [N] Minutes", example: "The Great Depression in 12 Minutes", evidence: "Casual Economics 16.2x"}
+    - {name: rivalry, template: "[A] vs. [B] / The [X] Wars", example: "The Root Beer Wars", evidence: "Company Man 4.2x"}
+    - {name: what_happened, template: "What Happened To [X]?", example: "What Happened To The Nautilus?", evidence: "Mustard 20M"}
+  title_rules:
+    - At most 60 characters, and a concrete noun within the first 4 words.
+    - "Title and thumbnail split the job: the thumbnail shows the object or verdict, the title states the paradox. Never repeat words between them."
+    - "No CAPS words, no 'Untold Story', no 'Crazy/Insane/Dark Truth' (data: saturated or declining)."
+    - Sentence-case verdicts with a full stop are allowed and work ("BlackRock Is Terrifying.").
+    - Run every title and thumbnail claim against the fact base's do-not-say list.
+  thumbnail_rules:
+    - One object, the real one where rights allow. It must be readable at 168 px.
+    - "Text: 0-4 words, a different sentence from the title. A whispered verdict beats a shouted label."
+    - "Series lock-up: the channel's franchise mark plus one highlighted line item, so the feed learns the format."
+    - "No AI faces of real people. No photoreal fake events."
+
+personas:
+  - {name: Dana, who: "34, ICU nurse, watches WSJ The Economics Of and Modern MBA on the couch. No finance background. Leaves when numbers stack up or she can't picture what is being described."}
+  - {name: Marcus, who: "27, software engineer, watches at 1.5x speed and has seen Wendover's airline video. Leaves the moment he feels he has heard this before or the narrator states the obvious."}
+  - {name: Priya, who: "45, CFO of a mid-size company, reads 10-Ks for fun. Leaves at any overstated or sloppy claim, and stays for a document she has never seen."}
+  - {name: Tom, who: "61, retired, history-channel regular (Fall of Civilizations, Kings and Generals). Wants people, places and consequences. Bored by a mechanism with no humans in it."}
+  - {name: Jess, who: "19, student, on a phone, TikTok-native. Decides in 10 seconds; needs the promise paid fast and something moving on screen."}
+  - {name: Luis, who: "38, points-and-miles hobbyist with a co-brand card. Knows the product cold. Stays only for new information about his own stake, and calls out errors in the comments."}
+
+critic_rubric:
+  instructions: "Read as each persona at the real narration pace. Mark every moment you would leave, with a reason code, then score each dimension 1-10."
+  exit_reason_codes:
+    - CONFUSED: I lost what is happening or who is who
+    - NUMBER_FOG: too many figures, none of them felt
+    - NO_QUESTION: nothing is pending, so I have no reason to stay
+    - SEEN_IT: I have heard this take before
+    - SLOW: the same point twice, or context I didn't ask for
+    - TONE: hype, sneer, lecture or self-congratulation
+    - TEMPLATE: it sounds like every other channel (stock phrases, rhetorical tics)
+    - DOUBT: a claim I don't believe, or the narrator overreaching
+  dimensions:
+    - {id: click_paid, weight: 0.12, ask: "Did the first 20 s pay exactly what the title and thumbnail promised?"}
+    - {id: curiosity, weight: 0.14, ask: "Was there always a question I wanted answered? Where did it go slack?"}
+    - {id: people_stakes, weight: 0.12, ask: "Did someone want something under pressure, and did it reach me?"}
+    - {id: turns, weight: 0.12, ask: "Did something turn at least every minute, and was the midpoint a real reversal?"}
+    - {id: clarity, weight: 0.10, ask: "Could I explain the mechanism to a friend afterwards in two sentences?"}
+    - {id: specificity, weight: 0.08, ask: "Concrete names, objects and documents, or abstractions?"}
+    - {id: voice_humour, weight: 0.10, ask: "Did it sound like a person with taste? Did anything make me smile?"}
+    - {id: originality, weight: 0.10, ask: "Would a Wendover or WSJ viewer learn something they could not have got there?"}
+    - {id: payoff, weight: 0.08, ask: "Did the ending land and change the opening image? Would I send this to someone?"}
+    - {id: visual_writeability, weight: 0.04, ask: "Does every line suggest a specific picture, document or diagram?"}
+  pass_rule: {weighted_min: 7.5, any_dimension_min: 5, max_exits_per_3_min_per_persona: 1}
+
+visual_grammar:
+  - "One SPINE diagram per episode: a persistent diagram of the money or power flow that is built in act 1 and modified in every act after. It is never redrawn from scratch."
+  - "Token system: every actor has one token (shape, colour, seal) for the whole episode, and recurring actors keep it across episodes."
+  - "A home base: the document desk. Every act starts or ends there, and the highlighter moves as the words are spoken."
+  - "Temporal contiguity: a graphic builds on the word that names it. Nothing appears before its line, and nothing names a reveal before the narration does."
+  - "Coherence: no decorative stock. Every shot shows the noun in the sentence, the evidence for it, or a planned ironic cutaway."
+  - "Shot length median 3-5 s. Nothing holds over 8 s without motion inside it. Documents hold at least 3 s and settle 1.5 s before cutting."
+  - Show scale changes as camera moves (zoom out from one card to five point three billion to twenty-six billion), not as new cards.
+  - Motivated transitions only (match on shape, number, or document line). No generic whooshes or zoom-blurs.
+  - "Mood follows the act: one grade per act, with the light shifting at the midpoint reversal."
+  - "Captions are editorial, not karaoke. No full-sentence captions on a narrated graphic."
+
+audio:
+  - "Narration averages 150-165 wpm. Slow to about 120 on reveals and quotes; speed to about 180 in montage."
+  - "Pause 0.4-0.8 s before a headline number and 0.8-1.2 s after a reveal."
+  - "Music: one cue per act, at most 4-6 in a flagship. The music drops out on the biggest reveal. Silence is the loudest cue."
+  - "One sonic identity: a recurring motif (2-4 notes) that returns at the open, the midpoint and the end."
+  - "SFX: diegetic and sparse (paper, stamp, register, aircraft). One accent per visual event, not per cut."
+  - "Master the delivered file to about -14 LUFS integrated (two-pass)."
+  - "Music sources must be licensed for monetised use. No Suno, Udio or MusicGen weights (see MEDIA_PROVIDERS_2026)."
+
+monetization_guardrails:
+  - "Vary the format: the franchise frame stays, but structure, length and visual engines change per episode. Never ship the same template at high cadence."
+  - "Cadence: 2-4 flagships a month at most. Quality per video beats volume (data: the slowest channels have the highest views per video)."
+  - "The narrator tells stories from documents. No financial advice, and no synthetic expert persona (YouTube's July 2026 clarification de-monetises AI personas on finance topics)."
+  - "Tick YouTube's altered-content disclosure for any realistic generated scene of a real place or event. Better still, never make one."
+  - "Archival and filing footage needs transformation: commentary, highlight and analysis on screen. Log every asset in the rights ledger."
+  - "No profanity in titles or thumbnails (limited ads). Strong profanity in the body is allowed sparingly."
+
+banned_patterns:
+  - {id: contrastive_negation, max: 1, regex: "(?i)\\b(?:isn't|wasn't|aren't|weren't|not)\\b[^.?!]{0,60}[.?!]\\s+(?:it|that|this|they|he|she)(?:'s|'re|\\s+(?:is|was|are|were))\\b", why: "'It wasn't X. It was Y.' is the most recognisable machine-written cadence"}
+  - {id: not_x_not_y, max: 1, regex: "(?:^|(?<=[.?!])\\s+)Not [^.?!]{1,40}[.?!]\\s+Not [^.?!]{1,40}[.?!]", why: "'Not a plane. Not a ticket.' once is style; twice is a tic"}
+  - {id: then_chain, max: 1, regex: "(?:^|(?<=[.?!])\\s+)(?:And )?[Tt]hen\\b", why: "chronology standing in for causality ('and then' beats)"}
+  - {id: date_openers, max: 3, regex: "(?i)(?:^|(?<=[.?!])\\s+)(?:in|by|on|back in)\\s+(?:(?:january|february|march|april|may|june|july|august|september|october|november|december|early|late|the spring of|the summer of|the fall of|the winter of)\\s+)?(?:\\d{4}|nineteen|twenty|two thousand)", why: "a script whose paragraphs open on dates is a timeline, not a story"}
+  - {id: enter_x, max: 0, regex: "(?:^|(?<=[.?!])\\s+)Enter[:,]?\\s+[A-Z]", why: "stock YouTube transition"}
+  - {id: bare_why, max: 1, regex: "(?:^|(?<=[.?!])\\s+)(?:But |So )?[Ww]hy\\?", why: "a one-word rhetorical question is filler"}
+  - {id: it_turns_out, max: 1, regex: "(?i)\\bit turns out\\b", why: "fine once, a crutch twice"}
+  - {id: to_put_in_perspective, max: 1, regex: "(?i)\\bto put (?:that|this|it) (?:in|into) perspective\\b", why: "do the comparison, don't announce it"}
+  - {id: numbered_answers, max: 1, regex: "(?i)\\bthe (?:first|second|third|fourth) (?:answer|reason|thing|lesson|problem)\\b", why: "announced lists turn a story into a listicle"}
