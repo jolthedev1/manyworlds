@@ -86,3 +86,10 @@ export const useArrival = (): number => useContext(ArrivalCtx);
 export const ARRIVAL_SETTLE = 24;
 export const arrive = (delay: number, arrival: number): number =>
   arrival > 0 && delay < arrival + ARRIVAL_SETTLE ? delay - arrival - ARRIVAL_SETTLE : delay;
+
+// v2.7: the beat's start on the composition timeline, for effects that must run on absolute time (a flow that
+// continues unbroken across two chained scenes of one diagram)
+const BeatStartCtx = createContext<number>(0);
+export const BeatStartProvider: React.FC<{start: number; children: React.ReactNode}> = ({start, children}) => (
+  <BeatStartCtx.Provider value={start}>{children}</BeatStartCtx.Provider>);
+export const useBeatStart = (): number => useContext(BeatStartCtx);

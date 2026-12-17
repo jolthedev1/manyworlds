@@ -39,6 +39,7 @@ SAMPLES = {
     "name_wall": {"names": ["Goldman Sachs", "Morgan Stanley", "Barclays", "Citi", "JPMorgan", "BNP Paribas"],
                   "highlight": "goldman sachs", "label": "Who lent", "portrait": {"src": "s/p.jpg", "name": "Scott Kirby"}},
     "illustration_plate": {"src": "s/boardroom.jpg", "push": "in"},
+    "money_pipe": {"state": "S4", "from_state": "S3", "accent": "valve", "light": ["box"]},
 }
 
 
@@ -49,6 +50,7 @@ def test_every_stage_component_is_registered():
     assert layer("hero_number") == GraphicLayer.card
     assert layer("illustration_plate") == GraphicLayer.plate
     assert all(layer(c) == GraphicLayer.evidence for c in ("portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall"))
+    assert layer("money_pipe") == GraphicLayer.chart
 
 
 @pytest.mark.parametrize("component", sorted(SAMPLES))

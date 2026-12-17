@@ -24,6 +24,7 @@ import {PhotoProp} from './stage/PhotoProp';
 import {DocQuote} from './stage/DocQuote';
 import {NameWall} from './stage/NameWall';
 import {IllustrationPlate} from './stage/IllustrationPlate';
+import {MoneyPipe} from './stage/MoneyPipe';
 import {useTheme} from './theme';
 
 export {ThemeProvider, useTheme} from './theme';
@@ -63,11 +64,13 @@ export const KIT: Record<string, KitComponent> = {
   doc_quote: DocQuote,
   name_wall: NameWall,
   illustration_plate: IllustrationPlate,
+  // v2.7: one evolving diagram
+  money_pipe: MoneyPipe,
 };
 
 /** v2.5: Stage components draw their own stage (they never sit on the paper page). */
 export const STAGE_COMPONENTS = new Set([
-  'hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate',
+  'hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate', 'money_pipe',
 ]);
 
 const Unknown: React.FC<{name: string}> = ({name}) => {

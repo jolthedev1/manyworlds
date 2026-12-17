@@ -285,7 +285,8 @@ def test_every_carry_slot_is_marked_in_its_component():
     files = {"hero_number": "kit/stage/HeroNumber.tsx", "bar_chart": "kit/BarChart.tsx",
              "portrait_roster": "kit/stage/PortraitRoster.tsx", "portrait_frame": "kit/stage/PortraitFrame.tsx",
              "doc_quote": "kit/stage/DocQuote.tsx", "photo_prop": "kit/stage/PhotoProp.tsx", "name_wall": "kit/stage/NameWall.tsx",
-             "illustration_plate": "kit/stage/IllustrationPlate.tsx", "title_card": "kit/TitleCard.tsx"}
+             "illustration_plate": "kit/stage/IllustrationPlate.tsx", "title_card": "kit/TitleCard.tsx",
+             "money_pipe": "kit/stage/MoneyPipe.tsx"}
     assert set(files) == set(CARRY_SLOTS)
     for comp, rel in files.items():
         src = _r(rel)
@@ -296,7 +297,7 @@ def test_every_carry_slot_is_marked_in_its_component():
 
 def test_world_and_micro_motion_are_wired():
     stage = _r("kit/stage/Stage.tsx")
-    assert "if (transparent || inWorld) return" in stage and "const objects = micro ?" in stage
+    assert "if (transparent || inWorld) return" in stage and "const objects = micro && !still ?" in stage
     mb = _r("motion/MotionBeat.tsx")
     assert "const Neighbours" in mb and 'data-neighbour' in mb and '!e.closest("[data-neighbour]")' in _r("motion/carry.tsx")
     world = _r("motion/world.ts")

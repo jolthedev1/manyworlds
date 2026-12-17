@@ -29,6 +29,7 @@ CARRY_SLOTS: dict[str, tuple[str, ...]] = {
     "doc_quote": ("highlight", "quote", "thumb"),
     "name_wall": ("highlight", "portrait"),
     "illustration_plate": ("plate",),
+    "money_pipe": ("card", "dial", "counter"),
     "bar_chart": ("value:<i>", "bar:<i>", "highlight"),
     "title_card": ("title",),
 }

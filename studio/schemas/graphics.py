@@ -677,8 +677,63 @@ class IllustrationPlateProps(_Props):
         return self
 
 
+# ---------- v2.7 Money Pipe: one evolving diagram (renderer/src/kit/stage/MoneyPipe.tsx, docs/STAGE.md) ----------
+
+PipeState = Literal["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9"]
+PipeFocus = Literal["all", "machine", "inlets", "card", "reservoir", "exits", "box", "valve", "ledger", "dial", "seal", "gauge"]
+PIPE_ELEMENTS = ("card", "partner", "flights", "reservoir", "seal", "outlet", "box", "valve", "ledger", "ownership",
+                 "thread", "door", "dial", "gauge", "counter", "exit:0", "exit:1", "exit:2", "exit:3")
+PIPE_LABELS = ("card", "partner", "partner_sub", "flights", "program", "airline", "cash", "outlet", "box", "valve",
+               "lenders", "thread", "door", "dial", "dial_sub", "gauge", "gauge_value", "counter", "counter_label",
+               "exit:0", "exit:1", "exit:2", "exit:3")
+
+
+class MoneyPipeProps(_Props):
+    """ONE diagram, built once and then only modified: a member's card swipe flows through a card partner into
+    the loyalty program (a reservoir) and on to the airline (a seal). States S1-S9 each add to the last (see
+    docs/STAGE.md "Money Pipe"). Tokens are told apart by shape in cream; the ONE accent marks the subject.
+    Consecutive pipe beats chain by `from_state`/`from_focus` = the previous beat's `state`/`focus`, so the
+    viewer learns the symbols once and every change happens on the same drawing."""
+    state: PipeState = "S1"
+    from_state: PipeState | None = Field(None, description="the state the scene opens in; the change to `state` "
+                                         "plays on the `land` sync. Omit to build the diagram from nothing")
+    accent: Literal["card", "partner", "flights", "reservoir", "seal", "outlet", "box", "valve", "ledger",
+                    "ownership", "thread", "door", "dial", "gauge", "counter", "none"] | None = \
+        Field(None, description="what the sentence is about (default per state)")
+    focus: PipeFocus | None = Field(None, description="where the camera ends (default: the state's rest)")
+    from_focus: PipeFocus | None = Field(None, description="where the camera starts (a slow move across the scene)")
+    exits: bool | None = Field(None, description="show the four exits before S3 (they are always shown from S3)")
+    light: list[str] = Field(default_factory=list, max_length=6, description="elements that light in turn, one "
+                             "per `reveal` sync (target = index)")
+    breakage: bool | None = Field(None, description="a row of seven miles: six flow on, one never moves")
+    labels: dict[str, str] = Field(default_factory=dict, description="label overrides (keys in PIPE_LABELS)")
+    copies: list[str] = Field(default_factory=list, max_length=3, description="S7: the three programs' names")
+    copy_notes: list[str] = Field(default_factory=list, max_length=3, description="S7: a short note under each copy")
+    counter: Num | None = Field(None, description="S7: the total ($B) the counter lands on (land sync)")
+    note: str | None = Field(None, max_length=40, description="a small tag top-right ('illustrative')")
+    source: str | None = Field(None, max_length=80)
+
+    @model_validator(mode="after")
+    def _known_parts(self) -> "MoneyPipeProps":
+        bad = [x for x in self.light if x not in PIPE_ELEMENTS]
+        if bad:
+            raise ValueError(f"money_pipe light: unknown elements {bad} (known: {list(PIPE_ELEMENTS)})")
+        bad = [k for k in self.labels if k not in PIPE_LABELS]
+        if bad:
+            raise ValueError(f"money_pipe labels: unknown keys {bad} (known: {list(PIPE_LABELS)})")
+        if any(not 1 <= len(v) <= 28 for v in self.labels.values()):
+            raise ValueError("money_pipe labels: 1-28 characters (a tag on a diagram, not a sentence)")
+        if (self.copies or self.copy_notes or self.counter is not None) and self.state != "S7":
+            raise ValueError("copies, copy_notes and counter belong to state S7")
+        if self.copies and len(self.copies) != 3:
+            raise ValueError("S7 shows three copies: give three names")
+        if any(len(n) > 32 for n in self.copy_notes):
+            raise ValueError("copy_notes: at most 32 characters each")
+        return self
+
+
 STAGE_COMPONENTS = ("hero_number", "portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall",
-                    "illustration_plate")
+                    "illustration_plate", "money_pipe")
 
 
 class GraphicLayer(str, Enum):
@@ -715,6 +770,8 @@ PROPS: dict[str, tuple[type[_Props], GraphicLayer]] = {
     "doc_quote": (DocQuoteProps, GraphicLayer.evidence),
     "name_wall": (NameWallProps, GraphicLayer.evidence),
     "illustration_plate": (IllustrationPlateProps, GraphicLayer.plate),
+    # v2.7
+    "money_pipe": (MoneyPipeProps, GraphicLayer.chart),
 }
 
 

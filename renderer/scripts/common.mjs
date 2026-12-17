@@ -18,6 +18,8 @@ export const KIT_COMPONENTS = [
   'mechanism',
   // v2.5 Stage
   'hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate',
+  // v2.7
+  'money_pipe',
 ];
 
 const SYNC_EVENTS = ['land', 'highlight', 'reveal', 'hit'];

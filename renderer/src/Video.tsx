@@ -12,7 +12,7 @@ import {ChannelBug} from './kit/Brand';
 import {StageChrome} from './kit/stage/Chrome';
 import {resolveStage} from './kit/stage/tokens';
 import {loadVendoredFonts} from './kit/fonts';
-import {MotionProvider} from './motion/context';
+import {MotionProvider, BeatStartProvider} from './motion/context';
 
 loadVendoredFonts();
 import {ResolvedTexture, ThemeProvider} from './kit/theme';
@@ -85,7 +85,9 @@ export const Video: React.FC<RenderPlan> = (plan) => {
             from={beat.start_frame}
             durationInFrames={beat.duration_frames}
           >
-            <Beat beat={beat} prev={beats[i - 1]} next={beats[i + 1]} />
+            <BeatStartProvider start={beat.start_frame}>
+              <Beat beat={beat} prev={beats[i - 1]} next={beats[i + 1]} />
+            </BeatStartProvider>
           </Sequence>
         ))}
 

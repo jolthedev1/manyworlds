@@ -102,8 +102,10 @@ export const StageBackdrop: React.FC<{
   seed?: number;
   /** light pool centre in % (where the subject stands) */
   light?: {x: number; y: number};
+  /** v2.7: the objects keep still (no micro creep): a scene that moves its own camera and must meet the next frame-exact */
+  still?: boolean;
   children?: React.ReactNode;
-}> = ({duration, tone = 'ink', ghost, seed = 7, light: light0 = {x: 50, y: 40}, children}) => {
+}> = ({duration, tone = 'ink', ghost, seed = 7, light: light0 = {x: 50, y: 40}, still = false, children}) => {
   const st = useStage();
   const {u, width, height, texture, fps} = useTheme();
   let light = light0;
@@ -127,8 +129,8 @@ export const StageBackdrop: React.FC<{
     const secs = frame / fps;
     light = {x: light.x + 2.2 * Math.sin((secs / 9) * Math.PI * 2 + seed), y: light.y + 1.4 * Math.cos((secs / 11) * Math.PI * 2 + seed * 0.7)};
   }
-  const creep = micro ? interpolate(frame, [0, Math.max(1, duration)], [0, 1], {extrapolateRight: 'clamp'}) : 0;
-  const objects = micro ? (
+  const creep = micro && !still ? interpolate(frame, [0, Math.max(1, duration)], [0, 1], {extrapolateRight: 'clamp'}) : 0;
+  const objects = micro && !still ? (
     <AbsoluteFill style={{transform: `translate(${dir * 8 * creep * u}px, ${-4 * creep * u}px) scale(${1 + 0.012 * creep})`, transformOrigin: `${light.x}% ${light.y}%`}}>
       {children}
     </AbsoluteFill>

@@ -644,7 +644,8 @@ def ink_share(img: np.ndarray) -> float:
 CARD_COMPONENTS = {"big_number", "title_card", "quote", "number_callout", "lower_third", "ticker", "hero_number"}
 # v2.5 Stage scenes place objects (portraits, prints, a quote, a name wall, a plate) on the stage: they are not
 # charts, so the chart-body fill rule does not apply; their labels are the stage's tracked caps (chrome class).
-STAGE_OBJECT_SCENES = {"portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall", "illustration_plate"}
+STAGE_OBJECT_SCENES = {"portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall", "illustration_plate",
+                       "money_pipe"}
 BODY_MIN = 0.25         # chart body (title, kicker and source line removed) must cover >= 25% of the frame
 HERO_MIN_PX = 160       # a big-number card's number must stand >= 160 px (box height at 1080p)
 TEXT_MAJOR_PX = 30      # essential text: OCR box height at 1080p (glyph cap height is ~0.7 of it)

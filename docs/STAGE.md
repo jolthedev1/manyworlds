@@ -133,6 +133,49 @@ Plan-level settings go in `stage`:
 - an accent that is lost on the stage;
 - an accent identical to the secondary.
 
+## The Money Pipe (v2.7): one evolving diagram
+
+`money_pipe` is ONE diagram built once and then only modified, so the viewer learns its symbols once. It shows
+a member's card swipe flowing through a card partner into the loyalty program and on to the airline. Its
+tokens are told apart by **shape**, all drawn in cream:
+
+| Token | Shape |
+|---|---|
+| member | card |
+| card partner | banknote |
+| program | reservoir |
+| airline | engraved seal |
+| lenders | ledger |
+| offshore company | flagged box |
+
+Pipe thickness is flow, and the dots run the way the money goes. The ONE accent marks what the sentence is
+about (`accent`; the default depends on the state).
+
+**States.** Each state adds to the last:
+
+| State | What it adds |
+|---|---|
+| S1 | machine |
+| S2 | pandemic: flights a trickle, partner halved, outlet reversed, reservoir up |
+| S3 | valuables lift into the box |
+| S4 | DAILY valve sweeps to the ledger; ownership line box → seal |
+| S5 | exits locked, tripwire across SHUT DOWN, chained "new program" door |
+| S6 | the unlocked FULL DISCRETION dial; the card twice |
+| S7 | three copies and a counter |
+| S8 | ledger leaves, box goes grey |
+| S9 | the "owed to members" gauge |
+
+The four exits (fears) can be shown before S3 with `exits: true`. `light` lists elements that light in turn
+on `reveal` syncs.
+
+**Chaining.** Give a pipe scene `from_state` (and optionally `from_focus`) equal to the previous pipe scene's
+`state`/`focus`. It then opens exactly as that scene closed and plays the change on its `land` sync.
+- The dots flow on absolute time, and the scene skips the house micro-creep, so a hard cut between two
+  chained pipe scenes is invisible.
+- Leave `from_state` out only on the first pipe scene: it builds from nothing.
+- `focus` moves the camera to a part of the drawing: `machine`, `inlets`, `card`, `reservoir`, `exits`, `box`,
+  `valve`, `ledger`, `dial`, `seal`, `gauge`. Without it the camera rests where the state is best seen.
+
 ## Motion (v2.6): continuity between scenes
 
 Every field below is optional. A plan without them renders exactly as before: it takes the v1 beat path, and
