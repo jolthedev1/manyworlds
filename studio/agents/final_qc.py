@@ -18,7 +18,7 @@ from ..schemas.shotlist import (GENERATED_TYPES, REAL_MEDIA_TYPES, CameraMove, E
                                 SyncEvent)
 from ..schemas.voice import DirectedScript, WordAlignment
 
-COUNTING = {"big_number", "number_callout", "ticker", "comparison"}
+COUNTING = {"big_number", "number_callout", "ticker", "comparison", "hero_number"}
 
 
 def visual_shares(sl: ShotList) -> dict[str, float]:

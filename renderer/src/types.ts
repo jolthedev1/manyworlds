@@ -152,6 +152,25 @@ export type RenderBrand = {
   chapter_label?: string;
 };
 
+/** v2.5: one chapter of the Stage's chapter tag (frames are plan frames). */
+export type RenderStageChapter = {start_frame: number; label: string; number?: number | string | null};
+
+/** v2.5 Stage: the house scene grammar (dark textured stage, one accent, three type roles). */
+export type RenderStage = {
+  base?: string; // ink-navy stage colour
+  accent?: string; // the one accent (hero-number field, highlights, chapter number)
+  secondary?: string; // paper cream: type, frames, pills
+  muted?: string;
+  texture?: 'ledger' | 'plain';
+  grain?: number; // 0..0.3, the stage's own grain when the plan has no global texture
+  drift?: boolean; // slow parallax drift of the backdrop layers
+  bug?: string | null; // channel bug text, bottom-right ("" / null = brand name, false-y + no brand = none)
+  show_bug?: boolean;
+  chapters?: RenderStageChapter[];
+  chapter_tag?: 'stage' | 'always' | 'off';
+  charts?: boolean; // full-screen kit graphics (charts, cards) sit on the stage too
+};
+
 export type RenderPlan = {
   schema_version?: '1.0' | '1.1' | '1.2';
   video_id: string;
@@ -170,6 +189,7 @@ export type RenderPlan = {
   graphics?: RenderGraphics | null; // v1.2
   texture?: RenderTexture | null; // v1.1; absent = no global finishing layer (1.0 look)
   brand?: RenderBrand | null; // v1.9
+  stage?: RenderStage | null; // v2.5
   audio?: RenderAudio[];
 };
 

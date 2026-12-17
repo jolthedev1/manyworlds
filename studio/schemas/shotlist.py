@@ -97,6 +97,14 @@ class GraphicComponent(str, Enum):
     number_callout = "number_callout"
     # mechanism kit (v2.0): animated explanations rendered by Manim
     mechanism = "mechanism"
+    # v2.5 Stage: the house scene grammar (docs/STAGE.md)
+    hero_number = "hero_number"
+    portrait_frame = "portrait_frame"
+    portrait_roster = "portrait_roster"
+    photo_prop = "photo_prop"
+    doc_quote = "doc_quote"
+    name_wall = "name_wall"
+    illustration_plate = "illustration_plate"
 
 
 class Provenance(str, Enum):
@@ -108,7 +116,7 @@ class Provenance(str, Enum):
     recreated = "recreated"  # a recreation of a real document/headline/post (labelled on screen)
 
 
-DATA_COMPONENTS = {"big_number", "bar_chart", "line_chart", "ticker", "comparison", "number_callout"}
+DATA_COMPONENTS = {"big_number", "bar_chart", "line_chart", "ticker", "comparison", "number_callout", "hero_number"}
 RECREATED_COMPONENTS = {"headline", "document", "news_card"}
 HEDGE = ("illustrative", "illustration", "example", "hypothetical", "schematic")
 UNVERIFIED = ("verify", "tbc", "todo", "unverified", "estimate needed")
@@ -118,6 +126,11 @@ def infer_provenance(component: str, props: dict) -> "Provenance | None":
     src = str(props.get("source") or "").lower()
     if component in RECREATED_COMPONENTS:
         return Provenance.recreated
+    if component == "hero_number" and props.get("value") is None:
+        return None  # a phrase card ("THE LITIGATION"), not a figure
+    if component == "doc_quote":
+        # a quotation with its source on screen: sourced (or unsourced until the source is real)
+        return Provenance.unsourced if not src or any(u in src for u in UNVERIFIED) else Provenance.sourced
     if component == "mechanism":
         from .graphics import MechanismProps
         if not MechanismProps.model_validate(props).has_figures():

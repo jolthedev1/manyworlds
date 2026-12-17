@@ -17,6 +17,11 @@ There are 16 components:
 Any component can be a beat graphic or a graphic overlay; the overlay pair is designed to sit
 over footage and never paints a background.
 
+**v2.5 Stage.** Seven more components make up the house scene grammar: `hero_number`, `portrait_frame`,
+`portrait_roster`, `photo_prop`, `doc_quote`, `name_wall` and `illustration_plate` (`src/kit/stage/`).
+With `plan.stage` set, every full-screen component above also sits on the Stage (dark ink-navy set, one
+accent, display/serif/caps type) instead of a flat or paper ground. See `docs/STAGE.md` for the rules.
+
 ## General rules (every component)
 
 - **Look.** Colours come from the plan's `palette`, fonts from `typography`: `heading` for titles,

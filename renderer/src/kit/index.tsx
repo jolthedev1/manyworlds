@@ -17,10 +17,18 @@ import {NumberCallout} from './NumberCallout';
 import {RouteMap} from './RouteMap';
 import {Ticker} from './Ticker';
 import {Mechanism} from './Mechanism';
+import {HeroNumber} from './stage/HeroNumber';
+import {PortraitFrame} from './stage/PortraitFrame';
+import {PortraitRoster} from './stage/PortraitRoster';
+import {PhotoProp} from './stage/PhotoProp';
+import {DocQuote} from './stage/DocQuote';
+import {NameWall} from './stage/NameWall';
+import {IllustrationPlate} from './stage/IllustrationPlate';
 import {useTheme} from './theme';
 
 export {ThemeProvider, useTheme} from './theme';
 export {useSync, useTransparent} from './sync';
+export {StageTheme, useStage} from './theme';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type KitComponent = React.FC<{props: any; duration: number}>;
@@ -47,7 +55,20 @@ export const KIT: Record<string, KitComponent> = {
   number_callout: NumberCallout,
   // v2.0 mechanism kit (Manim clip under the shared header)
   mechanism: Mechanism,
+  // v2.5 Stage: the house scene grammar (see docs/STAGE.md)
+  hero_number: HeroNumber,
+  portrait_frame: PortraitFrame,
+  portrait_roster: PortraitRoster,
+  photo_prop: PhotoProp,
+  doc_quote: DocQuote,
+  name_wall: NameWall,
+  illustration_plate: IllustrationPlate,
 };
+
+/** v2.5: Stage components draw their own stage (they never sit on the paper page). */
+export const STAGE_COMPONENTS = new Set([
+  'hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate',
+]);
 
 const Unknown: React.FC<{name: string}> = ({name}) => {
   const {palette, type, u} = useTheme();

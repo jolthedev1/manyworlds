@@ -150,9 +150,12 @@ def _mechanism_clip(b, props, bible, palette, typography, over_media, stage, pub
 
 def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledger: RightsLedger, *,
                mixed_audio: Path, public_dir: Path, fps: int = 30, width: int = 1920, height: int = 1080,
-               caption_style: str = "clean", burn_in: bool | None = None, caption_plan=None, style=None) -> RenderPlan:
+               caption_style: str = "clean", burn_in: bool | None = None, caption_plan=None, style=None,
+               chapters: list[tuple[float, str]] | None = None) -> RenderPlan:
     """caption_plan: a captions.CaptionPlan; its emphasis events are burned in as styled type (v1.2).
-    style: the property's StyleCard; it themes graphics and fills palette/type the bible leaves at defaults."""
+    style: the property's StyleCard; it themes graphics and fills palette/type the bible leaves at defaults.
+    chapters: v2.5 (seconds, label) pairs for the Stage's chapter tag (used when the brand has a stage)."""
+    from .stage import localise_media, render_stage
     from .art.theme import theme_for
     from .editorial.grammar import reveal_frame
     palette, typography, graphics = theme_for(bible, style)
@@ -196,6 +199,9 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
                                           src=brel.as_posix(), dim=b.shot.backdrop.dim, blur=b.shot.backdrop.blur,
                                           camera=_backdrop_cam(b, len(beats), bsrc, rf))
             graphic = b.shot.graphic.model_dump(mode="json")
+            # v2.5: a Stage scene's own pictures (portraits, props, plates) travel with the plan
+            graphic["props"] = localise_media(graphic["component"], graphic["props"], public_dir,
+                                              Path("videos") / sl.video_id, f"{b.id}_m")
             if graphic["component"] == "mechanism":
                 graphic["props"]["clip"] = _mechanism_clip(b, graphic["props"], bible, palette, typography, backdrop is not None,
                                                            stage, public_dir, fps, width, height, dur / fps, rf / fps)
@@ -226,6 +232,7 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
                                 for e in (caption_plan.emphasis if caption_plan and caption_plan.mode == "emphasis" else [])],
                       texture=RenderTexture(**bible.texture.model_dump()),
                       brand=bible.brand,
+                      stage=render_stage(bible.brand.stage if bible.brand else None, chapters, fps),
                       audio=[RenderAudio(src=audio_rel.as_posix())])
 
 

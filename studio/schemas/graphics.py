@@ -466,11 +466,194 @@ class MechanismProps(_Sourced):
             or any(e.label and re.search(r"\d", e.label) for e in self.edges)
 
 
+# ---------- v2.5 Stage: the house scene grammar (renderer/src/kit/stage, docs/STAGE.md) ----------
+
+Treatment = Literal["bw", "duotone", "color", "none"]
+PillTone = Literal["ink", "accent", "paper"]
+
+
+class StagePill(_Props):
+    text: str = Field(min_length=1, max_length=40)
+    tone: PillTone | None = None
+
+
+StagePillSpec = Union[str, StagePill]
+
+
+def _pill_lengths(pills: list) -> None:
+    for p in pills or []:
+        t = p if isinstance(p, str) else p.text
+        if not 1 <= len(t) <= 40:
+            raise ValueError(f"pill {t!r}: 1-40 characters (a tag, not a sentence)")
+
+
+class HeroNumberProps(_Props):
+    """ONE number (or ONE short phrase) on a full-bleed accent field."""
+    value: Num | None = Field(None, description="the figure; omit and give `text` for a chapter/phrase card")
+    from_: Num | None = Field(None, alias="from")
+    prefix: str | None = Field(None, max_length=3)
+    suffix: str | None = Field(None, max_length=4, description="'B', 'M', '%', 'x'")
+    decimals: int | None = Field(None, ge=0, le=3)
+    text: str | None = Field(None, max_length=28, description="a short phrase in caps instead of a number")
+    count: Literal["pop", "roll"] = Field("pop", description="pop: only the true value, popping in on the land "
+                                          "sync; roll: counts up and lands on it")
+    pill: str | None = Field(None, max_length=32, description="the label above: who/when ('Apollo + TPG', 'LBO · 2005')")
+    sub: str | None = Field(None, max_length=60, description="the italic line below: what the number is")
+    label: str | None = Field(None, max_length=28)
+    bar: dict | None = Field(None, description="{value: 0..1, label}: a share bar under the figure")
+    tone: Literal["accent", "ink"] = "accent"
+    ghost: str | None = Field(None, max_length=20)
+    source: str | None = None
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+    @model_validator(mode="after")
+    def _one_thing(self) -> "HeroNumberProps":
+        if (self.value is None) == (self.text is None):
+            raise ValueError("hero_number shows ONE thing: give value or text, not both")
+        if self.bar is not None:
+            v = self.bar.get("value")
+            if not isinstance(v, (int, float)) or not 0 <= v <= 1 or set(self.bar) - {"value", "label"}:
+                raise ValueError("bar is {value: 0..1, label?}")
+        return self
+
+
+class PortraitFrameProps(_Props):
+    src: str
+    name: str = Field(min_length=1, max_length=32)
+    role: str | None = Field(None, max_length=40)
+    treatment: Treatment = "bw"
+    setting: Literal["stage", "wall"] = "stage"
+    position: Literal["left", "center", "right"] = "center"
+    size: Literal["small", "medium", "large"] | None = None
+    focus_x: float | None = Field(None, ge=0, le=100)
+    focus_y: float | None = Field(None, ge=0, le=100)
+    pills: list[StagePillSpec] = Field(default_factory=list, max_length=3)
+    badge: str | None = Field(None, max_length=16, description="a short org mark in a paper pill ('KKR'); set in type, never a logo")
+    plaque: str | None = Field(None, max_length=48)
+    ghost: str | None = Field(None, max_length=20)
+
+    @model_validator(mode="after")
+    def _pills(self) -> "PortraitFrameProps":
+        _pill_lengths(self.pills)
+        return self
+
+
+class RosterPerson(_Props):
+    src: str
+    name: str = Field(min_length=1, max_length=24)
+    role: str | None = Field(None, max_length=32)
+    highlight: bool = False
+    focus_x: float | None = Field(None, ge=0, le=100)
+    focus_y: float | None = Field(None, ge=0, le=100)
+
+
+class PortraitRosterProps(_Props):
+    people: list[RosterPerson] = Field(min_length=2, max_length=6)
+    title: str | None = Field(None, max_length=48)
+    pills: list[StagePillSpec] = Field(default_factory=list, max_length=3)
+    treatment: Treatment = "bw"
+    ghost: str | None = Field(None, max_length=20)
+
+    @model_validator(mode="after")
+    def _one_highlight(self) -> "PortraitRosterProps":
+        if sum(p.highlight for p in self.people) > 1:
+            raise ValueError("at most one highlighted person in a roster")
+        _pill_lengths(self.pills)
+        return self
+
+
+class PhotoPropProps(_Props):
+    src: str
+    style: Literal["polaroid", "print"] = "polaroid"
+    aspect: Literal["landscape", "portrait", "square"] = "landscape"
+    rotate: float | None = Field(None, ge=-6, le=6, description="degrees; |rotate| > 6 reads as a gimmick")
+    side: Literal["left", "right", "center"] | None = None
+    title: str | None = Field(None, max_length=32)
+    subtitle: str | None = Field(None, max_length=40)
+    caption: str | None = Field(None, max_length=32, description="written on the polaroid strip")
+    pill: str | None = Field(None, max_length=32)
+    pill_tone: PillTone | None = None
+    treatment: Treatment = "color"
+    focus_x: float | None = Field(None, ge=0, le=100)
+    focus_y: float | None = Field(None, ge=0, le=100)
+    ghost: str | None = Field(None, max_length=20)
+
+
+class ThumbMark(_Props):
+    x: float = Field(ge=0, le=1)
+    y: float = Field(ge=0, le=1)
+    w: float = Field(gt=0, le=1)
+    h: float = Field(gt=0, le=1)
+
+
+DOCQUOTE_MAX_CHARS = 230  # ~4 lines of the serif at the column width
+
+
+class DocQuoteProps(_Props):
+    """An excerpt of a filing retypeset on the stage (replaces full-frame crops of the page)."""
+    text: str = Field(min_length=8, max_length=DOCQUOTE_MAX_CHARS, description="2-4 lines; use '…' for cuts")
+    highlight: str | None = Field(None, max_length=120, description="substring of text; the highlighter sweeps it "
+                                  "on the 'highlight' sync")
+    source: str = Field(min_length=4, max_length=80, description="'United Airlines · Form 8-K · June 15, 2020'")
+    doc_label: str | None = Field(None, max_length=28)
+    thumb_src: str | None = Field(None, description="a real crop of the page, shown small as a paper prop")
+    thumb_mark: ThumbMark | None = Field(None, description="the passage on the thumbnail (0..1 of the crop)")
+    thumb_focus_y: float | None = Field(None, ge=0, le=1)
+    ghost: str | None = Field(None, max_length=20)
+
+    @model_validator(mode="after")
+    def _highlight_in_text(self) -> "DocQuoteProps":
+        if self.highlight and self.highlight.lower() not in self.text.lower():
+            raise ValueError(f"highlight {self.highlight!r} is not in the quoted text")
+        if self.thumb_mark and not self.thumb_src:
+            raise ValueError("thumb_mark needs thumb_src")
+        return self
+
+
+class WallPortrait(_Props):
+    src: str
+    name: str = Field(min_length=1, max_length=28)
+    role: str | None = Field(None, max_length=28)
+    treatment: Treatment = "bw"
+    focus_y: float | None = Field(None, ge=0, le=100)
+
+
+class NameWallProps(_Props):
+    names: list[str] = Field(min_length=6, max_length=48)
+    highlight: str | None = Field(None, description="one of names; lights up in the accent on the highlight sync")
+    rows: int | None = Field(None, ge=2, le=5)
+    label: str | None = Field(None, max_length=48)
+    sub: str | None = Field(None, max_length=60)
+    portrait: WallPortrait | None = None
+
+    @model_validator(mode="after")
+    def _highlight_listed(self) -> "NameWallProps":
+        if any(not 1 <= len(n) <= 24 for n in self.names):
+            raise ValueError("names on a wall: 1-24 characters each")
+        if self.highlight and self.highlight.upper() not in {n.upper() for n in self.names}:
+            raise ValueError(f"highlight {self.highlight!r} is not one of the names")
+        return self
+
+
+class IllustrationPlateProps(_Props):
+    src: str
+    push: Literal["in", "out", "none"] = "in"
+    focus_x: float | None = Field(None, ge=0, le=100)
+    focus_y: float | None = Field(None, ge=0, le=100)
+    caption: str | None = Field(None, max_length=40)
+    grade: float | None = Field(None, ge=0, le=1, description="strength of the stage grade over the plate (1 = house)")
+
+
+STAGE_COMPONENTS = ("hero_number", "portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall",
+                    "illustration_plate")
+
+
 class GraphicLayer(str, Enum):
     card = "card"          # full-screen text card when on a flat background
     chart = "chart"        # data visual
     evidence = "evidence"  # documents, headlines, transcripts, tickers, maps
     overlay = "overlay"    # drawn over footage, never full screen
+    plate = "plate"        # v2.5: a full-frame picture placed by a graphic (illustration plate)
 
 
 PROPS: dict[str, tuple[type[_Props], GraphicLayer]] = {
@@ -491,6 +674,14 @@ PROPS: dict[str, tuple[type[_Props], GraphicLayer]] = {
     "lower_third": (LowerThirdProps, GraphicLayer.overlay),
     "number_callout": (NumberCalloutProps, GraphicLayer.overlay),
     "mechanism": (MechanismProps, GraphicLayer.chart),
+    # v2.5 Stage
+    "hero_number": (HeroNumberProps, GraphicLayer.card),
+    "portrait_frame": (PortraitFrameProps, GraphicLayer.evidence),
+    "portrait_roster": (PortraitRosterProps, GraphicLayer.evidence),
+    "photo_prop": (PhotoPropProps, GraphicLayer.evidence),
+    "doc_quote": (DocQuoteProps, GraphicLayer.evidence),
+    "name_wall": (NameWallProps, GraphicLayer.evidence),
+    "illustration_plate": (IllustrationPlateProps, GraphicLayer.plate),
 }
 
 

@@ -35,7 +35,9 @@ LEAD2 = {("more", "than"), ("less", "than"), ("fewer", "than"), ("at", "least"),
          ("as", "many")}
 FUNCTION = {"the", "a", "an", "of", "to", "and", "or", "in", "on", "at", "for", "with", "its", "his", "her", "their", "your"}
 SHOWS_TEXT = {"big_number", "number_callout", "headline", "news_card", "document", "ticker", "bar_chart", "line_chart",
-              "title_card", "quote", "comparison", "timeline", "bullet_list"}
+              "title_card", "quote", "comparison", "timeline", "bullet_list",
+              # v2.5 Stage
+              "hero_number", "doc_quote", "name_wall", "portrait_frame", "portrait_roster"}
 
 
 class EmphasisWord(BaseModel):

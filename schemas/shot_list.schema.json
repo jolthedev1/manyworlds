@@ -766,7 +766,14 @@
         "route_map",
         "lower_third",
         "number_callout",
-        "mechanism"
+        "mechanism",
+        "hero_number",
+        "portrait_frame",
+        "portrait_roster",
+        "photo_prop",
+        "doc_quote",
+        "name_wall",
+        "illustration_plate"
       ],
       "title": "GraphicComponent",
       "type": "string"

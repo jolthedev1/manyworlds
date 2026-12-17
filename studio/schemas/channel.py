@@ -7,6 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from .stage import StageStyle
+
 
 class Palette(BaseModel):
     background: str = "#0E0F12"
@@ -180,6 +182,8 @@ class Brand(BaseModel):
     bug_corner: Literal["top_left", "top_right"] = "top_right"
     chapter_label: str = Field("", description="word before chapter numbers on chapter cards, e.g. ITEM")
     thumbnail_rules: list[str] = Field(default_factory=list, description="brand rules every thumbnail follows")
+    stage: StageStyle | None = Field(None, description="v2.5: the Stage scene grammar every episode is set on "
+                                     "(docs/STAGE.md); None = the paper/dark card look")
 
 
 class ChannelBible(BaseModel):

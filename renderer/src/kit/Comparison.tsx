@@ -21,6 +21,7 @@ import {
 import {ChartHeader, headerBottom} from './Header';
 import {countEase, countWindow, useSync} from './sync';
 import {useTheme} from './theme';
+import {contrast} from './stage/tokens';
 
 export type ComparisonSide = {
   label: string;
@@ -238,7 +239,7 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
  * a `pop` figure lands) on the default stagger or on the `land` syncs.
  */
 const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({props, duration}) => {
-  const {palette, type, u, fps, bottom, g} = useTheme();
+  const {palette, type, u, fps, bottom, g, onStage} = useTheme();
   const frame = useCurrentFrame();
   const sync = useSync();
   const sides: Array<[ComparisonSide, 'left' | 'right']> = [
@@ -297,7 +298,10 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
           const top = y0 + i * (rowH + rowGap);
           const barTop = top + labelSize * 1.2 + 14;
           const c = colours[i];
-          const onBar = c.startsWith('#') && luminance(c) <= 0.45 ? palette.background : palette.text;
+          // v2.5 on the Stage: whichever of ink/cream reads better on this bar (cream bar -> ink figure)
+          const onBar = onStage && /^#[0-9a-fA-F]{6}$/.test(c)
+            ? (contrast(palette.background, c) >= contrast(palette.text, c) ? palette.background : palette.text)
+            : c.startsWith('#') && luminance(c) <= 0.45 ? palette.background : palette.text;
           const figOpacity = pop ? popIn : Math.min(1, t * 3);
           return (
             <React.Fragment key={which}>

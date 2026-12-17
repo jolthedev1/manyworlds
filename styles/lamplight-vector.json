@@ -1,0 +1,238 @@
+{
+  "id": "lamplight-vector",
+  "name": "Lamplight vector",
+  "family": "illustration",
+  "summary": "The house illustration for scenes no photograph can show: boardrooms after hours, lenders around a table, a vault of airline miles, a central bank's presses, a chief executive at a lectern. Flat vector shapes with two-step soft shading, small generic figures with plain oval heads, dark walnut and ink-navy rooms lit by one warm amber lamp, night windows with scattered lit squares. It sits on the channel's dark ink-navy stage: the plate's blacks are the stage colour, so it reads as part of the page, not a pasted picture.",
+  "audience_experience": "Quiet, nocturnal, a little conspiratorial: the feeling of being let into the room where the deal was done.",
+  "suits": [
+    "business and finance explainers",
+    "corporate history",
+    "reconstructions of private meetings",
+    "abstract money mechanics (vaults, presses, ledgers)"
+  ],
+  "media_strategy": "evidence_led",
+  "palette": {
+    "stage_base": "#0E1520",
+    "stage_lift": "#1B2636",
+    "slate": "#3A4A63",
+    "walnut": "#4A2E1F",
+    "cream": "#EDE3CF",
+    "amber": "#D9822B"
+  },
+  "composition": "One lamp, one idea. The subject group sits in the right two thirds; the {quiet_zone} (default left third) is dark wall or night window, empty for titles. Wide symmetric or gentle three-quarter interiors; figures small to mid-size, never close-ups of faces.",
+  "camera_language": "Locked frames with slow push-ins or 2.5D parallax (figures, room and windows separate cleanly); hard cuts on the word.",
+  "characters": "Generic invented figures only: oval heads, simple hair shapes, dark suits, at most dot eyes. No recurring named character, no likeness of any real person: real executives appear as mounted photographs, never drawn. Seedream sometimes adds noses, glasses or brows; acceptable while generic, rejected if it resembles anyone.",
+  "motion": "Parallax and push-in by our compositor; lamplight flicker and window-light twinkle as the only ambient animation; i2v never for hands or faces.",
+  "combining": "Interleaves with real photographs and documents on the same dark stage: photos are mounted prints under the same lamp-warm grade, illustrations fill the frame. Type and numbers are always our overlay, never in the image. Shown through the renderer's IllustrationPlate (renderer/src/kit/stage), which adds the stage grain, vignette and house push.",
+  "recipe": {
+    "style_prefix": "flat vector editorial illustration with a night-lamplight mood: clean geometric shapes, flat colour fills with only soft two-step shading, no outlines or very thin dark outlines, simple rounded stylised figures with plain oval heads and minimal features (two dot eyes at most, no mouth detail), dark wood and deep ink-navy surroundings, warm amber pools of lamplight, night windows with tiny scattered lit squares, subtle fine grain; palette limited to ink navy, slate blue, dark walnut brown, warm cream and one glowing amber accent",
+    "subject_template": "{subject} {action}, {environment}",
+    "palette_words": "ink navy, slate blue, dark walnut brown, warm cream, one glowing amber accent",
+    "light": "one or two warm amber lamps in a dark night interior; night windows with scattered lit squares",
+    "texture": "subtle fine grain, flat fills with two-step soft shading",
+    "avoid": [
+      "text",
+      "logos",
+      "brand liveries",
+      "real people's likeness",
+      "photorealism",
+      "3D render look",
+      "tilt-shift miniature",
+      "teal-and-orange blockbuster grade"
+    ],
+    "camera": "wide or medium-wide interior, eye level, gentle symmetry"
+  },
+  "models": [
+    {
+      "role": "hero_still",
+      "endpoint": "bytedance-seed/seedream-5-5",
+      "family": "seedream",
+      "est_usd": 0.036,
+      "why": "measured 2026-12-17 on OpenRouter: $0.020 per 2K image, +$0.008 per reference image; obeys style blocks and quiet zones well",
+      "verify": false
+    },
+    {
+      "role": "bulk_still",
+      "endpoint": "bytedance-seed/seedream-5-5",
+      "family": "seedream",
+      "est_usd": 0.02,
+      "why": "the same model without references for drafts and retakes; the style block alone held the look across 3 scenes",
+      "verify": false
+    },
+    {
+      "role": "edit",
+      "endpoint": "bytedance-seed/seedream-5-5",
+      "family": "seedream",
+      "est_usd": 0.036,
+      "why": "fix a plate (remove a stray sign, empty a room) by passing it as the reference",
+      "verify": true
+    }
+  ],
+  "consistency": [
+    "style_reference",
+    "prompt_recipe",
+    "post_process"
+  ],
+  "lora_notes": "Not needed now: in the trial the style block alone gave 3 consistent scenes and 2 references made 3 more on-model. A LoRA would only pay for itself past ~200 plates a month or if references drift above 25% (studio.art.consistency). See docs/research/ILLUSTRATION_STYLE.md section 6.",
+  "typography": {
+    "heading": "'Archivo Black', 'Arial Black', sans-serif",
+    "body": "'DM Sans', 'Helvetica Neue', Arial, sans-serif",
+    "numeric": "'Oswald', 'Archivo Narrow', sans-serif",
+    "caption_preset": "clean",
+    "notes": "The stage's fonts (renderer/src/kit/stage/tokens.ts STAGE_FONTS), set by the renderer in the plate's quiet zone; cream on navy, amber for the one key figure."
+  },
+  "graphics": {
+    "background": "the dark ink-navy stage (IllustrationPlate)",
+    "accent": "#D9822B",
+    "accent_2": "#3A4A63",
+    "negative": "#C2412D",
+    "text": "#EDE3CF",
+    "muted": "#8E98A5",
+    "surface": "#1B2636",
+    "line_weight": 3.0,
+    "corner_radius": 4.0,
+    "grain": 0.03,
+    "motion": "type and numbers fade up over the plate's quiet zone; the plate pushes in slowly underneath",
+    "notes": "The amber accent is shared by the plate's lamplight and the one highlighted number: nothing else is amber."
+  },
+  "sound": {
+    "music": "low, warm, nocturnal: muted piano, soft bass, brushed percussion",
+    "sfx": "room tone, paper, a pen, a distant city",
+    "ambience": "quiet office at night, HVAC hum",
+    "silence": "a beat of room tone before a reveal"
+  },
+  "references": [
+    {
+      "title": "Business-documentary channels with flat-vector reconstruction scenes (e.g. BoringBiz)",
+      "medium": "YouTube",
+      "rights": "study only",
+      "positive": true,
+      "traits": "flat vector boardroom at night, simple figures, warm lamplight, dark wood, night windows, mixed with real mounted photos",
+      "why_it_works": "an illustrated scene makes a private event visible without faking a photo; the dark stage ties it to the real material. We take the mood and the job, never their characters or compositions."
+    },
+    {
+      "title": "Lamplight vector trial plates (our own, 2026-12-17)",
+      "medium": "generated (Seedream 5.5)",
+      "rights": "owned (generated by us)",
+      "positive": true,
+      "traits": "the six approved plates in styles/refs/lamplight-vector and the trial sheet",
+      "why_it_works": "measured consistency across six subjects with one style block and two references"
+    },
+    {
+      "title": "Our screenprint and diorama trial candidates",
+      "medium": "generated (Seedream 5.5)",
+      "rights": "owned",
+      "positive": false,
+      "traits": "screenprint hallucinated a caption into the vault and drifted to noir cliches (a fedora); diorama read as a toy on a plinth with muddy highlights",
+      "why_it_works": "counterexample: what this style must not become"
+    }
+  ],
+  "strengths": [
+    "holds one look across very different subjects with a single style block",
+    "cheap: $0.02-0.036 per 2K plate",
+    "dark plates melt into the dark stage, so illustration and real photos share one page",
+    "generic figures make likeness and brand problems rare by construction"
+  ],
+  "weaknesses": [
+    "reference images carry their set pieces into new scenes (a vault reference turned a print hall into a vault): use only default refs unless the scene shares the set",
+    "the model adds people to scenes asked to be empty, and noses/glasses to 'minimal' faces",
+    "everything is night: a daytime scene needs a deliberate variant, not this card",
+    "risk of sameness if every beat is a lamp-lit room; ration it to scenes no photo can show"
+  ],
+  "est_usd_per_video": 1.2,
+  "illustration": {
+    "prompt_template": "{style}. Scene: {scene}. {rules}",
+    "style_block": "flat vector editorial illustration with a night-lamplight mood: clean geometric shapes, flat colour fills with only soft two-step shading, no outlines or very thin dark outlines, simple rounded stylised figures with plain oval heads and minimal features (two dot eyes at most, no mouth detail), dark wood and deep ink-navy surroundings, warm amber pools of lamplight, night windows with tiny scattered lit squares, subtle fine grain; palette limited to ink navy, slate blue, dark walnut brown, warm cream and one glowing amber accent",
+    "rules": "Absolutely no text, letters, numbers, signage or logos anywhere; no real brands; all characters are generic invented people, not any real person. Leave the {quiet_zone} calm and uncluttered for overlaid titles. 16:9 frame.",
+    "quiet_zone_default": "left third",
+    "negative": [
+      "text",
+      "letters",
+      "numbers",
+      "words",
+      "signage",
+      "logos",
+      "brand liveries",
+      "real people",
+      "photorealism",
+      "watermark"
+    ],
+    "references": [
+      {
+        "id": "boardroom-lenders",
+        "path": "styles/refs/lamplight-vector/boardroom-lenders.jpg",
+        "shows": [
+          "boardroom",
+          "table",
+          "city windows"
+        ],
+        "default": true,
+        "notes": "figures, lamp, walnut and night windows: the figure and interior reference"
+      },
+      {
+        "id": "gate-night",
+        "path": "styles/refs/lamplight-vector/gate-night.jpg",
+        "shows": [
+          "airport",
+          "airliner",
+          "seats"
+        ],
+        "default": true,
+        "notes": "architecture, vehicles and exterior light through glass; plain unmarked liveries"
+      },
+      {
+        "id": "vault-tokens",
+        "path": "styles/refs/lamplight-vector/vault-tokens.jpg",
+        "shows": [
+          "vault",
+          "token",
+          "coin",
+          "miles"
+        ],
+        "default": false,
+        "notes": "only for vault, token and money-pile scenes: it leaked its arch, staircase and token shelves into the print-hall test"
+      },
+      {
+        "id": "podium-spotlight",
+        "path": "styles/refs/lamplight-vector/podium-spotlight.jpg",
+        "shows": [
+          "lectern",
+          "podium",
+          "keynote",
+          "audience"
+        ],
+        "default": false,
+        "notes": "stage scenes with an audience"
+      }
+    ],
+    "max_references": 2,
+    "seed": 4101,
+    "seed_policy": "Every first take uses the house seed 4101 (recorded in the Generation). A retake of the same scene uses 4101 + take number; never search seeds for a lucky frame. Seeds do not transfer across model versions: re-baseline the references when the model changes.",
+    "treatment": "night",
+    "look_range": {
+      "black_L": [
+        6.0,
+        16.0
+      ],
+      "white_L": [
+        80.0,
+        95.0
+      ],
+      "chroma": [
+        6.0,
+        22.0
+      ],
+      "warmth": [
+        -9.0,
+        8.0
+      ]
+    },
+    "never": [
+      "logo",
+      "brand name",
+      "portrait of",
+      "likeness of"
+    ]
+  },
+  "finish": null
+}

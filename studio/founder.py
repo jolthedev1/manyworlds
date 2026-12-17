@@ -64,6 +64,9 @@ def score_card(brief: PropertyBrief, card: StyleCard) -> tuple[float, list[str]]
     if brief.recurring_characters and card.family.value == "photographic":
         s -= 2
         why.append("photographic looks can't hold invented recurring characters honestly")
+    if brief.recurring_characters and card.illustration is not None:
+        s -= 2  # v2.2: a house illustration style draws generic figures only, by design (no likeness, no cast)
+        why.append("a house insert style with generic figures can't carry recurring characters")
     if brief.style_hint == card.id:
         s += 100
         why.append("owner's preference")

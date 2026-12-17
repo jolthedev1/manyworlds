@@ -80,6 +80,19 @@ def compile_request(brief: ImageBrief, card: StyleCard, role: str = "hero_still"
         prompt = (f"{r.style_prefix}. Draw exactly this: {scene}. {_composition(brief)}. "
                   f"Do not include: {', '.join(brief.avoid or r.avoid)}.")
         args = {"prompt": prompt, "quality": "medium", "image_size": "1536x1024", "num_images": 1}
+    elif fam in ("seedream", "nano_banana", "qwen_edit") and card.illustration is not None:
+        spec = card.illustration  # v2.2: a house illustration style sends its exact recipe, nothing improvised
+        if spec.refused(scene):
+            raise ValueError(f"style {card.id} refuses this scene: {', '.join(spec.refused(scene))}")
+        prompt = spec.prompt(scene, quiet_zone=brief.quiet_zone, with_references=bool(refs))
+        args = {"prompt": prompt, "num_images": 1, "negative_prompt": ", ".join(dict.fromkeys(spec.negative + brief.avoid))}
+        if refs:
+            args["image_urls"] = refs[: spec.max_references]
+        if fam in ("seedream", "qwen_edit"):
+            args["image_size"] = {"width": width, "height": height}
+        else:
+            args["aspect_ratio"] = "16:9"
+        seed = spec.seed if seed is None else seed
     elif fam in ("seedream", "nano_banana", "qwen_edit"):
         prompt = (f"{r.style_prefix}. {scene}. {_composition(brief)}. Keep the style, palette and recurring elements of the "
                   f"reference images." if refs else f"{r.style_prefix}. {scene}. {_composition(brief)}.")

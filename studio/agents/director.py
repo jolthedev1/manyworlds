@@ -69,6 +69,12 @@ Visual priority, per beat (follow it in this order):
   clarifies, not as decoration: a few per video at most, never two in a row. Figures in a mechanism follow the
   data rules: give a source, or say "illustrative" in the source.
 - Over footage, use graphic_overlays (lower_third for people/places, number_callout for a figure) instead of cutting away to a card.
+- Stage (when the channel brand has a stage; rules in docs/STAGE.md): set people, numbers, documents and weak
+  photos INSIDE the stage instead of cutting to raw material: hero_number for the one figure of a moment (land
+  sync on the spoken number); portrait_frame / portrait_roster for named people (real photos, B&W); photo_prop
+  for a real photo that is low-res, portrait-shaped or only loosely literal; doc_quote (2-4 lines, highlight
+  sync) instead of a full-frame filing crop; name_wall for "many institutions"; illustration_plate for a
+  generated scene. Full-bleed photos only when sharp, landscape and literal.
 Sync:
 - Every count-up, highlight or reveal lands on the spoken word: add sync points (word index + event land/highlight/reveal/hit). Put sfx with at_word on reveals.
 Visual cues:

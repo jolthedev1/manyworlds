@@ -1,0 +1,183 @@
+import React from 'react';
+import {AbsoluteFill, Img, interpolate, useCurrentFrame} from 'remotion';
+import {alpha, easeOut, progress, resolveSrc, str} from '../common';
+import {useSync} from '../sync';
+import {StageTheme, useStage, useTheme} from '../theme';
+import {Label, Pill, measure, useLand} from './parts';
+import {StageBackdrop, seedOf} from './Stage';
+
+export type DocQuoteProps = {
+  text: string;
+  highlight?: string;
+  source: string;
+  doc_label?: string;
+  thumb_src?: string;
+  thumb_mark?: {x: number; y: number; w: number; h: number};
+  thumb_focus_y?: number;
+  ghost?: string;
+};
+
+export const DOCQUOTE_MAX_LINES = 4;
+
+type Line = {text: string; start: number; end: number};
+
+/** Greedy wrap by measured width; returns lines with their char offsets into `text`. */
+const wrap = (text: string, family: string, size: number, maxW: number): Line[] => {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines: Line[] = [];
+  let cur = '';
+  let start = 0;
+  let cursor = 0;
+  for (const wd of words) {
+    const at = text.indexOf(wd, cursor);
+    cursor = at + wd.length;
+    const next = cur ? `${cur} ${wd}` : wd;
+    if (cur && measure(next, family, size, 500) > maxW) {
+      lines.push({text: cur, start, end: start + cur.length});
+      cur = wd;
+      start = at;
+    } else {
+      if (!cur) start = at;
+      cur = next;
+    }
+  }
+  if (cur) lines.push({text: cur, start, end: start + cur.length});
+  return lines;
+};
+
+/**
+ * v2.5 DocQuote: the words of a filing, retypeset on the Stage instead of a raw crop of the page. Two to
+ * four lines in the serif, a highlighter sweeping across the key phrase on the `highlight` sync, and the
+ * source line in tracked caps ("UNITED AIRLINES · FORM 8-K · JUNE 15, 2020"). Optionally a small real crop
+ * of the page sits beside it as a paper prop (`thumb_src`, with `thumb_mark` boxing the passage), so the
+ * viewer sees the document exists without being asked to read it.
+ */
+export const DocQuote: React.FC<{props: DocQuoteProps; duration: number}> = ({props, duration}) => (
+  <StageTheme force>
+    <DocInner props={props} duration={duration} />
+  </StageTheme>
+);
+
+const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, duration}) => {
+  const st = useStage();
+  const {u, fps, captionSafe} = useTheme();
+  const frame = useCurrentFrame();
+  const sync = useSync();
+  const text = str(props.text).trim();
+  const thumb = Boolean(props.thumb_src);
+  const colW = thumb ? 1080 : 1420;
+  let size = 68;
+  let lines = wrap(text, st.serif, size, colW);
+  while (lines.length > DOCQUOTE_MAX_LINES && size > 40) {
+    size -= 3;
+    lines = wrap(text, st.serif, size, colW);
+  }
+  // without a page prop the block is centred on its real measure (never a left-heavy frame)
+  const textW = Math.max(...lines.map((ln) => measure(ln.text, st.serif, size, 500)), 400);
+  const colL = thumb ? 170 : Math.round((1920 - textW) / 2 + 30);
+  const lead = 1.32;
+  const blockH = lines.length * size * lead;
+  const floor = captionSafe ? 850 : 1000;
+  const top = Math.max(150, (floor - blockH - 140) / 2 + 40);
+
+  // highlight range and sweep
+  const hl = str(props.highlight);
+  const hs = hl ? text.toLowerCase().indexOf(hl.toLowerCase()) : -1;
+  const he = hs >= 0 ? hs + hl.length : -1;
+  const hlAt = sync.frameOf('highlight') ?? Math.round(Math.min(duration * 0.35, 1.1 * fps));
+  const sweepLen = Math.max(10, Math.min(22, Math.round(hl.length * 0.45)));
+  const q = interpolate(frame, [hlAt, hlAt + sweepLen], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
+  const segW = lines.map((ln) => {
+    const a = Math.max(hs, ln.start);
+    const b = Math.min(he, ln.end);
+    return hs >= 0 && b > a ? measure(text.slice(a, b), st.serif, size, 500) : 0;
+  });
+  const totalW = segW.reduce((s, x) => s + x, 0) || 1;
+  let before = 0;
+  const lineP = segW.map((wd) => {
+    const p = wd > 0 ? Math.max(0, Math.min(1, (q * totalW - before) / wd)) : 0;
+    before += wd;
+    return p;
+  });
+
+  const labelIn = useLand(0, 9);
+  const srcIn = useLand(8, 12);
+  const markIn = progress(frame, 2, 14, easeOut);
+  const thumbIn = progress(frame, 3, 14, easeOut);
+  return (
+    <StageBackdrop duration={duration} ghost={props.ghost} seed={seedOf(text)} light={{x: thumb ? 40 : 50, y: 44}}>
+      <AbsoluteFill>
+        {/* the opening mark */}
+        <div style={{position: 'absolute', left: (colL - 120) * u, top: (top - 66) * u, fontFamily: st.serif, fontSize: 250 * u, lineHeight: 1,
+          color: st.accent, opacity: 0.9 * markIn}}>
+          {'\u201C'}
+        </div>
+        {props.doc_label ? (
+          <div style={{position: 'absolute', left: colL * u, top: (top - 92) * u}}>
+            <Pill text={props.doc_label} tone="ink" size={26} enter={labelIn} />
+          </div>
+        ) : null}
+        <div style={{position: 'absolute', left: colL * u, top: top * u, width: (colW + 40) * u}}>
+          {lines.map((ln, i) => {
+            const li = progress(frame, i * 3, 10, easeOut);
+            const a = hs >= 0 ? Math.max(hs, ln.start) : -1;
+            const b = hs >= 0 ? Math.min(he, ln.end) : -1;
+            const has = hs >= 0 && b > a;
+            const pre = has ? text.slice(ln.start, a) : ln.text;
+            const mid = has ? text.slice(a, b) : '';
+            const post = has ? text.slice(b, ln.end) : '';
+            return (
+              <div key={i} style={{fontFamily: st.serif, fontWeight: 500, fontSize: size * u, lineHeight: lead, color: st.secondary, whiteSpace: 'nowrap',
+                opacity: li, transform: `translateY(${(1 - li) * 16 * u}px)`}}>
+                {pre}
+                {mid ? (
+                  <span style={{
+                    backgroundImage: `linear-gradient(${st.accentDeep}, ${st.accentDeep})`,
+                    backgroundRepeat: 'no-repeat',
+                    backgroundSize: `${lineP[i] * 100}% 84%`,
+                    backgroundPosition: '0 70%',
+                    boxDecorationBreak: 'clone',
+                    padding: `0 ${4 * u}px`,
+                    margin: `0 ${-4 * u}px`,
+                    color: lineP[i] > 0.02 ? '#FFFCF5' : st.secondary,
+                  }}>
+                    {mid}
+                  </span>
+                ) : null}
+                {post}
+              </div>
+            );
+          })}
+        </div>
+        <div style={{position: 'absolute', left: colL * u, top: (top + blockH + 34) * u, display: 'flex', alignItems: 'center', gap: 18 * u, opacity: srcIn}}>
+          <div style={{width: 46 * u, height: 4 * u, background: st.accent}} />
+          <Label size={21} color={alpha(st.secondary, 0.75)} tracking={0.2}>
+            {props.source}
+          </Label>
+        </div>
+        {thumb ? <PageProp src={props.thumb_src as string} mark={props.thumb_mark} focusY={props.thumb_focus_y ?? 0} p={thumbIn} markP={q} /> : null}
+      </AbsoluteFill>
+    </StageBackdrop>
+  );
+};
+
+/** The real page as a small paper prop, the passage boxed in the accent once the highlight sweeps. */
+const PageProp: React.FC<{src: string; mark?: DocQuoteProps['thumb_mark']; focusY: number; p: number; markP: number}> = ({src, mark, focusY, p, markP}) => {
+  const st = useStage();
+  const {u} = useTheme();
+  const w = 440;
+  const h = 560;
+  return (
+    <div style={{position: 'absolute', left: 1360 * u, top: 250 * u, width: w * u, height: h * u, background: '#FBF8F2',
+      transform: `rotate(${3 - (1 - p) * 3}deg) translateY(${(1 - p) * 30 * u}px)`, opacity: p,
+      boxShadow: `0 ${3 * u}px ${4 * u}px rgba(0,0,0,0.45), 0 ${26 * u}px ${54 * u}px rgba(0,0,0,0.55)`}}>
+      <div style={{position: 'absolute', inset: 14 * u, overflow: 'hidden'}}>
+        <Img src={resolveSrc(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `50% ${focusY * 100}%`, filter: 'grayscale(1) contrast(1.1)'}} />
+        {mark ? (
+          <div style={{position: 'absolute', left: `${mark.x * 100}%`, top: `${mark.y * 100}%`, width: `${mark.w * 100}%`, height: `${mark.h * 100}%`,
+            border: `${4 * u}px solid ${st.accent}`, background: alpha(st.accent, 0.16), opacity: Math.min(1, markP * 2)}} />
+        ) : null}
+      </div>
+    </div>
+  );
+};

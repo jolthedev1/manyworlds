@@ -10,6 +10,7 @@ import {
 } from 'remotion';
 import {useTransparent} from './sync';
 import {paperColours, useTheme} from './theme';
+import {StageBackdrop} from './stage/Stage';
 
 // ---------------------------------------------------------------- helpers
 
@@ -360,10 +361,12 @@ export const Backdrop: React.FC<{
   duration: number;
   children: React.ReactNode;
 }> = ({image, imageOpacity = 0.35, lift = {x: 50, y: 42}, duration, children}) => {
-  const {palette, texture, paper} = useTheme();
+  const {palette, texture, paper, onStage} = useTheme();
   const transparent = useTransparent();
   const frame = useCurrentFrame();
   const drift = interpolate(frame, [0, Math.max(1, duration)], [1.04, 1.1]);
+  // v2.5: on the Stage, every full-screen kit graphic is set on the stage (never a flat or paper ground)
+  if (onStage && !transparent) return <StageBackdrop duration={duration} light={lift}>{children}</StageBackdrop>;
   if (paper && !transparent) return <PaperPage duration={duration}>{children}</PaperPage>;
   if (transparent) {
     return (

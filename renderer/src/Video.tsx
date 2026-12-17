@@ -9,6 +9,8 @@ import {ProvenanceTag} from './kit/Provenance';
 import {FastGrain, resolveSrc} from './kit/common';
 import {BeatContextProvider} from './kit/sync';
 import {ChannelBug} from './kit/Brand';
+import {StageChrome} from './kit/stage/Chrome';
+import {resolveStage} from './kit/stage/tokens';
 import {loadVendoredFonts} from './kit/fonts';
 
 loadVendoredFonts();
@@ -61,6 +63,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
   const beats = [...(plan.beats ?? [])].sort((a, b) => a.start_frame - b.start_frame);
   const texture = resolveTexture(plan);
   const showCaptions = Boolean(plan.burn_in_captions && plan.captions?.length);
+  const stage = resolveStage(plan.stage, plan.brand);
   return (
     <ThemeProvider
       palette={plan.palette}
@@ -69,6 +72,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
       texture={texture}
       graphics={plan.graphics}
       brand={plan.brand ?? null}
+      stage={stage}
     >
       <AbsoluteFill style={{backgroundColor: '#000'}}>
         {/* Pictures */}
@@ -139,8 +143,8 @@ export const Video: React.FC<RenderPlan> = (plan) => {
         {/* v1.1 texture: animated grain over the whole picture, under the captions */}
         {texture && texture.grain > 0 ? <FastGrain opacity={texture.grain} /> : null}
 
-        {/* v1.9 channel mark, under captions, over the picture */}
-        {plan.brand?.bug !== false && plan.brand ? <ChannelBug beats={beats} /> : null}
+        {/* v1.9 channel mark, under captions, over the picture (v2.5: the Stage brings its own chrome) */}
+        {stage ? <StageChrome beats={beats} /> : plan.brand?.bug !== false && plan.brand ? <ChannelBug beats={beats} /> : null}
 
         {/* v1.2 editorial emphasis: styled type for a key number or reveal, never over full subtitles */}
         {!showCaptions && plan.emphasis?.length ? (

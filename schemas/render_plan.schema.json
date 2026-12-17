@@ -122,6 +122,18 @@
           },
           "title": "Thumbnail Rules",
           "type": "array"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StageStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v2.5: the Stage scene grammar every episode is set on (docs/STAGE.md); None = the paper/dark card look"
         }
       },
       "required": [
@@ -692,6 +704,112 @@
       "title": "RenderOverlay",
       "type": "object"
     },
+    "RenderStage": {
+      "additionalProperties": false,
+      "description": "What a render plan carries: the style plus this episode's chapters (plan frames).",
+      "properties": {
+        "base": {
+          "default": "#0E1520",
+          "description": "the stage colour (dark ink navy)",
+          "title": "Base",
+          "type": "string"
+        },
+        "accent": {
+          "default": "#D9822B",
+          "description": "the ONE accent: hero-number field, highlights, chapter numbers",
+          "title": "Accent",
+          "type": "string"
+        },
+        "secondary": {
+          "default": "#EDE3CF",
+          "description": "the ONE secondary: type, frames, mats, paper pills",
+          "title": "Secondary",
+          "type": "string"
+        },
+        "muted": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "label grey; default: base mixed 55% toward secondary",
+          "title": "Muted"
+        },
+        "texture": {
+          "default": "ledger",
+          "description": "ledger: faint ruled lines (the house motif)",
+          "enum": [
+            "ledger",
+            "plain"
+          ],
+          "title": "Texture",
+          "type": "string"
+        },
+        "grain": {
+          "default": 0.07,
+          "description": "the stage's own grain when the plan has no texture layer",
+          "maximum": 0.3,
+          "minimum": 0,
+          "title": "Grain",
+          "type": "number"
+        },
+        "drift": {
+          "default": true,
+          "description": "slow parallax drift of the backdrop layers and dust",
+          "title": "Drift",
+          "type": "boolean"
+        },
+        "bug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "channel bug text bottom-right; None = the brand name",
+          "title": "Bug"
+        },
+        "show_bug": {
+          "default": true,
+          "title": "Show Bug",
+          "type": "boolean"
+        },
+        "chapter_tag": {
+          "default": "stage",
+          "description": "stage: the chapter tag shows on stage scenes only; always: over footage too",
+          "enum": [
+            "stage",
+            "always",
+            "off"
+          ],
+          "title": "Chapter Tag",
+          "type": "string"
+        },
+        "charts": {
+          "default": true,
+          "description": "full-screen kit graphics (charts, title cards) sit on the stage too",
+          "title": "Charts",
+          "type": "boolean"
+        },
+        "chapters": {
+          "items": {
+            "$ref": "#/$defs/StageChapter"
+          },
+          "maxItems": 24,
+          "title": "Chapters",
+          "type": "array"
+        }
+      },
+      "title": "RenderStage",
+      "type": "object"
+    },
     "RenderSync": {
       "description": "v1.1: a word-anchored animation moment, in frames from the beat start.",
       "properties": {
@@ -762,6 +880,143 @@
         }
       },
       "title": "RenderTexture",
+      "type": "object"
+    },
+    "StageChapter": {
+      "additionalProperties": false,
+      "properties": {
+        "start_frame": {
+          "minimum": 0,
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "label": {
+          "description": "short chapter name, e.g. 'The buyout'",
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "shown in the accent box, zero-padded",
+          "title": "Number"
+        }
+      },
+      "required": [
+        "start_frame",
+        "label"
+      ],
+      "title": "StageChapter",
+      "type": "object"
+    },
+    "StageStyle": {
+      "additionalProperties": false,
+      "description": "The Stage's look: one base, one accent, one secondary. Fonts are fixed house roles (STAGE_FONTS).",
+      "properties": {
+        "base": {
+          "default": "#0E1520",
+          "description": "the stage colour (dark ink navy)",
+          "title": "Base",
+          "type": "string"
+        },
+        "accent": {
+          "default": "#D9822B",
+          "description": "the ONE accent: hero-number field, highlights, chapter numbers",
+          "title": "Accent",
+          "type": "string"
+        },
+        "secondary": {
+          "default": "#EDE3CF",
+          "description": "the ONE secondary: type, frames, mats, paper pills",
+          "title": "Secondary",
+          "type": "string"
+        },
+        "muted": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "label grey; default: base mixed 55% toward secondary",
+          "title": "Muted"
+        },
+        "texture": {
+          "default": "ledger",
+          "description": "ledger: faint ruled lines (the house motif)",
+          "enum": [
+            "ledger",
+            "plain"
+          ],
+          "title": "Texture",
+          "type": "string"
+        },
+        "grain": {
+          "default": 0.07,
+          "description": "the stage's own grain when the plan has no texture layer",
+          "maximum": 0.3,
+          "minimum": 0,
+          "title": "Grain",
+          "type": "number"
+        },
+        "drift": {
+          "default": true,
+          "description": "slow parallax drift of the backdrop layers and dust",
+          "title": "Drift",
+          "type": "boolean"
+        },
+        "bug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "channel bug text bottom-right; None = the brand name",
+          "title": "Bug"
+        },
+        "show_bug": {
+          "default": true,
+          "title": "Show Bug",
+          "type": "boolean"
+        },
+        "chapter_tag": {
+          "default": "stage",
+          "description": "stage: the chapter tag shows on stage scenes only; always: over footage too",
+          "enum": [
+            "stage",
+            "always",
+            "off"
+          ],
+          "title": "Chapter Tag",
+          "type": "string"
+        },
+        "charts": {
+          "default": true,
+          "description": "full-screen kit graphics (charts, title cards) sit on the stage too",
+          "title": "Charts",
+          "type": "boolean"
+        }
+      },
+      "title": "StageStyle",
       "type": "object"
     },
     "Typography": {
@@ -928,6 +1183,18 @@
       ],
       "default": null,
       "description": "v1.9: channel identity kit (paper cards, pen marks, corner mark)"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RenderStage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "v2.5: the Stage scene grammar (dark stage, one accent, chapter tag, channel bug); None = the paper/neutral look as before"
     },
     "audio": {
       "description": "usually one pre-mixed track",

@@ -132,11 +132,24 @@ DOCUMENT = Grade(white="#EFE6D3", black="#1A2638", contrast=0.0, saturation=0.55
                  accent="#E8B93A", accent_saturation=0.9, accent_width=30)  # keep the highlighter yellow
 ARCHIVE = Grade(black="#1E2530", white="#EDE3CF", contrast=0.25, saturation=0.0, split=0.0, accent=None)  # duotone
 GENERATED = Grade(contrast=0.10, saturation=0.92, split=0.12)
-PRESETS = {"photo": PHOTO, "video": VIDEO, "document": DOCUMENT, "archive": ARCHIVE, "generated": GENERATED}
+# Night illustration plates (style card `lamplight-vector`) sit on the dark ink-navy stage, not on paper: black
+# lands on the stage base #0E1520 (renderer/src/kit/stage/tokens.ts; never #000, so the plate melts into the stage), highlights stay warm cream, the
+# amber lamplight accent is protected and shadows stay cool. They are judged against NIGHT_RANGE below.
+NIGHT = Grade(black="#0E1520", white="#F4E6CA", contrast=0.20, saturation=1.0, split=0.10,
+              shadow_tint="#1B2636", highlight_tint="#F0D9B0")  # black = stage base, shadows = stage lift
+# v2.5 Stage (docs/STAGE.md): the looks the renderer applies to real photos on the stage, for pre-baking.
+# STAGE_MONO = a portrait's B&W: neutral ink black (never crushed), warm paper white, a soft S-curve.
+# STAGE = colour photos on the stage: shadows lean ink navy, highlights cream, the burnt-orange accent kept.
+STAGE_MONO = Grade(black="#17181B", white="#F2ECE1", contrast=0.30, saturation=0.0, split=0.0, accent=None)
+STAGE = Grade(black="#0E1520", white="#EDE3CF", contrast=0.25, saturation=0.78, shadow_tint="#1B2A3E",
+              highlight_tint="#EDE3CF", split=0.22)
+PRESETS = {"photo": PHOTO, "video": VIDEO, "document": DOCUMENT, "archive": ARCHIVE, "generated": GENERATED,
+           "night": NIGHT, "stage": STAGE, "stage_mono": STAGE_MONO}
 
 # Spatial finish per preset: (grain amplitude, vignette depth). Grain is luma-only, scaled to 1080p.
 SPATIAL = {"photo": (0.022, 0.10), "video": (0.018, 0.08), "document": (0.0, 0.0), "archive": (0.035, 0.12),
-           "generated": (0.015, 0.06)}
+           "generated": (0.015, 0.06), "night": (0.0, 0.0),
+           "stage": (0.02, 0.08), "stage_mono": (0.03, 0.06)}  # night: the renderer's IllustrationPlate adds the stage grain and vignette
 
 
 def lut_apply(rgb: np.ndarray, cube_text: str) -> np.ndarray:
@@ -292,6 +305,16 @@ HOUSE_RANGE = {
 }
 
 
+# The night stage's light box: lifted navy blacks, warm-cream (not paper-white) highlights, cool overall
+# (a navy night is legitimately b* < 0) but never blue-cold, and colour concentrated in the one amber accent.
+NIGHT_RANGE = {
+    "black_L": (6.0, 16.0),
+    "white_L": (80.0, 95.0),   # low-key: the lamp is the brightest thing; below ~80 the plate reads muddy
+    "chroma": (6.0, 22.0),
+    "warmth": (-9.0, 8.0),
+}
+
+
 def look_stats(bgr: np.ndarray) -> dict:
     lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
     L = lab[..., 0] * 100 / 255
@@ -312,6 +335,14 @@ def look_report(bgr: np.ndarray, house: dict | None = None) -> dict:
     return {"stats": {k: round(v, 1) for k, v in st.items()}, "off": off, "ok": not off}
 
 
+def treat_illustration(bgr: np.ndarray, spec, *, seed: int = 7) -> tuple[np.ndarray, dict]:
+    """A house illustration plate (a StyleCard's `illustration` spec): its treatment preset, then QC against its
+    own look range. Returns (graded BGR, look_report); a plate that fails is regenerated, not graded harder."""
+    out = treat(bgr, spec.treatment, seed=seed)
+    rng = {k: tuple(v) for k, v in (spec.look_range or {}).items()} or None
+    return out, look_report(out, rng)
+
+
 def treat_file(src: Path, dest: Path, preset: str = "photo", *, kind: str = "auto", trim: bool = False,
                seed: int = 7, tilt: float = 0.0) -> Path:
     img = cv2.imread(str(src))
@@ -323,5 +354,6 @@ def treat_file(src: Path, dest: Path, preset: str = "photo", *, kind: str = "aut
     return dest
 
 
-__all__ = ["Grade", "balanced", "PRESETS", "PHOTO", "VIDEO", "DOCUMENT", "ARCHIVE", "GENERATED", "SPATIAL", "treat", "mount",
-           "finish_spatial", "ffmpeg_filter", "lut_apply", "push_plan", "look_stats", "look_report", "treat_file"]
+__all__ = ["Grade", "balanced", "PRESETS", "PHOTO", "VIDEO", "DOCUMENT", "ARCHIVE", "GENERATED", "STAGE", "STAGE_MONO", "SPATIAL", "treat", "mount",
+           "finish_spatial", "ffmpeg_filter", "lut_apply", "push_plan", "look_stats", "look_report", "treat_file",
+           "NIGHT", "NIGHT_RANGE", "treat_illustration"]

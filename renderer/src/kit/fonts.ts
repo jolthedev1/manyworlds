@@ -13,9 +13,12 @@ const FILES: Record<string, number[]> = {
   Gelasio: [400, 500, 700],
   Fraunces: [400, 600, 700, 800, 900],
   'Archivo Narrow': [500, 600, 700],
+  // v2.5 Stage: heavy condensed for names and name walls
+  Oswald: [500, 600, 700],
 };
 // Italic cuts we vendor (v2.1: editor's annotations in Fraunces italic).
-const ITALIC: Record<string, number[]> = {Fraunces: [400, 600, 700]};
+const ITALIC: Record<string, number[]> = {Fraunces: [400, 600, 700], 'Playfair Display': [400, 500, 700]};
+// (v2.5 Stage: Playfair Display italic is the sub-line voice)
 // System families absent from the render machine, served by a metric-compatible OFL twin.
 const ALIASES: Record<string, string> = {Georgia: 'Gelasio'};
 

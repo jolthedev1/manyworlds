@@ -11,6 +11,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from .channel import Brand, Palette, Typography
+from .stage import RenderStage
 
 
 class RenderCamera(BaseModel):
@@ -150,4 +151,6 @@ class RenderPlan(BaseModel):
     graphics: RenderGraphics = Field(default_factory=RenderGraphics, description="v1.2: graphics treatment")
     texture: RenderTexture = Field(default_factory=RenderTexture)
     brand: Brand | None = Field(None, description="v1.9: channel identity kit (paper cards, pen marks, corner mark)")
+    stage: RenderStage | None = Field(None, description="v2.5: the Stage scene grammar (dark stage, one accent, "
+                                      "chapter tag, channel bug); None = the paper/neutral look as before")
     audio: list[RenderAudio] = Field(default_factory=list, description="usually one pre-mixed track")

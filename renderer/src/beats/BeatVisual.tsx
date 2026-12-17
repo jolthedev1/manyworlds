@@ -4,7 +4,7 @@ import {KitGraphic} from '../kit';
 import {ProvenanceTag} from '../kit/Provenance';
 import {alpha, luminance, resolveSrc} from '../kit/common';
 import {BeatContextProvider, useSync} from '../kit/sync';
-import {PaperTheme, useTheme} from '../kit/theme';
+import {PaperTheme, StageTheme, useTheme} from '../kit/theme';
 import {RenderBackdrop, RenderBeat} from '../types';
 import {CameraMove, StillDrift} from './Camera';
 
@@ -78,6 +78,12 @@ const HitPunch: React.FC<{children: React.ReactNode}> = ({children}) => {
   );
 };
 
+/** v2.5: the Stage wins over the paper page when the plan has one. */
+const StageOrPaper: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const {stage} = useTheme();
+  return stage && stage.charts ? <StageTheme>{children}</StageTheme> : <PaperTheme>{children}</PaperTheme>;
+};
+
 /** The picture of a beat (no overlays): image, video or kit graphic (optionally over a backdrop). */
 export const BeatVisual: React.FC<{beat: RenderBeat}> = ({beat}) => {
   const {texture} = useTheme();
@@ -93,10 +99,11 @@ export const BeatVisual: React.FC<{beat: RenderBeat}> = ({beat}) => {
         {backdrop ? (
           <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
         ) : (
-          // v1.9: a full-screen graphic sits on the brand's page (a no-op without a paper brand)
-          <PaperTheme>
+          // v1.9: a full-screen graphic sits on the brand's page (a no-op without a paper brand);
+          // v2.5: with a plan stage it sits on the Stage instead (a no-op without one)
+          <StageOrPaper>
             <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
-          </PaperTheme>
+          </StageOrPaper>
         )}
         <ProvenanceTag provenance={beat.graphic.provenance} />
       </AbsoluteFill>

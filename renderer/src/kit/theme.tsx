@@ -1,6 +1,7 @@
 import React, {createContext, useContext} from 'react';
 import {useVideoConfig} from 'remotion';
 import {DEFAULT_PALETTE, DEFAULT_TYPOGRAPHY, Palette, RenderBrand, RenderGraphics, RenderTexture, Typography} from '../types';
+import {DEFAULT_STAGE, StageTokens} from './stage/tokens';
 
 /** v1.2 graphics treatment as multipliers on the kit's authored values (1 = kit default). */
 export type GraphicsScale = {line: number; radius: number; labels: boolean};
@@ -28,6 +29,10 @@ type ThemeValue = {
   brand: RenderBrand | null;
   /** True inside a full-screen graphic drawn on the brand's paper card. */
   paper: boolean;
+  /** v2.5 the plan's Stage tokens, or null (no stage: paper/neutral kit as before). */
+  stage: StageTokens | null;
+  /** v2.5 true inside a full-screen graphic drawn on the Stage. */
+  onStage: boolean;
 };
 
 const ThemeContext = createContext<ThemeValue>({
@@ -38,6 +43,8 @@ const ThemeContext = createContext<ThemeValue>({
   g: DEFAULT_G,
   brand: null,
   paper: false,
+  stage: null,
+  onStage: false,
 });
 
 export const ThemeProvider: React.FC<{
@@ -48,8 +55,9 @@ export const ThemeProvider: React.FC<{
   texture?: ResolvedTexture | null;
   graphics?: RenderGraphics | null;
   brand?: RenderBrand | null;
+  stage?: StageTokens | null;
   children: React.ReactNode;
-}> = ({palette, typography, captionSafe = false, texture = null, graphics = null, brand = null, children}) => {
+}> = ({palette, typography, captionSafe = false, texture = null, graphics = null, brand = null, stage = null, children}) => {
   const value: ThemeValue = {
     palette: {...DEFAULT_PALETTE, ...(palette ?? {})},
     type: {...DEFAULT_TYPOGRAPHY, ...(typography ?? {})},
@@ -58,6 +66,8 @@ export const ThemeProvider: React.FC<{
     g: resolveGraphics(graphics),
     brand: brand ?? null,
     paper: false,
+    stage: stage ?? null,
+    onStage: false,
   };
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
@@ -119,6 +129,49 @@ export const PaperTheme: React.FC<{children: React.ReactNode}> = ({children}) =>
       muted: c.muted,
       accent: pen,
       negative: pen,
+    },
+  };
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+};
+
+/** v2.5: the Stage tokens in effect (the plan's, else the house defaults). */
+export const useStage = (): StageTokens => useContext(ThemeContext).stage ?? DEFAULT_STAGE;
+
+/**
+ * v2.5 Stage: a full-screen graphic sits on the Stage. The palette and type are re-pointed to the Stage
+ * tokens (background = ink navy, text = paper cream, accent = the one accent; heading/numeric = the display
+ * face, body/label = tracked label sans) so every existing kit component (charts, cards) follows without
+ * knowing about the stage, and `Backdrop` draws the Stage instead of a flat or paper ground.
+ * `force` puts a Stage component on the stage even when the plan has no `stage` (house defaults).
+ */
+export const StageTheme: React.FC<{children: React.ReactNode; force?: boolean}> = ({children, force = false}) => {
+  const ctx = useContext(ThemeContext);
+  if (!force && (!ctx.stage || !ctx.stage.charts)) return <>{children}</>;
+  if (ctx.onStage) return <>{children}</>;
+  const st = ctx.stage ?? DEFAULT_STAGE;
+  const value: ThemeValue = {
+    ...ctx,
+    paper: false,
+    onStage: true,
+    stage: st,
+    palette: {
+      ...ctx.palette,
+      background: st.base,
+      surface: st.lift,
+      text: st.secondary,
+      muted: st.muted,
+      accent: st.accent,
+      accent_2: st.secondary,
+      negative: st.accent,
+    },
+    type: {
+      ...ctx.type,
+      heading: st.display,
+      body: st.label,
+      numeric: st.display,
+      heading_weight: 400,
+      heading_tracking: '-0.01em',
+      label: st.label,
     },
   };
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

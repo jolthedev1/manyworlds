@@ -16,10 +16,20 @@ export const KIT_COMPONENTS = [
   'headline', 'document', 'news_card', 'ticker', 'route_map', 'lower_third', 'number_callout',
   // v2: Manim-rendered mechanism clip (props.clip)
   'mechanism',
+  // v2.5 Stage
+  'hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate',
 ];
 
 const SYNC_EVENTS = ['land', 'highlight', 'reveal', 'hit'];
-const MEDIA_PROP_KEYS = ['background_src', 'map_src', 'clip'];
+const MEDIA_PROP_KEYS = ['background_src', 'map_src', 'clip', 'src', 'thumb_src'];
+
+/** v2.5: media nested in Stage props (roster people, a name wall's portrait). */
+function nestedMedia(props) {
+  const out = [];
+  for (const p of Array.isArray(props?.people) ? props.people : []) if (p?.src) out.push(p.src);
+  if (props?.portrait?.src) out.push(props.portrait.src);
+  return out;
+}
 
 /** Parse `positional... --flag value --bool` style args. */
 export function parseArgs(argv) {
@@ -55,6 +65,7 @@ export function loadPlan(planPath, publicDir) {
       const c = b.graphic?.component;
       if (!KIT_COMPONENTS.includes(c)) errors.push(`beat ${b.id}: unknown graphic component ${JSON.stringify(c)}`);
       for (const k of MEDIA_PROP_KEYS) if (b.graphic?.props?.[k]) media.push([b.id, b.graphic.props[k]]);
+      for (const src of nestedMedia(b.graphic?.props)) media.push([b.id, src]);
       if (b.backdrop) {
         if (!['image', 'video'].includes(b.backdrop.kind)) errors.push(`beat ${b.id}: backdrop.kind must be image|video`);
         if (!b.backdrop.src) errors.push(`beat ${b.id}: backdrop without src`);

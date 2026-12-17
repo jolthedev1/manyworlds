@@ -641,7 +641,10 @@ def ink_share(img: np.ndarray) -> float:
     return float(ink_mask(img).mean())
 
 
-CARD_COMPONENTS = {"big_number", "title_card", "quote", "number_callout", "lower_third", "ticker"}
+CARD_COMPONENTS = {"big_number", "title_card", "quote", "number_callout", "lower_third", "ticker", "hero_number"}
+# v2.5 Stage scenes place objects (portraits, prints, a quote, a name wall, a plate) on the stage: they are not
+# charts, so the chart-body fill rule does not apply; their labels are the stage's tracked caps (chrome class).
+STAGE_OBJECT_SCENES = {"portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall", "illustration_plate"}
 BODY_MIN = 0.25         # chart body (title, kicker and source line removed) must cover >= 25% of the frame
 HERO_MIN_PX = 160       # a big-number card's number must stand >= 160 px (box height at 1080p)
 TEXT_MAJOR_PX = 30      # essential text: OCR box height at 1080p (glyph cap height is ~0.7 of it)
@@ -794,16 +797,17 @@ def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding
     if comp in CARD_COMPONENTS:
         # OCR misses display numerals (~470 px); the tallest glyph-like ink blob stands in for them
         hero = max(metrics["hero_px"], metrics.get("hero_ink_px", 0))
-        if comp == "big_number" and hero and hero < HERO_MIN_PX:
+        if comp in ("big_number", "hero_number") and hero and hero < HERO_MIN_PX:
             out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the number stands {hero:.0f}px, "
                                f"under {HERO_MIN_PX}px", "set the number larger; it is the whole card", "major", bid))
-    elif comp not in ("route_map", "map") and metrics["body_share"] < BODY_MIN:
+    elif comp not in ("route_map", "map") and comp not in STAGE_OBJECT_SCENES and metrics["body_share"] < BODY_MIN:
         out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the chart body covers {metrics['body_share']:.0%} of "
                            f"the frame (title and source excluded); the rest is empty paper",
                            "scale the diagram up to fill the safe area (>= 45% bbox), or give it more data / a "
                            "picture panel", "major", bid, {"body_share": metrics["body_share"]}))
-    if metrics["min_text_px"] and metrics["min_text_px"] < TEXT_MINOR_PX:
-        sev = "major" if metrics["min_text_px"] < TEXT_MAJOR_PX else "minor"
+    stage_obj = comp in STAGE_OBJECT_SCENES
+    if metrics["min_text_px"] and metrics["min_text_px"] < (CHROME_MIN_PX if stage_obj else TEXT_MINOR_PX):
+        sev = "minor" if stage_obj or metrics["min_text_px"] >= TEXT_MAJOR_PX else "major"
         out.append(Finding("legibility", t, f"{bid} ({comp}): smallest label is {metrics['min_text_px']:.0f}px high at "
                            f"1080p ({', '.join(repr(s) for s in metrics['small_text'][:3])})",
                            f"labels >= {TEXT_MINOR_PX}px box (~26px cap height); phones shrink 1080p ~3x", sev, bid,
