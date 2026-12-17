@@ -1,0 +1,9 @@
+- Hook tightened to land near 0:30: trimmed the first paragraph and moved the viewer's stake into a shorter line, which pays the 'two IOUs' promise faster.
+- Split the 52-word MPH 'full discretion' run so no spoken sentence of ours runs past about thirty words. The quote stays verbatim but is introduced on its own.
+- Broke the three sentences in a row starting with 'The' in the waterfall and repaid paragraphs.
+- Act 1 had 143 seconds with no turn or loop. Added a small loop [[open:L7]] at the breakage line about who keeps the uncollected miles, paid off at the Act 1 button so the loop opens and closes within the act. Wording only, no new facts.
+- Spread figures: in Act 1 cut the duplicate 'almost exactly what the program took in' figure line to an unspoken comparison, and moved rollforward numbers onto the screen. The figure cluster in Act 5 now has a beat of silence between numbers.
+- Voice: replaced explainer phrasing ('Here it is, slowly', 'Which leaves a fair question', 'Back in July') with narrator lines. Added dry wit: the Cayman company owning 'Premier', the airline guaranteeing itself a profit, 'nimbly' doing work, and a dull-reasons beat.
+- Earned opinion added once: 'It's a beautiful loan. I mean that.' This sets up the fair hearing.
+- Kept the best lines as they were: napkin vs cage, 'rents its own name', 'paid for in fifth place', the ending.
+- Removed a second 'not X, it's Y' cadence ('It's a printing press...') to keep contrastive negation to one.

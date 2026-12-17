@@ -1,0 +1,155 @@
+{
+ "candidates": [
+  "# ACT 1: Two IOUs\n\n{{Frame 0: a term sheet slides across the document desk and the highlighter crosses 'swept daily into a segregated collection account' word by word as it is spoken. Three-note muted piano motif. No title card.}} In the summer of twenty twenty, United Airlines owed money to two very different creditors. Its banks, led by Goldman Sachs, Barclays and Morgan Stanley, got a sentence. Every dollar the frequent flyer program took in would be “swept daily into a segregated collection account,” with them first in line. {{A steel cage clicks shut around a paper slip on the left of the desk.}}\n\n{{A second slide lands on the right. One quick highlighter stroke across 'full discretion'. A cocktail-napkin IOU beside it.}} The second creditor was more than a hundred million people. They got two words. “Full discretion.” [[open:L1]] If your miles are a debt the airline owes you, why did the banks get the cage, and you get the napkin?\n\n{{The napkin turns over to show the ledger line 'Frequent flyer deferred revenue'.}} If you have miles, you're holding a corner of it. And of the two, the napkin is the one still on the table.",
+  "# ACT 1: Two IOUs\n\n{{Frame 0: the June 2020 term sheet slides across the document desk; the highlighter crosses 'swept daily into a segregated collection account' word by word as it is spoken. Three-note muted piano motif. No title card.}} \"Swept daily into a segregated collection account.\" That is the sentence United Airlines wrote for its banks in June twenty twenty. Every dollar MileagePlus took in, gathered up each day, with Goldman Sachs, Barclays and Morgan Stanley first in line. {{A steel cage clicks shut around a paper slip on the left of the desk.}}\n\n{{A second page lands on the right. One quick highlighter stroke across 'full discretion'. A cocktail-napkin IOU beside it.}} The same pitch had a line about the other creditor, the hundred million members. \"Full discretion.\" [[open:L1]] Your miles are a debt the airline owes you, so why did the banks get the cage, and you get the napkin?\n\n{{The napkin turns over to show the ledger line 'Frequent flyer deferred revenue'.}} If you have miles, you're holding a corner of it. And the napkin is the one still on the table.",
+  "# ACT 1: Two IOUs\n\n{{Frame 0: a MileagePlus statement slides onto the document desk, the balance highlighted, then a term sheet slides on top of it. Three-note muted piano motif. No title card.}} You have some United miles. In the summer of twenty twenty, so did more than a hundred million other people, and United owed every one of you. It also owed its banks. {{The highlighter crosses 'swept daily into a segregated collection account'. A steel cage clicks shut around a paper slip on the left.}} The banks got a sentence: every dollar the program took in, \"swept daily into a segregated collection account,\" with them paid first.\n\n{{A second slide lands on the right. One highlighter stroke across 'full discretion'. A cocktail-napkin IOU beside it.}} You got two words. \"Full discretion.\" [[open:L1]] Same debtor, same summer, so why did the banks get the cage, and you get the napkin?\n\n{{The napkin turns over to show the ledger line 'Frequent flyer deferred revenue'.}} The banks have since been paid off. The napkin is still on the table.",
+  "# ACT 1: Two IOUs\n\n{{Frame 0: a term sheet slides across the document desk; the highlighter crosses 'swept daily into a segregated collection account' as it is spoken. Three-note muted piano motif. No title card.}} In June twenty twenty, United Airlines made two promises about the same money. To its banks, led by Goldman Sachs, it promised that program cash would be \"swept daily into a segregated collection account.\" Every day. Lenders first. {{A steel cage clicks shut around a paper slip on the left.}}\n\n{{A second slide lands on the right; one stroke across 'full discretion'. A cocktail napkin beside it.}} To the hundred million people holding its miles, it promised \"full discretion.\" Which is a promise, technically. [[open:L1]] If your miles are a debt, why did the banks get the cage, and you get the napkin?\n\n{{The napkin turns over to show the ledger line 'Frequent flyer deferred revenue'.}} If you have miles, you're holding a corner of it. And the napkin outlasted the cage."
+ ],
+ "lenses": [
+  "current",
+  "the document read like a confession",
+  "the viewer in the seat",
+  "the quiet understated line"
+ ],
+ "votes": [
+  {
+   "persona": 0,
+   "perm": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "ranking": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "keep": {
+    "3": 0.6,
+    "1": 0.55,
+    "0": 0.66,
+    "2": 0.7
+   },
+   "why": "Dana is a nurse with no finance background, and she hears this, not reads it. Candidate 4 opens with 'You have some United miles', which puts her in the story right away, and then it explains the banks vs. you contrast in plain terms. 'Banks have since been paid off' is a small payoff that adds some curiosity. Candidate 3 sets up two creditors clearly ('two very different creditors', 'a sentence' vs 'two words'), which is easy to follow, but it lists three banks, which is a bit of name fog. Candidate 2 starts on the quote cold and lists three banks, so it's harder to picture. Candidate 1 is the leanest but 'Lenders first' and 'Which is a promise, technically' feel a bit smug and slightly template-y. The cage and napkin metaphor shows up in all of them and matches the thumbnail. The closing line of Candidate 1 ('the napkin outlasted the cage') is a nice twist but arrives without setup. Overall 4 > 3 > 1 > 2."
+  },
+  {
+   "persona": 1,
+   "perm": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "ranking": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "keep": {
+    "0": 0.85,
+    "2": 0.6,
+    "3": 0.75,
+    "1": 0.65
+   },
+   "why": "I already know airlines run credit card financing schemes from Wendover, but framing it as debt seniority—daily cash sweep versus 'full discretion'—is a sharp, granular angle that immediately catches my attention. Candidate 1 nails the hook cleanly by contrasting the two creditors with distinct language and lands the visual metaphor from the thumbnail effectively. Candidate 2 starts with generic second-person throat-clearing ('You have some United miles') which feels like classic YouTube padding (TEMPLATE). Candidate 3 is solid and punchy with 'Which is a promise, technically', but 'the napkin outlasted the cage' sounds slightly clunkier than Candidate 1's transition. Candidate 4 starts mid-quote without context, causing a micro-stumble at 1.5x speed."
+  },
+  {
+   "persona": 2,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ranking": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "keep": {
+    "0": 0.87,
+    "1": 0.8,
+    "2": 0.72,
+    "3": 0.66
+   },
+   "why": "Candidate 1 feels the most natural and specific: it sets up the two creditors cleanly, gives the contrast, and the last line lands. Candidate 4 is close, but the “which is a promise, technically” bit feels a little writerly. Candidate 3 is understandable, but it gives away a bit too much too soon and sounds more generic. Candidate 2 is punchy, but opening with the quote alone feels slightly clipped and less sticky than the others."
+  },
+  {
+   "persona": 3,
+   "perm": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "ranking": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "keep": {
+    "3": 0.6,
+    "2": 0.68,
+    "1": 0.55,
+    "0": 0.62
+   },
+   "why": "All four share the same hook: banks get a cage, flyers get a napkin. I want people and consequences. Candidate 2 puts me in it directly (you have miles, a hundred million others), then gives the banks and flyers a clean contrast and ends on the banks being paid off, which is a consequence and a small open question. Candidate 4 is clear and well structured, with the two creditors named up front, but it's a bit more setup and repeats the 'corner of it' line, which is a slightly stock phrase. Candidate 1 is compressed, and 'Lenders first' plus the 'technically' aside feels a bit smug. Candidate 3 opens on a bare quote with no scene, then lists three banks, which is a little name-heavy, and it recycles the same 'corner of it' closer. The napkin metaphor gets repeated and a bit cute in all of them. Mild TEMPLATE risk from 'If you have miles, you're holding a corner of it.'"
+  },
+  {
+   "persona": 4,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ranking": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "keep": {
+    "0": 0.65,
+    "1": 0.4,
+    "2": 0.8,
+    "3": 0.55
+   },
+   "why": "Candidate 3 hooks me instantly by addressing me ('You have some United miles') and clearly contrasting 'you' with 'the banks', connecting directly to the thumbnail's cage vs napkin visual. Candidate 1 is second best because the narrative contrast is clean, though opening on corporate names is slightly slower. Candidate 4 has a fun punchy snark ('Which is a promise, technically'), but takes a beat longer to establish stakes. Candidate 2 starts with a dry chunk of corporate finance jargon as the very first sentence, which almost made me swipe immediately (SLOW / NUMBER_FOG)."
+  },
+  {
+   "persona": 5,
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "ranking": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "keep": {
+    "0": 0.78,
+    "2": 0.74,
+    "1": 0.7,
+    "3": 0.66
+   },
+   "why": "1 is the strongest: clear contrast, sharp setup, and it makes the mileage debt feel personal fast. 4 is close, but the 'which is a promise, technically' line feels a little snarky and less clean. 2 is fine and probably the clearest for a broad audience, but it repeats the same idea a bit more. 3 starts with the bank clause quote, which is accurate, but it takes a little longer to orient and feels less immediate than the others."
+  }
+ ],
+ "scores": [
+  0.776,
+  0.365,
+  0.691,
+  0.582
+ ],
+ "winner": 0
+}

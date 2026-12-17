@@ -1,0 +1,54 @@
+{
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "old",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "old",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new"
+   },
+   "retention_new": 0.42,
+   "retention_old": 0.68,
+   "reasoning": "Script 1 is the stronger piece of reporting: richer structure, sharper moral tension, better source caveats, and a more original central metaphor around the banks getting the cage while members get “full discretion.” It gives viewers a deeper takeaway about why the loans were safe: not just because loyalty programs throw off cash, but because member claims are repriced while lender claims are protected. But as a spoken YouTube script it is long, dense, and quote-heavy. Many viewers will admire it, but fewer will stay through all the waterfalls, covenants, SPVs, and repeated cage/napkin turns. Script 2 is much cleaner for the ear. It has a fast hook, clear stakes, memorable lines, and enough numbers to feel substantial without bogging down. It loses some nuance and trust-building compared with Script 1, but it is more likely to be watched to the end and understood by a broad audience. Overall, Script 2 is the better YouTube narration, while Script 1 is the better investigative essay."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "old",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "old",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "tie"
+   },
+   "retention_new": 0.385,
+   "retention_old": 0.62,
+   "reasoning": "Script 2 opens with a phenomenal, concrete hook that instantly establishes the immense hidden value of frequent flyer programs, driving immediate curiosity. It distills complex financial mechanics into tight, punchy concepts ('A central bank, with a drinks cart') and maintains relentless momentum. Script 1 is beautifully written and builds a more profound narrative about the contrast between the banks' ironclad rights and the members' completely flexible 'napkin', but its pacing is slower and the opening is a bit abstract for the ear. When judged strictly on value per minute, Script 2 delivers an unbroken series of 'aha' moments with zero filler, making it exceptionally optimized for audio comprehension and mass retention. However, Script 1 provides a deeper and more original final takeaway regarding how members subsidize the risk."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "old",
+   "confidence": "medium",
+   "criteria": {
+    "entertaining": "old",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new"
+   },
+   "retention_new": 0.36,
+   "retention_old": 0.61,
+   "reasoning": "Heard back to back, Script 1 is a clean four-beat listen: a valuation shock, three reasons a lender would bite, the bankruptcy cage, then the copycats and the leftover member liability. The sentences are short, the paradox (flying down, program cash up) re-hooks the middle, and the close lands. Script 2 has the better idea—banks negotiated a cage, members were described on a napkin that still says full discretion, and the loan was safer because the program can reprice the member—but it is written to be read. Breakage is said twice in a row, then Cayman entities, liens, waterfalls, and source caveats pile up until the ear loses the thread before the payoff. Per minute, 1 is more fun and far clearer; 2 is more original, more careful about what the filings do and do not show, and leaves a stickier personal takeaway if you finish. More viewers will actually finish, enjoy, and leave with a real point from 1. End retention reflects that: a tight ~4 minutes holds most of a curious audience; a dense ~12 minutes sheds them in the prospectus middle."
+  }
+ ],
+ "wins_new": 0,
+ "wins_old": 3
+}

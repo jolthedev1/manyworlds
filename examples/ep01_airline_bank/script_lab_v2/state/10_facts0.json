@@ -1,0 +1,764 @@
+{
+ "claims": [
+  {
+   "sentence": 0,
+   "claim": "In summer 2020, United had two kinds of creditor: lenders and members.",
+   "status": "inference",
+   "source": "1.2: \"Closing: July 2, 2020\"; 7: frequent flyer deferred revenue",
+   "note": "The loan dates fit summer 2020. Calling members 'creditors' is a framing built on miles being a deferred-revenue liability. Reasonable, and the script signals it as framing.",
+   "fix": ""
+  },
+  {
+   "sentence": 1,
+   "claim": "The banks were led by Goldman Sachs, Barclays and Morgan Stanley.",
+   "status": "supported",
+   "source": "1c: \"The commitment came from Goldman Sachs, Barclays and Morgan Stanley\"",
+   "note": "They were also the Joint Lead Arrangers.",
+   "fix": ""
+  },
+  {
+   "sentence": 2,
+   "claim": "All program revenue was swept daily into a segregated collection account, with the lenders paid first.",
+   "status": "supported",
+   "source": "1.3: all MPH revenue is \"swept daily into a segregated collection account\". Lenders are paid before any money goes back to MPH.",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 3,
+   "claim": "The program had more than one hundred million members.",
+   "status": "supported",
+   "source": "8: \"100+ million members\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 5,
+   "claim": "Members got the words \"full discretion\".",
+   "status": "inference",
+   "source": "Part 2 presentation: \"MPH has full discretion to use various levers...\"",
+   "note": "The phrase comes from the lender deck, not from anything given to members. Sentence 89 discloses this later. The quote itself is verbatim.",
+   "fix": ""
+  },
+  {
+   "sentence": 7,
+   "claim": "The discretion still exists today.",
+   "status": "inference",
+   "source": "",
+   "note": "The dossier does not show current member terms. Sentence 88 concedes this.",
+   "fix": ""
+  },
+  {
+   "sentence": 9,
+   "claim": "At end-2019, frequent flyer deferred revenue was about $5.3B.",
+   "status": "supported",
+   "source": "7: \"$5.276B at Dec 31, 2019\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 10,
+   "claim": "Deferred revenue means the cash has been received and the service not yet delivered.",
+   "status": "inference",
+   "source": "",
+   "note": "A general accounting definition, not stated in the dossier. Harmless.",
+   "fix": ""
+  },
+  {
+   "sentence": 11,
+   "claim": "Somebody paid for every mile.",
+   "status": "inference",
+   "source": "Part 2: \"Generates cash flow from the sale of miles to United and third party partners\"",
+   "note": "Miles are sold to United and to partners. The dossier does not address promotional or bonus miles, so 'every' is not confirmed.",
+   "fix": ""
+  },
+  {
+   "sentence": 12,
+   "claim": "The bank behind a United card buys miles from the program with real money.",
+   "status": "supported",
+   "source": "Part 2: \"Partner buys 15K miles at $0.02 per mile\"; \"Chase / Visa co-brand agreements\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 13,
+   "claim": "In 2019, partners, mostly Chase, paid about $3.8B for miles.",
+   "status": "supported",
+   "source": "4: \"$3.80B (71%) came from third parties, mainly the Chase co-brand card\"",
+   "note": "Matches the safe-to-say wording.",
+   "fix": ""
+  },
+  {
+   "sentence": 14,
+   "claim": "The filing does not break out Chase alone.",
+   "status": "supported",
+   "source": "4: \"The presentation does not break out Chase alone.\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 15,
+   "claim": "The redemption cost comes later, and sometimes never.",
+   "status": "supported",
+   "source": "7: \"Percentage of miles earned not expected to be redeemed 14 %\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 16,
+   "claim": "In United's example, a partner buys a mile for two cents.",
+   "status": "supported",
+   "source": "4: illustrative, \"a partner buys miles at $0.02 each\"",
+   "note": "Correctly attributed to United's own example, which is labelled illustrative.",
+   "fix": ""
+  },
+  {
+   "sentence": 18,
+   "claim": "The program pays United one cent per mile for the seat.",
+   "status": "supported",
+   "source": "Part 2: \"MPH buys seat from United for $0.01 per mile\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 19,
+   "claim": "The slide calls it \"a fifty percent profit\".",
+   "status": "supported",
+   "source": "Part 2: \"$150 for a 50% profit\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 20,
+   "claim": "Spending lags earning, even in a good year.",
+   "status": "supported",
+   "source": "Part 2: \"Growth rate in miles issued exceeds growth in miles redeemed\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 21,
+   "claim": "The 2019 rollforward shows more miles awarded than redeemed.",
+   "status": "supported",
+   "source": "7: \"miles awarded $2,621M, travel miles redeemed $2,213M\"; Part 2 earn/burn ratio 123% for 2019",
+   "note": "The rollforward figures are dollar values and cover travel redemptions only. The earn/burn ratio confirms the claim.",
+   "fix": ""
+  },
+  {
+   "sentence": 22,
+   "claim": "The balance grew in 2019, a normal flying year.",
+   "status": "inference",
+   "source": "Part 2 MPH balance sheet: FF deferred revenue 5,843 (2018) to 6,161 (2019)",
+   "note": "These are MPH-entity figures, which the dossier says not to mix with the consolidated basis. No 2018 consolidated figure is given. Growth is implied by the earn/burn ratio. 'Every plane was flying' is rhetoric.",
+   "fix": ""
+  },
+  {
+   "sentence": 24,
+   "claim": "The 10-K line \"percentage of miles earned not expected to be redeemed\" is about one mile in seven.",
+   "status": "supported",
+   "source": "7: \"Percentage of miles earned not expected to be redeemed 14 %\"",
+   "note": "Fourteen percent is roughly one in seven (14.3%).",
+   "fix": ""
+  },
+  {
+   "sentence": 25,
+   "claim": "On the 2019 balance, about $700M is expected never to be collected.",
+   "status": "unsupported",
+   "source": "7: 14% breakage; $5.276B balance",
+   "note": "0.14 × 5.276 = $739M. But the 14% applies to miles earned, not to the deferred-revenue balance. The dossier gives no breakage dollar figure for the balance.",
+   "fix": "United expects roughly one in every seven miles it hands out never to be redeemed."
+  },
+  {
+   "sentence": 26,
+   "claim": "The accounting term is breakage, and it is a forecast.",
+   "status": "supported",
+   "source": "7: \"Breakage: ... (FY2019 10-K critical accounting estimates)\"",
+   "note": "It is listed as an estimate.",
+   "fix": ""
+  },
+  {
+   "sentence": 27,
+   "claim": "The debtor budgeted for a seventh of its debt to go unclaimed.",
+   "status": "inference",
+   "source": "7: 14% of miles earned",
+   "note": "Same base problem as sentence 25: the 14% is of miles earned, not of the debt. It is framed as 'picture', which signals an image rather than a fact.",
+   "fix": ""
+  },
+  {
+   "sentence": 28,
+   "claim": "That June, United sought a creditor who claims everything.",
+   "status": "contradicted",
+   "source": "1.1: commitment June 12, 2020; Part 2: \"Monthly fee equal to all revenues of MPH\"",
+   "note": "The preceding sentences discuss 2019, so 'That June' reads as June 2019. The deal was June 2020.",
+   "fix": "In June twenty twenty, this debtor went looking for a very different kind of creditor, one who claims everything."
+  },
+  {
+   "sentence": 29,
+   "claim": "Scott Kirby became CEO on May 20, 2020.",
+   "status": "supported",
+   "source": "1c: \"Scott Kirby became United's CEO on May 20, 2020\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 30,
+   "claim": "The airline was mostly parked.",
+   "status": "supported",
+   "source": "5: \"Q2 2020 revenue was down 87.1% on 87.8% less capacity\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 31,
+   "claim": "United was burning through about $40M of cash a day.",
+   "status": "supported",
+   "source": "5: \"Cash burn during the second quarter averaged $40 million a day\"",
+   "note": "'Burning through cash' is the permitted wording.",
+   "fix": ""
+  },
+  {
+   "sentence": 32,
+   "claim": "That is more than $1.5M an hour.",
+   "status": "derived",
+   "source": "5",
+   "note": "40M / 24 = 1.67M an hour.",
+   "fix": ""
+  },
+  {
+   "sentence": 33,
+   "claim": "Twenty-three days into his tenure, Goldman, Barclays and Morgan Stanley signed a commitment letter for billions.",
+   "status": "supported",
+   "source": "1c: \"commitment letter is dated June 12, 2020, twenty-three days into his tenure\"",
+   "note": "The $5.0B commitment was lent to United, not to Kirby; 'lend him' is loose phrasing.",
+   "fix": ""
+  },
+  {
+   "sentence": 35,
+   "claim": "The program was the one part of United that had a good spring.",
+   "status": "inference",
+   "source": "4: net cash flow \"up about 80%\"",
+   "note": "'The one part' is not stated. Rhetorical.",
+   "fix": ""
+  },
+  {
+   "sentence": 36,
+   "claim": "In April–May, miles earned on United flights fell about 97%.",
+   "status": "supported",
+   "source": "4: \"Miles earned on United are down ~97% for April and May combined\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 38,
+   "claim": "Over the same two months, the program's net cash flow rose about 80%.",
+   "status": "supported",
+   "source": "4: \"about $590M, up about 80% year over year\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 40,
+   "claim": "The currency had a decent quarter.",
+   "status": "inference",
+   "source": "",
+   "note": "Metaphor. The data covers two months, not a quarter.",
+   "fix": ""
+  },
+  {
+   "sentence": 42,
+   "claim": "People kept swiping cards at the supermarket, so partners kept buying miles.",
+   "status": "inference",
+   "source": "4: \"members are still engaging with United's third parties\"; Part 2: \"Cash collections ~$870 ~$455 ~(50%)\"",
+   "note": "Supermarkets are not in the dossier. Total cash collections roughly halved. 'Kept buying' is true in direction but should not imply that inflows held steady.",
+   "fix": ""
+  },
+  {
+   "sentence": 43,
+   "claim": "Redemptions collapsed.",
+   "status": "supported",
+   "source": "Part 2: \"~83% decline in miles redeemed\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 44,
+   "claim": "Cancelled award trips returned miles to members and cash from United to the program.",
+   "status": "supported",
+   "source": "Part 2: \"~126% increase in miles returned due to cancellations, resulting in cash flowing back to MPH from United\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 45,
+   "claim": "The business earns more when customers stay home.",
+   "status": "inference",
+   "source": "Part 2: net cash flow ~80% up; cash collections ~50% down",
+   "note": "Only net cash flow rose, over one two-month period. 'Earns more' overgeneralizes. Better: 'it had more cash left over'.",
+   "fix": ""
+  },
+  {
+   "sentence": 48,
+   "claim": "The borrower runs and prices the program and could in theory switch it off.",
+   "status": "inference",
+   "source": "Part 2: \"set at MPH's discretion\"",
+   "note": "A reasonable framing of the lender's risk.",
+   "fix": ""
+  },
+  {
+   "sentence": 51,
+   "claim": "MileagePlus rights, including brand and member data, went into a newly formed bankruptcy-remote Cayman SPV.",
+   "status": "supported",
+   "source": "1.3: \"newly-formed bankruptcy-remote-structured Cayman SPV to hold all IP collateral\"; \"including brands and member data\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 52,
+   "claim": "The Cayman company held the \"Premier\" trademark and licensed everything back for a monthly fee equal to all MPH revenues.",
+   "status": "supported",
+   "source": "Part 2: trademarks \"(e.g. 'MileagePlus', 'Premier' ...)\"; \"Monthly fee equal to all revenues of MPH\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 54,
+   "claim": "All program collections land in an account at JPMorgan Chase.",
+   "status": "supported",
+   "source": "Part 2: \"The MPH Revenue Account is in the name of MPH, established with JPMorgan Chase Bank, N.A.\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 55,
+   "claim": "The money is swept daily to Wilmington Trust, where lenders hold a first-priority lien.",
+   "status": "supported",
+   "source": "Part 2: \"swept on a daily basis to the Collection Account\"; \"established with Wilmington Trust ... perfected first-priority lien\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 58,
+   "claim": "Exit, termination or cancellation of the program is an event of default.",
+   "status": "supported",
+   "source": "1.3: \"Exit, termination or cancellation of the MileagePlus program\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 59,
+   "claim": "A covenant limits changes to the program, and United must keep at least $2B of liquidity.",
+   "status": "supported",
+   "source": "Part 2: \"limitations on changes to the MileagePlus program\"; \"minimum liquidity of at least $2bn\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 60,
+   "claim": "United may change the program within limits but may not shut it down.",
+   "status": "inference",
+   "source": "Part 2 covenants and events of default",
+   "note": "Signalled with 'in plain terms'. The covenant limits are subject to an MAE standard.",
+   "fix": ""
+  },
+  {
+   "sentence": 61,
+   "claim": "The deal grew before closing to $6.8B.",
+   "status": "supported",
+   "source": "1.2: \"upsized from a $5.0B committed term loan\"; \"$6.8 billion\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 63,
+   "claim": "The bonds paid 6.5% quarterly, out of the sweep.",
+   "status": "supported",
+   "source": "1.2: \"Notes: 6.50% fixed ... interest paid quarterly\"; waterfall \"Second, to pay interest\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 65,
+   "claim": "The program had more than 100 million members.",
+   "status": "supported",
+   "source": "8: \"100+ million members\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 67,
+   "claim": "By end-2020, the balance owed to members was about $6B.",
+   "status": "supported",
+   "source": "7: \"$5.975B at Dec 31, 2020\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 70,
+   "claim": "Verbatim \"full discretion\" quote from the lender deck; MPH is the program.",
+   "status": "supported",
+   "source": "Part 2: \"MPH has full discretion to use various levers to change both the awards offered to program members and the value of these awards, while the underlying award cost remains stable\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 71,
+   "claim": "The miles a seat costs you can move while the seat's cost to the program stays fixed.",
+   "status": "inference",
+   "source": "Part 2: \"Redemption rate fixed at $0.01 per mile\"; \"dynamic pricing engine ... set at MPH's discretion\"",
+   "note": "The 'full discretion' sentence sits under the heading 'Levers to Adjust Non-Air Redemption Expense'. Applying it to seats relies on the separate air-award pricing levers. Signalled as a translation, so acceptable.",
+   "fix": ""
+  },
+  {
+   "sentence": 73,
+   "claim": "The first lever is \"increasing or decreasing number of miles required for any award\"; there is also pricing by day of travel.",
+   "status": "supported",
+   "source": "Part 2: \"Redemption rate Increasing or decreasing number of miles required for any award\"; \"Day of travel\"",
+   "note": "The first lever appears in the non-air table and day of travel in the air table.",
+   "fix": ""
+  },
+  {
+   "sentence": 74,
+   "claim": "Different prices apply to different kinds of member.",
+   "status": "supported",
+   "source": "Part 2: \"Variable pricing and availability for different program status levels, cardholder status\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 75,
+   "claim": "More than a dozen triggers feed a dynamic pricing engine set at MPH's discretion; the lenders got limits on change.",
+   "status": "supported",
+   "source": "Part 2: \"More than a dozen pricing triggers and levers influence United's dynamic pricing engine for Air Awards, set at MPH's discretion\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 78,
+   "claim": "The key highlights page cites \"the ability to nimbly control redemption costs\".",
+   "status": "supported",
+   "source": "Part 2: \"with the ability to nimbly control redemption costs\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 79,
+   "claim": "Redemption costs are mainly the seats members get for miles.",
+   "status": "supported",
+   "source": "Part 2: \"Travel 97 %\" of redemptions; \"United 80 %\" of travel",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 81,
+   "claim": "The waterfall pays fees first, then interest and amortization, then the reserve account.",
+   "status": "supported",
+   "source": "Part 2: \"First, to pay the agents' fees ... Second, to pay interest and quarterly amortization ... Third, to fund the Reserve Account\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 82,
+   "claim": "If tests fail, part of what is left pays principal early.",
+   "status": "supported",
+   "source": "Part 2: \"Fourth, if an Early Amortization Event exists, 50% ... to pay outstanding principal\"; Peak DSCR test",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 83,
+   "claim": "The deck says debt service comes before funds are released for operating expenses and redemption costs.",
+   "status": "supported",
+   "source": "Part 2: \"debt service is paid out of gross cash collections before any funds are released to MPH for operating expenses and redemption costs\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 85,
+   "claim": "Part of the lenders' comfort was the program's freedom to reprice members' claims.",
+   "status": "inference",
+   "source": "Part 2 Key Highlights: \"ability to nimbly control redemption costs\"",
+   "note": "The deck pitched this to lenders. What actually reassured them is not stated. 'Part of' hedges it.",
+   "fix": ""
+  },
+  {
+   "sentence": 86,
+   "claim": "Award seats are paid for in fifth place.",
+   "status": "supported",
+   "source": "Part 2: \"Fifth, if no Early Amortization Event ... all remaining amounts will be remitted to the Co-Borrowers\"; \"Excess cash released to MPH to pay Opex & redemptions\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 88,
+   "claim": "Member terms are not in these filings.",
+   "status": "supported",
+   "source": "Dossier contains no member terms",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 92,
+   "claim": "Levers run both ways (peak up, off-peak down); the engine balances supply and demand.",
+   "status": "supported",
+   "source": "Part 2: \"Increasing award pricing for peak days, reducing for off-peak days\"; \"to balance award availability (supply) with demand\"",
+   "note": "The Tuesday example is illustrative.",
+   "fix": ""
+  },
+  {
+   "sentence": 95,
+   "claim": "Lenders are paid before the program every day.",
+   "status": "supported",
+   "source": "Part 2: daily sweep; waterfall",
+   "note": "Collections are swept daily, and debt service is trapped monthly and paid quarterly.",
+   "fix": ""
+  },
+  {
+   "sentence": 96,
+   "claim": "Partner prices are fixed by contract.",
+   "status": "supported",
+   "source": "Part 2: \"Purchase price per mile determined by partner contracts\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 97,
+   "claim": "The biggest cost is award seats; the exchange rate is the dial within reach.",
+   "status": "inference",
+   "source": "Part 2: opex ex-D&A $110M (2019); \"MPH has the ability to adjust price and influence redemption of miles\"",
+   "note": "Redemption cost is not given as a number, but it clearly dwarfs opex. The dial is an interpretation.",
+   "fix": ""
+  },
+  {
+   "sentence": 100,
+   "claim": "Under a twenty-year operating agreement, United buys miles from its own program.",
+   "status": "supported",
+   "source": "8: \"under a '20-year operating agreement'\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 101,
+   "claim": "The price guarantees a minimum 20% margin to a company United owns.",
+   "status": "supported",
+   "source": "8: \"minimum margin of 20%\"; Part 2: \"100% Ownership\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 104,
+   "claim": "In the last recession before this one, United revenue fell 19%, according to the deck.",
+   "status": "supported",
+   "source": "8: \"In the 2008–09 recession, 'United revenue declined 19%'\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 105,
+   "claim": "Program revenue barely moved.",
+   "status": "supported",
+   "source": "8: \"MPH revenue only declined 2%\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 106,
+   "claim": "Steadiness came partly from contracted income and costs on a dial.",
+   "status": "inference",
+   "source": "Part 2: partner contracts; pricing levers",
+   "note": "Interpretation, hedged with 'part of it'.",
+   "fix": ""
+  },
+  {
+   "sentence": 107,
+   "claim": "The airline holds a promise of a floor of cash.",
+   "status": "inference",
+   "source": "Part 2: \"Parent to maintain minimum liquidity of at least $2bn\"",
+   "note": "The $2B floor is an obligation United owes lenders, not a promise it holds. Consider rewording to 'the lenders their interest and a floor of cash'.",
+   "fix": ""
+  },
+  {
+   "sentence": 110,
+   "claim": "Delta came next, in September 2020, borrowing $9B against SkyMiles.",
+   "status": "supported",
+   "source": "3.1: \"gross proceeds of $9.0 billion\"; 8-K 2020-09-17",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 112,
+   "claim": "In H1 2020, Delta members redeemed 78% fewer miles.",
+   "status": "supported",
+   "source": "3.2: \"total miles redeemed in the first six months of 2020 declined by 78%\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 113,
+   "claim": "Cash from Amex barely moved over the same period.",
+   "status": "supported",
+   "source": "3.2: \"declined by less than 5% year over year to $1.9 billion\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 115,
+   "claim": "Everybody was still buying groceries.",
+   "status": "inference",
+   "source": "Delta 8-K: \"SkyMiles members continue to use co-brand cards\"",
+   "note": "Groceries are texture, not in the dossier.",
+   "fix": ""
+  },
+  {
+   "sentence": 116,
+   "claim": "American borrowed $10B against AAdvantage the following March.",
+   "status": "supported",
+   "source": "3.3: \"$10.0 billion\"; \"Closed March 24, 2021\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 118,
+   "claim": "Three airlines, three Cayman companies, about $26B in total.",
+   "status": "derived",
+   "source": "3.4; 1.3 MIPA Cayman; 3.1 SkyMiles IP Ltd. Cayman; 3.3 AAdvantage Loyalty IP Ltd. Cayman",
+   "note": "6.8 + 9.0 + 10.0 = 25.8.",
+   "fix": ""
+  },
+  {
+   "sentence": 119,
+   "claim": "Every loan had a maturity date.",
+   "status": "supported",
+   "source": "1.2 \"mature June 20, 2027\"; 3.1 due 2025/2028/2027; 3.3 due 2026/2029/2028",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 120,
+   "claim": "That July, Kirby said the quarter included \"completing the largest debt financing deal in aviation history\".",
+   "status": "contradicted",
+   "source": "Q2 2020 release, July 21, 2020: \"completing the largest debt financing deal in aviation history\"",
+   "note": "The quote is verbatim, but it dates from July 2020. The preceding sentence is about March 2021, so 'That July' reads as July 2021. Separately, per Flag K, the quote does not itself name the MileagePlus deal; 'this one' tying it to MileagePlus is an inference. Show the $6.8B bullet on screen.",
+   "fix": "In July twenty twenty, Scott Kirby told investors the quarter's work had included \"completing the largest debt financing deal in aviation history.\""
+  },
+  {
+   "sentence": 121,
+   "claim": "United prepaid the term loan first.",
+   "status": "supported",
+   "source": "1.5: \"The term loan ($1.80B outstanding) was prepaid in July 2024\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 122,
+   "claim": "The last notes were redeemed on July 7, 2025, well ahead of schedule.",
+   "status": "supported",
+   "source": "1.5: \"redeemed July 7, 2025\"; 1.2 \"mature June 20, 2027\"",
+   "note": "About two years early.",
+   "fix": ""
+  },
+  {
+   "sentence": 124,
+   "claim": "The FY2025 10-K says all MileagePlus-secured debt has been fully repaid.",
+   "status": "supported",
+   "source": "1.5: \"all indebtedness secured by the MileagePlus assets have been fully repaid.\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 124,
+   "claim": "The daily sweep stops.",
+   "status": "unsupported",
+   "source": "1c: \"it says nothing we have read about releasing the collateral\"",
+   "note": "The dossier does not say the sweep or account structure ended. This edges toward the collateral-release claim on the do-not-say list.",
+   "fix": "The debt is gone, and the calendar keeps going without it."
+  },
+  {
+   "sentence": 125,
+   "claim": "Nothing read says what happened to the collateral.",
+   "status": "supported",
+   "source": "1c: \"NEEDS SOURCE, DO NOT SAY: that member data stopped being collateral\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 129,
+   "claim": "Frequent flyer deferred revenue in the FY2025 report was about $7.8B.",
+   "status": "supported",
+   "source": "7: \"$7.777B at Dec 31, 2025\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 130,
+   "claim": "That is more than the banks ever lent against the program.",
+   "status": "derived",
+   "source": "7; 1.2",
+   "note": "7.777 > 6.8.",
+   "fix": ""
+  },
+  {
+   "sentence": 131,
+   "claim": "The secured creditor was paid first daily for about five years, then left.",
+   "status": "derived",
+   "source": "1.2 closing July 2, 2020; 1.5 July 7, 2025",
+   "note": "About five years.",
+   "fix": ""
+  },
+  {
+   "sentence": 132,
+   "claim": "The members' claim grew larger than the loan.",
+   "status": "derived",
+   "source": "7",
+   "note": "$5.276B (2019) to $7.777B (2025), which exceeds $6.8B.",
+   "fix": ""
+  },
+  {
+   "sentence": 133,
+   "claim": "That's why the bank got the cage.",
+   "status": "inference",
+   "source": "",
+   "note": "Causal editorial conclusion, signalled as argument.",
+   "fix": ""
+  },
+  {
+   "sentence": 137,
+   "claim": "A member's balance is a line on United's balance sheet.",
+   "status": "supported",
+   "source": "7: frequent flyer deferred revenue",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 138,
+   "claim": "United described the lever to lenders as a strength.",
+   "status": "supported",
+   "source": "Part 2 Key Highlights: \"with the ability to nimbly control redemption costs\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 139,
+   "claim": "The lenders have been repaid.",
+   "status": "supported",
+   "source": "1.5: \"fully repaid\"",
+   "note": "",
+   "fix": ""
+  },
+  {
+   "sentence": 140,
+   "claim": "The lever was never part of the loan, so it remains.",
+   "status": "inference",
+   "source": "Part 2: discretion described in the deck; covenant limited changes",
+   "note": "Interpretation. The dossier does not confirm current program terms.",
+   "fix": ""
+  },
+  {
+   "sentence": 141,
+   "claim": "The cage is empty, and members' terms still say \"full discretion\".",
+   "status": "inference",
+   "source": "",
+   "note": "'Full discretion' is lender-deck language, not member terms, and its current status is unknown. 'Cage is empty' must not be read as the collateral being released (see 1c).",
+   "fix": ""
+  }
+ ]
+}

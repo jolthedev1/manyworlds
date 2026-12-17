@@ -1,0 +1,418 @@
+{
+ "title": "Wall Street Got a Daily Sweep. Flyers Got 'Full Discretion.'",
+ "thumbnail": "Two IOUs on the document desk, side by side and readable at 168 px. On the left, a slip locked inside a small steel cage with a padlock. On the right, the same slip handwritten on a cocktail napkin. Text, in small sentence case: 'Same airline, different terms.' Series lock-up in the corner: the Line Item franchise mark with one highlighted ledger line, 'Frequent flyer deferred revenue'. No faces, no logos beyond the ledger line, and no words shared with the title.",
+ "runtime_minutes": 11.0,
+ "runtime_rationale": "There are seven genuine turns, and each one needs a document read and translated on screen: the liability line, the pandemic cash paradox, the lender's cage, 'full discretion', the waterfall midpoint, the program's own constraint, and the final balance. At 160 wpm, eleven minutes is about 1,760 words. That is enough room for two named sides (Kirby and the syndicate, the member), a fair hearing for dynamic pricing, and an industry beat. It clears the eight-minute mid-roll line without padding. At fourteen minutes the mechanism would start repeating and Marcus would leave. At nine, the program's argument gets cut, and Priya and Luis would call the piece one-sided. Five acts run two to two and a half minutes each. Mid-rolls sit at the act 2/3 seam (4:15) and the act 4/5 seam (8:30), both on buttons.",
+ "central_question": "If your unspent miles are a debt United owes you, why did you get so much less protection than the banks did?",
+ "narrator": "A former credit analyst who spent eight years reading other people's term sheets at 2 a.m. They read the June 2020 MileagePlus deck the way a lender would, admiringly, then turn it around and read it from the other chair. They think the deal is a clever, well-built loan with no villain in it, and that the real story is where each creditor stands in the queue. They give the program's dynamic-pricing argument its full weight before saying what it costs the other side. The humour is deadpan juxtaposition and euphemism translated into plain English: a Cayman company owning the word 'Premier', an airline guaranteeing itself a profit. They never joke at the member's expense and never tell anyone what to do with their miles.",
+ "characters": [
+  {
+   "name": "Scott Kirby, United's chief executive (from May 20, 2020)",
+   "kind": "person",
+   "want": "Liquidity fast, from an airline whose planes are mostly parked, without giving up control of the business.",
+   "obstacle_or_argument": "Cash is burning at about forty million dollars a day and revenue is down about eighty-seven percent. Lenders will only take the one asset still producing cash, and they want it caged. He calls the result 'the largest debt financing deal in aviation history' (flag K: show it next to the $6.8B MileagePlus bullet)."
+  },
+  {
+   "name": "The syndicate: Goldman Sachs (sole structuring agent), Barclays, Morgan Stanley, and later the noteholders",
+   "kind": "institution",
+   "want": "To be paid before anyone else, every day, whatever happens to the airline.",
+   "obstacle_or_argument": "Their argument is fair: they are lending billions in a pandemic to a business that could change its own product overnight. So they demand a bankruptcy-remote Cayman company, a daily sweep, first priority, default if the program is shut down, a two-billion-dollar liquidity floor, and limits on changes to the program."
+  },
+  {
+   "name": "Mileage Plus Holdings (the program)",
+   "kind": "institution",
+   "want": "Stable margins, and a story to lenders about why those margins can't break.",
+   "obstacle_or_argument": "It owes members billions in deferred revenue, but it controls the exchange rate. Its argument: the levers run both ways, with prices up on peak days and down off-peak, to 'balance award availability (supply) with demand'. Without a margin the program does not exist to honour anyone's miles. And it is boxed in too: United has to guarantee it a 20% margin for twenty years."
+  },
+  {
+   "name": "The member (the viewer, the red card)",
+   "kind": "viewer",
+   "want": "A seat at a price they can roughly predict, in exchange for miles already earned and already paid for by someone.",
+   "obstacle_or_argument": "Their claim sits on a liability line, but in the waterfall it ranks below debt service. The deck tells lenders the program has 'full discretion' over what the claim is worth. Honest aside: the member's own terms are not in these filings. We are reading what United told lenders about members."
+  },
+  {
+   "name": "Chase and the other partners (the green banknote)",
+   "kind": "institution",
+   "want": "Miles to hand to cardholders as rewards, bought at a contracted price.",
+   "obstacle_or_argument": "Partners paid about three point eight billion dollars for miles in 2019, mostly Chase (the Chase share is not broken out). They kept paying through the spring of 2020, which is why the program's cash rose while the planes sat."
+  },
+  {
+   "name": "The waterfall (the order of payment in the term sheet)",
+   "kind": "rule",
+   "want": "To decide who gets paid first out of every dollar the program collects.",
+   "obstacle_or_argument": "Fees first, interest and amortisation second, reserves third. Only then is excess cash 'released to MPH for operating expenses and redemption costs'. Your award seat is paid for downstream of the bank."
+  },
+  {
+   "name": "Delta and American",
+   "kind": "institution",
+   "want": "The same cage around their own programs.",
+   "obstacle_or_argument": "Delta borrowed nine billion in September 2020 and American ten billion in March 2021, about twenty-six billion across the three. This proves the structure was an industry template, not a one-off."
+  }
+ ],
+ "stakes": "For the protagonists: Kirby needs billions within weeks or the airline's options shrink, and the syndicate is putting up six point eight billion dollars against a program the borrower controls. For the viewer: the program has more than a hundred million members, so they are very likely the second creditor in this story. Their unspent balance sits in a pool of about seven point eight billion dollars owed to members at the end of 2025, more than the banks ever lent against the program. The deck sold the exchange rate on that balance to lenders as a strength.",
+ "turns": [
+  {
+   "id": "T1",
+   "at": "0:40",
+   "reveal": "The miles in the app are a debt on United's books: about five point three billion dollars of 'frequent flyer deferred revenue' at the end of 2019.",
+   "why_it_reframes": "The viewer walked in thinking of miles as a perk. The ledger says the airline was paid and still owes them. That makes the member a creditor, and the comparison with the banks becomes fair game."
+  },
+  {
+   "id": "T2",
+   "at": "2:35",
+   "reveal": "In April and May 2020, miles earned on United flights fell about ninety-seven percent, yet the program's net cash flow rose about eighty percent. Partners kept buying miles, members stopped redeeming, and cancelled awards sent cash back from United to the program.",
+   "why_it_reframes": "This is why lenders wanted the program and not the planes. It also plants the bomb under the table: this program does well when members don't spend."
+  },
+  {
+   "id": "T3",
+   "at": "3:50",
+   "reveal": "The cage. The rights move into a bankruptcy-remote Cayman company, revenue is swept daily, and lenders take first priority. 'Exit, termination or cancellation of the MileagePlus program' is an event of default, and a covenant puts 'limitations on changes to the MileagePlus program'.",
+   "why_it_reframes": "The party with written protection against the program being changed is the bank. That sets up the obvious next question: what does the member get?"
+  },
+  {
+   "id": "T4",
+   "at": "4:45",
+   "reveal": "The member's side of the same deck: 'MPH has full discretion to use various levers to change both the awards offered to program members and the value of these awards, while the underlying award cost remains stable.'",
+   "why_it_reframes": "The two creditors are on opposite terms in one document. One gets limits on change. The other is described as the thing that can be changed."
+  },
+  {
+   "id": "T5",
+   "at": "5:30",
+   "reveal": "Midpoint. The same deck lists 'the ability to nimbly control redemption costs' as a key highlight for lenders, and the waterfall pays debt service 'before any funds are released to MPH for operating expenses and redemption costs'.",
+   "why_it_reframes": "The viewer believed the two IOUs were separate stories. Now one creditor's safety is partly built out of the flexibility the program holds over the other. The member's seat is downstream of the bank."
+  },
+  {
+   "id": "T6",
+   "at": "7:00",
+   "reveal": "The program's fair hearing. The levers run both ways, with prices up on peak days and down off-peak. And the airline caged itself too: under a 20-year operating agreement, United must buy miles at a price guaranteeing its own subsidiary a 'minimum margin of 20%'.",
+   "why_it_reframes": "Nobody is a cartoon. Every party in the structure is locked into a margin promise. The one variable left floating is the exchange rate on the member's balance, and that is what makes the margin promise possible."
+  },
+  {
+   "id": "T7",
+   "at": "9:50",
+   "reveal": "The loan is gone: 'all indebtedness secured by the MileagePlus assets have been fully repaid', with the last notes redeemed July 7, 2025. But frequent flyer deferred revenue reached about seven point eight billion dollars at the end of 2025, more than the six point eight billion the banks ever lent.",
+   "why_it_reframes": "The secured creditor came and went in five years. The other creditor stayed, grew larger than the loan, and still holds the same terms."
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "question": "If unspent miles are a debt United owes you, why do you have so much less protection than the bank?",
+   "opens_at": "0:25",
+   "closes_at": "10:20"
+  },
+  {
+   "id": "L2",
+   "question": "Why would anyone lend billions against miles when the planes are parked?",
+   "opens_at": "2:05",
+   "closes_at": "2:45"
+  },
+  {
+   "id": "L3",
+   "question": "You are the lender: what stops United from changing or shutting the program after you've lent?",
+   "opens_at": "3:00",
+   "closes_at": "4:05"
+  },
+  {
+   "id": "L4",
+   "question": "What does the same document give the other creditor, the member?",
+   "opens_at": "4:15",
+   "closes_at": "5:45"
+  },
+  {
+   "id": "L5",
+   "question": "Is the program the villain, or does 'full discretion' have a real argument?",
+   "opens_at": "6:15",
+   "closes_at": "7:35"
+  },
+  {
+   "id": "L6",
+   "question": "The loan had an end date. What's left when it's repaid?",
+   "opens_at": "8:25",
+   "closes_at": "9:55"
+  }
+ ],
+ "payoff": "Because the banks negotiated a contract and the members were described in one: part of what made the lender's loan safe was the program's freedom to reprice the member's claim.",
+ "takeaway": "The balance in a miles app is a number on a liability line, and the exchange rate that turns it into a seat is a lever the airline itself listed for its lenders as a strength. The lenders have been repaid and are gone. The lever is still there.",
+ "motifs": [
+  {
+   "motif": "The two IOUs (steel cage vs cocktail napkin)",
+   "appearances": [
+    "0:00: both slips slide onto the document desk, the cage clicks shut on the left, the napkin lies flat on the right",
+    "4:15: the camera pushes past the caged slip to the napkin, which now carries a printed '$5.3B' in the ledger font",
+    "5:30: the napkin slip is shown sitting beneath the cage in the waterfall, physically downstream",
+    "10:45: the cage is empty and stamped 'fully repaid'; the napkin is still there, its figure now '$7.8B', larger than the cage ever was"
+   ]
+  },
+  {
+   "motif": "The highlighter on 'full discretion'",
+   "appearances": [
+    "0:12: a quick yellow stroke across two words on a slide the viewer can't yet read, paying the title",
+    "4:45: the full sentence is read slowly at 120 wpm, the highlighter crawling word by word",
+    "5:30: the highlighter jumps to 'nimbly control redemption costs' on the key-highlights slide; the two phrases sit stacked in frame",
+    "10:50: the highlighter rests on 'full discretion' one last time, the cap clicks on, and the shot holds in silence"
+   ]
+  },
+  {
+   "motif": "The word 'daily'",
+   "appearances": [
+    "0:05: 'swept daily into a segregated collection account', the first words highlighted in the episode",
+    "3:25: the lender valve on the spine ticks once per day as a calendar strip runs under it",
+    "9:15: the valve stops ticking and the calendar strip runs on without it"
+   ]
+  },
+  {
+   "motif": "Sonic motif: three low notes on a muted piano",
+   "appearances": [
+    "0:00: under the document reveal",
+    "5:30: alone, after the music drops out at the midpoint reversal",
+    "10:55: final statement, then one second of silence before the end card"
+   ]
+  },
+  {
+   "motif": "The red card token (the member)",
+   "appearances": [
+    "0:50: a red card swipes, starting the first flow in the spine",
+    "5:35: the red card is drawn at the bottom of the waterfall, below the grey ledger",
+    "10:40: the red card rests beside the reservoir, now larger than the empty cage"
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "name": "Act 1: Two IOUs",
+   "span": "0:00-2:00",
+   "purpose": "Pay the click, state the central question, and make the viewer a creditor by building the money pipe from their own card swipe.",
+   "beats": [
+    "0:00 Cold open at the document desk: the June 2020 term sheet slides in and the highlighter crosses 'swept daily into a segregated collection account'. One creditor got this.",
+    "0:12 The highlighter crosses 'full discretion' on a second slide. The other creditor got that. Title paid.",
+    "0:25 Central question in plain words: if miles are a debt, why does the member hold the napkin?",
+    "0:40 T1, the receipt: 'Frequent flyer deferred revenue', about five point three billion dollars at the end of 2019. Translation: the money arrived, the seat hasn't.",
+    "0:55 Viewer stake: the red card swipes and the first pipe is drawn. Partners buy miles, about three point eight billion in 2019, mostly Chase. Total mileage sales were more than five billion.",
+    "1:20 Sub-reveal (illustrative, labelled): a partner buys a mile at two cents, the program buys the seat at one, 'a 50% profit'. Therefore the program is a currency printer with a cost line.",
+    "1:40 Sub-reveal: 'Percentage of miles earned not expected to be redeemed 14%', about one mile in seven. Joke: the accounting word is 'breakage', which sounds like an accident and is actually a forecast (the episode's one 'actually').",
+    "1:55 Button: you're a creditor the debtor expects to forget about one-seventh of. In June 2020, it went looking for a different kind of creditor."
+   ],
+   "visual_idea": "DOCUMENT then SPINE. Frame 0 is motion: paper sliding, highlighter moving on the spoken words. The desk dissolves on a match cut (the yellow highlighter stroke becomes the first pipe) into the spine being drawn live: red card to green banknote to MileagePlus box to blue seal, pipe thickness set by flow. A reservoir fills under the MileagePlus box labelled 'owed to members: $5.3B (2019)', with a 14% evaporation line marked 'breakage'. One cool, neutral desk grade."
+  },
+  {
+   "name": "Act 2: The Cage",
+   "span": "2:00-4:15",
+   "purpose": "Show the lender's position from the inside: a new CEO under a running clock, the one asset still producing cash, and the protections a sane lender would demand. Seat the viewer in the lender's chair.",
+   "beats": [
+    "2:00 Scott Kirby becomes CEO on May 20, 2020. Cash is burning at about forty million dollars a day (United's cash-burn metric, not losses). The day counter runs.",
+    "2:15 Day 23, June 12: Goldman Sachs, Barclays and Morgan Stanley commit up to five billion. Against what, with the planes parked?",
+    "2:35 T2: miles earned on United flights down about ninety-seven percent in April and May, program net cash flow up about eighty percent. Deadpan pair: the airline was mostly parked, and the airline's currency had a good spring.",
+    "2:50 Why: members kept swiping, redemptions fell about eighty-three percent, and cancelled awards sent cash back from United to the program. Bomb under the table, said plainly: this program earns more when members don't redeem.",
+    "3:00 Re-engage, viewer in the seat: you are the lender, and the borrower controls the product you're lending against. What do you ask for?",
+    "3:10 Sub-reveal: the rights move into a 'newly-formed bankruptcy-remote-structured Cayman SPV'. Translation: a box United's own bankruptcy can't easily open. Joke: a company in the Cayman Islands now held the trademark 'Premier'.",
+    "3:25 Every program dollar is 'swept daily', with a first-priority lien.",
+    "3:50 T3: shutting the program down is an event of default, United must keep two billion of liquidity, and there are 'limitations on changes to the MileagePlus program'. The five billion commitment becomes six point eight billion. The notes pay six and a half percent.",
+    "4:10 Button: one creditor now has a cage, a valve and a tripwire. The other has more than a hundred million members."
+   ],
+   "visual_idea": "COUNTER, then SPINE. A day counter from May 20 ticks beside a cash-burn meter and stops on the June 12 commitment letter at the desk. Back on the spine, United's flying pipe narrows to a trickle (-97%) while the MileagePlus box keeps filling (+80%). Then the cage drops over the MileagePlus box: steel padlock, Cayman flag relabel, a grey-ledger valve that ticks once per day, and a red tripwire across a 'shutdown' switch labelled DEFAULT. A 'two-billion floor' gauge appears on the blue seal. The grade cools toward steel."
+  },
+  {
+   "name": "Act 3: The Napkin",
+   "span": "4:15-6:15",
+   "purpose": "Turn the same deck around and read the member's side, landing the midpoint reversal: the member's flexibility is part of the lender's safety.",
+   "beats": [
+    "4:15 Same airline, same balance sheet, same word, owes. At the end of 2020 the reservoir stood at about six billion. What does the deck give this creditor?",
+    "4:45 T4, the receipt, read slowly: 'MPH has full discretion to use various levers to change both the awards offered to program members and the value of these awards, while the underlying award cost remains stable.' Translation: the number of miles a seat costs can move, and what the seat costs the program doesn't.",
+    "5:05 The levers are read from the deck as they slide on screen: 'Increasing or decreasing number of miles required for any award', day of travel, segment members, 'more than a dozen pricing triggers', a 'dynamic pricing engine' 'set at MPH's discretion'.",
+    "5:30 T5, midpoint. Music out, sonic motif alone. Under 'Key highlights' for lenders: 'the ability to nimbly control redemption costs'. Then the waterfall, step by step: fees, interest, reserves, and only then cash 'released to MPH for operating expenses and redemption costs'. The light shifts.",
+    "5:45 What the viewer believed a minute ago flips: these were not two separate deals. One creditor's comfort was built partly from the other creditor's terms. Your seat is paid for in fifth place.",
+    "6:00 Re-engage, honest aside: the member's own terms aren't in these filings, so this is what United told lenders about members, not what it promised members. Button: which is exactly why it's worth reading."
+   ],
+   "visual_idea": "DOCUMENT on the SPINE. The camera moves down from the cage to the reservoir. Lever handles from the deck's table mount on the reservoir's outlet pipe (the redemption pipe) and slide as each one is read, and the outlet narrows and widens with them. At the midpoint the waterfall is drawn onto the existing spine as five numbered tiers running down from the grey valve. The red card lands on the lowest tier. The reservoir level rises to $6.0B (2020). The grade shifts from steel to a warmer, low-key light on the beat the music drops."
+  },
+  {
+   "name": "Act 4: The Other Side of the Table",
+   "span": "6:15-8:30",
+   "purpose": "Give the program its real argument, show that every party is constrained except the exchange rate, and escalate to the industry.",
+   "beats": [
+    "6:15 The program's case, stated straight: the deck's levers run both ways, 'increasing award pricing for peak days, reducing for off-peak days', to 'balance award availability (supply) with demand'.",
+    "6:30 Viewer in the program's chair: you run MileagePlus, your lenders are paid first, and redemptions are your biggest cost. The lever is the one thing you can move.",
+    "7:00 T6: the airline caged itself as well. Under a '20-year operating agreement', United must buy miles at a price guaranteeing the program a 'minimum margin of 20%'. Joke: United guaranteed a profit to a company it owns, paid by United.",
+    "7:20 Sub-reveal: in the 2008-09 recession, 'United revenue declined 19% while MPH revenue only declined 2%'. Lenders were buying steadiness, and part of that steadiness is control over both the income contracts and the cost side.",
+    "7:35 L5 closes: no villain. Everyone in the structure holds a margin promise, and the exchange rate is what lets them keep it.",
+    "7:50 Industry: Delta borrows nine billion against SkyMiles in September 2020, American ten billion in March 2021, about twenty-six billion across three airlines. Each uses its own Cayman company.",
+    "8:10 Deadpan pair: Delta's miles redeemed fell seventy-eight percent in the first half of 2020, while cash from American Express fell less than five percent.",
+    "8:25 Button: every one of those loans had a date it would end."
+   ],
+   "visual_idea": "SPINE, then MAP-like multiplication. Arrows on the levers now point both ways (peak up, off-peak down). A clamp labelled '20% margin, 20 years' snaps onto the United-to-MileagePlus pipe, so the blue seal is visibly locked too. The whole spine then duplicates twice, sliding out to the right as a Delta copy and an American copy, each with its own cage and Cayman flag. The three grey valves sum on a counter to about $26B. Camera pulls back for scale. One grade: even, daylight-neutral, the most open frame of the episode."
+  },
+  {
+   "name": "Act 5: Repaid",
+   "span": "8:30-11:00",
+   "purpose": "Close the loan, land the final turn (the member's balance outgrows the loan and outlasts it), answer the central question and call back to the two IOUs.",
+   "beats": [
+    "8:30 Kirby in July 2020: 'completing the largest debt financing deal in aviation history'. Shown in the same frame as the release's '$6.8 billion in financings secured against MileagePlus' bullet (flag K).",
+    "9:00 The term loan is prepaid in July 2024. The last notes are redeemed July 7, 2025.",
+    "9:15 The receipt: 'all indebtedness secured by the MileagePlus assets have been fully repaid.' The daily valve stops ticking. Honest aside: the filings we read say the debt was repaid and say nothing either way about the collateral.",
+    "9:35 The Delta and American copies fade back to the single United spine.",
+    "9:50 T7: frequent flyer deferred revenue at the end of 2025 is about seven point eight billion dollars. Tangible conversion: more than United ever borrowed from the banks against the program.",
+    "10:05 Beat of air. The lender's cage is empty, the reservoir is higher than the cage ever reached, and the levers are still mounted.",
+    "10:20 Payoff line: the banks negotiated a contract and the members were described in one, and part of the loan's safety was the freedom to reprice the member's claim.",
+    "10:40 Callback at the desk: the two IOUs, one empty, one larger. The highlighter rests on 'full discretion'.",
+    "10:55 Last line, sonic motif, one second of silence, end card."
+   ],
+   "visual_idea": "DOCUMENT and SPINE, ending at the home base. The 10-K line is highlighted at the desk. On the spine, the grey valve stops, the padlock greys out with a 'fully repaid' stamp (it does not swing open, matching the honest aside), and the tripwire dims. The reservoir rises past a dotted line marked '$6.8B lent' to '$7.8B owed to members (2025)'. The camera pulls back to the whole diagram, then match-cuts on the reservoir's shape to the napkin IOU on the desk. Grade: late-evening desk lamp."
+  }
+ ],
+ "spine": {
+  "name": "The Money Pipe",
+  "grammar": "Nodes are actors, shown as tokens. Pipes are cash flows: thickness is the flow rate and arrows show direction. Below the MileagePlus box, a reservoir shows frequent flyer deferred revenue, the cash already received for miles not yet redeemed, and its level is the balance owed to members. A dashed evaporation line marks breakage (14%). A padlock and cage mean first-priority security. The grey valve is the daily sweep, ticking once per day it operates. A red tripwire is an event of default. Lever handles on the outlet pipe are discretionary pricing levers. Clamps are contractual guarantees. Tiers drawn under the valve are the waterfall order. Colours never change meaning: grey for lenders, red for the member, green for partners, blue for United, white for the program box.",
+  "tokens": [
+   "United Airlines: a blue wax seal",
+   "Chase and other partners: a green banknote (labelled 'partners, mostly Chase'; never a Chase-only dollar figure)",
+   "Lenders and noteholders (Goldman Sachs, Barclays, Morgan Stanley syndicate): a grey ledger with a steel padlock",
+   "The member / viewer: a red card",
+   "MileagePlus Holdings: a white box, which gains a Cayman flag tag when the rights move to the SPV",
+   "Delta: a copy of the spine with a triangular seal; American: a copy with an eagle-wing seal (act 4 only)"
+  ],
+  "states": [
+   {
+    "act": "Act 1: Two IOUs",
+    "state": "Built from nothing on the first card swipe: red card to green banknote (partners buy miles) to white MileagePlus box to blue seal (award seats bought from United). The illustrative 2-cent-in, 1-cent-out spread is labelled on the pipes. The reservoir is drawn under the box at $5.3B (2019) with a 14% breakage line. No lenders yet; the left side of the frame is empty."
+   },
+   {
+    "act": "Act 2: The Cage",
+    "state": "United's flying pipe narrows to a trickle (-97%) while partner flow holds and the box fills (+80% net cash). Added on the left: the steel cage drops over the box, the Cayman flag tag appears, the grey ledger valve taps the inflow pipe and ticks daily, a red DEFAULT tripwire runs across a 'shutdown' switch, a 'two-billion floor' gauge sits on the blue seal, and a small 'limits on changes' plate is riveted to the cage. The valve's label updates from $5.0B committed to $6.8B."
+   },
+   {
+    "act": "Act 3: The Napkin",
+    "state": "Nothing is removed. Lever handles from the deck's table are mounted on the reservoir's outlet pipe and slide as they are read. At the midpoint the waterfall is drawn as five tiers under the grey valve (fees, interest and amortisation, reserves, early amortisation, excess to MPH), and the redemption pipe is re-routed so it visibly draws from tier five. The red card sits at the bottom. The reservoir rises to $6.0B (2020)."
+   },
+   {
+    "act": "Act 4: The Other Side of the Table",
+    "state": "The lever arrows become two-headed (peak up, off-peak down). A '20% minimum margin, 20-year' clamp is added on the United-to-MileagePlus pipe, locking the blue seal. The whole diagram then duplicates into Delta and American copies, each with its own cage and Cayman tag, and the three grey valves feed a counter reading about $26B."
+   },
+   {
+    "act": "Act 5: Repaid",
+    "state": "The Delta and American copies fade. The grey valve stops ticking, the padlock greys out under a 'fully repaid' stamp, and the tripwire dims; nothing is shown opening or being released. The reservoir rises past a dotted '$6.8B lent' line to '$7.8B owed to members (2025)'. The levers stay mounted and the red card stays at the reservoir's edge. Final pull-back shows the entire diagram as one changed object."
+   }
+  ]
+ },
+ "cold_open": "0:00, frame 0 is motion: a term sheet slides across the document desk and the highlighter moves on the words as they are spoken, 'swept daily into a segregated collection account'. Narration: in the summer of twenty twenty, United owed money to two very different groups of people. 0:06, a steel cage clicks shut around a paper slip on the left of the desk: one group had every dollar its frequent flyer program took in swept daily into an account they held the first claim on. 0:12, title paid: a second slide slides in on the right, the highlighter crosses 'full discretion', and a cocktail-napkin IOU lies beside it. The other group was anyone with miles. 0:20, the napkin turns over to show the ledger line 'Frequent flyer deferred revenue'. 0:25, central question in one plain sentence: if those miles are a debt the airline owes you, why did the bank get the cage and you get the napkin? 0:30, hard cut to the spine canvas, empty except for a red card. Sonic motif under the first five seconds only; no title card.",
+ "ending": "Final image: the document desk under lamp light. On the left, the steel cage stands open-roofed and empty, its slip stamped 'fully repaid'. On the right, the napkin IOU, its figure now reading seven point eight billion, larger than the cage ever held. The highlighter rests on 'full discretion', and the cap clicks on. The last line's job is to make the viewer see their own app balance as that napkin. It names the lever that is still mounted after the lender has left, without telling anyone to do anything. It lands as a quiet observation, not a moral, followed by the three-note motif, one second of silence and the end card.",
+ "facts_to_feature": [
+  {
+   "fact": "United's frequent flyer deferred revenue was about $5.3B ($5.276B) at Dec 31, 2019 (VERIFIED, FY2019 10-K)",
+   "treatment": "T1 receipt at the desk: the ledger line is highlighted and translated as 'the money arrived, the seat hasn't'. It becomes the reservoir's first level on the spine."
+  },
+  {
+   "fact": "$5.975B at Dec 31, 2020 (VERIFIED, FY2020 10-K)",
+   "treatment": "On screen only as the reservoir level rising in act 3; not spoken, to protect the number budget."
+  },
+  {
+   "fact": "About $7.8B ($7.777B) at Dec 31, 2025 (VERIFIED, FY2025 10-K)",
+   "treatment": "T7. Spoken once with a beat of air, then converted against the $6.8B loan: more than United ever borrowed from the banks against the program (DERIVED comparison, exact)."
+  },
+  {
+   "fact": "'Percentage of miles earned not expected to be redeemed 14%' (VERIFIED, FY2019 10-K)",
+   "treatment": "Said as 'about one mile in seven' with the 'breakage' translation joke. Drawn as the dashed evaporation line on the reservoir."
+  },
+  {
+   "fact": "'MPH has full discretion to use various levers to change both the awards offered to program members and the value of these awards, while the underlying award cost remains stable' (VERIFIED, June 2020 presentation)",
+   "treatment": "T4, read slowly at 120 wpm with the highlighter crawling, then translated in one plain sentence. Recurs as the closing image."
+  },
+  {
+   "fact": "'Attractive business model with strong and stable margins with the ability to nimbly control redemption costs' as a key highlight (VERIFIED, presentation)",
+   "treatment": "Midpoint T5: music drops out and the phrase is stacked in frame under 'full discretion' so the viewer sees one sentence written for one creditor about the other."
+  },
+  {
+   "fact": "Waterfall: debt service paid out of gross cash collections 'before any funds are released to MPH for operating expenses and redemption costs'; fees, interest and amortisation, reserves, early amortisation, then remainder (VERIFIED, presentation and term sheet)",
+   "treatment": "Drawn as five tiers onto the spine at the midpoint. The red card lands in tier five: 'your seat is paid for in fifth place'."
+  },
+  {
+   "fact": "All MPH revenue 'swept daily into a segregated collection account', first-priority lien (VERIFIED, term sheet)",
+   "treatment": "Cold-open highlight and the ticking grey valve. The word 'daily' becomes a motif that stops in act 5."
+  },
+  {
+   "fact": "Event of default: 'Exit, termination or cancellation of the MileagePlus program'; parent minimum liquidity of $2bn (VERIFIED, term sheet)",
+   "treatment": "Red DEFAULT tripwire on the shutdown switch and the two-billion floor gauge on the blue seal. The liquidity figure goes on screen, with at most one spoken mention."
+  },
+  {
+   "fact": "Covenant: 'limitations on changes to the MileagePlus program and material modifications to the material MileagePlus Agreements (including changes to pricing terms), subject to MAE standard' (VERIFIED, term sheet)",
+   "treatment": "Part of T3: a plate riveted to the cage. Quoted only as 'limitations on changes to the MileagePlus program' and the existence of a materiality standard; no claim that lenders could veto any specific award change."
+  },
+  {
+   "fact": "Borrower MIPA is a 'newly-formed bankruptcy-remote-structured Cayman SPV to hold all IP collateral'; the IP includes trademarks 'MileagePlus' and 'Premier' (VERIFIED, presentation)",
+   "treatment": "Cayman flag tag on the box, plus the deadpan line about a Cayman company holding the trademark 'Premier'. Phrased as rights going into the company, not anything relocating."
+  },
+  {
+   "fact": "Miles earned on United down ~97% in April-May 2020; MPH net cash flow ~$330M to ~$590M, up ~80%; ~83% fewer miles redeemed; ~126% more miles returned from cancellations, sending cash from United to MPH (VERIFIED, presentation)",
+   "treatment": "T2 on the spine: the flying pipe shrinks as the box fills. Only the two percentages are spoken; the cancellation mechanism gets one plain sentence so Priya doesn't think the 80% came from customers alone."
+  },
+  {
+   "fact": "Scott Kirby CEO from May 20, 2020; $5.0B commitment dated June 12, 2020, twenty-three days in; Goldman Sachs (sole structuring agent), Barclays, Morgan Stanley (VERIFIED)",
+   "treatment": "Day counter in act 2 stopping on the commitment letter. Names on screen as they are spoken."
+  },
+  {
+   "fact": "United cash burn averaged $40M a day in Q2 2020 (VERIFIED, United's cash-burn metric, not losses)",
+   "treatment": "Spoken as 'burning through about forty million dollars of cash a day'. The cash-burn meter beside the day counter, with the definition caveat in the source chyron."
+  },
+  {
+   "fact": "$5.0B commitment upsized to $6.8B total ($3.8B 6.50% notes + $3.0B term loan), closed July 2, 2020 (VERIFIED)",
+   "treatment": "The valve label updates from $5.0B to $6.8B as the narration says the commitment grew. Six and a half percent on the notes is said once; the loan's floating rate goes on screen only."
+  },
+  {
+   "fact": "Illustrative: partner buys miles at $0.02, MPH buys seat from United at $0.01, 'a 50% profit' (VERIFIED, labelled illustrative)",
+   "treatment": "Two coins on the act 1 pipes, with an on-screen 'ILLUSTRATIVE (United's example)' tag and the narration saying 'in United's own example'."
+  },
+  {
+   "fact": "2019 cash from selling miles about $5.3B; about $3.8B from third parties, mostly Chase (VERIFIED; Chase share not broken out)",
+   "treatment": "Pipe thickness on the green banknote. Spoken as 'partners, mostly Chase, about three point eight billion'; never a Chase-only figure."
+  },
+  {
+   "fact": "United buys miles at a price guaranteeing MPH a 'minimum margin of 20%' under a '20-year operating agreement' (VERIFIED, presentation)",
+   "treatment": "T6 clamp on the United-to-MileagePlus pipe, with the joke about the airline guaranteeing itself a profit. Used to show the program's side is constrained too."
+  },
+  {
+   "fact": "Dynamic pricing levers: 'Increasing award pricing for peak days, reducing for off-peak days'; engine balances 'award availability (supply) with demand'; 'more than a dozen pricing triggers... set at MPH's discretion' (VERIFIED, presentation)",
+   "treatment": "Levers slide on screen as each is read in act 3, then turn two-headed in act 4 for the program's fair hearing."
+  },
+  {
+   "fact": "2008-09 recession: 'United revenue declined 19% while MPH revenue only declined 2%' (VERIFIED, presentation)",
+   "treatment": "Two bars side by side on the desk, one sentence. It explains what lenders were buying: steadiness."
+  },
+  {
+   "fact": "Delta $9.0B (Sept 2020), American $10.0B (March 2021); about $26B across three (VERIFIED / DERIVED)",
+   "treatment": "The spine duplicates into three copies and the valves sum on a counter. 'About twenty-six billion' is spoken once."
+  },
+  {
+   "fact": "Delta first half 2020: miles redeemed down 78%, cash from American Express down less than 5% to $1.9B (VERIFIED, Delta 8-K)",
+   "treatment": "Deadpan pair in act 4. Spoken as two percentages; the $1.9B stays on screen."
+  },
+  {
+   "fact": "Kirby, July 2020: 'completing the largest debt financing deal in aviation history' (VERIFIED quote, flag K inference)",
+   "treatment": "Read as 'told investors the airline had completed...'. Shown in one frame with the release's '$6.8 billion in financings secured against MileagePlus' bullet, without saying the quote names the deal."
+  },
+  {
+   "fact": "Term loan prepaid July 2024; remaining notes redeemed July 7, 2025; 'all indebtedness secured by the MileagePlus assets have been fully repaid' (VERIFIED, FY2025 10-K)",
+   "treatment": "Highlighted 10-K line; the valve stops and the padlock greys under a 'fully repaid' stamp. Paired with an honest aside that nothing we read speaks to the collateral itself."
+  },
+  {
+   "fact": "100+ million MileagePlus members (VERIFIED, presentation)",
+   "treatment": "The act 2 button that turns from the lender to the member: 'the other creditor has more than a hundred million members'."
+  }
+ ],
+ "facts_to_leave_out": [
+  "The $21.9B 12x-EBITDA valuation and the market-cap comparisons ($7-8B in April, ~$11.5B on June 12). They are Wendover's premise and the slop cluster's wording, and they sit next to do-not-say traps.",
+  "Member data fields as collateral (name, number, opt-ins, accrual and redemption history). That is the runner-up A2 angle; it invites privacy speculation we cannot support and would blur the creditor comparison.",
+  "The license fee 'equal to all revenues of MPH', paid in daily sweeps. It is true and clever, but it is a second mechanism; the daily sweep carries the point.",
+  "The sublicense liquidated-damages formula ($1.4B a year, thirty years, 10% discount). It would need arithmetic and a second protection explained.",
+  "The non-compete forbidding a new loyalty program unless it is pledged too.",
+  "DSCR tests, early amortisation thresholds, the $750mm junior debt basket, reserve accounts, the IP aggregator chain and the JPMorgan / Wilmington Trust account banks.",
+  "Rate comparisons (United 6.5% and LIBOR+5.25% vs Delta's 4.75% and American's 5.575%). This is a lender-pricing story for a different episode.",
+  "The member income and age demographics chart (the extracted text is ambiguous).",
+  "1981 program origins, Texas International's 1979 program, Varney Air Lines and 1926 history.",
+  "The MPH-entity deferred revenue of $6.44B (a different basis from the consolidated figure; mixing them would mislead Priya).",
+  "United's 10-K 'Other operating revenue' from Chase and partners ($2.0B, $1.7B, $3.2B). It is a second revenue measure that would fog the $5.3B sales figure.",
+  "CARES Act grants, the BOC Aviation sale-leaseback, the at-the-market stock programme and liquidity totals.",
+  "Voluntary separation packages and employee numbers (off-story, and no tonal room for jokes near job losses).",
+  "American's daily cash burn figures.",
+  "Any claim that lenders accessed member data, that the collateral was released on repayment, any Chase-only dollar figure, 'appraisers', 'first ever', or any suggestion about what members should do with their miles."
+ ]
+}

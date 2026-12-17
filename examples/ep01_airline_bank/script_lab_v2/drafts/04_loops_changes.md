@@ -1,0 +1,9 @@
+- Cold open tightened. The banks' sentence is now one shorter line, and 'If you have miles' moved after the question. L1 opens about 0:21, where it used to open at 0:30.
+- Added a stakes line after the central question: the napkin is the one claim still on the table. It raises the stakes past the click and plants T7 and the ending. [[/hook]] now lands near 0:31, where it used to land at 0:39, so T1 lands close to its 0:40 target.
+- Changed the question from 'the bank' to 'the banks' so it matches the payoff line ('The banks negotiated a contract').
+- Act 2 figure cluster near 2:39: the spoken 'up to five billion' is gone, because the commitment letter on screen carries the five-billion figure. The forty-million and per-hour conversion now land without a third number. 'Grew before it closed' still reads correctly.
+- Figure cluster near 4:58: six point eight billion and six and a half percent are now separated by the 'beautiful loan' line. The coupon is tied to the quarterly interest and the daily sweep, both in the dossier.
+- Split the long cage-and-napkin sentence at the end of Act 2 in two, for the ear.
+- Act 4 figure cluster near 9:08 to 9:25: the spoken 'less than five percent' is gone, because the highlighted 8-K line carries it. A beat line now sits between American's ten billion and the twenty-six billion total.
+- Ending: fixed the three sentences in a row starting with 'The'. It now opens 'Your miles app balance', and the takeaway wording is unchanged.
+- Kept every turn and loop marker where the moment actually happens. No new facts added.

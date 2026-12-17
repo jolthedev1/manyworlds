@@ -1,0 +1,275 @@
+{
+ "shortlist": [
+  "A1",
+  "A9",
+  "A2",
+  "A6",
+  "A7",
+  "A5"
+ ],
+ "rubric": {
+  "A1": 8.42,
+  "A2": 7.77,
+  "A3": 7.07,
+  "A4": 6.73,
+  "A5": 7.4,
+  "A6": 7.54,
+  "A7": 7.48,
+  "A8": 6.13,
+  "A9": 7.85,
+  "A10": 6.41,
+  "A11": 7.12,
+  "A12": 7.16
+ },
+ "matches": [
+  {
+   "a": "A1",
+   "b": "A9",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A9",
+   "margin": "clear",
+   "why": "Pitch B has an incredible, deeply personal hook that re-contextualizes something millions of viewers hold in their pockets: airline miles as unprotected corporate debt compared to Wall Street's secured debt. Pitch A is a solid financial thriller narrative, but Pitch B's side-by-side contrast between the two creditors (the bank vs. the frequent flyer) is genuinely novel, intellectually sharp, and makes the viewer directly complicit in the corporate balance sheet."
+  },
+  {
+   "a": "A9",
+   "b": "A1",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A9",
+   "margin": "slight",
+   "why": "B is cleaner as a story, with a named CEO, a date, and a concrete crisis hook, so it’s easy to click. But it feels like the more familiar take: airline needs cash, borrows against loyalty program, clever financing structure. A has the sharper, less-hashed angle. The central tension is not just that United borrowed against MileagePlus, but that the airline gave one group of creditors a daily-swept, first-lien cage while another group’s claim was a floating, repriced liability with far weaker protection. That side-by-side creditor comparison is the real surprise and gives you a new way to think about miles. It also promises a stronger payoff: not just “airlines use loyalty programs as collateral,” but “the miles in your app are an unsecured-like claim that also helps make the secured loan safer.” That’s more novel and more shareable."
+  },
+  {
+   "a": "A1",
+   "b": "A2",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A1",
+   "margin": "decisive",
+   "why": "Pitch A frames this as a classic corporate thriller with high stakes, a clear ticking clock (Day 23, $40M/day cash burn), and distinct power players (new CEO vs. Wall Street banks). It naturally integrates the viewer's data as part of the collateral without overpromising a personal privacy scandal. Pitch B tries to hook the viewer by making them the protagonist ('Your Frequent Flyer Number'), but its own risk section admits the fatal flaw: there's no evidence banks actually accessed or misused the data, leading to a guaranteed anticlimactic letdown. Pitch A has much better narrative momentum and delivers an authentic behind-the-scenes financial deal reveal that doesn't feel like clickbait blue-balls."
+  },
+  {
+   "a": "A2",
+   "b": "A1",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A1",
+   "margin": "slight",
+   "why": "B is the cleaner click and the easier watch. The title immediately gives me a human villain/problem, a date, and a concrete act: United pawned its frequent flyers on day 23 of a new CEO. That feels like a story, not a thesis. A has the fresher idea — data rights as collateral — but it reads more like a legal explainer and risks the exact anticlimax it admits: the big question is whether anyone looked, and the answer is basically ‘we can’t tell.’ That’s intellectually interesting, but it’s weaker packaging for a broad audience. B also gives me a stronger internal engine: cash burn, named banks, clauses, defaults, and a CEO under pressure. It feels more like a video I’d finish and then send to a friend as a ‘wait, they did WHAT?’ story."
+  },
+  {
+   "a": "A1",
+   "b": "A6",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A1",
+   "margin": "decisive",
+   "why": "Pitch A has vastly superior narrative momentum and YouTube packaging. Framing it as a ticking-clock thriller—a brand-new CEO 23 days into the job burning $40M a day having to pawn customer data to Wall Street—provides an immediate human protagonist and immense stakes. Pitch B gets bogged down in contractual abstraction ('read as a prenup'), focusing on hypothetical covenant restrictions that never actually bit because United just paid the money back. Pitch A's visual engine (burn counter, ticking clock) and cold open will actually retain an audience."
+  },
+  {
+   "a": "A6",
+   "b": "A1",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A1",
+   "margin": "clear",
+   "why": "B is the one I’d click first because it has a cleaner story engine: a new CEO, a brutal cash crisis, and a very specific bargain made on day 23. The title is more dramatic and immediately understandable, the thumbnail promises a concrete reveal, and the central question feels like a real movie question rather than a legal-reading exercise. A has an interesting underlying insight, but it reads more like a contract analysis headline and the surprise is less legible to a casual viewer. B also gives me a stronger takeaway I’d want to tell a friend: not just that United borrowed against MileagePlus, but that the financing mechanics reveal what the program actually was. B feels more watchable end-to-end and more packageable as a story."
+  },
+  {
+   "a": "A1",
+   "b": "A7",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A1",
+   "margin": "decisive",
+   "why": "Pitch A is significantly more compelling because it frames the story as a high-stakes, ticking-clock corporate thriller with an actual human protagonist (Scott Kirby 23 days into the CEO chair with $40M/day burn). Pitch B is a generic corporate comparison piece ('United vs. Delta vs. American') that suffers from faceless institutional protagonists and risks heavy spreadsheet number-fog. Pitch A's focus on the bizarre, predatory clauses (Cayman shell company, daily sweeps, killing the program counts as default) gives a genuine 'wait, they did what?' reveal that transcends typical airline business explainers."
+  },
+  {
+   "a": "A7",
+   "b": "A1",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A1",
+   "margin": "clear",
+   "why": "B is the one I’d click and finish. It has a single strong protagonist, a concrete time pressure, and a weirdly specific reveal: the airline isn’t just borrowing money, it’s pledging the loyalty program itself and wrapping it in restrictive clauses. That feels like a story with escalation and a payoff. A is smart, but it’s more of a comparative finance race; the core premise is easier to summarize in one sentence and feels more like analysis than a must-watch story. Also, ‘United vs. Delta vs. American’ sounds familiar and slightly spreadsheety, while B promises a fresh, character-driven reveal with a cleaner mystery. I’d be more likely to send B to a friend because it has a sharper “wait, they did what?” reaction."
+  },
+  {
+   "a": "A1",
+   "b": "A5",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A1",
+   "margin": "clear",
+   "why": "Pitch A has a far punchier title and thumbnail hook ('The Day United Pawned Its Frequent Flyers') that immediately reframes a complex corporate finance story as a dramatic heist/survival narrative with a clear human protagonist facing a ticking clock (Scott Kirby, Day 23). Pitch B adopts a generic explainer perspective ('Why Banks Lent $6.8 Billion...') and tries the second-person 'You are the lender' framing, which feels much more like dry business school case-study video essay territory rather than a thrilling YouTube documentary you eagerly share with a friend."
+  },
+  {
+   "a": "A5",
+   "b": "A1",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A1",
+   "margin": "clear",
+   "why": "B is the one I’d click first. The title has a stronger story hook: not just a weird financing fact, but a dramatic action — United “pawned” its frequent flyers. The thumbnail also feels more clickable because it gives me a date, a countdown, and a concrete object, which suggests a story unfolding rather than a finance explainer. More importantly, B frames the video around a person and a moment: Scott Kirby on day 23, desperate for cash, making a deal under pressure. That feels fresher and more watchable than A’s more abstract lender-first framing. A is cleaner intellectually and probably more precise, but it reads like a case study I’ve already seen variants of: “why banks lent against miles.” B feels like a narrative with a beginning, a squeeze, and consequences. That’s what I’d finish and send to a friend."
+  },
+  {
+   "a": "A9",
+   "b": "A2",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A9",
+   "margin": "slight",
+   "why": "Pitch B has a much punchier title and thumbnail that directly hooks the viewer with personal stakes ('your frequent flyer number', pawn shop tag). However, its core question eventually leads to a slight narrative fizzle by admitting 'the honest answer to did the banks look at my data is that nothing says either way'. In contrast, Pitch A frames a genuinely profound economic paradox that directly impacts anyone holding miles: your miles are airline debt, but the airline's safety to Wall Street came specifically from their contractual right to devalue you. Pitch A is sharp, original financial storytelling that won't feel like an anti-climactic privacy scare."
+  },
+  {
+   "a": "A2",
+   "b": "A9",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A9",
+   "margin": "clear",
+   "why": "B is the stronger click-and-finish package. The title is sharper and more conversational, the thumbnail sets up an immediate class conflict, and the premise has a clean, understandable contrast: lenders got hard protections while flyers got flexible, weaker ones. That’s easier to grasp fast, easier to care about, and more likely to keep a viewer watching because the story keeps pivoting between two groups on opposite sides of the same deal. A is more niche and legally intricate, but it risks feeling like a document deep-dive with one big reveal and then a letdown, especially since the pitch itself warns the central mystery may not have a satisfying answer. B feels like the bigger, cleaner revelation and the more shareable angle."
+  },
+  {
+   "a": "A9",
+   "b": "A6",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A9",
+   "margin": "decisive",
+   "why": "Pitch A has an instantly compelling, personal framing that connects high finance directly to the viewer's wallet. Framing both Wall Street lenders and everyday mileage hoarders as competing creditors of the same airline creates immediate dramatic tension and reframes loyalty points in a way that feels totally fresh and shareable. Pitch B is an interesting legal deep dive, but its core stakes feel largely academic since United never actually tried to exit the program or breach those covenants, leaving the central conflict purely hypothetical."
+  },
+  {
+   "a": "A6",
+   "b": "A9",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A9",
+   "margin": "clear",
+   "why": "B is the one I’d click because it frames the story in a way that instantly lands for a normal viewer: the airline owes money to banks and to flyers, but only the banks get the hard protections. That’s a cleaner, more intuitive conflict than A’s covenant-reading of a loan agreement, which feels like a legal document deep-dive before I even know why I should care. B also has a sharper hook, a more visual contrast, and a bigger emotional payoff: your miles are part of the same balance sheet as Wall Street’s claims. A has interesting mechanics, but it feels more like a niche compliance explainer than a video I’d finish and send to a friend."
+  },
+  {
+   "a": "A9",
+   "b": "A7",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A9",
+   "margin": "decisive",
+   "why": "Pitch A has a much more visceral, personal hook for the viewer. Instead of a dry financial debt-structure comparison between three corporate airlines (Pitch B, which risks severe number fog), Pitch A reframes something sitting in the viewer's phone—their frequent flyer miles—as an unsecured IOU that was directly leveraged and subordinated to Wall Street's daily sweep. Pitch A's core question creates genuine cognitive dissonance ('your miles are their liability, and your lack of rights makes the bank's loan safe'), making it deeply clickable and shareable."
+  },
+  {
+   "a": "A7",
+   "b": "A9",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A9",
+   "margin": "clear",
+   "why": "B is the stronger click. A is a neat financial race story, but it leans on a premise I’ve basically seen before: companies borrowing against loyalty programs, then comparing terms. B flips the frame in a way that actually hooks a viewer: the airline is protecting lenders with a daily sweep while treating flyers like unsecured creditors with flexible repricing. That’s a sharper, more personal question, and it gives me a clearer reason to keep watching because I’m implicated as the audience member with miles. It also promises a useful takeaway beyond the airline case: who really has claim on the value in a loyalty program. A is more charts-and-terms; B is the one I’d click, finish, and send to a friend."
+  },
+  {
+   "a": "A9",
+   "b": "A5",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A9",
+   "margin": "decisive",
+   "why": "Pitch A finds a brilliant, visceral emotional angle: directly juxtaposing the ultra-secured Wall Street lender against the completely unprotected consumer holding miles on an app. Pointing out that the airline explicitly pitched its ability to devalue customer miles as a credit positive to bondholders is a genuine, mind-blowing revelation that directly implicates the viewer. Pitch B is a solid corporate finance breakdown, but Wendover/Patrick Boyle have tread similar ground around airline loyalty programs and collateralized debt. Pitch A feels totally fresh, personal, and immediately shareable."
+  },
+  {
+   "a": "A5",
+   "b": "A9",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A9",
+   "margin": "clear",
+   "why": "B is the stronger click because it gives me a cleaner, more provocative hook: the bank gets the steel cage while flyers get the cocktail napkin. That’s immediately legible, personal, and surprising. A is solid finance-nerd territory, but it feels like a familiar ‘why did banks lend against X?’ explainer, and the promise is mostly about deal structure. B turns the same documents into a sharper conflict between two kinds of creditors, which feels less heard-before and more shareable. I’d watch A if I already wanted the loan mechanics; I’d click B if I wanted the ‘wait, my miles are a liability?’ reveal and would actually send it to a friend."
+  },
+  {
+   "a": "A2",
+   "b": "A6",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A2",
+   "margin": "decisive",
+   "why": "Pitch A has a far more visceral, click-worthy, and personal hook: 'United Borrowed Billions Against Your Frequent Flyer Number'. It immediately brings the viewer into the story as the asset being traded. Pitch B is an interesting corporate finance autopsy about loan covenants, but without a concrete moment where the covenants actually bit or altered consumer reality, it risks feeling like a dry legal read. Pitch A's visual engine of following an individual member record field-by-field through offshore license agreements creates real narrative momentum and a tangible takeaway for anyone holding an airline account."
+  },
+  {
+   "a": "A6",
+   "b": "A2",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A2",
+   "margin": "clear",
+   "why": "B is the one I’d click because it feels personal, weird, and immediately legible: my MileagePlus number as collateral is a cleaner shock than a contract limiting United’s freedom. It has a sharper curiosity gap, a better thumbnail-title combo, and a more satisfying viewer identity hook because I can imagine myself on that collateral list. A is interesting, but it’s more legal and abstract up front; it feels like a corporate governance story I’ve heard in some form before. B promises a specific reveal, a concrete document trail, and a stronger final takeaway about what a loyalty account really is. That’s the one I’d watch to the end and send to a friend."
+  },
+  {
+   "a": "A2",
+   "b": "A7",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A2",
+   "margin": "decisive",
+   "why": "Pitch B tackles the subject through a dry corporate finance comparison that risks drowning in spreadsheets, yield spreads, and 'number fog' without recognizable human characters. Pitch A makes the story intimately personal by framing the viewer's own identity and data as the literal collateral sitting in a Cayman Islands shell company. The title, thumbnail, and cold open of Pitch A create immediate curiosity and existential dread ('your history' on a pawn tag), delivering a fresh, specific legal mechanism that hasn't been rehashed on YouTube."
+  },
+  {
+   "a": "A7",
+   "b": "A2",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A2",
+   "margin": "clear",
+   "why": "B is the one I’d click because it has a sharper, stranger promise: not just that airlines borrowed against miles, but that a member’s loyalty record itself gets treated like collateral and routed through a Cayman structure. That feels more personal, more visual, and more like a reveal than a familiar business-race recap. A is solid, but it’s basically a three-airline financing comparison with a known winner/loser dynamic; it sounds like the kind of thing big channels have already covered in some form. B gives me a new question, a concrete object to track, and a cleaner ending payoff: what a frequent flyer account actually is inside the deal."
+  },
+  {
+   "a": "A2",
+   "b": "A5",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A5",
+   "margin": "clear",
+   "why": "Pitch B is a masterclass in finance storytelling with a genuinely brilliant narrative engine: putting the viewer in the shoes of the skeptical lender and showing how they engineered a deal where the airline was forced to guarantee its own subsidiary's profits. It delivers a deeply satisfying structural reveal. Pitch A has a strong hook with personal data, but it admits in its own risk assessment that it fizzles into an anticlimax because nothing in the filings actually shows banks accessed or misused user data, which risks leaving the viewer feeling clickbaited."
+  },
+  {
+   "a": "A5",
+   "b": "A2",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A2",
+   "margin": "slight",
+   "why": "B has the stronger click-and-finish package. A is solid and clearly explains the financing mechanism, but it feels closer to a polished finance explainer: I already know the broad answer is 'airlines used miles as collateral.' B is weirder and more personal — 'your frequent flyer number' as collateral is a fresher hook, the thumbnail is more provocative, and the question feels like it could uncover something unexpected about ordinary users, not just corporate debt structure. Even if the eventual answer is narrower than a scandal, the packaging is more novel and more likely to make me watch to the end and send it to a friend."
+  },
+  {
+   "a": "A6",
+   "b": "A7",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A7",
+   "margin": "clear",
+   "why": "Pitch B has a much stronger click-and-watch hook: a race dynamic between three famous rivals with a clear, counterintuitive business takeaway (the first mover took the haircut, the copycats won). Pitch A has an interesting legal angle, but the pitch itself admits its fatal flaw: it's entirely abstract and hypothetical covenants where the tension never actually bites in reality, whereas B has concrete stakes, dynamic escalation, and relatable packaging."
+  },
+  {
+   "a": "A7",
+   "b": "A6",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A7",
+   "margin": "slight",
+   "why": "A is the one I’d click first because it has an immediate competitive frame, a clean comparison, and a built-in progression: United goes first, then Delta and American respond, and the viewer gets a satisfying ‘who paid more / who got a better deal’ reveal. The thumbnail and title together feel legible fast. B is more original on paper, but it’s also more abstract: covenants, default language, and control rights are harder to grasp at a glance and risk feeling like a document explainer rather than a story. As a viewer, I’m more likely to start A and finish it, and it’s also easier to send to a friend because the premise is instantly understandable. B has a sharper niche hook, but A has better packaging and broader watchability."
+  },
+  {
+   "a": "A6",
+   "b": "A5",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A5",
+   "margin": "clear",
+   "why": "Pitch B has a significantly stronger hook and framing for a YouTube audience. The question in Pitch B ('Why would a sane bank lend billions against imaginary points during a pandemic?') immediately creates high stakes and curiosity. Putting the viewer in the shoes of the lender trying to de-risk an insane proposition makes the complex contract clauses feel like satisfying puzzle pieces rather than abstract legal dry-text. Pitch A's central question about who controlled the program is weaker, and its own risk assessment admits the fatal flaw: without a dramatic moment where the covenant visibly bit United, the drama stays hypothetical and dry."
+  },
+  {
+   "a": "A5",
+   "b": "A6",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A5",
+   "margin": "clear",
+   "why": "A is the stronger click because it instantly sounds insane in a way people already want explained: a bank lent $6.8 billion against airline miles during a pandemic. The thumbnail and title are easy to grasp, the stakes are concrete, and the promise is a clean revelation from the lender’s side of the deal. B has a sharper legal insight, but it reads more like a covenants breakdown than a big video premise, and it risks feeling abstract unless you’re already into debt documents. A also feels more complete and satisfying: you start with the weirdness of the loan and end with the real mechanism behind it. That’s more likely to hold attention and be something I’d send to a friend."
+  },
+  {
+   "a": "A7",
+   "b": "A5",
+   "judge": "google/gemini-3.8-flash",
+   "winner": "A5",
+   "margin": "decisive",
+   "why": "Pitch B has a vastly superior central mystery and structural hook. Pitch A relies on financial comparisons between three airlines (yield spreads, debt sizes) that easily collapse into boring 'number fog'. Pitch B puts the viewer into the shoes of the skeptical banker in June 2020: airlines are dying, planes are grounded, why would anyone accept imaginary internet points as collateral? The reveal—that the structure legally trapped United into guaranteeing its subsidiary a 20% margin—is a genuinely mind-blowing finance insight that breaks new ground beyond standard Wendover-style 'airlines are banks' videos."
+  },
+  {
+   "a": "A5",
+   "b": "A7",
+   "judge": "openai/gpt-5.4-mini",
+   "winner": "A7",
+   "margin": "clear",
+   "why": "B is the one I’d click and finish. The comparison frame gives me an immediate story engine: three airlines, one first-mover advantage, and a clean question about why the followers got better terms. That’s easier to grasp than A’s more technical lender-seat term-sheet breakdown, which feels smarter but more work. B also has stronger thumbnail packaging and a more obvious escalation across time, which is exactly what keeps me watching and what I’d explain to a friend afterward. A is a solid deep dive, but it risks feeling like an extended finance explainer; B feels like a race with winners and losers, which is more inherently watchable."
+  }
+ ],
+ "points": {
+  "A1": 7.0,
+  "A9": 8.45,
+  "A2": 4.3,
+  "A6": 0.0,
+  "A7": 2.3,
+  "A5": 3.55
+ },
+ "winner": "A9"
+}

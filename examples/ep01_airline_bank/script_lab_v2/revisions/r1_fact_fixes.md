@@ -1,0 +1,5 @@
+- [41] For two months, this business took in more while its customers stayed home. → For two months, this business kept more cash while its customers stayed home.
+- [70] Fees come off first, then interest, then repayments, then a reserve. → Fees come off first, then interest and repayments, then a reserve, then extra repayments if things go wrong.
+- It was good enough to copy. → United called it the first deal of its kind, and it was good enough to copy. (carried over from an earlier fact check)
+- Nobody was flying. → Far fewer people were flying. (carried over from an earlier fact check)
+- Everybody was still buying groceries. → Everybody was still using their cards. (carried over from an earlier fact check)

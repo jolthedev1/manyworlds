@@ -1,0 +1,722 @@
+{
+ "round": 0,
+ "chunks": [
+  {
+   "id": "C01",
+   "start": "0:00",
+   "end": "0:19",
+   "hazard": 0.063,
+   "curiosity": 7.33,
+   "clarity": 7.67,
+   "boredom": 2.67,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "ok, banks got a strict deal",
+    "Okay, strong contrast to start. Hooked on the financial engineering.",
+    "Interesting setup; very clean contrast.",
+    "Okay, banks versus flyers, decent hook",
+    "Okay, sounds like a business finance doc.",
+    "Okay, that’s a strong hook."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C02",
+   "start": "0:19",
+   "end": "0:42",
+   "hazard": 0.072,
+   "curiosity": 7.5,
+   "clarity": 7.67,
+   "boredom": 2.5,
+   "flags": 0,
+   "reasons": [
+    "Explaining why my frequent flyer miles are worthless keeps me listening."
+   ],
+   "reactions": [
+    "cage vs napkin, nice",
+    "Good metaphor with the cage and the napkin.",
+    "Good hook, but a bit punchy.",
+    "Cage versus napkin, nice image",
+    "Wait, what does 'napkin' mean here? Metaphor is weird.",
+    "Yep, that’s the right framing."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C03",
+   "start": "0:42",
+   "end": "0:59",
+   "hazard": 0.092,
+   "curiosity": 6.33,
+   "clarity": 7.67,
+   "boredom": 3.33,
+   "flags": 0,
+   "reasons": [
+    "Deferred revenue lecture feels like school."
+   ],
+   "reactions": [
+    "deferred revenue, got it",
+    "I know deferred revenue, but good to anchor it with numbers.",
+    "Okay, now we’re in the accounting lane.",
+    "Accounting term coming, hmm",
+    "Accounting definitions... getting dry already.",
+    "Good, now we’re in the balance sheet."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C04",
+   "start": "0:59",
+   "end": "1:20",
+   "hazard": 0.1,
+   "curiosity": 6.0,
+   "clarity": 7.33,
+   "boredom": 3.83,
+   "flags": 0,
+   "reasons": [
+    "Clear enough, but a bit slow."
+   ],
+   "reactions": [
+    "banks buy miles, ok",
+    "Standard credit card points model, seen this in Wendover.",
+    "Specific and grounded.",
+    "Figures piling up a bit",
+    "Chase buys miles with real money. Makes sense.",
+    "Useful detail, but Chase-specific is still fuzzy."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C05",
+   "start": "1:20",
+   "end": "1:42",
+   "hazard": 0.083,
+   "curiosity": 6.83,
+   "clarity": 7.83,
+   "boredom": 3.17,
+   "flags": 0,
+   "reasons": [
+    "Good simple explanation of how airlines print free money."
+   ],
+   "reactions": [
+    "printing press, I see",
+    "2 cents in, 1 cent out. Classic margin game.",
+    "That’s a neat margin story.",
+    "Printing press, I get it",
+    "Selling for 2 cents, costs 1 cent. Sneaky.",
+    "Now that’s the economics I wanted."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C06",
+   "start": "1:42",
+   "end": "2:21",
+   "hazard": 0.148,
+   "curiosity": 6.17,
+   "clarity": 6.5,
+   "boredom": 4.33,
+   "flags": 0,
+   "reasons": [
+    "Rollforward, percentages and 700 million; a dense stretch with no humans.",
+    "Throwing out rollforward stats, breakages, and seven hundred million without showing me anything punchy."
+   ],
+   "reactions": [
+    "lots of numbers now",
+    "1 in 7 miles budgeted as breakage. That's a solid data point.",
+    "Breakage explanation, good.",
+    "Breakage, more mechanism",
+    "So many numbers and rollforwards... losing me.",
+    "Breakage, got it, but this is a little dense."
+   ],
+   "codes": [
+    "NUMBER_FOG"
+   ],
+   "fails": true
+  },
+  {
+   "id": "C07",
+   "start": "2:21",
+   "end": "2:51",
+   "hazard": 0.108,
+   "curiosity": 6.33,
+   "clarity": 7.5,
+   "boredom": 3.33,
+   "flags": 0,
+   "reasons": [
+    "A bit slow getting through the 2020 pandemic setup, but moving forward to the lenders.",
+    "Story picked back up with the lockdown drama."
+   ],
+   "reactions": [
+    "new CEO, cash burning",
+    "May 2020 cash burn context. Standard pandemic recap.",
+    "Now the crisis pressure is real.",
+    "Ah, a person: Kirby",
+    "CEO burning cash during 2020 lockdown.",
+    "Okay, cash burn context, fair enough."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C08",
+   "start": "2:51",
+   "end": "3:21",
+   "hazard": 0.055,
+   "curiosity": 8.0,
+   "clarity": 7.83,
+   "boredom": 2.17,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "wait, lent against miles?",
+    "Miles cash flow went up 80% while flying dropped 97%? That's wild.",
+    "This is getting interesting.",
+    "Grounded airline, thriving miles. Neat",
+    "Wait, loyalty cash flow rose 80% when planes were grounded?",
+    "There’s the interesting part."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C09",
+   "start": "3:21",
+   "end": "3:41",
+   "hazard": 0.058,
+   "curiosity": 7.17,
+   "clarity": 8.17,
+   "boredom": 2.67,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "makes sense, stay-home business",
+    "Makes sense: grocery swipes up, zero redemptions, cash preserved.",
+    "Makes sense; a little too tidy though.",
+    "Stay-home economics, clever",
+    "People buying groceries on credit cards while stuck at home.",
+    "Yeah, that tracks."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C10",
+   "start": "3:41",
+   "end": "4:22",
+   "hazard": 0.143,
+   "curiosity": 7.17,
+   "clarity": 6.5,
+   "boredom": 3.67,
+   "flags": 0,
+   "reasons": [
+    "Jargon dump about Cayman Islands trademarks and shell company licensing is super dense to listen to on a phone."
+   ],
+   "reactions": [
+    "Cayman box, rent is everything",
+    "Cayman SPV holding the trademark. Now we're in the weeds I came for.",
+    "Aha, the structure matters more than the headline.",
+    "Cayman box owning 'Premier', ha",
+    "Cayman SPV bankruptcy remote... way too legalistic.",
+    "Now we’re into the structure I wanted."
+   ],
+   "codes": [
+    "CONFUSED"
+   ],
+   "fails": true
+  },
+  {
+   "id": "C11",
+   "start": "4:22",
+   "end": "4:58",
+   "hazard": 0.185,
+   "curiosity": 6.5,
+   "clarity": 6.83,
+   "boredom": 4.17,
+   "flags": 1,
+   "reasons": [
+    "Valve, tripwire, covenants; list of clauses with no characters.",
+    "Listing every clause of a corporate loan agreement feels like reading a textbook aloud. Zero visual energy, way too bogged down in financial fine print."
+   ],
+   "reactions": [
+    "cage, valve, tripwire",
+    "The mechanics: JPMorgan account swept to Wilmington Trust daily.",
+    "Good, the lender controls are concrete.",
+    "Legal structure now, drifting",
+    "First-priority lien, covenants... I don't care about loan terms.",
+    "Good, this is the money line."
+   ],
+   "codes": [
+    "SLOW"
+   ],
+   "fails": true
+  },
+  {
+   "id": "C12",
+   "start": "4:58",
+   "end": "5:22",
+   "hazard": 0.058,
+   "curiosity": 6.8,
+   "clarity": 8.0,
+   "boredom": 2.8,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "napkin callback, good",
+    "6.8B loan, 6.5% yield. Punchy recap of the structure.",
+    "Strong summary, not too much fluff.",
+    "Napkin callback, okay",
+    "Clean summary."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C13",
+   "start": "5:22",
+   "end": "5:39",
+   "hazard": 0.062,
+   "curiosity": 6.6,
+   "clarity": 7.8,
+   "boredom": 3.0,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "six billion owed to us",
+    "Okay, pivoting from lender terms to how members are framed.",
+    "Still coherent, still new.",
+    "Fine, members' pile grew",
+    "Yep, the liability kept growing."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C14",
+   "start": "5:39",
+   "end": "6:00",
+   "hazard": 0.044,
+   "curiosity": 8.0,
+   "clarity": 8.2,
+   "boredom": 2.0,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "here's the full discretion line",
+    "'Full discretion to use various levers while cost remains stable'—brutal.",
+    "That’s the core sentence.",
+    "There's the key quote",
+    "There it is: pricing discretion."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C15",
+   "start": "6:00",
+   "end": "6:23",
+   "hazard": 0.064,
+   "curiosity": 7.2,
+   "clarity": 7.6,
+   "boredom": 3.0,
+   "flags": 0,
+   "reasons": [
+    "Menu of levers; I already got it."
+   ],
+   "reactions": [
+    "the thing that gets changed",
+    "Dynamic pricing engine literally built as debt insurance.",
+    "Now we’re into the real lever.",
+    "More quotes, same point",
+    "That’s the lever I suspected."
+   ],
+   "codes": [
+    "SLOW"
+   ],
+   "fails": false
+  },
+  {
+   "id": "C16",
+   "start": "6:23",
+   "end": "6:39",
+   "hazard": 0.072,
+   "curiosity": 6.4,
+   "clarity": 7.6,
+   "boredom": 3.4,
+   "flags": 0,
+   "reasons": [
+    "Another snippet making the same point."
+   ],
+   "reactions": [
+    "nimbly, ha",
+    "'Nimbly control redemption costs.' Corporate euphemisms at their finest.",
+    "Nimbly is doing some work, yes.",
+    "Nimbly, okay, one more quote",
+    "A little rhetorical, but fine."
+   ],
+   "codes": [
+    "SLOW",
+    "TONE"
+   ],
+   "fails": false
+  },
+  {
+   "id": "C17",
+   "start": "6:39",
+   "end": "6:58",
+   "hazard": 0.08,
+   "curiosity": 6.6,
+   "clarity": 6.8,
+   "boredom": 3.4,
+   "flags": 0,
+   "reasons": [
+    "Sequence of payments is abstract by ear."
+   ],
+   "reactions": [
+    "waterfall, fifth place",
+    "The payment waterfall puts members' seats behind debt service.",
+    "Good waterfall detail.",
+    "Waterfall, fifth place",
+    "Important waterfall detail."
+   ],
+   "codes": [
+    "CONFUSED",
+    "NUMBER_FOG"
+   ],
+   "fails": false
+  },
+  {
+   "id": "C18",
+   "start": "6:58",
+   "end": "7:15",
+   "hazard": 0.054,
+   "curiosity": 7.2,
+   "clarity": 8.0,
+   "boredom": 2.4,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "oh, one machine",
+    "Award seat is paid in fifth place. Great synthesis.",
+    "That’s the synthesis.",
+    "Good, tying it together",
+    "Good synthesis."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C19",
+   "start": "7:15",
+   "end": "7:53",
+   "hazard": 0.064,
+   "curiosity": 6.6,
+   "clarity": 7.6,
+   "boredom": 3.0,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "fair, honest caveat",
+    "Fair caveat, though dynamic pricing balancing supply/demand is obvious.",
+    "Fair caveat; I appreciate that.",
+    "Fair, admits limits",
+    "Fair caveat, appreciated."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C20",
+   "start": "7:53",
+   "end": "8:15",
+   "hazard": 0.062,
+   "curiosity": 6.6,
+   "clarity": 7.8,
+   "boredom": 3.0,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "ok, sympathetic view",
+    "Exchange rate is the shock absorber. Makes total sense.",
+    "Good reality check.",
+    "Sympathetic view, fair",
+    "Yep, from the program’s side that’s the pressure point."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C21",
+   "start": "8:15",
+   "end": "8:36",
+   "hazard": 0.054,
+   "curiosity": 7.4,
+   "clarity": 7.6,
+   "boredom": 2.4,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "negotiating with yourself, funny",
+    "United guarantees a 20% margin to its own subsidiary. Funny and weird.",
+    "That’s the most revealing line so far.",
+    "Negotiating with himself, ha",
+    "Wait, they guaranteed themselves a margin? That’s the nugget."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C22",
+   "start": "8:36",
+   "end": "8:53",
+   "hazard": 0.084,
+   "curiosity": 6.0,
+   "clarity": 7.4,
+   "boredom": 3.6,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "steadiness was the product",
+    "Fixed contracts on top, floating dial on bottom. Got it.",
+    "Reasonable comparison.",
+    "Recession stat, okay",
+    "Makes sense as lender pitch language."
+   ],
+   "codes": [
+    "SLOW"
+   ],
+   "fails": false
+  },
+  {
+   "id": "C23",
+   "start": "8:53",
+   "end": "9:24",
+   "hazard": 0.068,
+   "curiosity": 6.8,
+   "clarity": 7.4,
+   "boredom": 3.2,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "Delta copied it",
+    "Delta did the same thing with SkyMiles for 9 billion.",
+    "Now the broader pattern clicks.",
+    "Delta copied it, interesting",
+    "Good comparison to the other airlines."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C24",
+   "start": "9:24",
+   "end": "9:41",
+   "hazard": 0.072,
+   "curiosity": 6.4,
+   "clarity": 7.6,
+   "boredom": 3.4,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "three airlines, 26 billion",
+    "26 billion total across the Big 3 into Cayman SPVs.",
+    "Useful expansion, though less surprising.",
+    "26 billion total, wow",
+    "And AAdvantage too, of course."
+   ],
+   "codes": [
+    "NUMBER_FOG"
+   ],
+   "fails": false
+  },
+  {
+   "id": "C25",
+   "start": "9:41",
+   "end": "10:06",
+   "hazard": 0.056,
+   "curiosity": 7.2,
+   "clarity": 7.4,
+   "boredom": 2.6,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "loan paid off early",
+    "Wait, they already paid it back by 2025? Interesting twist.",
+    "Good, there’s an endpoint.",
+    "How does it end?",
+    "Okay, now I want the payoff status."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C26",
+   "start": "10:06",
+   "end": "10:31",
+   "hazard": 0.054,
+   "curiosity": 6.8,
+   "clarity": 7.6,
+   "boredom": 2.4,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "padlock goes grey",
+    "Padlock goes grey. Did they collapse the Cayman entity or keep it?",
+    "Careful wording, which I like.",
+    "Repaid, but collateral unknown",
+    "That’s a weirdly tidy ending."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C27",
+   "start": "10:31",
+   "end": "10:50",
+   "hazard": 0.044,
+   "curiosity": 7.2,
+   "clarity": 8.4,
+   "boredom": 1.8,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "our claim bigger than the loan",
+    "Deferred revenue grew to 7.8B. The member debt outlived the bank debt.",
+    "That number is the punchline.",
+    "Members outlasted the lenders",
+    "Ah, the liability outgrew the loan."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C28",
+   "start": "10:50",
+   "end": "11:18",
+   "hazard": 0.06,
+   "curiosity": 6.0,
+   "clarity": 8.4,
+   "boredom": 2.6,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "yeah, the lever stays",
+    "The core thesis lands: banks negotiated a contract; members were described in one.",
+    "Yes, that’s the thesis.",
+    "Conclusion, a bit repeated",
+    "Yep, that’s the thesis."
+   ],
+   "codes": [],
+   "fails": false
+  },
+  {
+   "id": "C29",
+   "start": "11:18",
+   "end": "11:29",
+   "hazard": 0.028,
+   "curiosity": 5.0,
+   "clarity": 9.0,
+   "boredom": 2.0,
+   "flags": 0,
+   "reasons": [],
+   "reactions": [
+    "nice closer",
+    "Punchy ending. The lever stayed behind. Very clean.",
+    "Clean ending.",
+    "Nice closing image",
+    "Clean finish."
+   ],
+   "codes": [],
+   "fails": false
+  }
+ ],
+ "reads": [
+  {
+   "persona": "name: Dana; who: 34, ICU nurse, watches ",
+   "got_out_of_it": "When United borrowed billions against its miles program, the banks got locked-down protections, while the program kept the freedom to change what my miles are worth, and that freedom is still there after the loan was repaid.",
+   "best": "The reveal that the program earned more while planes were grounded, because people kept swiping cards and nobody redeemed.",
+   "worst": "The waterfall and the pile of contract terms, where I had to hold a list of payment order in my head.",
+   "recommend": true
+  },
+  {
+   "persona": "name: Marcus; who: 27, software engineer",
+   "got_out_of_it": "When airlines pledged their loyalty programs for bailout billions in 2020, Wall Street secured daily cash sweeps and strict covenants, while pitching the airlines' total freedom to devalue customer miles as their primary credit protection.",
+   "best": "The breakdown of the pitch deck quotes showing that the 'ability to nimbly control redemption costs' (devaluing points) was literally marketed to lenders as a debt-service guarantee.",
+   "worst": "C19-C20, where the script pauses to give the well-worn airline PR defense about dynamic pricing balancing supply and demand.",
+   "recommend": true
+  },
+  {
+   "persona": "name: Priya; who: 45, CFO of a mid-size ",
+   "got_out_of_it": "Airlines used the loyalty program’s cash flows and pricing discretion as collateral protection for lenders, while members’ miles sat as the more flexible, less protected claim.",
+   "best": "The explanation that the program could dynamically reprice awards while the lenders got a daily sweep and first claim.",
+   "worst": "A few lines leaned a little too hard on clever phrasing like the cage/napkin motif, though it never got sloppy.",
+   "recommend": true
+  },
+  {
+   "persona": "name: Tom; who: 61, retired, history-cha",
+   "got_out_of_it": "When United borrowed billions in 2020 the banks got a locked, first-in-line claim on the miles program's cash, while members' miles stayed a claim the program could reprice at will, and the loan is now repaid but that freedom remains.",
+   "best": "The paradox that United's grounded airline had a good spring because its miles currency kept earning while nobody redeemed.",
+   "worst": "The run of lender-deck quotes and the waterfall in the middle, a stretch of clauses and levers with no people.",
+   "recommend": true
+  },
+  {
+   "persona": "name: Jess; who: 19, student, on a phone",
+   "got_out_of_it": "Airlines used their frequent flyer programs as collateral for huge bank bailouts in 2020 because grocery credit card swipes kept making money even when planes weren't flying.",
+   "best": "Finding out that frequent flyer programs actually made 80% more cash when all the planes were grounded in 2020.",
+   "worst": "The endless breakdown of Cayman Island SPVs and Wilmington Trust accounts in C10-C11.",
+   "recommend": false
+  },
+  {
+   "persona": "name: Luis; who: 38, points-and-miles ho",
+   "got_out_of_it": "United’s lenders got daily control over MileagePlus cash flow, but members were left holding a much looser claim whose value United could reprice at will.",
+   "best": "The line that the banks got a cage, while members got full discretion on the napkin.",
+   "worst": "A couple of the financing/structure lines felt a bit jargon-heavy, especially the Cayman SPV section.",
+   "recommend": true
+  }
+ ],
+ "curve": [
+  0.937,
+  0.87,
+  0.79,
+  0.711,
+  0.652,
+  0.555,
+  0.495,
+  0.468,
+  0.44,
+  0.377,
+  0.307,
+  0.29,
+  0.272,
+  0.26,
+  0.243,
+  0.226,
+  0.208,
+  0.196,
+  0.184,
+  0.172,
+  0.163,
+  0.149,
+  0.139,
+  0.129,
+  0.122,
+  0.115,
+  0.11,
+  0.104,
+  0.101
+ ],
+ "end_retention": 0.101,
+ "failing": [
+  "C11",
+  "C06",
+  "C10"
+ ],
+ "passed": false,
+ "rubric": null
+}

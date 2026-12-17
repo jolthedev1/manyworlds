@@ -1,0 +1,55 @@
+{
+ "scores": [
+  {
+   "id": "click_paid",
+   "why": "The opening cash-sweep sentence and 'full discretion' quote pay off the title/thumbnail immediately and concretely within the first 20 seconds.",
+   "score": 10
+  },
+  {
+   "id": "curiosity",
+   "why": "The core question stays alive for most of the piece, but it sags slightly in the comparative copycat section on Delta/American before the ending re-focuses it.",
+   "score": 8
+  },
+  {
+   "id": "people_stakes",
+   "why": "Banks, executives, and members all want something under pressure, but the member-side remains mostly conceptual rather than felt through a lived example of loss or changed redemption.",
+   "score": 7
+  },
+  {
+   "id": "turns",
+   "why": "There are frequent, clean turns—pandemic reversal, SPV reveal, waterfall reveal, debt repaid while member claim remains—and the midpoint 'two deals are one machine' is a real reversal.",
+   "score": 9
+  },
+  {
+   "id": "clarity",
+   "why": "Despite the complexity, the mechanism is explainable: banks got hard collateral and daily sweep rights; members' claims were repriced at the program's discretion. A few structural layers still require concentration.",
+   "score": 8
+  },
+  {
+   "id": "specificity",
+   "why": "Excellent use of filings, quotes, numbers, named banks, accounts, entities, and balance-sheet labels. Nearly every claim is tied to a document or concrete object.",
+   "score": 10
+  },
+  {
+   "id": "voice_humour",
+   "why": "Strong voice with elegant lines like 'the cage is empty, and the napkin still says full discretion,' but humor is dry and sparse rather than consistently delightful.",
+   "score": 8
+  },
+  {
+   "id": "originality",
+   "why": "The framing of miles as a subordinated, repriced creditor claim inside a securitization machine feels genuinely fresh beyond standard business-video coverage.",
+   "score": 9
+  },
+  {
+   "id": "payoff",
+   "why": "The ending lands hard by updating the opening image: the banks are gone, the member terms remain. It changes the picture and is eminently shareable.",
+   "score": 9
+  },
+  {
+   "id": "visual_writeability",
+   "why": "Nearly every paragraph suggests a graphic, document crop, waterfall diagram, account sweep animation, or side-by-side contract visual. Very producible on screen.",
+   "score": 10
+  }
+ ],
+ "weakest_moment": "The Delta/American extension is informative but slightly repetitive; after United's mechanism is fully clear, the 'same cage, another flag' section briefly feels like corroboration rather than escalation."
+}

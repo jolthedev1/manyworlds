@@ -1,0 +1,55 @@
+{
+ "scores": [
+  {
+   "id": "click_paid",
+   "why": "The opening delivers the title/thumbnail promise almost immediately: banks get the daily sweep, members get “full discretion,” and the cage-vs-napkin contrast is explicit inside 20 seconds.",
+   "score": 9
+  },
+  {
+   "id": "curiosity",
+   "why": "The core question stays alive well: why one creditor got protections and the other got flexibility used against them. It only softens briefly in the Cayman/leaseback mechanics, where process threatens to outrun mystery.",
+   "score": 8
+  },
+  {
+   "id": "people_stakes",
+   "why": "There is real pressure—Kirby needs billions, banks want control, members hold a floating claim—but it remains mostly systemic rather than personal. I understand the stakes more than I feel them.",
+   "score": 6
+  },
+  {
+   "id": "turns",
+   "why": "The piece keeps discovering new angles: deferred revenue, pandemic cash paradox, bankruptcy-remote structure, dynamic pricing, waterfall priority, then the post-repayment sting. The midpoint reveal that these are “one machine” is a genuine reversal.",
+   "score": 8
+  },
+  {
+   "id": "clarity",
+   "why": "The mechanism is unusually legible for this kind of financing: banks got hard contractual protections; members’ value could be repriced to help keep those protections safe. A few legal-structural passages are dense, but the thesis is clear.",
+   "score": 8
+  },
+  {
+   "id": "specificity",
+   "why": "Excellent use of named banks, dates, quoted filing language, exact dollar amounts, accounting labels, and document-derived phrasing. It feels sourced from paper, not paraphrase haze.",
+   "score": 9
+  },
+  {
+   "id": "voice_humour",
+   "why": "The voice is controlled, wry, and specific without getting cute. Lines like “Nimbly is doing a lot of work there” and “Few of us get to negotiate with ourselves and lose” give it personality.",
+   "score": 8
+  },
+  {
+   "id": "originality",
+   "why": "The angle is genuinely fresh: not just loyalty programs as profitable businesses, but member miles as a subordinated, repriceable claim inside a lender-protective machine. That framing feels above standard business-video coverage.",
+   "score": 9
+  },
+  {
+   "id": "payoff",
+   "why": "The ending pays off the opening image cleanly: the secured debt is gone, but the member-side discretion remains. It reframes the whole story without overclaiming what the filings can’t prove.",
+   "score": 8
+  },
+  {
+   "id": "visual_writeability",
+   "why": "Nearly every paragraph suggests a document, balance-sheet line, waterfall diagram, account sweep animation, or side-by-side contract comparison. It is written with pictures in mind.",
+   "score": 9
+  }
+ ],
+ "weakest_moment": "The Cayman/leaseback explanation (“bankruptcy-remote,” trademark transfer, renting the name back for all revenue) is important but is the point where the narrative comes closest to sounding like structure-for-structure’s-sake rather than story."
+}

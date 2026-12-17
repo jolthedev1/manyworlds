@@ -1,0 +1,79 @@
+In the summer of twenty twenty, United Airlines owed money to two very different creditors. Its banks, led by Goldman Sachs, Barclays and Morgan Stanley, got a sentence. Every dollar the frequent flyer program took in would be “swept daily into a segregated collection account,” with them first in line.
+
+The second creditor was more than a hundred million people. They got two words. “Full discretion.” If your miles are a debt the airline owes you, why did the banks get the cage, and you get the napkin?
+
+If you have miles, you're holding a corner of it. And of the two, the napkin is the one still on the table.
+
+The napkin has a formal name. On United's balance sheet at the end of twenty nineteen, it's called “frequent flyer deferred revenue.” There was about five point three billion dollars of it. Deferred revenue is accounting for a simple idea: the money arrived, and the seat hasn't.
+
+Somebody paid for every one of those miles. Tap a United credit card, and the bank behind it buys miles from the program with real money. That year, partners, mostly Chase, paid about three point eight billion dollars for miles. The filing never says how much of that was Chase alone, and I won't guess.
+
+The cost comes later, and sometimes it never comes at all. In United's own example, a partner buys a mile for two cents. Then a member spends it on a seat, and the program pays United for that seat. One cent. The slide calls that “a fifty percent profit.” It's a printing press whose bill only arrives when somebody spends.
+
+And spending runs behind earning, even in a good year. United's own rollforward for twenty nineteen shows more miles handed out than members cashed in. The pile grew in a year when every plane was flying.
+
+Some of it is never meant to drain. The annual report has a line for the “percentage of miles earned not expected to be redeemed.” United puts it at about one mile in seven. United expects roughly one in every seven miles it hands out never to be redeemed. The accounting word is breakage, which sounds like an accident and is actually a forecast.
+
+Picture a debtor who has budgeted for a seventh of its debt to go unclaimed. In June twenty twenty, this debtor went looking for a very different kind of creditor, one who claims everything.
+
+Scott Kirby became United's chief executive on May twentieth, twenty twenty. His first job was an airline that was mostly parked. It was burning through about forty million dollars of cash a day. That's more than a million and a half every hour, including the hours he slept.
+
+Twenty-three days into his tenure, Goldman Sachs, Barclays and Morgan Stanley signed a commitment letter to lend him billions. Lent against what, with the fleet on the ground?
+
+Against the one part of United that had a good spring. In April and May, miles earned on United flights fell about ninety-seven percent. Nearly nobody was flying. Over the same two months, the program's net cash flow rose about eighty percent. The airline was grounded. Its currency was having a decent quarter.
+
+The reasons are almost dull. People kept using their cards with United's partners, so partners kept buying miles, even though the program's cash collections still fell by about half. Nobody was going anywhere, so redemptions collapsed. And every cancelled award trip sent miles back to the member, and cash from United back to the program. For those two months, at least, this business kept more cash while its customers stayed home.
+
+Now change chairs. You are the lender. You're lending billions in a pandemic against a program the borrower runs, prices, and could in theory switch off. What do you ask for?
+
+A box, to start. The rights to MileagePlus, brand and member data included, went into what the deck calls a “newly-formed bankruptcy-remote-structured Cayman SPV.” Translation: a Cayman company built so that a United bankruptcy can't easily get inside it. Somewhere in the paperwork, a company in the Cayman Islands came to hold the trademark “Premier.” It licenses everything back for a “monthly fee equal to all revenues of MPH.” The program rents its own name, and the rent is everything.
+
+A valve, after that. Everything the program collects lands in an account at JPMorgan Chase. Every day it's swept across to Wilmington Trust, where the lenders hold a first-priority lien. They're first in line, and the line moves daily.
+
+And a tripwire. “Exit, termination or cancellation of the MileagePlus program” counts as an event of default. A covenant adds “limitations on changes to the MileagePlus program.” United also has to keep at least two billion dollars of liquidity within reach. In plain terms, United may tinker within written limits, and it may not pull the plug.
+
+The deal grew before it closed, to six point eight billion dollars. It's a beautiful loan, and I mean that. The bonds paid six and a half percent, every quarter, out of that daily sweep. One creditor now had a cage, a valve and a tripwire. The other had more than a hundred million members, each holding a corner of a napkin.
+
+Same airline, same balance sheet, same verb: owes. By the end of twenty twenty, with the planes still sitting, the pile owed to members had grown to about six billion dollars. The deck was written for lenders, but the members turn up in it too.
+
+This is the line. “MPH has full discretion to use various levers to change both the awards offered to program members and the value of these awards, while the underlying award cost remains stable.” MPH is the program. Translation: the miles a seat costs you can move, and what that seat costs the program stays put.
+
+Below it sits the menu. The first lever is “increasing or decreasing number of miles required for any award.” Pricing by day of travel. Different prices for different kinds of member. And “more than a dozen pricing triggers” feed a “dynamic pricing engine,” “set at MPH's discretion.” One creditor got limits on change. The other creditor is the thing that gets changed.
+
+One more line, from the page of key highlights for lenders. “The ability to nimbly control redemption costs.” Nimbly is doing a lot of work there. Redemption costs are the seats members get for their miles, and somebody decides when those get paid.
+
+That somebody is the waterfall. Fees come out first, then interest and scheduled repayments, then a reserve account. If certain tests fail, part of what's left pays principal down early. In the deck's own words, debt service comes “before any funds are released to MPH for operating expenses and redemption costs.”
+
+A minute ago these looked like two separate deals, one for the bank and one for you. They're one machine. Part of what let the lender sleep was how freely the program could reprice the member's claim. Your award seat is paid for in fifth place.
+
+One honest limit on my sources. Your own member terms aren't in these filings. What I'm reading is what United told its lenders about members, which isn't the same as anything it promised members. That gap is the reason to read it.
+
+It would be easy to cast the program as the villain, and it has a real defence. The levers run both ways: “increasing award pricing for peak days, reducing for off-peak days.” The engine exists to “balance award availability, supply, with demand.” The busiest day of the year costs more miles, and a quiet Tuesday can cost fewer.
+
+Sit in the program's chair for a minute. You run MileagePlus. Your lenders get paid before you do, every single day. The partners' prices are fixed by contract. Your biggest cost is the seats members claim, and the exchange rate is the one dial still in reach. Lose the margin, and there's no program left to honour anybody's miles.
+
+And the airline is clamped in too. Under a “twenty-year operating agreement,” United buys miles from its own program. The price has to guarantee the program a “minimum margin of twenty percent.” United promised a profit to a company it owns, to be paid by United. Few of us get to negotiate with ourselves and lose.
+
+Lenders could see why that mattered. In the last recession before this one, the deck says, United's revenue fell nineteen percent. The program's barely moved. Steadiness was the product, and part of it came from controlling both sides: income locked into contracts, costs on a dial.
+
+Everyone in this structure holds a promise: the lenders their interest, the program its guaranteed cut, the airline its floor of cash. The exchange rate on your balance is the part left floating, and it's what lets everyone else keep theirs.
+
+United called it the first deal of its kind, and it was good enough to copy. Delta came next, in September twenty twenty, and borrowed nine billion dollars against SkyMiles. Its filing has its own good spring. In the first half of that year, Delta's members redeemed seventy-eight percent fewer miles.
+
+Over the same six months, cash from American Express barely moved. Far fewer people were flying. Everybody was still using their cards.
+
+American borrowed ten billion against AAdvantage the following March. Same cage, another flag, another seal. Three airlines, three Cayman companies, and about twenty-six billion dollars in total.
+
+Every one of those loans had a date on which it would end.
+
+In July twenty twenty, Scott Kirby told investors the quarter's work had included "completing the largest debt financing deal in aviation history." United prepaid the term loan first. It redeemed the last notes on July seventh, twenty twenty-five, well ahead of schedule.
+
+The annual report for twenty twenty-five closes the file in one sentence. The debt is gone, and the calendar keeps going without it. One more honest limit: that sentence is about the debt, and nothing I've read says what happened to the collateral. So the padlock in this picture goes grey. Nobody draws it swinging open.
+
+That leaves the reservoir. Frequent flyer deferred revenue in that same report: about seven point eight billion dollars. More than the banks ever lent against the program. The secured creditor arrived, got paid first every day for about five years, and left. Members stayed, and their claim grew larger than the loan.
+
+That's why the bank got the cage. The banks negotiated a contract. The members were described in one. And part of what made the loan safe was the program's freedom to reprice the member's claim.
+
+Your miles app balance is a line on that same balance sheet. The rate that turns it into a seat is a lever United described to its lenders as a strength. Those lenders have been repaid, and they've gone home.
+
+The lever was never part of the loan, so it didn't leave with it. On the desk, the cage is empty, and the napkin still says “full discretion.”
