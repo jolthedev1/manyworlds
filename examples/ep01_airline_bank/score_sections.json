@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "role": "hook",
+  "phrase": "In June twenty twenty"
+ },
+ {
+  "id": "stakes",
+  "role": "stakes",
+  "phrase": "And United wasn't bragging"
+ },
+ {
+  "id": "bet",
+  "role": "question",
+  "phrase": "So put yourself across the table"
+ },
+ {
+  "id": "swipe",
+  "role": "discovery",
+  "phrase": "The first answer is in the swipe"
+ },
+ {
+  "id": "currency",
+  "role": "turn",
+  "phrase": "That's not a coupon anymore"
+ },
+ {
+  "id": "crash",
+  "role": "turn",
+  "phrase": "The second answer sounds wrong"
+ },
+ {
+  "id": "history",
+  "role": "explain",
+  "phrase": "The third answer is history"
+ },
+ {
+  "id": "doubt",
+  "role": "doubt",
+  "phrase": "You're almost convinced"
+ },
+ {
+  "id": "cage",
+  "role": "escalation",
+  "phrase": "So United built a cage"
+ },
+ {
+  "id": "yes",
+  "role": "payoff",
+  "phrase": "The banks said yes"
+ },
+ {
+  "id": "rivals",
+  "role": "aftermath",
+  "phrase": "Then the rivals followed"
+ },
+ {
+  "id": "coda",
+  "role": "coda",
+  "phrase": "United paid every dollar back"
+ }
+]

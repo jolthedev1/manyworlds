@@ -23,6 +23,7 @@ data/http_cache/
 .env
 data/llm_cache/
 data/tts_cache/
+data/music_cache/
 .studio-debug/
 
 # local render and review output (brand boards, previews)
