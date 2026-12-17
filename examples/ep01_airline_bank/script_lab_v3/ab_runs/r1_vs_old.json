@@ -1,0 +1,127 @@
+{
+ "tag": "r1_vs_old",
+ "new_words": 1444,
+ "old_words": 620,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "old"
+   },
+   "retention_new": 0.58,
+   "retention_old": 0.72,
+   "weakest_new": "\u201cThe program then rented it all back, for a rent equal to everything the program took in\u2026\u201d through the Wilmington Trust sweep; strong material, but the structure is dense for audio and could feel like paperwork.",
+   "weakest_old": "\u201cThe rights to the MileagePlus brand and its member data went into a new company in the Cayman Islands\u2026\u201d through the daily sweep explanation; it is important but compressed and legalistic.",
+   "reasoning": "Script 1 is exceptionally efficient: the opening valuation math, \u201cOne piece\u2026 nearly twice the whole company\u2019s stock,\u201d and \u201cA central bank, with a drinks cart\u201d land fast and are easy to follow aloud. Its weakness is that the Cayman structure and lender protections arrive in a compressed block, so the listener understands the headline but may not fully feel the mechanics. Script 2 has a stronger documentary spine: Kirby on day twenty-three, the burn rate as \u201ctwenty-eight thousand dollars a minute,\u201d then the lender\u2019s-chair question, then the vault, sweep, tripwire, and member payoff. It also creates the sharper moral takeaway with \u201cThe lenders got a vault\u2026 The members got\u2026 full discretion,\u201d which is the line viewers will repeat. Script 2 risks losing people in the middle with the lease-back/Cayman explanation, especially \u201crenting its own frequent flyer program from itself, for a rent of everything,\u201d which is clever but cognitively dense by ear. I trust Script 2 more because it shows its caveats \u2014 \u201cas far as the filings show,\u201d \u201cI won\u2019t guess\u201d \u2014 and distinguishes what the filings prove from the interpretation. On value per minute, Script 1 is hard to beat because it delivers the entire business trick in four minutes without feeling shallow, while Script 2\u2019s extra minutes are good but not all equally necessary. Still, Script 2 leaves the viewer with the more durable idea: airline miles are an IOU in a currency the airline controls, while lenders demanded protections members never got."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "old"
+   },
+   "retention_new": 0.5,
+   "retention_old": 0.72,
+   "weakest_new": "\u201cEvery day, a sweep moved the money to an account at Wilmington Trust, held for the lenders. Fees, interest and a reserve came out first\u2026\u201d \u2014 accurate and important, but the densest part of the structure and easiest place for ears to glaze over.",
+   "weakest_old": "\u201cThe third answer is history. In the two thousand eight recession, United's revenue fell nineteen percent. The program's fell two.\u201d \u2014 useful, but it arrives quickly and could feel like a stray datapoint rather than a developed proof.",
+   "reasoning": "Script 1 is the fuller documentary: it has excellent concrete stakes in \u201cforty million dollars of cash a day,\u201d strong reversals like cash flow rising while flying miles fell ninety-seven percent, and memorable phrasing such as \u201ca central bank, with a drinks cart.\u201d Its best section is the lender-protection machinery: the Cayman company, daily sweep, default tripwire, and the contrast between lenders getting a vault while members get \u201cfull discretion.\u201d The risk is that the middle becomes transaction-heavy for the ear, especially around JPMorgan, Wilmington Trust, leases, reserves, and account sweeps; a viewer can admire it and still drift. Script 2 is much cleaner aloud: it frames the video around three answers to \u201cWhy would you take that bet?\u201d and moves briskly from valuation, to credit-card economics, to recession resilience, to the collateral cage. It loses some of Script 1\u2019s sharper originality and moral punch, especially the detailed explanation of how thoroughly lenders protected themselves versus members. But Script 2 has a stronger retention shape: almost every paragraph either raises a question or answers one, and it avoids asking the viewer to track too many corporate entities. Script 1 leaves the deeper aftertaste; Script 2 is the better YouTube cut for most viewers. The line \u201cFor most of its ninety-four years, United sold tickets. When the trips stopped, it borrowed against the promise of one\u201d is an elegant closer, though Script 1\u2019s \u201cThe lenders got a vault... The members got a line in a pitch deck\u201d is the more memorable thesis."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "new"
+   },
+   "retention_new": 0.72,
+   "retention_old": 0.55,
+   "weakest_new": "The paragraph starting with United paid off the term loan in twenty twenty-four where the timeline wrap-up slightly stalls the momentum before the final point.",
+   "weakest_old": "The transition starting with The second answer sounds wrong where it dumps statistics without enough narrative glue to make the numbers feel meaningful.",
+   "reasoning": "Script 2 excels because it uses its extra length to build a genuine financial thriller, complete with specific figures like Scott Kirby and precise mechanics like the Cayman Islands lease and daily sweeps. It earns trust by quoting directly from United's pitch deck, exposing the blunt reality of how the airline views redemption costs. Script 1 feels like a rushed summary in comparison, hitting the beats but skipping the satisfying depth. For instance, Script 1 loses me when it casually mentions the Cayman Islands without fully explaining the absurdity of United renting the program from itself, a detail which Script 2 nails beautifully. Script 2's ending is also much stronger, brilliantly contrasting the ironclad protections given to lenders with the full discretion applied to regular frequent flyers holding billions in IOUs. The extra five minutes in Script 2 are packed with high-value context, making the pacing feel just right for the ear. Script 1's brevity actually hurts its clarity, as complex financial maneuvers are crammed together without room to breathe. Ultimately, Script 2 delivers a profound takeaway about the true nature of loyalty miles that a viewer will remember long after the video ends."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "new",
+    "originality": "tie",
+    "trust": "tie",
+    "value_per_minute": "new"
+   },
+   "retention_new": 0.68,
+   "retention_old": 0.62,
+   "weakest_new": "The paragraph listing Delta and American Airlines' loans risks turning into a dry recitation of numbers, momentarily slowing the narrative momentum.",
+   "weakest_old": "The transition to 'The third answer is history' feels slightly abrupt and crams in the 2008 recession stat without giving it room to breathe.",
+   "reasoning": "Script 1 takes the time to properly explain the financial mechanics\u2014like the daily sweep and the Caymans structure\u2014so the viewer actually understands them rather than just hearing them listed. The pacing allows the contrast between the lenders' iron-clad protections and the frequent flyers' unsecured, devaluable IOUs to land with real impact. Script 2 is punchy and gets straight to the point, making excellent use of its shorter runtime. However, Script 2 rushes through the mechanics of the loan, turning the Cayman Islands structure and the daily sweep into a rapid-fire list that is harder to digest by ear. Script 1 earns its longer runtime by building a compelling narrative around Scott Kirby's ticking clock and the sheer absurdity of the airline renting its own program from itself. The ending of Script 1, highlighting that members are left with an IOU in a currency the airline controls, is a fantastic payoff that leaves a lasting impression. Script 2 is highly efficient but sacrifices the narrative tension that makes the first script so engaging."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "old"
+   },
+   "retention_new": 0.44,
+   "retention_old": 0.61,
+   "weakest_new": "He doesn't say which deal. The first deal named in the financing list below it is MileagePlus.",
+   "weakest_old": "And, honest footnote, part of the money was United itself, refunding the program for cancelled award trips.",
+   "reasoning": "Script 1 opens on the valuation math and lands the hook in three sentences, which is the better cold open; \"Not a plane. Not a ticket.\" is built for the ear. Its three-answer structure keeps pace, and \"A central bank, with a drinks cart\" is the line you remember from the short cut. It loses me at \"honest footnote,\" a written aside that muddies the cash-flow paradox, and the Cayman cage is one breath of structure the ear can't hold. The closer is elegant, but \"The bank, though, never closed\" is a metaphor without a clear referent. Script 2 spends its first minute on Kirby's clock before the same math, and \"twenty-eight thousand dollars a minute, including the minutes he spent asleep\" earns that delay. The vault section is harder to hear\u2014Wilmington Trust, MPH, \"Yes, that Chase\"\u2014and \"the first deal named in the financing list below it\" asks you to look at a page you can't see. What it adds is worth staying for: United renting the program from itself, \"Nimbly is doing a lot of work in that sentence,\" then the members-versus-lenders ending. I trust 2 more because it names the banks, the rate, the payoff date, and refuses to guess about the Cayman company. Per minute, 1 is denser and would hold a larger share to the credits; 2 is the one I would finish, because the short cut leaves the collateral story half-explained."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "old",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "tie"
+   },
+   "retention_new": 0.38,
+   "retention_old": 0.55,
+   "weakest_new": "The program then rented it all back, for a rent equal to everything the program took in.",
+   "weakest_old": "And, honest footnote, part of the money was United itself, refunding the program for cancelled award trips.",
+   "reasoning": "Script 1 hooks me immediately with Scott Kirby, a forty-million-a-day burn, and \u201ctwenty-eight thousand dollars a minute, including the minutes he spent asleep,\u201d then makes it personal: \u201cyou were part of the collateral.\u201d The two-cents-versus-one-cent swipe, \u201ca central bank, with a drinks cart,\u201d and United \u201crenting its own frequent flyer program from itself\u201d are lines I would repeat, and \u201cNimbly is doing a lot of work in that sentence\u201d is the takeaway Script 2 flattens into \u201cfull discretion.\u201d What loses me is the stretch after the Goldman question, where shares, grants, and twenty-two jets delay the answer, and \u201ca rent equal to everything the program took in\u201d is nearly impossible to hold by ear. \u201cAnd what he was pledging was having a surprisingly decent spring\u201d is a narrator stumble. Script 2 is clearer aloud: the twenty-two billion versus eleven and a half billion contrast, three lender answers, and a 2008 comparison Script 1 never gives me. It short-changes the how\u2014\u201cbuilt a cage\u201d and \u201ccould no longer walk away from its own coupon\u201d skip the self-lease\u2014and \u201chonest footnote\u201d sounds like a margin note read on air. I trust Script 1 more and keep more from it, but the dead minutes offset its extra insight, and more viewers would finish Script 2 still holding the valuation shock and the seven point eight billion in unpaid miles."
+  }
+ ]
+}

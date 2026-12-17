@@ -1,0 +1,127 @@
+{
+ "tag": "final_vs_old",
+ "new_words": 1375,
+ "old_words": 620,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "old"
+   },
+   "retention_new": 54.0,
+   "retention_old": 67.0,
+   "weakest_new": "The stretch from \u201cUnited was raising money any way it could\u2026\u201d through the second runway calculation risks feeling repetitive, because the script has already established the cash-burn clock clearly.",
+   "weakest_old": "\u201cSo United built a cage. The rights to the MileagePlus brand and its member data went into a new company in the Cayman Islands\u2026\u201d \u2014 this is important, but it is compressed enough that some listeners may not fully grasp the structure before the story moves on.",
+   "reasoning": "Script 1 has the sharper pure hook: \u201cOne piece, priced by United at nearly twice the whole company's stock\u201d is instantly understandable and makes the viewer lean in. It also has excellent compression, especially \u201cA central bank, with a drinks cart\u201d and the final line about borrowing against \u201cthe promise of\u201d a trip. But it sometimes moves so fast that important mechanics arrive as declarations rather than discoveries, especially the Cayman structure and daily sweep. Script 2 is longer, but it does a better job letting the listener follow the money: the card swipe, Chase buying miles, redemptions collapsing, lenders getting paid first, and members being left with weaker protection. Its strongest added value is the moral/business turn around \u201cyour award seats are a cost United told its lenders it could control\u201d and the final contrast between lenders with a vault and members with \u201cfull discretion.\u201d Script 2 risks a midsection sag because it repeats the runway/time pressure idea and includes some financing-detail texture that could be tightened. Still, as a narrated documentary, it has more stakes, more explanation, more trust-building caveats, and a more durable takeaway. Script 1 would likely have the higher percentage retention because it is short and elegant, but Script 2 is the better full video if the goal is for viewers to understand and remember why the deal mattered."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "old",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "old"
+   },
+   "retention_new": 62.0,
+   "retention_old": 78.0,
+   "weakest_new": "\u201cIn the pandemic, that machine slowed down, but its bills slowed down faster\u2026\u201d through \u201cthe money for award seats started flowing the other way\u201d is accurate but mechanically dense and risks making listeners work too hard.",
+   "weakest_old": "\u201cUnited built a cage\u201d compresses the Cayman structure, daily sweep, bankruptcy separation, and default mechanics so tightly that some viewers may understand the vibe but not the full significance.",
+   "reasoning": "Script 1 has the stronger documentary spine: Kirby\u2019s day twenty-three clock, the Cayman \u201cvault,\u201d the daily sweep, the tripwire, and the final contrast between protected lenders and unprotected members all build into a real argument. Its best lines \u2014 \u201ca central bank, with a drinks cart,\u201d \u201cUnited was renting its own frequent flyer program from itself,\u201d and \u201cthe members got a line in a pitch deck: full discretion\u201d \u2014 make a dry financing story feel cinematic. But it risks dragging in the middle, especially around the mechanics of cash flows, award refunds, and repeated explanations of who pays whom; at 9 minutes, some viewers will feel they already got the point before the final third. Script 2 is much cleaner for the ear: the hook is immediate, the lender POV is simple, and the three answers \u2014 swipe, pandemic cash flow, history \u2014 are easy to follow aloud. It sacrifices some of Script 1\u2019s moral bite and legal specificity, especially the \u201cmembers as collateral twice\u201d idea and the daily lender-first structure, but it lands the core story with much less friction. Script 1 is more memorable and more original; Script 2 is the better YouTube cut for broad retention. I trust Script 1 slightly more because it includes caveats like \u201cthe filings I\u2019ve read don\u2019t say, so I won\u2019t guess,\u201d and it more clearly separates what United claimed from what can be proven. For value per minute, though, Script 2 wins: it delivers about 80% of the insight in less than half the time without feeling shallow. My personal preference is Script 1, but the version more viewers would finish and still understand is Script 2."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "new"
+   },
+   "retention_new": 65.0,
+   "retention_old": 55.0,
+   "weakest_new": "The section detailing the repayment in July twenty twenty-five briefly stalls the momentum right before delivering the excellent final thesis about the IOUs.",
+   "weakest_old": "The transition into The second answer sounds wrong feels a bit abrupt and slightly confusing without more breathing room to explain the mechanics of the cash flow.",
+   "reasoning": "Script 1 is a solid, punchy summary of the financial maneuver, moving briskly from the valuation to the mechanics of the loan. It succeeds in delivering the core facts with efficiency, but it occasionally feels a bit too rapid, skipping the human element and narrative tension. Script 2 takes the same premise and transforms it into a compelling story about time, leverage, and corporate control. The addition of Scott Kirby as a protagonist with a ticking clock, losing money even during the minutes he spent asleep, creates immediate stakes. Script 2 also dives deeper into the pitch deck, unearthing the chilling realization that members were viewed as a cost to be nimbly controlled. This setup makes the ending about the billions owed to consumers hit much harder. While Script 2 is twice as long, it justifies its runtime by building a superior dramatic arc and delivering a deeply satisfying philosophical payoff about what frequent flyer miles actually are."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "new"
+   },
+   "retention_new": 62.0,
+   "retention_old": 52.0,
+   "weakest_new": "The opening line 'On the twentieth of May, twenty twenty, Scott Kirby became chief executive' is a bit dry and chronological compared to Script 2's punchy math hook.",
+   "weakest_old": "The phrase 'And, honest footnote, part of the money was United itself...' is a very clunky fourth-wall break for spoken narration.",
+   "reasoning": "Script 1 builds a compelling narrative around Scott Kirby and the ticking clock of cash burn, hooking the ear with details like 'including the minutes he spent asleep.' It excels in its analogies, particularly describing the Caymans setup as United 'renting its own frequent flyer program from itself, with the lenders standing at the till.' Furthermore, it includes fantastic original research from the pitch deck, highlighting the phrase 'nimbly control redemption costs,' which adds a slightly cynical but fascinating corporate angle. Script 2 tries to condense this but ends up feeling like a rushed summary rather than a story. It loses the brilliant 'renting from itself' analogy and completely drops the pitch deck revelations, which are the most interesting part. Script 2's line 'And, honest footnote, part of the money was United itself...' feels like an awkward structural break for the ear. While Script 2 is shorter, Script 1 easily earns its extra runtime through superior pacing, clearer explanations of complex financial maneuvers, and a more satisfying payoff regarding the passengers' unsecured miles."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "medium",
+   "criteria": {
+    "entertaining": "old",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "old"
+   },
+   "retention_new": 42.0,
+   "retention_old": 64.0,
+   "weakest_new": "In the pandemic, that machine slowed down, but its bills slowed down faster... Less money came in, and the money for award seats started flowing the other way.",
+   "weakest_old": "And, honest footnote, part of the money was United itself, refunding the program for cancelled award trips.",
+   "reasoning": "Script 1 opens already holding the number: one piece priced at nearly twice the whole stock, \u201cNot a plane. Not a ticket.\u201d That cold open, the three-answer spine, and \u201cA central bank, with a drinks cart\u201d are easy to hear and hard to leave, and the last line about borrowing against a promise is a clean exit. It loses me at \u201cAnd, honest footnote, part of the money was United itself, refunding the program,\u201d which is muddy aloud, and the 2008 \u201cthird answer\u201d is two flat sentences that feel like a list. Script 2\u2019s clock, \u201ctwenty-eight thousand dollars a minute, including the minutes he spent asleep,\u201d is vivid, and the rent-from-itself vault plus \u201cNimbly is doing a lot of work in that sentence\u201d are the best minutes in either draft. \u201cThe members got a line in a pitch deck: full discretion\u201d is the line a viewer keeps, and the refusal to guess about the Cayman company is why I trust it more. It loses me where it retells the cash-flow paradox after already giving the ninety-seven and eighty percent figures, then again parsing which boast Kirby meant. Those extra minutes are only partly earned, so the short cut is the one more people finish, enjoy, and leave with enough."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "old",
+    "takeaway": "new",
+    "originality": "new",
+    "trust": "new",
+    "value_per_minute": "old"
+   },
+   "retention_new": 43.0,
+   "retention_old": 60.0,
+   "weakest_new": "Less money came in, and the money for award seats started flowing the other way.",
+   "weakest_old": "The bank, though, never closed.",
+   "reasoning": "Script 1 opens on a person and a clock\u2014\u201ctwenty-eight thousand dollars a minute, including the minutes he spent asleep\u201d\u2014and \u201cyou were part of the collateral\u201d makes the loan feel personal rather than like a filing. The swipe math, the ninety-seven percent collapse against an eighty percent cash-flow rise, and \u201cNimbly is doing a lot of work\u201d are the minutes I stay for, and the close earns itself by setting the Cayman vault against members\u2019 unsecured IOU. What loses me is the cash-flow tangle, \u201cthe money for award seats started flowing the other way,\u201d and the rent-from-itself stretch, which asks the ear to hold too many entities. Script 2 is cleaner aloud: \u201cNot a plane. Not a ticket,\u201d then three answers that never sag, so more people are still there at minute four. It short-changes the turn that makes the material stick\u2014the lenders being sold discretion over award seats\u2014and \u201cThe bank, though, never closed\u201d is easy to mishear. I trust 1 more for its hedges, and I get more per minute from 2, but I would stay to the end of 1 for the line I can repeat."
+  }
+ ]
+}

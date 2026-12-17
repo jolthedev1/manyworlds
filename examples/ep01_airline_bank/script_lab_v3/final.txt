@@ -1,0 +1,47 @@
+On the twentieth of May, twenty twenty, Scott Kirby became chief executive of United Airlines. Most of his planes were parked. The airline was burning through about forty million dollars of cash a day. That's roughly twenty-eight thousand dollars a minute, including the minutes he spent asleep.
+
+Twenty-three days into the job, Kirby found a way to buy time. Goldman Sachs, Morgan Stanley and Barclays agreed to lend United five billion dollars, secured by something that had never carried a single passenger. MileagePlus, the frequent flyer program. Its brand, the bank accounts its partners pay into, and its member list: names, member numbers, and the history of every mile earned and spent. If you had a United account that summer, you were part of the collateral.
+
+So why would Goldman Sachs lend billions against a loyalty program in the middle of a pandemic, and what did Kirby have to promise to get the money?
+
+United's first answer was a price tag. It took what the program earned in twenty nineteen and multiplied it by twelve. About twenty-two billion dollars. On the day the banks signed, the stock market valued every share of United, combined, at about eleven and a half billion. By United's own arithmetic, the frequent flyer program was worth nearly twice the whole company's stock.
+
+Kirby needed that number to be big, because his clock was loud. United was raising money any way it could, down to selling twenty-two Boeing jets it hadn't even received yet and leasing them straight back. Every dollar was really a unit of time. At forty million a day, five billion dollars buys about four months.
+
+And the program he was pledging was having a surprisingly good spring. In April and May, miles earned by flying United fell about ninety-seven percent. Over the same two months, the program's net cash flow went up. By about eighty percent.
+
+To see how, follow one swipe of a United credit card. Each time you use it, the bank behind it, Chase, buys miles from the program with real money. In United's own illustration, a card partner pays two cents a mile. When you spend those miles on a seat, the program pays the airline one cent. The slide calls the difference "a fifty percent profit." And United expected about one mile in seven never to be spent at all, which is the best kind of profit: the kind nobody comes to collect.
+
+In the pandemic, that machine slowed down, but its bills slowed down faster. People kept using their cards, so partners kept buying miles, though the cash coming in still fell by about half. Almost nobody was cashing miles in for trips. And when award trips got cancelled, United had to pay the program back. Less money came in, and the money for award seats started flowing the other way.
+
+And it had held up before. In the two thousand eight recession, United's revenue fell nineteen percent, and the program's fell two. United had built itself a currency. It printed the miles, sold most of them to partners like Chase, and decided for itself what they would buy. A central bank, with a drinks cart.
+
+Now sit in Goldman's chair. You like the cash. What scares you is the borrower. United owns MileagePlus, and it can do almost anything to it. It can make miles worth less overnight, move the money, or shut the program down and start a new one. And if United goes bankrupt, you don't want your collateral stuck inside the wreckage.
+
+So the deal was built like a vault, and it started by moving the valuables. The rights to MileagePlus went into a brand-new company in the Cayman Islands: the name, the member data, even the word Premier, United's name for its top-tier flyers. That company was built so a United bankruptcy couldn't easily reach it.
+
+The program then had to rent all of it back. The rent was every dollar it earned, swept up every day into an account held for the lenders. They took their cut first. The program got the change, to run itself and pay for your award seats. And who owned the company in the Caymans? United did. So United was renting its own frequent flyer program from itself, with the lenders standing at the till.
+
+Last, the tripwire. Shutting MileagePlus down counted as a default. Any new loyalty program United started on the side would have to be pledged to the same lenders. United had pawned its frequent flyers, and the pawnshop had thought of everything.
+
+Almost everything. In the pitch to the lenders, one power wasn't treated as a risk at all. It was a selling point. This is the line. The program, says the deck, has "full discretion to use various levers to change both the awards offered to program members and the value of these awards." The value of these awards is what your miles can buy. In fairness, that lever moves both ways: more miles on busy days, fewer on quiet ones.
+
+But on the page of reasons to lend, United added "the ability to nimbly control redemption costs." Redemption costs are your free flights. "Nimbly" is doing a lot of work in that sentence.
+
+So members show up in this deal twice. Your name and history are part of the collateral, and your award seats are a cost United told its lenders it could control. No filing I've read says that's why the banks said yes. United just made sure it was on the list.
+
+The banks said yes, and then some. The five billion dollar commitment grew to six point eight billion by the time the deal closed in July, part loan and part bonds paying six and a half percent. At forty million a day, that's nearly six months of runway.
+
+Later that month, United reported the most difficult financial quarter in its ninety-four-year history. Kirby's statement still found room for a boast: "completing the largest debt financing deal in aviation history." He doesn't say which deal he means. The first one his report lists is the miles.
+
+United pitched it as the first deal of its kind. Its rivals took the hint. That September, Delta borrowed nine billion dollars against SkyMiles, and its filing told the same story. In the first half of the year, Delta's members cashed in seventy-eight percent fewer miles, and cash from American Express fell by less than five percent. Far fewer people were flying, and the cards hardly noticed. The next March, American borrowed ten billion against AAdvantage. Three airlines, three companies in the Caymans, about twenty-six billion dollars.
+
+United paid it all back early. It redeemed the last of the bonds on the seventh of July, twenty twenty-five, almost two years ahead of schedule. Its annual report closes the file in one line: the debt secured by MileagePlus has been fully repaid. What became of the company in the Caymans, the filings I've read don't say, so I won't guess.
+
+The lenders were paid first, every day, for five years, and then they went home. But that summer, United owed money to a second group of people, and nobody built them a vault.
+
+If you have miles, it's you. Every mile in your account is something United has already been paid for, when you flew or when you swiped, and hasn't delivered yet. On the balance sheet, that's a debt. At the end of twenty twenty-five, United owed its members about seven point eight billion dollars in miles. That's more than the lenders ever lent against the program.
+
+So here's what your miles actually are. An IOU from an airline, written in a currency it prints, redeemable at a rate it sets on the day you spend them. The lenders got a company in the Caymans, a daily sweep and a tripwire. The members got a line in a pitch deck: full discretion.
+
+On day twenty-three, Scott Kirby found something at United the banks would lend billions against, and it had never flown anyone anywhere. It sells promises: a seat later, for cash now. The lenders have been paid back. The promises are still on the books, and United still decides what each one is worth.

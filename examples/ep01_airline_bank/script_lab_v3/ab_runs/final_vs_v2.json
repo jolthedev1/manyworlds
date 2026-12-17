@@ -1,0 +1,127 @@
+{
+ "tag": "final_vs_v2",
+ "new_words": 1375,
+ "old_words": 1586,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "new",
+    "originality": "old",
+    "trust": "old",
+    "value_per_minute": "new"
+   },
+   "retention_new": 57.0,
+   "retention_old": 46.0,
+   "weakest_new": "\u201cIf you had a United account that summer, you were part of the collateral\u201d is gripping, but it slightly over-compresses the legal reality and may make careful viewers wonder if the script is sensationalizing.",
+   "weakest_old": "The early stretch from \u201cThe napkin has a formal name\u201d through the deferred revenue and breakage explanation risks feeling concept-heavy before the story has fully started.",
+   "reasoning": "Script 1 has the more distinctive central image: the banks get the \u201ccage\u201d and viewers get the \u201cnapkin,\u201d and that frame pays off nicely in the final line, \u201cThe cage is empty, and the napkin still says \u2018full discretion.\u2019\u201d But it is also more abstract at the start; before the viewer fully understands MileagePlus, deferred revenue, partner sales, and breakage, they are already being asked to track two metaphors and two creditor classes. Script 2 opens with cleaner stakes: new CEO, parked planes, forty million dollars a day, then the surprise asset \u2014 MileagePlus \u2014 so it is much easier to hear once and follow. Script 2 also explains the mechanics more naturally, especially the credit-card swipe, the Cayman company, the daily sweep, and the tripwire; lines like \u201cUnited was renting its own frequent flyer program from itself, with the lenders standing at the till\u201d are vivid without slowing the story. Script 1 earns more trust in places because it is more careful with caveats \u2014 \u201cthe filing never says how much of that was Chase alone, and I won\u2019t guess\u201d and \u201cyour member terms aren\u2019t in these filings\u201d \u2014 while Script 2 occasionally compresses those nuances for momentum. Still, Script 2 is the better YouTube narration because the viewer always knows where they are in the deal and why the detail matters. Script 1\u2019s middle has several strong insights, especially \u201cYour award seat gets paid in fifth place,\u201d but the accumulation of cage, valve, tripwire, ladder, napkin, lever, and padlock becomes a little too writerly for the ear. Script 2 leaves the clearest takeaway: miles are an IOU in a currency United prints, while lenders got hard protections. Overall, Script 2 would hold more viewers, though Script 1 has the sharper literary ending and slightly more forensic feel."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "old",
+    "originality": "old",
+    "trust": "old",
+    "value_per_minute": "new"
+   },
+   "retention_new": 66.0,
+   "retention_old": 59.0,
+   "weakest_new": "\u201cLess money came in, and the money for award seats started flowing the other way\u201d is the murkiest stretch; the cash-flow reversal is important but a listener may need a second pass to understand it.",
+   "weakest_old": "The middle section from \u201cFirst, a box\u201d through \u201cYour award seat gets paid in fifth place\u201d stacks several metaphors and mechanisms on top of each other, which risks making the viewer admire the writing but lose the plot.",
+   "reasoning": "Script 1 has the cleaner spoken spine: Kirby starts the job, the airline is burning cash, MileagePlus gets valued, then the lenders build a vault around it. Lines like \u201ca central bank, with a drinks cart\u201d and \u201cIf you had a United account that summer, you were part of the collateral\u201d are memorable without needing the viewer to hold a metaphor in working memory. Script 2 has the more elegant thesis \u2014 \u201cthe cage\u201d versus \u201cthe napkin\u201d \u2014 and its final image, \u201cThe cage is empty, and the napkin still says \u2018full discretion,\u2019\u201d lands hard. But aloud, Script 2 asks more of the listener: deferred revenue, two creditors, a box/valve/tripwire, a ladder, a twenty-year agreement, and the repeated napkin frame start to feel slightly over-built. I trust Script 2 a bit more because it repeatedly marks the limits of the filings \u2014 \u201cI won\u2019t guess,\u201d \u201cyour member terms aren\u2019t in these filings,\u201d and \u201cnothing I\u2019ve read says what happened to the collateral.\u201d Script 1 is more likely to keep a general viewer oriented, especially in the middle, because every technical point is attached to a concrete action: Chase buys miles, United pays for award seats, lenders sweep the cash. Script 2\u2019s strongest extra value is the sharper creditor comparison, but some of its extra length restates the same hierarchy rather than advancing the story. Overall, Script 1 is the better YouTube narration: punchier, easier to follow by ear, and more consistently paced, while Script 2 has the better essayistic takeaway."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "new",
+    "originality": "old",
+    "trust": "tie",
+    "value_per_minute": "new"
+   },
+   "retention_new": 48.0,
+   "retention_old": 38.0,
+   "weakest_new": "The section detailing the Delta and American Airlines copycat loans towards the end; it momentarily drops the momentum before the final philosophical punch about what miles actually are.",
+   "weakest_old": "The opening paragraphs introducing the 'napkin' and the 'cage' metaphor. It is too abstract for the ear right out of the gate and risks alienating viewers who clicked for a business documentary, not a riddle.",
+   "reasoning": "Script 1 attempts an ambitious framing device with the 'cage' and the 'napkin,' but introduces it too early and leans on it too heavily. For a listener, trying to picture a napkin representing 'full discretion' while absorbing complex financial details creates unnecessary cognitive load. Script 2 is far superior in its narrative drive. It opens with a ticking clock\u2014Scott Kirby burning $28,000 a minute\u2014which establishes immediate stakes. Script 2 also explains the mechanics of the frequent flyer program and the Cayman Islands vault much more clearly, following a logical, chronological progression rather than jumping between metaphors. The ending of Script 2 delivers a devastatingly clear and memorable takeaway about what miles actually are. Script 1 is longer but doesn't justify the extra runtime, whereas Script 2 delivers higher value per minute and respects the viewer's attention."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "new",
+    "originality": "tie",
+    "trust": "new",
+    "value_per_minute": "new"
+   },
+   "retention_new": 65.0,
+   "retention_old": 52.0,
+   "weakest_new": "The transition detailing the Cayman Islands structure slightly disrupts the otherwise smooth narrative momentum.",
+   "weakest_old": "The opening paragraphs heavily rely on the 'napkin' and 'cage' metaphors before the viewer even knows what the story is about, risking an immediate click-away.",
+   "reasoning": "Script 1 opens strongly by immediately grounding the stakes in cash burn, giving the viewer a clear reason to care. Script 2 attempts a stylized hook with the 'cage' and 'napkin' metaphor, but this abstraction delays the actual story and risks confusing the listener early on. Script 1 explains the mechanics of the loyalty program beautifully, noting that unspent miles are 'the best kind of profit: the kind nobody comes to collect.' Script 2 bogs down in structural details like 'a box,' 'a valve,' and 'a tripwire,' which feel repetitive. Script 1 maintains a tighter narrative focus on the core irony: the frequent flyer program was worth more than the airline, and the members were the ultimate un-secured collateral. Script 2's extra length doesn't translate to proportionately more insight, dragging during the explanation of the payment waterfall. Ultimately, Script 1 respects the viewer's time more and delivers a crisper, more memorable narrative arc."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "old",
+   "confidence": "medium",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "old",
+    "originality": "old",
+    "trust": "tie",
+    "value_per_minute": "new"
+   },
+   "retention_new": 45.0,
+   "retention_old": 38.0,
+   "weakest_new": "People kept using their cards, so partners kept buying miles, though the cash coming in still fell by about half.",
+   "weakest_old": "They got a sentence. Every dollar the frequent flyer program took in would be swept daily into a segregated collection account, with them first in line.",
+   "reasoning": "Script 2 opens like a clock: Kirby on May twentieth, forty million a day, twenty-eight thousand a minute, and within a few lines you are told that if you had a United account you were part of the collateral. Script 1 opens on a better idea, two creditors, but They got a sentence is ambiguous out loud and the segregated collection account arrives before the cage metaphor can save it, so the napkin frame has to win back people it just risked. Once moving, Script 1 is the sharper essay: box, valve and tripwire, your award seat gets paid in fifth place, and the close that the lever did not leave when the loan was repaid is the beat I would keep. Script 2 wins the ear with follow one swipe, a program valued at about twenty-two billion against an eleven-and-a-half-billion market cap, and a central bank with a drinks cart, and it never makes me decode a metaphor to follow the plot. It loses me where cash coming in still fell by about half sits next to net cash flow up about eighty percent, and at the fussy He doesn't say which deal he means. Script 1's extra minutes mostly pay for the twenty-percent self-dealing and the payment ladder, but the cage-and-napkin refrain is repeated often enough that some of that length is emphasis rather than new information. I would stay for Script 1's argument; more viewers finish, enjoy, and leave holding a usable picture from Script 2, whose IOU line is the more repeatable takeaway even if it is something a sharp viewer half-knew."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "entertaining": "new",
+    "clarity_for_the_ear": "new",
+    "takeaway": "old",
+    "originality": "old",
+    "trust": "new",
+    "value_per_minute": "new"
+   },
+   "retention_new": 43.0,
+   "retention_old": 36.0,
+   "weakest_new": "And when award trips got cancelled, United had to pay the program back. Less money came in, and the money for award seats started flowing the other way.",
+   "weakest_old": "The money moves through a ladder. Fees come off first, then interest and repayments, then a reserve, then extra repayments if things go wrong.",
+   "reasoning": "Script 1 grabs the ear with a person and a burn rate\u2014\u201ctwenty-eight thousand dollars a minute, including the minutes he spent asleep\u201d\u2014then pays that clock off when five billion dollars becomes four months of runway. \u201cA central bank, with a drinks cart\u201d and \u201crenting its own frequent flyer program from itself\u201d are vivid without getting cute, and the story stays linear from Kirby\u2019s day twenty-three to the July 2025 repayment. It wobbles when award cash \u201cstarted flowing the other way,\u201d a true reversal that is hard to picture on one hearing, and the Delta-then-American stretch briefly becomes a list of other people\u2019s loans. I trust it more because it refuses the easy causation: \u201cNo filing I\u2019ve read says that\u2019s why the banks said yes.\u201d Script 2\u2019s cage-and-napkin open is the sharper thesis, and \u201cyour award seat gets paid in fifth place\u201d plus the twenty-percent margin United guaranteed a company it owns are the lines I would actually keep. But \u201cMPH,\u201d the fee-interest-reserve ladder, and \u201cthe padlock in this picture goes grey\u201d make the ear work, and the last minute repeats a metaphor the viewer already holds. Per minute, Script 1 keeps delivering new stakes; Script 2 is the more original argument, yet its extra minute mostly reprises the napkin."
+  }
+ ]
+}
