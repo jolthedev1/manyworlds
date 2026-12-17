@@ -101,8 +101,13 @@ def check_models() -> list[Check]:
 def check_voice() -> list[Check]:
     tts = os.environ.get("STUDIO_TTS") or ("fish" if os.environ.get("FISH_API_KEY") else "espeak")
     if tts == "fish":
+        v = os.environ.get("FISH_VOICE_ID")
         return [_key("voice", "tts (fish)", "FISH_API_KEY", needed=True, missing_means="no narration",
-                     fix="add FISH_API_KEY to .env")]
+                     fix="add FISH_API_KEY to .env"),
+                Check("voice", "narrator voice", OK if v else WARN,
+                      f"FISH_VOICE_ID set (model {os.environ.get('FISH_MODEL', 's3-pro')}, speed {os.environ.get('FISH_SPEED', '1.0')})"
+                      if v else "FISH_VOICE_ID not set: narration refuses to run unless the bible names a voice",
+                      "" if v else "set FISH_VOICE_ID to the channel's Fish voice (docs/research/VOICE.md)")]
     return [Check("voice", f"tts ({tts})", WARN if tts == "espeak" else OK,
                   "espeak is a robotic test voice, not for publishing" if tts == "espeak" else f"STUDIO_TTS={tts}",
                   "add FISH_API_KEY to .env" if tts == "espeak" else "")]

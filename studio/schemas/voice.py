@@ -36,6 +36,12 @@ class DirectedLine(BaseModel):
     pause_after: float = Field(0.25, ge=0.0, le=3.0, description="seconds of silence after the line")
     emphasis: list[str] = Field(default_factory=list, description="words to stress")
     visual_cue: str = Field("", description="v1.1: the script's SHOW: cue, carried to the Director")
+    beats: list[str] = Field(default_factory=list, description=(
+        "v1.9: words in this line after which the narrator takes a short beat (a held breath before a reveal). "
+        "Use rarely: a beat on every line sounds read, not told"))
+    pace: float | None = Field(None, ge=0.8, le=1.25, description=(
+        "v1.9: speaking rate for this line relative to the narrator's normal pace (0.9 = 10% slower for a "
+        "reveal, 1.1 = brisker for a list). None = normal"))
 
 
 class DirectedSection(BaseModel):

@@ -403,7 +403,9 @@ class _LineDirection(BaseModel):
     line: int = Field(description="global line number, as numbered in the script")
     direction: str = Field("", description="plain-language acting note, a few words")
     pause_after: float = Field(0.25, ge=0.0, le=3.0)
-    emphasis: list[str] = Field(default_factory=list, description="words from this line to stress")
+    emphasis: list[str] = Field(default_factory=list, description="at most one word from this line to stress; usually none")
+    beats: list[str] = Field(default_factory=list, description="a word from this line to hold a beat after; rare")
+    pace: float | None = Field(None, ge=0.8, le=1.25, description="rate relative to normal; null for most lines")
 
 
 class _SectionDirection(BaseModel):
@@ -430,7 +432,10 @@ def direct_voice(llm: LLM, d: ScriptDraft, bible: ChannelBible, *, video_id: str
     vd = llm.structured(
         agent="voice_director", schema=VoiceDirection, video_id=video_id,
         system=("You direct a narrator. For each line give a plain-language acting note, the pause after it "
-                "(0.2-1.2 s; up to 2.5 s for a deliberate silence before or after a reveal) and the words to stress. "
+                "(0.2-1.2 s; up to 2.5 s for a deliberate silence before or after a reveal) and, only where the meaning "
+                "turns on it, ONE word to stress (most lines: none). Use the other controls rarely, a few times per "
+                "video, or the read turns mechanical: a beat after a word inside a line (the held breath before a "
+                "reveal), and pace (0.85-0.95 to slow a reveal, 1.05-1.15 for a brisk list; null otherwise). "
                 "Give every section a delivery note (it becomes an inline tag for the TTS, so keep it to a few words, "
                 "e.g. 'urgent, low', 'quiet, ominous', 'wry'). Vary delivery by section; reveals get space. Refer to "
                 "lines by number; never rewrite them."),
@@ -448,7 +453,9 @@ def direct_voice(llm: LLM, d: ScriptDraft, bible: ChannelBible, *, video_id: str
             lines.append(DirectedLine(text=ln.text, visual_cue=ln.visual_cue,
                                       direction=x.direction if x else "",
                                       pause_after=x.pause_after if x else 0.25,
-                                      emphasis=[w for w in (x.emphasis if x else []) if w.lower() in words]))
+                                      emphasis=[w for w in (x.emphasis if x else []) if w.lower() in words][:1],
+                                      beats=[w for w in (x.beats if x else []) if w.lower() in words][:1],
+                                      pace=x.pace if x else None))
             k += 1
         if lines:
             sections.append(DirectedSection(id=sec.id, title=sec.title, lines=lines,

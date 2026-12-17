@@ -59,9 +59,17 @@ class TTSProvider(ABC):
     test_only: bool = False          # espeak: never ship a video with it
     returns_timestamps: bool = False  # word timings come back with the audio
     supports_inline_tags: bool = False  # acting direction as inline [tags] in the text
+    supports_pace: bool = False  # v1.9: synthesize(..., pace=) sets the speaking rate natively (else run_voice time-stretches)
+    supports_marks: bool = False  # v1.9: mark() writes emphasis and beat cues into the text the model reads
 
     @abstractmethod
-    def synthesize(self, text: str, out: Path, *, voice_id: str, direction: str = "") -> SpeechResult: ...
+    def synthesize(self, text: str, out: Path, *, voice_id: str, direction: str = "") -> SpeechResult:
+        """Providers with `supports_pace` also take `pace: float | None` (1.0 = the narrator's normal rate)."""
+
+    def mark(self, text: str, *, emphasis: list[str] | tuple = (), beats: list[str] | tuple = ()) -> str:
+        """Delivery cues in the provider's own markup. Default: none (beats still become exact silences
+        in run_voice; emphasis is dropped)."""
+        return text
 
 
 class MusicProvider(ABC):
@@ -82,20 +90,30 @@ class CachedTTS(TTSProvider):
         self.name, self.model = inner.name, inner.model
         self.test_only, self.returns_timestamps = inner.test_only, inner.returns_timestamps
         self.supports_inline_tags = inner.supports_inline_tags
+        self.supports_pace, self.supports_marks = inner.supports_pace, inner.supports_marks
         self.root.mkdir(parents=True, exist_ok=True)
         self.hits = self.misses = 0
 
     def __getattr__(self, name):  # tagged(), estimate_usd() ... of the wrapped provider
         return getattr(self.inner, name)
 
-    def _key(self, text: str, voice_id: str, direction: str) -> str:
-        import hashlib
-        return hashlib.sha256("\0".join([self.inner.name, self.inner.model, voice_id or "", direction, text]).encode()).hexdigest()[:32]
+    def mark(self, text, *, emphasis=(), beats=()):
+        return self.inner.mark(text, emphasis=emphasis, beats=beats)
 
-    def synthesize(self, text: str, out: Path, *, voice_id: str, direction: str = "") -> SpeechResult:
+    def _key(self, text: str, voice_id: str, direction: str, pace: float | None = None) -> str:
+        import hashlib
+        parts = [self.inner.name, self.inner.model, voice_id or "", direction, text]
+        # rate settings join the key only when not neutral, so narration cached before v1.9 is still found
+        speed = getattr(self.inner, "speed", 1.0) or 1.0
+        rate = speed * (pace or 1.0)
+        if abs(rate - 1.0) > 1e-6:
+            parts.append(f"rate={rate:.4f}")
+        return hashlib.sha256("\0".join(parts).encode()).hexdigest()[:32]
+
+    def synthesize(self, text: str, out: Path, *, voice_id: str, direction: str = "", pace: float | None = None) -> SpeechResult:
         import json
         import shutil
-        k = self._key(text, voice_id, direction)
+        k = self._key(text, voice_id, direction, pace)
         wav, meta = self.root / f"{k}.wav", self.root / f"{k}.json"
         if wav.exists() and meta.exists():
             m = json.loads(meta.read_text())
@@ -105,7 +123,8 @@ class CachedTTS(TTSProvider):
             return SpeechResult(path=Path(out), duration=m["duration"], cost_usd=0.0, provider=m["provider"],
                                 model=m["model"], words=[tuple(w) for w in m["words"]] if m.get("words") is not None else None)
         self.misses += 1
-        res = self.inner.synthesize(text, out, voice_id=voice_id, direction=direction)
+        kw = {"pace": pace} if pace is not None and self.inner.supports_pace else {}
+        res = self.inner.synthesize(text, out, voice_id=voice_id, direction=direction, **kw)
         shutil.copy(res.path, wav.with_suffix(".tmp"))
         wav.with_suffix(".tmp").replace(wav)
         meta.write_text(json.dumps({"duration": res.duration, "provider": res.provider, "model": res.model,

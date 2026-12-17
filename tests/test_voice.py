@@ -99,7 +99,7 @@ def test_fish_request_shape(tmp_path, monkeypatch):
     with wave.open(str(r.path)) as w:
         assert w.getframerate() == 48000
     assert r.cost_usd > 0
-    free = FishTTS("s2.1-pro-free", client=client).synthesize("Hello.", tmp_path / "f.wav", voice_id=None)
+    free = FishTTS("s2.1-pro-free", client=client).synthesize("Hello.", tmp_path / "f.wav", voice_id="abc")
     assert free.cost_usd == 0.0
 
 

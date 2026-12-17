@@ -35,6 +35,29 @@
           "description": "v1.1: the script's SHOW: cue, carried to the Director",
           "title": "Visual Cue",
           "type": "string"
+        },
+        "beats": {
+          "description": "v1.9: words in this line after which the narrator takes a short beat (a held breath before a reveal). Use rarely: a beat on every line sounds read, not told",
+          "items": {
+            "type": "string"
+          },
+          "title": "Beats",
+          "type": "array"
+        },
+        "pace": {
+          "anyOf": [
+            {
+              "maximum": 1.25,
+              "minimum": 0.8,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v1.9: speaking rate for this line relative to the narrator's normal pace (0.9 = 10% slower for a reveal, 1.1 = brisker for a list). None = normal",
+          "title": "Pace"
         }
       },
       "required": [

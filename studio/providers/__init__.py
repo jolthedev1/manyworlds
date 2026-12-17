@@ -3,6 +3,7 @@
 STUDIO_IMAGE   = placeholder | fal:<model-id> | fal:auto | comfyui:<workflow> | openrouter:<model-id>
 STUDIO_VIDEO   = none | fal:<model-id> | comfyui:<workflow>   (self-hosted, e.g. comfyui:wan22-ti2v)
 STUDIO_TTS     = fish | espeak (default: fish when FISH_API_KEY is set, else espeak as a test fallback)
+                 fish reads FISH_VOICE_ID (the channel narrator), FISH_MODEL (s3-pro), FISH_SPEED (1.05)
 STUDIO_ALIGNER = provider | whisperx   (forced alignment; default: the TTS's own timestamps)
 STUDIO_MUSIC_LIBRARY = a folder of licensed music WAVs (each with a license record); unset: synth
 Prices for hosted models come from STUDIO_IMAGE_USD / STUDIO_VIDEO_USD_PER_S.

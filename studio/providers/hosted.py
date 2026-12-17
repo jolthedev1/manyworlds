@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.request
 from pathlib import Path
@@ -142,11 +143,24 @@ class FishTTS(TTSProvider):
     - `tts.convert_with_timestamps(...)` returns the audio plus per-word segments (punctuation
       excluded) in seconds from the start of the audio.
     Pricing is per UTF-8 byte of input and varies by model: set FISH_USD_PER_M_BYTES.
+
+    v1.9 (voice bake-off, docs/research/VOICE.md):
+    - the narrator is a voice designed for the channel (Fish voice-design-1, no real person's likeness),
+      saved as a private Fish voice; its id comes from the script's `voice_id` or FISH_VOICE_ID. With no
+      reference Fish picks a different voice on every call, so a video changed narrator between sections:
+      that now raises unless FISH_ALLOW_RANDOM_VOICE=1 (tests, quick drafts).
+    - delivery: `pace` per call (Prosody speed x FISH_SPEED), and `mark()` puts "[emphasis]" before a
+      stressed word and "[pause]" after a beat word. Both measured live on s3-pro and drama-3: the
+      emphasised word is held ~0.08 s longer, "[pause]" gives ~0.4 s and "[long pause]" ~0.9 s.
+      Heavy markup made the read sound more mechanical in the blind panel, so run_voice sends at most
+      one emphasis per line.
     """
 
     name = "fish"
     returns_timestamps = True
     supports_inline_tags = True
+    supports_pace = True
+    supports_marks = True
 
     def __init__(self, model: str = "s3-pro", usd_per_million_bytes: float | None = None, client=None,
                  speed: float | None = None):
@@ -172,16 +186,43 @@ class FishTTS(TTSProvider):
         d = direction.strip().strip("[]()").strip()
         return f"[{d}] {text}" if d else text
 
-    def synthesize(self, text, out, *, voice_id, direction=""):
+    @staticmethod
+    def mark(text: str, *, emphasis=(), beats=()) -> str:
+        """Fish markup for stress and beats: "[emphasis] word" and "word, [pause]" (first match of each,
+        case-insensitive, punctuation kept). Tags are not spoken and are not returned as timed words."""
+        def norm(w):
+            return re.sub(r"[^\w']", "", w.lower())
+        toks = text.split(" ")
+        emph, beat = {norm(w) for w in emphasis if norm(w)}, {norm(w) for w in beats if norm(w)}
+        for i, t in enumerate(toks):
+            k = norm(t)
+            if k in emph:
+                toks[i] = f"[emphasis] {t}"
+                emph.discard(k)
+            if k in beat and i < len(toks) - 1:
+                toks[i] = f"{toks[i]} [pause]"
+                beat.discard(k)
+        return " ".join(toks)
+
+    def voice(self, voice_id: str | None) -> str | None:
+        v = voice_id if voice_id and not voice_id.startswith("REPLACE") else os.environ.get("FISH_VOICE_ID") or None
+        if v is None and os.environ.get("FISH_ALLOW_RANDOM_VOICE") != "1":
+            raise ProviderNotConfigured(
+                "no narrator voice: set FISH_VOICE_ID (or the bible's voice_id) to the channel's Fish voice. Without "
+                "one Fish picks a different voice on every call (FISH_ALLOW_RANDOM_VOICE=1 allows it for drafts)")
+        return v
+
+    def synthesize(self, text, out, *, voice_id, direction="", pace: float | None = None):
         from fishaudio import TTSConfig
         from fishaudio.types import Prosody
         body = self.tagged(text, direction)
+        speed = round(min(2.0, max(0.5, self.speed * (pace or 1.0))), 3)
         res = self.client.tts.convert_with_timestamps(
-            text=body, reference_id=voice_id if voice_id and not voice_id.startswith("REPLACE") else None,
+            text=body, reference_id=self.voice(voice_id),
             format="wav", language="en", model=self.model,
             # Fish WAV accepts 8/16/24/32/44.1 kHz only (HTTP 400 on 48 kHz); we resample to 48 kHz after
             config=TTSConfig(format="wav", sample_rate=44100, latency="normal", normalize=True,
-                             prosody=Prosody(speed=self.speed) if self.speed != 1.0 else None))
+                             prosody=Prosody(speed=speed) if speed != 1.0 else None))
         out.parent.mkdir(parents=True, exist_ok=True)
         raw = out.with_suffix(".fish.wav")
         raw.write_bytes(res.audio)
