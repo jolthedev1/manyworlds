@@ -25,6 +25,8 @@ export type MoneyPipeProps = {
   focus?: Focus;
   from_focus?: Focus;
   exits?: boolean;
+  hide?: string[];
+  reveal?: string[];
   light?: string[];
   breakage?: boolean;
   labels?: Record<string, string>;
@@ -97,6 +99,11 @@ export const shapeOf = (s: PipeStateName, exitsEarly = false): Shape => {
   };
 };
 
+/** Schema part names -> state-table keys. */
+const PART_KEY: Record<string, keyof Shape> = {flights: 'flightsW', partner: 'partnerW', outlet: 'outletDir', level: 'level', contents: 'contents',
+  exits: 'exits', box: 'box', valve: 'valve', ledger: 'ledger', ledger_gone: 'ledgerGone', ownership: 'ownership', locks: 'locks', thread: 'thread',
+  door: 'door', dial: 'dial', cards: 'cards', grey: 'grey', gauge: 'gauge'};
+
 /** Where each change sits in the morph (0 = first .. 1 = last): the order the eye should follow. */
 const ORDER: Record<keyof Shape, number> = {built: 0, flightsW: 0.05, partnerW: 0.15, outletDir: 0.35, level: 0.5, contents: 0.15, exits: 0.1,
   box: 0, valve: 0, divert: 0.25, ledger: 0.1, ledgerGone: 0, ownership: 0.55, locks: 0.35, thread: 0, door: 0.45, dial: 0, cards: 0.4,
@@ -165,8 +172,19 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   const sync = useSync();
   const state: PipeStateName = PIPE_STATES.includes(props.state as PipeStateName) ? (props.state as PipeStateName) : 'S1';
   const build = !props.from_state;
+  // the exits named early (`exits`) build in on a scene that only adds them (from_state === state)
+  const exitsFrom = Boolean(props.exits) && props.from_state !== props.state;
   const to = shapeOf(state, Boolean(props.exits));
-  const from = build ? {...ZERO, outletDir: to.outletDir} : shapeOf(props.from_state as PipeStateName, Boolean(props.exits));
+  const from = build ? {...ZERO, outletDir: to.outletDir} : shapeOf(props.from_state as PipeStateName, exitsFrom);
+  // hide: a part of this change held back for a later word; reveal: a part that plays here although from_state has it
+  for (const part of props.hide ?? []) {
+    const k = PART_KEY[part];
+    if (k) to[k] = from[k];
+  }
+  for (const part of props.reveal ?? []) {
+    const k = PART_KEY[part];
+    if (k) from[k] = k === 'outletDir' ? 1 : k === 'flightsW' || k === 'partnerW' ? 1 : k === 'level' ? 0.42 : 0;
+  }
   // the change: a build-in from nothing over ~2.4 s (done before the scene shows when it arrives by a transition),
   // or the state change on the `land` sync over ~1.3 s
   const landAt = sync.frameOf('land');
@@ -174,14 +192,15 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   const mDur = build ? Math.round(2.4 * fps) : Math.round(1.3 * fps);
   const p = (frame - m0) / mDur;
   const sh = {} as Shape;
+  const revealed = new Set((props.reveal ?? []).map((x) => PART_KEY[x]));
   (Object.keys(to) as Array<keyof Shape>).forEach((key) => {
-    const o = ORDER[key] * 0.55;
+    const o = revealed.has(key) ? 0 : ORDER[key] * 0.55;
     const t = easeIO(clamp01((p - o) / 0.45));
     sh[key] = lerp(from[key], to[key], t);
   });
   // the outlet's direction as a function of frame (for the flow integral)
   const dirAt = (f: number) => {
-    const t = easeIO(clamp01(((f - m0) / mDur - ORDER.outletDir * 0.55) / 0.45));
+    const t = easeIO(clamp01(((f - m0) / mDur - (revealed.has('outletDir') ? 0 : ORDER.outletDir * 0.55)) / 0.45));
     return lerp(from.outletDir, to.outletDir, t);
   };
   const L = (k: string) => props.labels?.[k] ?? PIPE_LABELS[k] ?? k;
@@ -502,6 +521,15 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
           thread={i === 2 ? sh.thread : 0} />
       ))}
 
+      {/* lit elements flash in the accent as they are named (reveal syncs) */}
+      {(['box', 'valve', 'ledger', 'gauge', 'dial', 'card'] as const).map((id) => {
+        const fl = c.flash(id);
+        if (fl <= 0) return null;
+        const at = id === 'box' ? [G.box.x + G.box.w / 2, G.box.y + G.box.h / 2, 150] : id === 'valve' ? [G.valve.x, G.valve.y, 70]
+          : id === 'ledger' ? [G.ledger.x + G.ledger.w / 2 + ledgerX, G.ledger.y + G.ledger.h / 2, 90] : id === 'gauge' ? [tank.x + tank.w / 2, tank.y + 130, 150]
+            : id === 'dial' ? [G.dial.x, G.dial.y, 90] : [G.card.x, G.card.y, 110];
+        return <ellipse key={id} cx={at[0]} cy={at[1]} rx={at[2]} ry={at[2] * 0.7} fill={alpha(C.accent, 0.45 * fl)} filter="url(#mp-glow)" />;
+      })}
       {/* ---- S3: the offshore box */}
       {sh.box > 0.01 ? (
         <g opacity={sh.box * boxOp} transform={`translate(0 ${30 * (1 - easeIO(sh.box))})`} data-accent={c.accent === 'box' ? '1' : undefined}>

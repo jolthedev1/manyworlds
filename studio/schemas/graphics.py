@@ -681,6 +681,8 @@ class IllustrationPlateProps(_Props):
 
 PipeState = Literal["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9"]
 PipeFocus = Literal["all", "machine", "inlets", "card", "reservoir", "exits", "box", "valve", "ledger", "dial", "seal", "gauge"]
+PipePart = Literal["flights", "partner", "outlet", "level", "contents", "exits", "box", "valve", "ledger", "ledger_gone",
+                   "ownership", "locks", "thread", "door", "dial", "cards", "grey", "gauge"]
 PIPE_ELEMENTS = ("card", "partner", "flights", "reservoir", "seal", "outlet", "box", "valve", "ledger", "ownership",
                  "thread", "door", "dial", "gauge", "counter", "exit:0", "exit:1", "exit:2", "exit:3")
 PIPE_LABELS = ("card", "partner", "partner_sub", "flights", "program", "airline", "cash", "outlet", "box", "valve",
@@ -705,6 +707,10 @@ class MoneyPipeProps(_Props):
     exits: bool | None = Field(None, description="show the four exits before S3 (they are always shown from S3)")
     light: list[str] = Field(default_factory=list, max_length=6, description="elements that light in turn, one "
                              "per `reveal` sync (target = index)")
+    hide: list[PipePart] = Field(default_factory=list, description="parts of this state's change held back (they "
+                                 "stay as in from_state): to land them on a later word, in the next pipe scene")
+    reveal: list[PipePart] = Field(default_factory=list, description="parts that play their change in this scene "
+                                   "although from_state already has them (the next scene after a `hide`)")
     breakage: bool | None = Field(None, description="a row of seven miles: six flow on, one never moves")
     labels: dict[str, str] = Field(default_factory=dict, description="label overrides (keys in PIPE_LABELS)")
     copies: list[str] = Field(default_factory=list, max_length=3, description="S7: the three programs' names")

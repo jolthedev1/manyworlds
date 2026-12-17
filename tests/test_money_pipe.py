@@ -47,6 +47,22 @@ def test_schema_accepts_every_state_and_guards_its_parts():
     assert infer_provenance("money_pipe", ok) is None  # a diagram of how it works, not a data chart
 
 
+def test_hide_and_reveal_split_one_state_change_across_two_scenes():
+    """hide holds a part at its from_state value (the next scene plays it); reveal plays a part from its base value
+    in a scene that does not change state. Both name parts the renderer knows."""
+    from typing import get_args
+    from studio.schemas.graphics import PipePart
+    ok = validate_props("money_pipe", {"state": "S4", "from_state": "S3", "hide": ["ownership"]})
+    assert ok["hide"] == ["ownership"]
+    ok = validate_props("money_pipe", {"state": "S4", "from_state": "S4", "reveal": ["ownership"]})
+    assert ok["reveal"] == ["ownership"]
+    with pytest.raises(ValidationError):
+        validate_props("money_pipe", {"state": "S4", "hide": ["wings"]})
+    keys = dict(re.findall(r"(\w+): '(\w+)'", re.search(r"const PART_KEY[^{]*\{([^}]+)\}", SRC).group(1)))
+    assert set(keys) == set(get_args(PipePart))
+    assert "for (const part of props.hide" in SRC and "for (const part of props.reveal" in SRC
+
+
 def test_renderer_mirrors_the_schema():
     for k in PIPE_LABELS:
         assert f"'{k}':" in SRC or f" {k}:" in SRC, f"label {k} has no renderer default"
