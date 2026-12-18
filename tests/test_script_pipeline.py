@@ -806,3 +806,33 @@ def test_openrouter_credit_reads_both_endpoints():
     got = openrouter_credit(lambda u: {"data": {"total_credits": 10, "total_usage": 4.5}} if "credits" in u
                             else {"data": {"limit_remaining": None, "usage": 3}})
     assert got["remaining"] == 5.5 and got["key_remaining"] is None and not got["errors"]
+
+
+def test_news_and_primary_documents_do_not_make_an_angle_taken(tmp_path):
+    """v2's first live run: the taken-check called an angle 'already told' because the company's own S-1 and news
+    of the lawsuit covered its facts. Sources are not competition; only a video/explainer/feature/podcast that
+    tells the story takes an angle."""
+    llm, search = angle_fakes()
+    search.responses["angle.taken.A1"] = [({"already_told": True, "closest": ["S-1", "news"], "note": "covered",
+                                            "told_by": [
+        {"title": "Chime S-1", "url": "https://www.sec.gov/x", "kind": "primary-document", "tells_angle": True},
+        {"title": "Banks sue", "url": "https://news.example/x", "kind": "news", "tells_angle": True}]}, [])]
+    d = AngleStage(llm, search, roles(), StageLedger(tmp_path / "c.jsonl"), tmp_path).run("t")
+    assert d.chosen.id == "A1" and d.taken_checks["A1"]["taken"] is False
+    llm, search = angle_fakes()
+    search.responses["angle.taken.A1"] = [({"already_told": False, "closest": [], "note": "", "told_by": [
+        {"title": "The Swipe Fee Trick", "url": "https://youtube.com/watch?v=2", "kind": "youtube", "tells_angle": True}]}, [])]
+    d = AngleStage(llm, search, roles(), StageLedger(tmp_path / "c2.jsonl"), tmp_path / "b").run("t")
+    assert d.chosen.id == "A2"  # a video telling it takes it, whatever the model's flag said
+
+
+def test_anchor_terms_match_inflections():
+    """The v2 live run's first coverage check stopped a run whose facts did answer the question."""
+    q = COV.TopicQuestion(id="Q4", question="effects by income?", anchors=[
+        "low-income|poor|working-class", "high-income|wealthy|affluent", "price|prices|cost|redistribution"])
+    f27 = ("The Kansas City Fed paper estimates that merchant cost pass-through raises retail prices by 1.42 percent "
+           "for U.S. consumers, and that the net pecuniary cost is highest for the lowest-income cohort and lowest "
+           "for the highest-income cohort.")
+    assert COV.answers(f27, q)
+    assert not COV.answers("Low-income households subsidize high-income households.", q)  # no price/cost: not it
+    assert COV.group_hit("lower income families", "low income") and not COV.group_hit("below incomes", "low income")

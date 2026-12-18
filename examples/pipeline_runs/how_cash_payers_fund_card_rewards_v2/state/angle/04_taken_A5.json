@@ -1,0 +1,29 @@
+{
+ "already_told": false,
+ "closest": [
+  "[reuters.com](https://www.reuters.com/legal/transactional/major-us-retailers-blast-mastercard-visa-card-fees-settlement-2024-04-29/) Major US retailers blast Mastercard, Visa card fees settlement",
+  "[reuters.com](https://www.reuters.com/legal/us-judge-rejects-visa-mastercard-30-bln-swipe-fee-settlement-2024-06-25/) Visa, Mastercard $30 billion swipe fee settlement rejected by US judge",
+  "[storage.courtlistener.com](https://storage.courtlistener.com/recap/gov.uscourts.nyed.249477/gov.uscourts.nyed.249477.9729.0_2.pdf) Walmart objections (MDL) filing in In re Payment Card Interchange Fee & Merchant Discount Antitrust Litigation"
+ ],
+ "note": "The search returned strong source material on the same litigation, but not a video, explainer, feature, or podcast that clearly tells this exact angle from Walmart’s perspective. The Reuters pieces report the settlement fight and the 2024 rejection, while the CourtListener filing is a primary source rather than a narrative piece. So the specific story appears not to be already told in the returned results.",
+ "told_by": [
+  {
+   "title": "Major US retailers blast Mastercard, Visa card fees settlement",
+   "url": "https://www.reuters.com/legal/transactional/major-us-retailers-blast-mastercard-visa-card-fees-settlement-2024-04-29/",
+   "kind": "news",
+   "tells_angle": false
+  },
+  {
+   "title": "Visa, Mastercard $30 billion swipe fee settlement rejected by US judge",
+   "url": "https://www.reuters.com/legal/us-judge-rejects-visa-mastercard-30-bln-swipe-fee-settlement-2024-06-25/",
+   "kind": "news",
+   "tells_angle": false
+  },
+  {
+   "title": "Walmart objections (MDL) in In re Payment Card Interchange Fee & Merchant Discount Antitrust Litigation",
+   "url": "https://storage.courtlistener.com/recap/gov.uscourts.nyed.249477/gov.uscourts.nyed.249477.9729.0_2.pdf",
+   "kind": "primary-document",
+   "tells_angle": false
+  }
+ ]
+}

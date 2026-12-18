@@ -1,0 +1,280 @@
+{
+ "tag": "d1_vs_generic",
+ "new_words": 1421,
+ "old_words": 1703,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    86.0,
+    73.0,
+    58.0
+   ],
+   "keep_old": [
+    72.0,
+    55.0,
+    39.0
+   ],
+   "click_away_new": "“The Digest summary… translates this into purchasing power. Cash users lose about ninety-six basis points…” — this is the first moment where the narration risks becoming number-heavy and jargon-adjacent, even though it quickly explains the term.",
+   "click_away_old": "“One of the clearest early frameworks came from a Federal Reserve Bank of Boston discussion paper…” — this is where the script starts to feel like a literature review instead of a story, and a casual viewer may sense a long academic march ahead.",
+   "reasoning": "Script 2 hooks harder because it starts with a concrete scene — “Two shoppers are standing in the same grocery line, each holding the same carton of eggs” — and immediately creates a mystery: “That deposit came from somewhere.” Script 1 is accurate, but its opening moves into abstraction very quickly with “according to a growing body of payments research,” which sounds more like a report than a video. Script 1’s biggest strength is trust and completeness: it repeatedly qualifies the mechanism with lines like “not directly, not always equally” and “consumer sorting and merchant fee heterogeneity reduce the magnitude… but do not eliminate it.” But it also loses momentum by re-explaining the same chain several times: interchange fees, merchant pass-through, same prices, cash/debit subsidize rewards. Script 2 does the same business explanation with more audio-friendly images, especially “Picture yourself as the store manager” and “There is one shelf tag, and everybody reads the same number.” It also gives better pacing by turning each section into a viewer question: “how much,” “who exactly,” and “why do all these studies disagree?” Script 2 is slightly more editorialized — “the poorest shoppers pay the largest share… for a system built to reward the richest” — but it earns trust back by openly flagging uncertainty, such as “treat them as an estimate from that era” and “the size depends on what the model assumes.” Script 1 may be the safer briefing memo, but Script 2 is the better YouTube narration because it is easier to hear once, has more scene craft, and leaves the viewer with a memorable model: the same shelf price hides different payment economics. Overall, more viewers would stay with Script 2 and come away understanding the core mechanism."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    82.0,
+    70.0,
+    55.0
+   ],
+   "keep_old": [
+    70.0,
+    57.0,
+    43.0
+   ],
+   "click_away_new": "“But the same paper offers a second answer, and it is less polite.” The line itself is good, but this is where the script starts stacking alternate model numbers, and some listeners will feel the clean story getting bogged down in calibrations.",
+   "click_away_old": "“One of the clearest early frameworks came from a Federal Reserve Bank of Boston discussion paper…” This is the first moment where the narration starts to sound like a literature review rather than a video, and casual viewers may leave before the payoff.",
+   "reasoning": "Script 1 opens with a concrete miniature — “Two shoppers are standing in the same grocery line, each holding the same carton of eggs” — and immediately turns the abstraction into a visible transfer, which is much stronger for audio retention than Script 2’s more generic “At the register, the choice can feel personal.” Script 1 also has a clearer recurring image, especially “That single tag is the whole trick,” which makes the core mechanism easy to remember after one listen. Script 2 is accurate and orderly, but it often sounds like a research memo being narrated, with lines such as “One of the clearest early frameworks came from a Federal Reserve Bank of Boston discussion paper,” which slows the video before the audience has emotionally bought in. Script 1 handles caveats better for viewer trust because it says things like “treat them as an estimate from that era” and “using the government’s consumer price index, is my own arithmetic,” while still keeping momentum. Script 2 is probably the cleaner written explainer on paper, but aloud it repeats the same mechanism several times — fees, same prices, cross-subsidy — without adding enough new narrative energy each time. Script 1’s main weakness is number density in the middle, especially when it stacks “fifty dollars,” “two hundred and forty,” “seventy-two,” “one hundred and forty-nine,” and “eleven hundred” close together. Script 2’s weakness is that it keeps introducing sources in a procedural way, so the listener may understand it but feel less reason to continue. Overall, Script 1 is more watchable, more memorable, and more likely to leave a viewer with the key takeaway: the shelf price hides the card fee, and rewards are funded partly by people who do not receive them."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    85.0,
+    70.0,
+    55.0
+   ],
+   "keep_old": [
+    60.0,
+    35.0,
+    15.0
+   ],
+   "click_away_new": "The pacing slows down slightly around the four-minute mark when discussing the multiple income brackets and basis points, but the strong narrative voice mostly carries it through.",
+   "click_away_old": "Around the one-minute mark when it introduces the 'Federal Reserve Bank of Boston discussion paper' and starts using phrases like 'implicit monetary transfer'—it feels like being read a textbook.",
+   "reasoning": "Script 2 is vastly superior for a YouTube audience. It opens with a strong, relatable visual hook—two shoppers buying eggs—that immediately grounds the abstract economic concept in reality. It also features great channel branding ('I read the paperwork so you can keep your evenings') which builds trust and sets the tone. Script 1, on the other hand, reads like an academic literature review. It constantly drops institution names ('Federal Reserve Bank of Boston', 'ECB hosted version', 'NBER working paper') and relies heavily on jargon ('implicit monetary transfer', 'net pecuniary cost'). When listening without the ability to rewind, Script 1's barrage of uncontextualized numbers and paper titles becomes exhausting. Script 2 takes those same numbers and translates them for the ear, such as explaining ninety-six basis points as 'just under a dollar on every hundred they spend.' I would happily watch Script 2 to the end, while Script 1 would lose me entirely by the second minute."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    85.0,
+    75.0,
+    65.0
+   ],
+   "keep_old": [
+    65.0,
+    45.0,
+    25.0
+   ],
+   "click_away_new": "Around the 5-minute mark when it lists out the basis points for different card tiers ('Cash users lose about ninety-six basis points...'), as the dense block of numbers might temporarily lose a casual listener.",
+   "click_away_old": "At the 2-minute mark ('The Boston Fed calibration put numbers on that transfer...'). The repetition of the institution's name and the aggressively academic tone signals to the viewer that this will be a dry, textbook-style lecture rather than an engaging video.",
+   "reasoning": "Script 1 is a masterclass in adapting academic economics into an engaging YouTube documentary. It uses a concrete, visualizable through-line—two shoppers buying eggs—to explain the abstract concept of a cross-subsidy, making it instantly relatable. Phrases like 'put a counter above the cash shopper's head' show a deep understanding of writing for the ear and screen. Script 2, by contrast, reads like a dry literature review or college term paper. It constantly stumbles over academic throat-clearing, forcing the narrator to read clunky, repetitive phrases like 'The Boston Fed calibration put numbers on that transfer' and 'In an ECB hosted version of related work.' Script 2 is significantly longer but delivers less value per minute because it lacks narrative momentum and relies on stating the thesis over and over rather than illustrating it."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "old"
+   },
+   "keep_new": [
+    84.0,
+    67.0,
+    49.0
+   ],
+   "keep_old": [
+    73.0,
+    51.0,
+    33.0
+   ],
+   "click_away_new": "“This is Line Item, and I read the paperwork so you can keep your evenings.” The egg scene breaks for a brand sign-off and a cute aside, the first moment it feels like a show instead of an answer.",
+   "click_away_old": "“But according to a growing body of payments research, they are connected by the price on the shelf.” The register image collapses into a vague citation before any number or stake, and it starts to sound like a term paper.",
+   "reasoning": "Script 2 opens on two shoppers and “the same carton of eggs,” then asks where the rewards deposit came from, so the first half-minute already has a picture and a debt. Script 1 is also at the register, but “according to a growing body of payments research” swaps that picture for a literature review before the mechanism has paid off. Heard once, Script 1 keeps re-teaching the same chain—“the cost does not stay only with the rewards card customer,” then “cash buyers pay higher retail prices,” then the chain again in the close—so the ear gets the point and then waits. I trust it more because “These are not current estimates” and the warning that thirty billion is not cash users alone keep the claims inside the papers. Aloud, though, “one point four two percent” stacked on “one point four one percent” and “zero point eight two percent” is where I drift. Script 2 speaks the same research: “just under a dollar on every hundred,” a counter over the cash shopper, revolvers paying “five hundred and eleven” while convenience users collect “eight hundred and thirty-three.” The second calibration and the line that fees also cover “interest, losses and bank profits” are business nuance Script 1 never quite lands, in fewer minutes. I trust it less at “my own arithmetic” and “the research I have seen,” which sound like the host filling a hole. Even so, the shelf tag and the return to the egg line are why I would stay through the close and still be able to retell how the subsidy works."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    83.0,
+    61.0,
+    41.0
+   ],
+   "keep_old": [
+    67.0,
+    46.0,
+    28.0
+   ],
+   "click_away_new": "\"a paper from the Federal Reserve Bank of Boston, by Scott Schuh, Oz Shy and Joanna Stavins\" — three unfamiliar names in a row stall the egg-aisle story just as the mechanism is landing.",
+   "click_away_old": "\"But according to a growing body of payments research, they are connected by the price on the shelf.\" — vague authority replaces the scene, and the answer arrives before I care.",
+   "reasoning": "Script 1 opens on something I can see: \"Two shoppers are standing in the same grocery line, each holding the same carton of eggs,\" and \"That deposit came from somewhere\" is a real question, so the first half-minute earns the next one. Script 2 starts flatter—\"At the register, the choice can feel personal\"—then leans on \"a growing body of payments research,\" which sounds like a lecture before I have a stake. By two minutes script 1 has turned the fee into \"one shelf tag\" and a cross-subsidy, while script 2 has restated the same indirect-price idea three times, including \"The mechanism is more indirect\" and \"blended into retail prices.\" I first wobble on script 1 at \"Scott Schuh, Oz Shy and Joanna Stavins,\" three names the ear cannot hold, but \"how much\" and \"who exactly ends up on each side\" pull me back. Script 2 loses me earlier, when \"The basic idea is not that cash customers hand money directly\" argues with a straw man, and later \"net pecuniary cost\" is dead on one hearing. Script 1 also packs more per minute—the revolver split, \"about five hundred and eleven dollars,\" the transfer that \"shrank by about a quarter,\" and \"the fee is paying for more than points\"—while script 2 spends its extra length recapping toward \"The balanced conclusion is this.\" I trust the sourced range in both; script 1's \"my own arithmetic\" CPI bump is a small squint, but \"the honest answer to how much is a range\" is more adult than a smoothed recap, and I would finish the egg-carton payoff rather than the paper tour."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    82.0,
+    72.0,
+    57.99999999999999
+   ],
+   "keep_old": [
+    68.0,
+    52.0,
+    35.0
+   ],
+   "click_away_new": "Around 7 minutes, in the Kansas City Fed paragraph. By then the structural surprises have thinned out and the script briefly flattens into a similar recitation of percentages. It recovers with the sorting caveat, but that minute is the softest stretch. Still, it never hits the sustained data-listing wall that Script 1 does.",
+   "click_away_old": "Around 4–5 minutes, when the script starts stacking paper citations and bracket dollar figures (Boston Fed → ECB version → income quintiles → revolving vs convenience) in a single unbroken explanatory run. The ear can't hold sixty-three, eight hundred twenty-three, five hundred eleven, eight hundred thirty-three in sequence without a narrative reason to care about each one.",
+   "reasoning": "I listened to both scripts once at narration speed, judging them the way a viewer judges a video: does the next sentence earn my continued attention, or is my thumb drifting toward the skip button?"
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    85.0,
+    72.0,
+    57.99999999999999
+   ],
+   "keep_old": [
+    62.0,
+    52.0,
+    38.0
+   ],
+   "click_away_new": "Around 7:40, when the Kansas City Fed percentage-point figures pile up without a fresh image. The line 'The poorest shoppers pay the largest share of their spending for a system built to reward the richest' saves it.",
+   "click_away_old": "Around 2:15, when the script explains the same cross-subsidy mechanism for the third consecutive paragraph. The phrase 'That is the hidden business story behind credit card rewards' tells me what to feel instead of making me feel it.",
+   "reasoning": "I listened to both scripts once at narration speed, judging them the way a viewer judges a video: does the next sentence earn my attention, or is my thumb drifting toward the progress bar?"
+  }
+ ],
+ "tally": {
+  "valid": 8,
+  "errors": 0,
+  "new": 8,
+  "old": 0,
+  "watch_new": 8,
+  "keep_new": [
+   84,
+   70,
+   55
+  ],
+  "keep_old": [
+   67,
+   49,
+   32
+  ],
+  "criteria": {
+   "hook_30s": {
+    "new": 8,
+    "old": 0,
+    "tie": 0
+   },
+   "clarity_for_the_ear": {
+    "new": 8,
+    "old": 0,
+    "tie": 0
+   },
+   "value_per_minute": {
+    "new": 8,
+    "old": 0,
+    "tie": 0
+   },
+   "entertaining": {
+    "new": 8,
+    "old": 0,
+    "tie": 0
+   },
+   "takeaway": {
+    "new": 8,
+    "old": 0,
+    "tie": 0
+   },
+   "trust": {
+    "new": 5,
+    "old": 1,
+    "tie": 2
+   }
+  }
+ }
+}

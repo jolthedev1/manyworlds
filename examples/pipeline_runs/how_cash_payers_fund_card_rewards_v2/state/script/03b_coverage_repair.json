@@ -1,0 +1,45 @@
+{
+ "facts": [
+  {
+   "id": "F25",
+   "fact": "The Boston Fed says cash-using households subsidize card users by $149 per year on average, while card-using households receive $1,133 per year on average from cash users.",
+   "status": "PRIMARY",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "quote": "“On average, each cash-using household pays $149 to card-using households and each card-using household receives $1,133 from cash users every year.”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F26",
+   "fact": "The Boston Fed finds the subsidy is regressive by income: the lowest-income household pays $21 and the highest-income household receives $750 every year.",
+   "status": "PRIMARY",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "quote": "“On average, and after accounting for rewards paid to households by banks, the lowest-income household ($20,000 or less annually) pays $21 and the highest-income household ($150,000 or more annually) receives $750 every year.”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F27",
+   "fact": "The Kansas City Fed paper estimates that merchant cost pass-through raises retail prices by 1.42 percent for U.S. consumers, and that the net pecuniary cost is highest for the lowest-income cohort and lowest for the highest-income cohort.",
+   "status": "PRIMARY",
+   "source_url": "https://www.kansascityfed.org/Research%20Working%20Papers/documents/7595/rwp20-18.pdf",
+   "source": "Distributional Effects of Payment Card Pricing and Merchant Cost Pass-through in the United States and Canada",
+   "quote": "“Because we assume that merchants pass through 90 percent of their costs to all consumers by raising their retail prices by a fixed percentage, the merchant cost is distributed proportionally to consumers’ POS purchase amount across consumers of all income cohorts. The merchant cost pass-through results in a retail price increase of 1.42 percent for U.S. consumers...”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F28",
+   "fact": "The same Kansas City Fed paper says the ratio of net pecuniary cost to purchase amount is highest for the lowest-income cohort and lowest for the highest-income cohort in the United States.",
+   "status": "PRIMARY",
+   "source_url": "https://www.kansascityfed.org/Research%20Working%20Papers/documents/7595/rwp20-18.pdf",
+   "source": "Distributional Effects of Payment Card Pricing and Merchant Cost Pass-through in the United States and Canada",
+   "quote": "“In both countries, the ratio is the highest for the lowest-income cohort, at 1.41 percent in the United States and 1.88 percent in Canada; and the ratio is the lowest for the highest-income cohort, at 0.82 percent in the United States and 1.35 percent in Canada.”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  }
+ ],
+ "skipped": []
+}

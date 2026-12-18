@@ -1,0 +1,29 @@
+{
+ "already_told": true,
+ "closest": [
+  "[paymentsinfull.substack.com](https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of)",
+  "[pymnts.com](https://www.pymnts.com/news/banking/2025/chime-sees-86-billion-dollar-revenue-opportunity-amid-digital-banking-shift/)",
+  "[sec.gov](https://www.sec.gov/Archives/edgar/data/1795586/000162828025030855/chimefinancialinc-finalpro.htm)"
+ ],
+ "note": "Yes. The closest match is a [paymentsinfull.substack.com](https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of) explainer that explicitly argues Chime’s economics depend on Durbin-exempt partner banks staying under the $10B line, which is the same turn as your angle.",
+ "told_by": [
+  {
+   "title": "Chime S-1: Still not the future of banking",
+   "url": "https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of",
+   "kind": "explainer",
+   "tells_angle": true
+  },
+  {
+   "title": "Chime Sets Sights on Affluent Consumers and $86B Opportunity",
+   "url": "https://www.pymnts.com/news/banking/2025/chime-sees-86-billion-dollar-revenue-opportunity-amid-digital-banking-shift/",
+   "kind": "news",
+   "tells_angle": false
+  },
+  {
+   "title": "Chime Financial, Inc. Form 424B4 filed June 12, 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/1795586/000162828025030855/chimefinancialinc-finalpro.htm",
+   "kind": "primary-document",
+   "tells_angle": false
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "already_told": true,
+ "closest": [
+  "[youtube.com](https://www.youtube.com/watch?v=XjMThpax7Ns)",
+  "[americanbanker.com](https://www.americanbanker.com/news/illinois-judge-rules-in-favor-of-swipe-fee-ban-on-sales-tax-and-tips)",
+  "[aba.com](https://www.aba.com/-/media/documents/case-documents/2024-12-20-illinois-bankers-association-v-kwame-raoul-opinion.pdf)"
+ ],
+ "note": "The closest existing tell is the YouTube segment, which discusses Illinois's 2024 swipe-fee ban, the retailer-state negotiation, and the fact that merchants collect and remit taxes that are then part of the fee base. The American Banker piece and the court opinion cover the same dispute but function as event reporting/primary source rather than a story-driven treatment of the angle.",
+ "told_by": [
+  {
+   "title": "This New Credit Card Law Could Change Payments Nationwide",
+   "url": "https://www.youtube.com/watch?v=XjMThpax7Ns",
+   "kind": "youtube",
+   "tells_angle": true
+  },
+  {
+   "title": "Illinois judge rules in favor of swipe-fee ban on sales tax and tips",
+   "url": "https://www.americanbanker.com/news/illinois-judge-rules-in-favor-of-swipe-fee-ban-on-sales-tax-and-tips",
+   "kind": "news",
+   "tells_angle": false
+  },
+  {
+   "title": "Illinois Bankers Association v. Kwame Raoul memorandum opinion and order",
+   "url": "https://www.aba.com/-/media/documents/case-documents/2024-12-20-illinois-bankers-association-v-kwame-raoul-opinion.pdf",
+   "kind": "primary-document",
+   "tells_angle": false
+  }
+ ]
+}

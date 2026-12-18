@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.x-ai.oldfirst",
+ "model": "x-ai/grok-4.7",
+ "prompt_sha": "bbf18742a3fb",
+ "response": {
+  "reasoning": "Script 2 opens on two shoppers and \u201cthe same carton of eggs,\u201d then asks where the rewards deposit came from, so the first half-minute already has a picture and a debt. Script 1 is also at the register, but \u201caccording to a growing body of payments research\u201d swaps that picture for a literature review before the mechanism has paid off. Heard once, Script 1 keeps re-teaching the same chain\u2014\u201cthe cost does not stay only with the rewards card customer,\u201d then \u201ccash buyers pay higher retail prices,\u201d then the chain again in the close\u2014so the ear gets the point and then waits. I trust it more because \u201cThese are not current estimates\u201d and the warning that thirty billion is not cash users alone keep the claims inside the papers. Aloud, though, \u201cone point four two percent\u201d stacked on \u201cone point four one percent\u201d and \u201czero point eight two percent\u201d is where I drift. Script 2 speaks the same research: \u201cjust under a dollar on every hundred,\u201d a counter over the cash shopper, revolvers paying \u201cfive hundred and eleven\u201d while convenience users collect \u201ceight hundred and thirty-three.\u201d The second calibration and the line that fees also cover \u201cinterest, losses and bank profits\u201d are business nuance Script 1 never quite lands, in fewer minutes. I trust it less at \u201cmy own arithmetic\u201d and \u201cthe research I have seen,\u201d which sound like the host filling a hole. Even so, the shelf tag and the return to the egg line are why I would stay through the close and still be able to retell how the subsidy works.",
+  "keep_30s_1": 73.0,
+  "keep_30s_2": 84.0,
+  "keep_2min_1": 51.0,
+  "keep_2min_2": 67.0,
+  "keep_5min_1": 33.0,
+  "keep_5min_2": 49.0,
+  "hook_30s": "2",
+  "clarity_for_the_ear": "2",
+  "value_per_minute": "2",
+  "entertaining": "2",
+  "takeaway": "2",
+  "trust": "1",
+  "watch_to_end": "2",
+  "overall": "2",
+  "confidence": "high",
+  "first_click_away_1": "\u201cBut according to a growing body of payments research, they are connected by the price on the shelf.\u201d The register image collapses into a vague citation before any number or stake, and it starts to sound like a term paper.",
+  "first_click_away_2": "\u201cThis is Line Item, and I read the paperwork so you can keep your evenings.\u201d The egg scene breaks for a brand sign-off and a cute aside, the first moment it feels like a show instead of an answer."
+ }
+}

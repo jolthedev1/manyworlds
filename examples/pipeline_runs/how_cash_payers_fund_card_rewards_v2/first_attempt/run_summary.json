@@ -1,0 +1,25 @@
+{
+ "status": "NEEDS_REPAIR",
+ "status_reasons": [
+  "every checked angle is already told: A2, A3, A5"
+ ],
+ "stage_reached": "angle",
+ "spend": {
+  "angle": {
+   "spent": 0.2631,
+   "cap": 0.45
+  },
+  "factcheck": {
+   "spent": 0,
+   "cap": 0.7
+  },
+  "script": {
+   "spent": 0,
+   "cap": 1.85
+  },
+  "total": {
+   "spent": 0.2631,
+   "cap": 3.0
+  }
+ }
+}

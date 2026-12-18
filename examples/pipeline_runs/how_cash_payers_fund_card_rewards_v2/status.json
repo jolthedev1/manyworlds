@@ -1,0 +1,36 @@
+{
+ "status": "NEEDS_REPAIR",
+ "reasons": [
+  "house rubric failed (6.58) and still fails after the repair pass (6.57); weakest: people_stakes 5.0, visual_writeability 5.5"
+ ],
+ "stage": "script",
+ "meaning": "a check found a defect that is still in the script (or the angle, or the facts)",
+ "preflight": {
+  "time": "2026-12-18T01:47:43Z",
+  "stage": "run",
+  "need": 2.528,
+  "credits_remaining": 12.8687,
+  "key_remaining": null,
+  "errors": [],
+  "remaining": 12.8687,
+  "ok": true
+ },
+ "spend": {
+  "angle": {
+   "spent": 0.2979,
+   "cap": 0.45
+  },
+  "factcheck": {
+   "spent": 0,
+   "cap": 0.7
+  },
+  "script": {
+   "spent": 1.1939,
+   "cap": 1.85
+  },
+  "total": {
+   "spent": 1.4918,
+   "cap": 3.0
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "Who ultimately pays for credit card rewards when a customer uses cash instead of a card?",
+   "anchors": [
+    "cash|cash-paying|pay cash",
+    "reward|rewards|points|cash back",
+    "pay|pays|fund|funds"
+   ]
+  },
+  {
+   "id": "Q2",
+   "question": "Through what mechanism do cash-paying customers end up subsidizing card rewards?",
+   "anchors": [
+    "merchant|store|retailer",
+    "fee|fees|swipe fee|interchange",
+    "price|prices|higher prices"
+   ]
+  },
+  {
+   "id": "Q3",
+   "question": "How much do cash-paying households pay, on average, toward card rewards each year?",
+   "anchors": [
+    "cash|cash-paying|pay cash",
+    "household|households|family",
+    "dollar|dollars|$|per year|a year"
+   ]
+  },
+  {
+   "id": "Q4",
+   "question": "So what are the broader effects of this subsidy on different income groups and on prices overall?",
+   "anchors": [
+    "low-income|poor|working-class",
+    "high-income|wealthy|affluent",
+    "price|prices|cost|redistribution"
+   ]
+  }
+ ]
+}

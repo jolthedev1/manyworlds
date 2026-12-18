@@ -1,0 +1,50 @@
+{
+ "judges": {
+  "openai/gpt-5.5": {
+   "click_paid": 8.0,
+   "curiosity": 7.0,
+   "people_stakes": 6.0,
+   "turns": 6.0,
+   "clarity": 8.0,
+   "specificity": 8.0,
+   "voice_humour": 5.0,
+   "originality": 6.0,
+   "payoff": 7.0,
+   "visual_writeability": 7.0,
+   "exits_per_3_min": 0.41,
+   "notes": "Estimated length: ~12 minutes at 155 wpm. Persona exits: Dana: exits around the NBER/Boston Fed setup if watching casually? Reason: NUMBER_FOG risk begins with named papers plus interchange definition, but the egg-lane visual probably keeps her. Hard exit likely at the paragraph with $50, $72, $240, then $149 and $1,100 in rapid sequence: NUMBER_FOG. She may return when the revolving vs convenience split is explained, because that is concrete. Marcus: first 20s are clean, but he risks leaving at 'Economists call this a cross-subsidy' because he already knows the generic interchange story: SEEN_IT/TEMPLATE. He stays if the 2025 NBER paper is visually framed as new evidence, but the opening mechanism is familiar. Priya: mostly stays because of named papers, caveats, and source humility. Exit/objection at 'the excerpts I have seen don't spell out which assumption drives that gap' because that admits incomplete sourcing in the middle of a numbers-driven claim: DOUBT. She would want the actual model difference or a cleaner omission. Tom: engaged by the checkout-lane manager and shoppers, then drifts once the people become arrows, calibrations, and household categories: SLOW/NO_QUESTION around the Boston Fed calibration section. He needs a named manager, family budget, merchant, or policymaker to make consequences human. Jess: 10-second decision is decent because eggs/cash/card are instantly visible, but 'deposit in a rewards account' is a little soft. She risks leaving by 0:45 when the script announces two questions and then goes to a paper: SLOW. Needs faster visible payoff: 'cash pays, points kid wins' in the first 10 seconds. Luis: stays for source-backed details, but may object that interchange funds more than rewards and that debit/cash/store mix matters; the script eventually says this, which helps. Exit risk at 'card companies describe rewards as a thank-you' if it feels simplified: SEEN_IT. Another risk at premium cards gaining only around 60 cents per $100 without clarifying gross rewards vs net transfer: DOUBT. Overall exit moments marked: 1) 0:45–1:15, source intro after promising grocery bill answer: SLOW for Jess/Dana. 2) 2:30, cross-subsidy definition after mechanism already clear: SEEN_IT/TEMPLATE for Marcus. 3) 3:20–4:35, dense run of $50/$72/$240/$149/$1,100: NUMBER_FOG for Dana/Tom. 4) 4:40, 'excerpts I have seen' caveat: DOUBT for Priya/Luis. 5) 7:00–8:30, income and Kansas City Fed stacked figures: NUMBER_FOG/SLOW for Dana/Tom/Jess. 6) 9:00–10:15, methodological caveat about sorting by store: strong for Priya, but SLOW for Jess/Tom unless animated beautifully. Dimension notes: Click_paid 8: title promise is paid clearly and fast; the first 20 seconds show cash/card same price and points coming from somewhere. Curiosity 7: the script maintains 'how much and who pays?' but occasionally resolves the question, then continues with more estimates rather than a new dramatic question. People_stakes 6: the manager and shoppers are useful, but they become symbolic figures; no one makes a painful decision or faces consequences beyond a small annual transfer. Turns 6: there are real turns—cash funds card rewards; card revolvers also lose; debit joins losers; store sorting shrinks the effect—but several are analytical refinements, not reversals. Clarity 8: mechanism is explainable in two sentences: merchants pay card fees, most stores use one price, so cash/debit customers share the cost while rewards users get benefits. Specificity 8: strong use of named papers, authors, amounts, and visual objects like eggs/shelf tag/counter. Voice_humour 5: tasteful but dry; 'lovely word for something that arrives with a fee schedule attached' is the best line. Needs more wit or sharper phrasing. Originality 6: the basic take is common among payments/rewards audiences; newer NBER sorting and income-transfer details add value, but the video must foreground them earlier to feel less familiar. Payoff 7: ending returns neatly to the eggs and shelf tag, but it restates rather than transforms the opening image. Visual_writeability 7: arrows, counters, shelf tags, income bars, split diagrams are drawable; however, middle sections risk becoming animated numbers over stock grocery footage."
+  },
+  "google/gemini-3.1-pro-preview": {
+   "click_paid": 7.0,
+   "curiosity": 6.0,
+   "people_stakes": 5.0,
+   "turns": 7.0,
+   "clarity": 8.0,
+   "specificity": 7.0,
+   "voice_humour": 6.0,
+   "originality": 5.0,
+   "payoff": 6.0,
+   "visual_writeability": 8.0,
+   "exits_per_3_min": 1.5,
+   "notes": "The script clearly explains the cross-subsidy mechanism and has a solid midpoint turn regarding revolvers vs. convenience users. However, it relies heavily on hypotheticals rather than real human stakes (Tom exits), gets bogged down in stacking numbers from academic papers (Dana exits due to NUMBER_FOG), and covers ground highly familiar to points hobbyists (Marcus/Luis exit due to SEEN_IT). Visual cues are explicitly written into the narration, which helps, but the pacing drags in the middle."
+  }
+ },
+ "avg": {
+  "click_paid": 7.5,
+  "curiosity": 6.5,
+  "people_stakes": 5.5,
+  "turns": 6.5,
+  "clarity": 8.0,
+  "specificity": 7.5,
+  "voice_humour": 5.5,
+  "originality": 5.5,
+  "payoff": 6.5,
+  "visual_writeability": 7.5
+ },
+ "exits_per_3_min": 0.95,
+ "total": {
+  "total": 6.57,
+  "passed": false,
+  "weakest": "people_stakes"
+ }
+}

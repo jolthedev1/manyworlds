@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.qwen.oldfirst",
+ "model": "qwen/qwen3.8-max-0902",
+ "prompt_sha": "bbf18742a3fb",
+ "response": {
+  "reasoning": "I listened to both scripts once at narration speed, judging them the way a viewer judges a video: does the next sentence earn my continued attention, or is my thumb drifting toward the skip button?",
+  "keep_30s_1": 0.68,
+  "keep_30s_2": 0.82,
+  "keep_2min_1": 0.52,
+  "keep_2min_2": 0.72,
+  "keep_5min_1": 0.35,
+  "keep_5min_2": 0.58,
+  "hook_30s": "2",
+  "clarity_for_the_ear": "2",
+  "value_per_minute": "2",
+  "entertaining": "2",
+  "takeaway": "2",
+  "trust": "2",
+  "watch_to_end": "2",
+  "overall": "2",
+  "confidence": "high",
+  "first_click_away_1": "Around 4\u20135 minutes, when the script starts stacking paper citations and bracket dollar figures (Boston Fed \u2192 ECB version \u2192 income quintiles \u2192 revolving vs convenience) in a single unbroken explanatory run. The ear can't hold sixty-three, eight hundred twenty-three, five hundred eleven, eight hundred thirty-three in sequence without a narrative reason to care about each one.",
+  "first_click_away_2": "Around 7 minutes, in the Kansas City Fed paragraph. By then the structural surprises have thinned out and the script briefly flattens into a similar recitation of percentages. It recovers with the sorting caveat, but that minute is the softest stretch. Still, it never hits the sustained data-listing wall that Script 1 does."
+ }
+}

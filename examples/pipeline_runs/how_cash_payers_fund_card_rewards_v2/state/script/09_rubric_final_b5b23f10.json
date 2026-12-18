@@ -1,0 +1,50 @@
+{
+ "judges": {
+  "openai/gpt-5.5": {
+   "click_paid": 8.0,
+   "curiosity": 7.0,
+   "people_stakes": 5.0,
+   "turns": 6.0,
+   "clarity": 8.0,
+   "specificity": 8.0,
+   "voice_humour": 6.0,
+   "originality": 6.0,
+   "payoff": 7.0,
+   "visual_writeability": 7.0,
+   "exits_per_3_min": 1.3,
+   "notes": "Overall: Strong, clean mechanism and unusually careful sourcing. The opening pays the title quickly: same eggs, same price, rewards funded from somewhere. The best asset is credibility; the biggest weakness is that it becomes a literature review in the middle. The human story never really advances beyond the two shoppers, so the piece depends on the mechanism staying fresh. It mostly does, but the number density from the Boston Fed/NBER/Kansas City Fed stretch will shed non-finance viewers.\n\nDana exits: ~5 likely exits. 1) Around the Boston Fed calibration: NUMBER_FOG — $50, $240, 2010, 2024 CPI, $72, $6/month arrive in a stack. 2) Alternate calibration: NUMBER_FOG/CONFUSED — $149 vs $1,100 makes her wonder which number matters. 3) Revolvers vs convenience users: CONFUSED — useful twist, but introduces banking jargon and another split. 4) Basis points section: NUMBER_FOG — basis points are explained, but too late and too many categories. 5) Kansas City Fed pass-through paragraph: SLOW/NUMBER_FOG — another model after she already has the answer.\n\nMarcus exits: ~4 likely exits. 1) “This is Line Item…”: TEMPLATE — channel-branded ‘I read the paperwork’ line feels familiar. 2) First explanation of interchange and one shelf tag: SEEN_IT — he may feel he has the whole video by minute 3. 3) Repetition of cross-subsidy after the store-manager paragraph: SLOW — same idea stated three ways. 4) Multiple paper caveats near the end: SLOW — intellectually honest but not dramatic enough unless visuals/documents are excellent.\n\nPriya exits: ~2 likely exits. 1) “the cards charge merchants something called an interchange fee, and that fee is what funds consumer rewards”: DOUBT — a bit too clean; later caveat admits fees also fund losses, processing, profit, etc. Consider qualifying earlier. 2) Using different versions/calibrations without showing why they differ: DOUBT — she will want the model distinction made sharper, not just ‘different calibration.’ She is otherwise the strongest match and will appreciate the caveats and named papers.\n\nTom exits: ~6 likely exits. 1) After opening egg image fades: NO_QUESTION/SLOW — no named person, company, shopkeeper, regulator, or conflict. 2) NBER/Boston Fed setup: SLOW — documents but no humans. 3) Cross-subsidy definition: SLOW — mechanism lecture. 4) Basis points lineup: NUMBER_FOG. 5) Income brackets: NUMBER_FOG, though the class consequence helps. 6) Soft spot/model assumption section: SLOW — methodology without characters.\n\nJess exits: ~6 likely exits. 1) By 10–20 seconds she probably stays initially: click is paid visually. 2) “This is Line Item…”: TEMPLATE/TONE — meta-intro slows the phone viewer. 3) NBER title and paper names: SLOW — too academic too early. 4) Boston Fed calibration paragraph: NUMBER_FOG. 5) Alternate calibration: CONFUSED — feels like the video is taking back its own answer. 6) Basis points and pass-through: NUMBER_FOG/SLOW unless animated very aggressively.\n\nLuis exits: ~3 likely exits. 1) “interchange fee… funds consumer rewards”: DOUBT — he knows rewards economics include annual fees, breakage, interest, marketing budgets, merchant category rates, network vs issuer economics. 2) “heavy metal credit card… points on groceries”: DOUBT/specificity issue — many premium metal cards are not best grocery earners; he may nitpick. 3) Debit/cash/premium-card basis-point section: stays if sourced well, but may want card-network and merchant-category specifics. Stronger for him if you name Visa/MC/Amex distinctions, Durbin regulated debit, and surcharge/no-surcharge rules.\n\nScore rationale: Click_paid 8 — title promise is answered fast with a concrete egg-line image. Curiosity 7 — clear chain of questions, but the middle question becomes ‘which model number is right?’ rather than a dramatic unresolved problem. People_stakes 5 — stakes are real but generalized; no merchant, cashier, family, issuer executive, or lawmaker carries the pressure. Turns 6 — good reversal that some cardholders lose, but many turns are just new model outputs. Clarity 8 — mechanism is explainable in two sentences. Specificity 8 — named papers, authors, figures, institutions; could use more actual document visuals/rules. Voice_humour 6 — tasteful, mild lines like ‘lovely word for something that arrives with a fee schedule,’ but not much personality. Originality 6 — more careful than average, but the core cash-subsidizes-rewards take is familiar to payments-aware viewers. Payoff 7 — returns well to eggs and shelf tag, but does not transform the opening beyond confirming it. Visual_writeability 7 — eggs, shelf tag, register, counters, income bar, fee flow diagrams; weaker during calibration/caveat sections."
+  },
+  "google/gemini-3.1-pro-preview": {
+   "click_paid": 9.0,
+   "curiosity": 6.0,
+   "people_stakes": 5.0,
+   "turns": 7.0,
+   "clarity": 8.0,
+   "specificity": 4.0,
+   "voice_humour": 6.0,
+   "originality": 7.0,
+   "payoff": 6.0,
+   "visual_writeability": 4.0,
+   "exits_per_3_min": 2.5,
+   "notes": "Good initial hook with the egg carton, effectively answering the title's promise. However, the script quickly bogs down in competing Fed paper statistics and basis points, driving away Dana and Marcus with 'NUMBER_FOG'. The narrative relies heavily on abstract papers rather than grounding the mechanism in a tangible store or person after the intro, hurting 'specificity' and 'visual_writeability'. The twist about revolvers vs. convenience users is a nice 'turn', but the constant reciting of study parameters (twenty ten, twenty twenty-five, Boston Fed, Kansas City Fed) feels overly academic and repetitive."
+  }
+ },
+ "avg": {
+  "click_paid": 8.5,
+  "curiosity": 6.5,
+  "people_stakes": 5.0,
+  "turns": 6.5,
+  "clarity": 8.0,
+  "specificity": 6.0,
+  "voice_humour": 6.0,
+  "originality": 6.5,
+  "payoff": 6.5,
+  "visual_writeability": 5.5
+ },
+ "exits_per_3_min": 1.9,
+ "total": {
+  "total": 6.58,
+  "passed": false,
+  "weakest": "people_stakes"
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "title": "Why Paying Cash Funds Someone Else's Card Rewards",
+ "thumbnail": "A cash receipt with a hidden line item: 'REWARDS SURCHARGE'",
+ "central_question": "If you pay cash and never touch a credit card, why are you still helping pay for other people's card rewards?",
+ "question_ladder": [
+  "Q-A (opened P01, closed P05): Who pays for rewards when someone pays cash? Answer: the cash payer, indirectly, through shared shelf prices.",
+  "Q-B (opened P03, closed P05): How does money get from a cash payer to a cardholder without ever changing hands? Answer: interchange fees are priced into one price for everyone.",
+  "Q-C, the viewer's stake (opened P06, closed P08): How much does that cost a cash household in a year? Answer: about $50 in a 2010-era calibration, roughly $72 in 2024 dollars by our own CPI conversion.",
+  "Midpoint flip (P09-P10, about 55%): Is this simply cash payers subsidizing card users? Not quite. Card users who revolve debt pay on net, and the real dividing line is income and payment type.",
+  "Q-D (opened P10, closed P13): Who wins and loses by income, and what happens to prices overall? Answer: regressive, with prices up about 1.42 percent in one model.",
+  "Payoff (P14-P16): Why do the estimates disagree, and what still holds up across all of them?"
+ ],
+ "midpoint_flip": "The viewer arrives thinking the transfer runs from cash payers to card users. In the Schuh, Shy and Stavins figures, card households that revolve debt pay $511 a year, while convenience users receive $833. The newer NBER work puts debit users on the paying side too. The line runs less between cash and plastic than between low-cost payers and high-reward transactors, and that line tracks income.",
+ "payoff": "Each study rests on different assumptions, so the numbers vary: $50, $149, $30 billion, 96 basis points. They still agree on direction. The NBER paper accounts for shoppers and stores sorting themselves, which shrinks the transfer by 25 percent, and the transfer survives.",
+ "takeaway": "Card rewards aren't free money. They're paid for through merchant fees that get built into one shelf price for everyone, so people paying with low-cost methods help fund rewards for high-reward credit users. That flow tends to run from lower-income households to higher-income ones.",
+ "spine_name": "The Single Price Tag: one checkout counter, five shoppers, one price",
+ "spine_tokens": [
+  "Cash shopper",
+  "Debit shopper",
+  "Basic credit shopper",
+  "Premium credit shopper",
+  "Revolver (card user carrying a balance)",
+  "Merchant",
+  "Card network/issuer",
+  "Shelf price tag",
+  "Income bar"
+ ],
+ "states": [
+  {
+   "id": "S1",
+   "label": "One counter, one price",
+   "shows": "The merchant with a single shelf price tag, and the cash shopper and premium credit shopper in line paying the same amount."
+  },
+  {
+   "id": "S2",
+   "label": "The fee arrow",
+   "shows": "Adds an arrow from the merchant to the card network/issuer labelled interchange, and a reward arrow from the issuer to the premium shopper."
+  },
+  {
+   "id": "S3",
+   "label": "The tag swells",
+   "shows": "The shelf price tag grows by a marked-up sliver, shaded as fee cost, and that sliver is charged to every shopper, the cash shopper included."
+  },
+  {
+   "id": "S4",
+   "label": "Cash household's annual bill",
+   "shows": "A counter above the cash shopper reads $50/yr (2010 calibration), with a ghost figure of about $72 in 2024 dollars. A $240/yr counter sits over the card shopper."
+  },
+  {
+   "id": "S5",
+   "label": "The lineup splits",
+   "shows": "Debit, basic credit and revolver tokens join the line. The revolver's counter flips negative (-$511) and a convenience-user counter reads +$833."
+  },
+  {
+   "id": "S6",
+   "label": "Basis points ladder",
+   "shows": "Each token is relabelled with gain or loss: cash -96bp, debit -47bp, basic +48bp, premium +59bp."
+  },
+  {
+   "id": "S7",
+   "label": "Income bar",
+   "shows": "An income bar is laid under the line. Low-income end: pays $63. High-income end: receives $823. An arrow labelled $9.2B runs from under $150k to over $150k."
+  },
+  {
+   "id": "S8",
+   "label": "Sorting shrinks it",
+   "shows": "Some shoppers move to different counters with different fees, and the $30B transfer arrow shrinks by 25% but stays on screen."
+  }
+ ],
+ "beats": [
+  {
+   "id": "P01",
+   "at": "0:00",
+   "purpose": "Cold open: a cash shopper and a premium cardholder buy the same item at the same price, and only one gets points back. Open Q-A.",
+   "facts": [
+    "F06"
+   ],
+   "spine_state": "S1",
+   "answers": []
+  },
+  {
+   "id": "P02",
+   "at": "0:35",
+   "purpose": "Narrator persona, with a Levine-style aside on 'free' rewards. State the central question by 0:45.",
+   "facts": [
+    "F02"
+   ],
+   "spine_state": "S1",
+   "answers": []
+  },
+  {
+   "id": "P03",
+   "at": "1:05",
+   "purpose": "Introduce interchange: the merchant pays a fee, and the fee funds rewards. Open Q-B.",
+   "facts": [
+    "F02"
+   ],
+   "spine_state": "S2",
+   "answers": []
+  },
+  {
+   "id": "P04",
+   "at": "1:40",
+   "purpose": "Merchants usually don't charge card users more. They mark up prices for everyone instead.",
+   "facts": [
+    "F06",
+    "F07"
+   ],
+   "spine_state": "S3",
+   "answers": [
+    "Q2"
+   ]
+  },
+  {
+   "id": "P05",
+   "at": "2:15",
+   "purpose": "Close Q-A and Q-B: cash buyers pay higher prices to cover card fees. Stress that the money moves indirectly, never directly at the till.",
+   "facts": [
+    "F08",
+    "F03",
+    "F16"
+   ],
+   "spine_state": "S3",
+   "answers": [
+    "Q1",
+    "Q2"
+   ]
+  },
+  {
+   "id": "P06",
+   "at": "2:50",
+   "purpose": "Open the stake: what does this cost a cash household each year?",
+   "facts": [
+    "F09"
+   ],
+   "spine_state": "S3",
+   "answers": []
+  },
+  {
+   "id": "P07",
+   "at": "3:20",
+   "purpose": "The $50 versus $240 figures, labelled as a 2010-era Boston Fed calibration, then restated in 2024 dollars using CPI 218.076 to 313.698, about $72 versus about $345. Say on air that this conversion is our own arithmetic.",
+   "facts": [
+    "F09",
+    "F10",
+    "F12",
+    "F19",
+    "F21"
+   ],
+   "spine_state": "S4",
+   "answers": [
+    "Q3"
+   ]
+  },
+  {
+   "id": "P08",
+   "at": "4:00",
+   "purpose": "A different calibration in the same paper gives $149 versus $1,133. Explain that the size depends on the model, so the answer is a range, not one number.",
+   "facts": [
+    "F25"
+   ],
+   "spine_state": "S4",
+   "answers": [
+    "Q3"
+   ]
+  },
+  {
+   "id": "P09",
+   "at": "4:40",
+   "purpose": "Setup for the flip: the viewer assumes every card user wins.",
+   "facts": [
+    "F12"
+   ],
+   "spine_state": "S4",
+   "answers": []
+  },
+  {
+   "id": "P10",
+   "at": "5:10",
+   "purpose": "Midpoint flip: revolvers pay $511 while convenience users gain $833. The dividing line is not cash versus card. Open Q-D.",
+   "facts": [
+    "F15"
+   ],
+   "spine_state": "S5",
+   "answers": []
+  },
+  {
+   "id": "P11",
+   "at": "5:50",
+   "purpose": "The newer NBER figures: debit users pay too, and premium cards gain the most. The $30B transfer comes from cash and debit users together.",
+   "facts": [
+    "F01",
+    "F17"
+   ],
+   "spine_state": "S6",
+   "answers": [
+    "Q4"
+   ]
+  },
+  {
+   "id": "P12",
+   "at": "6:35",
+   "purpose": "By income: the lowest bracket pays $63 and the top receives $823, each tied to its exact group definition. Also the $9.2B transfer from under $150k to over $150k, flagged as a Digest summary.",
+   "facts": [
+    "F13",
+    "F14",
+    "F11",
+    "F18"
+   ],
+   "spine_state": "S7",
+   "answers": [
+    "Q4"
+   ]
+  },
+  {
+   "id": "P13",
+   "at": "7:15",
+   "purpose": "Prices overall: the Kansas City Fed model shows about a 1.42% retail price lift, with the cost ratio at 1.41% for the lowest-income group versus 0.82% for the highest.",
+   "facts": [
+    "F27",
+    "F28"
+   ],
+   "spine_state": "S7",
+   "answers": [
+    "Q4"
+   ]
+  },
+  {
+   "id": "P14",
+   "at": "7:55",
+   "purpose": "Why the studies disagree: the standard mechanism assumes the same stores and the same fees for everyone. Make clear that not every merchant passes costs through equally.",
+   "facts": [
+    "F04"
+   ],
+   "spine_state": "S7",
+   "answers": []
+  },
+  {
+   "id": "P15",
+   "at": "8:30",
+   "purpose": "Payoff: once you account for shoppers and stores sorting themselves, the transfer is 25% smaller but still there. Note that fees also feed bank economics beyond rewards.",
+   "facts": [
+    "F05",
+    "F01"
+   ],
+   "spine_state": "S8",
+   "answers": [
+    "Q4"
+   ]
+  },
+  {
+   "id": "P16",
+   "at": "9:05",
+   "purpose": "Takeaway and close. Describe how the system works, with no advice.",
+   "facts": [
+    "F03",
+    "F11"
+   ],
+   "spine_state": "S8",
+   "answers": [
+    "Q1"
+   ]
+  }
+ ],
+ "honesty_clauses": [
+  "P07: the $50 figure is a 2010-era model calibration, not a measured current bill, and the 2024-dollar restatement is our own CPI arithmetic.",
+  "P08: the same Boston Fed paper gives both $50 and $149, depending on assumptions, and the script says so aloud.",
+  "P12: the income-bracket figures conflict across versions of the paper ($63/$823 vs other reported figures), so they are quoted only with their group definitions. The $9.2B and basis-point numbers come from an NBER Digest summary, which is secondary.",
+  "P14-P15: pass-through is an assumption, not something observed at each store, and sorting by shoppers and merchants changes the size of the transfer.",
+  "Angle note: the facts file contains nothing on Walmart, MDL 1720, Judge Brodie or a $5.5B settlement. The script therefore makes no claims about that litigation, and the title and thumbnail were changed away from it until those facts are sourced from the docket."
+ ]
+}

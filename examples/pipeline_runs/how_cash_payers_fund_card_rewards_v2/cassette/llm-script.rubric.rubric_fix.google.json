@@ -1,0 +1,19 @@
+{
+ "agent": "script.rubric.rubric_fix.google",
+ "model": "google/gemini-3.1-pro-preview",
+ "prompt_sha": "6511420ebea6",
+ "response": {
+  "click_paid": 7.0,
+  "curiosity": 6.0,
+  "people_stakes": 5.0,
+  "turns": 7.0,
+  "clarity": 8.0,
+  "specificity": 7.0,
+  "voice_humour": 6.0,
+  "originality": 5.0,
+  "payoff": 6.0,
+  "visual_writeability": 8.0,
+  "exits_per_3_min": 1.5,
+  "notes": "The script clearly explains the cross-subsidy mechanism and has a solid midpoint turn regarding revolvers vs. convenience users. However, it relies heavily on hypotheticals rather than real human stakes (Tom exits), gets bogged down in stacking numbers from academic papers (Dana exits due to NUMBER_FOG), and covers ground highly familiar to points hobbyists (Marcus/Luis exit due to SEEN_IT). Visual cues are explicitly written into the narration, which helps, but the pacing drags in the middle."
+ }
+}

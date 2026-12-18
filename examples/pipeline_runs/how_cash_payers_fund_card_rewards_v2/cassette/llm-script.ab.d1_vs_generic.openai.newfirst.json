@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.openai.newfirst",
+ "model": "openai/gpt-5.5",
+ "prompt_sha": "446d5eba6279",
+ "response": {
+  "reasoning": "Script 1 opens with a concrete miniature \u2014 \u201cTwo shoppers are standing in the same grocery line, each holding the same carton of eggs\u201d \u2014 and immediately turns the abstraction into a visible transfer, which is much stronger for audio retention than Script 2\u2019s more generic \u201cAt the register, the choice can feel personal.\u201d Script 1 also has a clearer recurring image, especially \u201cThat single tag is the whole trick,\u201d which makes the core mechanism easy to remember after one listen. Script 2 is accurate and orderly, but it often sounds like a research memo being narrated, with lines such as \u201cOne of the clearest early frameworks came from a Federal Reserve Bank of Boston discussion paper,\u201d which slows the video before the audience has emotionally bought in. Script 1 handles caveats better for viewer trust because it says things like \u201ctreat them as an estimate from that era\u201d and \u201cusing the government\u2019s consumer price index, is my own arithmetic,\u201d while still keeping momentum. Script 2 is probably the cleaner written explainer on paper, but aloud it repeats the same mechanism several times \u2014 fees, same prices, cross-subsidy \u2014 without adding enough new narrative energy each time. Script 1\u2019s main weakness is number density in the middle, especially when it stacks \u201cfifty dollars,\u201d \u201ctwo hundred and forty,\u201d \u201cseventy-two,\u201d \u201cone hundred and forty-nine,\u201d and \u201celeven hundred\u201d close together. Script 2\u2019s weakness is that it keeps introducing sources in a procedural way, so the listener may understand it but feel less reason to continue. Overall, Script 1 is more watchable, more memorable, and more likely to leave a viewer with the key takeaway: the shelf price hides the card fee, and rewards are funded partly by people who do not receive them.",
+  "keep_30s_1": 82.0,
+  "keep_30s_2": 70.0,
+  "keep_2min_1": 70.0,
+  "keep_2min_2": 57.0,
+  "keep_5min_1": 55.0,
+  "keep_5min_2": 43.0,
+  "hook_30s": "1",
+  "clarity_for_the_ear": "1",
+  "value_per_minute": "1",
+  "entertaining": "1",
+  "takeaway": "1",
+  "trust": "1",
+  "watch_to_end": "1",
+  "overall": "1",
+  "confidence": "high",
+  "first_click_away_1": "\u201cBut the same paper offers a second answer, and it is less polite.\u201d The line itself is good, but this is where the script starts stacking alternate model numbers, and some listeners will feel the clean story getting bogged down in calibrations.",
+  "first_click_away_2": "\u201cOne of the clearest early frameworks came from a Federal Reserve Bank of Boston discussion paper\u2026\u201d This is the first moment where the narration starts to sound like a literature review rather than a video, and casual viewers may leave before the payoff."
+ }
+}

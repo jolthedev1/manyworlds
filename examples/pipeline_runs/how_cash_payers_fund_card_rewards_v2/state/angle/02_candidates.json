@@ -1,0 +1,129 @@
+{
+ "candidates": [
+  {
+   "id": "A1",
+   "title": "The Salon That Sued to Tell You What Cash Costs",
+   "thumbnail": "ILLEGAL TO SAY THIS + a salon price board with the credit price blacked out",
+   "angle": "Expressions Hair Design, a small salon in New York, wanted to post one price for cash and a higher one for cards. State law allowed a 'cash discount' but made calling the same gap a 'credit surcharge' a crime. The case went to the Supreme Court, and the turn is that the cross-subsidy survived for years mostly on wording. The law let the cost exist and limited how merchants could describe it.",
+   "not_the_default": "CNBC's 'hurting Americans who pay in cash' and the Vox explainers treat pass-through as an economic fact. This angle is about the legal rules that hid the price gap at the register, a merchant-side mechanism the gap list says coverage skips.",
+   "person": "The owners of Expressions Hair Design, joined by co-plaintiffs such as Brooklyn Farmacy & Soda Fountain, facing possible prosecution for posting a surcharge sign",
+   "protagonist": "Expressions Hair Design",
+   "consequence": "Fines and possible jail under New York General Business Law §518 if it posted a credit surcharge, against the swipe fees it was paying for every customer. Recorded in Expressions Hair Design v. Schneiderman, 581 U.S. 37 (2017), and the later New York Court of Appeals answer on the certified question.",
+   "primary_documents": [
+    "Expressions Hair Design v. Schneiderman, 581 U.S. 37 (2017), opinion and oral argument transcript",
+    "New York General Business Law §518",
+    "Second Circuit certification order and the New York Court of Appeals decision on §518",
+    "Card network rule changes on surcharging made under the 2012/2013 MDL 1720 settlement"
+   ],
+   "central_question": "If a cash discount and a credit surcharge produce the same two prices, why was only one of them a crime?",
+   "midpoint_flip": "At minute 4 the viewer thinks this is a quirky free-speech case about a sign. Then the networks' old no-surcharge rules and §518 are shown together. The wording rule was the mechanism that kept the credit price, and its cost, inside the single sticker price that everyone pays.",
+   "takeaway": "The single price on a shelf is partly set by law and by network contract. Whether a store shows a cash price, a card price or one blended number reflects rules about framing, not only the merchant's costs.",
+   "search_query": "Expressions Hair Design v. Schneiderman surcharge cash discount who pays credit card rewards video",
+   "risk": "The case is from 2017, so it needs present-day stakes, such as how many states still restrict surcharges. The legal procedure (remand, certification) must be compressed without losing accuracy."
+  },
+  {
+   "id": "A2",
+   "title": "Illinois Tried to Stop Swipe Fees on Its Own Taxes",
+   "thumbnail": "FEES ON TAXES? + a receipt with the sales tax line circled in red",
+   "angle": "In 2024 Illinois passed the Interchange Fee Prohibition Act, banning swipe fees on the sales-tax and tip portions of a card sale. Banks sued at once. The turn is that a share of every card reward is paid as a percentage of state sales tax, a sum the merchant only collects and passes on. The litigation shows who claims a cut of the state's revenue on its way to the treasury.",
+   "not_the_default": "No existing work, from CNBC's two videos to the HBS piece, looks at interchange charged on tax and tips. It is a specific, documented slice of the fee stack, not the general storewide-price argument.",
+   "person": "The Illinois Bankers Association and its co-plaintiffs, trying to block a law they said their systems could not comply with, against the Illinois Retail Merchants Association backing the state",
+   "protagonist": "Illinois Bankers Association",
+   "consequence": "Whether member banks can keep charging interchange on the tax and tip portion of Illinois transactions, set against compliance costs and possible penalties. Recorded in Illinois Bankers Association v. Raoul (N.D. Ill.), including the December 2024 preliminary injunction ruling on national-bank preemption.",
+   "primary_documents": [
+    "Illinois Interchange Fee Prohibition Act (Public Act 103-0592)",
+    "Illinois Bankers Association v. Raoul, N.D. Ill. complaint and preliminary injunction opinion",
+    "OCC and other federal regulators' amicus or preemption filings",
+    "Illinois Department of Revenue sales tax collection data"
+   ],
+   "central_question": "How much of the state's sales tax ends up funding card points before the state receives it?",
+   "midpoint_flip": "The viewer assumes the fight is between merchants and banks over merchants' money. Then the arithmetic on the tax line appears. The revenue at stake partly belongs to the state, and the ruling's preemption split means the answer depends on what kind of charter the card issuer holds.",
+   "takeaway": "Interchange is a percentage of the whole ticket, including money that is never revenue to the merchant. Who can be regulated depends on the issuer's charter, not on who ultimately bears the fee.",
+   "search_query": "Illinois Interchange Fee Prohibition Act sales tax swipe fee lawsuit explained",
+   "risk": "The case is ongoing, so the facts need updating at script lock. The precise scope of the injunction and any appeal must be verified."
+  },
+  {
+   "id": "A3",
+   "title": "Why Chime's Free Bank Account Depends on One Exemption",
+   "thumbnail": "THE $10B LOOPHOLE + a debit card split down the middle",
+   "angle": "The default story says debit users are the ones subsidising rewards. Chime's IPO filing shows something else. Its free accounts run mostly on debit interchange collected through partner banks small enough to be exempt from the Durbin cap. The turn is that the 'victim' payment method is itself a profit engine, and its economics depend on where the issuing bank sits relative to a $10 billion asset line.",
+   "not_the_default": "The Plain Bagel and NPR mention Durbin as a policy footnote. None of the listed works opens a fintech's S-1 or the Fed's Regulation II data to show that exempt debit interchange can be close to credit levels.",
+   "person": "Chime's management, disclosing to IPO investors how much of the business depends on interchange income and on the Fed not changing Regulation II",
+   "protagonist": "Chime Financial",
+   "consequence": "Its core revenue line and IPO valuation, which depend on exempt-bank interchange and are exposed to any change in the Durbin exemption or the Fed's proposed lower debit cap. Recorded in Chime's 2025 Form S-1 risk factors and revenue breakdown.",
+   "primary_documents": [
+    "Chime Financial Form S-1 (2025), revenue composition and risk factors",
+    "Federal Reserve Regulation II biennial interchange data (covered vs exempt issuers)",
+    "Federal Reserve 2023 proposed rule to lower the debit interchange cap",
+    "Durbin Amendment, Dodd-Frank §1075"
+   ],
+   "central_question": "If debit users are the ones being taxed, why is a debit card company valued in the billions?",
+   "midpoint_flip": "At minute 4 the viewer believes the debit user is a passive payer of other people's rewards. The Regulation II tables then show exempt debit interchange near the uncapped level. The debit swipe is a revenue source too, and part of it returns to some debit users as free banking.",
+   "takeaway": "Debit cards carry two price systems separated by the issuing bank's asset size. A free account is often paid for by the same merchant fees the cross-subsidy story describes.",
+   "search_query": "Chime S-1 interchange revenue Durbin exemption small bank debit explained",
+   "risk": "Revenue shares and exemption figures must be quoted exactly from the S-1 and Fed tables. The status of the Fed's proposed cap may change before publication."
+  },
+  {
+   "id": "A4",
+   "title": "The Supreme Court Case That Defines Who Counts in a Card Swipe",
+   "thumbnail": "TWO SIDES. NOT YOU. + the Amex Centurion logo over a checkout",
+   "angle": "In Ohio v. American Express, the states argued that Amex's anti-steering rules stopped merchants from nudging shoppers toward cheaper cards. Amex won by persuading the Court that a card network is a two-sided market: cardholders on one side, merchants on the other. The turn is that this framework counts the cardholder's rewards as an offset to higher merchant fees, while the shopper paying cash sits on neither side.",
+   "not_the_default": "Every listed explainer treats incidence as economics. This one shows the doctrine, now binding precedent, under which the transfer is weighed. It also covers premium-card fee differences and the steering contracts the gap list flags.",
+   "person": "American Express, defending the merchant contract clauses that protected its higher swipe fees against the DOJ and 11 states",
+   "protagonist": "American Express",
+   "consequence": "Its anti-steering provisions, and with them its premium merchant fee model, faced being struck down. Recorded in United States v. American Express (E.D.N.Y. 2015), the Second Circuit reversal, and Ohio v. American Express, 585 U.S. 529 (2018).",
+   "primary_documents": [
+    "Ohio v. American Express Co., 585 U.S. 529 (2018), majority opinion and Breyer dissent",
+    "United States v. American Express, 88 F. Supp. 3d 143 (E.D.N.Y. 2015), trial findings",
+    "Amex merchant agreement anti-steering clauses as quoted in the trial record"
+   ],
+   "central_question": "When the highest court weighed who wins and loses from a card swipe, who did it leave out?",
+   "midpoint_flip": "The viewer expects a story about Amex charging merchants too much. Then the opinion's two-sided math is shown. The fee was not ruled harmless; it was ruled balanced, by counting rewards as a benefit. The person paying cash at the same register was never part of the calculation.",
+   "takeaway": "In US antitrust law, a card network's price is judged as a two-sided platform. That framework treats rewards as part of the product, and it explains why merchants accept a premium card's higher fees without steering customers to cheaper ones.",
+   "search_query": "Ohio v American Express two-sided market cash customers rewards explained video",
+   "risk": "The decision is well covered by legal commentators, so it needs the cash-payer framing up front. It must also represent the majority's reasoning fairly."
+  },
+  {
+   "id": "A5",
+   "title": "Walmart Said No to a $5.5 Billion Settlement",
+   "thumbnail": "WALMART SAID NO + a giant receipt reading 'MDL 1720'",
+   "angle": "The interchange antitrust case MDL 1720 has run for nearly two decades, and its settlements were meant to end the fight. Walmart, the merchant with the most leverage over fees, objected and pursued its own claims, and in 2024 Judge Margo Brodie rejected a separate proposed deal on fee rules. The turn is that the settlements trade cash payments to merchants for releases, so the fee structure, and the cross-subsidy that rides on it, can survive the litigation intact.",
+   "not_the_default": "No listed work opens the court record of the case that actually governs swipe-fee rules. The default story treats fees as fixed. This one shows them being negotiated, and the negotiation repeatedly failing.",
+   "person": "Walmart's lawyers and Judge Margo Brodie, each refusing a deal that would have locked in the fee structure",
+   "protagonist": "Walmart Inc.",
+   "consequence": "Billions in potential damages and its ability to keep challenging future network rules, against the release terms in the class settlement. Recorded in Walmart's objections and opt-out filings in In re Payment Card Interchange Fee and Merchant Discount Antitrust Litigation, No. 05-md-1720 (E.D.N.Y.), and the June 2024 order rejecting the injunctive-relief settlement.",
+   "primary_documents": [
+    "In re Payment Card Interchange Fee Litigation, 05-md-1720 (E.D.N.Y.), settlement agreements",
+    "Walmart objection and opt-out filings",
+    "Judge Brodie's 2024 order denying preliminary approval of the Rule 23(b)(2) settlement",
+    "Second Circuit 2016 decision vacating the 2012 settlement"
+   ],
+   "central_question": "Why does nearly twenty years of litigation over swipe fees keep ending with the same swipe fees?",
+   "midpoint_flip": "At minute 4 the viewer sees billions paid out and assumes merchants won. The release language then shows the trade: money for past fees in exchange for leaving the rules in place going forward. The largest objector's refusal is what reveals the trade.",
+   "takeaway": "Antitrust settlements can compensate merchants while preserving the pricing structure that funds rewards. A settlement figure and the fee rules it leaves in place are separate parts of the record.",
+   "search_query": "Walmart objection interchange settlement MDL 1720 Brodie rejected explained",
+   "risk": "The procedural history is dense and needs a clean timeline. Walmart's exact litigation posture should be verified from the docket."
+  },
+  {
+   "id": "A6",
+   "title": "Australia Let Shops Charge Card Users. Now It Wants to Stop",
+   "thumbnail": "1.5% SURCHARGE + an Australian café receipt with the card fee line",
+   "angle": "Since 2003 Australia has allowed merchants to pass card costs to card users, which is the fix US critics propose for cash payers. In 2025 the Reserve Bank of Australia proposed banning surcharges on major networks and cutting interchange instead. The turn is that the RBA's own data showed shoppers could rarely avoid the surcharge in practice, and costs were landing on whoever could not avoid the fee.",
+   "not_the_default": "NPR mentions foreign caps briefly. No listed work follows a regulator that ran the surcharging experiment for twenty years and reported the results in its own documents. This addresses the 'alternative policy outcomes' gap directly.",
+   "person": "The Reserve Bank of Australia's Payments System Board, under pressure from the government and consumer groups to end surcharges without simply shifting the cost back into shelf prices",
+   "protagonist": "Reserve Bank of Australia",
+   "consequence": "Its credibility as the payments regulator, and whether its redesign moves billions in fees off consumers or back into prices. Recorded in the RBA's Review of Merchant Card Payment Costs and Surcharging consultation paper (2025).",
+   "primary_documents": [
+    "RBA Review of Merchant Card Payment Costs and Surcharging, consultation paper (2025)",
+    "RBA Standard No. 3 on surcharging and interchange standards",
+    "RBA Bulletin data on merchant cost of acceptance by merchant size",
+    "ACCC enforcement actions on excessive surcharging"
+   ],
+   "central_question": "If letting merchants charge card users is the cure for the cash-payer subsidy, why is the country that tried it ending it?",
+   "midpoint_flip": "The viewer expects Australia to be the success story that proves surcharges fix the cross-subsidy. The RBA's data then shows small merchants paying far more to accept cards than large ones, and surcharges applied to cards customers effectively cannot avoid. The fix moved the cost around instead of removing it.",
+   "takeaway": "Whether a cost appears as a surcharge or in the shelf price changes who sees it, not always who pays it. Regulators choose between lowering the fee and relabelling it.",
+   "search_query": "RBA surcharge ban review 2025 interchange explained video",
+   "risk": "An Australia setting may feel distant to a US audience, so it needs a strong US bridge. The final RBA decision may land after scripting."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.x-ai.newfirst",
+ "model": "x-ai/grok-4.7",
+ "prompt_sha": "446d5eba6279",
+ "response": {
+  "reasoning": "Script 1 opens on something I can see: \"Two shoppers are standing in the same grocery line, each holding the same carton of eggs,\" and \"That deposit came from somewhere\" is a real question, so the first half-minute earns the next one. Script 2 starts flatter\u2014\"At the register, the choice can feel personal\"\u2014then leans on \"a growing body of payments research,\" which sounds like a lecture before I have a stake. By two minutes script 1 has turned the fee into \"one shelf tag\" and a cross-subsidy, while script 2 has restated the same indirect-price idea three times, including \"The mechanism is more indirect\" and \"blended into retail prices.\" I first wobble on script 1 at \"Scott Schuh, Oz Shy and Joanna Stavins,\" three names the ear cannot hold, but \"how much\" and \"who exactly ends up on each side\" pull me back. Script 2 loses me earlier, when \"The basic idea is not that cash customers hand money directly\" argues with a straw man, and later \"net pecuniary cost\" is dead on one hearing. Script 1 also packs more per minute\u2014the revolver split, \"about five hundred and eleven dollars,\" the transfer that \"shrank by about a quarter,\" and \"the fee is paying for more than points\"\u2014while script 2 spends its extra length recapping toward \"The balanced conclusion is this.\" I trust the sourced range in both; script 1's \"my own arithmetic\" CPI bump is a small squint, but \"the honest answer to how much is a range\" is more adult than a smoothed recap, and I would finish the egg-carton payoff rather than the paper tour.",
+  "keep_30s_1": 83.0,
+  "keep_30s_2": 67.0,
+  "keep_2min_1": 61.0,
+  "keep_2min_2": 46.0,
+  "keep_5min_1": 41.0,
+  "keep_5min_2": 28.0,
+  "hook_30s": "1",
+  "clarity_for_the_ear": "1",
+  "value_per_minute": "1",
+  "entertaining": "1",
+  "takeaway": "1",
+  "trust": "tie",
+  "watch_to_end": "1",
+  "overall": "1",
+  "confidence": "high",
+  "first_click_away_1": "\"a paper from the Federal Reserve Bank of Boston, by Scott Schuh, Oz Shy and Joanna Stavins\" \u2014 three unfamiliar names in a row stall the egg-aisle story just as the mechanism is landing.",
+  "first_click_away_2": "\"But according to a growing body of payments research, they are connected by the price on the shelf.\" \u2014 vague authority replaces the scene, and the answer arrives before I care."
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "agent": "angle.score1",
+ "model": "google/gemini-3.1-pro-preview",
+ "prompt_sha": "ba8f58a3966d",
+ "response": {
+  "scores": [
+   {
+    "id": "A1",
+    "reasons": "This turns an abstract economic debate into a concrete legal fight over what merchants are allowed to say. The focus on how law shapes the shelf price gives the cross-subsidy story a much-needed mechanism.",
+    "freshness": 8,
+    "people": 7,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 7,
+    "takeaway": 8,
+    "packaging": 8,
+    "protagonist_ok": true
+   },
+   {
+    "id": "A2",
+    "reasons": "Highlighting interchange fees on sales tax perfectly illustrates the unseen reach of the fee stack. The active litigation provides immediate stakes and clear institutional adversaries.",
+    "freshness": 9,
+    "people": 8,
+    "documents": 9,
+    "surprise": 9,
+    "stakes": 8,
+    "takeaway": 8,
+    "packaging": 9,
+    "protagonist_ok": true
+   },
+   {
+    "id": "A3",
+    "reasons": "Looking at the Durbin exemption flips the conventional wisdom that debit users only lose in this system. Using Chime's S-1 to prove the point provides unassailable financial evidence.",
+    "freshness": 9,
+    "people": 7,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 7,
+    "takeaway": 8,
+    "packaging": 7,
+    "protagonist_ok": true
+   },
+   {
+    "id": "A4",
+    "reasons": "Explaining two-sided market doctrine reveals the legal foundation that justifies the current system. However, the antitrust arguments can get dense and feel slightly academic.",
+    "freshness": 7,
+    "people": 7,
+    "documents": 9,
+    "surprise": 7,
+    "stakes": 7,
+    "takeaway": 8,
+    "packaging": 7,
+    "protagonist_ok": true
+   },
+   {
+    "id": "A5",
+    "reasons": "Focusing on Walmart's rejection of a historic settlement shows the immense power dynamics behind swipe fees. It moves the narrative from a static system to an actively negotiated conflict.",
+    "freshness": 8,
+    "people": 8,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 8,
+    "takeaway": 8,
+    "packaging": 8,
+    "protagonist_ok": true
+   },
+   {
+    "id": "A6",
+    "reasons": "Looking at Australia provides an empirical answer to the policy proposals floated in the US. However, a foreign regulator's credibility lacks the immediate stakes of a business facing ruin.",
+    "freshness": 8,
+    "people": 5,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 6,
+    "takeaway": 8,
+    "packaging": 7,
+    "protagonist_ok": false
+   }
+  ]
+ }
+}

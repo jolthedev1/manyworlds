@@ -94,10 +94,35 @@ class AngleScores(BaseModel):
     scores: list[AngleScore]
 
 
+class TakenBy(BaseModel):
+    title: str
+    url: str
+    kind: Literal["youtube", "explainer", "feature", "podcast", "news", "primary-document", "other"] = Field(
+        description="youtube = a video; explainer/feature = a long-form piece that TELLS a story (magazine feature, "
+                    "explainer article, documentary); news = a report of an event (a ruling, a lawsuit, a law); "
+                    "primary-document = a filing, court record, paper or official page (our sources, not rivals)")
+    tells_angle: bool = Field(description="true only if THIS piece tells our story: the same protagonist, the "
+                                          "same turn, as a story, not merely reporting the events it rests on")
+
+
 class TakenCheck(BaseModel):
     already_told: bool = Field(description="true if the search found a video or article that tells THIS angle")
     closest: list[str] = Field(description="titles and URLs of the closest existing pieces")
     note: str
+    told_by: list[TakenBy] = []
+
+
+STORY_KINDS = {"youtube", "explainer", "feature", "podcast"}
+
+
+def told(t: TakenCheck) -> bool:
+    """Taken = a video, explainer, feature or podcast already tells this story. News of the events an angle
+    rests on, and the primary documents themselves, are its sources, not its competition (v2's first live run
+    rejected every angle because the S-1 and the news of the lawsuit 'covered' them). Checks without the
+    per-piece breakdown keep the model's own answer."""
+    if t.told_by:
+        return any(x.tells_angle and x.kind in STORY_KINDS for x in t.told_by)
+    return t.already_told
 
 
 class AngleDecision(BaseModel):
@@ -272,8 +297,10 @@ existing coverage missed, not a remake of the default story. Rules that won our 
                                                       f"for existing coverage ({e})"], "angle") from e
             ans, _ = self.ask(agent=f"taken.{c.id}", schema=TakenCheck, max_results=4, prompt=(
                 f"Is anyone (YouTube or press) already telling this specific angle?\nANGLE: {c.title}. {c.angle}\n"
-                f"Search for: {c.search_query}\nAnswer already_told=true only if a piece tells this angle, "
-                "not merely the same topic."))
+                f"Search for: {c.search_query}\nList the closest pieces in told_by, each with its kind. A news "
+                "report of the events, or the filing/court record/paper itself, is a SOURCE for this angle, not a "
+                "piece that tells it. Answer already_told=true only if a video, explainer, feature or podcast "
+                "tells this story: same protagonist, same turn."))
             if ans is None:
                 raise PipelineStop(BLOCKED, [f"the chosen angle {c.id} '{c.title}' could not be checked for existing "
                                              "coverage: search unavailable"], "angle")
@@ -305,7 +332,7 @@ existing coverage missed, not a remake of the default story. Rules that won our 
         pick = None
         for r in eligible[: max(self.check_top, 1)]:
             checks[r[0]] = self.check_one(by[r[0]])  # stops the stage if it can't check
-            if not checks[r[0]].already_told:
+            if not told(checks[r[0]]):
                 pick = r
                 break
         if pick is None:
@@ -325,7 +352,7 @@ existing coverage missed, not a remake of the default story. Rules that won our 
         dec = AngleDecision(topic=topic, slug=slugify(topic), chosen=chosen, rationale=rationale, score=pick[1],
                             ranking=[{"id": k, "score": v, "title": by[k].title if k in by else "", "why": w}
                                      for k, v, w in ranked],
-                            taken_checks={k: v.model_dump() for k, v in checks.items()}, saturation=sat,
+                            taken_checks={k: v.model_dump() | {"taken": told(v)} for k, v in checks.items()}, saturation=sat,
                             rejected=rejected,
                             citations=cites)
         f.write_text(dec.model_dump_json(indent=1))
@@ -347,7 +374,7 @@ existing coverage missed, not a remake of the default story. Rules that won our 
              *[f"| {w.kind} | [{w.title}]({w.url}) | {w.outlet} | {w.views} | {w.story} |" for w in d.saturation.works],
              "", "**Gaps:** " + "; ".join(d.saturation.gaps), "", "## Ranking",
              *[f"- {r['id']} ({r['score']}): {r['title']}" for r in d.ranking], "", "## Is it taken?",
-             *[f"- {k}: already told = {v['already_told']}. {v['note']} Closest: {'; '.join(v['closest'])}"
+             *[f"- {k}: taken = {v.get('taken', v['already_told'])} (model said {v['already_told']}). {v['note']} Closest: {'; '.join(v['closest'])}"
                for k, v in d.taken_checks.items()], "", "## Rejected by the protagonist gate",
              *([f"- {k}: {v}" for k, v in d.rejected.items()] or ["- none"])]
         return "\n".join(L)

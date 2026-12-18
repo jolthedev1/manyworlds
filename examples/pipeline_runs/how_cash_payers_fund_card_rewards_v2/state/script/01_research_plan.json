@@ -1,0 +1,26 @@
+{
+ "questions": [
+  "In In re Payment Card Interchange Fee and Merchant Discount Antitrust Litigation, No. 05-md-1720 (E.D.N.Y.), what do Walmart’s objection/opt-out filings and Judge Margo Brodie’s June 2024 order say about the settlement’s release terms, future network rules, and why the fee structure could survive the cash payout to merchants?",
+  "What do primary Federal Reserve/NBER papers say is the mechanism by which interchange fees are passed through into retail prices paid by everyone, including cash customers—specifically the chain from merchant discount fees to storewide pricing to rewards-funded cross-subsidy?",
+  "What is the best-cited estimate, from primary research, of how much cash-paying or non-rewards households pay per year toward card rewards, and how do the headline figures differ across the Federal Reserve Boston/NBER calibration and newer official or quasi-official studies?",
+  "What do primary studies show about distributional effects by income group: who gets rewards, who bears higher retail prices, and what is the net transfer between lower-income cash/debit users and higher-income rewards-card users?"
+ ],
+ "primary_urls": [
+  "https://www.courtlistener.com/docket/4154486/in-re-payment-card-interchange-fee-and-merchant-discount-antitrust-litigation/",
+  "https://www.nber.org/papers/w17494",
+  "https://www.richmondfed.org/publications/research/economic_brief/2022/eb_22-38",
+  "https://www.kansascityfed.org/research/economic-bulletin/credit-card-rewards-and-the-use-of-surcharges/"
+ ],
+ "fred": [
+  {
+   "series_id": "CPIAUCSL",
+   "periods": [
+    "2010",
+    "2022",
+    "2024"
+   ],
+   "why": "If the script converts older annual subsidy estimates into current dollars, CPIAUCSL is the standard inflation series to restate the 2010-era Fed/NBER estimates alongside 2022-2024 litigation-era figures."
+  }
+ ],
+ "edgar": []
+}

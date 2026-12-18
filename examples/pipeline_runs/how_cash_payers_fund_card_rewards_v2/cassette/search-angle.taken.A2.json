@@ -1,0 +1,54 @@
+{
+ "agent": "angle.taken.A2",
+ "answer": {
+  "already_told": true,
+  "closest": [
+   "[youtube.com](https://www.youtube.com/watch?v=XjMThpax7Ns)",
+   "[americanbanker.com](https://www.americanbanker.com/news/illinois-judge-rules-in-favor-of-swipe-fee-ban-on-sales-tax-and-tips)",
+   "[aba.com](https://www.aba.com/-/media/documents/case-documents/2024-12-20-illinois-bankers-association-v-kwame-raoul-opinion.pdf)"
+  ],
+  "note": "The closest existing tell is the YouTube segment, which discusses Illinois's 2024 swipe-fee ban, the retailer-state negotiation, and the fact that merchants collect and remit taxes that are then part of the fee base. The American Banker piece and the court opinion cover the same dispute but function as event reporting/primary source rather than a story-driven treatment of the angle.",
+  "told_by": [
+   {
+    "title": "This New Credit Card Law Could Change Payments Nationwide",
+    "url": "https://www.youtube.com/watch?v=XjMThpax7Ns",
+    "kind": "youtube",
+    "tells_angle": true
+   },
+   {
+    "title": "Illinois judge rules in favor of swipe-fee ban on sales tax and tips",
+    "url": "https://www.americanbanker.com/news/illinois-judge-rules-in-favor-of-swipe-fee-ban-on-sales-tax-and-tips",
+    "kind": "news",
+    "tells_angle": false
+   },
+   {
+    "title": "Illinois Bankers Association v. Kwame Raoul memorandum opinion and order",
+    "url": "https://www.aba.com/-/media/documents/case-documents/2024-12-20-illinois-bankers-association-v-kwame-raoul-opinion.pdf",
+    "kind": "primary-document",
+    "tells_angle": false
+   }
+  ]
+ },
+ "citations": [
+  {
+   "url": "https://www.aba.com/-/media/documents/case-documents/2024-12-20-illinois-bankers-association-v-kwame-raoul-opinion.pdf",
+   "title": "THE UNITED STATES DISTRICT COURT FOR THE NORTHERN DISTRICT OF ILLINOIS EASTERN DIVISION ILLINOIS BANKERS ASSOCIATION et. al",
+   "snippet": "THE UNITED STATES DISTRICT COURT FOR THE NORTHERN DISTRICT OF ILLINOIS EASTERN DIVISION ILLINOIS BANKERS ASSOCIATION et. al\n\nPlaintiffs,\n\nv.\n\nKWAME RAOUL, in his official capacity as Illinois Attorney General,\n\nDefendant.\n\nNo. 24 C 7307\n\nChief Judge Virginia M. Kendall\n\nMEMORANDUM OPINION AND ORDER\n\nPending before the Court is Plaintiff Illinois Bankers Association\u2019s et al. 1 (\u201cIllinois\n\nBankers\u201d) motion for pre-enforcement injunctive relief from the Illinois Interchange Fee\n\nProhibition Act (the \u201cIFPA\u201d) slated to take effect on July 1, 2025. (Dkt. 15); 815 ILCS 151/150-1 et seq. Illinois Bankers\u2014trade associations representing financial institutions and other participants in electronic payment transactions\u2014claim that the state statute is preempted by various federal laws. Defendant Illinois Attorney General Kwame Raoul, acting in his official capacity, opposes the preliminary injunction, requests the Court deny Illinois Bankers\u2019s motion in its entirety, and moves to dismiss the complaint. (Dkt. 76). For the following reasons, Illinois\n\nBankers Association\u2019s preliminary injunction [15] is granted in part. The State\u2019s motion to\n\ndismiss [7 ] is also granted in part.\n\n1 The other Plaintiffs are the American Bankers Association, America\u2019s Credit Unions, the Illinois Credit Union League, and the Illinois Retail Merchants Association.\n\n...\n\nI. Stakeholders Impacted by the IFPA\n\nCredit and debit card transactions are ostensibly simple moments in a modern person\u2019s daily routine. Behind the scenes of each transaction, however, is an elaborate web of stakeholders\u2014each playing a specific role in the card transaction to ensure that it is seamless and efficient. Beside the cardholder, these stakeholders include the cardholder\u2019s bank (\u201cIssuing Bank\u201d\n\nor \u201cIssuer\u201d), the Card Network (i.e., Visa or Mastercard), the merchant\u2019s bank (\u201cAcquiring Bank\u201d\n\nor \u201cAcquirer\u201d), and the merchant himself (i.e., the person or business making the sale). (Id.) Most relevant here is the \u201cinterchange fee\u201d that Issuers\u2014the banks that administer the cardholder\u2019s account\u2014receive to compensate them for the risk of non-payment that they take on by providing funds upfront, each time a cardholder swipes his credit or debit card. (Dkt. 24 at 9).\n\nOnly after a series of discreet, almost instantaneous communications between the other stakeholders does the Issuer ascertain how much of an interchange fee it must assess for a given transaction. A simplified version of the chain of events is as follows: a consumer uses a credit or debit card at the point-of-sale, which captures the transaction details and securely transmits them to the Acquiring Bank. (Dkt. 24-2 at 3) (Exhibit 2, Declaration of Tom Rosenkoetter in Support of Plaintiffs\u2019 Motion for a Preliminary Injunction). The Acquiring Bank then sends that information to the Issuer\u2019s Card Network, which transmits it to the Issuer. Then, the Issuer must determine whether to authorize the transaction, screening for sufficient funds and fraud issues. If approved, the Issuer transmits the authorization message back to the Issuer\u2019s Card Network, which\n\npasses a response to the Acquirer\u2014which then transmits it to the merchant. (Id.) A \u201cclearing\n\nmessage\u201d is then sent to the Issuer. (Id.)\n\nThe interchange fee compensates the Issuer for the costs and risk of providing and maintaining the cardholder\u2019s account and extending credit, and to fund core programs that benefit consumers, such as fraud protection and card rewards. (Id. at 2). The interchange fee is determined, in part, by the amount that the cardholder pays for the goods or services that they purchase from\n\nthe merchant in that credit card transaction. (Id.)\n\nThe IFPA will reduce the amount Issuer\u2019s may charge as an interchange fee by prohibiting charging any fees derived from gratuity and state or local taxes. In short, the IFPA still allows for the interchange fee on the goods or services but prohibits an interchange fee on a gratuity, tip, or state and local taxes. Curren"
+  },
+  {
+   "url": "https://news.bloomberglaw.com/banking-law/bank-credit-union-groups-sue-to-block-illinois-swipe-fee-law",
+   "title": "Bank, Credit Union Groups Sue Over Illinois Swipe Fee Law (1)",
+   "snippet": "Aug. 15, 2024, 6:32 PM UTC; Updated: Aug. 15, 2024, 9:24 PM UTC\n\n Evan Weinberger Correspondent\n\n...\n\nBanks and credit unions are suing to block a measure Pritzker signed that's slated to bar banks and credit card companies from charging credit card swipe fees on retail taxes and tips.\n\n...\n\n- Illinois law bars swipe fee collection on taxes, tips\n- Banks, merchants waging long-running swipe fee fight \n\nBanks and credit unions sued to overturn an Illinois law that would bar them from collecting swipe fees on retail tips and taxes.\n\nThe American Bankers Association, America\u2019s Credit Unions, and two state-level banking and credit union trade groups say the Interchange Fee Prohibition Act is preempted by a host of federal banking laws, including the National Bank Act and the Federal Credit Union Act.\n\nThe Illinois law, slated to take effect in July 2025, can\u2019t be applied to state-chartered banks and credit unions or institutions with national charters, the lawsuit, filed Thursday in the US District Court for ..."
+  },
+  {
+   "url": "https://www.americanbanker.com/news/illinois-judge-rules-in-favor-of-swipe-fee-ban-on-sales-tax-and-tips",
+   "title": "Illinois judge rules in favor of swipe-fee ban on sales tax and tips | American Banker",
+   "snippet": "A federal judge upheld an Illinois law that prevents banks and card networks from collecting swipe fees on sales taxes and tips, dealing a major blow to the banking industry\u2019s claim of federal preemption. U.S. District Judge Virginia Kendall ruled Tuesday that a landmark law passed last year by the Illinois legislature and signed by Gov. J.B. Pritzker, a Democrat, does not directly regulate banks. The National Bank Act does not preempt Illinois law because banks do not directly charge interchange fees, but rather receive the"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=XjMThpax7Ns",
+   "title": "This New Credit Card Law Could Change Payments Nationwide",
+   "snippet": "Illinois law impacting what transactions financial institutions can tack on a fee on could send ripples across the country for everyday consumers and small businesses. What's happening here? Well, in 2024 Illinois' state budget included a first in the nation interchange fee prohibition act. Simply put, it prohibits financial institutions from charging a fee when someone uses a credit or debit card on taxes and tips. But just in Illinois. Now, the fee can be added to the goods or services, but not to the taxes and tips. Financial institutions ended up going to court and the state approved an extension this year for when the measure is to kick in. Now, barring any judicial regulatory intervention, the Illinois act, it'll take effect July 1st in 2027. Now, with more on what some say is one state possibly upending the national payment system, we're joined by Steve Swedberg, policy analyst with the Competitive Enterprise Institute. ... And interesting I followed the Illinois story closely back in 2024 when it was implemented. It was part of a budget negotiation where the retailers who have to pay taxes they collect, right? They act as the middleman. They collect the taxes and they submit those taxes to the government, the state. I'm sure this happens all across the country, but they get charged a portion of that to essentially do that. So, there was an agreement between the retailers and the governor's office to reduce the burden on the retailers collecting that tax in exchange for having this interchange fee prohibition. What does that say about how these types of deals are are coming together with different interests involved? >> Well, I I mean in that specific scenario, it's it's less about it's less about consumer protection even though that's what the proponents purported it to be, but as you as you discussed, the back deal room had to do with a negotiation between the the state and and the retailers and it was a it was a >>"
+  }
+ ]
+}

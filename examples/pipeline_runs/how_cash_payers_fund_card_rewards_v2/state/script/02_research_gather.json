@@ -1,0 +1,364 @@
+{
+ "found": [
+  {
+   "fact": "NBER Working Paper 35067 says interchange fees transfer about $30 billion a year from cash and debit users to credit card users.",
+   "quote": "“We estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users.”",
+   "source_url": "https://www.nber.org/papers/w35067",
+   "source_title": "Who Pays for Payments? | NBER",
+   "kind": "primary"
+  },
+  {
+   "fact": "The NBER digest says the estimated annual transfer is approximately $30 billion from cash and debit card users to credit card users.",
+   "quote": "“The researchers’ analysis using these datasets suggests that interchange fees transfer approximately $30 billion annually from cash and debit card users to credit card users.”",
+   "source_url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "source_title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "kind": "secondary"
+  },
+  {
+   "fact": "The Boston Fed paper says merchant fees and reward programs create an implicit transfer from cash users to credit card users because merchants do not set different prices by payment type.",
+   "quote": "“Merchant fees and reward programs generate an implicit monetary transfer from ‘cash’ users to credit card users because merchants generally do not set differential prices for card users to recoup the costs of merchant fees.”",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source_title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper explains the mechanism as merchants marking up retail prices for all consumers to recoup merchant fees from credit card sales.",
+   "quote": "“Instead, merchants mark up their retail prices for all consumers by enough to recoup the merchant fees from credit card sales.”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper reports that the average cash-using household transfers $50 a year.",
+   "quote": "“On average, each cash-using household transfers $50 to households that use credit cards”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper reports that the average credit-card-using household receives a subsidy of $240 every year.",
+   "quote": "“and each credit card using household receives a subsidy of $240 every year.”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper says low-income households pay and high-income households receive, making the subsidy regressive.",
+   "quote": "“Because credit card spending and rewards are positively correlated with household income, cash-to-card transfers are regressive.”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper quantifies income-group effects: the lowest-income household pays $63 and the highest-income household receives $823 each year.",
+   "quote": "“On average, the lowest-income household ($20,000 or less annually) pays $63 and the highest-income household ($150,000 or more annually) receives $823 every year.”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "NBER says credit card interchange fees are paid by merchants and fund cardholder rewards.",
+   "quote": "Cards charge interchange fees to merchants to fund consumer rewards.",
+   "source_url": "https://www.nber.org/papers/w35067",
+   "source_title": "Who Pays for Payments? | NBER",
+   "kind": "primary"
+  },
+  {
+   "fact": "NBER says when merchants raise prices for all consumers in response to interchange costs, cash and debit users cross-subsidize credit card users who shop at the same merchant.",
+   "quote": "When merchants raise prices for all consumers in response to these costs, users of low-cost payment methods (e.g., cash and debit) cross-subsidize high-reward credit card users who shop at the same merchant.",
+   "source_url": "https://www.nber.org/papers/w35067",
+   "source_title": "Who Pays for Payments? | NBER",
+   "kind": "primary"
+  },
+  {
+   "fact": "NBER explains that the standard incidence mechanism assumes merchants spread the fee into prices paid by everyone.",
+   "quote": "This standard mechanism implicitly assumes that consumers using different payment methods shop at the same merchants and that merchants face similar fees.",
+   "source_url": "https://www.nber.org/papers/w35067",
+   "source_title": "Who Pays for Payments? | NBER",
+   "kind": "primary"
+  },
+  {
+   "fact": "The NBER digest states the step from merchant fees to universal retail markups explicitly.",
+   "quote": "Because merchants generally charge the same prices regardless of how customers pay, consumers who use cash or debit cards effectively help finance the rewards enjoyed by credit card users.",
+   "source_url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "source_title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper says merchant fees and reward programs create a transfer from non-card users because merchants do not set different prices for card users to recoup fees and rewards.",
+   "quote": "Merchant fees and reward programs generate an implicit monetary transfer to credit card users from non-card (or \"cash\" ) users because merchants generally do not set differential prices for card users to recoup the costs of fees and rewards.",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source_title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper describes the pass-through mechanism as merchants marking up retail prices for all consumers to recover credit-card merchant fees.",
+   "quote": "Instead, merchants mark up their retail prices for all consumers by enough to recoup the merchant fees from credit card sales.",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source_title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper says cash buyers pay higher retail prices because the markup covers merchants' costs associated with credit card merchant fees.",
+   "quote": "Thus, cash buyers must pay higher retail prices to cover merchants’ costs associated with the credit cards’ merchant fees.",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source_title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper quantifies the average annual transfer from cash-using households to credit card users at $50.",
+   "quote": "The average cash-paying household pays a transfer of $50 (xh = −50) annually.",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper states that the average card-paying household receives a subsidy of $240 per year.",
+   "quote": "The average card-paying household receives a subsidy of $240 (xd = 240) annually.",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper says low-income households subsidize high-income households.",
+   "quote": "Low-income households subsidize high-income households.",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed paper gives the average annual transfer by income group as a $83 payment by low-income households and a $361 subsidy to high-income households.",
+   "quote": "The average low-income household pays a transfer of $83 (L = −83) annually.\n\n(b) The average high-income household receives a subsidy of $361 (H = 361) annually.",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "In the Federal Reserve Bank of Boston calibration, the average cash-paying household pays a transfer of $50 annually toward credit card rewards.",
+   "quote": "“On average, each cash-using household transfers $50 to households that use credit cards”",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source_title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "kind": "primary"
+  },
+  {
+   "fact": "The same Boston Fed study says each credit card-using household receives a subsidy of $240 every year.",
+   "quote": "“each credit card using household receives a subsidy of $240 every year”",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source_title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed study characterizes the transfer as regressive because credit card spending and rewards rise with income.",
+   "quote": "“Because credit card spending and rewards are positively correlated with household income, cash-to-card transfers are regressive.”",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source_title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "kind": "primary"
+  },
+  {
+   "fact": "A later ECB-hosted version of the Schuh, Shy, and Stavins paper reports the average cash-paying household pays a $50 annual transfer and the average card-paying household receives a $240 subsidy.",
+   "quote": "“The average cash-paying household pays a transfer of $50 (xh = −50) annually.” and “The average card-paying household receives a subsidy of $240 (xd = 240) annually.”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "That ECB-hosted paper also reports a larger subsidy for convenience users and a transfer paid by revolvers.",
+   "quote": "“the average card-paying household that revolves debt pays a transfer of $511 (xb = −511) annually” ... “a subsidy of $833 (xc = 833) annually.”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "A newer NBER working paper estimates interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users.",
+   "quote": "“We estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users.”",
+   "source_url": "https://www.nber.org/papers/w35067",
+   "source_title": "Who Pays for Payments? | NBER",
+   "kind": "primary"
+  },
+  {
+   "fact": "The NBER paper says consumer sorting and merchant fee heterogeneity reduce the transfer by 25 percent.",
+   "quote": "“Consumer sorting and merchant fee heterogeneity reduce the magnitude of this regressive transfer by 25%, but do not eliminate it.”",
+   "source_url": "https://www.nber.org/papers/w35067",
+   "source_title": "Who Pays for Payments? | NBER",
+   "kind": "primary"
+  },
+  {
+   "fact": "The NBER digest says cash users lose about 96 basis points of purchasing power, and regulated debit card users lose roughly 47 basis points.",
+   "quote": "“Cash users lose about 96 basis points of purchasing power, and regulated debit card users lose roughly 47 basis points”",
+   "source_url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "source_title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "kind": "secondary"
+  },
+  {
+   "fact": "The NBER digest says basic and premium credit card users gain approximately 48 and 59 basis points, respectively.",
+   "quote": "“while basic and premium credit card users gain approximately 48 and 59 basis points, respectively.”",
+   "source_url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "source_title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "kind": "secondary"
+  },
+  {
+   "fact": "The NBER digest says the estimated annual transfer from households earning less than $150,000 to those earning more is $9.2 billion.",
+   "quote": "“the system generates an estimated $9.2 billion annual transfer from households earning less than $150,000 to those earning more.”",
+   "source_url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "source_title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "kind": "secondary"
+  },
+  {
+   "fact": "Egan, Matvos, Seru, Wang, and Yao estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users.",
+   "quote": "“We estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users.”",
+   "source_url": "https://www.nber.org/papers/w35067",
+   "source_title": "Who Pays for Payments? | NBER",
+   "kind": "primary"
+  },
+  {
+   "fact": "The same NBER paper says the transfer is regressive because cash and debit users lose and credit card users gain, with basic and premium card users receiving different gains.",
+   "quote": "“Cash users lose about 96 basis points of purchasing power, and regulated debit card users lose roughly 47 basis points, while basic and premium credit card users gain approximately 48 and 59 basis points, respectively.”",
+   "source_url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "source_title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "kind": "secondary"
+  },
+  {
+   "fact": "The NBER digest reports an estimated $9.2 billion annual transfer from households earning less than $150,000 to those earning more.",
+   "quote": "“Because credit card use rises with income, the system generates an estimated $9.2 billion annual transfer from households earning less than $150,000 to those earning more.”",
+   "source_url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "source_title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "kind": "secondary"
+  },
+  {
+   "fact": "Schuh, Shy, and Stavins report that the average cash-paying household pays a transfer of $50 annually, while the average card-paying household receives a subsidy of $240 annually.",
+   "quote": "“The average cash-paying household pays a transfer of $50 (xh = −50) annually.” / “The average card-paying household receives a subsidy of $240 (xd = 240) annually.”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The same study finds that the lowest-income household pays $63 annually and the highest-income household receives $823 annually.",
+   "quote": "“On average, the lowest-income household ($20,000 or less annually) pays $63 and the highest-income household ($150,000 or more annually) receives $823 every year.”",
+   "source_url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "source_title": "Who Gains and Who Loses from Credit Card payments?",
+   "kind": "primary"
+  },
+  {
+   "fact": "The Boston Fed discussion paper says merchant fees and reward programs create an implicit transfer from cash users to credit card users because merchants generally do not set different prices by payment method.",
+   "quote": "“Merchant fees and reward programs generate an implicit monetary transfer to credit card users from non-card (or \"cash\" ) users because merchants generally do not set differential prices for card users to recoup the costs of fees and rewards.”",
+   "source_url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "source_title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "kind": "primary"
+  }
+ ],
+ "citations": [
+  {
+   "url": "https://www.nber.org/papers/w35067",
+   "title": "Who Pays for Payments? | NBER",
+   "snippet": "Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang & Vincent Yao \n\n Working Paper 35067 DOI 10.3386/w35067 Issue Date April 2026 \n\n We use novel data on the composition and cost of payments across U.S. merchants to quantify consumer redistribution in the payment system. Cards charge interchange fees to merchants to fund consumer rewards. When merchants raise prices for all consumers in response to these costs, users of low-cost payment methods (e.g., cash and debit) cross-subsidize high-reward credit card users who shop at the same merchant. This standard mechanism implicitly assumes that consumers using different payment methods shop at the same merchants and that merchants face similar fees. We show instead that incidence depends on the joint distribution of payment choices across merchants. We document two key forces that shape redistribution. First, consumer sorting—where consumers who use different payment methods shop at different merchants—limits the exposure of cash and debit users to the effects of high interchange fees. Second, interchange fees vary across merchants; where users of different payment methods overlap, such as at large grocery stores, fees are lower due to sector discounts and private negotiations. We embed these forces in a sufficient-statistics framework that maps observed heterogeneity directly into redistribution. We estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users. Consumer sorting and merchant fee heterogeneity reduce the magnitude of this regressive transfer by 25%, but do not eliminate it. Finally, we show that both the Durbin Amendment and the rise of premium credit cards have been regressive, highlighting how policy and innovation can reshape the incidence of platform fees."
+  },
+  {
+   "url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "snippet": "Every time a consumer swipes a credit card, the merchant pays an interchange fee—typically around 1.9 percent of the transaction value—most of which funds the rewards that cardholders receive. Because merchants generally charge the same prices regardless of how customers pay, consumers who use cash or debit cards effectively help finance the rewards enjoyed by credit card users. In Who Pays for Payments? (NBER Working Paper 35067), Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang, and Vincent Yao use novel merchant-level data from Fiserv—one of the largest US merchant acquirers—to measure how the payment system redistributes resources.\n\nThe primary dataset contains establishment-level payment data from 2006 to 2022, including total payment values, transaction counts, and interchange fees paid for different card types. The data are organized at the merchant-sector-location level, allowing the authors to analyze geographic variation in payment activity and merchant pricing. The authors’ cross-sectional analysis focuses on the 2022 cross-section, which covers approximately 1 million merchants and represents roughly one-fifth of all US card payments. A second dataset with about 800,000 merchants from 2019 to 2022 uniquely captures cash transactions alongside card payments, allowing the authors to study the full mix of payment methods used by consumers and merchants. The researchers supplement these with consumer survey data from the Federal Reserve Bank of Atlanta’s Survey and Diary of Consumer Payment Choice and the MRI-Simmons national studies survey to link payment preferences to household income.\n\nThe researchers’ analysis using these datasets suggests that interchange fees transfer approximately $30 billion annually from cash and debit card users to credit card users. Cash users lose about 96 basis points of purchasing power, and regulated debit card users lose roughly 47 basis points, while basic and premium credit card users gain approximately 48 and 59 basis points, respectively. Because credit card use rises with income, the system generates an estimated $9.2 billion annual transfer from households earning less than $150,000 to those earning more.\n\nTwo forces moderate this redistribution. First, the tendency for cash, debit, and credit card users to shop at different merchants limits the overlap necessary for cross-subsidization. Second, where overlap does occur, such as at large grocery stores and gas stations, interchange fees tend to be lower due to sector discounts and negotiated rates. Together, these forces reduce the transfer by approximately 25 percent relative to the transfer that would occur with homogeneous consumers and merchants.\n\nThe researchers also examine the redistributive consequences of two specific developments in the payment system. The first is the Durbin"
+  },
+  {
+   "url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "snippet": "Merchant fees and reward programs generate an implicit monetary transfer to credit card users from non-card (or \"cash\" ) users because merchants generally do not set differential prices for card users to recoup the costs of fees and rewards. ... Because"
+  },
+  {
+   "url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "title": "Who Gains and Who Loses from Credit Card payments?",
+   "snippet": "Scott Schuh†\n\nOz Shy‡\n\nJoanna Stavins§\n\nMay 4, 2011\n\n## Abstract\n\nMerchant fees and reward programs generate an implicit monetary transfer from “cash”\nusers to credit card users because merchants generally do not set differential prices for\ncard users to recoup the costs of merchant fees. On average, each cash-using household\ntransfers $50 to households that use credit cards, and each credit card using household\nreceives a subsidy of $240 every year. Among card users, the benefits are unequal—\ncard users with unpaid revolving debt (“revolvers”) pay a transfer of $511 and those\nwithout debt (“convenience” users) receive a subsidy of $833. Because credit card\nspending and rewards are positively correlated with household income, cash-to-card\ntransfers are regressive. On average, the lowest-income household ($20,000 or less\nannually) pays $63 and the highest-income household ($150,000 or more annually)\nreceives $823 every year.\n\n...\n\nIn contrast, the typical merchant is acutely aware of the ramifications of his customers’ decisions to pay with credit cards. For the privilege of accepting credit cards, U.S. merchants pay banks a fee that is proportional to the dollar value of the sale. The merchant’s bank then pays a proportional interchange fee to the consumer’s credit card bank.1 Naturally, merchants seek to pass the merchant fee to their customers. Merchants may want to recoup the merchant fee only from consumers who pay by credit card. In practice, however, credit card companies impose a “no-surcharge rule” (NSR) that prohibits U.S. merchants from doing so, and most merchants are reluctant to give cash discounts.2\n\nInstead, merchants\nmark up their retail prices for all consumers by enough to recoup the merchant fees from credit card sales.\n\nThis retail price markup for all consumers results in users of credit cards being subsidized by “cash” users (those who do not pay with credit cards), a result that was first discussed in Carlton and Frankel (1995), and later in Frankel (1998), Katz (2001), Gans and King (2003), 1Shy and Wang (2011) show that card networks extract higher surplus from merchants using proportional merchant fees (rather than fixed, per-transaction fees). The amount of surplus that card networks can extract increases with the degree of merchants’ market power.\n\n...\n\nand Schwartz and Vincent (2006). For simplicity, we refer to consumers who do not pay by credit card as cash payers, where “cash” represents all payment instruments other than credit cards: cash, checks, debit and prepaid cards, etc.—all of which represent non-credit payments from current assets with little or no float.3 “Subsidize” means that merchant fees are (fully or partially) passed on to all buyers in the form of higher retail prices regardless of the means of payments buyers use to pay. Thus, cash buyers must pay higher retail prices to cover merchants’ costs associated with the credit cards’ merchant fees.\n\nChakravorti and Emmons (2003) point out that the subsidy received by credit card users may not be shared equally between credit card users who carry high-interest revolving debt (“revolvers”) and those who do not (“convenience” credit card users), a distinction we quantify for the first time in this paper. Because these fees are used to pay for rewards given to credit card users, and since cash users do not receive rewards, cash users also finance part of the rewards given to credit card users. Similarly, as indicated in Chakravorti and Emmons (2003), revolvers face extremely high interest rates to partially cover the rewards given to all card users including those to do not borrow.\n\n...\n\n| | Total ($ Billions) | | | Per household ($) | | |\n| --- | --- | --- | --- | --- | --- | --- |\n| | \\(I_L\\) | \\(I_H\\) | Total | \\(I_L\\) | \\(I_H\\) | Average |\n| **Total** | -7.8 | 7.8 | 0 | -83 | 361 | 0 |\n| Cash users | -5.6 | 0.8 | -4.8 | -69 | 52 | -50 |\n| All credit card users | -2.2 | 7.0 | 4.8 | -162 | 1058 | 240 |\n| *Convenience users* | 2.2 | 7.2"
+  },
+  {
+   "url": "https://www.nber.org/papers/w35067",
+   "title": "Who Pays for Payments? | NBER",
+   "snippet": "Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang & Vincent Yao \n\n Working Paper 35067 DOI 10.3386/w35067 Issue Date April 2026 \n\n We use novel data on the composition and cost of payments across U.S. merchants to quantify consumer redistribution in the payment system. Cards charge interchange fees to merchants to fund consumer rewards. When merchants raise prices for all consumers in response to these costs, users of low-cost payment methods (e.g., cash and debit) cross-subsidize high-reward credit card users who shop at the same merchant. This standard mechanism implicitly assumes that consumers using different payment methods shop at the same merchants and that merchants face similar fees. We show instead that incidence depends on the joint distribution of payment choices across merchants. We document two key forces that shape redistribution. First, consumer sorting—where consumers who use different payment methods shop at different merchants—limits the exposure of cash and debit users to the effects of high interchange fees. Second, interchange fees vary across merchants; where users of different payment methods overlap, such as at large grocery stores, fees are lower due to sector discounts and private negotiations. We embed these forces in a sufficient-statistics framework that maps observed heterogeneity directly into redistribution. We estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users. Consumer sorting and merchant fee heterogeneity reduce the magnitude of this regressive transfer by 25%, but do not eliminate it. Finally, we show that both the Durbin Amendment and the rise of premium credit cards have been regressive, highlighting how policy and innovation can reshape the incidence of platform fees."
+  },
+  {
+   "url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "snippet": "Every time a consumer swipes a credit card, the merchant pays an interchange fee—typically around 1.9 percent of the transaction value—most of which funds the rewards that cardholders receive. Because merchants generally charge the same prices regardless of how customers pay, consumers who use cash or debit cards effectively help finance the rewards enjoyed by credit card users. In Who Pays for Payments? (NBER Working Paper 35067), Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang, and Vincent Yao use novel merchant-level data from Fiserv—one of the largest US merchant acquirers—to measure how the payment system redistributes resources.\n\nThe primary dataset contains establishment-level payment data from 2006 to 2022, including total payment values, transaction counts, and interchange fees paid for different card types. The data are organized at the merchant-sector-location level, allowing the authors to analyze geographic variation in payment activity and merchant pricing. The authors’ cross-sectional analysis focuses on the 2022 cross-section, which covers approximately 1 million merchants and represents roughly one-fifth of all US card payments. A second dataset with about 800,000 merchants from 2019 to 2022 uniquely captures cash transactions alongside card payments, allowing the authors to study the full mix of payment methods used by consumers and merchants. The researchers supplement these with consumer survey data from the Federal Reserve Bank of Atlanta’s Survey and Diary of Consumer Payment Choice and the MRI-Simmons national studies survey to link payment preferences to household income.\n\nThe researchers’ analysis using these datasets suggests that interchange fees transfer approximately $30 billion annually from cash and debit card users to credit card users. Cash users lose about 96 basis points of purchasing power, and regulated debit card users lose roughly 47 basis points, while basic and premium credit card users gain approximately 48 and 59 basis points, respectively. Because credit card use rises with income, the system generates an estimated $9.2 billion annual transfer from households earning less than $150,000 to those earning more.\n\nTwo forces moderate this redistribution. First, the tendency for cash, debit, and credit card users to shop at different merchants limits the overlap necessary for cross-subsidization. Second, where overlap does occur, such as at large grocery stores and gas stations, interchange fees tend to be lower due to sector discounts and negotiated rates. Together, these forces reduce the transfer by approximately 25 percent relative to the transfer that would occur with homogeneous consumers and merchants.\n\nThe researchers also examine the redistributive consequences of two specific developments in the payment system."
+  },
+  {
+   "url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "title": "Who Gains and Who Loses from Credit Card payments?",
+   "snippet": "Scott Schuh†\n\nOz Shy‡\n\nJoanna Stavins§\n\nMay 4, 2011\n\n## Abstract\n\nMerchant fees and reward programs generate an implicit monetary transfer from “cash”\nusers to credit card users because merchants generally do not set differential prices for\ncard users to recoup the costs of merchant fees. On average, each cash-using household\ntransfers $50 to households that use credit cards, and each credit card using household\nreceives a subsidy of $240 every year. Among card users, the benefits are unequal—\ncard users with unpaid revolving debt (“revolvers”) pay a transfer of $511 and those\nwithout debt (“convenience” users) receive a subsidy of $833. Because credit card\nspending and rewards are positively correlated with household income, cash-to-card\ntransfers are regressive. On average, the lowest-income household ($20,000 or less\nannually) pays $63 and the highest-income household ($150,000 or more annually)\nreceives $823 every year.\n\n...\n\nIn contrast, the typical merchant is acutely aware of the ramifications of his customers’ decisions to pay with credit cards. For the privilege of accepting credit cards, U.S. merchants pay banks a fee that is proportional to the dollar value of the sale. The merchant’s bank then pays a proportional interchange fee to the consumer’s credit card bank.1 Naturally, merchants seek to pass the merchant fee to their customers. Merchants may want to recoup the merchant fee only from consumers who pay by credit card. In practice, however, credit card companies impose a “no-surcharge rule” (NSR) that prohibits U.S. merchants from doing so, and most merchants are reluctant to give cash discounts.2\n\nInstead, merchants\nmark up their retail prices for all consumers by enough to recoup the merchant fees from credit card sales.\n\nThis retail price markup for all consumers results in users of credit cards being subsidized by “cash” users (those who do not pay with credit cards), a result that was first discussed in Carlton and Frankel (1995), and later in Frankel (1998), Katz (2001), Gans and King (2003), 1Shy and Wang (2011) show that card networks extract higher surplus from merchants using proportional merchant fees (rather than fixed, per-transaction fees). The amount of surplus that card networks can extract increases with the degree of merchants’ market power.\n\n...\n\nand Schwartz and Vincent (2006). For simplicity, we refer to consumers who do not pay by credit card as cash payers, where “cash” represents all payment instruments other than credit cards: cash, checks, debit and prepaid cards, etc.—all of which represent non-credit payments from current assets with little or no float.3 “Subsidize” means that merchant fees are (fully or partially) passed on to all buyers in the form of higher retail prices regardless of the means of payments buyers use to pay. Thus, cash buyers must pay higher retail prices to cover merchants’ costs associated with the credit cards’ merchant fees.\n\nChakravorti and Emmons (2003) point out that the subsidy received by credit card users may not be shared equally between credit card users who carry high-interest revolving debt (“revolvers”) and those who do not (“convenience” credit card users), a distinction we quantify for the first time in this paper. Because these fees are used to pay for rewards given to credit card users, and since cash users do not receive rewards, cash users also finance part of the rewards given to credit card users. Similarly, as indicated in Chakravorti and Emmons (2003), revolvers face extremely high interest rates to partially cover the rewards given to all card users including those to do not borrow.\n\n...\n\n| **Total** | -7.8 | 7.8 | 0 | -83 | 361 | 0 |\n| Cash\n\n...\n\n## Result 1. Cash users subsidize credit card users.\n\n*(a) The average cash-paying household pays a transfer of $50 (xh = −50) annually.*\n\n*(b) The average card-paying household receives a subsidy of $240 (xd = 240) annually.*\n\n## Result 2. The subsidy received by credit card users is not shared"
+  },
+  {
+   "url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "snippet": "Merchant fees and reward programs generate an implicit monetary transfer to credit card users from non-card (or \"cash\" ) users because merchants generally do not set differential prices for card users to recoup the costs of fees and rewards. ... Because"
+  },
+  {
+   "url": "https://www.nber.org/papers/w35067",
+   "title": "Who Pays for Payments? | NBER",
+   "snippet": "Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang & Vincent Yao \n\n Working Paper 35067 DOI 10.3386/w35067 Issue Date April 2026 \n\n We use novel data on the composition and cost of payments across U.S. merchants to quantify consumer redistribution in the payment system. Cards charge interchange fees to merchants to fund consumer rewards. When merchants raise prices for all consumers in response to these costs, users of low-cost payment methods (e.g., cash and debit) cross-subsidize high-reward credit card users who shop at the same merchant. This standard mechanism implicitly assumes that consumers using different payment methods shop at the same merchants and that merchants face similar fees. We show instead that incidence depends on the joint distribution of payment choices across merchants. We document two key forces that shape redistribution. First, consumer sorting—where consumers who use different payment methods shop at different merchants—limits the exposure of cash and debit users to the effects of high interchange fees. Second, interchange fees vary across merchants; where users of different payment methods overlap, such as at large grocery stores, fees are lower due to sector discounts and private negotiations. We embed these forces in a sufficient-statistics framework that maps observed heterogeneity directly into redistribution. We estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users. Consumer sorting and merchant fee heterogeneity reduce the magnitude of this regressive transfer by 25%, but do not eliminate it. Finally, we show that both the Durbin Amendment and the rise of premium credit cards have been regressive, highlighting how policy and innovation can reshape the incidence of platform fees."
+  },
+  {
+   "url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "snippet": "Merchant fees and reward programs generate an implicit monetary transfer to credit card users from non-card (or \"cash\" ) users because merchants generally do not set differential prices for card users to recoup the costs of fees and rewards. On average,"
+  },
+  {
+   "url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "snippet": "Every time a consumer swipes a credit card, the merchant pays an interchange fee—typically around 1.9 percent of the transaction value—most of which funds the rewards that cardholders receive. Because merchants generally charge the same prices regardless of how customers pay, consumers who use cash or debit cards effectively help finance the rewards enjoyed by credit card users. In Who Pays for Payments? (NBER Working Paper 35067), Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang, and Vincent Yao use novel merchant-level data from Fiserv—one of the largest US merchant acquirers—to measure how the payment system redistributes resources.\n\nThe primary dataset contains establishment-level payment data from 2006 to 2022, including total payment values, transaction counts, and interchange fees paid for different card types. The data are organized at the merchant-sector-location level, allowing the authors to analyze geographic variation in payment activity and merchant pricing. The authors’ cross-sectional analysis focuses on the 2022 cross-section, which covers approximately 1 million merchants and represents roughly one-fifth of all US card payments. A second dataset with about 800,000 merchants from 2019 to 2022 uniquely captures cash transactions alongside card payments, allowing the authors to study the full mix of payment methods used by consumers and merchants. The researchers supplement these with consumer survey data from the Federal Reserve Bank of Atlanta’s Survey and Diary of Consumer Payment Choice and the MRI-Simmons national studies survey to link payment preferences to household income.\n\nThe researchers’ analysis using these datasets suggests that interchange fees transfer approximately $30 billion annually from cash and debit card users to credit card users. Cash users lose about 96 basis points of purchasing power, and regulated debit card users lose roughly 47 basis points, while basic and premium credit card users gain approximately 48 and 59 basis points, respectively. Because credit card use rises with income, the system generates an estimated $9.2 billion annual transfer from households earning less than $150,000 to those earning more.\n\nTwo forces moderate this redistribution. First, the tendency for cash, debit, and credit card users to shop at different merchants limits the overlap necessary for cross-subsidization. Second, where overlap does occur, such as at large grocery stores and gas stations, interchange fees tend to be lower due to sector discounts and negotiated rates. Together, these forces reduce the transfer by approximately 25 percent relative to the transfer that would occur with homogeneous consumers and merchants.\n\nThe researchers also examine the redistributive consequences of two specific developments in the payment system. The first is the Durbin Amendment, which capped interchange fees on debit cards issued by large banks. The authors show that one perhaps unintended consequence of the amendment was that it primarily benefited credit card users through lower retail prices at the expense of regulated debit card users, who lost approximately $9.6 billion in rewards and free checking benefits. This was a net transfer from middle-income to higher-income households. The second development is the rise of premium credit cards, which grew from 15 percent of credit card volume in 2006 to 60 percent by 2022. This has also been a regressive development. While premium cardholders gained about $7.9 billion, debit card users—not cash users—bore the largest dollar losses because they shop most frequently alongside premium card users."
+  },
+  {
+   "url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "title": "Who Gains and Who Loses from Credit Card payments?",
+   "snippet": "Scott Schuh†\n\nOz Shy‡\n\nJoanna Stavins§\n\nMay 4, 2011\n\n## Abstract\n\nMerchant fees and reward programs generate an implicit monetary transfer from “cash”\nusers to credit card users because merchants generally do not set differential prices for\ncard users to recoup the costs of merchant fees. On average, each cash-using household\ntransfers $50 to households that use credit cards, and each credit card using household\nreceives a subsidy of $240 every year. Among card users, the benefits are unequal—\ncard users with unpaid revolving debt (“revolvers”) pay a transfer of $511 and those\nwithout debt (“convenience” users) receive a subsidy of $833. Because credit card\nspending and rewards are positively correlated with household income, cash-to-card\ntransfers are regressive. On average, the lowest-income household ($20,000 or less\nannually) pays $63 and the highest-income household ($150,000 or more annually)\nreceives $823 every year.\n\n...\n\nIn contrast, the typical merchant is acutely aware of the ramifications of his customers’ decisions to pay with credit cards. For the privilege of accepting credit cards, U.S. merchants pay banks a fee that is proportional to the dollar value of the sale. The merchant’s bank then pays a proportional interchange fee to the consumer’s credit card bank.1 Naturally, merchants seek to pass the merchant fee to their customers. Merchants may want to recoup the merchant fee only from consumers who pay by credit card. In practice, however, credit card companies impose a “no-surcharge rule” (NSR) that prohibits U.S. merchants from doing so, and most merchants are reluctant to give cash discounts.2\n\nInstead, merchants\nmark up their retail prices for all consumers by enough to recoup the merchant fees from credit card sales.\n\nThis retail price markup for all consumers results in users of credit cards being subsidized by “cash” users (those who do not pay with credit cards), a result that was first discussed in Carlton and Frankel (1995), and later in Frankel (1998), Katz (2001), Gans and King (2003), 1Shy and Wang (2011) show that card networks extract higher surplus from merchants using proportional merchant fees (rather than fixed, per-transaction fees). The amount of surplus that card networks can extract increases with the degree of merchants’ market power.\n\n...\n\nand Schwartz and Vincent (2006). For simplicity, we refer to consumers who do not pay by credit card as cash payers, where “cash” represents all payment instruments other than credit cards: cash, checks, debit and prepaid cards, etc.—all of which represent non-credit payments from current assets with little or no float.3 “Subsidize” means that merchant fees are (fully or partially) passed on to all buyers in the form of higher retail prices regardless of the means of payments buyers use to pay. Thus, cash buyers must pay higher retail prices to cover merchants’ costs associated with the credit cards’ merchant fees.\n\nChakravorti and Emmons (2003) point out that the subsidy received by credit card users may not be shared equally between credit card users who carry high-interest revolving debt (“revolvers”) and those who do not (“convenience” credit card users), a distinction we quantify for the first time in this paper. Because these fees are used to pay for rewards given to credit card users, and since cash users do not receive rewards, cash users also finance part of the rewards given to credit card users. Similarly, as indicated in Chakravorti and Emmons (2003), revolvers face extremely high interest rates to partially cover the rewards given to all card users including those to do not borrow.\n\n...\n\n## Result 1. Cash users subsidize credit card users.\n\n*(a) The average cash-paying household pays a transfer of $50 (xh = −50) annually.*\n\n*(b) The average card-paying household receives a subsidy of $240 (xd = 240) annually.*\n\n## Result 2. The subsidy received by credit card users is not shared equally; like cash users, credit card revolvers also subsid"
+  },
+  {
+   "url": "https://www.nber.org/papers/w35067",
+   "title": "Who Pays for Payments? | NBER",
+   "snippet": "Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang & Vincent Yao \n\n Working Paper 35067 DOI 10.3386/w35067 Issue Date April 2026 \n\n We use novel data on the composition and cost of payments across U.S. merchants to quantify consumer redistribution in the payment system. Cards charge interchange fees to merchants to fund consumer rewards. When merchants raise prices for all consumers in response to these costs, users of low-cost payment methods (e.g., cash and debit) cross-subsidize high-reward credit card users who shop at the same merchant. This standard mechanism implicitly assumes that consumers using different payment methods shop at the same merchants and that merchants face similar fees. We show instead that incidence depends on the joint distribution of payment choices across merchants. We document two key forces that shape redistribution. First, consumer sorting—where consumers who use different payment methods shop at different merchants—limits the exposure of cash and debit users to the effects of high interchange fees. Second, interchange fees vary across merchants; where users of different payment methods overlap, such as at large grocery stores, fees are lower due to sector discounts and private negotiations. We embed these forces in a sufficient-statistics framework that maps observed heterogeneity directly into redistribution. We estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users. Consumer sorting and merchant fee heterogeneity reduce the magnitude of this regressive transfer by 25%, but do not eliminate it. Finally, we show that both the Durbin Amendment and the rise of premium credit cards have been regressive, highlighting how policy and innovation can reshape the incidence of platform fees."
+  },
+  {
+   "url": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx",
+   "title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations - Federal Reserve Bank of Boston",
+   "snippet": "Merchant fees and reward programs generate an implicit monetary transfer to credit card users from non-card (or \"cash\" ) users because merchants generally do not set differential prices for card users to recoup the costs of fees and rewards. On average,"
+  },
+  {
+   "url": "https://www.nber.org/digest/202607/redistributive-impact-credit-card-interchange-fees",
+   "title": "Who Ultimately Pays Credit Card Interchange Fees? | NBER",
+   "snippet": "Every time a consumer swipes a credit card, the merchant pays an interchange fee—typically around 1.9 percent of the transaction value—most of which funds the rewards that cardholders receive. Because merchants generally charge the same prices regardless of how customers pay, consumers who use cash or debit cards effectively help finance the rewards enjoyed by credit card users. In Who Pays for Payments? (NBER Working Paper 35067), Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang, and Vincent Yao use novel merchant-level data from Fiserv—one of the largest US merchant acquirers—to measure how the payment system redistributes resources.\n\nThe primary dataset contains establishment-level payment data from 2006 to 2022, including total payment values, transaction counts, and interchange fees paid for different card types. The data are organized at the merchant-sector-location level, allowing the authors to analyze geographic variation in payment activity and merchant pricing. The authors’ cross-sectional analysis focuses on the 2022 cross-section, which covers approximately 1 million merchants and represents roughly one-fifth of all US card payments. A second dataset with about 800,000 merchants from 2019 to 2022 uniquely captures cash transactions alongside card payments, allowing the authors to study the full mix of payment methods used by consumers and merchants. The researchers supplement these with consumer survey data from the Federal Reserve Bank of Atlanta’s Survey and Diary of Consumer Payment Choice and the MRI-Simmons national studies survey to link payment preferences to household income.\n\nThe researchers’ analysis using these datasets suggests that interchange fees transfer approximately $30 billion annually from cash and debit card users to credit card users. Cash users lose about 96 basis points of purchasing power, and regulated debit card users lose roughly 47 basis points, while basic and premium credit card users gain approximately 48 and 59 basis points, respectively. Because credit card use rises with income, the system generates an estimated $9.2 billion annual transfer from households earning less than $150,000 to those earning more.\n\nTwo forces moderate this redistribution. First, the tendency for cash, debit, and credit card users to shop at different merchants limits the overlap necessary for cross-subsidization. Second, where overlap does occur, such as at large grocery stores and gas stations, interchange fees tend to be lower due to sector discounts and negotiated rates. Together, these forces reduce the transfer by approximately 25 percent relative to the transfer that would occur with homogeneous consumers and merchants.\n\nThe researchers also examine the redistributive consequences of two specific developments in the payment system. The first is the Durbin Amendment, which capped interchange fees on debit cards issued by large banks. The authors show that one perhaps unintended consequence of the amendment was that it primarily benefited credit card users through lower retail prices at the expense of regulated debit card users, who lost approximately $9.6 billion in rewards and free checking benefits. This was a net transfer from middle-income to higher-income households. The second development is the rise of premium credit cards, which grew from 15 percent of credit card volume in 2006 to 60 percent by 2022. This has also been a regressive development. While premium cardholders gained about $7.9 billion, debit card users—not cash users—bore the largest dollar losses because they shop most frequently alongside premium card users."
+  },
+  {
+   "url": "https://www.ecb.europa.eu/events/pdf/conferences/ecb_oenb/Schuh_Shy_Stavins.pdf",
+   "title": "Who Gains and Who Loses from Credit Card payments?",
+   "snippet": "Scott Schuh†\n\nOz Shy‡\n\nJoanna Stavins§\n\nMay 4, 2011\n\n## Abstract\n\nMerchant fees and reward programs generate an implicit monetary transfer from “cash”\nusers to credit card users because merchants generally do not set differential prices for\ncard users to recoup the costs of merchant fees. On average, each cash-using household\ntransfers $50 to households that use credit cards, and each credit card using household\nreceives a subsidy of $240 every year. Among card users, the benefits are unequal—\ncard users with unpaid revolving debt (“revolvers”) pay a transfer of $511 and those\nwithout debt (“convenience” users) receive a subsidy of $833. Because credit card\nspending and rewards are positively correlated with household income, cash-to-card\ntransfers are regressive. On average, the lowest-income household ($20,000 or less\nannually) pays $63 and the highest-income household ($150,000 or more annually)\nreceives $823 every year.\n\n...\n\nIn contrast, the typical merchant is acutely aware of the ramifications of his customers’ decisions to pay with credit cards. For the privilege of accepting credit cards, U.S. merchants pay banks a fee that is proportional to the dollar value of the sale. The merchant’s bank then pays a proportional interchange fee to the consumer’s credit card bank.1 Naturally, merchants seek to pass the merchant fee to their customers. Merchants may want to recoup the merchant fee only from consumers who pay by credit card. In practice, however, credit card companies impose a “no-surcharge rule” (NSR) that prohibits U.S. merchants from doing so, and most merchants are reluctant to give cash discounts.2\n\nInstead, merchants\nmark up their retail prices for all consumers by enough to recoup the merchant fees from credit card sales.\n\nThis retail price markup for all consumers results in users of credit cards being subsidized by “cash” users (those who do not pay with credit cards), a result that was first discussed in Carlton and Frankel (1995), and later in Frankel (1998), Katz (2001), Gans and King (2003), 1Shy and Wang (2011) show that card networks extract higher surplus from merchants using proportional merchant fees (rather than fixed, per-transaction fees). The amount of surplus that card networks can extract increases with the degree of merchants’ market power.\n\n...\n\nand Schwartz and Vincent (2006). For simplicity, we refer to consumers who do not pay by credit card as cash payers, where “cash” represents all payment instruments other than credit cards: cash, checks, debit and prepaid cards, etc.—all of which represent non-credit payments from current assets with little or no float.3 “Subsidize” means that merchant fees are (fully or partially) passed on to all buyers in the form of higher retail prices regardless of the means of payments buyers use to pay. Thus, cash buyers must pay higher retail prices to cover merchants’ costs associated with the credit cards’ merchant fees.\n\nChakravorti and Emmons (2003) point out that the subsidy received by credit card users may not be shared equally between credit card users who carry high-interest revolving debt (“revolvers”) and those who do not (“convenience” credit card users), a distinction we quantify for the first time in this paper. Because these fees are used to pay for rewards given to credit card users, and since cash users do not receive rewards, cash users also finance part of the rewards given to credit card users. Similarly, as indicated in Chakravorti and Emmons (2003), revolvers face extremely high interest rates to partially cover the rewards given to all card users including those to do not borrow.\n\n...\n\n## Result 1. Cash users subsidize credit card users.\n\n*(a) The average cash-paying household pays a transfer of $50 (xh = −50) annually.*\n\n*(b) The average card-paying household receives a subsidy of $240 (xd = 240) annually.*\n\n## Result 2. The subsidy received by credit card users is not shared equally; like cash users, credit card revolvers also subsid"
+  }
+ ],
+ "official": [
+  {
+   "id": "FO",
+   "fact": "CPIAUCSL averaged 218.076 in 2010 (If the script converts older annual subsidy estimates into current dollars, CPIAUCSL is the standard inflation series to restate the 2010-era Fed/NBER estimates alongside 2022-2024 litigation-era figures.)",
+   "status": "PRIMARY",
+   "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+   "source": "FRED, Federal Reserve Bank of St. Louis",
+   "quote": "CPIAUCSL 2010 annual mean 218.076",
+   "seen_via": "official-data",
+   "note": "mean of 12 observations"
+  },
+  {
+   "id": "FO",
+   "fact": "CPIAUCSL averaged 292.626 in 2022 (If the script converts older annual subsidy estimates into current dollars, CPIAUCSL is the standard inflation series to restate the 2010-era Fed/NBER estimates alongside 2022-2024 litigation-era figures.)",
+   "status": "PRIMARY",
+   "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+   "source": "FRED, Federal Reserve Bank of St. Louis",
+   "quote": "CPIAUCSL 2022 annual mean 292.626",
+   "seen_via": "official-data",
+   "note": "mean of 12 observations"
+  },
+  {
+   "id": "FO",
+   "fact": "CPIAUCSL averaged 313.698 in 2024 (If the script converts older annual subsidy estimates into current dollars, CPIAUCSL is the standard inflation series to restate the 2010-era Fed/NBER estimates alongside 2022-2024 litigation-era figures.)",
+   "status": "PRIMARY",
+   "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+   "source": "FRED, Federal Reserve Bank of St. Louis",
+   "quote": "CPIAUCSL 2024 annual mean 313.698",
+   "seen_via": "official-data",
+   "note": "mean of 12 observations"
+  }
+ ],
+ "direct": []
+}

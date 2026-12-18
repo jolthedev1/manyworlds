@@ -1,0 +1,10 @@
+{
+ "already_told": true,
+ "closest": [
+  "[sec.gov](https://www.sec.gov/Archives/edgar/data/1795586/000162828025025059/chimefinancialinc-sx1wq1da.htm) — Chime Financial, Inc. S-1 / prospectus excerpts on payments revenue, interchange fees, and Durbin exemption",
+  "[forbes.com](https://www.forbes.com/sites/jeffkauflin/2024/05/03/exclusive-the-inside-story-of-chime-americas-biggest-digital-bank/) — Exclusive: The Inside Story Of Chime, America’s Biggest Digital Bank",
+  "[paymentsinfull.substack.com](https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of) — Chime S-1: Still not the future of banking",
+  "[youtube.com](https://www.youtube.com/watch?v=DQhEEPuPY0o) — Chime CEO Talks Growth As the Fintech Goes Public"
+ ],
+ "note": "Yes. The Forbes piece and the SEC filing both cover the core mechanism: Chime’s free banking is funded mainly by debit-card interchange, and that revenue depends on partner banks remaining under the Durbin Amendment’s $10B asset exemption. The S-1 is the closest direct source for the exact angle, and the Forbes article is the closest press treatment."
+}

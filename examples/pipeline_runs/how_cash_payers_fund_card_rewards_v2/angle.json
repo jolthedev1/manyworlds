@@ -1,0 +1,329 @@
+{
+ "topic": "how cash payers fund card rewards",
+ "slug": "how_cash_payers_fund_card_rewards",
+ "chosen": {
+  "id": "A5",
+  "title": "Walmart Said No to a $5.5 Billion Settlement",
+  "thumbnail": "WALMART SAID NO + a giant receipt reading 'MDL 1720'",
+  "angle": "The interchange antitrust case MDL 1720 has run for nearly two decades, and its settlements were meant to end the fight. Walmart, the merchant with the most leverage over fees, objected and pursued its own claims, and in 2024 Judge Margo Brodie rejected a separate proposed deal on fee rules. The turn is that the settlements trade cash payments to merchants for releases, so the fee structure, and the cross-subsidy that rides on it, can survive the litigation intact.",
+  "not_the_default": "No listed work opens the court record of the case that actually governs swipe-fee rules. The default story treats fees as fixed. This one shows them being negotiated, and the negotiation repeatedly failing.",
+  "person": "Walmart's lawyers and Judge Margo Brodie, each refusing a deal that would have locked in the fee structure",
+  "protagonist": "Walmart Inc.",
+  "consequence": "Billions in potential damages and its ability to keep challenging future network rules, against the release terms in the class settlement. Recorded in Walmart's objections and opt-out filings in In re Payment Card Interchange Fee and Merchant Discount Antitrust Litigation, No. 05-md-1720 (E.D.N.Y.), and the June 2024 order rejecting the injunctive-relief settlement.",
+  "primary_documents": [
+   "In re Payment Card Interchange Fee Litigation, 05-md-1720 (E.D.N.Y.), settlement agreements",
+   "Walmart objection and opt-out filings",
+   "Judge Brodie's 2024 order denying preliminary approval of the Rule 23(b)(2) settlement",
+   "Second Circuit 2016 decision vacating the 2012 settlement"
+  ],
+  "central_question": "Why does nearly twenty years of litigation over swipe fees keep ending with the same swipe fees?",
+  "midpoint_flip": "At minute 4 the viewer sees billions paid out and assumes merchants won. The release language then shows the trade: money for past fees in exchange for leaving the rules in place going forward. The largest objector's refusal is what reveals the trade.",
+  "takeaway": "Antitrust settlements can compensate merchants while preserving the pricing structure that funds rewards. A settlement figure and the fee rules it leaves in place are separate parts of the record.",
+  "search_query": "Walmart objection interchange settlement MDL 1720 Brodie rejected explained",
+  "risk": "The procedural history is dense and needs a clean timeline. Walmart's exact litigation posture should be verified from the docket."
+ },
+ "rationale": "Chosen A5 'Walmart Said No to a $5.5 Billion Settlement' (weighted score 7.86). Default story in the existing coverage: Credit card rewards are usually presented as a transfer: merchants pay swipe fees, merchants pass those costs into prices, and cash/debit users subsidize rewards for credit card users; many explainers also add that revolvers fund card-company profits through interest. / Cash and debit users help fund card rewards because merchants pay interchange fees and then pass those costs into prices paid by everyone, making rewards a cross-subsidy from less card-heavy shoppers to more affluent cardholders. This angle differs: No listed work opens the court record of the case that actually governs swipe-fee rules. The default story treats fees as fixed. This one shows them being negotiated, and the negotiation repeatedly failing. Carried by: Walmart Inc., who stands to Billions in potential damages and its ability to keep challenging future network rules, against the release terms in the class settlement. Recorded in Walmart's objections and opt-out filings in In re Payment Card Interchange Fee and Merchant Discount Antitrust Litigation, No. 05-md-1720 (E.D.N.Y.), and the June 2024 order rejecting the injunctive-relief settlement. (Walmart's lawyers and Judge Margo Brodie, each refusing a deal that would have locked in the fee structure). Proven by: In re Payment Card Interchange Fee Litigation, 05-md-1720 (E.D.N.Y.), settlement agreements; Walmart objection and opt-out filings; Judge Brodie's 2024 order denying preliminary approval of the Rule 23(b)(2) settlement; Second Circuit 2016 decision vacating the 2012 settlement. Higher-ranked angles skipped because search found them already told: A2, A3. Rejected by the protagonist gate: A6 (Reserve Bank of Australia: judges found no real stakes (1 of 2 said yes)). Judges: There is real novelty in showing how giant settlements leave the fee machine intact, and Walmart saying no is strong institutional conflict. But MDL procedure is a viewer repellant unless the script turns the release language into a dead-simple betrayal story fast. | Focusing on Walmart's rejection of a historic settlement shows the immense power dynamics behind swipe fees. It moves the narrative from a static system to an actively negotiated conflict.",
+ "score": 7.86,
+ "ranking": [
+  {
+   "id": "A2",
+   "score": 8.31,
+   "title": "Illinois Tried to Stop Swipe Fees on Its Own Taxes",
+   "why": [
+    "This is one of the few genuinely new, specific fee-stack angles here, and the tax-line twist is instantly legible. The weakness is that the named protagonist is a trade group, not a human, so it risks feeling procedural unless you make the receipt math visceral.",
+    "Highlighting interchange fees on sales tax perfectly illustrates the unseen reach of the fee stack. The active litigation provides immediate stakes and clear institutional adversaries."
+   ]
+  },
+  {
+   "id": "A3",
+   "score": 8.07,
+   "title": "Why Chime's Free Bank Account Depends on One Exemption",
+   "why": [
+    "This is the sharpest break from the default story because it flips 'debit victims' into 'debit funds free banking' with current filings. It is excellent on business-model stakes, but Chime and Durbin nuance may be slightly more niche to a broad audience than a checkout-line story.",
+    "Looking at the Durbin exemption flips the conventional wisdom that debit users only lose in this system. Using Chime's S-1 to prove the point provides unassailable financial evidence."
+   ]
+  },
+  {
+   "id": "A5",
+   "score": 7.86,
+   "title": "Walmart Said No to a $5.5 Billion Settlement",
+   "why": [
+    "There is real novelty in showing how giant settlements leave the fee machine intact, and Walmart saying no is strong institutional conflict. But MDL procedure is a viewer repellant unless the script turns the release language into a dead-simple betrayal story fast.",
+    "Focusing on Walmart's rejection of a historic settlement shows the immense power dynamics behind swipe fees. It moves the narrative from a static system to an actively negotiated conflict."
+   ]
+  },
+  {
+   "id": "A1",
+   "score": 7.59,
+   "title": "The Salon That Sued to Tell You What Cash Costs",
+   "why": [
+    "This is a real mechanism story, not the usual redistribution lecture, and the Supreme Court hook helps. But the case is old and the protagonist is a small business with limited built-in audience pull.",
+    "This turns an abstract economic debate into a concrete legal fight over what merchants are allowed to say. The focus on how law shapes the shelf price gives the cross-subsidy story a much-needed mechanism."
+   ]
+  },
+  {
+   "id": "A6",
+   "score": 7.44,
+   "title": "Australia Let Shops Charge Card Users. Now It Wants to Stop",
+   "why": [
+    "This is a useful policy test case and far fresher than another US explainer, especially because it attacks the audience's likely fix. The problem is distance: Australia can feel academic to US viewers unless you hard-link it to 'this is what US reformers want.'",
+    "Looking at Australia provides an empirical answer to the policy proposals floated in the US. However, a foreign regulator's credibility lacks the immediate stakes of a business facing ruin."
+   ]
+  },
+  {
+   "id": "A4",
+   "score": 7.12,
+   "title": "The Supreme Court Case That Defines Who Counts in a Card Swipe",
+   "why": [
+    "The legal framework is important, but as a YouTube pitch it is the most abstract and closest to a law-school explainer. The cash-payer exclusion is smart, yet the protagonist is a giant institution defending doctrine rather than someone palpably under pressure on screen.",
+    "Explaining two-sided market doctrine reveals the legal foundation that justifies the current system. However, the antitrust arguments can get dense and feel slightly academic."
+   ]
+  }
+ ],
+ "taken_checks": {
+  "A2": {
+   "already_told": true,
+   "closest": [
+    "[youtube.com](https://www.youtube.com/watch?v=XjMThpax7Ns)",
+    "[americanbanker.com](https://www.americanbanker.com/news/illinois-judge-rules-in-favor-of-swipe-fee-ban-on-sales-tax-and-tips)",
+    "[aba.com](https://www.aba.com/-/media/documents/case-documents/2024-12-20-illinois-bankers-association-v-kwame-raoul-opinion.pdf)"
+   ],
+   "note": "The closest existing tell is the YouTube segment, which discusses Illinois's 2024 swipe-fee ban, the retailer-state negotiation, and the fact that merchants collect and remit taxes that are then part of the fee base. The American Banker piece and the court opinion cover the same dispute but function as event reporting/primary source rather than a story-driven treatment of the angle.",
+   "told_by": [
+    {
+     "title": "This New Credit Card Law Could Change Payments Nationwide",
+     "url": "https://www.youtube.com/watch?v=XjMThpax7Ns",
+     "kind": "youtube",
+     "tells_angle": true
+    },
+    {
+     "title": "Illinois judge rules in favor of swipe-fee ban on sales tax and tips",
+     "url": "https://www.americanbanker.com/news/illinois-judge-rules-in-favor-of-swipe-fee-ban-on-sales-tax-and-tips",
+     "kind": "news",
+     "tells_angle": false
+    },
+    {
+     "title": "Illinois Bankers Association v. Kwame Raoul memorandum opinion and order",
+     "url": "https://www.aba.com/-/media/documents/case-documents/2024-12-20-illinois-bankers-association-v-kwame-raoul-opinion.pdf",
+     "kind": "primary-document",
+     "tells_angle": false
+    }
+   ],
+   "taken": true
+  },
+  "A3": {
+   "already_told": true,
+   "closest": [
+    "[paymentsinfull.substack.com](https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of)",
+    "[pymnts.com](https://www.pymnts.com/news/banking/2025/chime-sees-86-billion-dollar-revenue-opportunity-amid-digital-banking-shift/)",
+    "[sec.gov](https://www.sec.gov/Archives/edgar/data/1795586/000162828025030855/chimefinancialinc-finalpro.htm)"
+   ],
+   "note": "Yes. The closest match is a [paymentsinfull.substack.com](https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of) explainer that explicitly argues Chime’s economics depend on Durbin-exempt partner banks staying under the $10B line, which is the same turn as your angle.",
+   "told_by": [
+    {
+     "title": "Chime S-1: Still not the future of banking",
+     "url": "https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of",
+     "kind": "explainer",
+     "tells_angle": true
+    },
+    {
+     "title": "Chime Sets Sights on Affluent Consumers and $86B Opportunity",
+     "url": "https://www.pymnts.com/news/banking/2025/chime-sees-86-billion-dollar-revenue-opportunity-amid-digital-banking-shift/",
+     "kind": "news",
+     "tells_angle": false
+    },
+    {
+     "title": "Chime Financial, Inc. Form 424B4 filed June 12, 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1795586/000162828025030855/chimefinancialinc-finalpro.htm",
+     "kind": "primary-document",
+     "tells_angle": false
+    }
+   ],
+   "taken": true
+  },
+  "A5": {
+   "already_told": false,
+   "closest": [
+    "[reuters.com](https://www.reuters.com/legal/transactional/major-us-retailers-blast-mastercard-visa-card-fees-settlement-2024-04-29/) Major US retailers blast Mastercard, Visa card fees settlement",
+    "[reuters.com](https://www.reuters.com/legal/us-judge-rejects-visa-mastercard-30-bln-swipe-fee-settlement-2024-06-25/) Visa, Mastercard $30 billion swipe fee settlement rejected by US judge",
+    "[storage.courtlistener.com](https://storage.courtlistener.com/recap/gov.uscourts.nyed.249477/gov.uscourts.nyed.249477.9729.0_2.pdf) Walmart objections (MDL) filing in In re Payment Card Interchange Fee & Merchant Discount Antitrust Litigation"
+   ],
+   "note": "The search returned strong source material on the same litigation, but not a video, explainer, feature, or podcast that clearly tells this exact angle from Walmart’s perspective. The Reuters pieces report the settlement fight and the 2024 rejection, while the CourtListener filing is a primary source rather than a narrative piece. So the specific story appears not to be already told in the returned results.",
+   "told_by": [
+    {
+     "title": "Major US retailers blast Mastercard, Visa card fees settlement",
+     "url": "https://www.reuters.com/legal/transactional/major-us-retailers-blast-mastercard-visa-card-fees-settlement-2024-04-29/",
+     "kind": "news",
+     "tells_angle": false
+    },
+    {
+     "title": "Visa, Mastercard $30 billion swipe fee settlement rejected by US judge",
+     "url": "https://www.reuters.com/legal/us-judge-rejects-visa-mastercard-30-bln-swipe-fee-settlement-2024-06-25/",
+     "kind": "news",
+     "tells_angle": false
+    },
+    {
+     "title": "Walmart objections (MDL) in In re Payment Card Interchange Fee & Merchant Discount Antitrust Litigation",
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.nyed.249477/gov.uscourts.nyed.249477.9729.0_2.pdf",
+     "kind": "primary-document",
+     "tells_angle": false
+    }
+   ],
+   "taken": false
+  }
+ },
+ "rejected": {
+  "A6": "Reserve Bank of Australia: judges found no real stakes (1 of 2 said yes)"
+ },
+ "saturation": {
+  "works": [
+   {
+    "title": "Who Actually Pays For Credit Card Rewards?",
+    "outlet": "CNBC",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=bkYx9R2k5pk",
+    "views": "unknown",
+    "story": "Argues that rewards are funded mainly by interest from revolve-balance customers, with the rest coming from merchant and card fees, and frames it as a redistribution from poorer to richer households."
+   },
+   {
+    "title": "Who actually pays for your credit card rewards?",
+    "outlet": "Vox",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=ySH5SudRwak",
+    "views": "unknown",
+    "story": "Explains that merchants and all shoppers absorb the cost of rewards through higher prices, while card users receive the perks."
+   },
+   {
+    "title": "Who Really Pays for Your Credit Card Rewards? (The Fed Studies Disagree)",
+    "outlet": "The Plain Bagel",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=4T1T4k5aB3c",
+    "views": "unknown",
+    "story": "Breaks down swipe fees, price pass-through, and bank interest to show that rewards are funded mostly by merchant fees passed into prices, while profitability comes mainly from revolvers."
+   },
+   {
+    "title": "How Credit Card Companies Really Make Their Money",
+    "outlet": "YouTube Shorts",
+    "kind": "short",
+    "url": "https://www.youtube.com/shorts/ETcdjdI1w8",
+    "views": "unknown (URL not among search results)",
+    "story": "A short explainer saying card companies make money from cardholder fees, business swipe fees, and interest, and that the costs ultimately land on consumers."
+   },
+   {
+    "title": "How credit card rewards are hurting Americans who pay in cash",
+    "outlet": "CNBC",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=6E2gUI-Ksq0",
+    "views": "unknown",
+    "story": "Frames rewards as a burden on cash payers and lower-income Americans because merchants raise prices to cover swipe fees and premium cards concentrate the cost."
+   },
+   {
+    "title": "Credit card rewards, points, and miles are paid for by America’s poor",
+    "outlet": "Vox",
+    "kind": "article",
+    "url": "https://www.vox.com/the-goods/22454885/who-pays-for-credit-card-rewards",
+    "views": "unknown",
+    "story": "Frames credit card rewards as a cross-subsidy in which merchants raise prices to cover interchange fees, so cash and debit users—who are often lower income—help pay for richer cardholders’ perks; relies on a Boston Fed paper and related empirical work on fee incidence."
+   },
+   {
+    "title": "The dirty secret to credit card rewards",
+    "outlet": "NPR",
+    "kind": "podcast",
+    "url": "https://www.npr.org/2023/03/09/1162380399/the-dirty-secret-to-credit-card-rewards",
+    "views": "unknown",
+    "story": "Explains rewards as a hidden tax on less affluent people, with merchant fees passed through to all shoppers; cites policy debate around the Durbin Amendment and references European interchange caps, while not foregrounding primary merchant-level transaction data."
+   },
+   {
+    "title": "Who Pays for Payments?",
+    "outlet": "NBER",
+    "kind": "paper",
+    "url": "https://www.nber.org/papers/w35067",
+    "views": "unknown",
+    "story": "Academic paper quantifying redistribution from cash/debit users to credit-card users using merchant-level payment composition and cost data, emphasizing consumer sorting and merchant fee heterogeneity that reduce—but do not eliminate—the transfer."
+   },
+   {
+    "title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations*",
+    "outlet": "New York Fed",
+    "kind": "paper",
+    "url": "https://www.newyorkfed.org/medialibrary/media/research/conference/2010/econ/reward28.pdf",
+    "views": "unknown",
+    "story": "Models merchant fees and rewards as a partial transfer from non-card users to card users and calibrates the size of the subsidy using actual data; this is a foundational primary document for later explanatory coverage."
+   },
+   {
+    "title": "How Credit Card Rewards Became a $9.2 Billion Wealth Transfer",
+    "outlet": "Harvard Business School Working Knowledge",
+    "kind": "article",
+    "url": "https://www.library.hbs.edu/working-knowledge/how-credit-card-rewards-became-multibillion-dollar-wealth-transfer",
+    "views": "unknown",
+    "story": "Turns a recent research collaboration into a readable explainer, highlighting that higher-income households gain while lower-income households lose; relies on the underlying empirical study with Fiserv/Clover merchant data and largely presents its headline findings."
+   }
+  ],
+  "default_story": "Credit card rewards are usually presented as a transfer: merchants pay swipe fees, merchants pass those costs into prices, and cash/debit users subsidize rewards for credit card users; many explainers also add that revolvers fund card-company profits through interest. / Cash and debit users help fund card rewards because merchants pay interchange fees and then pass those costs into prices paid by everyone, making rewards a cross-subsidy from less card-heavy shoppers to more affluent cardholders.",
+  "saturated": true,
+  "gaps": [
+   "Very little coverage shows the actual fee stack at the point of sale, including interchange, network fees, acquirer margins, and merchant pass-through assumptions.",
+   "The role of premium cards versus basic cards is often mentioned but rarely quantified with current data on fee differentials and transaction mix.",
+   "Few explainers show the competing Federal Reserve and CFPB-style estimates side by side, or explain why studies disagree.",
+   "Coverage rarely digs into who is using rewards cards versus who is paying interest, by income group, race, or payment type.",
+   "The merchant-side mechanisms are usually simplified; coverage seldom shows contracts, pricing rules, or the evidence for how often merchants surcharge or offer cash discounts.",
+   "There is little attention to the difference between funding rewards and funding bank profitability, which are related but distinct questions.",
+   "Coverage often simplifies incidence as a universal storewide tax and rarely shows the merchant-level mechanics of who pays where, when, and by how much.",
+   "Many explainers cite the same core academic work but do not dig into the primary data architecture behind newer estimates, such as merchant-by-merchant payment composition or sector-specific fee variation.",
+   "The role of merchant sorting, private network pricing, and differential fees across grocery, gas, and big-box retail is usually compressed into a one-line caveat rather than examined in depth.",
+   "Coverage rarely distinguishes among cash, debit, standard credit, and premium credit users in a granular way, even though the transfer differs across those groups.",
+   "There is little attention to alternative policy outcomes beyond 'cap fees, cut rewards,' including who would win or lose under different merchant pass-through assumptions."
+  ]
+ },
+ "citations": [
+  {
+   "url": "https://www.youtube.com/watch?v=bkYx9R2k5pk",
+   "title": "Who Actually Pays For Credit Card Rewards?",
+   "snippet": "- Channel: CNBC\n- Published: 2023-05-23\n- Duration: 17:49\n\n## Description\n\nAbout 90% of all credit card spending is on rewards cards like Delta SkyMiles, Chase Sapphire Preferred or American Express Platinum. And these cards are hugely popular for a reason: you can earn cash back, upgrades on flights and many other perks. In 2019, about $35 billion in rewards was handed out to customers around the country. But how are banks paying for it all? A majority comes from interest earned from low-income consumers who revolve balances on a monthly basis. The rest is from merchant fees and things like annual, over-the-limit or foreign transaction fees. Some economists claim there's an annual redistribution of more than $15 billion from less to more educated, poorer to richer and high to low minority areas - widening existing disparities."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=ySH5SudRwak",
+   "title": "Who actually pays for your credit card rewards?",
+   "snippet": "- Channel: Vox\n- Published: 2019-02-15\n- Duration: 5:28\n\n...\n\nShoppers love credit ... Banks promise offers of cash back, bonus miles, and cash bonuses to get you to sign up and spend. In 2018, 92% of all credit card spending was made on a rewards card."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=4T1T4k5aB3c",
+   "title": "Who Really Pays for Your Credit Card Rewards? (The Fed Studies Disagree)",
+   "snippet": "Hand a cashier $100 in cash for your groceries, and the store keeps $100. Tap a rewards credit card for the same groceries. And in a simple example, Federal Reserve researchers use the store keeps about $97.70. [music] Then around $1 of that gap comes back to you as points or cash back. So who is actually paying for that dollar? [music] Ask online and you'll hear two confident answers. One, people who pay with cash and debit cards through higher prices. Two, people who carry a balance through interest. And there's Federal Reserve research that seems to back each of them. [music] They can't both be the full answer. So let's follow one swipe through the system, put the evidence side by side, and work out who pays for which part and what it means for the card in your wallet. [music] First, the machinery. A card payment has four main players. You, your bank, the one that issued your card, the store, and the store's payment company, which connects it to a card network like Visa or MasterCard. [music] When you tap, the store doesn't receive the full price. Using that same simplified example, [music] on a $100 purchase, $2 goes to your bank. That's called the interchange fee, and the network sets the rate. Another 30 cents or so goes to the network [music] and the store's payment company. The store gets about $97.70. Your bank then takes part of its $2 and gives it back to you as a reward. In this example, $1. Those numbers are illustrative, but the real ones are close. According to the Nielsen Report, an industry publication that tracks card payments, US merchants paid about $1.57 in fees for every $100 of card payments in 2024 across all card types. On Visa and MasterCard credit cards specifically, [music] the average was higher, 2.35%. And rewards are of why. Card networks generally set higher interchange rates for premium rewards cards than for basic cards. [music] In 2018 data, one Federal Reserve study estimated stores paid around 1.9% to accept a no rewards credit card [music] and around 2 and 1/2% for a premium rewards card. So the reward on your statement starts as a fee charged to the store. Now, a store could charge card users more to cover that fee. Most don't. For years, card network rules blocked surcharges in the US and cash discounts are rare. Pricing everything once is simpler. So the fee gets folded into the shelf price. And the shelf price is the same whether you tap a premium card, swipe debit, or hand over cash. That's the first answer. Everyone in the checkout line chips in a little, but only some people get points back. Economists at the Boston Fed put dollar figures on this back [music] in 2010 and found a transfer from cash payers to card users that ran from lower to higher income households. [music] But their data is old and their model was simple. So here's a newer test. In 2020, economists from the Kansas City Fed, the Boston Fed, and the Bank of Canada estimated the net cost of paying fees passed through into prices minus rewards plus bank fees for US households at different incomes. In their main scenario, the lowest income group paid about 1.4% of what they spent in stores. The highest income group paid about 0.8%. Put that on $1,000 of in-store spending, [music] roughly $14 for the lowest income group, roughly $8 for the highest. That's real. It's also small per person and it rests on assumptions. The researchers assumed stores pass 90% of their payment costs into prices and that rich and poor customers shop at the same stores. When they assumed instead that each store serves just one income group and that lower income shoppers use stores with the lowest card fees, the US gap nearly disappeared. Though the authors consider those assumptions less realistic. And cash isn't free for stores either. It has to be counted, guarded, and taken to the bank. So suspect one is guilty of something, but of a smaller, more conditional charge than the internet version. ... The Consumer Financial Protection Bureau look"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/ETcdjdI1wN8",
+   "title": "How Credit Card Companies Really Make Their Money",
+   "snippet": "credit card companies make their money in three ways number one fees paid by card holders number two transaction fees paid by businesses when you swipe and number three interest paid by card holders so first of all let's just look at the map you have to spend $11,000 to get $10 cash back okay so the bigger question here is who is actually paying for all those rewards so all of these methods come at a cost to you and are more vulnerable populations so"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=6E2gUI-Ksq0",
+   "title": "How credit card rewards are hurting Americans who pay in cash",
+   "snippet": "Cash or credit? It is the age-old question when buying groceries, checking out at a retail counter, or filling up your gas tank at a gas station. And while credit might give you luxury perks and heftier rewards, Nothing like having dining benefits at over 10,000 Resy restaurants. it comes at a cost to retailers and can hurt lower-income Americans who are more likely to pay in cash. Here is a breakdown. Card processors charge businesses a swipe fee every time someone uses a credit card. So, stores set higher prices to offset the cost of those fees, which means that all the customers bear the brunt of that increase. But, only the people with rewards credit cards get any benefits in return. Those paying in cash or debit get nothing. Credit and debit card fees from businesses to credit card processors have increased 70% since the start of the pandemic. That has been fueled by rising prices along with fewer people paying in cash. But, fees charged by credit cards to largely fund reward programs have also played a role. And the pain from those costs isn't equally distributed. When you add it up, about $30 a year is being transferred from people who pay with cash and debit to people who pay with credit cards. That is like raising the average sales tax rate by about 16% for people who pay in cash, which is what lower- and middle-income Americans are more likely to use. And when we look even closer, one of the main culprits here is premium credit cards. Think the Amex Platinum Card or the Chase Sapphire Reserve. For a life like no other, you need a card like no other. Those cards accounted for 60% of credit card transactions in 2022, compared to 15% in 2006. And they tend to charge stores higher average swipe fee, which means more increasing prices at a time when the wealth gap between the rich and the poor is growing. Many companies have responded to this dilemma by offering cash discounts or adding surcharges for customers using credit cards, but that's unlikely to change what is happening at checkout counters or gas pumps across the country, where many customers aren't thinking about who really pays the price for their credit rewards."
+  },
+  {
+   "url": "https://www.vox.com/the-goods/22454885/who-pays-for-credit-card-rewards",
+   "title": "Credit card rewards, points, and miles are paid for by America’s poor | Vox",
+   "snippet": "Every time a credit card is swiped, the bank charges a fee. It seems trivial, but those fees add up — enough to help pay for rewards like points-funded hotel rooms and cash back. To compensate, businesses raise prices, and so cash users (who tend to be poorer) are often subsidizing the perks going to credit card users (who tend to be richer). And the higher the rewards, the bigger the cost to the unsuspecting people paying for it.\n\n...\n\nCredit card issuers — think American Express, Chase, and Citi — make money in three main ways: fees, like annual ones to have the card or penalties on late payments; interest on unpaid credit card bills; and interchange fees, meaning the amount they charge every time you swipe plus a small fixed fee. Generally, issuers charge about 1 to 3 percent of the total transaction amount. These swipe fees can be big moneymakers for some companies: American Express clocked $24 billion in them in 2018 alone.\n\n“The interchange is a steady, almost annuity kind of revenue stream,” said Ted Rossman, senior industry analyst at Bankrate and CreditCards.com. He estimates swipe fees currently average about 2.3 percent, and the more elaborate the rewards card, the higher the fees. “Merchants hate paying interchange fees, but if you don’t accept credit cards, you’re turning off a huge part of your audience.”\n\n...\n\nWith more credit cards and more rewards come more swipe fees. And merchants don’t want to pay those fees out of their own pockets — so they pass some of them on in prices that everybody pays, not just the credit card holders. People paying with cash or debit cards wind up footing the bill to pay for the rewards of people who pay with credit cards — people who tend to be more well-off.\n\n“You have this phenomenon at the point of sale, which is consumers who use credit cards — and rewards cards more specifically — tend to be cross-subsidized by consumers who use cash or debit cards,” said Joanna Stavins, senior economist and policy adviser at the Federal Reserve Bank of Boston, who has studied the issue extensively. “It’s specific to what you pull out of your wallet. It just so happens that payment instrument use is correlated with income pretty strongly, so higher-income consumers are more likely to hold a credit card in their wallet.”\n\nStavins is the co-author of a recent paper from the Boston Fed that looked at who winds up paying for credit card reward purchases. They found that in the US, high-income consumers pay an average of $13 less per month through retail prices, and low-income people pay 60 cents more, because of swipe fees on merchants. Rich consumers spend more overall on fees, but it’s because they spend more in general. When it comes to a percentage of transaction values, it’s poorer people who lose out.\n\n“So let’s say I spend $1,000 on my purchases and you spend $100. I may spend more in terms of all the different fees and surcharges and cost of credit card transactions that merchants will transfer to higher retail prices. But in terms of the percentage, I’ll pay a lot smaller fraction than you are,” Stavins said.\n\n...\n\nA 2010 paper, of which Stavins was also a co-author, found that in this wealth transfer system, households that use cash pay about $149 on average to households that use credit cards, and each of the credit card households gets $1,133 from cash users every year."
+  },
+  {
+   "url": "https://www.npr.org/2023/03/09/1162380399/the-dirty-secret-to-credit-card-rewards",
+   "title": "The dirty secret to credit card rewards : NPR",
+   "snippet": "SHAPIRO: Explain this argument that credit card rewards amount to a tax on less affluent people. How does that work?\n\nXU: So credit card companies charge fees for when merchants use cards, and this is because they provide a service. So interchange fees cover things like fraud protection, for instance. This is very useful, but actually, credit card companies want to compete for users. And they compete by creating really nice perks, and then they fund those perks on the back end by charging merchants more for every swipe. And so when merchants see, actually, I have a pretty big bill coming from interchange, what they do is they raise prices. And everybody pays those prices regardless of whether they're using a credit card or not.\n\nSHAPIRO: And since less wealthy people use credit cards less frequently, they end up paying for the fancy perks that rich people are getting.\n\nXU: Essentially, yes. So the prices that the merchants are using to recoup their losses on interchange are paid by everybody, and then the fees that the merchants are paying are being rebated back to wealthy credit card users.\n\nSHAPIRO: There are lawmakers who see this as a problem. Tell us what people in Congress are talking about doing.\n\nXU: So there was a Durbin amendment that was passed a while ago that regulates interchange fees and debit cards, and when that happened, we saw that debit rewards went down. Senator Durbin has essentially introduced a bill that would do the same for credit cards. And I believe the idea is to model it somewhat like the way interchange is regulated in Europe, for instance, where once you cap the amount of fees that can be charged to merchants, what you'll see is that there's actually not going to be enough to fund these rewards. And so the rewards go away, but now that the fees are lower, the merchants aren't passing on those fees to prices as much as they would have done before."
+  },
+  {
+   "url": "https://www.nber.org/papers/w35067",
+   "title": "Who Pays for Payments? | NBER",
+   "snippet": "Mark L. Egan, Gregor Matvos, Amit Seru, Lulu Wang & Vincent Yao \n\n Working Paper 35067 DOI 10.3386/w35067 Issue Date April 2026 \n\n We use novel data on the composition and cost of payments across U.S. merchants to quantify consumer redistribution in the payment system. Cards charge interchange fees to merchants to fund consumer rewards. When merchants raise prices for all consumers in response to these costs, users of low-cost payment methods (e.g., cash and debit) cross-subsidize high-reward credit card users who shop at the same merchant. This standard mechanism implicitly assumes that consumers using different payment methods shop at the same merchants and that merchants face similar fees. We show instead that incidence depends on the joint distribution of payment choices across merchants. We document two key forces that shape redistribution. First, consumer sorting—where consumers who use different payment methods shop at different merchants—limits the exposure of cash and debit users to the effects of high interchange fees. Second, interchange fees vary across merchants; where users of different payment methods overlap, such as at large grocery stores, fees are lower due to sector discounts and private negotiations. We embed these forces in a sufficient-statistics framework that maps observed heterogeneity directly into redistribution. We estimate that interchange fees transfer approximately $30 billion every year from cash and debit users to credit card users. Consumer sorting and merchant fee heterogeneity reduce the magnitude of this regressive transfer by 25%, but do not eliminate it. Finally, we show that both the Durbin Amendment and the rise of premium credit cards have been regressive, highlighting how policy and innovation can reshape the incidence of platform fees."
+  },
+  {
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/conference/2010/econ/reward28.pdf",
+   "title": "Who Gains and Who Loses from Credit Card Payments? Theory and Calibrations*",
+   "snippet": "Joanna Stavins§\n\nMarch 26, 2010\n\n## Abstract\n\nWe analyze buyers’ welfare associated with the use of credit cards.\nBuyers are heterogeneous with respect to their payment choice, in-\ncome, and benefits from paying with a card. The paper shows that\nmerchant fees and card reward programs serve as a partial transfer\nfrom non-card users to card users. Using actual data, our calibra-\ntions show that three-quarters of banks’ revenue from credit cards\nis indirectly generated from cash payers. Then we show how this\nsubsidy translates to transfers from low to high income buyers. Fi-\nnally, we compute the effects of merchant fees and card rewards on\nbuyers’ welfare and derive some policy implications.\n\n...\n\nB ... Thus, buyers who do not pay with cards, end up paying higher retail prices to cover merchants’ costs associated with merchant card fees. Because merchant fees eventually subsidize the rewards given to card users, and since cash users are not rewarded, non-card payers end up financing part of the rewards given to card users."
+  },
+  {
+   "url": "https://www.library.hbs.edu/working-knowledge/how-credit-card-rewards-became-multibillion-dollar-wealth-transfer",
+   "title": "How Credit Card Rewards Became a $9.2 Billion Wealth Transfer | Working Knowledge",
+   "snippet": "## Parsing payments at 1.8 million merchants\n\nTo study how interchange fees impact consumers, the authors partnered with financial transaction firm Fiserv, owner of the popular Clover payment platform. The partnership allowed the researchers to examine card payments across roughly 1 million merchants—about one-fifth of all US card volume—plus data from 800,000 Clover merchants that captures notoriously hard-to-track cash transactions.\n\nThe analysis assumed that retailers pass interchange fees to customers through higher prices, but the results held even after relaxing that assumption. Tallying who receives card rewards versus who effectively pays the fees that fund them, the researchers found:\n\n- Premium card users reap 43% of rewards, but pay 30% of interchange fees.\n- Cash users receive no rewards, but pay about 10% of fee-related costs.\n- Users of debit cards issued by large banks covered by the Durbin Amendment receive about 13% of rewards but pay 23% of the fees.\n\nBecause credit card use rises with income, this redistribution translates into a $9.2 billion annual transfer to households earning more than $150,000 from lower-income households—a gain of about $390 a year for high-income households, while lower-income households lose about $88.\n\nThe authors found two factors that mitigated the transfer. First, cash, debit, and credit card users tend to shop at different merchants, which limits cross-subsidization. Second, the merchants with more overlap—large grocery stores, gas stations, and big retailers—tend to pay the lowest interchange fees, thanks to sector discounts and the negotiating clout of major chains. Together, these forces shrink the transfer by about 25%.\n\n“Because there's this consumer sorting, and places like Target and Walmart negotiate lower fees, [the redistribution is] not quite as bad as you might think,” Egan says."
+  }
+ ]
+}

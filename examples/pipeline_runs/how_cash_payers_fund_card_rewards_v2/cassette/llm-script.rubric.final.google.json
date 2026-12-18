@@ -1,0 +1,19 @@
+{
+ "agent": "script.rubric.final.google",
+ "model": "google/gemini-3.1-pro-preview",
+ "prompt_sha": "9ec70ee893fa",
+ "response": {
+  "click_paid": 9.0,
+  "curiosity": 6.0,
+  "people_stakes": 5.0,
+  "turns": 7.0,
+  "clarity": 8.0,
+  "specificity": 4.0,
+  "voice_humour": 6.0,
+  "originality": 7.0,
+  "payoff": 6.0,
+  "visual_writeability": 4.0,
+  "exits_per_3_min": 2.5,
+  "notes": "Good initial hook with the egg carton, effectively answering the title's promise. However, the script quickly bogs down in competing Fed paper statistics and basis points, driving away Dana and Marcus with 'NUMBER_FOG'. The narrative relies heavily on abstract papers rather than grounding the mechanism in a tangible store or person after the intro, hurting 'specificity' and 'visual_writeability'. The twist about revolvers vs. convenience users is a nice 'turn', but the constant reciting of study parameters (twenty ten, twenty twenty-five, Boston Fed, Kansas City Fed) feels overly academic and repetitive."
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "agent": "angle.taken.A3",
+ "answer": {
+  "already_told": true,
+  "closest": [
+   "[paymentsinfull.substack.com](https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of)",
+   "[pymnts.com](https://www.pymnts.com/news/banking/2025/chime-sees-86-billion-dollar-revenue-opportunity-amid-digital-banking-shift/)",
+   "[sec.gov](https://www.sec.gov/Archives/edgar/data/1795586/000162828025030855/chimefinancialinc-finalpro.htm)"
+  ],
+  "note": "Yes. The closest match is a [paymentsinfull.substack.com](https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of) explainer that explicitly argues Chime\u2019s economics depend on Durbin-exempt partner banks staying under the $10B line, which is the same turn as your angle.",
+  "told_by": [
+   {
+    "title": "Chime S-1: Still not the future of banking",
+    "url": "https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of",
+    "kind": "explainer",
+    "tells_angle": true
+   },
+   {
+    "title": "Chime Sets Sights on Affluent Consumers and $86B Opportunity",
+    "url": "https://www.pymnts.com/news/banking/2025/chime-sees-86-billion-dollar-revenue-opportunity-amid-digital-banking-shift/",
+    "kind": "news",
+    "tells_angle": false
+   },
+   {
+    "title": "Chime Financial, Inc. Form 424B4 filed June 12, 2025",
+    "url": "https://www.sec.gov/Archives/edgar/data/1795586/000162828025030855/chimefinancialinc-finalpro.htm",
+    "kind": "primary-document",
+    "tells_angle": false
+   }
+  ]
+ },
+ "citations": [
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1795586/000162828025025059/chimefinancialinc-sx1wq1da.htm",
+   "title": "Document",
+   "snippet": "While our bank partners are currently exempt from the limitations on debit card interchange fees, and we expect them to continue to be exempt, we can offer no assurance or guarantee that they will remain ... the interchange fee limits in Regulation II."
+  },
+  {
+   "url": "https://paymentsinfull.substack.com/p/chime-s-1-still-not-the-future-of",
+   "title": "Chime S-1: Still not the future of banking",
+   "snippet": "Andrew M. Dresner\n\nMay 19, 2025\n\n...\n\n##### Revenue\n\nAll-in, Chime generated $245 per customer in 2024 or roughly $20 per month \u2013 of which 85% is interchange. That translates to ~$20-25K per year in spend per card, which is higher than the ~$17K average reported by the Pulse Debit Issuer study \u2013 but in the ball park. The remaining 15% of revenue is the net revenue they earn on Savings accounts, off-us ATM Surcharge fees, and income from lending products.\n\nChime economics are 85% dependent on interchange. If its customers ever get credit worthy enough to qualify for a credit card, 85% of Chime\u2019s revenue leaves with them \u2013 even if they keep Chime as their primary depository.\n\n...\n\n##### 1. Dependence on Durbin Exempt interchange\n\nChime faces growth challenges for its \u201cpayments driven business model\u201d.\n\n- It cannot afford for its banking partners to grow past the Durbin $10B threshold\n- It is vulnerable to interchange pressure from competitive routing triggered by the Durbin Amendment\n- It cannot increase spend per customer as debit-centric consumers generally have only one debit card and already use it for everything \u201ccardable\u201d\n\n###### Durbin threshold\n\nThe Durbin amendment set a $10B asset ceiling for depositories to benefit from higher, \u201cExempt\u201d interchange. Chime uses two Exempt bank sponsors so that neither of them risk breaching the threshold. It likely would add a third if its balances ever grew big enough to need one.\n\nHowever, the Durbin amendment has a non-circumvention clause (235.6a ) precisely to limit large entities from engineering around the cap:\n\n\u201c(a) Prohibition of circumvention or evasion. No person shall circumvent or evade the interchange transaction fee restrictions\u2026\u201d\n\nI am not a lawyer, a regulator or a compliance professional; but, what Chime is doing could amount to circumvention eventually. It\u2019s not clear if Chime has enough volume to make it worthwhile for anyone to litigate this; at present their aggregate assets seem to be under $10B, so even if they moved everything to Stride, Stride would likely still be under the threshold. If they went to Bancorp, it may be a closer call.\n\nIf I understand the regulatory gibberish, the responsible parties are Bancorp and Stride rather than Chime itself. \n\nIf this analysis is a fair reading of the regulation, Chime can\u2019t grow too big without cratering its interchange revenue. The regulated Durbin rate is 22\u00a2 + 5bps, whereas the average Exempt rate delivers almost twice as much revenue per average transaction."
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1795586/000162828025030855/chimefinancialinc-finalpro.htm",
+   "title": "Chime Financial, Inc. Form 424B4 filed June 12, 2025",
+   "snippet": "Unlike the traditional banks\u2019 net interest margin-driven revenue model, we have an asset-light, payments-driven revenue model. We generate the substantial majority of our revenue through interchange-based fees paid via the card networks, not paid to us by our members, whenever Chime-branded debit and credit cards are used.\n\n...\n\nWe recognize payments revenue based on interchange fees generated from purchase transactions made by members using their Chime-branded debit and credit cards. Our bank partners, as issuing banks, collect the interchange fees from these transactions, and pass amounts onto us based on these fees. Our payments revenue accounts for the gross amount of the interchange fees.\n\n...\n\nWe are dependent on our bank partners\u2019 compliance with card network requirements. We also depend in part on the maintenance of our bank partners\u2019 qualification for the small issuer exemption, which exempts certain banks from the regulated limitations on debit card interchange fees imposed by the Durbin Amendment (the \u201cDurbin Amendment\u201d) to the Dodd-Frank Wall Street Reform and Consumer Protection Act (\u201cDodd-Frank Act\u201d), and if any of our bank partners were to become subject to such limitations on debit card interchange fees, our payments revenue may be harmed and our business, financial condition, and results of operations may be adversely affected. The continued growth of our business and, in particular, the expansion of \n\nbanking services provided through our platform by our bank partners, could itself put pressure on our bank partners\u2019 ability to qualify for the small issuer exemption from the interchange limits established pursuant to the Durbin Amendment. If this happens and we are not able to find additional bank partners to provide products through our platform, then our growth may be limited.\n\n...\n\nThere are also regulatory risks associated with interchange fees. The Durbin Amendment required the Federal Reserve Board to promulgate regulations governing debit card interchange fees, card network exclusivity, and transaction routing. Accordingly, the Federal Reserve Board promulgated Regulation II. The Durbin Amendment and Regulation II exempt issuing banks that, together with their affiliates, have assets less than $10 billion from the limitations on the amount of debit card interchange fees. While our bank partners are currently exempt from the limitations on debit card interchange fees, and we expect them to continue to be exempt, we can offer no assurance or guarantee that they will remain exempt, and various events outside our control may cause our bank partners to become subject to the interchange fee limits in Regulation II. To the extent that we seek to develop a relationship with a new bank partner, there is no assurance that it will be exempt. See the risk factor titled \u201cOur relationships with our bank partners are crucial to our business, and we may be unable to maintain our relationship with either of our bank partners, which may adversely affect our business, financial condition, and results of operations.\u201d\n\n...\n\nOur Financial Model\n\nUnlike the traditional banks\u2019 net interest margin-driven revenue model, we have an asset-light, payments-driven revenue model. We generate the substantial majority of our revenue through interchange-based fees paid via the card networks, not paid to us by our members, whenever Chime-branded debit and credit cards are used.\n\nPayments-Driven Revenue Model\n\nWe earn the substantial majority of our revenue through interchange-based fees from debit and credit card transactions.\n\nInterchange fees are set by card networks, such as Visa, and transferred between the financial institutions involved in supporting card transactions. Generally, an interchange fee serves to compensate for the authorization, clearance, and settlement of the transaction. When a consumer uses a debit or credit card to make a purchase at a merchant, that merchant receives payment of the purchase amount net of a payment"
+  },
+  {
+   "url": "https://www.pymnts.com/news/banking/2025/chime-sees-86-billion-dollar-revenue-opportunity-amid-digital-banking-shift/",
+   "title": "PYMNTS | Chime Sets Sights on Affluent Consumers and $86B Opportunity",
+   "snippet": "## Interchange Fees Drive Revenues\n\n\u201cWe earn the substantial majority of our revenue through interchange-based fees from debit and credit card transactions,\u201d the filing said.\n\nAs is standard in SEC filings, there are several risk factors detailed, and for"
+  }
+ ]
+}

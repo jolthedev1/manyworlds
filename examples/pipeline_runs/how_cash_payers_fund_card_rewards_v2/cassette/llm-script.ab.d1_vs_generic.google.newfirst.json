@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.google.newfirst",
+ "model": "google/gemini-3.1-pro-preview",
+ "prompt_sha": "446d5eba6279",
+ "response": {
+  "reasoning": "Script 1 is a masterclass in adapting academic economics into an engaging YouTube documentary. It uses a concrete, visualizable through-line\u2014two shoppers buying eggs\u2014to explain the abstract concept of a cross-subsidy, making it instantly relatable. Phrases like 'put a counter above the cash shopper's head' show a deep understanding of writing for the ear and screen. Script 2, by contrast, reads like a dry literature review or college term paper. It constantly stumbles over academic throat-clearing, forcing the narrator to read clunky, repetitive phrases like 'The Boston Fed calibration put numbers on that transfer' and 'In an ECB hosted version of related work.' Script 2 is significantly longer but delivers less value per minute because it lacks narrative momentum and relies on stating the thesis over and over rather than illustrating it.",
+  "keep_30s_1": 85.0,
+  "keep_30s_2": 65.0,
+  "keep_2min_1": 75.0,
+  "keep_2min_2": 45.0,
+  "keep_5min_1": 65.0,
+  "keep_5min_2": 25.0,
+  "hook_30s": "1",
+  "clarity_for_the_ear": "1",
+  "value_per_minute": "1",
+  "entertaining": "1",
+  "takeaway": "1",
+  "trust": "tie",
+  "watch_to_end": "1",
+  "overall": "1",
+  "confidence": "high",
+  "first_click_away_1": "Around the 5-minute mark when it lists out the basis points for different card tiers ('Cash users lose about ninety-six basis points...'), as the dense block of numbers might temporarily lose a casual listener.",
+  "first_click_away_2": "At the 2-minute mark ('The Boston Fed calibration put numbers on that transfer...'). The repetition of the institution's name and the aggressively academic tone signals to the viewer that this will be a dry, textbook-style lecture rather than an engaging video."
+ }
+}

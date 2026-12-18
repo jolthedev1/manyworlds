@@ -1,0 +1,148 @@
+{
+ "scores": [
+  {
+   "id": "A1",
+   "reasons": "This is a real mechanism story, not the usual redistribution lecture, and the Supreme Court hook helps. But the case is old and the protagonist is a small business with limited built-in audience pull.",
+   "freshness": 8,
+   "people": 6,
+   "documents": 9,
+   "surprise": 7,
+   "stakes": 6,
+   "takeaway": 8,
+   "packaging": 7,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A2",
+   "reasons": "This is one of the few genuinely new, specific fee-stack angles here, and the tax-line twist is instantly legible. The weakness is that the named protagonist is a trade group, not a human, so it risks feeling procedural unless you make the receipt math visceral.",
+   "freshness": 9,
+   "people": 5,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 8,
+   "takeaway": 9,
+   "packaging": 8,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A3",
+   "reasons": "This is the sharpest break from the default story because it flips 'debit victims' into 'debit funds free banking' with current filings. It is excellent on business-model stakes, but Chime and Durbin nuance may be slightly more niche to a broad audience than a checkout-line story.",
+   "freshness": 9,
+   "people": 7,
+   "documents": 9,
+   "surprise": 9,
+   "stakes": 7,
+   "takeaway": 8,
+   "packaging": 8,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A4",
+   "reasons": "The legal framework is important, but as a YouTube pitch it is the most abstract and closest to a law-school explainer. The cash-payer exclusion is smart, yet the protagonist is a giant institution defending doctrine rather than someone palpably under pressure on screen.",
+   "freshness": 7,
+   "people": 5,
+   "documents": 9,
+   "surprise": 7,
+   "stakes": 6,
+   "takeaway": 8,
+   "packaging": 6,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A5",
+   "reasons": "There is real novelty in showing how giant settlements leave the fee machine intact, and Walmart saying no is strong institutional conflict. But MDL procedure is a viewer repellant unless the script turns the release language into a dead-simple betrayal story fast.",
+   "freshness": 8,
+   "people": 6,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 7,
+   "takeaway": 8,
+   "packaging": 7,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A6",
+   "reasons": "This is a useful policy test case and far fresher than another US explainer, especially because it attacks the audience's likely fix. The problem is distance: Australia can feel academic to US viewers unless you hard-link it to 'this is what US reformers want.'",
+   "freshness": 8,
+   "people": 5,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 7,
+   "takeaway": 9,
+   "packaging": 7,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A1",
+   "reasons": "This turns an abstract economic debate into a concrete legal fight over what merchants are allowed to say. The focus on how law shapes the shelf price gives the cross-subsidy story a much-needed mechanism.",
+   "freshness": 8,
+   "people": 7,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 7,
+   "takeaway": 8,
+   "packaging": 8,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A2",
+   "reasons": "Highlighting interchange fees on sales tax perfectly illustrates the unseen reach of the fee stack. The active litigation provides immediate stakes and clear institutional adversaries.",
+   "freshness": 9,
+   "people": 8,
+   "documents": 9,
+   "surprise": 9,
+   "stakes": 8,
+   "takeaway": 8,
+   "packaging": 9,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A3",
+   "reasons": "Looking at the Durbin exemption flips the conventional wisdom that debit users only lose in this system. Using Chime's S-1 to prove the point provides unassailable financial evidence.",
+   "freshness": 9,
+   "people": 7,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 7,
+   "takeaway": 8,
+   "packaging": 7,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A4",
+   "reasons": "Explaining two-sided market doctrine reveals the legal foundation that justifies the current system. However, the antitrust arguments can get dense and feel slightly academic.",
+   "freshness": 7,
+   "people": 7,
+   "documents": 9,
+   "surprise": 7,
+   "stakes": 7,
+   "takeaway": 8,
+   "packaging": 7,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A5",
+   "reasons": "Focusing on Walmart's rejection of a historic settlement shows the immense power dynamics behind swipe fees. It moves the narrative from a static system to an actively negotiated conflict.",
+   "freshness": 8,
+   "people": 8,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 8,
+   "takeaway": 8,
+   "packaging": 8,
+   "protagonist_ok": true
+  },
+  {
+   "id": "A6",
+   "reasons": "Looking at Australia provides an empirical answer to the policy proposals floated in the US. However, a foreign regulator's credibility lacks the immediate stakes of a business facing ruin.",
+   "freshness": 8,
+   "people": 5,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 6,
+   "takeaway": 8,
+   "packaging": 7,
+   "protagonist_ok": false
+  }
+ ]
+}

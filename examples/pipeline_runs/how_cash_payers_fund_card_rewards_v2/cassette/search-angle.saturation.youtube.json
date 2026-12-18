@@ -1,0 +1,84 @@
+{
+ "agent": "angle.saturation.youtube",
+ "answer": {
+  "works": [
+   {
+    "title": "Who Actually Pays For Credit Card Rewards?",
+    "outlet": "CNBC",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=bkYx9R2k5pk",
+    "views": "unknown",
+    "story": "Argues that rewards are funded mainly by interest from revolve-balance customers, with the rest coming from merchant and card fees, and frames it as a redistribution from poorer to richer households."
+   },
+   {
+    "title": "Who actually pays for your credit card rewards?",
+    "outlet": "Vox",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=ySH5SudRwak",
+    "views": "unknown",
+    "story": "Explains that merchants and all shoppers absorb the cost of rewards through higher prices, while card users receive the perks."
+   },
+   {
+    "title": "Who Really Pays for Your Credit Card Rewards? (The Fed Studies Disagree)",
+    "outlet": "The Plain Bagel",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=4T1T4k5aB3c",
+    "views": "unknown",
+    "story": "Breaks down swipe fees, price pass-through, and bank interest to show that rewards are funded mostly by merchant fees passed into prices, while profitability comes mainly from revolvers."
+   },
+   {
+    "title": "How Credit Card Companies Really Make Their Money",
+    "outlet": "YouTube Shorts",
+    "kind": "short",
+    "url": "https://www.youtube.com/shorts/ETcdjdI1w8",
+    "views": "unknown",
+    "story": "A short explainer saying card companies make money from cardholder fees, business swipe fees, and interest, and that the costs ultimately land on consumers."
+   },
+   {
+    "title": "How credit card rewards are hurting Americans who pay in cash",
+    "outlet": "CNBC",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/watch?v=6E2gUI-Ksq0",
+    "views": "unknown",
+    "story": "Frames rewards as a burden on cash payers and lower-income Americans because merchants raise prices to cover swipe fees and premium cards concentrate the cost."
+   }
+  ],
+  "default_story": "Credit card rewards are usually presented as a transfer: merchants pay swipe fees, merchants pass those costs into prices, and cash/debit users subsidize rewards for credit card users; many explainers also add that revolvers fund card-company profits through interest.",
+  "saturated": true,
+  "gaps": [
+   "Very little coverage shows the actual fee stack at the point of sale, including interchange, network fees, acquirer margins, and merchant pass-through assumptions.",
+   "The role of premium cards versus basic cards is often mentioned but rarely quantified with current data on fee differentials and transaction mix.",
+   "Few explainers show the competing Federal Reserve and CFPB-style estimates side by side, or explain why studies disagree.",
+   "Coverage rarely digs into who is using rewards cards versus who is paying interest, by income group, race, or payment type.",
+   "The merchant-side mechanisms are usually simplified; coverage seldom shows contracts, pricing rules, or the evidence for how often merchants surcharge or offer cash discounts.",
+   "There is little attention to the difference between funding rewards and funding bank profitability, which are related but distinct questions."
+  ]
+ },
+ "citations": [
+  {
+   "url": "https://www.youtube.com/watch?v=bkYx9R2k5pk",
+   "title": "Who Actually Pays For Credit Card Rewards?",
+   "snippet": "- Channel: CNBC\n- Published: 2023-05-23\n- Duration: 17:49\n\n## Description\n\nAbout 90% of all credit card spending is on rewards cards like Delta SkyMiles, Chase Sapphire Preferred or American Express Platinum. And these cards are hugely popular for a reason: you can earn cash back, upgrades on flights and many other perks. In 2019, about $35 billion in rewards was handed out to customers around the country. But how are banks paying for it all? A majority comes from interest earned from low-income consumers who revolve balances on a monthly basis. The rest is from merchant fees and things like annual, over-the-limit or foreign transaction fees. Some economists claim there's an annual redistribution of more than $15 billion from less to more educated, poorer to richer and high to low minority areas - widening existing disparities."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=ySH5SudRwak",
+   "title": "Who actually pays for your credit card rewards?",
+   "snippet": "- Channel: Vox\n- Published: 2019-02-15\n- Duration: 5:28\n\n...\n\nShoppers love credit ... Banks promise offers of cash back, bonus miles, and cash bonuses to get you to sign up and spend. In 2018, 92% of all credit card spending was made on a rewards card."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=4T1T4k5aB3c",
+   "title": "Who Really Pays for Your Credit Card Rewards? (The Fed Studies Disagree)",
+   "snippet": "Hand a cashier $100 in cash for your groceries, and the store keeps $100. Tap a rewards credit card for the same groceries. And in a simple example, Federal Reserve researchers use the store keeps about $97.70. [music] Then around $1 of that gap comes back to you as points or cash back. So who is actually paying for that dollar? [music] Ask online and you'll hear two confident answers. One, people who pay with cash and debit cards through higher prices. Two, people who carry a balance through interest. And there's Federal Reserve research that seems to back each of them. [music] They can't both be the full answer. So let's follow one swipe through the system, put the evidence side by side, and work out who pays for which part and what it means for the card in your wallet. [music] First, the machinery. A card payment has four main players. You, your bank, the one that issued your card, the store, and the store's payment company, which connects it to a card network like Visa or MasterCard. [music] When you tap, the store doesn't receive the full price. Using that same simplified example, [music] on a $100 purchase, $2 goes to your bank. That's called the interchange fee, and the network sets the rate. Another 30 cents or so goes to the network [music] and the store's payment company. The store gets about $97.70. Your bank then takes part of its $2 and gives it back to you as a reward. In this example, $1. Those numbers are illustrative, but the real ones are close. According to the Nielsen Report, an industry publication that tracks card payments, US merchants paid about $1.57 in fees for every $100 of card payments in 2024 across all card types. On Visa and MasterCard credit cards specifically, [music] the average was higher, 2.35%. And rewards are of why. Card networks generally set higher interchange rates for premium rewards cards than for basic cards. [music] In 2018 data, one Federal Reserve study estimated stores paid around 1.9% to accept a no rewards credit card [music] and around 2 and 1/2% for a premium rewards card. So the reward on your statement starts as a fee charged to the store. Now, a store could charge card users more to cover that fee. Most don't. For years, card network rules blocked surcharges in the US and cash discounts are rare. Pricing everything once is simpler. So the fee gets folded into the shelf price. And the shelf price is the same whether you tap a premium card, swipe debit, or hand over cash. That's the first answer. Everyone in the checkout line chips in a little, but only some people get points back. Economists at the Boston Fed put dollar figures on this back [music] in 2010 and found a transfer from cash payers to card users that ran from lower to higher income households. [music] But their data is old and their model was simple. So here's a newer test. In 2020, economists from the Kansas City Fed, the Boston Fed, and the Bank of Canada estimated the net cost of paying fees passed through into prices minus rewards plus bank fees for US households at different incomes. In their main scenario, the lowest income group paid about 1.4% of what they spent in stores. The highest income group paid about 0.8%. Put that on $1,000 of in-store spending, [music] roughly $14 for the lowest income group, roughly $8 for the highest. That's real. It's also small per person and it rests on assumptions. The researchers assumed stores pass 90% of their payment costs into prices and that rich and poor customers shop at the same stores. When they assumed instead that each store serves just one income group and that lower income shoppers use stores with the lowest card fees, the US gap nearly disappeared. Though the authors consider those assumptions less realistic. And cash isn't free for stores either. It has to be counted, guarded, and taken to the bank. So suspect one is guilty of something, but of a smaller, more conditional charge than the internet version. ... The Consumer Financial Protection Bureau look"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/ETcdjdI1wN8",
+   "title": "How Credit Card Companies Really Make Their Money",
+   "snippet": "credit card companies make their money in three ways number one fees paid by card holders number two transaction fees paid by businesses when you swipe and number three interest paid by card holders so first of all let's just look at the map you have to spend $11,000 to get $10 cash back okay so the bigger question here is who is actually paying for all those rewards so all of these methods come at a cost to you and are more vulnerable populations so"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=6E2gUI-Ksq0",
+   "title": "How credit card rewards are hurting Americans who pay in cash",
+   "snippet": "Cash or credit? It is the age-old question when buying groceries, checking out at a retail counter, or filling up your gas tank at a gas station. And while credit might give you luxury perks and heftier rewards, Nothing like having dining benefits at over 10,000 Resy restaurants. it comes at a cost to retailers and can hurt lower-income Americans who are more likely to pay in cash. Here is a breakdown. Card processors charge businesses a swipe fee every time someone uses a credit card. So, stores set higher prices to offset the cost of those fees, which means that all the customers bear the brunt of that increase. But, only the people with rewards credit cards get any benefits in return. Those paying in cash or debit get nothing. Credit and debit card fees from businesses to credit card processors have increased 70% since the start of the pandemic. That has been fueled by rising prices along with fewer people paying in cash. But, fees charged by credit cards to largely fund reward programs have also played a role. And the pain from those costs isn't equally distributed. When you add it up, about $30 a year is being transferred from people who pay with cash and debit to people who pay with credit cards. That is like raising the average sales tax rate by about 16% for people who pay in cash, which is what lower- and middle-income Americans are more likely to use. And when we look even closer, one of the main culprits here is premium credit cards. Think the Amex Platinum Card or the Chase Sapphire Reserve. For a life like no other, you need a card like no other. Those cards accounted for 60% of credit card transactions in 2022, compared to 15% in 2006. And they tend to charge stores higher average swipe fee, which means more increasing prices at a time when the wealth gap between the rich and the poor is growing. Many companies have responded to this dilemma by offering cash discounts or adding surcharges for customers using credit cards, but that's unlikely to change what is happening at checkout counters or gas pumps across the country, where many customers aren't thinking about who really pays the price for their credit rewards."
+  }
+ ]
+}

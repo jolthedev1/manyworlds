@@ -51,15 +51,21 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s)
 
 
+def term_pattern(term: str) -> str:
+    """Each word of the term matches as a word start, inflections allowed: 'low income' finds 'lowest-income'
+    and 'lower income', 'price' finds 'prices'. (The v2 live run's first coverage check missed 'lowest-income
+    cohort ... highest-income cohort ... retail prices' for 'low-income + high-income + price'.)"""
+    n = _norm(term).strip()
+    if not n[0].isalnum():
+        return re.escape(n)
+    return r"\b" + r"\s+".join(re.escape(w) + r"\w*" for w in n.split())
+
+
 def group_hit(text: str, group: str) -> str | None:
-    """The first term of 'a|b|c' found in text (word-start match, so 'price' finds 'prices'), or None."""
+    """The first term of 'a|b|c' found in text, or None."""
     t = _norm(text)
     for term in (x.strip() for x in group.split("|")):
-        if not term:
-            continue
-        n = _norm(term)
-        pat = re.escape(n) if not n[0].isalnum() else rf"\b{re.escape(n)}"
-        if re.search(pat, t):
+        if term and re.search(term_pattern(term), t):
             return term
     return None
 

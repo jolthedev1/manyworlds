@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.qwen.newfirst",
+ "model": "qwen/qwen3.8-max-0902",
+ "prompt_sha": "446d5eba6279",
+ "response": {
+  "reasoning": "I listened to both scripts once at narration speed, judging them the way a viewer judges a video: does the next sentence earn my attention, or is my thumb drifting toward the progress bar?",
+  "keep_30s_1": 0.85,
+  "keep_30s_2": 0.62,
+  "keep_2min_1": 0.72,
+  "keep_2min_2": 0.52,
+  "keep_5min_1": 0.58,
+  "keep_5min_2": 0.38,
+  "hook_30s": "1",
+  "clarity_for_the_ear": "1",
+  "value_per_minute": "1",
+  "entertaining": "1",
+  "takeaway": "1",
+  "trust": "1",
+  "watch_to_end": "1",
+  "overall": "1",
+  "confidence": "high",
+  "first_click_away_1": "Around 7:40, when the Kansas City Fed percentage-point figures pile up without a fresh image. The line 'The poorest shoppers pay the largest share of their spending for a system built to reward the richest' saves it.",
+  "first_click_away_2": "Around 2:15, when the script explains the same cross-subsidy mechanism for the third consecutive paragraph. The phrase 'That is the hidden business story behind credit card rewards' tells me what to feel instead of making me feel it."
+ }
+}

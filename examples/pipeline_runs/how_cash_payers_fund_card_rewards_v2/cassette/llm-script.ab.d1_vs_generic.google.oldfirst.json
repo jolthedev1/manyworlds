@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.google.oldfirst",
+ "model": "google/gemini-3.1-pro-preview",
+ "prompt_sha": "bbf18742a3fb",
+ "response": {
+  "reasoning": "Script 2 is vastly superior for a YouTube audience. It opens with a strong, relatable visual hook\u2014two shoppers buying eggs\u2014that immediately grounds the abstract economic concept in reality. It also features great channel branding ('I read the paperwork so you can keep your evenings') which builds trust and sets the tone. Script 1, on the other hand, reads like an academic literature review. It constantly drops institution names ('Federal Reserve Bank of Boston', 'ECB hosted version', 'NBER working paper') and relies heavily on jargon ('implicit monetary transfer', 'net pecuniary cost'). When listening without the ability to rewind, Script 1's barrage of uncontextualized numbers and paper titles becomes exhausting. Script 2 takes those same numbers and translates them for the ear, such as explaining ninety-six basis points as 'just under a dollar on every hundred they spend.' I would happily watch Script 2 to the end, while Script 1 would lose me entirely by the second minute.",
+  "keep_30s_1": 60.0,
+  "keep_30s_2": 85.0,
+  "keep_2min_1": 35.0,
+  "keep_2min_2": 70.0,
+  "keep_5min_1": 15.0,
+  "keep_5min_2": 55.0,
+  "hook_30s": "2",
+  "clarity_for_the_ear": "2",
+  "value_per_minute": "2",
+  "entertaining": "2",
+  "takeaway": "2",
+  "trust": "2",
+  "watch_to_end": "2",
+  "overall": "2",
+  "confidence": "high",
+  "first_click_away_1": "Around the one-minute mark when it introduces the 'Federal Reserve Bank of Boston discussion paper' and starts using phrases like 'implicit monetary transfer'\u2014it feels like being read a textbook.",
+  "first_click_away_2": "The pacing slows down slightly around the four-minute mark when discussing the multiple income brackets and basis points, but the strong narrative voice mostly carries it through."
+ }
+}

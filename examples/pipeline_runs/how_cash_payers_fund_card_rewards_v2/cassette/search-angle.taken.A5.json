@@ -1,0 +1,54 @@
+{
+ "agent": "angle.taken.A5",
+ "answer": {
+  "already_told": false,
+  "closest": [
+   "[reuters.com](https://www.reuters.com/legal/transactional/major-us-retailers-blast-mastercard-visa-card-fees-settlement-2024-04-29/) Major US retailers blast Mastercard, Visa card fees settlement",
+   "[reuters.com](https://www.reuters.com/legal/us-judge-rejects-visa-mastercard-30-bln-swipe-fee-settlement-2024-06-25/) Visa, Mastercard $30 billion swipe fee settlement rejected by US judge",
+   "[storage.courtlistener.com](https://storage.courtlistener.com/recap/gov.uscourts.nyed.249477/gov.uscourts.nyed.249477.9729.0_2.pdf) Walmart objections (MDL) filing in In re Payment Card Interchange Fee & Merchant Discount Antitrust Litigation"
+  ],
+  "note": "The search returned strong source material on the same litigation, but not a video, explainer, feature, or podcast that clearly tells this exact angle from Walmart\u2019s perspective. The Reuters pieces report the settlement fight and the 2024 rejection, while the CourtListener filing is a primary source rather than a narrative piece. So the specific story appears not to be already told in the returned results.",
+  "told_by": [
+   {
+    "title": "Major US retailers blast Mastercard, Visa card fees settlement",
+    "url": "https://www.reuters.com/legal/transactional/major-us-retailers-blast-mastercard-visa-card-fees-settlement-2024-04-29/",
+    "kind": "news",
+    "tells_angle": false
+   },
+   {
+    "title": "Visa, Mastercard $30 billion swipe fee settlement rejected by US judge",
+    "url": "https://www.reuters.com/legal/us-judge-rejects-visa-mastercard-30-bln-swipe-fee-settlement-2024-06-25/",
+    "kind": "news",
+    "tells_angle": false
+   },
+   {
+    "title": "Walmart objections (MDL) in In re Payment Card Interchange Fee & Merchant Discount Antitrust Litigation",
+    "url": "https://storage.courtlistener.com/recap/gov.uscourts.nyed.249477/gov.uscourts.nyed.249477.9729.0_2.pdf",
+    "kind": "primary-document",
+    "tells_angle": false
+   }
+  ]
+ },
+ "citations": [
+  {
+   "url": "https://www.reuters.com/legal/transactional/major-us-retailers-blast-mastercard-visa-card-fees-settlement-2024-04-29/",
+   "title": "Major US retailers blast Mastercard, Visa card fees settlement | Reuters",
+   "snippet": "April 29 (Reuters) - Target, Walmart, and other retailers have urged a U.S. judge to reject a proposed class-action settlement with Visa and Mastercard over credit and debit card fees, saying the accord does not go far enough.\n\nThe companies opposed the settlement in a series of filings on Friday in Brooklyn, New York, federal court, where Visa and Mastercard have battled claims since 2005 that they artificially inflated some fees on merchants in transactions involving consumers\u2019 credit or debit cards.\n\nThe settlement with merchants, announced in March, would cap rates for card fees for five years and give sellers more authority to offer discounts based on the use of certain cards. Under current rules, merchants cannot \u201csteer\u201d customers to use cards with lower fees.\n\nVisa and Mastercard denied any wrongdoing in agreeing to the settlement, which lawyers for the plaintiffs estimated will save merchants nearly $30 billion.\n\nThe retailers' objections tee up what is expected to be a major"
+  },
+  {
+   "url": "https://storage.courtlistener.com/recap/gov.uscourts.nyed.249477/gov.uscourts.nyed.249477.9729.0_2.pdf",
+   "title": "[9.55 ET] 2025.12.12 Walmart Objections (MDL)",
+   "snippet": "class members.\n\n...\n\nLast spring, these same Plaintiffs, a handful of small local merchants, proposed a settlement \nfor preliminary approval that the Court rejected for failing to account for the interests of large \nnational merchants in their mandatory class. In the Court\u2019s words, that proposed settlement offered \n\u201cthe least benefit to the merchants with the most valuable claims.\u201d In re Payment Card Interchange \nFee & Merch. Disc. Antitrust Litig., 05-md-01270 (MKB) (E.D.N.Y. June 25, 2024) [Doc. 9342] \n(\u201cOp.\u201d) at 80. Walmart opposed the settlement on the grounds that these Plaintiffs had completely \nsold out the interests of large national merchants, trading away the latter\u2019s claims and needed relief \nfor remedies that only benefitted small local merchants like themselves. The Court repeatedly \ncited Walmart\u2019s objections in its opinion rejecting the settlement. See id. at 80-81.\n\n...\n\nInstead, the proposed settlement offers only illusory relief from Defendants\u2019 Honor All Cards rules \n(the single most important anticompetitive practice at issue in this litigation); surcharging and \ndiscounting remedies that conflict with Walmart\u2019s business model and are therefore useless; \nequally useless remedies relating to buying groups and merchant education that Class Plaintiffs \nadmit are specifically meant to benefit \u201c[s]maller merchants\u201d; and time-limited rate caps that \nDefendants could circumvent (just as they have circumvented rate caps in Europe). In exchange \nfor this mere mirage of relief, the settlement would force Walmart and millions of other merchants \nin the mandatory class to release their antitrust claims, along with future claims against Defendants \nfor violating antitrust laws, for a period of eight years. This would lock in anticompetitive conduct \nthat has persisted for over thirty years and that, after twenty years of litigation, remains \nunremedied. In short, the settlement is a gift to Defendants that lets them continue to restrain trade \nwithout fear of being challenged by large national merchants in exchange for narrow relief that \nonly benefits a different subgroup within the class.\n\n...\n\nThis multidistrict litigation concerns antitrust claims brought on behalf of millions of \nmerchants against Defendants Visa U.S.A. ... (\u201cVisa\u201d), Mastercard International Incorporated \n(\u201cMastercard\u201d) and various banks for violating the Sherman Act. In September 2021, the Court \ncertified (over Walmart\u2019s objections) a mandatory equitable-relief class under Rule 23(b)(2) \ncomprised of all merchants that had accepted Visa and/or Mastercard\u2019s credit and/or debit cards in \nthe U.S. since December 18, 2020. See DDMB, Inc. v. Visa, Inc., 2021 WL 6221326, at *40 \n(E.D.N.Y. Sept. 27, 2021). This class includes Walmart and is represented by Class Plaintiffs. \n\nWalmart is a large national merchant with more than 5,200 U.S. locations and \ncomprehensive ecommerce websites, all of which accept Defendants\u2019 payment cards. Walmart\u2019s \ntransaction volumes and frequency of customer visits make it uniquely positioned to negotiate \ndirectly with issuer banks with respect to interchange rates \u2013 were this not prevented by \nDefendants\u2019 Honor All Cards (\u201cHAC\u201d) rules, which force Walmart to accept all issuers and cards \nissued on a given network. Walmart\u2019s unique procedural history in this litigation (e.g., opposing \nproposed settlements and class membership and litigating separately) reflects its consistent \nopposition to Defendants\u2019 anticompetitive conduct and its resistance to being trapped in classes \nthat would not protect its interests.\n\n...\n\n2 Unlike Class Plaintiffs, Walmart opted out of the first proposed Rule 23(b)(3) settlement class in this case and also objected to the proposed mandatory Rule 23(b)(2) settlement. Visa then filed a declaratory judgment action against Walmart in this MDL, and Walmart brought its own antitrust action against Visa challenging its anticompetitive practices (including HAC rules), which was transferred to this MDL. "
+  },
+  {
+   "url": "https://storage.courtlistener.com/recap/gov.uscourts.nyed.249477/gov.uscourts.nyed.249477.9729.2.pdf",
+   "title": "EXHIBIT A, In re Payment Card Interchange Fee and Merchant Discount Antitrust Litigation",
+   "snippet": "I write in response to your December 9, 2024 letter in which you agreed to receive Walmart Inc.'s input into class counsel's strategy in negotiating a revised settlement of this action with defendants. ... To provide meaningful input, we need some context to help you evaluate what strategies may actually lead to settlement terms that increase"
+  },
+  {
+   "url": "https://www.reuters.com/legal/us-judge-rejects-visa-mastercard-30-bln-swipe-fee-settlement-2024-06-25/",
+   "title": "Visa, Mastercard $30 billion swipe fee settlement rejected by US judge | Reuters",
+   "snippet": "June 25, 2024 6:51 PM UTC Updated June 25, 2024\n\n...\n\nNEW YORK, June 25 (Reuters) - A U.S. judge on Tuesday rejected a $30 billion antitrust settlement in which Visa (V.N), opens new tab and Mastercard (MA.N), opens new tab agreed to limit fees they charge merchants that accept their credit and debit cards.\n\nU.S. District Judge Margo Brodie in Brooklyn said she was not likely to grant final approval to the settlement, and therefore denied the request by a group of merchants, primarily small businesses, for preliminary approval.\n\nMany merchants and trade groups including the National Retail Federation opposed the accord, saying card fees would remain too high, while Visa and Mastercard would retain too much control over card transactions.\n\nThe decision could force Visa and Mastercard to negotiate a settlement more favorable to merchants, or go to trial.\n\nBrodie will issue a written opinion explaining her reasoning after giving merchants and the card networks until June 28 to propose"
+  }
+ ]
+}
