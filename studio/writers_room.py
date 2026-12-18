@@ -2,6 +2,9 @@
 
     python -m studio.writers_room --bible fixtures/channel_business.json --opportunities notes.md --out runs/x
 
+Runs as the `room` stage of the make pipeline on the orchestrator (studio.run.make_pipeline): --out is the run
+directory and a rerun resumes it. `run()` below is the stage's body.
+
 Needs Claude credentials (`ant auth login`, or ANTHROPIC_API_KEY). With --dry-run it uses FakeLLM
 fixtures, which only proves the wiring.
 """
@@ -12,17 +15,15 @@ import argparse
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from .agents import creative
 from .data_grounding import fetch_series, ground_dossier
-from .costlog import CostLog
 from .db import connect
 from .llm import LLM
-from .pipeline import VideoStateMachine
 from .schemas.channel import ChannelBible
-from .schemas.qc import Stage
 from .schemas.voice import DirectedScript
-from .store import ArtifactStore
+from .run.artifacts import ArtifactStore
 
 
 @dataclass
@@ -31,6 +32,11 @@ class RoomResult:
     script: DirectedScript | None
     log: list[str] = field(default_factory=list)
     stopped_at: str | None = None
+    concept: Any = None  # the chosen packaging concept (title, thumbnail text), once the room got that far
+
+
+# The artifact kinds the room writes (studio.run.artifacts); a rerun supersedes them.
+ROOM_KINDS = ["idea_card", "packaging", "dossier", "outline", "script_draft", "fact_check", "directed_script"]
 
 
 def pick_idea(ideas):
@@ -52,20 +58,18 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     out.mkdir(parents=True, exist_ok=True)
     conn = connect(out / "studio.db")
     store = ArtifactStore(conn, out)
-    sm = VideoStateMachine(conn, store)
     res = RoomResult(video_id, None)
-    if sm.start(video_id, bible.id, Stage.idea, by="writers_room"):  # a rerun starts the room again
+    if store.supersede(video_id, ROOM_KINDS):  # a rerun starts the room again
         res.log.append("rerun: earlier artifacts superseded")
 
     ideas = creative.ideate(llm, bible, opportunities, list(past_titles))
     idea = pick_idea(ideas)
     store.put(video_id, "idea_card", idea, created_by="ideator", note=f"picked from {len(ideas)}")
-    sm.advance(video_id, Stage.idea)
 
     concepts = creative.package(llm, idea, bible, list(reference_titles))
     concept, why = creative.choose_concept(llm, concepts, idea, bible, past_titles=list(past_titles), video_id=video_id)
     store.put(video_id, "packaging", concept, created_by="packager", note=why)
-    sm.advance(video_id, Stage.packaging)
+    res.concept = concept
 
     dossier = creative.research(llm, idea, concept, video_id=video_id)
     dossier, vlog = creative.verify_quotes(dossier, fetch=fetch)
@@ -76,7 +80,6 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     if len(dossier.claims) < 8:
         res.stopped_at = "research: fewer than 8 verified claims"
         return res
-    sm.advance(video_id, Stage.research)
     if thumb_grammar is not None:  # v1.7: package from the verified story, not the topic
         from .packaging_stage import run as package_art
         pk = package_art(llm, idea, concept, dossier, grammar=thumb_grammar, card=thumb_card,
@@ -91,8 +94,6 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
             res.stopped_at = f"script (story v4): {sr.status}: {'; '.join(sr.reasons)[:300]}"
             return res
         store.put(video_id, "directed_script", ds, created_by="story_v4", note=sr.status)
-        sm.advance(video_id, Stage.script)
-        sm.advance(video_id, Stage.fact_check)
         (out / "videos" / video_id / "directed_script.json").write_text(ds.model_dump_json(indent=2))
         res.script = ds
         return res
@@ -119,8 +120,6 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
             f"fact check: '{v.script_text}' is {v.verdict}. {v.note}" for v in fc.verdicts if v.verdict != "supported"]
         best = lab.revise(llm, bible, best, dossier, notes, video_id=video_id, draft_id=f"{best.draft_id}r{attempt + 1}")
         store.put(video_id, "script_draft", best, created_by="writer.lab", note="revision")
-    sm.advance(video_id, Stage.script)
-    sm.advance(video_id, Stage.fact_check)
 
     ds = creative.direct_voice(llm, best, bible, video_id=video_id)
     store.put(video_id, "directed_script", ds, created_by="voice_director")
@@ -129,7 +128,8 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     return res
 
 
-def main():
+def main(argv: list[str] | None = None) -> int:
+    """The room alone, as the `room` stage of the make pipeline on the orchestrator (resumable; --out is the run)."""
     from .config import load_env
     load_env()  # .env on the owner's machine; never overrides what is already set
     ap = argparse.ArgumentParser(description=__doc__)
@@ -137,16 +137,19 @@ def main():
     ap.add_argument("--opportunities", type=Path, required=True, help="Scout output or notes (text)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--video-id", default="v-0001")
-    a = ap.parse_args()
-    from .llm import make_llm
-    out = a.out.resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    llm = make_llm(CostLog(connect(out / "studio.db")))
-    bible = ChannelBible.model_validate_json(a.bible.read_text())
-    r = run(llm, bible, a.opportunities.read_text(), out=out, video_id=a.video_id)
-    print(json.dumps({"stopped_at": r.stopped_at, "log": r.log,
-                      "script": str(out / "videos" / a.video_id / "directed_script.json") if r.script else None}, indent=2))
+    ap.add_argument("--engine", choices=["legacy", "story"], default="legacy")
+    a = ap.parse_args(argv)
+    from .run.contracts import EXIT, RoomOut
+    from .run.make_pipeline import load_output, run_make
+    res, store = run_make(a.opportunities.read_text(), a.bible, a.out, video_id=a.video_id, engine=a.engine,
+                          targets=["room"])
+    room = load_output(store, "room", RoomOut)
+    print(json.dumps({"status": res.status, "stopped_at": room.stopped_at if room else "; ".join(res.reasons),
+                      "log": room.log if room else [],
+                      "script": str(room.directed_script.resolve(store.dir)) if room and room.directed_script else None},
+                     indent=2))
+    return EXIT.get(res.status, 1)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

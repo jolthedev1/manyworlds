@@ -215,3 +215,31 @@ class QCOut(StageOutput):
 class PackageOut(StageOutput):
     dir: str
     files: list[Artifact] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------- the `make` pipeline's contracts (run/make_pipeline.py)
+
+class RoomOut(StageOutput):
+    """The writers' room: idea -> packaging concept -> verified dossier -> DirectedScript. Every intermediate is a
+    typed, versioned artifact in <run>/studio.db (run.artifacts); this output points at the script the back end
+    reads. A room that stops (too few verified claims, a script that does not pass) returns NEEDS_REPAIR."""
+    directed_script: Artifact | None = Field(None, description="<run>/videos/<id>/directed_script.json")
+    video_id: str = ""
+    title: str = ""
+    thumbnail_text: str = ""
+    stopped_at: str | None = None
+    log: list[str] = Field(default_factory=list)
+
+
+class BackendOut(StageOutput):
+    """The back end: voice, director's shot list, sourcing and assets, sound, plan, render, final QC, critic."""
+    summary: Artifact = Field(description="the back end's run summary (JSON)")
+    video: Artifact | None = Field(None, description="<run>/videos/<id>/<id>.mp4; None with plan_only")
+    plan_only: bool = False
+    qc_passed: bool | None = None
+
+
+class ThumbsOut(StageOutput):
+    """Branded thumbnail options made from the video's own licensed pictures (each ledgered)."""
+    results: Artifact = Field(description="JSON list of {path, beat, score, issues}")
+    files: list[Artifact] = Field(default_factory=list)

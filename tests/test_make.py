@@ -117,3 +117,58 @@ def test_make_runs_room_then_backend_with_the_director(tmp_path, monkeypatch):
     assert seen["shotlist_mode"] == "director" and seen["plan_only"] is True
     assert seen["fixture"] == tmp_path.resolve() / "videos" / "v-0001"
     assert s["thumbnails"] == [] and (tmp_path / "videos" / "v-0001" / "make_summary.json").exists()
+
+
+def test_make_runs_on_the_orchestrator_and_resumes(tmp_path, monkeypatch):
+    """A rerun on the same --out skips the finished (paid) stages; --from and a new topic rerun what they change."""
+    from studio import backend, writers_room
+    from studio.schemas.voice import DirectedScript
+
+    script = DirectedScript.model_validate_json((ROOT / "fixtures" / "airlines_v2" / "directed_script.json").read_text())
+    calls = {"room": 0, "backend": 0}
+
+    def room(*a, **k):
+        calls["room"] += 1
+        return writers_room.RoomResult("v-0001", script, [])
+
+    def be(*a, **k):
+        calls["backend"] += 1
+        return {"qc_passed": True, "qc_issues": []}
+
+    monkeypatch.setattr(writers_room, "run", room)
+    monkeypatch.setattr(backend, "run", be)
+    bible = ROOT / "fixtures" / "channel_business.json"
+    quiet = dict(llm=object(), say=lambda *_: None)
+    s = mk.make("topic", bible, tmp_path, **quiet)
+    assert s["status"] == "LOCKED" and calls == {"room": 1, "backend": 1}
+    assert (tmp_path / "STATUS.md").read_text().startswith("# STATUS: LOCKED")
+    assert mk.make("topic", bible, tmp_path, **quiet)["status"] == "LOCKED" and calls == {"room": 1, "backend": 1}
+    mk.make("topic", bible, tmp_path, from_stage="backend", **quiet)
+    assert calls == {"room": 1, "backend": 2}
+    mk.make("another topic", bible, tmp_path, **quiet)
+    assert calls == {"room": 2, "backend": 2}  # the room reran; it wrote the same script, so the back end is cached
+
+
+def test_make_needs_repair_when_final_qc_fails_but_still_makes_thumbnails(tmp_path, monkeypatch):
+    from studio import backend, writers_room
+    from studio.schemas.voice import DirectedScript
+
+    script = DirectedScript.model_validate_json((ROOT / "fixtures" / "airlines_v2" / "directed_script.json").read_text())
+    monkeypatch.setattr(writers_room, "run", lambda *a, **k: writers_room.RoomResult("v-0001", script, []))
+    monkeypatch.setattr(backend, "run", lambda *a, **k: {"qc_passed": False, "qc_issues": [
+        {"severity": "major", "check": "dead_air", "message": "2.1 s of black"}]})
+    s = mk.make("topic", ROOT / "fixtures" / "channel_business.json", tmp_path, llm=object(), say=lambda *_: None)
+    assert s["status"] == "NEEDS_REPAIR" and any("dead_air" in r for r in s["reasons"])
+    assert s["thumbnails"] == [] and s["backend"]["qc_passed"] is False
+
+
+def test_python_m_studio_make_is_the_orchestrated_make(tmp_path, monkeypatch, capsys):
+    from studio import __main__ as cli
+    from studio import writers_room
+
+    monkeypatch.setattr(writers_room, "run", lambda *a, **k: writers_room.RoomResult("v-0001", None, [], "research: x"))
+    monkeypatch.setattr("sys.argv", ["studio", "make", "a topic", "--bible", str(ROOT / "fixtures" / "channel_business.json"),
+                                     "--out", str(tmp_path / "r")])
+    monkeypatch.setattr("studio.llm.make_llm", lambda *a, **k: object())
+    assert cli.main() == 3  # NEEDS_REPAIR: the room stopped
+    assert json.loads(capsys.readouterr().out)["stopped_at"] == "research: x"

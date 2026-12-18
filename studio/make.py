@@ -7,9 +7,12 @@ made from the video's own best licensed pictures.
 
     --plan-only    stop before the render (script, voice, shot list, sourcing, plan): minutes, cents
     --topic-file   read the topic / research notes from a file instead
+    --from STAGE   rerun room | backend | thumbnails | review and everything after it
 
+It runs on the one orchestrator (studio.run; docs/RUN.md): <out> is the run directory, a rerun resumes it, and
+the exit code is the run's status (0 LOCKED/READY, 2 BLOCKED, 3 NEEDS_REPAIR, 4 BUDGET_EXHAUSTED).
 Outputs under <out>/videos/<id>/: directed_script.json, <id>.mp4, captions, contact sheets, QC report,
-thumbnails/ (one per picture, plus a sheet), make_summary.json. Every step's spend is in <out>/studio.db.
+thumbnails/ (one per picture, plus a sheet), make_summary.json; <out>/STATUS.md. Spend is in <out>/studio.db.
 """
 
 from __future__ import annotations
@@ -18,8 +21,10 @@ import argparse
 import json
 import logging
 import subprocess
+import sys
 from pathlib import Path
 
+from .cache import atomic_write_text
 from .ledger import RightsLedger, new_id
 from .schemas.channel import ChannelBible
 from .schemas.packaging import ThumbConcept
@@ -110,64 +115,61 @@ def brand_thumbnails(out: Path, vid: str, bible: ChannelBible, text: str, ledger
 
 
 def make(topic: str, bible_path: Path, out: Path, *, video_id: str = "v-0001", plan_only: bool = False,
-         budget_usd: float = 25.0, llm=None, script_engine: str | None = None) -> dict:
-    """script_engine: "story" (Story Engine v4, the default) or "legacy" (the script lab); env STUDIO_SCRIPT_ENGINE."""
-    import os
+         budget_usd: float = 25.0, llm=None, script_engine: str | None = None, from_stage: str | None = None,
+         say=print) -> dict:
+    """Topic to video and thumbnails through the orchestrator (studio.run.make_pipeline): room -> backend ->
+    thumbnails -> review. script_engine: "story" (Story Engine v4, the default) or "legacy" (the script lab);
+    env STUDIO_SCRIPT_ENGINE. A rerun on the same `out` resumes: finished stages are not redone (and not repaid).
+    Returns the make summary (also written to <out>/videos/<id>/make_summary.json, or <out>/make_summary.json
+    when the run stopped before the back end), with the run's `status` and `reasons`."""
+    from .run.contracts import BackendOut, RoomOut, ThumbsOut
+    from .run.make_pipeline import load_output, run_make
 
-    from . import backend, writers_room
-    from .costlog import CostLog
-    from .db import connect
-    from .llm import make_llm
-
-    out = out.resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    bible = ChannelBible.model_validate_json(bible_path.read_text())
-    llm = llm or make_llm(CostLog(connect(out / "studio.db")))
-    engine = script_engine or os.environ.get("STUDIO_SCRIPT_ENGINE", "story")
-    room = writers_room.run(llm, bible, topic, out=out, video_id=video_id, engine=engine)
-    summary: dict = {"video_id": video_id, "writers_room": {"stopped_at": room.stopped_at, "log": room.log}}
-    if room.script is None:
-        summary["stopped_at"] = room.stopped_at or "writers' room produced no script"
-        (out / "make_summary.json").write_text(json.dumps(summary, indent=2))
+    out = Path(out).resolve()
+    res, store = run_make(topic, bible_path, out, video_id=video_id, plan_only=plan_only, budget_usd=budget_usd,
+                          engine=script_engine, llm=llm, from_stage=from_stage, say=say)
+    room = load_output(store, "room", RoomOut)
+    summary: dict = {"video_id": video_id, "status": res.status, "reasons": res.reasons, "run": str(store.dir),
+                     "writers_room": {"stopped_at": room.stopped_at if room else None, "log": room.log if room else []}}
+    be = load_output(store, "backend", BackendOut)
+    if room is None or room.directed_script is None or be is None:
+        summary["stopped_at"] = (room.stopped_at if room and room.stopped_at else
+                                 f"{res.stage}: {'; '.join(res.reasons)[:500]}")
+        atomic_write_text(out / "make_summary.json", json.dumps(summary, indent=2, default=str))
         return summary
+    summary["backend"] = json.loads(be.summary.resolve(store.dir).read_text())
+    th = load_output(store, "thumbnails", ThumbsOut)
+    summary["thumbnails"] = json.loads(th.results.resolve(store.dir).read_text()) if th else []
+    summary["title"] = room.title
     vdir = out / "videos" / video_id
-    summary["backend"] = backend.run(vdir, bible_path, out, budget_usd=budget_usd, shotlist_mode="director",
-                                     plan_only=plan_only)
-    conn = connect(out / "studio.db")
-    from .store import ArtifactNotFound, ArtifactStore
-    try:
-        concept = ArtifactStore(conn, out).get(video_id, "packaging")
-    except ArtifactNotFound:
-        concept = None
-    text = getattr(concept, "thumbnail_text", "") or room.script.title
-    summary["thumbnails"] = brand_thumbnails(out, video_id, bible, text, RightsLedger(conn),
-                                             title=getattr(concept, "title", room.script.title))
-    summary["title"] = getattr(concept, "title", room.script.title)
-    vdir.mkdir(parents=True, exist_ok=True)
-    (vdir / "make_summary.json").write_text(json.dumps(summary, indent=2, default=str))
+    atomic_write_text(vdir / "make_summary.json", json.dumps(summary, indent=2, default=str))
     return summary
 
 
 def main(argv: list[str] | None = None) -> int:
     from .config import load_env
+    from .run.make_pipeline import MAKE_STAGES
     load_env()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("topic", nargs="?", default="", help="the topic, angle or research notes")
     ap.add_argument("--topic-file", type=Path)
     ap.add_argument("--bible", type=Path, required=True)
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True, help="the run directory (resumed when it exists)")
     ap.add_argument("--video-id", default="v-0001")
     ap.add_argument("--budget", type=float, default=25.0, help="media budget (US$) for the asset router")
     ap.add_argument("--plan-only", action="store_true")
+    ap.add_argument("--from", dest="from_stage", choices=MAKE_STAGES, help="rerun this stage and everything after it")
     a = ap.parse_args(argv)
     topic = a.topic_file.read_text() if a.topic_file else a.topic
     if not topic.strip():
         ap.error("give a topic or --topic-file")
     from .backend import setup_logging
+    from .run.contracts import EXIT
     setup_logging()
-    print(json.dumps(make(topic, a.bible, a.out, video_id=a.video_id, plan_only=a.plan_only, budget_usd=a.budget),
-                     indent=2, default=str))
-    return 0
+    s = make(topic, a.bible, a.out, video_id=a.video_id, plan_only=a.plan_only, budget_usd=a.budget,
+             from_stage=a.from_stage, say=lambda m: print(m, file=sys.stderr))
+    print(json.dumps(s, indent=2, default=str))
+    return EXIT.get(s["status"], 1)
 
 
 if __name__ == "__main__":

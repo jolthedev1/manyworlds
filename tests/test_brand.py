@@ -54,7 +54,7 @@ def test_build_plan_puts_the_bible_brand_on_the_plan(conn, tmp_path):
     from studio.agents.assets import AssetContext, produce_assets
     from studio.agents.router import route
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.ledger import RightsLedger
     from studio.providers.local import PlaceholderImageProvider, write_wav
     from studio.render import build_plan
@@ -162,7 +162,7 @@ def test_generated_stills_get_the_brand_finish_and_a_ledger_note(conn, tmp_path)
     from studio.agents.assets import AssetContext, produce_assets
     from studio.agents.router import route
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.ledger import RightsLedger
     from studio.providers.local import PlaceholderImageProvider
 

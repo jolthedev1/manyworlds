@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..costlog import CostLog
-from ..jobqueue import Job, JobQueue
+from ..run.jobqueue import Job, JobQueue
 from ..ledger import RightsLedger, new_id
 from ..parallax import render_parallax
 from ..providers.base import ImageProvider, VideoProvider
@@ -501,8 +501,9 @@ def _with_fallback(ctx: AssetContext, beat: Beat, job: dict) -> dict:
 
 
 def produce_assets(ctx: AssetContext, plan: RoutePlan, queue: JobQueue) -> ShotList:
-    for j in plan.jobs:
-        queue.enqueue(f"asset:{j.kind}", j.to_payload(), video_id=ctx.video_id, max_attempts=2)
+    kinds = sorted({f"asset:{j.kind}" for j in plan.jobs})
+    queue.abandon(video_id=ctx.video_id, kinds=kinds)  # a killed earlier attempt's jobs: not ours to run or count
+    mine = {queue.enqueue(f"asset:{j.kind}", j.to_payload(), video_id=ctx.video_id, max_attempts=2) for j in plan.jobs}
     results: dict[str, dict] = {}
 
     backdrops: dict[str, dict] = {}
@@ -521,7 +522,6 @@ def produce_assets(ctx: AssetContext, plan: RoutePlan, queue: JobQueue) -> ShotL
         (backdrops if job.payload["kind"] == "backdrop" else results)[beat.id] = r
         return {k: v for k, v in r.items() if k != "generation"}
 
-    kinds = sorted({f"asset:{j.kind}" for j in plan.jobs})
     ctx.deferring = ctx.defer_wait_s > 0 and ctx.sourcing is not None
     try:
         queue.run({k: handler for k in kinds})
@@ -535,7 +535,7 @@ def produce_assets(ctx: AssetContext, plan: RoutePlan, queue: JobQueue) -> ShotL
             beat = ctx.beat(payload["beat_id"])
             r = _with_fallback(ctx, beat, payload)
             (backdrops if payload["kind"] == "backdrop" else results)[beat.id] = r
-    dead = [d for d in queue.dead() if d["video_id"] == ctx.video_id]
+    dead = [d for d in queue.dead() if d["id"] in mine]
     if dead:
         raise RuntimeError(f"{len(dead)} asset jobs failed; first error:\n{dead[0]['error']}")
     out = ctx.shotlist.model_copy(deep=True)

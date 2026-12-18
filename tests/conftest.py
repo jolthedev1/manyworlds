@@ -5,7 +5,7 @@ import pytest
 from studio.db import connect
 from studio.schemas.shotlist import ShotList
 from studio.schemas.voice import Word, WordAlignment
-from studio.store import ArtifactStore
+from studio.run.artifacts import ArtifactStore
 
 
 @pytest.fixture

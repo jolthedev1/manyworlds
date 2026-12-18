@@ -91,7 +91,7 @@ def test_still_generation_records_brief_and_planned_model(tmp_path, conn):
     from studio.agents.assets import AssetContext, produce_assets
     from studio.agents.router import route
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.ledger import RightsLedger
     from studio.providers.local import PlaceholderImageProvider
     from .test_sourcing import BIBLE, mixed_shotlist

@@ -22,7 +22,7 @@ from studio import frames  # noqa: E402
 from studio.agents.final_qc import visual_changes, visual_shares  # noqa: E402
 from studio.db import connect  # noqa: E402
 from studio.schemas.shotlist import ShotType  # noqa: E402
-from studio.store import ArtifactStore  # noqa: E402
+from studio.run.artifacts import ArtifactStore  # noqa: E402
 
 
 def measure(run: Path, vid: str) -> dict:

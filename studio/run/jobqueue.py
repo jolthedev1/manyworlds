@@ -1,8 +1,10 @@
-"""A simple, durable job queue on SQLite.
+"""A small job queue on SQLite for the work inside one stage (formerly studio/jobqueue.py).
 
-Phase 0-1 runs every agent step as a job here. Jobs are claimed atomically, retried up
-to max_attempts, and dead-lettered after that (never silently dropped). The interface is
-small on purpose so it can be swapped for Temporal later.
+The back end's asset production runs each beat's asset job here: jobs are claimed atomically, retried up to
+max_attempts, and dead-lettered after that (never silently dropped). Stage-level resume is the orchestrator's;
+this queue only spreads a stage's jobs and keeps their errors. A stage that starts again first `abandon`s the
+jobs an earlier, killed attempt left queued or running, so they are neither claimed with stale payloads nor
+counted as this attempt's failures.
 """
 
 from __future__ import annotations
@@ -15,7 +17,7 @@ import traceback
 from dataclasses import dataclass
 from typing import Callable
 
-from .db import transaction
+from ..db import transaction
 
 
 @dataclass
@@ -72,6 +74,15 @@ class JobQueue:
             (status, error[-4000:], job.id),
         )
         return status
+
+    def abandon(self, *, video_id: str | None, kinds: list[str] | None = None) -> int:
+        """Retire jobs a killed earlier attempt left queued, running or dead (status 'abandoned')."""
+        q, args = "UPDATE jobs SET status='abandoned', updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE " \
+                  "status IN ('queued','running','dead') AND video_id IS ?", [video_id]
+        if kinds:
+            q += f" AND kind IN ({','.join('?' * len(kinds))})"
+            args += kinds
+        return self.conn.execute(q, args).rowcount
 
     def counts(self) -> dict[str, int]:
         return {r["status"]: r["n"] for r in self.conn.execute("SELECT status, COUNT(*) AS n FROM jobs GROUP BY status")}

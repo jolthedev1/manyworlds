@@ -1,9 +1,11 @@
-"""Versioned artifact store.
+"""Typed, versioned artifacts inside a stage (formerly studio/store.py; same files, same SQLite table).
 
-Every stage output is validated against its schema, written once as JSON under
-<root>/videos/<video_id>/<kind>/v<N>.json and indexed in SQLite with its hash and the
-versions of the artifacts it was made from. Nothing is overwritten; a send-back marks
-downstream versions superseded so the next run produces new ones.
+The orchestrator tracks a stage's output (stages/<name>/output.json); the `make` stages (writers' room, back end)
+also keep every schema-typed intermediate they produce here: each is validated against its contract in
+studio.schemas.ARTIFACT_TYPES, written once (atomically) as JSON under <root>/videos/<video_id>/<kind>/v<N>.json and
+indexed in the `artifacts` table of <root>/studio.db with its sha256 and the versions it was made from. Reads run
+the schema migrations (studio.schemas.migrations), so an artifact written by an older contract still loads. Nothing
+is overwritten; a rerun of a stage supersedes that stage's kinds so the next versions are the live ones.
 """
 
 from __future__ import annotations
@@ -16,15 +18,20 @@ from typing import TypeVar
 
 from pydantic import BaseModel
 
-from .db import transaction
-from .schemas import ARTIFACT_TYPES
-from .schemas.migrations import migrate
+from ..cache import atomic_write_text
+from ..db import transaction
+from ..schemas import ARTIFACT_TYPES
+from ..schemas.migrations import migrate
 
 M = TypeVar("M", bound=BaseModel)
 
 
 class ArtifactNotFound(KeyError):
     pass
+
+
+class ArtifactCorrupt(ValueError):
+    """The file on disk no longer matches the sha256 recorded when it was written."""
 
 
 class ArtifactStore:
@@ -59,7 +66,7 @@ class ArtifactStore:
             version = (row["v"] or 0) + 1
             path = self.root / "videos" / video_id / kind / f"v{version}.json"
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(body)
+            atomic_write_text(path, body)  # a kill or a full disk never leaves half a version
             self.conn.execute(
                 "INSERT INTO artifacts (video_id, kind, version, sha256, path, parent_versions, created_by, note)"
                 " VALUES (?,?,?,?,?,?,?,?)",
@@ -82,7 +89,7 @@ class ArtifactStore:
             raise ArtifactNotFound(f"{video_id}/{kind}" + (f" v{version}" if version else ""))
         body = Path(row["path"]).read_text()
         if hashlib.sha256(body.encode()).hexdigest() != row["sha256"]:
-            raise ValueError(f"artifact {row['path']} was modified on disk")
+            raise ArtifactCorrupt(f"artifact {row['path']} was modified on disk")
         return ARTIFACT_TYPES[kind].model_validate(migrate(kind, json.loads(body)))
 
     def latest_version(self, video_id: str, kind: str) -> int | None:

@@ -418,7 +418,7 @@ def test_router_caps_ai_video_to_hero_beats_with_reasons():
 def test_fallback_chain_is_logged_with_reasons(tmp_path, conn):
     from studio.agents.assets import AssetContext, produce_assets
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.providers.local import PlaceholderImageProvider
     sl = mixed_shotlist(["stock", "stock"])
     sl.beats[1].shot.real_entity = True
@@ -847,7 +847,7 @@ def test_a_beat_that_lost_its_picture_to_a_cooldown_is_retried_after_the_others(
     import studio.agents.assets as assets_mod
     from studio.agents.assets import AssetContext, produce_assets
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.providers.local import PlaceholderImageProvider
     from studio.sourcing.http import HttpError
     sl = mixed_shotlist(["stock", "stock"])
@@ -886,7 +886,7 @@ def test_a_beat_that_lost_its_picture_to_a_cooldown_is_retried_after_the_others(
 def test_without_deferral_a_cooldown_failure_falls_back_as_before(tmp_path, conn):
     from studio.agents.assets import AssetContext, produce_assets
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.providers.local import PlaceholderImageProvider
     from studio.sourcing.http import HttpError
     sl = mixed_shotlist(["stock"])
@@ -943,7 +943,7 @@ def test_with_no_image_model_a_generated_beat_gets_real_stock_not_a_stand_in(tmp
     channels use stock for those lines, so stock is tried first."""
     from studio.agents.assets import AssetContext, produce_assets
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.providers.local import PlaceholderImageProvider
     sl = mixed_shotlist(["ai_still"])
     b = sl.beats[0]

@@ -5,11 +5,9 @@ import pytest
 from pydantic import ValidationError
 
 from studio.agents.router import route
-from studio.jobqueue import JobQueue
+from studio.run.jobqueue import JobQueue
 from studio.ledger import RenderBlocked, RightsLedger, new_id
-from studio.pipeline import TooManySendBacks, VideoStateMachine
 from studio.schemas.ledger import LedgerEntry
-from studio.schemas.qc import Stage
 from studio.schemas.shotlist import Shot, ShotList
 from studio.text import SpanCursor, tokens
 
@@ -119,33 +117,29 @@ def test_queue_retries_then_dead_letters(conn):
     assert "boom" in q.dead()[0]["error"]
 
 
-def test_state_machine_send_back_caps(conn, store):
-    sm = VideoStateMachine(conn, store)
-    sm.create("v1", "c", start=Stage.voice)
-    sm.advance("v1", Stage.voice)
-    with pytest.raises(ValueError):
-        sm.advance("v1", Stage.voice)
+def test_store_detects_an_artifact_edited_on_disk(store):
+    from studio.run.artifacts import ArtifactCorrupt
     store.put("v1", "shot_list", make_shotlist(), created_by="t")
-    sm.send_back("v1", Stage.voice, "mispronounced", by="qc")
-    assert store.latest_version("v1", "shot_list") is None
-    for _ in range(2):
-        sm.send_back("v1", Stage.voice, "again", by="qc")
-    with pytest.raises(TooManySendBacks):
-        sm.send_back("v1", Stage.voice, "fourth", by="qc")
-    assert sm.state("v1")["status"] == "escalated"
+    f = Path(store.history("v1", "shot_list")[0]["path"])
+    f.write_text(f.read_text().replace('"b0"', '"bX"'))
+    with pytest.raises(ArtifactCorrupt):
+        store.get("v1", "shot_list")
+    assert not list(f.parent.glob(".*.tmp"))  # written atomically: no temp file left behind
 
 
-def test_state_machine_start_is_idempotent_and_never_escalates(conn, store):
-    sm = VideoStateMachine(conn, store)
-    assert sm.start("v1", "c", Stage.voice) is False
-    sm.advance("v1", Stage.voice)
-    store.put("v1", "shot_list", make_shotlist(), created_by="t")
-    for _ in range(5):  # reruns are not QC send-backs: no cap, no escalation
-        assert sm.start("v1", "c", Stage.voice) is True
-    st = sm.state("v1")
-    assert st["stage"] == Stage.voice and st["status"] == "ready"
-    assert store.latest_version("v1", "shot_list") is None
-    assert [e["event"] for e in st["history"]].count("restarted") == 5
+def test_queue_abandons_a_killed_attempts_jobs(conn):
+    """A stage killed mid-queue leaves jobs running/queued; the next attempt retires them before enqueueing."""
+    q = JobQueue(conn)
+    stale = q.enqueue("asset:x", {"n": 0}, video_id="v1")
+    q.claim()  # 'running' forever: its worker died
+    q.enqueue("asset:x", {"n": 1}, video_id="v1")
+    q.enqueue("asset:x", {"n": 2}, video_id="v2")  # another video's job is not touched
+    assert q.abandon(video_id="v1", kinds=["asset:x"]) == 2
+    fresh = q.enqueue("asset:x", {"n": 3}, video_id="v1")
+    seen = []
+    q.run({"asset:x": lambda j: seen.append(j.id)})
+    assert stale not in seen and fresh in seen and len(seen) == 2
+    assert q.counts() == {"abandoned": 2, "done": 2}
 
 
 def test_router_downgrades_i2v_and_keeps_real_entities_licensed():

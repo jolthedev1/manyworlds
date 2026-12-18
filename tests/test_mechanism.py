@@ -138,7 +138,7 @@ def test_build_plan_renders_the_clip_into_the_stage(conn, tmp_path, monkeypatch)
     from studio.agents.assets import AssetContext, produce_assets
     from studio.agents.router import route
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.ledger import RightsLedger
     from studio.providers.local import PlaceholderImageProvider, write_wav
     from studio.render import build_plan

@@ -208,7 +208,7 @@ def test_image_direction_uses_the_active_adapter(tmp_path, conn):
     from studio.art.brief import ImageBrief
     from studio.art.prompts import compile_request
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.ledger import RightsLedger
     from studio.providers.local import PlaceholderImageProvider
 

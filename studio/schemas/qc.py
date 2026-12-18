@@ -25,8 +25,6 @@ class Stage(str, Enum):
     publish = "publish"
 
 
-STAGE_ORDER = list(Stage)
-
 
 class Severity(str, Enum):
     blocker = "blocker"

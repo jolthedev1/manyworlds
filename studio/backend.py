@@ -28,21 +28,21 @@ from .audio import mix
 from .costlog import CostLog
 from .db import connect
 from .generated_library import GeneratedLibrary
-from .jobqueue import JobQueue
+from .run.jobqueue import JobQueue
 from .ledger import RightsLedger
-from .pipeline import VideoStateMachine
 from .providers import image_provider, tts_provider, video_provider
 from .render import RENDERER, build_plan, clean_srt, render, run_stage_id
 from .schemas.channel import ChannelBible
-from .schemas.qc import Stage
 from .schemas.shotlist import ShotList
 from .schemas.voice import DirectedScript
 from .sourcing.library import MediaLibrary
 from .sound import plan_sound, render_sound
-from .store import ArtifactStore
+from .run.artifacts import ArtifactStore
 from .text import SpanCursor, norm, tokens
 
 ROOT = Path(__file__).resolve().parent.parent
+# The artifact kinds the back end writes (studio.run.artifacts); a rerun supersedes them.
+BACKEND_KINDS = ["directed_script", "alignment", "shot_list", "render_plan", "qc_report", "review"]
 
 
 def _word_in(toks: list[str], start: int, end: int, on: str, what: str) -> int:
@@ -166,12 +166,12 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     out.mkdir(parents=True, exist_ok=True)
     conn = connect(out / "studio.db")
     store, ledger, costs = ArtifactStore(conn, out), RightsLedger(conn), CostLog(conn)
-    queue, sm = JobQueue(conn), VideoStateMachine(conn, store)
+    queue = JobQueue(conn)
     bible = ChannelBible.model_validate_json(bible_path.read_text())
     script = DirectedScript.model_validate_json((fixture / "directed_script.json").read_text())
     vid = script.video_id
     work = out / "videos" / vid / "work"
-    sm.start(vid, bible.id, Stage.voice, by="backend")  # a rerun starts the voice stage again
+    store.supersede(vid, BACKEND_KINDS)  # a rerun makes new versions of everything from the voice on
     store.put(vid, "channel_bible", bible, created_by="fixture")
     store.put(vid, "directed_script", script, created_by="fixture")
 
@@ -186,7 +186,6 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     (work / "words.json").write_text(voice.alignment.model_dump_json(indent=1))
     if not voice.qc.passed:
         raise RuntimeError(f"voice QC failed: {voice.qc.issues}")
-    sm.advance(vid, Stage.voice)
     timings["voice"] = time.time() - t
 
     # Shot list
@@ -220,7 +219,6 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     sl, edit_decisions = realize(sl)  # fills only what the director left unset
     sl = sl.resolve_timing(voice.alignment)  # J/L offsets move the cuts
     v_sl = store.put(vid, "shot_list", sl, created_by=by, parents={"alignment": store.latest_version(vid, "alignment")})
-    sm.advance(vid, Stage.shot_list, note=f"{by}; edit grammar made {len(edit_decisions)} decisions")
     timings["shot_list"] = time.time() - t
 
     # Asset plan
@@ -228,7 +226,6 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     plan = route(sl, budget_usd=budget_usd, still_usd=images.estimate_usd(1920, 1080),
                  i2v_usd_per_s=video.estimate_usd(1) if video else 0.0, i2v_available=video is not None,
                  max_i2v_beats=bible.source_mix.ai_video_max_beats, max_i2v_usd=bible.source_mix.ai_video_max_usd)
-    sm.advance(vid, Stage.asset_plan, note=f"est ${plan.est_total_usd:.2f}; downgraded {plan.downgraded}")
 
     # Assets
     t = time.time()
@@ -283,7 +280,6 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
                 sh["by_source"], ", ".join(f"{k} x{n}" for k, n in sh.get("misses", {}).items()) or "-", sh["sheet"])
     v_assets = store.put(vid, "shot_list", sl_assets, created_by="asset_production", parents={"shot_list": v_sl},
                          note="assets filled")
-    sm.advance(vid, Stage.assets)
     timings["assets"] = time.time() - t
 
     # Sound design + mix + render
@@ -324,7 +320,6 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
                 "timings_s": {k: round(v, 1) for k, v in timings.items()}}
     video_out = out / "videos" / vid / f"{vid}.mp4"
     render(rplan, video_out, public_dir=public, plan_path=work / "render_plan.json")
-    sm.advance(vid, Stage.render)
     timings["render"] = time.time() - t
 
     # Final QC (vision judges only with credentials)
@@ -337,8 +332,6 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     report = final_qc(video_out, sl_assets, voice.alignment, bible, ledger, script=script, llm=llm,
                       workdir=work / "qc", library=library, figures=figs)
     store.put(vid, "qc_report", report, created_by="final_qc")
-    if report.passed:
-        sm.advance(vid, Stage.final_qc)
     sheet = contact_sheet(video_out, out / "videos" / vid / "contact_sheet.jpg")
     beat_sheet = contact_sheet(video_out, out / "videos" / vid / "contact_sheet_beats.jpg",
                                at=[b.start + 0.6 * b.duration for b in sl_assets.beats][:24])
@@ -390,7 +383,7 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
                      "outcomes": [o.to_json() for o in agent.outcomes] if agent else []},
         "ledger": [e.model_dump(mode="json") for e in ledger.for_video(vid)],
         "asset_log": ctx.log, "timings_s": {k: round(v, 1) for k, v in timings.items()},
-        "state": sm.state(vid)["stage"].value,
+        "state": "review" if report.passed else "final_qc",  # the next step: a person's review, or fixes
         "final_types": {b.id: b.shot.type.value + (f"/{b.shot.graphic.component.value}" if b.shot.graphic else "")
                         + ("+backdrop" if b.backdrop_asset.uri else "") for b in sl_assets.beats},
     }

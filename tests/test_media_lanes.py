@@ -121,7 +121,7 @@ def test_brokered_footage_is_cut_into_its_beat_with_its_licence(tmp_path, ledger
     from studio.agents.assets import AssetContext, produce_assets
     from studio.agents.router import route
     from studio.costlog import CostLog
-    from studio.jobqueue import JobQueue
+    from studio.run.jobqueue import JobQueue
     from studio.providers.local import PlaceholderImageProvider
     from tests.test_sourcing import BIBLE, mixed_shotlist
     sl = mixed_shotlist(["stock", "motion_graphic"])
