@@ -644,6 +644,8 @@ def ink_share(img: np.ndarray) -> float:
 CARD_COMPONENTS = {"big_number", "title_card", "quote", "number_callout", "lower_third", "ticker", "hero_number"}
 # v2.5 Stage scenes place objects (portraits, prints, a quote, a name wall, a plate) on the stage: they are not
 # charts, so the chart-body fill rule does not apply; their labels are the stage's tracked caps (chrome class).
+# Stage CHARTS (bar_chart, comparison drawn on the stage) are not in this set: the fill, sliver and skinny-bar rules
+# apply to them against the stage ground (D2). Type size on every component is layout_qc's job (T1).
 STAGE_OBJECT_SCENES = {"portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall", "illustration_plate",
                        "money_pipe", "spine_diagram"}
 BODY_MIN = 0.25         # chart body (title, kicker and source line removed) must cover >= 25% of the frame
@@ -652,6 +654,8 @@ TEXT_MAJOR_PX = 30      # essential text: OCR box height at 1080p (glyph cap hei
 TEXT_MINOR_PX = 34
 CHROME_MIN_PX = 24      # kicker and source lines
 BAR_RATIO_MIN = 0.40    # bar thickness / bar pitch
+BAR_AREA_MIN = 0.25     # D2: the bars' joint box over the frame (a 2-3 bar "versus" chart should fill it)
+SLIVER_RATIO = 0.12     # D2: a bar shorter than this share of the longest reads as a sliver, not a value
 
 
 def chrome_lines(lines, H: int):
@@ -743,6 +747,8 @@ def find_bars(img: np.ndarray, m: np.ndarray, scale: float) -> list[tuple[int, i
             continue
         if w * h > 0.5 * W * H:  # a full panel, not a bar
             continue
+        if x <= 1 or y <= 1 or x + w >= W - 1 or y + h >= H - 1:  # frame edges, vignette bands: not a bar
+            continue
         px = lab[y:y + h, x:x + w][mb[y:y + h, x:x + w] > 0]
         if len(px) > 4000:
             px = px[:: len(px) // 4000]
@@ -827,6 +833,28 @@ def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding
             geo = None
     else:
         geo = None
+    if comp in ("bar_chart", "comparison") and metrics.get("bars"):
+        # D2 (Stage charts included): bars that fill too little of the frame, and slivers
+        bars = metrics["bars"]
+        H, W = 1080 / metrics["scale"], 1920 / metrics["scale"]
+        x0, y0 = min(b[0] for b in bars), min(b[1] for b in bars)
+        x1, y1 = max(b[0] + b[2] for b in bars), max(b[1] + b[3] for b in bars)
+        area = (x1 - x0) * (y1 - y0) / float(W * H)
+        want_n = len(props.get("bars") or []) if comp == "bar_chart" else 2
+        if area < BAR_AREA_MIN and len(bars) <= max(3, want_n):
+            out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the bars fill {area:.0%} of the frame",
+                               "a 2-3 value comparison is a 'versus': horizontal bars from a zero line, >= 120px thick, "
+                               "values >= 96px, filling >= 60% of the safe area (or a true-scale comparison)", "major",
+                               bid, {"bar_area": round(area, 3)}))
+        g2 = bar_geometry(bars)
+        if g2 and len(bars) >= 2:
+            along = [b[2] if g2["orientation"] == "horizontal" else b[3] for b in bars]
+            if min(along) < SLIVER_RATIO * max(along):
+                out.append(Finding("skinny_bars", t, f"{bid} ({comp}): the smallest bar is {min(along) * metrics['scale']:.0f}px "
+                                   f"against {max(along) * metrics['scale']:.0f}px: a sliver the eye cannot read as a value",
+                                   "label the small value in large type at the bar, give it a minimum stub, or show the "
+                                   "two magnitudes as a true-scale comparison", "major", bid,
+                                   {"min_px": min(along), "max_px": max(along)}))
     if geo and geo["ratio"] < BAR_RATIO_MIN:
         out.append(Finding("skinny_bars", t, f"{bid}: bars are {geo['thickness'] * metrics['scale']:.0f}px thick on a "
                            f"{geo['pitch'] * metrics['scale']:.0f}px pitch ({geo['ratio']:.0%})",
@@ -1003,11 +1031,18 @@ GENERATED_KINDS = {"wan", "ai_video", "generated", "kling", "veo"}
 
 def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: dict[str, str] | None = None, *,
               words_json: Path | None = None, public_dir: Path | None = None, callbacks=(), ocr: bool = True,
+              pixels: bool = True, plan_lint: bool = True, layout_json: Path | None = None, stats: dict | None = None,
               log=None) -> list[Finding]:
     """All deterministic checks. kinds maps beat id -> editorial kind (graphic/evidence/print/wan/punch...)
     when the plan alone can't tell; otherwise sidecars next to rendered clips (public/v/<id>.json) are
     read. public_dir defaults to <plan dir>/public. ocr=False skips the OCR checks (captions, legibility,
-    number sync) for a fast pass."""
+    number sync) for a fast pass.
+
+    v2.9: plan_lint adds the pre-render plan checks (variety budgets, hold caps, text repeats, term sync, figure
+    spoilers, palette; studio.editorial.plan_lint); pixels adds the sampled pixel checks (darkspace, static holds,
+    monotony, unchanged diagrams, off-palette colour; studio.editorial.pixel_qc); layout_json applies the type
+    floor, caption collision and hierarchy rules to a renderer layout sidecar (studio.editorial.layout_qc).
+    `stats`, when given, is filled with the variety and pixel statistics."""
     import cv2
 
     from ..agents.visual_qc import dhash
@@ -1105,8 +1140,8 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         for job in want[idx]:
             if job[0] in ("entry", "settled"):
                 res.setdefault("ink", ink_share(cv2.resize(img, (640, int(640 * H / W)))))
-            elif job[0] == "layout" and ocr:
-                lines = ocr_lines(img)
+            elif job[0] == "layout":
+                lines = ocr_lines(img) if ocr else []
                 res["layout"] = (lines, layout_metrics(img, lines,
                                                        component=next(x for x in gbeats if x["id"] == job[1])["graphic"].get("component", "")))
             elif job[0] == "caption":
@@ -1160,6 +1195,23 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
                 lag = next((dt for dt, f in checks if number_matches(sp, screen_numbers(got[f].get("numtext", "")))), None)
                 seen[(b["id"], sp.start)] = lag
         out += number_sync(npairs, fps, seen)
+
+    if plan_lint:
+        from .plan_lint import lint
+        found, vstats = lint(plan, words, sidecars)
+        out += found
+        if stats is not None:
+            stats["variety"] = vstats
+    if pixels:
+        from .pixel_qc import check_pixels
+        say("pixel samples")
+        found, pstats = check_pixels(plan, video, sidecars=sidecars, log=say)
+        out += found
+        if stats is not None:
+            stats["pixels"] = pstats
+    if layout_json is not None:
+        from .layout_qc import layout_findings
+        out += layout_findings(plan, json.loads(Path(layout_json).read_text()), words)
     return sorted(out, key=lambda f: (SEVERITY_RANK.get(f.severity, 3), f.at))
 
 
