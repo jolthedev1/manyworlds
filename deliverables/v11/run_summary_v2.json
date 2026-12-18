@@ -1,8 +1,8 @@
 {
-  "video": "/home/user/studio/runs/airlines_v2/videos/biz-0001/biz-0001.mp4",
-  "contact_sheet": "/home/user/studio/runs/airlines_v2/videos/biz-0001/contact_sheet.jpg",
-  "contact_sheet_beats": "/home/user/studio/runs/airlines_v2/videos/biz-0001/contact_sheet_beats.jpg",
-  "captions_srt": "/home/user/studio/runs/airlines_v2/videos/biz-0001/captions.srt",
+  "video": "runs/airlines_v2/videos/biz-0001/biz-0001.mp4",
+  "contact_sheet": "runs/airlines_v2/videos/biz-0001/contact_sheet.jpg",
+  "contact_sheet_beats": "runs/airlines_v2/videos/biz-0001/contact_sheet_beats.jpg",
+  "captions_srt": "runs/airlines_v2/videos/biz-0001/captions.srt",
   "duration_s": 86.58,
   "beats": 31,
   "voice": {

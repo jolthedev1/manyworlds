@@ -4,7 +4,8 @@ STUDIO_SOURCING_HTTP = live (default) | record (live, and save every response) |
 STUDIO_SOURCING_CASSETTES = directory of recorded responses (default fixtures/sourcing/cassettes)
 
 Keys never reach a cassette: request keys are built from the URL and the params minus any
-param named in SECRET_PARAMS, and headers are not part of the key.
+param named in SECRET_PARAMS, and headers are not part of the key. Email addresses in recorded JSON
+(archive.org uploader metadata, descriptions) are replaced with REDACTED_EMAIL: cassettes are committed.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import ssl
 import threading
 import time
@@ -24,6 +26,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SECRET_PARAMS = {"key", "api_key", "apikey", "token", "access_token", "hmac", "expires"}  # signed params vary per call
+REDACTED_EMAIL = "redacted@example.invalid"
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 USER_AGENT = "studio-sourcing/0.2 (automated media research; python-urllib)"
 # hosts that ask automated clients to go slowly (Wikimedia: serial requests, robot policy w.wiki/4wJS)
 HOST_INTERVAL = {"wikimedia.org": 1.0, "wikipedia.org": 1.0, "loc.gov": 1.0, "openverse.org": 2.0}
@@ -305,6 +309,17 @@ def _outage(e: HttpError) -> bool:
     return "asked us to wait" not in m and "host asks to wait" not in m
 
 
+
+def scrub_emails(data):
+    """A copy of decoded JSON with every email address in a string replaced (for committed recordings)."""
+    if isinstance(data, str):
+        return EMAIL.sub(REDACTED_EMAIL, data) if "@" in data else data
+    if isinstance(data, list):
+        return [scrub_emails(x) for x in data]
+    if isinstance(data, dict):
+        return {k: scrub_emails(v) for k, v in data.items()}
+    return data
+
 class CassetteHttp:
     """record: live + save; replay: only what was saved (CassetteMiss otherwise);
     cache: replay what was saved, go live (and save) only on a miss."""
@@ -326,7 +341,7 @@ class CassetteHttp:
                 raise CassetteMiss(f"no recording for {url.split('?')[0]} {params or ''}")
             return json.loads(p.read_text())
         data = self.live.get_json(url, params, headers)
-        text = json.dumps(data, indent=1)
+        text = json.dumps(scrub_emails(data), indent=1)
         if len(text) <= 5_000_000:  # never write a truncated (unparseable) recording
             p.write_text(text)
         return data
@@ -354,15 +369,19 @@ class CachedHttp:
     library keeps what was chosen). Keys exclude secret params, as cassettes do."""
 
     def __init__(self, live: LiveHttp, root: Path, ttl_days: float = 7.0):
+        from ..cache import cache
         self.live, self.root, self.ttl = live, Path(root), ttl_days * 86400
-        self.root.mkdir(parents=True, exist_ok=True)
+        # the shared content cache (kind "http"): atomic writes, TTL from the write, LRU size cap
+        self.store = cache("http", ttl_s=self.ttl, root=self.root)
+        self.store.ttl = self.ttl
         self.hits = self.misses = 0
 
     def get_json(self, url, params=None, headers=None):
-        p = self.root / f"{urllib.parse.urlparse(url).hostname}-{request_key(url, params)}.json"
-        if p.exists() and time.time() - p.stat().st_mtime < self.ttl:
+        name = f"{urllib.parse.urlparse(url).hostname}-{request_key(url, params)}"
+        raw = self.store.get_bytes(name, ".json")
+        if raw is not None:
             try:
-                data = json.loads(p.read_text())
+                data = json.loads(raw)
                 self.hits += 1
                 return data
             except ValueError:
@@ -371,9 +390,7 @@ class CachedHttp:
         data = self.live.get_json(url, params, headers)
         text = json.dumps(data)
         if len(text) <= 5_000_000:
-            tmp = p.with_suffix(f".{threading.get_ident()}.tmp")
-            tmp.write_text(text)
-            tmp.replace(p)  # atomic: a parallel reader never sees half a file
+            self.store.put_bytes(name, text.encode(), ".json")  # atomic: a parallel reader never sees half a file
         return data
 
     def get_bytes(self, url, headers=None, max_bytes=200_000_000):

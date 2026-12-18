@@ -3,11 +3,11 @@ import {bundle} from '@remotion/bundler';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {findBrowser} from './browser.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const BROWSER =
-  process.env.REMOTION_BROWSER ??
-  '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+// REMOTION_BROWSER overrides; otherwise a local headless shell or Chrome is found (scripts/browser.mjs).
+export const BROWSER = findBrowser() ?? undefined;
 
 export const KIT_COMPONENTS = [
   'title_card', 'big_number', 'bar_chart', 'line_chart', 'timeline',

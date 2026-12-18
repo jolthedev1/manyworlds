@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit",
     "render": "node render.mjs",
     "stills": "node stills.mjs",
-    "demo:assets": "/home/user/.venv/bin/python scripts/make_demo_assets.py && python3 scripts/make_demo_plan.py",
+    "demo:assets": "${PYTHON:-python3} scripts/make_demo_assets.py && python3 scripts/make_demo_plan.py",
     "demo:render": "node render.mjs public/demo/demo-plan.json out/demo.mp4 && node stills.mjs public/demo/demo-plan.json out/stills",
     "demo:render:v11": "node render.mjs public/demo/demo-plan-v11.json out/demo_v11.mp4 --concurrency 3 && node stills.mjs public/demo/demo-plan-v11.json out/stills_v11 && node stills.mjs public/demo/demo-plan-v11-vertical.json out/stills_v11_vertical"
   },

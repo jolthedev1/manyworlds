@@ -1,9 +1,9 @@
 import {Config} from '@remotion/cli/config';
+import {findBrowser} from './scripts/browser.mjs';
 
-// Never let Remotion download a browser: use the preinstalled headless shell.
-Config.setBrowserExecutable(
-  '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell',
-);
+// Use a local browser (REMOTION_BROWSER, a Playwright headless shell, or system Chrome) rather than downloading one.
+const browser = findBrowser();
+if (browser) Config.setBrowserExecutable(browser);
 Config.setVideoImageFormat('jpeg');
 Config.setConcurrency(3);
 Config.setEntryPoint('src/index.ts');

@@ -1,6 +1,6 @@
 {
-  "video": "/home/user/studio/runs/airlines/videos/biz-0001/biz-0001.mp4",
-  "contact_sheet": "/home/user/studio/runs/airlines/videos/biz-0001/contact_sheet.jpg",
+  "video": "runs/airlines/videos/biz-0001/biz-0001.mp4",
+  "contact_sheet": "runs/airlines/videos/biz-0001/contact_sheet.jpg",
   "duration_s": 67.94,
   "beats": 18,
   "qc_passed": true,

@@ -3,6 +3,15 @@ import pytest
 
 from studio import knowledge, notion_sync as ns
 
+KNOWLEDGE_DS, DECISIONS_DS = "test-knowledge-ds", "test-decisions-ds"
+
+
+@pytest.fixture(autouse=True)
+def _notion_sources(monkeypatch):
+    monkeypatch.delenv("STUDIO_NOTION_SOURCES", raising=False)
+    monkeypatch.setenv("STUDIO_NOTION_KNOWLEDGE_DS", KNOWLEDGE_DS)
+    monkeypatch.setenv("STUDIO_NOTION_DECISIONS_DS", DECISIONS_DS)
+
 
 def _page(rid, name, summary, evidence="Owner directive", state="Active", discipline="Editing", pid="p1"):
     rt = lambda s: {"type": "rich_text", "rich_text": [{"plain_text": s}]}
@@ -22,7 +31,7 @@ class FakeNotion:
         if self.fail:
             raise OSError("network down")
         if url.endswith("/query"):
-            db = "knowledge" if ns.SOURCES["knowledge"] in url else "decisions"
+            db = "knowledge" if KNOWLEDGE_DS in url else "decisions"
             return {"results": self.pages.get(db, []), "has_more": False}
         return {"id": "new-page"}
 
@@ -92,7 +101,7 @@ def test_contribute_never_overwrites_owner_directive_and_writes_when_enabled():
     out = ns.contribute(d2, transport=fake, existing=_existing(), write=True)
     assert out["written"] and out["page_id"] == "new-page"
     method, url, body = fake.calls[-1]
-    assert method == "POST" and body["parent"]["data_source_id"] == ns.SOURCES["knowledge"]
+    assert method == "POST" and body["parent"]["data_source_id"] == KNOWLEDGE_DS
     assert body["properties"]["State"]["select"]["name"] == "Needs review"
 
 
@@ -114,3 +123,16 @@ def test_brief_labels_evidence(tmp_path, monkeypatch):
                                                       "Reported", "Active", "Ideation")]}), cache=tmp_path)
     monkeypatch.setattr(knowledge, "ROOT", tmp_path)
     assert "[reported] Freeform development" in knowledge.brief("founder")
+
+
+def test_sources_come_from_the_environment_and_fail_clearly_when_unset(tmp_path, monkeypatch):
+    assert ns.sources() == {"knowledge": KNOWLEDGE_DS, "decisions": DECISIONS_DS}
+    monkeypatch.setenv("STUDIO_NOTION_SOURCES", "knowledge=a, decisions=b")
+    assert ns.sources() == {"knowledge": "a", "decisions": "b"}
+    for var in ("STUDIO_NOTION_SOURCES", "STUDIO_NOTION_KNOWLEDGE_DS", "STUDIO_NOTION_DECISIONS_DS"):
+        monkeypatch.delenv(var)
+    with pytest.raises(ns.NotionNotConfigured, match="STUDIO_NOTION_KNOWLEDGE_DS"):
+        ns.sources()
+    rep = ns.pull(transport=FakeNotion({}), cache=tmp_path)
+    assert not rep["ok"] and "NotionNotConfigured" in rep["error"]
+    assert ns.refresh_if_stale(max_age_h=0, transport=FakeNotion({}), cache=tmp_path) is None

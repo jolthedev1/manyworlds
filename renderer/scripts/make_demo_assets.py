@@ -1,6 +1,6 @@
 """Generate procedural demo images, a short clip and a music bed into public/demo.
 
-Usage: /home/user/.venv/bin/python scripts/make_demo_assets.py
+Usage: python3 scripts/make_demo_assets.py   (needs the studio's Python environment)
 Needs Pillow and ffmpeg on PATH. Deterministic (fixed seeds).
 """
 

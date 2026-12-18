@@ -36,9 +36,9 @@ Render settings:
 - **Public dir.** `--public` (default `./public`) is the folder that every beat `src`, kit
   `*_src` and audio `src` is relative to. The pipeline should point it at the folder where it
   staged the assets.
-- **Browser.** The renderer always uses the preinstalled headless shell:
-  `/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
-  Override it with `REMOTION_BROWSER=/path/to/chrome`. Remotion never downloads a browser.
+- **Browser.** `REMOTION_BROWSER=/path/to/chrome` picks the browser. Unset, `scripts/browser.mjs` uses the
+  newest Playwright headless shell under `PLAYWRIGHT_BROWSERS_PATH`, `/opt/pw-browsers` or
+  `~/.cache/ms-playwright`, then a system Chrome/Chromium. Only when none exists does Remotion use its own.
 - **Exit codes.** 0 on success, 1 on any failure (with a message on stderr), 2 on bad usage.
 - **Log noise.** Remotion may print a "differing memory amounts" warning inside containers. It
   is harmless.
@@ -68,7 +68,7 @@ Type-check with `npx tsc --noEmit`.
 ## Demo
 
 ```bash
-/home/user/.venv/bin/python scripts/make_demo_assets.py   # procedural images, a clip, a music bed
+python3 scripts/make_demo_assets.py   # procedural images, a clip, a music bed (npm run demo:assets honours $PYTHON)
 python3 scripts/make_demo_plan.py                          # public/demo/demo-plan.json
 node render.mjs public/demo/demo-plan.json out/demo.mp4
 node stills.mjs public/demo/demo-plan.json out/stills

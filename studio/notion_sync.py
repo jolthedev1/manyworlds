@@ -32,11 +32,12 @@ from studio import knowledge
 API = "https://api.notion.com/v1"
 VERSION = "2025-09-03"  # data-source API
 
-# Workspace "Manyworlds | Shared Intelligence". Override with STUDIO_NOTION_SOURCES="name=id,...".
-SOURCES = {
-    "knowledge": "434066a5-44b4-811d-9add-000b69c768f9",   # Knowledge library (MW-K-*)
-    "decisions": "434066a5-44b4-81a1-979e-000b49150ce9",   # Decisions & learnings (MW-D-*)
-}
+# The workspace's data-source IDs live in the environment, not in this public repo:
+#   STUDIO_NOTION_KNOWLEDGE_DS=<id>   Knowledge library (MW-K-*)
+#   STUDIO_NOTION_DECISIONS_DS=<id>   Decisions & learnings (MW-D-*)
+# or all at once with STUDIO_NOTION_SOURCES="knowledge=<id>,decisions=<id>". With none set, `sources()` raises
+# NotionNotConfigured, `pull` reports it, and `refresh_if_stale` skips the sync (Notion is never required).
+SOURCE_ENV = {"knowledge": "STUDIO_NOTION_KNOWLEDGE_DS", "decisions": "STUDIO_NOTION_DECISIONS_DS"}
 PREFIX = {"knowledge": "MW-K", "decisions": "MW-D"}
 
 CACHE = knowledge.ROOT / "notion"
@@ -82,11 +83,36 @@ def _http(method: str, url: str, body: dict | None) -> dict:
         return json.loads(r.read())
 
 
+class NotionNotConfigured(RuntimeError):
+    """No Notion data-source IDs in the environment."""
+
+
 def sources() -> dict[str, str]:
-    raw = os.environ.get("STUDIO_NOTION_SOURCES")
-    if not raw:
-        return dict(SOURCES)
-    return dict(kv.split("=", 1) for kv in raw.split(",") if "=" in kv)
+    """name -> data-source ID, from STUDIO_NOTION_SOURCES or the per-database STUDIO_NOTION_*_DS variables."""
+    raw = os.environ.get("STUDIO_NOTION_SOURCES", "").strip()
+    if raw:
+        out = {k.strip(): v.strip() for k, v in (kv.split("=", 1) for kv in raw.split(",") if "=" in kv)}
+    else:
+        out = {db: os.environ[var].strip() for db, var in SOURCE_ENV.items() if os.environ.get(var, "").strip()}
+    if not out:
+        raise NotionNotConfigured(
+            "Notion data sources are not configured: set " + " and ".join(SOURCE_ENV.values())
+            + ' (or STUDIO_NOTION_SOURCES="knowledge=<id>,decisions=<id>"); see .env.example')
+    return out
+
+
+def source_id(db: str) -> str:
+    ids = sources()
+    if db not in ids:
+        raise NotionNotConfigured(f"no Notion data source for {db!r}: set {SOURCE_ENV.get(db, 'STUDIO_NOTION_SOURCES')}")
+    return ids[db]
+
+
+def configured() -> bool:
+    try:
+        return bool(sources())
+    except NotionNotConfigured:
+        return False
 
 
 # ---------------------------------------------------------------- reading
@@ -159,7 +185,7 @@ class Record:
 
 
 def query(db: str, *, transport: Transport = _http) -> list[Record]:
-    ds = sources()[db]
+    ds = source_id(db)
     out, cursor = [], None
     while True:
         body = {"page_size": 100, **({"start_cursor": cursor} if cursor else {})}
@@ -212,7 +238,7 @@ def age_hours(cache: Path | None = None) -> float | None:
 
 def refresh_if_stale(max_age_h: float = MAX_AGE_H, **kw) -> dict | None:
     """Cheap guard for pipeline start. Disabled with STUDIO_NOTION_SYNC=0."""
-    if os.environ.get("STUDIO_NOTION_SYNC") == "0":
+    if os.environ.get("STUDIO_NOTION_SYNC") == "0" or not configured():
         return None
     a = age_hours(kw.get("cache"))
     if a is not None and a < max_age_h:
@@ -319,7 +345,7 @@ def contribute(draft: Draft, *, transport: Transport = _http, existing: list[Rec
         action = {"action": "create", "record_id": draft.record_id}
         if write:
             res = transport("POST", f"{API}/pages", {
-                "parent": {"type": "data_source_id", "data_source_id": sources()[draft.db]},
+                "parent": {"type": "data_source_id", "data_source_id": source_id(draft.db)},
                 "properties": draft.properties()})
             action["page_id"] = res.get("id", "")
     action["written"] = bool(write)
