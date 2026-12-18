@@ -100,11 +100,18 @@ class Topic(StageOutput):
 
 
 class AngleOut(StageOutput):
+    """The chosen angle, and since packaging-first (studio.run.promise) the package that sells it: the research
+    for the angle (`research`, a FactBase the story stage writes from), the ideation tournament's record
+    (`packaging`) and the winner's HookContract (`hook_contract`, studio.schemas.creative) the story must pay off.
+    The three default to None, so outputs saved before packaging still validate (and keep their keys)."""
     topic: str
     angle_id: str = ""
     title: str = ""
     brief: str = Field("", description="the brief the story stage writes to")
     decision: Artifact | None = None
+    hook_contract: dict | None = Field(None, description="the packaging contract (HookContract JSON) the story pays")
+    packaging: Artifact | None = Field(None, description="ideation.json: packages, tournament, go/no-go")
+    research: Artifact | None = Field(None, description="facts.json researched for this angle (a FactBase)")
 
 
 class StoryOut(StageOutput):

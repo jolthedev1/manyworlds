@@ -4,7 +4,9 @@
                        clocks and the mandatory strangest true detail; STORM-style perspectives ask the questions
     carry_through(...) the protagonist / angle survives this stage boundary, or the run goes back to the angle stage
     design(...)        one architecture under an entry-point constraint (lead model), repaired once from code checks
-    problems(...)      the architecture checked in code before anyone writes a word
+    problems(...)      the architecture checked in code before anyone writes a word (with a hook contract: the
+                       open shows the thumbnail's picture, or the design says which facts forbid it)
+    apply_contract(..) the contract's promise terms join the design's (code, not the model's memory)
     summary_md(...)    the design as a person (and a judge) reads it
 """
 
@@ -117,13 +119,24 @@ def carry_through(stage: str, protagonist: str, *, fs: FactSheet | None = None, 
     return out
 
 
+CONTRACT_RULES = """THE PACKAGING CONTRACT IS AN INPUT, like the facts. The viewer clicked on that title and that picture:
+- promise_terms must include the contract's words; the first sequence's opening scene pays the promise by the
+  contract's second mark.
+- The thumbnail picture is concrete: the first sequence (its scenes, beats or set piece) SHOWS its elements as the
+  record has them. Keep the object the viewer saw; do not trade it for an abstraction or an institution.
+- A fact from a secondary source, a press account or a later summary is NOT a reason to drop the picture: say it
+  with its attribution ("later accounts describe..."). Only a contradiction or a conflict in the record forbids it;
+  then write in `promise`: IMAGE FORBIDDEN: <fact ids> <why>, and open on the nearest true picture."""
+
+
 def design_prompt(entry: str, *, title: str, thumbnail: str, promise: str, brief: str, protagonist: str,
-                  words: tuple[int, int], wpm: int, series: str, past: str) -> str:
+                  words: tuple[int, int], wpm: int, series: str, past: str, contract: str = "") -> str:
     lo, hi = words
     mid = (lo + hi) // 2
+    pack = f"{contract}\n\n{CONTRACT_RULES}\n\n" if contract else ""
     return f"""DESIGN THE STORY.
 
-TITLE (the click's promise, an INPUT you must pay): "{title}"
+{pack}TITLE (the click's promise, an INPUT you must pay): "{title}"
 THUMBNAIL TEXT: {thumbnail or '(none)'}
 PROMISE: {promise or '(derive it from the title)'}
 SERIES / FORMAT: {series or 'flagship'}; {lo}-{hi} narrated words at {wpm} wpm (about {lo * 60 // wpm // 60}-{hi * 60 // wpm // 60 + 1} minutes); aim for {mid}.
@@ -164,8 +177,9 @@ Produce the architecture:
 Use only fact ids; invent nothing."""
 
 
-def problems(a: Architecture, fs: FactSheet, *, words: tuple[int, int], wpm: int, protagonist: str = "") -> list[str]:
-    out = []
+def problems(a: Architecture, fs: FactSheet, *, words: tuple[int, int], wpm: int, protagonist: str = "",
+             contract=None) -> list[str]:
+    out = contract_problems(a, contract, fs) if contract is not None else []
     lo, hi = words
     runtime = hi * 60 / wpm
     if not 5 <= len(a.sequences) <= 8:
@@ -262,6 +276,68 @@ def problems(a: Architecture, fs: FactSheet, *, words: tuple[int, int], wpm: int
             out.append(f"the thesis restates {ep['id']}'s")
     out += carry_through("architecture", protagonist, arch=a)
     return out
+
+
+# the record disagrees with itself: the only reasons a design may leave the thumbnail's picture out
+FORBIDS = ("CONFLICT", "CONTRADICT")
+
+
+def sayable(fs: FactSheet) -> list:
+    return [f for f in fs.facts.values() if not f.banned]
+
+
+def opening_text(a: Architecture) -> str:
+    """What the design puts in its first sequence: the scenes, beats, turn and set piece the open is written from."""
+    if not a.sequences:
+        return ""
+    q = a.sequences[0]
+    parts = [q.title, q.turn, *q.beats, *(f"{sc.when} {sc.where} {' '.join(sc.who)} {sc.action}" for sc in q.scenes)]
+    parts += [f"{sp.where} {sp.when} {sp.object} {sp.turn} {sp.visual}" for sp in a.set_pieces
+              if sp.sequence == q.id or sp.id == q.set_piece]
+    return "\n".join(parts)
+
+
+def contract_problems(a: Architecture, c, fs: FactSheet) -> list[str]:
+    """The design against the packaging contract (studio.ideation): the contract's promise terms are the design's,
+    and the first sequence shows the thumbnail picture's elements that the record has. The live salad-oil run's
+    architect turned the angle into an institution (the Exchange) and dropped the water-filled tanks because they
+    were 'only in secondary sources'; a secondary source is attribution, not a veto. A design may leave a picture
+    element out only by naming, in `promise`, the facts that CONFLICT with it (IMAGE FORBIDDEN: F..)."""
+    from ..ideation.contract import image_problems, image_terms
+    out = []
+    terms = {t.lower() for t in a.promise_terms}
+    miss = [t for t in c.promise_terms if t.lower() not in terms]
+    if miss:
+        out.append(f"contract: promise_terms leave out the package's words {miss}")
+    facts = sayable(fs)
+    img = image_terms(c, [f.text for f in facts])
+    gone = image_problems(c, opening_text(a), terms=img)
+    if not gone:
+        return out
+    from ..ideation.signals import stem
+    support = {t: [f for f in facts if stem(t) in f.text.lower().replace("-", " ")] for t in gone}
+    cited = set(re.findall(r"\bF\d+[A-Za-z]?\b", a.promise.split("IMAGE FORBIDDEN", 1)[1])) \
+        if "IMAGE FORBIDDEN" in a.promise else set()
+    for t in gone:
+        sup = support[t]
+        conflicted = [f.id for f in sup if f.effective.upper().startswith(FORBIDS)]
+        if cited and conflicted and set(conflicted) & cited:
+            continue   # the design names the contradiction that forbids it
+        ids = ", ".join(f"{f.id} {f.effective}" for f in sup[:3]) or "the research"
+        out.append(f"contract: the first sequence never shows the thumbnail's '{t}' ({ids} has it). The viewer "
+                   f"clicked on that picture: put it in Q1's opening scene, attributed if the source is secondary; "
+                   "only a conflicting fact may forbid it (write IMAGE FORBIDDEN: <ids> <why> in promise)")
+    return out
+
+
+def apply_contract(a: Architecture, c) -> Architecture:
+    """The contract's promise terms are added to the design's (code keeps the package's words, whatever the model
+    returned)."""
+    if c is None:
+        return a
+    have = [t for t in a.promise_terms if t.strip()]
+    add = [t for t in c.promise_terms if t.lower() not in {h.lower() for h in have}]
+    return a.model_copy(update={"promise_terms": have + add}) if add else a
 
 
 def summary_md(a: Architecture, *, full: bool = True) -> str:

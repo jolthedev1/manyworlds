@@ -5,7 +5,8 @@ contract stubs for the ones still being built.
 
 | stage     | today                                                         | contract (output)  |
 |-----------|---------------------------------------------------------------|--------------------|
-| angle     | script_engine.angle.AngleStage (or a brief in the overrides)   | AngleOut           |
+| angle     | script_engine.angle.AngleStage (or a brief in the overrides),  | AngleOut           |
+|           | then run.promise: research, packages, tournament, go / no-go  | (+ hook_contract)  |
 | story     | Story Engine v4 via run.story_v4.run_story (the default);     | StoryOut           |
 |           | script_engine.author.ScriptStage only with engine=script_engine|                    |
 | factcheck | the v4 engine's in-run gate for that exact text, else          | FactGateOut        |
@@ -62,15 +63,26 @@ class Angle(Stage):
     contract = "topic -> the chosen angle and the brief the story is written to"
 
     def run(self, ctx):
+        """The angle, then the package that sells it (run.promise): research for the chosen angle, packaged angles,
+        the ideation tournament and go / no-go; the winner's HookContract rides on AngleOut to the story stage.
+        `packaging: off` is the angle stage as it was; a `brief` override packages only through a given
+        `hook_contract` (a file from `python -m studio.ideation run`)."""
+        from . import promise
         if ctx.overrides.get("brief"):
-            return AngleOut(topic=ctx.topic, brief=str(ctx.overrides["brief"]), title=ctx.overrides.get("title", ""))
+            out = AngleOut(topic=ctx.topic, brief=str(ctx.overrides["brief"]), title=ctx.overrides.get("title", ""))
+            return promise.given(ctx, out, ctx.overrides["hook_contract"]) if ctx.overrides.get("hook_contract") else out
         from ..script_engine.angle import AngleStage, decision_brief
         roles, llm, search = _script_engine(ctx)
         d = AngleStage(llm, search, roles, ctx.ledger, ctx.work).run(ctx.topic)
         f = ctx.work / "angle.json"
         f.write_text(d.model_dump_json(indent=1))  # always this run's decision, never a stale one
-        return AngleOut(topic=ctx.topic, angle_id=d.chosen.id, title=d.chosen.title, brief=decision_brief(d),
-                        decision=ctx.artifact(f))
+        out = AngleOut(topic=ctx.topic, angle_id=d.chosen.id, title=d.chosen.title, brief=decision_brief(d),
+                       decision=ctx.artifact(f))
+        if ctx.overrides.get("hook_contract"):
+            return promise.given(ctx, out, ctx.overrides["hook_contract"])
+        if str(ctx.overrides.get("packaging") or "auto") == "off":
+            return out
+        return promise.package(ctx, out, d)
 
 
 # ---------------------------------------------------------------- story

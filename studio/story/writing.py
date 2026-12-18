@@ -44,7 +44,15 @@ def prefix(fs: FactSheet, material_json: str, arch: Architecture | None) -> str:
 
 # ---------------------------------------------------------------- hooks (verbalized sampling)
 
-def hooks(client, model: str, n: int, pre: str, *, title: str, thumbnail: str, arch: Architecture, agent: str) -> Hooks:
+def _pack(contract: str) -> str:
+    """The packaging contract block (studio.ideation.contract.brief_block) after a moment prompt; '' without one,
+    so a run with no contract sends the same prompt as before."""
+    return (f"\n\n{contract}\nEvery version shows the thumbnail's picture and says the contract's words inside "
+            "the contract's seconds.") if contract else ""
+
+
+def hooks(client, model: str, n: int, pre: str, *, title: str, thumbnail: str, arch: Architecture, agent: str,
+          contract: str = "") -> Hooks:
     lenses = "\n".join(f"- {x}" for x in HOOK_LENSES)
     em = "\n".join(f"- not before {T.mmss(e.not_before_s)}: {e.what} (words: {', '.join(e.anchor_terms)})" for e in arch.embargo)
     prompt = f"""Write {n} different OPENINGS (the first 15-20 seconds, at most 55 spoken words each) for the video titled
@@ -64,7 +72,7 @@ least three must be low-probability (<0.10): the openings you would usually not 
 
 The EMBARGO (the open may promise these, never explain them):
 {em}
-Numbers in words. No cliches, no "in this video", no rhetorical "what if". Cite nothing; the facts are in the sheet."""
+Numbers in words. No cliches, no "in this video", no rhetorical "what if". Cite nothing; the facts are in the sheet.""" + _pack(contract)
     return client.call(agent=agent, model=model, schema=Hooks, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
                        effort="low", max_tokens=6000, temperature=1.0, reserve=0.03)
 
@@ -88,6 +96,23 @@ def hook_problems(text: str, arch: Architecture, fs: FactSheet) -> list[str]:
     for mv in load_corpus().get("signature_moves", []):
         if re.search(mv["regex"], text):
             out.append(f"signature move {mv['id']}")
+    return out
+
+
+def contract_problems(text: str, contract, facts=(), *, image: bool = True) -> list[str]:
+    """A hook or an open against the packaging contract (studio.schemas.creative.HookContract): the promise terms
+    said and something of the thumbnail / payoff facts shown inside payoff_by_s (ideation.contract.hook_problems),
+    and with `image`, the thumbnail picture's grounded words (image_terms over `facts`) said. Each problem is
+    prefixed 'contract:'. Empty without a contract."""
+    if contract is None:
+        return []
+    from ..ideation.contract import hook_problems as hp
+    from ..ideation.contract import image_problems
+    out = [f"contract: {x}" for x in hp(contract, text)]
+    if image:
+        gone = image_problems(contract, " ".join(text.split()[: int(contract.payoff_by_s * 155 / 60)]), facts)
+        if gone:
+            out.append(f"contract: the first {contract.payoff_by_s:g} s never show the thumbnail's {', '.join(gone)}")
     return out
 
 
@@ -133,7 +158,8 @@ def image_key(image: str, text: str) -> str:
 
 # ---------------------------------------------------------------- cold opens, midpoints, endings
 
-def cold_open(client, model: str, pre: str, hook: str, *, title: str, arch: Architecture, agent: str) -> SequenceDraft:
+def cold_open(client, model: str, pre: str, hook: str, *, title: str, arch: Architecture, agent: str,
+              contract: str = "") -> SequenceDraft:
     q1 = arch.sequences[0]
     loops90 = [lp for lp in arch.loops if lp.open_s <= 100]
     lp = "\n".join(f"- {x.id} ({x.kind}) \"{x.question}\" opens ~{x.open_s}s" for x in loops90)
@@ -151,7 +177,7 @@ Pay the title's promise ({', '.join(arch.promise_terms)}) within the first twent
 and give the viewer who "knows this story" a reason to stay. End on a line that makes leaving feel like a loss.
 Obey the embargo list strictly. Two to five short paragraphs.
 
-{LABELS}"""
+{LABELS}""" + _pack(contract)
     return client.call(agent=agent, model=model, schema=SequenceDraft, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
                        effort="low", max_tokens=9000, reserve=0.05)
 
@@ -192,7 +218,7 @@ def para_text(p) -> str:
 
 
 def splice_candidates(client, model: str, pre: str, s: DirectedScriptV4, where: str, n: int, *, title: str,
-                      agent: str, image_hint: str = "") -> Splices:
+                      agent: str, image_hint: str = "", contract: str = "") -> Splices:
     """`n` sharply different replacements for the first paragraph ("open") or the last paragraph ("end") of a
     finished script, each on one concrete image; written in context (the writer sees what surrounds the region)."""
     ps = s.paragraphs()
@@ -215,7 +241,8 @@ Each version takes a DIFFERENT concrete beat to land on (name it in `image`)."""
 {task}
 
 Labels: give every sentence its fact ids (f) and loop/reveal events (ev) with the architecture's ids; the paragraph
-link is {'OPEN' if where == 'open' else 'BUT or THEREFORE'}. Numbers in words, no digits. Only the fact sheet's facts."""
+link is {'OPEN' if where == 'open' else 'BUT or THEREFORE'}. Numbers in words, no digits. Only the fact sheet's facts.""" + \
+        (_pack(contract) if where == "open" else "")
     return client.call(agent=agent, model=model, schema=Splices, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
                        effort="low", max_tokens=9000, temperature=1.0, reserve=0.03)
 

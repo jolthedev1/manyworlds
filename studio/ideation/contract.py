@@ -5,6 +5,8 @@
     from_concept(concept, dossier)    the writers' room's PackagingConcept + Dossier -> HookContract
     brief_block(contract)             the text block a hook / architect prompt includes
     hook_problems(contract, text)     code check of a narration's first payoff_by_s seconds against the contract
+    image_terms(contract, facts)      the thumbnail picture's concrete words that the research also uses
+    image_problems(contract, text, facts)   the picture's grounded words a text never says
 
 The contract schema is studio.schemas.creative.HookContract (PackagingConcept.hook_contract carries it).
 """
@@ -25,6 +27,13 @@ went get got really actually inside story nobody never ever every almost more th
 became become behind first last one two three four five six seven eight nine ten hundred thousand million billion
 dollar dollars pound pounds percent number lost lose loses won win wins sold sell bought buy kept keep left said did
 was were had has have took take gave give told tell knew know went how why what who which""".split())
+
+
+PRONOUNS = set("him her hers them its himself herself itself themselves someone something".split())
+# where and how things sit in a picture: staging, never the thing the viewer clicked to see
+STAGING = set("""under above below beside behind inside outside between across around along atop beneath near
+held hold holds holding thin thick small large big tiny huge single open closed half full empty top bottom centre
+center middle side front back left right lone giant little""".split())
 
 
 def _facts_text(facts) -> list[str]:
@@ -125,3 +134,40 @@ def hook_problems(c: HookContract, narration: str, *, wpm: float = WPM) -> list[
     if anchors and not (anchors & {stem(w) for w in window}):
         out.append(f"the first {c.payoff_by_s:g} s show nothing from the thumbnail picture or the payoff facts")
     return out
+
+
+def image_terms(c: HookContract, facts=(), k: int = 4) -> list[str]:
+    """The concrete words of the thumbnail picture that the research also uses (the picture's elements the facts
+    can show), in picture order; over k, the k the research uses least. Words only the picture has ('tiny', 'center') are staging, not a
+    promise; words the research has ('tanks', 'water') are what the viewer clicked to see. `facts`: texts (pass
+    only facts that may be said: a banned fact grounds nothing)."""
+    df: dict[str, int] = {}
+    for f in _facts_text(facts):
+        for st in content(f) | content(f.replace("-", " ")):   # 'water-filled tanks' grounds 'water'
+            df[st] = df.get(st, 0) + 1
+    fact_stems = set(df)
+    out, seen = [], set()
+    for w in words(c.thumbnail_image.replace("-", " ")):
+        w = w.strip("'’-")
+        if not w or w in STOP or w in WEAK or w[0].isdigit() or len(w) < 3 or stem(w) in seen:
+            continue
+        if w in PRONOUNS or w in STAGING or w.endswith(("ed", "ing", "ly")):   # a state ('filled'), not a thing
+            continue
+        if stem(w) not in fact_stems:   # a compound the research splits: 'seawater' is the research's 'water'
+            part = max((x for x in fact_stems if len(x) >= 4 and stem(w).endswith(x)), key=len, default="")
+            if not part or part in seen:
+                continue
+            w = part
+        if stem(w) in fact_stems:
+            seen.add(stem(w))
+            out.append(w)
+    # over k, keep the rarest in the research (the picture's own element, not the story's every-fact word)
+    keep = set(sorted(out, key=lambda w: (df[stem(w)], out.index(w)))[:k])
+    return [w for w in out if w in keep]
+
+
+def image_problems(c: HookContract, text: str, facts=(), terms: list[str] | None = None) -> list[str]:
+    """The thumbnail picture's grounded words (image_terms) that `text` never says. Empty = the text shows it."""
+    terms = image_terms(c, facts) if terms is None else terms
+    ws = words(text.replace("-", " "))
+    return [t for t in terms if not (_said(t, ws) or (len(t) >= 4 and any(stem(t) in w for w in ws)))]

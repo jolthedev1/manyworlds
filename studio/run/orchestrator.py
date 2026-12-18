@@ -404,7 +404,8 @@ class Orchestrator:
 
 # Output fields added after runs were saved: left out of the key while they hold their default, so a resumed run
 # made before they existed keeps its keys (and does not pay again) - a migration, not a contract break.
-_NEW_FIELD_DEFAULTS = {"fallbacks": [], "gate": None, "by": ""}
+_NEW_FIELD_DEFAULTS = {"fallbacks": [], "gate": None, "by": "", "hook_contract": None, "packaging": None,
+                       "research": None}
 
 
 def key_dump(out: StageOutput) -> dict:

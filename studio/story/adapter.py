@@ -4,7 +4,8 @@
 
 The room keeps ideation, packaging and research; v4 replaces outline -> lab.write -> review loop ->
 direct_voice. The packaging concept is the title promise (an input the open must pay), the dossier becomes the
-fact sheet (contested claims are CONFLICT), and the result is adapted to the DirectedScript the back end reads,
+fact sheet (contested claims are CONFLICT), the concept's hook contract (studio.ideation, when the room made one)
+binds the hook and cold open, and the result is adapted to the DirectedScript the back end reads,
 with every per-sentence field riding along. The full v4 artifacts land in <out>/videos/<id>/story_v4/.
 """
 
@@ -36,7 +37,7 @@ def write_for_room(bible, idea, concept, dossier, *, out: Path, video_id: str, m
     inputs = StoryInputs(story_id=video_id, title=concept.title, facts=fs, thumbnail=concept.thumbnail_text,
                          promise=concept.promise, brief=getattr(idea, "angle", "") or getattr(idea, "premise", "") or "",
                          protagonist=getattr(idea, "protagonist", "") or "", video_id=video_id,
-                         notes=list(notes or []))
+                         notes=list(notes or []), hook_contract=getattr(concept, "hook_contract", None))
     r = StoryEngine(make_client(ledger, sdir, roles), inputs, sdir, mode=m, roles=roles, ledger=ledger).run()
     if r.script is None:
         return None, r

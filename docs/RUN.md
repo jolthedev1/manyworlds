@@ -47,7 +47,7 @@ angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> re
 
 | stage | today | output contract |
 |---|---|---|
-| angle | `script_engine.angle.AngleStage`, or `stages.angle.brief` in the overrides | `AngleOut` |
+| angle | `script_engine.angle.AngleStage`, or `stages.angle.brief` in the overrides; then **packaging** (`run/promise.py`, below) | `AngleOut` (+ `hook_contract`, `packaging`, `research`) |
 | story | Story Engine v4 through `run.story_v4.run_story` (the default). The single-author `ScriptStage` only with `engine: script_engine` (the golden e2e fixture). No silent fallback (see "Fallbacks") | `StoryOut` (script, display, DirectedScriptV4, facts, beat sheet, the engine's gate result) |
 | factcheck | The v4 engine's in-run gate (the same `studio.factcheck` gate) is accepted for the exact `final.txt` it checked; otherwise `factcheck.run_gate` in a directory keyed by the text. Blockers are **sent back to story** with the claim attached. A `needs` of tts, so every run to package runs it (see "The fact gate" below) | `FactGateOut` (`script` = the locked narration the voice records) |
 | tts | `agents.voice.run_voice` over the locked script (`script_to_directed` / `directed_v4_to_directed` bridge) | `VoiceOut` (vo.wav, words.json) |
@@ -74,6 +74,35 @@ The shot planner's slot is `pipeline.Shots`: it reads story, tts, sourcing and d
 `contracts.ShotPlan` (units with move, component, props, syncs, transition/carry/sequence, camera, asset, `reason`,
 `alternatives`, `costs`). QC issues it owns arrive in `ctx.issues`, and each becomes repair constraints in the
 search (`planner/repair.py`, docs/SHOT_PLANNER.md "QC send-backs"): the finding's shot may not come back unchanged.
+
+### Packaging first: from a topic to a script that pays its package
+
+The angle stage does not end at the chosen angle any more (`run/promise.py`):
+
+1. `AngleStage` chooses the angle (saturation search, candidates, scores, the protagonist gate, the taken check).
+2. **research** for that angle: the story's research step (`story_v4.research_facts`), moved up so the package is
+   paid from the facts the script is written from (`stages.angle.facts` skips it). It rides on `AngleOut.research`;
+   the story stage reads it instead of researching again (its own `facts` override still wins).
+3. **packages**: the angle's own title + thumbnail, plus `ideation.generate`'s packages of THIS story (different ways
+   in, not different stories), when the run can spare it.
+4. **tournament + go / no-go** (`ideation.stage.run`): hard filters, the offline round robin, and when affordable
+   the model judge (both orders, a cassette in `stages/angle/work/packaging/`). GO: the winner's `HookContract`
+   (fact ids are the FactBase's) goes on `AngleOut.hook_contract` and its title on `AngleOut.title`. REPACKAGE: one
+   retry (fresh packages, or the packages that meet every threshold). NO_GO, or REPACKAGE twice: the stage, and so
+   the run, ends **BLOCKED** with the reasons.
+5. **story**: `story_v4.run_story` passes the contract to the Story Engine (`StoryInputs.hook_contract`; its title,
+   thumbnail text and promise fill what the overrides leave empty). The engine writes to it (docs/STORY_ENGINE.md,
+   "The packaging contract") and reports `contract_report.json`; StoryOut's notes say kept or BROKEN.
+
+Money: research rows are `angle.<agent>`, ideation rows `angle.ideation.<agent>`, all in the run's ledger, under
+`budget.caps.angle`. `packaging: auto` (default) pays for generation ($0.06) and the model judge ($0.12) only out of
+what the angle stage can spare after the story stage's minimum (`story_v4.affordable_minimum` for `story_mode`, or
+`story_reserve_usd`), capped by `packaging_usd` (default $0.30); otherwise it ranks the angle's own package offline
+($0). Other modes: `paid` (no reserve check), `offline`, `off` (the angle stage as it was). `hook_contract: <file>`
+(a `hook_contract.json` or `ideation.json` from `python -m studio.ideation run`) uses a given contract, also with a
+`brief` override; `stages.story.hook_contract` overrides it for the story alone. An AngleOut saved before packaging
+keeps its key (`orchestrator._NEW_FIELD_DEFAULTS`), so resuming an older run does not repay its story stage; it
+also gets no contract until its angle stage reruns.
 
 ### Keys, resume and isolation
 

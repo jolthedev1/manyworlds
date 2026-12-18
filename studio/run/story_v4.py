@@ -3,7 +3,11 @@
     run_story(ctx, angle) -> StoryOut
 
 What it maps, in order:
-- facts: `stages.story.facts` (+ `verified`, `fixes`) when given; otherwise the script engine's research step
+- the packaging contract: AngleOut.hook_contract (run.promise), or `stages.story.hook_contract` (a hook_contract.json),
+  becomes StoryInputs.hook_contract; its title, thumbnail text and promise fill the inputs the overrides leave empty.
+  It enters the engine directory's key only when there is one (a run without a contract keeps its key).
+- facts: `stages.story.facts` (+ `verified`, `fixes`) when given; then the angle stage's research for this angle
+  (AngleOut.research, written there so the package is paid from the same facts); otherwise the script engine's research step
   (topic questions, research, coverage) writes a FactBase facts.json, in a directory keyed by topic + brief so a new
   brief never replays old research. The engine reads either through studio.story.facts.load.
 - send-backs: the fact gate's blockers (ctx.issues) become fix rules (the engine compiles fixes into hard rules fed
@@ -66,18 +70,19 @@ class ForwardingLedger(StageLedger):
         return round(min(own, self.parent.remaining(self.prefix)), 4)
 
 
-def engine_ledger(work: Path, mode, parent: StageLedger | None, budget: float | None = None) -> ForwardingLedger:
-    """Mode caps scaled to what the run can still give the story stage (plus what this engine already spent,
+def engine_ledger(work: Path, mode, parent: StageLedger | None, budget: float | None = None,
+                  prefix: str = "story") -> ForwardingLedger:
+    """Mode caps scaled to what the run can still give the `prefix` stage (plus what this engine already spent,
     on a resume)."""
     path = work / "costs.jsonl"
     already = StageLedger(path, {}, 1e9).spent() if path.exists() else 0.0
     total = float(budget) if budget is not None else mode.total
     if parent is not None:
-        total = min(total, round(parent.remaining("story") + already, 4))
+        total = min(total, round(parent.remaining(prefix) + already, 4))
     total = max(total, 0.0)
     scale = total / mode.total if mode.total else 0.0
     caps = {k: round(v * scale, 4) for k, v in mode.caps.items()}
-    return ForwardingLedger(path, caps, total, parent)
+    return ForwardingLedger(path, caps, total, parent, prefix)
 
 
 def affordable_minimum(mode, roles) -> float:
@@ -136,7 +141,8 @@ def run_story(ctx, angle: AngleOut) -> StoryOut:
     mode = MODES[mode_name]
     notes = notes_of(ctx)
 
-    facts = Path(ov["facts"]) if ov.get("facts") else None
+    facts = Path(ov["facts"]) if ov.get("facts") else ctx.path(angle.research) if angle.research else None
+    contract = hook_contract_of(ctx, angle)
     if facts is None:
         rdir = ctx.work / "research" / _h(angle.topic, angle.brief)
         rdir.mkdir(parents=True, exist_ok=True)
@@ -154,7 +160,9 @@ def run_story(ctx, angle: AngleOut) -> StoryOut:
     champion = champ.read_text() if champ and champ.exists() else ""
     brief = angle.brief + ("\n\nEDITOR NOTES (sent back by a later check; fix every one):\n"
                            + "\n".join(f"- {n}" for n in notes) if notes else "")
-    title = str(ov.get("title") or angle.title or angle.topic)
+    title = str(ov.get("title") or (contract.title if contract else "") or angle.title or angle.topic)
+    thumbnail = str(ov.get("thumbnail") or (contract.thumbnail_text if contract else ""))
+    promise = str(ov.get("promise") or (contract.promise if contract else ""))
     roles = StoryRoles.for_mode(mode_name, ov.get("roles"))
     # The engine's checkpoints are named (02_material, 08_author_draft...), not keyed by what they were made
     # from, so its directory is keyed by every input it reads: new facts, a new brief or a send-back's notes
@@ -162,7 +170,8 @@ def run_story(ctx, angle: AngleOut) -> StoryOut:
     sig = _h(*(file_sha(x) if x and x.exists() else "" for x in (facts, verified, fixes)), brief, title, champion,
              json.dumps({k: str(ov.get(k) or "") for k in ("protagonist", "thumbnail", "promise", "series", "words",
                                                            "polish", "engine_skip_factgate")}, sort_keys=True),
-             mode_name, json.dumps(roles.models, sort_keys=True), *notes)
+             mode_name, json.dumps(roles.models, sort_keys=True), *notes,
+             *([contract.model_dump_json()] if contract else []))
     out = ctx.work / "engine" / sig
     out.mkdir(parents=True, exist_ok=True)
     ledger = engine_ledger(out, mode, ctx.ledger, ov.get("budget_usd"))
@@ -183,9 +192,10 @@ def run_story(ctx, angle: AngleOut) -> StoryOut:
                          + "\n".join(f"- {n}" for n in notes) + "\n")
     fs = F.load(facts, verified, fixes)
     inputs = StoryInputs(story_id=sid, title=title, facts=fs,
-                         protagonist=str(ov.get("protagonist") or ""), thumbnail=str(ov.get("thumbnail") or ""),
-                         promise=str(ov.get("promise") or ""), brief=brief, series=str(ov.get("series") or ""),
-                         words=_words(ov.get("words")), champion=champion, video_id=ctx.run_dir.name)
+                         protagonist=str(ov.get("protagonist") or ""), thumbnail=thumbnail,
+                         promise=promise, brief=brief, series=str(ov.get("series") or ""),
+                         words=_words(ov.get("words")), champion=champion, video_id=ctx.run_dir.name,
+                         hook_contract=contract)
     if CLIENT_FACTORY is not None:
         client = CLIENT_FACTORY(ledger, out, roles)
     else:
@@ -201,6 +211,16 @@ def run_story(ctx, angle: AngleOut) -> StoryOut:
     if r.script is None:
         return _stopped(ctx, out, r.status, r.reasons or [f"story engine stopped at {r.stage}"])
     return to_story_out(ctx, out, r, facts, angle)
+
+
+def hook_contract_of(ctx, angle: AngleOut):
+    """The packaging contract the story pays: `stages.story.hook_contract` (a file) over AngleOut.hook_contract."""
+    from ..schemas.creative import HookContract
+    f = ctx.overrides.get("hook_contract")
+    if f:
+        d = json.loads(Path(f).read_text())
+        return HookContract.model_validate(d.get("contract") if "decision" in d and "candidates" in d else d)
+    return HookContract.model_validate(angle.hook_contract) if angle.hook_contract else None
 
 
 def champion_in(registry: Path, story_id: str) -> Path | None:
@@ -247,6 +267,10 @@ def to_story_out(ctx, out: Path, r, facts: Path, angle: AngleOut) -> StoryOut:
     else:
         status, reasons = NEEDS_REPAIR, other
     notes = [f"story v4 ({r.status}): fact gate {gate.get('status', 'not run')}"]
+    rep = out / "contract_report.json"
+    if rep.exists():
+        d = json.loads(rep.read_text())
+        notes.append("packaging contract " + ("kept" if d.get("kept") else "BROKEN: " + "; ".join(d.get("problems", []))))
     return StoryOut(engine="story_v4", status=status, reasons=reasons, notes=notes,
                     title=str(ctx.overrides.get("title") or angle.title or r.script.title or ""),
                     script=ctx.artifact(script), display=ctx.artifact(display) if display.exists() else None,

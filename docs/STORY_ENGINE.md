@@ -34,6 +34,28 @@ single-author rewrite of the same open beat the champion's open 8 of 8.
 | 9 | factcheck | `studio.factcheck` FactGate on the final narration (`factcheck/`); its fixes go in through `fact_patch`: a cut as is; a substitution only if it adds no hedge and every added word is wording the fact sheet uses, else the sentence is cut. Edits are located by text (`map_back`). A harm regression from the patch is reported as a hard problem | terra / gemini-4-hydrogen / sonnet | **carry-through** |
 | 10 | judge | **final gate**: qualified judges not of the writer's or the champion's family read both orders until 8 verdicts exist; pass = 6 of 8 (ties count against the new script). On LOCKED the champion registry points at the new script | qualified judges | |
 
+**The packaging contract (`StoryInputs.hook_contract`).** Packaging comes first: studio.ideation (or, in
+`studio run`, the angle stage's packaging step, docs/RUN.md) picks the title, the thumbnail picture and the promise,
+and its `HookContract` (studio/schemas/creative.py) is an input like the facts. With one:
+- the miner, the architect, the hook writers, the cold-open writer, the open splice pass and the author brief all
+  read `ideation.contract.brief_block(contract)`; the contract's `promise_terms` are added to the design's in code
+  (`architect.apply_contract`);
+- **the design must show the thumbnail's picture in its first sequence** (`architect.contract_problems`): the
+  picture's words the research also uses (`ideation.contract.image_terms`: the rarest four, staging and states
+  dropped, 'seawater' grounded by the research's 'water') must be in Q1's scenes, beats or set piece. A secondary
+  source is attribution, not a reason to drop it (the live salad-oil design opened on the Exchange's notice and lost
+  the water-filled tanks, F17 SECONDARY); only a CONFLICT/CONTRADICTED fact named in `promise` as
+  `IMAGE FORBIDDEN: <ids> <why>` excuses it. The problems go to the architect's repair rounds, and with several
+  designs one that keeps the contract wins over one that does not;
+- hooks with a contract problem (`writing.contract_problems`: the promise terms and something the viewer clicked on
+  inside `payoff_by_s`, plus the picture's words) never enter the hook rounds, unless none keeps it; cold opens with
+  one are penalised (the fewest-problems filter); an open splice that adds one is dropped;
+- `checks.check_promise` holds the script's first `payoff_by_s` seconds to the contract (terms and click: hard; the
+  picture's words: advice), and `harm.check` rejects a pass that adds a contract problem;
+- every checkpoint after the material is keyed to the contract (`StoryEngine.ctag`), and the run writes
+  `contract_report.json` (the opening window, the image terms, the problems, `kept`).
+Without a contract every prompt and checkpoint name is byte-for-byte what it was.
+
 **Do no harm (`harm.py`).** A pass is rejected if, compared with the previous pass, it adds a duplicated sentence
 (six words or more), a dangling reference (the script opens on a pronoun or conjunction; an elliptical line such as
 "The pass is not." lost the sentence it leans on), changes the locked hook (code restores it first), goes over the

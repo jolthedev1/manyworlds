@@ -36,6 +36,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -121,6 +122,10 @@ class CheckConfig:
     max_exposition_s: float = 90.0
     fingerprint: dict | None = None  # this episode's structure fingerprint (open, midpoint, ending, stake)
     labelled: bool = True  # False for a plain-text script (no author labels): label-based checks are skipped
+    # the packaging contract (studio.schemas.creative.HookContract) and the facts that may be said (its picture's
+    # words are grounded in them): check_promise holds the script's first payoff_by_s seconds to it
+    contract: Any = None
+    contract_facts: list[str] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------- helpers
@@ -335,6 +340,19 @@ def check_embargo(s: DirectedScriptV4, arch: Architecture | None, cfg: CheckConf
 
 def check_promise(s: DirectedScriptV4, arch: Architecture | None, cfg: CheckConfig, R: Report) -> None:
     R.ran.append("promise")
+    c = cfg.contract
+    if c is not None:
+        # the packaging contract: its words and something the viewer clicked on inside payoff_by_s (hard), and the
+        # thumbnail picture's grounded words (advice: the design and the opens are held to it before this)
+        from ..ideation.contract import hook_problems, image_problems
+        said = " ".join(x.vo for x in s.sentences)
+        for m in hook_problems(c, said):
+            R.problems.append(Problem("promise", f"packaging contract: {m}"))
+        window = " ".join(said.split()[: int(c.payoff_by_s * 155 / 60)])
+        gone = image_problems(c, window, cfg.contract_facts)
+        if gone:
+            R.problems.append(Problem("promise", f"packaging contract: the first {c.payoff_by_s:g} s never show the "
+                                                 f"thumbnail's {', '.join(gone)}", hard=False))
     terms = [t for t in (arch.promise_terms if arch else []) if t.strip()]
     if not terms:
         return

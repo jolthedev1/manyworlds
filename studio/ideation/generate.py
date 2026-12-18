@@ -18,7 +18,7 @@ pressure and a document, never by an explanation alone. You write packages befor
 thumbnail are the promise, and the video exists to pay it off. Never promise what the research cannot show."""
 
 
-def gen_prompt(ctx: Context, n: int) -> str:
+def gen_prompt(ctx: Context, n: int, angle: str = "") -> str:
     facts = "\n".join(f"F{i + 1}. {f}" for i, f in enumerate(ctx.facts)) or "(no research yet)"
     sample = ctx.told(PackagedAngle(promise="", title="", thumbnail=Thumbnail(image="")))
     told = "\n".join(f"- {t}" for t in sample) or "(nothing known; avoid the obvious explainer)"
@@ -34,8 +34,7 @@ WHAT YOUTUBE ALREADY TELLS ABOUT THIS (do not remake these)
 OUR PAST TITLES (do not sound like them)
 {past}
 
-Write {n} packages. Each is a genuinely different ANGLE (a different person, moment, document or turn), not the
-same angle with another title. For each:
+{_spread(n, angle)} For each:
 - promise: ONE sentence stating what the viewer will find out, as a fact about the story ("A warehouse full of
   water was certified as oil, and..."), not a description of the video ("Explains...", "Walks through...");
   concrete (a person, a number, an object) and true to the research.
@@ -52,8 +51,20 @@ No violence, self-harm, drugs, profanity, guaranteed returns or buy/sell advice.
 entry points: the person, the document, the number, the mechanism, the other side of the deal, the aftermath."""
 
 
-def generate(llm, ctx: Context, *, n: int = 12, model: str | None = None, effort: str = "medium") -> list[PackagedAngle]:
-    out = llm.structured(system=GEN_SYSTEM, prompt=gen_prompt(ctx, n), schema=CandidateSet, agent="ideation.generate",
+def _spread(n: int, angle: str) -> str:
+    if not angle:
+        return (f"Write {n} packages. Each is a genuinely different ANGLE (a different person, moment, document or "
+                "turn), not the\nsame angle with another title.")
+    return (f"THE STORY IS CHOSEN (the angle stage picked it; the research above is for it):\n{angle}\n\nWrite {n} "
+            "packages of THIS story. Each is a genuinely different WAY IN (the person, the document, the number, the "
+            "object,\nthe moment, the other side), not a different story and not the same package with another title.")
+
+
+def generate(llm, ctx: Context, *, n: int = 12, model: str | None = None, effort: str = "medium",
+             angle: str = "") -> list[PackagedAngle]:
+    """`angle`: the story is already chosen (studio run's angle stage): package it n ways instead of proposing n
+    stories."""
+    out = llm.structured(system=GEN_SYSTEM, prompt=gen_prompt(ctx, n, angle), schema=CandidateSet, agent="ideation.generate",
                          model=model, effort=effort)
     return clean(out.candidates)
 
