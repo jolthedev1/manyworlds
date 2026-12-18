@@ -35,7 +35,7 @@ log = logging.getLogger(__name__)
 ABSTRACT_WHERE = re.compile(r"\b(on screen|screen|diagram|split[- ]screen|graphic|montage|black|title card|"
                             r"in (?:his|her|their) head|imagined|hypothetical)\b", re.I)
 GENERIC_ENTITY = re.compile(r"^(The|A|An|He|She|They|It|We|You|I|Judge|Mr|Mrs|Ms|Dr|Chapter \d+|Paragraph \d+|"
-                            r"January|February|March|April|May|June|July|August|September|October|November|December)$")
+                            r"Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Exchange|Court|January|February|March|April|May|June|July|August|September|October|November|December)$")
 
 PersonCheck = Callable[[str], "str | None"]  # name -> the Commons file of their portrait, or None
 
@@ -98,7 +98,7 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
         ents = [e for e in _entities(f"{where}. {obj}", aliases) if e not in people]
         if not ents:
             continue
-        e = era_of(when)
+        e = era_of(when) or era  # "A Friday, before the collapse" has no year: the story's own span stands in
         needs.append(Need(id=f"SP-{_slug(sp.get('id', ''))}", brief=f"{where}, {when}: {obj}".strip(", :"),
                           use="prop", beats=beats_for(list(sp.get("facts") or []), directed), entities=ents[:4],
                           era=e, max_items=2, optional=True, era_slack=3 if e else 5))
@@ -106,13 +106,16 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
     if person_check is not None:
         for c in arch.get("characters", []):
             name = str(c.get("name", "")).strip()
-            if not name or len(name.split()) < 2:
-                continue
-            try:
-                file = person_check(name)
-            except Exception as ex:  # noqa: BLE001 - no portrait beats a crashed stage
-                log.warning("person check failed for %s: %s", name, str(ex)[:120])
-                file = None
+            tries = [n for n in [name] + [str(a).strip() for a in (c.get("aliases") or [])] if len(n.split()) >= 2]
+            file = None
+            for n in dict.fromkeys(tries):  # "Anthony DeAngelis" is "Tino De Angelis" to Wikidata
+                try:
+                    file = person_check(n)
+                except Exception as ex:  # noqa: BLE001 - no portrait beats a crashed stage
+                    log.warning("person check failed for %s: %s", n, str(ex)[:120])
+                    file = None
+                if file:
+                    break
             if not file or not isinstance(file, str):
                 continue
             needs.append(Need(id=f"PER-{_slug(name)}", brief=f"Portrait photograph of {name}", use="portrait",
@@ -132,7 +135,7 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
     return needs[:max_needs]
 
 
-def institutions(directed: dict | None, drop: set[str], *, top: int = 3, min_count: int = 2) -> list[str]:
+def institutions(directed: dict | None, drop: set[str], *, top: int = 4, min_count: int = 2) -> list[str]:
     """The proper nouns the narration keeps returning to, people excluded: the airline, the bank, the airport.
     A sentence's first word is skipped (capitalised by position, not by name); possessives fold into the name;
     a short form folds into a longer one the narration also uses ("American" into "American Airlines")."""
@@ -148,7 +151,7 @@ def institutions(directed: dict | None, drop: set[str], *, top: int = 3, min_cou
                 continue
             c[e] += 1
     for short in list(c):
-        longer = [k for k in c if k != short and k.startswith(short + " ")]
+        longer = [k for k in c if k != short and (k.startswith(short + " ") or k.endswith(" " + short))]
         if longer:
             c[max(longer, key=c.get)] += c.pop(short)
     return [e for e, n in c.most_common() if n >= min_count][:top]

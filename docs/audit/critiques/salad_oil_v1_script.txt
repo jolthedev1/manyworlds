@@ -1,0 +1,63 @@
+On Fridays in Bayonne, an American Express warehouse custodian counted the oil in the tanks. He had no system for checking that count against the oil moving in and out. His paper reached Wall Street; when it failed, Wall Street helped pay people who had never seen his tanks.
+
+But the Exchange didn't begin by helping. On November twentieth, nineteen sixty-three, it suspends one of its own member firms, a brokerage called Ira Haupt and Company. Haupt's trouble runs back across the river, to warehouse receipts for oil in tanks in New Jersey. So the Exchange suspends a firm, and then helps pay that firm's customers. Those are the strangers.
+
+The oil in those tanks was counted once a week, usually on a Friday. That leaves a good deal of week. And in the records of a commodity exchange there's a number beside Haupt's name: eight thousand and forty-three. It looks like bookkeeping, and it's the hinge of the whole affair.
+
+The Stock Exchange gave a reason for the suspension. Haupt, it said, had broken a rule. The rule is about a brokerage's books, and it leads, by way of Bayonne, to a tank of salad oil.
+
+Early that November, at Ira Haupt and Company in New York, the money is going to a single client. The client is Allied Crude, an oil refiner in Bayonne, run by its president, Anthony DeAngelis. The Exchange's rule is about money like that. A member's liabilities couldn't run past twenty times its net capital, and the Exchange said Haupt's had. That limit is about how much a firm owes. What Haupt took in return for its money is a different matter, and a different piece of paper.
+
+Allied hands over warehouse receipts, each one attesting to oil in the tanks at Bayonne, and Haupt advances huge sums against them. Haupt's own capital was about eight million dollars. It had borrowed enough to supply Allied with about thirty-seven million. More than four dollars of financing for one oil company, for every dollar of Haupt's own capital.
+
+Then Haupt passes most of those receipts on to banks, as collateral for its own borrowing. So a receipt from Bayonne could back Allied's borrowing from Haupt, and then Haupt's borrowing from a bank. The parcel has changed hands, and whatever's inside it is still in New Jersey. The Stock Exchange's capital rule was a limit on the size of that borrowing.
+
+And using a receipt that way was ordinary practice. In the commodity trade a warehouse receipt was readily financed; in ordinary use it was as good as cash. A trader could borrow against one, buy more oil with it, or post it as margin on a futures trade. Banks and brokers lent on the strength of them. And the Bayonne receipts were tied to a warehousing company wholly owned by American Express, acting as Allied's field warehouser. On paper, that put the American Express name beside the oil. It's the best thing to be said for Anthony DeAngelis's paper: the system that turned it into financing was running as usual.
+
+Everything, then, rests on the receipts. A receipt is worth the oil behind it, and the oil is in Bayonne. Eight thousand and forty-three is still sitting in that commodity ledger, unexplained. And before the month is out the Stock Exchange will suspend Haupt, then help pay its customers, with those receipts lying between the two acts.
+
+Bayonne, New Jersey, a Friday at the tank farm. The custodian for American Express Warehousing is taking inventory of the oil tanks. He does it weekly, usually on this day. Across the river, banks and brokers lend on receipts for the oil he's counting.
+
+But the Friday count, the custodian said, had no system behind it for checking inventories against the physical movements of the oil. The count happened on one day of the week; the oil wasn't obliged to hold still on the others.
+
+And the tanks at Bayonne were interconnected. Oil could be moved from one tank to another, and a shortage could be obscured that way. Later accounts describe more: tanks filled with water, hidden compartments, the same oil moved from tank to tank and counted again. The government, for its part, set out to prove that DeAngelis had packed the storage companies' field staffs with old friends willing to juggle the inventory figures.
+
+So paper could leave Bayonne saying more than the tanks held. Forged receipts were taken from Bayonne to New York, the city where a Stock Exchange member was lending on Allied's paper. Reports at the time said forged receipts showed four hundred million pounds of soybean oil stored in Bayonne, valued at about forty million dollars. Ten cents a pound, on the form. The receipts gave their figure for the oil; the tanks would give theirs later.
+
+The Stock Exchange's part in this is one member firm, Ira Haupt, lending on Allied's receipts and passing them to banks. And yet it's the Exchange that ends up helping to pay Haupt's customers.
+
+The money raised on those receipts went to work in the futures market. By November fourteenth, on the exchange where cottonseed oil futures trade, Allied has bought about ninety percent of them. Nearly a whole market, bought by a company whose collateral was counted on Fridays. Soybean oil too: Allied had become a major force across the vegetable oil futures trade.
+
+The exchange's records keep the count, down to the single contract. Allied had ten thousand, two hundred and seventy-three futures contracts. Eight thousand and forty-three of them were held for it by Ira Haupt and Company. Most of one company's enormous bet, carried by one member firm of the New York Stock Exchange.
+
+Then prices fall. Allied can't meet its margin calls, the cash a futures position demands when the market turns against it. So Haupt, carrying those contracts, can't meet its own margin requirements. A brokerage with about eight million dollars of capital is short on a bet the size of a market.
+
+A court later looked at Allied's ninety percent and explained what a position like that does. It reduces liquidity, the court said, it lessens price stability, and it threatens an orderly market. Until that sentence, helping pay a suspended firm's customers looks like generosity. After it, look again at Ira Haupt and Company: a Stock Exchange member, carrying eight thousand and forty-three of Allied's futures contracts, unable to meet margin as prices fall. Every Haupt customer has an account at that firm. So the choice in front of the Exchange in November nineteen sixty-three isn't kindness against the rulebook. It's what an account at a member firm is worth on the day the member can't pay. Call it self-defense. That still doesn't say who pays, or how much.
+
+But the count that mattered came after the bankruptcy, when investigators at Bayonne set the warehouse receipts against the oil actually stored in the tanks. Some of the receipts represent commodities far in excess of what's there. The record gives the gap in two lines.
+
+The first line counts the paper: one hundred and thirty-six million dollars in valid and forged warehouse receipts. Valid and forged, added into a single total. Many of the receipts behind Haupt's financing of Allied were among the forged. The second line counts the oil. The relatively small quantity of oil that remained in the warehouse tanks sold for six million dollars. That's about four cents of oil for every dollar of receipts. As good as cash, give or take most of it.
+
+The New York Stock Exchange issued none of that paper. Its member firm borrowed on it, and that turned out to be connection enough.
+
+The Times ran the numbers from the American Express side. Its warehousing subsidiaries were charged with issuing about eighty-two million dollars in warehouse receipts, on oil valued at not more than four million. Thirty-nine million dollars of those receipts had been forged. Forged receipts and valid ones had circulated together, through brokers and banks.
+
+In New York, meanwhile, a court took the measure of the damage at the Stock Exchange's own member firm. Ira Haupt's capital deficiency came to about twenty million dollars. Short by that much, at a firm whose capital had been reported at about eight. And for everybody caught holding Bayonne paper, banks and brokers alike, the Times printed a wider figure. One estimate put the potential total losses at one hundred million dollars or more.
+
+A loss that size lands on somebody. The oil left in the tanks could answer for a sliver of it. The banks were holding receipts that Haupt had pledged. Haupt's customers were holding accounts at a suspended firm. Somebody in that line gets left with the hole. And the Exchange has a choice about its member's wreckage: enforce the capital rule and walk off, or stand between the hole and the customers.
+
+After Haupt's collapse, the New York Stock Exchange and Haupt's creditor banks make an arrangement. They set up a fund. The fund has two jobs.
+
+The first job is to pay Haupt's customers. The Exchange that suspended their broker has helped build the thing that pays them. It enforced its rule, and then it helped cover the people standing behind the firm that broke it.
+
+The second job is quieter: the banks' claims are deferred. The banks holding Haupt's pledged receipts wait, and the customers go first. So the hole gets divided. The customers are lifted out of it. The banks stay in, by their own arrangement, for the time being. Professional lenders who took the paper, waiting behind people who held brokerage accounts.
+
+The man whose paper started it received some paperwork of his own. A federal grand jury in Newark indicted Anthony DeAngelis. American Express had a bill coming too. Later summaries say it offered sixty million dollars to settle claimants' losses. They say its stock dropped by more than a third. A later account counts fifty-one financial institutions left with bad loans or claims, Bank of America and Chase Manhattan among them.
+
+Customers paid, banks waiting, DeAngelis indicted. It has the shape of an ending. But the Exchange's two papers still don't explain each other, and the name behind those Bayonne receipts was American Express.
+
+At the Stock Exchange, the suspension of November twentieth now has company: the fund arranged with the banks. One paper shuts Ira Haupt out; the other pays the people Haupt left behind. They only look like opposites. And off that desk, the Bayonne receipts are still in other people's hands.
+
+The Exchange helped pay for strangers because the strangers were never the point. The point was its own member firm: about twenty million dollars short, carrying eight thousand and forty-three contracts in a market a court said was under threat. A capital rule had counted what Haupt owed. A custodian in Bayonne had counted the oil, usually on a Friday. The loss sat between the two counts.
+
+But the Friday count had another name on it. American Express's warehousing subsidiaries had issued some eighty-two million dollars in receipts for edible oils. What the company owed the people holding that paper took years of litigation to argue. In nineteen seventy-two, one part of it ended with a payment of seven hundred fifty thousand dollars. One part. The rest is still a sheet of paper from a Friday in Bayonne.
