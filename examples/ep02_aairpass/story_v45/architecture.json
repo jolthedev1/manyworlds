@@ -1,0 +1,926 @@
+{
+ "entry": "Open on Rothstein in a scene at the moment the story turns against him: December 13, 2008, O'Hare, checking in for a flight across the Atlantic on a pass that is about to stop existing.",
+ "logline": "Steven Rothstein bought a promise of unlimited first-class flight for life and used it the way a financier uses an option. But the airline that sold it, short of cash at nineteen-percent money, later put a price on his forever and found a clause that let it decide when forever ended.",
+ "dramatic_question": "Who actually owned forever: the man who paid for it, or the airline that wrote the clause that could end it?",
+ "promise": "The title promises a man who bought forever. By 20 s the open shows Rothstein at O'Hare holding a lifetime pass he paid for, and states that he paid a little under $250,000 for unlimited first class for life. The dissonance: he is at the counter, and forever is about to end.",
+ "promise_terms": [
+  "forever",
+  "bought"
+ ],
+ "thesis": "Forever was never the product. It was the airline's way of borrowing money, and the loan carried an exit clause the lender never had to sign.",
+ "characters": [
+  {
+   "name": "Steven Rothstein",
+   "aliases": [
+    "Rothstein"
+   ],
+   "role": "protagonist",
+   "function": "The buyer who took the promise literally and pushed it to its edge.",
+   "want": "To keep the unlimited flying he paid for, on his own terms, for life.",
+   "need": "To see that the contract he bought gave the airline the last word, not him.",
+   "pressure": "American's 2007 review of heavy users. His pass was revoked on December 13, 2008. Then a lawsuit, summary judgment on June 30, 2011, and a bankruptcy that froze everything.",
+   "flaw": "He treated an ambiguous right as an unlimited one: thousands of two-seat bookings, a companion seat under the name 'Bag Rothstein'.",
+   "interiority": [
+    "The pass 'kind of took hold of me' (F19, said of the period after he added the companion feature)",
+    "At deposition he admitted reserving companion seats under fictitious names such as 'Steven Rothstein, Jr.' and 'Bag Rothstein' (F27)"
+   ],
+   "best_argument": "",
+   "facts": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F26",
+    "F27",
+    "F30",
+    "F33",
+    "F34"
+   ]
+  },
+  {
+   "name": "Bridget Cade",
+   "aliases": [
+    "Cade",
+    "revenue integrity"
+   ],
+   "role": "antagonist",
+   "function": "The face of the airline's audit: the team that put a number on forever.",
+   "want": "To stop the heaviest pass holders from draining seats and revenue.",
+   "need": "A contractual ground that would hold up in court, not just a cost figure.",
+   "pressure": "The airline's own estimate: more than $1 million a year per heavy holder. The passes could not simply be cancelled for being expensive.",
+   "flaw": "",
+   "interiority": [
+    "The team's findings: 3,009 reservations in under four years, almost always two seats, 2,523 cancelled (F26)"
+   ],
+   "best_argument": "A lifetime pass was sold as flying for one person and a companion, not as a reservation machine. A man who books two seats thousands of times, cancels most of them, and invents a passenger so the seat beside him stays empty is not using the pass. He is gaming the seats other customers would have paid for. The contract said so in paragraph 12, and he signed it.",
+   "facts": [
+    "F25",
+    "F26",
+    "F27",
+    "F28"
+   ]
+  },
+  {
+   "name": "Robert Crandall",
+   "aliases": [
+    "Crandall"
+   ],
+   "role": "supporting",
+   "function": "The seller: a president who wanted cash at record interest rates and sold the future to get it.",
+   "want": "Cash to expand without borrowing at punishing rates.",
+   "need": "Customers who would buy forever and then barely use it.",
+   "pressure": "Prime averaged 18.87% in 1981. American had lost money the year before (reported).",
+   "flaw": "",
+   "interiority": [
+    "'We thought originally it would be something that firms would buy for top employees … It soon became apparent that the public was smarter than we were.' (F06)"
+   ],
+   "best_argument": "",
+   "facts": [
+    "F04",
+    "F05",
+    "F06",
+    "F11"
+   ]
+  },
+  {
+   "name": "Jacques Vroom",
+   "aliases": [
+    "Vroom"
+   ],
+   "role": "supporting",
+   "function": "The warning shot: the other heavy holder, revoked first, at Heathrow.",
+   "want": "To keep flying, and to keep advising the companions who flew with him.",
+   "need": "A defence against the charge that he sold seats.",
+   "pressure": "Revocation letter hand-delivered by airline security, July 30, 2008. A civil suit from American in 2011.",
+   "flaw": "",
+   "interiority": [
+    "He said he flew 'not quite 38 million miles' (F22)",
+    "He said money from companions was usually for his business advice (F31, paraphrase)"
+   ],
+   "best_argument": "",
+   "facts": [
+    "F22",
+    "F24",
+    "F31",
+    "F32"
+   ]
+  },
+  {
+   "name": "Virginia M. Kendall",
+   "aliases": [
+    "Judge Kendall",
+    "Kendall"
+   ],
+   "role": "referee",
+   "function": "Decides whether 'American determines' means what it says.",
+   "want": "To apply the contract under Texas law.",
+   "need": "A reading of paragraph 12.",
+   "pressure": "Cross-claims from both sides, then a bankruptcy stay.",
+   "flaw": "",
+   "interiority": [],
+   "best_argument": "",
+   "facts": [
+    "F29",
+    "F34",
+    "F36"
+   ]
+  }
+ ],
+ "viewer_seat": "Once, in the 1981 position: you have $250,000 in 1981, prime is near nineteen percent, and American offers you forever. Do you buy, knowing the airline also gets to read the contract?",
+ "sequences": [
+  {
+   "id": "Q1",
+   "title": "Checking In to the End",
+   "story_circle": "you",
+   "start_s": 0,
+   "end_s": 75,
+   "value": "Rothstein's possession of forever",
+   "charge_in": "+",
+   "charge_out": "-",
+   "link_in": "OPEN",
+   "turn": "A man who owns lifetime first class is checking in, and the airline says the pass is gone.",
+   "beats": [
+    "Rothstein arrives at O'Hare to check in for a flight across the Atlantic, December 13, 2008.",
+    "State the promise: he bought unlimited first class for life, paying a little under $250,000 after a credit.",
+    "American revokes the pass. The reported letter cites fraudulent use (venue of the letter left open).",
+    "Plant: the letter rests on one paragraph of a contract he signed twenty-one years earlier. Hold on to the number twelve.",
+    "The edge: how do you lose something you bought for life?"
+   ],
+   "set_piece": "",
+   "spine_states": [
+    "S0",
+    "S1"
+   ],
+   "protagonist_away": false,
+   "scenes": [
+    {
+     "when": "December 13, 2008",
+     "where": "O'Hare check-in",
+     "who": [
+      "Steven Rothstein",
+      "American Airlines"
+     ],
+     "action": "Rothstein checks in for a transatlantic flight and American revokes his lifetime pass",
+     "source": "SC4"
+    }
+   ],
+   "facts": [
+    "F01",
+    "F15",
+    "F16",
+    "F30"
+   ]
+  },
+  {
+   "id": "Q2",
+   "title": "Nineteen Percent",
+   "story_circle": "need",
+   "start_s": 75,
+   "end_s": 200,
+   "value": "American's cash position",
+   "charge_in": "-",
+   "charge_out": "+",
+   "link_in": "BUT",
+   "turn": "Forever looks absurd until the interest rate gives it a body: it was a loan with no repayment date.",
+   "beats": [
+    "Rewind to 1981: Crandall, new president, wants cash. Reported: the airline lost money the year before.",
+    "Prime averages 18.87%. Borrowing $250,000 costs about $47,000 a year in interest (illustration).",
+    "American sells forever instead: $250,000 up front, a companion for $150,000 more, miles on every trip, the Admirals Club.",
+    "The same spring American launches AAdvantage, by invitation. Park it: two promises born the same year.",
+    "Viewer seat: you have the cash; do you buy?",
+    "Crandall: 'firms would buy for top employees.' Withhold the second sentence."
+   ],
+   "set_piece": "",
+   "spine_states": [
+    "S2"
+   ],
+   "protagonist_away": false,
+   "scenes": [
+    {
+     "when": "1981",
+     "where": "American Airlines (place not specified)",
+     "who": [
+      "Robert Crandall"
+     ],
+     "action": "Crandall's American sells lifetime passes for cash instead of borrowing at record rates",
+     "source": "F04,F05,F11"
+    }
+   ],
+   "facts": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F11",
+    "F14",
+    "F39"
+   ]
+  },
+  {
+   "id": "Q3",
+   "title": "The Banker Buys",
+   "story_circle": "go",
+   "start_s": 200,
+   "end_s": 330,
+   "value": "Rothstein's freedom",
+   "charge_in": "+",
+   "charge_out": "++",
+   "link_in": "THEREFORE",
+   "turn": "The buyer the airline imagined was a corporation. The buyer it got was a financier who could do the same arithmetic.",
+   "beats": [
+    "1987: Rothstein, in investment banking, buys the lifetime pass.",
+    "Two years later he adds the companion feature for $150,000. In total, more than $350,000.",
+    "It 'kind of took hold of me.'",
+    "Thirty million miles; London sometimes a dozen times a month.",
+    "The price climbs: pass plus companion was $600,000 in 1990 and over $1 million in 1993. Then sales stop in 1994.",
+    "Prime is now six percent. The same quarter million earns a third of what it did."
+   ],
+   "set_piece": "",
+   "spine_states": [
+    "S3"
+   ],
+   "protagonist_away": false,
+   "scenes": [
+    {
+     "when": "1987; two years later",
+     "where": "not specified",
+     "who": [
+      "Steven Rothstein"
+     ],
+     "action": "Rothstein buys the pass, then adds the companion feature",
+     "source": "SC1"
+    }
+   ],
+   "facts": [
+    "F07",
+    "F08",
+    "F13",
+    "F14",
+    "F15",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ]
+  },
+  {
+   "id": "Q4",
+   "title": "The Name on the Seat",
+   "story_circle": "search",
+   "start_s": 330,
+   "end_s": 480,
+   "value": "the legitimacy of his use",
+   "charge_in": "++",
+   "charge_out": "-",
+   "link_in": "BUT",
+   "turn": "The free passenger beside him turns out to be nobody.",
+   "beats": [
+    "Pay the second Crandall line: 'the public was smarter than we were.'",
+    "2007: Bridget Cade's revenue integrity team pulls the holders' records.",
+    "The estimate: more than $1 million a year each, nearly three times the purchase price by the airline's own reckoning.",
+    "The pattern: 3,009 reservations in under four years, almost always two seats, 2,523 cancelled.",
+    "Plant paid: the companion seat was booked as 'Bag Rothstein'. He admitted it. He was warned in April 2004 and stopped using 'Steven Rothstein, Jr.'",
+    "The antagonist's best argument, stated fully."
+   ],
+   "set_piece": "SP2",
+   "spine_states": [
+    "S4"
+   ],
+   "protagonist_away": false,
+   "scenes": [
+    {
+     "when": "2007",
+     "where": "American revenue integrity unit",
+     "who": [
+      "Bridget Cade"
+     ],
+     "action": "Cade's team reviews pass holders and prices their cost",
+     "source": "SC2"
+    }
+   ],
+   "facts": [
+    "F06",
+    "F25",
+    "F26",
+    "F27"
+   ]
+  },
+  {
+   "id": "Q5",
+   "title": "Heathrow, First",
+   "story_circle": "find",
+   "start_s": 480,
+   "end_s": 570,
+   "value": "whether any holder is safe",
+   "charge_in": "-",
+   "charge_out": "--",
+   "link_in": "THEREFORE",
+   "turn": "Vroom's revocation shows it was a method, not a mistake about one man.",
+   "beats": [
+    "In July 2008 airline security hand-delivers a letter to Vroom at Heathrow check-in.",
+    "American alleges he sold companion seats. Vroom says the money was for business advice.",
+    "Vroom: 'not quite 38 million miles'. He used the pass for his son's games in Maine.",
+    "Five months later, O'Hare. Return to the opening scene, now understood."
+   ],
+   "set_piece": "SP3",
+   "spine_states": [
+    "S5"
+   ],
+   "protagonist_away": true,
+   "scenes": [
+    {
+     "when": "July 30, 2008",
+     "where": "London Heathrow",
+     "who": [
+      "Jacques Vroom",
+      "American Airlines security"
+     ],
+     "action": "Security hands Vroom a revocation letter at check-in",
+     "source": "SC3"
+    }
+   ],
+   "facts": [
+    "F22",
+    "F24",
+    "F31"
+   ]
+  },
+  {
+   "id": "Q6",
+   "title": "Paragraph Twelve",
+   "story_circle": "take",
+   "start_s": 570,
+   "end_s": 740,
+   "value": "Rothstein's legal claim to forever",
+   "charge_in": "--",
+   "charge_out": "-+",
+   "link_in": "THEREFORE",
+   "turn": "Rothstein's lawsuit makes it look as if forever might be defended. Then the clause is read aloud and it turns on three words.",
+   "beats": [
+    "2009: Rothstein sues for breach of contract; the reported claim is $7 million.",
+    "Read paragraph 12 slowly: 'If American determines…'",
+    "Translate: not proven, not found by a court. Determined by American.",
+    "June 30, 2011: Judge Kendall grants American summary judgment on the contract claim (per court excerpt, Texas law).",
+    "He lost the contract claim. The counterclaims were still open."
+   ],
+   "set_piece": "SP1",
+   "spine_states": [
+    "S6"
+   ],
+   "protagonist_away": false,
+   "scenes": [
+    {
+     "when": "2009; June 30, 2011",
+     "where": "federal court",
+     "who": [
+      "Steven Rothstein",
+      "Judge Virginia M. Kendall"
+     ],
+     "action": "Rothstein sues; Kendall grants American summary judgment on the contract claim",
+     "source": "SC5"
+    }
+   ],
+   "facts": [
+    "F28",
+    "F29",
+    "F33",
+    "F34"
+   ]
+  },
+  {
+   "id": "Q7",
+   "title": "The Airline Goes Broke",
+   "story_circle": "return",
+   "start_s": 740,
+   "end_s": 830,
+   "value": "who wins the remainder",
+   "charge_in": "-+",
+   "charge_out": "+-",
+   "link_in": "BUT",
+   "turn": "False resolution: the judgment looks final. Then the airline itself enters bankruptcy and nobody wins the rest.",
+   "beats": [
+    "American counterclaims: it lost the chance to sell the companion seats.",
+    "November 29, 2011: AMR files Chapter 11; read the 8-K line.",
+    "February 2012: both sides' motions are denied without prejudice, pending bankruptcy.",
+    "The case closes in 2012. A settlement is reported, terms undisclosed."
+   ],
+   "set_piece": "",
+   "spine_states": [
+    "S7"
+   ],
+   "protagonist_away": false,
+   "scenes": [
+    {
+     "when": "November 29, 2011",
+     "where": "SEC filing",
+     "who": [
+      "American Airlines"
+     ],
+     "action": "AMR files for Chapter 11 and the counterclaims stall",
+     "source": "F35,F36"
+    }
+   ],
+   "facts": [
+    "F35",
+    "F36",
+    "F37"
+   ]
+  },
+  {
+   "id": "Q8",
+   "title": "The Other 1981 Promise",
+   "story_circle": "change",
+   "start_s": 830,
+   "end_s": 870,
+   "value": "what forever means now",
+   "charge_in": "+-",
+   "charge_out": "-",
+   "link_in": "THEREFORE",
+   "turn": "Paragraph 12 needed a determination of fraud. The sibling promise from 1981 needs nothing at all.",
+   "beats": [
+    "Set the two 1981 contracts side by side, with no causal claim.",
+    "AAdvantage terms: American may change the program at any time and without notice; members 'may not rely upon the continued availability of any award or award level'.",
+    "2021: $10 billion borrowed against AAdvantage through a Cayman company. Back to the cash, back to the 1981 logic.",
+    "Last image: O'Hare, a counter, a boarding queue."
+   ],
+   "set_piece": "",
+   "spine_states": [
+    "S8"
+   ],
+   "protagonist_away": false,
+   "scenes": [
+    {
+     "when": "March 2021",
+     "where": "SEC 8-K",
+     "who": [
+      "American Airlines"
+     ],
+     "action": "American borrows $10 billion against AAdvantage",
+     "source": "F41"
+    }
+   ],
+   "facts": [
+    "F39",
+    "F40",
+    "F41",
+    "F42"
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "beat": "Rothstein checks in at O'Hare on a lifetime pass",
+   "link": "BUT",
+   "next_beat": "American revokes it, citing fraudulent use"
+  },
+  {
+   "beat": "A lifetime product seems insane",
+   "link": "BUT",
+   "next_beat": "at 19% prime, cash up front was cheaper than any loan"
+  },
+  {
+   "beat": "American sells forever for cash",
+   "link": "THEREFORE",
+   "next_beat": "a financier who understood the math buys it, then adds a companion"
+  },
+  {
+   "beat": "Rates fall to 6% and the price passes a million",
+   "link": "THEREFORE",
+   "next_beat": "sales stop and the existing passes become pure cost"
+  },
+  {
+   "beat": "Cade's team prices the holders",
+   "link": "BUT",
+   "next_beat": "cost alone can't end a lifetime contract"
+  },
+  {
+   "beat": "They find 'Bag Rothstein' and 2,523 cancellations",
+   "link": "THEREFORE",
+   "next_beat": "Vroom is revoked at Heathrow, then Rothstein at O'Hare"
+  },
+  {
+   "beat": "Rothstein sues",
+   "link": "BUT",
+   "next_beat": "paragraph 12 says 'American determines' and he loses the contract claim"
+  },
+  {
+   "beat": "The airline presses its counterclaims",
+   "link": "BUT",
+   "next_beat": "American itself files Chapter 11 and the rest stalls"
+  },
+  {
+   "beat": "The case closes",
+   "link": "THEREFORE",
+   "next_beat": "the 1981 sibling, AAdvantage, shows a contract that needs no determination at all"
+  }
+ ],
+ "reveals": [
+  {
+   "id": "R1",
+   "what": "The whole lifetime end rested on three words of paragraph 12: 'If American determines'.",
+   "anchor": "twelve",
+   "kind": "suspense",
+   "plant_seq": "Q1",
+   "payoff_seq": "Q6",
+   "plant_s": 55,
+   "payoff_s": 620,
+   "facts": [
+    "F28",
+    "F34"
+   ]
+  },
+  {
+   "id": "R2",
+   "what": "The empty companion seat was booked as 'Bag Rothstein'.",
+   "anchor": "companion",
+   "kind": "suspense",
+   "plant_seq": "Q3",
+   "payoff_seq": "Q4",
+   "plant_s": 230,
+   "payoff_s": 420,
+   "facts": [
+    "F17",
+    "F27"
+   ]
+  },
+  {
+   "id": "R3",
+   "what": "Crandall's second sentence: 'the public was smarter than we were.'",
+   "anchor": "smarter",
+   "kind": "suspense",
+   "plant_seq": "Q2",
+   "payoff_seq": "Q4",
+   "plant_s": 185,
+   "payoff_s": 340,
+   "facts": [
+    "F06"
+   ]
+  },
+  {
+   "id": "R4",
+   "what": "AAdvantage, launched the same year, can be changed at any time without notice.",
+   "anchor": "AAdvantage",
+   "kind": "suspense",
+   "plant_seq": "Q2",
+   "payoff_seq": "Q8",
+   "plant_s": 150,
+   "payoff_s": 845,
+   "facts": [
+    "F39",
+    "F40"
+   ]
+  },
+  {
+   "id": "R5",
+   "what": "Bankruptcy freezes American's counterclaims.",
+   "anchor": "Chapter",
+   "kind": "surprise",
+   "plant_seq": "",
+   "payoff_seq": "Q7",
+   "plant_s": -1,
+   "payoff_s": 770,
+   "facts": [
+    "F35",
+    "F36"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "question": "How do you lose something you bought for life?",
+   "kind": "central",
+   "open_seq": "Q1",
+   "open_s": 40,
+   "raise_s": [
+    200,
+    330,
+    480,
+    600
+   ],
+   "close_seq": "Q6",
+   "close_s": 745,
+   "parent": ""
+  },
+  {
+   "id": "L2",
+   "question": "What's in paragraph twelve?",
+   "kind": "suspense",
+   "open_seq": "Q1",
+   "open_s": 55,
+   "raise_s": [
+    250,
+    400,
+    560
+   ],
+   "close_seq": "Q6",
+   "close_s": 620,
+   "parent": ""
+  },
+  {
+   "id": "L3",
+   "question": "Why would an airline sell unlimited flying forever?",
+   "kind": "mystery",
+   "open_seq": "Q1",
+   "open_s": 65,
+   "raise_s": [],
+   "close_seq": "Q2",
+   "close_s": 140,
+   "parent": ""
+  },
+  {
+   "id": "L4",
+   "question": "What did he pay, exactly?",
+   "kind": "micro",
+   "open_seq": "Q1",
+   "open_s": 10,
+   "raise_s": [],
+   "close_seq": "Q1",
+   "close_s": 20,
+   "parent": ""
+  },
+  {
+   "id": "L5",
+   "question": "What was the rest of Crandall's sentence?",
+   "kind": "payoff",
+   "open_seq": "Q2",
+   "open_s": 185,
+   "raise_s": [],
+   "close_seq": "Q4",
+   "close_s": 340,
+   "parent": ""
+  },
+  {
+   "id": "L6",
+   "question": "What did he do with the companion seat?",
+   "kind": "character",
+   "open_seq": "Q3",
+   "open_s": 230,
+   "raise_s": [
+    360
+   ],
+   "close_seq": "Q4",
+   "close_s": 420,
+   "parent": ""
+  },
+  {
+   "id": "L7",
+   "question": "Was it fraud, or just using what he bought?",
+   "kind": "reframe",
+   "open_seq": "Q4",
+   "open_s": 440,
+   "raise_s": [
+    540
+   ],
+   "close_seq": "Q6",
+   "close_s": 700,
+   "parent": ""
+  },
+  {
+   "id": "L8",
+   "question": "Does the airline get anything back?",
+   "kind": "suspense",
+   "open_seq": "Q7",
+   "open_s": 750,
+   "raise_s": [],
+   "close_seq": "Q7",
+   "close_s": 820,
+   "parent": ""
+  },
+  {
+   "id": "L9",
+   "question": "If AAdvantage is collateral for $10 billion, what are 115 million members actually holding?",
+   "kind": "series",
+   "open_seq": "Q8",
+   "open_s": 855,
+   "raise_s": [],
+   "close_seq": "",
+   "close_s": -1,
+   "parent": ""
+  }
+ ],
+ "set_pieces": [
+  {
+   "id": "SP1",
+   "sequence": "Q6",
+   "where": "the contract on screen",
+   "when": "signed 1987; read in court 2011",
+   "who": [
+    "Steven Rothstein",
+    "Judge Virginia M. Kendall"
+   ],
+   "object": "AAirpass agreement paragraph 12",
+   "turn": "'If American determines' converts lifetime into at-will",
+   "visual": "Clause typed out word by word, with 'American determines' highlighted on the spoken words",
+   "facts": [
+    "F28",
+    "F34"
+   ]
+  },
+  {
+   "id": "SP2",
+   "sequence": "Q4",
+   "where": "revenue integrity desk",
+   "when": "2007",
+   "who": [
+    "Bridget Cade"
+   ],
+   "object": "reservation log",
+   "turn": "the second seat belongs to nobody",
+   "visual": "Booking rows scroll by, 3,009 of them, then 2,523 grey out; one row stays: BAG ROTHSTEIN",
+   "facts": [
+    "F26",
+    "F27"
+   ]
+  },
+  {
+   "id": "SP3",
+   "sequence": "Q5",
+   "where": "London Heathrow check-in",
+   "when": "July 30, 2008",
+   "who": [
+    "Jacques Vroom",
+    "American Airlines security"
+   ],
+   "object": "hand-delivered revocation letter",
+   "turn": "the method is revealed",
+   "visual": "A sealed envelope crosses the counter. Map line to O'Hare, five months later",
+   "facts": [
+    "F31"
+   ]
+  }
+ ],
+ "visual": {
+  "spine_name": "The Forever Ledger",
+  "spine_states": [
+   {
+    "id": "S0",
+    "label": "Pass",
+    "shows": "A gold pass card, labelled LIFETIME",
+    "trigger": "forever"
+   },
+   {
+    "id": "S1",
+    "label": "Revoked",
+    "shows": "The card stamped REVOKED, with a margin note '¶12'",
+    "trigger": "revoked"
+   },
+   {
+    "id": "S2",
+    "label": "Loan",
+    "shows": "$250K flowing to American, plus a 19% interest meter showing ~$47K/yr saved",
+    "trigger": "nineteen"
+   },
+   {
+    "id": "S3",
+    "label": "Rate falls",
+    "shows": "The meter drops to 6% (~$15K); price tags $600K and $1M+, labelled pass+companion",
+    "trigger": "six percent"
+   },
+   {
+    "id": "S4",
+    "label": "Cost",
+    "shows": "A >$1M/yr estimate bar, labelled 'airline estimate'",
+    "trigger": "estimate"
+   },
+   {
+    "id": "S5",
+    "label": "Two letters",
+    "shows": "Heathrow Jul 2008 and O'Hare Dec 2008 pins",
+    "trigger": "Heathrow"
+   },
+   {
+    "id": "S6",
+    "label": "Clause",
+    "shows": "¶12 switch held by American",
+    "trigger": "determines"
+   },
+   {
+    "id": "S7",
+    "label": "Frozen",
+    "shows": "The ledger iced over: Chapter 11",
+    "trigger": "Chapter 11"
+   },
+   {
+    "id": "S8",
+    "label": "Sibling",
+    "shows": "A second 1981 card, AAdvantage, with 'any time, without notice'; $10B collateral tag",
+    "trigger": "without notice"
+   }
+  ],
+  "metaphor_family": "lending: loans, collateral, the lender's terms",
+  "metaphors": [
+   {
+    "idea": "Selling the pass was borrowing",
+    "image": "a loan with no repayment date",
+    "relation": "cash now in exchange for service owed later"
+   },
+   {
+    "idea": "Falling rates made the passes worse for American",
+    "image": "a fixed-rate loan after rates collapse",
+    "relation": "the deal's value moved against the borrower over time"
+   },
+   {
+    "idea": "Paragraph 12 was the exit",
+    "image": "a call provision only the borrower can trigger",
+    "relation": "one party alone decides when the debt ends"
+   },
+   {
+    "idea": "AAdvantage became literal collateral",
+    "image": "a pledged asset",
+    "relation": "the promise to customers backs a promise to lenders"
+   }
+  ],
+  "gags": [
+   "Narration: 'he was travelling with a companion.' Picture: an empty first-class seat, its boarding card reading BAG ROTHSTEIN.",
+   "Narration: 'something firms would buy for top employees.' Picture: a single investment banker, alone, in a queue at the airport.",
+   "Narration: 'unlimited.' Picture: 2,523 cancelled reservations greying out like a slot machine.",
+   "Narration: 'the airline would recover what it was owed.' Picture: the 8-K cover page reading Chapter 11."
+  ]
+ },
+ "retention": [
+  {
+   "at_s": 30,
+   "risk": "Viewers who know the story expect the HAI retelling",
+   "rehook": "Paragraph twelve is planted, along with the line 'it was not about how much he flew'"
+  },
+  {
+   "at_s": 55,
+   "risk": "1981 backstory dip",
+   "rehook": "Context told as a cash problem with a number: $47,000 a year, plus the viewer seat"
+  },
+  {
+   "at_s": 180,
+   "risk": "Price history drags",
+   "rehook": "Crandall's half-sentence withheld; companion seat planted"
+  },
+  {
+   "at_s": 360,
+   "risk": "Numbers fatigue in the audit",
+   "rehook": "The BAG ROTHSTEIN row lands and the antagonist's best argument wavers the viewer"
+  },
+  {
+   "at_s": 540,
+   "risk": "Vroom detour",
+   "rehook": "Cut back to O'Hare: we now know which letter was coming"
+  },
+  {
+   "at_s": 800,
+   "risk": "Legal wrap-up feels finished",
+   "rehook": "Bankruptcy turn, then the AAdvantage sibling contract"
+  }
+ ],
+ "embargo": [
+  {
+   "what": "The wording of paragraph 12 ('American determines')",
+   "not_before_s": 600,
+   "anchor_terms": [
+    "determines",
+    "sole discretion",
+    "fraudulently used"
+   ]
+  },
+  {
+   "what": "Bag Rothstein and the fictitious names",
+   "not_before_s": 400,
+   "anchor_terms": [
+    "bag",
+    "fictitious",
+    "junior"
+   ]
+  },
+  {
+   "what": "Crandall's 'smarter than we were'",
+   "not_before_s": 330,
+   "anchor_terms": [
+    "smarter"
+   ]
+  },
+  {
+   "what": "AAdvantage change-at-any-time terms and the $10B loan",
+   "not_before_s": 830,
+   "anchor_terms": [
+    "without notice",
+    "collateral",
+    "cayman",
+    "ten billion"
+   ]
+  },
+  {
+   "what": "Summary judgment outcome",
+   "not_before_s": 650,
+   "anchor_terms": [
+    "summary judgment",
+    "kendall ruled"
+   ]
+  }
+ ],
+ "midpoint": "At ~420 s: BAG ROTHSTEIN appears in the log. The viewer's sympathy flips from buyer-wronged to buyer-gaming (a reveal that reframes the story).",
+ "false_resolution": "At ~740 s: Kendall's ruling seems to settle everything for American. But AMR files Chapter 11, the counterclaims stall, and the case closes with undisclosed terms. Nobody collects forever.",
+ "ending_image": "O'Hare check-in again. In the opening a lifetime card meets a counter. In the close, an ordinary queue of AAdvantage members with no paragraph twelve in front of them, because their contract never needed one.",
+ "series_hook": "American borrowed $10 billion against a program it can change without notice. What exactly did the lenders accept as collateral?",
+ "target_words": 1900
+}

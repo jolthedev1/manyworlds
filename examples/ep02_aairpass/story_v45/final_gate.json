@@ -1,0 +1,145 @@
+{
+ "pass": false,
+ "wins": 4,
+ "valid": 8,
+ "need": "6/8",
+ "weighted_margin": -1.346,
+ "criteria": {
+  "overall": {
+   "new": 4,
+   "champion": 4,
+   "tie": 0
+  },
+  "hook": {
+   "new": 4,
+   "champion": 4,
+   "tie": 0
+  },
+  "held": {
+   "new": 6,
+   "champion": 2,
+   "tie": 0
+  },
+  "character": {
+   "new": 4,
+   "champion": 4,
+   "tie": 0
+  },
+  "ending": {
+   "new": 1,
+   "champion": 7,
+   "tie": 0
+  }
+ },
+ "verdicts": [
+  {
+   "judge": "google/gemini-4-hydrogen",
+   "tag": "gemini.0.ab",
+   "order": "new first",
+   "overall": "champion",
+   "hook": "new",
+   "held": "champion",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "Hold on to twelve: three words in it decide everything. \u2014 feels like the narrator over-signaling a clue rather than letting the story pull me.",
+   "first_exit_champion": "Insurers have a name for this: adverse selection. \u2014 brief textbook moment, though it recovers immediately.",
+   "why": "B reads more naturally aloud, with sharper wit and better rhythm. A's teasing signposts feel slightly forced, whereas B's transitions flow effortlessly and its ending lands a cleaner, more memorable thesis."
+  },
+  {
+   "judge": "google/gemini-4-hydrogen",
+   "tag": "gemini.0.ba",
+   "order": "champion first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "new",
+   "character": "new",
+   "ending": "champion",
+   "first_exit_new": "The repetitive present-tense dateline intros ('Nineteen eighty-one.', 'Nineteen eighty-seven.', 'Two thousand seven.') start to feel mechanical.",
+   "first_exit_champion": "The bankruptcy wrap-up ('what, if anything, changed hands, the record I've seen doesn't say') feels slightly anticlimactic before the AAdvantage pivot.",
+   "why": "A has a more natural, conversational narrator with better taste and a cleaner, punchier ending. B has great specific details and active signposting, but its staccato present-tense phrasing is slightly harder to listen to."
+  },
+  {
+   "judge": "google/gemini-4-hydrogen",
+   "tag": "gemini.1.ab",
+   "order": "new first",
+   "overall": "champion",
+   "hook": "new",
+   "held": "champion",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "Around 'Same airline, same year, a very different contract, and it comes back'\u2014the clunky, self-consciously teasing aside breaks the 1981 financial momentum.",
+   "first_exit_champion": "Around 'what, if anything, changed hands, the record I've seen doesn't say'\u2014a slightly awkward, hedged phrasing right before the final pivot.",
+   "why": "B sounds like a narrator with real taste: smoother causal transitions, sharper wit ('Bag Rothstein never once complained about the legroom'), and an ending aphorism that lands. A is punchy early on but relies too heavily on clipped, staccato documentary clich\u00e9s."
+  },
+  {
+   "judge": "google/gemini-4-hydrogen",
+   "tag": "gemini.1.ba",
+   "order": "champion first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "new",
+   "character": "champion",
+   "ending": "new",
+   "first_exit_new": "The repetitive present-tense dateline transitions ('Nineteen eighty-seven. Steven Rothstein...') that make the pacing feel choppy.",
+   "first_exit_champion": "The brief 'adverse selection' explanation, which pauses the story for a mini-lecture.",
+   "why": "A sounds more like a natural storyteller with great taste and smoother financial explanations, making it easier to listen to once at 155 wpm, even though B has a sharper ending and tighter suspense around paragraph twelve."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.0.ab",
+   "order": "new first",
+   "overall": "new",
+   "hook": "new",
+   "held": "new",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\u201cHolders also get the Admirals Club for life\u2026\u201d \u2014 the perks detour stalls the contract mystery before Rothstein returns.",
+   "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d \u2014 the lecture names a dynamic I already understand instead of showing me Rothstein.",
+   "why": "A wins by making three contract words a mystery and letting the booking log complicate who\u2019s right. B makes Rothstein more vivid and lands the cleaner final line, but explains too much before the investigation starts."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.0.ba",
+   "order": "champion first",
+   "overall": "new",
+   "hook": "champion",
+   "held": "new",
+   "character": "new",
+   "ending": "champion",
+   "first_exit_new": "\u201cBorrow a quarter of a million dollars at that rate, and the interest runs about forty-seven thousand dollars a year.\u201d The rate and the dollar figure arrive back-to-back before I\u2019m back with Rothstein.",
+   "first_exit_champion": "\u201cBy nineteen ninety-three, the prime rate was down to six percent.\u201d The second interest calculation stalls the story just when I want to know how American gets out.",
+   "why": "B wins by making the companion seat a clue and giving Vroom a reason to fly beyond racking up miles. A gets me in faster with the missing ticket and gets out cleaner: \u201cThat one doesn\u2019t need a letter.\u201d"
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.1.ab",
+   "order": "new first",
+   "overall": "new",
+   "hook": "new",
+   "held": "new",
+   "character": "new",
+   "ending": "champion",
+   "first_exit_new": "\u201cBut say you had the quarter million in nineteen eighty-one.\u201d The hypothetical stalls the story just before Rothstein returns.",
+   "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d The label starts a lecture after Crandall\u2019s quote already made the point.",
+   "why": "A puts thirty million miles and a broken promise in the first breath, then makes the companion seat a clue. Vroom flying to watch his son gives those miles a human scale. B\u2019s last line lands cleaner."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.1.ba",
+   "order": "champion first",
+   "overall": "new",
+   "hook": "champion",
+   "held": "new",
+   "character": "new",
+   "ending": "champion",
+   "first_exit_new": "\u201cTo get the pass you'd sign American's agreement, paragraph twelve included.\u201d The hypothetical stalls the story before I know what I'd be signing.",
+   "first_exit_champion": "\u201cThink of it as the loan again.\u201d The million-dollar estimate already made the point; I want to hear what American found.",
+   "why": "A\u2019s ticketless opening grabs me faster, and its last line lands cleaner. B gives me a better reason to stay: the companion seat keeps changing meaning, and Vroom flying to watch his son makes the stakes personal."
+  }
+ ],
+ "judges": [
+  "google/gemini-4-hydrogen",
+  "openai/gpt-6.2-sol",
+  "moonshotai/kimi-k3.1-pro"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "locked": true,
+ "blockers": [],
+ "counts": {
+  "CONTRADICTED": 0,
+  "UNVERIFIABLE-HERE": 0,
+  "SNIPPET-ONLY": 0,
+  "VERIFIED-SECONDARY": 0,
+  "VERIFIED-PRIMARY": 0
+ },
+ "claims": [],
+ "edits": [],
+ "settle_hosts": {},
+ "refused_hosts": {},
+ "lint_after": [
+  "contrastive_negation: 2 (max 1): 'It wasn't X. It was Y.' is the most recognisable machine-written cadence",
+  "then_chain: 3 (max 1): chronology standing in for causality ('and then' beats)"
+ ],
+ "notes": [],
+ "incomplete": [],
+ "spend": {
+  "architect": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "critic": {
+   "spent": 0,
+   "cap": 0.1055
+  },
+  "draft": {
+   "spent": 0,
+   "cap": 0.3047
+  },
+  "factcheck": {
+   "spent": 0,
+   "cap": 0.8
+  },
+  "judge": {
+   "spent": 0,
+   "cap": 0.4
+  },
+  "material": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "moments": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "qualify": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "revise": {
+   "spent": 0,
+   "cap": 0.9421
+  },
+  "total": {
+   "spent": 0,
+   "cap": 1.5
+  }
+ }
+}
