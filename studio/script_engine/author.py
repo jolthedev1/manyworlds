@@ -105,6 +105,15 @@ class FactBase(BaseModel):
     conflicts: list[str] = Field(description="where sources disagree, and the safe wording")
 
 
+def _story_facts(fb: "FactBase"):
+    """A FactBase as the story engine's FactSheet (for studio.story.shape's measures)."""
+    from ..story import facts as SF
+    fs = SF.FactSheet(do_not_say=list(fb.do_not_say), conflicts=list(fb.conflicts))
+    for f in fb.facts:
+        fs.facts[f.id] = SF.Fact(id=f.id, text=f.fact, status=f.status, note=f.note, source=f.source_url, quote=f.quote)
+    return fs
+
+
 class SpineState(BaseModel):
     id: str = Field(description="S1, S2, ...")
     label: str
@@ -325,7 +334,9 @@ class ScriptStage:
                                     "regulators' reports.",
                              prompt=f"{core}ANGLE BRIEF\n{brief}\n\nPlan the research. Up to {nq} questions (each one "
                                     "web search: specific names, numbers, dates, quotes), at least one per core "
-                                    "question of the topic, "
+                                    "question of the topic, and at least one about the PEOPLE (who they were by "
+                                    "name and role, what they said in their own words: testimony, interviews, "
+                                    "quotes; and the moment the truth came out), "
                                     "primary document URLs to read directly, FRED series and SEC XBRL concepts "
                                     "the script may cite (only if they really fit; empty lists are fine).")
         rp = self.ck.step("01_research_plan", ResearchPlan, plan)
@@ -398,8 +409,74 @@ OFFICIAL DATA (fetched from the series; keep these exactly)
                     fb.facts.append(f.model_copy(update={"id": f"F{n:02d}" if f"F{n:02d}" not in ids else f"FO{n}"}))
             return fb
         fb = self.ck.step("03_facts", FactBase, compile_)
+        fb = self.people_material(fb, brief, topic)
         self.ck.write("facts.md", facts_md(fb))
         (self.out / "facts.json").write_text(fb.model_dump_json(indent=1))
+        return fb
+
+    # ---- the protagonist-material minimum (the salad-oil lesson: no person had words, so an institution got the spine)
+
+    PEOPLE_SEARCHES = 2
+
+    def people_material(self, fb: FactBase, brief: str, topic: str) -> FactBase:
+        """Named people, their words and their roles are the material a person protagonist is built from. When the
+        facts are thin on them (studio.story.shape.material_gaps), report the gap and run up to PEOPLE_SEARCHES
+        targeted searches for them; the report (protagonist_material.md) says what was found and what is still
+        missing, so a design that falls back to an institution says why."""
+        from ..story import shape as SH
+        pm = SH.protagonist_material(_story_facts(fb))
+        gaps = SH.material_gaps(pm)
+        added: list[Fact] = []
+        skipped: list[str] = []
+        if gaps:
+            who = ", ".join(list(pm["people"])[:6]) or "none named yet"
+            roles = ", ".join(pm["roles"][:8]) or "none"
+            qs = [f"Who were the people at the centre of this story, by name and role (the people who did it, the "
+                  f"people who checked it, the people who found out), and what did they say in their own words "
+                  f"(testimony, interviews, quotes)? Named so far: {who}. Roles mentioned: {roles}.",
+                  "The moment it was discovered: who found out, when, where, and what they saw or said."]
+
+            class Added(BaseModel):
+                facts: list[Fact]
+                skipped: list[str]
+
+            def run():
+                n, out, skip = len(fb.facts), [], []
+                for i, q in enumerate(qs[: self.PEOPLE_SEARCHES]):
+                    try:
+                        ans, _ = self._ask(f"research.people{i}", FoundFacts,
+                                           f"TOPIC: {topic}\n\nANGLE BRIEF\n{brief}\n\nRESEARCH QUESTION\n{q}\n\n"
+                                           "Search the web. Return every checkable fact about these people (names, "
+                                           "roles, what they did, their exact words), each with the exact supporting "
+                                           "words, the URL and the source kind. Never invent a URL.")
+                    except BudgetExceeded as e:
+                        skip.append(f"people search {i}: {e}")
+                        continue
+                    for f in (ans.facts if ans else []):
+                        n += 1
+                        out.append(Fact(id=f"F{n:02d}", fact=f.fact, source_url=f.source_url, source=f.source_title,
+                                        quote=f.quote, seen_via="search-excerpt",
+                                        status={"primary": "PRIMARY", "press": "PRESS"}.get(f.kind, "SECONDARY"),
+                                        note="added for the protagonist-material minimum"))
+                return Added(facts=out, skipped=skip)
+            a = self.ck.step("03c_people", Added, run)
+            added, skipped = a.facts, a.skipped
+            if added:
+                fb = fb.model_copy(update={"facts": [*fb.facts, *added]})
+        after = SH.protagonist_material(_story_facts(fb))
+        left = SH.material_gaps(after)
+        self.notes += [f"protagonist material: {g}" for g in left] + skipped
+        L = ["# Protagonist material", "", "The research minimum for a person protagonist: named people, their own "
+             "words and their roles (studio.story.shape.protagonist_material).", "",
+             f"- named people: {', '.join(f'{k} ({len(v)} facts)' for k, v in after['people'].items()) or 'none'}",
+             f"- facts with a person's own words: {', '.join(after['quotes']) or 'none'}",
+             f"- roles: {', '.join(after['roles']) or 'none'}", "",
+             f"Gaps before the people searches: {'; '.join(gaps) or 'none'}",
+             f"Facts added by them: {len(added)}", f"Gaps left: {'; '.join(left) or 'none'}"]
+        if left:
+            L += ["", "The design must still prefer a person (a role-described one counts: 'the custodian'); if it "
+                      "falls back to an institution it must say why (Architecture.person_note)."]
+        self.ck.write("protagonist_material.md", "\n".join(L) + "\n")
         return fb
 
     def _ask(self, agent, schema, prompt, max_results=4):

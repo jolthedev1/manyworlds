@@ -57,9 +57,11 @@ class AngleCandidate(BaseModel):
     angle: str = Field(description="the angle in 2-3 sentences: the story we tell and the turn")
     not_the_default: str = Field(description="how this differs from the default story and from the named works")
     person: str = Field(description="the named person or actor under pressure who carries it (the people rule)")
-    protagonist: str = Field("", description="the ONE named person or institution the story follows, by its proper "
-                                             "name (e.g. 'Ana Ruiz', 'Expressions Hair Design'); never a group "
-                                             "such as 'consumers' or 'cash payers'")
+    protagonist: str = Field("", description="the ONE person the story follows, by name (e.g. 'Ana Ruiz') or, "
+                                             "if the record never names them, by role ('the custodian who counted "
+                                             "the tanks'); an institution (e.g. 'Expressions Hair Design') only when "
+                                             "no person in the record can carry it; never a group such as "
+                                             "'consumers' or 'cash payers'")
     consequence: str = Field("", description="what that protagonist concretely stands to lose or win in the story "
                                              "(money, a case, a business, a licence), and the document that records it")
     primary_documents: list[str] = Field(description="the primary documents or official data that carry it")
@@ -225,6 +227,11 @@ existing coverage missed, not a remake of the default story. Rules that won our 
 - A named person or institution under pressure carries it, with a want and an obstacle (the people rule).
   This is a hard gate: give its proper name in `protagonist` and what it concretely stands to lose or win in
   `consequence`. A pitch carried by a group ("consumers", "cash payers") or a commentator is rejected unread.
+  Prefer a PERSON (named, or by role: "the custodian who counted the tanks") to an institution: an exchange or
+  a bank has no face, no voice and no fear, and the first fresh-topic script built on one lost the audience by
+  minute two. Name an institution only when no person in the record can carry the story.
+- The angle is chosen for what a viewer wants, not for what is easiest to prove: if the most visual mechanism
+  or the starkest contrast is only in later accounts, the angle still uses it (with attribution).
 - A primary document or official data series proves the turn (court record, filing, Federal Reserve
   paper, regulator's data). Name it.
 - A central question the viewer can't stop asking, and a midpoint flip.
