@@ -348,9 +348,14 @@ class Orchestrator:
         spend = self.ledger.summary()
         rows = [self.table.get(n, {"stage": n, "state": "pending", "seconds": 0, "key": "", "status": ""})
                 for n in self.dag.order]
+        gate = self._fact_gate()
+        if gate is not None and (gate["state"] == "SKIPPED" or (status == LOCKED and gate["state"] != "LOCKED")):
+            reasons = [f"UNCHECKED: the fact gate {gate['detail']}; the package is marked not for publishing"] + reasons
         st = {"status": status, "reasons": reasons, "stage": stage, "meaning": MEANING.get(status, ""),
               "stages": rows, "spend": spend, "caches": all_stats(),
               "send_backs": self.store.sendbacks().get("iterations", 0)}
+        if gate is not None:
+            st["fact_gate"] = gate
         from ..cache import atomic_write_text
         try:
             atomic_write_text(self.store.dir / "status.json", json.dumps(st, indent=1, default=str))
@@ -360,6 +365,15 @@ class Orchestrator:
             self.say(f"[run] could not write the status files: {e}")
         self.store.event("finish", status=status, stage=stage, reasons=reasons[:20])
         return RunResult(status, reasons, stage, rows, spend)
+
+
+    def _fact_gate(self) -> dict | None:
+        """The fact gate's state for the status (pipelines with a `factcheck` stage only)."""
+        if "factcheck" not in self.dag.stages:
+            return None
+        from .pipeline import fact_gate_state
+        out = self._load("factcheck")
+        return fact_gate_state(out if out is not None and out.status == READY else None)
 
 
 def _cause(e: BaseException, types: tuple) -> BaseException | None:
@@ -383,6 +397,8 @@ def _write_failed(name: str, e: OSError) -> str:
 def render_status(st: dict) -> str:
     L = [f"# STATUS: {st['status']}", "", f"_{st.get('meaning', '')}_ (stage reached: {st['stage']})", ""]
     L += [f"- {r}" for r in st.get("reasons") or []] or ["- no open items"]
+    if st.get("fact_gate"):
+        L += ["", f"Fact gate: **{st['fact_gate']['state']}** ({st['fact_gate']['detail']})"]
     L += ["", "| stage | state | seconds | key |", "|---|---|---|---|"]
     L += [f"| {r['stage']} | {r['state']} | {r.get('seconds', 0)} | {r.get('key', '')} |" for r in st.get("stages", [])]
     tot = (st.get("spend") or {}).get("total", {})

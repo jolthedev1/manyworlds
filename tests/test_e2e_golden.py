@@ -7,7 +7,8 @@ Every stage is the real one (studio/run/pipeline.py: target_dag) except where a 
     factcheck  the fact gate, same cassette; every page fetch meets the network guard (offline)
     tts        espeak (the local test voice): no paid narration
     sourcing   the real-image library over the recorded Commons/LoC API (STUDIO_SOURCING_HTTP=replay)
-    diagram    provided empty (see the xfail below: a spine diagram from a spec crashes the planner)
+    diagram    the real stage on a given DiagramSpec (fixtures/e2e/diagram.json): the planner builds the spine
+               diagram from it (states, an emphasis-only state that adds nothing, the spec in every shot's props)
     shots/plan the shot planner and the plan stage; CLIP is offline (tags only), the score is off (fast) or
                scored from a synth music library (slow)
     render     fast: the real segment cache, concat and mux, with a stub runner that writes test-pattern
@@ -59,13 +60,11 @@ needs_tools = pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("f
 
 def overrides(**stages) -> dict:
     ov = {"budget": {"total": 1.0},
-          # factcheck is only a `wants` of tts, so it must be asked for (see test_a_default_run_includes_the_fact_gate)
-          "targets": ["factcheck", "package"],
           "stages": {"angle": {"brief": F.BRIEF, "title": "The Coin That Loses Money"},
                      "story": {"engine": "script_engine", "models": F.ROLES},
                      "factcheck": {"models": F.ROLES},
                      "sourcing": {"needs": str(FX / "needs.yaml")},
-                     "diagram": {"provide": {}},
+                     "diagram": {"spec": str(FX / "diagram.json")},
                      "plan": {"score": False},
                      "qc": {"ignore": PIXEL_CHECKS}}}
     for name, cfg in stages.items():
@@ -229,8 +228,14 @@ def test_golden_run_topic_to_package_offline(offline, monkeypatch):
     assert res.status == LOCKED and res.exit_code == 0, res.reasons
     assert json.loads((store.dir / "status.json").read_text())["status"] == LOCKED
     outs = assert_contracts(store, target_dag())
-    assert {r["stage"]: r["state"] for r in res.table} == {**{n: "ran" for n in target_dag().order},
-                                                           "diagram": "provided"}
+    assert {r["stage"]: r["state"] for r in res.table} == {n: "ran" for n in target_dag().order}
+    st = json.loads((store.dir / "status.json").read_text())
+    assert st["fact_gate"]["state"] == "LOCKED" and not res.reasons
+    assert "UNCHECKED.txt" not in {Path(a.path).name for a in outs["package"].files}
+    sp = ShotPlan.model_validate_json(outs["shots"].plan.resolve(store.dir).read_text())
+    spine = [s for s in sp.shots if s.component == "spine_diagram"]
+    assert spine and all(s.props.get("spec", {}).get("id") == "penny_loss" for s in spine), \
+        [(s.id, s.move) for s in sp.shots]
     assert_rights(store, outs, narration=Path(outs["tts"].vo.path).name)
     assert_no_spend(store)
     assert store.sendbacks()["iterations"] == 0
@@ -271,15 +276,31 @@ def test_a_qc_finding_is_sent_back_to_its_owner_and_the_round_runs(offline, monk
     assert shots_seen == [[], ["too_short"]], shots_seen  # the owner reran with the issue attached
     starts = [e for e in store.events() if e["event"] == "start" and e["stage"] == "shots"]
     assert [e["attempt"] for e in starts] == [1, 2] and starts[1]["issues"] == 1
-    # The shot planner does not read ctx.issues yet, so its rerun returns the same plan, nothing downstream
-    # changes, and the run stops honestly: the issue survived its send-back.
-    assert res.status == NEEDS_REPAIR and "survived their send-back" in res.reasons[0], res.reasons
+    # The planner turns the finding into a repair constraint (u003 may not keep its move), plans u003 again,
+    # everything downstream reruns, and QC (which flagged it once) passes: the run locks after one round.
+    assert res.status == LOCKED, res.reasons
+    assert "u003:" in (store.dir / "stages" / "shots" / "work" / "repair_diff.md").read_text()
     assert_no_spend(store)
 
 
 @needs_tools
-@pytest.mark.xfail(strict=True, reason="studio/planner/stage.run_shots ignores ctx.issues: a send-back to the shot "
-                                       "planner cannot change the plan (remove this mark when it can)")
+def test_a_finding_the_planner_cannot_clear_survives_and_stops_the_run(offline, monkeypatch):
+    """QC flags u003 whatever the plan puts there: the planner repairs once, the finding comes back unchanged, and
+    the run stops NEEDS_REPAIR (another round would be a no-op) instead of looping."""
+    from studio.editorial import cut_qc
+    stub_render(monkeypatch)
+    real_check = cut_qc.check_cut
+
+    def check_cut(*a, **k):
+        return real_check(*a, **k) + [cut_qc.Finding("too_short", 9.0, "u003 reads too briefly", "hold it longer",
+                                                     "major", "u003")]
+    monkeypatch.setattr(cut_qc, "check_cut", check_cut)
+    res, store = run(offline, overrides())
+    assert res.status == NEEDS_REPAIR and "survived their send-back" in res.reasons[0], res.reasons
+    assert store.sendbacks()["iterations"] == 1
+
+
+@needs_tools
 def test_a_qc_send_back_to_the_shot_planner_repairs_the_cut(offline, monkeypatch):
     from studio.editorial import cut_qc
     stub_render(monkeypatch)
@@ -295,25 +316,50 @@ def test_a_qc_send_back_to_the_shot_planner_repairs_the_cut(offline, monkeypatch
             found.append(cut_qc.Finding("too_short", 9.0, "u003 reads too briefly", "hold it longer", "major", "u003"))
         return found
     monkeypatch.setattr(cut_qc, "check_cut", check_cut)
-    res, _ = run(offline, overrides())
+    res, store = run(offline, overrides())
     assert res.status == LOCKED, res.reasons
+    assert len(plans) == 2 and plans[1] != plans[0]  # the second attempt is a different plan for u003
+    sp = ShotPlan.model_validate_json((store.dir / "stages" / "shots" / "work" / "shotplan.json").read_text())
+    u3 = next(s for s in sp.shots if s.id == "u003")
+    assert "repairs QC too_short" in u3.reason
+    rep = sp.stats["repairs"]
+    assert rep[0]["unit"] == "u003" and rep[0]["ban_moves"] and u3.move not in rep[0]["ban_moves"]
 
 
 @needs_tools
-@pytest.mark.xfail(strict=True, reason="a spine diagram from a DiagramSpec reaches the planner without its spec: "
-                                       "validate_props(spine_diagram) fails 'spec: Field required' (remove this mark "
-                                       "when the shot planner passes the spec)")
-def test_golden_run_with_a_spine_diagram(offline, monkeypatch):
+def test_golden_run_without_a_diagram(offline, monkeypatch):
+    """No spine diagram for this episode (the diagram stage provided empty): the planner plans without one."""
     stub_render(monkeypatch)
-    res, store = run(offline, overrides(diagram={"spec": str(FX / "diagram.json")}))
+    res, store = run(offline, overrides(diagram={"provide": {}}))
     assert res.status == LOCKED, res.reasons
+    sp = ShotPlan.model_validate_json(
+        (store.dir / store.record("shots")["output"]["plan"]["path"]).read_text())
+    assert not [s for s in sp.shots if s.component == "spine_diagram"]
 
 
-@pytest.mark.xfail(strict=True, reason="the fact gate is only a `wants` of tts, and DAG.required follows `needs`: "
-                                       "a default run to package skips it (remove this mark when it runs by default)")
 def test_a_default_run_includes_the_fact_gate():
     dag = target_dag()
     assert "factcheck" in dag.required(["package"], set())
+    assert "factcheck" in dag.required(["tts"], set())
+    assert "factcheck" in dag.required(["package"], {"story"})  # a person's script is still fact-checked
+
+
+@needs_tools
+def test_a_dev_run_may_skip_the_fact_gate_and_is_marked_unchecked(offline, monkeypatch):
+    """The only way past the gate is the explicit dev override with a reason; the status and the package say so."""
+    stub_render(monkeypatch)
+    res, store = run(offline, overrides(factcheck={"skip": "layout test, not for publishing"}))
+    assert res.status == LOCKED and res.reasons[0].startswith("UNCHECKED: the fact gate was skipped"), res.reasons
+    st = json.loads((store.dir / "status.json").read_text())
+    assert st["fact_gate"] == {"state": "SKIPPED", "detail": "was skipped by a dev override (layout test, not for "
+                                                             "publishing)"}
+    assert "Fact gate: **SKIPPED**" in (store.dir / "STATUS.md").read_text()
+    pkg = store.dir / "package"
+    assert "NOT FOR PUBLISHING" in (pkg / "UNCHECKED.txt").read_text()
+    assert (pkg / "description.md").read_text().startswith("> UNCHECKED, NOT FOR PUBLISHING")
+    # a skip with no reason is refused
+    res2, _ = run(offline / "b", overrides(factcheck={"skip": " "}))
+    assert res2.status == "BLOCKED" and "needs a reason" in res2.reasons[0], res2.reasons
 
 
 @needs_tools

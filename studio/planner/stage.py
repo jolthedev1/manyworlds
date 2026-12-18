@@ -80,14 +80,45 @@ def run_shots(ctx) -> ShotPlanOut:
     if ov.get("labels"):
         from ..llm import OpenRouterLLM
         llm = OpenRouterLLM(costs=ctx.ledger)
+    issues = [i for i in (ctx.issues or []) if i.send_back_to in (None, "shots")]
+    previous = _previous_shots(ctx) if issues else []
     sp, rep = plan_shots(inp, beam=int(ov.get("beam", 16)), repair_rounds=int(ov.get("repair_rounds", 3)), llm=llm,
-                         say=ctx.say)
+                         issues=issues, previous=previous, repairs_store=ctx.work / "repairs.json", say=ctx.say)
     out = ctx.work / "shotplan.json"
     out.write_text(sp.model_dump_json(indent=1))
     (ctx.work / "shotlist.md").write_text(shotlist_md(sp))
     notes = [f"{len(sp.shots)} shots; lint majors {sp.stats.get('lint', {}).get('major')}; "
              f"{len(sp.violations)} relaxed constraints; {len(sp.sendbacks)} sourcing requests"]
+    if issues:
+        changed = _diff(previous, [s.model_dump() for s in sp.shots])
+        (ctx.work / "repair_diff.md").write_text(changed + "\n")
+        notes.append(f"QC send-back: {len(issues)} finding(s) -> {len(sp.stats.get('repairs', []))} repair "
+                     f"constraint(s); {changed.count(chr(10)) + 1 if changed else 0} shot(s) changed")
     return ShotPlanOut(plan=ctx.artifact(out), shots=len(sp.shots), issues=list(sp.sendbacks), notes=notes)
+
+
+def _previous_shots(ctx) -> list[dict]:
+    """The shots of the plan QC saw: this stage's previous output (read before it is overwritten)."""
+    prev = getattr(ctx, "previous", None)
+    try:
+        if prev is not None and getattr(prev, "plan", None) is not None:
+            return [s.model_dump() for s in ShotPlan.model_validate_json(ctx.path(prev.plan).read_text()).shots]
+    except (OSError, ValueError):
+        pass
+    return []
+
+
+def _diff(before: list[dict], after: list[dict]) -> str:
+    """One line per unit whose shot changed: `u003: photo_print photo:x -> photo_prop photo:y`."""
+    old = {s.get("id"): s for s in before}
+    lines = []
+    for s in after:
+        o = old.get(s["id"])
+        a = f"{s['move']} {s.get('asset') or s.get('component') or ''}".strip()
+        b = f"{o['move']} {o.get('asset') or o.get('component') or ''}".strip() if o else "(none)"
+        if a != b or (o and round(o["start"], 2) != round(s["start"], 2)):
+            lines.append(f"{s['id']}: {b} -> {a}")
+    return "\n".join(lines)
 
 
 def run_plan(ctx) -> PlanOut:
@@ -101,10 +132,11 @@ def run_plan(ctx) -> PlanOut:
     fonts = Path(__file__).resolve().parents[2] / "renderer" / "public" / "fonts"
     if fonts.is_dir() and not (pub / "fonts").exists():
         shutil.copytree(fonts, pub / "fonts")
-    rp = realize(sp, pub, audio=f"a/{vo.name}")
+    fixes, escalate, notes = plan_repairs(ctx, sp)
+    rp = realize(sp, pub, audio=f"a/{vo.name}", repairs=fixes)
     audio = pub / "a" / vo.name
     ov = ctx.overrides or {}
-    if ov.get("score", True):
+    if ov.get("score", True) or "score_tail" in fixes:
         # the score and the master: cue sheet from this plan, takes from the music library (no generation)
         from ..editorial.cut_qc import load_words
         from ..schemas.render_plan import RenderAudio
@@ -126,7 +158,52 @@ def run_plan(ctx) -> PlanOut:
     out = ctx.work / "plan.json"
     out.write_text(rp.model_dump_json(indent=1))
     return PlanOut(render_plan=ctx.artifact(out), public_dir=str(pub), audio=ctx.artifact(audio),
-                   duration_s=sp.duration_s)
+                   duration_s=sp.duration_s, issues=escalate, notes=notes)
+
+
+def plan_repairs(ctx, sp: ShotPlan) -> tuple[set[str], list, list[str]]:
+    """The plan stage's answer to its send-backs: (realisation repairs, issues escalated to the shot planner, notes).
+
+    A finding the realisation can clear (captions, the first frame, a silent tail) becomes a repair in `realize`.
+    A finding about a shot's content (a graphic that reads badly, a picture) needs a different shot: it goes on to
+    `shots`, once. When the shot QC flagged has changed since (the planner already answered), it is not escalated
+    again; QC checks the new cut."""
+    from ..run.contracts import SendBack
+    from .plan import REALIZE_REPAIRS
+    fixes: set[str] = set()
+    escalate, notes = [], []
+    prev_beats = _previous_beats(ctx)
+    by_id = {s.id: s for s in sp.shots}
+    for i in ctx.issues or []:
+        if i.check in REALIZE_REPAIRS:
+            fixes.add(REALIZE_REPAIRS[i.check])
+            notes.append(f"QC {i.check}: realisation repair {REALIZE_REPAIRS[i.check]}")
+        elif i.check == "silent_tail":
+            fixes.add("score_tail")
+            notes.append("QC silent_tail: the score runs under the end card")
+        else:
+            s = by_id.get(i.beat_id or "")
+            if s is not None and prev_beats.get(s.id) not in (None, _sig(s)):
+                notes.append(f"QC {i.check} at {s.id}: the shot planner already replaced the shot")
+                continue
+            escalate.append(SendBack(check=i.check, severity=i.severity, message=i.message, send_back_to="shots",
+                                     beat_id=i.beat_id, at_seconds=i.at_seconds, repair=i.repair))
+            notes.append(f"QC {i.check}: needs another shot, sent on to the shot planner")
+    if ctx.issues:
+        (ctx.work / "shot_sigs.json").write_text(json.dumps({s.id: _sig(s) for s in sp.shots}))
+    return fixes, escalate, notes
+
+
+def _sig(s) -> str:
+    return json.dumps([s.move, s.component, s.asset, s.props], sort_keys=True, default=str)
+
+
+def _previous_beats(ctx) -> dict:
+    f = ctx.work / "shot_sigs.json"
+    try:
+        return json.loads(f.read_text()) if f.exists() else {}
+    except ValueError:
+        return {}
 
 
 __all__ = ["inputs_from_run", "run_shots", "run_plan"]

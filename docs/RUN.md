@@ -49,7 +49,7 @@ angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> re
 |---|---|---|
 | angle | `script_engine.angle.AngleStage`, or `stages.angle.brief` in the overrides | `AngleOut` |
 | story | the v4 Story Engine when `studio.story.engine.run_story` exists (engine `auto`/`v4`), else the single-author `ScriptStage` (`engine: script_engine`) | `StoryOut` (script, display, DirectedScriptV4, facts, beat sheet) |
-| factcheck | `factcheck.run_gate`. Blockers are **sent back to story** with the claim attached | `FactGateOut` |
+| factcheck | `factcheck.run_gate`. Blockers are **sent back to story** with the claim attached. A `needs` of tts, so every run to package runs it (see "The fact gate" below) | `FactGateOut` |
 | tts | `agents.voice.run_voice` over the locked script (`script_to_directed` / `directed_v4_to_directed` bridge) | `VoiceOut` (vo.wav, words.json) |
 | sourcing | `sourcing.real_library.RealLibraryStage` (needs from `stages.sourcing.needs` / `visuals`) | `SourcingOut` |
 | diagram | `diagrams.draft_spec` from the beat sheet (resumes from its saved raw draft), or `stages.diagram.spec` | `DiagramOut` |
@@ -61,12 +61,15 @@ angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> re
 
 The v4 Story Engine plugs in through one function (documented on `pipeline.Story`):
 `run_story(topic, brief, out, ledger, *, notes) -> {status, reasons, title, script, display, directed, facts, beats}`.
-`notes` carries the send-back issues (fact-gate blockers, later QC findings routed to story).
+`notes` carries the send-back issues (fact-gate blockers, later QC findings routed to story). The single-author
+`ScriptStage.run(..., notes=)` keys its drafting checkpoints (beats, drafts, blind tests, revisions, rubric repair)
+on the notes (`state/script/notes_<hash>/`), so a send-back really writes again with them; research, facts and the
+generic baseline are reused.
 
 The shot planner's slot is `pipeline.Shots`: it reads story, tts, sourcing and diagram, and its contract is
 `contracts.ShotPlan` (units with move, component, props, syncs, transition/carry/sequence, camera, asset, `reason`,
-`alternatives`, `costs`). QC issues it owns (asset/visual reuse, template repetition, number sync, shot length)
-arrive in `ctx.issues`.
+`alternatives`, `costs`). QC issues it owns arrive in `ctx.issues`, and each becomes repair constraints in the
+search (`planner/repair.py`, docs/SHOT_PLANNER.md "QC send-backs"): the finding's shot may not come back unchanged.
 
 ### Keys, resume and isolation
 
@@ -129,6 +132,23 @@ reruns with `ctx.issues`, then everything downstream, then the checks again. Bou
 - an issue routed to a stage whose output was provided by a person ends NEEDS_REPAIR ("fix the provided file").
 
 Minor and advisory issues are reported, never routed. `stages.qc.route: false` makes QC report-only.
+
+Who owns a QC finding (`pipeline.CHECK_OWNER`): a finding whose fix is another shot goes to `shots` (reuse, shot
+length, number sync, legibility and the other graphic checks, motion artifacts, and the pixel checks darkspace,
+static/change cadence, monotony, unchanged diagram); one the realisation can clear goes to `plan` (captions, the
+first frame, a silent tail: `planner/stage.plan_repairs` maps them to `realize(repairs=...)`), which passes anything
+it cannot clear on to `shots`, once. The plan lint's budget checks are reported, not routed: the planner runs the
+same lint before it ships, so what survives is already in its relaxed constraints and sourcing requests.
+
+### The fact gate
+
+Publishing never skips fact checking: `factcheck` is a `needs` of `tts`, so `DAG.required(["package"])` always
+holds it (also when the story is provided by hand). The only way past it is the explicit dev override, with a
+reason: `studio run <topic> --skip-factcheck "layout test"` (or `stages.factcheck.skip: "<reason>"`). The gate then
+returns `FactGateOut(skipped=<reason>)`, and the run is visibly marked: `status.json` gets
+`fact_gate: {state: SKIPPED, detail}` and an `UNCHECKED: ...` reason, STATUS.md a "Fact gate: **SKIPPED**" line,
+and the package an `UNCHECKED.txt` ("NOT FOR PUBLISHING") with the same line on top of `description.md`. A run
+that reaches package without a locked gate for any other reason (a hand-made narration) is marked the same way.
 
 ### Statuses
 

@@ -69,6 +69,18 @@ outputs) or from a script-lab directory (`inputs.load_lab_episode`):
      relaxation is recorded and reported. It never fails silently.
 6. **Repair.** The plan is dry-realized and run through `editorial.plan_lint`. Blocking findings ban the
    (unit, move) pairs involved, and the search re-runs, up to `repair_rounds` times. The best round is kept.
+   **QC send-backs** (`repair.py`): a finding QC routes to `shots` (`ctx.issues`) becomes constraints on its unit(s),
+   derived once from the plan QC saw (the stage's previous ShotPlan) and kept in `work/repairs.json`: `too_short`
+   bans the move and sets a hold floor (the new shot's kind must read within the unit); `darkspace` bans the
+   component and sets an occupancy floor above the old shot's; `static_hold`/`change_cadence` ban the move and ask
+   for a change inside the hold; monotony and variety findings force a different family on every other unit of the
+   family the stretch leans on; `variety_gap` asks for a real picture (footage); sync findings ban the move (and a
+   unit that says a figure must show one); legibility and the other graphic checks ban the component; reuse bans
+   the picture. A broken constraint is the hard constraint `repair` (late in `RELAX_ORDER`, before `reuse`). The
+   repaired shots say so in their `reason` ("repairs QC too_short"), `stats.repairs` lists the constraints and
+   `work/repair_diff.md` the shots that changed. Past every relaxation (or a unit with no candidate at all) the
+   search takes the best candidate ignoring constraints, else a plain card of the line, reported as
+   `no_candidate`: it never raises.
 7. **ShotPlan** (`plan.py::_shotplan`). Shots carry their `reason`, top-2 `alternatives` (each with `why_not`),
    syncs, family, media, credit and captions-off spans. When the library is too thin, send-backs go to
    **sourcing**: the real-picture gap, the footage gap or the reserve breaks a budget, or a clip carries more than

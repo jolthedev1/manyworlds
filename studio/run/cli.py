@@ -30,6 +30,9 @@ def parse(argv: list[str]) -> argparse.Namespace:
     ap.add_argument("--max-iterations", type=int, help="send-back rounds before NEEDS_REPAIR (default 2)")
     ap.add_argument("--budget", type=float, help="the run's spend cap in USD (default 6)")
     ap.add_argument("--status", action="store_true", help="print the run's last status and exit")
+    ap.add_argument("--skip-factcheck", metavar="REASON",
+                    help="DEV RUNS ONLY: do not run the fact gate; the status and the package are marked UNCHECKED "
+                         "with this reason")
     return ap.parse_args(argv)
 
 
@@ -63,6 +66,8 @@ def main(argv: list[str] | None = None) -> int:
                 ov["max_iterations"] = a.max_iterations
             if a.budget is not None:
                 ov.setdefault("budget", {})["total"] = a.budget
+            if a.skip_factcheck:
+                ov.setdefault("stages", {}).setdefault("factcheck", {})["skip"] = a.skip_factcheck
             print(f"[run] {store.dir}")
             orch = Orchestrator(target_dag(), store, ov)
             res: RunResult = orch.run(targets=[a.to_stage] if a.to_stage else None, from_stage=a.from_stage)

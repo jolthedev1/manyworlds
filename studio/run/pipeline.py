@@ -124,7 +124,9 @@ class Story(Stage):
         facts = None
         if ctx.overrides.get("facts"):
             facts, st.facts_override = load_facts(Path(ctx.overrides["facts"]))
-        res = st.run(angle.topic, angle.brief + _issue_notes(ctx), facts)
+        # the notes key the drafting checkpoints (ScriptStage.run): a send-back writes again with them
+        res = st.run(angle.topic, angle.brief, facts,
+                     notes=[f"[{i.check}] {i.message}" + (f" Fix: {i.repair}" if i.repair else "") for i in ctx.issues])
         w = ctx.work
         script = next((p for p in (w / "script_final.txt", w / "final.txt") if p.exists()), None)
         if script is None:
@@ -157,6 +159,14 @@ class FactGate(Stage):
     contract = "script + facts -> LOCKED script (claims verified) or blockers routed to story"
 
     def run(self, ctx):
+        skip = ctx.overrides.get("skip")
+        if skip:
+            # the dev override: an explicit reason is required, and the run's status and the package carry it
+            if not isinstance(skip, str) or not skip.strip():
+                raise StageFailed("factcheck: `skip` needs a reason (a non-empty string), e.g. "
+                                  "--skip-factcheck 'layout test, not for publishing'")
+            return FactGateOut(locked=False, skipped=skip.strip(),
+                               notes=[f"UNCHECKED: the fact gate was skipped by a dev override ({skip.strip()})"])
         from ..factcheck.__main__ import run_gate
         story: StoryOut = ctx.inputs["story"]
         roles, llm, search = _script_engine(ctx)
@@ -214,9 +224,11 @@ def directed_v4_to_directed(raw: dict, video_id: str, voice_id: str = ""):
 
 
 class Voice(Stage):
+    """The narration is recorded from the script the fact gate locked. The gate is a `needs` (not a `wants`): a
+    run to package can never leave it out; a dev run skips it only by the explicit `stages.factcheck.skip`
+    override, which marks the run and its package UNCHECKED."""
     name = "tts"
-    needs = {"story": StoryOut}
-    wants = {"factcheck": FactGateOut}
+    needs = {"story": StoryOut, "factcheck": FactGateOut}
     output = VoiceOut
     paid = True
     contract = "locked script -> vo.wav + words.json (WordAlignment)"
@@ -298,9 +310,14 @@ class Diagram(Stage):
         if ctx.overrides.get("spec"):
             src = Path(ctx.overrides["spec"])
             try:
-                DiagramSpec.model_validate_json(src.read_text())
+                spec = DiagramSpec.model_validate_json(src.read_text())
             except Exception as e:  # noqa: BLE001
                 raise StageFailed(f"diagram: {src} is not a valid DiagramSpec: {str(e)[:300]}") from e
+            # the renderer's layout rules, here and not three stages later in the shot planner's props check
+            from ..schemas.diagram_layout import compile_spec, layout_errors
+            errs = layout_errors(compile_spec(spec))
+            if errs:
+                raise StageFailed(f"diagram: {src} breaks the layout rules: " + "; ".join(errs[:6]))
             dst = ctx.work / "spec.json"
             shutil.copyfile(src, dst)
             return DiagramOut(spec=ctx.artifact(dst))
@@ -388,12 +405,22 @@ class Render(Stage):
 # ---------------------------------------------------------------- QC
 
 # Which stage owns the fix for each cut_qc check. None = reported, not routed.
+# A finding whose fix is another shot goes to the shot planner, which turns it into repair constraints
+# (studio/planner/repair.py); one the realisation can clear (captions, the first frame, the tail) goes to the plan
+# stage (planner/stage.plan_repairs), which passes anything it cannot clear on to the shot planner.
 CHECK_OWNER = {
     "asset_reuse": "shots", "visual_reuse": "shots", "too_short": "shots", "document_hold": "shots",
     "number_sync": "shots", "template_repetition": "shots",
-    "empty_graphic": "plan", "blank_entry": "plan", "legibility": "plan", "skinny_bars": "plan",
-    "graphic_fill": "plan", "captions": "plan", "caption_sync": "plan", "caption_gap": "plan",
-    "caption_reading": "plan", "black_open": "plan", "silent_tail": "plan", "motion_artifacts": "plan",
+    "empty_graphic": "shots", "blank_entry": "shots", "legibility": "shots", "skinny_bars": "shots",
+    "graphic_fill": "shots", "motion_artifacts": "shots",
+    # the pixel checks (studio/editorial/pixel_qc.py): measured on the frames, so news to the planner. The plan
+    # lint's budget checks (variety_*, hero_spacing, hold_cap, back_to_back, text_repeat, term_sync,
+    # figure_spoiler) are not routed: the planner runs the same lint on the same plan before it ships it, so what
+    # QC finds there the search already relaxed and reported (ShotPlan.violations, sourcing requests)
+    "darkspace": "shots", "static_hold": "shots", "change_cadence": "shots", "monotony_window": "shots",
+    "diagram_no_change": "shots",
+    "captions": "plan", "caption_sync": "plan", "caption_gap": "plan", "caption_reading": "plan",
+    "black_open": "plan", "silent_tail": "plan",
     "script_drift": "tts",
 }
 SEVERITY = {"critical": "blocker", "major": "major", "minor": "minor"}
@@ -434,7 +461,7 @@ class QC(Stage):
 class Package(Stage):
     name = "package"
     needs = {"render": RenderOut, "qc": QCOut}
-    wants = {"plan": PlanOut, "tts": VoiceOut, "sourcing": SourcingOut, "story": StoryOut}
+    wants = {"plan": PlanOut, "tts": VoiceOut, "sourcing": SourcingOut, "story": StoryOut, "factcheck": FactGateOut}
     output = PackageOut
     contract = "the publish folder: MP4, SRT, credits, QC report, description with chapters (thumbnail: next)"
 
@@ -468,9 +495,30 @@ class Package(Stage):
             if chapters:
                 desc += ["Chapters"] + [f"{_ts(c['start_frame'] / p['fps'])} {c['label']}" for c in chapters] + [""]
         desc.append("Thumbnail: the packaging stage (CODE_AUDIT #15) is not wired yet.")
+        unchecked = fact_gate_state(ctx.input("factcheck"))
+        notes = []
+        if unchecked["state"] != "LOCKED":
+            # a package built without a locked fact gate is marked where a person will see it: a file at the top
+            # of the folder and the first line of the description
+            why = unchecked["detail"]
+            (d / "UNCHECKED.txt").write_text(f"NOT FOR PUBLISHING: the fact gate {why}.\n")
+            files.append(d / "UNCHECKED.txt")
+            desc = [f"> UNCHECKED, NOT FOR PUBLISHING: the fact gate {why}.", ""] + desc
+            notes.append(f"UNCHECKED: the fact gate {why}")
         (d / "description.md").write_text("\n".join(desc) + "\n")
         files.append(d / "description.md")
-        return PackageOut(dir=str(d.relative_to(ctx.run_dir)), files=[ctx.artifact(f) for f in files])
+        return PackageOut(dir=str(d.relative_to(ctx.run_dir)), files=[ctx.artifact(f) for f in files], notes=notes)
+
+
+def fact_gate_state(gate: FactGateOut | None) -> dict:
+    """LOCKED, SKIPPED (the dev override, with its reason) or NOT_RUN / NOT_LOCKED, with a phrase for people."""
+    if gate is None:
+        return {"state": "NOT_RUN", "detail": "did not run in this run"}
+    if gate.skipped:
+        return {"state": "SKIPPED", "detail": f"was skipped by a dev override ({gate.skipped})"}
+    if not gate.locked:
+        return {"state": "NOT_LOCKED", "detail": "did not lock the script"}
+    return {"state": "LOCKED", "detail": "locked the script"}
 
 
 def _ts(s: float) -> str:

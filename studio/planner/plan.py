@@ -83,7 +83,8 @@ def _why_not(bad: str) -> str:
             "footage_gap": "would leave > 90 s without footage", "window": "breaks a 60 s / 2 min variety window",
             "reserve": "spends a real picture the last act needs", "banned": "banned by the lint repair",
             "clip_near": "the same clip < 60 s ago (another offset)", "clip_cap": "this clip has carried its share of the film",
-            "literal_wrong": "a literal picture that does not show the line's idea (last resort only)"}.get(bad, bad)
+            "literal_wrong": "a literal picture that does not show the line's idea (last resort only)",
+            "repair": "breaks a QC send-back repair for this shot", "no_candidate": "nothing fits this line"}.get(bad, bad)
 
 
 def _alternatives(P: Planner, st: State, u: Unit, chosen: Cand, n: int = 2) -> list[dict]:
@@ -122,7 +123,8 @@ def _shots_of(P: Planner, final: State, units: list[Unit], end: tuple[Cand, tupl
             syncs=[{"event": e, "target": t, "t": round(x, 3)} for e, t, x in c.syncs],
             carry={"join": p.join} if p.join == "carry" else None,
             sequence="join" if p.join == "sequence" else None,
-            camera={"style": c.camera, "designed": c.designed}, asset=c.asset, reason=c.why,
+            camera={"style": c.camera, "designed": c.designed}, asset=c.asset,
+            reason=c.why + (f"; {note}" if (note := (P.repairs.note(u) if P.repairs else "")) else ""),
             alternatives=_alternatives(P, before, u, c),
             costs={"score": round(p.score, 3), "relevance": round(c.relevance, 3)},
             media=dict(c.media), credit=c.credit, callback=c.callback,
@@ -154,13 +156,22 @@ def _media_files(inp: Inputs, shots: list[PlannedShot]) -> None:
 
 
 def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair_rounds: int = 3, llm=None,
-               public_dir: Path | None = None, embed: bool = True, worlds: bool = True,
+               public_dir: Path | None = None, embed: bool = True, worlds: bool = True, issues=(),
+               previous: list[dict] | None = None, repairs_store: Path | None = None,
                say=print) -> tuple[ShotPlan, dict]:
     """The whole planner: units, intents (+ the optional model pass), candidates, beam search, the lint repair
-    loop. Returns the ShotPlan and a report (rounds, relaxations, lint counts, spend)."""
+    loop. Returns the ShotPlan and a report (rounds, relaxations, lint counts, spend).
+
+    `issues`: QC findings sent back to the planner (SendBack), with `previous` the plan QC saw (its shots as
+    dicts): each becomes repair constraints on its unit(s) (studio/planner/repair.py), hard in the search."""
     R = rules or load_rules()
     units = make_units(inp)
     extract(inp, units)
+    repairs = None
+    if issues:
+        from .repair import from_issues
+        repairs = from_issues(issues, units, R, previous=previous, store=repairs_store)
+        say(f"shot planner: {len(issues)} QC send-back(s) -> {len(repairs.items)} repair constraint(s)")
     spend = 0.0
     if llm is not None:
         from .llm import label_units
@@ -175,7 +186,7 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
     rounds = []
     best = None
     for rnd in range(repair_rounds + 1):
-        P = Planner(inp, units, R, beam=beam, end_card=span, banned=banned, relevance=relevance)
+        P = Planner(inp, units, R, beam=beam, end_card=span, banned=banned, relevance=relevance, repairs=repairs)
         P.end_cand = ec
         if worlds:
             from ..look import WorldPressure
@@ -218,6 +229,8 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
                      "family_share": stats.get("family_share"), "designed_camera_share":
                          stats.get("designed_camera_share"), "llm_usd": round(spend, 4),
                      "picture_relevance": "clip" if relevance is not None else "tags"})
+    if repairs:
+        sp.stats["repairs"] = repairs.summary()
     return sp, {"rounds": rounds, "relaxed": list(final.relaxed), "spend": spend, "findings": found, "stats": stats}
 
 
@@ -278,10 +291,23 @@ def lint_shotplan(sp: ShotPlan, inp: Inputs | None, R: dict, *, public_dir: Path
 
 # ---------------------------------------------------------------- realize: ShotPlan -> RenderPlan
 
+# Realisation repairs: QC findings the plan stage owns and can clear without choosing other shots
+# (studio/planner/stage.run_plan maps each send-back to these).
+REALIZE_REPAIRS = {
+    "caption_reading": "caption_split",   # lines of <= 3 words, so no line reads faster than the house rate
+    "caption_gap": "caption_all",         # caption every spoken line, also where the words are on screen
+    "caption_sync": "caption_tight",      # each line up on its first word and held to its last
+    "captions": "caption_all",
+    "black_open": "hard_open",            # the first shot opens on frame 0 with no transition or entry delay
+}
+
+
 def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bool = False,
-            bible_path: Path = Path("fixtures/channel_business.json"), fps: int = FPS):
+            bible_path: Path = Path("fixtures/channel_business.json"), fps: int = FPS,
+            repairs: set[str] | frozenset = frozenset()):
     """The RenderPlan for a ShotPlan: media made (unless `dry`), frames, syncs, cameras, carries, sequences,
-    chapter transitions, captions, the stage, the one-accent palette and the house motion."""
+    chapter transitions, captions, the stage, the one-accent palette and the house motion. `repairs`: realisation
+    repairs from QC send-backs (REALIZE_REPAIRS values)."""
     from ..editorial.palette_qc import unify_palette
     from ..motion import carry, house_motion, sequence
     from ..schemas.channel import ChannelBible
@@ -372,12 +398,18 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
     palette = unify_palette(bible.palette.model_dump() if hasattr(bible.palette, "model_dump") else dict(bible.palette),
                             stage.model_dump() if stage is not None else None)
     caps = []
-    for c in sp.captions:
+    lines = sp.captions
+    if "caption_split" in repairs:
+        lines = [{"text": " ".join(w[0] for w in c["words"][k:k + 3]), "words": c["words"][k:k + 3]}
+                 for c in sp.captions for k in range(0, len(c["words"]), 3)]
+    tail = 0.0 if "caption_tight" in repairs else 0.15
+    for c in lines:
         ws = c["words"]
         a, b = ws[0][1], ws[-1][2]
-        if any(min(b, y) - max(a, x) >= 0.5 * (b - a) for x, y in off_spans):
+        if "caption_all" not in repairs and any(min(b, y) - max(a, x) >= 0.5 * (b - a) for x, y in off_spans):
             continue   # the words are on screen, highlighted, as they are read
-        caps.append(RenderCaption(start_frame=f(a), end_frame=f(b + 0.15), text=c["text"],
+        caps.append(RenderCaption(start_frame=f(a), end_frame=max(f(a) + 1, f(b + tail) + (1 if tail == 0 else 0)),
+                                  text=c["text"],
                                   words=[RenderCaptionWord(text=w, start_frame=f(x), end_frame=max(f(x) + 1, f(y)))
                                          for w, x, y in ws]))
     for x, y in zip(caps, caps[1:]):
@@ -387,6 +419,12 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
                     caption_style="word_highlight", caption_preset="documentary", brand=bible.brand, stage=stage,
                     audio=[RenderAudio(src=audio)] if audio else [])
     rp = house_motion(rp)
+    if "hard_open" in repairs and rp.beats:
+        b0 = rp.beats[0]
+        b0.transition_in = "hard_cut"
+        b0.transition_frames = None
+        if b0.camera is not None and getattr(b0.camera, "delay_frames", 0):
+            b0.camera.delay_frames = 0
     # continuity: carries the planner chose, then camera worlds over runs of contiguous stage scenes
     order = [s for s in sp.shots]
     for k, s in enumerate(order):

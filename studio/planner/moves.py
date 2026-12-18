@@ -872,6 +872,9 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
             for k in ("copies", "copy_notes", "counter"):
                 props.pop(k, None)
     props = {k: v for k, v in props.items() if v not in (None, [], "")}
+    if comp == "spine_diagram" and dm.spec is not None:
+        # the renderer draws the diagram from its DiagramSpec: every spine shot carries it (validate_props needs it)
+        props["spec"] = dm.spec
     if comp == "money_pipe" and props.get("state") == props.get("from_state") and not (
             props.get("light") or props.get("reveal") or props.get("counter")):
         # a re-frame whose two foci resolve to the same camera is a held frame, not a move

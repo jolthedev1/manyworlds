@@ -85,10 +85,13 @@ def _texts(c: Cand) -> list[str]:
 
 class Planner:
     def __init__(self, inp: Inputs, units: list[Unit], R: dict, *, beam: int = BEAM, end_card: tuple[float, float] | None = None,
-                 banned: set[tuple[int, str]] | None = None, bias: dict | None = None, relevance=None):
+                 banned: set[tuple[int, str]] | None = None, bias: dict | None = None, relevance=None,
+                 repairs=None):
         self.inp, self.units, self.R, self.beam = inp, units, R, beam
         self.B = R["budgets"]
         self.banned = banned or set()
+        # QC send-backs as constraints (studio/planner/repair.py Repairs): broken = the hard "repair" constraint
+        self.repairs = repairs
         self.bias = bias or {}
         self.M = Matcher(inp, units)
         self.M.rel = relevance
@@ -159,6 +162,8 @@ class Planner:
         bad = []
         if (u.idx, c.move) in self.banned or (u.idx, c.asset) in self.banned:
             bad.append("banned")
+        if self.repairs and self.repairs.broken(u, c):
+            bad.append("repair")
         if c.asset and c.asset in st.used:
             bad.append("reuse")
         if c.asset and "@" in c.asset:
@@ -492,8 +497,12 @@ class Planner:
     end_cand: Cand | None = None
     look = None   # studio.look.WorldPressure: scores the world a candidate would sit in (None = off)
 
+    # When nothing fits a unit, constraints give way cumulatively in this order (softest first). The plan lint's own
+    # repair bans ("banned") and then QC send-back constraints ("repair") come late: they record a finding about this
+    # very unit; a picture shown twice ("reuse") is the last thing to give. Every relaxation is reported.
     RELAX_ORDER = ("literal_wrong", "reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
-                   "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "reuse")
+                   "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "banned",
+                   "repair", "reuse")
 
     def _relax(self, beam: list[State], u: Unit, blocked: dict[str, int]) -> list[State]:
         """Nothing fits: allow the softest blocking constraints (cumulatively, in RELAX_ORDER) for this unit only,
@@ -519,7 +528,32 @@ class Planner:
             if out:
                 self.log.append(f"{u.id}: relaxed {sorted(allowed & set(b for st in out for _, b, _ in st.relaxed))}")
                 return out
-        raise RuntimeError(f"{u.id}: no candidate at all")
+        return self._fallback(beam, u)
+
+    def _fallback(self, beam: list[State], u: Unit) -> list[State]:
+        """Past every relaxation (a constraint outside RELAX_ORDER, or a unit with no candidate at all): the best
+        candidate ignoring every constraint, else a plain card of the line. Reported as `no_candidate`; never a
+        crash."""
+        from .moves import finish
+        out: list[State] = []
+        for st in beam:
+            cands = self.static[u.idx] + diagram_candidates(self.inp, self.units, u, st.d, self.R)
+            best = None
+            for c in cands:
+                s, join, _ = self._score(st, c, u)
+                if best is None or s > best[1]:
+                    best = (c, s, join)
+            if best is None:
+                c = finish(Cand("", "", "graphic", "title_card", {"title": (u.display or u.text)[:80]}, None, [], 0.0,
+                                "fallback: no candidate fits this line; a plain card of it", designed=False,
+                                camera="none"), u, self.R)
+                best = (c, 0.0, "")
+            c, s, join = best
+            ns = self._advance_force(st, c, u, s - 5.0, join)
+            ns.relaxed = st.relaxed + ((u.start, "no_candidate", u.id),)
+            out.append(ns)
+        self.log.append(f"{u.id}: no candidate passes even with every constraint relaxed: fallback")
+        return out
 
     def _advance_force(self, st: State, c: Cand, u: Unit, s: float, join: str) -> State:
         ns = self._advance(replace(st, w60=len(self.W60), w120=len(self.W120)), c, u, s, join)

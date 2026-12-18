@@ -219,6 +219,12 @@ def element_mentions(inp: Inputs, u: Unit) -> list[tuple[str, float, str]]:
     return sorted(out, key=lambda x: x[1])
 
 
+def _state_element(st) -> str:
+    """The element a state is about when the line names none: the first it adds, else its accent. A state that adds
+    nothing (a change of emphasis, a `set` on what is already there) may have neither: ''."""
+    return st.adds[0] if st.adds else (st.accent or "")
+
+
 def assign_mechanisms(inp: Inputs, units: list[Unit]) -> None:
     """Place each diagram state on ONE unit, in order: the author's cue when the script has one, else the FIRST unit
     in the state's paragraphs (>= 10 s after the previous state) that says one of the state's verbs or names one of
@@ -242,12 +248,12 @@ def assign_mechanisms(inp: Inputs, units: list[Unit]) -> None:
             if cued:
                 sw = next((cue[sid].spine_word for sid in u.sentences if sid in cue and cue[sid].spine_word), "")
                 t = next((a for w, a, _ in inp.words[u.i0:u.i1] if sw and norm(w) == norm(sw.split()[0])), None)
-                el = ms[0][0] if ms else st.adds[0]
+                el = ms[0][0] if ms else _state_element(st)
                 pick = (u, el, sw or (ms[0][2] if ms else ""), t if t is not None else (ms[0][1] if ms else u.t0))
                 break
             if verb:
                 vt = next((a for w, a, _ in inp.words[u.i0:u.i1] if norm(w) == norm(verb.split()[0])), u.t0)
-                el = ms[0][0] if ms else st.adds[0]
+                el = ms[0][0] if ms else _state_element(st)
                 pick = (u, el, verb, vt) if not ms or ms[0][1] >= vt else (u, ms[0][0], ms[0][2], ms[0][1])
                 break
             if ms:

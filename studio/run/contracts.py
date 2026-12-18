@@ -119,6 +119,9 @@ class StoryOut(StageOutput):
 
 class FactGateOut(StageOutput):
     locked: bool = False
+    # a dev run's explicit override (`stages.factcheck.skip: "<reason>"`, `studio run --skip-factcheck REASON`):
+    # the gate did not run. The run's status and the package say so (UNCHECKED); never set on a publish run.
+    skipped: str | None = None
     report: Artifact | None = None
     counts: dict[str, int] = Field(default_factory=dict)
 
