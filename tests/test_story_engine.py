@@ -1009,3 +1009,19 @@ def test_cli_logs_have_no_machine_paths():
           '  File "' + "/" + "home" + '/someone/.venv/lib/python3.13/site-packages/x.py", line 2\n')
     out = repo_relative(tb)
     assert str(REPO) not in out and "someone" not in out and "studio/story/pipeline.py" in out
+
+
+def test_every_mode_can_afford_its_first_design_call():
+    """Each mode's architect cap must cover one worst-case design call by the architect role's model (the lean run
+    once stopped before spending because the design used the lead's pricier model)."""
+    from studio.story.models import MODES, StoryRoles, worst_case_reserve
+    for name, mode in MODES.items():
+        model = StoryRoles.for_mode(name)["architect"]
+        assert mode.caps["architect"] >= worst_case_reserve(model, 24000, 0.12), name
+
+
+def test_design_stage_uses_the_architect_role():
+    import inspect
+    from studio.story.pipeline import StoryEngine
+    src = inspect.getsource(StoryEngine.stage_architect)
+    assert 'self.roles["architect"]' in src and "A.design(self.client, self.lead" not in src

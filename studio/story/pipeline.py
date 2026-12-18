@@ -247,13 +247,13 @@ class StoryEngine:
         designs: dict[str, Architecture] = {}
         for k, e in enumerate(entries):
             def one(e=e, k=k):
-                a = A.design(self.client, self.lead, e, pre, self.ctx(), agent=f"architect.e{k + 1}.{e}")
+                a = A.design(self.client, self.roles["architect"], e, pre, self.ctx(), agent=f"architect.e{k + 1}.{e}")
                 for r in range(2):
                     probs = A.problems(a, self.fs, words=self.x.words, wpm=155, protagonist=self.x.protagonist)
                     if not probs:
                         break
                     self.note(f"design {e} round {r}: {len(probs)} problems: {probs[:4]}")
-                    a = A.repair(self.client, self.roles["lead_fallback"] or self.lead, a, probs, pre, self.ctx(),
+                    a = A.repair(self.client, self.roles["architect"], a, probs, pre, self.ctx(),
                                  agent=f"architect.e{k + 1}.{e}.fix{r + 1}")
                 return a
             try:
