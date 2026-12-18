@@ -7,6 +7,7 @@ import shutil
 import pytest
 
 from studio import backend
+from studio.render import run_stage_id
 
 FIX = backend.ROOT / "fixtures" / "airlines_v2"
 VID = "itest-0001"
@@ -26,7 +27,7 @@ def small_fixture(tmp_path):
     (d / "directed_script.json").write_text(json.dumps(script))
     (d / "beats.json").write_text(json.dumps(beats))
     yield d
-    shutil.rmtree(backend.RENDERER / "public" / "videos" / VID, ignore_errors=True)
+    shutil.rmtree(backend.RENDERER / "public" / "videos" / run_stage_id(VID, tmp_path / "out"), ignore_errors=True)
 
 
 @pytest.mark.skipif(shutil.which("espeak-ng") is None and shutil.which("espeak") is None, reason="needs espeak")
@@ -39,6 +40,8 @@ def test_pipeline_to_render_plan_offline(small_fixture, tmp_path, monkeypatch):
     assert out["plan_only"] and out["cost_usd"] == 0.0
     plan = json.loads(open(out["render_plan"]).read())
     beats = plan["beats"]
+    staged = f"videos/{run_stage_id(VID, tmp_path / 'out')}/"  # per-run staging, not the shared videos/<id>
+    assert plan["audio"][0]["src"].startswith(staged) and all(b["src"].startswith(staged) for b in beats if b.get("src"))
     assert len(beats) == out["beats"] == 8
     # contiguous picture: each beat starts where the last one ended
     assert all(a["start_frame"] + a["duration_frames"] == b["start_frame"] for a, b in zip(beats, beats[1:]))

@@ -6,6 +6,8 @@ refused before a single frame is drawn.
 
 from __future__ import annotations
 
+import hashlib
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -21,6 +23,37 @@ from .schemas.voice import WordAlignment
 
 RENDERER = Path(__file__).resolve().parent.parent / "renderer"
 VIDEO_EXT = {".mp4", ".mov", ".webm"}
+
+
+def run_stage_id(video_id: str, run_dir: Path) -> str:
+    """The staging folder name for one run of one video: `<video_id>-<hash of the run folder>`. Two runs that
+    share a video id (make.py defaults to v-0001) stage into different folders of the shared public dir;
+    a rerun in the same folder reuses its own staging."""
+    return f"{video_id}-{hashlib.sha1(str(Path(run_dir).resolve()).encode()).hexdigest()[:10]}"
+
+
+def _stage_file(src: Path, dst: Path) -> None:
+    """Copy into the staging folder only when changed (size and mtime, which copy2 preserves), via a temporary
+    name and an atomic rename, so a render reading the folder never sees a half-written file."""
+    try:
+        a, b = src.stat(), dst.stat()
+        if a.st_size == b.st_size and a.st_mtime_ns == b.st_mtime_ns:
+            return
+    except FileNotFoundError:
+        pass
+    tmp = dst.with_name(f".{dst.name}.{os.getpid()}.tmp")
+    shutil.copy2(src, tmp)
+    os.replace(tmp, dst)
+
+
+def _prune_stage(stage: Path, public_dir: Path, plan_json: str) -> int:
+    """Remove staged files the new plan no longer references (left by an earlier build of the same run)."""
+    n = 0
+    for p in stage.rglob("*"):
+        if p.is_file() and not p.name.startswith(".") and p.relative_to(public_dir).as_posix() not in plan_json:
+            p.unlink(missing_ok=True)
+            n += 1
+    return n
 
 
 def captions_from_alignment(alignment: WordAlignment, fps: int, max_words: int = 8, max_gap: float = 0.6,
@@ -151,8 +184,11 @@ def _mechanism_clip(b, props, bible, palette, typography, over_media, stage, pub
 def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledger: RightsLedger, *,
                mixed_audio: Path, public_dir: Path, fps: int = 30, width: int = 1920, height: int = 1080,
                caption_style: str = "clean", burn_in: bool | None = None, caption_plan=None, style=None,
-               chapters: list[tuple[float, str]] | None = None) -> RenderPlan:
-    """caption_plan: a captions.CaptionPlan; its emphasis events are burned in as styled type (v1.2).
+               chapters: list[tuple[float, str]] | None = None, stage_id: str | None = None) -> RenderPlan:
+    """Stages the plan's media under public_dir/videos/<stage_id> (default: the video id) and returns the plan.
+    Staging is incremental (unchanged files are not recopied; files the plan no longer uses are removed) and
+    per run when the caller passes run_stage_id(...), so concurrent runs never clobber each other's media.
+    caption_plan: a captions.CaptionPlan; its emphasis events are burned in as styled type (v1.2).
     style: the property's StyleCard; it themes graphics and fills palette/type the bible leaves at defaults.
     chapters: v2.5 (seconds, label) pairs for the Stage's chapter tag (used when the brand has a stage)."""
     from .stage import localise_media, render_stage
@@ -160,10 +196,9 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
     from .editorial.grammar import reveal_frame
     palette, typography, graphics = theme_for(bible, style)
     ledger.gate(sl)
-    stage = public_dir / "videos" / sl.video_id
-    if stage.exists():
-        shutil.rmtree(stage)
-    stage.mkdir(parents=True)
+    rel_stage = Path("videos") / (stage_id or sl.video_id)
+    stage = public_dir / rel_stage
+    stage.mkdir(parents=True, exist_ok=True)
     beats = []
     for b in sl.beats:
         start = round(b.start * fps)
@@ -190,8 +225,8 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
             backdrop = None
             if b.backdrop_asset.uri and b.shot.backdrop:
                 bsrc = Path(b.backdrop_asset.uri)
-                brel = Path("videos") / sl.video_id / f"{b.id}_bg{bsrc.suffix}"
-                shutil.copy(bsrc, public_dir / brel)
+                brel = rel_stage / f"{b.id}_bg{bsrc.suffix}"
+                _stage_file(bsrc, public_dir / brel)
                 bentry = ledger.get(b.backdrop_asset.ledger_id)
                 if bentry and bentry.license_type in ATTRIBUTION_REQUIRED:
                     common["credit"] = "; ".join(x for x in [credit, bentry.attribution_text] if x)
@@ -201,23 +236,23 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
             graphic = b.shot.graphic.model_dump(mode="json")
             # v2.5: a Stage scene's own pictures (portraits, props, plates) travel with the plan
             graphic["props"] = localise_media(graphic["component"], graphic["props"], public_dir,
-                                              Path("videos") / sl.video_id, f"{b.id}_m")
+                                              rel_stage, f"{b.id}_m")
             if graphic["component"] == "mechanism":
                 graphic["props"]["clip"] = _mechanism_clip(b, graphic["props"], bible, palette, typography, backdrop is not None,
                                                            stage, public_dir, fps, width, height, dur / fps, rf / fps)
             beats.append(RenderBeat(kind="graphic", graphic=graphic, backdrop=backdrop, **common))
             continue
         src = Path(b.asset.uri)
-        rel = Path("videos") / sl.video_id / f"{b.id}{src.suffix}"
-        shutil.copy(src, public_dir / rel)
+        rel = rel_stage / f"{b.id}{src.suffix}"
+        _stage_file(src, public_dir / rel)
         kind = "video" if src.suffix.lower() in VIDEO_EXT else "image"
         if kind == "image" and cam.move in ("push_in", "pull_out", "static"):
             cam.focus_x, cam.focus_y = _focus(src)
         beats.append(RenderBeat(kind=kind, src=rel.as_posix(), **common))
-    audio_rel = Path("videos") / sl.video_id / "mix.wav"
-    shutil.copy(mixed_audio, public_dir / audio_rel)
+    audio_rel = rel_stage / "mix.wav"
+    _stage_file(mixed_audio, public_dir / audio_rel)
     total = round(sl.duration * fps)
-    return RenderPlan(video_id=sl.video_id, fps=fps, width=width, height=height, duration_frames=total,
+    plan = RenderPlan(video_id=sl.video_id, fps=fps, width=width, height=height, duration_frames=total,
                       palette=palette, typography=typography, graphics=graphics, beats=beats,
                       captions=captions_from_alignment(alignment, fps, max_words=4 if caption_style == "word_highlight" else 8,
                                                        with_words=caption_style == "word_highlight"),
@@ -234,6 +269,8 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
                       brand=bible.brand,
                       stage=render_stage(bible.brand.stage if bible.brand else None, chapters, fps),
                       audio=[RenderAudio(src=audio_rel.as_posix())])
+    _prune_stage(stage, public_dir, plan.model_dump_json())
+    return plan
 
 
 def render(plan: RenderPlan, out: Path, *, public_dir: Path, plan_path: Path, scale: float | None = None,

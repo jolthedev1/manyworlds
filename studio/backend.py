@@ -32,7 +32,7 @@ from .jobqueue import JobQueue
 from .ledger import RightsLedger
 from .pipeline import VideoStateMachine
 from .providers import image_provider, tts_provider, video_provider
-from .render import RENDERER, build_plan, clean_srt, render
+from .render import RENDERER, build_plan, clean_srt, render, run_stage_id
 from .schemas.channel import ChannelBible
 from .schemas.qc import Stage
 from .schemas.shotlist import ShotList
@@ -307,7 +307,7 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
                           media_strategy=bible.media_strategy.value, burn_in=burn_in)
     rplan = build_plan(sl_assets, voice.alignment, bible, ledger, mixed_audio=mixed, public_dir=public,
                        caption_style=caption_style, burn_in=burn_in, caption_plan=cplan,
-                       style=style)
+                       style=style, stage_id=run_stage_id(vid, out))  # per-run staging in the shared public dir
     store.put(vid, "render_plan", rplan, created_by="render")
     (out / "videos" / vid / "captions.srt").write_text(clean_srt(voice.alignment))
     (out / "videos" / vid / "captions.vtt").write_text(vtt(voice.alignment))
