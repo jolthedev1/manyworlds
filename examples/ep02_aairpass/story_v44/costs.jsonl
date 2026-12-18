@@ -1,0 +1,2 @@
+{"stage": "revise", "agent": "revise.polish1", "model": "anthropic/claude-fable-5.2", "usd": 1.124274, "in": 44932, "out": 17321}
+{"stage": "revise", "agent": "revise.p1", "model": "anthropic/claude-fable-5.2", "usd": 1.366474, "in": 47562, "out": 22850}

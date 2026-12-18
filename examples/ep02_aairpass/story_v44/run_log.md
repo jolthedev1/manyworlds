@@ -1,0 +1,21 @@
+# Run log
+
+- carry-through ok at research
+- rules: 26 hard fact rules, 48 regexes
+- carry-through ok at research
+- carry-through ok at material
+- budget: $0.03 unspent in material rolls into revision (now $2.03)
+- qualified judges: ['openai/gpt-6.2-sol', 'google/gemini-4-hydrogen', 'moonshotai/kimi-k3.1-pro', 'anthropic/claude-sonnet-5.5']
+- budget: $0.10 unspent in qualify rolls into revision (now $2.13)
+- architecture: protagonist (remaining code problems: ['target_words 1900 outside 1300-1700'])
+- carry-through ok at architecture
+- budget: $0.31 unspent in architect rolls into revision (now $2.44)
+- hook qwen3 dropped: ['fact rule H2']
+- budget: $0.14 unspent in moments rolls into revision (now $2.58)
+- budget: $2.50 reserved for revision (two passes need $2.50)
+- carry-through ok at draft
+- budget: $0.51 unspent in draft rolls into revision (now $3.09)
+- revision pass 1 accepted: hard 19 -> 21, 1587 words, 0 hedges
+- revision pass 2 accepted: hard 21 -> 17, 1700 words, 0 hedges
+- carry-through ok at final
+- polish 1 REJECTED: ["lifted from the exemplar: Chicago O'Hare, the thirteenth of December, two thousand eight."]

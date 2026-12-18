@@ -1,0 +1,32 @@
+# Polish 1
+
+THE LISTENER'S VERDICT (judges heard your script and the champion's once, as viewers would; this decides whether your script ships, so it outranks every structural note below):
+- CONSENSUS: the champion won ENDING in 8 of 8 reads. Fix this first. Judges: B is smoother at 155 wpm, sharper with wit and pacing, and lands a far better ending that brings the story home to the viewer instead of pivoting to institutional lenders. | A flows more naturally when heard aloud and lands a much stronger, viewer-focused ending. B has sharper mystery signposting and nice character details, but gets bogged down in legal and filing minutia | B has a sharper narrator, cleaner pacing, and a much stronger ending that brings the legal story back to the viewer's own wallet.
+- CONSENSUS: the champion won HOOK in 6 of 8 reads. Fix this first. Judges: A flows more naturally when heard aloud and lands a much stronger, viewer-focused ending. B has sharper mystery signposting and nice character details, but gets bogged down in legal and filing minutia | B has a sharper narrator, cleaner pacing, and a much stronger ending that brings the legal story back to the viewer's own wallet. | A is tighter, flows better aloud, and frames the pass as a loan with adverse selection, making the economics effortless to grasp. Its ending also lands harder by bringing the contract trap back to the
+- CONSENSUS: where judges would leave yours (8 reads; cut or fix each): The February 2012 legal procedure ('denies both sides' motions on the counterclaims, without prejudice') gets too dry for a single listen. | The dense SEC Form 8-K and counterclaim details in the final third slow down the momentum. | The abrupt drop-in of AAdvantage in 1981 ('Two promises, one year, one airline') that then disappears for most of the script. | The February 2012 procedural update on Judge Kendall denying motions on counterclaims without prejudice stalls the narrative momentum with dry legal detail. | “That same year, on the first of May…” — the loyalty-program detour interrupts Rothstein’s story before I know why it matters. | “In February twenty twelve, Judge Kendall denies both sides’ motions on the counterclaims, without prejudice, pending the bankruptcy.” The ruling has landed; no | “Two promises, one year, one airline.” The loyalty-program detour arrives before I know why it matters. | “In February twenty twelve, Judge Kendall denies both sides’ motions…” — procedural cleanup after the decisive ruling.
+- JUDGE (new first): first place they'd leave yours: The February 2012 legal procedure ('denies both sides' motions on the counterclaims, without prejudice') gets too dry for a single listen.
+- JUDGE preferred the champion: B is smoother at 155 wpm, sharper with wit and pacing, and lands a far better ending that brings the story home to the viewer instead of pivoting to institutional lenders.
+- JUDGE (champion first): first place they'd leave yours: The dense SEC Form 8-K and counterclaim details in the final third slow down the momentum.
+- JUDGE preferred the champion: A flows more naturally when heard aloud and lands a much stronger, viewer-focused ending. B has sharper mystery signposting and nice character details, but gets bogged down in legal and filing minutiae.
+- JUDGE (new first): first place they'd leave yours: The abrupt drop-in of AAdvantage in 1981 ('Two promises, one year, one airline') that then disappears for most of the script.
+- JUDGE preferred the champion: B has a sharper narrator, cleaner pacing, and a much stronger ending that brings the legal story back to the viewer's own wallet.
+- JUDGE (champion first): first place they'd leave yours: The February 2012 procedural update on Judge Kendall denying motions on counterclaims without prejudice stalls the narrative momentum with dry legal detail.
+- JUDGE preferred the champion: A is tighter, flows better aloud, and frames the pass as a loan with adverse selection, making the economics effortless to grasp. Its ending also lands harder by bringing the contract trap back to the viewer's own miles.
+- JUDGE (new first): first place they'd leave yours: “That same year, on the first of May…” — the loyalty-program detour interrupts Rothstein’s story before I know why it matters.
+- JUDGE (champion first): first place they'd leave yours: “In February twenty twelve, Judge Kendall denies both sides’ motions on the counterclaims, without prejudice, pending the bankruptcy.” The ruling has landed; now I’m listening to docket cleanup.
+- JUDGE preferred the champion: A’s ticketless check-in hooks me faster, and its last line makes the story personal. B keeps the second seat in play and gives Vroom a human detail, but its procedural tail slows the payoff.
+- JUDGE (new first): first place they'd leave yours: “Two promises, one year, one airline.” The loyalty-program detour arrives before I know why it matters.
+- JUDGE preferred the champion: A’s no-ticket opening grabs me faster, and its final letter callback makes the stakes mine. B keeps the contract question alive longer and makes Vroom a father, not just a mileage total, but ends by opening a new investigation.
+
+MUST FIX (facts, broken rules, and why your last pass was rejected, if it was):
+- HOOK: the judges preferred the champion's opening in 6 of 8 reads. Rewrite the first paragraph: open on the single most surprising concrete fact, in a scene, in the fewest words; the title's promise still lands in the first twenty seconds.
+- SPOKEN REGISTER (standing): this is heard once, at 155 wpm, never read. One setup at most before the story starts moving; no sentences about the telling itself ('There is an older question underneath', 'The usual telling stops here', 'So the answer has to be somewhere else', 'We know now which…'); never announce a question you could simply let the listener feel. Contractions. Short sentences. The concrete thing (a person, an object, a sum, a place) before any idea about it. Cut every sentence that only restates. Cut legal and procedural detail the story doesn't need to land. Shorter beats longer: stay inside the word band, and when in doubt, cut.
+
+SHOULD FIX (where viewers leave or judges lose interest; you choose the cure):
+- nothing
+
+KEEP (working; protect it):
+- a judge preferred yours on hook
+- a judge preferred yours on held, character
+- a judge preferred yours on character
+- a judge preferred yours on hook, held, character
