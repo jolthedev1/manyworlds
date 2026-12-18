@@ -1,0 +1,32 @@
+{
+ "pairs": 32,
+ "by_source": {
+  "lab_ab": 13,
+  "opens": 2,
+  "qualification": 11,
+  "story_gate": 6
+ },
+ "reads": 363,
+ "decided": 30,
+ "unanimous": 24,
+ "groups": {
+  "ep01": 4,
+  "ep02_lab": 9,
+  "ep02_story": 6,
+  "how_cash_payers_fund_card_rewards": 1,
+  "how_cash_payers_fund_card_rewards_v2": 1,
+  "passage:ep01v3": 3,
+  "passage:ep02inv": 3,
+  "passage:ep02rw": 2,
+  "passage:hist.ep01_v3_vs_v1": 1,
+  "passage:hist.ep02_final_vs_generic": 1,
+  "passage:hist.ep02_rewrite_vs_final_open": 1
+ },
+ "skipped": [
+  "19_protagonist_judge_p2_31ce7f299b.json: no text on disk hashes to its tag",
+  "examples/ep01_airline_bank/script_lab_v3/ab_runs/r1_vs_old.json: its texts are not on disk",
+  "examples/ep01_airline_bank/script_lab_v3/ab_runs/r2_vs_old.json: its texts are not on disk",
+  "examples/ep01_airline_bank/script_lab_v3/ab_runs/r3_vs_old.json: its texts are not on disk",
+  "examples/ep01_airline_bank/script_lab_v3/ab_runs/r3_vs_v2.json: its texts are not on disk"
+ ]
+}

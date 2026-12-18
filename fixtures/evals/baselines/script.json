@@ -189,6 +189,53 @@
     "better": "higher",
     "tol": 0.0
    }
+  },
+  "judge_gold": {
+   "judged_pairs": {
+    "value": 30.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "checks_agree_judged": {
+    "value": 0.3667,
+    "better": "higher",
+    "tol": 0.04
+   },
+   "shorter_wins_judged": {
+    "value": 0.6667,
+    "better": "equal",
+    "tol": 0.0
+   },
+   "ranker_train.judged": {
+    "value": 0.8167,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "ranker_heldout.judged": {
+    "value": 0.7833,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "ranker_heldout_strict.judged": {
+    "value": 0.7,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "ranker_heldout.built": {
+    "value": 0.8704,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "ranker_heldout_strict.built": {
+    "value": 0.7778,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "rules_kept": {
+    "value": 15.0,
+    "better": "equal",
+    "tol": 2
+   }
   }
  }
 }

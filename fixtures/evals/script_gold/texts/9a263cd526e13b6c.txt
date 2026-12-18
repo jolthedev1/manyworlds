@@ -1,0 +1,71 @@
+In nineteen eighty one, American Airlines made two promises that could not have been more different.
+
+One promise became one of the most powerful loyalty businesses in travel: AAdvantage, a program that American can change at any time. The other was much smaller, much stranger, and far harder to unwind: a lifetime AAirpass that sold unlimited first-class travel for one upfront payment.
+
+The famous version of this story is simple. American sold a few golden passes, some customers used them constantly, and the airline tried to get them back. But that version misses the part that actually explains the business decision. It misses the interest rates. It misses the contract language. And it misses the fact that, in the same year, American created two loyalty promises with almost opposite legal designs.
+
+To understand why American would sell unlimited first-class flying for two hundred fifty thousand dollars, you have to go back to the early eighties, when cash was expensive.
+
+American had lost money the year before, and Robert Crandall, who became American’s president in nineteen eighty, wanted cash to expand. Borrowing was not cheap. The bank prime rate averaged eighteen point eight seven percent in nineteen eighty one, after hitting an all-time high of twenty one point five percent in December nineteen eighty.
+
+That matters because two hundred fifty thousand dollars was not just a price tag. At roughly nineteen percent, the bank’s price of that same money was about forty-seven thousand dollars a year in interest. Selling a lifetime pass brought in cash immediately, without borrowing at those rates.
+
+So American launched the AAirpass in nineteen eighty one. The headline version was a lifetime, unlimited, first-class pass for a one-time payment of two hundred fifty thousand dollars. For another one hundred fifty thousand dollars, a buyer could add a companion pass. Holders earned frequent-flier miles on every trip, and they received lifetime Admirals Club membership.
+
+Crandall later told the Los Angeles Times that American originally thought firms would buy the passes for top employees. It soon became clear that individual customers saw the opportunity more sharply than the airline did.
+
+That was the heart of the mismatch. American appears to have been selling a corporate convenience product. Some buyers treated it as an asset.
+
+And for certain buyers, it was an extraordinary asset. If you were wealthy, mobile, and inclined to travel constantly, the economics could flip quickly. Every first-class trip reduced the effective cost of the pass. Every companion trip made it more valuable. And every trip still earned frequent-flier miles.
+
+American did not keep selling the pass at the original price. By nineteen ninety, the price had risen to six hundred thousand dollars. By the early nineties, it was over one million dollars. The unlimited version stopped being sold in nineteen ninety four. Sources disagree on exactly how many were sold, so the safest description is also the most useful: it was only a few dozen.
+
+Two of those buyers became central to the story years later.
+
+Steven Rothstein bought his lifetime AAirpass in nineteen eighty seven, while working in investment banking. The court record gives the exact transaction: on October first, nineteen eighty seven, he paid two hundred thirty-three thousand five hundred nine dollars and ninety-three cents, after receiving a sixteen thousand four hundred ninety dollar and seven cent credit for mileage on an earlier AAirpass. Together, that made the original two hundred fifty thousand dollar price. Rothstein also bought a companion pass.
+
+By twenty twelve, Rothstein was sixty one and had logged more than thirty million miles. He said the pass kind of took hold of him. The stories about how he used it are almost unbelievable, but some of them are reported plainly: he flew to London for lunch, and in July two thousand four alone he traveled eighteen times, with trips including Nova Scotia, Maine, London, Los Angeles, and Denver.
+
+Another major holder was Jacques E. Vroom Junior, a Dallas marketing executive. On December twenty eighth, nineteen eighty nine, Vroom paid three hundred fifty-six thousand dollars for an unlimited AAirpass and companion pass. He has said he flew not quite thirty-eight million miles; the Los Angeles Times placed the number near forty million.
+
+For years, these passes operated in a world where the contract seemed to be doing exactly what it said. The customer had paid. The airline provided travel. The customers pushed the product hard, but pushing a product hard is not automatically fraud.
+
+The problem, from American’s side, was that by the two thousands the economics looked very different. The original cash had been collected long ago. The flying continued. The miles kept accumulating. And the airline began looking closely at whether some use of the companion passes crossed a line.
+
+In two thousand seven, American’s revenue integrity unit reviewed the pass holders. The team, led by Bridget Cade, estimated that Rothstein and Vroom were each costing the airline more than one million dollars a year. That was the airline’s estimate, and it appears to have included things like seats, taxes, and miles rather than being a clean audited cost figure. But it explains why the company focused on them.
+
+Investigators found that Rothstein had made three thousand nine reservations in less than four years, almost always for two seats, and had cancelled two thousand five hundred twenty-three of them. The court record also says American accused Rothstein of booking companion seats under fictitious names, such as Steven Rothstein Junior and Bag Rothstein, so he could sit next to an empty seat. Rothstein admitted using such names. American warned him in April two thousand four, and he stopped using them.
+
+That detail matters because the case was not simply about flying too much. The legal fight turned on the contract.
+
+The key provision was paragraph twelve of the AAirpass agreement. As the court described it, if American determined that an AAirpass had been fraudulently used, American reserved the right to revoke the pass and all of its privileges, and the holder forfeited all rights to it, without a refund.
+
+That is a powerful clause. It did not say American could cancel the pass because a customer was unprofitable. It did not say the airline could change the economics because the product had become too generous. It focused on fraudulent use, and it gave American discretion once it made that determination.
+
+The first major revocation came against Vroom. On July thirtieth, two thousand eight, at London Heathrow, airline security hand-delivered a letter during check-in. American said he had sold companion seats. Vroom said money from companions was usually for his business advice. American later sued Vroom in Texas state court in twenty eleven, citing a tariff rule from nineteen ninety four. Vroom countersued, arguing that the rule came after he bought his pass. The case was later frozen by the bankruptcy.
+
+Rothstein’s pass was revoked on December thirteenth, two thousand eight, at the check-in counter at O’Hare, as he checked in for a flight across the Atlantic. The letter cited fraudulent use.
+
+Rothstein sued in two thousand nine for breach of contract. On June thirtieth, twenty eleven, Judge Virginia Kendall granted summary judgment to American on that breach-of-contract claim.
+
+The reasoning is the part most short versions leave out. The agreement was governed by Texas law. The court held that it was fully integrated, meaning it would not consider alleged statements by the sales agent about what counted as fraud. The court treated paragraph twelve as a termination clause, not a penalty. It found that Texas law allowed contracts giving one party that kind of discretion. And it held that American did not breach the duty of good faith.
+
+So Rothstein did not simply lose because he traveled too much. He lost the contract claim because the court concluded that, under this contract and Texas law, American had the right to terminate if it determined the pass had been used fraudulently.
+
+Even that was not the end of the litigation. On November twenty ninth, twenty eleven, AMR and American filed for Chapter eleven. On February tenth, twenty twelve, the court denied both sides’ motions on American’s counterclaims without prejudice, pending the bankruptcy. Those counterclaims alleged that American lost the chance to sell the companion seats. The case closed in twenty twelve. What, if anything, changed hands, the record available here does not say.
+
+The broader lesson is not that lifetime products are always bad. It is that lifetime products depend on assumptions that can age badly.
+
+In nineteen eighty one, when prime rates were near nineteen percent, two hundred fifty thousand dollars upfront had enormous value. By nineteen ninety three, the prime rate averaged six percent. At that rate, the bank’s price of the same two hundred fifty thousand dollars was about fifteen thousand dollars a year, roughly a third of the nineteen eighty one figure. The cash urgency that made the pass attractive at launch was not permanent. The obligation was.
+
+And that brings us back to American’s other promise from nineteen eighty one.
+
+AAdvantage launched on May first of that year, at first by invitation only. It became one of the first big modern frequent-flyer programs, and by its fortieth anniversary in twenty twenty one it had one hundred fifteen million members. In March twenty twenty one, American borrowed ten billion dollars against AAdvantage through AAdvantage Loyalty IP Ltd.
+
+But the contract architecture is completely different. Today’s AAdvantage terms allow American to change the program at any time, including rules, award levels, and mileage requirements, even when changes affect the value of miles already earned. Members are told they may not rely on the continued availability of any award or award level.
+
+That does not mean the AAirpass caused those clauses. The sources do not show that. But placed side by side, the contrast is striking. One nineteen eighty one product gave a few dozen people a hard-to-change lifetime right, unless the airline could rely on a fraud clause. The other became a massive loyalty platform designed with broad flexibility.
+
+The AAirpass was not just a quirky airline story. It was a lesson in pricing cash today against obligations tomorrow. American found buyers willing to pay hundreds of thousands of dollars upfront. Some of those buyers then used the product with a level of intensity the airline had not expected. Years later, the fight was not decided by outrage, or by averages, or by whether the airline liked the bargain it had made. It was decided by the words in the agreement.
+
+That is the real business story. A product can be rare, expensive, and still underpriced. A customer can use a deal aggressively without automatically breaking it. And when a company sells a lifetime promise, the most important part may not be the price. It may be the exit clause.

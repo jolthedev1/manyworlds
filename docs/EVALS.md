@@ -20,6 +20,7 @@ CI runs `PYTHONPATH=. python -m studio.evals --no-history`. The same gate runs i
 |---|---|---|---|
 | script | `champion_ep02` | ep02 story-engine champion: directed script, architecture, fact sheet | `studio.story.checks.run_all`: hard problems and advisories, hard problems per check, specificity, scene share, protagonist absence, hedges, early loops, uncited figures |
 | script | `gold_checks` | the judges' gold set (27 pairs: degraded twins + history) | how often the free checks prefer the good side of a pair (`seen_share`, by failure mode), and pairs they get backwards (`inverted`) |
+| script | `judge_gold` | every paid judge verdict on disk, harvested (script_gold/: 32 pairs) | the old checks, a length-only baseline and the flywheel ranker against the judges, train and held out (see "The flywheel" below) |
 | plan | `planner_ep01` | ep01 script lab, synthetic word timings, a file-less asset list | runs the shot planner (no CLIP, no model labels) and scores its ShotPlan: blocking lint, relaxations, send-backs, move variety, top-move share, family balance, camera design, real-picture share, look-range violations |
 | plan | `slice_v91_lint` | the v9.1 render plan for ep01 3:20-4:50 | plan lint (V1/V4/S1/D4/T4): blocking and minor findings, family share, camera design |
 | plan | `slice_v91_pixels` | 192x108, 4 fps samples of that slice (redacted, see below) | pixel QC: D1 occupancy, D3 change cadence, M1 monotony, V3, T4 |
@@ -96,3 +97,102 @@ baseline next to its last N values.
   from the local HTTP cache with no network access. Previews are not recorded, so the near-duplicate (dHash) check is
   off in replay. When the stage starts asking for categories the recording lacks, `unrecorded_calls` rises and the
   suite fails. Re-record with `freeze sourcing`, which needs the HTTP cache and data/ep02_real/manifest.json locally.
+
+## The flywheel: learning from the judges' own verdicts (studio/flywheel)
+
+Every paid judge read we have ever bought is a labelled example. `studio.flywheel` turns them into gold pairs and
+uses them to build, and to measure, a free script ranker and the revision notes the Story Engine can act on.
+
+```
+PYTHONPATH=. python -m studio.flywheel harvest        # every verdict on disk -> fixtures/evals/script_gold/
+PYTHONPATH=. python -m studio.flywheel mine           # each mined rule: judges voiced it, agreement, 95% CI, exit lift
+PYTHONPATH=. python -m studio.flywheel rank [--save]  # old checks vs the ranker, train and held out (--save refits)
+PYTHONPATH=. python -m studio.flywheel notes final.txt
+PYTHONPATH=. python -m studio.flywheel triage --baseline old.txt --candidate a.txt --candidate b.txt [--champion c.txt]
+```
+
+**Gold pairs** (`fixtures/evals/script_gold/pairs.jsonl`, texts by content hash in `texts/`). 32 pairs, 363 reads,
+from four sources: the Story Engine's final gate and critic reads against the ep02 champion (6 pairs; a stash's
+name is a hash of the two texts it judged, so the texts are verified by recomputing it; untagged early gates are
+kept only if the judges' quoted exit lines are found in the texts), the script labs' blind A/B runs (13), the
+judge-qualification reads of the frozen gold set (11; that gold set has changed by one fact-safe sentence since, so
+these are matched by id), and the ep02 opening test (2). Each pair keeps the winner, the votes, the agreement level,
+per-criterion winners and every judge's reason and "first place I'd leave" line. Judges are recorded by model family
+only, and a text is written only when it is (or is derived from) a file git tracks. 30 pairs are decided (2 gates
+split 4-4).
+
+**Mined rules** (`studio/flywheel/rules.py`). Each rule is a complaint the judges kept writing about the side they
+voted against, implemented as a regex or structural check. Agreement is measured on all 57 pairs (30 judged + the
+27 built pairs of `gold_checks`): the rule votes for the side it penalises less; a tie in its score abstains. Exit
+lift = how much likelier the rule fires on a sentence a judge quoted as an exit point than on any sentence.
+
+| rule | votes | agree | 95% CI | exit lift | kept |
+|---|---|---|---|---|---|
+| hype / clickbait words | 13 | 100% | 77-100% | 0 | yes |
+| abstract_open: a thesis before any scene | 12 | 100% | 76-100% | 9.1 | yes |
+| role_for_name: 'the customer' x3 instead of a name | 8 | 100% | 68-100% | 0 | yes |
+| restated_paragraph | 5 | 100% | 57-100% | 0 | yes |
+| repeated_sentence | 4 | 100% | 51-100% | 0 | yes |
+| question_ending | 4 | 100% | 51-100% | 0 | yes |
+| and_then openers | 4 | 100% | 51-100% | 0 | yes |
+| signpost ('hold on to that', 'park the second one', 'here's the thing') | 12 | 92% | 65-98% | 10.9 | yes |
+| tail_docket: procedure after the payoff | 14 | 86% | 60-96% | 2.1 | yes |
+| hypothetical ('say you had...') | 6 | 83% | 44-97% | 3.0 | yes |
+| long_sentences (> 32 words) | 22 | 82% | 62-93% | 0.9 | yes |
+| docket_procedure | 16 | 81% | 57-93% | 1.7 | yes |
+| ending_on_viewer (bonus) | 12 | 75% | 47-91% | 0 | yes |
+| vague_placeholders | 11 | 64% | 35-85% | 0 | yes |
+| figure_pileup (3+ figures a sentence) | 23 | 61% | 41-78% | 1.7 | yes |
+| hedge | 18 | 50% | 29-71% | 3.4 | no |
+| label_lecture ('insurers have a name for this') | 19 | 47% | 27-68% | 3.8 | no |
+| exact_figures (cents, decimals) | 34 | 44% | 29-60% | 2.2 | no |
+| meta_telling ('this story', 'the famous version') | 32 | 41% | 26-58% | 9.1 | no |
+| short_restatement, answered_at_once | 11, 6 | 36%, 50% | | | no |
+| dateline_openers, question_stack, abstract_paragraph_lead | 2, 1, 1 | | | | no (too rare to test) |
+| summary_ending | 0 | | | | no (never fires on the gold) |
+
+Dropped is not the same as harmless. `meta_telling` and `label_lecture` sit on the lines judges quote as exit
+points (lift 9 and 4), but the champion has them too ("Insurers have a name for this: adverse selection" is the
+champion's most-quoted exit) and still wins, so they don't decide pairs.
+
+**The ranker** (`studio/flywheel/ranker.py`): the sum of the kept rules, each weighted 2 x agreement - 1 and scaled to
+its mean size. Rules are selected and weighted on the training pairs only. Held out = leave-one-group-out over 11
+groups (each story or source passage; pairs in a group share text). A predicted tie counts half; "strict" counts it
+wrong.
+
+| set | old checks (strict) | shorter text wins | ranker, train | ranker, held out | held out, strict |
+|---|---|---|---|---|---|
+| judged pairs (n=30) | 36.7% (CI 22-55%), 15 inverted | 66.7% | 81.7% | 78.3% (CI 61-89%) | 70.0% (52-83%), 4 wrong, 5 ties |
+| built pairs (n=27) | 59.3% (41-76%), 5 inverted | 92.6% | 90.7% | 87.0% (70-95%) | 77.8% (59-89%), 1 wrong, 5 ties |
+
+Read these with care:
+
+- **n is small** and the pairs are not independent: the ep02 champion is one side of 6 gate pairs, the generic draft
+  of 3. The intervals are wide; treat 78% as "clearly better than the old checks, somewhere between 60% and 90%".
+- **The rule catalogue was written after reading all the reasons.** Selection and weights are held out; the choice
+  of which rules to write is not. The honest test is the next judged runs: harvest them and re-run `rank`.
+- **The built set is confounded with length** (the degradations mostly add words: "shorter wins" scores 93% there),
+  so it flatters any length-correlated score. The judged set is the yardstick. Adding a length feature to the ranker
+  raised built to 96% and *lowered* judged to 75%, so the ranker has none.
+- **The old checks are worse than chance on judged pairs** (11 right, 15 inverted): they reward what the judges
+  punish, e.g. the open loops and signposting the checks once demanded.
+- Retro-check on the ep02 Story Engine runs (ranker fit without them): it prefers the champion to every version
+  (right: none passed), and ranks v4.6 and v4.5 (4 of 8 wins) closest to it, but puts v4.3/v4.4 (2 of 8) below v4.1
+  and v4.2 (0 of 8).
+
+**Revision notes**: `studio.flywheel.notes_for(script_text) -> list[str]` gives the kept rules' notes, most decisive
+first, each quoting up to two offending lines ("FLYWHEEL (signpost): Cut the signposts ... e.g. \"Hold on to that
+number...\""). The Story Engine can add them to a revision pass's `should` notes (studio.story.pipeline `critics()`,
+next to the proxy checks), and to `polish_round`'s notes.
+
+**Prompt triage** (`studio/flywheel/experiment.py`). Cassette replay is keyed by agent name, not by prompt, so a
+replayed run with a changed prompt returns the recorded answer word for word (`python -m studio.flywheel replay-check
+examples/ep02_aairpass/story_v46` shows it). Offline, the harness therefore scores *outputs*: give it the stage's
+current output as `--baseline` and each variant's output as `--candidate`, and it reports `promising` / `no better` /
+`worse` with the rules that moved. Variants come from a paid run of the variant (`python -m studio.story run ...
+--out DIR`, or `--judge-script <checkpoint> --polish 1` to revise a saved draft only; pass `--candidate DIR`), or from
+the stage's recorded inputs (`stage_inputs(run_dir, stage)` lists them) sent to a model once. Pay for the final gate
+only for the variants that triage as `promising`.
+
+The `judge_gold` case of the script suite tracks all of this: harvested pairs, the old checks and the length-only
+baseline on them, and the ranker's train and held-out agreement.

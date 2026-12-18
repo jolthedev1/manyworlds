@@ -11,6 +11,10 @@ Cases (inputs under fixtures/evals/script/):
   checks (house lint, loops, specificity, numbers, honesty...); a pair counts as "seen" when the good side has
   fewer problems than its twin. It measures whether the free checks see what the paid judges see.
 
+- `judge_gold`: the flywheel (studio.flywheel): every paid judge verdict on disk harvested into gold pairs
+  (fixtures/evals/script_gold/), and the free ranker mined from the judges' reasons, scored held out by
+  leave-one-group-out, next to the old checks and a length-only baseline on the same pairs.
+
 Tier 1 (`studio.evals.tier1.script_gate`): the pairwise final gate (new script vs the champion, >= 6 of 8) with
 replayed verdicts.
 """
@@ -111,11 +115,39 @@ def case_gold(pairs: list[dict] | None = None) -> Case:
     return Case("gold_checks", out, {"modes": dict(Counter(p["mode"] for p in pairs))})
 
 
+def case_judge_gold() -> Case:
+    """The flywheel: every judge verdict on disk, harvested into gold pairs (fixtures/evals/script_gold/), and the
+    free ranker built from the judges' own reasons (studio.flywheel). Held-out = leave-one-group-out: each story or
+    source passage is held out in turn, the rules are re-selected and re-weighted on the rest. A predicted tie
+    counts half in `ranker_heldout.*`; `*_strict` counts only pairs ranked the judges' way."""
+    from ..flywheel import data as D
+    from ..flywheel import ranker as R
+    J, B = D.judged(), D.built()
+    rep = R.report(J, B)
+    chk = R.checks_baseline(J)
+    short = sum(len(i.good.split()) < len(i.bad.split()) for i in J) / max(1, len(J))
+    out = [Metric("judged_pairs", len(J), "equal", 0, "harvested pairs the judges decided (ties dropped)"),
+           Metric("checks_agree_judged", chk["strict"], "higher", 0.04,
+                  "the old plain-text checks on the judged pairs (one pair of slack: studio.story.checks moves)"),
+           Metric("shorter_wins_judged", short, "equal", 0.0, "the length-only null baseline (an instrument check)"),
+           Metric("ranker_train.judged", rep["judged"]["train"], "higher", 0.0),
+           Metric("ranker_heldout.judged", rep["judged"]["test"], "higher", 0.0,
+                  f"95% CI {rep['judged']['test_ci'][0]:.2f}-{rep['judged']['test_ci'][1]:.2f}"),
+           Metric("ranker_heldout_strict.judged", rep["judged"]["test_strict"], "higher", 0.0),
+           Metric("ranker_heldout.built", rep["built"]["test"], "higher", 0.0),
+           Metric("ranker_heldout_strict.built", rep["built"]["test_strict"], "higher", 0.0,
+                  "comparable with gold_checks.seen_share"),
+           Metric("rules_kept", len(rep["kept_full"]), "equal", 2)]
+    return Case("judge_gold", out, {"kept": rep["kept_full"], "groups": rep["groups"]})
+
+
 def run(*, candidate: Path | None = None, cases: set[str] | None = None) -> list[Case]:
-    want = cases or {"champion_ep02", "gold_checks"}
+    want = cases or {"champion_ep02", "gold_checks", "judge_gold"}
     out = []
     if "champion_ep02" in want:
         out.append(case_champion(candidate))
     if "gold_checks" in want:
         out.append(case_gold())
+    if "judge_gold" in want:
+        out.append(case_judge_gold())
     return out

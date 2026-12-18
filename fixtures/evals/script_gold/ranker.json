@@ -1,0 +1,98 @@
+{
+ "weights": {
+  "signpost": 0.8333,
+  "repeated_sentence": 1.0,
+  "restated_paragraph": 1.0,
+  "abstract_open": 1.0,
+  "docket_procedure": 0.625,
+  "tail_docket": 0.7143,
+  "figure_pileup": 0.2174,
+  "question_ending": 1.0,
+  "ending_on_viewer": 0.5,
+  "hypothetical": 0.6667,
+  "hype": 1.0,
+  "vague_placeholders": 0.2727,
+  "role_for_name": 1.0,
+  "and_then": 1.0,
+  "long_sentences": 0.6364
+ },
+ "scales": {
+  "signpost": 3.0995,
+  "repeated_sentence": 3.7106,
+  "restated_paragraph": 4.2107,
+  "abstract_open": 1.0,
+  "docket_procedure": 1.727,
+  "tail_docket": 1.5553,
+  "figure_pileup": 2.4483,
+  "question_ending": 1.0,
+  "ending_on_viewer": 1.0,
+  "hypothetical": 0.648,
+  "hype": 11.9365,
+  "vague_placeholders": 10.0489,
+  "role_for_name": 20.3276,
+  "and_then": 33.2748,
+  "long_sentences": 2.0518
+ },
+ "agreement": {
+  "signpost": [
+   11,
+   12
+  ],
+  "repeated_sentence": [
+   4,
+   4
+  ],
+  "restated_paragraph": [
+   5,
+   5
+  ],
+  "abstract_open": [
+   12,
+   12
+  ],
+  "docket_procedure": [
+   13,
+   16
+  ],
+  "tail_docket": [
+   12,
+   14
+  ],
+  "figure_pileup": [
+   14,
+   23
+  ],
+  "question_ending": [
+   4,
+   4
+  ],
+  "ending_on_viewer": [
+   9,
+   12
+  ],
+  "hypothetical": [
+   5,
+   6
+  ],
+  "hype": [
+   13,
+   13
+  ],
+  "vague_placeholders": [
+   7,
+   11
+  ],
+  "role_for_name": [
+   8,
+   8
+  ],
+  "and_then": [
+   4,
+   4
+  ],
+  "long_sentences": [
+   18,
+   22
+  ]
+ }
+}
