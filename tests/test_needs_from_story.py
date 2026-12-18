@@ -32,9 +32,10 @@ def test_set_pieces_give_dated_needs_and_staging_ideas_are_skipped():
 
 def test_portraits_only_for_public_figures_and_none_without_a_check():
     assert not [n for n in needs_from_architecture(ARCH, DIRECTED) if n.use == "portrait"]
-    needs = needs_from_architecture(ARCH, DIRECTED, person_check=lambda name: name == "Robert Crandall")
+    needs = needs_from_architecture(ARCH, DIRECTED, person_check=lambda name: "Crandall.png" if "Crandall" in name else None)
     ports = [n for n in needs if n.use == "portrait"]
     assert [n.person for n in ports] == ["Robert Crandall"]
+    assert ports[0].pins == ["wikimedia:File:Crandall.png"]  # the exact file, never a search by name
     assert ports[0].beats == ["P01", "P02"]
 
 
@@ -52,10 +53,13 @@ def test_institutions_skip_people_and_sentence_initial_words():
 
 
 def test_wikidata_check_needs_exactly_one_human_with_an_image():
-    def fetch(n):
+    img = "http://commons.wikimedia.org/wiki/Special:FilePath/Robert%20L.%20Crandall%2001.png"
+
+    def fetch(people):
         def f(url):
-            return json.dumps({"results": {"bindings": [{"p": {}}] * n}}).encode()
+            return json.dumps({"results": {"bindings": [{"p": {"value": p}, "img": {"value": img}} for p in people]}}).encode()
         return f
-    assert wikidata_person_check(fetch(1))("Robert Crandall")
-    assert not wikidata_person_check(fetch(0))("A Private Person")
-    assert not wikidata_person_check(fetch(2))("John Smith")  # ambiguous: could be the wrong face
+    assert wikidata_person_check(fetch(["Q1"]))("Robert Crandall") == "Robert L. Crandall 01.png"
+    assert wikidata_person_check(fetch(["Q1", "Q1"]))("Robert Crandall")  # one human, two images
+    assert wikidata_person_check(fetch([]))("A Private Person") is None
+    assert wikidata_person_check(fetch(["Q1", "Q2"]))("John Smith") is None  # ambiguous: could be the wrong face

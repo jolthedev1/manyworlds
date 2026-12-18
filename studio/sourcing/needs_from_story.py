@@ -37,7 +37,7 @@ ABSTRACT_WHERE = re.compile(r"\b(on screen|screen|diagram|split[- ]screen|graphi
 GENERIC_ENTITY = re.compile(r"^(The|A|An|He|She|They|It|We|You|I|Judge|Mr|Mrs|Ms|Dr|Chapter \d+|Paragraph \d+|"
                             r"January|February|March|April|May|June|July|August|September|October|November|December)$")
 
-PersonCheck = Callable[[str], bool]
+PersonCheck = Callable[[str], "str | None"]  # name -> the Commons file of their portrait, or None
 
 
 def _slug(s: str) -> str:
@@ -81,8 +81,10 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
                             max_needs: int = 18) -> list[Need]:
     """Needs for the real pictures this story can use; see the module docstring.
 
-    `person_check(name) -> bool` decides whether a character is a public figure with a free portrait. With None,
-    no portrait needs are made: guessing would risk a stranger's face, or the wrong person's."""
+    `person_check(name) -> str | None` gives a public figure's portrait file on Commons (Wikidata's P18), or None.
+    The portrait need is pinned to that exact file: a search by name found a stranger in the first live test
+    ("Kendall" returned a letter from a Captain Kendall). With no check, no portrait needs are made: guessing
+    would risk a stranger's face, or the wrong person's."""
     arch = arch.get("architecture", arch)
     people = {c.get("name", "") for c in arch.get("characters", [])}
     aliases = {a.lower() for c in arch.get("characters", []) for a in [c.get("name", "")] + list(c.get("aliases") or [])}
@@ -107,15 +109,15 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
             if not name or len(name.split()) < 2:
                 continue
             try:
-                public = person_check(name)
+                file = person_check(name)
             except Exception as ex:  # noqa: BLE001 - no portrait beats a crashed stage
                 log.warning("person check failed for %s: %s", name, str(ex)[:120])
-                public = False
-            if not public:
+                file = None
+            if not file or not isinstance(file, str):
                 continue
             needs.append(Need(id=f"PER-{_slug(name)}", brief=f"Portrait photograph of {name}", use="portrait",
                               beats=beats_for(list(c.get("facts") or []), directed), entities=[name], person=name,
-                              max_items=1, optional=True))
+                              max_items=1, optional=True, pins=[f"wikimedia:File:{file}"]))
 
     seen = {e.lower() for n in needs for e in n.entities}
     for ent in institutions(directed, aliases | {p.lower() for p in people}):
@@ -158,16 +160,21 @@ WIKIDATA_SPARQL = "https://query.wikidata.org/sparql"
 
 
 def wikidata_person_check(fetch: Callable[[str], bytes] | None = None) -> PersonCheck:
-    """A person_check: True when Wikidata has exactly one human with this English label (or alias) and an image.
-    Two or more matching humans count as False, because the portrait could be the wrong person."""
+    """A person_check: the Commons file name of the portrait (P18) when Wikidata has exactly one human with this
+    English label or alias and an image, else None. Two or more matching humans give None: the portrait could be
+    the wrong person."""
     if fetch is None:
         from ..verified_data import _fetch as fetch  # the project's user agent and proxy-aware fetch
 
-    def check(name: str) -> bool:
+    def check(name: str) -> str | None:
         lit = json.dumps(name)
-        q = ("SELECT DISTINCT ?p WHERE { { ?p rdfs:label %s@en } UNION { ?p skos:altLabel %s@en } "
-             "?p wdt:P31 wd:Q5 . ?p wdt:P18 ?img . } LIMIT 3" % (lit, lit))
+        q = ("SELECT DISTINCT ?p ?img WHERE { { ?p rdfs:label %s@en } UNION { ?p skos:altLabel %s@en } "
+             "?p wdt:P31 wd:Q5 . ?p wdt:P18 ?img . } LIMIT 4" % (lit, lit))
         raw = fetch(f"{WIKIDATA_SPARQL}?format=json&query={urllib.parse.quote(q)}")
         rows = json.loads(raw).get("results", {}).get("bindings", [])
-        return len(rows) == 1
+        if len({r.get("p", {}).get("value") for r in rows}) != 1:
+            return None
+        url = rows[0].get("img", {}).get("value", "")
+        name_ = urllib.parse.unquote(url.rsplit("/", 1)[-1]) if "/" in url else ""
+        return name_ or None
     return check
