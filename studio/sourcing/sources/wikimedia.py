@@ -182,6 +182,24 @@ def _rendition(url: str | None, width: int | None, mime: str | None) -> str | No
     return f"{prefix}thumb/{rest}/{RENDITION_WIDTH}px-{name}"
 
 
+THUMB_BUCKETS = (120, 250, 330, 500, 960, 1280, 1920)  # widths upload.wikimedia.org renders (others: 400)
+
+
+def _preview(thumb: str | None, width: int | None, mime: str | None, want: int = 640) -> str | None:
+    """A preview on the thumbnail tier. For a file narrower than the requested 640px, Commons answers
+    `thumburl` with the *original* file's URL, and upload.wikimedia.org gives originals fetched by bots a
+    429 with a 600-second penalty (robot policy) while it still serves thumbnails. Ask for the largest
+    standard bucket narrower than the file instead (a bucket at or above the file's width is refused)."""
+    prefix = "https://upload.wikimedia.org/wikipedia/commons/"
+    if not thumb or not width or mime not in _RENDERABLE or not thumb.startswith(prefix) or "/thumb/" in thumb:
+        return thumb
+    fits = [b for b in THUMB_BUCKETS if b < width and b <= want]
+    if not fits:
+        return thumb
+    rest = thumb[len(prefix):]
+    return f"{prefix}thumb/{rest}/{fits[-1]}px-{rest.rsplit('/', 1)[-1]}"
+
+
 class SearchBusy(HttpError):
     """CirrusSearch said 'too busy': transient, worth a retry after a short pause."""
 
@@ -314,7 +332,7 @@ class WikimediaSource(MediaSource):
         return SourceCandidate(
             provider=self.name, provider_id=title, kind=kind, title=object_name, description=desc[:2000],
             tags=cats[:30], page_url=ii.get("descriptionurl") or f"https://commons.wikimedia.org/wiki/{title}",
-            preview_url=_thumb(ii.get("thumburl")),
+            preview_url=_preview(_thumb(ii.get("thumburl")), ii.get("width"), mime),
             download_url=_rendition(_thumb(ii.get("url")), ii.get("width"), mime),
             width=ii.get("width"), height=ii.get("height"),
             duration=float(ii["duration"]) if ii.get("duration") else None, date=date,

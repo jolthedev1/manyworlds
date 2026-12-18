@@ -82,6 +82,25 @@ def test_wikimedia_downloads_the_1920_rendition_of_large_photos():
     assert _rendition(orig, 6000, "image/tiff") == orig  # no simple rendition path
 
 
+def test_wikimedia_preview_of_a_small_file_stays_on_the_thumbnail_tier():
+    from studio.sourcing.models import MediaKind
+    from studio.sourcing.sources.wikimedia import WikimediaSource, _preview
+    orig = "https://upload.wikimedia.org/wikipedia/commons/8/8e/Menem_with_Robert_Crandall.jpg"
+    thumb = "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Menem_with_Robert_Crandall.jpg/"
+    # Commons answers a 640px thumbnail request for a 460px file with the original's URL (robot-policy 429s)
+    assert _preview(orig, 460, "image/jpeg") == thumb + "330px-Menem_with_Robert_Crandall.jpg"
+    assert _preview(orig, 500, "image/jpeg") == thumb + "330px-Menem_with_Robert_Crandall.jpg"  # bucket < width
+    assert _preview(orig, 100, "image/jpeg") == orig  # nothing smaller to ask for
+    assert _preview(orig, 460, "image/tiff") == orig
+    real = thumb + "640px-Menem_with_Robert_Crandall.jpg"
+    assert _preview(real, 3000, "image/jpeg") == real  # already a thumbnail
+    page = {"title": "File:Menem with Robert Crandall.jpg", "imageinfo": [{
+        "url": orig, "thumburl": orig, "width": 460, "height": 353, "mime": "image/jpeg",
+        "extmetadata": {"LicenseShortName": {"value": "CC BY 2.0"}}}]}
+    c = WikimediaSource()._candidate(page, MediaKind.photo, "q")
+    assert c.preview_url == thumb + "330px-Menem_with_Robert_Crandall.jpg" and c.download_url == orig
+
+
 def test_contact_goes_only_to_hosts_that_ask_for_it(monkeypatch):
     seen = {}
 
