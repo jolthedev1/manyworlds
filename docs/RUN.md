@@ -137,7 +137,7 @@ Who owns a QC finding (`pipeline.CHECK_OWNER`): a finding whose fix is another s
 length, number sync, legibility and the other graphic checks, motion artifacts, and the pixel checks darkspace,
 static/change cadence, monotony, unchanged diagram); one the realisation can clear goes to `plan` (captions, the
 first frame, a silent tail: `planner/stage.plan_repairs` maps them to `realize(repairs=...)`), which passes anything
-it cannot clear on to `shots`, once. The plan lint's budget checks are reported, not routed: the planner runs the
+it cannot clear on to `shots`, once. A bad frame at a segment join (`seam_join`) goes to `render`. The plan lint's budget checks are reported, not routed: the planner runs the
 same lint before it ships, so what survives is already in its relaxed constraints and sourcing requests.
 
 ### The fact gate
@@ -245,6 +245,12 @@ Where the remaining ad-hoc caches should move (each is a small change: build the
    chained diagram states and carries is preserved by construction, and the joined video has exactly
    `duration_frames` frames.
 4. **Join** with the concat demuxer (stream copy), then **mux** the mixed audio once (AAC 320k).
+5. **Check the joins** (`cut_qc.join_check`): every frame within 3 frames of each join, for a black flash (a run of
+   at most 3 black frames between lit ones), a frozen frame (a repeat inside motion, or a cut that lands late over
+   the join) or a torn frame (rows from two frames). The segments holding a bad frame are rendered once more and
+   the join redone; what is still bad goes to `SegmentReport.seam_findings` and the stage notes. QC runs the same
+   check on the finished video as `seam_join`, routed to `render`, and the render send-back forces those segments
+   to re-render even when cached (`refresh`).
 
 Keys use absolute frames: a fix inside a beat re-renders one segment; a fix that changes a beat's length re-renders
 the segments after it.

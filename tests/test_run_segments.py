@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from studio.cache import ContentCache
@@ -144,3 +145,113 @@ def test_real_renderer_segments_match_a_full_render(tmp_path):
     rep = S.render_segmented(pj, tmp_path, tmp_path / "out.mp4", store=cache("segment", root=tmp_path / "seg"),
                              concurrency=2, say=lambda *_: None)
     assert len(rep.rendered) == 2 and S.count_frames(tmp_path / "out.mp4") == 30
+
+
+# ---------------------------------------------------------------- joins
+
+def _frames(n, seed=0, size=(36, 64)):
+    """n moving frames: a bright gradient that slides a few pixels a frame."""
+    rng = np.random.default_rng(seed)
+    base = (rng.random(size) * 120 + 80).astype(np.uint8)
+    return [np.roll(base, 3 * i, axis=1) for i in range(n)]
+
+
+def _cut(a, b):
+    return {i: f for i, f in enumerate(a + b)}
+
+
+def test_join_check_flags_a_black_flash_a_frozen_frame_and_a_torn_frame():
+    from studio.editorial.cut_qc import join_check
+    a, b = _frames(20, 1), _frames(20, 2)
+    clean = _cut(a, b)
+    assert join_check(clean, [20], 30) == []
+    black = dict(clean)
+    black[20] = np.full_like(a[0], 16)                         # the first frame after the join is black
+    f = join_check(black, [20], 30)
+    assert [(x.check, x.data["kind"], x.data["frame"]) for x in f] == [("seam_join", "black", 20)]
+    assert f[0].severity == "major" and abs(f[0].at - 20 / 30) < 1e-3
+    frozen = dict(clean)
+    frozen[18] = frozen[17]                                    # a duplicated frame two before the join
+    assert [(x.data["kind"], x.data["frame"]) for x in join_check(frozen, [20], 30)] == [("frozen", 18)]
+    late = dict(clean)
+    late[20] = late[19]                                        # the old picture held over the join: the cut is late
+    assert ("frozen", 20) in [(x.data["kind"], x.data["frame"]) for x in join_check(late, [20], 30)]
+    torn = dict(clean)
+    torn[20] = np.vstack([clean[19][:18], clean[21][18:]])     # top from the old scene, bottom from the new one
+    assert ("torn", 20) in [(x.data["kind"], x.data["frame"]) for x in join_check(torn, [20], 30)]
+
+
+def test_join_check_leaves_designed_black_and_held_pictures_alone():
+    from studio.editorial.cut_qc import join_check
+    a, b = _frames(20, 1), _frames(20, 2)
+    card = _cut(a, [np.full_like(a[0], 16)] * 6 + b[6:])     # a six-frame black card the plan asked for
+    assert join_check(card, [20], 30) == []
+    held = _cut([a[0]] * 20, [b[0]] * 20)                     # two still pictures, a hard cut between them
+    assert join_check(held, [20], 30) == []
+    far = _cut(a, b)
+    far[30] = np.full_like(a[0], 16)                           # a black frame well inside a segment is not a join
+    assert join_check(far, [20], 30) == []
+
+
+def _hue_runner(bad: dict):
+    """Writes each segment as a test pattern in its own hue; `bad[segment id]` = how many renders draw a black
+    first frame (the injected seam defect)."""
+    def run(job_file: Path):
+        job = json.loads(job_file.read_text())
+        for i, seg in enumerate(job["segments"]):
+            n = seg["frames"][1] - seg["frames"][0] + 1
+            h = (seg["frames"][0] * 7) % 360
+            vf = f"hue=h={h}"
+            if bad.get(seg["id"], 0) > 0:
+                bad[seg["id"]] -= 1
+                vf += ",drawbox=c=black:t=fill:enable='eq(n\\,0)'"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=64x36:rate=30",
+                            "-frames:v", str(n), "-vf", vf, "-c:v", "libx264", "-pix_fmt", "yuv420p", seg["out"]],
+                           check=True)
+            run.rendered.append(seg["id"])
+    run.rendered = []
+    return run
+
+
+def test_a_black_frame_at_a_join_is_caught_and_its_segment_rendered_again(tmp_path):
+    p = plan([beat(i, i * 20, 20) for i in range(4)])
+    pj = tmp_path / "plan.json"
+    pj.write_text(json.dumps(p))
+    store = ContentCache(tmp_path / "seg", kind="segment")
+    run = _hue_runner({"seg002-b2": 1})                         # the first render of segment 2 starts black
+    rep = S.render_segmented(pj, tmp_path, tmp_path / "out.mp4", store=store, runner=run, say=lambda *_: None)
+    assert rep.rejoined == ["seg002-b2"] and rep.seam_findings == []
+    assert run.rendered.count("seg002-b2") == 2 and S.count_frames(tmp_path / "out.mp4") == 80
+    from studio.editorial.cut_qc import join_check, seam_frames, seam_window
+    seams = seam_frames(p)
+    assert seams == [20, 40, 60]
+    low = S.read_grey(tmp_path / "out.mp4", seam_window(seams, 80))
+    assert join_check(low, seams, 30) == []
+    # the cache now holds the good segment: the next render reuses everything
+    run2 = _hue_runner({})
+    rep = S.render_segmented(pj, tmp_path, tmp_path / "out.mp4", store=store, runner=run2, say=lambda *_: None)
+    assert run2.rendered == [] and len(rep.reused) == 4
+
+
+def test_a_join_that_stays_bad_is_reported_and_qc_sees_it(tmp_path):
+    p = plan([beat(i, i * 20, 20) for i in range(3)])
+    pj = tmp_path / "plan.json"
+    pj.write_text(json.dumps(p))
+    store = ContentCache(tmp_path / "seg", kind="segment")
+    rep = S.render_segmented(pj, tmp_path, tmp_path / "out.mp4", store=store, runner=_hue_runner({"seg001-b1": 9}),
+                             say=lambda *_: None)
+    assert rep.rejoined == ["seg001-b1"]
+    assert [(f["check"], f["data"]["kind"], f["data"]["frame"]) for f in rep.seam_findings] == [("seam_join", "black", 20)]
+    # QC on the finished video finds the same frame, and routes it to the render stage
+    from studio.editorial.cut_qc import join_check, low_stream, seam_frames, seam_window
+    from studio.run.pipeline import CHECK_OWNER
+    low = low_stream(tmp_path / "out.mp4", 64, 36)
+    seams = seam_frames(p)
+    found = join_check({f: low[f] for f in seam_window(seams, len(low))}, seams, 30)
+    assert [(f.data["kind"], f.data["frame"]) for f in found] == [("black", 20)]
+    assert CHECK_OWNER["seam_join"] == "render"
+    # the render send-back re-renders the segment holding the frame even though it is cached
+    run = _hue_runner({})
+    rep = S.render_segmented(pj, tmp_path, tmp_path / "out.mp4", store=store, runner=run, say=lambda *_: None,
+                             refresh=[20])
+    assert run.rendered == ["seg001-b1"] and rep.seam_findings == []

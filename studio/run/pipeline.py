@@ -392,14 +392,19 @@ class Render(Stage):
         from .segments import render_segmented
         plan: PlanOut = ctx.inputs["plan"]
         out = ctx.work / "video.mp4"
+        fps = int(json.loads(ctx.path(plan.render_plan).read_text())["fps"])
+        # a QC join finding (seam_join) re-renders the segments around the bad frame instead of reusing them
+        refresh = [round(i.at_seconds * fps) for i in ctx.issues if i.check == "seam_join" and i.at_seconds is not None]
         rep = render_segmented(ctx.path(plan.render_plan), Path(plan.public_dir), out,
                                audio=ctx.path(plan.audio) if plan.audio else None,
                                concurrency=ctx.overrides.get("concurrency"), crf=int(ctx.overrides.get("crf", 18)),
-                               say=ctx.say)
+                               say=ctx.say, refresh=refresh)
         (ctx.work / "segments.json").write_text(json.dumps({**rep.summary(), "timings": rep.timings,
                                                             "segments": [s.__dict__ for s in rep.segments]}, indent=1))
+        notes = [f"join re-rendered: {', '.join(rep.rejoined)}"] if rep.rejoined else []
+        notes += [f"bad join left: {f['detail']}" for f in rep.seam_findings]
         return RenderOut(video=ctx.artifact(out), segments=len(rep.segments), rendered=len(rep.rendered),
-                         reused=len(rep.reused), seconds=round(rep.seconds, 1))
+                         reused=len(rep.reused), seconds=round(rep.seconds, 1), notes=notes)
 
 
 # ---------------------------------------------------------------- QC
@@ -421,6 +426,7 @@ CHECK_OWNER = {
     "diagram_no_change": "shots",
     "captions": "plan", "caption_sync": "plan", "caption_gap": "plan", "caption_reading": "plan",
     "black_open": "plan", "silent_tail": "plan",
+    "seam_join": "render",   # a bad frame at a segment join: the segments either side render again
     "script_drift": "tts",
 }
 SEVERITY = {"critical": "blocker", "major": "major", "minor": "minor"}

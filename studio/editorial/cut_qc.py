@@ -18,6 +18,9 @@ Second round (the owner's v6 review: "tons of white space, tiny skinny bars, reu
 - motion_artifacts: morphing / melting in generated clips (sudden changes that motion can't explain,
   non-rigid flow). Best effort; see `motion_artifacts`.
 
+Joins: seam_join inspects every frame within 3 frames of each segment join (a one-frame black flash, a frozen
+frame, a torn frame); blackdetect alone needs half a second of black.
+
 Each check returns findings with a time, a severity and a plain fix. `check_cut(plan_json, video, audio)`
 runs them all; `studio.editorial.qc_report` adds the vision-model pass and writes the report.
 Every threshold below was tuned on the ep01 v6 cut (1080p, beige paper look); they are named constants.
@@ -153,6 +156,116 @@ def black_open(video: Path) -> list[Finding]:
     if im is not None and float(im.mean()) < 8:
         return [Finding("black_open", 0.0, "the first frame is black", "start the first shot at frame 0", "major")]
     return []
+
+
+# ------------------------------------------------------------------------------------- segment joins
+
+SEAM_RADIUS = 3          # frames either side of a join that are inspected
+SEAM_DARK_Y = 24.0       # grey mean under this, with almost no spread, is a black frame (video black is Y 16)
+SEAM_DARK_STD = 6.0
+SEAM_FLASH_MAX = 3       # a black run this short next to lit frames is a flash, not a black card the plan asked for
+SEAM_SAME = 0.02         # mean grey difference under this: the same picture (a decoded duplicate reads 0)
+SEAM_MOVING = 1.0        # ... while the frames either side move more than this: a frozen frame
+SEAM_CUT = 8.0           # a change this big in one frame is a cut
+SEAM_TORN_BANDS = 12
+
+
+def seam_frames(plan: dict) -> list[int]:
+    """The first frame of every segment after the first (studio/run/segments.plan_segments): where a segmented
+    render joins two files. Each one is a hard cut between independent scenes by construction."""
+    from ..run.segments import plan_segments
+    return [s.first for s in plan_segments(plan)[1:]]
+
+
+def seam_window(seams, total: int, radius: int = SEAM_RADIUS) -> list[int]:
+    """The frame indices `join_check` needs: the inspected window plus room to see past a short black run."""
+    want = set()
+    for s in seams:
+        want.update(range(max(0, s - radius - SEAM_FLASH_MAX - 1), min(total, s + radius + SEAM_FLASH_MAX + 2)))
+    return sorted(want)
+
+
+def _dark(a: np.ndarray) -> bool:
+    return float(a.mean()) < SEAM_DARK_Y and float(a.std()) < SEAM_DARK_STD
+
+
+def _d(a: np.ndarray, b: np.ndarray) -> float:
+    return float(np.abs(a.astype(np.int16) - b.astype(np.int16)).mean())
+
+
+def _torn(a: np.ndarray, f: np.ndarray, b: np.ndarray) -> bool:
+    """f is made of a's rows in one part and b's in another (a frame torn between two pictures)."""
+    if _d(a, b) < SEAM_CUT or min(_d(f, a), _d(f, b)) < 1.0:
+        return False
+    rows = np.array_split(np.arange(f.shape[0]), SEAM_TORN_BANDS)
+    lab = []
+    for r in rows:
+        ea, eb = _d(f[r], a[r]), _d(f[r], b[r])
+        if max(ea, eb) < SEAM_CUT / 2:          # a band where a and b agree says nothing
+            continue
+        if min(ea, eb) > 0.35 * max(ea, eb):    # a band like neither
+            return False
+        lab.append("a" if ea < eb else "b")
+    switches = sum(1 for x, y in zip(lab, lab[1:]) if x != y)
+    return switches == 1 and lab.count("a") >= 2 and lab.count("b") >= 2
+
+
+def join_check(frames: dict[int, np.ndarray], seams, fps: int, beat_at=None,
+               radius: int = SEAM_RADIUS) -> list[Finding]:
+    """Every frame within `radius` frames of each segment join (`seam_frames`), from greyscale frames by index:
+    - black: a run of at most SEAM_FLASH_MAX black frames between lit frames (a one-frame black flash);
+    - frozen: a frame identical to the one before while the picture moves on both sides, or a join where the cut
+      lands a frame late or early (the old scene repeated over the join);
+    - torn: a frame whose rows come partly from the frame before and partly from the frame after.
+    `beat_at(frame)` names the beat for the finding. A designed dip to black never sits on a join: transitions
+    keep their beats in one segment."""
+    out: list[Finding] = []
+    seen: set[tuple[str, int]] = set()
+    F = frames
+
+    def add(kind: str, f: int, s: int, what: str) -> None:
+        if (kind, f) in seen:
+            return
+        seen.add((kind, f))
+        out.append(Finding("seam_join", round(f / fps, 3), f"{kind} frame at {f / fps:.2f}s (frame {f}), "
+                           f"{f - s:+d} from the segment join at frame {s}: {what}",
+                           "re-render the segments either side of the join", "major",
+                           beat_at(f) if beat_at else "", {"kind": kind, "frame": f, "seam": s}))
+    for s in seams:
+        win = [f for f in range(s - radius, s + radius + 1) if f in F]
+        # black flashes
+        for f in win:
+            if not _dark(F[f]) or ("black", f) in seen:
+                continue
+            a, b = f, f
+            while a - 1 in F and _dark(F[a - 1]) and f - a < SEAM_FLASH_MAX:
+                a -= 1
+            while b + 1 in F and _dark(F[b + 1]) and b - a < SEAM_FLASH_MAX:
+                b += 1
+            n = b - a + 1
+            lo, hi = F.get(a - 1), F.get(b + 1)
+            if n > SEAM_FLASH_MAX or lo is None or hi is None or _dark(lo) or _dark(hi):
+                continue
+            y = max(float(F[x].mean()) for x in range(a, b + 1))
+            if float(lo.mean()) >= y + 8 and float(hi.mean()) >= y + 8:
+                for x in range(a, b + 1):
+                    add("black", x, s, f"{n} black frame(s) between lit frames")
+        # frozen
+        for f in win:
+            if f - 2 not in F or f + 1 not in F:
+                continue
+            d0, d1, d2 = _d(F[f - 2], F[f - 1]), _d(F[f - 1], F[f]), _d(F[f], F[f + 1])
+            if d1 < SEAM_SAME and d0 > SEAM_MOVING and d2 > SEAM_MOVING:
+                add("frozen", f, s, "the frame repeats the one before while the picture moves")
+        if s - 1 in F and s in F and _d(F[s - 1], F[s]) < SEAM_SAME:
+            late = [f for f in range(s + 1, s + radius + 1) if f in F and f - 1 in F and _d(F[f - 1], F[f]) > SEAM_CUT]
+            if late:
+                add("frozen", s, s, f"the cut lands {late[0] - s} frame(s) late: the old picture repeats over the join")
+        # torn
+        for f in win:
+            if f - 1 in F and f + 1 in F and _torn(F[f - 1], F[f], F[f + 1]):
+                add("torn", f, s, "its rows come from two different frames")
+    return sorted(out, key=lambda x: x.at)
 
 
 def silent_tail(samples: np.ndarray, rate: int, seconds: float = 2.0, floor_db: float = -50.0) -> list[Finding]:
@@ -1071,6 +1184,11 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
     say("low-res pass")
     low = low_stream(video)
     diffs = frame_diffs(low)
+    seams = seam_frames(plan)
+    if seams:
+        def beat_at(f: int) -> str:
+            return next((b["id"] for b in beats if b["start_frame"] <= f < b["start_frame"] + b["duration_frames"]), "")
+        out += join_check({f: low[f] for f in seam_window(seams, len(low))}, seams, fps, beat_at)
 
     # reuse by picture, media beats only (graphics share a template by design)
     thumbs = {}

@@ -17,6 +17,10 @@
    matches a full render frame for frame. Segments are muted. Finished segments are adopted into the content cache
    (kind "segment") as they complete, so a killed render keeps what it finished.
 4. Join with ffmpeg's concat demuxer (stream copy, no re-encode), then mux the mixed audio once (AAC).
+5. Check the joins (studio/editorial/cut_qc.join_check): every frame within 3 frames of each join, for a black
+   flash, a frozen frame or a torn frame. A segment next to a bad frame is dropped from the cache and rendered
+   again once; what survives that is reported (`SegmentReport.seam_findings`) and QC routes it to this stage.
+   `refresh` (frames, from a QC send-back) forces the segments holding those frames to render again.
 
 The key uses absolute frames, so a fix that changes a beat's length re-renders the segments after it (their
 frames moved); a fix inside a beat (a prop, a picture, a sync, a caption) re-renders one segment.
@@ -64,11 +68,13 @@ class SegmentReport:
     seconds: float = 0.0
     render_seconds: float = 0.0
     timings: dict[str, float] = field(default_factory=dict)
+    seam_findings: list[dict] = field(default_factory=list)   # join defects left after the one re-render
+    rejoined: list[str] = field(default_factory=list)         # segments re-rendered for a bad join
 
     def summary(self) -> dict:
         return {"segments": len(self.segments), "rendered": len(self.rendered), "reused": len(self.reused),
                 "seconds": round(self.seconds, 1), "render_seconds": round(self.render_seconds, 1),
-                "rendered_ids": self.rendered}
+                "rendered_ids": self.rendered, "rejoined": self.rejoined, "seam_findings": self.seam_findings}
 
 
 # ---------------------------------------------------------------- grouping
@@ -219,12 +225,55 @@ def count_frames(video: Path) -> int:
     return int(r.stdout.strip().split(",")[0])
 
 
+def read_grey(video: Path, frames, width: int = 160, height: int = 90) -> dict:
+    """{index: small greyscale frame} for the frame indices asked for (one decode, selected frames only)."""
+    import numpy as np
+    want = sorted({int(f) for f in frames if f >= 0})
+    if not want:
+        return {}
+    runs, a = [], want[0]
+    for x, y in zip(want, want[1:] + [None]):
+        if y != x + 1:
+            runs.append((a, x))
+            a = y
+    sel = "+".join(f"between(n\\,{lo}\\,{hi})" for lo, hi in runs)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(video), "-vf",
+                          f"select='{sel}',scale={width}:{height}", "-fps_mode", "passthrough", "-f", "rawvideo",
+                          "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+    arr = np.frombuffer(raw, np.uint8).reshape(-1, height, width)
+    return dict(zip(want, arr))
+
+
+def check_joins(video: Path, plan: dict, segs: list[Segment]) -> list:
+    """cut_qc.join_check on the joined video, at the joins of `segs`."""
+    from ..editorial.cut_qc import join_check, seam_window
+    seams = [s.first for s in segs[1:]]
+    if not seams:
+        return []
+    frames = read_grey(video, seam_window(seams, int(plan["duration_frames"])))
+    return join_check(frames, seams, int(plan["fps"]))
+
+
+def _join(segs: list[Segment], store: ContentCache, work: Path) -> Path:
+    lst = work / "concat.txt"
+    lst.write_text("".join(f"file '{store.path(s.key, '.mp4')}'\n" for s in segs))
+    video_only = work / "video.mp4"
+    _ffmpeg("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video_only))
+    return video_only
+
+
+def _holding(segs: list[Segment], frames) -> list[Segment]:
+    return [s for s in segs if any(s.first <= f <= s.last for f in frames)]
+
+
 def render_segmented(plan_json: Path, public_dir: Path, out: Path, *, audio: Path | None = None,
                      concurrency: int | None = None, crf: int = 18, scale: float | None = None,
                      store: ContentCache | None = None, say: Callable[[str], None] = print,
-                     runner: Callable[[Path], Callable] | None = None) -> SegmentReport:
+                     runner: Callable[[Path], Callable] | None = None, refresh=(),
+                     check: bool = True) -> SegmentReport:
     """Render `plan_json` to `out` through the segment cache. `runner` (tests) replaces the node renderer: it gets
-    the job file and returns nothing; it must write every listed segment's `out` file."""
+    the job file and returns nothing; it must write every listed segment's `out` file. `refresh`: frame indices
+    whose segments render again even when cached (a QC join send-back). `check`: inspect the joins."""
     t0 = time.time()
     plan_json, public_dir, out = Path(plan_json), Path(public_dir), Path(out)
     plan = json.loads(plan_json.read_text())
@@ -233,25 +282,42 @@ def render_segmented(plan_json: Path, public_dir: Path, out: Path, *, audio: Pat
     bundle = bundle_hash() if runner is None else "test-runner"
     segs = keyed_segments(plan, public_dir, settings, bundle)
     rep = SegmentReport(video=out, segments=segs)
+    forced = {s.id for s in _holding(segs, refresh)}
     missing = []
     for s in segs:  # a cached segment must still be a whole video of its frame count (a torn or rotted file re-renders)
-        if store.lookup(s.key, ".mp4", valid=lambda f, n=s.frames: count_frames(f) == n) is not None:
+        if s.id not in forced and store.lookup(s.key, ".mp4", valid=lambda f, n=s.frames: count_frames(f) == n) is not None:
             rep.reused.append(s.id)
         else:
             missing.append(s)
+    if forced:
+        say(f"[segments] re-rendering {sorted(forced)} for a bad join")
     say(f"[segments] {len(segs)} segments, {len(rep.reused)} cached, {len(missing)} to render "
         f"({sum(s.frames for s in missing)} of {int(plan['duration_frames'])} frames)")
     if missing:
         r0 = time.time()
         _render_missing(plan_json, public_dir, missing, store, settings, concurrency, rep, say, runner)
         rep.render_seconds = time.time() - r0
-    # join (stream copy) then mux the mixed track
+    # join (stream copy), check the joins, then mux the mixed track
     work = out.parent / f".{out.stem}.segments"
     work.mkdir(parents=True, exist_ok=True)
-    lst = work / "concat.txt"
-    lst.write_text("".join(f"file '{store.path(s.key, '.mp4')}'\n" for s in segs))
-    video_only = work / "video.mp4"
-    _ffmpeg("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video_only))
+    video_only = _join(segs, store, work)
+    if check:
+        bad = check_joins(video_only, plan, segs)
+        if bad:  # a segment next to a bad frame is rendered once more; a bad frame the renderer draws stays bad
+            redo = _holding(segs, [f.data["frame"] for f in bad])
+            say(f"[segments] {len(bad)} bad frame(s) at joins: re-rendering {[s.id for s in redo]}")
+            rep.rejoined = [s.id for s in redo]
+            r0 = time.time()
+            ids = {s.id for s in redo}
+            rep.rendered = [x for x in rep.rendered if x not in ids]
+            rep.reused = [x for x in rep.reused if x not in ids]
+            _render_missing(plan_json, public_dir, redo, store, settings, concurrency, rep, say, runner)
+            rep.render_seconds += time.time() - r0
+            video_only = _join(segs, store, work)
+            bad = check_joins(video_only, plan, segs)
+        rep.seam_findings = [f.as_dict() for f in bad]
+        for f in bad:
+            say(f"[segments] join still bad after a re-render: {f.detail}")
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(f".{out.name}.tmp.mp4")
     seconds = int(plan["duration_frames"]) / int(plan["fps"])
