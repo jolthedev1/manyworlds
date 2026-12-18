@@ -39,8 +39,10 @@ def pick_idea(ideas):
 
 def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_id: str, past_titles=(),
         reference_titles=(), reference_notes: str = "", max_revisions: int = 2,
-        fetch=creative._page_text, data_resolver=None, thumb_grammar=None, thumb_card=None) -> RoomResult:
-    """The script is written by the script lab in the channel's voice (bible.voice is required).
+        fetch=creative._page_text, data_resolver=None, thumb_grammar=None, thumb_card=None,
+        engine: str = "legacy") -> RoomResult:
+    """The script is written by the script lab in the channel's voice (bible.voice is required), or, with
+    engine="story", by Story Engine v4 (studio.story.adapter; docs/STORY_ENGINE.md) from the same research.
     `thumb_grammar` (the property's ThumbnailGrammar) turns on the art-directed packaging stage after research;
     it renders only when image models and STUDIO_IMAGE_BUDGET_USD are set, otherwise it saves the art plan."""
     if bible.voice is None:
@@ -80,6 +82,20 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
         pk = package_art(llm, idea, concept, dossier, grammar=thumb_grammar, card=thumb_card,
                          outdir=out / "videos" / video_id / "thumbnails", video_id=video_id)
         res.log.append(f"packaging: {pk.mode}, plan {pk.plan_path}" + (f"; {'; '.join(pk.notes[:3])}" if pk.notes else ""))
+
+    if engine == "story":  # v4 replaces outline -> lab -> review loop -> direct_voice
+        from .story.adapter import write_for_room
+        ds, sr = write_for_room(bible, idea, concept, dossier, out=out, video_id=video_id)
+        res.log += [f"story v4: {sr.status}"] + [f"story v4: {x}" for x in sr.reasons]
+        if ds is None:
+            res.stopped_at = f"script (story v4): {sr.status}: {'; '.join(sr.reasons)[:300]}"
+            return res
+        store.put(video_id, "directed_script", ds, created_by="story_v4", note=sr.status)
+        sm.advance(video_id, Stage.script)
+        sm.advance(video_id, Stage.fact_check)
+        (out / "videos" / video_id / "directed_script.json").write_text(ds.model_dump_json(indent=2))
+        res.script = ds
+        return res
 
     ol = creative.outline(llm, idea, concept, dossier, bible, video_id=video_id)
     store.put(video_id, "outline", ol, created_by="writer.outline", note="; ".join(ol.arc_problems()) or "arc ok")

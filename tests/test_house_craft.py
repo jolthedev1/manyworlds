@@ -17,7 +17,8 @@ GOOD = ("June twelfth, twenty twenty. Scott Kirby has been running United Airlin
 
 def test_loads_with_required_sections_and_valid_rules():
     c = craft.load()
-    assert c["narration_wpm"] == 160
+    assert c["narration_wpm"] == 155
+    assert "open_loops_max" not in c["reveal_cadence"] and c["reveal_cadence"]["active_loops_max"] == 4
     assert len(c["personas"]) >= 4 and all("who" in p for p in c["personas"])
     assert len(c["packaging"]["title_formulas"]) >= 6
     weights = [d["weight"] for d in c["critic_rubric"]["dimensions"]]
@@ -49,6 +50,6 @@ def test_rubric_total_and_pass_rule():
 def test_script_engine_reads_house_values():
     from studio.script_engine.craft import load_craft
     c = load_craft(craft.PATH)
-    assert c.source == "house_craft.yaml" and c.wpm == 160
+    assert c.source == "house_craft.yaml" and c.wpm == 155
     assert "in this video" in c.banned and "we'll get there" in c.banned
     assert c.personas and "nurse" in c.personas[0]

@@ -12,7 +12,7 @@
 # Evidence tags in "why": data = our channel pulls; cited = HOUSE_CRAFT source; craft = editorial judgement.
 
 version: 1
-narration_wpm: 160
+narration_wpm: 155   # the narrator's measured pace (Story Engine v4 times every sentence at this)
 
 runtime:
   flagship_minutes: [10, 16]   # mid-rolls need 8+ min; faceless explainers cluster at 13-20 (data)
@@ -91,7 +91,12 @@ reveal_cadence:
   target_gap_between_turns_s: [30, 45]
   midpoint_reversal_fraction: [0.45, 0.55]
   reengage_marks_s: [180, 360]
-  open_loops_max: 2
+  # Loops: a cap on ACTIVE loops (opened or re-armed in the last 120 s), not on all open ones. The old
+  # "open_loops_max: 2" forbade nesting (a micro inside a sequence question inside the central one), which every
+  # strong open uses (the audit's ep02 rewrite holds six by 90 s). Enforced in studio/story/checks.py.
+  active_loops_max: 4
+  active_loop_window_s: 120
+  rearm_open_loop_every_s: 180
   close_loop_within_s: 300
   final_turn_in_last_fraction: 0.12
   why: "Click confirmation and re-engagement marks: leaked MrBeast production guide (authenticity reported, not confirmed). Loop limits: practitioner rule. All are targets to calibrate against our own retention curves."

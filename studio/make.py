@@ -110,7 +110,10 @@ def brand_thumbnails(out: Path, vid: str, bible: ChannelBible, text: str, ledger
 
 
 def make(topic: str, bible_path: Path, out: Path, *, video_id: str = "v-0001", plan_only: bool = False,
-         budget_usd: float = 25.0, llm=None) -> dict:
+         budget_usd: float = 25.0, llm=None, script_engine: str | None = None) -> dict:
+    """script_engine: "story" (Story Engine v4, the default) or "legacy" (the script lab); env STUDIO_SCRIPT_ENGINE."""
+    import os
+
     from . import backend, writers_room
     from .costlog import CostLog
     from .db import connect
@@ -120,7 +123,8 @@ def make(topic: str, bible_path: Path, out: Path, *, video_id: str = "v-0001", p
     out.mkdir(parents=True, exist_ok=True)
     bible = ChannelBible.model_validate_json(bible_path.read_text())
     llm = llm or make_llm(CostLog(connect(out / "studio.db")))
-    room = writers_room.run(llm, bible, topic, out=out, video_id=video_id)
+    engine = script_engine or os.environ.get("STUDIO_SCRIPT_ENGINE", "story")
+    room = writers_room.run(llm, bible, topic, out=out, video_id=video_id, engine=engine)
     summary: dict = {"video_id": video_id, "writers_room": {"stopped_at": room.stopped_at, "log": room.log}}
     if room.script is None:
         summary["stopped_at"] = room.stopped_at or "writers' room produced no script"
