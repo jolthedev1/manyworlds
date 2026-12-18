@@ -1083,3 +1083,18 @@ def test_embargo_clock_scales_with_a_shorter_script():
     R = Report()
     check_embargo(NS(sentences=sents, embargo=[]), arch, None, R)
     assert not R.problems  # 600 s scaled to the cut (~6:20) is already past by 8:30
+
+
+def test_consensus_notes_rank_what_every_read_repeats():
+    from studio.story import author as AU
+    vs = [{"order": "a", "overall": "champion", "hook": "champion", "held": "new", "character": "new",
+           "ending": "champion", "why": f"ending lands on the viewer {i}", "first_exit_new": "In February 2012, Judge"}
+          for i in range(8)]
+    vs[0]["hook"] = "new"
+    fg = {"verdicts": vs}
+    t = AU.judge_tally(fg)
+    assert t["ending"] == (8, 8) and t["hook"] == (7, 8) and t["held"] == (0, 8)
+    lines = AU.consensus_notes(fg)
+    assert lines[0].startswith("CONSENSUS: the champion won ENDING in 8 of 8")
+    assert any("HOOK in 7 of 8" in x for x in lines) and not any("HELD" in x for x in lines)
+    assert "Judge" in lines[-1]

@@ -90,8 +90,9 @@ class StoryEngine:
     def __init__(self, client, inputs: StoryInputs, out: Path, *, mode: str | Mode = "lean", roles: StoryRoles | None = None,
                  ledger=None, gate: Callable[..., dict] | None = None, qualify_force: bool = False,
                  gold_subset: bool = True, skip_factgate: bool = False, qual_cache: Path | None = None,
-                 champions: Path | None = None):
+                 champions: Path | None = None, polish: int = 0):
         self.client, self.x, self.out = client, inputs, Path(out)
+        self.polish = polish  # polish rounds after a near-miss at the final gate (polish_round)
         self.mode = MODES[mode] if isinstance(mode, str) else mode
         self.roles = roles or StoryRoles.for_mode(self.mode.name)
         self.ledger = ledger if ledger is not None else client.ledger
@@ -550,6 +551,58 @@ class StoryEngine:
                 rejected = list(hm.problems)
         return s
 
+    def polish_round(self, k: int, s: DirectedScriptV4, rep: C.Report, fg: dict):
+        """After a near-miss at the final gate: one whole-script pass from the gate's own verdicts (already paid
+        for), led by what the judges agree on. When they consistently preferred the champion's opening, the
+        locked hook is released for this pass. Then the fact gate and the final gate run again on the new text.
+        Returns None when the pass is rejected by code or unaffordable (the gated script stands)."""
+        lost, n = AU.judge_tally(fg)["hook"]
+        unlock = bool(n) and lost / n >= 0.75
+        notes = AU.Notes(listener=AU.consensus_notes(fg) + AU.notes_from_judge(fg)[0],
+                         must=[p.line() for p in rep.hard if p.check not in PROXY_CHECKS] + [AU.SPOKEN],
+                         keep=AU.notes_from_judge(fg)[1])
+        if unlock:
+            notes.must.insert(0, f"HOOK: the judges preferred the champion's opening in {lost} of {n} reads. Rewrite "
+                                 "the first paragraph: open on the single most surprising concrete fact, in a scene, "
+                                 "in the fewest words; the title's promise still lands in the first twenty seconds.")
+        (self.out / f"polish_notes_{k}.md").write_text(f"# Polish {k}\n\n" + notes.text() + "\n")
+        saved = self.protected
+        if unlock:
+            self.protected = []
+        try:
+            out = self.ck.step(f"21_{self.akey()}polish_{k}_{self.tag(self.said(s), notes.text())}", AuthorScript,
+                               lambda: AU.revise(self.client, self.lead, self.apre, s, notes, agent=f"revise.polish{k}",
+                                                 hook_locked=not unlock))
+        except BudgetExceeded as e:
+            self.protected = saved
+            self.note(f"polish {k} not paid for: {e}")
+            return None
+        s2 = self.restore_hook(self.assemble(out))
+        rep2 = self.checks(s2)
+        hm = self.harm(s2, s, self.real_hard(rep2), self.real_hard(rep))
+        self.passes.append({"pass": f"polish{k}", "accepted": hm.ok, "hard": len(rep2.hard), **hm.metrics,
+                            "harm": hm.problems or hm.notes, "addressed": out.notes_addressed[:20]})
+        if not hm.ok:
+            self.protected = saved
+            self.note(f"polish {k} REJECTED: {hm.problems}")
+            return None
+        self.note(f"polish {k} accepted{' (hook rewritten)' if unlock else ''}: {hm.metrics['words']} words")
+        if unlock:
+            self.protected = [x.vo.strip() for x in s2.paragraphs()[0] if x.vo.strip()]
+        s2 = safe_display(W.autodirect(C.retime(s2), self.arch))
+        pre_gate = self.tag(self.said(s2))
+        s2, gate = self.stage_factgate(s2)
+        s2 = self.ck.step(f"16_after_gate_{pre_gate}", DirectedScriptV4, lambda: s2)
+        rep2 = self.checks(s2, directed=True)
+        for x in gate.get("patch_harm", []):
+            rep2.problems.append(C.Problem("harm", f"the fact patch made it worse: {x}"))
+        try:
+            fg2 = self.stage_final_gate(s2)
+        except BudgetExceeded as e:
+            fg2 = {"pass": False, "note": f"budget: {e}"}
+        self.note(f"polish {k}: final gate {fg2.get('wins', 0)} of {fg2.get('valid', 0)} (was {fg.get('wins', 0)})")
+        return s2, rep2, gate, fg2
+
     def stage_tableread(self, s: DirectedScriptV4) -> TR.TableRead | None:
         """The simulated audience as a critic: its worst windows and best lines become notes."""
         panel = self.roles["panel"][: self.mode.panel_families]
@@ -665,6 +718,14 @@ class StoryEngine:
                 fg = self.stage_final_gate(s)
             except BudgetExceeded as e:
                 fg = {"pass": False, "note": f"budget: {e}"}
+            for k in range(1, self.polish + 1):
+                if fg.get("pass") is not False or not fg.get("verdicts"):
+                    break
+                stage = "polish"
+                polished = self.polish_round(k, s, rep, fg)
+                if polished is None:
+                    break
+                s, rep, gate, fg = polished
             return self.finish(s, rep, gate, fg)
         except PipelineStop as e:
             return Result(e.status, e.reasons, e.stage)

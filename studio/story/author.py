@@ -137,7 +137,8 @@ inside its scene, each turning, each ending on a pull into the next. Land the en
                        effort="low", max_tokens=AUTHOR_MAX_TOKENS, reserve=0.1)
 
 
-def revise(client, model: str, pre: str, s: DirectedScriptV4, notes: "Notes", *, agent: str) -> AuthorScript:
+def revise(client, model: str, pre: str, s: DirectedScriptV4, notes: "Notes", *, agent: str,
+           hook_locked: bool = True) -> AuthorScript:
     prompt = f"""YOUR CURRENT SCRIPT (numbered; your labels in brackets):
 {numbered(s)}
 
@@ -145,7 +146,7 @@ NOTES FROM THE CRITICS
 {notes.text()}
 
 REWRITE THE WHOLE SCRIPT in one full pass that answers the notes, in your own voice. Return every sequence, in
-order, with labels. Keep the first paragraph exactly. List in notes_addressed what you did for each note.
+order, with labels. {"Keep the first paragraph exactly." if hook_locked else "The first paragraph is UNLOCKED this pass: the judges preferred the champion's opening, so rewrite it (see the notes)."} List in notes_addressed what you did for each note.
 
 {LABELS}"""
     return client.call(agent=agent, model=model, schema=AuthorScript, system=AUTHOR_SYSTEM, prefix=pre, prompt=prompt,
@@ -242,6 +243,39 @@ SPOKEN = ("SPOKEN REGISTER (standing): this is heard once, at 155 wpm, never rea
           "person, an object, a sum, a place) before any idea about it. Cut every sentence that only restates. Cut "
           "legal and procedural detail the story doesn't need to land. Shorter beats longer: stay inside the word "
           "band, and when in doubt, cut.")
+
+
+CRITERIA = ("hook", "held", "character", "ending")
+
+
+def judge_tally(fg: dict) -> dict[str, tuple[int, int]]:
+    """Per criterion (and overall): (reads the champion won, valid reads)."""
+    vs = [v for v in fg.get("verdicts", []) if "error" not in v]
+    return {c: (sum(v.get(c) == "champion" for v in vs), sum(v.get(c) in ("champion", "new") for v in vs))
+            for c in ("overall",) + CRITERIA}
+
+
+def consensus_notes(fg: dict, *, quorum: float = 0.6) -> list[str]:
+    """What the judges agree on, most-lost criterion first: a near-miss is fixed by the points every read repeats,
+    not by the longest list. Each line carries the tally and up to three of the judges' own words."""
+    vs = [v for v in fg.get("verdicts", []) if "error" not in v]
+    tally, out = judge_tally(fg), []
+    for c in sorted(CRITERIA, key=lambda c: -tally[c][0]):
+        lost, n = tally[c]
+        if n and lost / n >= quorum:
+            why = [v.get("why", "")[:200] for v in vs if v.get(c) == "champion" and v.get("why")][:3]
+            out.append(f"CONSENSUS: the champion won {c.upper()} in {lost} of {n} reads. Fix this first. Judges: "
+                       + " | ".join(why))
+    exits: dict[str, int] = {}
+    for v in vs:
+        if v.get("first_exit_new"):
+            k = v["first_exit_new"][:60].lower()
+            exits[k] = exits.get(k, 0) + 1
+    rep = [v["first_exit_new"] for v in vs if v.get("first_exit_new")]
+    if rep:
+        out.append(f"CONSENSUS: where judges would leave yours ({len(rep)} reads; cut or fix each): " +
+                   " | ".join(dict.fromkeys(x[:160] for x in rep)))
+    return out
 
 
 def notes_from_judge(fg: dict) -> tuple[list[str], list[str]]:
