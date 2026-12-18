@@ -301,8 +301,8 @@ def test_runs_are_isolated(tmp_path):
 
 def test_target_dag_is_the_planned_pipeline():
     from studio.run.pipeline import STAGES
-    assert STAGES == ("angle", "story", "factcheck", "tts", "sourcing", "diagram", "shots", "plan", "render", "qc",
-                      "package")
+    assert STAGES == ("angle", "story", "factcheck", "tts", "sourcing", "plates", "diagram", "shots", "plan", "render",
+                      "qc", "package")
 
 
 def test_cli_runs_provided_stages_and_blocks_on_the_shot_planner_stub(tmp_path, monkeypatch, capsys):

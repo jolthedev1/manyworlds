@@ -1,7 +1,7 @@
 """The target pipeline: the stage list `studio run` executes, with adapters for the stages that work today and
 contract stubs for the ones still being built.
 
-    angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> render -> qc -> package
+    angle -> story -> factcheck -> tts -> sourcing -> plates -> diagram -> shots -> plan -> render -> qc -> package
 
 | stage     | today                                                         | contract (output)  |
 |-----------|---------------------------------------------------------------|--------------------|
@@ -13,6 +13,8 @@ contract stubs for the ones still being built.
 |           | factcheck.run_gate; blockers are SENT BACK to story           |                    |
 | tts       | agents.voice.run_voice over the locked script                 | VoiceOut           |
 | sourcing  | sourcing.real_library.RealLibraryStage (needs from overrides) | SourcingOut        |
+| plates    | plates.stage.run_plates: house illustration plates where real | PlatesOut          |
+|           | pictures are missing (no-op unless STUDIO_PLATES is set)       | (a SourcingOut)    |
 | diagram   | diagrams.draft_spec from the beat sheet, or a given spec      | DiagramOut         |
 | shots     | STUB: the shot planner (docs/audit/VISUAL_AUDIT.md §4.2)       | ShotPlanOut        |
 | plan      | STUB: ShotPlan -> RenderPlan realisation                      | PlanOut            |
@@ -36,6 +38,7 @@ from .contracts import (BLOCKED, BUDGET_EXHAUSTED, NEEDS_REPAIR, READY, AngleOut
                         PlanOut, QCOut, RenderOut, SendBack, ShotPlanOut, SourcingOut, StoryOut, VoiceOut)
 from ..cache import content_key
 from .orchestrator import DAG
+from ..plates.stage import PlatesOut
 from .stage import Stage, StageContext, StageFailed
 
 
@@ -415,6 +418,29 @@ class Sourcing(Stage):
         return needs, [f"auto needs from the story: {len(needs)} ({', '.join(n.id for n in needs)})"]
 
 
+# ---------------------------------------------------------------- plates (studio/plates)
+
+class Plates(Stage):
+    """House-style illustration plates for the stretches sourcing left bare (studio/plates/stage.py). A no-op
+    unless STUDIO_PLATES (or overrides `provider`) names a provider; a paid one also needs a per-run cap
+    (STUDIO_PLATES_USD / overrides `max_usd`). Its output is sourcing's manifest and ledger plus the plates, which
+    the shot planner and the package stage read in place of sourcing's (`with_plates`)."""
+    name = "plates"
+    version = "1"
+    needs = {"story": StoryOut, "sourcing": SourcingOut}
+    output = PlatesOut
+    contract = "sourcing gaps + story -> illustration plates + merged manifest + ledger entries"
+
+    def config(self):
+        from ..plates.stage import settings
+        st = settings({})
+        return {"provider": st["provider"], "cap": st["cap"]}
+
+    def run(self, ctx):
+        from ..plates.stage import run_plates
+        return run_plates(ctx)
+
+
 # ---------------------------------------------------------------- diagram
 
 class Diagram(Stage):
@@ -511,7 +537,8 @@ class Shots(Stage):
     template repetition, number sync, shot length) arrive in ctx.issues."""
     name = "shots"
     version = "1"
-    needs = {"story": StoryOut, "tts": VoiceOut, "sourcing": SourcingOut, "diagram": DiagramOut}
+    # plates: a need, so every run reaches it (a no-op without STUDIO_PLATES); a want is run only when needed
+    needs = {"story": StoryOut, "tts": VoiceOut, "sourcing": SourcingOut, "diagram": DiagramOut, "plates": PlatesOut}
     wants = {"factcheck": FactGateOut}   # the locked narration (what words.json was recorded from)
     output = ShotPlanOut
     contract = ("ShotPlan from story (beats, roles), words.json, facts/evidence, sourcing manifest, diagram spec, "
@@ -519,7 +546,8 @@ class Shots(Stage):
 
     def run(self, ctx):
         from ..planner.stage import run_shots
-        return run_shots(ctx)
+        from ..plates.stage import with_plates
+        return run_shots(with_plates(ctx))
 
 
 class Plan(Stage):
@@ -640,11 +668,14 @@ class QC(Stage):
 class Package(Stage):
     name = "package"
     needs = {"render": RenderOut, "qc": QCOut}
-    wants = {"plan": PlanOut, "tts": VoiceOut, "sourcing": SourcingOut, "story": StoryOut, "factcheck": FactGateOut}
+    wants = {"plan": PlanOut, "tts": VoiceOut, "sourcing": SourcingOut, "story": StoryOut, "factcheck": FactGateOut,
+             "plates": PlatesOut}
     output = PackageOut
     contract = "the publish folder: MP4, SRT, credits, QC report, description with chapters (thumbnail: next)"
 
     def run(self, ctx):
+        from ..plates.stage import with_plates
+        ctx = with_plates(ctx)   # the plates' ledger and credits are sourcing's plus the plates
         plan_in: PlanOut | None = ctx.input("plan")
         if plan_in is not None:
             bad = rights_problems(ctx, plan_in, ctx.input("tts"), ctx.input("sourcing"))
@@ -767,7 +798,8 @@ def _ts(s: float) -> str:
 
 
 def target_dag() -> DAG:
-    return DAG([Angle(), Story(), FactGate(), Voice(), Sourcing(), Diagram(), Shots(), Plan(), Render(), QC(), Package()])
+    return DAG([Angle(), Story(), FactGate(), Voice(), Sourcing(), Plates(), Diagram(), Shots(), Plan(), Render(), QC(),
+                Package()])
 
 
 STAGES = tuple(target_dag().order)
