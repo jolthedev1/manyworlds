@@ -1,0 +1,18 @@
+{
+ "status": "LOCKED",
+ "blockers": [],
+ "incomplete": [],
+ "counts": {
+  "CONTRADICTED": 0,
+  "UNVERIFIABLE-HERE": 0,
+  "SNIPPET-ONLY": 0,
+  "VERIFIED-SECONDARY": 0,
+  "VERIFIED-PRIMARY": 0
+ },
+ "edits": [],
+ "notes": [
+  "claim extraction failed (factcheck.extract: hit max_tokens (10000 output tokens, 22 of them reasoning)); claims come from code coverage only"
+ ],
+ "refused_hosts": {},
+ "patch_log": []
+}

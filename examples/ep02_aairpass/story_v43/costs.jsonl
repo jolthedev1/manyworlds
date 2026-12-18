@@ -1,0 +1,15 @@
+{"stage": "critic", "agent": "critic.audit.p2", "model": "openai/gpt-6.2-sol", "usd": 0.056084, "in": 9658, "out": 3194}
+{"stage": "critic", "agent": "critic.p2.final.gemini.0.ba", "model": "google/gemini-4-hydrogen", "usd": 0.017035, "in": 4722, "out": 1327}
+{"stage": "critic", "agent": "critic.p2.final.gemini.0.ab", "model": "google/gemini-4-hydrogen", "usd": 0.017875, "in": 4722, "out": 1439}
+{"stage": "revise", "agent": "revise.p2", "model": "anthropic/claude-fable-5.2", "usd": 1.277082, "in": 45068, "out": 21114}
+{"stage": "factcheck", "agent": "factcheck.extract", "model": "openai/gpt-6.1-terra", "usd": 0.073312, "in": 18650, "out": 10000}
+{"stage": "factcheck", "agent": "factcheck.plan", "model": "openai/gpt-6.1-terra", "usd": 0.00073, "in": 13434, "out": 11}
+{"stage": "factcheck", "agent": "factcheck.judge", "model": "google/gemini-4-hydrogen", "usd": 0.002582, "in": 811, "out": 182}
+{"stage": "judge", "agent": "judge.final.gpt.0.ba", "model": "openai/gpt-6.2-sol", "usd": 0.012601, "in": 4365, "out": 169}
+{"stage": "judge", "agent": "judge.final.gpt.1.ab", "model": "openai/gpt-6.2-sol", "usd": 0.012461, "in": 4365, "out": 155}
+{"stage": "judge", "agent": "judge.final.gpt.1.ba", "model": "openai/gpt-6.2-sol", "usd": 0.012451, "in": 4365, "out": 154}
+{"stage": "judge", "agent": "judge.final.gpt.0.ab", "model": "openai/gpt-6.2-sol", "usd": 0.012571, "in": 4365, "out": 166}
+{"stage": "judge", "agent": "judge.final.gemini.1.ab", "model": "google/gemini-4-hydrogen", "usd": 0.013685, "in": 4883, "out": 848}
+{"stage": "judge", "agent": "judge.final.gemini.0.ba", "model": "google/gemini-4-hydrogen", "usd": 0.014622, "in": 4883, "out": 973}
+{"stage": "judge", "agent": "judge.final.gemini.0.ab", "model": "google/gemini-4-hydrogen", "usd": 0.016699, "in": 4883, "out": 1250}
+{"stage": "judge", "agent": "judge.final.gemini.1.ba", "model": "google/gemini-4-hydrogen", "usd": 0.01655, "in": 4883, "out": 1230}
