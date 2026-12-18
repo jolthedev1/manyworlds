@@ -752,3 +752,24 @@ def test_client_reserves_a_calls_worst_case_before_starting(tmp_path):
         cl.call(agent="architect.e1", model="anthropic/claude-fable-5.2", schema=PairPick, prompt="q", max_tokens=24000)
     assert not calls
     cl.call(agent="architect.e1", model="qwen/qwen4-max", schema=PairPick, prompt="q", max_tokens=24000)
+
+
+def test_architecture_active_loop_schedule_and_one_problem_per_stretch(ep02_facts, arch):
+    extra = dict(arch_dict()["loops"][2], id="L6", open_s=15, close_s=90)
+    crowded = Architecture.model_validate(arch_dict(loops=arch_dict()["loops"] + [extra]))
+    assert any("loops active at once" in p for p in A.problems(crowded, ep02_facts, words=WORDS, wpm=155))
+    many = [sent(f"Question {w} opens here with Rothstein at the counter.", [f"+L{i}"]) for i, w in
+            zip(range(1, 7), ["one", "two", "three", "four", "five", "six"])]
+    s = script([("OPEN", many + [sent("Rothstein waits at the counter for a long time.")] * 4)], arch)
+    assert len([p for p in problems(run1(C.check_loops, s, arch), "loops") if "active" in p.msg]) == 1
+
+
+def test_locked_hook_is_protected_from_craft_repairs(tmp_path, ep02_facts):
+    eng, client, _ = _engine(tmp_path, ep02_facts)
+    eng.run()
+    assert eng.protected and eng.protected[0].startswith("In nineteen eighty-seven Steven Rothstein")
+    s = DirectedScriptV4.model_validate_json((tmp_path / "out" / "directed_script.json").read_text())
+    s2, lg = W.apply_edits(s, SentenceEdits(edits=[SentenceEdit(i=0, vo="He bought it in a year.")]), protect=eng.protected)
+    assert s2.sentences[0].vo == s.sentences[0].vo and any("protected" in x for x in lg)
+    audit_prompts = [c["prompt"] for c in client.calls if c["agent"].startswith("factcheck.audit")]
+    assert audit_prompts and "FLOW" in audit_prompts[0]

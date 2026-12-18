@@ -205,6 +205,17 @@ def problems(a: Architecture, fs: FactSheet, *, words: tuple[int, int], wpm: int
             touches = sorted([lp.open_s, *lp.raise_s, lp.close_s])
             if any(b - a > 200 for a, b in zip(touches, touches[1:])):
                 out.append(f"{lp.id} goes more than 200 s without a re-arm")
+    # the same active-loop cap the script is held to (checks.check_loops): simulate the schedule
+    touches = {lp.id: sorted([lp.open_s, *lp.raise_s]) for lp in a.loops}
+    worst_t, worst = None, []
+    for t in range(0, int(total) + 1, 5):
+        act = [lp.id for lp in a.loops if lp.open_s <= t and (lp.kind == "series" or t < lp.close_s)
+               and any(0 <= t - x <= 120 for x in touches[lp.id])]
+        if len(act) > 4 and len(act) > len(worst):
+            worst_t, worst = t, act
+    if worst:
+        out.append(f"{len(worst)} loops active at once around {worst_t}s ({', '.join(worst)}); the cap is 4 active "
+                   "(opened or re-armed within 120 s): stagger the re-arms or close one first")
     for rv in a.reveals:
         if rv.kind == "suspense" and not (0 <= rv.plant_s < rv.payoff_s):
             out.append(f"reveal {rv.id}: suspense needs a plant before the payoff")

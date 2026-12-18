@@ -167,6 +167,7 @@ def check_loops(s: DirectedScriptV4, arch: Architecture | None, cfg: CheckConfig
     closed: dict[str, float] = {}
     events_t: list[float] = []  # opens and raises
     empty_since: float | None = 0.0
+    over_cap = False
     first_open = None
     max_active = 0
     for x in s.sentences:
@@ -201,8 +202,12 @@ def check_loops(s: DirectedScriptV4, arch: Architecture | None, cfg: CheckConfig
         active = [i for i in open_now if x.t_start - last_touch[i] <= cfg.active_window_s]
         max_active = max(max_active, len(active))
         if len(active) > cfg.max_active:
-            R.problems.append(Problem("loops", f"{len(active)} active questions at once ({', '.join(active)}); "
-                                               f"the cap is {cfg.max_active} (park one or close one)", x.id, x.t_start))
+            if not over_cap:  # one problem per stretch over the cap, at the sentence where it starts
+                R.problems.append(Problem("loops", f"{len(active)} active questions at once ({', '.join(active)}); "
+                                                   f"the cap is {cfg.max_active} (park one or close one)", x.id, x.t_start))
+            over_cap = True
+        else:
+            over_cap = False
         if open_now:
             if empty_since is not None and x.t_start - empty_since > cfg.dead_air_s and empty_since > 0:
                 R.problems.append(Problem("loops", f"nothing open for {x.t_start - empty_since:.0f} s", x.id, x.t_start))

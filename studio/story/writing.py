@@ -354,7 +354,8 @@ verbatim true only if the narration reads the record's exact words; spine change
 count-up); one metaphor family for the episode (use it for abstract lines); music changes at sequence turns and drops
 out on the biggest reveals; SFX sparse and diegetic; delivery: slow on reveals and figures, pause_before 0.4-0.8 s
 before a headline number, pause_after 0.8-1.2 s after a reveal, stress the one word that matters. The display twin
-is the same sentence with figures as numerals ($233,509.93; 1987; 30 million) and nothing else changed."""
+is the same sentence with figures as numerals ($233,509.93; 1987; 30 million) and nothing else changed; inside
+quotation marks it keeps the document's exact characters (a filing's "Chapter 11", not "Chapter Eleven")."""
 
 
 def direct(client, model: str, s: DirectedScriptV4, arch: Architecture | None, *, agent: str, chunk: int = 40,
@@ -457,6 +458,9 @@ NARRATION (numbered sentences, with the fact ids each cites):
 {lines}
 
 List every violation with the sentence number, the rule or fact it breaks, why, and a corrected sentence that keeps
-the story's job (numbers in words), or '' to delete it. If there are none, return an empty list."""
+the story's job (numbers in words), or '' to delete it. If there are none, return an empty list.
+FLOW: each fix is read aloud between its neighbours. If a nearby sentence leans on what you change or delete (a
+pronoun, a contrast like "The pass is not.", an echo, a callback), add a second entry for that sentence with rule
+"flow" and its corrected wording, so the passage still reads as one voice."""
     return client.call(agent=agent, model=model, schema=Audit, system=AUDIT_SYSTEM, prompt=prompt, effort="medium",
                        max_tokens=12000, reserve=0.03)

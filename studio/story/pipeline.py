@@ -101,6 +101,7 @@ class StoryEngine:
         self.material: StoryMaterial | None = None
         self.arch: Architecture | None = None
         self.arch_entry = ""
+        self.protected: list[str] = []
         self.weights: dict[str, float] = {}
         self.judges: list[str] = []
         self.qual: dict[str, J.JudgeRecord] = {}
@@ -336,6 +337,8 @@ class StoryEngine:
         end = self._passage_moment("ending", CR.ENDING_KINDS, m.endings,
                                    f"final minute: answer the central question in one line, then the final image "
                                    f"({a.ending_image}) and the series hook ({a.series_hook})", pre)
+        # the hook paragraph won two tournaments: craft repairs may not touch it (only the fact audit may)
+        self.protected = [x.vo.strip() for x in locked_open.paragraphs[0].sentences if x.vo.strip()]
         return {"open": locked_open, "open_id": r[0], "hook": by[ranking[0]].text, "midpoint": mid, "ending": end}
 
     def _passage_moment(self, what: str, kinds: list[str], n: int, where: str, pre: str) -> str:
@@ -395,7 +398,10 @@ class StoryEngine:
                     self.note(f"sequence variant {vid} failed: {str(e)[:160]}")
             if not variants:
                 raise PipelineStop(BUDGET_EXHAUSTED, [f"sequence {q.id} could not be drafted within the budget"], "draft")
-            chosen = self._pick_sequence(q.id, variants, drafts, locked)
+            # the pick is a checkpoint: later sequences were written after it, so it must never change on resume
+            chosen = self.stash(f"07_{self.akey()}pick_{q.id}", lambda: self._pick_sequence(q.id, variants, drafts, locked))
+            if chosen not in variants:
+                chosen = next(iter(variants))
             seq = variants[chosen]
             if locked is not None:
                 seq = SequenceDraft(paragraphs=locked.paragraphs + seq.paragraphs, value_shift=seq.value_shift, notes=seq.notes)
@@ -479,7 +485,7 @@ class StoryEngine:
                 why += "; lost on: " + " / ".join(conf[:3])
             try:
                 wr = self.ck.step(f"12_win{k:02d}", W.WindowRewrite, lambda: W.window_rewrites(
-                    self.client, self.lead, pre, s, a_, b_, agent=f"repair.win{k:02d}", why=why, protect=best_lines))
+                    self.client, self.lead, pre, s, a_, b_, agent=f"repair.win{k:02d}", why=why, protect=best_lines + self.protected))
             except BudgetExceeded as e:
                 self.note(f"window repair stopped: {e}")
                 break
@@ -517,7 +523,7 @@ class StoryEngine:
         if tr:
             m = tr.mean()
             notes = "; ".join(f"{T.mmss(tr.windows[k]['t0'])} mean {m[k]}" for k in tr.worst(6))
-        protect = tr.best_lines(6) if tr else []
+        protect = (tr.best_lines(6) if tr else []) + self.protected
         try:
             ed = self.ck.step("13_punch", SentenceEdits, lambda: W.punch_up(
                 self.client, self.lead, self.prefix(self.arch), s, agent="repair.punch", protect=protect, notes=notes))
@@ -617,13 +623,14 @@ class StoryEngine:
             s = self.ck.step("08_draft", DirectedScriptV4, lambda: self.stage_draft(mom))
             self.gate_carry("draft", text=" ".join(x.vo for x in s.sentences))
             stage = "repair"
-            s = self.ck.step("10_repaired", DirectedScriptV4, lambda: self.repair_loop(s, tag="draft"))
+            s = self.ck.step("10_repaired", DirectedScriptV4, lambda: self.repair_loop(s, tag="draft", protect=self.protected))
             stage = "tableread"
             s, tr = self.stage_tableread(s)
             s = self.ck.step("12_after_windows", DirectedScriptV4, lambda: s)
             stage = "punch"
             s = self.ck.step("13_punched", DirectedScriptV4, lambda: self.stage_punch(s, tr))
-            s = self.ck.step("13_repaired", DirectedScriptV4, lambda: self.repair_loop(s, tag="post", rounds=2))
+            s = self.ck.step("13_repaired", DirectedScriptV4, lambda: self.repair_loop(s, tag="post", rounds=2,
+                                                                                       protect=self.protected))
             stage = "direct"
             s = self.stage_direct(s)
             stage = "audit"
@@ -634,7 +641,7 @@ class StoryEngine:
             # a last code-only repair of anything the fact fixes broke (directed checks on)
             rep = self.checks(s, directed=True)
             if rep.hard:
-                s = self.repair_loop(s, tag="final", rounds=1, directed=True)
+                s = self.repair_loop(s, tag="final", rounds=1, directed=True, protect=self.protected)
                 s = safe_display(W.autodirect(C.retime(s), self.arch))
                 rep = self.checks(s, directed=True)
             self.gate_carry("final", text=" ".join(x.vo for x in s.sentences))
