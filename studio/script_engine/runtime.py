@@ -196,36 +196,8 @@ def preflight(out: Path, ledger: "StageLedger", *, get: Callable[[str], dict] | 
 
 # ---------------------------------------------------------------- checkpoints
 
-class Checkpoint:
-    def __init__(self, out: Path, stage: str):
-        self.out = Path(out)
-        self.dir = self.out / "state" / stage
-        self.dir.mkdir(parents=True, exist_ok=True)
-
-    def path(self, name: str) -> Path:
-        return self.dir / f"{name}.json"
-
-    def has(self, name: str) -> bool:
-        return self.path(name).exists()
-
-    def step(self, name: str, schema: type[M], fn: Callable[[], M]) -> M:
-        f = self.path(name)
-        if f.exists():
-            try:
-                return schema.model_validate_json(f.read_text())
-            except Exception:  # a half-written file from a killed run: redo the step
-                log.warning("checkpoint %s unreadable; redoing", f)
-        r = fn()
-        tmp = f.with_suffix(".tmp")
-        tmp.write_text(r.model_dump_json(indent=1))
-        tmp.replace(f)  # atomic: a restart never sees half a checkpoint
-        return r
-
-    def write(self, rel: str, content: str) -> Path:
-        p = self.out / rel
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(content.rstrip() + "\n")
-        return p
+# Checkpoint is the platform's one atomic-checkpoint class (studio.run.checkpoint); re-exported here.
+from ..run.checkpoint import Checkpoint  # noqa: E402,F401
 
 
 # ---------------------------------------------------------------- roles and providers
