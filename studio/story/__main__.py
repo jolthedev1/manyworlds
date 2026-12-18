@@ -56,7 +56,8 @@ def cmd_run(a) -> int:
                          champion=champ_path.read_text() if champ_path and champ_path.exists() else "")
     client = make_client(ledger, a.out, roles)
     eng = StoryEngine(client, inputs, a.out, mode=mode, roles=roles, ledger=ledger, qualify_force=a.requalify,
-                      gold_subset=not a.full_gold, skip_factgate=a.no_factgate, polish=a.polish)
+                      gold_subset=not a.full_gold, skip_factgate=a.no_factgate, polish=a.polish,
+                      judge_script=a.judge_script)
     r = eng.run()
     extra = {"mode": a.mode, "preflight": {k: v for k, v in (pf or {}).items() if "credit" not in k and "remaining" not in k}, "spend": ledger.summary(), **{k: v for k, v in r.extra.items() if k != "fact_gate"}}
     write_status(a.out, r.status, r.reasons, r.stage, extra)
@@ -130,6 +131,8 @@ def main(argv=None) -> None:
     r.add_argument("--models", type=Path, help="JSON role overrides")
     r.add_argument("--no-preflight", action="store_true")
     r.add_argument("--no-factgate", action="store_true")
+    r.add_argument("--judge-script", type=Path, help="a saved AuthorScript checkpoint (state/story/*.json) to put "
+                   "through the fact gate and the final gate as it stands, without drafting or revising")
     r.add_argument("--polish", type=int, default=0,
                    help="after a lost final gate, N polish rounds from the judges' consensus (about $1.7 each)")
     r.add_argument("--requalify", action="store_true", help="ignore the judge-qualification cache")

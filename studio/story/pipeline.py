@@ -90,9 +90,10 @@ class StoryEngine:
     def __init__(self, client, inputs: StoryInputs, out: Path, *, mode: str | Mode = "lean", roles: StoryRoles | None = None,
                  ledger=None, gate: Callable[..., dict] | None = None, qualify_force: bool = False,
                  gold_subset: bool = True, skip_factgate: bool = False, qual_cache: Path | None = None,
-                 champions: Path | None = None, polish: int = 0):
+                 champions: Path | None = None, polish: int = 0, judge_script: Path | None = None):
         self.client, self.x, self.out = client, inputs, Path(out)
         self.polish = polish  # polish rounds after a near-miss at the final gate (polish_round)
+        self.judge_script = judge_script  # a saved AuthorScript to gate as it stands (no draft, no revision)
         self.mode = MODES[mode] if isinstance(mode, str) else mode
         self.roles = roles or StoryRoles.for_mode(self.mode.name)
         self.ledger = ledger if ledger is not None else client.ledger
@@ -695,14 +696,22 @@ class StoryEngine:
             mom = self.stage_moments()
             self.roll("moments")
             self.set_brief(mom)
-            stage = "draft"
-            self.reserve_revisions()
-            s = self.stage_author_draft()
-            self.gate_carry("draft", text=" ".join(x.vo for x in s.sentences))
-            self.roll("draft")
-            stage = "revise"
-            s = self.stage_revise(s)
-            self.roll("tableread")
+            if self.judge_script:
+                # judge a saved script as it stands: the earlier stages replay from checkpoints (for the design,
+                # the brief and the judges); only the fact gate and the final gate are paid for
+                stage = "judge"
+                s = self.assemble(AuthorScript.model_validate_json(Path(self.judge_script).read_text()))
+                self.protected = []  # its own opening is what is being judged
+                self.note(f"judging a saved script: {Path(self.judge_script).name} ({len(self.said(s).split())} words)")
+            else:
+                stage = "draft"
+                self.reserve_revisions()
+                s = self.stage_author_draft()
+                self.gate_carry("draft", text=" ".join(x.vo for x in s.sentences))
+                self.roll("draft")
+                stage = "revise"
+                s = self.stage_revise(s)
+                self.roll("tableread")
             stage = "direct"
             s = self.stage_direct(s) if self.mode.director else safe_display(W.autodirect(C.retime(s), self.arch))
             stage = "factcheck"
