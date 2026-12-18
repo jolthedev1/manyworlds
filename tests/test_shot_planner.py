@@ -398,3 +398,12 @@ def test_a_figure_label_never_crosses_into_the_next_sentence():
     f = NS(spoken="eight million dollars", key=lambda: "k")
     lab = fig_label(u, f, 3)
     assert not lab.startswith((".", ",")) and "borrowed" not in lab, lab
+
+
+def test_a_model_type_card_must_be_the_lines_own_words_and_stand_alone():
+    from studio.planner.llm import type_card_ok
+    said = "Then Haupt passes most of those receipts on to banks."
+    assert type_card_ok("RECEIPTS ON TO BANKS", said)
+    assert not type_card_ok("HAUPT'S OWN CAPITAL WAS", "Haupt's own capital was about eight million dollars.")
+    assert not type_card_ok("THE BANKS LENT BILLIONS", said)          # 'lent', 'billions' are not said
+    assert not type_card_ok("BANKS", said)                            # one word is not a card

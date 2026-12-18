@@ -6,7 +6,9 @@ clause a date opens). The model only makes them read like an editor wrote them:
 - figure_label: what a number is, in <= 26 characters ("cash burned a day", not "of cash a day That's");
 - chart_title: a <= 40-character headline for a comparison or bar chart built on the unit;
 - card: for a question or thesis line, a <= 28-character text card ("WHY LEND AGAINST MILES?");
-- timeline_label: a <= 40-character label for the dated event the unit names.
+- timeline_label: a <= 40-character label for the dated event the unit names;
+- type_card: for every unit, the 2-5 of its OWN words that stand alone as on-screen text when no picture fits
+  ("RECEIPTS GO TO THE BANKS", not the fragment "THOSE RECEIPTS ON TO BANKS"); checked to be words the unit says.
 
 Every answer is checked (lengths, figures it may not invent) and dropped if it fails; the plan stays valid with
 no model at all. Responses are cached by prompt (`studio.cache`, kind "llm"), so re-planning costs nothing.
@@ -33,6 +35,8 @@ class UnitLabel(BaseModel):
     chart_title: str | None = Field(None, description="a headline for a chart on this unit, <= 40 chars")
     card: str | None = Field(None, description="only for a question or thesis line: <= 28 chars, upper case")
     timeline_label: str | None = Field(None, description="only when the unit names a dated event: <= 40 chars")
+    type_card: str | None = Field(None, description="2-5 of the unit's own words that read as a complete phrase on "
+                                                    "their own, <= 28 chars, upper case")
 
 
 class ChapterLabels(BaseModel):
@@ -58,7 +62,9 @@ def _prompt(chapter: str, units: list[Unit]) -> str:
     return (f"Chapter: {chapter}\n\nUnits (one shot each):\n" + "\n".join(rows) +
             "\n\nFor each unit return its id and, where it applies: figure_label (what the first figure is), "
             "chart_title, card (only for QUESTION units or the chapter's thesis line), timeline_label (only for "
-            "dated units).")
+            "dated units), and type_card for EVERY unit: 2-5 of that unit's own words, in its order or nearly, "
+            "that make sense alone on screen (a subject and what it does, or a concrete noun phrase; never a "
+            "phrase that ends on 'of', 'was', 'the' or another word that needs the rest of the sentence).")
 
 
 def _ok(text: str | None, n: int, source: str) -> str | None:
@@ -115,6 +121,9 @@ def label_units(inp: Inputs, units: list[Unit], llm, *, say=print, budget_usd: f
             c = _ok(lab.card, 28, src)
             if c and it.question:
                 it.labels["card"] = c.upper()
+            tc = _ok(lab.type_card, 28, src)
+            if tc and type_card_ok(tc, u.text):
+                it.labels["type"] = tc.upper()
             tl = _ok(lab.timeline_label, 40, src)
             if tl:   # the node shows its date already: no date in the label
                 tl = re.sub(r"^\s*(?:19|20)\d\d\s*:\s*", "", tl)
@@ -128,4 +137,19 @@ def label_units(inp: Inputs, units: list[Unit], llm, *, say=print, budget_usd: f
     return llm_spent() - spent0
 
 
-__all__ = ["label_units", "ChapterLabels", "UnitLabel"]
+_DANGLING = {"of", "the", "a", "an", "to", "was", "were", "is", "are", "and", "or", "but", "for", "with", "its", "his",
+             "her", "their", "on", "in", "at", "by", "from", "had", "has", "have", "would", "could", "that", "which"}
+
+
+def type_card_ok(card: str, said: str) -> bool:
+    """A type card the viewer reads while the narrator says it: 2-5 words, every content word spoken in the unit
+    (so it lands in sync), not ending on a word that needs the rest of the sentence."""
+    ws = [norm(w) for w in card.split() if norm(w)]
+    if not 2 <= len(ws) <= 5 or ws[-1] in _DANGLING:
+        return False
+    spoken = {norm(w) for w in said.split()}
+    content = [w for w in ws if w not in STOP]
+    return bool(content) and all(w in spoken for w in content)
+
+
+__all__ = ["label_units", "ChapterLabels", "UnitLabel", "type_card_ok"]

@@ -818,6 +818,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     txt = card_text(u.display or u.text) or next((c for c in map(_card, sentences) if c), "")
     if not txt and sentences:   # nothing trims cleanly: the first words as said, so the last resort always exists
         txt = " ".join(sentences[0].split()[:4])[:28].rstrip(",")
+    if u.intent.labels.get("type"):   # the model's pick of the line's own words that stand alone (llm.type_card_ok)
+        txt = u.intent.labels["type"]
     if u.intent.labels.get("card"):
         txt = u.intent.labels["card"]
     if len(txt) >= 6:
