@@ -223,3 +223,18 @@ def test_invalid_answer_is_logged_and_kept(tmp_path, monkeypatch, caplog):
     assert "failed validation" in caplog.text
     kept = list(tmp_path.glob("director-*.txt"))
     assert kept and '{"answer": "x"}' in kept[0].read_text()
+
+
+def test_a_cut_off_reply_body_is_retried(monkeypatch):
+    """A long call can end with keep-alive padding and no JSON (the connection dropped): retry, don't crash."""
+    import json
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    seq = ["cut", reply('{"answer": "ok", "n": 2}')]
+
+    def flaky(body):
+        r = seq.pop(0)
+        if r == "cut":
+            return json.loads("\n" * 92 + " ")
+        return r
+
+    assert L.OpenRouterLLM(transport=flaky).structured(system="s", prompt="p", schema=Out, agent="a").n == 2

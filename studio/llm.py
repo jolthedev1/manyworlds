@@ -519,7 +519,8 @@ class OpenRouterLLM:
                     raise self._gave_up(e.code, attempt, str(e.reason)) from e
                 ra = _retry_after(e)
                 wait = pause if ra is None else ra
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as e:
+                # a cut-off body (keep-alive padding, then the connection closed) is a dropped connection too
                 if pause is None:
                     raise ProviderUnavailable(f"OpenRouter unreachable after {attempt} attempts: {e}",
                                               provider="openrouter", attempts=attempt) from e
