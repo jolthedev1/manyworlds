@@ -118,7 +118,7 @@ export const BeatVisual: React.FC<{beat: RenderBeat}> = ({beat}) => {
             <StageOrPaper>
               {beat.world ? (
                 // v3 Look: the beat's world draws the ground and re-points the palette; the component draws as usual
-                <WorldFrame spec={beat.world} duration={duration} component={beat.graphic.component}>
+                <WorldFrame spec={beat.world} duration={duration} component={beat.graphic.component} props={beat.graphic.props}>
                   <KitGraphic component={beat.graphic.component} props={worldProps(beat.world, beat.graphic.component, beat.graphic.props ?? {})} duration={duration} />
                 </WorldFrame>
               ) : (

@@ -70,58 +70,73 @@ SYNC = {"comparison": [{"frame": 18, "event": "land", "target": "right"}],
         "money_pipe": [], "photo_prop": [], "route_map": [], "bar_chart": [{"frame": 10, "event": "reveal", "target": "0"},
                                                                              {"frame": 22, "event": "reveal", "target": "1"}]}
 
-WORLD_COLS = ["vault", "desk", "archive", "map", "street", "spotlight"]
 WORLD_TITLE = {"vault": "The Vault", "desk": "The Desk", "archive": "The Archive", "map": "The Map Room",
                "street": "The Street", "spotlight": "The Spotlight"}
 
-# (row, world) -> (component, props, world extras)
-STYLE = {
-    ("cmp", "vault"): ("comparison", COMPARISON, {}),
-    ("cmp", "desk"): ("comparison", COMPARISON, {"props": ["clip", "pen"]}),
-    ("cmp", "archive"): ("comparison", COMPARISON, {}),
-    ("cmp", "street"): ("comparison", COMPARISON, {"photo": "stills/b11_scla_parked.jpg"}),
-    ("cmp", "spotlight"): ("comparison", COMPARISON, {"field": "cobalt"}),
-    ("swept", "vault"): ("doc_quote", SWEPT, {}),
-    ("swept", "desk"): ("doc_quote", SWEPT, {"props": ["clip", "stamp", "pen"]}),
-    ("swept", "archive"): ("doc_quote", SWEPT, {}),
-    ("swept", "spotlight"): ("doc_quote", {**SWEPT, "thumb_src": None, "thumb_mark": None}, {"field": "oxblood"}),
-    ("cay", "vault"): ("money_pipe", CAYMAN_PIPE, {}),
-    ("cay", "desk"): ("photo_prop", CAYMAN_PROP, {"props": ["clip", "stamp"]}),
-    ("cay", "archive"): ("photo_prop", {**CAYMAN_PROP, "treatment": "duotone"}, {}),
-    ("cay", "map"): ("route_map", CAYMAN_MAP, {}),
-    ("cay", "street"): (None, None, {"photo": "photos/b16_georgetown_harbour.jpg", "kicker": "Grand Cayman",
-                                     "title": "George Town"}),
-    ("hero", "vault"): ("hero_number", HERO, {}),
-    ("hero", "desk"): ("hero_number", HERO, {"props": ["clip", "stamp"]}),
-    ("hero", "archive"): ("hero_number", HERO, {}),
-    ("hero", "street"): ("hero_number", HERO, {"photo": "stills/b01_ual_planes_ord_2020.jpg"}),
-    ("hero", "spotlight"): ("hero_number", HERO, {"field": "amber"}),
-}
-ROWS = [("cmp", "$22B vs $11.5B"), ("swept", "\u201cswept daily\u201d"), ("cay", "The Cayman company"), ("hero", "A hero number")]
+VALUATION = {"text": "Multiplying MPH 2019 EBITDA by a factor of 12 equates to a MileagePlus valuation of approximately $21.9 billion.",
+             "highlight": "approximately $21.9 billion", "source": "United Airlines · Form 8-K · June 15, 2020", "doc_label": "Item 8.01"}
+SIGNATURE = {"lines": ["SIGNATURES", "Pursuant to the requirements of the Securities Exchange Act of 1934,",
+                       "the registrant has duly caused this report to be signed on its behalf",
+                       "by the undersigned hereunto duly authorized.", "UNITED AIRLINES HOLDINGS, INC."]}
+CENTS = {"text": "1¢", "sub": "a mile, MileagePlus to United", "pill": "Illustrative example · slide 11"}
+STAMP = {"word": "EXHIBIT", "ring": "LINE ITEM · FROM THE RECORD · ", "page_src": "thumbs/ev43.jpg"}
+
+# each moment only in the worlds whose job it is, each SHOT the world's own way: (world, component, props, world extras)
+# `compose` names the world-native composition (renderer/src/kit/worlds/compositions.tsx); without one the kit
+# component draws on the world's set (the Vault diagram, the Map Room route, Street footage).
+ROWS = [
+    ("cmp", "$21.9B vs $11.5B", [
+        ("desk", "doc_quote", VALUATION, {"compose": "desk_page"}),
+        ("archive", "comparison", COMPARISON, {"compose": "ledger_entries"}),
+        ("spotlight", "comparison", COMPARISON, {"compose": "spot_split", "field": "cobalt"}),
+    ]),
+    ("swept", "\u201cswept daily\u201d", [
+        ("desk", "doc_quote", SWEPT, {"compose": "desk_page"}),
+        ("spotlight", "doc_quote", {**SWEPT, "thumb_src": None, "thumb_mark": None}, {"compose": "spot_words", "field": "oxblood"}),
+    ]),
+    ("cay", "The Cayman company", [
+        ("vault", "money_pipe", CAYMAN_PIPE, {}),
+        ("map", "route_map", CAYMAN_MAP, {}),
+        ("street", None, None, {"photo": "photos/b16_georgetown_harbour.jpg", "kicker": "Grand Cayman", "title": "George Town"}),
+    ]),
+    ("hero", "A hero number", [
+        ("archive", "hero_number", HERO, {"compose": "engraved_number"}),
+        ("spotlight", "hero_number", HERO, {"compose": "spot_bleed", "field": "amber"}),
+        ("street", "hero_number", HERO, {"compose": "street_paint", "photo": "stills/b03_ual_787_sfo_taxi.jpg"}),
+    ]),
+    ("macro", "Macro inserts", [
+        ("desk", "doc_quote", STAMP, {"compose": "macro_stamp", "caption": "entered as an exhibit"}),
+        ("desk", "doc_quote", SIGNATURE, {"compose": "macro_signature", "caption": "and signed"}),
+        ("archive", "hero_number", CENTS, {"compose": "macro_figure", "caption": "one cent"}),
+    ]),
+]
+CAPTIONS["macro"] = "stamped, signed, one cent"
+COMPOSE_TITLE = {"desk_page": "the page, top-down", "ledger_entries": "ledger entries", "spot_split": "split field",
+                 "spot_words": "the words as image", "engraved_number": "engraved", "spot_bleed": "type off the frame",
+                 "street_paint": "painted into the picture", "macro_stamp": "macro: the stamp", "macro_signature": "macro: the signature",
+                 "macro_figure": "macro: the cents"}
 
 
 def _clean(p: dict) -> dict:
     return {k: v for k, v in p.items() if v is not None}
 
 
-def style_beats() -> tuple[list[dict], list[tuple[str, str, int]]]:
+def style_beats() -> tuple[list[dict], list[tuple[int, int, str, str]]]:
     beats, cells = [], []
-    for row, _ in ROWS:
-        for w in WORLD_COLS:
-            spec = STYLE.get((row, w))
-            if not spec:
-                continue
-            comp, props, extra = spec
-            world = {"name": w, "temp": 0.2, "seed": f"{row}-{w}", **extra}
+    for r, (row, _, items) in enumerate(ROWS):
+        for c, (w, comp, props, extra) in enumerate(items):
+            extra = dict(extra)
+            cap = extra.pop("caption", None)
+            world = {"name": w, "temp": 0.2, "seed": f"{row}-{w}-{c}", **extra}
             if comp is None:
                 b = {"kind": "image", "src": extra["photo"], "graphic": None, "sync": []}
                 world = {k: v for k, v in world.items() if k != "photo"}
             else:
                 b = g(comp, _clean(props), SYNC.get(comp))
             b["world"] = world
-            b["caption"] = CAPTIONS[row]
+            b["caption"] = cap or CAPTIONS[row]
             beats.append(b)
-            cells.append((row, w, len(beats) - 1))
+            cells.append((r, c, w, extra.get("compose") or comp or "footage"))
     return beats, cells
 
 
@@ -149,6 +164,8 @@ def sequence_shots() -> list[dict]:
                                     "highlight": "$0.02 per mile", "source": f"{SEC_DECK} · slide 11", "doc_label": "Illustrative example",
                                     "thumb_src": "thumbs/ev09.jpg", "thumb_mark": {"x": 0.3556, "y": 0.6048, "w": 0.2894, "h": 0.0306}},
         "two cents a mile in, one cent out", "doc_pull")
+    add(2, "graphic", "hero_number", {"value": 0.01, "prefix": "$", "decimals": 2, "count": "pop", "pill": "Illustrative example · slide 11",
+                                      "sub": "a mile, MileagePlus to United", "tone": "ink"}, "one cent", "hero_ink")
     add(8, "graphic", "money_pipe", {"state": "S2", "from_state": "S2", "accent": "reservoir", "focus": "reservoir", "from_focus": "reservoir",
                                      "light": [], "hide": [], "reveal": [], "labels": {}, "copies": [], "copy_notes": []},
         "and the miles nobody cashed in", "diagram_punch")
@@ -161,9 +178,6 @@ def sequence_shots() -> list[dict]:
     add(8, "graphic", "route_map", CAYMAN_MAP, "a new company, in the Cayman Islands", "route", set_piece=True)
     add(8, "graphic", "doc_quote", SWEPT, "they took their cut first, swept daily", "doc_pull")
     add(7, "image", None, "photos/b16_georgetown_harbour.jpg", "far from any United bankruptcy court", "footage_full", kicker="Grand Cayman", title="George Town")
-    add(7, "graphic", "doc_quote", {"text": "Events of default: … Exit, termination or cancellation of the MileagePlus program",
-                                    "highlight": "Exit, termination or cancellation", "source": f"{SEC_DECK} · slide 33", "doc_label": "The tripwire"},
-        "last, the tripwire", "doc_pull")
     add(8, "graphic", "money_pipe", {"state": "S4", "from_state": "S4", "accent": "ownership", "focus": "all", "from_focus": "all",
                                      "light": [], "hide": [], "reveal": ["ownership"], "labels": {}, "copies": [], "copy_notes": []},
         "and who owned the company? United did", "diagram_full")
@@ -255,38 +269,31 @@ def _tracked(draw, xy, text, font, fill, track=0.18):
     return x
 
 
-def style_board(stills: list[Path], cells: list[tuple[str, str, int]], out: Path, work: Path) -> Path:
+def style_board(stills: list[Path], cells: list[tuple[int, int, str, str]], out: Path, work: Path) -> Path:
     from PIL import Image, ImageDraw
     F = _fonts(work)
-    tw, th, gap, left, top = 720, 405, 18, 430, 250
-    cols = len(WORLD_COLS)
-    W = left + cols * tw + (cols - 1) * gap + 70
-    H = top + len(ROWS) * (th + gap) + 130
+    tw, th, gx, gy, left, top = 960, 540, 22, 92, 470, 250
+    cols = max(c for _, c, _, _ in cells) + 1
+    W = left + cols * tw + (cols - 1) * gx + 70
+    H = top + len(ROWS) * (th + gy) + 110
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     d.text((70, 58), "LINE ITEM", font=F["display"](54), fill=INK)
     d.rectangle([70, 132, 118, 140], fill=ACCENT)
     _tracked(d, (134, 122), "THE LOOK SYSTEM · STYLE FRAMES", F["label"](26), INK)
-    d.text((70, 168), "One style DNA, six worlds. The same four ep01 moments in every world they belong in. Real renderer, real kit components, licensed ep01 media; no generated images.",
-           font=F["body"](27), fill=(70, 66, 58))
-    for c, w in enumerate(WORLD_COLS):
-        x = left + c * (tw + gap)
-        _tracked(d, (x, top - 52), WORLD_TITLE[w].upper(), F["label"](24), INK)
-    by = {(r, w): i for r, w, i in cells}
-    for r, (row, label) in enumerate(ROWS):
-        y = top + r * (th + gap)
-        d.text((70, y + 8), label, font=F["serif"](38), fill=INK)
-        d.rectangle([70, y + 64, 110, y + 69], fill=ACCENT)
-        for c, w in enumerate(WORLD_COLS):
-            x = left + c * (tw + gap)
-            i = by.get((row, w))
-            if i is None:
-                d.rectangle([x, y, x + tw, y + th], outline=RULE, width=2)
-                d.line([x, y + th, x + tw, y], fill=RULE, width=1)
-                _tracked(d, (x + 24, y + th - 50), "NOT THIS WORLD'S JOB", F["label"](18), (150, 143, 130))
-                continue
-            im = Image.open(stills[i]).convert("RGB").resize((tw, th), Image.LANCZOS)
-            img.paste(im, (x, y))
+    d.text((70, 168), "One style DNA, six worlds. Each ep01 moment only in the worlds whose job it is, and SHOT the world's own way, not reskinned. "
+           "Real renderer, licensed ep01 media, no generated images.", font=F["body"](27), fill=(70, 66, 58))
+    for r, (row, label, _) in enumerate(ROWS):
+        y = top + r * (th + gy)
+        d.text((70, y + 8), label, font=F["serif"](40), fill=INK)
+        d.rectangle([70, y + 66, 110, y + 71], fill=ACCENT)
+    for i, (r, c, w, comp) in enumerate(cells):
+        x, y = left + c * (tw + gx), top + r * (th + gy)
+        im = Image.open(stills[i]).convert("RGB").resize((tw, th), Image.LANCZOS)
+        img.paste(im, (x, y))
+        d.rectangle([x, y + th + 16, x + 8, y + th + 42], fill=INK)
+        xe = _tracked(d, (x + 20, y + th + 14), WORLD_TITLE[w].upper(), F["label"](22), INK)
+        d.text((xe + 14, y + th + 12), COMPOSE_TITLE.get(comp, comp.replace("_", " ")), font=F["serif"](28), fill=(95, 90, 80))
     d.text((70, H - 80), "Constant in every frame: Archivo Black figures, Playfair italic meaning lines, DM Sans tracked labels, the ember accent as the one mark, the ink caption tape, grain, square chrome.",
            font=F["body"](24), fill=(70, 66, 58))
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -321,6 +328,8 @@ def sequence_board(stills: list[Path], shots: list[dict], worlds: list[dict], st
         d.rectangle([x, y + th + 14, x + 8, y + th + 40], fill=ACCENT if w.get("set_piece") else INK)
         _tracked(d, (x + 20, y + th + 12), f"{tag}  {WORLD_TITLE[w['name']].upper()}", F["label"](22), INK)
         extra = "  · SET PIECE" if w.get("set_piece") else ""
+        if w.get("compose"):
+            extra = f"  · {COMPOSE_TITLE.get(w['compose'], w['compose'])}" + extra
         d.text((x + 20, y + th + 44), f"{s['move']}{extra}  ·  temp {w.get('temp', 0) + 0.0:+.1f}".replace("-0.0", "+0.0"), font=F["body"](21), fill=(95, 90, 80))
         t += s["dur"]
     dist = stats.get("distinct", {})
@@ -358,7 +367,7 @@ def main(argv=None) -> int:
                                "real": s["kind"] in ("image", "video")})
             t += s["dur"]
         # ep01 acts 2-4 of 8: their temperatures on the whole film's arc (an excerpt has no arc of its own)
-        from studio.look import temperatures, specs_for
+        from studio.look import compose_for, temperatures, specs_for
         film = temperatures([(0, "")] * 8)
         assign, report = assign_worlds(plan_shots, chapters=[(0.0, "The price tag"), (30.0, "The machine"), (69.0, "The vault")],
                                        temps=film[1:4])
@@ -367,6 +376,10 @@ def main(argv=None) -> int:
         for s, ps in zip(shots, plan_shots):
             w = dict(specs[ps["id"]])
             w.update({k: v for k, v in s["hint"].items() if k in ("kicker", "title")})
+            if s["kind"] == "graphic":
+                c = compose_for(w["name"], s["component"], s["props"], s["dur"], w.get("photo"))
+                if c:
+                    w["compose"] = c
             worlds.append(w)
             if s["kind"] == "graphic":
                 b = g(s["component"], _clean(s["props"]), SYNC.get(s["component"]))
@@ -383,7 +396,7 @@ def main(argv=None) -> int:
         from studio.editorial.distinct import distinctness
         frames = np.stack([np.asarray(Image.open(p).convert("RGB").resize((256, 144))) for p in stills])
         ids = [f"q{i + 1:02d}" for i in range(len(stills))]
-        _, dstats = distinctness(frames, 1.0, [(i, i + 1, i + 0.5, ids[i]) for i in range(len(stills))], designed=set(ids))
+        _, dstats = distinctness(frames, 1.0, [(i, i + 1, i + 0.2, ids[i]) for i in range(len(stills))], designed=set(ids))
         stats = {**report, "distinct": dstats}
         for v, f in (("v8", "distp_v8.json"), ("v9", "distp_v9.json")):
             p = work / f

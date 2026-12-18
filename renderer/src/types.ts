@@ -74,6 +74,7 @@ export type RenderWorld = {
   set_piece?: boolean;
   props?: string[] | null;
   seed?: string | null;
+  compose?: string | null; // v3.1: the world-native composition (kit/worlds/compositions.tsx WORLD_KIT)
 };
 
 /** v2.6: the previous scene's `source` slot flies and morphs into this scene's `target` slot. */

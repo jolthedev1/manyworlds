@@ -48,6 +48,9 @@ STAGE_WORLDABLE = {"hero_number", "photo_prop", "portrait_frame", "doc_quote", "
                    "portrait_roster", "name_wall"}
 
 
+LITERAL_WRONG = "a literal picture that does not show the line's idea"
+
+
 @dataclass
 class Cand:
     move: str
@@ -78,6 +81,8 @@ class Cand:
     # None = the component's default ground. Set per candidate by a world pass; the search can score rotation on it.
     world: str | None = None
     metaphor: bool = False
+    # a real picture CLIP says does not show the line's idea (literal-but-wrong): never forced by a budget or a world
+    literal_wrong: bool = False
 
     @property
     def label(self) -> str:
@@ -625,7 +630,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             # literal-but-wrong: the line is about an idea and this picture shows something else; a coded move
             # (plate, diagram, number) says it better, unless the real-picture budget needs it
             r -= 0.18
-            extra = "; a literal picture that does not show the line's idea"
+            extra = "; " + LITERAL_WRONG
         return r, f" [{note}{extra}]"
     for a in inp.assets:
         if a.kind not in ("photo", "video"):
@@ -643,7 +648,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                        "real moving footage (B-roll under the line): the footage budget") + tail
                 out.append(Cand("", "", "video", None, {}, f"clip:{a.id}@{off:g}", [], rel, why, provenance="real",
                                 credit=a.credit, media={"type": "clip", "asset": a.id, "offset": off}, camera="none",
-                                designed=False))
+                                designed=False, literal_wrong=LITERAL_WRONG in tail))
             continue
         sem, note = sem_of(a.id)
         if base < 0.06 and not concrete and sem < 0.3:
@@ -657,15 +662,16 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if a.year:
             props["pill"] = str(a.year)
         out.append(Cand("", "", "graphic", "photo_prop", props, f"photo:{a.id}", [], rel, why, provenance="real",
-                        credit=a.credit, media={"type": "photo", "asset": a.id}, texts=[title]))
+                        credit=a.credit, media={"type": "photo", "asset": a.id}, texts=[title], literal_wrong=LITERAL_WRONG in tail))
         past = any(_date_key(x.date)[0] < 1990 for x in it.dates) or bool(PAST_WORDS.search(u.text))
         if a.archive and (base >= 0.1 or past or sem >= 0.4):
             out.append(Cand("", "", "image", None, {}, f"photo:{a.id}", [], rel + 0.06,
                             why + f": an archive print ({a.year}), paper and grain", provenance="real", credit=a.credit,
-                            media={"type": "print", "asset": a.id}))
+                            media={"type": "print", "asset": a.id}, literal_wrong=LITERAL_WRONG in tail))
         elif a.width >= 1500 and (base >= 0.12 or sem >= 0.4):
             out.append(Cand("", "", "image", None, {}, f"photo:{a.id}", [], rel + 0.04, why + ", full-bleed",
-                            provenance="real", credit=a.credit, media={"type": "still", "asset": a.id}))
+                            provenance="real", credit=a.credit, media={"type": "still", "asset": a.id},
+                            literal_wrong=LITERAL_WRONG in tail))
     # --- plates: abstract lines first (metaphor family first); a named line only when no real picture shows its idea
     best_real = max((sem_of(f"{a.id}@{off:g}" if a.kind == "video" else a.id)[0]
                      for a in inp.assets if a.kind in ("photo", "video")

@@ -82,7 +82,8 @@ def _why_not(bad: str) -> str:
             "figure_repeat": "this figure was just on screen", "real_gap": "would leave > 45 s without a real picture",
             "footage_gap": "would leave > 90 s without footage", "window": "breaks a 60 s / 2 min variety window",
             "reserve": "spends a real picture the last act needs", "banned": "banned by the lint repair",
-            "clip_near": "the same clip < 60 s ago (another offset)", "clip_cap": "this clip has carried its share of the film"}.get(bad, bad)
+            "clip_near": "the same clip < 60 s ago (another offset)", "clip_cap": "this clip has carried its share of the film",
+            "literal_wrong": "a literal picture that does not show the line's idea (last resort only)"}.get(bad, bad)
 
 
 def _alternatives(P: Planner, st: State, u: Unit, chosen: Cand, n: int = 2) -> list[dict]:

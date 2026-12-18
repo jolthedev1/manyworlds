@@ -30,6 +30,8 @@ export type WorldSpec = {
   props?: string[] | null;
   /** deterministic variation of prop placement and light */
   seed?: string | null;
+  /** v3.1: the world-native composition the moment is shot as (compositions.tsx WORLD_KIT); the graphic is the fallback */
+  compose?: string | null;
 };
 
 const W = LOOK_TOKENS.worlds;
@@ -108,6 +110,10 @@ export const adaptProps = (spec: WorldSpec, component: string, props: Record<str
     // the accent FIELD belongs to the Spotlight; in every other world the figure is ink (or cream) on the ground
     out.tone = spec.name === 'spotlight' && !isLight(spec) ? 'accent' : 'ink';
     if (spec.name === 'spotlight') out.ghost = null;
+  }
+  if (component === 'running_ledger' || component === 'scale_chart' || component === 'unit_grid') {
+    // the number moves are world-agnostic: the world is the ground; the accent field is the dark Spotlight's alone
+    out.tone = spec.name === 'spotlight' && !isLight(spec) ? 'accent' : 'ink';
   }
   if (component === 'photo_prop' && isLight(spec) && !out.style) out.style = 'print';
   if (component === 'doc_quote' && spec.name === 'street') out.thumb_src = undefined;

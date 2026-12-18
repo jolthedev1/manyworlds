@@ -69,6 +69,7 @@ budgets:
   min_distinct_moves: 4            # per 60 s
   min_distinct_families: 3         # per 60 s
   real_picture_every_s: 45         # the longest stretch with no real picture on screen
+  real_relevance_floor: 0.22       # a real picture under this (or literal-but-wrong) is never forced by the budget
   moving_footage_every_s: 90       # the longest stretch with no real moving footage
   moving_footage_share_min: 0.15   # of the runtime, for a story about real companies (minor: sourcing-bound)
   share_window_s: 120
@@ -172,8 +173,10 @@ range:
     vault: 0.45                               # diagram chapters run long; the Vault is still capped
   light_share_min: 0.30                       # of the runtime, on a light ground
   light_window_min: 0.15                      # of every 2 min window
-  same_world_run_max_s: 24                    # one world this long without a cut to another (Vault chains exempt below)
-  same_world_run_exempt: [vault]
+  same_world_run_max_s: 24                    # one world this long without a cut to another
+  same_world_run_max_by_world:
+    vault: 14                                 # a diagram chain: the Vault breaks after ~14 s (a document, a number, a place)
+  same_world_run_exempt: []
   temperature_arc: [[0.0, -0.5], [0.35, 0.1], [0.7, 0.9], [1.0, -0.3]]   # act position -> temperature (-1 cool .. +1 hot)
   set_piece_per_act: 1
   set_piece_moves: [route, geo_locator, diagram_change, doc_page_scan, timeline_scrub, ledger_post]

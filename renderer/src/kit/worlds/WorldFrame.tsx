@@ -10,15 +10,34 @@ import {WorldSceneProvider} from '../../motion/context';
 import {useStage, WorldTheme} from '../theme';
 import {STREET_FILTER, StreetGrade, WorldGround, WorldOver} from './grounds';
 import {WorldSpec, adaptProps, worldPalette, worldTokens} from './looks';
+import {WORLD_KIT} from './compositions';
 
-export const WorldFrame: React.FC<{spec: WorldSpec; duration: number; component?: string; children: React.ReactNode}> = ({
+export const WorldFrame: React.FC<{spec: WorldSpec; duration: number; component?: string; props?: Record<string, unknown> | null; children: React.ReactNode}> = ({
   spec,
   duration,
   component,
+  props,
   children,
 }) => {
   const house = useStage();
   const tokens = worldTokens(spec, house);
+  // v3.1: a world-native composition shoots the moment its own way (the graphic is only the fallback)
+  const comp = spec.compose ? WORLD_KIT[spec.compose] : undefined;
+  if (comp) {
+    const p = worldPalette(spec);
+    const C = comp.C;
+    return (
+      <AbsoluteFill style={{overflow: 'hidden'}}>
+        <WorldTheme stage={tokens}>
+          <WorldGround spec={spec} p={p} duration={duration} bare={comp.bare} />
+          <WorldSceneProvider>
+            <C props={props ?? {}} duration={duration} spec={spec} />
+          </WorldSceneProvider>
+          <WorldOver spec={spec} p={p} duration={duration} component={component} bare={comp.bare} />
+        </WorldTheme>
+      </AbsoluteFill>
+    );
+  }
   if (spec.name === 'vault') {
     return <WorldTheme stage={{...tokens, texture: house.texture, paper: undefined}}>{children}</WorldTheme>;
   }

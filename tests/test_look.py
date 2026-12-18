@@ -139,3 +139,62 @@ def test_sequence_pairs_stay_in_the_vault():
                  kind="graphic") for i, s in enumerate(shots)]
     assign, _ = look.assign_worlds(full, fixed=locks)
     assert assign["a"] == assign["b"] == "vault"
+
+
+def test_compose_for_picks_world_native_compositions():
+    cmp = {"left": {"value": 21.9}, "right": {"value": 11.5}}
+    assert look.compose_for("desk", "doc_quote", {"text": "x"}) == "desk_page"
+    assert look.compose_for("archive", "comparison", cmp) == "ledger_entries"
+    assert look.compose_for("spotlight", "comparison", cmp) == "spot_split"
+    assert look.compose_for("archive", "comparison", {}) is None          # nothing to ink
+    assert look.compose_for("spotlight", "hero_number", {"value": 5}) == "spot_bleed"
+    assert look.compose_for("spotlight", "hero_number", {"text": "AND IF UNITED GOES BANKRUPT"}) == "spot_type"
+    assert look.compose_for("archive", "hero_number", {"text": "THE VAULT"}) is None
+    assert look.compose_for("desk", "photo_prop", {"src": "photos/x.jpg"}) == "desk_print"
+    assert look.compose_for("street", "hero_number", {"value": 5}) is None   # no photo to paint into
+    assert look.compose_for("street", "hero_number", {"value": 5}, photo="stills/x.jpg") == "street_paint"
+    assert look.compose_for("archive", "hero_number", {"value": 0.01}, dur_s=2.0) == "macro_figure"
+    assert look.compose_for("vault", "money_pipe", {}) is None
+    plan = {"fps": 30, "beats": [{"id": "a", "kind": "graphic", "duration_frames": 150, "graphic": {"component": "doc_quote", "props": {}}},
+                                 {"id": "b", "kind": "graphic", "duration_frames": 150, "graphic": {"component": "money_pipe", "props": {}}}]}
+    look.apply_worlds(plan, {"a": look.world_spec("desk"), "b": look.world_spec("vault")})
+    assert plan["beats"][0]["world"]["compose"] == "desk_page" and "compose" not in plan["beats"][1]["world"]
+    with pytest.raises(ValueError):
+        look.world_spec("desk", compose="nope")
+
+
+def test_world_pressure_never_pays_for_a_weak_picture():
+    from types import SimpleNamespace as NS
+    P = look.WorldPressure()
+    picks = tuple(NS(cand=NS(world="vault"), start=i * 5.0, end=(i + 1) * 5.0) for i in range(12))
+    fit = NS(real=True, literal_wrong=False, relevance=0.6, move="footage_full", component=None, kind="video", world=None)
+    weak = NS(real=True, literal_wrong=True, relevance=0.6, move="footage_full", component=None, kind="video", world=None)
+    low = NS(real=True, literal_wrong=False, relevance=0.05, move="footage_full", component=None, kind="video", world=None)
+    coded = NS(real=False, move="doc_pull", component="doc_quote", kind="graphic", world=None)
+    for bad in (weak, low):
+        assert P.score(picks, bad, 60.0, 65.0) < P.score(picks, coded, 60.0, 65.0)
+        assert P.score(picks, bad, 60.0, 65.0) < P.score(picks, fit, 60.0, 65.0)
+
+
+def test_a_vault_run_is_capped():
+    rr = look.world_rules()
+    assert look.run_cap("vault", rr) < look.run_cap("desk", rr) <= rr["same_world_run_max_s"]
+
+
+def test_real_picture_budget_gives_way_when_every_real_option_is_weak():
+    from types import SimpleNamespace as NS
+    from studio.planner.search import Planner
+    B = {"real_relevance_floor": 0.22}
+    weak = NS(real=True, moving=True, literal_wrong=True, relevance=0.5)
+    low = NS(real=True, moving=False, literal_wrong=False, relevance=0.14)
+    fit = NS(real=True, moving=False, literal_wrong=False, relevance=0.5)
+    coded = NS(real=False, moving=False, literal_wrong=False, relevance=0.8)
+    fit.asset, weak.asset, low.asset, coded.asset = "photo:fit", "clip:weak", "photo:low", None
+    P = NS(B=B, _yield_cache={}, static=[[weak, low, coded], [weak, fit, coded], [coded]])
+    P._fit_real = lambda c: Planner._fit_real(P, c)
+    assert Planner._real_yields(P, NS(idx=0)) is True       # only weak pictures: the gap gives way
+    assert Planner._real_yields(P, NS(idx=1)) is False      # a fit picture exists: the budget holds
+    assert Planner._real_yields(P, NS(idx=2)) is True       # no real picture at all
+    assert Planner._real_yields(P, NS(idx=1), True) is True  # the only footage is literal-but-wrong
+    assert Planner._real_yields(P, NS(idx=1), False, frozenset({"photo:fit"})) is True   # the fit one is spent
+    assert load_rules()["budgets"]["real_relevance_floor"] > 0

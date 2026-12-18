@@ -54,6 +54,14 @@ def look_tokens() -> dict:
 
 # ------------------------------------------------------------------------------------------------ temperature
 
+def run_cap(w: str, rules: dict | None = None) -> float:
+    """How long one world may hold the screen without a cut to another (the Vault: a diagram chain, longer)."""
+    rr = world_rules() if rules is None else rules
+    if w in (rr.get("same_world_run_exempt") or []):
+        return float("inf")
+    return float((rr.get("same_world_run_max_by_world") or {}).get(w, rr["same_world_run_max_s"]))
+
+
 def arc_at(x: float, arc: list) -> float:
     """The temperature at act position x (0..1) on the piecewise-linear arc."""
     pts = sorted((float(a), float(b)) for a, b in arc)
@@ -196,7 +204,7 @@ def assign_worlds(shots: Iterable, chapters: list | None = None, *, rules: dict 
     fields = {i: field_for(t, last_act=(i == last)) for i, t in enumerate(temps)}
     W = _windows(total, rr["window_s"], rr["window_step_s"])
     cap = lambda w: (rr.get("world_share_max_by_world") or {}).get(w, rr["world_share_max"])
-    run_max, exempt = rr["same_world_run_max_s"], set(rr.get("same_world_run_exempt") or [])
+    cap_run = lambda w: run_cap(w, rr)
     # `fixed`: shots whose world is already decided (a camera sequence the shot search joined is one Vault set)
     opts = [{fixed[s.id]: 1.0} if fixed and s.id in fixed else options(s, rr) for s in S]
 
@@ -232,9 +240,9 @@ def assign_worlds(shots: Iterable, chapters: list | None = None, *, rules: dict 
                 viol = list(st.viol)
                 if prev is not None and prev != w:
                     sc += 0.18                                  # rotation: a cut to a new world reads as a new place
-                if w not in exempt and s.end - run_start > run_max + 1e-6:
+                if s.end - run_start > cap_run(w) + 1e-6:
                     sc -= 1.5
-                    viol.append((s.start, "world_run", f"{s.id}: {w} held {s.end - run_start:.0f}s (cap {run_max}s)"))
+                    viol.append((s.start, "world_run", f"{s.id}: {w} held {s.end - run_start:.0f}s (cap {cap_run(w):.0f}s)"))
                 light = st.light + (s.dur if is_light(w, fields.get(s.chapter), rr) else 0.0)
                 # light pressure: behind the 30% pace, light worlds are worth more
                 pace = light / max(1.0, s.end)
@@ -305,7 +313,14 @@ class WorldPressure:
     `assign_worlds` and measured by `lint_worlds`."""
 
     def __init__(self, R: dict | None = None, weight: float = 0.35):
+        R = R or load_rules()
         self.rr = world_rules(R)
+        self.floor = float((R.get("budgets") or {}).get("real_relevance_floor", 0.0))
+        try:
+            from .planner.moves import STAGE_WORLDABLE
+            self.joinable = set(STAGE_WORLDABLE)
+        except ImportError:   # pragma: no cover
+            self.joinable = set()
         self.w = weight
         self._cache: dict = {}
 
@@ -317,6 +332,14 @@ class WorldPressure:
         o = options(s, self.rr)
         return max(o.items(), key=lambda kv: kv[1])[0]
 
+    def _world_after(self, prev, c) -> str:
+        """The world `c` will sit in after `prev`: a pair the shot search joins as a camera sequence is drawn on the
+        Vault set (studio.look.sequence_locks), whatever its own affinity."""
+        if prev is not None and getattr(c, "component", None) and getattr(prev, "component", None) == c.component \
+                and c.component in self.joinable and c.component != "doc_quote" and not getattr(c, "carry", False):
+            return "vault"
+        return self.world_of(c)
+
     def _profile(self, picks: tuple, upto: float) -> tuple[dict, float, str, float]:
         key = (id(picks), len(picks), round(upto, 2))
         hit = self._cache.get(key)
@@ -326,15 +349,14 @@ class WorldPressure:
         sh: dict[str, float] = {}
         light = 0.0
         run_w, run_start = "", upto
-        for p in picks:
-            w = self.world_of(p.cand)
+        ws = [self._world_after(picks[i - 1].cand if i else None, p.cand) for i, p in enumerate(picks)]
+        for p, w in zip(picks, ws):
             if w in self.rr["light_worlds"]:
                 light += p.end - p.start
             o = min(p.end, upto) - max(p.start, a)
             if o > 0:
                 sh[w] = sh.get(w, 0.0) + o
-        for p in reversed(picks):
-            w = self.world_of(p.cand)
+        for p, w in zip(reversed(picks), reversed(ws)):
             if run_w and w != run_w:
                 break
             run_w, run_start = w, p.start
@@ -346,7 +368,10 @@ class WorldPressure:
 
     def score(self, picks: tuple, c, start: float, end: float) -> float:
         rr = self.rr
-        w = self.world_of(c)
+        if getattr(c, "real", False) and (getattr(c, "literal_wrong", False) or getattr(c, "relevance", 1.0) < self.floor):
+            # the look never pays for a weak picture: a coded move in a world says the line better
+            return -1.2 * self.w
+        w = self._world_after(picks[-1].cand if picks else None, c)
         sh, light, run_w, run_start = self._profile(picks, start)
         span = min(rr["window_s"], max(20.0, end))
         cap = (rr.get("world_share_max_by_world") or {}).get(w, rr["world_share_max"])
@@ -357,8 +382,10 @@ class WorldPressure:
         pace = light / max(1.0, start)
         if w in rr["light_worlds"] and start > 15 and pace < rr["light_share_min"] + 0.05:
             s += 0.3 * (rr["light_share_min"] + 0.05 - pace) / rr["light_share_min"]
-        if w == run_w and w not in (rr.get("same_world_run_exempt") or []) and end - run_start > 0.75 * rr["same_world_run_max_s"]:
-            s -= 0.25
+        cap_w = run_cap(w, rr)
+        if w == run_w and end - run_start > 0.75 * cap_w:
+            # past three quarters of the world's run cap: the longer the run, the dearer one more shot in it
+            s -= 0.25 + 0.75 * min(1.0, (end - run_start - 0.75 * cap_w) / cap_w)
         if run_w and w != run_w:
             s += 0.04
         return self.w * s
@@ -381,14 +408,17 @@ def sequence_locks(shots: Iterable, joinable: set[str], exclude: Iterable[str] =
 
 
 def world_spec(name: str, *, temp: float = 0.0, field: str | None = None, set_piece: bool = False, seed: str | None = None,
-               photo: str | None = None, kicker: str | None = None, title: str | None = None, props: list | None = None) -> dict:
+               photo: str | None = None, kicker: str | None = None, title: str | None = None, props: list | None = None,
+               compose: str | None = None) -> dict:
     """The RenderBeat.world dict (renderer/src/types.ts RenderWorld)."""
     if name not in WORLDS:
         raise ValueError(f"unknown world {name!r}")
     out: dict = {"name": name, "temp": round(float(temp), 3)}
     if name == "spotlight":
         out["field"] = field or field_for(temp)
-    for k, v in (("photo", photo), ("kicker", kicker), ("title", title), ("props", props), ("seed", seed)):
+    if compose is not None and compose not in COMPOSITIONS:
+        raise ValueError(f"unknown composition {compose!r}")
+    for k, v in (("photo", photo), ("kicker", kicker), ("title", title), ("props", props), ("seed", seed), ("compose", compose)):
         if v:
             out[k] = v
     if set_piece:
@@ -408,19 +438,67 @@ def specs_for(assign: dict[str, str], report: dict) -> dict[str, dict]:
     return out
 
 
-def apply_worlds(plan: dict, specs: dict[str, dict]) -> dict:
-    """Write each beat's world into a RenderPlan dict (beats without a spec keep the Stage, as before)."""
+# world-native compositions (renderer/src/kit/worlds/compositions.tsx WORLD_KIT): a world SHOOTS the moment its own
+# way rather than reskinning the card. (world, component) -> composition; each takes the component's own props.
+COMPOSE = {
+    ("desk", "doc_quote"): "desk_page",
+    ("desk", "photo_prop"): "desk_print",
+    ("archive", "comparison"): "ledger_entries",
+    ("archive", "hero_number"): "engraved_number",
+    ("spotlight", "hero_number"): "spot_bleed",
+    ("spotlight", "comparison"): "spot_split",
+    ("spotlight", "doc_quote"): "spot_words",
+    ("street", "hero_number"): "street_paint",
+}
+MACRO_MAX_S = 2.4     # a figure shot this short is a macro insert (the cents, close)
+COMPOSITIONS = set(COMPOSE.values()) | {"macro_figure", "macro_stamp", "macro_signature", "spot_type"}
+
+
+def compose_for(world: str, component: str, props: dict | None = None, dur_s: float = 4.0, photo: str | None = None) -> str | None:
+    """The composition a moment is shot as in its world, or None (the component draws itself on the world's set).
+    A hero figure held under MACRO_MAX_S on paper is a macro insert; the Street paints a figure only into a photo."""
+    p = props or {}
+    if component == "hero_number" and world in ("archive", "desk") and dur_s <= MACRO_MAX_S and not p.get("text"):
+        return "macro_figure"
+    c = COMPOSE.get((world, component))
+    if c == "street_paint" and not photo:
+        return None
+    if c in ("ledger_entries", "spot_split") and not (p.get("left") and p.get("right")):
+        return None
+    if c in ("engraved_number", "spot_bleed", "street_paint") and p.get("text"):
+        # a type card (words, not a figure): never cropped; in the Spotlight the words fill the frame
+        return "spot_type" if world == "spotlight" else None
+    if c == "desk_print" and not p.get("src"):
+        return None
+    return c
+
+
+def apply_worlds(plan: dict, specs: dict[str, dict], *, compose: bool = True) -> dict:
+    """Write each beat's world into a RenderPlan dict (beats without a spec keep the Stage, as before), with the
+    world-native composition each moment is shot as (`compose_for`)."""
+    fps = plan.get("fps", 30) or 30
     for b in plan.get("beats", []):
         spec = specs.get(b["id"])
-        if spec:
-            b["world"] = dict(spec)
+        if not spec:
+            continue
+        w = dict(spec)
+        g = b.get("graphic") or {}
+        if compose and b.get("kind") == "graphic" and g.get("component") and not w.get("compose"):
+            c = compose_for(w["name"], g["component"], g.get("props") or {}, (b.get("duration_frames") or 0) / fps, w.get("photo"))
+            if c:
+                w["compose"] = c
+        b["world"] = w
     return plan
 
 
 # ------------------------------------------------------------------------------------------------ composition and scale
 
-def composition_of(component: str, props: dict | None = None, kind: str = "graphic", world: str | None = None) -> str:
+def composition_of(component: str, props: dict | None = None, kind: str = "graphic", world: str | None = None,
+                   compose: str | None = None) -> str:
     p = props or {}
+    if compose:
+        return {"desk_page": "layered", "desk_print": "layered", "spot_type": "centred", "ledger_entries": "ledger", "engraved_number": "centred", "spot_bleed": "bleed",
+                "spot_split": "split", "spot_words": "bleed", "street_paint": "full_bleed"}.get(compose, "macro")
     if kind in ("image", "video") or component == "illustration_plate" or world == "street":
         return "full_bleed"
     if world in ("desk", "map") or component in ("route_map", "map_pins"):
@@ -465,8 +543,10 @@ def lint_worlds(plan: dict, R: dict | None = None) -> tuple[list[Finding], dict]
                        max([i for i, t in enumerate(chap) if t <= a + 1e-6], default=0)))
         worlds.append(w)
         fields.append((b.get("world") or {}).get("field"))
-        comp.append(composition_of(c, g.get("props"), b.get("kind", "graphic"), w))
+        comp.append(composition_of(c, g.get("props"), b.get("kind", "graphic"), w, (b.get("world") or {}).get("compose")))
         scale.append(scale_of(c, g.get("props"), b.get("kind", "graphic"), S[-1].move))
+        if str((b.get("world") or {}).get("compose") or "").startswith("macro"):
+            scale[-1] = "macro"
         pieces.append(bool((b.get("world") or {}).get("set_piece")))
     out: list[Finding] = []
     if not S:
@@ -502,9 +582,9 @@ def lint_worlds(plan: dict, R: dict | None = None) -> tuple[list[Finding], dict]
     for i in range(1, len(S) + 1):
         if i == len(S) or worlds[i] != worlds[run0]:
             dur = S[i - 1].end - S[run0].start
-            if worlds[run0] not in (rr.get("same_world_run_exempt") or []) and dur > rr["same_world_run_max_s"] + 1e-6:
+            if dur > run_cap(worlds[run0], rr) + 1e-6:
                 out.append(Finding("world_run", round(S[run0].start, 2), f"{S[run0].id}..{S[i - 1].id}: {worlds[run0]} "
-                                   f"for {dur:.0f}s (cap {rr['same_world_run_max_s']}s)", "cut to another world", "minor"))
+                                   f"for {dur:.0f}s (cap {run_cap(worlds[run0], rr):.0f}s)", "cut to another world", "minor"))
             run0 = i
     k = 0
     for i in range(1, len(S) + 1):

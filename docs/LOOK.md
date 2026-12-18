@@ -42,18 +42,53 @@ A world re-points the Stage tokens through `WorldTheme`, so every kit component 
 
 Act temperature: `range.temperature_arc` maps act position to a temperature from −1 (cool) to +1 (hot), which by default runs cool, then neutral, hot, and resolves cool. Temperature picks the Spotlight field, tints the Vault ground, and decides whether the Desk gets blinds.
 
+### World-native compositions (`kit/worlds/compositions.tsx`, `studio/look.py: compose_for`)
+
+A world is not a reskin. The same moment is **shot** differently in each world. Each composition takes the props of the kit component it stands in for, so a plan only adds `world.compose`, and the graphic remains the fallback.
+
+| World | Composition | Stands in for | The physical "how" |
+|---|---|---|---|
+| Desk | `desk_page` | doc_quote | The real page scan, top-down at an angle, fills the frame. A highlighter physically sweeps the marked line and the pen rides the head of the sweep. A clip, an ink stamp, and the source on masking tape. Without a scan, the quote is typeset on the sheet and swept the same way. |
+| Desk | `desk_print` | photo_prop | The photograph as a print lying on the desk: large, at an angle, over a second print, clipped. The place and year are written on the border, and the caption is on tape. |
+| Archive | `ledger_entries` | comparison | Inked as ledger entries ($21,900,000,000), with a ruled total and a Difference line. The figure that matters is circled in red ink. |
+| Archive | `engraved_number` | hero_number | Banknote engraving: hatched numerals over a guilloche, a frame with corner rosettes, a red double rule. |
+| Spotlight | `spot_bleed` | hero_number | Type as image: the figure runs off the frame. |
+| Spotlight | `spot_split` | comparison | Split field: each side owns its share of the frame, and the split lands on the spoken figure. |
+| Spotlight | `spot_type` | hero_number with `text` (a type card) | The words set as large as the frame allows, balanced over lines and never cropped. |
+| Spotlight | `spot_words` | doc_quote | The highlighted words, enormous and cropped, with the line and source small beneath. |
+| Street | `street_paint` | hero_number (needs `world.photo`) | The figure painted into the photo's perspective (an apron or a road), wiped in like fresh paint. |
+| Desk / Archive | `macro_stamp`, `macro_signature`, `macro_figure` | (inserts) | Macro inserts with shallow depth of field: the stamp slamming down on the page, a pen signing the line (a generated stroke; a name only if the plan gives one), the cents. |
+
+`compose_for` chooses the composition:
+- a hero figure held for 2.4 s or less on paper becomes `macro_figure`;
+- the Street paints only into a photo;
+- `ledger_entries` and `spot_split` need both sides of the comparison.
+
+The Vault keeps the diagram, which owns the frame there. The Map Room keeps the route map.
+
 ## 3. Range rules (`variety.yaml → range`), kept by construction
 
 - Every 2-minute window (stepping 15 s) has at least **3 worlds**, and no world takes more than **40%** of it (Vault 45%).
 - At least **30%** of runtime is on light grounds, and at least 15% of every window.
-- No non-Vault world runs longer than **24 s**.
+- No world runs longer than **24 s** without a cut to another; the Vault is capped at **14 s**, so a diagram chain is broken by a document, a number or a place.
 - **One set piece per act.** The pick order is a flagged shot, then a `set_piece_moves` shot, then a Desk or Map shot of 6 s or more.
 - **Composition** never repeats more than 3 times in a row, with at least 3 compositions per 60 s. **Scale** has at least 2 per 60 s, and a macro insert comes every 90 s. These are linted at minor severity and not yet searched; see the limits below.
 - `affinity` lists which worlds each vocabulary move may be set in. Footage and stills always go to the Street, and moves not in the table go to the Vault.
 
+### Pictures the look must never buy
+
+World pressure must not pull in weak pictures.
+- A real candidate that CLIP marks literal-but-wrong (`Cand.literal_wrong`) is a **hard constraint, and the softest one** (`literal_wrong`, first in `RELAX_ORDER`). It is picked only when nothing else fits, and the pick is reported as relaxed.
+- In `WorldPressure`, such a picture, or any picture below `budgets.real_relevance_floor` (0.22), gets a fixed penalty, so a coded move in a world always beats it.
+- The 45 s real-picture budget and the 90 s footage budget accept only a **fit** picture: one that is not weak and not yet used.
+  - When no fit option is left at a unit (`Planner._real_yields`), the budget gives way.
+  - The planner then records a `real_gap` or `footage_gap` relaxation, which becomes a sourcing send-back.
+  - Weak pictures get no gap bonus.
+- Before this, the budgets forced a 0.14-scoring 1949 poster onto "stuck inside the wreckage" (u048) and a museum Boeing 247 after it. On ep01 that line is now a Spotlight type card.
+
 ### How the planner keeps them
 
-1. **Inside the shot beam** (`studio/planner/search.py`): `Planner.look = WorldPressure(R)` adds a soft term at weight 0.35. It scores each candidate by the world it would most likely get. An over-full world in the open window costs. A light world is worth more while the cut is behind its light pace. A long run in one non-Vault world costs. Without this term the shot search can choose 2 minutes of diagrams, and no world pass can then make them light.
+1. **Inside the shot beam** (`studio/planner/search.py`): `Planner.look = WorldPressure(R)` adds a soft term at weight 0.35. It scores each candidate by the world it would most likely get. An over-full world in the open window costs. A light world is worth more while the cut is behind its light pace. A run past three quarters of a world's run cap costs more the longer it gets (the Vault included). Without this term the shot search can choose 2 minutes of diagrams, and no world pass can then make them light.
    - Weight 0.35 kept the planner's existing tests green.
    - At 0.35, the test episode went from 8 world violations to 0. At 0.5 it had 3, because the term starts fighting the other budgets.
 2. **After the shots are chosen** (`plan_shots` → `assign_worlds`): a second beam search (width 24) assigns one world per shot from that shot's allowed worlds. It scores affinity, rotation, the window shares, the light pace and the runs, and records any rule it cannot keep in `report["violations"]`.
@@ -108,8 +143,9 @@ Both are rendered by the real renderer, so they show what the episode would show
 
 ## 6. Known limits
 
-- A world changes the ground, palette, light and props, but not the **layout**. A doc quote still sits in the same place in every world. The next step is world-specific compositions: a Desk close-up crop, an Archive full-page ledger, a Map inset.
-- Desk frames still look alike from shot to shot, even with seeded pen, stamp and blinds.
+- Compositions exist for doc_quote, photo_prop, comparison and hero_number. Other components (bar_chart, the number moves, portraits) still draw their own layout on the world's set.
+- Macro inserts are compositions, but the shot planner does not yet create insert shots. A short hero figure becomes a macro; the stamp and signature need a planner move (an interface left for the planner).
+- `street_paint` needs a photo with a flat surface in the lower third. The planner does not choose that photo yet, so this composition appears only when a plan supplies `world.photo`.
 - The world search runs in two stages plus a soft term; it is not one joint beam state. Composition and scale rotation are linted but not searched.
 - Diagram re-frames are allowed in the Archive (affinity 0.45), but an ink diagram on the ledger has not been checked visually at every diagram size.
 - The "by Line Item" bug in `Chrome.tsx` is faint on light grounds.

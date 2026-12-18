@@ -12,7 +12,7 @@ import {WorldPalette, WorldSpec, tempOf} from './looks';
 import {contourTexture, foxingTexture, paperTexture, woodTexture} from './textures';
 
 const W = LOOK_TOKENS.worlds;
-type GP = {spec: WorldSpec; p: WorldPalette; duration: number};
+type GP = {spec: WorldSpec; p: WorldPalette; duration: number; bare?: boolean};
 const full: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: '100%', height: '100%'};
 const seedNum = (spec: WorldSpec) => seedOf(spec.seed ?? spec.name) % 997;
 
@@ -115,10 +115,17 @@ export const DESK_PAGE = {x0: 70, x1: 1712, y0: 40, rot: -0.45};
 /** The page for this shot: the same page, never laid down the same way twice (seeded rotation and offset). */
 const deskPage = (s: number) => ({...DESK_PAGE, x0: DESK_PAGE.x0 + (hash01(s + 21) - 0.5) * 40, rot: DESK_PAGE.rot + (hash01(s + 22) - 0.5) * 1.5});
 
-const DeskGround: React.FC<GP> = ({spec, p}) => {
+const DeskGround: React.FC<GP> = ({spec, p, bare}) => {
   const {u, width, height} = useTheme();
   const s = seedNum(spec);
   const pg = deskPage(s);
+  if (bare) {
+    return (
+      <AbsoluteFill style={{background: p.ground, overflow: 'hidden'}}>
+        <Tex src={woodTexture(s % 3)} blend="overlay" opacity={0.9} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{background: p.ground, overflow: 'hidden'}}>
       <Tex src={woodTexture(s % 3)} blend="overlay" opacity={0.9} />
@@ -141,7 +148,7 @@ const DeskGround: React.FC<GP> = ({spec, p}) => {
 
 const STAMP_WORDS = ['FILED', 'RECEIVED', 'EXHIBIT', 'COPY'];
 
-const DeskOver: React.FC<GP & {component?: string}> = ({spec, p, component}) => {
+const DeskOver: React.FC<GP & {component?: string}> = ({spec, p, component, bare}) => {
   const st = useStage();
   const s = seedNum(spec);
   const t = tempOf(spec);
@@ -158,6 +165,7 @@ const DeskOver: React.FC<GP & {component?: string}> = ({spec, p, component}) => 
   const blinds = spec.set_piece || t < -0.3 || hash01(s + 11) > 0.6;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {bare ? null : <>
       {props.has('clip') ? <PaperClip x={pg.x0 + 180 + hash01(s + 3) * 260} y={pg.y0 - 46} rot={-3 + hash01(s) * 6} /> : null}
       {props.has('clip') && hash01(s + 4) > 0.4 ? <PaperClip x={1790} y={760} rot={64} scale={0.85} /> : null}
       {stamp ? (
@@ -165,6 +173,7 @@ const DeskOver: React.FC<GP & {component?: string}> = ({spec, p, component}) => 
           ring="LINE ITEM · RECEIVED · FROM THE RECORD · " size={170} opacity={0.62} />
       ) : null}
       {props.has('pen') ? <Highlighter x={penAt.x} y={penAt.y} rot={penAt.rot} color={st.accent} /> : null}
+      </>}
       {/* the light: a warm (or daylight) key from the upper left, falloff to the lower right */}
       <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 85% at 24% 18%, ${alpha(lamp, 0.42)} 0%, ${alpha(lamp, 0.12)} 45%, rgba(0,0,0,0) 75%)`, mixBlendMode: 'soft-light'}} />
       <AbsoluteFill style={{background: `radial-gradient(ellipse 95% 95% at 30% 25%, rgba(0,0,0,0) 62%, rgba(45,28,12,0.24) 100%)`, mixBlendMode: 'multiply'}} />
@@ -201,7 +210,7 @@ export const Guilloche: React.FC<{cx: number; cy: number; r: number; color: stri
   );
 };
 
-const ArchiveGround: React.FC<GP> = ({spec, p, duration}) => {
+const ArchiveGround: React.FC<GP> = ({spec, p, duration, bare}) => {
   const {u, width, height} = useTheme();
   const frame = useCurrentFrame();
   const s = seedNum(spec);
@@ -215,7 +224,7 @@ const ArchiveGround: React.FC<GP> = ({spec, p, duration}) => {
     <AbsoluteFill style={{background: p.ground, overflow: 'hidden'}}>
       <Tex src={paperTexture(s % 4)} blend="multiply" opacity={0.22} />
       <Tex src={foxingTexture(s % 3, 0.6 + Math.max(0, t))} blend="multiply" opacity={0.8} />
-      <svg width={width} height={height} style={{position: 'absolute', inset: 0, transform: `translateY(${drift * u}px)`}}>
+      {bare ? null : <svg width={width} height={height} style={{position: 'absolute', inset: 0, transform: `translateY(${drift * u}px)`}}>
         {/* ledger ruling: blue-grey lines, a red double margin, red money columns */}
         {Array.from({length: n}).map((_, i) => (
           <line key={i} x1={0} x2={width} y1={(132 + i * step) * u} y2={(132 + i * step) * u} stroke={mix(rule, '#5F86A8', 0.7)} strokeOpacity={0.5} strokeWidth={1.1 * u} />
@@ -224,8 +233,8 @@ const ArchiveGround: React.FC<GP> = ({spec, p, duration}) => {
         <line x1={0} x2={width} y1={98 * u} y2={98 * u} stroke={red} strokeOpacity={0.55} strokeWidth={1.4 * u} />
         {[176, 184].map((x) => <line key={x} x1={x * u} x2={x * u} y1={0} y2={height + 20 * u} stroke={red} strokeOpacity={0.7} strokeWidth={1.4 * u} />)}
         {[1520, 1640, 1752].map((x) => <line key={x} x1={x * u} x2={x * u} y1={0} y2={height + 20 * u} stroke={red} strokeOpacity={0.45} strokeWidth={1.2 * u} />)}
-      </svg>
-      <Guilloche cx={1560} cy={880} r={330} color={p.ink} opacity={0.07} seed={s} />
+      </svg>}
+      {bare ? null : <Guilloche cx={1560} cy={880} r={330} color={p.ink} opacity={0.07} seed={s} />}
       {/* the gutter: the ledger is a bound book, open on the table */}
       <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(60,40,15,0.45) 0%, rgba(60,40,15,0.12) 2.4%, rgba(0,0,0,0) 6%)'}} />
     </AbsoluteFill>
@@ -367,8 +376,9 @@ export const StreetGrade: React.FC<{spec: WorldSpec}> = ({spec}) => {
 };
 export const STREET_FILTER = 'contrast(1.1) saturate(0.74) brightness(0.9)';
 
-const StreetGround: React.FC<GP> = ({spec, duration}) => {
+const StreetGround: React.FC<GP> = ({spec, duration, bare}) => {
   const frame = useCurrentFrame();
+  if (bare) return <AbsoluteFill style={{background: '#0B0D10'}} />;
   const sc = interpolate(frame, [0, Math.max(1, duration)], [1.02, 1.08]);
   return (
     <AbsoluteFill style={{background: '#0B0D10', overflow: 'hidden'}}>
@@ -380,9 +390,10 @@ const StreetGround: React.FC<GP> = ({spec, duration}) => {
   );
 };
 
-const StreetOver: React.FC<GP> = ({spec, p}) => {
+const StreetOver: React.FC<GP> = ({spec, p, bare}) => {
   const {u} = useTheme();
   const st = useStage();
+  if (bare) return null;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,7,10,0.35) 0%, rgba(5,7,10,0) 22%, rgba(5,7,10,0) 48%, rgba(5,7,10,0.78) 100%)'}} />

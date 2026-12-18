@@ -114,6 +114,7 @@ class Planner:
                 read[q.evidence] = (q.t0, q.highlight)
         self.log: list[str] = []
         self.real_pool = {c.asset for cs in self.static for c in cs if c.real and c.asset}
+        self._yield_cache: dict[tuple, list] = {}
         # units with candidates in one family only (and no diagram option): forced, for the share look-ahead
         self.only_family = []
         for u in units:
@@ -123,16 +124,38 @@ class Planner:
 
     # ------------------------------------------------------------ constraints
 
+    def _fit_real(self, c: Cand) -> bool:
+        """A real picture a budget may force: not literal-but-wrong, at or above the relevance floor."""
+        return c.real and not c.literal_wrong and c.relevance >= self.B.get("real_relevance_floor", 0.0)
+
+    def _real_yields(self, u: Unit, moving: bool = False, used: frozenset = frozenset()) -> bool:
+        """The real-picture (or, `moving`, the footage) budget gives way at this unit: no fit option is left (every
+        one is literal-but-wrong, under the floor, or already used). A coded move says the line better; the gap is
+        reported as relaxed."""
+        key = (u.idx, moving)
+        if self._yield_cache.get(key) is None:
+            self._yield_cache[key] = [c.asset for c in self.static[u.idx] if (c.moving if moving else c.real) and self._fit_real(c)]
+        return all(a in used for a in self._yield_cache[key])
+
     def _gap_ok(self, st: State, c: Cand, u: Unit) -> list[str]:
         bad = []
-        if not c.real and u.end - st.last_real > self.B["real_picture_every_s"] + 1e-6:
+        # a binding gap needs a FIT picture: a weak one does not satisfy it (and does not get forced by it)
+        if not self._fit_real(c) and u.end - st.last_real > self.B["real_picture_every_s"] + 1e-6 and \
+                not self._real_yields(u, False, st.used):
             bad.append("real_gap")
-        if not c.moving and u.end - st.last_moving > self.B["moving_footage_every_s"] + 1e-6:
+        if not (c.moving and self._fit_real(c)) and u.end - st.last_moving > self.B["moving_footage_every_s"] + 1e-6 and \
+                not self._real_yields(u, True, st.used):
             bad.append("footage_gap")
         return bad
 
     def _hard(self, st: State, c: Cand, u: Unit) -> list[str]:
         """The hard constraints this candidate breaks after state `st` (empty = allowed)."""
+        if c.literal_wrong:
+            # a literal picture that does not show the line's idea: only when nothing else fits (relaxed and reported)
+            return ["literal_wrong"] + self._hard_rest(st, c, u)
+        return self._hard_rest(st, c, u)
+
+    def _hard_rest(self, st: State, c: Cand, u: Unit) -> list[str]:
         bad = []
         if (u.idx, c.move) in self.banned or (u.idx, c.asset) in self.banned:
             bad.append("banned")
@@ -285,7 +308,7 @@ class Planner:
         # budget pressure: as a gap nears its limit, real pictures and footage are worth more
         g_real = (u.end - st.last_real) / self.B["real_picture_every_s"]
         g_move = (u.end - st.last_moving) / self.B["moving_footage_every_s"]
-        if c.real:
+        if c.real and not c.literal_wrong:
             s += 0.35 * max(0.0, g_real - 0.45)
             # scarcity: a real picture spent early as plain B-roll is one the last act will not have
             left = len(self.real_pool - st.used)
@@ -293,7 +316,7 @@ class Planner:
             if left and need > 0 and c.relevance < 0.4:
                 s -= 0.25 * min(2.0, need / left) * max(0.0, 0.7 - g_real)
 
-        if c.moving:
+        if c.moving and not c.literal_wrong:
             s += 0.45 * max(0.0, g_move - 0.4) + 0.05
         s += self._window_pressure(st, c, u)
         if self.look is not None:
@@ -422,6 +445,15 @@ class Planner:
                     if ns is None:
                         blocked["window"] = blocked.get("window", 0) + 1
                         continue
+                    if not self._fit_real(c) and u.end - st.last_real > self.B["real_picture_every_s"] + 1e-6 and \
+                            not any(b == "real_gap" and t >= st.last_real for t, b, _ in st.relaxed):
+                        # the budget gave way (no fit real picture here): said, once per gap
+                        ns.relaxed = st.relaxed + ((u.start, "real_gap", f"{u.id}: every real option is literal-but-wrong "
+                                                                           f"or under the relevance floor"),)
+                    if not (c.moving and self._fit_real(c)) and u.end - st.last_moving > self.B["moving_footage_every_s"] + 1e-6 and \
+                            not any(b == "footage_gap" and t >= st.last_moving for t, b, _ in ns.relaxed):
+                        ns.relaxed = ns.relaxed + ((u.start, "footage_gap", f"{u.id}: every footage option is literal-but-wrong "
+                                                                             f"or under the relevance floor"),)
                     if notes:
                         c = replace(c, why=c.why + "; " + "; ".join(notes))
                         ns.picks = ns.picks[:-1] + (replace(ns.picks[-1], cand=c),)
@@ -460,7 +492,7 @@ class Planner:
     end_cand: Cand | None = None
     look = None   # studio.look.WorldPressure: scores the world a candidate would sit in (None = off)
 
-    RELAX_ORDER = ("reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
+    RELAX_ORDER = ("literal_wrong", "reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
                    "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "reuse")
 
     def _relax(self, beam: list[State], u: Unit, blocked: dict[str, int]) -> list[State]:
