@@ -352,10 +352,12 @@ def fig_label(u: Unit, f: Figure, n: int = 4) -> str:
     after = re.split(r"\b(?:" + "|".join(re.escape(x) for x in f.spoken.split()[-1:]) + r")\b", u.text, maxsplit=1)
     tail = after[1] if len(after) > 1 else ""
     tail = re.sub(r"^\s*(dollars|percent|cents?|billion|million)\b", "", tail).strip()
+    tail = re.split(r"[.!?;:]", tail, maxsplit=1)[0]   # the figure's own clause, never the next sentence
     tw = [w for w in tail.split() if w.lower() not in ("that's", "that", "and", "the")][:n]
     if tw:
-        return " ".join(tw)[:30]
-    return " ".join(words[:n])[:30]
+        return " ".join(tw).strip(" ,;:.")[:30]
+    head = re.split(r"(?<=[.!?;:])\s+", u.text[:max(0, u.text.find(f.spoken.split()[0]) if f.spoken else 0)] or u.text)
+    return " ".join(head[-1].split()[:n]).strip(" ,;:.")[:30]
 
 
 def _clip(s: str, n: int) -> str:

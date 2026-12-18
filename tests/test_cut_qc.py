@@ -332,3 +332,18 @@ def test_vertical_bars_below_a_baseline_are_found_and_skinny_ones_flagged():
     m = chart(90)                                     # 90 px columns on a 332 px pitch: 27%
     f = graphic_layout_findings(beat, m, 4.0)
     assert len(m["bars"]) == 5 and [x.check for x in f] == ["skinny_bars"]
+
+
+def test_spoken_numbers_join_and_after_hundred_or_thousand():
+    """Was: 'eight thousand and forty-three' read as 8,000 (and 'forty-three' became the next card's label), so the
+    salad-oil cut showed 8,000 and 10,200 contracts on screen where the narration said 8,043 and 10,273."""
+    from studio.editorial.cut_qc import spoken_numbers
+
+    def w(t):
+        return [(x, i * .3, i * .3 + .2) for i, x in enumerate(t.split())]
+    val = lambda t: [x.value for x in spoken_numbers(w(t))]  # noqa: E731
+    assert val("eight thousand and forty-three contracts") == [8043]
+    assert val("ten thousand two hundred and seventy-three of them") == [10273]
+    assert val("two hundred and fifty") == [250]
+    assert val("three thousand and two thousand") == [3000, 2000]   # two numbers stay two
+    assert val("eleven and a half billion dollars") == [11.5e9]

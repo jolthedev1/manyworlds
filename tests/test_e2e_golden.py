@@ -65,6 +65,7 @@ def overrides(**stages) -> dict:
                      "factcheck": {"models": F.ROLES},
                      "sourcing": {"needs": str(FX / "needs.yaml")},
                      "diagram": {"spec": str(FX / "diagram.json")},
+                     "shots": {"labels": False},   # the model labels are on by default; offline here
                      "plan": {"score": False},
                      "qc": {"ignore": PIXEL_CHECKS}}}
     for name, cfg in stages.items():

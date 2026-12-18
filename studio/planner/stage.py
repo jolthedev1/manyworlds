@@ -94,7 +94,7 @@ def run_shots(ctx) -> ShotPlanOut:
                           "align to them)")
     ov = ctx.overrides or {}
     llm = None
-    if ov.get("labels"):
+    if ov.get("labels", True):  # figure labels, chart titles, cards from one cheap call per chapter (cap $0.50)
         from ..llm import OpenRouterLLM
         llm = OpenRouterLLM(costs=ctx.ledger)
     issues = [i for i in (ctx.issues or []) if i.send_back_to in (None, "shots")]

@@ -521,6 +521,15 @@ class SpokenNumber:
     text: str
 
 
+def _bigger_ahead(toks, j: int, scale: float) -> bool:
+    """Whether the number words from j on reach a scale >= `scale` (then an 'and' before them joins two numbers)."""
+    while j < len(toks) and (toks[j][0] in _UNITS or toks[j][0] in _TENS or toks[j][0] in _SCALES):
+        if _SCALES.get(toks[j][0], 0) >= scale:
+            return True
+        j += 1
+    return False
+
+
 def spoken_numbers(words: list[tuple[str, float, float]]) -> list[SpokenNumber]:
     """Numbers in spelled-out narration: "twenty two billion dollars" -> 22e9 $, "eleven and a half
     billion" -> 11.5e9, "ninety seven percent" -> 97 %, "nineteen eighty one" -> 1981 (year),
@@ -547,6 +556,11 @@ def spoken_numbers(words: list[tuple[str, float, float]]) -> list[SpokenNumber]:
             elif t == "and" and j + 2 < n and toks[j + 1][0] == "a" and toks[j + 2][0] == "half":
                 cur += 0.5
                 j += 2
+            elif t == "and" and j > i and toks[j - 1][0] in ("hundred", "thousand") and j + 1 < n and num(toks[j + 1][0]) \
+                    and not _bigger_ahead(toks, j + 1, _SCALES[toks[j - 1][0]]):
+                # "eight thousand and forty-three", "two hundred and seventy-three": one number, not 8,000 then 43
+                # ("three thousand and two thousand" stays two numbers)
+                pass
             elif t == "hundred":
                 cur = (cur or 1) * 100
             elif t in _SCALES:

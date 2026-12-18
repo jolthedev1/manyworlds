@@ -385,3 +385,14 @@ def test_relevance_calibration_prefers_the_matching_picture():
     scores = [R.score(0, f"a{i}")[2] for i in range(6)]
     assert int(np.argmax(scores)) == 2 and max(scores) > 0.7 and min(scores) < 0.5
     assert R.score(0, "a2@12") == R.score(0, "a2")           # a footage window falls back to its clip
+
+
+def test_a_figure_label_never_crosses_into_the_next_sentence():
+    """Was: the salad-oil ledger card read '. It had borrowed' (the words after '$8M' ran past the full stop)."""
+    from types import SimpleNamespace as NS
+    from studio.planner.moves import fig_label
+    u = NS(text="Haupt lent it eight million dollars. It had borrowed the money itself.",
+           intent=NS(labels={}))
+    f = NS(spoken="eight million dollars", key=lambda: "k")
+    lab = fig_label(u, f, 3)
+    assert not lab.startswith((".", ",")) and "borrowed" not in lab, lab
