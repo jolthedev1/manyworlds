@@ -105,10 +105,14 @@ class Panel:
             except Exception as e:  # noqa: BLE001 - one judge's failure is not the tournament's
                 log.warning("judge %s failed: %s", t, str(e)[:200])
                 return None
-        with ThreadPoolExecutor(self.workers) as ex:
-            for v in ex.map(run, jobs):
-                if v is not None:
-                    out.append(v)
+        try:
+            with ThreadPoolExecutor(self.workers) as ex:
+                for v in ex.map(run, jobs):
+                    if v is not None:
+                        out.append(v)
+        except BudgetExceeded:
+            self.votes += out  # the reads already paid for still count (a tournament cut short ranks on them)
+            raise
         self.votes += out
         return out
 
@@ -387,14 +391,19 @@ FINAL_CRITERIA = ("Two complete narration scripts for the same documentary, hear
 def final_gate(client, new: Candidate, champion: Candidate, judges: list[str], weights: dict[str, float], *,
                need: int = 6, of: int = 8, stage: str = "judge", workers: int = 8) -> dict:
     """Every eligible qualified judge reads both orders until `of` verdicts exist. Pass: `need` wins of `of`
-    (ties count against the new script)."""
+    (ties count against the new script).
+
+    Reads are dealt round-robin, one both-orders pair per judge per round (heaviest judge first). The old dealing
+    gave each judge ceil(of/2/n) pairs and cut the list at `of`, so with three eligible judges the third never
+    read: on ep02 v4.6 Kimi K3.1 Pro was qualified and eligible and cast none of the eight verdicts."""
     el = [j for j in judges if family(j) not in {new.family, champion.family}]
     el = sorted(el, key=lambda j: -weights.get(j, 0))
-    per = max(1, math.ceil(of / 2 / max(1, len(el)))) if el else 0
     jobs = []
-    for j in el:
-        for k in range(per):
+    k = 0
+    while el and len(jobs) < of:
+        for j in el:
             jobs += [(j, new, champion, f"{_short(j)}.{k}.ab"), (j, champion, new, f"{_short(j)}.{k}.ba")]
+        k += 1
     jobs = jobs[:of]
 
     def run(job):
@@ -414,7 +423,9 @@ def final_gate(client, new: Candidate, champion: Candidate, judges: list[str], w
         return {"judge": j, "tag": tag, "order": "new first" if first_is_new else "champion first",
                 "overall": who(r.overall), "hook": who(r.hook), "held": who(r.held), "character": who(r.character),
                 "ending": who(r.ending), "first_exit_new": r.first_exit_a if first_is_new else r.first_exit_b,
-                "first_exit_champion": r.first_exit_b if first_is_new else r.first_exit_a, "why": r.why}
+                "first_exit_champion": r.first_exit_b if first_is_new else r.first_exit_a, "why": r.why,
+                "hook_why": r.hook_why, "held_why": r.held_why, "character_why": r.character_why,
+                "ending_why": r.ending_why}
     with ThreadPoolExecutor(workers) as ex:
         res = list(ex.map(run, jobs))
     ok = [r for r in res if "error" not in r]
@@ -423,4 +434,25 @@ def final_gate(client, new: Candidate, champion: Candidate, judges: list[str], w
                    for r in ok)
     crit = {c: {k: sum(r[c] == k for r in ok) for k in ("new", "champion", "tie")} for c in ("overall", "hook", "held", "character", "ending")}
     return {"pass": wins >= need and len(ok) >= of, "wins": wins, "valid": len(ok), "need": f"{need}/{of}",
-            "weighted_margin": round(weighted, 3), "criteria": crit, "verdicts": res, "judges": el}
+            "weighted_margin": round(weighted, 3), "criteria": crit, "verdicts": res, "judges": el,
+            "per_judge": per_judge(ok)}
+
+
+def per_judge(verdicts: list[dict]) -> dict[str, dict]:
+    """Each judge's picks, and whether its two orders of the same read agree (a judge that flips with the order
+    is reading position, not the scripts). Calibration on ep02 (docs/STORY_ENGINE.md): Gemini and GPT were
+    order-consistent on every pair, and both picked the same side of a near-identical pair in both orders."""
+    out: dict[str, dict] = {}
+    for v in verdicts:
+        d = out.setdefault(v["judge"], {"new": 0, "champion": 0, "tie": 0, "pairs": 0, "consistent_pairs": 0})
+        d[v["overall"]] += 1
+    for j, d in out.items():
+        by_k: dict[str, dict[str, str]] = {}
+        for v in verdicts:
+            if v["judge"] == j:
+                k, o = v["tag"].rsplit(".", 1)
+                by_k.setdefault(k, {})[o] = v["overall"]
+        pairs = [x for x in by_k.values() if len(x) == 2]
+        d["pairs"] = len(pairs)
+        d["consistent_pairs"] = sum(x["ab"] == x["ba"] for x in pairs)
+    return out

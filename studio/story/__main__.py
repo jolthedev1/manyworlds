@@ -28,6 +28,9 @@ def cmd_run(a) -> int:
     from .models import MODES, StoryRoles
     from .pipeline import StoryEngine, StoryInputs, champion_for
     mode = MODES[a.mode]
+    if a.splice is not None:
+        import dataclasses
+        mode = dataclasses.replace(mode, splice_per_writer=a.splice)
     a.out.mkdir(parents=True, exist_ok=True)
     ledger = _ledger(a.out, mode, a.budget, a.caps)
     roles = StoryRoles.for_mode(a.mode, json.loads(a.models.read_text()) if a.models else None)
@@ -57,7 +60,7 @@ def cmd_run(a) -> int:
     client = make_client(ledger, a.out, roles)
     eng = StoryEngine(client, inputs, a.out, mode=mode, roles=roles, ledger=ledger, qualify_force=a.requalify,
                       gold_subset=not a.full_gold, skip_factgate=a.no_factgate, polish=a.polish,
-                      judge_script=a.judge_script)
+                      judge_script=a.judge_script, rework=a.rework)
     r = eng.run()
     extra = {"mode": a.mode, "preflight": {k: v for k, v in (pf or {}).items() if "credit" not in k and "remaining" not in k}, "spend": ledger.summary(), **{k: v for k, v in r.extra.items() if k != "fact_gate"}}
     write_status(a.out, r.status, r.reasons, r.stage, extra)
@@ -133,6 +136,10 @@ def main(argv=None) -> None:
     r.add_argument("--no-factgate", action="store_true")
     r.add_argument("--judge-script", type=Path, help="a saved AuthorScript checkpoint (state/story/*.json) to put "
                    "through the fact gate and the final gate as it stands, without drafting or revising")
+    r.add_argument("--rework", action="store_true", help="with --judge-script: run the open and ending splice "
+                   "passes (in-context pairwise round robins against the paragraph as it stands) before the gates")
+    r.add_argument("--splice", type=int, default=None, help="open/ending splice versions per writer (0 = no splice "
+                   "passes; default: the mode's)")
     r.add_argument("--polish", type=int, default=0,
                    help="after a lost final gate, N polish rounds from the judges' consensus (about $1.7 each)")
     r.add_argument("--requalify", action="store_true", help="ignore the judge-qualification cache")

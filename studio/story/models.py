@@ -93,6 +93,11 @@ class Mode:
     critic_reads: int  # judge reads of the script against the champion per pass (notes only; both orders = 2)
     swiss_rounds: int
     judges_per_pair: int
+    # splice passes on the finished script (open and ending): versions per writer (0 = no passes). Each version
+    # rests on one concrete image; a pairwise round robin IN CONTEXT, with the incumbent as a candidate, picks
+    # it; the champion's own paragraph is the bar (a version is spliced in only if it does better against the
+    # champion's than the paragraph as it stands does)
+    splice_per_writer: int = 1
 
     def __post_init__(self):
         assert self.revisions >= 2, "at least two revision passes"
@@ -118,7 +123,7 @@ MODES = {
                                "judge": 0.35},
                  architectures=2, hooks_per_writer=6, hook_writers=3, cold_opens=4, midpoints=4, endings=6,
                  revisions=3, tableread=True, personas=4, panel_families=3, director=True, critic_reads=2,
-                 swiss_rounds=3, judges_per_pair=1),
+                 swiss_rounds=3, judges_per_pair=1, splice_per_writer=2),
 }
 
 # stages whose unspent money rolls into revision once they are done

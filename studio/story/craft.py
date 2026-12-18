@@ -124,6 +124,50 @@ HOOK_LENSES = [
     "the antagonist's view: the institution's side of the desk, someone in the record doing their job",
 ]
 
+# The opening and the ending are where the champion won (ep02: its cold open took the hook in 6 of 8 reads in
+# two polish rounds; the ending lost most reads). The champion's open rests on ONE concrete, surprising image said
+# plainly ("He didn't have a ticket. He hadn't bought one in twenty-one years."), not on framing about the story.
+IMAGE_RULE = """THE IMAGE RULE (each version)
+- Rest it on ONE concrete, specific, surprising image or fact from the fact sheet or the story material: a person
+  doing one thing at one place, with the odd detail in it (an object, an act, a document line, something missing
+  that should be there). Prefer an act or an object to a number; a figure is the image only when it is the
+  strangest thing in the record. Name it in `image` (at most twelve words) with its ids.
+- Say the image plainly, early, in a short sentence, and let it do the work. The surprise is in the fact, not in
+  the narrator's framing of it.
+- No framing or signposting: never "the usual version", "the famous version", "this is a story about", "here's
+  the thing", "what nobody tells you", "it starts with", "let me", "imagine", "what if"; never announce that a
+  question exists. No closing rhetorical question.
+- Every version rests on a DIFFERENT image: if two would use the same image, replace one."""
+
+ENDING_RULE = """THE ENDING RULE
+- Pay off the opening image: bring back the object, act or line the script opened on, changed by everything since.
+- Land on ONE last concrete beat: a thing, an act, a document line. The last sentence is short and names
+  something you could film. If the story touches what the viewer holds, let that last concrete thing fall on the
+  viewer's side of the counter, in plain words (ep02's champion: "That one doesn't need a letter."): judges
+  rewarded that turn in every read, and a flat literal last line ("The card goes back to American.") lost.
+- No summary, no lesson, no aphorism about price and value, no "that's the part", no advice, no closing
+  question, no new thread opened in the last line."""
+
+FRAMING = (r"^(?:the (?:usual|famous|common|standard|real) (?:version|story|telling)|this is (?:a|the) story|"
+           r"here'?s the thing|here is the thing|what nobody (?:tells|told)|it (?:all )?(?:starts|started|begins|began) "
+           r"with|let me|imagine|what if|picture this|you'?ve probably heard|most people (?:think|know|believe)|"
+           r"everyone (?:thinks|knows)|there'?s an? (?:older|deeper|bigger) (?:question|story))\b")
+
+MORAL = (r"\b(?:the (?:lesson|moral|point|takeaway)|that'?s the (?:part|thing|lesson|point)|in the end,|"
+         r"so next time|remember that|what it (?:really )?means|you should|"
+         r"the price is what|is whatever the|the value is)\b")
+
+OPEN_PASS_CRITERION = ("THE OPENING PARAGRAPH of a documentary titled \"{title}\", heard once at 155 words a minute. Both "
+                       "versions are followed by the same next paragraphs (given) so judge each in context. Which "
+                       "makes more viewers stay? Reward one concrete, surprising image said plainly and a question the "
+                       "viewer feels without being told. Penalise framing, signposting, throat-clearing, hype, and any "
+                       "opening that explains the angle.")
+ENDING_PASS_CRITERION = ("THE ENDING (last paragraph) of a documentary titled \"{title}\", heard once at 155 words a "
+                         "minute. The opening paragraph and what comes just before the ending are given; both versions "
+                         "follow the same script. Which ending lands harder? Reward an ending that pays off the opening "
+                         "image and lands on one last concrete beat that matters to the listener. Penalise summary, "
+                         "moral, lesson, a closing question, a flat literal last line, or a new thread opened at the end.")
+
 MIDPOINT_KINDS = ["false victory", "false defeat", "reframe", "reveal"]
 ENDING_KINDS = ["callback that reframes the opening image", "the last document, read slowly", "a quiet line",
                 "the question the next episode owns"]

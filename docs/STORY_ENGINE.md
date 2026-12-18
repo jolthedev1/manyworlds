@@ -26,9 +26,10 @@ single-author rewrite of the same open beat the champion's open 8 of 8.
 | 2 | material.mine | story mining: scenes, voices in the record, odd exact details, documents, faces, ironies, clocks, the **strangest true detail** | gpt-6.1-terra | **carry-through**: 2+ scenes/voices/details for the protagonist |
 | 3 | qualify | every judge reads the gold set in both orders; qualified at >=80% accuracy and >=85% order-consistency; weight = log-odds of accuracy; cached per (judge, gold hash) | 5 judges | only qualified judges vote in the final gate |
 | 4 | architect | designs under different entry points (lean: 1, full: 2): logline, dramatic question, title promise, thesis, cast, sequences with value charges and BUT/THEREFORE links, **the scenes each sequence opens in (time, place, person, action, from the mined scenes or fact ids)**, reveals, loops, set pieces, spine, retention map, embargo, midpoint, ending, series hook. Code validates (`architect.problems`, which now requires named scenes), the architect repairs twice at most, then round robin | full: Fable 5.2; lean: Opus 5.5 | **carry-through** |
-| 5 | moments | hooks from 3 writers x N lenses (verbalized sampling) -> code filter -> Swiss; the author expands the top two into cold opens -> round robin. Full mode also: midpoint and ending passages -> tournaments. The winners go into the brief; the hook paragraph is locked verbatim | Fable + Qwen 4 Max + Kimi K3.1 Pro (hooks only) | |
+| 5 | moments | hooks from 3 writers x N lenses, **each resting on ONE concrete image from the research** (`image`, `facts`; `craft.IMAGE_RULE`) -> code drops framing openers, a first sentence with no concrete thing, a closing question, and a writer's second hook on the same image -> Swiss; the author expands the best two hooks **on different images** (`writing.top_distinct`) into cold opens -> round robin, two judges a pair, **with the champion's own opening as the bar** (`BAR`). The hook paragraph is locked verbatim only if the winning open beat the bar head to head. Full mode also: midpoint and ending passages -> tournaments | Fable + Qwen 4 Max + Kimi K3.1 Pro (hooks only) | |
 | 6 | draft | **money for two whole revision passes must be in the revision cap before the draft is paid for** (`reserve_revisions`). Then ONE call: the author writes the whole script, every sentence self-labelled, from the **author brief** (`author.brief`, written to `author_brief.md`): the design, the scene each sequence opens in, the curiosity map (questions, reveals, embargo, retention map), the locked hook, the winning cold open / midpoint / ending to adapt, the craft examples and the style exemplar, the rules code will check. The brief is part of the cached prefix of every author call | Fable 5.2 (Opus 5.5 on a refusal) | **carry-through**; harm check (first-draft problems become notes) |
 | 7 | revise | per pass (lean 2, full 3): critics write notes -> the author rewrites the whole script -> `restore_hook` -> `harm.check` against the previous pass. Notes: MUST FIX (hard checks, including the scene-share note naming the exposition paragraph to convert; fact-audit findings, with "snippet-only stated as settled" findings grouped into one cut-or-reduce note; why the last pass was rejected), SHOULD FIX (the judge's first exit and reasons; full mode: the table read's worst windows), KEEP (the judge's preferences, the readers' best lines). A rejected pass is retried on the same notes | critics: gpt-6.2-sol (audit), qualified judges, the table-read panel; author: Fable | `harm.check` |
+| 7b | splice | on the finished script (and after each polish): the **open pass** (skipped when the locked hook beat the bar) and the **ending pass** (`StoryEngine.splice_pass`). Each writer gives `splice_per_writer` sharply different replacements for the first or the last paragraph, each on one image; code drops framing, morals, closing questions, last lines with nothing concrete, endings that do not bring back the opening image, and same-image duplicates. A pairwise round robin judged IN CONTEXT (every version read with the same neighbouring paragraphs), **with the paragraph as it stands as a candidate**, picks one; with a champion, the winner and the paragraph as it stands then each meet the champion's own paragraph in that context, and the winner goes in only if it does strictly better against it. `harm.check` vets the splice. `--splice 0` turns the passes off | lead + diversity writers; qualified judges | `harm.check`, the bar |
 | 8 | direct | full: the director adds display, visual, audio, delivery per sentence (cannot change the VO); lean: code direction (`autodirect`) | Sonnet 5.5 / code | |
 | 9 | factcheck | `studio.factcheck` FactGate on the final narration (`factcheck/`); its fixes go in through `fact_patch`: a cut as is; a substitution only if it adds no hedge and every added word is wording the fact sheet uses, else the sentence is cut. Edits are located by text (`map_back`). A harm regression from the patch is reported as a hard problem | terra / gemini-4-hydrogen / sonnet | **carry-through** |
 | 10 | judge | **final gate**: qualified judges not of the writer's or the champion's family read both orders until 8 verdicts exist; pass = 6 of 8 (ties count against the new script). On LOCKED the champion registry points at the new script | qualified judges | |
@@ -42,6 +43,13 @@ wording are exempt). Problems the previous pass already had are standing notes, 
 
 **Budget flow.** When a stage finishes, its unspent money rolls into the revision cap (`StoryEngine.roll`: material,
 qualify, architect, moments, draft, table read). Qualification is usually cached, so its cap nearly always rolls.
+
+**Keyed checkpoints.** The rules, material, author-draft and direction checkpoints are keyed by their inputs
+(`01_rules_<hash>`, `02_material_<hash>`, `08_<design>_author_draft_<hash of the brief>`, `14_direct_<hash>`), and the
+fact gate runs in `factcheck/<hash of the text>/`, so a polish round's new text is never gated on the first
+script's claims. Send-back notes (`StoryInputs.notes`, or the "EDITOR NOTES" lines studio.run appends to the brief)
+go into the author brief. `adapter.write_for_room(..., ledger=, notes=)` takes the caller's ledger. The revision
+critics' SHOULD notes lead with `studio.flywheel.notes_for` (judge-mined rules), ahead of the proxy checks.
 
 The run ends with one status: LOCKED (all hard checks pass, fact gate locked, champion beaten), BLOCKED (only the fact
 gate's unreachable sources stand in the way), NEEDS_REPAIR, or BUDGET_EXHAUSTED. Every step is checkpointed under
@@ -110,7 +118,40 @@ limits. `narration_wpm` is now 155, the narrator's measured pace, and every sent
   `script_engine` and was not edited, because another agent has pending edits in runtime.py; update it when that
   file is free.
 - **The final gate** pits the new script against the CURRENT CHAMPION from `gold/champions.json` (default:
-  `--champion`). It needs 6 of 8, and a tie counts against the new script.
+  `--champion`). It needs 6 of 8, and a tie counts against the new script. Reads are dealt round robin, one
+  both-orders pair per eligible judge per round, heaviest first. (Until the overnight fix the dealing gave the two
+  heaviest judges four reads each and cut the list at eight: on ep02 v4.6 Kimi was qualified and eligible and cast
+  none of the eight verdicts.) `per_judge` in `final_gate.json` reports each judge's picks and how many of its
+  both-orders pairs agreed. Every verdict now carries a reason per criterion (`hook_why`, `ending_why`, ...), and
+  `author.consensus_notes` quotes those under each criterion; it used to quote the overall `why` under HOOK.
+
+**Judge calibration (ep02, through `judging.final_gate`, $0.30).** Is Gemini's 8-of-8 preference for the champion
+position bias, length bias or taste?
+- Position: in every v4.1-v4.6 gate Gemini picked the champion in all 4 of its reads, 2 in each order. Fresh,
+  4 reads of v4.6 vs the champion with the order swapped: champion 4 of 4, consistent in both orders.
+- Identity: the same script on both sides (champion vs champion, v4.6 vs v4.6): Gemini 8 of 8 ties, GPT 4 of 4
+  ties. An identical pair is too easy, so a near-identical one: the champion vs the champion with its 13
+  contractions expanded. Gemini and GPT both picked the contracted original in all 8 reads, in both orders,
+  naming the contractions. No position bias; a real, fine-grained taste for spoken register.
+- Length: Gemini preferred the champion (1,482 words) over ours at 2,372 words (v4.2) and at 1,416 (v4.6): no
+  length preference either way.
+- Kimi, the judge the old dealing dropped, on v4.6 vs the champion: champion 3 of 4.
+- On closer pairs GPT and Kimi DO flip with the order (the reworked v4.6 below: each split its both-orders pair),
+  while Gemini never did. The pass rule is unchanged (a flipped pair already gives the new script only 1 of 2);
+  `per_judge` makes the flips visible.
+
+**Measured: hook and ending passes on v4.6 (`--judge-script ... --rework --no-factgate`, Opus as the lead for
+cost, $1.23).** v4.6 as it stood: 4 of 8 under the old dealing (Gemini 0/4, GPT 4/4). With the open pass and the
+ending pass (before the bar existed): **2 of 8** (Gemini 0/4, GPT 1/2, Kimi 1/2); the open alone: **1 of 8**. The
+champion won ENDING in 8 of 8 reads both times. Our in-context round robins picked "More than thirty million
+miles..." over v4.6's open and a literal ending ("The card goes back to American.") over v4.6's closing question,
+and the final gate's judges preferred neither. The judges' per-criterion reasons name what wins: the champion's
+open is a scene at the counter with something missing ("He didn't have a ticket"), and its ending turns the
+opening image onto the viewer's own stake in one concrete line ("That one doesn't need a letter"). Two changes
+came from this: the ending rule now asks for that turn (and a literal last line is penalised), the image rule
+prefers an act or object in a scene to a number; and the champion's paragraph became the bar a splice must beat
+(a round robin among our own versions does not predict the head-to-head). The passes with the bar are not yet
+measured live.
 
 ## Models, cost and caching (`models.py`, `client.py`)
 
@@ -178,6 +219,8 @@ PYTHONPATH=. python -m studio.story run --mode lean \
 
 PYTHONPATH=. python -m studio.story qualify [--full-gold] [--requalify]   # judges vs the gold set
 PYTHONPATH=. python -m studio.story check SCRIPT [--architecture A.json --facts F.md --verified V.md]
+# a saved script through the open and ending splice passes, then the gates (no draft, no revision; no brief needed)
+PYTHONPATH=. python -m studio.story run ... --judge-script state/story/<AuthorScript>.json --rework [--splice N]
 STUDIO_STORY_LLM=replay PYTHONPATH=. python -m studio.story run ... --no-preflight     # rerun from cassettes, free
 ```
 

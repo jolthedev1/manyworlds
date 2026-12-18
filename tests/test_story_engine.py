@@ -634,6 +634,17 @@ def _fake_world():
                     [{"lens": "bad", "text": "It was fraud, plain fraud, from the start.", "probability": 0.5}]}
         if n == "SequenceDraft":
             return open_draft
+        if n == "Splices":
+            if ".open." in agent:
+                return {"candidates": [{"image": "a receipt naming Bag", "paragraphs": [{"link": "OPEN", "sentences": [
+                    sent("The receipt Steven Rothstein got in Dallas named a second passenger: Bag.", ["+L1", "+L2", "P:R1"]).model_dump()]}]}]}
+            return {"candidates": [
+                {"image": "the receipt from Dallas, filed", "paragraphs": [{"link": "BUT", "sentences": [
+                    sent("The letter cut Rothstein off at the gate in two lines.").model_dump(),
+                    sent("Rothstein kept the receipt from the counter in Dallas.").model_dump(),
+                    sent("It still names Bag, in the seat beside Rothstein.").model_dump()]}]},
+                {"image": "the lesson", "paragraphs": [{"link": "BUT", "sentences": [
+                    sent("That's the lesson of forever for Rothstein, and for Rothstein's airline, and Rothstein.").model_dump()]}]}]}
         if n == "Passages":
             return {"passages": [{"kind": "k", "text": f"Rothstein, version {['one', 'two', 'three'][k]}, at the gate.", "notes": ""} for k in range(3)]}
         if n == "WindowRead":
@@ -670,8 +681,12 @@ GATE_EDITS = [
 ]
 
 
-def _engine(tmp_path, ep02_facts, protagonist="Steven Rothstein", champion="The airline sold a pass. It ended.",
-            mode="lean"):
+CHAMP = ("The airline sold a pass to a man in Texas in the eighties, and for a long time nobody at the airline "
+         "thought much about it, because the pass was a small line in a large budget and the man was one customer "
+         "among millions who flew every year.\n\nRothstein, Rothstein, Rothstein at the gate. It ended.")
+
+
+def _engine(tmp_path, ep02_facts, protagonist="Steven Rothstein", champion=CHAMP, mode="lean"):
     from studio.story.pipeline import StoryEngine, StoryInputs
     led = StageLedger(tmp_path / "out" / "costs.jsonl", dict(MODES[mode].caps), MODES[mode].total)
     client = ScriptedLLM(_fake_world(), ledger=led)
@@ -703,18 +718,33 @@ def test_end_to_end_scripted(tmp_path, ep02_facts):
     assert vos[0].startswith("In nineteen eighty-seven Steven Rothstein")  # the locked hook, restored by code
     assert any("home by dinner" in v for v in vos)  # pass 1 was accepted
     assert len(vos) == len({v for v in vos})  # pass 2 repeated a sentence and was rejected
-    assert [p["accepted"] for p in eng.passes] == [True, True, False]
+    assert [p["accepted"] for p in eng.passes] == [True, True, False, True]
+    assert eng.passes[-1]["pass"] == "end.final"
+    # the ending pass: the moral and the closing question were dropped by code; the concrete callback beat the
+    # ending as it stood in context, and the closes it replaced were carried onto it
+    assert vos[-1] == "It still names Bag, in the seat beside Rothstein."
+    assert "somewhere, someone else still holds" not in " ".join(vos)
+    t_end = eng.tourneys["end_final"]
+    assert set(t_end["candidates"]) == {"end.asis", "end.anthropic.0"}  # the other writers' versions: same image
+    assert not any("lesson" in x for x in t_end["candidates"].values())
+    closes = [e.id for x in s.sentences for e in x.loops if e.op == "close"]
+    assert "L1" in closes and "L4" in closes
+    # ...and it did better against the champion's ending than the ending as it stood (the bar)
+    assert t_end["bar"]["winner_vs_bar"] > t_end["bar"]["asis_vs_bar"]
+    # the hook beat the champion's open head to head, so it stayed locked and no open pass ran
+    assert eng.hook_beat_bar is True and not any(c["agent"].startswith("revise.open.") for c in client.calls)
+    assert "BAR" in eng.tourneys["cold_open_bar"]["candidates"]
     assert all(x.visual is not None for x in s.sentences)
     agents = [c["agent"] for c in client.calls]
     # one author: no per-sequence drafting, no sentence repairs, no punch-up, no window rewrites
     assert agents.count("draft.author") == 1
-    assert {a for a in agents if a.startswith("revise.")} == {"revise.p1", "revise.p2"}
+    assert {a for a in agents if a.startswith("revise.") and not a.startswith("revise.end")} == {"revise.p1", "revise.p2"}
     assert not any(a.startswith(("draft.Q", "repair.", "tableread.", "direct.")) for a in agents)
     assert any(a.startswith("critic.audit.p1") for a in agents) and any(a.startswith("critic.p1.final") for a in agents)
     # critics re-run only on a new script: pass 2's notes came from pass 1's accepted script
     assert any(a.startswith("critic.audit.p2") for a in agents)
     assert any(a.startswith("moments.hooks.qwen") for a in agents)
-    assert "hooks" in eng.tourneys and "cold_open" in eng.tourneys and "midpoint" not in eng.tourneys
+    assert "hooks" in eng.tourneys and "cold_open_bar" in eng.tourneys and "midpoint" not in eng.tourneys
     assert not any("fraud" in t for t in eng.tourneys["hooks"]["candidates"].values())  # embargo-breaking hook
     # the fact patch: verified wording substituted; new wording and a hedge became cuts
     final = (out / "final.txt").read_text()
@@ -1107,3 +1137,222 @@ def test_a_shared_dateline_is_not_a_lift_but_a_shared_phrase_is():
     s1 = NS(sentences=[NS(vo="Chicago O'Hare, the thirteenth of December, two thousand eight. A man checks in.")])
     s2 = NS(sentences=[NS(vo="He hadn't bought a ticket in twenty-one years, not one, and nobody asked.")])
     assert lifted(s1, ex) == [] and lifted(s2, ex)
+
+
+# ---------------------------------------------------------------- hooks, endings and the gate (overnight redesign)
+
+def test_final_gate_deals_reads_to_every_eligible_judge_in_both_orders():
+    """The old dealing gave the two heaviest judges four reads each and cut the third judge (ep02 v4.6: Kimi was
+    qualified and eligible and cast none of the eight verdicts)."""
+    def responder(agent, schema, text):
+        a = text.split("=== A ===")[1].split("=== B ===")[0]
+        if ".gemini." in agent:  # a judge that always takes the first script: position, not taste
+            w = "A"
+        else:
+            w = "A" if "NEW" in a else "B"
+        return {"overall": w, "hook": w, "held": w, "character": w, "ending": w, "why": "overall reason",
+                "hook_why": "the open's image", "ending_why": "the last beat"}
+    client = ScriptedLLM(responder)
+    judges = ["openai/gpt-6.2-sol", "google/gemini-4-hydrogen", "moonshotai/kimi-k3.1-pro", "anthropic/claude-sonnet-5.5"]
+    w = {"google/gemini-4-hydrogen": 1.9, "openai/gpt-6.2-sol": 1.6, "moonshotai/kimi-k3.1-pro": 1.6,
+         "anthropic/claude-sonnet-5.5": 2.4}
+    r = J.final_gate(client, J.Candidate("new", "NEW script", "anthropic"), J.Candidate("champion", "old", "anthropic"),
+                     judges, w)
+    by = {}
+    for v in r["verdicts"]:
+        by.setdefault(v["judge"], []).append(v["order"])
+    assert set(by) == {"google/gemini-4-hydrogen", "openai/gpt-6.2-sol", "moonshotai/kimi-k3.1-pro"}  # no sonnet
+    assert all(o.count("new first") == o.count("champion first") for o in by.values())
+    assert len(by["moonshotai/kimi-k3.1-pro"]) == 2 and len(by["google/gemini-4-hydrogen"]) == 4
+    pj = r["per_judge"]
+    assert pj["google/gemini-4-hydrogen"]["consistent_pairs"] == 0 and pj["google/gemini-4-hydrogen"]["pairs"] == 2
+    assert pj["openai/gpt-6.2-sol"]["consistent_pairs"] == pj["openai/gpt-6.2-sol"]["pairs"] == 1
+    assert all(v["hook_why"] == "the open's image" for v in r["verdicts"])
+
+
+def test_consensus_hook_line_quotes_hook_reasons_not_the_overall_why():
+    from studio.story import author as AU
+    vs = [{"order": "a", "overall": "champion", "hook": "champion", "held": "new", "character": "new",
+           "ending": "champion", "why": "the middle drags and the ending lectures",
+           "hook_why": "its ticketless check-in is one plain surprising fact",
+           "ending_why": "its last line lands on the letter"} for _ in range(4)]
+    vs[3]["ending_why"] = ""
+    lines = AU.consensus_notes({"verdicts": vs})
+    hook = next(x for x in lines if "HOOK" in x)
+    end = next(x for x in lines if "ENDING" in x)
+    assert "ticketless" in hook and "middle drags" not in hook
+    assert "lands on the letter" in end and "middle drags" not in end
+    assert hook.count("ticketless") == 1  # repeated reasons are quoted once
+    assert any(x.startswith("CONSENSUS: the champion won OVERALL") and "middle drags" in x for x in lines)
+    # old verdicts with no per-criterion reason: the line says so instead of quoting the overall why
+    old = [{k: v for k, v in x.items() if not k.endswith("_why") or k == "why"} for x in vs]
+    hook_old = next(x for x in AU.consensus_notes({"verdicts": old}) if "HOOK" in x)
+    assert "no reason specific" in hook_old and "middle drags" not in hook_old
+
+
+def test_hook_filters_drop_framing_and_keep_one_concrete_image(ep02_facts, arch):
+    ok = "Steven Rothstein walked up to the counter at O'Hare. He had a pass, and no ticket."
+    assert W.framing_problems(ok) == []
+    assert "framing: the first sentence signposts instead of showing" in W.hook_problems(
+        "The usual version: an airline sold forever and a man flew too much.", arch, ep02_facts)
+    assert "no concrete thing in the first sentence" in W.framing_problems("It was a strange arrangement. He flew.")
+    assert "ends on a rhetorical question" in W.framing_problems("Rothstein paid once at the counter. So who pays now?")
+    # distinct images: v4.6's top two hooks were the same O'Hare dateline from two writers
+    imgs = {"H.qwen.0": "checking in at O'Hare on a lifetime pass", "H.kimi.0": "checks in at O'Hare with a lifetime pass",
+            "H.qwen.1": "three thousand reservations, two thousand cancelled"}
+    assert W.same_image(imgs["H.qwen.0"], imgs["H.kimi.0"]) and not W.same_image(imgs["H.qwen.0"], imgs["H.qwen.1"])
+    assert W.top_distinct(["H.kimi.0", "H.qwen.0", "H.qwen.1"], imgs, 2) == ["H.kimi.0", "H.qwen.1"]
+
+
+def test_ending_filter_wants_a_concrete_callback_not_a_moral_or_question():
+    opening = "Steven Rothstein walked up to the counter at O'Hare without a ticket."
+    good = "The letter is still in the file. Rothstein never used the pass again, at the counter or anywhere."
+    assert W.ending_problems(good, opening, "Steven Rothstein") == []
+    assert "moral or summary" in W.ending_problems("That's the part of a promise you can't see on the receipt.", opening)
+    assert "ends on a question" in W.ending_problems("The counter is still there. So what did the lenders get?", opening)
+    assert "does not pay off the opening image" in W.ending_problems(
+        "American borrowed ten billion dollars against the miles in March.", opening, "Steven Rothstein")
+
+
+def test_champion_bar_and_an_unbeaten_hook_is_not_locked(tmp_path, ep02_facts):
+    """The champion's own opening is the bar in the cold-open round robin: our winner lost to it, so the hook is
+    not locked and the open pass (in context, against the paragraph as it stands) replaces it."""
+    from studio.story.pipeline import bar_beaten, champion_open
+    champ = "\n\n".join(["Rothstein, Rothstein, Rothstein, Rothstein at the counter."] * 3 + ["Later the pass ended."])
+    assert champion_open(champ, 14).count("\n\n") == 1  # cut at a paragraph boundary near our length
+    assert bar_beaten([{"a": "O1", "b": "BAR", "winner": "O1"}, {"a": "BAR", "b": "O1", "winner": "BAR"}], "O1") is False
+    eng, client, _ = _engine(tmp_path, ep02_facts, champion=champ)
+    world = client.responder
+
+    def responder(agent, schema, text):
+        if schema.__name__ == "Splices" and ".open." in agent:
+            return {"candidates": [{"image": "a receipt from Dallas naming Bag", "paragraphs": [{"link": "OPEN", "sentences": [
+                sent("Rothstein's receipt from Dallas named a second passenger, Bag.", ["+L1", "+L2", "P:R1"]).model_dump(),
+                sent("Rothstein paid once for forever, and Rothstein kept the receipt.", ["+L3"]).model_dump(),
+                sent("Rothstein flew on it for twenty-one years.", ["+L4"]).model_dump()]}]}]}
+        return world(agent, schema, text)
+    client.responder = responder
+    r = eng.run()
+    assert r.script is not None, (r.status, r.reasons)
+    assert eng.hook_beat_bar is False
+    assert "BAR" in eng.tourneys["cold_open_bar"]["ranking"][:1]
+    opens = [p for p in eng.passes if p["pass"] == "open.final"]
+    assert opens and opens[0]["accepted"]
+    assert r.script.sentences[0].vo == "Rothstein's receipt from Dallas named a second passenger, Bag."
+    # judged in context: every open version was read with the same next paragraphs after it
+    prompts = [c["prompt"] for c in client.calls if c["agent"].startswith("revise.open_final")]
+    assert prompts and all("the script continues, the same for both" in p for p in prompts)
+    endp = [c["prompt"] for c in client.calls if c["agent"].startswith("revise.end_final")]
+    assert endp and all("(the script opened with)" in p and "(the ending)" in p for p in endp)
+    # the ending round robin's winner did no better against the champion's ending than the ending as it stood:
+    # the bar keeps the ending
+    bar = eng.tourneys["end_final"]["bar"]
+    assert bar["winner_vs_bar"] <= bar["asis_vs_bar"] and not any(p["pass"] == "end.final" for p in eng.passes)
+    assert "did no better against the champion's end" in (tmp_path / "out" / "run_log.md").read_text()
+
+
+def test_a_tournament_cut_short_by_budget_keeps_the_reads_it_paid_for():
+    calls = []
+
+    def responder(agent, schema, text):
+        calls.append(agent)
+        if len(calls) > 3:
+            raise BudgetExceeded("spent")
+        return {"winner": "A"}
+    p = J.Panel(ScriptedLLM(responder), ["openai/gpt-6.2-sol"], workers=1, per_pair=1)
+    a, b, c = (J.Candidate(x, x, "") for x in "abc")
+    with pytest.raises(BudgetExceeded):
+        p.compare_many([(a, b), (a, c), (b, c)], "x")
+    assert len(p.votes) == 3
+
+
+def test_splice_passes_can_be_switched_off(tmp_path, ep02_facts):
+    import dataclasses
+    eng, client, _ = _engine(tmp_path, ep02_facts)
+    eng.mode = dataclasses.replace(eng.mode, splice_per_writer=0)
+    eng.run()
+    assert not any(c["agent"].startswith(("revise.end", "revise.open")) for c in client.calls)
+
+
+def test_judge_script_rework_runs_the_splice_passes_without_a_brief(tmp_path, ep02_facts):
+    eng, client, _ = _engine(tmp_path, ep02_facts)
+    eng.run()
+    saved = tmp_path / "saved.json"
+    saved.write_text(next((tmp_path / "out" / "state" / "story").glob("08_protagonist_author_draft_*.json")).read_text())
+    from studio.story.pipeline import StoryEngine
+    eng2, client2, _ = _engine(tmp_path / "b", ep02_facts)
+    eng2 = StoryEngine(client2, eng2.x, tmp_path / "b" / "out", mode="lean", ledger=eng2.ledger, gate=eng2.gate_fn,
+                       qual_cache=tmp_path / "qual.json", champions=tmp_path / "champions.json",
+                       judge_script=saved, rework=True)
+    r = eng2.run()
+    agents = [c["agent"] for c in client2.calls]
+    assert r.script is not None
+    assert not any(a.startswith(("moments.", "draft.", "revise.p")) for a in agents)
+    assert any(a.startswith("revise.open.rework") for a in agents) and any(a.startswith("revise.end.rework") for a in agents)
+
+
+def test_flywheel_notes_lead_the_should_notes_in_revision_and_polish(tmp_path, ep02_facts, monkeypatch):
+    import studio.flywheel as FW
+    monkeypatch.setattr(FW, "notes_for", lambda text, limit=6: [f"FLYWHEEL ({k}): fix {k}" for k in range(limit)])
+    eng, client, _ = _engine(tmp_path, ep02_facts)
+    eng.run()
+    notes = (tmp_path / "out" / "revision_notes_p1.md").read_text()
+    should = notes.split("SHOULD", 1)[1] if "SHOULD" in notes else notes
+    assert "FLYWHEEL (0)" in should and "FLYWHEEL (3)" in should and "FLYWHEEL (4)" not in should
+    assert should.index("FLYWHEEL (0)") < min((should.index(x) for x in ("loops", "lint") if x in should), default=10**9)
+    from studio.story.pipeline import flywheel_notes
+    monkeypatch.setattr(FW, "notes_for", lambda *a, **k: 1 / 0)
+    assert flywheel_notes("x") == []
+
+
+def test_send_back_notes_reach_the_author_brief_and_checkpoints_follow_their_inputs(tmp_path, ep02_facts):
+    from studio.story.pipeline import send_back_notes
+    eng, client, _ = _engine(tmp_path, ep02_facts)
+    eng.x.notes = ["say the year of the letter"]
+    eng.x.brief = "the angle\n\nEDITOR NOTES (sent back by a later check; fix every one):\n- cut the hedge in P04"
+    assert send_back_notes(eng.x) == ["say the year of the letter", "cut the hedge in P04"]
+    eng.run()
+    brief = (tmp_path / "out" / "author_brief.md").read_text()
+    assert "EDITOR NOTES" in brief and "cut the hedge in P04" in brief and "say the year of the letter" in brief
+    draft_prompt = next(c["prompt"] for c in client.calls if c["agent"] == "draft.author")
+    assert "cut the hedge in P04" in draft_prompt
+    names = {f.name for f in (tmp_path / "out" / "state" / "story").iterdir()}
+    for pre in ("01_rules_", "02_material_", "08_protagonist_author_draft_"):
+        assert any(n.startswith(pre) for n in names), pre
+    # a new brief: the material and the draft are written again, not replayed
+    eng2, client2, _ = _engine(tmp_path, ep02_facts)
+    eng2.x.brief = "another angle"
+    eng2.run()
+    agents2 = [c["agent"] for c in client2.calls]
+    assert "material.mine" in agents2 and "draft.author" in agents2 and "material.rules" not in agents2
+
+
+def test_fact_gate_runs_in_a_directory_keyed_by_the_text(tmp_path, ep02_facts, arch):
+    eng, _, _ = _engine(tmp_path, ep02_facts)
+    eng.arch = arch
+    dirs = []
+    eng.gate_fn = lambda out, sp, dp, e: dirs.append(out) or {"status": "LOCKED", "blockers": [], "edits": []}
+    for text in ("Rothstein paid once.", "Rothstein paid twice.", "Rothstein paid once."):
+        eng.stage_factgate(script([("OPEN", [sent(text)])], arch))
+    assert dirs[0] != dirs[1] and dirs[0] == dirs[2] and dirs[0].parent.name == "factcheck"
+
+
+def test_adapter_uses_the_parent_ledger(tmp_path, monkeypatch):
+    from types import SimpleNamespace as NS
+    from studio.story import adapter
+    import studio.story.pipeline as P
+    seen = {}
+
+    class Eng:
+        def __init__(self, client, inputs, out, **kw):
+            seen["ledger"], seen["notes"] = kw["ledger"], inputs.notes
+
+        def run(self):
+            return NS(script=None)
+    monkeypatch.setattr(P, "StoryEngine", Eng)
+    monkeypatch.setattr("studio.script_engine.runtime.preflight", lambda *a, **k: None)
+    monkeypatch.setattr("studio.story.facts.from_dossier", lambda d: d)
+    parent = StageLedger(tmp_path / "parent.jsonl", {}, 2.0)
+    adapter.write_for_room(NS(id="c", voice_id="v"), NS(angle="a"), NS(title="T", thumbnail_text="", promise=""),
+                           "facts", out=tmp_path, video_id="v1", ledger=parent, notes=["fix P2"])
+    assert seen["ledger"] is parent and seen["notes"] == ["fix P2"]

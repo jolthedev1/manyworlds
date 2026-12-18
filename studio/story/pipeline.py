@@ -74,6 +74,7 @@ class StoryInputs:
     champion: str = ""  # the current champion script's text ('' = none: the gate is skipped and said so)
     champion_family: str = "anthropic"
     video_id: str = ""
+    notes: list[str] = field(default_factory=list)  # send-back notes from a later check: they reach the author brief
 
 
 @dataclass
@@ -90,10 +91,14 @@ class StoryEngine:
     def __init__(self, client, inputs: StoryInputs, out: Path, *, mode: str | Mode = "lean", roles: StoryRoles | None = None,
                  ledger=None, gate: Callable[..., dict] | None = None, qualify_force: bool = False,
                  gold_subset: bool = True, skip_factgate: bool = False, qual_cache: Path | None = None,
-                 champions: Path | None = None, polish: int = 0, judge_script: Path | None = None):
+                 champions: Path | None = None, polish: int = 0, judge_script: Path | None = None,
+                 rework: bool = False):
         self.client, self.x, self.out = client, inputs, Path(out)
         self.polish = polish  # polish rounds after a near-miss at the final gate (polish_round)
         self.judge_script = judge_script  # a saved AuthorScript to gate as it stands (no draft, no revision)
+        self.rework = rework  # with judge_script: run the open and ending splice passes on it before the gates
+        self.hook_image = ""  # the image the winning hook rests on (the ending pays it off)
+        self.hook_beat_bar: bool | None = None  # did the winning cold open beat the champion's open (None: no bar)
         self.mode = MODES[mode] if isinstance(mode, str) else mode
         self.roles = roles or StoryRoles.for_mode(self.mode.name)
         self.ledger = ledger if ledger is not None else client.ledger
@@ -153,13 +158,13 @@ class StoryEngine:
         return J.Panel(self.client, js, self.weights, stage=stage, per_pair=per_pair or self.mode.judges_per_pair)
 
     def tourney(self, name: str, stage: str, cands: list[J.Candidate], criterion: str, context: str = "",
-                kind: str = "swiss") -> list[str]:
+                kind: str = "swiss", per_pair: int | None = None, stash_tag: str = "") -> list[str]:
         """A checkpointed tournament; on a spent budget it ranks on the votes it has (or keeps the input order)."""
         if len(cands) <= 1:
             return [c.id for c in cands]
 
         def run():
-            p = self.panel(stage, set())
+            p = self.panel(stage, set(), per_pair)
             try:
                 r = J.round_robin(p, cands, criterion, context, tag=name) if kind == "rr" else \
                     J.swiss(p, cands, criterion, context, rounds=self.mode.swiss_rounds, tag=name)
@@ -170,8 +175,9 @@ class StoryEngine:
                     return {"ranking": [c.id for c in cands], "strengths": {}, "se": {}, "log": ["no votes (budget)"], "votes": []}
                 ids, bt, se = J._rank(p, cands, p.votes)
                 return {"ranking": ids, "strengths": bt, "se": se, "log": ["partial (budget)"], "votes": [v.__dict__ for v in p.votes]}
-        d = self.stash(f"t_{self.akey()}{name}", run)
+        d = self.stash(f"t_{self.akey()}{name}" + (f"_{stash_tag}" if stash_tag else ""), run)
         self.tourneys[name] = {k: d[k] for k in ("ranking", "strengths", "se", "log")} | {"n_votes": len(d.get("votes", [])),
+                                                                                         "votes": d.get("votes", []),
                                                                                          "candidates": {c.id: c.text[:400] for c in cands}}
         return d["ranking"]
 
@@ -208,14 +214,15 @@ class StoryEngine:
     def stage_rules(self) -> None:
         if not self.fs.raw_verified and not self.fs.raw_fixes and not self.fs.do_not_say:
             return
-        rl = self.ck.step("01_rules", RuleList,
+        rl = self.ck.step(f"01_rules_{self.tag(self.fs.raw_verified, self.fs.raw_fixes, json.dumps(self.fs.do_not_say, default=str))}", RuleList,
                           lambda: check_rules(compile_rules(self.client, self.roles["miner"], self.fs)))
         self.fs.rules = rl.rules
         self.note(f"rules: {len(rl.rules)} hard fact rules, {sum(len(r.forbidden) for r in rl.rules)} regexes")
 
     def stage_material(self) -> None:
         self.gate_carry("research", fs=self.fs)
-        m = self.ck.step("02_material", StoryMaterial, lambda: A.mine(
+        m = self.ck.step(f"02_material_{self.tag(self.fs.prompt_block(), self.x.title, self.x.brief, self.x.protagonist)}",
+                         StoryMaterial, lambda: A.mine(
             self.client, self.roles["miner"], self.fs, title=self.x.title, brief=self.x.brief, protagonist=self.x.protagonist))
         m, dropped = A.clean_material(m, self.fs)
         for d in dropped:
@@ -331,12 +338,18 @@ class StoryEngine:
                 if pr:
                     self.note(f"hook {family(w)}{k} dropped: {pr}")
                     continue
-                cands.append(J.Candidate(f"H.{family(w)}.{k}", h.text, family(w), {"lens": h.lens, "p": h.probability}))
+                img = W.image_key(h.image, h.text)
+                if any(W.same_image(img, c.meta["image"]) for c in cands if c.family == family(w)):
+                    self.note(f"hook {family(w)}{k} dropped: same image as another of its writer's hooks ({img[:60]})")
+                    continue
+                cands.append(J.Candidate(f"H.{family(w)}.{k}", h.text, family(w),
+                                         {"lens": h.lens, "p": h.probability, "image": img, "facts": list(h.facts)}))
         if not cands:
             raise PipelineStop(NEEDS_REPAIR, ["no hook survived the code checks"], "moments")
         ranking = self.tourney("hooks", "moments", cands, CR.HOOK_CRITERION.format(title=self.x.title))
         by = {c.id: c for c in cands}
-        top = [by[i] for i in ranking[:2]]
+        # the cold opens are built on the best hooks on DIFFERENT images (v4.6 expanded two O'Hare datelines)
+        top = [by[i] for i in W.top_distinct(ranking, {c.id: c.meta["image"] for c in cands}, 2)] or [by[ranking[0]]]
         # --- cold opens: the lead expands the top hooks
         opens: dict[str, SequenceDraft] = {}
         per = max(1, m.cold_opens // len(top))
@@ -360,8 +373,23 @@ class StoryEngine:
         keep = {o: d for o, d in opens.items() if len(probs[o]) <= fewest + 1}
         oc = [J.Candidate(o, "\n\n".join(" ".join(s.vo for s in p.sentences) for p in d.paragraphs), self.lead_family)
               for o, d in keep.items()]
-        r = self.tourney("cold_open", "moments", oc, CR.OPEN_CRITERION.format(title=self.x.title), kind="rr")
-        locked_open = keep[r[0]]
+        # the champion's own opening, cut to the same length, is a candidate: the bar our opens must clear. A hook
+        # that cannot beat it is not locked (the revisions and the open pass may replace it). Two judges a pair:
+        # one judge's two reads of one pair (v4.6: 2 votes, strengths +-1.28 with se 1.40) is a coin toss.
+        bar = champion_open(self.x.champion, sum(len(c.text.split()) for c in oc) / len(oc)) if self.x.champion else ""
+        if bar:
+            oc.append(J.Candidate("BAR", bar, self.x.champion_family))
+        r = self.tourney("cold_open_bar" if bar else "cold_open", "moments", oc,
+                         CR.OPEN_CRITERION.format(title=self.x.title), kind="rr", per_pair=max(2, m.judges_per_pair))
+        own = [o for o in r if o != "BAR"]
+        locked_open = keep[own[0]]
+        if bar:
+            t = self.tourneys["cold_open_bar" if bar else "cold_open"]
+            self.hook_beat_bar = bar_beaten(t.get("votes", []), own[0])
+            self.note(f"cold open {own[0]} {'beat' if self.hook_beat_bar else 'did NOT beat'} the champion's open "
+                      f"head to head")
+        win_hook = next((h for h in top if own[0].startswith(f"O.{h.id}.")), by[ranking[0]])
+        self.hook_image = win_hook.meta.get("image", "")
         # --- midpoint and ending passages (the lead writes N versions; the judges pick)
         mid = self._passage_moment("midpoint", CR.MIDPOINT_KINDS, m.midpoints, f"midpoint turn around 50%: {a.midpoint}", pre)
         end = self._passage_moment("ending", CR.ENDING_KINDS, m.endings,
@@ -369,7 +397,10 @@ class StoryEngine:
                                    f"({a.ending_image}) and the series hook ({a.series_hook})", pre)
         # the hook paragraph won two tournaments: it is locked verbatim (restore_hook); only a fact fix may change it
         self.protected = [x.vo.strip() for x in locked_open.paragraphs[0].sentences if x.vo.strip()]
-        return {"open": locked_open, "open_id": r[0], "hook": by[ranking[0]].text, "midpoint": mid, "ending": end}
+        if self.hook_beat_bar is False:
+            self.protected = []
+            self.note("the hook is NOT locked: it lost to the champion's open")
+        return {"open": locked_open, "open_id": own[0], "hook": win_hook.text, "midpoint": mid, "ending": end}
 
     def _passage_moment(self, what: str, kinds: list[str], n: int, where: str, pre: str) -> str:
         if n <= 0:
@@ -392,6 +423,150 @@ class StoryEngine:
         r = self.tourney(what, "moments", cands, CR.MOMENT_CRITERION.format(what=what.upper()),
                          context=f"THE DESIGN\n{A.summary_md(self.arch, full=False)}", kind="swiss" if len(cands) > 4 else "rr")
         return next(c.text for c in cands if c.id == r[0])
+
+    # ------------------------------------------------------------ splice passes: the open and the ending
+
+    def final_passes(self, s: DirectedScriptV4, label: str, force_open: bool = False) -> DirectedScriptV4:
+        """The open pass (unless the locked hook already beat the champion's open) and the ending pass."""
+        try:
+            if force_open or self.hook_beat_bar is not True:
+                s = self.splice_pass(s, "open", label)
+            s = self.splice_pass(s, "end", label)
+        except BudgetExceeded as e:
+            self.note(f"splice passes ({label}) stopped: {e}")
+        return s
+
+    def splice_pass(self, s: DirectedScriptV4, where: str, label: str) -> DirectedScriptV4:
+        """Replace the first paragraph (where="open") or the last (where="end") of a finished script by the winner
+        of a pairwise round robin judged IN CONTEXT (each version is read with the same surrounding paragraphs), with
+        the paragraph as it stands as a candidate: a new version must beat it on merit, and a weak incumbent is
+        never protected by a lock. Writers give sharply different versions, each on one concrete image; code drops
+        framing, morals, closing questions and same-image duplicates. harm.check vets the spliced script."""
+        n = self.mode.splice_per_writer
+        ps = s.paragraphs()
+        if n <= 0 or len(ps) < 4:
+            return s
+        idx = 0 if where == "open" else len(ps) - 1
+        inc_text = " ".join(x.vo for x in ps[idx])
+        opening = " ".join(x.vo for x in ps[0])
+        image = self.hook_image or opening
+        pre = self.prefix(self.arch)
+        said = self.tag(self.said(s))
+        rules = self.tag(CR.IMAGE_RULE if where == "open" else CR.ENDING_RULE)[:6]  # a new rule never replays old answers
+        regions: dict[str, list] = {}
+        cands: list[J.Candidate] = [J.Candidate(f"{where}.asis", inc_text, self.lead_family, {"image": "(as it stands)"})]
+        for w in self.roles.writers(self.mode.hook_writers):
+            try:
+                sp = self.ck.step(f"22_{self.akey()}{where}_{label}_{family(w)}_{said}_{rules}", W.Splices,
+                                  lambda w=w: W.splice_candidates(self.client, w, pre, s, where, n, title=self.x.title,
+                                                                  agent=f"revise.{where}.{label}.{family(w)}",
+                                                                  image_hint=image))
+            except BudgetExceeded as e:
+                self.note(f"{where} pass ({label}): {w} not paid for: {e}")
+                continue
+            except Exception as e:  # noqa: BLE001 - one writer failing is not the pass's failure
+                self.note(f"{where} pass ({label}): {w} failed: {str(e)[:160]}")
+                continue
+            for k, c in enumerate(sp.candidates[:n]):
+                text = " ".join(W.para_text(p) for p in c.paragraphs).strip()
+                if not text:
+                    continue
+                pr = [x for x in W.hook_problems(text, self.arch, self.fs) if x != "too long"] if where == "open" else \
+                    W.ending_problems(text, image, self.x.protagonist) + \
+                    [x for x in W.hook_problems(text, self.arch, self.fs) if x.startswith(("digits", "fact rule", "signature"))]
+                if len(text.split()) > (90 if where == "open" else 150):
+                    pr.append("too long")
+                img = W.image_key(c.image, text)
+                if any(W.same_image(img, o.meta["image"]) for o in cands[1:]):
+                    pr.append("same image as another version")
+                cid = f"{where}.{family(w)}.{k}"
+                if pr:
+                    self.note(f"{where} pass ({label}): {cid} dropped: {pr}")
+                    continue
+                cands.append(J.Candidate(cid, text, family(w), {"image": img}))
+                regions[cid] = c.paragraphs
+        if len(cands) < 2:
+            self.note(f"{where} pass ({label}): no version survived the code checks; the {where} stands")
+            return s
+        # judged in context: the same neighbouring paragraphs around every version
+        if where == "open":
+            after = "\n\n".join(" ".join(x.vo for x in p) for p in ps[1:3])
+            judged = [J.Candidate(c.id, c.text + "\n\n(the script continues, the same for both)\n" + after, c.family)
+                      for c in cands]
+            crit = CR.OPEN_PASS_CRITERION.format(title=self.x.title)
+        else:
+            before = "\n\n".join(" ".join(x.vo for x in p) for p in ps[-3:-1])
+            judged = [J.Candidate(c.id, "(the script opened with)\n" + opening + "\n\n(...)\n\n" + before +
+                                  "\n\n(the ending)\n" + c.text, c.family) for c in cands]
+            crit = CR.ENDING_PASS_CRITERION.format(title=self.x.title)
+        r = self.tourney(f"{where}_{label}", "revise", judged, crit, kind="rr" if len(judged) <= 6 else "swiss",
+                         per_pair=max(2, self.mode.judges_per_pair), stash_tag=self.tag(*[c.text for c in judged]))
+        win = r[0]
+        win_image = next(c.meta["image"] for c in cands if c.id == win)
+        tn = self.tourneys.get(f"{where}_{label}")
+        if tn is not None:  # log the versions themselves, not the shared context around them
+            tn["candidates"] = {c.id: c.text for c in cands}
+            tn["images"] = {c.id: c.meta["image"] for c in cands}
+        if win == f"{where}.asis":
+            self.note(f"{where} pass ({label}): the {where} as it stands won the round robin; kept")
+            return s
+        # the bar: our own round robin does not predict the final gate (ep02: the in-context open and ending
+        # winners lost to the champion as often as the paragraphs they replaced). With a champion, the winner and
+        # the paragraph as it stands each meet the champion's own paragraph, in the same context; the winner goes
+        # in only if it does strictly better against it.
+        if self.x.champion.strip():
+            cps = [p.strip() for p in re.split(r"\n\s*\n", self.x.champion) if p.strip()]
+            bar_txt = cps[0] if where == "open" else cps[-1]
+            jw = {c.id: c for c in judged}
+            bar = J.Candidate("BAR", judged[0].text.replace(cands[0].text, bar_txt, 1), self.x.champion_family)
+            pairs = [(jw[win], bar), (jw[f"{where}.asis"], bar)]
+
+            def bar_run():
+                p = self.panel("revise", set(), max(2, self.mode.judges_per_pair))
+                try:
+                    p.compare_many(pairs, crit, tag=f"{where}_{label}_bar")
+                except BudgetExceeded as e:
+                    self.note(f"{where} pass ({label}): the bar was cut short: {str(e)[:100]}")
+                return [v.__dict__ for v in p.votes]
+            votes = self.stash(f"t_{self.akey()}{where}_{label}_bar_{self.tag(jw[win].text, bar.text, jw[f'{where}.asis'].text)}", bar_run)
+            sw, sa = bar_score(votes, win), bar_score(votes, f"{where}.asis")
+            self.tourneys.setdefault(f"{where}_{label}", {})["bar"] = {"winner": win, "winner_vs_bar": sw, "asis_vs_bar": sa,
+                                                                         "votes": len(votes)}
+            if sw <= sa:
+                self.note(f"{where} pass ({label}): {win} did no better against the champion's {where} than the {where} "
+                          f"as it stands ({sw:+d} vs {sa:+d}); kept")
+                return s
+            self.note(f"{where} pass ({label}): {win} beat the bar ({sw:+d} vs {sa:+d} against the champion's {where})")
+        drafts = D.to_drafts(s)
+        seq, d = drafts[0] if where == "open" else drafts[-1]
+        pi = 0 if where == "open" else len(d.paragraphs) - 1
+        old = d.paragraphs[pi]
+        new = W.carry_events(ps[idx], regions[win])
+        new = [p.model_copy(deep=True) for p in new]
+        new[0].link = "OPEN" if where == "open" else (old.link if old.link != "OPEN" else "THEREFORE")
+        for p in new[1:]:
+            if p.link == "OPEN":
+                p.link = "THEREFORE"
+        d.paragraphs[pi:pi + 1] = new
+        s2 = D.assemble(story_id=self.x.story_id, title=self.x.title, promise=self.arch.promise, arch=self.arch,
+                        drafts=drafts, series=self.x.series)
+        rep, rep2 = self.checks(s), self.checks(s2)
+        keep_protected = self.protected
+        if where == "open":
+            self.protected = []  # the open is being replaced on purpose: the lock must not veto it
+        hm = self.harm(s2, s, self.real_hard(rep2), self.real_hard(rep))
+        self.protected = keep_protected
+        self.passes.append({"pass": f"{where}.{label}", "accepted": hm.ok, "hard": len(rep2.hard), **hm.metrics,
+                            "harm": hm.problems or hm.notes, "addressed": [f"{win}: {win_image}"]})
+        if not hm.ok:
+            self.note(f"{where} pass ({label}): {win} REJECTED by the harm check: {hm.problems}")
+            return s
+        self.note(f"{where} pass ({label}): {win} replaced the {where} ({win_image[:80]})")
+        if where == "open":
+            self.hook_para = D.to_drafts(s2)[0][1].paragraphs[0]
+            self.protected = [x.vo.strip() for x in s2.paragraphs()[0] if x.vo.strip()]
+            self.hook_image = win_image
+        return s2
 
     # ------------------------------------------------------------ budget flow
 
@@ -446,7 +621,8 @@ class StoryEngine:
         self.hook_para = mom["open"].paragraphs[0]
         self.brief_text = AU.brief(self.arch, self.author_moments(mom), title=self.x.title,
                                    protagonist=self.x.protagonist, words=self.x.words, wpm=155,
-                                   material=self.material, max_hedges=self.cfg.max_hedges)
+                                   material=self.material, max_hedges=self.cfg.max_hedges,
+                                   notes=send_back_notes(self.x), hook_locked=bool(self.protected))
         self.apre = self.prefix(self.arch) + "\n\n" + self.brief_text
         (self.out / "author_brief.md").write_text("# Author brief\n\n" + self.brief_text + "\n")
 
@@ -477,7 +653,7 @@ class StoryEngine:
                        allow=self.fs.raw_facts + "\n" + self.fs.raw_verified)
 
     def stage_author_draft(self) -> DirectedScriptV4:
-        out = self.ck.step(f"08_{self.akey()}author_draft", AuthorScript,
+        out = self.ck.step(f"08_{self.akey()}author_draft_{self.tag(self.apre)}", AuthorScript,
                            lambda: AU.draft(self.client, self.lead, self.apre, agent="draft.author"))
         return self.restore_hook(self.assemble(out))
 
@@ -494,7 +670,9 @@ class StoryEngine:
         # are advice: forcing them produced signposting that lost every head-to-head read
         hard = AU.notes_from_checks(rep, s)
         proxy = [x for x, pr in zip(hard, rep.hard) if pr.check in PROXY_CHECKS]
-        n = AU.Notes(must=[x for x in hard if x not in proxy] + [AU.SPOKEN], should=proxy[:6])
+        # the flywheel's mined rules (78% held-out agreement with the judges) lead the SHOULD notes; the old proxy
+        # checks (37% on judged pairs, anti-correlated) follow, so the notes limit cuts them first
+        n = AU.Notes(must=[x for x in hard if x not in proxy] + [AU.SPOKEN], should=flywheel_notes(self.said(s), 4) + proxy[:6])
         try:
             au = self.ck.step(f"19_{self.akey()}audit_p{p}_{self.tag(self.said(s))}", W.Audit, lambda: W.audit(
                 self.client, self.roles["auditor"], self.fs, s, agent=f"critic.audit.p{p}", max_hedges=self.cfg.max_hedges))
@@ -561,7 +739,7 @@ class StoryEngine:
         unlock = bool(n) and lost / n >= 0.75
         notes = AU.Notes(listener=AU.consensus_notes(fg) + AU.notes_from_judge(fg)[0],
                          must=[p.line() for p in rep.hard if p.check not in PROXY_CHECKS] + [AU.SPOKEN],
-                         keep=AU.notes_from_judge(fg)[1])
+                         should=flywheel_notes(self.said(s), 4), keep=AU.notes_from_judge(fg)[1])
         if unlock:
             notes.must.insert(0, f"HOOK: the judges preferred the champion's opening in {lost} of {n} reads. Rewrite "
                                  "the first paragraph: open on the single most surprising concrete fact, in a scene, "
@@ -590,6 +768,8 @@ class StoryEngine:
         self.note(f"polish {k} accepted{' (hook rewritten)' if unlock else ''}: {hm.metrics['words']} words")
         if unlock:
             self.protected = [x.vo.strip() for x in s2.paragraphs()[0] if x.vo.strip()]
+            self.hook_para = D.to_drafts(s2)[0][1].paragraphs[0]
+        s2 = self.final_passes(s2, f"polish{k}", force_open=unlock)
         s2 = safe_display(W.autodirect(C.retime(s2), self.arch))
         pre_gate = self.tag(self.said(s2))
         s2, gate = self.stage_factgate(s2)
@@ -629,7 +809,7 @@ class StoryEngine:
                 self.note(f"direct: {n}")
             return d
         try:
-            d = self.ck.step("14_direct", DirectedScriptV4, run)
+            d = self.ck.step(f"14_direct_{self.tag(self.said(s))}", DirectedScriptV4, run)
         except BudgetExceeded as e:
             self.note(f"direction pass skipped (code defaults): {e}")
             d = W.autodirect(s.model_copy(deep=True), self.arch)
@@ -643,7 +823,9 @@ class StoryEngine:
         if self.skip_factgate:
             return s, {"status": "SKIPPED", "blockers": [], "note": "--no-factgate"}
         sp, dp = D.plain_texts(s)
-        gate_out = self.out / "factcheck"
+        # keyed by the text: studio.factcheck's own checkpoints are named, not keyed, so a polish round's new
+        # script must not be gated on the first script's claims and verdicts
+        gate_out = self.out / "factcheck" / self.tag(sp, dp)
         gate_out.mkdir(parents=True, exist_ok=True)
         try:
             rep = (self.gate_fn or run_factgate)(gate_out, sp, dp, self)
@@ -692,17 +874,23 @@ class StoryEngine:
             self.stage_architect()
             self.roll("architect")
             stage = "moments"
-            self.lend("moments")
-            mom = self.stage_moments()
-            self.roll("moments")
-            self.set_brief(mom)
+            if not (self.judge_script and not self.polish):  # a saved script with no polish needs no brief
+                self.lend("moments")
+                mom = self.stage_moments()
+                self.roll("moments")
+                self.set_brief(mom)
             if self.judge_script:
                 # judge a saved script as it stands: the earlier stages replay from checkpoints (for the design,
-                # the brief and the judges); only the fact gate and the final gate are paid for
+                # the brief and the judges); only the fact gate and the final gate are paid for (and, with
+                # --rework, the open and ending splice passes)
                 stage = "judge"
                 s = self.assemble(AuthorScript.model_validate_json(Path(self.judge_script).read_text()))
                 self.protected = []  # its own opening is what is being judged
                 self.note(f"judging a saved script: {Path(self.judge_script).name} ({len(self.said(s).split())} words)")
+                if self.rework:
+                    stage = "rework"
+                    self.hook_image, self.hook_beat_bar = "", None
+                    s = self.final_passes(s, "rework")
             else:
                 stage = "draft"
                 self.reserve_revisions()
@@ -712,6 +900,8 @@ class StoryEngine:
                 stage = "revise"
                 s = self.stage_revise(s)
                 self.roll("tableread")
+                stage = "splice"
+                s = self.final_passes(s, "final")
             stage = "direct"
             s = self.stage_direct(s) if self.mode.director else safe_display(W.autodirect(C.retime(s), self.arch))
             stage = "factcheck"
@@ -764,6 +954,50 @@ class StoryEngine:
 
 
 # ---------------------------------------------------------------- helpers outside the class
+
+def send_back_notes(x: StoryInputs) -> list[str]:
+    """The send-back's notes: StoryInputs.notes, plus the lines studio.run.story_v4 appends to the brief under
+    "EDITOR NOTES" (they used to reach only the miner, never the author)."""
+    out = list(x.notes)
+    if "EDITOR NOTES" in (x.brief or ""):
+        tail = x.brief.split("EDITOR NOTES", 1)[1].split("\n", 1)[1] if "\n" in x.brief.split("EDITOR NOTES", 1)[1] else ""
+        out += [ln.strip()[2:].strip() for ln in tail.splitlines() if ln.strip().startswith("- ")]
+    return list(dict.fromkeys(n for n in out if n))
+
+
+def flywheel_notes(text: str, limit: int = 4) -> list[str]:
+    """Free craft notes from studio.flywheel's judge-mined rules; none if the flywheel cannot load."""
+    try:
+        from ..flywheel import notes_for
+        return list(notes_for(text, limit=limit))[:limit]
+    except Exception as e:  # noqa: BLE001 - free advice is never worth a failed run
+        log.warning("flywheel notes unavailable: %s", str(e)[:160])
+        return []
+
+
+def champion_open(text: str, target_words: float) -> str:
+    """The champion's opening paragraphs, cut at a paragraph boundary near the length of our cold opens."""
+    out, n = [], 0
+    for p in [p.strip() for p in re.split(r"\n\s*\n", text or "") if p.strip()]:
+        out.append(p)
+        n += len(p.split())
+        if n >= 0.85 * target_words:
+            break
+    return "\n\n".join(out)
+
+
+def bar_score(votes: list[dict], cid: str, bar: str = "BAR") -> int:
+    """`cid`'s head-to-head record against the bar: reads won minus reads lost."""
+    vs = [v for v in votes if {v.get("a"), v.get("b")} == {cid, bar}]
+    return sum(v.get("winner") == cid for v in vs) - sum(v.get("winner") == bar for v in vs)
+
+
+def bar_beaten(votes: list[dict], cid: str, bar: str = "BAR") -> bool:
+    """`cid` beat the bar head to head: more of their direct reads went to it than to the bar (a tie is a loss)."""
+    w = sum(1 for v in votes if {v.get("a"), v.get("b")} == {cid, bar} and v.get("winner") == cid)
+    lo = sum(1 for v in votes if {v.get("a"), v.get("b")} == {cid, bar} and v.get("winner") == bar)
+    return w > lo
+
 
 def gold_subset(gold: list[J.GoldPair]) -> list[J.GoldPair]:
     """A stratified slice that still covers every failure mode once: one degraded twin per mode (rotating the
@@ -943,6 +1177,11 @@ def write_outputs(out: Path, s: DirectedScriptV4, rep: C.Report, gate: dict, fg:
                 continue
             G.append(f"| {v['judge']} | {v['order']} | {v['overall']} | {v['hook']} | {v['held']} | {v['character']} | "
                      f"{v['ending']} | {v['first_exit_new'][:80]} | {v['why'][:120]} |")
+        pj = fg.get("per_judge") or {}
+        if pj:
+            G += ["", "Per judge (a both-orders pair whose two reads disagree was reading position, not the scripts):", ""]
+            G += [f"- {j}: new {d['new']}, champion {d['champion']}, tie {d['tie']}; {d['consistent_pairs']} of "
+                  f"{d['pairs']} both-orders pairs agreed" for j, d in pj.items()]
     (out / "final_gate.md").write_text("\n".join(G) + "\n")
     (out / "fact_gate.json").write_text(json.dumps({k: v for k, v in gate.items() if not k.startswith("final_")}, indent=1, default=str))
     (out / "run_log.md").write_text("# Run log\n\n" + "\n".join(f"- {x}" for x in eng.log) + "\n")

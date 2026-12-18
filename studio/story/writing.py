@@ -16,11 +16,11 @@ from concurrent.futures import ThreadPoolExecutor
 from ..script_engine import text as T
 from ..script_engine.errors import BudgetExceeded
 from . import textkit as K
-from .craft import HOOK_LENSES, WRITER_SYSTEM
+from .craft import ENDING_RULE, FRAMING, HOOK_LENSES, IMAGE_RULE, MORAL, WRITER_SYSTEM
 from .checks import has_topic
 from .facts import FactSheet
-from .schemas import (Architecture, Audit, DirectedScriptV4, Direction, Hooks, Passages,
-                      SentenceEdits, SequenceDraft)
+from .schemas import (Architecture, Audit, DirectedScriptV4, Direction, DParagraph, Hooks, Passages,
+                      SentenceEdits, SequenceDraft, Splices)
 
 log = logging.getLogger("studio.story.writing")
 
@@ -48,9 +48,15 @@ def hooks(client, model: str, n: int, pre: str, *, title: str, thumbnail: str, a
     lenses = "\n".join(f"- {x}" for x in HOOK_LENSES)
     em = "\n".join(f"- not before {T.mmss(e.not_before_s)}: {e.what} (words: {', '.join(e.anchor_terms)})" for e in arch.embargo)
     prompt = f"""Write {n} different OPENINGS (the first 15-20 seconds, at most 55 spoken words each) for the video titled
-"{title}" (thumbnail: {thumbnail or 'none'}). Each pays the title's promise with an image and a dissonant detail and
-ends on a question with an edge. They must be GENUINELY different: different entry points, people, objects, rhythms.
-Use these lenses (one per hook, repeat a lens only with a different angle on it):
+"{title}" (thumbnail: {thumbnail or 'none'}). Each pays the title's promise with ONE concrete image and a dissonant
+detail; the viewer should feel the question without being told there is one. They must be SHARPLY different:
+different images, entry points, people, objects, rhythms.
+
+{IMAGE_RULE}
+
+First list to yourself the ten most surprising concrete things in the fact sheet and the story material (its
+strangest detail, odd exact details, documents, ironies, scenes); then build each opening on a different one.
+Use these lenses (one per hook, repeat a lens only with a different image):
 {lenses}
 
 VERBALIZED SAMPLING: for each hook give `probability`, how likely you would be to write it if asked once (0-1). At
@@ -74,6 +80,7 @@ def hook_problems(text: str, arch: Architecture, fs: FactSheet) -> list[str]:
         out.append("too long")
     if re.search(r"\d", text):
         out.append("digits")
+    out += framing_problems(text)
     for rid, rx in fs.forbidden():
         if rx.search(text):
             out.append(f"fact rule {rid}")
@@ -84,6 +91,46 @@ def hook_problems(text: str, arch: Architecture, fs: FactSheet) -> list[str]:
     return out
 
 
+def framing_problems(text: str) -> list[str]:
+    """An opening that frames instead of showing: a signposting first sentence, no concrete thing in the first
+    sentence, or a closing rhetorical question (the champion's open has none of these)."""
+    out = []
+    ss = K.sentences(text.strip()) or [text.strip()]
+    first = ss[0] if ss else ""
+    if re.search(FRAMING, first.lower().lstrip("\"'\u201c ")):
+        out.append("framing: the first sentence signposts instead of showing")
+    if first and K.concrete_count(first) == 0:
+        out.append("no concrete thing in the first sentence")
+    if text.rstrip().rstrip("\"'\u201d").endswith("?"):
+        out.append("ends on a rhetorical question")
+    return out
+
+
+def same_image(a: str, b: str, thr: float = 0.5) -> bool:
+    """Two candidates rest on the same image when their image phrases (or, without one, their first sentences)
+    share most content words."""
+    wa, wb = K.content_words(a), K.content_words(b)
+    if not wa or not wb:
+        return False
+    return len(wa & wb) / min(len(wa), len(wb)) >= thr
+
+
+def top_distinct(ranking: list[str], image_of: dict[str, str], n: int) -> list[str]:
+    """The best `n` of a ranking with no two on the same image: v4.6's top two hooks were the same O'Hare
+    dateline from two writers, so the cold-open round robin compared one idea with itself."""
+    out: list[str] = []
+    for cid in ranking:
+        if all(not same_image(image_of.get(cid, ""), image_of.get(o, "")) for o in out):
+            out.append(cid)
+        if len(out) == n:
+            break
+    return out
+
+
+def image_key(image: str, text: str) -> str:
+    return image.strip() or (K.sentences(text.strip()) or [text])[0]
+
+
 # ---------------------------------------------------------------- cold opens, midpoints, endings
 
 def cold_open(client, model: str, pre: str, hook: str, *, title: str, arch: Architecture, agent: str) -> SequenceDraft:
@@ -91,12 +138,13 @@ def cold_open(client, model: str, pre: str, hook: str, *, title: str, arch: Arch
     loops90 = [lp for lp in arch.loops if lp.open_s <= 100]
     lp = "\n".join(f"- {x.id} ({x.kind}) \"{x.question}\" opens ~{x.open_s}s" for x in loops90)
     prompt = f"""Write the COLD OPEN of "{title}": the first ~90 seconds (210-250 spoken words), starting from this hook
-(keep its idea and best words; you may tighten it):
+(keep its image, its idea and its best words; you may tighten it; never add framing in front of it):
 
 HOOK: {hook}
 
 It is the start of sequence {q1.id} ("{q1.title}"; beats: {' / '.join(q1.beats)}).
-Questions the design opens in the first ~90 s (open at least four of them, staggered; close at most one, a micro):
+Questions the design opens in the first ~90 s (open at least two of them, staggered, felt through events rather than
+announced; close at most one, a micro):
 {lp}
 Plant the suspense reveals the design plants early (say their anchor words, withhold the explanation).
 Pay the title's promise ({', '.join(arch.promise_terms)}) within the first twenty seconds. Give the viewer a stake
@@ -115,8 +163,8 @@ def open_problems(d: SequenceDraft, arch: Architecture, fs: FactSheet) -> list[s
     ev = [e for p in d.paragraphs for s in p.sentences for e in s.ev]
     opens = sum(e.startswith("+") for e in ev)
     closes = sum(e.startswith("-") for e in ev)
-    if opens < 4:
-        out.append(f"opens {opens} questions (4+)")
+    if opens < 2:
+        out.append(f"opens {opens} questions (2+)")
     if closes > 1:
         out.append(f"closes {closes} questions (at most 1)")
     first = " ".join(text.split()[:55]).lower()
@@ -135,6 +183,77 @@ Each 60-140 spoken words, numbers in words, written to the architecture (its peo
 Return `kind` (which move), `text`, and in `notes` the loop/reveal ids it pays or opens."""
     return client.call(agent=agent, model=model, schema=Passages, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
                        effort="low", max_tokens=8000, temperature=1.0, reserve=0.04)
+
+
+# ---------------------------------------------------------------- splice passes (open / ending of a finished script)
+
+def para_text(p) -> str:
+    return " ".join((x.vo if hasattr(x, "vo") else str(x)) for x in (p.sentences if hasattr(p, "sentences") else p))
+
+
+def splice_candidates(client, model: str, pre: str, s: DirectedScriptV4, where: str, n: int, *, title: str,
+                      agent: str, image_hint: str = "") -> Splices:
+    """`n` sharply different replacements for the first paragraph ("open") or the last paragraph ("end") of a
+    finished script, each on one concrete image; written in context (the writer sees what surrounds the region)."""
+    ps = s.paragraphs()
+    body = "\n\n".join(f"[P{k + 1}] " + " ".join(x.vo for x in p) for k, p in enumerate(ps))
+    if where == "open":
+        task = f"""Write {n} sharply different versions of the FIRST PARAGRAPH [P1] of this finished script for "{title}"
+(the first 15-25 seconds, 35-70 spoken words). Each must hand over cleanly to [P2] exactly as it stands (same facts
+still to come, no repetition of what [P2] says next). Pay the title's promise in it.
+
+{IMAGE_RULE}"""
+    else:
+        task = f"""Write {n} sharply different versions of the LAST PARAGRAPH [P{len(ps)}] of this finished script for
+"{title}" (40-120 spoken words). Each follows [P{len(ps) - 1}] exactly as it stands. The opening image is: {image_hint or 'the first paragraph'}.
+
+{ENDING_RULE}
+Each version takes a DIFFERENT concrete beat to land on (name it in `image`)."""
+    prompt = f"""THE SCRIPT AS IT STANDS (paragraphs numbered)
+{body}
+
+{task}
+
+Labels: give every sentence its fact ids (f) and loop/reveal events (ev) with the architecture's ids; the paragraph
+link is {'OPEN' if where == 'open' else 'BUT or THEREFORE'}. Numbers in words, no digits. Only the fact sheet's facts."""
+    return client.call(agent=agent, model=model, schema=Splices, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
+                       effort="low", max_tokens=9000, temperature=1.0, reserve=0.03)
+
+
+def ending_problems(text: str, opening: str, protagonist: str = "") -> list[str]:
+    """An ending that sums up instead of landing: a moral or lesson, a closing question, a last sentence with no
+    concrete thing in it, or no word of the opening's image coming back."""
+    out = []
+    ss = K.sentences(text.strip()) or [text.strip()]
+    last = ss[-1] if ss else ""
+    if re.search(MORAL, text.lower()):
+        out.append("moral or summary")
+    if text.rstrip().rstrip("\"'\u201d").endswith("?"):
+        out.append("ends on a question")
+    if last and K.concrete_count(last) == 0 and not K.figures(last):
+        out.append("the last sentence has no concrete thing in it")
+    names = K.content_words(protagonist)
+    if opening and not ((K.content_words(text) & K.content_words(opening)) - names):
+        out.append("does not pay off the opening image")
+    return out
+
+
+def carry_events(old: list, new: list[DParagraph]) -> list[DParagraph]:
+    """Closes and payoffs the replaced paragraphs carried ("-L1", "R:R2") and the new version lacks go onto its
+    first sentence, so the loop ledger never loses a payoff silently; opens and re-arms are not carried."""
+    have = {e for p in new for x in p.sentences for e in x.ev}
+    need = []
+    for x in old:
+        for lp in getattr(x, "loops", []):
+            if lp.op == "close" and f"-{lp.id}" not in have:
+                need.append(f"-{lp.id}")
+        for r in getattr(x, "reveals", []):
+            if r.startswith("R:") and r not in have:
+                need.append(r)
+    if need and new and new[0].sentences:
+        new = [p.model_copy(deep=True) for p in new]
+        new[0].sentences[0].ev = list(dict.fromkeys(list(new[0].sentences[0].ev) + need))
+    return new
 
 
 # ---------------------------------------------------------------- sentence edits (the fact patch only)

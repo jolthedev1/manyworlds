@@ -232,6 +232,9 @@ class ArchitectureSet(BaseModel):
 
 class Hook(BaseModel):
     lens: str
+    image: str = Field("", description="the ONE concrete, specific, surprising image or fact from the research this "
+                                       "opening rests on, in at most twelve words (an object, a sum, an act, a line)")
+    facts: list[str] = Field(default_factory=list, description="the fact or material ids the image comes from")
     text: str = Field(description="the first 15-20 seconds, spoken, numbers in words, at most 55 words")
     probability: float = Field(description="how likely you'd be to write this one (0-1); verbalized sampling")
 
@@ -248,6 +251,7 @@ class Passage(BaseModel):
 
 class Passages(BaseModel):
     passages: list[Passage]
+
 
 
 # ---------------------------------------------------------------- S4 drafting (author self-labels)
@@ -274,6 +278,16 @@ class SequenceDraft(BaseModel):
     paragraphs: list[DParagraph]
     value_shift: str = Field(description="charge in -> charge out, in words")
     notes: str = ""
+
+
+class Splice(BaseModel):
+    """A replacement for one region of a finished script (its opening paragraph or its ending), self-labelled."""
+    image: str = Field(description="the ONE concrete image or fact this version rests on (at most twelve words)")
+    paragraphs: list[DParagraph]
+
+
+class Splices(BaseModel):
+    candidates: list[Splice]
 
 
 class AuthorSequence(BaseModel):
@@ -314,10 +328,14 @@ class ScriptPick(BaseModel):
     hook: Literal["A", "B", "tie"] = Field(description="which first 30 seconds holds you harder")
     held: Literal["A", "B", "tie"] = Field(description="which kept a question pending the whole way")
     character: Literal["A", "B", "tie"] = Field(description="which made you care about a person")
-    ending: Literal["A", "B", "tie"]
+    ending: Literal["A", "B", "tie"] = Field(description="which last thirty seconds lands harder")
     first_exit_a: str = Field("", description="the first line where you'd leave A, and why (short)")
     first_exit_b: str = ""
-    why: str = Field("", description="at most 40 words")
+    why: str = Field("", description="overall, at most 40 words")
+    hook_why: str = Field("", description="why that opening won, about the openings only (at most 20 words)")
+    held_why: str = Field("", description="why on held, at most 20 words")
+    character_why: str = Field("", description="why on character, at most 20 words")
+    ending_why: str = Field("", description="why that ending won, about the endings only (at most 20 words)")
 
 
 # ---------------------------------------------------------------- S10 directed script

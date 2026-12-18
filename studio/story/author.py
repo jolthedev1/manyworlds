@@ -83,7 +83,7 @@ def curiosity_map(arch: Architecture) -> str:
 
 
 def brief(arch: Architecture, mom: Moments, *, title: str, protagonist: str, words: tuple[int, int], wpm: int,
-          material=None, max_hedges: int = 2) -> str:
+          material=None, max_hedges: int = 2, notes: list[str] | None = None, hook_locked: bool = True) -> str:
     """Everything the author needs, in one document. It is part of the cached prefix of every author call."""
     lo, hi = words
     seqs = "\n".join(
@@ -100,7 +100,9 @@ def brief(arch: Architecture, mom: Moments, *, title: str, protagonist: str, wor
         "record; explanation comes after the action and stays short. At least a third of the runtime is in scene.\n"
         + scene_plan(arch, material),
         "THE CURIOSITY MAP\n" + curiosity_map(arch),
-        "THE HOOK (won the hook tournament): it is your first paragraph, WORD FOR WORD.\n" + mom.hook,
+        ("THE HOOK (won the hook tournament): it is your first paragraph, WORD FOR WORD.\n" if hook_locked else
+         "THE HOOK (won our hook tournament but lost to the champion's opening: keep its image, write it better; "
+         "open on the single most surprising concrete thing, in a scene, in the fewest words).\n") + mom.hook,
         "THE COLD OPEN (won the cold-open tournament): after the hook, adapt the rest of it in your own voice; keep "
         "what made it win (the questions it opens, the plant it parks).\n" + mom.cold_open,
     ]
@@ -110,13 +112,17 @@ def brief(arch: Architecture, mom: Moments, *, title: str, protagonist: str, wor
     if mom.ending:
         parts.append("THE ENDING (won its tournament): land on it; adapt it in your own voice so it pays what came "
                      "before.\n" + mom.ending)
+    if notes:
+        parts.append("EDITOR NOTES (sent back by a later check on an earlier script: every one must be fixed in "
+                     "this one)\n" + "\n".join(f"- {n}" for n in notes))
     parts += [
         EX.craft_block(),
         EX.exemplar_block(),
         f"RULES CODE WILL CHECK: at most {max_hedges} hedges in the whole script (zero is better); at most three "
         "spoken figures in twenty seconds, and every headline figure gets a body; the protagonist present at least "
         "every sixty seconds; never twenty seconds with no question open, never more than four questions active at "
-        "once; every plant says its anchor word; no sentence repeated; the hook paragraph exactly as given.",
+        "once; every plant says its anchor word; no sentence repeated"
+        + ("; the hook paragraph exactly as given." if hook_locked else "."),
     ]
     return "\n\n".join(p for p in parts if p)
 
@@ -259,15 +265,23 @@ def judge_tally(fg: dict) -> dict[str, tuple[int, int]]:
 
 def consensus_notes(fg: dict, *, quorum: float = 0.6) -> list[str]:
     """What the judges agree on, most-lost criterion first: a near-miss is fixed by the points every read repeats,
-    not by the longest list. Each line carries the tally and up to three of the judges' own words."""
+    not by the longest list. Each line carries the tally and up to three of the judges' own words ON THAT
+    CRITERION (`hook_why`, `ending_why`, ...). The overall `why` is never quoted under a criterion: it used to be,
+    so the HOOK line carried reasons about the middle and the ending, and the author fixed the wrong thing."""
     vs = [v for v in fg.get("verdicts", []) if "error" not in v]
     tally, out = judge_tally(fg), []
     for c in sorted(CRITERIA, key=lambda c: -tally[c][0]):
         lost, n = tally[c]
         if n and lost / n >= quorum:
-            why = [v.get("why", "")[:200] for v in vs if v.get(c) == "champion" and v.get("why")][:3]
-            out.append(f"CONSENSUS: the champion won {c.upper()} in {lost} of {n} reads. Fix this first. Judges: "
-                       + " | ".join(why))
+            why = list(dict.fromkeys(v[f"{c}_why"][:200] for v in vs
+                                     if v.get(c) == "champion" and (v.get(f"{c}_why") or "").strip()))[:3]
+            out.append(f"CONSENSUS: the champion won {c.upper()} in {lost} of {n} reads. Fix this first. "
+                       + ("Judges on the " + c + ": " + " | ".join(why) if why else
+                          "(the judges gave no reason specific to this criterion)"))
+    lost, n = tally["overall"]
+    ov = list(dict.fromkeys(v["why"][:200] for v in vs if v.get("overall") == "champion" and v.get("why")))[:3]
+    if n and lost / n >= quorum and ov:
+        out.append(f"CONSENSUS: the champion won OVERALL in {lost} of {n} reads. Judges overall: " + " | ".join(ov))
     exits: dict[str, int] = {}
     for v in vs:
         if v.get("first_exit_new"):

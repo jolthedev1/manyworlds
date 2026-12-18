@@ -14,7 +14,10 @@ import os
 from pathlib import Path
 
 
-def write_for_room(bible, idea, concept, dossier, *, out: Path, video_id: str, mode: str | None = None):
+def write_for_room(bible, idea, concept, dossier, *, out: Path, video_id: str, mode: str | None = None,
+                   ledger=None, notes: list[str] | None = None):
+    """`ledger`: the caller's ledger (its caps and spend bound the engine); default: a fresh one at the mode's caps.
+    `notes`: send-back notes from a later check; they reach the author brief."""
     from ..script_engine.runtime import StageLedger, preflight
     from . import facts as F
     from .client import make_client
@@ -25,13 +28,15 @@ def write_for_room(bible, idea, concept, dossier, *, out: Path, video_id: str, m
     m = MODES[mode]
     sdir = Path(out) / "videos" / video_id / "story_v4"
     sdir.mkdir(parents=True, exist_ok=True)
-    ledger = StageLedger(sdir / "costs.jsonl", dict(m.caps), m.total)
+    if ledger is None:
+        ledger = StageLedger(sdir / "costs.jsonl", dict(m.caps), m.total)
     preflight(sdir, ledger, stage="story")
     roles = StoryRoles.for_mode(mode)
     fs = F.from_dossier(dossier)
     inputs = StoryInputs(story_id=video_id, title=concept.title, facts=fs, thumbnail=concept.thumbnail_text,
                          promise=concept.promise, brief=getattr(idea, "angle", "") or getattr(idea, "premise", "") or "",
-                         protagonist=getattr(idea, "protagonist", "") or "", video_id=video_id)
+                         protagonist=getattr(idea, "protagonist", "") or "", video_id=video_id,
+                         notes=list(notes or []))
     r = StoryEngine(make_client(ledger, sdir, roles), inputs, sdir, mode=m, roles=roles, ledger=ledger).run()
     if r.script is None:
         return None, r
