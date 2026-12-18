@@ -135,6 +135,19 @@ def test_state_machine_send_back_caps(conn, store):
     assert sm.state("v1")["status"] == "escalated"
 
 
+def test_state_machine_start_is_idempotent_and_never_escalates(conn, store):
+    sm = VideoStateMachine(conn, store)
+    assert sm.start("v1", "c", Stage.voice) is False
+    sm.advance("v1", Stage.voice)
+    store.put("v1", "shot_list", make_shotlist(), created_by="t")
+    for _ in range(5):  # reruns are not QC send-backs: no cap, no escalation
+        assert sm.start("v1", "c", Stage.voice) is True
+    st = sm.state("v1")
+    assert st["stage"] == Stage.voice and st["status"] == "ready"
+    assert store.latest_version("v1", "shot_list") is None
+    assert [e["event"] for e in st["history"]].count("restarted") == 5
+
+
 def test_router_downgrades_i2v_and_keeps_real_entities_licensed():
     sl = ShotList.model_validate({
         "video_id": "v1", "channel": "c", "vo": {"file": "a", "alignment": "b"},

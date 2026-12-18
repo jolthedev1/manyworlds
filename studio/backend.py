@@ -171,10 +171,7 @@ def run(fixture: Path, bible_path: Path, out: Path, *, budget_usd: float = 25.0,
     script = DirectedScript.model_validate_json((fixture / "directed_script.json").read_text())
     vid = script.video_id
     work = out / "videos" / vid / "work"
-    try:
-        sm.create(vid, bible.id, start=Stage.voice)
-    except Exception:  # noqa: BLE001 - rerun of an existing video: start the voice stage again
-        sm.send_back(vid, Stage.voice, "re-run", by="backend")
+    sm.start(vid, bible.id, Stage.voice, by="backend")  # a rerun starts the voice stage again
     store.put(vid, "channel_bible", bible, created_by="fixture")
     store.put(vid, "directed_script", script, created_by="fixture")
 

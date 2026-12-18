@@ -46,8 +46,9 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     conn = connect(out / "studio.db")
     store, scores = ArtifactStore(conn, out), ScoreLog(conn)
     sm = VideoStateMachine(conn, store)
-    sm.create(video_id, bible.id)
     res = RoomResult(video_id, None)
+    if sm.start(video_id, bible.id, Stage.idea, by="writers_room"):  # a rerun starts the room again
+        res.log.append("rerun: earlier artifacts superseded")
 
     ideas = creative.ideate(llm, bible, opportunities, list(past_titles))
     idea = pick_idea(ideas)

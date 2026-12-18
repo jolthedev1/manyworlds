@@ -52,6 +52,22 @@ class VideoStateMachine:
             (video_id, channel, start.value, "ready", json.dumps([_event("created", start)])),
         )
 
+    def exists(self, video_id: str) -> bool:
+        return self.conn.execute("SELECT 1 FROM videos WHERE video_id=?", (video_id,)).fetchone() is not None
+
+    def start(self, video_id: str, channel: str, start: Stage = Stage.idea, *, by: str = "rerun") -> bool:
+        """Create the video at `start`, or, on a rerun, move it back to `start` and supersede the artifacts of
+        `start` and every later stage. Idempotent: a rerun is not a QC send-back, so it never counts toward
+        MAX_SEND_BACKS_PER_STAGE. Returns True when the video already existed."""
+        if not self.exists(video_id):
+            self.create(video_id, channel, start)
+            return False
+        st = self.state(video_id)
+        kinds = [k for s in STAGE_ORDER[STAGE_ORDER.index(start):] for k in STAGE_ARTIFACTS[s]]
+        self.store.supersede(video_id, kinds)
+        self._save(video_id, start.value, "ready", st["history"] + [_event("restarted", start, by=by)])
+        return True
+
     def state(self, video_id: str) -> dict:
         row = self.conn.execute("SELECT * FROM videos WHERE video_id=?", (video_id,)).fetchone()
         if row is None:

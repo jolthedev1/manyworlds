@@ -71,6 +71,13 @@ def test_room_produces_directed_script_with_cues(tmp_path):
     assert any("e2 dropped" in m for m in r.log)  # invented headline text never reaches the video
 
 
+def test_room_rerun_in_the_same_folder_starts_again(tmp_path):
+    first = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
+    again = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
+    assert first.stopped_at is None and again.stopped_at is None
+    assert again.script.plain_text() == first.script.plain_text() and "rerun" in again.log[0]
+
+
 def test_room_revises_after_failed_fact_check(tmp_path):
     llm = fake(False)
     r = writers_room.run(llm, BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
