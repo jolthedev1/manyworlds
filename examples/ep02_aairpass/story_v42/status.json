@@ -1,0 +1,204 @@
+{
+ "status": "NEEDS_REPAIR",
+ "reasons": [
+  "23 hard check failures remain (check_report.md)",
+  "did not beat the champion: 0 of 8 ()"
+ ],
+ "stage": "final",
+ "meaning": "a check found a defect that is still in the script (or the angle, or the facts)",
+ "mode": "lean",
+ "preflight": {
+  "time": "2026-12-18T06:34:46Z",
+  "stage": "story",
+  "need": 4.5,
+  "errors": [],
+  "ok": true
+ },
+ "spend": {
+  "architect": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "critic": {
+   "spent": 0.1031,
+   "cap": 0.45
+  },
+  "draft": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "factcheck": {
+   "spent": 0.0541,
+   "cap": 0.55
+  },
+  "judge": {
+   "spent": 0.1065,
+   "cap": 0.3
+  },
+  "material": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "moments": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "qualify": {
+   "spent": 0,
+   "cap": 0.0
+  },
+  "revise": {
+   "spent": 2.279,
+   "cap": 4.7547
+  },
+  "total": {
+   "spent": 2.5428,
+   "cap": 4.5
+  }
+ },
+ "final_gate": {
+  "pass": false,
+  "wins": 0,
+  "valid": 8,
+  "need": "6/8",
+  "weighted_margin": -14.221,
+  "criteria": {
+   "overall": {
+    "new": 0,
+    "champion": 8,
+    "tie": 0
+   },
+   "hook": {
+    "new": 1,
+    "champion": 7,
+    "tie": 0
+   },
+   "held": {
+    "new": 4,
+    "champion": 4,
+    "tie": 0
+   },
+   "character": {
+    "new": 5,
+    "champion": 2,
+    "tie": 1
+   },
+   "ending": {
+    "new": 0,
+    "champion": 8,
+    "tie": 0
+   }
+  },
+  "verdicts": [
+   {
+    "judge": "google/gemini-4-hydrogen",
+    "tag": "gemini.0.ab",
+    "order": "new first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "champion",
+    "character": "tie",
+    "ending": "champion",
+    "first_exit_new": "The 'Hold on to that number' and 'Park the second one' signposting in the opening minutes feels like a narrator stalling instead of just telling the story.",
+    "first_exit_champion": "The brief textbook aside on 'adverse selection' dips into lecture mode, though it recovers quickly.",
+    "why": "B is tighter, funnier, and hits harder when heard aloud. A has great prose, but its constant 'wait for it' signposting slows the momentum, while B lands the ending with a killer final line."
+   },
+   {
+    "judge": "google/gemini-4-hydrogen",
+    "tag": "gemini.0.ba",
+    "order": "champion first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "champion",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "Early signposting like 'Hold on to that number' and 'Park the second one' makes it feel like a lecture outline.",
+    "first_exit_champion": "The 'adverse selection' paragraph feels slightly textbooky compared to the rest of the narration.",
+    "why": "A is tighter, funnier, and far more natural to hear aloud. It lets specific details do the work without over-signposting, and its final line lands with a much sharper sting than B's rhetorical questions."
+   },
+   {
+    "judge": "google/gemini-4-hydrogen",
+    "tag": "gemini.1.ab",
+    "order": "new first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "champion",
+    "character": "champion",
+    "ending": "champion",
+    "first_exit_new": "The meta-signposting ('Park the second one; it comes back at the very end') feels clunky, and the late bankruptcy/SEC filing section slows momentum.",
+    "first_exit_champion": "The brief aside on the bankruptcy settlement ('the record I've seen doesn't say') feels slightly abrupt, though it passes quickly.",
+    "why": "B is tighter, more conversational, and lands with a sharper, viewer-directed ending. A is well-written but occasionally over-signposts and meanders at the close."
+   },
+   {
+    "judge": "google/gemini-4-hydrogen",
+    "tag": "gemini.1.ba",
+    "order": "champion first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "champion",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "'Park the second one; it comes back at the very end.' The repeated meta-signposting stalls the narrative momentum.",
+    "first_exit_champion": "The transition to bankruptcy ('That November, American's parent company filed for bankruptcy...') feels slightly abrupt before pivoting to AAdvantage.",
+    "why": "A is tighter, sharper, and respects the viewer's time, landing a much punchier ending. B has great extra detail and character texture, but constant signposting and extra length dilute the tension."
+   },
+   {
+    "judge": "openai/gpt-6.2-sol",
+    "tag": "gpt.0.ab",
+    "order": "new first",
+    "overall": "champion",
+    "hook": "new",
+    "held": "new",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "\u201cRothstein has lost his contract claim, but the case is not finished\u201d \u2014 the central question is answered, and the counterclaims feel like paperwork.",
+    "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d \u2014 the label stalls a point I already understood.",
+    "why": "A gets to the revocation faster, keeps the clause in suspense, and gives Vroom a life beyond his mileage. B earns the overall pick for its pacing and its last line: the letter becomes a warning for anyone holding miles."
+   },
+   {
+    "judge": "openai/gpt-6.2-sol",
+    "tag": "gpt.0.ba",
+    "order": "champion first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "new",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "\u201cThat is the first sentence of what Crandall said, and there is a second.\u201d The narrator stalls for a quote instead of letting me meet Rothstein.",
+    "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d The point has landed; I\u2019m waiting to get back to Rothstein.",
+    "why": "B keeps the contract question alive longer and makes Vroom a father, not just a mileage total. But A\u2019s no-ticket opening grabs faster, and its final line makes the stakes personal without opening another investigation."
+   },
+   {
+    "judge": "openai/gpt-6.2-sol",
+    "tag": "gpt.1.ab",
+    "order": "new first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "new",
+    "character": "champion",
+    "ending": "champion",
+    "first_exit_new": "\u201cThat is the first sentence of what Crandall said, and there is a second.\u201d Another instruction to wait when the quote itself would earn my attention.",
+    "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d The label repeats a point I already got and delays meeting Rothstein.",
+    "why": "A keeps the contract mystery alive longer. B makes Rothstein easier to picture\u2014the ninety-three cents, the London habit\u2014and brings the story back to the check-in counter. \u201cThat one doesn't need a letter\u201d lands without opening another argument."
+   },
+   {
+    "judge": "openai/gpt-6.2-sol",
+    "tag": "gpt.1.ba",
+    "order": "champion first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "new",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "\u201cRothstein has lost his contract claim, but the case is not finished.\u201d The central question is settled, and the counterclaims feel like a procedural detour.",
+    "first_exit_champion": "\u201cBy nineteen ninety-three, the prime rate was down to six percent.\u201d The second interest calculation stalls the return to Rothstein.",
+    "why": "A makes twenty-one years without buying a ticket an instant hook and turns the letter into a knockout last line. B better sustains the clause mystery and humanizes Vroom with his son\u2019s games, but keeps explaining after the payoff."
+   }
+  ],
+  "judges": [
+   "google/gemini-4-hydrogen",
+   "openai/gpt-6.2-sol",
+   "moonshotai/kimi-k3.1-pro"
+  ]
+ }
+}

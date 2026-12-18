@@ -1,0 +1,22 @@
+# Run log
+
+- carry-through ok at research
+- rules: 26 hard fact rules, 48 regexes
+- carry-through ok at research
+- carry-through ok at material
+- budget: $0.06 unspent in material rolls into revision (now $2.86)
+- qualified judges: ['openai/gpt-6.2-sol', 'google/gemini-4-hydrogen', 'moonshotai/kimi-k3.1-pro', 'anthropic/claude-sonnet-5.5']
+- budget: $0.18 unspent in qualify rolls into revision (now $3.03)
+- budget: revision lends $0.44 to architect (now $1.00; revision keeps $2.60)
+- architecture: protagonist (remaining code problems: ['target_words 1900 outside 1300-1700'])
+- carry-through ok at architecture
+- budget: $1.00 unspent in architect rolls into revision (now $3.59)
+- budget: revision lends $1.00 to moments (now $1.24; revision keeps $2.60)
+- hook qwen3 dropped: ['fact rule H2']
+- budget: $1.24 unspent in moments rolls into revision (now $3.84)
+- budget: $3.84 reserved for revision (two passes need $2.50)
+- carry-through ok at draft
+- budget: $0.91 unspent in draft rolls into revision (now $4.75)
+- revision pass 1 REJECTED: ['hard checks: 1 -> 6 problems']
+- revision pass 2 REJECTED: ['hard checks: 1 -> 6 problems']
+- carry-through ok at final

@@ -1,0 +1,204 @@
+{
+ "status": "NEEDS_REPAIR",
+ "reasons": [
+  "1 hard check failures remain (check_report.md)",
+  "did not beat the champion: 0 of 8 ()"
+ ],
+ "stage": "final",
+ "meaning": "a check found a defect that is still in the script (or the angle, or the facts)",
+ "mode": "lean",
+ "preflight": {
+  "time": "2026-12-18T06:06:03Z",
+  "stage": "story",
+  "need": 6.3901,
+  "errors": [],
+  "ok": true
+ },
+ "spend": {
+  "architect": {
+   "spent": 0.6834,
+   "cap": 0.6834
+  },
+  "critic": {
+   "spent": 0.1205,
+   "cap": 0.1267
+  },
+  "draft": {
+   "spent": 2.1303,
+   "cap": 2.1303
+  },
+  "factcheck": {
+   "spent": 0.094,
+   "cap": 0.665
+  },
+  "judge": {
+   "spent": 0.1221,
+   "cap": 0.285
+  },
+  "material": {
+   "spent": 0.0502,
+   "cap": 0.0502
+  },
+  "moments": {
+   "spent": 0.9772,
+   "cap": 0.9772
+  },
+  "qualify": {
+   "spent": 0.3158,
+   "cap": 0.3158
+  },
+  "revise": {
+   "spent": 3.1476,
+   "cap": 4.7082
+  },
+  "total": {
+   "spent": 7.6412,
+   "cap": 9.5
+  }
+ },
+ "final_gate": {
+  "pass": false,
+  "wins": 0,
+  "valid": 8,
+  "need": "6/8",
+  "weighted_margin": -14.221,
+  "criteria": {
+   "overall": {
+    "new": 0,
+    "champion": 8,
+    "tie": 0
+   },
+   "hook": {
+    "new": 1,
+    "champion": 7,
+    "tie": 0
+   },
+   "held": {
+    "new": 5,
+    "champion": 3,
+    "tie": 0
+   },
+   "character": {
+    "new": 4,
+    "champion": 4,
+    "tie": 0
+   },
+   "ending": {
+    "new": 0,
+    "champion": 8,
+    "tie": 0
+   }
+  },
+  "verdicts": [
+   {
+    "judge": "google/gemini-4-hydrogen",
+    "tag": "gemini.0.ab",
+    "order": "new first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "champion",
+    "character": "champion",
+    "ending": "champion",
+    "first_exit_new": "Crandall had more to say about how that turned out. First, the customer he actually got. \u2014 clunky, essay-like signposting that stalls momentum.",
+    "first_exit_champion": "The case closed in twenty twelve, and what, if anything, changed hands, the record I've seen doesn't say. \u2014 a flat, hedging line that momentarily drops the narrative authority.",
+    "why": "B is tighter, more conversational for a 155 wpm read, and uses sharper metaphors like the no-interest loan. Its ending lands much harder by tying the contract lesson directly to the viewer's own frequent flyer miles."
+   },
+   {
+    "judge": "google/gemini-4-hydrogen",
+    "tag": "gemini.0.ba",
+    "order": "champion first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "champion",
+    "character": "champion",
+    "ending": "champion",
+    "first_exit_new": "Around the middle, the constant signposting ('We know now which letter is coming... We still have not read the paragraph') and clunky phrasing ('Give that rate a body') start to drag.",
+    "first_exit_champion": "The transition back to 1981 for AAdvantage near the end feels slightly abrupt, though it was foreshadowed.",
+    "why": "A is sharper, wittier, and better paced for listening. It lets the details land without over-explaining, and its ending hits the viewer directly instead of drifting into abstract finance."
+   },
+   {
+    "judge": "google/gemini-4-hydrogen",
+    "tag": "gemini.1.ab",
+    "order": "new first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "new",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "The late legal docket summary ('denies both sides' motions on the counterclaims, without prejudice, pending the bankruptcy') slows the momentum.",
+    "first_exit_champion": "The late pivot back to 1981 ('Now go back to nineteen eighty-one, because American sold a second promise that year') feels like a slight reset.",
+    "why": "B is cleaner and punchier at 155 wpm, using sharper metaphors ('paying interest on itself') and landing an ending that hits the viewer directly."
+   },
+   {
+    "judge": "google/gemini-4-hydrogen",
+    "tag": "gemini.1.ba",
+    "order": "champion first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "champion",
+    "character": "champion",
+    "ending": "champion",
+    "first_exit_new": "In the opening minute ('There is an older question underneath that one...'), where stacked mysteries and meta-signposting delay the actual story.",
+    "first_exit_champion": "At the AAdvantage pivot ('Now go back to nineteen eighty-one...'), which briefly feels like a tacked-on second act after the main story wraps.",
+    "why": "A is built for the ear: tighter pacing, sharper wit, and zero throat-clearing. B has good research, but over-explains and stalls with repetitive signposting. A's ending hits the viewer directly."
+   },
+   {
+    "judge": "openai/gpt-6.2-sol",
+    "tag": "gpt.0.ab",
+    "order": "new first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "new",
+    "character": "champion",
+    "ending": "champion",
+    "first_exit_new": "\u201cThat same spring, on the first of May\u2026\u201d \u2014 the loyalty-program detour interrupts the story before Rothstein has even bought the pass.",
+    "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d \u2014 the jargon labels a point I already got instead of getting me to Rothstein.",
+    "why": "A keeps the contract mystery alive longer. B makes Rothstein easier to picture, makes the financing click on first listen, and turns the revocation letter into a final line that makes my own miles feel different."
+   },
+   {
+    "judge": "openai/gpt-6.2-sol",
+    "tag": "gpt.0.ba",
+    "order": "champion first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "new",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "\u201cAmerican Airlines, six years before Steven Rothstein signs anything.\u201d We\u2019ve already set up 1981; the second reset stalls the hook.",
+    "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d The label pauses the story to explain a point I already got.",
+    "why": "B keeps the three words pending and gives Vroom a human detail: flying to watch his son play. A\u2019s ticketless opening grabs faster, and its final line about the letter lands harder than B\u2019s new question about lenders."
+   },
+   {
+    "judge": "openai/gpt-6.2-sol",
+    "tag": "gpt.1.ab",
+    "order": "new first",
+    "overall": "champion",
+    "hook": "new",
+    "held": "new",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "\u201cAmerican files another eight-K, in March of twenty twenty-one.\u201d The case has closed, and another filing feels like a second ending.",
+    "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d The label pauses the story to explain a point I already got.",
+    "why": "A makes the fraud allegation a mystery and gives Vroom a life beyond his mileage. B is easier to follow on one listen, and its final line makes the letter from the opening matter again."
+   },
+   {
+    "judge": "openai/gpt-6.2-sol",
+    "tag": "gpt.1.ba",
+    "order": "champion first",
+    "overall": "champion",
+    "hook": "champion",
+    "held": "new",
+    "character": "new",
+    "ending": "champion",
+    "first_exit_new": "\u201cThere is an older question underneath that one.\u201d A third setup delays the story just after the three-word tease hooks me.",
+    "first_exit_champion": "\u201cAnd the reason for the whole deal had quietly gone away.\u201d The second interest-rate calculation stalls the trip back to O\u2019Hare.",
+    "why": "A\u2019s twenty-one-year ticket reveal grabs me faster, and its last line makes my own miles feel different. B gives the companion seat a stronger mystery and makes Vroom a father, not just a mileage total."
+   }
+  ],
+  "judges": [
+   "google/gemini-4-hydrogen",
+   "openai/gpt-6.2-sol",
+   "moonshotai/kimi-k3.1-pro"
+  ]
+ }
+}

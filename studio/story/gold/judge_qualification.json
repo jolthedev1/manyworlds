@@ -1,13 +1,13 @@
 {
  "openai/gpt-6.2-sol": {
-  "gold_hash": "e95575210721",
+  "gold_hash": "84f17c9b8334",
   "n": 22,
-  "correct": 20,
+  "correct": 19,
   "pairs": 11,
-  "consistent": 11,
-  "accuracy": 0.909,
-  "consistency": 1.0,
-  "weight": 1.9459,
+  "consistent": 10,
+  "accuracy": 0.864,
+  "consistency": 0.909,
+  "weight": 1.6094,
   "qualified": true,
   "by_mode": {
    "history": [
@@ -15,7 +15,7 @@
     6
    ],
    "spoiled_loop": [
-    2,
+    1,
     2
    ],
    "number_fog": [
@@ -49,7 +49,7 @@
   }
  },
  "google/gemini-4-hydrogen": {
-  "gold_hash": "e95575210721",
+  "gold_hash": "84f17c9b8334",
   "n": 22,
   "correct": 20,
   "pairs": 11,
@@ -98,15 +98,15 @@
   }
  },
  "qwen/qwen4-max": {
-  "gold_hash": "e95575210721",
+  "gold_hash": "84f17c9b8334",
   "n": 22,
-  "correct": 21,
+  "correct": 20,
   "pairs": 11,
-  "consistent": 10,
-  "accuracy": 0.955,
-  "consistency": 0.909,
-  "weight": 2.3979,
-  "qualified": true,
+  "consistent": 9,
+  "accuracy": 0.909,
+  "consistency": 0.818,
+  "weight": 1.9459,
+  "qualified": false,
   "by_mode": {
    "protagonist_removed": [
     2,
@@ -133,7 +133,7 @@
     2
    ],
    "spoiled_loop": [
-    2,
+    1,
     2
    ],
    "and_then": [
@@ -147,22 +147,22 @@
   }
  },
  "moonshotai/kimi-k3.1-pro": {
-  "gold_hash": "e95575210721",
+  "gold_hash": "84f17c9b8334",
   "n": 22,
-  "correct": 20,
+  "correct": 19,
   "pairs": 11,
-  "consistent": 9,
-  "accuracy": 0.909,
-  "consistency": 0.818,
-  "weight": 1.9459,
-  "qualified": false,
+  "consistent": 10,
+  "accuracy": 0.864,
+  "consistency": 0.909,
+  "weight": 1.6094,
+  "qualified": true,
   "by_mode": {
    "spoiled_loop": [
     1,
     2
    ],
    "history": [
-    5,
+    4,
     6
    ],
    "flattened": [
@@ -196,7 +196,7 @@
   }
  },
  "anthropic/claude-sonnet-5.5": {
-  "gold_hash": "e95575210721",
+  "gold_hash": "84f17c9b8334",
   "n": 22,
   "correct": 21,
   "pairs": 11,

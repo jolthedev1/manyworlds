@@ -36,3 +36,8 @@ examples/pipeline_runs/**/preflight.jsonl
 examples/**/preflight.jsonl
 # raw console logs of example runs (tracebacks; run_log.md and STATUS.md are the tracked record)
 examples/**/run.log
+
+# story engine replay caches (resumable runs; large and regenerable)
+examples/**/story_v*/cassette/
+examples/**/story_v*/state/
+examples/**/story_v*/factcheck/state/

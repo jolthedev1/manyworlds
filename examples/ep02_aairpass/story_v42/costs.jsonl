@@ -1,0 +1,16 @@
+{"stage": "critic", "agent": "critic.audit.p1", "model": "openai/gpt-6.2-sol", "usd": 0.071212, "in": 10868, "out": 7012}
+{"stage": "critic", "agent": "critic.p1.final.gemini.0.ab", "model": "google/gemini-4-hydrogen", "usd": 0.015496, "in": 5616, "out": 943}
+{"stage": "critic", "agent": "critic.p1.final.gemini.0.ba", "model": "google/gemini-4-hydrogen", "usd": 0.016419, "in": 5616, "out": 1066}
+{"stage": "revise", "agent": "revise.p1", "model": "anthropic/claude-fable-5.2", "usd": 1.17585, "in": 47499, "out": 18097}
+{"stage": "revise", "agent": "revise.p2", "model": "anthropic/claude-fable-5.2", "usd": 1.103166, "in": 47420, "out": 25113}
+{"stage": "factcheck", "agent": "factcheck.extract", "model": "openai/gpt-6.1-terra", "usd": 0.051019, "in": 20324, "out": 10000}
+{"stage": "factcheck", "agent": "factcheck.plan", "model": "openai/gpt-6.1-terra", "usd": 0.00073, "in": 13434, "out": 11}
+{"stage": "factcheck", "agent": "factcheck.judge", "model": "google/gemini-4-hydrogen", "usd": 0.002364, "in": 811, "out": 153}
+{"stage": "judge", "agent": "judge.final.gpt.0.ab", "model": "openai/gpt-6.2-sol", "usd": 0.014486, "in": 5135, "out": 165}
+{"stage": "judge", "agent": "judge.final.gpt.1.ab", "model": "openai/gpt-6.2-sol", "usd": 0.014536, "in": 5135, "out": 170}
+{"stage": "judge", "agent": "judge.final.gpt.1.ba", "model": "openai/gpt-6.2-sol", "usd": 0.014546, "in": 5135, "out": 171}
+{"stage": "judge", "agent": "judge.final.gpt.0.ba", "model": "openai/gpt-6.2-sol", "usd": 0.014496, "in": 5135, "out": 166}
+{"stage": "judge", "agent": "judge.final.gemini.1.ab", "model": "google/gemini-4-hydrogen", "usd": 0.010811, "in": 5616, "out": 996}
+{"stage": "judge", "agent": "judge.final.gemini.0.ba", "model": "google/gemini-4-hydrogen", "usd": 0.012412, "in": 5616, "out": 1208}
+{"stage": "judge", "agent": "judge.final.gemini.1.ba", "model": "google/gemini-4-hydrogen", "usd": 0.012, "in": 5616, "out": 1153}
+{"stage": "judge", "agent": "judge.final.gemini.0.ab", "model": "google/gemini-4-hydrogen", "usd": 0.013207, "in": 5616, "out": 1314}

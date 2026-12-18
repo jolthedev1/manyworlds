@@ -1,0 +1,211 @@
+{
+ "ok": false,
+ "summary": {
+  "loops": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "causality": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "plants": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "embargo": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "promise": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "specificity": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "numbers": {
+   "ok": true,
+   "hard": 0,
+   "advice": 4
+  },
+  "protagonist": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "scenes": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "honesty": {
+   "ok": true,
+   "hard": 0,
+   "advice": 1
+  },
+  "narration": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "template": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "visual": {
+   "ok": false,
+   "hard": 1,
+   "advice": 0
+  },
+  "lint": {
+   "ok": true,
+   "hard": 0,
+   "advice": 1
+  },
+  "form": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "facts": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  }
+ },
+ "metrics": {
+  "loops": {
+   "opened": 9,
+   "closed": 8,
+   "max_active": 4,
+   "opened_first_90s": 4
+  },
+  "causality": {
+   "paragraphs": 35,
+   "chronology_openers": 0,
+   "meanwhile": 1,
+   "but": 13,
+   "therefore": 20
+  },
+  "plants": {
+   "reveals": 5,
+   "suspense": 4
+  },
+  "specificity": {
+   "concrete_per_100": 16.8,
+   "abstract_per_100": 0.0,
+   "min_150w_window": 15.3
+  },
+  "numbers": {
+   "figures": 40,
+   "max_per_20s": 3
+  },
+  "protagonist": {
+   "mentions": 42,
+   "longest_absence_s": 65
+  },
+  "scenes": {
+   "scene_share": 0.319
+  },
+  "honesty": {
+   "hedges": 0
+  },
+  "template": {
+   "shared_5grams": {
+    "ep01": 0,
+    "pipeline_cash_payers": 0
+   },
+   "fingerprint": {
+    "open": "Open ON THE PROTAGONIST, in a scene, at the moment the story turns against them.",
+    "midpoint": "At ~420 s: BAG ROTHSTEIN appears in the log. The viewer's sympathy flips from buyer-wronged to buyer-gaming (a reveal that reframes the story).",
+    "ending": "O'Hare check-in again. In the opening a lifetime card meets a counter. In the close, an ordinary queue of AAdvantage members with no paragraph twelve in front of them, because their contract never needed one.",
+    "stake": "Once, in the 1981 position: you have $250,000 in 1981, prime is near nineteen percent, and American offers you forever. Do you buy, knowing the airline also gets to read the contract?"
+   }
+  },
+  "visual": {
+   "engines": {
+    "OBJECT": 162,
+    "SPINE": 9
+   }
+  },
+  "lint": {
+   "sentences": 163,
+   "words": 2189,
+   "minutes": 14.12,
+   "mean": 13.4,
+   "stdev": 6.9,
+   "long_sentences": 23,
+   "max_fragment_run": 1,
+   "max_adjacent_questions": 1,
+   "questions_per_min": 0.71
+  },
+  "form": {
+   "words": 2189,
+   "minutes": 14.12,
+   "sentences": 171
+  },
+  "facts": {
+   "uncited_figures_or_quotes": 0
+  }
+ },
+ "problems": [
+  {
+   "check": "numbers",
+   "msg": "headline figure 'million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P11.s2",
+   "t": 226.84,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P14.s3",
+   "t": 312.77,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'hundred and fifteen million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P34.s3",
+   "t": 781.16,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'ten billion' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P35.s4",
+   "t": 837.68,
+   "hard": false
+  },
+  {
+   "check": "honesty",
+   "msg": "no honesty clause: one, where the evidence is weakest, buys trust",
+   "sid": "",
+   "t": null,
+   "hard": false
+  },
+  {
+   "check": "visual",
+   "msg": "13 s without a visual change",
+   "sid": "P20.s4",
+   "t": 488.13,
+   "hard": true
+  },
+  {
+   "check": "lint",
+   "msg": "0.71 questions a minute (max 0.7)",
+   "sid": "",
+   "t": null,
+   "hard": false
+  }
+ ]
+}

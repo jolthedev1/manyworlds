@@ -1,0 +1,379 @@
+{
+ "ok": false,
+ "summary": {
+  "loops": {
+   "ok": false,
+   "hard": 7,
+   "advice": 0
+  },
+  "causality": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "plants": {
+   "ok": false,
+   "hard": 2,
+   "advice": 0
+  },
+  "embargo": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "promise": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "specificity": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "numbers": {
+   "ok": false,
+   "hard": 6,
+   "advice": 6
+  },
+  "protagonist": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "scenes": {
+   "ok": false,
+   "hard": 1,
+   "advice": 0
+  },
+  "honesty": {
+   "ok": true,
+   "hard": 0,
+   "advice": 1
+  },
+  "narration": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "template": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "visual": {
+   "ok": false,
+   "hard": 4,
+   "advice": 0
+  },
+  "lint": {
+   "ok": false,
+   "hard": 2,
+   "advice": 1
+  },
+  "form": {
+   "ok": false,
+   "hard": 1,
+   "advice": 0
+  },
+  "facts": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  }
+ },
+ "metrics": {
+  "loops": {
+   "opened": 10,
+   "closed": 9,
+   "max_active": 4,
+   "opened_first_90s": 4
+  },
+  "causality": {
+   "paragraphs": 35,
+   "chronology_openers": 1,
+   "meanwhile": 1,
+   "but": 13,
+   "therefore": 20
+  },
+  "plants": {
+   "reveals": 5,
+   "suspense": 4
+  },
+  "specificity": {
+   "concrete_per_100": 15.4,
+   "abstract_per_100": 0.0,
+   "min_150w_window": 11.2
+  },
+  "numbers": {
+   "figures": 49,
+   "max_per_20s": 4
+  },
+  "protagonist": {
+   "mentions": 42,
+   "longest_absence_s": 82
+  },
+  "scenes": {
+   "scene_share": 0.319
+  },
+  "honesty": {
+   "hedges": 0
+  },
+  "template": {
+   "shared_5grams": {
+    "ep01": 0,
+    "pipeline_cash_payers": 0
+   },
+   "fingerprint": {
+    "open": "Open ON THE PROTAGONIST, in a scene, at the moment the story turns against them.",
+    "midpoint": "At ~420 s: BAG ROTHSTEIN appears in the log. The viewer's sympathy flips from buyer-wronged to buyer-gaming (a reveal that reframes the story).",
+    "ending": "O'Hare check-in again. In the opening a lifetime card meets a counter. In the close, an ordinary queue of AAdvantage members with no paragraph twelve in front of them, because their contract never needed one.",
+    "stake": "Once, in the 1981 position: you have $250,000 in 1981, prime is near nineteen percent, and American offers you forever. Do you buy, knowing the airline also gets to read the contract?"
+   }
+  },
+  "visual": {
+   "engines": {
+    "OBJECT": 167,
+    "SPINE": 9
+   }
+  },
+  "lint": {
+   "sentences": 168,
+   "words": 2372,
+   "minutes": 15.3,
+   "mean": 14.1,
+   "stdev": 7.6,
+   "long_sentences": 32,
+   "max_fragment_run": 1,
+   "max_adjacent_questions": 1,
+   "questions_per_min": 0.39
+  },
+  "form": {
+   "words": 2372,
+   "minutes": 15.3,
+   "sentences": 176
+  },
+  "facts": {
+   "uncited_figures_or_quotes": 0
+  }
+ },
+ "problems": [
+  {
+   "check": "loops",
+   "msg": "nothing open for 33 s",
+   "sid": "P35.s4",
+   "t": 904.26,
+   "hard": true
+  },
+  {
+   "check": "loops",
+   "msg": "no new or raised question between 1:19 and 3:12 (113 s; max 60)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "loops",
+   "msg": "no new or raised question between 7:17 and 8:45 (88 s; max 60)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "loops",
+   "msg": "no new or raised question between 10:40 and 11:45 (65 s; max 60)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "loops",
+   "msg": "no new or raised question between 12:51 and 14:04 (73 s; max 60)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "loops",
+   "msg": "no new or raised question between 14:04 and 15:04 (60 s; max 60)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "loops",
+   "msg": "the central question L1 closes at 12:47, before 85% (13:00)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "plants",
+   "msg": "the plant for R3 does not say its anchor 'smarter'",
+   "sid": "P10.s4",
+   "t": 210.97,
+   "hard": true
+  },
+  {
+   "check": "plants",
+   "msg": "'Chapter' first appears at its own payoff after the midpoint (reveal R5 is unplanted)",
+   "sid": "P32.s2",
+   "t": 795.87,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P11.s3",
+   "t": 226.45,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "3 figures in one sentence (thirty million, four thousand, twenty-one)",
+   "sid": "P13.s3",
+   "t": 290.32,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "2 figures in one sentence (three, million)",
+   "sid": "P14.s3",
+   "t": 320.13,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P14.s3",
+   "t": 320.13,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "2 figures in one sentence (million, fifteen thousand)",
+   "sid": "P14.s7",
+   "t": 337.16,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "2 figures in one sentence (four, three thousand and nine)",
+   "sid": "P18.s2",
+   "t": 432.0,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'thirty million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P29.s5",
+   "t": 740.13,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "2 figures in one sentence (forty, hundred and fifteen million)",
+   "sid": "P34.s2",
+   "t": 849.68,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'hundred and fifteen million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P34.s2",
+   "t": 849.68,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'ten billion' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P34.s3",
+   "t": 856.26,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'ten billion' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P35.s4",
+   "t": 904.26,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "4 spoken figures within 20 s (max 3): number fog",
+   "sid": "P13.s2",
+   "t": 288.39,
+   "hard": true
+  },
+  {
+   "check": "scenes",
+   "msg": "paragraph labelled as a scene has no person, place or object from the set pieces in it",
+   "sid": "P08.s1",
+   "t": 159.87,
+   "hard": true
+  },
+  {
+   "check": "honesty",
+   "msg": "no honesty clause: one, where the evidence is weakest, buys trust",
+   "sid": "",
+   "t": null,
+   "hard": false
+  },
+  {
+   "check": "visual",
+   "msg": "13 s without a visual change",
+   "sid": "P09.s2",
+   "t": 179.23,
+   "hard": true
+  },
+  {
+   "check": "visual",
+   "msg": "12 s without a visual change",
+   "sid": "P16.s4",
+   "t": 399.1,
+   "hard": true
+  },
+  {
+   "check": "visual",
+   "msg": "12 s without a visual change",
+   "sid": "P20.s3",
+   "t": 502.84,
+   "hard": true
+  },
+  {
+   "check": "visual",
+   "msg": "14 s without a visual change",
+   "sid": "P35.s4",
+   "t": 904.26,
+   "hard": true
+  },
+  {
+   "check": "lint",
+   "msg": "contrastive_negation: 2 (max 1): 'It wasn't X. It was Y.' is the most recognisable machine-written cadence",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "lint",
+   "msg": "then_chain: 4 (max 1): chronology standing in for causality ('and then' beats)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "lint",
+   "msg": "mean sentence length 14.1 outside 9-14",
+   "sid": "",
+   "t": null,
+   "hard": false
+  },
+  {
+   "check": "form",
+   "msg": "2372 words (15.3 min) outside the format band 1300-1700",
+   "sid": "",
+   "t": null,
+   "hard": true
+  }
+ ]
+}

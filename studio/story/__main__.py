@@ -58,7 +58,7 @@ def cmd_run(a) -> int:
     eng = StoryEngine(client, inputs, a.out, mode=mode, roles=roles, ledger=ledger, qualify_force=a.requalify,
                       gold_subset=not a.full_gold, skip_factgate=a.no_factgate)
     r = eng.run()
-    extra = {"mode": a.mode, "preflight": pf, "spend": ledger.summary(), **{k: v for k, v in r.extra.items() if k != "fact_gate"}}
+    extra = {"mode": a.mode, "preflight": {k: v for k, v in (pf or {}).items() if "credit" not in k and "remaining" not in k}, "spend": ledger.summary(), **{k: v for k, v in r.extra.items() if k != "fact_gate"}}
     write_status(a.out, r.status, r.reasons, r.stage, extra)
     return {"LOCKED": 0, "BLOCKED": 2, "NEEDS_REPAIR": 3, "BUDGET_EXHAUSTED": 4}.get(r.status, 1)
 
