@@ -28,7 +28,8 @@ mp4 ──► Final QC (ledger, cuts inside words, pacing, variety, loudness, bl
 | Word alignment | `schemas/voice.py` | `words.json`. Method recorded (`chunked-tts+syllable-weight` today; Fish/WhisperX later). |
 | Rights ledger | `studio/ledger.py`, `schemas/ledger.py` | One entry per asset. `gate()` refuses to render any beat without an entry, a mismatched file, or a generated asset without its generation record. CC-BY needs attribution; third-party needs a source URL. |
 | Render plan | `schemas/render_plan.py` ↔ `renderer/src/types.ts` | Frames, not seconds. The only thing Remotion reads. |
-| Artifacts | `studio/store.py` | Every output is versioned JSON + SQLite row with sha256 and parent versions. A send-back supersedes everything downstream. |
+| Stage outputs | `studio/run/contracts.py`, `studio/run/store.py` | Each stage's typed output (files as `Artifact` path + sha256), written atomically to `<run>/stages/<name>/output.json`; the key is a hash of the stage, its settings and its inputs, so a resume skips what is unchanged (docs/RUN.md). |
+| Artifacts | `studio/run/artifacts.py` | Typed intermediates of the make stages: versioned JSON + SQLite row with sha256 and parent versions; reads run `schemas/migrations`. A stage rerun supersedes its own kinds. |
 | Costs / scores | `studio/costlog.py` | Every model call and asset logs USD from video one. Judges log pairwise preferences. |
 
 All JSON Schemas are exported to `schemas/` (`python -m studio.schemas.export`; a test fails if
@@ -36,11 +37,14 @@ they drift from the code).
 
 ## Orchestration
 
-- `studio/jobqueue.py`: SQLite queue with priorities, retries and a dead-letter state. Any
-  worker (local, Runpod, hosted API) is just a handler for a job kind. This is the
-  provider-independent job interface.
-- `studio/pipeline.py`: per-video state machine (Stage enum). `send_back()` is capped at 3 per
-  stage, then the video is escalated to a person.
+- `studio/run/orchestrator.py`: the one orchestrator. It runs a stage DAG over a run directory: resume after a
+  kill, content keys, QC send-backs routed to the owning stage (bounded by `max_iterations`, then NEEDS_REPAIR
+  for a person), budgets, one orchestrator per run (lock). Two DAGs: `run/pipeline.py` (the target pipeline,
+  `python -m studio run`) and `run/make_pipeline.py` (room → backend → thumbnails → review, `python -m studio make`).
+  This replaced the per-video state machine (`studio/pipeline.py`) and the standalone store (`studio/store.py`).
+- `studio/run/jobqueue.py`: SQLite queue with priorities, retries and a dead-letter state for the jobs inside a
+  stage (asset production). Any worker is a handler for a job kind; a restarted stage abandons a killed
+  attempt's jobs.
 - `studio/providers/`: the image, video, TTS and music back ends, chosen by env var:
   - `STUDIO_IMAGE=placeholder|fal:<model>`
   - `STUDIO_VIDEO=none|fal:<model>`

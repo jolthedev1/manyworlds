@@ -3,7 +3,10 @@
 This repo builds the back end of the platform spec. It takes a directed script through voice,
 shot list, assets, mix, render and QC to an mp4, with versioned artifacts, a rights ledger and
 cost logging from the first video. The creative half (idea → research → script) lives in
-`studio/writers_room.py`.
+`studio/writers_room.py`. Everything runs on one orchestrator (`studio/run/`, docs/RUN.md):
+`python -m studio make "topic" --bible B --out D` (room → back end → thumbnails → review) and
+`python -m studio run "topic"` (the target stage DAG) both resume a killed or repeated run without redoing
+finished stages.
 
 Start with `docs/MORNING_REPORT.md`, then `docs/ARCHITECTURE.md`. Keys: `docs/KEYS.md`.
 
@@ -71,8 +74,11 @@ python scripts/compare_runs.py runs/airlines runs/airlines_v2 --video biz-0001 -
 # Same, but the Director agent writes the shot list (needs Claude credentials)
 python -m studio.backend fixtures/airlines --bible fixtures/channel_business.json --out runs/a2 --shotlist director
 
-# Writers' room: opportunities -> directed script (needs Claude credentials)
+# Writers' room: opportunities -> directed script (needs Claude credentials; the `room` stage of `make`)
 python -m studio.writers_room --bible fixtures/channel_business.json --opportunities notes.md --out runs/w1
+
+# Topic -> video and thumbnails on the orchestrator (resumable; exit code = status, docs/RUN.md)
+python -m studio make "how airlines borrowed against their miles" --bible fixtures/channel_business.json --out runs/miles
 
 # v1.4: found a property (identity, LoRA decision, packaging grammar), thumbnails, LoRA plan
 python -c "from studio.founder import found, save; from studio.schemas.property import PropertyBrief as B; \
@@ -111,9 +117,10 @@ Claude credentials: run `ant auth login`, or set `ANTHROPIC_API_KEY`.
 studio/schemas/    contracts (pydantic) -> exported to schemas/*.schema.json
 studio/agents/     creative, voice, director, router, assets, archivist, visual_qc, final_qc
 studio/providers/  local (placeholder/espeak/synth music) and hosted (fal, Fish) back ends
-studio/{db,store,ledger,costlog,jobqueue,pipeline}.py   the spine
+studio/run/        the spine: orchestrator, run store, stage DAGs (run + make), typed artifacts, job queue
+studio/{db,ledger,costlog,cache}.py                     SQLite, rights ledger, costs, content cache
 studio/{parallax,audio,render}.py                       2.5D motion, mix, Remotion bridge
-studio/backend.py, studio/writers_room.py               runnable pipelines
+studio/backend.py, studio/writers_room.py, studio/make.py   stage bodies of the make pipeline
 renderer/          Remotion project + motion-graphics kit (KIT.md)
 fixtures/          channel bible, quality bar, the airlines test video
 library/           media library: every accepted sourced asset, with licence, tags, embedding, dHash, and where it was used

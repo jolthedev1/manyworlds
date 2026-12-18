@@ -12,9 +12,13 @@ python -m studio run <run> --from render                     # rerun render and 
 python -m studio run <run> --to tts                          # stop after a stage (status READY)
 python -m studio run <topic> --overrides ep02.json           # provide outputs, configure stages, budget
 python -m studio run <run> --status                          # print the last status, run nothing
+python -m studio make "<topic>" --bible B --out runs/x       # the make pipeline (room -> backend -> thumbnails -> review)
+python -m studio.make "<topic>" --bible B --out runs/x       # same; --plan-only, --from STAGE
+python -m studio.writers_room --bible B --opportunities notes.md --out runs/x   # the make pipeline's room stage only
 ```
 
-Exit codes: 0 LOCKED (or READY with `--to`), 2 BLOCKED, 3 NEEDS_REPAIR, 4 BUDGET_EXHAUSTED.
+Exit codes: 0 LOCKED (or READY with `--to`), 2 BLOCKED (also when another orchestrator holds the run),
+3 NEEDS_REPAIR, 4 BUDGET_EXHAUSTED.
 
 ## Architecture
 
@@ -27,6 +31,9 @@ studio/run/
   store.py                 RunStore: one isolated directory per run
   orchestrator.py          DAG (typed edges, topo order, cycle check) + Orchestrator (resume, keys, send-backs)
   pipeline.py              the target stage list: adapters for working stages, contract stubs for the rest
+  make_pipeline.py         the make stage list: room -> backend -> thumbnails -> review (studio.make, writers_room)
+  artifacts.py             typed, versioned intermediates in <run>/studio.db (was studio/store.py; same format)
+  jobqueue.py              the SQLite job queue inside a stage (asset production; was studio/jobqueue.py)
   segments.py              per-beat segment rendering through the cache; ffmpeg concat; audio muxed once
   cli.py                   `studio run`
 renderer/render_segments.mjs   one bundle, many frame ranges of the full composition, muted
@@ -70,7 +77,7 @@ arrive in `ctx.issues`.
   stage, so the next run resumes there. Stages keep their own fine-grained checkpoints in `stages/<name>/work/`
   (the script pipeline's `Checkpoint` already does), so a resumed paid stage does not repay finished steps.
 - Segment renders are adopted into the cache as each one finishes, so a killed render resumes at the next segment.
-- One orchestrator per run (`flock` on `<run>/.lock`). Runs never share files: each has its own work dirs, cost
+- One orchestrator per run (`flock` on `<run>/.lock`, re-entrant, holder pid inside). Runs never share files: each has its own work dirs, cost
   ledger, status and `public/` dir. The renderer reads media from the plan's public dir and writes only into the
   run dir and the content cache.
 
@@ -78,6 +85,37 @@ arrive in `ctx.issues`.
 runs/<run_id>/run.json  stages/<stage>/{output.json,work/,error.txt,history/}  sendbacks.json  events.jsonl
                costs.jsonl  status.json  STATUS.md  public/  package/
 ```
+
+### The make pipeline (one orchestrator, two stage lists)
+
+`studio.make` used to run the writers' room and the back end directly, tracked by a per-video state machine
+(`studio/pipeline.py`, now deleted); every rerun repaid the room. It now runs `run/make_pipeline.py` on the same
+Orchestrator and RunStore: `--out` is the run directory (its layout is unchanged: `videos/<id>/...`, `studio.db` with
+the rights ledger, costs and typed artifacts, plus `run.json`, `stages/`, `STATUS.md`).
+
+| stage | body | output |
+|---|---|---|
+| room | `writers_room.run` (script lab, or Story Engine v4 with `engine: story`, the default) | `RoomOut` (DirectedScript artifact, title, thumbnail text) |
+| backend | `backend.run` with the director's shot list (`plan_only` stops at the plan) | `BackendOut` (summary, video) |
+| thumbnails | `make.brand_thumbnails` from the video's own licensed pictures | `ThumbsOut` |
+| review | the final QC verdict: NEEDS_REPAIR listing the issues when it failed | `StageOutput` |
+
+The topic (hashed), the bible (path and hash), the engine, the media budget and `plan_only` are in the stages'
+overrides, so in their keys: a rerun with the same inputs skips everything; a new topic reruns the room (and the
+back end only if the script changed). `--plan-only` ends READY after the thumbnails. A room that stops (too few
+verified claims, a script that does not pass) is NEEDS_REPAIR; `--from room` retries it.
+
+### Failure and recovery (tests/test_run_faults.py)
+
+| fault | what happens |
+|---|---|
+| process killed mid-stage (SIGKILL) | no `output.json` for that stage; the resume reruns only it, and its own `Checkpoint` steps are not repaid. Temp files a kill left mid-write are swept when the next orchestrator takes the lock |
+| corrupt `output.json`, artifact, `sendbacks.json`, `status.json`, torn `events.jsonl`/`costs.jsonl` line | read as missing (logged): the stage reruns; bookkeeping restarts clean; never a crash |
+| corrupt cache entry | `ContentCache(valid=...)`: JSON entries are parsed, LLM answers schema-checked, segments frame-counted with ffprobe; a bad entry is discarded (`corrupt` in the stats) and remade |
+| 429/529/5xx | both clients retry on `llm.RETRY_PAUSES`, waiting the server's `Retry-After` (capped at 60 s); past the schedule `llm.ProviderUnavailable` ends the run BLOCKED with "provider unavailable ... rerun later" |
+| no credit (402 past the schedule, Anthropic's credit-balance error) | `llm.ProviderCreditExhausted` (an `LLMBudgetExceeded`): BUDGET_EXHAUSTED. A stage output whose own status is BLOCKED or BUDGET_EXHAUSTED is not reused on resume, so a rerun after a top-up continues from that stage |
+| disk full (ENOSPC) | writes are atomic and clean up their temp file; the stage ends BLOCKED "disk full", the previous `output.json` unchanged; if even the status files cannot be written the caller still gets the result |
+| a second orchestrator on the run | the lock is taken before anything is written; the loser changes nothing, returns BLOCKED naming the holder's pid (CLI exit 2) |
 
 ### Send-backs
 
