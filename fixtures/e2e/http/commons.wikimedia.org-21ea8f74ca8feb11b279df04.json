@@ -1,0 +1,30 @@
+{
+ "query": {
+  "pages": [
+   {
+    "title": "File:Treasury Building north face.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "content": "{{Information|description=x|author=United States Mint}}\n{{PD-USGov}}"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "title": "File:Treasury Building at dusk.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "content": "{{Information|description=x|author=United States Mint}}\n{{PD-USGov}}"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

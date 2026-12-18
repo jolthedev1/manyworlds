@@ -1,0 +1,30 @@
+{
+ "query": {
+  "pages": [
+   {
+    "title": "File:Mint press room.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "content": "{{Information|description=x|author=United States Mint}}\n{{PD-USGov}}"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "title": "File:Mint coin press.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "content": "{{Information|description=x|author=United States Mint}}\n{{PD-USGov}}"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

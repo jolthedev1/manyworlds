@@ -1,0 +1,94 @@
+{
+ "query": {
+  "pages": [
+   {
+    "pageid": 1000,
+    "ns": 6,
+    "title": "File:Zinc ingots.jpg",
+    "imageinfo": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Zinc_ingots.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zinc_ingots.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Zinc_ingots.jpg/640px-Zinc_ingots.jpg",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "width": 3000,
+      "height": 2000,
+      "size": 900000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "UsageTerms": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "Geological Survey photographer E"
+       },
+       "ImageDescription": {
+        "value": "Zinc ingots"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-05-01"
+       },
+       "Credit": {
+        "value": "United States Mint"
+       },
+       "Copyrighted": {
+        "value": "False"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1001,
+    "ns": 6,
+    "title": "File:Copper coil.jpg",
+    "imageinfo": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Copper_coil.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Copper_coil.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Copper_coil.jpg/640px-Copper_coil.jpg",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "width": 3000,
+      "height": 2000,
+      "size": 900000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "UsageTerms": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "Geological Survey photographer F"
+       },
+       "ImageDescription": {
+        "value": "Copper coil"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-05-01"
+       },
+       "Credit": {
+        "value": "United States Mint"
+       },
+       "Copyrighted": {
+        "value": "False"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

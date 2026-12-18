@@ -1,0 +1,63 @@
+{
+ "agent": "script.beats",
+ "model": "house/author",
+ "prompt_sha": "9a42031ff10b",
+ "response": {
+  "title": "The Coin That Loses Money",
+  "thumbnail": "a penny on a price tag",
+  "central_question": "why keep making a coin that loses money?",
+  "question_ladder": [
+   "what does a penny cost (0:00 -> 0:08)"
+  ],
+  "midpoint_flip": "making money lost money",
+  "payoff": "the presses stop",
+  "takeaway": "a coin's face value and its cost are different numbers",
+  "spine_name": "The Loss Ledger",
+  "spine_tokens": [
+   "penny",
+   "mint"
+  ],
+  "states": [
+   {
+    "id": "S1",
+    "label": "cost",
+    "shows": "a penny and its cost"
+   }
+  ],
+  "beats": [
+   {
+    "id": "P01",
+    "at": "0:00",
+    "purpose": "the cost",
+    "facts": [
+     "F01"
+    ],
+    "spine_state": "S1",
+    "answers": [
+     "Q1"
+    ]
+   },
+   {
+    "id": "P02",
+    "at": "0:08",
+    "purpose": "why it grew",
+    "facts": [],
+    "spine_state": "S1",
+    "answers": []
+   },
+   {
+    "id": "P03",
+    "at": "0:16",
+    "purpose": "the end",
+    "facts": [
+     "F02"
+    ],
+    "spine_state": "S1",
+    "answers": []
+   }
+  ],
+  "honesty_clauses": [
+   "the cost is the Mint's own unit cost"
+  ]
+ }
+}

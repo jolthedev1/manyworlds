@@ -1,0 +1,94 @@
+{
+ "query": {
+  "pages": [
+   {
+    "pageid": 1000,
+    "ns": 6,
+    "title": "File:Treasury Building north face.jpg",
+    "imageinfo": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Treasury_Building_north_face.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Treasury_Building_north_face.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Treasury_Building_north_face.jpg/640px-Treasury_Building_north_face.jpg",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "width": 3000,
+      "height": 2000,
+      "size": 900000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "UsageTerms": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "Treasury photographer G"
+       },
+       "ImageDescription": {
+        "value": "Treasury Building north face"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-05-01"
+       },
+       "Credit": {
+        "value": "United States Mint"
+       },
+       "Copyrighted": {
+        "value": "False"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1001,
+    "ns": 6,
+    "title": "File:Treasury Building at dusk.jpg",
+    "imageinfo": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Treasury_Building_at_dusk.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Treasury_Building_at_dusk.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Treasury_Building_at_dusk.jpg/640px-Treasury_Building_at_dusk.jpg",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "width": 3000,
+      "height": 2000,
+      "size": 900000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "UsageTerms": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "Treasury photographer H"
+       },
+       "ImageDescription": {
+        "value": "Treasury Building at dusk"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-05-01"
+       },
+       "Credit": {
+        "value": "United States Mint"
+       },
+       "Copyrighted": {
+        "value": "False"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

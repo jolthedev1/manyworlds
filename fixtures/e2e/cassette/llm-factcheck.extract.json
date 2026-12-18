@@ -1,0 +1,39 @@
+{
+ "agent": "factcheck.extract",
+ "model": "east/extract",
+ "prompt_sha": "2a37dc28932e",
+ "response": {
+  "claims": [
+   {
+    "id": "C01",
+    "sentence": 0,
+    "kind": "number",
+    "claim": "A penny cost the Mint almost 4 cents in 2024",
+    "spoken_span": "almost four cents",
+    "display_span": "almost 4 cents",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "high",
+    "subject": ""
+   },
+   {
+    "id": "C02",
+    "sentence": 4,
+    "kind": "event",
+    "claim": "In 2025 the Treasury stopped penny production",
+    "spoken_span": "told the presses to stop",
+    "display_span": "told the presses to stop",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F02"
+    ],
+    "priority": "normal",
+    "subject": ""
+   }
+  ]
+ }
+}

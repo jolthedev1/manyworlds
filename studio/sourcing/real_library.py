@@ -413,6 +413,8 @@ class RealLibraryStage:
         self.need_seconds, self.max_subcats = need_seconds, max_subcats
         self.http, self.sources, self.workdir = http, sources, Path(workdir)
         self.per_category, self.category_budget, self.confirm_top = per_category, category_budget, confirm_top
+        if getattr(http, "mode", None) == "replay":  # a replayed cassette touches no host: no politeness gaps
+            sleep = lambda s: None  # noqa: E731
         self.vision, self.sleep, self.log = vision, sleep, log
         self.workdir.mkdir(parents=True, exist_ok=True)
         (self.workdir / ".previews").mkdir(exist_ok=True)

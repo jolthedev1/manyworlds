@@ -1,0 +1,94 @@
+{
+ "query": {
+  "pages": [
+   {
+    "pageid": 1000,
+    "ns": 6,
+    "title": "File:Mint press room.jpg",
+    "imageinfo": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Mint_press_room.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Mint_press_room.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Mint_press_room.jpg/640px-Mint_press_room.jpg",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "width": 3000,
+      "height": 2000,
+      "size": 900000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "UsageTerms": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "Mint staff photographer A"
+       },
+       "ImageDescription": {
+        "value": "Mint press room"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-05-01"
+       },
+       "Credit": {
+        "value": "United States Mint"
+       },
+       "Copyrighted": {
+        "value": "False"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1001,
+    "ns": 6,
+    "title": "File:Mint coin press.jpg",
+    "imageinfo": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Mint_coin_press.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Mint_coin_press.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Mint_coin_press.jpg/640px-Mint_coin_press.jpg",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "width": 3000,
+      "height": 2000,
+      "size": 900000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "UsageTerms": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "Mint staff photographer B"
+       },
+       "ImageDescription": {
+        "value": "Mint coin press"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-05-01"
+       },
+       "Credit": {
+        "value": "United States Mint"
+       },
+       "Copyrighted": {
+        "value": "False"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

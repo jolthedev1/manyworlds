@@ -1,0 +1,30 @@
+{
+ "query": {
+  "pages": [
+   {
+    "title": "File:Pile of pennies.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "content": "{{Information|description=x|author=United States Mint}}\n{{PD-USGov}}"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "title": "File:Penny on a counter.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "content": "{{Information|description=x|author=United States Mint}}\n{{PD-USGov}}"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

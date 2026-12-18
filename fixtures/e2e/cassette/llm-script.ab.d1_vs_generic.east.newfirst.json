@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.east.newfirst",
+ "model": "east/judge",
+ "prompt_sha": "20ce5c501279",
+ "response": {
+  "reasoning": "The first-person stake and the single number carry it.",
+  "keep_30s_1": 80.0,
+  "keep_30s_2": 60.0,
+  "keep_2min_1": 70.0,
+  "keep_2min_2": 50.0,
+  "keep_5min_1": 60.0,
+  "keep_5min_2": 40.0,
+  "hook_30s": "1",
+  "clarity_for_the_ear": "1",
+  "value_per_minute": "1",
+  "entertaining": "1",
+  "takeaway": "1",
+  "trust": "tie",
+  "watch_to_end": "1",
+  "overall": "1",
+  "confidence": "high",
+  "first_click_away_1": "none",
+  "first_click_away_2": "none"
+ }
+}

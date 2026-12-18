@@ -1,0 +1,23 @@
+{
+ "agent": "factcheck.plan",
+ "model": "east/extract",
+ "prompt_sha": "ac7efbab1aa8",
+ "response": {
+  "plans": [
+   {
+    "id": "C01",
+    "urls": [],
+    "fred": [],
+    "edgar": [],
+    "query": "penny unit cost 2024"
+   },
+   {
+    "id": "C02",
+    "urls": [],
+    "fred": [],
+    "edgar": [],
+    "query": "penny production ends 2025"
+   }
+  ]
+ }
+}

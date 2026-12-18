@@ -1,0 +1,15 @@
+{
+ "agent": "script.display",
+ "model": "house/display",
+ "prompt_sha": "27f057b14291",
+ "response": {
+  "lines": [
+   "In 2024, the United States Mint spent almost 4 cents to make a single penny.",
+   "Every coin it struck lost money.",
+   "Zinc and copper cost more each year, and the presses never got cheaper.",
+   "So the Mint kept losing money by making money.",
+   "In 2025, the Treasury told the presses to stop.",
+   "The penny had become the only coin worth less than it cost to make."
+  ]
+ }
+}

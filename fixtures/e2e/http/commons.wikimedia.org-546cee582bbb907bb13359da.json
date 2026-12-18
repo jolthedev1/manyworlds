@@ -1,0 +1,94 @@
+{
+ "query": {
+  "pages": [
+   {
+    "pageid": 1000,
+    "ns": 6,
+    "title": "File:Pile of pennies.jpg",
+    "imageinfo": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Pile_of_pennies.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Pile_of_pennies.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Pile_of_pennies.jpg/640px-Pile_of_pennies.jpg",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "width": 3000,
+      "height": 2000,
+      "size": 900000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "UsageTerms": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "Treasury photographer C"
+       },
+       "ImageDescription": {
+        "value": "Pile of pennies"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-05-01"
+       },
+       "Credit": {
+        "value": "United States Mint"
+       },
+       "Copyrighted": {
+        "value": "False"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pageid": 1001,
+    "ns": 6,
+    "title": "File:Penny on a counter.jpg",
+    "imageinfo": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Penny_on_a_counter.jpg",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Penny_on_a_counter.jpg",
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Penny_on_a_counter.jpg/640px-Penny_on_a_counter.jpg",
+      "thumbwidth": 640,
+      "thumbheight": 427,
+      "width": 3000,
+      "height": 2000,
+      "size": 900000,
+      "mime": "image/jpeg",
+      "extmetadata": {
+       "LicenseShortName": {
+        "value": "Public domain"
+       },
+       "License": {
+        "value": "pd"
+       },
+       "UsageTerms": {
+        "value": "Public domain"
+       },
+       "Artist": {
+        "value": "Treasury photographer D"
+       },
+       "ImageDescription": {
+        "value": "Penny on a counter"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-05-01"
+       },
+       "Credit": {
+        "value": "United States Mint"
+       },
+       "Copyrighted": {
+        "value": "False"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

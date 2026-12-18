@@ -1,0 +1,13 @@
+{
+ "agent": "script.research.plan",
+ "model": "east/research",
+ "prompt_sha": "1b1d00591359",
+ "response": {
+  "questions": [
+   "what does a penny cost to make"
+  ],
+  "primary_urls": [],
+  "fred": [],
+  "edgar": []
+ }
+}

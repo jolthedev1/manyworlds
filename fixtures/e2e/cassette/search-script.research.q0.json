@@ -1,0 +1,21 @@
+{
+ "agent": "script.research.q0",
+ "answer": {
+  "facts": [
+   {
+    "fact": "In fiscal 2024 a penny cost the United States Mint 3.69 cents to make",
+    "quote": "the unit cost of the penny was 3.69 cents",
+    "source_url": "https://www.usmint.gov/about/reports/annual-report-2024",
+    "source_title": "US Mint annual report",
+    "kind": "primary"
+   }
+  ]
+ },
+ "citations": [
+  {
+   "url": "https://www.usmint.gov/about/reports/annual-report-2024",
+   "title": "US Mint annual report",
+   "snippet": "the unit cost of the penny was 3.69 cents"
+  }
+ ]
+}

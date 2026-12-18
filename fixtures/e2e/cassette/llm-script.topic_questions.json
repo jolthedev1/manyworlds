@@ -1,0 +1,17 @@
+{
+ "agent": "script.topic_questions",
+ "model": "east/research",
+ "prompt_sha": "f2911a4806cc",
+ "response": {
+  "questions": [
+   {
+    "id": "Q1",
+    "question": "How much does a penny cost to make?",
+    "anchors": [
+     "penny|pennies",
+     "cent|cents"
+    ]
+   }
+  ]
+ }
+}

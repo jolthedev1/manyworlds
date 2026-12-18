@@ -1,0 +1,16 @@
+{
+  "id": "penny_loss",
+  "title": "The penny's loss",
+  "short_title": "Penny loss",
+  "fit": true,
+  "elements": [
+    {"id": "mint", "kind": "container", "x": 760, "y": 560, "h": 300, "label": "THE MINT", "level": 0.3, "enter": "S1"},
+    {"id": "penny", "kind": "token", "glyph": "coin", "x": 1260, "y": 520, "label": "ONE CENT", "enter": "S1"},
+    {"id": "out", "kind": "flow", "style": "pipe", "from": [900, 520], "to": [1180, 520], "via": [1040, 520], "width": 1},
+    {"id": "loss", "kind": "label", "x": 1040, "y": 380, "text": "COST: ALMOST 4 CENTS", "enter": "S2"}
+  ],
+  "states": [
+    {"name": "S1", "what": "The Mint strikes a penny.", "accent": "penny"},
+    {"name": "S2", "what": "Each penny costs almost four cents to make.", "accent": "loss", "set": {"loss": {"at": 0.3}}}
+  ]
+}

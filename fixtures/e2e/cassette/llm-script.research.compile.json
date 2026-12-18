@@ -1,0 +1,33 @@
+{
+ "agent": "script.research.compile",
+ "model": "east/research",
+ "prompt_sha": "bb12c5a00712",
+ "response": {
+  "facts": [
+   {
+    "id": "F01",
+    "fact": "In fiscal 2024 a penny cost the United States Mint 3.69 cents to make",
+    "status": "PRIMARY",
+    "source_url": "https://www.usmint.gov/about/reports/annual-report-2024",
+    "source": "US Mint annual report",
+    "quote": "the unit cost of the penny was 3.69 cents",
+    "seen_via": "search-excerpt",
+    "note": ""
+   },
+   {
+    "id": "F02",
+    "fact": "In 2025 the Treasury ordered the Mint to stop striking pennies",
+    "status": "PRESS",
+    "source_url": "https://www.example.org/penny-ends",
+    "source": "Press report",
+    "quote": "the Treasury ordered an end to penny production",
+    "seen_via": "search-excerpt",
+    "note": ""
+   }
+  ],
+  "do_not_say": [
+   "that the penny is no longer legal tender"
+  ],
+  "conflicts": []
+ }
+}

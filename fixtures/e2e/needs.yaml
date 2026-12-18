@@ -1,0 +1,20 @@
+- id: N1
+  brief: the United States Mint, where pennies are struck
+  entities: [United States Mint]
+  beats: [P01]
+  max_items: 2
+- id: N2
+  brief: a pile of pennies
+  entities: [Pennies]
+  beats: [P01, P03]
+  max_items: 2
+- id: N3
+  brief: zinc and copper, the metals a penny is made of
+  entities: [Zinc]
+  beats: [P02]
+  max_items: 2
+- id: N4
+  brief: the Treasury Building in Washington
+  entities: [Treasury Building]
+  beats: [P03]
+  max_items: 2

@@ -1,0 +1,30 @@
+{
+ "query": {
+  "pages": [
+   {
+    "title": "File:Zinc ingots.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "content": "{{Information|description=x|author=United States Mint}}\n{{PD-USGov}}"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "title": "File:Copper coil.jpg",
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "content": "{{Information|description=x|author=United States Mint}}\n{{PD-USGov}}"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

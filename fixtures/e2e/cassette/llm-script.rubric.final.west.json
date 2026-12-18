@@ -1,0 +1,19 @@
+{
+ "agent": "script.rubric.final.west",
+ "model": "west/rubric",
+ "prompt_sha": "0bbf1c638c12",
+ "response": {
+  "click_paid": 8.0,
+  "curiosity": 8.0,
+  "people_stakes": 8.0,
+  "turns": 8.0,
+  "clarity": 8.0,
+  "specificity": 8.0,
+  "voice_humour": 8.0,
+  "originality": 8.0,
+  "payoff": 8.0,
+  "visual_writeability": 8.0,
+  "exits_per_3_min": 0.3,
+  "notes": "clear and short"
+ }
+}

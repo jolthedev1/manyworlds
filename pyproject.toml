@@ -41,6 +41,7 @@ markers = [
   "evals: quality regression harness (studio/evals); tier 0 is free and deterministic",
   "render: spawns node/Remotion, Manim or a long ffmpeg encode (deselected by default)",
   "model: runs a real ONNX model, e.g. the depth model (deselected by default)",
+  "e2e: the slow offline golden run with a real render (tests/test_e2e_golden.py; also marked render)",
 ]
 
 [tool.ruff]

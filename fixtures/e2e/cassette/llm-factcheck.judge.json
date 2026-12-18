@@ -1,0 +1,31 @@
+{
+ "agent": "factcheck.judge",
+ "model": "west/verify",
+ "prompt_sha": "99d6a273221c",
+ "response": {
+  "judgements": [
+   {
+    "id": "C01",
+    "status": "VERIFIED-PRIMARY",
+    "correct_value": "",
+    "supporting_urls": [
+     "https://www.usmint.gov/about/reports/annual-report-2024"
+    ],
+    "settle_hosts": [],
+    "risk": "normal",
+    "note": "3.69 cents rounds to almost four"
+   },
+   {
+    "id": "C02",
+    "status": "VERIFIED-SECONDARY",
+    "correct_value": "",
+    "supporting_urls": [
+     "https://www.example.org/penny-ends"
+    ],
+    "settle_hosts": [],
+    "risk": "normal",
+    "note": "press report"
+   }
+  ]
+ }
+}

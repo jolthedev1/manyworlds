@@ -1,0 +1,9 @@
+{
+ "agent": "script.draft.d1",
+ "model": "house/author",
+ "prompt_sha": "d030bee80bbc",
+ "response": {
+  "script": "In twenty twenty-four, the United States Mint spent almost four cents to make a single penny. Every coin it struck lost money.\n\nZinc and copper cost more each year, and the presses never got cheaper. So the Mint kept losing money by making money.\n\nIn twenty twenty-five, the Treasury told the presses to stop. The penny had become the only coin worth less than it cost to make.",
+  "notes": "three beats, one number, a clean ending"
+ }
+}
