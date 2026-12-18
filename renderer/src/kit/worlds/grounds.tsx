@@ -17,7 +17,7 @@ const full: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width:
 const seedNum = (spec: WorldSpec) => seedOf(spec.seed ?? spec.name) % 997;
 
 const Tex: React.FC<{src: string; blend: React.CSSProperties['mixBlendMode']; opacity: number; style?: React.CSSProperties}> = ({src, blend, opacity, style}) =>
-  src ? <img src={src} style={{...full, objectFit: 'cover', mixBlendMode: blend, opacity, ...style}} /> : null;
+  src ? <Img src={src} style={{...full, objectFit: 'cover', mixBlendMode: blend, opacity, ...style}} /> : null;
 
 // ------------------------------------------------------------------------------------------------ desk props
 

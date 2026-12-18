@@ -62,7 +62,7 @@ const Tape: React.FC<{x: number; y: number; rot: number; text: string; ink: stri
 
 const Paper: React.FC<{p: WorldPalette; s: number; opacity?: number}> = ({p, s, opacity = 0.22}) => (
   <AbsoluteFill style={{background: p.paper}}>
-    <img src={paperTexture(s % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity}} />
+    <Img src={paperTexture(s % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity}} />
   </AbsoluteFill>
 );
 
@@ -95,7 +95,7 @@ export const DeskPage: React.FC<CP> = ({props, duration, spec}) => {
             transform: `rotate(${rot}deg) translate(${-mx * 100}%, ${-my * 100}%)`}}>
             <div style={{position: 'relative', background: '#FFFFFF', boxShadow: `0 ${2 * u}px ${3 * u}px rgba(40,25,10,0.4), ${10 * u}px ${30 * u}px ${60 * u}px rgba(40,25,10,0.45)`}}>
               <Img src={resolveSrc(src)} style={{display: 'block', width: '100%', filter: 'grayscale(0.85) contrast(1.05) sepia(0.12)'}} />
-              <img src={paperTexture((s + 1) % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.3}} />
+              <Img src={paperTexture((s + 1) % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.3}} />
               {/* the sweep: ink-yellow over the printed line, multiplied so the type shows through */}
               <div style={{position: 'absolute', left: `${(mark.x - 0.006) * 100}%`, top: `${(mark.y - mark.h * 0.25) * 100}%`, width: `${(mark.w + 0.012) * sweep * 100}%`,
                 height: `${mark.h * 1.5 * 100}%`, background: hlColor, mixBlendMode: 'multiply', opacity: 0.78, borderRadius: `${4 * u}px ${12 * u}px ${10 * u}px ${3 * u}px`}} />
@@ -124,7 +124,7 @@ export const DeskPage: React.FC<CP> = ({props, duration, spec}) => {
       <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '40% 50%'}}>
         <div style={{position: 'absolute', left: 150 * u, top: 70 * u, width: 1560 * u, height: 1200 * u, transform: `rotate(${rot * 0.6}deg)`, background: p.paper,
           boxShadow: `0 ${2 * u}px ${3 * u}px rgba(40,25,10,0.35), ${10 * u}px ${30 * u}px ${60 * u}px rgba(40,25,10,0.4)`, overflow: 'hidden'}}>
-          <img src={paperTexture((s + 1) % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.2}} />
+          <Img src={paperTexture((s + 1) % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.2}} />
           {props.doc_label ? (
             <div style={{position: 'absolute', left: 120 * u, top: 110 * u, fontFamily: st.label, fontWeight: 700, fontSize: 20 * u, letterSpacing: '0.24em',
               textTransform: 'uppercase', color: alpha(p.ink, 0.6), borderBottom: `${2 * u}px solid ${alpha(p.ink, 0.35)}`, paddingBottom: 10 * u}}>{str(props.doc_label)}</div>
@@ -173,7 +173,7 @@ export const DeskPrint: React.FC<CP> = ({props, duration, spec}) => {
         {src ? <Img src={resolveSrc(src)} style={{display: 'block', width: '100%', height: '100%', objectFit: 'cover',
           objectPosition: `${num(props.focus_x, 0.5) * 100}% ${num(props.focus_y, 0.5) * 100}%`,
           filter: bw ? 'grayscale(1) contrast(1.08) sepia(0.12)' : 'saturate(0.85) contrast(1.04) sepia(0.08)'}} /> : null}
-        <img src={paperTexture((s + 3) % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.18}} />
+        <Img src={paperTexture((s + 3) % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.18}} />
         {/* written on the border: the place, the year */}
         <div style={{position: 'absolute', left: border * u, bottom: border * 0.55 * u, fontFamily: st.serif, fontStyle: 'italic', fontSize: 44 * u, color: mix(p.ink, '#2B3A67', 0.5),
           whiteSpace: 'nowrap', transform: 'rotate(-0.6deg)'}}>{str(props.title)}{props.pill ? `, ${str(props.pill)}` : ''}</div>
@@ -404,7 +404,7 @@ export const SpotSplit: React.FC<CP> = ({props, spec}) => {
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: xw, top: 0, right: 0, bottom: 0, background: cream}}>
-        <img src={paperTexture(2)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.25}} />
+        <Img src={paperTexture(2)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.25}} />
       </div>
       {side(L, p.ink, 0, xw, fl)}
       {side(R, '#1B1A17', xw, width - xw, fr)}
@@ -501,7 +501,7 @@ export const MacroStamp: React.FC<CP> = ({props, spec}) => {
       <DOF band={[30, 72]} angle={168} blur={8}>
         <AbsoluteFill style={{background: p.paper}}>
           {page ? <Img src={resolveSrc(page)} style={{position: 'absolute', left: -700 * u, top: -380 * u, width: 3400 * u, filter: 'grayscale(1) contrast(1.05) sepia(0.15)', opacity: 0.9}} /> : null}
-          <img src={paperTexture(s % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.35}} />
+          <Img src={paperTexture(s % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.35}} />
           <div style={{position: 'absolute', inset: 0, opacity: down ? 1 : 0.0, transform: `scale(${slam})`, transformOrigin: '50% 50%'}}>
             <Stamp x={540} y={110} rot={-11 + hash01(s) * 8} color={ink} word={str(props.word, 'EXHIBIT')} ring={str(props.ring, 'LINE ITEM · FROM THE RECORD · ')} size={860} opacity={0.88} />
           </div>
