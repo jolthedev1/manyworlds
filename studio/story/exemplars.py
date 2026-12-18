@@ -21,12 +21,12 @@ CRAFT_EXAMPLES = [
      "and nine dollars, and ninety-three cents. Somebody at American typed the ninety-three cents.\"",
      "A figure to the cent is proof the narrator read the document, and the second sentence turns proof into a "
      "smile. Find the one figure in this story precise enough to be funny, say it whole, then notice it."),
-    ("PLANT THE BOMB EARLY, PARK IT OUT LOUD, PAY IT AS A JOKE THAT IS ALSO THE VERDICT",
-     "Open: \"the airline's case against him will come down to a passenger named Bag Rothstein ... Hold on to Bag. "
-     "We'll need him.\" Payoff, minutes later: \"Another was Bag Rothstein. Bag Rothstein never once complained "
-     "about the legroom.\"",
-     "Name the strangest true detail in the first ninety seconds, refuse to explain it, and tell the viewer you are "
-     "refusing. Every minute after carries it. When it pays, the joke and the evidence are the same line."),
+    ("PLANT THE BOMB EARLY, LET ITS STRANGENESS CARRY IT, PAY IT AS A JOKE THAT IS ALSO THE VERDICT",
+     "Open: \"the airline's case against him will come down to a passenger named Bag Rothstein.\" Nothing more. "
+     "Payoff, minutes later: \"Another was Bag Rothstein. Bag Rothstein never once complained about the legroom.\"",
+     "Name the strangest true detail in the first ninety seconds and refuse to explain it. Do not tell the viewer "
+     "to remember it (\"hold on to\", \"park it\"): a detail that strange holds itself, and the instruction is the "
+     "line the judges quote as where they would leave. When it pays, the joke and the evidence are the same line."),
     ("CALLBACKS THAT CLOSE THE CIRCLE",
      "The open: the pass ends \"with a letter\". The last line: \"If you have miles, you hold the other kind of "
      "promise. That one doesn't need a letter.\"",

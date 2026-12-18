@@ -26,10 +26,12 @@ STORY_CRAFT = """HOW LINE ITEM STORIES WORK (follow these; they are what wins)
 3. CURIOSITY IS A LEDGER, NOT A MOOD. Always at least one question open. Open, re-arm, close, in a staggered chain,
    so that something pays off while the next thing is already pending. Nest them: a micro-question answered in ten
    seconds, sequence questions answered in one to three minutes, the central question answered in the last 15%.
-   Highlight the gap explicitly ("Three words in it decided everything.") and then PAY IT ON TIME.
+   Make the gap felt through the detail itself ("Three words in it decided everything.") and then PAY IT ON TIME.
 
 4. SUSPENSE OVER SURPRISE. Hitchcock's bomb under the table: tell the viewer the danger early, so every innocent
-   minute after is tense. Plant the name, the clause, the object; withhold what it means. "Hold on to that name."
+   minute after is tense. Plant the name, the clause, the object; withhold what it means. Plant it by making it
+   strange enough to stick, never by telling the listener to remember it: "hold on to that", "park it", "keep
+   that in mind" lost the judged reads every time they appeared (the judges quote them as where they would leave).
    Surprises need plants too, or they read as cheats.
 
 5. THE HOOK MAY PROMISE THE ANGLE; IT MUST NOT EXPLAIN IT. The open pays the title in twenty seconds with an image
