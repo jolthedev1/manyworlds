@@ -269,6 +269,10 @@ def package(ctx, out: AngleOut, decision=None) -> AngleOut:
     if not res.decision.go:
         why = ("research cannot carry any package" if res.decision.status == "NO_GO"
                else "no package passed after one repackaging round")
+        if not p["generate"] and len(res.candidates) <= 1:
+            # one package ranked offline is not a verdict on the research: nothing else was allowed to compete
+            why = (f"only the angle's own package competed ({p['why']}): raise --budget so generation is "
+                   "affordable, or set stages.angle.packaging: on to spend packaging_usd before the story's reserve")
         return out.model_copy(update=upd | {"status": BLOCKED, "reasons": [
             f"packaging {res.decision.status}: {why}: " + " ".join(res.decision.reasons),
             "see " + record.path + "; research more, give stages.angle.hook_contract, or set stages.angle.packaging: "

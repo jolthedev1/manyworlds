@@ -319,6 +319,8 @@ def test_packaging_never_eats_the_storys_minimum(tmp_path, run_world):
     assert any("offline ranking" in n for n in res.notes)
     rec = json.loads(res.packaging.resolve(tmp_path).read_text())
     assert [x["id"] for x in rec["candidates"]] == ["A"] and rec["ranker"] == "offline"
+    if res.status == BLOCKED:  # was: "research cannot carry any package", when nothing else was allowed to compete
+        assert "only the angle's own package competed" in res.reasons[0] and "--budget" in res.reasons[0]
 
 
 def test_no_go_stops_the_run_blocked_with_the_reason(tmp_path, monkeypatch, run_world):
