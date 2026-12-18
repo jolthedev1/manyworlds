@@ -806,7 +806,13 @@ PERSON_NAME = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|Judge|Justice|President|Senator|Gov
                          r"\b[A-Z][a-z]+(?:\s+[A-Z]\.)?\s+(?:De\s?|Mc|Mac|O')?[A-Z][a-zA-Z'-]+\b")
 PLACEISH = set("""new york jersey bayonne american express allied crude stock exchange produce united states federal
 supreme court bank america chase manhattan wall street times reserve district southern national city corporation
-company the a in of oil refining vegetable warehousing field airlines airline chicago washington london""".split())
+company the a in of oil refining vegetable warehousing field airlines airline chicago washington london
+storage tank tanks terminal harbor port alabama alaska arizona arkansas california colorado connecticut delaware florida
+georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota
+mississippi missouri montana nebraska nevada hampshire mexico carolina dakota ohio oklahoma oregon pennsylvania rhode
+island tennessee texas utah vermont virginia wisconsin wyoming continental""".split())
+# OCR slips of the institution heads in scanned sources ('Companv', 'Corporatlon')
+OCR_HEAD = re.compile(r"(?i)^(?:compan[vy]|corporat[il1]on|exchang[ce]|bank)")
 
 
 @dataclass
@@ -825,8 +831,11 @@ def _people(blob: str) -> list[str]:
     for m in PERSON_NAME.finditer(blob):
         n = m.group(0).strip()
         ws = [w.lower().strip(".").removesuffix("'s") for w in n.split()]
-        after = blob[m.end():m.end() + 30].split()[:1]
-        if after and re.sub(r"[^a-z&]", "", after[0].lower()) in INSTITUTION_HEADS | {"&"}:
+        # 'Harbor Tank Storage Company': an institution head within the next two words
+        after = blob[m.end():m.end() + 40].split()[:2]
+        if any(re.sub(r"[^a-z&]", "", a.lower()) in INSTITUTION_HEADS | {"&"} or OCR_HEAD.match(a) for a in after):
+            continue
+        if any(OCR_HEAD.match(w) for w in n.split()):
             continue
         if set(ws) & INSTITUTION_HEADS or any(w in PLACEISH for w in ws) or ws[0] in WEEKDAYS + K.MONTHS:
             continue
@@ -914,6 +923,16 @@ def value_conflicts(fs) -> list[tuple[str, list[tuple[float, str]]]]:
     return out
 
 
+def person_key(name: str) -> str:
+    """One key per person however the source spells them: 'Anthony DeAngelis', 'Mr. DeAngelis' and 'De Angelis'
+    are all 'DeAngelis'."""
+    ws = [w for w in name.replace(".", " ").split() if w.lower() not in ("mr", "mrs", "ms", "dr", "judge", "justice",
+                                                                          "president", "senator", "governor", "chairman")]
+    if len(ws) >= 2 and ws[-2].lower() in ("de", "di", "van", "von", "le", "la", "du", "mc", "mac", "o'"):
+        return ws[-2].capitalize() + ws[-1][:1].upper() + ws[-1][1:]
+    return ws[-1] if ws else name
+
+
 def protagonist_material(fs) -> dict:
     """The research minimum for a person protagonist: named people in the facts and quotes, quotes in a person's
     own words, and roles. {'people': {name: [fact ids]}, 'quotes': [fact ids with a person's words], 'roles': [...]}"""
@@ -922,7 +941,7 @@ def protagonist_material(fs) -> dict:
     for f in _fact_rows(fs):
         blob = f"{f.text} {getattr(f, 'quote', '')}"
         for n in _people(blob):
-            people.setdefault(n.split()[-1], set()).add(f.id)
+            people.setdefault(person_key(n), set()).add(f.id)
         if re.search(r"(?i)\b(?:said|told|testified|wrote|recalled|conceded|described|admitted|asked)\b", blob) and \
                 re.search(r"(?i)\b(?:he|she|mr|mrs|ms)\b", blob):
             quotes.add(f.id)

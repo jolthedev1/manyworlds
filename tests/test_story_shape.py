@@ -213,3 +213,14 @@ def test_embargo_may_not_hide_the_contrast(fs):
     probs = A.shape_problems(a.model_copy(update={"embargo": [*a.embargo, em]}), fs)
     assert any("embargo holds back" in p for p in probs)
     assert not any("embargo holds back" in p for p in A.shape_problems(a, fs))
+
+
+def test_people_are_people_and_one_person_is_one_key():
+    """Was (salad-oil v2 research): 'Harbor Tank', 'Storage Companv' (an OCR'd 'Company') and 'Continental Illinois'
+    counted as named people, and 'De Angelis' / 'DeAngelis' as two, so the protagonist minimum looked met."""
+    from studio.story.shape import _people, person_key
+    t = ("Allied Crude held oil in tanks operated by American Express Field Warehousing and the Harbor Tank Storage "
+         "Companv. Brokers borrowed from Chase Manhattan and Continental Illinois. Staff kept close ties to De Angelis.")
+    got = {person_key(n) for n in _people(t)}
+    assert got == {"DeAngelis"}, got
+    assert person_key("Mr. DeAngelis") == person_key("Anthony DeAngelis") == "DeAngelis"
