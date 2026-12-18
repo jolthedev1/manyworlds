@@ -91,6 +91,22 @@ class Cand:
 
 # ---------------------------------------------------------------- text similarity (assets <-> narration)
 
+
+def _beat_fit(units, u, beats) -> float:
+    """Relevance nudge for a plate drawn for named paragraphs: +0.12 on one of them, +0.04 next to one, -0.08 elsewhere
+    (0 when the plate names none). Without it scarce plates land on the first line that fits, not where they belong."""
+    if not beats:
+        return 0.0
+    beats = {str(b) for b in beats}
+    if u.para in beats:
+        return 0.12
+    order = list(dict.fromkeys(v.para for v in units))
+    pos = {p: k for k, p in enumerate(order)}
+    k = pos.get(u.para)
+    if k is not None and any(abs(pos[b] - k) == 1 for b in beats if b in pos):
+        return 0.04
+    return -0.08
+
 def _stem(t: str) -> str:
     t = norm(t)
     return t[:6] if len(t) > 6 else t
@@ -782,6 +798,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                 rel = 0.30 + 0.35 * sem + 0.3 * s + (0.1 if meta else 0) - (0.08 if named_real else 0)
                 if sem < -0.2 and s < 0.05 and not meta:
                     continue
+            # a plate the plates stage drew FOR some paragraphs belongs there: pull it to them, push it off the rest
+            rel += _beat_fit(units, u, a.meta.get("beats") if a.meta else None)
             why = (f"an abstract line ({it.abstraction}); the house plate " if abstract else
                    "no real picture shows this line's idea; the house plate ") + \
                 f"'{a.id.split(':')[1]}' maps it" + (f" (the {inp.metaphor_family} family)" if meta else "") + \

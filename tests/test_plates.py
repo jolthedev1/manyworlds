@@ -294,3 +294,42 @@ def test_plates_sit_between_sourcing_and_shots_in_the_dag():
     from studio.run.pipeline import STAGES, Package, Shots
     assert STAGES.index("sourcing") < STAGES.index("plates") < STAGES.index("shots")
     assert "plates" in Shots.needs and "plates" in Package.wants   # a need: every run to package reaches it
+
+
+def test_scarce_plates_are_held_for_the_lines_they_fit_not_spent_in_the_opening(tmp_path):
+    """A plate is shown once. The left-to-right search used to spend every plate on the first line it fitted (all five
+    in ep01's first 75 s); matched to its best starved line first, they spread across the film."""
+    from studio.planner.inputs import load_manifest
+    from studio.planner.plan import plan_shots
+    from tests.test_shot_planner import episode
+
+    pdir = tmp_path / "ep"
+    (pdir / "plates").mkdir(parents=True)
+    rows = []
+    for name, scene in (("pawn", "a pawnshop counter, a pledged ticket, a loan against the program"),
+                        ("vault", "an offshore vault holding the loyalty program, lenders at the door"),
+                        ("phone", "a traveller's phone showing miles, the member left holding the IOU"),
+                        ("cart", "a drinks cart in the aisle, the airline prints its own currency"),
+                        ("chair", "a lender's chair at a long table, the collateral weighed")):
+        Image.fromarray(np.full((108, 192, 3), 60, np.uint8)).save(pdir / "plates" / f"plate_{name}.jpg")
+        rows.append({"id": f"plate:{name}", "kind": "plate", "file": f"plates/plate_{name}.jpg", "shows": scene,
+                     "why": scene})
+    (pdir / "manifest.json").write_text(json.dumps(rows))
+    inp = episode(pdir, assets=False)
+    inp.assets += load_manifest(pdir / "manifest.json")
+    sp, _ = plan_shots(inp, beam=8, repair_rounds=0, embed=False, say=lambda *_: None)
+    starts = sorted(s.start for s in sp.shots if s.component == "illustration_plate")
+    assert len(starts) == 5
+    assert starts[-1] > 0.6 * sp.shots[-1].end, starts          # the last plate in the film's last stretch
+    assert all(c - a >= 60 for a, c in zip(starts, starts[2:])), starts   # never three inside a minute
+
+
+def test_a_plate_leans_to_the_paragraphs_it_was_drawn_for():
+    from types import SimpleNamespace as NS
+
+    from studio.planner.moves import _beat_fit
+    units = [NS(para=p) for p in ("P01", "P01", "P02", "P03", "P04")]
+    assert _beat_fit(units, units[3], ["P03"]) == 0.12
+    assert _beat_fit(units, units[2], ["P03"]) == 0.04
+    assert _beat_fit(units, units[0], ["P03"]) < 0
+    assert _beat_fit(units, units[0], None) == 0.0 and _beat_fit(units, units[0], []) == 0.0
