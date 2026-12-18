@@ -9,7 +9,9 @@ move the script forward:
 - more hedges than the budget (or than the previous pass, if that was already over);
 - a word count outside the range (or further outside it than the previous pass);
 - more hard-check problems than the previous pass;
-- lines lifted from a style exemplar (the exemplar teaches a voice, never a template).
+- lines lifted from a style exemplar (the exemplar teaches a voice, never a template);
+- with a packaging contract: a problem against it (studio.ideation.contract) that the previous pass did not have
+  (the promise terms leave the first payoff_by_s seconds, or the thumbnail's picture does).
 
 Problems that already existed in the previous pass never reject the next one: only regressions do. The first
 draft has no previous pass, so its problems become notes for the first revision.
@@ -19,6 +21,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from typing import Callable
 
 from . import textkit as K
 from .schemas import DirectedScriptV4
@@ -44,6 +47,16 @@ def duplicates(s: DirectedScriptV4, min_words: int = 6) -> list[str]:
     return out
 
 
+# What can stand before an elliptical "It isn't." / "He did." / "They had.": the same auxiliary, a contraction of
+# it, or (for the copula) a linking verb. "It looks like bookkeeping. It isn't." is a classic reversal, and the
+# salad-oil run lost a whole paid revision pass to this check reading it as dangling.
+_COPULA = r"is|are|was|were|am|be|been|being|'s|'re|'m|look|looks|looked|seem|seems|seemed|sound|sounds|sounded|" \
+          r"appear|appears|appeared|feel|feels|felt|become|becomes|became|remain|remains|remained|stay|stays|stayed"
+ANTECEDENT = {"is": _COPULA, "was": _COPULA, "are": _COPULA, "were": _COPULA,
+              "has": r"has|have|had|'s|'ve|'d", "had": r"has|have|had|'s|'ve|'d",
+              "can": r"can|could", "could": r"can|could|would", "will": r"will|would|'ll", "would": r"will|would|'d"}
+
+
 def dangling(s: DirectedScriptV4) -> list[str]:
     out = []
     if s.sentences and OPENERS.match(s.sentences[0].vo.strip()):
@@ -56,7 +69,10 @@ def dangling(s: DirectedScriptV4) -> list[str]:
             continue
         prev = s.sentences[i - 1].vo if i else ""
         aux = m.group(1).lower()
-        if not prev or not re.search(rf"\b{aux}\b", prev, re.I):
+        if aux in ("do", "does", "did") and prev:
+            continue  # "He paid. He did." leans on any finite verb before it
+        p = prev.lower().replace("\u2019", "'")
+        if not prev or not re.search(rf"(?:\b|(?<=\w))(?:{ANTECEDENT.get(aux, aux)})\b", p):
             out.append(f"\"{v}\" leans on a sentence that is not there (the one before it has no '{aux}')")
     return out
 
@@ -64,6 +80,10 @@ def dangling(s: DirectedScriptV4) -> list[str]:
 def hook_missing(s: DirectedScriptV4, protected: list[str]) -> list[str]:
     have = {norm(x.vo) for x in s.sentences[: max(12, len(protected) + 6)]}
     return [p for p in protected if norm(p) and norm(p) not in have]
+
+
+def spoken(s: DirectedScriptV4) -> str:
+    return " ".join(x.vo for x in s.sentences)
 
 
 def hedges(s: DirectedScriptV4) -> int:
@@ -125,7 +145,9 @@ class Harm:
 
 def check(new: DirectedScriptV4, prev: DirectedScriptV4 | None = None, *, protected: list[str] | None = None,
           word_range: tuple[int, int] = (1500, 2300), max_hedges: int = 2, hard_new: int | None = None,
-          hard_prev: int | None = None, exemplar: str = "", allow: str = "") -> Harm:
+          hard_prev: int | None = None, exemplar: str = "", allow: str = "",
+          contract: Callable[[str], list[str]] | None = None) -> Harm:
+    """`contract`: narration text -> its problems against the packaging contract (None: no contract)."""
     H = Harm()
 
     def judge(name: str, now: list[str], before: list[str] | None):
@@ -136,6 +158,8 @@ def check(new: DirectedScriptV4, prev: DirectedScriptV4 | None = None, *, protec
     judge("duplicate", duplicates(new), duplicates(prev) if prev else None)
     judge("dangling", dangling(new), dangling(prev) if prev else None)
     judge("lifted from the exemplar", lifted(new, exemplar, allow=allow), lifted(prev, exemplar, allow=allow) if prev else None)
+    if contract is not None:
+        judge("contract", contract(spoken(new)), contract(spoken(prev)) if prev is not None else None)
     miss = hook_missing(new, protected or [])
     if miss:
         (H.problems if prev is not None else H.notes).append(f"hook: the locked hook lost {miss[:2]}")

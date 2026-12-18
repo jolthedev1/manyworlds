@@ -203,33 +203,49 @@ class FactGate:
 
     # ---- 1. extract
 
+    EXTRACT_CHUNK = 45  # sentences per extraction call: a whole 1,900-word script overran 10k output tokens
+
     def extract(self, pair: P.ScriptPair, facts: str) -> Claims:
+        """Claims in chunks of sentences (numbered globally, so a claim's sentence index needs no offset). A chunk
+        that fails degrades to code-found claims for its sentences, and the gate is then INCOMPLETE, never LOCKED:
+        the salad-oil run's one-call extraction hit max_tokens and the gate locked a script it had not read."""
         sp, dp = pair.flat("spoken"), pair.flat("display")
 
         def run():
-            try:
-                c = self._extract_call(sp, dp, facts)
-            except BudgetExceeded:
-                raise
-            except Exception as e:  # degrade to code-found claims (every figure and quotation), and say so
-                self.notes.append(f"claim extraction failed ({str(e)[:160]}); claims come from code coverage only")
-                c = Claims(claims=[])
-            return Claims(claims=self.cover(c.claims, sp, dp))
+            got: list[Claim] = []
+            for a in range(0, len(sp), self.EXTRACT_CHUNK):
+                b = min(len(sp), a + self.EXTRACT_CHUNK)
+                try:
+                    got += [c for c in self._extract_call(sp, dp, facts, a, b).claims if a <= c.sentence < b]
+                except BudgetExceeded:
+                    raise
+                except Exception as e:  # degrade to code-found claims (every figure and quotation), and say so
+                    self.notes.append(f"claim extraction failed for sentences {a}-{b - 1} ({str(e)[:160]}); claims "
+                                      "there come from code coverage only")
+            seen, uniq = set(), []
+            for i, c in enumerate(got, 1):  # ids unique across chunks
+                c = c.model_copy(update={"id": f"C{i:02d}"}) if c.id in seen else c
+                seen.add(c.id)
+                uniq.append(c)
+            return Claims(claims=self.cover(uniq, sp, dp))
         return self.ck.step("01_claims", Claims, run)
 
-    def _extract_call(self, sp, dp, facts) -> Claims:
-        return self.call(agent="extract", schema=Claims, model=self.roles["extract"], effort="low", reserve=0.03,
-                           max_tokens=10000, prompt=f"""Extract EVERY checkable claim in this narration: every number,
+    def _extract_call(self, sp, dp, facts, a: int = 0, b: int | None = None) -> Claims:
+        b = len(sp) if b is None else b
+        ctx = " ".join(sp[max(0, a - 3):a])
+        return self.call(agent=f"extract.{a:03d}" if a or b < len(sp) else "extract", schema=Claims,
+                         model=self.roles["extract"], effort="low", reserve=0.03,
+                         max_tokens=16000, prompt=f"""Extract EVERY checkable claim in sentences {a}-{b - 1} of this narration: every number,
 date, name-plus-role, quote, attribution ("X told the Times"), event, comparison and causal claim, including
 implied ones ("first", "only", "more than"). One claim per checkable statement; a sentence can hold several.
 Quotes: the exact quoted words; on_screen = true for every direct quotation. Link each claim to the ids of the
-facts it relies on.
-
+facts it relies on. Use the sentence numbers as given.
+{f"{chr(10)}CONTEXT BEFORE (not to extract): {ctx}{chr(10)}" if ctx else ""}
 SPOKEN (numbered sentences)
-{chr(10).join(f'[{i}] {s}' for i, s in enumerate(sp))}
+{chr(10).join(f'[{i}] {sp[i]}' for i in range(a, b))}
 
 DISPLAY (same sentences, numerals)
-{chr(10).join(f'[{i}] {s}' for i, s in enumerate(dp))}
+{chr(10).join(f'[{i}] {dp[i]}' for i in range(a, min(b, len(dp))))}
 
 FACTS FILE
 {facts[:60000]}""")
@@ -568,6 +584,9 @@ SENTENCES (spoken | display)
         plans = self.plan(claims, self._facts_json, facts)
         bundle = self.evidence(claims, plans)
         incomplete = list(bundle.skipped)
+        incomplete += [n for n in self.notes if n.startswith("claim extraction failed")]
+        if not claims.claims and len(orig_sp) >= 5:
+            incomplete.append(f"no claims extracted from {len(orig_sp)} sentences: nothing was checked")
         try:
             js = {j.id: j for j in self.judge(claims, bundle).judgements}
         except Exception as e:  # budget or provider failure: statuses then come from the code rules alone
