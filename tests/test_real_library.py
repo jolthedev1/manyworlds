@@ -136,6 +136,9 @@ class FakeWiki:
     def find_categories(self, http, text, limit=10):
         return self.index.get(text, [])
 
+    def subcategories(self, http, cat, limit=50):
+        return []
+
     def browse_category(self, http, cat, kind, limit=50, depth=0, min_width=0):
         self.browsed.append(cat)
         return [c.model_copy(update={"query": cat}) for c in self.cats.get(cat, [])]
@@ -423,3 +426,24 @@ def test_vision_scores_reorder_the_shortlist(tmp_path):
                                 workdir=tmp_path, log=lambda *_: None, sleep=lambda s: None, vision=prefers_bar)
     need = rl.Need(id="X", brief="Admirals Club lounge", entities=["Admirals Club"], max_items=1)
     assert [p.candidate.title for p in stage.run([need], download=False).picks] == ["Admirals Club bar"]
+
+
+def test_thin_categories_open_a_few_subcategories_within_the_need_time_budget(tmp_path):
+    class SubWiki(FakeWiki):
+        def subcategories(self, http, cat, limit=50):
+            return ["Category:N844AA (aircraft)", "Category:American Airlines Flight 191", "Category:N6837 (aircraft)"]
+    cats = {"Category:Boeing 727 of American Airlines": [],
+            "Category:N844AA (aircraft)": [_cand("N844AA American 727 1981", date="1981-10-07", creator="t")],
+            "Category:N6837 (aircraft)": [_cand("N6837 727-223 American", creator="u")]}
+    wiki = SubWiki(cats, {})
+    need = rl.Need(id="P11", brief="American Airlines 727", entities=["American Airlines", "727"], era=(1981, 1995),
+                   categories=["Category:Boeing 727 of American Airlines"], max_items=3)
+    st = rl.RealLibraryStage(FakeHttp(), {"wikimedia": wiki}, workdir=tmp_path, log=lambda *_: None,
+                             sleep=lambda s: None)
+    report = st.run([need], download=False)
+    assert "Category:American Airlines Flight 191" not in wiki.browsed
+    assert {p.candidate.title for p in report.picks} == {"N844AA American 727 1981", "N6837 727-223 American"}
+    st0 = rl.RealLibraryStage(FakeHttp(), {"wikimedia": SubWiki(cats, {})}, workdir=tmp_path / "z", log=lambda *_: None,
+                              sleep=lambda s: None, need_seconds=0)
+    r0 = st0.run([need], download=False)
+    assert not r0.picks and any("budget spent" in e for e in r0.errors)

@@ -355,8 +355,9 @@ class RealLibraryStage:
 
     def __init__(self, http, sources: dict, *, workdir: Path, per_category: int = 80, category_budget: int = 6,
                  confirm_top: int = 5, vision=None, sleep=time.sleep, log=print, download_gap: float = 4.0,
-                 retry_wait: float = 620.0):
+                 retry_wait: float = 620.0, need_seconds: float = 240.0, max_subcats: int = 8):
         self.download_gap, self.retry_wait = download_gap, retry_wait
+        self.need_seconds, self.max_subcats = need_seconds, max_subcats
         self.http, self.sources, self.workdir = http, sources, Path(workdir)
         self.per_category, self.category_budget, self.confirm_top = per_category, category_budget, confirm_top
         self.vision, self.sleep, self.log = vision, sleep, log
@@ -417,23 +418,40 @@ class RealLibraryStage:
 
     # ---- search
     def gather(self, need: Need, plan: dict, report: StageReport) -> list[SourceCandidate]:
+        """Browse the planned categories (each, then up to `max_subcats` of its subcategories when it holds
+        few files) and run the LoC queries, inside a per-need time budget: Commons throttles a busy egress
+        to one answer a minute or slower, and one need must not stall the episode. Partial results stand."""
         out: list[SourceCandidate] = []
         wm, loc = self.sources.get("wikimedia"), self.sources.get("loc")
-        for cat in plan["categories"]:
-            if not wm:
+        t_end = time.monotonic() + self.need_seconds
+
+        def spent(what: str) -> bool:
+            if time.monotonic() < t_end:
+                return False
+            report.errors.append(f"{need.id}: {self.need_seconds:.0f}s budget spent before {what}")
+            return True
+        for q in plan["loc"]:  # LoC first: one cheap call, and it is not the throttled host
+            if loc:
+                try:
+                    out += loc.search(self.http, q, MediaKind.photo, limit=25)
+                except HttpError as e:
+                    report.errors.append(f"{need.id}: loc '{q}': {e}")
+        for cat in plan["categories"] if wm else []:
+            if spent(cat):
                 break
             try:
-                out += wm.browse_category(self.http, cat, MediaKind.photo, limit=self.per_category, depth=1,
-                                          min_width=0)
+                files = wm.browse_category(self.http, cat, MediaKind.photo, limit=self.per_category, depth=0)
+                out += files
+                if len(files) >= self.per_category // 2:
+                    continue
+                subs = [x for x in wm.subcategories(self.http, cat) if not REJECT_CATEGORY.search(x)]
+                for sub in subs[: self.max_subcats]:
+                    if spent(sub):
+                        break
+                    out += wm.browse_category(self.http, sub, MediaKind.photo, limit=max(10, self.per_category // 4),
+                                              depth=0)
             except HttpError as e:
                 report.errors.append(f"{need.id}: {cat}: {e}")
-        for q in plan["loc"]:
-            if not loc:
-                break
-            try:
-                out += loc.search(self.http, q, MediaKind.photo, limit=25)
-            except HttpError as e:
-                report.errors.append(f"{need.id}: loc '{q}': {e}")
         return out
 
     # ---- choose
