@@ -1,0 +1,153 @@
+# Variety, hold and sync rules for a cut: machine-readable.
+#
+# Source: docs/audit/VISUAL_AUDIT.md §3.2 (the variety system), §4.4-4.5 (cadence, diagram states) and §6.2
+# (checks V1, V4, S1, D4). One file so the planner and QC read the SAME numbers.
+#
+# Loaded by:
+#   studio/editorial/variety.py     the plan lint (V1 budgets, hold caps, V4 text repeat, camera ratio)
+#   studio/editorial/sync_lint.py   S1 term sync and D4 figure spoilers
+#   studio/editorial/pixel_qc.py    D3 hold caps (same `holds` table) on the rendered cut
+#   (next) the shot planner          eligibility, budgets and hold caps as hard constraints
+#
+# Severities: "major" blocks a render under `python -m studio.editorial.plan_lint` (block_on below);
+# "minor" is reported only.
+
+version: 1
+block_on: major
+
+# --- A. The shot-move vocabulary: 7 families. Every plan beat maps to one move (classify() in variety.py).
+families:
+  evidence:    [doc_pull, doc_page_scan, doc_stack, headline_wall, signature_close]
+  mechanism:   [diagram_full, diagram_punch, diagram_change, diagram_compare]
+  number:      [ledger_post, hero_field, hero_ink, scale_compare, count_unit, chart_versus, chart_trend]
+  people:      [portrait_frame, roster, name_wall, quote_with_face]
+  place_time:  [geo_locator, route, timeline_scrub, archive_print]
+  world:       [footage_full, footage_detail, photo_print, plate_scene, plate_motion, plate_object]
+  punctuation: [chapter_stamp, text_card, black_beat, callback, end_card]
+
+# component -> default move (props refine it: see classify()). Unknown components fall back to `world`.
+components:
+  doc_quote: doc_pull
+  document: doc_page_scan
+  headline: headline_wall
+  news_card: headline_wall
+  money_pipe: diagram_full
+  spine_diagram: diagram_full
+  mechanism: diagram_change
+  hero_number: hero_field
+  big_number: hero_ink
+  number_callout: hero_ink
+  bar_chart: chart_versus
+  comparison: chart_versus
+  line_chart: chart_trend
+  portrait_frame: portrait_frame
+  portrait_roster: roster
+  name_wall: name_wall
+  lower_third: portrait_frame
+  timeline: timeline_scrub
+  map_pins: geo_locator
+  route_map: route
+  illustration_plate: plate_scene
+  photo_prop: photo_print
+  title_card: chapter_stamp
+  bullet_list: text_card
+  quote: text_card
+  ticker: headline_wall
+
+# moves that show something real (licensed / public-domain material), and moves that are real MOTION
+real_picture_moves: [footage_full, footage_detail, photo_print, portrait_frame, roster, archive_print, quote_with_face]
+moving_footage_moves: [footage_full, footage_detail]
+hero_card_moves: [hero_field, hero_ink, text_card]
+
+# --- B. Budgets per window (hard rules for the planner, measured again by QC).
+budgets:
+  window_s: 60
+  window_step_s: 10
+  min_distinct_moves: 4            # per 60 s
+  min_distinct_families: 3         # per 60 s
+  real_picture_every_s: 45         # the longest stretch with no real picture on screen
+  moving_footage_every_s: 90       # the longest stretch with no real moving footage
+  moving_footage_share_min: 0.15   # of the runtime, for a story about real companies (minor: sourcing-bound)
+  share_window_s: 120
+  share_window_step_s: 15
+  family_share_max: 0.45           # one family's share of any 2 min window
+  family_share_max_by_family:
+    mechanism: 0.55                # diagram chapters may run long
+  hero_field_spacing_s: 45         # accent-field hero cards at most one per 45 s
+  text_cards_per_act: 1            # a text-only card (no figure) at most once per act
+  back_to_back_allowed_families: [mechanism]   # diagram chains; carries and sequences are always allowed
+  repeat_text_ratio: 0.85          # V4: difflib ratio over on-screen text
+  repeat_text_min_chars: 12
+  callback_min_gap_s: 90           # a deliberate callback must be this far from the original
+  designed_camera_share_min: 0.50  # of non-footage beats: push, dolly, pan, carry, sequence, diagram focus travel
+  ground_changes_per_window_min: 2 # navy / accent field / full-bleed picture / paper, per 60 s window
+  same_slot_run_max: 2             # never the same left/right composition slot 3 beats in a row
+
+# camera moves that do NOT count as designed (ambient life only)
+ambient_camera: [static, micro, drift, none, ken_burns_micro]
+
+# --- C. Hold caps: seconds the picture may stay without a meaningful change (a cut, a sync event, a state change).
+# `entry_sync`: the beat's first sync (the land / the first sweep) completes the card's entry and does not
+# reset the hold; later syncs do.
+# `change_every_s`: a held shot must also change something at least this often (diagram state/focus/accent,
+# a second highlight sweep, a camera push). A designed camera move counts as travel: caps x camera_relief.
+holds:
+  hero_field: {cap: 4.5, entry_sync: true}
+  hero_ink: {cap: 4.5, entry_sync: true}
+  text_card: {cap: 4.5, entry_sync: true}
+  chapter_stamp: {cap: 3.0}
+  end_card: {cap: 20.0}       # the outro card under the end screen (YouTube end screens run 5-20 s)
+  doc_pull: {cap: 7.0, entry_sync: true}
+  doc_page_scan: {cap: 9.0}
+  headline_wall: {cap: 7.0, entry_sync: true}
+  photo_print: {cap: 6.0}
+  portrait_frame: {cap: 6.0}
+  roster: {cap: 7.0}
+  name_wall: {cap: 7.0}
+  plate_scene: {cap: 6.0}
+  plate_motion: {cap: 8.0}
+  chart_versus: {cap: 9.0}
+  chart_trend: {cap: 9.0}
+  timeline_scrub: {cap: 9.0}
+  geo_locator: {cap: 9.0}
+  route: {cap: 9.0}
+  diagram_full: {cap: 12.0, change_every_s: 6.0}
+  diagram_punch: {cap: 12.0, change_every_s: 6.0}
+  diagram_change: {cap: 12.0, change_every_s: 6.0}
+  diagram_compare: {cap: 12.0, change_every_s: 6.0}
+  footage_full: {cap: 8.0}
+  footage_detail: {cap: 8.0}
+  default: {cap: 8.0}
+camera_relief: 1.5
+
+# --- S1 / D4: when landed text and figures may appear against their first spoken mention (words.json).
+sync:
+  lead_max_s: 1.5        # shown more than this BEFORE it is said: a spoiler
+  lag_max_s: 0.8         # landed more than this AFTER it is said: late
+  search_before_s: 10    # look for the mention this far before the beat (earlier: a different line) ...
+  search_after_s: 20     # ... and after it
+  figure_spoiler_s: 1.5  # D4: a figure visible this long before it is spoken
+  # components that show their figure (faintly or fully) from the first frame, before the land sync
+  figure_visible_before_land: [hero_number]
+
+# --- D1 / D3 / M1 / V3: pixel thresholds on the rendered cut (192x108 colour samples at 4 fps).
+pixels:
+  sample_fps: 4
+  sample_size: [192, 108]
+  caption_band: 0.22        # bottom share of the frame excluded from occupancy (captions)
+  chrome_band: 0.08         # top share excluded (chapter tag, bug)
+  ink_distance: 60          # |RGB - stage base| summed over channels: a pixel that is content
+  beat_occupancy_min: 0.20  # D1: a graphic beat's settled frame
+  cut_low_occupancy: 0.25   # D1: a frame under this ...
+  cut_low_share_max: 0.30   # ... may be at most this share of all frames
+  bbox_min: 0.50            # D1 minor: the content box's share of the picture area
+  stamp_max_s: 2.0          # a declared chapter_stamp this short is allowed to be sparse
+  change_cell: 4.0          # D3: a cell (16 columns, median-filtered grey) whose mean moves this much between samples
+                            # is a change (ep01 v8: held cards, drift and dust read 0.3-3; a highlight sweep 10-35)
+  change_global: 2.5        # ... or the whole picture area's mean abs cell change (a pan, a cut)
+  explain_change_every_s: 2.5  # V2 (minor): change events in explain sections
+  monotony_window_s: 30     # M1
+  monotony_looks_min: 3
+  monotony_look_threshold: 12
+  monotony_luma_sd_min: 12
+  diagram_same_ssim: 0.95   # V3
