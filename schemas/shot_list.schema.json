@@ -774,6 +774,7 @@
         "doc_quote",
         "name_wall",
         "illustration_plate",
+        "money_pipe",
         "spine_diagram"
       ],
       "title": "GraphicComponent",

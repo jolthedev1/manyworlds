@@ -126,8 +126,8 @@ export const PIPE_LABELS: Record<string, string> = {
 
 /** Camera targets (1920x1080 diagram units): centre and zoom. */
 export const FOCI: Record<Focus, [number, number, number]> = {
-  all: [960, 470, 1], machine: [930, 352, 1.12], inlets: [520, 400, 1.55], card: [330, 420, 1.9], reservoir: [960, 410, 1.6], exits: [960, 420, 1.3],
-  box: [980, 650, 1.55], valve: [760, 520, 1.55], ledger: [1420, 660, 1.6], dial: [1420, 470, 1.85], seal: [1500, 420, 1.55],
+  all: [960, 470, 1], machine: [930, 352, 1.12], inlets: [600, 420, 1.4], card: [330, 420, 1.9], reservoir: [960, 410, 1.6], exits: [960, 340, 1.55],
+  box: [980, 650, 1.55], valve: [760, 520, 1.55], ledger: [1420, 660, 1.6], dial: [1340, 470, 1.35], seal: [1500, 420, 1.55],
   gauge: [960, 400, 1.75],
 };
 
@@ -703,7 +703,7 @@ const Exit: React.FC<{c: DrawCtx; x: number; y: number; id: string; t: string; o
           <Lbl c={c} x={x + 52} y={y + 18} t={c.L('thread')} size={22} anchor="start" col={tA ? c.C.accent : c.C.cream} o={thread} />
         </g>
       ) : null}
-      <Lbl c={c} x={x} y={y - 50} t={t} size={21} col={fl > 0.2 ? c.C.accent : ink} />
+      <Lbl c={c} x={x} y={y - 50} t={t} size={25} col={fl > 0.2 ? c.C.accent : ink} />
     </g>
   );
 };
