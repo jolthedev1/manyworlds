@@ -73,7 +73,7 @@ def test_the_writer_hears_the_voice_not_just_rules():
     llm = make_llm()
     lab.write(llm, BIBLE, OUTLINE, DOSSIER, title="t", video_id="v1", n_opens=3)
     system = [c for c in llm.calls if c["agent"] == "writer.open"][0]["system"]
-    assert "credit analyst" in system and "Costco" in system and "The receipt" in system
+    assert "reads the documents" in system and "Costco" in system and "The receipt" in system
     panel = [c for c in llm.calls if c["agent"] == "panel.vote"][0]["system"]
     assert "1.25x" in panel
 
@@ -139,3 +139,14 @@ def test_a_draft_within_budget_is_not_cut():
     llm = make_llm()
     d, rep = lab.write(llm, BIBLE, OUTLINE, DOSSIER, title="t", video_id="v1", n_opens=3)
     assert "writer.tighten" not in [c["agent"] for c in llm.calls] and rep.final_words == lab.words(d)
+
+
+def test_narrator_persona_claims_no_invented_credentials():
+    # YouTube's AI-persona rules: the narrator must not pose as a finance professional.
+    import json, re
+    from pathlib import Path
+    ch = json.loads(Path(__file__).resolve().parents[1].joinpath("fixtures/channel_business.json").read_text())
+    text = json.dumps(ch).lower()
+    for bad in ("former credit analyst", "years reading other people's annual reports",
+                "former banker", "former analyst", "former trader", "cfa", "certified financial"):
+        assert bad not in text, bad
