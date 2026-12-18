@@ -27,7 +27,7 @@ from typing import Any, Callable, Protocol, TypeVar
 
 from pydantic import BaseModel, Field
 
-from .engine import BudgetExceeded
+from .errors import BudgetExceeded
 
 log = logging.getLogger("studio.pipeline")
 M = TypeVar("M", bound=BaseModel)

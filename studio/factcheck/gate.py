@@ -14,7 +14,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from ..script_engine import pairs as P
-from ..script_engine.engine import BudgetExceeded
+from ..script_engine.errors import BudgetExceeded
 from ..script_engine.runtime import Checkpoint, Citation, Roles, StageLedger, cap_tokens, norm_url
 from .net import NetLog, fetch as net_fetch, find, host, keyword_excerpts
 

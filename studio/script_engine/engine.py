@@ -29,8 +29,7 @@ log = logging.getLogger("studio.script_engine")
 M = TypeVar("M", bound=BaseModel)
 
 
-class BudgetExceeded(RuntimeError):
-    pass
+from .errors import BudgetExceeded  # noqa: E402,F401  (re-exported for old imports)
 
 
 # Whole-script writing calls think at length and then write thousands of words: the effort-based allowance

@@ -76,7 +76,7 @@ EXIT = {"LOCKED": 0, "READY": 0, "BLOCKED": 2, "NEEDS_REPAIR": 3, "BUDGET_EXHAUS
 
 def guarded(a, ledger, stage: str, fn) -> dict:
     """Preflight, run, and always end with one status (banner + STATUS.md + status.json)."""
-    from .engine import BudgetExceeded
+    from .errors import BudgetExceeded
     from .runtime import BUDGET_EXHAUSTED, PipelineStop, preflight, write_status
     try:
         pf = preflight(a.out, ledger, skip=getattr(a, "no_preflight", False), stage=stage)

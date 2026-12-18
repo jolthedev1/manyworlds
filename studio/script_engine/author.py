@@ -38,7 +38,7 @@ from . import coverage as COV
 from . import pairs as P
 from . import text as T
 from .craft import load_craft
-from .engine import BudgetExceeded
+from .errors import BudgetExceeded
 from .runtime import (BLOCKED, BUDGET_EXHAUSTED, NEEDS_REPAIR, READY, Checkpoint, Citation, PipelineStop, Roles,
                       StageLedger, cap_tokens, norm_url)
 from .schemas import DisplayLines, SentenceFixes
