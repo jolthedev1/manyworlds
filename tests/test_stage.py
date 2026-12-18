@@ -40,6 +40,10 @@ SAMPLES = {
                   "highlight": "goldman sachs", "label": "Who lent", "portrait": {"src": "s/p.jpg", "name": "Scott Kirby"}},
     "illustration_plate": {"src": "s/boardroom.jpg", "push": "in"},
     "money_pipe": {"state": "S4", "from_state": "S3", "accent": "valve", "light": ["box"]},
+    "spine_diagram": {"spec": {"id": "mini", "elements": [{"id": "b", "kind": "beam"}, {"id": "w", "kind": "token", "glyph": "brick",
+                                                                                        "on": "b:left", "weight": 1}],
+                               "states": [{"name": "S1"}, {"name": "S2", "set": {"w": {"weight": 2}}}]},
+                      "state": "S2", "from_state": "S1", "accent": "w"},
 }
 
 
@@ -51,6 +55,7 @@ def test_every_stage_component_is_registered():
     assert layer("illustration_plate") == GraphicLayer.plate
     assert all(layer(c) == GraphicLayer.evidence for c in ("portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall"))
     assert layer("money_pipe") == GraphicLayer.chart
+    assert layer("spine_diagram") == GraphicLayer.chart
 
 
 @pytest.mark.parametrize("component", sorted(SAMPLES))

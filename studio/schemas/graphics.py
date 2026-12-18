@@ -738,8 +738,49 @@ class MoneyPipeProps(_Props):
         return self
 
 
+# ---------- v2.8 Spine diagram: any episode's evolving diagram from a declarative spec (studio/schemas/diagram.py) ----------
+
+class SpineDiagramProps(_Props):
+    """ONE evolving diagram from a declarative spec (primitives + states as diffs; see studio/schemas/diagram.py and
+    docs/STAGE.md "Evolving diagrams"). Chain scenes by `from_state`/`from_focus` = the previous scene's
+    `state`/`focus`: the scene opens exactly as the last one closed and plays the change on its `land` sync (a land
+    sync targeted at an element id lands that element on its own word)."""
+    spec: dict = Field(description="a DiagramSpec (studio.schemas.diagram)")
+    state: str = "S1"
+    from_state: str | None = None
+    focus: str | None = None
+    from_focus: str | None = None
+    accent: str | None = Field(None, description="element id the sentence is about (default: the state's), or none")
+    hide: list[str] = Field(default_factory=list, description="elements whose change is held back for a later scene")
+    reveal: list[str] = Field(default_factory=list, description="elements whose last change plays again here")
+    light: list[str] = Field(default_factory=list, max_length=6, description="elements that flash in turn on `reveal` syncs")
+    note: str | None = Field(None, max_length=40)
+    source: str | None = Field(None, max_length=80)
+
+    @model_validator(mode="after")
+    def _against_spec(self) -> "SpineDiagramProps":
+        from .diagram import DiagramSpec
+        spec = DiagramSpec.model_validate(self.spec)
+        names = spec.state_names()
+        for s in (self.state, self.from_state):
+            if s is not None and s not in names:
+                raise ValueError(f"spine_diagram: state {s} is not in the spec ({names})")
+        ids = {e.id for e in spec.elements}
+        for k in ("hide", "reveal", "light"):
+            bad = [x for x in getattr(self, k) if x not in ids]
+            if bad:
+                raise ValueError(f"spine_diagram {k}: unknown elements {bad}")
+        if self.accent and self.accent != "none" and self.accent not in ids:
+            raise ValueError(f"spine_diagram accent: unknown element {self.accent}")
+        for f in (self.focus, self.from_focus):
+            if f and f != "all" and f not in spec.foci:
+                raise ValueError(f"spine_diagram focus: {f} is not in the spec's foci")
+        self.spec = spec.model_dump(by_alias=True, exclude_none=True)
+        return self
+
+
 STAGE_COMPONENTS = ("hero_number", "portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall",
-                    "illustration_plate", "money_pipe")
+                    "illustration_plate", "money_pipe", "spine_diagram")
 
 
 class GraphicLayer(str, Enum):
@@ -778,6 +819,8 @@ PROPS: dict[str, tuple[type[_Props], GraphicLayer]] = {
     "illustration_plate": (IllustrationPlateProps, GraphicLayer.plate),
     # v2.7
     "money_pipe": (MoneyPipeProps, GraphicLayer.chart),
+    # v2.8
+    "spine_diagram": (SpineDiagramProps, GraphicLayer.chart),
 }
 
 

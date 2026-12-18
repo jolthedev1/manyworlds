@@ -20,6 +20,7 @@ export const KIT_COMPONENTS = [
   'hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate',
   // v2.7
   'money_pipe',
+  'spine_diagram',
 ];
 
 const SYNC_EVENTS = ['land', 'highlight', 'reveal', 'hit'];

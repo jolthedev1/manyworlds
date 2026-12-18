@@ -107,6 +107,8 @@ class GraphicComponent(str, Enum):
     illustration_plate = "illustration_plate"
     # v2.7: one evolving diagram (the Money Pipe)
     money_pipe = "money_pipe"
+    # v2.8: any episode's evolving diagram, from a declarative spec
+    spine_diagram = "spine_diagram"
 
 
 class Provenance(str, Enum):

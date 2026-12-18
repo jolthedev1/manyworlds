@@ -773,7 +773,8 @@
         "photo_prop",
         "doc_quote",
         "name_wall",
-        "illustration_plate"
+        "illustration_plate",
+        "spine_diagram"
       ],
       "title": "GraphicComponent",
       "type": "string"

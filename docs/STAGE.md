@@ -176,6 +176,47 @@ on `reveal` syncs.
 - `focus` moves the camera to a part of the drawing: `machine`, `inlets`, `card`, `reservoir`, `exits`, `box`,
   `valve`, `ledger`, `dial`, `seal`, `gauge`. Without it the camera rests where the state is best seen.
 
+## Evolving diagrams (v2.8): one spec per episode, one component
+
+`spine_diagram` draws ANY episode's evolving diagram from a declarative spec, so a new episode's spine is data,
+not a new component. The Money Pipe stays as it was; `examples/ep01_airline_bank/money_pipe_subset.diagram.json`
+re-expresses its S1-S4 in the spec, and `examples/ep02_aairpass/forever_scale.diagram.json` is ep02's Forever Scale
+(S1-S9 of its beats.md), with no episode code.
+
+**The spec** (`studio/schemas/diagram.py`, `DiagramSpec`):
+
+| Primitive (`kind`) | What it is |
+|---|---|
+| `beam` | a balance scale: pivot `x, y`, `length` (half), `hang`, `chain`, `pan_width`. Anchors `<beam>:left`, `:right`, `:left_chain`, `:right_chain` (`dy` down the chain), `:pivot`. |
+| `token` | a shape (`glyph`: brick, seat, card, coin, chip, seal, lock, tag, box, banknote, plane, latch, dial, gate, plate, key, doc) with `text`, `sub`, `label` |
+| `container` | a reservoir with a `level` |
+| `flow` / `arrow` | `from` -> `to` (an element, an anchor or `[x, y]`), `via`; style `pipe`, `dots`, `glyphs` (a stream of a glyph), `arrow` |
+| `counter` | a big number: `text`, or `value` with `prefix`/`suffix`/`decimals`; `change: strike` strikes the old figure |
+| `label`, `gauge`, `stamp` | words (caps, serif, display); a dial whose needle springs to `value`; a stamp that lands |
+| `group` | `x, y, scale` animate; members (`parent`) move with it |
+
+Every element can sit `on` another (it moves with it), `enter` and `exit` a state. **States** are diffs: `set` maps
+an element id (or `*`: everything on stage) to the keys it changes (`show x y value weight grey fall rate dir width
+level scale rot cut_left cut_right strength lit text sub label`) plus timing `at`/`dur` (s after the land). A text
+may step twice in one state (`"$600K | $1M+"`). Each state names its `accent` (one subject) and may name a `focus`
+(`foci: {name: [x, y, zoom]}`) and `focus_at`.
+
+**The physics is not posed.** A beam's angle is a damped spring pulled toward the `weight`s actually on its pans:
+change a weight and it tips, overshoots and settles; `cut_right` drops the pan and everything on it, and the beam
+swings back. Gauge needles spring; `drop` tokens fall with gravity and squash on impact; `swing` tags swing when
+they change; flows run on absolute time.
+
+**Chaining** is the Money Pipe's: `studio.diagrams.Chain(spec).scene(state, **kw)` gives each scene's props with
+`from_state`/`from_focus` from the last; the scene opens exactly as the previous one closed and plays the change on
+its `land` sync. A land sync targeted at an element id lands that element on its own word (`<id>#2`: the second
+step of a stepped text). `hide` holds an element's change for a later scene, `reveal` plays it again, `light`
+flashes elements on `reveal` syncs (a lit dial ticks one notch).
+
+**Tools.** `python -m studio.diagrams demo SPEC.json OUT.mp4 --sheet SHEET.jpg` renders a step-through and a
+stills sheet; `python -m studio.diagrams draft BEATS.md OUT.json` drafts a spec from a beat sheet in one model call
+and validates it (`validate_draft`: hard errors from the schema, soft advice from `check_spec`: words too small
+for a phone, a state that changes nothing or too much untimed, no accent).
+
 ## Motion (v2.6): continuity between scenes
 
 Every field below is optional. A plan without them renders exactly as before: it takes the v1 beat path, and
