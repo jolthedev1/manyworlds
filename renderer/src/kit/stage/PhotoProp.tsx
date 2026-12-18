@@ -77,7 +77,8 @@ const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, 
             position: 'absolute',
             left: (cx - boxW / 2) * u,
             top: (cy - boxH / 2) * u,
-            opacity: Math.min(1, p * 1.6),
+            // never an empty stage on the cut frame (QC: a black frame at the segment join): it fades up from 40%
+            opacity: Math.min(1, 0.4 + p * 1.6),
             transform: `rotate(${rot + drift + (1 - p) * 4}deg) scale(${1.07 - 0.07 * p})`,
           }}
         >
