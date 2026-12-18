@@ -758,6 +758,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if base < 0.06 and not concrete and sem < 0.3:
             continue
         rel, tail = real_rel(base, sem, note, 0.15, 0.8)
+        if a.meta and a.meta.get("texture"):  # period texture (sourcing/texture.py): near the paragraphs naming it
+            rel += _beat_fit(units, u, a.meta.get("texture_beats"))
         why = (f"licensed photo of what the line names ({', '.join(hit)})" if hit and sem >= 0 else
                "licensed photo that matches the line" if sem >= 0.4 else "licensed photo (B-roll)") + tail
         title = _clip(re.split(r"[,(]| - ", a.meta.get("shows") or a.meta.get("title") or a.id)[0], 30)

@@ -38,10 +38,10 @@ from ..schemas.ledger import LedgerEntry, LicenseType
 from .http import HttpError
 from .models import LicenseStatus, MediaKind, SourceCandidate
 
-USES = ("portrait", "prop", "backdrop")
+USES = ("portrait", "prop", "backdrop", "texture")  # texture: period/place B-roll, captioned generically (texture.py)
 SUBJECTS = ("terminal", "concourse", "check-in", "ticket counter", "skyline", "courthouse", "courtroom", "lounge",
             "cabin", "first class", "boarding pass", "ticket", "headquarters", "advertisement", "poster", "brochure")
-MIN_LONG_SIDE = {"backdrop": 1600, "prop": 900, "portrait": 300}
+MIN_LONG_SIDE = {"backdrop": 1600, "prop": 900, "portrait": 300, "texture": 900}
 LICENCE_BONUS = {LicenseType.public_domain: 0.06, LicenseType.cc0: 0.06, LicenseType.cc_by: 0.04,
                  LicenseType.cc_by_sa: 0.0}
 
@@ -53,7 +53,7 @@ REJECT = re.compile(
     r"model|miniature|toy|die-?cast|seatback|meal|snack|pizza|wine|lavatory|toilet|"
     r"(under )?construction|demolition|renovation|expansion works?|protest(ers?|s)?|demonstration|"
     r"arrangement|comparison)\b", re.I)
-REJECT_CATEGORY = re.compile(r"\b(flight \d+|accidents?|incidents?|crash|memorial|logos?|people|crews|"
+REJECT_CATEGORY = re.compile(r"\b(flight \d+|accidents?|incidents?|crash|memorial|logos?|people|crews|births|deaths|burials|"
                              r"centers?|arena|in-flight meals|covid|hotels?|inns?|railway|stations?|car parks?|parking)\b", re.I)
 PERSONISH = re.compile(r"\b(portrait|headshot|with [A-Z][a-z]+ [A-Z][a-z]+|family|wedding|selfie)\b"
                        r"|^(File:)?[A-Z][a-z]+(, [A-Z][a-z]+)+,? and [A-Z][a-z]+")  # "Dowell, Hjalmarsson, and Bolland"
@@ -88,6 +88,11 @@ class Need:
     optional: bool = False
     pins: list[str] = field(default_factory=list)  # hand-picked provider keys (wikimedia:File:..., loc:id)
     era_slack: int = 5  # years either side of `era` still accepted (0 when a livery or redesign dates the look)
+    # texture needs (use "texture", see texture.py): the generic caption the picture is shown under, and the subject
+    # words a candidate must carry (title, categories or description) when the need names no entity
+    label: str = ""
+    terms: list[str] = field(default_factory=list)
+    region: str = ""  # texture: the story's country ("United States"); a picture naming another country is refused
 
     @property
     def min_px(self) -> int:
@@ -218,8 +223,47 @@ def load_needs(path: Path, base: list[Need] | None = None) -> list[Need]:
 
 # ------------------------------------------------------------------ scoring
 
+# Commons categories that date what a picture shows: "1963 in New York City", "Wall Street in the 1960s",
+# "1960s photographs of ...". Not "Built in 1910" or "Buildings completed in 1910" (the building, not the photo).
+CAT_YEAR = re.compile(r"(?:^|:)(1[89]\d\d|20[0-3]\d)(s?) (?:in|photographs)\b|\bin the (1[89]\d0|20[0-3]0)s\b", re.I)
+SCAN_DATE = re.compile(r"upload|digiti[sz]|scann", re.I)
+
+
+def category_year(c: SourceCandidate) -> int | None:
+    """The year (a decade's middle for "1960s") that a candidate's Commons categories say it shows, if they agree on
+    one decade; else None."""
+    years = []
+    for t in c.tags:
+        if re.search(r"\b(built|completed|established|founded|opened|births|deaths|disestablished)\b", t, re.I):
+            continue
+        m = CAT_YEAR.search(t)
+        if m and m.group(1):
+            years.append(int(m.group(1)) + (5 if m.group(2) else 0))  # "1960s in ...": the decade's middle
+        elif m:
+            years.append(int(m.group(3)) + 5)
+    if not years or max(years) - min(years) > 9:
+        return None
+    return round(sum(years) / len(years))
+
+
 def year_of(c: SourceCandidate) -> int | None:
-    """Capture year from the date field, else from the title (Aero Icarus style '24.01.1998', '3-31-09', 'Nov92')."""
+    """Capture year from the date field, else from the title (Aero Icarus style '24.01.1998', '3-31-09', 'Nov92'),
+    else from a dated category ("1963 in New York City"). A dated category also beats a date field that is only a
+    scan's or an upload's ("18 September 2014 (according to Exif data)") when it is earlier: a 1963 print scanned in
+    2014 shows 1963."""
+    y = _year_text(c)
+    cy = category_year(c)
+    upload_only = bool((c.extra or {}).get("date_is_upload")) or bool(SCAN_DATE.search(c.date or ""))
+    if cy is not None and (y is None or (cy < y and (upload_only or "exif" in (c.date or "").lower()))):
+        return cy  # a camera's Exif date on a copy of an old print is the copy's
+    if upload_only and y is not None:  # the title may still date the picture: "Wall Street, 1962" uploaded in 2012
+        t = _year_text(c.model_copy(update={"date": None}))
+        if t is not None and t < y:
+            return t
+    return y
+
+
+def _year_text(c: SourceCandidate) -> int | None:
     for text in (c.date or "", c.title, c.provider_id):
         m = YEAR.search(text)
         if m:
@@ -317,10 +361,15 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     y = year_of(c)
     if need.era and y and not (need.era[0] - need.era_slack <= y <= need.era[1] + need.era_slack):
         return f"wrong era ({y} vs {need.era[0]}-{need.era[1]})"
+    if need.use == "texture":
+        why = texture_reason(c, need, y)
+        if why or not need.entities:
+            return why  # a subject texture names nobody: the name rules below are for named needs
     seen = " ".join([c.title, c.description[:400], " ".join(c.tags), c.query])
     names = [e for e in need.entities if not TYPE_TOKEN.fullmatch(e) and e.lower() not in SUBJECTS]
     has_types = any(TYPE_TOKEN.fullmatch(e) for e in need.entities)  # then the type + organisation checks apply
-    if names and not has_types and not any(re.search(rf"\b{re.escape(w)}", seen, re.I) for e in names for w in e.split()
+    if names and not has_types and not any(re.search(rf"\b{re.escape(w)}", seen, re.I) for e in names
+                                           for w in re.findall(r"[\w'&.-]+", e)
                          if len(w) > 3 and w.lower() not in {"airlines", "airport", "international", "courthouse"}):
         return "names none of the need's entities"
     subjects = [w for w in SUBJECTS if re.search(rf"\b{re.escape(w)}", need.brief, re.I)]
@@ -358,6 +407,78 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     return None
 
 
+# A texture picture is shown under a generic caption ("Oil storage tanks"), so it must not be about someone or be a
+# document: a stranger's face would read as one of the story's people, another firm's receipt as the story's evidence.
+NAMED_PERSON = re.compile(
+    r"\b(?:Mr|Mrs|Ms|Miss|Dr|Sen|Senator|Gov|Governor|President|Mayor|Judge|Rep|Congressman|Secretary|Chairman|"
+    r"Gen|General|Col|Capt|Rev|Sir|Lady|Lord|Prince|Princess|Queen|King)\.?\s+[A-Z]"
+    r"|\b[A-Z][a-z]+ [A-Z]\. [A-Z][a-z]+"  # "Robert W. Haack"
+    r"|^\[?[A-Z][a-z]+ [A-Z][a-z]+(?:,| and | with | at | speaks| speaking| shaking| greets| greeting| poses)")
+TEXTURE_DOC = re.compile(r"\b(certificate|receipt|letter|document|front page|page \d|headline|advertisement|ad\b|"
+                         r"poster|brochure|cover|label|banknote|bill of|check|cheque|stamp|postcard|catalog(?:ue)?)s?\b",
+                         re.I)
+# Not a photograph (LoC subject headings and Commons categories say so): a drawing or a toy under a period caption
+# would pass for the real thing.
+NOT_A_PHOTO = re.compile(r"\b(drawings?|sketch(es)?|cartoons?|caricatures?|comics?|illustrations?|lithographs?|"
+                         r"engravings?|etchings?|woodcuts?|paintings?|watercolou?rs?|postcards?|posters?|renderings?|"
+                         r"lego|toys?|models?|miniatures?|dioramas?|clip ?art|encyclop(a)?edias?|lexikon|"
+                         r"motion picture production|film stills?)\b", re.I)
+# A Library of Congress subject heading for a person ("hanes, arthur j.", "remick, lee"): the picture is about them.
+PERSON_HEADING = re.compile(r"^[a-z][a-z'-]+, [a-z][a-z'-]+(?: [a-z]\.)*\)?$")
+COUNTRIES = ("United States|Canada|Mexico|Brazil|Argentina|Chile|Peru|Colombia|Venezuela|Cuba|United Kingdom|England|"
+             "Scotland|Wales|Ireland|France|Germany|Deutschland|Italy|Spain|Portugal|Netherlands|Belgium|Switzerland|"
+             "Austria|Sweden|Norway|Denmark|Finland|Poland|Czech|Hungary|Romania|Greece|Turkey|Russia|Ukraine|Israel|"
+             "Egypt|Iran|Iraq|Saudi Arabia|India|Pakistan|Bangladesh|Sikkim|Nepal|China|Hong Kong|Taiwan|Japan|Korea|"
+             "Vietnam|Thailand|Malaysia|Singapore|Indonesia|Philippines|Australia|New Zealand|South Africa|Nigeria|"
+             "Kenya|Ethiopia|Morocco|Algeria")
+COUNTRY = re.compile(rf"\b({COUNTRIES})\b", re.I)
+PLACE_WORDS = PLACE_NOUNS | {"exchange", "bridge", "island", "river", "bay", "harbor", "harbour", "park", "board",
+                             "trade", "market", "hall", "port", "point", "hill", "heights", "valley", "beach", "lake",
+                             "jersey", "york", "farm", "farms", "works", "refinery", "company", "tanks", "oil"}
+
+
+def _has_term(text: str, term: str) -> bool:
+    """`term` (a phrase) in `text`, word by word, plurals folded: "storage tank" in "Storage tanks, Bayonne"."""
+    have = [_singular(w) for w in _all_tokens(text)]
+    want = [_singular(w) for w in _all_tokens(term)]
+    n = len(want)
+    return bool(n) and any(have[i:i + n] == want for i in range(len(have) - n + 1))
+
+
+def texture_reason(c: SourceCandidate, need: Need, year: int | None) -> str | None:
+    """Why a candidate cannot be texture for `need`, or None. Period texture must be dated (an undated file may be
+    last year's); its subject must be named in the file's own words or a category it sits in (a Commons category
+    browsed for it counts, a search query does not); no named person, no document."""
+    if need.era and year is None:
+        return "undated (period texture)"
+    title = c.title.removeprefix("File:")
+    m = NAMED_PERSON.search(title)
+    words = m.group(0).strip("[").split() if m else []
+    if m and not (len(words) >= 2 and words[1].strip(",.").lower() in PLACE_WORDS):  # "Wall Street, 1962" is a place
+        return "names a person (texture)"
+    if c.provider == "loc" and any(PERSON_HEADING.match(t.strip().lower()) for t in c.tags):
+        return "names a person (texture)"
+    if TEXTURE_DOC.search(title) and not any(TEXTURE_DOC.search(t) for t in need.terms):
+        return "a document (texture)"
+    labels = " ".join([title] + c.tags + ([c.query] if c.query.startswith("Category:") else []))
+    if NOT_A_PHOTO.search(labels):
+        return "not a photograph (texture)"
+    if need.region:
+        other = {m.lower() for m in COUNTRY.findall(" ".join([title, c.description[:400]] + c.tags))} - {need.region.lower()}
+        if other:
+            return "another country (texture)"
+    if need.terms:
+        # the file's own name and the headings it is filed under; not a long description, which mentions every
+        # building in a bird's-eye view ("a bank" found the New York Public Library)
+        where = [title, " ".join(c.tags)]
+        if c.provider == "wikimedia" and c.query.startswith("Category:"):
+            where.append(c.query.removeprefix("Category:"))
+        text = " ".join(where)
+        if not any(_has_term(text, t) for t in need.terms):
+            return "does not name the subject (texture)"
+    return None
+
+
 def score(c: SourceCandidate, need: Need) -> float:
     long_side = max(c.width or 0, c.height or 0)
     res = min(1.0, long_side / max(need.min_px * 2, 1)) if long_side else 0.3
@@ -389,6 +510,8 @@ class Pick:
     why: str
     file: str | None = None
     size: tuple[int, int] | None = None
+    label: str = ""  # texture: the generic caption
+    terms: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -485,10 +608,13 @@ class RealLibraryStage:
                 return False
             report.errors.append(f"{need.id}: {self.need_seconds:.0f}s budget spent before {what}")
             return True
+        # period texture asks LoC for its era only: an undated keyword search for "oil storage tanks" is all 1940
+        kw = {"dates": f"{need.era[0] - need.era_slack}/{need.era[1] + need.era_slack}"} \
+            if need.use == "texture" and need.era else {}
         for q in plan["loc"]:  # LoC first: one cheap call, and it is not the throttled host
             if loc:
                 try:
-                    out += loc.search(self.http, q, MediaKind.photo, limit=25)
+                    out += loc.search(self.http, q, MediaKind.photo, limit=25, **kw)
                 except HttpError as e:
                     report.errors.append(f"{need.id}: loc '{q}': {e}")
         for cat in plan["categories"] if wm else []:
@@ -502,7 +628,7 @@ class RealLibraryStage:
                 if len(files) >= self.per_category // 2:
                     continue
                 subs = [x for x in wm.subcategories(self.http, cat) if not REJECT_CATEGORY.search(x)]
-                for sub in subs[: self.max_subcats]:
+                for sub in subs[: self.max_subcats if need.use != "texture" else min(3, self.max_subcats)]:
                     if spent(sub):
                         break
                     out += wm.browse_category(self.http, sub, MediaKind.photo, limit=max(10, self.per_category // 4),
@@ -536,13 +662,19 @@ class RealLibraryStage:
             prev = [(c, self._preview(c)) for _, c in shortlist]
             try:
                 v = self.vision(need, [(c, p) for c, p in prev if p])
+                if need.use == "texture":  # shown under a generic caption: the judge's "not the subject" is final
+                    drop = [c for _, c in shortlist if v.get(c.key, 0.5) < TEXTURE_VISION_FLOOR]
+                    if drop:
+                        report.rejected["vision: not the subject (texture)"] = \
+                            report.rejected.get("vision: not the subject (texture)", 0) + len(drop)
+                    shortlist = [(s, c) for s, c in shortlist if c not in drop]
                 shortlist = sorted(((0.6 * s + 0.4 * v.get(c.key, 0.5), c) for s, c in shortlist), key=lambda t: -t[0])
             except Exception as e:  # noqa: BLE001 - vision is advisory
                 report.errors.append(f"{need.id}: vision ranking skipped: {e}")
         self._batch_confirm([c for _, c in shortlist], report)
         picks: list[Pick] = []
         authors: set[str] = set()
-        hashes: list[str] = []
+        hashes = self._hashes = getattr(self, "_hashes", [])  # across needs: one photo, one place in the film
         for s, c in shortlist:
             if len(picks) >= need.max_items:
                 break
@@ -561,7 +693,8 @@ class RealLibraryStage:
             taken.update({c.key, stem(c)})
             picks.append(Pick(need=need.id, beats=need.beats, use=need.use, score=s, candidate=confirmed,
                               why=f"rel {relevance(c, need):.2f}, year {year_of(c) or '?'}, "
-                                  f"{max(c.width or 0, c.height or 0)}px, {c.license_name}"))
+                                  f"{max(c.width or 0, c.height or 0)}px, {c.license_name}",
+                              label=need.label, terms=list(need.terms)))
         return picks
 
     def _batch_confirm(self, cands: list[SourceCandidate], report: StageReport) -> None:
@@ -634,12 +767,16 @@ class RealLibraryStage:
     def _name(self, pick: Pick, n: int) -> str:
         c = pick.candidate
         slug = re.sub(r"[^a-z0-9]+", "_", (c.title or c.provider_id).lower()).strip("_")[:48]
-        return f"{n:02d}_{pick.need.lower()}_{slug}.jpg"
+        # the key's hash keeps two items with one title apart (LoC has many "New York City Stock Exchange & Wall
+        # Street"): a reused file must be this item's, or the credit names the wrong source
+        return f"{n:02d}_{pick.need.lower()}_{slug}_{hashlib.sha1(c.key.encode()).hexdigest()[:6]}.jpg"
 
     def _have(self, pick: Pick, n: int) -> bool:
         """A file from an earlier run of the same pick (any number prefix) is renamed into place, not refetched."""
         want = self._name(pick, n)
-        old = [p for p in self.workdir.glob("*_" + want.split("_", 1)[1])]
+        tail = "*_" + want.split("_", 1)[1]
+        # an earlier run's copy, even one it set aside as stale: Commons answers refetches with a 600 s penalty
+        old = list(self.workdir.glob(tail)) + list((self.workdir / ".stale").glob(tail))
         if not old:
             return False
         if old[0].name != want:
@@ -734,6 +871,9 @@ class RealLibraryStage:
         return out
 
 
+TEXTURE_VISION_FLOOR = 0.35  # below this the vision judge says a texture candidate does not show its subject
+
+
 class VisionUnavailable(RuntimeError):
     pass
 
@@ -777,11 +917,22 @@ class OpenRouterVision:
         if self.spent + self.EST_CALL_USD > self.budget:
             raise VisionUnavailable(f"budget ${self.budget:.2f} spent (${self.spent:.3f})")
         era = f"{need.era[0]}-{need.era[1]}" if need.era else "any"
-        text = (f"Rank candidate photos for a documentary. Need: {need.brief}\nUse: {need.use} (shown as a "
-                f"framed print, not full screen). Era wanted: {era}.\nScore each image 0-1 for: shows the named "
-                "subject, right era (aircraft livery, cars, clothing), strong composition, sharp, no watermark "
-                "or caption burned in. 0 if it shows the wrong subject, a private person as the focus, or a "
-                f'watermark. Answer with JSON only, one number per image in order: {{"scores": [{", ".join(["0.0"] * len(rows))}]}}')
+        if need.use == "texture":
+            period = (f" and look like {need.era[0] - need.era_slack}-{need.era[1] + need.era_slack}" if need.era else "")
+            text = (f"Judge candidate photos as generic period B-roll for a documentary: '{need.label or need.brief}'. "
+                    f"Each will be shown under that generic caption only, so it must clearly show that subject"
+                    f"{period}. Score each image 0-1. Give 0 if: it does not clearly show "
+                    f"'{need.label or need.brief}'; a person or a recognisable face is the focus; it is a document, "
+                    "page, sign or close-up of text; "
+                    + ("it looks modern for the period (cars, clothing, colour digital look); " if need.era else "")
+                    + "it is a drawing, map or model; or it has a watermark or burned-in caption. "
+                    f'Answer with JSON only, one number per image in order: {{"scores": [{", ".join(["0.0"] * len(rows))}]}}')
+        else:
+            text = (f"Rank candidate photos for a documentary. Need: {need.brief}\nUse: {need.use} (shown as a "
+                    f"framed print, not full screen). Era wanted: {era}.\nScore each image 0-1 for: shows the named "
+                    "subject, right era (aircraft livery, cars, clothing), strong composition, sharp, no watermark "
+                    "or caption burned in. 0 if it shows the wrong subject, a private person as the focus, or a "
+                    f'watermark. Answer with JSON only, one number per image in order: {{"scores": [{", ".join(["0.0"] * len(rows))}]}}')
         content: list[dict] = [{"type": "text", "text": text}]
         for i, (c, p) in enumerate(rows):
             content += [{"type": "text", "text": f"Image {i}: {c.title[:80]}"},
@@ -843,6 +994,12 @@ def manifest(report: StageReport) -> list[dict]:
                      "source_resolution": [c.width, c.height], "date": c.date, "year": year_of(c),
                      "tags": c.tags[:12], "score": p.score, "why": p.why, "provider": c.provider,
                      "provider_id": c.provider_id})
+        if p.use == "texture":
+            # shown under its generic caption, never as the story's own place or event (planner inputs.load_manifest
+            # reads only `shows` and `texture_terms` for it). Its paragraphs are a hint, not a claim on them: `beats`
+            # stays empty so the plates stage still draws for those paragraphs.
+            rows[-1].update({"shows": p.label or (p.terms[0].capitalize() if p.terms else "Period picture"),
+                             "texture": True, "texture_terms": p.terms, "beats": [], "texture_beats": p.beats})
     return rows
 
 

@@ -366,7 +366,10 @@ class WikimediaSource(MediaSource):
             if lurl and lt in (LicenseType.cc_by, LicenseType.cc_by_sa):
                 attribution += f" ({lurl})"
             attribution += ", via Wikimedia Commons"
-        date = strip_html(_meta(ext, "DateTimeOriginal")) or strip_html(_meta(ext, "DateTime")) or None
+        original = strip_html(_meta(ext, "DateTimeOriginal"))
+        # DateTime is the upload's timestamp, not when the picture was taken: kept as the date only when nothing
+        # better exists, and flagged, so a title or a dated category can still date an old scan
+        date = original or strip_html(_meta(ext, "DateTime")) or None
         desc = strip_html(_meta(ext, "ImageDescription"))
         return SourceCandidate(
             provider=self.name, provider_id=title, kind=kind, title=object_name, description=desc[:2000],
@@ -379,7 +382,7 @@ class WikimediaSource(MediaSource):
             license_name=short or (LICENSE_NAMES.get(lt, "") if lt else code),
             license_url=lurl, terms_url=TERMS, license_status=status, license_note=note,
             attribution_text=attribution, restrictions=restrictions, query=query,
-            extra={"pageid": p.get("pageid"), "mime": mime, "license_code": code, "size": ii.get("size"),
+            extra={"pageid": p.get("pageid"), "mime": mime, **({"date_is_upload": True} if date and not original else {}), "license_code": code, "size": ii.get("size"),
                    "usage_terms": strip_html(_meta(ext, "UsageTerms"))})
 
     def confirm_many(self, http, cands: list[SourceCandidate]) -> dict[str, SourceCandidate]:

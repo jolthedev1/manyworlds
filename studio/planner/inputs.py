@@ -533,6 +533,10 @@ def load_manifest(path: Path, *, cache_dir: Path | None = None) -> list[Asset]:
         text += " " + " ".join(m.get("tags") or [])
         licence = m.get("licence") or m.get("license") or ""
         use = m.get("suggested_use") or ""
+        if use == "texture":
+            # period/place texture (studio/sourcing/texture.py): matched and captioned by its generic subject only,
+            # so the archive's own names (another firm, another town) never stand in for the story's
+            text = " ".join([str(m.get("shows") or "")] + [str(t) for t in m.get("texture_terms") or []])
         portrait = (not is_video) and (use == "portrait" or "portrait" in (m.get("shows") or "").lower()
                                        or aid.startswith(("exec_", "portrait")))
         year = _year(m.get("year") or m.get("date"))

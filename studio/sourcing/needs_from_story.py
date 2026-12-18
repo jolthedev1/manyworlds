@@ -18,6 +18,12 @@ Needs come from three places:
 
 A need's `beats` are the paragraphs whose sentences cite that set piece's or character's facts. The planner can
 then put the picture where the story talks about it.
+
+4. Texture (texture.py): the period and place pictures an editor cuts to between those moments (oil storage tanks,
+   a 1960s trading floor, soybeans), from the narration's concrete nouns, shown under a generic caption.
+
+A place the narration qualifies ("Bayonne, New Jersey") is searched under that name everywhere: the bare "Bayonne"
+found the French city's categories, and 300 of its pictures were then rejected as the wrong era.
 """
 from __future__ import annotations
 
@@ -78,7 +84,7 @@ def story_era(arch: dict) -> tuple[int, int] | None:
 
 
 def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_check: PersonCheck | None = None,
-                            max_needs: int = 18) -> list[Need]:
+                            max_needs: int = 18, texture: bool = True, max_texture: int = 12) -> list[Need]:
     """Needs for the real pictures this story can use; see the module docstring.
 
     `person_check(name) -> str | None` gives a public figure's portrait file on Commons (Wikidata's P18), or None.
@@ -90,12 +96,24 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
     aliases = {a.lower() for c in arch.get("characters", []) for a in [c.get("name", "")] + list(c.get("aliases") or [])}
     era = story_era(arch)
     needs: list[Need] = []
+    from .texture import qualified_places, texture_needs
+    places = qualified_places(directed, arch)
+
+    def qualify(ents: list[str]) -> list[str]:
+        out = [places.get(e, e) for e in ents]
+        full = {v.split(", ", 1)[1] for v in out if ", " in v}
+        return list(dict.fromkeys(e for e in out if e not in full))  # "New Jersey" is inside "Bayonne, New Jersey"
+
+    def qualify_text(t: str) -> str:
+        for short, full in places.items():
+            t = re.sub(rf"\b{re.escape(short)}\b(?!,)", full.replace(",", ""), t)
+        return t
 
     for sp in arch.get("set_pieces", []):
         where, when, obj = str(sp.get("where", "")), str(sp.get("when", "")), str(sp.get("object", ""))
         if ABSTRACT_WHERE.search(where):
             continue
-        ents = [e for e in _entities(f"{where}. {obj}", aliases) if e not in people]
+        ents = qualify([e for e in _entities(f"{where}. {obj}", aliases) if e not in people])
         if not ents:
             continue
         e = era_of(when) or era  # "A Friday, before the collapse" has no year: the story's own span stands in
@@ -104,8 +122,9 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
                           era=e, max_items=2, optional=True, era_slack=3 if e else 5,
                           # the scene's own words, not only its place: "Bayonne" alone found a country club for
                           # "Bayonne tank farm"
-                          loc_queries=[q for q in dict.fromkeys([re.sub(r"[^\w' -]", " ", where).strip(),
-                                                                  " ".join(ents[:1] + [obj])[:60].strip()]) if q]))
+                          loc_queries=[q for q in dict.fromkeys([qualify_text(re.sub(r"[^\w' -]", " ", where).strip()),
+                                                                  re.sub(r",", "", " ".join(ents[:1] + [obj]))[:60].strip()])
+                                       if q]))
 
     if person_check is not None:
         for c in arch.get("characters", []):
@@ -128,15 +147,21 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
 
     seen = {e.lower() for n in needs for e in n.entities}
     for ent in institutions(directed, aliases | {p.lower() for p in people}):
+        said_as = ent
+        ent = places.get(ent, ent)
         if ent.lower() in seen:
             continue
         seen.add(ent.lower())
         said = [str(x.get("beat") or str(x.get("id", "")).split(".")[0]) for x in (directed or {}).get("sentences", [])
-                if ent.lower() in str(x.get("vo", "")).lower()]
+                if said_as.lower() in str(x.get("vo", "")).lower()]
         needs.append(Need(id=f"X-{_slug(ent)}", brief=f"{ent}" + (f", {era[0]}-{era[1]}" if era else ""), use="prop",
                           beats=list(dict.fromkeys(said)), entities=[ent], era=era, max_items=2, optional=True,
                           era_slack=5))
-    return needs[:max_needs]
+    needs = needs[:max_needs]
+    if texture:
+        have = {n.id for n in needs}
+        needs += [n for n in texture_needs(directed, era, arch=arch, max_needs=max_texture) if n.id not in have]
+    return needs
 
 
 def institutions(directed: dict | None, drop: set[str], *, top: int = 4, min_count: int = 2) -> list[str]:

@@ -91,11 +91,14 @@ class LibraryOfCongressSource(MediaSource):
     kinds = (MediaKind.photo,)
     terms_url = TERMS
 
-    def search(self, http, query: str, kind: MediaKind, limit: int = 8) -> list[SourceCandidate]:
+    def search(self, http, query: str, kind: MediaKind, limit: int = 8, dates: str | None = None) -> list[SourceCandidate]:
+        """`dates` ("1955/1971") keeps items dated inside that span (loc.gov's own date filter)."""
         if kind != MediaKind.photo:
             return []
         params = {"q": query, "fo": "json", "c": str(max(1, min(limit, 100))),
                   "fa": "online-format:image|access-restricted:false", "at": "results,pagination"}
+        if dates:
+            params["dates"] = dates
         data = http.get_json(SEARCH, params)
         out = []
         for r in data.get("results") or []:
@@ -105,10 +108,15 @@ class LibraryOfCongressSource(MediaSource):
         return out[:limit]
 
     def _licence(self, rights: str, repro: str | None) -> dict:
-        if ACCEPT in rights.lower():
+        low = rights.lower()
+        # FSA/OWI and other government collections say it shorter: "No known restrictions. For information, see ..."
+        # (HABS's "No known restrictions on images made by the U.S. Government; images copied ... may be restricted"
+        # stays out)
+        if ACCEPT in low or (re.search(r"\bno known restrictions\.", low) and "may be restricted" not in low):
             m = re.search(r"https?://\S+?(?=[\"\)\s]|$)", rights)
             credit = "Library of Congress, Prints & Photographs Division" + (f", {repro}" if repro else "")
-            return dict(license_type=LicenseType.public_domain, license_name="No known restrictions on publication (LOC)",
+            name = "No known restrictions on publication (LOC)" if ACCEPT in low else "No known restrictions (LOC)"
+            return dict(license_type=LicenseType.public_domain, license_name=name,
                         license_url=_https(m.group(0)) if m else None, terms_url=TERMS,
                         license_status=LicenseStatus.lead, license_note=NOTE, attribution_text=credit)
         why = rights.strip()[:300] or "no rights information in the result"
