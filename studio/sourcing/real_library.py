@@ -51,10 +51,14 @@ REJECT = re.compile(
     r"flight (11|77|93|175|191|587|1420)|9/11|september 11|hijack|funeral|grave(yard|s)?|boneyard|"
     r"logo|icon|seal of|coat of arms|map|diagram|chart|graph|screenshot|svg|christmas|livery drawing|"
     r"model|miniature|toy|die-?cast|seatback|meal|snack|pizza|wine|lavatory|toilet|"
-    r"(under )?construction|demolition|renovation|expansion works?)\b", re.I)
+    r"(under )?construction|demolition|renovation|expansion works?|protest(ers?|s)?|demonstration|"
+    r"arrangement|comparison)\b", re.I)
 REJECT_CATEGORY = re.compile(r"\b(flight \d+|accidents?|incidents?|crash|memorial|logos?|people|crews|"
                              r"centers?|arena|in-flight meals|covid|hotels?|inns?|railway|stations?|car parks?|parking)\b", re.I)
-PERSONISH = re.compile(r"\b(portrait|headshot|with [A-Z][a-z]+ [A-Z][a-z]+|family|wedding|selfie)\b")
+PERSONISH = re.compile(r"\b(portrait|headshot|with [A-Z][a-z]+ [A-Z][a-z]+|family|wedding|selfie)\b"
+                       r"|^(File:)?[A-Z][a-z]+, [A-Z][a-z]+,? and [A-Z][a-z]+")  # "Dowell, Hjalmarsson, and Bolland"
+INTERIOR = re.compile(r"\b(interior|inside|courtroom|lobby|corridor|hallway|cabin|lounge|concourse|hall)s?\b", re.I)
+EXTERIOR = re.compile(r"\b(exterior|outside|facade|façade|plaza|skyline|aerial|street view)s?\b", re.I)
 COPY_SUFFIX = re.compile(r"\s*\((\d{1,2})\)(?=\.\w+$)|\s*\(\d{1,2}\)\s*$")
 FLICKR_ID = re.compile(r"\((\d{8,11})\)")
 TYPE_TOKEN = re.compile(r"\b(?:[A-Z]{1,3}-\d{1,3}[A-Z]?|7[0-8]7(?:-\d{3})?|A3\d\d)\b")
@@ -243,6 +247,12 @@ def _all_tokens(s: str) -> list[str]:
     return re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)?", s.lower())
 
 
+# capitalised words that may follow a place name without making it a different entity ("London Heathrow Airport")
+PLACE_NOUNS = {"airport", "international", "terminal", "terminals", "building", "buildings", "courthouse",
+               "airlines", "airways", "skyline", "skylines", "downtown", "city", "county", "center", "centre",
+               "district", "headquarters", "campus", "museum", "station", "street", "avenue", "square"}
+
+
 def entity_match(entity: str, name: str) -> float:
     """1.0 when `name` carries the entity as a phrase (plural allowed) not extended by another capitalised
     word; 0.0 for such a namesake; for a name with a number, 0.8 x the share of its words present."""
@@ -253,7 +263,7 @@ def entity_match(entity: str, name: str) -> float:
         if TYPE_TOKEN.fullmatch(entity):  # "McDonnell Douglas MD-80", "Boeing 767": the maker is no namesake
             return 1.0
         if (before and before[-1][:1].isupper() and before[-1].lower() not in {"of", "the"}) or \
-                (after and after[0][:1].isupper() and len(entity.split()) == 1 and not after[0].startswith("(")):
+                (after and after[0][:1].isupper() and after[0].lower().strip(",") not in PLACE_NOUNS):
             return 0.0
         return 1.0
     words = _all_tokens(entity)
@@ -304,6 +314,25 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     y = year_of(c)
     if need.era and y and not (need.era[0] - 5 <= y <= need.era[1] + 5):
         return f"wrong era ({y} vs {need.era[0]}-{need.era[1]})"
+    seen = " ".join([c.title, c.description[:400], " ".join(c.tags), c.query])
+    types = [e for e in need.entities if TYPE_TOKEN.fullmatch(e)]
+    if types and not any(re.search(rf"(?<![\d])({re.escape(t)}|{re.escape(t.replace('-', ''))})(?![\d])", seen, re.I)
+                         for t in types):
+        return "not one of the named types"  # the brief names aircraft types: the file must show one
+    org = next((e for e in need.entities if re.search(r"airlines?|airways|corporation|bank|inc\b", e, re.I)), None)
+    initials = "".join(w[0] for w in org.split() if w[:1].isupper()) if org else ""
+    if org and types and not (re.search(re.escape(org.split()[0]), seen, re.I)
+                              or (len(initials) >= 2 and re.search(rf"\b{initials}L?\b", seen))):
+        return "does not name the organisation"
+    for e in need.entities:  # "the seat of Mr. Dallas": a person named like the place
+        if not TYPE_TOKEN.fullmatch(e) and re.search(
+                rf"\b(Mr|Mrs|Ms|Miss|Dr|Sir|Lord|Lady|Saint|St|Gen|Col|Capt)\.?\s+{re.escape(e)}\b", c.title):
+            return f"namesake of {e}"
+    brief_in, brief_out = re.search(r"\binterior\b", need.brief, re.I), re.search(r"\bexterior\b", need.brief, re.I)
+    if brief_out and not brief_in and INTERIOR.search(seen) and not EXTERIOR.search(seen):
+        return "interior view for an exterior need"
+    if brief_in and not brief_out and EXTERIOR.search(seen) and not INTERIOR.search(seen):
+        return "exterior view for an interior need"
     return None
 
 

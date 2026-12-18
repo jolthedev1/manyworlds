@@ -447,3 +447,35 @@ def test_thin_categories_open_a_few_subcategories_within_the_need_time_budget(tm
                               sleep=lambda s: None, need_seconds=0)
     r0 = st0.run([need], download=False)
     assert not r0.picks and any("budget spent" in e for e in r0.errors)
+
+
+def test_a_place_name_extended_by_another_proper_noun_is_a_namesake():
+    assert rl.entity_match("Fort Worth", "Fort Worth Zoo") == 0.0
+    assert rl.entity_match("Fort Worth", "Fort Worth Star-Telegram") == 0.0
+    assert rl.entity_match("London Heathrow", "London Heathrow Airport") == 1.0
+    assert rl.entity_match("Fort Worth", "Buildings in Fort Worth") == 1.0
+
+
+def test_rules_from_the_first_acceptance_run():
+    jets = rl.Need(id="P11", brief="American Airlines aircraft: MD-80, DC-10 or 767",
+                   entities=["American Airlines", "MD-80", "DC-10", "767"], era=(1985, 2000))
+    oslo = _cand("Oslo Airport, Gardermoen international concourse in 2000", query="Category:American Airlines")
+    assert rl.reject_reason(oslo, jets) == "not one of the named types"
+    ok = _cand("N320AA B767 American BHX 08-02-87", query="Category:Boeing 767-200 of American Airlines")
+    assert rl.reject_reason(ok, jets) is None
+    t7 = rl.Need(id="X-777", brief="American Airlines Boeing 777", entities=["Boeing 777", "American Airlines", "777"])
+    assert rl.reject_reason(_cand("Boeing-777-300 chassis", query="Category:Boeing 777"), t7) == \
+        "does not name the organisation"
+    assert rl.reject_reason(_cand("Jet airliner's tire arrangement 777", query="Category:Boeing 777"), t7).startswith("subject")
+    sky = rl.Need(id="P12", brief="a Dallas skyline", entities=["Dallas"])
+    assert rl.reject_reason(_cand("Devon in Pennsylv'a, the seat of Mr. Dallas"), sky) == "namesake of Dallas"
+    hall = rl.Need(id="P24", brief="London Heathrow terminal interior", entities=["London Heathrow"])
+    assert rl.reject_reason(_cand("Anti Heathrow expansion protesters 1"), hall).startswith("subject")
+    ad = rl.Need(id="X-AD", brief="American Airlines print advertisement", entities=["American Airlines"])
+    assert rl.reject_reason(_cand("Dowell, Hjalmarsson, and Bolland"), ad) == "people photo for a non-person need"
+    out = rl.Need(id="P25", brief="Dirksen U.S. Courthouse, Chicago, exterior", entities=["Dirksen"])
+    room = _cand("Photographs of the Everett M. Dirksen Courthouse").model_copy(update={"tags": ["Courtrooms"]})
+    assert rl.reject_reason(room, out) == "interior view for an exterior need"
+    inside = rl.Need(id="X", brief="Courtroom interior in the Dirksen Courthouse", entities=["Dirksen"])
+    plaza = _cand("Chicago Federal Center, Dirksen Courthouse and plaza")
+    assert rl.reject_reason(plaza, inside) == "exterior view for an interior need"
