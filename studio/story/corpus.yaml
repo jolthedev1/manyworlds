@@ -1,0 +1,37 @@
+# Past episodes the anti-template check compares against (studio/story/checks.py: template).
+#
+# For each: the final script, its thesis, its ending, and its structure fingerprint (open, midpoint, ending,
+# stake device). A new script must share no 5-gram with a DIFFERENT story's script (outside quotes and names),
+# must hit no signature move, must not restate a past thesis or ending, and its fingerprint must differ from the
+# previous episode's in at least 2 of 4. Add every locked episode here (newest last).
+
+signature_moves:
+  - {id: sit_in_chair, regex: "(?i)\\b(?:now )?sit in [\\w' ]{1,30}(?:'s)? (?:chair|seat|shoes)\\b", seen: "ep01, pipeline: 'Now sit in Goldman's / Dimon's chair'"}
+  - {id: if_you_have_miles, regex: "(?i)\\bif you (?:have|hold|carry|collect)(?: any)? (?:airline )?(?:miles|points|a (?:rewards |credit )?card|a card)\\b", seen: "ep01, ep02: 'If you have miles, ...'"}
+  - {id: record_ive_seen, regex: "(?i)\\b(?:the )?(?:record|filings?|documents?|papers?) (?:I've|I have|we've) (?:seen|read)\\b", seen: "ep01, ep02, pipeline: 'the record I've seen doesn't say'"}
+  - {id: central_bank, regex: "(?i)\\bcentral bank\\b", seen: "ep01, pipeline: 'a central bank, with a drinks cart'"}
+  - {id: think_of_it_as, regex: "(?i)\\bthink of it as\\b", seen: "ep02: 'Think of it as the loan again' (a recap beat)"}
+  - {id: give_its_argument, regex: "(?i)\\bgive (?:the [\\w ]{1,20}|it|them) (?:its|their|his|her) argument\\b", seen: "ep02: 'But give the airline its argument'"}
+  - {id: the_one_you_hold, regex: "(?i)\\bthe one you (?:probably )?(?:hold|have|carry)\\b", seen: "ep02: 'the one you probably hold'"}
+  - {id: issuer_decides, regex: "(?i)\\b(?:still )?decides what (?:each|your|every|the) (?:promise|point|mile|miles|points) (?:is|are) worth\\b", seen: "ep01, ep02, pipeline thesis"}
+  - {id: price_vs_value, regex: "(?i)\\bthe price is what you pay\\b", seen: "ep02 ending aphorism"}
+
+episodes:
+  - id: ep01
+    story: airline_bank
+    path: examples/ep01_airline_bank/script_lab_v3/final.txt
+    thesis: "The airline is a bank that prints its own currency, and the issuer still decides what each promise is worth."
+    ending: "If you have miles, it's you. The issuer still decides what each promise is worth."
+    fingerprint: {open: "dated scene, executive at a place", midpoint: "document line reveal", ending: "aphorism plus callback", stake: "if-you-have second person"}
+  - id: ep02
+    story: aairpass
+    path: examples/ep02_aairpass/script_lab/final.txt
+    thesis: "The price is what you pay up front; the value is whatever the way out allows; the issuer decides what your miles are worth."
+    ending: "If you have miles, you hold the other kind of promise. That one doesn't need a letter."
+    fingerprint: {open: "dated scene, customer at a counter", midpoint: "document line reveal", ending: "aphorism plus callback", stake: "if-you-have second person"}
+  - id: pipeline_cash_payers
+    story: card_rewards
+    path: examples/pipeline_runs/how_cash_payers_fund_card_rewards/final.txt
+    thesis: "Banks budget for rewards that will never be paid, and the issuer decides what your points are worth."
+    ending: "Banks budget for rewards that will never be paid because the issuer decides what they are worth."
+    fingerprint: {open: "lifestyle scene, no person", midpoint: "accounting note reveal", ending: "restated question plus callback", stake: "if-you-have second person"}

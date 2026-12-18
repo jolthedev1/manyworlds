@@ -1,0 +1,285 @@
+"""S1 story mining and S2 the story architect, with their code validation.
+
+    mine(...)          StoryMaterial: scenes, voices in the record, odd exact details, documents, faces, ironies,
+                       clocks and the mandatory strangest true detail; STORM-style perspectives ask the questions
+    carry_through(...) the protagonist / angle survives this stage boundary, or the run goes back to the angle stage
+    design(...)        one architecture under an entry-point constraint (lead model), repaired once from code checks
+    problems(...)      the architecture checked in code before anyone writes a word
+    summary_md(...)    the design as a person (and a judge) reads it
+"""
+
+from __future__ import annotations
+
+import json
+import re
+
+from . import textkit as K
+from .craft import ARCHITECT_SYSTEM, ENTRIES
+from .facts import FactSheet
+from .schemas import Architecture, StoryMaterial
+
+PERSPECTIVES = [
+    "the protagonist's lawyer, building their side's best story",
+    "the company's analyst, who has to justify the decision to the board",
+    "a hobbyist who knows the product cold and reads every forum thread",
+    "a reporter or regulator looking for the scene nobody filmed",
+]
+
+MINER_SYSTEM = ("You mine a documentary's fact sheet for STORY MATERIAL, not claims: scenes (a time, a place, people "
+                "acting), people's own words in the record, odd exact details, document lines worth showing, the faces "
+                "on every side, ironies and clocks. You invent nothing: every item cites fact ids, and a scene contains "
+                "only what the cited facts say happened.")
+
+
+def mine(client, model: str, fs: FactSheet, *, title: str, brief: str, protagonist: str) -> StoryMaterial:
+    persp = "\n".join(f"- {p}" for p in PERSPECTIVES)
+    prompt = f"""TITLE / PROMISE: {title}
+ANGLE BRIEF: {brief or '(none)'}
+PROTAGONIST CHOSEN BY THE ANGLE STAGE: {protagonist or '(choose the person the record follows most closely)'}
+
+{fs.prompt_block()}
+
+Method: let each perspective below ask the record three story questions (where is the scene? who said what? what
+is the strangest specific?), then answer them ONLY from the fact sheet:
+{persp}
+
+Return the story material. Requirements:
+- at least 4 scenes, 3 voices, 6 details, 2 documents, every face on every side (name the institution's people if
+  the sheet names them);
+- mine specifically for {protagonist or 'the protagonist'}: their scenes, their words, their details;
+- strangest_detail: the single strangest TRUE detail in the record, with why it lands;
+- respect statuses: never build on an UNVERIFIED or contradicted wording; verbatim_ok only for exact quoted words."""
+    return client.call(agent="material.mine", model=model, schema=StoryMaterial, system=MINER_SYSTEM, prompt=prompt,
+                       effort="low", max_tokens=12000, reserve=0.02)
+
+
+def clean_material(m: StoryMaterial, fs: FactSheet) -> tuple[StoryMaterial, list[str]]:
+    """Drop items that cite no known fact or only banned facts."""
+    dropped = []
+    known, banned = fs.ids(), fs.banned_ids()
+
+    def ok(item, label):
+        ids = [i for i in item.facts if i in known]
+        if not ids or set(item.facts) & banned:
+            dropped.append(f"{label}: {getattr(item, 'id', getattr(item, 'name', ''))} cites {item.facts}")
+            return False
+        return True
+    m = m.model_copy(deep=True)
+    m.scenes = [x for x in m.scenes if ok(x, "scene")]
+    m.voices = [x for x in m.voices if ok(x, "voice")]
+    m.details = [x for x in m.details if ok(x, "detail")]
+    m.documents = [x for x in m.documents if ok(x, "document")]
+    m.faces = [x for x in m.faces if ok(x, "face")]
+    m.ironies = [x for x in m.ironies if ok(x, "irony")]
+    m.clocks = [x for x in m.clocks if ok(x, "clock")]
+    return m, dropped
+
+
+def name_terms(name: str) -> list[str]:
+    parts = [p for p in re.findall(r"[A-Za-z][A-Za-z'.-]+", name) if p.lower() not in K.STOP and len(p) > 2]
+    return sorted({name.strip(), *(parts[-1:] if parts else [])} - {""}, key=len, reverse=True)
+
+
+def mentions(text: str, name: str) -> int:
+    return sum(len(re.findall(r"(?<![A-Za-z])" + re.escape(t) + r"(?![A-Za-z])", text, re.I)) for t in name_terms(name)[:2])
+
+
+def carry_through(stage: str, protagonist: str, *, fs: FactSheet | None = None, material: StoryMaterial | None = None,
+                  arch: Architecture | None = None, text: str = "") -> list[str]:
+    """The lesson of the v2 live run: the angle chose "Walmart said no", research found nothing on Walmart, and
+    the script never mentioned it, while still beating a generic draft 8:0. So at every boundary the chosen
+    protagonist must still be there; otherwise the run stops and goes back to the angle stage."""
+    if not protagonist.strip():
+        return []
+    out = []
+    if fs is not None:
+        n = sum(mentions(f.text, protagonist) > 0 for f in fs.facts.values() if not f.banned)
+        if n < 2:
+            out.append(f"{stage}: the fact sheet has {n} usable facts about {protagonist} (need 2+); research found no "
+                       "story for the chosen protagonist: go back to the angle stage")
+    if material is not None:
+        blob = json.dumps(material.model_dump())
+        sc = sum(mentions(json.dumps(x.model_dump()), protagonist) > 0 for x in material.scenes + material.voices + material.details)
+        if mentions(blob, protagonist) == 0 or sc < 2:
+            out.append(f"{stage}: story material has {sc} scenes/voices/details for {protagonist} (need 2+): go back "
+                       "to the angle stage or research the protagonist")
+    if arch is not None:
+        p = arch.protagonist()
+        if p is None or not any(t.lower() in (p.name + " " + " ".join(p.aliases)).lower() for t in name_terms(protagonist)):
+            out.append(f"{stage}: the design's protagonist is {p.name if p else 'nobody'}, not {protagonist}")
+    if text:
+        n = mentions(text, protagonist)
+        first = text[: len(text) // 8]
+        if n < 6:
+            out.append(f"{stage}: the script names {protagonist} {n} times (need 6+)")
+        if mentions(first, protagonist) == 0:
+            out.append(f"{stage}: {protagonist} is not named in the first eighth of the script")
+    return out
+
+
+def design_prompt(entry: str, *, title: str, thumbnail: str, promise: str, brief: str, protagonist: str,
+                  words: tuple[int, int], wpm: int, series: str, past: str) -> str:
+    lo, hi = words
+    mid = (lo + hi) // 2
+    return f"""DESIGN THE STORY.
+
+TITLE (the click's promise, an INPUT you must pay): "{title}"
+THUMBNAIL TEXT: {thumbnail or '(none)'}
+PROMISE: {promise or '(derive it from the title)'}
+SERIES / FORMAT: {series or 'flagship'}; {lo}-{hi} narrated words at {wpm} wpm (about {lo * 60 // wpm // 60}-{hi * 60 // wpm // 60 + 1} minutes); aim for {mid}.
+ANGLE BRIEF: {brief or '(none)'}
+PROTAGONIST (fixed by the angle stage; do not swap): {protagonist or '(choose from the record)'}
+ENTRY-POINT CONSTRAINT: {ENTRIES[entry]}
+
+WHAT PAST EPISODES ALREADY DID (do NOT repeat their shape, thesis or signature moves):
+{past}
+
+Produce the architecture:
+1. logline (protagonist, want, obstacle, cost) and the dramatic question (closed in the last 15%).
+2. characters: protagonist (want, need, pressure, flaw, interiority lines from the record); the antagonist force
+   with a FACE from the documents and its BEST argument; 2-4 supporting by function; the viewer's seat (one decision).
+3. sequences: 5-8, each 60-150 s with start_s/end_s covering the whole runtime; Story Circle step; value at stake;
+   charge_in -> charge_out (must differ); link_in BUT or THEREFORE (OPEN for Q1); the turn; beats as actions; set
+   piece; spine states; at most ONE protagonist_away sequence of <=120 s.
+4. chain: the beat-to-beat BUT/THEREFORE chain across the whole video.
+5. reveals: every reveal with plant and payoff (sequence and seconds) and a one-word anchor that both say. The two
+   biggest reveals are SUSPENSE (planted early, explanation withheld).
+6. loops: every question the viewer will hold, phrased as they'd say it, with open_s, raise_s (re-arm at least every
+   180 s), close_s. Kinds: micro (closes inside 20 s), character, mystery, reframe, suspense, payoff, ONE central
+   (closes after 85% of runtime), ONE series (stays open for the next episode). Never 20 s with nothing open; a new
+   or raised question every 30-60 s; at least 4 questions open by 90 s; at most 4 active at once.
+7. set pieces: 3-5 staged scenes (where, when, who, object/document, turn, visual).
+8. visual: one spine diagram with states and the word that fires each; ONE metaphor family for the whole episode
+   with 3-6 metaphors that map a RELATION; 3+ gags or ironic cutaways.
+9. retention: the predicted drop points (0:30, the ~0:55 context dip, ~3:00, ~6:00, before the ending) and the
+   rehook planned at each.
+10. embargo: what the viewer must NOT learn before minute N, with the lower-case words that would give it away.
+    The cold open may promise the angle, never explain it.
+11. midpoint, false_resolution, ending_image (the opening image, changed), series_hook.
+12. promise_terms: 1-3 lower-case words from the title the first 20 seconds must say.
+13. thesis: the idea the viewer leaves with. It must NOT be "the issuer decides what your points are worth" or any
+    past thesis; find the one this story owns.
+Use only fact ids; invent nothing."""
+
+
+def problems(a: Architecture, fs: FactSheet, *, words: tuple[int, int], wpm: int, protagonist: str = "") -> list[str]:
+    out = []
+    lo, hi = words
+    runtime = hi * 60 / wpm
+    if not 5 <= len(a.sequences) <= 8:
+        out.append(f"{len(a.sequences)} sequences (5-8)")
+    prev_end = 0
+    for k, q in enumerate(a.sequences):
+        if q.charge_in == q.charge_out:
+            out.append(f"{q.id}: charge in == charge out ({q.charge_in}); the sequence does not turn")
+        if k and q.link_in not in ("BUT", "THEREFORE"):
+            out.append(f"{q.id}: link_in {q.link_in} (BUT or THEREFORE)")
+        if q.end_s <= q.start_s:
+            out.append(f"{q.id}: ends before it starts")
+        if abs(q.start_s - prev_end) > 20:
+            out.append(f"{q.id}: starts at {q.start_s}s but the previous sequence ends at {prev_end}s")
+        prev_end = q.end_s
+    if sum(q.protagonist_away for q in a.sequences) > 1:
+        out.append("more than one protagonist_away sequence")
+    if a.protagonist() is None:
+        out.append("no protagonist")
+    if not any(c.role == "antagonist" and c.best_argument.strip() for c in a.characters):
+        out.append("no antagonist with a stated best argument")
+    centrals = [lp for lp in a.loops if lp.kind == "central"]
+    if len(centrals) != 1:
+        out.append(f"{len(centrals)} central loops (exactly one)")
+    total = prev_end or runtime
+    for lp in centrals:
+        if lp.close_s < 0.85 * total:
+            out.append(f"central loop {lp.id} closes at {lp.close_s}s, before 85% of {total}s")
+    if sum(lp.kind == "series" for lp in a.loops) < 1:
+        out.append("no series loop (the next episode's question)")
+    if sum(lp.open_s <= 90 for lp in a.loops) < 4:
+        out.append("fewer than 4 questions open by 90 s")
+    for lp in a.loops:
+        if lp.kind != "series" and lp.close_s <= lp.open_s:
+            out.append(f"{lp.id} closes before it opens")
+        if lp.kind != "micro" and lp.kind != "series" and 0 <= lp.close_s - lp.open_s < 10:
+            out.append(f"{lp.id} closes within 10 s and is not micro")
+        if lp.kind != "series" and lp.close_s - lp.open_s > 180:
+            touches = sorted([lp.open_s, *lp.raise_s, lp.close_s])
+            if any(b - a > 200 for a, b in zip(touches, touches[1:])):
+                out.append(f"{lp.id} goes more than 200 s without a re-arm")
+    for rv in a.reveals:
+        if rv.kind == "suspense" and not (0 <= rv.plant_s < rv.payoff_s):
+            out.append(f"reveal {rv.id}: suspense needs a plant before the payoff")
+        if not rv.anchor.strip() or len(rv.anchor.split()) > 3:
+            out.append(f"reveal {rv.id}: anchor must be one word or a short name")
+    if sum(r.kind == "suspense" for r in a.reveals) < 2:
+        out.append("fewer than two suspense reveals")
+    if not 3 <= len(a.set_pieces) <= 6:
+        out.append(f"{len(a.set_pieces)} set pieces (3-5)")
+    if not a.embargo:
+        out.append("no embargo list (the info-dump guard)")
+    if not a.promise_terms:
+        out.append("no promise terms")
+    used = set()
+    for part in (a.characters, a.sequences, a.reveals, a.set_pieces):
+        for x in part:
+            used |= set(x.facts)
+    unk = fs.unknown(sorted(used))
+    if unk:
+        out.append(f"cites unknown fact ids {unk[:8]}")
+    bad = sorted(used & fs.banned_ids())
+    if bad:
+        out.append(f"builds on banned facts {bad}")
+    if not lo <= a.target_words <= hi:
+        out.append(f"target_words {a.target_words} outside {lo}-{hi}")
+    from .checks import load_corpus
+    for ep in load_corpus().get("episodes", []):
+        if K.jaccard(K.content_words(a.thesis), K.content_words(ep.get("thesis", ""))) >= 0.45:
+            out.append(f"the thesis restates {ep['id']}'s")
+    out += carry_through("architecture", protagonist, arch=a)
+    return out
+
+
+def summary_md(a: Architecture, *, full: bool = True) -> str:
+    L = [f"## Design ({a.entry})", "", f"**Logline.** {a.logline}", "", f"**Dramatic question.** {a.dramatic_question}",
+         "", f"**Promise.** {a.promise} (terms: {', '.join(a.promise_terms)})", "", f"**Thesis.** {a.thesis}", "",
+         "**Cast.**"]
+    for c in a.characters:
+        L.append(f"- {c.name} ({c.role}; {c.function}). Want: {c.want}. Need: {c.need}. Pressure: {c.pressure}."
+                 + (f" Best argument: {c.best_argument}" if c.best_argument else ""))
+    L += ["", f"**Viewer's seat.** {a.viewer_seat}", "", "**Sequences.**"]
+    for q in a.sequences:
+        L.append(f"- {q.id} {q.start_s}-{q.end_s}s [{q.link_in}] {q.title}: {q.value} {q.charge_in}->{q.charge_out}; "
+                 f"turn: {q.turn}" + (f"; beats: {' / '.join(q.beats)}" if full else ""))
+    L += ["", "**Questions (loops).**"]
+    for lp in a.loops:
+        L.append(f"- {lp.id} ({lp.kind}) \"{lp.question}\" open {lp.open_s}s, re-arm {lp.raise_s}, close {lp.close_s}s")
+    L += ["", "**Reveals.**"]
+    L += [f"- {r.id} ({r.kind}) {r.what} [anchor '{r.anchor}'] plant {r.plant_s}s -> payoff {r.payoff_s}s" for r in a.reveals]
+    if full:
+        L += ["", "**Set pieces.**"]
+        L += [f"- {s.id} ({s.sequence}) {s.where}, {s.when}; {', '.join(s.who)}; object: {s.object}; turn: {s.turn}" for s in a.set_pieces]
+        L += ["", f"**Visual.** Spine: {a.visual.spine_name} ({len(a.visual.spine_states)} states). Metaphor family: "
+              f"{a.visual.metaphor_family}. Gags: {'; '.join(a.visual.gags)}", "", "**Retention map.**"]
+        L += [f"- {K.T.mmss(r.at_s)}: {r.risk} -> {r.rehook}" for r in a.retention]
+        L += ["", "**Embargo.**"]
+        L += [f"- not before {K.T.mmss(e.not_before_s)}: {e.what} ({', '.join(e.anchor_terms)})" for e in a.embargo]
+    L += ["", f"**Midpoint.** {a.midpoint}", "", f"**False resolution.** {a.false_resolution}", "",
+          f"**Ending image.** {a.ending_image}", "", f"**Series hook.** {a.series_hook}"]
+    return "\n".join(L) + "\n"
+
+
+def compact(a: Architecture) -> str:
+    """The design as the writers' cached context (JSON without whitespace)."""
+    return json.dumps(a.model_dump(), separators=(",", ":"))
+
+
+def design(client, model: str, entry: str, prefix: str, ctx: dict, *, agent: str, max_tokens: int = 24000) -> Architecture:
+    return client.call(agent=agent, model=model, schema=Architecture, system=ARCHITECT_SYSTEM, prefix=prefix,
+                       prompt=design_prompt(entry, **ctx), effort="low", max_tokens=max_tokens, reserve=0.12)
+
+
+def repair(client, model: str, a: Architecture, probs: list[str], prefix: str, ctx: dict, *, agent: str) -> Architecture:
+    prompt = (design_prompt(a.entry if a.entry in ENTRIES else "protagonist", **ctx) +
+              "\n\nYOUR PREVIOUS DESIGN (JSON):\n" + compact(a) + "\n\nCODE CHECKS FOUND THESE PROBLEMS; return the full "
+              "corrected design, changing only what fixes them:\n- " + "\n- ".join(probs))
+    return client.call(agent=agent, model=model, schema=Architecture, system=ARCHITECT_SYSTEM, prefix=prefix,
+                       prompt=prompt, effort="low", max_tokens=24000, reserve=0.12)
