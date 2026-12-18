@@ -105,8 +105,8 @@ MODES = {
     # (hard checks, the fact audit, one qualified judge against the champion), the fact gate, the final gate.
     # Unspent stage money rolls into revision (StoryEngine.roll); qualification is usually cached, so most of its
     # cap rolls too.
-    "lean": Mode("lean", 6.0, {"material": 0.08, "qualify": 0.25, "architect": 0.8, "moments": 0.35, "draft": 1.3,
-                               "critic": 0.08, "revise": 2.54, "factcheck": 0.42, "judge": 0.18},
+    "lean": Mode("lean", 6.4, {"material": 0.08, "qualify": 0.25, "architect": 0.8, "moments": 0.35, "draft": 1.3,
+                               "critic": 0.45, "revise": 2.54, "factcheck": 0.42, "judge": 0.18},
                  architectures=1, hooks_per_writer=4, hook_writers=3, cold_opens=2, midpoints=0, endings=0,
                  revisions=2, tableread=False, personas=0, panel_families=0, director=False, critic_reads=2,
                  swiss_rounds=3, judges_per_pair=1),

@@ -120,7 +120,7 @@ limits. `narration_wpm` is now 155, the narrator's measured pace, and every sent
 | architect | claude-opus-5.5 (one design) | claude-fable-5.2 (two designs) |
 | diversity (hooks only) | qwen/qwen4-max, moonshotai/kimi-k3.1-pro | same |
 | miner, auditor, director | gpt-6.1-terra, gpt-6.2-sol, (code direction) | gpt-6.1-terra, gpt-6.2-sol, claude-sonnet-5.5 |
-| budget | **$6.00**: material .08, qualify .25, architect .8, moments .35, draft 1.3, critic .08, revise 2.54, factcheck .42, judge .18. Shape: 1 design, 4 hooks per writer, 2 cold opens, no midpoint/ending tournaments, 2 revision passes, no table read | **$10.50**: material .1, qualify .45, architect 1.4, moments 1.5, draft 1.3, tableread .45, critic .25, revise 3.75, direct .35, factcheck .6, judge .35. Shape: 2 designs, 6 hooks per writer, 4 opens, 4 midpoints, 6 endings, 3 revision passes, 4 personas x 3 families |
+| budget | **$6.40**: material .08, qualify .25, architect .8, moments .35, draft 1.3, critic .45, revise 2.54, factcheck .42, judge .18. Shape: 1 design, 4 hooks per writer, 2 cold opens, no midpoint/ending tournaments, 2 revision passes, no table read | **$10.50**: material .1, qualify .45, architect 1.4, moments 1.5, draft 1.3, tableread .45, critic .25, revise 3.75, direct .35, factcheck .6, judge .35. Shape: 2 designs, 6 hooks per writer, 4 opens, 4 midpoints, 6 endings, 3 revision passes, 4 personas x 3 families |
 
 One whole-script author pass is estimated at ~$0.51 with Fable (`models.pass_estimate`: ~10k output tokens, ~14k
 uncached input; the brief is cached). The revision cap alone covers two passes in both modes, before anything rolls

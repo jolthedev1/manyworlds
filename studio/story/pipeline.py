@@ -45,6 +45,9 @@ from . import writing as W
 from . import textkit as K
 from .facts import FactSheet, check_rules, compile_rules
 from .models import MODES, Mode, StoryRoles, family, pass_estimate
+
+# checks that stand in for attention rather than measure it: their failures become advice, never must-fix notes
+PROXY_CHECKS = frozenset({"loops", "plants", "numbers", "scenes", "lint", "visual"})
 from .schemas import (Architecture, AuthorScript, DirectedScriptV4, RuleList, SentenceEdit, SentenceEdits,
                       SequenceDraft, StoryMaterial)
 
@@ -169,6 +172,17 @@ class StoryEngine:
         self.tourneys[name] = {k: d[k] for k in ("ranking", "strengths", "se", "log")} | {"n_votes": len(d.get("votes", [])),
                                                                                          "candidates": {c.id: c.text[:400] for c in cands}}
         return d["ranking"]
+
+    @staticmethod
+    def tag(*texts: str) -> str:
+        """A short content hash for checkpoint names whose inputs change between runs (a script, a notes page): a
+        rerun must never replay a revision, an audit or a verdict made for different text."""
+        import hashlib
+        return hashlib.sha1("\x00".join(texts).encode()).hexdigest()[:10]
+
+    @staticmethod
+    def said(s: DirectedScriptV4) -> str:
+        return " ".join(x.vo for x in s.sentences)
 
     def akey(self) -> str:
         """Checkpoints after the design is chosen are keyed to it: a different winner never reuses another
@@ -450,6 +464,11 @@ class StoryEngine:
         return D.assemble(story_id=self.x.story_id, title=self.x.title, promise=self.arch.promise, arch=self.arch,
                           drafts=drafts, series=self.x.series)
 
+    @staticmethod
+    def real_hard(rep: C.Report) -> int:
+        """Hard failures that still decide a pass: proxy checks (PROXY_CHECKS) never veto a revision."""
+        return sum(1 for p in rep.hard if p.check not in PROXY_CHECKS)
+
     def harm(self, new: DirectedScriptV4, prev: DirectedScriptV4 | None, hard_new: int, hard_prev: int | None) -> H.Harm:
         return H.check(new, prev, protected=self.protected, word_range=self.x.words, max_hedges=self.cfg.max_hedges,
                        hard_new=hard_new, hard_prev=hard_prev, exemplar=EX.lift_guard_text(),
@@ -469,9 +488,13 @@ class StoryEngine:
 
     def critics(self, s: DirectedScriptV4, p: int, rep: C.Report) -> AU.Notes:
         """Notes only: no critic touches the prose."""
-        n = AU.Notes(must=AU.notes_from_checks(rep, s))
+        # structural checks that only proxy for attention (open loops, plants, number cadence, scene labels, lint)
+        # are advice: forcing them produced signposting that lost every head-to-head read
+        hard = AU.notes_from_checks(rep, s)
+        proxy = [x for x, pr in zip(hard, rep.hard) if pr.check in PROXY_CHECKS]
+        n = AU.Notes(must=[x for x in hard if x not in proxy] + [AU.SPOKEN], should=proxy[:6])
         try:
-            au = self.ck.step(f"19_{self.akey()}audit_p{p}", W.Audit, lambda: W.audit(
+            au = self.ck.step(f"19_{self.akey()}audit_p{p}_{self.tag(self.said(s))}", W.Audit, lambda: W.audit(
                 self.client, self.roles["auditor"], self.fs, s, agent=f"critic.audit.p{p}", max_hedges=self.cfg.max_hedges))
             n.must += AU.notes_from_audit(au, s)
         except BudgetExceeded as e:
@@ -483,9 +506,10 @@ class StoryEngine:
             n.keep += kp
         if self.mode.critic_reads and self.x.champion.strip() and self.qual:
             try:
-                fg = self.stash(f"19_{self.akey()}judge_p{p}", lambda: self.judge_read(s, p))
+                fg = self.stash(f"19_{self.akey()}judge_p{p}_{self.tag(self.said(s), self.x.champion)}",
+                                lambda: self.judge_read(s, p))
                 sh, kp = AU.notes_from_judge(fg)
-                n.should += sh
+                n.listener += sh
                 n.keep += kp
             except BudgetExceeded as e:
                 self.note(f"judge critic (pass {p}) skipped: {e}")
@@ -494,7 +518,7 @@ class StoryEngine:
     def stage_revise(self, s: DirectedScriptV4) -> DirectedScriptV4:
         """Whole-script passes by the author from critics' notes; harm.check rejects any pass that regresses."""
         rep = self.checks(s)
-        h0 = self.harm(s, None, len(rep.hard), None)
+        h0 = self.harm(s, None, self.real_hard(rep), None)
         self.passes.append({"pass": "draft", "accepted": True, "hard": len(rep.hard), **h0.metrics, "harm": h0.notes})
         carry, rejected, notes = list(h0.notes), [], None
         for p in range(1, self.mode.revisions + 1):
@@ -507,14 +531,14 @@ class StoryEngine:
                 break
             (self.out / f"revision_notes_p{p}.md").write_text(f"# Notes for pass {p}\n\n" + notes.text() + "\n")
             try:
-                out = self.ck.step(f"20_{self.akey()}rev_p{p}", AuthorScript, lambda notes=notes: AU.revise(
+                out = self.ck.step(f"20_{self.akey()}rev_p{p}_{self.tag(self.said(s), notes.text())}", AuthorScript, lambda notes=notes: AU.revise(
                     self.client, self.lead, self.apre, s, notes, agent=f"revise.p{p}"))
             except BudgetExceeded as e:
                 self.note(f"revision pass {p} not paid for: {e}")
                 break
             s2 = self.restore_hook(self.assemble(out))
             rep2 = self.checks(s2)
-            hm = self.harm(s2, s, len(rep2.hard), len(rep.hard))
+            hm = self.harm(s2, s, self.real_hard(rep2), self.real_hard(rep))
             self.passes.append({"pass": p, "accepted": hm.ok, "hard": len(rep2.hard), **hm.metrics,
                                 "harm": hm.problems or hm.notes, "addressed": out.notes_addressed[:20]})
             if hm.ok:
@@ -592,7 +616,7 @@ class StoryEngine:
             return {"pass": False, "note": "no qualified judge: the gate cannot pass", "wins": 0, "valid": 0}
         new = J.Candidate("new", "\n\n".join(" ".join(x.vo for x in p) for p in s.paragraphs()), self.lead_family)
         champ = J.Candidate("champion", self.x.champion, self.x.champion_family)
-        return self.stash("17_final_gate", lambda: J.final_gate(self.client, new, champ, qualified,
+        return self.stash(f"17_final_gate_{self.tag(new.text, champ.text)}", lambda: J.final_gate(self.client, new, champ, qualified,
                                                                 {j: self.qual[j].weight for j in qualified}))
 
     # ------------------------------------------------------------ the run
@@ -629,8 +653,9 @@ class StoryEngine:
             stage = "direct"
             s = self.stage_direct(s) if self.mode.director else safe_display(W.autodirect(C.retime(s), self.arch))
             stage = "factcheck"
+            pre_gate = self.tag(self.said(s))
             s, gate = self.stage_factgate(s)
-            s = self.ck.step("16_after_gate", DirectedScriptV4, lambda: s)
+            s = self.ck.step(f"16_after_gate_{pre_gate}", DirectedScriptV4, lambda: s)
             rep = self.checks(s, directed=True)
             for x in gate.get("patch_harm", []):
                 rep.problems.append(C.Problem("harm", f"the fact patch made it worse: {x}"))

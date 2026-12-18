@@ -930,7 +930,7 @@ def test_budget_rolls_into_revision_and_two_passes_are_reserved(tmp_path, ep02_f
 
 def test_modes_one_author_lean_default():
     lean, full = MODES["lean"], MODES["full"]
-    assert lean.total <= 6.0 and lean.revisions == 2 and not lean.tableread and lean.midpoints == lean.endings == 0
+    assert lean.total <= 6.4 and lean.revisions == 2 and not lean.tableread and lean.midpoints == lean.endings == 0
     assert full.revisions == 3 and full.tableread and full.director
     r = StoryRoles.for_mode()
     assert r["lead"] == "anthropic/claude-fable-5.2" and r["architect"] == "anthropic/claude-opus-5.5"
@@ -1045,3 +1045,29 @@ def test_revision_lends_its_surplus_to_an_early_stage_and_keeps_two_passes(tmp_p
     eng.lend("moments")  # nothing left to lend
     assert led.caps["moments"] == lent
     eng.reserve_revisions()  # two passes still covered
+
+
+def test_listener_verdict_leads_the_notes_and_spoken_register_stands():
+    from studio.story import author as AU
+    fg = {"verdicts": [{"order": "new first", "overall": "champion", "why": "B over-explains",
+                        "first_exit_new": "the third setup"}]}
+    sh, _ = AU.notes_from_judge(fg)
+    n = AU.Notes(listener=sh, must=[AU.SPOKEN])
+    t = n.text()
+    assert t.index("LISTENER'S VERDICT") < t.index("MUST FIX") and "over-explains" in t
+    assert "One setup at most" in t and not n.empty()
+
+
+def test_proxy_checks_never_veto_a_revision():
+    from studio.story.checks import Problem, Report
+    from studio.story.pipeline import PROXY_CHECKS, StoryEngine
+    rep = Report()
+    rep.problems += [Problem("loops", "nothing open for 70 s"), Problem("numbers", "number fog"),
+                     Problem("facts", "unsupported claim")]
+    assert {"loops", "numbers"} <= PROXY_CHECKS and StoryEngine.real_hard(rep) == 1
+
+
+def test_checkpoint_tags_follow_content():
+    from studio.story.pipeline import StoryEngine
+    assert StoryEngine.tag("a", "notes 1") != StoryEngine.tag("a", "notes 2")
+    assert StoryEngine.tag("a", "b") == StoryEngine.tag("a", "b")

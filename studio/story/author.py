@@ -156,11 +156,12 @@ order, with labels. Keep the first paragraph exactly. List in notes_addressed wh
 
 @dataclass
 class Notes:
+    listener: list[str] = field(default_factory=list)  # the head-to-head judges' reasons: what decides the gate
     must: list[str] = field(default_factory=list)
     should: list[str] = field(default_factory=list)
     keep: list[str] = field(default_factory=list)
 
-    LIMITS = {"must": 30, "should": 12, "keep": 8}
+    LIMITS = {"listener": 16, "must": 30, "should": 12, "keep": 8}
 
     @staticmethod
     def _dedupe(xs: list[str], n: int) -> list[str]:
@@ -174,7 +175,12 @@ class Notes:
 
     def text(self) -> str:
         """A notes page a writer can act on in one pass: deduplicated, capped per section, most important first."""
-        L = ["MUST FIX (facts, broken rules, and why your last pass was rejected, if it was):"]
+        L = []
+        if self.listener:
+            L += ["THE LISTENER'S VERDICT (judges heard your script and the champion's once, as viewers would; this "
+                  "decides whether your script ships, so it outranks every structural note below):"]
+            L += [f"- {x}" for x in self._dedupe(self.listener, self.LIMITS["listener"])] + [""]
+        L += ["MUST FIX (facts, broken rules, and why your last pass was rejected, if it was):"]
         L += [f"- {x}" for x in self._dedupe(self.must, self.LIMITS["must"])] or ["- nothing"]
         L += ["", "SHOULD FIX (where viewers leave or judges lose interest; you choose the cure):"]
         L += [f"- {x}" for x in self._dedupe(self.should, self.LIMITS["should"])] or ["- nothing"]
@@ -183,7 +189,7 @@ class Notes:
         return "\n".join(L)
 
     def empty(self) -> bool:
-        return not self.must and not self.should
+        return not self.must and not self.should and not self.listener
 
 
 def notes_from_checks(rep, s: DirectedScriptV4) -> list[str]:
@@ -225,6 +231,17 @@ def notes_from_tableread(tr, s: DirectedScriptV4, n: int = 4) -> tuple[list[str]
         should.append(f"AUDIENCE at {T.mmss(w['t0'])} (held {m[k]} of 5; {', '.join(exits) or 'drifting'}): "
                       f"\"{w['text'][:120]}...\"" + (f" Lost on: {' / '.join(conf[:2])}" if conf else ""))
     return should, [f"best line (readers quoted it): \"{b}\"" for b in tr.best_lines(5)]
+
+
+# The spoken register: the first live lean run lost 0/8 for sounding written ("throat-clearing", "constant
+# signposting", "over-explains") while its structural checks went from 19 failures to 0. This stands in every pass.
+SPOKEN = ("SPOKEN REGISTER (standing): this is heard once, at 155 wpm, never read. One setup at most before the story "
+          "starts moving; no sentences about the telling itself ('There is an older question underneath', 'The usual "
+          "telling stops here', 'So the answer has to be somewhere else', 'We know now which…'); never announce a "
+          "question you could simply let the listener feel. Contractions. Short sentences. The concrete thing (a "
+          "person, an object, a sum, a place) before any idea about it. Cut every sentence that only restates. Cut "
+          "legal and procedural detail the story doesn't need to land. Shorter beats longer: stay inside the word "
+          "band, and when in doubt, cut.")
 
 
 def notes_from_judge(fg: dict) -> tuple[list[str], list[str]]:
