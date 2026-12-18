@@ -1,0 +1,719 @@
+"""Step 3 of VISUAL_AUDIT §4.2: candidate moves per unit, each with an eligibility predicate, a relevance score and
+the reason it was considered. This module IS the decision table (docs/SHOT_PLANNER.md lists it row by row):
+
+| when the unit ...                                              | move                       | never                           |
+|----------------------------------------------------------------|----------------------------|---------------------------------|
+| reads a document verbatim (a run of >= 4 content words)        | doc_pull, highlight on the | a doc pull for a loose          |
+|                                                                | spoken words, captions off | paraphrase (two texts at once)  |
+| paraphrases a passage that is on file                          | doc_pull, highlight on the | -                               |
+|                                                                | key noun / printed figure  |                                 |
+| fires a diagram state (mechanism event)                        | diagram_change, land on    | a state change anywhere else    |
+|                                                                | the element's word         |                                 |
+| names a diagram element after the diagram is built             | diagram_punch (focus there)| the same frame twice            |
+| speaks a key figure (money, %, ¢) <= 1.2 s into the unit       | hero_ink; hero_field only  | a hero card that opens > 1.2 s  |
+|                                                                | for the chapter's biggest  | before its number (spoiler)     |
+| speaks a figure comparable to one said just before             | chart_versus (comparison)  | delta bars from a baseline      |
+| speaks 2-3 percentages of different things                     | chart_versus (bars, horiz.)|                                 |
+| names a person with a portrait in the library                  | portrait_frame             | a plate                         |
+| shares words with a licensed photo / clip                      | photo_print / photo_full / | a plate (generated honesty)     |
+|                                                                | footage_full               |                                 |
+| is abstract (no figure, no mechanism, no document)             | plate_scene (metaphor      | a plate for a figure or a       |
+|                                                                | family first), <= 1 / 2 min| mechanism                       |
+| repeats a line READ >= 90 s earlier                            | callback (doc, new         | the same highlight again        |
+|                                                                | highlight, no page)        |                                 |
+| asks the film's question                                       | text_card (<= 1 per act)   | a text card held > 4.5 s        |
+
+Every candidate is built as the render-plan beat it would become, then classified with `variety.classify`, so the
+planner and the lint can never disagree about what a shot IS.
+"""
+from __future__ import annotations
+
+import difflib
+import math
+import re
+from collections import Counter
+from dataclasses import dataclass, field, replace
+
+from ..editorial.variety import classify, load_rules
+from .inputs import norm, screen_credit
+from .intent import STOP, VAGUE, is_key_figure
+from .model import Asset, Evidence, Figure, Inputs, Unit
+
+PAST_WORDS = re.compile(r"\b(history|historic|decades?|century|founded|since the|in the (?:19|20)\d0s|"
+                        r"old|vintage|originally|back then|for years)\b", re.I)
+DOC_WORDS = re.compile(r"\b(annual report|filing|10-K|8-K|earnings release|press release|investor presentation|"
+                       r"presentation|quarterly report|prospectus|the paperwork|the contract|the deal documents?)\b", re.I)
+
+STAGE_WORLDABLE = {"hero_number", "photo_prop", "portrait_frame", "doc_quote", "comparison", "bar_chart", "timeline",
+                   "portrait_roster", "name_wall"}
+
+
+@dataclass
+class Cand:
+    move: str
+    family: str
+    kind: str                       # graphic | image | video
+    component: str | None
+    props: dict
+    asset: str | None               # the reuse key ("photo:<id>", "clip:<id>@<offset>", "ev:<id>", "plate:<name>")
+    syncs: list[tuple[str, str | None, float]]
+    relevance: float
+    why: str
+    provenance: str = "coded"
+    real: bool = False
+    moving: bool = False
+    texts: list[str] = field(default_factory=list)
+    highlight: str = ""
+    credit: str | None = None
+    media: dict = field(default_factory=dict)
+    camera: str = "push"            # push | none | focus
+    designed: bool = True           # the realised beat will carry a designed camera move
+    callback: bool = False
+    figure: Figure | None = None
+    diagram: dict | None = None     # {state, from_state, focus, from_focus, hidden: [...]} for the chain
+    captions_off: tuple[float, float] | None = None
+    slot: str | None = None
+    ground: str = "stage"
+    metaphor: bool = False
+
+    @property
+    def label(self) -> str:
+        return self.move
+
+
+# ---------------------------------------------------------------- text similarity (assets <-> narration)
+
+def _stem(t: str) -> str:
+    t = norm(t)
+    return t[:6] if len(t) > 6 else t
+
+
+def _bag(text: str) -> list[str]:
+    return [_stem(w) for w in re.split(r"[\s\-—/,.;:!?()\"“”'’]+", text) if len(norm(w)) >= 3 and norm(w) not in STOP
+            and norm(w) not in VAGUE]
+
+
+class Matcher:
+    """IDF-weighted overlap between a unit's words (and its paragraph's, at half weight) and an asset's text."""
+
+    def __init__(self, inp: Inputs, units: list[Unit]):
+        docs = [_bag(a.text) for a in inp.assets] + [_bag(u.text) for u in units]
+        df = Counter(t for d in docs for t in set(d))
+        n = len(docs)
+        self.idf = {t: math.log((n + 1) / (c + 1)) + 0.5 for t, c in df.items()}
+        self.abag = {a.id: set(_bag(a.text)) for a in inp.assets}
+        para: dict[str, list[str]] = {}
+        for u in units:
+            para.setdefault(u.para, []).extend(_bag(u.text))
+        self.para = {k: set(v) for k, v in para.items()}
+
+    def score(self, u: Unit, a: Asset) -> tuple[float, list[str]]:
+        own = set(_bag(u.text + " " + " ".join(e.name for e in u.intent.entities)))
+        ctx = self.para.get(u.para, set()) - own
+        ab = self.abag.get(a.id, set())
+        hit = own & ab
+        w = sum(self.idf.get(t, 1.0) for t in hit) + 0.4 * sum(self.idf.get(t, 1.0) for t in ctx & ab)
+        norm_ = math.sqrt(sum(self.idf.get(t, 1.0) for t in ab) + 1.0) * 1.6
+        return min(1.0, w / norm_), sorted(hit)[:4]
+
+
+# ---------------------------------------------------------------- building a candidate as a beat
+
+def beat_of(c: Cand, start: float, end: float, fps: int = 30) -> dict:
+    """The render-plan beat a candidate becomes (enough of it for classify / the lint)."""
+    b = {"id": "x", "start_frame": int(round(start * fps)), "duration_frames": max(1, int(round(end * fps)) - int(round(start * fps))),
+         "kind": c.kind, "credit": c.credit, "sync": [{"frame": max(0, int(round((t - start) * fps))), "event": e, "target": tg}
+                                                       for e, tg, t in c.syncs]}
+    if c.component:
+        b["graphic"] = {"component": c.component, "props": c.props}
+    else:
+        b["src"] = "x"
+    if c.callback:
+        b["callback"] = True
+    return b
+
+
+def finish(c: Cand, u: Unit, R: dict) -> Cand:
+    """Fill move/family from the beat the candidate becomes, and the derived flags."""
+    b = beat_of(c, u.start, u.end)
+    mt = (c.media or {}).get("type")
+    side = ({"kind": "evidence"} if mt == "page" else {"kind": "print", "src": c.asset} if mt == "print"
+            else {"kind": "still", "src": c.asset} if c.kind == "image"
+            else {"kind": "footage", "src": c.asset} if c.kind == "video" else None)
+    c.move, c.family = classify(b, side, R)
+    c.real = c.move in R["real_picture_moves"] and c.provenance == "real"
+    c.moving = c.move in R["moving_footage_moves"] and c.provenance == "real"
+    p = c.props or {}
+    c.slot = "left" if c.component == "doc_quote" else (p.get("side") or p.get("position")
+                                                        if (p.get("side") or p.get("position")) in ("left", "right") else None)
+    c.ground = "accent" if c.move == "hero_field" else ("picture" if not c.component or c.move in ("plate_scene", "plate_motion") else "stage")
+    return c
+
+
+def fix_syncs(c: Cand, u: Unit, words, R: dict) -> Cand | None:
+    """Put every nameable sync on the spoken mention the term-sync lint will find for it (studio.editorial
+    .sync_lint: the mention nearest the sync, within the lint's search span). A mention before the shot starts
+    cannot be landed: an optional land (a comparison's earlier side, an earlier timeline node) is dropped, any
+    other makes the candidate ineligible (None)."""
+    from ..editorial.sync_lint import mentions, sync_targets
+    S = R["sync"]
+    keep = []
+    for ev, tg, t in c.syncs:
+        b = beat_of(replace(c, syncs=[(ev, tg, t)]), u.start, u.end)
+        tt = sync_targets(b)
+        if not tt or not words:
+            keep.append((ev, tg, t))
+            continue
+        hits = mentions(tt[0], words, u.start - S["search_before_s"], u.end + S["search_after_s"])
+        if not hits:
+            keep.append((ev, tg, t))
+            continue
+        m = min(hits, key=lambda h: abs(h - t))
+        if u.start - 0.05 <= m <= u.end - 0.25:
+            keep.append((ev, tg, max(u.start, m)))
+        elif m < u.start and m >= u.start - S["lag_max_s"]:
+            keep.append((ev, tg, u.start))
+        elif (c.component == "comparison" and tg == "left") or c.component == "timeline":
+            continue
+        else:
+            return None
+    c.syncs = keep
+    return c
+
+
+def changes(c: Cand, u: Unit, R: dict) -> list[float]:
+    """Change times inside the shot, as variety._changes counts them."""
+    hold = R["holds"].get(c.move) or R["holds"]["default"]
+    ev = sorted({max(0.0, t - u.start) for _, _, t in c.syncs})
+    if hold.get("entry_sync") and ev:
+        ev = ev[1:]
+    p = c.props or {}
+    if c.move == "diagram_change" and not ev:
+        ev = [min(1.0, u.dur / 3)]
+    if p.get("from_focus") and p.get("focus") and p.get("from_focus") != p.get("focus") and not ev:
+        ev = [min(1.0, u.dur / 3)]
+    return [0.0] + [t for t in ev if t > 0.0]
+
+
+def holds_ok(c: Cand, u: Unit, R: dict) -> tuple[bool, str]:
+    """The lint's hold cap (and diagram change cadence) for this candidate over this unit."""
+    h = R["holds"].get(c.move) or R["holds"]["default"]
+    relief = R.get("camera_relief", 1.0) if c.designed else 1.0
+    cap = h["cap"] * relief
+    pts = sorted(set(changes(c, u, R))) + [u.dur]
+    longest = max(b - a for a, b in zip(pts, pts[1:]))
+    every = h.get("change_every_s")
+    if every:
+        if u.dur > cap:
+            return False, f"holds {u.dur:.1f}s > cap {cap:.1f}s"
+        if longest > every * relief:
+            return False, f"{longest:.1f}s without a change (every {every * relief:.1f}s)"
+        return True, ""
+    if longest > cap:
+        return False, f"{longest:.1f}s without a change > cap {cap:.1f}s"
+    return True, ""
+
+
+# ---------------------------------------------------------------- labels
+
+def fig_label(u: Unit, f: Figure, n: int = 4) -> str:
+    """A short label for a figure: the model's when it gave one, else the words after the figure ("of cash a day"),
+    else before it."""
+    lab = u.intent.labels.get(f.key())
+    if lab:
+        return lab
+    words = [w for w in u.text.split()]
+    after = re.split(r"\b(?:" + "|".join(re.escape(x) for x in f.spoken.split()[-1:]) + r")\b", u.text, maxsplit=1)
+    tail = after[1] if len(after) > 1 else ""
+    tail = re.sub(r"^\s*(dollars|percent|cents?|billion|million)\b", "", tail).strip()
+    tw = [w for w in tail.split() if w.lower() not in ("that's", "that", "and", "the")][:n]
+    if tw:
+        return " ".join(tw)[:30]
+    return " ".join(words[:n])[:30]
+
+
+def _clip(s: str, n: int) -> str:
+    s = s.strip()
+    return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def doc_text(ev: Evidence, highlight: str, limit: int = 220) -> str:
+    """The passage, cut to the doc_quote's 2-4 lines around the highlight."""
+    q = ev.quote
+    if len(q) <= limit:
+        return q
+    k = q.find(highlight) if highlight else 0
+    k = max(0, k)
+    a = max(0, k - (limit - len(highlight)) // 2)
+    b = min(len(q), a + limit)
+    a = max(0, b - limit)
+    piece = q[a:b]
+    if a > 0:
+        piece = "…" + piece.split(" ", 1)[-1]
+    if b < len(q):
+        piece = piece.rsplit(" ", 1)[0] + "…"
+    return piece
+
+
+# ---------------------------------------------------------------- the static candidates of one unit
+
+def _events(inp: Inputs):
+    ev = getattr(inp, "_dated", None)
+    if ev is None:
+        from .intent import dated_events
+        ev = dated_events(inp)
+        inp._dated = ev
+    return ev
+
+
+_MON = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                    "september", "october", "november", "december"], 1)}
+
+
+def _date_key(d: str) -> tuple[int, int]:
+    parts = d.split()
+    return (int(parts[-1]), _MON.get(parts[0].lower(), 0) if len(parts) > 1 else 0)
+
+
+def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict, *, chapter_max: dict,
+                    read_before: dict[str, tuple[float, str]]) -> list[Cand]:
+    """Every non-diagram move this unit is eligible for, with its relevance and reason. (Diagram moves depend on
+    the chain so far and are generated during the search: `diagram_candidates`.)"""
+    it = u.intent
+    out: list[Cand] = []
+    ev_of = {e.id: e for e in inp.evidence}
+    # --- evidence
+    q = it.quote
+    if q is not None:
+        ev = ev_of[q.evidence]
+        if q.highlight and q.highlight in ev.quote:
+            rel = 0.95 if q.verbatim else (0.62 if q.sim >= 0.5 else 0.42)
+            why = (f"reads {ev.label} verbatim (sim {q.sim:.2f}): the highlighter sweeps the spoken words" if q.verbatim
+                   else f"paraphrases {ev.label} (sim {q.sim:.2f}): highlight on \"{_clip(q.highlight, 30)}\"")
+            text = doc_text(ev, q.highlight)
+            if q.highlight in text:
+                props = {"text": text, "highlight": q.highlight, "source": screen_credit(ev.credit), "doc_label": ev.label}
+                c = Cand("", "", "graphic", "doc_quote", props, f"ev:{ev.id}", [("highlight", None, q.t0)], rel, why,
+                         texts=[text], highlight=q.highlight,
+                         media={"type": "thumb", "evidence": ev.id} if (ev.capture or ev.page) else {},
+                         captions_off=(q.t0, q.t1) if q.verbatim else None)
+                out.append(c)
+    # a page scan: the whole page of a document the line quotes or names, the camera pushing to the passage
+    page_ev = None
+    if q is not None and ev_of[q.evidence].page:
+        page_ev, rel, why = ev_of[q.evidence], (0.8 if q.verbatim else 0.6), "the page the line quotes"
+    elif DOC_WORDS.search(u.text):
+        named = [e for e in inp.evidence if e.page]
+        ahead = [e for e in named if e.paras and min(e.paras) >= u.para]
+        cand_ev = sorted(ahead, key=lambda e: min(e.paras))[:1] or named[-1:]
+        if cand_ev:
+            page_ev, rel, why = cand_ev[0], 0.62, f"names a document (\"{DOC_WORDS.search(u.text).group(0)}\")"
+    if page_ev is not None:
+        out.append(Cand("", "", "image", None, {}, f"page:{page_ev.id}", [], rel,
+                        f"{why}: {page_ev.label}, the full page, pushing to the passage", credit=page_ev.credit,
+                        media={"type": "page", "evidence": page_ev.id}, camera="push"))
+    # a callback: words READ >= 90 s earlier come back
+    low = " ".join(norm(w) for w in u.text.split())
+    for eid, (t_read, hl) in read_before.items():
+        head = " ".join(norm(w) for w in hl.split()[:2])
+        if len(head) >= 8 and head in low and u.t0 - t_read >= R["budgets"]["callback_min_gap_s"]:
+            ev = ev_of[eid]
+            k = low.find(head)
+            # the highlight: the passage's next words this time (a new treatment), else the old head
+            # the new highlight: the passage's words this line says again (a shorter, different span), else the
+            # passage's next clause
+            qw = ev.quote.split()
+            said = [norm(w) for w in u.text.split()]
+            sm = difflib.SequenceMatcher(None, [norm(w) for w in qw], said, autojunk=False)
+            blk = max(sm.get_matching_blocks(), key=lambda b: b.size)
+            new_hl = " ".join(qw[blk.a:blk.a + blk.size]).strip(" ,.;:…") if blk.size >= 2 else ""
+            if not new_hl or norm(new_hl) == norm(hl) or new_hl not in ev.quote:
+                new_hl = next((s for s in re.split(r"[,.;:]", ev.quote) if s.strip() and norm(s.split()[0]) not in head
+                               and len(s.strip()) > 6), "").strip()
+            if not new_hl or new_hl == hl or new_hl not in ev.quote:
+                continue
+            words = [w for w, _, _ in inp.words[u.i0:u.i1]]
+            t = next((a for w, a, _ in inp.words[u.i0:u.i1] if norm(w) == head.split()[0]), u.t0)
+            del k, words
+            props = {"text": doc_text(ev, new_hl), "highlight": new_hl, "source": screen_credit(ev.credit),
+                     "doc_label": ev.label}
+            out.append(Cand("", "", "graphic", "doc_quote", props, f"callback:{ev.id}", [("highlight", None, t)], 0.8,
+                            f"calls back to {ev.label}, read {u.t0 - t_read:.0f}s ago; a new highlight this time",
+                            texts=[props["text"]], highlight=new_hl, callback=True))
+    # --- figures
+    figs = [f for f in it.figures if is_key_figure(f)]
+    if figs:
+        f = figs[0]
+        lead = f.t0 - u.start
+        if lead <= 1.2:
+            biggest = chapter_max.get((u.chapter, f.unit), 0) <= f.magnitude + 1e-9
+            tone = "accent" if biggest and f.unit in ("$",) else "ink"
+            label = fig_label(u, f)
+            fact = next((x for x in inp.facts if x.id in u.facts), None)
+            props = {"value": f.value, "prefix": f.prefix or None, "suffix": f.suffix or None, "decimals": f.decimals,
+                     "count": "roll", "tone": tone, "sub": _clip(label, 58),
+                     "pill": _clip(u.intent.labels.get("pill:" + f.key()) or u.chapter_title, 30)}
+            # the card's source line: the document behind this unit's fact, as the evidence stage names it
+            ev_src = next((e for e in inp.evidence if fact and fact.id in e.facts), None)
+            if ev_src is not None:
+                props["source"] = _clip(ev_src.label, 60)
+            props = {k: v for k, v in props.items() if v not in (None, "")}
+            out.append(Cand("", "", "graphic", "hero_number", props, None, [("land", None, f.t0)],
+                            0.78 if tone == "accent" else 0.66,
+                            f"speaks {f.display} {lead:.1f}s into the unit" + (" (the chapter's biggest figure: accent field)"
+                                                                               if tone == "accent" else ""),
+                            texts=[], figure=f))
+        # comparison: this figure against a comparable one said in the previous 12 s of the same paragraph
+        prev = [(v, g) for v in units[max(0, u.idx - 3):u.idx] if v.para == u.para for g in v.intent.figures
+                if is_key_figure(g) and g.unit == f.unit and g.t0 >= f.t0 - 12 and g.key() != f.key()]
+        if prev:
+            v, g = prev[-1]
+            ratio = g.magnitude / max(1e-9, f.magnitude)
+            if 0.15 <= ratio <= 6.5:
+                left = {"label": _clip(v.intent.labels.get(g.key()) or fig_label(v, g, 3), 40), "value": g.value,
+                        "prefix": g.prefix or None, "suffix": g.suffix or None, "decimals": g.decimals,
+                        "tone": "accent" if g.magnitude >= f.magnitude else None}
+                right = {"label": _clip(u.intent.labels.get(f.key()) or fig_label(u, f, 3), 40), "value": f.value,
+                         "prefix": f.prefix or None, "suffix": f.suffix or None, "decimals": f.decimals,
+                         "tone": "accent" if f.magnitude > g.magnitude else None}
+                props = {"title": _clip(u.intent.title or u.chapter_title, 40), "kicker": _clip(u.chapter_title, 30),
+                         "left": {k: x for k, x in left.items() if x is not None},
+                         "right": {k: x for k, x in right.items() if x is not None}, "count": "pop"}
+                out.append(Cand("", "", "graphic", "comparison", props, None,
+                                [("land", "left", max(u.start + 0.2, g.t0)), ("land", "right", f.t0)], 0.86,
+                                f"{f.display} lands against {g.display} said {f.t0 - g.t0:.0f}s earlier: two magnitudes, "
+                                "side by side", texts=[props["title"]]))
+        # bars: 2-3 percentages of different things in this unit and the next (same paragraph)
+        pct = [(u, g) for g in figs if g.unit == "%"]
+        nxt = units[u.idx + 1] if u.idx + 1 < len(units) and units[u.idx + 1].para == u.para else None
+        if nxt is not None:
+            pct += [(nxt, g) for g in nxt.intent.figures if g.unit == "%" and g.t0 - u.t0 < 9]
+        if len(pct) >= 2 and pct[0][1].t0 - u.start <= 1.2 and pct[-1][1].t0 < u.end:
+            bars = [{"label": _clip(v.intent.labels.get(g.key()) or fig_label(v, g, 3), 24), "value": round(g.value, 1),
+                     "highlight": k == len(pct) - 1} for k, (v, g) in enumerate(pct[:3])]
+            props = {"title": _clip(u.intent.title or u.chapter_title, 40), "bars": bars, "orientation": "horizontal",
+                     "value_suffix": "%", "decimals": 0, "count": "pop"}
+            out.append(Cand("", "", "graphic", "bar_chart", props, None,
+                            [("reveal", str(k), g.t0) for k, (_, g) in enumerate(pct[:3])], 0.8,
+                            f"{len(bars)} percentages of different things: horizontal bars, each revealed on its word",
+                            texts=[props["title"]]))
+    # counts: "twenty-three days", "twenty-two Boeing jets", "five years" (a count with its noun, not a price)
+    if not figs:
+        for f in it.figures:
+            if f.unit or f.year or abs(f.value) < 2 or f.t0 - u.start > 1.4:
+                continue
+            tail = re.split(r"\b" + re.escape(f.spoken.split()[-1]) + r"\b", u.text.lower(), maxsplit=1)
+            noun = re.match(r"\s*((?:[a-z]+ )?(?:days?|weeks?|months?|years?|jets?|planes?|airlines?|companies|banks?|"
+                            r"times|members|miles|seats|deals?))\b", tail[1] if len(tail) > 1 else "")
+            if not noun:
+                continue
+            follow = []
+            for w in tail[1][noun.end():].split()[:4]:
+                if norm(w) in ("it", "that", "which", "who", "and", "but", "his", "her", "its", "their") or "'" in w:
+                    break
+                follow.append(w)
+            label = _clip(" ".join([noun.group(1)] + follow), 40).strip()
+            props = {"value": f.value, "decimals": 0, "count": "roll", "tone": "ink", "sub": label,
+                     "pill": _clip(u.chapter_title, 30)}
+            out.append(Cand("", "", "graphic", "hero_number", props, None, [("land", None, f.t0)], 0.52,
+                            f"a count with its noun (\"{f.spoken} {noun.group(1)}\"): the number lands on its word",
+                            texts=[], figure=f))
+            break
+    # --- a dated event: the timeline so far (said events only, in date order), this one lit on its word
+    if it.dates and it.dates[0].t <= u.end - 1.0:
+        e = it.dates[0]
+        known = [x for _, x in _events(inp) if x.order <= e.order]
+        known = sorted(known, key=lambda x: (_date_key(x.date), x.order))
+        k = known.index(e)
+        lo = max(0, min(k - 2, len(known) - 4))
+        shown = known[lo:lo + 4]
+        props = {"events": [{"date": x.date, "label": _clip(x.label, 44)} for x in shown],
+                 "highlight_index": shown.index(e), "kicker": _clip(u.chapter_title, 30)}
+        out.append(Cand("", "", "graphic", "timeline", props, None, [("reveal", str(shown.index(e)), e.t)],
+                        0.6 if len(shown) > 1 else 0.5,
+                        f"dates the line ({e.date}): the timeline so far, this event lit on its word",
+                        texts=[]))
+    # --- people
+    for e in it.entities:
+        if e.kind != "person":
+            continue
+        a = next((x for x in inp.assets if x.kind == "portrait" and e.name in x.people), None)
+        if a is None:
+            continue
+        role = _clip(re.sub(re.escape(e.name), "", a.meta.get("shows") or "").replace("portrait", "").strip(" ,·-") or
+                     u.intent.labels.get("role:" + e.name, ""), 38)
+        props = {"src": a.id, "name": e.name, "position": "left", "treatment": "bw"}
+        if role:
+            props["role"] = role
+        out.append(Cand("", "", "graphic", "portrait_frame", props, f"photo:{a.id}", [], 0.84,
+                        f"names {e.name}; a licensed portrait is in the library", provenance="real", credit=a.credit,
+                        media={"type": "photo", "asset": a.id}, texts=[]))
+    # --- real pictures and footage
+    concrete = not (it.quote and it.quote.verbatim) and it.mechanism is None
+    for a in inp.assets:
+        if a.kind not in ("photo", "video"):
+            continue
+        s, hit = M.score(u, a)
+        base = s
+        if a.kind == "video":
+            if not concrete:
+                continue
+            rel = 0.18 + 0.75 * base
+            for off, ln in a.windows:
+                if ln < min(u.dur, 8.0) - 0.05 and ln < u.dur:
+                    pass
+                why = (f"real footage of what the line names ({', '.join(hit)})" if hit else
+                       "real moving footage (B-roll under the line): the footage budget")
+                out.append(Cand("", "", "video", None, {}, f"clip:{a.id}@{off:g}", [], rel, why, provenance="real",
+                                credit=a.credit, media={"type": "clip", "asset": a.id, "offset": off}, camera="none",
+                                designed=False))
+            continue
+        if base < 0.06 and not concrete:
+            continue
+        rel = 0.15 + 0.8 * base
+        why = f"licensed photo of what the line names ({', '.join(hit)})" if hit else "licensed photo (B-roll)"
+        title = _clip(re.split(r"[,(]| - ", a.meta.get("shows") or a.meta.get("title") or a.id)[0], 30)
+        props = {"src": a.id, "style": "print", "side": "right", "title": title,
+                 "treatment": "bw" if a.archive else "color"}
+        if a.year:
+            props["pill"] = str(a.year)
+        out.append(Cand("", "", "graphic", "photo_prop", props, f"photo:{a.id}", [], rel, why, provenance="real",
+                        credit=a.credit, media={"type": "photo", "asset": a.id}, texts=[title]))
+        past = any(_date_key(x.date)[0] < 1990 for x in it.dates) or bool(PAST_WORDS.search(u.text))
+        if a.archive and (base >= 0.1 or past):
+            out.append(Cand("", "", "image", None, {}, f"photo:{a.id}", [], rel + 0.06,
+                            why + f": an archive print ({a.year}), paper and grain", provenance="real", credit=a.credit,
+                            media={"type": "print", "asset": a.id}))
+        elif a.width >= 1500 and base >= 0.12:
+            out.append(Cand("", "", "image", None, {}, f"photo:{a.id}", [], rel + 0.04, why + ", full-bleed",
+                            provenance="real", credit=a.credit, media={"type": "still", "asset": a.id}))
+    # --- plates: abstract lines only; metaphor family first
+    abstract = it.abstraction in ("emotion", "consequence", "time") and not figs and it.quote is None and \
+        it.mechanism is None
+    named_real = any(e.kind in ("person", "org", "place") for e in it.entities)
+    if abstract and not named_real:
+        fam = [w for w in re.findall(r"[a-z]+", (inp.metaphor_family or "").lower()) if len(w) > 3]
+        for a in inp.assets:
+            if a.kind != "plate":
+                continue
+            s, hit = M.score(u, a)
+            meta = any(w[:5] in a.text.lower() for w in fam)
+            rel = 0.22 + 0.7 * s + (0.12 if meta else 0)
+            if s < 0.05 and not meta:
+                continue
+            why = (f"an abstract line ({it.abstraction}); the house plate "
+                   f"'{a.id.split(':')[1]}' maps it" + (f" (the {inp.metaphor_family} family)" if meta else "")
+                   + (f": {', '.join(hit)}" if hit else ""))
+            out.append(Cand("", "", "graphic", "illustration_plate", {"src": a.id, "push": "in"}, a.id, [], rel, why,
+                            provenance="generated", credit=a.credit, media={"type": "plate", "asset": a.id},
+                            metaphor=meta))
+    # --- the question
+    if it.question and u.intent.labels.get("card"):
+        txt = _clip(u.intent.labels["card"], 28)
+        out.append(Cand("", "", "graphic", "hero_number", {"text": txt, "tone": "ink", "pill": _clip(u.chapter_title, 30)},
+                        None, [], 0.5, "asks the film's question: one text card for the act", texts=[txt]))
+    # the last resort, always eligible: the line's own words as a type card (one per act; a relaxation past that)
+    def _card(sentence: str) -> str:
+        txt = ""
+        for w in sentence.split():
+            if len((txt + " " + w).strip()) > 28:
+                break
+            txt = (txt + " " + w).strip()
+        tw = txt.split()
+        while tw and (norm(tw[-1]) in STOP or norm(tw[-1]) in VAGUE or norm(tw[-1]) in ("had", "would", "could", "was")):
+            tw.pop()
+        return " ".join(tw) if len(tw) >= 3 else ""
+    sentences = [x.strip() for x in re.split(r"[.;:!?]", u.display or u.text) if x.strip()]
+    txt = next((c for c in map(_card, sentences) if c), "")
+    if not txt and sentences:   # nothing trims cleanly: the first words as said, so the last resort always exists
+        txt = " ".join(sentences[0].split()[:4])[:28].rstrip(",")
+    if u.intent.labels.get("card"):
+        txt = u.intent.labels["card"]
+    if len(txt) >= 6:
+        out.append(Cand("", "", "graphic", "hero_number", {"text": txt.upper().rstrip(","), "tone": "ink",
+                                                           "pill": _clip(u.chapter_title, 30)},
+                        None, [], -1.5, "nothing in the library fits this line: its own words, set as a type card",
+                        texts=[txt.upper()]))
+    out = [fix_syncs(c, u, inp.words, R) for c in out]
+    return [finish(c, u, R) for c in out if c is not None]
+
+
+# ---------------------------------------------------------------- diagram candidates (depend on the chain)
+
+@dataclass
+class DiagramState:
+    shown: str | None = None        # the last state put on screen
+    focus: str | None = None        # where its camera rested
+    story: str | None = None        # the latest state the narration has fired
+    hidden: tuple[str, ...] = ()    # parts held back for a later word
+    last_t: float = -1e9            # end of the last diagram shot
+    last_change_t: float = -1e9
+    exits: bool = False
+    full_chapters: tuple[int, ...] = ()
+
+
+def _since(u: Unit, d: "DiagramState") -> str:
+    gap = u.t0 - d.last_t
+    return " (the chain continues)" if gap < 1.0 else f" ({gap:.0f}s after the last diagram shot)"
+
+
+def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState, R: dict) -> list[Cand]:
+    dm = inp.diagram
+    if dm is None:
+        return []
+    it = u.intent
+    mech = it.mechanism
+    out = []
+    comp = dm.component
+    order = [s.id for s in dm.states]
+    story = d.story
+    if mech is not None and mech.source != "reveal":
+        story = mech.state
+    if story is None:
+        return []
+    rest = dm.rest_focus.get(story, "all")
+    base: dict = {"state": story}
+    if d.shown is not None:
+        base["from_state"] = d.shown
+    elif mech is None:
+        return []   # the diagram is first BUILT on a mechanism event, never opened cold
+    pre_s3 = order.index(story) < order.index("S3") if comp == "money_pipe" and "S3" in order else False
+
+    def el_focus(eid: str) -> str | None:
+        el = dm.elements.get(eid)
+        return el.focus if el else None
+
+    syncs: list = []
+    props = dict(base)
+    why = ""
+    rel = 0.0
+    if mech is not None and mech.source != "reveal" and (d.shown is None or order.index(mech.state) > order.index(d.shown)):
+        # diagram_change: the state lands on its word
+        st = dm.states[order.index(mech.state)]
+        props["accent"] = (dm.elements.get(mech.element).accent if dm.elements.get(mech.element) else None) or st.accent
+        hide = [n.split(":", 1)[1] for n in it.notes if n.startswith("hide:")]
+        if hide:
+            props["hide"] = hide
+        syncs.append(("land", None, mech.t))
+        foc = el_focus(mech.element)
+        if d.shown is None:
+            # first appearance: built element by element on the words that name them (C6)
+            lit = [m for m in it.mentions if dm.elements.get(m[0]) and dm.elements[m[0]].accent and m[1] > mech.t][:4]
+            if lit:
+                props["light"] = [m[0] for m in lit]
+                syncs += [("reveal", str(k), m[1]) for k, m in enumerate(lit)]
+            props["focus"] = rest if rest != "all" else (foc or "all")
+        else:
+            props["from_focus"] = d.focus or "all"
+            props["focus"] = foc or rest
+        why = (f"fires {mech.state} ({st.what.split(':')[0]}) on \"{mech.word}\""
+               + (" - the diagram's first build" if d.shown is None else f", from {d.shown}"))
+        rel = 0.97
+    elif mech is not None and mech.source == "reveal" and mech.element and \
+            (dm.elements[mech.element].part or "") in d.hidden:
+        part = dm.elements[mech.element].part
+        props.update({"state": d.shown, "from_state": d.shown, "reveal": [part], "from_focus": d.focus or "all",
+                      "focus": el_focus(mech.element) or "all",
+                      "accent": dm.elements[mech.element].accent or None})
+        syncs.append(("land", None, mech.t))
+        why = f"lands the held-back {part} on \"{mech.word}\" (it was hidden when {d.shown} first played)"
+        rel = 0.95
+    elif not d.hidden and d.shown is not None:
+        # a punch-in on an element the line names (never the same frame as the last diagram shot)
+        upto = order.index(story) + 1
+        on_screen = {e for st_ in dm.states[:upto] for e in st_.adds}
+        known = [m for m in it.mentions if dm.elements.get(m[0]) and (dm.elements[m[0]].focus or dm.elements[m[0]].group)
+                 and (m[0] in on_screen or dm.elements[m[0]].group)]
+        grp = [m for m in it.mentions if dm.elements.get(m[0]) and dm.elements[m[0]].group]
+        props["from_state"] = story
+        props["state"] = story
+        if len(grp) >= 2 and comp == "money_pipe":
+            props["light"] = [m[0] for m in grp][:6]
+            syncs += [("reveal", str(k), m[1]) for k, m in enumerate(grp[:6])]
+            props["focus"] = el_focus(grp[0][0]) or "exits"
+            props["from_focus"] = d.focus or "all"
+            if pre_s3:
+                props["exits"] = True
+            why = f"names {len(grp)} {dm.elements[grp[0][0]].group}: each lights on its word"
+            rel = 0.82
+        elif known:
+            eid, t, word = known[0]
+            foc = el_focus(eid)
+            if foc and foc != d.focus:
+                props["focus"] = foc
+                props["from_focus"] = d.focus or "all"
+                if dm.elements[eid].accent:
+                    props["accent"] = dm.elements[eid].accent
+                if comp == "money_pipe" and eid == "counter" and story == "S7":
+                    figs = [f for f in it.figures if f.unit == "$"]
+                    if figs:
+                        props["counter"] = round(figs[-1].value, 1)
+                        syncs.append(("land", None, figs[-1].t0))
+                why = f"names \"{word}\": a punch-in to the {foc}" + (_since(u, d)
+                                                                       if d.last_t > 0 else "")
+                rel = 0.5 if u.t0 - d.last_t >= 12 else 0.3
+        if not why and u.last_in_chapter and d.shown and u.chapter not in d.full_chapters and d.focus not in (None, "all"):
+            props.update({"focus": "all", "from_focus": d.focus})
+            why = "the chapter's recap: a pull-out to the whole diagram"
+            rel = 0.55
+    if not why and d.shown is not None and not d.hidden and mech is None and u.t0 - d.last_t <= 75:
+        # still inside the diagram's stretch: re-frame (whole <-> the story's rest focus) as a low-relevance option
+        to = "all" if (d.focus or "all") != "all" else (rest if rest != "all" else None)
+        if to:
+            props = {"state": story, "from_state": story, "from_focus": d.focus or "all", "focus": to}
+            why = ("back to the whole machine" if to == "all" else f"a punch-in to the {to}") + \
+                _since(u, d)
+            rel = 0.22
+    if not why:
+        return []
+    if comp == "money_pipe":
+        if pre_s3 and any(m[0].startswith("exit:") for m in it.mentions):
+            props["exits"] = True
+        if props.get("state") == "S7" and "copies" not in props:
+            names, notes = copies_for(inp, units, u)
+            props["copies"] = names
+            if notes and len(notes) == len(names):
+                props["copy_notes"] = notes
+        if props.get("state") != "S7":
+            for k in ("copies", "copy_notes", "counter"):
+                props.pop(k, None)
+    props = {k: v for k, v in props.items() if v not in (None, [], "")}
+    c = Cand("", "", "graphic", comp, props, None, syncs, rel, why,
+             diagram={"state": props.get("state"), "focus": props.get("focus") or props.get("from_focus") or rest,
+                      "hidden": tuple(props.get("hide") or ()), "revealed": tuple(props.get("reveal") or ())},
+             camera="focus", designed=bool(props.get("from_focus") and props.get("focus") and
+                                           props["from_focus"] != props["focus"]))
+    return [finish(c, u, R)]
+
+
+def copies_for(inp: Inputs, units: list[Unit], u: Unit) -> tuple[list[str], list[str]]:
+    """S7 copies: the diagram's own company plus the organisations that 'borrowed' in this chapter, with their
+    figures as notes."""
+    names, notes = [], []
+    seal = "United"
+    for v in units:
+        if v.chapter != u.chapter:
+            continue
+        for m in re.finditer(r"\b([A-Z][a-z]+)\s+(?:borrowed|took|raised)\b", v.display if v.display != v.text else
+                             v.text):
+            n = m.group(1)
+            if n not in names and n not in ("That", "The", "Its", "Three"):
+                names.append(n)
+                f = next((g for g in v.intent.figures if g.unit == "$" and g.t0 >= v.t0), None)
+                if f is None:
+                    nxt = units[v.idx + 1] if v.idx + 1 < len(units) else None
+                    f = next((g for g in (nxt.intent.figures if nxt else []) if g.unit == "$"), None)
+                notes.append(f.display if f else "")
+    names = [seal] + [n for n in names if n != seal]
+    notes = [""] + notes
+    if not all(notes[1:]) or len(names) > 3:
+        return names[:3], []
+    # the company's own figure: the largest $ figure said for it earlier
+    own = max((f for v in units if v.idx < u.idx for f in v.intent.figures if f.unit == "$" and f.scale >= 1e9
+               and v.chapter == u.chapter - 2), key=lambda f: f.magnitude, default=None)
+    notes[0] = own.display if own else ""
+    return names[:3], notes[:3] if all(notes[:3]) else []
+
+
+def load(rules: dict | None = None) -> dict:
+    return rules or load_rules()

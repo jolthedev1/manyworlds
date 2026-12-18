@@ -160,6 +160,15 @@ class PlannedShot(BaseModel):
     reason: str = ""
     alternatives: list[dict] = Field(default_factory=list)
     costs: dict[str, float] = Field(default_factory=dict)
+    # shotplan/1 optional fields (the planner fills them; an older ShotPlan simply has none)
+    family: str = ""
+    kind: Literal["graphic", "image", "video"] = "graphic"
+    media: dict = Field(default_factory=dict, description="what the plan stage makes: {type, file, offset, ...}")
+    credit: str | None = None
+    callback: bool = False
+    captions_off: list[float] | None = Field(None, description="[t0, t1]: the doc is read verbatim, no captions")
+    unit: str = Field("", description="the visual unit (sentence span) this shot covers")
+    text: str = Field("", description="what the narration says under it")
 
 
 class ShotPlan(BaseModel):
@@ -167,6 +176,14 @@ class ShotPlan(BaseModel):
     shots: list[PlannedShot]
     budgets: dict = Field(default_factory=dict)
     violations: list[str] = Field(default_factory=list)
+    # optional: what the plan stage needs besides the shots, and the planner's own report
+    video_id: str = ""
+    title: str = ""
+    duration_s: float = 0.0
+    chapters: list[list] = Field(default_factory=list, description="[[seconds, label], ...]")
+    captions: list[dict] = Field(default_factory=list, description="[{text, words: [[word, t0, t1], ...]}]")
+    sendbacks: list[SendBack] = Field(default_factory=list)
+    stats: dict = Field(default_factory=dict)
 
 
 class ShotPlanOut(StageOutput):

@@ -52,8 +52,16 @@ def text_mentions(target: str, words: Words, lo: float, hi: float, min_share: fl
         if stem(toks[i]) in wset:
             got = {stem(t) for t in toks[i:i + span]} & wset
             if len(got) >= need:
-                out.append(seg[i][1])
-                i += span
+                # a lead-in word ("the program says ... full discretion ...") can open a qualifying window early:
+                # the mention starts where the window holds the most of the target (earliest such start)
+                best, n = i, len(got)
+                for j in range(i + 1, min(i + span, len(toks))):
+                    if stem(toks[j]) in wset:
+                        k = len({stem(t) for t in toks[j:j + span]} & wset)
+                        if k > n:
+                            best, n = j, k
+                out.append(seg[best][1])
+                i = best + span
                 continue
         i += 1
     return out

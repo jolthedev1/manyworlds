@@ -106,7 +106,7 @@ def test_render_plan_carries_emphasis_and_preset(conn, tmp_path):
     write_wav(mixwav, np.zeros(48000, dtype=np.float32))
     cp = plan_captions(filled, al, preset="playful", min_gap=1.0)
     rp = build_plan(filled, al, BIBLE, ledger, mixed_audio=mixwav, public_dir=tmp_path / "pub", caption_plan=cp)
-    assert rp.schema_version == "1.2" and rp.caption_preset == "playful" and not rp.burn_in_captions
+    assert rp.schema_version == "1.3" and rp.caption_preset == "playful" and not rp.burn_in_captions
     assert len(rp.emphasis) == len(cp.emphasis) >= 2
     e = rp.emphasis[0]
     assert e.start_frame == round(cp.emphasis[0].start * 30) and any(w.key for w in e.words)
@@ -120,7 +120,7 @@ def test_render_plan_1_1_migrates_without_emphasis():
     old = {"schema_version": "1.1", "video_id": "v", "duration_frames": 30, "beats": [],
            "palette": BIBLE.palette.model_dump(), "typography": BIBLE.typography.model_dump()}
     rp = RenderPlan.model_validate(migrate("render_plan", old))
-    assert rp.schema_version == "1.2" and rp.emphasis == [] and rp.caption_preset == "documentary"
+    assert rp.schema_version == "1.3" and rp.emphasis == [] and rp.caption_preset == "documentary"
 
 
 # ---------- v1.3 graphics theming + provenance ----------

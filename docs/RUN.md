@@ -46,8 +46,8 @@ angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> re
 | tts | `agents.voice.run_voice` over the locked script (`script_to_directed` / `directed_v4_to_directed` bridge) | `VoiceOut` (vo.wav, words.json) |
 | sourcing | `sourcing.real_library.RealLibraryStage` (needs from `stages.sourcing.needs` / `visuals`) | `SourcingOut` |
 | diagram | `diagrams.draft_spec` from the beat sheet (resumes from its saved raw draft), or `stages.diagram.spec` | `DiagramOut` |
-| shots | **stub**: the shot planner (VISUAL_AUDIT §4.2) | `ShotPlanOut` (`ShotPlan` of `PlannedShot` with `reason` and `alternatives`) |
-| plan | **stub**: ShotPlan to RenderPlan (placement, treatment, captions, chapters, grammar, score, mix) | `PlanOut` (RenderPlan, public dir, mixed audio) |
+| shots | `planner.stage.run_shots`: the shot planner (docs/SHOT_PLANNER.md); scarcity -> sourcing send-backs | `ShotPlanOut` (`ShotPlan` of `PlannedShot` with `reason` and `alternatives`) |
+| plan | `planner.stage.run_plan`: `planner.plan.realize` (media mounts, cameras, carries, worlds, captions, palette, house motion). Score/mix: VO only so far | `PlanOut` (RenderPlan, public dir, mixed audio) |
 | render | `run.segments.render_segmented` | `RenderOut` |
 | qc | `editorial.cut_qc.check_cut`; every finding routed by `CHECK_OWNER` | `QCOut` (issues with `send_back_to`) |
 | package | MP4, SRT (`render.clean_srt`), credits, QC report, description with chapters | `PackageOut` |
@@ -213,9 +213,8 @@ call it again.
 
 ## What remains for ep02 as one command
 
-1. **The shot planner** (`pipeline.Shots`, VISUAL_AUDIT §4.2) and **the plan stage** (`pipeline.Plan`: ShotPlan to
-   RenderPlan with `stage.placement`, treatment, captions, chapters from the story's acts, edit grammar, the score
-   from `score/` and one master). Until then ep02 runs with `stages.plan.provide` (a hand-made plan).
+1. **The score and master in the plan stage.** The shot planner and the plan stage are built
+   (docs/SHOT_PLANNER.md); `run_plan` ships the VO as the audio. The score from `score/` and one master remain.
 2. **The v4 Story Engine's `run_story`** (the interface above). Until then `engine: script_engine`, or provide the
    locked ep02 script (`examples/ep02_aairpass/script_lab/final.txt`) as `stages.story.provide`.
 3. **Sourcing needs from the story**: today `real_needs.yaml`/`visuals.md`; the v4 DirectedScriptV4 `visual`

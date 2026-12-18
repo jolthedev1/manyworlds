@@ -59,6 +59,7 @@ export type RenderBeat = {
   reveal_frame?: number; // v1.7: beat-local frame the overlay lands
   transition_frames?: number | null; // v2.6: length of transition_in (null = house default)
   carry?: RenderCarry | null; // v2.6: a shared element carried in from the previous scene
+  callback?: boolean; // 1.3: a deliberate callback (the shot planner); render-neutral
 };
 
 /** v2.6: the previous scene's `source` slot flies and morphs into this scene's `target` slot. */
@@ -197,7 +198,7 @@ export type RenderStage = {
 };
 
 export type RenderPlan = {
-  schema_version?: '1.0' | '1.1' | '1.2';
+  schema_version?: '1.0' | '1.1' | '1.2' | '1.3';
   video_id: string;
   fps: number;
   width: number;

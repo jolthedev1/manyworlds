@@ -1,0 +1,486 @@
+"""Step 4 of VISUAL_AUDIT §4.2: choose one candidate per unit by beam search.
+
+score = sum(relevance) + continuity bonuses - variety penalties - budget pressure, under HARD constraints taken from
+studio/craft/variety.yaml and evaluated exactly as `variety.lint_plan` evaluates them, window by window, as soon as a
+window closes inside the planned prefix:
+
+- no picture twice (asset keys), no on-screen text twice except a marked callback >= 90 s later;
+- hold caps and the diagram's change cadence per shot (`moves.holds_ok`);
+- >= 4 moves and >= 3 families in every 60 s lint window; one family <= 45 % of every 2 min window (mechanism 55 %);
+- a real picture at least every 45 s, real moving footage at least every 90 s;
+- accent-field hero cards >= 45 s apart, one text card per act, one plate per 2 min;
+- the same component back to back only as a diagram chain, a figure carry (hero -> hero) or a camera sequence.
+
+When every state in the beam breaks a constraint at some unit, the constraint that blocks is relaxed for that unit
+only and recorded: a missing real picture or footage becomes a sourcing request (send-back), anything else a
+violation in the plan report. The search is deterministic: ties break on candidate order, which is fixed.
+"""
+from __future__ import annotations
+
+import difflib
+import math
+import re
+from dataclasses import dataclass, field, replace
+
+from ..editorial.variety import TEXT_KEYS, _windows
+from .model import Inputs, Unit
+from .moves import STAGE_WORLDABLE, Cand, DiagramState, Matcher, diagram_candidates, holds_ok, unit_candidates
+
+BEAM = 16
+
+
+@dataclass(frozen=True)
+class Pick:
+    unit: int
+    cand: Cand
+    start: float
+    end: float
+    join: str = ""          # "carry" | "sequence" | "chain" | ""
+    score: float = 0.0
+
+
+@dataclass
+class State:
+    score: float = 0.0
+    picks: tuple = ()
+    used: frozenset = frozenset()
+    last_real: float = 0.0
+    last_moving: float = 0.0
+    last_field: float = -1e9
+    cards: frozenset = frozenset()
+    last_plate: float = -1e9
+    d: DiagramState = field(default_factory=DiagramState)
+    texts: tuple = ()        # (normalised text, start, highlight, callback)
+    w60: int = 0
+    w120: int = 0
+    relaxed: tuple = ()
+
+    def sig(self) -> tuple:
+        last = tuple(p.cand.move for p in self.picks[-3:])
+        return (last, self.d.shown, self.d.focus, self.d.hidden, round(self.last_real / 9), round(self.last_moving / 18),
+                self.picks[-1].cand.asset if self.picks else None)
+
+
+def _norm_text(t: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9$%.¢ ]", " ", t.lower())).strip()
+
+
+def _figs(c: Cand) -> list[str]:
+    """The figures a candidate puts on screen, as keys ("fig:$5B")."""
+    p = c.props or {}
+    out = []
+    if c.component == "hero_number" and p.get("value") is not None:
+        out.append(f"fig:{p.get('prefix') or ''}{p['value']:g}{p.get('suffix') or ''}")
+    for k in ("left", "right"):
+        if isinstance(p.get(k), dict) and p[k].get("value") is not None:
+            out.append(f"fig:{p[k].get('prefix') or ''}{p[k]['value']:g}{p[k].get('suffix') or ''}")
+    return out
+
+
+def _texts(c: Cand) -> list[str]:
+    p = c.props or {}
+    return [str(p[k]).strip() for k in TEXT_KEYS if isinstance(p.get(k), str) and p.get(k).strip()]
+
+
+class Planner:
+    def __init__(self, inp: Inputs, units: list[Unit], R: dict, *, beam: int = BEAM, end_card: tuple[float, float] | None = None,
+                 banned: set[tuple[int, str]] | None = None, bias: dict | None = None):
+        self.inp, self.units, self.R, self.beam = inp, units, R, beam
+        self.B = R["budgets"]
+        self.banned = banned or set()
+        self.bias = bias or {}
+        self.M = Matcher(inp, units)
+        self.total = end_card[1] if end_card else units[-1].end
+        self.end_card = end_card
+        self.W60 = _windows(self.total, self.B["window_s"], self.B["window_step_s"])
+        self.W120 = _windows(self.total, self.B["share_window_s"], self.B["share_window_step_s"])
+        # the chapter's biggest figure per unit kind (hero_field goes to it alone)
+        self.chapter_max: dict = {}
+        for u in units:
+            for f in u.intent.figures:
+                k = (u.chapter, f.unit)
+                self.chapter_max[k] = max(self.chapter_max.get(k, 0.0), f.magnitude)
+        # words READ verbatim before each unit (callbacks)
+        self.read_at: dict[str, tuple[float, str]] = {}
+        self.static: list[list[Cand]] = []
+        read: dict[str, tuple[float, str]] = {}
+        for u in units:
+            self.static.append(unit_candidates(inp, units, u, self.M, R, chapter_max=self.chapter_max,
+                                               read_before=dict(read)))
+            q = u.intent.quote
+            if q and q.verbatim and q.evidence not in read:
+                read[q.evidence] = (q.t0, q.highlight)
+        self.log: list[str] = []
+        self.real_pool = {c.asset for cs in self.static for c in cs if c.real and c.asset}
+        # units with candidates in one family only (and no diagram option): forced, for the share look-ahead
+        self.only_family = []
+        for u in units:
+            fams = {c.family for c in self.static[u.idx]}
+            diag = inp.diagram is not None and (u.intent.mechanism is not None or u.intent.mentions)
+            self.only_family.append(next(iter(fams)) if len(fams) == 1 and not diag else None)
+
+    # ------------------------------------------------------------ constraints
+
+    def _gap_ok(self, st: State, c: Cand, u: Unit) -> list[str]:
+        bad = []
+        if not c.real and u.end - st.last_real > self.B["real_picture_every_s"] + 1e-6:
+            bad.append("real_gap")
+        if not c.moving and u.end - st.last_moving > self.B["moving_footage_every_s"] + 1e-6:
+            bad.append("footage_gap")
+        return bad
+
+    def _hard(self, st: State, c: Cand, u: Unit) -> list[str]:
+        """The hard constraints this candidate breaks after state `st` (empty = allowed)."""
+        bad = []
+        if (u.idx, c.move) in self.banned or (u.idx, c.asset) in self.banned:
+            bad.append("banned")
+        if c.asset and c.asset in st.used:
+            bad.append("reuse")
+        ok, _ = holds_ok(c, u, self.R)
+        if not ok:
+            bad.append("hold")
+        if c.real and c.asset:
+            # the reserve: keep enough real pictures for the rest of the film (a real gap is a send-back, not a cut)
+            left = len(self.real_pool - st.used - {c.asset})
+            need = math.ceil(max(0.0, self.total - u.end - 8.0) / (0.8 * self.B["real_picture_every_s"]))
+            if left < need and (u.end - st.last_real) < 0.7 * self.B["real_picture_every_s"]:
+                bad.append("reserve")
+        if c.move == "hero_field" and u.start - st.last_field < self.B["hero_field_spacing_s"]:
+            bad.append("hero_spacing")
+        if c.move == "text_card" and u.chapter in st.cards:
+            bad.append("text_cards")
+        if c.kind == "graphic" and c.component == "illustration_plate" and u.start - st.last_plate < 60:
+            bad.append("plate_spacing")
+        prev = st.picks[-1] if st.picks else None
+        if prev is not None:
+            pc = prev.cand
+            same = (pc.component or pc.kind) == (c.component or c.kind)
+            if same and c.family != "mechanism" and not self._joinable(pc, c):
+                bad.append("back_to_back")
+        for f in _figs(c):
+            if any(m == f and u.start - s0 < 120 and not (c.callback and u.start - s0 >= self.B["callback_min_gap_s"])
+                   for m, s0, _hl, _cb in st.texts):
+                bad.append("figure_repeat")
+                break
+        for t in _texts(c):
+            n = _norm_text(t)
+            if len(n) < self.B["repeat_text_min_chars"]:
+                continue
+            for m, s0, hl, _cb in st.texts:
+                if difflib.SequenceMatcher(None, m, n, autojunk=False).ratio() >= self.B["repeat_text_ratio"]:
+                    if not (c.callback and u.start - s0 >= self.B["callback_min_gap_s"] and _norm_text(c.highlight) != hl):
+                        bad.append("text_repeat")
+                    break
+        return bad
+
+    def _joinable(self, a: Cand, b: Cand) -> str:
+        if a.component == b.component == "hero_number" and a.figure is not None and b.figure is not None:
+            return "carry"
+        if a.component == b.component and a.component in STAGE_WORLDABLE and a.component != "doc_quote":
+            return "sequence"
+        return ""
+
+    def _windows_ok(self, picks: tuple, upto: float, i60: int, i120: int, final: bool) -> tuple[bool, int, int, str]:
+        B = self.B
+        while i60 < len(self.W60) and (self.W60[i60][1] <= upto + 1e-6 or final):
+            a, b = self.W60[i60]
+            on = [p for p in self._overlapping(picks, a, b) if min(p.end, b) - max(p.start, a) >= 0.5]
+            if len({p.cand.move for p in on}) < B["min_distinct_moves"] or \
+                    len({p.cand.family for p in on}) < B["min_distinct_families"]:
+                return False, i60, i120, "window_variety"
+            i60 += 1
+        caps = B.get("family_share_max_by_family") or {}
+        while i120 < len(self.W120) and (self.W120[i120][1] <= upto + 1e-6 or final):
+            a, b = self.W120[i120]
+            share: dict[str, float] = {}
+            for p in self._overlapping(picks, a, b):
+                share[p.cand.family] = share.get(p.cand.family, 0.0) + max(0.0, min(p.end, b) - max(p.start, a))
+            for fam, v in share.items():
+                if v / (b - a) > caps.get(fam, B["family_share_max"]) + 1e-9:
+                    return False, i60, i120, "variety_share"
+            i120 += 1
+        if not final:
+            # windows still open: a family already past its cap of the whole window can never come back under it
+            j = i120
+            while j < len(self.W120) and self.W120[j][0] < upto - 1e-6:
+                a, b = self.W120[j]
+                share = {}
+                for p in self._overlapping(picks, a, b):
+                    share[p.cand.family] = share.get(p.cand.family, 0.0) + max(0.0, min(p.end, b, upto) - max(p.start, a))
+                for fam, v in share.items():
+                    if (v + self._forced(fam, upto, b)) / (b - a) > caps.get(fam, B["family_share_max"]) + 1e-9:
+                        return False, i60, i120, "variety_share"
+                j += 1
+        return True, i60, i120, ""
+
+    def _forced(self, fam: str, a: float, b: float) -> float:
+        """Seconds in [a, b) of units that can ONLY be shot in family `fam` (look-ahead for the share cap)."""
+        return sum(max(0.0, min(u.end, b) - max(u.start, a)) for u in self.units
+                   if self.only_family[u.idx] == fam and u.end > a and u.start < b)
+
+    @staticmethod
+    def _overlapping(picks: tuple, a: float, b: float) -> list[Pick]:
+        out = []
+        for p in reversed(picks):
+            if p.end <= a:
+                break
+            if p.start < b:
+                out.append(p)
+        return out
+
+    # ------------------------------------------------------------ scoring
+
+    def _score(self, st: State, c: Cand, u: Unit) -> tuple[float, str, list[str]]:
+        s = c.relevance + self.bias.get((u.idx, c.move), 0.0)
+        notes = []
+        prev = st.picks[-1].cand if st.picks else None
+        join = ""
+        if prev is not None:
+            join = self._joinable(prev, c) if (prev.component or prev.kind) == (c.component or c.kind) else ""
+            if c.family == prev.family and c.family != "mechanism":
+                s -= 0.18
+            if c.move == prev.move and c.family != "mechanism":
+                s -= 0.2
+            if prev.move == "diagram_change" and c.move == "doc_pull":
+                s += 0.15
+                notes.append("evidence sandwich: the document proves the change just drawn")
+            if prev.move == "doc_pull" and c.family == "mechanism" and len(st.picks) >= 2 and \
+                    st.picks[-2].cand.family == "mechanism":
+                s += 0.1
+                notes.append("back to the diagram with the change applied")
+            if prev.component == "doc_quote" and c.component == "hero_number" and c.figure is not None and \
+                    c.figure.display.lstrip("−").replace(",", "") in prev.highlight.replace(",", ""):
+                s += 0.15
+                join = "carry"
+                notes.append("the quote's figure carries into the card")
+            if join == "carry":
+                s += 0.12
+                notes.append("figure carried from the previous card")
+            elif join == "sequence":
+                s += 0.06
+        # recent repetition (the 60 s window)
+        recent = [p for p in st.picks if p.end > u.start - 45]
+        if any(p.cand.move == c.move for p in recent) and c.family != "mechanism":
+            s -= 0.08 * sum(1 for p in recent if p.cand.move == c.move)
+        if c.diagram is not None:
+            # no ping-pong: a punch back to a focus one of the last two diagram shots rested on
+            recent_f = [p.cand.diagram.get("focus") for p in st.picks[-6:] if p.cand.diagram][-2:]
+            if c.move != "diagram_change" and c.diagram.get("focus") in recent_f:
+                s -= 0.2
+        if c.family == "mechanism":
+            last = [p for p in st.picks if p.cand.family == "mechanism"]
+            if last and c.move != "diagram_change" and u.start - last[-1].end < 8:
+                s -= 0.25
+        # budget pressure: as a gap nears its limit, real pictures and footage are worth more
+        g_real = (u.end - st.last_real) / self.B["real_picture_every_s"]
+        g_move = (u.end - st.last_moving) / self.B["moving_footage_every_s"]
+        if c.real:
+            s += 0.35 * max(0.0, g_real - 0.45)
+            # scarcity: a real picture spent early as plain B-roll is one the last act will not have
+            left = len(self.real_pool - st.used)
+            need = (self.total - u.end) / (0.85 * self.B["real_picture_every_s"])
+            if left and need > 0 and c.relevance < 0.4:
+                s -= 0.25 * min(2.0, need / left) * max(0.0, 0.7 - g_real)
+
+        if c.moving:
+            s += 0.45 * max(0.0, g_move - 0.4) + 0.05
+        s += self._window_pressure(st, c, u)
+        if c.provenance == "generated":
+            s -= 0.08
+        if c.move == "hero_field":
+            s -= 0.04
+        return s, join, notes
+
+    def _open_windows(self, st: State, u: Unit) -> tuple:
+        """What the 60 s and 2 min windows that close soonest after this unit already hold (cached per state)."""
+        cache = st.__dict__.setdefault("_wc", {})
+        hit = cache.get(u.idx)
+        if hit is not None:
+            return hit
+        B = self.B
+        w = next((x for x in self.W60[st.w60:] if x[1] >= u.end - 1e-6 and x[0] < u.end), None)
+        moves, fams, frac = set(), set(), 0.0
+        if w:
+            on = [p for p in self._overlapping(st.picks, *w) if min(p.end, w[1]) - max(p.start, w[0]) >= 0.5]
+            moves, fams = {p.cand.move for p in on}, {p.cand.family for p in on}
+            frac = (u.end - w[0]) / (w[1] - w[0])
+        w2 = next((x for x in self.W120[st.w120:] if x[1] >= u.end - 1e-6 and x[0] < u.end), None)
+        share: dict[str, float] = {}
+        if w2:
+            for p in self._overlapping(st.picks, *w2):
+                share[p.cand.family] = share.get(p.cand.family, 0.0) + max(0.0, min(p.end, w2[1]) - max(p.start, w2[0]))
+        out = (moves, fams, frac, share, (w2[1] - w2[0]) if w2 else 120.0, w2[0] if w2 else 0.0)
+        cache[u.idx] = out
+        return out
+
+    def _window_pressure(self, st: State, c: Cand, u: Unit) -> float:
+        """Look-ahead for the window budgets: a move or family the closing window still lacks is worth more the
+        nearer the window is to closing; a family near its 2 min share cap is worth less."""
+        B = self.B
+        moves, fams, frac, share, span, w2a = self._open_windows(st, u)
+        s = 0.0
+        urgency = 0.5 + 1.5 * max(0.0, frac - 0.3)
+        if c.move not in moves and len(moves) < B["min_distinct_moves"] + 1:
+            s += 0.05 * urgency
+        if c.family not in fams and len(fams) < B["min_distinct_families"] + 1:
+            s += 0.09 * urgency
+        cap = (B.get("family_share_max_by_family") or {}).get(c.family, B["family_share_max"])
+        after = (share.get(c.family, 0.0) + u.dur) / span
+        if after > 0.7 * cap:
+            s -= 0.35 * (after - 0.7 * cap) / (0.3 * cap)
+        # pace: the family's share of the window SO FAR (elapsed time), so the cap is kept from the start
+        elapsed = u.end - w2a
+        if elapsed > 20:
+            pace = (share.get(c.family, 0.0) + u.dur) / elapsed
+            if pace > 0.9 * cap:
+                s -= 3.0 * (pace - 0.9 * cap)
+        return s
+
+    # ------------------------------------------------------------ the search
+
+    def _advance(self, st: State, c: Cand, u: Unit, s: float, join: str) -> State | None:
+        picks = st.picks + (Pick(u.idx, c, u.start, u.end, join or ("chain" if c.family == "mechanism" and st.picks
+                                                                    and st.picks[-1].cand.family == "mechanism" else ""), s),)
+        ok, i60, i120, why = self._windows_ok(picks, u.end, st.w60, st.w120, False)
+        if not ok:
+            return None
+        d = st.d
+        if c.diagram:
+            hidden = tuple(x for x in (d.hidden + tuple(c.diagram.get("hidden") or ())) if x not in (c.diagram.get("revealed") or ()))
+            d = replace(d, shown=c.diagram["state"], focus=c.diagram["focus"], last_t=u.end, hidden=hidden,
+                        last_change_t=u.start if c.move == "diagram_change" else d.last_change_t,
+                        full_chapters=d.full_chapters + ((u.chapter,) if c.diagram["focus"] == "all" else ()))
+        mech = u.intent.mechanism
+        if mech is not None and mech.source != "reveal":
+            d = replace(d, story=mech.state)
+        texts = st.texts + tuple((_norm_text(t), u.start, _norm_text(c.highlight), c.callback) for t in _texts(c)) + \
+            tuple((f, u.start, "", c.callback) for f in _figs(c))
+        return State(score=st.score + s, picks=picks, used=st.used | ({c.asset} if c.asset else set()),
+                     last_real=u.end if c.real else st.last_real, last_moving=u.end if c.moving else st.last_moving,
+                     last_field=u.start if c.move == "hero_field" else st.last_field,
+                     cards=st.cards | ({u.chapter} if c.move == "text_card" else set()),
+                     last_plate=u.start if c.component == "illustration_plate" else st.last_plate,
+                     d=d, texts=texts, w60=i60, w120=i120, relaxed=st.relaxed)
+
+    def evaluate(self, st: State, u: Unit) -> list[tuple[Cand, float, str, str]]:
+        """Every candidate of `u` after state `st`: (candidate, score, join, why not or '')."""
+        out = []
+        for c in self.static[u.idx] + diagram_candidates(self.inp, self.units, u, st.d, self.R):
+            bad = self._hard(st, c, u) + self._gap_ok(st, c, u)
+            s, join, _ = self._score(st, c, u)
+            if not bad and self._advance(st, c, u, s, join) is None:
+                bad = ["window"]
+            out.append((c, s, join, ", ".join(bad)))
+        return out
+
+    def replay(self, final: State) -> list[tuple[Pick, State]]:
+        """The chosen path with the state BEFORE each pick (for the explanations)."""
+        st = State()
+        out = []
+        for p in final.picks:
+            out.append((p, st))
+            u = self.units[p.unit]
+            ns = self._advance(st, p.cand, u, p.score, p.join)
+            if ns is None:
+                i60, i120 = self._skip_windows(u.end, st.w60, st.w120)
+                ns = self._advance(replace(st, w60=len(self.W60), w120=len(self.W120)), p.cand, u,
+                                   p.score, p.join)
+                ns.w60, ns.w120 = i60, i120
+            st = ns
+        return out
+
+    def run(self) -> State:
+        beam = [State()]
+        for u in self.units:
+            nxt: list[State] = []
+            blocked: dict[str, int] = {}
+            for st in beam:
+                cands = self.static[u.idx] + diagram_candidates(self.inp, self.units, u, st.d, self.R)
+                for c in cands:
+                    bad = self._hard(st, c, u) + self._gap_ok(st, c, u)
+                    s, join, notes = self._score(st, c, u)
+                    if bad:
+                        for b in bad:
+                            blocked[b] = blocked.get(b, 0) + 1
+                        continue
+                    ns = self._advance(st, c, u, s, join)
+                    if ns is None:
+                        blocked["window"] = blocked.get("window", 0) + 1
+                        continue
+                    if notes:
+                        c = replace(c, why=c.why + "; " + "; ".join(notes))
+                        ns.picks = ns.picks[:-1] + (replace(ns.picks[-1], cand=c),)
+                    nxt.append(ns)
+            if not nxt:
+                nxt = self._relax(beam, u, blocked)
+            # dedupe by signature, keep the best of each, then the top `beam`
+            best: dict = {}
+            for st in sorted(nxt, key=lambda x: -x.score):
+                best.setdefault(st.sig(), st)
+            beam = sorted(best.values(), key=lambda x: -x.score)[: self.beam]
+        # the end card closes the last windows
+        final = []
+        for st in beam:
+            picks = st.picks
+            if self.end_card:
+                ec = self.end_cand
+                picks = picks + (Pick(len(self.units), ec, self.end_card[0], self.end_card[1]),)
+            ok, *_ = self._windows_ok(picks, self.total, st.w60, st.w120, True)
+            gap_r = self.total - st.last_real > self.B["real_picture_every_s"]
+            gap_m = self.total - st.last_moving > self.B["moving_footage_every_s"]
+            pen = (0 if ok else 5) + (3 if gap_r else 0) + (3 if gap_m else 0)
+            final.append((st.score - pen, st, ok, gap_r, gap_m))
+        final.sort(key=lambda x: -x[0])
+        _, st, ok, gap_r, gap_m = final[0]
+        rel = list(st.relaxed)
+        if not ok:
+            rel.append((self.total, "window_variety", "the last windows (with the end card)"))
+        if gap_r:
+            rel.append((self.total, "real_gap", f"{st.last_real:.0f}s-{self.total:.0f}s"))
+        if gap_m:
+            rel.append((self.total, "footage_gap", f"{st.last_moving:.0f}s-{self.total:.0f}s"))
+        st.relaxed = tuple(rel)
+        return st
+
+    end_cand: Cand | None = None
+
+    RELAX_ORDER = ("reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
+                   "back_to_back", "text_cards", "figure_repeat", "hold", "text_repeat", "reuse")
+
+    def _relax(self, beam: list[State], u: Unit, blocked: dict[str, int]) -> list[State]:
+        """Nothing fits: allow the softest blocking constraints (cumulatively, in RELAX_ORDER) for this unit only,
+        and record what was broken."""
+        for k in range(1, len(self.RELAX_ORDER) + 1):
+            allowed = set(self.RELAX_ORDER[:k])
+            out: list[State] = []
+            for st in beam:
+                for c in self.static[u.idx] + diagram_candidates(self.inp, self.units, u, st.d, self.R):
+                    bad = self._hard(st, c, u) + self._gap_ok(st, c, u)
+                    if not set(bad) <= allowed:
+                        continue
+                    s, join, _ = self._score(st, c, u)
+                    picks = st.picks + (Pick(u.idx, c, u.start, u.end, join),)
+                    ok, _, _, why = self._windows_ok(picks, u.end, st.w60, st.w120, False)
+                    if not ok:
+                        if why not in allowed:
+                            continue
+                        bad.append(why)
+                    ns = self._advance_force(st, c, u, s - 1.0 * len(bad), join)
+                    ns.relaxed = st.relaxed + tuple((u.start, b, u.id) for b in dict.fromkeys(bad))
+                    out.append(ns)
+            if out:
+                self.log.append(f"{u.id}: relaxed {sorted(allowed & set(b for st in out for _, b, _ in st.relaxed))}")
+                return out
+        raise RuntimeError(f"{u.id}: no candidate at all")
+
+    def _advance_force(self, st: State, c: Cand, u: Unit, s: float, join: str) -> State:
+        ns = self._advance(replace(st, w60=len(self.W60), w120=len(self.W120)), c, u, s, join)
+        ns.w60, ns.w120 = self._skip_windows(u.end, st.w60, st.w120)
+        return ns
+
+    def _skip_windows(self, upto: float, i60: int, i120: int) -> tuple[int, int]:
+        while i60 < len(self.W60) and self.W60[i60][1] <= upto + 1e-6:
+            i60 += 1
+        while i120 < len(self.W120) and self.W120[i120][1] <= upto + 1e-6:
+            i120 += 1
+        return i60, i120

@@ -303,7 +303,8 @@ def test_cli_runs_provided_stages_and_blocks_on_the_shot_planner_stub(tmp_path, 
     f.write_text(json.dumps(ov))
     code = cli.main(["a topic", "--overrides", str(f), "--to", "shots"])
     out = capsys.readouterr().out
-    assert code == 2 and "STATUS: BLOCKED" in out and "shots: not built yet" in out
+    # the shot planner is built: with no word timings it stops with a reason instead of a plan
+    assert code == 2 and "STATUS: BLOCKED" in out and "shots: no word timings" in out
     run_dir = tmp_path / "runs" / "a_topic"
     assert cli.main([str(run_dir), "--status"]) == 2
     assert "| story | provided |" in capsys.readouterr().out

@@ -1,0 +1,431 @@
+"""The shot planner end to end: `plan_shots` (inputs -> ShotPlan with a reason and the rejected alternatives per
+shot) and `realize` (ShotPlan -> RenderPlan, media in the public dir).
+
+    inp = load_lab_episode(...)              # or load_directed_episode(...)
+    shotplan, report = plan_shots(inp)       # deterministic; the LLM pass is optional (llm=...)
+    rp = realize(shotplan, public_dir)       # RenderPlan (render/build_plan's format), media made on the way
+
+The repair loop: after the search, the realised plan is linted exactly as `python -m studio.editorial.plan_lint`
+lints it. A finding the search could not see (a camera-share shortfall, a term that lands late) bans the offending
+(unit, move) and the search runs again, up to `repair_rounds` times. What still breaks a budget after that is
+either a sourcing request (no real picture or footage left: `send_back_to="sourcing"`) or a reported violation.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import re
+from dataclasses import replace
+from pathlib import Path
+
+from ..editorial.variety import load_rules
+from ..run.contracts import PlannedShot, SendBack, ShotPlan
+from .intent import extract
+from .model import Inputs, Unit
+from .moves import Cand, finish
+from .search import Pick, Planner, State
+from .units import make_units
+
+FPS = 30
+END_CARD_S = 6.0
+
+
+# ---------------------------------------------------------------- captions (port of the v8 recipe, generic)
+
+def build_captions(inp: Inputs) -> list[dict]:
+    """Word-highlight caption lines from the display script (numerals, as a viewer reads), timed by the spoken
+    words: <= 5 words a line, broken at punctuation."""
+    from ..captions import time_display_words
+    out = []
+    for s in inp.sentences:
+        said = [(w, a, b) for w, a, b in inp.words[s.i0:s.i1]]
+        if not said:
+            continue
+        shown = s.display.split() or s.text.split()
+        timed = time_display_words(shown, said)
+        lines, cur = [], []
+        for w in timed:
+            cur.append(w)
+            if len(cur) >= 5 or (w[0][-1] in ",.?!;:" and len(cur) >= 2):
+                lines.append(cur)
+                cur = []
+        if cur:
+            if lines and len(cur) == 1 and len(lines[-1]) < 6:
+                lines[-1] += cur
+            else:
+                lines.append(cur)
+        for x in lines:
+            out.append({"text": " ".join(w for w, *_ in x), "words": [[w, round(a, 3), round(b, 3)] for w, a, b in x]})
+    return out
+
+
+# ---------------------------------------------------------------- the end card
+
+def end_candidate(inp: Inputs, units: list[Unit], R: dict) -> tuple[Cand, tuple[float, float]]:
+    span = (units[-1].end, units[-1].end + END_CARD_S)
+    c = Cand("", "", "graphic", "title_card", {"kicker": "Line Item", "title": inp.title[:80],
+                                                  "subtitle": "Sources and photo credits in the description"},
+             None, [], 1.0, "the end card under the end screen", designed=False, camera="none")
+    u = copy.copy(units[-1])
+    u.start, u.end = span
+    c = finish(c, u, R)
+    c.move = "end_card"    # the lint classifies the plan's last beat as the end card
+    return c, span
+
+
+# ---------------------------------------------------------------- explanations
+
+def _why_not(bad: str) -> str:
+    return {"reuse": "picture already used", "hold": "would hold past its cap", "hero_spacing": "accent card < 45 s ago",
+            "text_cards": "the act's text card is spent", "plate_spacing": "a plate < 60 s ago",
+            "back_to_back": "same component as the shot before", "text_repeat": "repeats on-screen text",
+            "figure_repeat": "this figure was just on screen", "real_gap": "would leave > 45 s without a real picture",
+            "footage_gap": "would leave > 90 s without footage", "window": "breaks a 60 s / 2 min variety window",
+            "reserve": "spends a real picture the last act needs", "banned": "banned by the lint repair"}.get(bad, bad)
+
+
+def _alternatives(P: Planner, st: State, u: Unit, chosen: Cand, n: int = 2) -> list[dict]:
+    rows = P.evaluate(st, u)
+    seen = {(chosen.move, chosen.asset)}
+    best = sorted(rows, key=lambda r: (bool(r[3]), -r[1]))
+    mine = next((r[1] for r in rows if (r[0].move, r[0].asset) == (chosen.move, chosen.asset)), None)
+    out = []
+    for c, s, _join, bad in best:
+        k = (c.move, c.asset)
+        if k in seen:
+            continue
+        seen.add(k)
+        why = ", ".join(_why_not(b) for b in bad.split(", ")) if bad else (
+            (f"scored {s:.2f} vs {mine:.2f} (relevance net of pace/variety pressure)" if s < mine else
+             f"scored {s:.2f} vs {mine:.2f} locally but lost in the beam: the shots after it fit worse")
+            if mine is not None
+            else "scored lower in sequence")
+        out.append({"move": c.move, "component": c.component or c.kind, "asset": c.asset, "score": round(s, 2),
+                    "why": c.why[:120], "why_not": why})
+        if len(out) >= n:
+            break
+    return out
+
+
+# ---------------------------------------------------------------- plan_shots
+
+def _shots_of(P: Planner, final: State, units: list[Unit], end: tuple[Cand, tuple[float, float]]) -> list[PlannedShot]:
+    shots = []
+    for p, before in P.replay(final):
+        u = units[p.unit]
+        c = p.cand
+        shots.append(PlannedShot(
+            id=u.id, start=round(p.start, 3), end=round(p.end, 3), move=c.move, family=c.family,
+            component=c.component or "", kind=c.kind, props=c.props,
+            syncs=[{"event": e, "target": t, "t": round(x, 3)} for e, t, x in c.syncs],
+            carry={"join": p.join} if p.join == "carry" else None,
+            sequence="join" if p.join == "sequence" else None,
+            camera={"style": c.camera, "designed": c.designed}, asset=c.asset, reason=c.why,
+            alternatives=_alternatives(P, before, u, c),
+            costs={"score": round(p.score, 3), "relevance": round(c.relevance, 3)},
+            media=dict(c.media), credit=c.credit, callback=c.callback,
+            captions_off=list(c.captions_off) if c.captions_off else None, unit=u.id, text=u.text))
+    ec, (a, b) = end
+    shots.append(PlannedShot(id="end", start=round(a, 3), end=round(b, 3), move=ec.move, family=ec.family,
+                             component=ec.component, props=ec.props, reason=ec.why, unit="end",
+                             camera={"style": "none", "designed": False}))
+    return shots
+
+
+def _media_files(inp: Inputs, shots: list[PlannedShot]) -> None:
+    """Resolve each shot's media to files (the plan stage reads only the ShotPlan)."""
+    assets = {a.id: a for a in inp.assets}
+    evs = {e.id: e for e in inp.evidence}
+    for s in shots:
+        m = s.media
+        if not m:
+            continue
+        if m.get("asset") in assets:
+            a = assets[m["asset"]]
+            m.update({"file": str(a.file), "archive": a.archive, "kind": a.kind})
+        if m.get("evidence") in evs:
+            e = evs[m["evidence"]]
+            m.update({"capture": str(e.capture) if e.capture else None, "rects": e.rects or None,
+                      "page": str(e.page) if e.page else None, "page_rects": e.page_rects or None})
+        if s.kind == "video":
+            m["seconds"] = round(s.end - s.start, 3)
+
+
+def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair_rounds: int = 3, llm=None,
+               public_dir: Path | None = None, say=print) -> tuple[ShotPlan, dict]:
+    """The whole planner: units, intents (+ the optional model pass), candidates, beam search, the lint repair
+    loop. Returns the ShotPlan and a report (rounds, relaxations, lint counts, spend)."""
+    R = rules or load_rules()
+    units = make_units(inp)
+    extract(inp, units)
+    spend = 0.0
+    if llm is not None:
+        from .llm import label_units
+        spend = label_units(inp, units, llm, say=say)
+    ec, span = end_candidate(inp, units, R)
+    banned: set = set()
+    rounds = []
+    best = None
+    for rnd in range(repair_rounds + 1):
+        P = Planner(inp, units, R, beam=beam, end_card=span, banned=banned)
+        P.end_cand = ec
+        final = P.run()
+        shots = _shots_of(P, final, units, (ec, span))
+        _media_files(inp, shots)
+        sp = _shotplan(inp, units, shots, final, R)
+        found, stats = lint_shotplan(sp, inp, R, public_dir=public_dir)
+        major = [f for f in found if f.severity in ("critical", "major")]
+        rounds.append({"round": rnd + 1, "major": len(major), "relaxed": len(final.relaxed),
+                       "checks": sorted({f.check for f in major})})
+        say(f"shot planner round {rnd + 1}: {len(shots)} shots, {len(major)} blocking lint findings, "
+            f"{len(final.relaxed)} relaxations")
+        if best is None or len(major) < best[2]:
+            best = (sp, final, len(major), found, stats)
+        if not major:
+            break
+        new = set()
+        by_id = {s.id: s for s in shots}
+        for f in major:
+            s = by_id.get(f.beat)
+            if s is None or s.id == "end":
+                continue
+            new.add((int(s.unit[1:]) - 1, s.move))
+        if not new - banned:
+            break
+        banned |= new
+    sp, final, n_major, found, stats = best
+    sp.stats.update({"rounds": rounds, "lint": {"major": n_major, "by_check": _count(found)},
+                     "family_share": stats.get("family_share"), "designed_camera_share":
+                         stats.get("designed_camera_share"), "llm_usd": round(spend, 4)})
+    return sp, {"rounds": rounds, "relaxed": list(final.relaxed), "spend": spend, "findings": found, "stats": stats}
+
+
+def _count(found) -> dict:
+    out: dict[str, int] = {}
+    for f in found:
+        if f.severity in ("critical", "major"):
+            out[f.check] = out.get(f.check, 0) + 1
+    return out
+
+
+def _shotplan(inp: Inputs, units: list[Unit], shots: list[PlannedShot], final: State, R: dict) -> ShotPlan:
+    sendbacks, violations = [], []
+    for t, what, where in final.relaxed:
+        if what in ("real_gap", "footage_gap", "reserve"):
+            kind = "moving footage" if what == "footage_gap" else "real pictures"
+            sendbacks.append(SendBack(
+                check="asset_scarcity", severity="major", send_back_to="sourcing", at_seconds=round(t, 1),
+                beat_id=where if where.startswith("u") else None,
+                message=f"not enough {kind} for the budget at {t:.0f}s ({where}): the planner relaxed {what}",
+                repair=f"source more licensed {kind} for the stretch around {t:.0f}s"))
+        else:
+            violations.append(f"{t:.1f}s {where}: relaxed {what}")
+    clips: dict[str, list[str]] = {}
+    for s in shots:
+        if s.kind == "video" and s.media.get("asset"):
+            clips.setdefault(s.media["asset"], []).append(s.id)
+    thin = {k: v for k, v in clips.items() if len(v) > 2}
+    if thin:
+        sendbacks.append(SendBack(
+            check="footage_variety", severity="advisory", send_back_to="sourcing",
+            message="the footage budget leans on few clips: " + ", ".join(f"{k} x{len(v)}" for k, v in thin.items()),
+            repair="source more licensed moving footage (different subjects) so no clip carries more than two shots"))
+    chapters = []
+    seen = set()
+    for u in units:
+        if u.chapter not in seen and u.chapter_title:
+            seen.add(u.chapter)
+            chapters.append([round(max(0.0, u.start), 3), u.chapter_title])
+    return ShotPlan(shots=shots, budgets=dict(R["budgets"]), violations=violations, video_id=inp.video_id,
+                    title=inp.title, duration_s=round(shots[-1].end, 3), chapters=chapters,
+                    captions=build_captions(inp), sendbacks=sendbacks)
+
+
+def lint_shotplan(sp: ShotPlan, inp: Inputs | None, R: dict, *, public_dir: Path | None = None):
+    """Realise without media (paths and sidecars only) and run the plan lint on it."""
+    import tempfile
+    from ..editorial.cut_qc import load_sidecars
+    from ..editorial.plan_lint import lint
+    with tempfile.TemporaryDirectory() as td:
+        pub = Path(td)
+        rp = realize(sp, pub, dry=True)
+        plan = json.loads(rp.model_dump_json())
+        side = load_sidecars(plan["beats"], pub)
+        words = inp.words if inp is not None else []
+        return lint(plan, words, side, R)
+
+
+# ---------------------------------------------------------------- realize: ShotPlan -> RenderPlan
+
+def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bool = False,
+            bible_path: Path = Path("fixtures/channel_business.json"), fps: int = FPS):
+    """The RenderPlan for a ShotPlan: media made (unless `dry`), frames, syncs, cameras, carries, sequences,
+    chapter transitions, captions, the stage, the one-accent palette and the house motion."""
+    from ..editorial.palette_qc import unify_palette
+    from ..motion import carry, house_motion, sequence
+    from ..schemas.channel import ChannelBible
+    from ..schemas.graphics import validate_props
+    from ..schemas.render_plan import (RenderAudio, RenderBeat, RenderCamera, RenderCaption, RenderCaptionWord,
+                                       RenderPlan, RenderSync)
+    from ..schemas.stage import StageStyle
+    from ..stage import render_stage
+    from .media import Media
+
+    M = Media(public_dir, fps=fps, dry=dry)
+    f = lambda t: int(round(t * fps))
+    beats = []
+    off_spans = []
+    chapter_starts = {round(c[0], 3) for c in sp.chapters[1:]}
+    for i, s in enumerate(sp.shots):
+        start = f(s.start)
+        dur = max(1, f(s.end) - start)
+        m = s.media or {}
+        sync = [RenderSync(frame=min(dur - 1, max(0, f(x["t"]) - start)), event=x["event"],
+                           target=None if x.get("target") is None else str(x["target"])) for x in s.syncs]
+        cam = RenderCamera()
+        common = dict(id=s.id, start_frame=start, duration_frames=dur, credit=s.credit, sync=sync, callback=s.callback)
+        if s.captions_off:
+            off_spans.append(tuple(s.captions_off))
+        if s.kind == "video":
+            src = M.clip(Path(m["file"]), m["asset"], float(m.get("offset", 0.0)), s.end - s.start,
+                         archive=bool(m.get("archive")))
+            beats.append(RenderBeat(kind="video", src=src, camera=cam, **common))
+            continue
+        if s.kind == "image":
+            t = m.get("type")
+            if t == "page":
+                rel, (fx, fy) = M.page(Path(m["page"]) if m.get("page") else Path("/nonexistent"),
+                                       m.get("page_rects") or [], m["evidence"])
+                cam = RenderCamera(move="push_in", start_scale=1.0, end_scale=1.32, ease="easeInOut",
+                                   delay_frames=f(0.4), focus_x=fx, focus_y=fy)
+            elif t == "print":
+                rel = M.print_(Path(m["file"]), m["asset"])
+                cam = RenderCamera(move="push_in", start_scale=1.0, end_scale=1.07, ease="easeInOut")
+            else:
+                rel = M.still(Path(m["file"]), m["asset"], archive=bool(m.get("archive")))
+                cam = RenderCamera(move="push_in", start_scale=1.02, end_scale=1.1, ease="easeInOut")
+            beats.append(RenderBeat(kind="image", src=rel, camera=cam, **common))
+            continue
+        props = dict(s.props)
+        comp = s.component
+        t = m.get("type")
+        if t == "photo":
+            props["src"] = M.photo(Path(m["file"]), m["asset"], archive=bool(m.get("archive")))
+        elif t == "plate":
+            props = {**M.plate(Path(m["file"])), **{k: v for k, v in props.items() if k not in ("src",)}}
+        elif t == "thumb" and comp == "doc_quote":
+            th = M.thumb(m["evidence"], capture=m.get("capture"), rects=m.get("rects"), page=m.get("page"),
+                         page_rects=m.get("page_rects"))
+            if th:
+                props["thumb_src"], props["thumb_mark"] = th
+        props = validate_props(comp, props)
+        style = (s.camera or {}).get("style")
+        if style == "push" and comp not in ("money_pipe", "spine_diagram"):
+            land = min((x.frame for x in sync), default=0)
+            cam = RenderCamera(move="push_in", start_scale=1.0, end_scale=1.045 if comp != "illustration_plate" else 1.03,
+                               ease="easeInOut", delay_frames=min(land, max(0, dur - 30)), focus_x=0.5, focus_y=0.46)
+        beats.append(RenderBeat(kind="graphic", graphic={"component": comp, "props": props}, camera=cam, **common))
+    # transitions: a chapter opens on a dip (not into a carry or the first shot)
+    for b, s in zip(beats, sp.shots):
+        if round(s.start, 3) in chapter_starts and not s.carry:
+            b.transition_in = "dip_to_black"
+            b.transition_frames = 12
+    bible = ChannelBible.model_validate_json(Path(bible_path).read_text())
+    stage = render_stage(StageStyle(), [(c[0], c[1]) for c in sp.chapters], fps=fps)
+    palette = unify_palette(bible.palette.model_dump() if hasattr(bible.palette, "model_dump") else dict(bible.palette),
+                            stage.model_dump() if stage is not None else None)
+    caps = []
+    for c in sp.captions:
+        ws = c["words"]
+        a, b = ws[0][1], ws[-1][2]
+        if any(min(b, y) - max(a, x) >= 0.5 * (b - a) for x, y in off_spans):
+            continue   # the words are on screen, highlighted, as they are read
+        caps.append(RenderCaption(start_frame=f(a), end_frame=f(b + 0.15), text=c["text"],
+                                  words=[RenderCaptionWord(text=w, start_frame=f(x), end_frame=max(f(x) + 1, f(y)))
+                                         for w, x, y in ws]))
+    for x, y in zip(caps, caps[1:]):
+        x.end_frame = max(x.start_frame + 1, min(x.end_frame, y.start_frame))
+    rp = RenderPlan(video_id=sp.video_id or "planned", fps=fps, duration_frames=f(sp.duration_s), palette=palette,
+                    typography=bible.typography, beats=beats, captions=caps, burn_in_captions=True,
+                    caption_style="word_highlight", caption_preset="documentary", brand=bible.brand, stage=stage,
+                    audio=[RenderAudio(src=audio)] if audio else [])
+    rp = house_motion(rp)
+    # continuity: carries the planner chose, then camera worlds over runs of contiguous stage scenes
+    order = [s for s in sp.shots]
+    for k, s in enumerate(order):
+        if s.carry and k:
+            prev = order[k - 1]
+            src = "highlight" if prev.component == "doc_quote" else "figure"
+            try:
+                rp = carry(rp, s.id, src, "figure")
+            except ValueError:
+                pass
+    runs, cur = [], []
+    carried = {s.id for s in order if s.carry} | {order[k - 1].id for k, s in enumerate(order) if s.carry and k}
+    for b, s in zip(rp.beats, order):
+        ok = (b.kind == "graphic" and s.component in WORLD_COMPONENTS and s.id not in carried
+              and b.transition_in == "hard_cut")
+        if ok and cur and (len(cur) < 3 or (s.sequence and len(cur) < 5)):
+            cur.append(b.id)
+        elif ok:
+            if len(cur) >= 2:
+                runs.append(cur)
+            cur = [b.id]
+        else:
+            if len(cur) >= 2:
+                runs.append(cur)
+            cur = []
+    if len(cur) >= 2:
+        runs.append(cur)
+    for run in runs:
+        rp = sequence(rp, run, direction="right")
+        data = rp.model_dump()
+        for b in data["beats"]:
+            if b["id"] in run:
+                b["camera"] = RenderCamera().model_dump()   # the world's camera films them
+        rp = RenderPlan.model_validate(data)
+    return rp
+
+
+# Stage scenes that may share one camera world (not the diagram: its chain carries its own focus travel; not
+# plates or the end card)
+WORLD_COMPONENTS = {"hero_number", "photo_prop", "portrait_frame", "doc_quote", "comparison", "bar_chart", "timeline",
+                    "portrait_roster", "name_wall"}
+
+
+def shotlist_md(sp: ShotPlan, report: dict | None = None) -> str:
+    """The human-readable shot list: one row per shot with its reason and the top rejected alternatives."""
+    from ..editorial.variety import mmss
+    lines = [f"# {sp.title or sp.video_id}: shot list ({len(sp.shots)} shots, {mmss(sp.duration_s)})", "",
+             "Planned by `studio.planner` from the narration, words.json, facts/evidence, the asset manifests and the "
+             "diagram model: no hand shot list. Each shot: the move, why, and the two best rejected alternatives.", ""]
+    if sp.sendbacks:
+        lines += ["## Sourcing requests", ""] + [f"- {x.message} -> {x.send_back_to}: {x.repair}" for x in sp.sendbacks] + [""]
+    if sp.violations:
+        lines += ["## Relaxed constraints", ""] + [f"- {v}" for v in sp.violations] + [""]
+    chap = {round(c[0], 3): c[1] for c in sp.chapters}
+    lines += ["## Shots", ""]
+    for s in sp.shots:
+        if round(s.start, 3) in chap:
+            lines += ["", f"### {chap[round(s.start, 3)]}", ""]
+        what = s.asset or ""
+        p = s.props or {}
+        if s.component == "hero_number":
+            v = p.get('value', p.get('text', ''))
+            if isinstance(v, float):
+                v = f"{v:,.{int(p.get('decimals', 0))}f}"
+            what = f"{p.get('prefix', '')}{v}{p.get('suffix', '')}".strip()
+        elif s.component == "doc_quote":
+            what = f"\"{(p.get('highlight') or '')[:50]}\""
+        elif s.component in ("money_pipe", "spine_diagram"):
+            what = f"{p.get('from_state', '')}->{p.get('state')} focus {p.get('from_focus', '')}->{p.get('focus', 'all')}"
+        join = " (carry)" if s.carry else (" (world)" if s.sequence else "")
+        lines.append(f"- **{mmss(s.start)} {s.id}** `{s.move}`{join} {what}  \n"
+                     f"  _\"{s.text[:90]}\"_  \n  why: {s.reason}")
+        if s.alternatives:
+            alts = "; ".join(f"`{a['move']}` {(a.get('asset') or '')} ({a['why_not']})" for a in s.alternatives)
+            lines.append(f"  not: {alts}")
+    return "\n".join(lines) + "\n"
+
+
+__all__ = ["plan_shots", "realize", "lint_shotplan", "shotlist_md", "build_captions", "end_candidate"]

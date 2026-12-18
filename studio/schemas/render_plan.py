@@ -122,6 +122,9 @@ class RenderBeat(BaseModel):
     # v2.6
     transition_frames: int | None = Field(None, ge=2, le=45, description="length of transition_in; None = house default")
     carry: RenderCarry | None = Field(None, description="v2.6: a shared element carried in from the previous scene")
+    # 1.3
+    callback: bool = Field(False, description="1.3: a deliberate callback to words shown >= 90 s earlier, with a new "
+                           "highlight (the variety lint does not count it as repeated text)")
 
 
 class RenderCaptionWord(BaseModel):
@@ -179,7 +182,7 @@ class RenderGraphics(BaseModel):
 
 
 class RenderPlan(BaseModel):
-    schema_version: Literal["1.0", "1.1", "1.2"] = "1.2"
+    schema_version: Literal["1.0", "1.1", "1.2", "1.3"] = "1.3"
     video_id: str
     fps: int = 30
     width: int = 1920

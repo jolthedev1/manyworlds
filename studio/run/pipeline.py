@@ -324,7 +324,7 @@ class Diagram(Stage):
         return DiagramOut(spec=ctx.artifact(dst), problems=problems)
 
 
-# ---------------------------------------------------------------- shot planner and plan (being built)
+# ---------------------------------------------------------------- shot planner and plan (studio/planner)
 
 class Shots(Stage):
     """The shot planner (docs/audit/VISUAL_AUDIT.md §4.2): visual units from words.json, intent extraction,
@@ -332,22 +332,30 @@ class Shots(Stage):
     realised syncs, and a reason per shot. Inputs below; output a ShotPlan. Send-backs from QC (asset reuse,
     template repetition, number sync, shot length) arrive in ctx.issues."""
     name = "shots"
-    version = "0"
+    version = "1"
     needs = {"story": StoryOut, "tts": VoiceOut, "sourcing": SourcingOut, "diagram": DiagramOut}
     output = ShotPlanOut
     contract = ("ShotPlan from story (beats, roles), words.json, facts/evidence, sourcing manifest, diagram spec, "
                 "style library and channel bible (VISUAL_AUDIT §4.2)")
+
+    def run(self, ctx):
+        from ..planner.stage import run_shots
+        return run_shots(ctx)
 
 
 class Plan(Stage):
     """ShotPlan -> RenderPlan: stage placement, treatment, captions, chapters, edit grammar (carries, sequences,
     transitions), the score and the mixed audio. Writes media into the run's own public dir."""
     name = "plan"
-    version = "0"
+    version = "1"
     needs = {"shots": ShotPlanOut, "tts": VoiceOut}
     wants = {"sourcing": SourcingOut, "diagram": DiagramOut}
     output = PlanOut
     contract = "ShotPlan + words + assets -> RenderPlan JSON in <run>/public, mixed audio"
+
+    def run(self, ctx):
+        from ..planner.stage import run_plan
+        return run_plan(ctx)
 
 
 # ---------------------------------------------------------------- render

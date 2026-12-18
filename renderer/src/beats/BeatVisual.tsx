@@ -84,6 +84,18 @@ const StageOrPaper: React.FC<{children: React.ReactNode}> = ({children}) => {
   return stage && stage.charts ? <StageTheme>{children}</StageTheme> : <PaperTheme>{children}</PaperTheme>;
 };
 
+/** v2.6: a designed camera on a full-screen graphic (the shot planner's push toward a card's landing). Only a
+ * push or a pull is applied, so plans whose graphics carry `static` or ambient cameras render exactly as before. */
+const GraphicCamera: React.FC<{beat: RenderBeat; children: React.ReactNode}> = ({beat, children}) => {
+  const move = beat.camera?.move;
+  if (move !== 'push_in' && move !== 'pull_out') return <>{children}</>;
+  return (
+    <CameraMove camera={beat.camera} duration={beat.duration_frames}>
+      {children}
+    </CameraMove>
+  );
+};
+
 /** The picture of a beat (no overlays): image, video or kit graphic (optionally over a backdrop). */
 export const BeatVisual: React.FC<{beat: RenderBeat}> = ({beat}) => {
   const {texture} = useTheme();
@@ -101,9 +113,11 @@ export const BeatVisual: React.FC<{beat: RenderBeat}> = ({beat}) => {
         ) : (
           // v1.9: a full-screen graphic sits on the brand's page (a no-op without a paper brand);
           // v2.5: with a plan stage it sits on the Stage instead (a no-op without one)
-          <StageOrPaper>
-            <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
-          </StageOrPaper>
+          <GraphicCamera beat={beat}>
+            <StageOrPaper>
+              <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
+            </StageOrPaper>
+          </GraphicCamera>
         )}
         <ProvenanceTag provenance={beat.graphic.provenance} />
       </AbsoluteFill>
