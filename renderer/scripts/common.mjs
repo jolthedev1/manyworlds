@@ -133,10 +133,21 @@ function linkFonts(publicDir) {
 
 export async function bundleProject(publicDir) {
   linkFonts(publicDir);
-  return bundle({
+  const serveUrl = await bundle({
     entryPoint: path.join(ROOT, 'src', 'index.ts'),
     publicDir,
-    // Keep bundles out of the OS temp dir clutter is fine; Remotion cleans up per run.
     onProgress: () => {},
   });
+  // Remotion leaves every bundle (a copy of the public dir: ~300 MB for an episode) in the OS temp dir. 13 GB of
+  // them filled the disk on 2026-12-18. Remove this process's bundle when it exits (STUDIO_KEEP_BUNDLE=1 keeps it).
+  if (!process.env.STUDIO_KEEP_BUNDLE && path.basename(serveUrl).startsWith('remotion-webpack-bundle-')) {
+    process.on('exit', () => {
+      try {
+        fs.rmSync(serveUrl, {recursive: true, force: true});
+      } catch {
+        // best effort: a temp dir we cannot remove is the OS's to clean
+      }
+    });
+  }
+  return serveUrl;
 }

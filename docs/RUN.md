@@ -1,0 +1,229 @@
+# `studio run`: the platform spine
+
+One command makes a video from a topic, survives a container kill, re-renders only what changed, and lets QC
+steer instead of only report. This implements CODE_AUDIT.md P1 #6 (run store + one orchestrator), #7 (one
+content-addressed cache), #8 (segment render) and the send-back finding (§4.2: `Issue.send_back_to` was set at
+37 sites and read at zero).
+
+```
+python -m studio run "how cash payers fund card rewards"     # new run (or resume the run of that topic)
+python -m studio run runs/how_cash_payers_fund_card_rewards  # resume a run directory
+python -m studio run <run> --from render                     # rerun render and everything after it
+python -m studio run <run> --to tts                          # stop after a stage (status READY)
+python -m studio run <topic> --overrides ep02.json           # provide outputs, configure stages, budget
+python -m studio run <run> --status                          # print the last status, run nothing
+```
+
+Exit codes: 0 LOCKED (or READY with `--to`), 2 BLOCKED, 3 NEEDS_REPAIR, 4 BUDGET_EXHAUSTED.
+
+## Architecture
+
+```
+studio/cache.py            one content-addressed cache (all kinds), atomic writes, LRU size caps, TTL, single flight
+studio/run/
+  contracts.py             typed stage outputs (pydantic) + Artifact (path + sha256) + SendBack (a routed QC issue)
+  stage.py                 Stage (name, version, needs, wants, output, paid, config) + StageContext + NotBuilt
+  checkpoint.py            atomic Checkpoint (generalised from script_engine; script_engine.runtime re-exports it)
+  store.py                 RunStore: one isolated directory per run
+  orchestrator.py          DAG (typed edges, topo order, cycle check) + Orchestrator (resume, keys, send-backs)
+  pipeline.py              the target stage list: adapters for working stages, contract stubs for the rest
+  segments.py              per-beat segment rendering through the cache; ffmpeg concat; audio muxed once
+  cli.py                   `studio run`
+renderer/render_segments.mjs   one bundle, many frame ranges of the full composition, muted
+```
+
+### The stage DAG
+
+```
+angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> render -> qc -> package
+```
+
+| stage | today | output contract |
+|---|---|---|
+| angle | `script_engine.angle.AngleStage`, or `stages.angle.brief` in the overrides | `AngleOut` |
+| story | the v4 Story Engine when `studio.story.engine.run_story` exists (engine `auto`/`v4`), else the single-author `ScriptStage` (`engine: script_engine`) | `StoryOut` (script, display, DirectedScriptV4, facts, beat sheet) |
+| factcheck | `factcheck.run_gate`. Blockers are **sent back to story** with the claim attached | `FactGateOut` |
+| tts | `agents.voice.run_voice` over the locked script (`script_to_directed` / `directed_v4_to_directed` bridge) | `VoiceOut` (vo.wav, words.json) |
+| sourcing | `sourcing.real_library.RealLibraryStage` (needs from `stages.sourcing.needs` / `visuals`) | `SourcingOut` |
+| diagram | `diagrams.draft_spec` from the beat sheet (resumes from its saved raw draft), or `stages.diagram.spec` | `DiagramOut` |
+| shots | **stub**: the shot planner (VISUAL_AUDIT §4.2) | `ShotPlanOut` (`ShotPlan` of `PlannedShot` with `reason` and `alternatives`) |
+| plan | **stub**: ShotPlan to RenderPlan (placement, treatment, captions, chapters, grammar, score, mix) | `PlanOut` (RenderPlan, public dir, mixed audio) |
+| render | `run.segments.render_segmented` | `RenderOut` |
+| qc | `editorial.cut_qc.check_cut`; every finding routed by `CHECK_OWNER` | `QCOut` (issues with `send_back_to`) |
+| package | MP4, SRT (`render.clean_srt`), credits, QC report, description with chapters | `PackageOut` |
+
+The v4 Story Engine plugs in through one function (documented on `pipeline.Story`):
+`run_story(topic, brief, out, ledger, *, notes) -> {status, reasons, title, script, display, directed, facts, beats}`.
+`notes` carries the send-back issues (fact-gate blockers, later QC findings routed to story).
+
+The shot planner's slot is `pipeline.Shots`: it reads story, tts, sourcing and diagram, and its contract is
+`contracts.ShotPlan` (units with move, component, props, syncs, transition/carry/sequence, camera, asset, `reason`,
+`alternatives`, `costs`). QC issues it owns (asset/visual reuse, template repetition, number sync, shot length)
+arrive in `ctx.issues`.
+
+### Keys, resume and isolation
+
+- A stage's key is `sha256(name, version, config(), its overrides, the upstream outputs it reads, its send-back
+  issues)`. Outputs reference files as `Artifact(path, sha256)`, so an upstream file change changes the key.
+- A stage is skipped when its saved key matches and every artifact is intact (an edited or deleted file reruns it).
+- Outputs are written atomically (`stages/<name>/output.json`). A process killed mid-stage leaves no output for that
+  stage, so the next run resumes there. Stages keep their own fine-grained checkpoints in `stages/<name>/work/`
+  (the script pipeline's `Checkpoint` already does), so a resumed paid stage does not repay finished steps.
+- Segment renders are adopted into the cache as each one finishes, so a killed render resumes at the next segment.
+- One orchestrator per run (`flock` on `<run>/.lock`). Runs never share files: each has its own work dirs, cost
+  ledger, status and `public/` dir. The renderer reads media from the plan's public dir and writes only into the
+  run dir and the content cache.
+
+```
+runs/<run_id>/run.json  stages/<stage>/{output.json,work/,error.txt,history/}  sendbacks.json  events.jsonl
+               costs.jsonl  status.json  STATUS.md  public/  package/
+```
+
+### Send-backs
+
+A stage output's `issues` with `send_back_to` and severity blocker or major are executed: the issue is attached to
+the owning stage (persisted in `sendbacks.json`, part of that stage's key), and the loop restarts there. The stage
+reruns with `ctx.issues`, then everything downstream, then the checks again. Bounds:
+- `max_iterations` send-back rounds per run (default 2), then NEEDS_REPAIR with the remaining issues;
+- an issue that comes back unchanged after its send-back is not retried (NEEDS_REPAIR at once: another round would
+  be a no-op);
+- no round once the run's budget is spent (BUDGET_EXHAUSTED);
+- an issue routed to a stage whose output was provided by a person ends NEEDS_REPAIR ("fix the provided file").
+
+Minor and advisory issues are reported, never routed. `stages.qc.route: false` makes QC report-only.
+
+### Statuses
+
+| status | meaning |
+|---|---|
+| LOCKED | every stage finished and every check passed |
+| READY | the stages asked for (`--to`) finished |
+| BLOCKED | a stage is not built yet (its contract is in the reason), an input is missing, a stage crashed (traceback in `stages/<name>/error.txt`) |
+| NEEDS_REPAIR | a check's issues survived the send-back rounds |
+| BUDGET_EXHAUSTED | a paid stage or a send-back round could not be afforded |
+
+### Overrides
+
+```json
+{
+  "budget": {"total": 6.0, "caps": {"story": 3.0, "factcheck": 1.0}},
+  "max_iterations": 2,
+  "targets": ["package"],
+  "stages": {
+    "story":   {"engine": "script_engine", "max_rounds": 3},
+    "sourcing": {"needs": "examples/ep02_aairpass/real_needs.yaml"},
+    "diagram": {"spec": "examples/ep02_aairpass/forever_scale.diagram.json"},
+    "plan":    {"provide": {"render_plan": "/abs/plan.json", "public_dir": "/abs/public", "audio": "/abs/mix.wav"}},
+    "qc":      {"ocr": false, "ignore": ["empty_graphic"]},
+    "render":  {"concurrency": 3, "crf": 18}
+  }
+}
+```
+
+`provide` gives a stage's output by hand (paths become hashed Artifacts). Stages only upstream of a provided stage
+are not run. This is how a hand-made plan (today's make_v8 path) runs through render, QC and package.
+
+## The cache (`studio/cache.py`)
+
+`cache(kind)` returns the process-wide `ContentCache` for a kind: entries are `<sha256 key><suffix>` files written
+atomically; a write that takes the kind over its cap evicts least-recently-used entries to 90% of the cap (hits
+stamp the access time explicitly); TTL counts from the write; the same key requested twice at once is made once.
+`STUDIO_CACHE_DIR` moves the root (default `data/`), `STUDIO_CACHE=0` disables, `STUDIO_CACHE_CAP_<KIND>_MB`
+sets a cap. Stats per kind go into every run's `status.json`.
+
+| kind | where | migrated |
+|---|---|---|
+| llm | `data/llm_cache` (legacy dir kept) | yes: `llm.CachedLLM` |
+| http | `data/http_cache` (legacy dir kept) | yes: `sourcing.http.CachedHttp` (TTL) |
+| depth | `data/cache/depth` | yes: `parallax.estimate_depth` (pixels + model + size + version) |
+| segment | `data/cache/segment` | yes: `run.segments` |
+| tts, vision, image, music, clip | `data/cache/<kind>` | ready; see below |
+
+Where the remaining ad-hoc caches should move (each is a small change: build the key from the same parts, call
+`get_or_make_bytes`/`get_or_make_file`):
+
+1. `providers.base.CachedTTS` (`data/tts_cache`) -> `cache("tts")`, key = provider, model, voice, text, direction.
+2. `score.generate` music takes (`data/music_cache`, 1.9 GB, no eviction today) -> `cache("music")`, key = brief +
+   seed + model; the cap finally bounds it.
+3. `editorial.vision_qc` (`<root>/vision_cache`) -> `cache("vision")`, its existing `cache_key(model, images, prompt)`.
+4. `mechanism.render` (content-hash clips) -> `cache("clip")`, its existing `cache_key`.
+5. `music.py` `.analysis_cache.json` (per-folder analysis) -> `cache("music")` JSON entries keyed by file sha.
+6. make_v8's graded-clip JSON stamps (manual `"v": 8`, no source hash) and `stage_photo` existence checks ->
+   `cache("clip")` keyed by source sha + treatment preset + treatment code version.
+7. Generated images (`providers/openrouter_image.py`, `hosted.py`, `comfyui.py`: no cache today) ->
+   `cache("image")` keyed by provider, model, prompt, seed, size, style card; `plate_depth.split_plate`'s
+   per-folder `.plate.json` -> `cache("depth")` layers.
+
+`script_engine`'s `RecordingLLM`/`ReplayLLM` cassettes are record/replay for tests, not a cache, and stay.
+
+## LLM layer
+
+- **Prompt caching.** System prompts of at least `CACHE_MIN_CHARS` (4,000 chars, about 1k tokens) carry an
+  ephemeral `cache_control` breakpoint: on `ClaudeLLM` (Anthropic API) and on `OpenRouterLLM` for `anthropic/*`
+  models (OpenRouter passes content-part `cache_control` through to Anthropic; the v4 `StoryLLM` already relies on
+  this). OpenAI, Google and the other families cache long prefixes automatically, so their system stays a string.
+  Shorter prompts are left alone (below the providers' minimum they would only pay the cache-write premium).
+  `STUDIO_PROMPT_CACHE=0` turns it off. The director's KIT.md system and the judges' facts are the main winners.
+  Verify on a live run with `usage.cache_read_input_tokens` (Anthropic) or OpenRouter's reported cost.
+- **One retry policy.** `llm.RETRY_PAUSES` (3 s, 12 s) and `llm.TRANSIENT_STATUS` (402, 408, 409, 429, 5xx, 529) for
+  both providers. `ClaudeLLM` now retries rate limits, overload and dropped connections (it re-raised them at once
+  before), honours `retry-after`, and its SDK client is built with `max_retries=0` so there is exactly one policy.
+  Permanent errors still fail fast as `RuntimeError`.
+
+## Segment rendering
+
+`render_segmented(plan.json, public_dir, out.mp4, audio=mix.wav)`:
+
+1. **Groups.** Beats are grouped so a boundary only falls on a hard cut between independent scenes: carries, any
+   non-hard-cut transition (crossfade, push, whip, iris, slide, dip), camera sequences (`plan.sequences` worlds) and
+   diagram chains (consecutive `spine_diagram`/`money_pipe` beats of one diagram) share a segment.
+2. **Keys.** sha256 of the renderer bundle (all of `renderer/src`, the render scripts, the lockfile), the plan's
+   globals, the segment's beats, the interface fields of the neighbouring segments' beats (`NEIGHBOUR_FIELDS`:
+   timing, transition, carry, worldability; a guard test fails if the renderer starts reading more from
+   `prev`/`next`), sequences, overlapping captions and emphasis, the sha256 of every referenced media file, the
+   frame range and the encode settings.
+3. **Render.** Misses render in one node process with one bundle. Each segment is the FULL composition over its
+   frame range (`frameRange`), so every frame is computed exactly as a full render computes it; continuity across
+   chained diagram states and carries is preserved by construction, and the joined video has exactly
+   `duration_frames` frames.
+4. **Join** with the concat demuxer (stream copy), then **mux** the mixed audio once (AAC 320k).
+
+Keys use absolute frames: a fix inside a beat re-renders one segment; a fix that changes a beat's length re-renders
+the segments after it.
+
+### Proof (ep01 v8, 0:00-1:31 slice: 18 beats, 2,744 frames at 1080p30, 14 segments)
+
+Measured on a 4-core box shared with other jobs (load average 14-23), `concurrency=3`:
+
+| Run | Segments rendered / reused | Wall time | Output frames |
+|---|---|---|---|
+| Cold | 14 / 0 | 556.4 s | 2,744 (= plan) |
+| No change | 0 / 14 | 5.0 s | 2,744 |
+| One-beat edit (`s07` hero number "Day 23" to "Day 24") | 1 (`seg004-s07`, 113 frames) / 13 | 44.1 s (segment 31.5 s, bundle ~5 s) | 2,744 |
+
+For comparison, a full ep01 v8 render takes 1,696-3,230 s, every time.
+
+Continuity: frames 500-660 of the edited plan rendered in one piece by `render.mjs --frames` against the same frames
+of the segmented output: PSNR 48.97 dB average (47.55 dB luma), minimum 42.69 dB. The segment boundaries in that range
+(523/524 and 636/637) score 46.26/55.19 and 50.48/56.15 dB: no dip at the cuts, the differences are encoder noise.
+
+Reproduce: slice a plan (keep beats ending before frame N, set `duration_frames`), call
+`render_segmented(plan, public, out, audio)` with `STUDIO_CACHE_DIR` pointed somewhere empty, edit one beat's prop and
+call it again.
+
+## What remains for ep02 as one command
+
+1. **The shot planner** (`pipeline.Shots`, VISUAL_AUDIT §4.2) and **the plan stage** (`pipeline.Plan`: ShotPlan to
+   RenderPlan with `stage.placement`, treatment, captions, chapters from the story's acts, edit grammar, the score
+   from `score/` and one master). Until then ep02 runs with `stages.plan.provide` (a hand-made plan).
+2. **The v4 Story Engine's `run_story`** (the interface above). Until then `engine: script_engine`, or provide the
+   locked ep02 script (`examples/ep02_aairpass/script_lab/final.txt`) as `stages.story.provide`.
+3. **Sourcing needs from the story**: today `real_needs.yaml`/`visuals.md`; the v4 DirectedScriptV4 `visual`
+   fields should generate them.
+4. **QC registry**: the QC stage uses `cut_qc` (its `empty_graphic` thresholds were tuned on paper and fire on navy
+   hero numbers: `stages.qc.ignore` until recalibrated). Switch to the visual-QC agent's registry
+   (`editorial/qc_report`, layout/pixel/variety checks) when it lands; every check needs an owner stage in
+   `CHECK_OWNER`.
+5. **Packaging**: the thumbnail and publish kit (CODE_AUDIT #15, #16) are not stages yet.
+6. **Costs**: the run's `costs.jsonl` (StageLedger) is the one ledger for script stages; `CostLog` (SQLite) users
+   should log into it too (CODE_AUDIT #17).
