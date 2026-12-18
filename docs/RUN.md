@@ -52,7 +52,7 @@ angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> re
 | factcheck | The v4 engine's in-run gate (the same `studio.factcheck` gate) is accepted for the exact `final.txt` it checked; otherwise `factcheck.run_gate` in a directory keyed by the text. Blockers are **sent back to story** with the claim attached. A `needs` of tts, so every run to package runs it (see "The fact gate" below) | `FactGateOut` (`script` = the locked narration the voice records) |
 | tts | `agents.voice.run_voice` over the locked script (`script_to_directed` / `directed_v4_to_directed` bridge) | `VoiceOut` (vo.wav, words.json) |
 | sourcing | `sourcing.real_library.RealLibraryStage` (needs from `stages.sourcing.needs` / `visuals`) | `SourcingOut` |
-| diagram | `diagrams.draft_spec` from the beat sheet (resumes from its saved raw draft), or `stages.diagram.spec` | `DiagramOut` |
+| diagram | `diagrams.draft_story` from the beat sheet (the model writes the story, code the geometry; `draft_spec` is the fallback, `stages.diagram.format: spec` puts it first; both resume from their saved raw drafts; the layout solver runs on what is left), or `stages.diagram.spec` | `DiagramOut` |
 | shots | `planner.stage.run_shots`: the shot planner (docs/SHOT_PLANNER.md); scarcity -> sourcing send-backs | `ShotPlanOut` (`ShotPlan` of `PlannedShot` with `reason` and `alternatives`) |
 | plan | `planner.stage.run_plan`: `planner.plan.realize` (media mounts, cameras, carries, worlds, captions, palette, house motion). Score/mix: VO only so far | `PlanOut` (RenderPlan, public dir, mixed audio) |
 | render | `run.segments.render_segmented` | `RenderOut` |

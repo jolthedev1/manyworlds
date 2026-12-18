@@ -412,17 +412,18 @@ def test_diagram_resume_draft_is_keyed_by_the_beat_sheet(tmp_path, monkeypatch):
     import studio.llm as L
     resumes = []
 
-    def draft_spec(beats, *, llm=None, resume=None, budget_usd=0.25):
+    def draft(beats, *, llm=None, resume=None, budget_usd=0.25):
         resumes.append(resume)
         return None, ["no"], {"raw": {"beats": beats[:20]}}
-    monkeypatch.setattr(DG, "draft_spec", draft_spec)
+    monkeypatch.setattr(DG, "draft_spec", draft)
+    monkeypatch.setattr(DG, "draft_story", draft)
     monkeypatch.setattr(L, "OpenRouterLLM", lambda **k: None)
     for text in ("# Beats v1", "# Beats v2"):
         b = tmp_path / "beats.md"
         b.write_text(text)
         s = StoryOut(script=Artifact.of(b, tmp_path), beats=Artifact.of(b, tmp_path))
         P.Diagram().run(ctx_for(tmp_path, "diagram", {"story": s}))
-    assert resumes == [None, None]
+    assert resumes == [None, None, None, None]  # both formats, both beat sheets: nothing resumed across stories
 
 
 def test_diagram_spend_is_logged_and_a_spec_that_breaks_layout_stops_there(tmp_path, monkeypatch):
@@ -433,16 +434,47 @@ def test_diagram_spend_is_logged_and_a_spec_that_breaks_layout_stops_there(tmp_p
     from studio.schemas.diagram import DiagramSpec
     from studio.script_engine.runtime import StageLedger
     spec = DiagramSpec.model_validate_json((ROOT / "fixtures/e2e/diagram.json").read_text())
-    monkeypatch.setattr(DG, "draft_spec", lambda beats, **k: (spec, ["S4 price collides with audit"],
-                                                              {"usd": 0.07, "model": "m", "raw": {}}))
+    bad = lambda beats, **k: (spec, ["S4 price collides with audit"], {"usd": 0.07, "model": "m", "raw": {}})  # noqa: E731
+    monkeypatch.setattr(DG, "draft_spec", bad)
+    monkeypatch.setattr(DG, "draft_story", bad)
+    monkeypatch.setattr(P, "_solved", lambda s, p: (s, p))  # the solver cannot clear a made-up problem
     monkeypatch.setattr(L, "OpenRouterLLM", lambda **k: None)
     b = tmp_path / "beats.md"
     b.write_text("# Beats")
     led = StageLedger(tmp_path / "costs.jsonl", {}, 5.0)
     s = StoryOut(script=Artifact.of(b, tmp_path), beats=Artifact.of(b, tmp_path))
     out = P.Diagram().run(ctx_for(tmp_path, "diagram", {"story": s}, ledger=led))
-    assert led.spent("diagram") == 0.07
+    assert abs(led.spent("diagram") - 0.14) < 1e-9  # both paths tried, both paid for
     assert out.status == "NEEDS_REPAIR" and "collides" in " ".join(out.reasons)
+
+
+def test_diagram_drafts_the_story_first_and_falls_back_to_a_spec(tmp_path, monkeypatch):
+    """The model writing coordinates (draft_spec) left 4 layout rules broken on the salad-oil run and stopped the
+    video at the diagram; the story path (code does the geometry) passed every rule. Story first; the spec path only
+    when the story is not clean; the cleaner draft wins."""
+    import studio.diagrams as DG
+    import studio.llm as L
+    from studio.schemas.diagram import DiagramSpec
+    spec = DiagramSpec.model_validate_json((ROOT / "fixtures/e2e/diagram.json").read_text())
+    calls = []
+    monkeypatch.setattr(DG, "draft_story", lambda b, **k: (calls.append("story"), (spec, [], {"usd": 0.1}))[1])
+    monkeypatch.setattr(DG, "draft_spec", lambda b, **k: (calls.append("spec"), (spec, [], {"usd": 0.1}))[1])
+    monkeypatch.setattr(L, "OpenRouterLLM", lambda **k: None)
+    b = tmp_path / "beats.md"
+    b.write_text("# Beats")
+    s = StoryOut(script=Artifact.of(b, tmp_path), beats=Artifact.of(b, tmp_path))
+    out = P.Diagram().run(ctx_for(tmp_path, "diagram", {"story": s}))
+    assert calls == ["story"] and out.spec is not None and out.status != "NEEDS_REPAIR"
+    # a story that fails to draft (provider error) falls back to the spec path
+    calls.clear()
+
+    def boom(b, **k):
+        calls.append("story")
+        raise RuntimeError("provider down")
+    monkeypatch.setattr(DG, "draft_story", boom)
+    out = P.Diagram().run(ctx_for(tmp_path, "diagram", {"story": s}))
+    assert calls == ["story", "spec"] and out.spec is not None
+    assert any("story draft failed" in n for n in out.notes)
 
 
 # ---------------------------------------------------------------- 4. rights

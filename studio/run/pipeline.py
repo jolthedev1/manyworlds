@@ -419,6 +419,7 @@ class Sourcing(Stage):
 
 class Diagram(Stage):
     name = "diagram"
+    version = "2"  # draft_story first, the solver on what is left
     needs = {"story": StoryOut}
     output = DiagramOut
     paid = True
@@ -443,30 +444,62 @@ class Diagram(Stage):
         story: StoryOut = ctx.inputs["story"]
         if story.beats is None:
             return DiagramOut(notes=["no beat sheet: this episode has no spine diagram"])
-        from ..diagrams import draft_spec
+        from ..diagrams import draft_spec, draft_story
         from ..llm import OpenRouterLLM
         beats_md = ctx.path(story.beats).read_text() + _issue_notes(ctx)
-        # the saved draft resumes only the same beat sheet: a new story never repairs the old story's diagram
-        raw = ctx.work / f"draft_raw_{content_key('diagram', beats_md)[:12]}.json"
-        resume = json.loads(raw.read_text()) if raw.exists() else None
-        spec, problems, meta = draft_spec(beats_md, llm=OpenRouterLLM(costs=ctx.ledger), resume=resume,
-                                          budget_usd=float(ctx.overrides.get("budget_usd", 0.25)))
-        # draft_spec sends its requests itself (llm._send), past the client's cost log: its spend is logged here
-        if meta.get("usd") and ctx.ledger is not None:
-            ctx.ledger.log(agent="diagram.draft", model=meta.get("model"), usd=float(meta["usd"]),
-                           input_tokens=meta.get("input_tokens"), output_tokens=meta.get("output_tokens"))
-        if meta.get("raw") is not None:
-            raw.write_text(json.dumps(meta["raw"], indent=1))
+        # the model writes the diagram's story and code does the geometry (draft_story); the older path, where the
+        # model writes coordinates, is the fallback (overrides: {"format": "spec"} to use it first)
+        order = [("story", draft_story), ("spec", draft_spec)]
+        if ctx.overrides.get("format") == "spec":
+            order.reverse()
+        budget = float(ctx.overrides.get("budget_usd", 0.25))
+        spec, problems, notes = None, ["no draft"], []
+        for fmt, draft in order:
+            # the saved draft resumes only the same beat sheet and format: a new story never repairs the old story's diagram
+            raw = ctx.work / f"draft_raw_{fmt}_{content_key('diagram', beats_md)[:12]}.json"
+            resume = json.loads(raw.read_text()) if raw.exists() else None
+            try:
+                s, p, meta = draft(beats_md, llm=OpenRouterLLM(costs=ctx.ledger), resume=resume, budget_usd=budget)
+            except RuntimeError as e:  # the provider refused: try the other path
+                notes.append(f"{fmt} draft failed: {str(e)[:200]}")
+                continue
+            # draft_* sends its requests itself (llm._send), past the client's cost log: its spend is logged here
+            if meta.get("usd") and ctx.ledger is not None:
+                ctx.ledger.log(agent=f"diagram.{fmt}", model=meta.get("model"), usd=float(meta["usd"]),
+                               input_tokens=meta.get("input_tokens"), output_tokens=meta.get("output_tokens"))
+            if meta.get("raw") is not None:
+                raw.write_text(json.dumps(meta["raw"], indent=1))
+            if s is not None and p:
+                s, p = _solved(s, p)
+            if s is not None and (spec is None or len(p) < len(problems)):
+                spec, problems = s, p
+            notes.append(f"{fmt} draft: {'passes every rule' if s is not None and not p else f'{len(p)} problems left'}"
+                         f" (${meta.get('usd', 0):.3f})")
+            if spec is not None and not problems:
+                break
         if spec is None:
             return DiagramOut(status=NEEDS_REPAIR, reasons=["diagram draft did not validate"] + problems[:10],
-                              problems=problems)
+                              problems=problems, notes=notes)
         if problems:  # a spec that breaks the layout rules crashes the shot planner three stages later
             return DiagramOut(status=NEEDS_REPAIR, problems=problems,
                               reasons=["the drafted diagram breaks the layout rules (rerun --from diagram, or provide "
-                                       "a spec / an empty diagram)"] + problems[:10])
+                                       "a spec / an empty diagram)"] + problems[:10], notes=notes)
         dst = ctx.work / "spec.json"
         dst.write_text(spec.model_dump_json(by_alias=True, exclude_none=True, indent=1))
-        return DiagramOut(spec=ctx.artifact(dst), problems=problems)
+        return DiagramOut(spec=ctx.artifact(dst), problems=problems, notes=notes)
+
+
+def _solved(spec, problems: list[str]):
+    """The layout solver (diagram_story.solve: words grow, collisions push apart, cut words pull in) on a draft that
+    still breaks rules; its result is re-validated and kept only when it leaves fewer problems."""
+    from ..diagram_story import solve
+    from ..diagrams import validate_draft
+    try:
+        solved, _ = solve(spec)
+        s2, p2 = validate_draft(solved.model_dump(by_alias=True, exclude_none=True))
+    except Exception:  # noqa: BLE001 - the solver is a bonus: the unsolved draft stands
+        return spec, problems
+    return (s2, p2) if s2 is not None and len(p2) < len(problems) else (spec, problems)
 
 
 # ---------------------------------------------------------------- shot planner and plan (studio/planner)
