@@ -375,6 +375,19 @@ class Orchestrator:
                  f"of {self.max_iterations})")
         return None
 
+    def _stage_notes(self) -> dict[str, list[str]]:
+        """Each stage's notes from its saved output, in DAG order (stages that have not run have none)."""
+        out: dict[str, list[str]] = {}
+        for n in self.dag.order:
+            try:
+                rec = self.store.record(n)
+            except (OSError, ValueError):
+                continue
+            notes = ((rec or {}).get("output") or {}).get("notes") or []
+            if notes:
+                out[n] = [str(x) for x in notes]
+        return out
+
     def _finish(self, status: str, reasons: list[str], stage: str) -> RunResult:
         from ..cache import all_stats
         spend = self.ledger.summary()
@@ -393,6 +406,7 @@ class Orchestrator:
             st["fact_gate"] = gate
         if self.fallbacks:
             st["fallbacks"] = dict(self.fallbacks)
+        st["notes"] = self._stage_notes()
         from ..cache import atomic_write_text
         try:
             atomic_write_text(self.store.dir / "status.json", json.dumps(st, indent=1, default=str))
@@ -476,6 +490,16 @@ def _cause(e: BaseException, types: tuple) -> BaseException | None:
     return None
 
 
+def _note_lines(st: dict) -> list[str]:
+    """What each stage decided or left weak, as it said it (StageOutput.notes), so a person reads it in STATUS.md
+    instead of in the stages' JSON: the packaging decision, the diagram path, the planner's leftover lint."""
+    out = []
+    for stage, notes in (st.get("notes") or {}).items():
+        for n in notes[:4]:
+            out.append(f"- **{stage}**: {str(n)[:300]}")
+    return (["", "Stage notes:"] + out) if out else []
+
+
 def _write_failed(name: str, e: OSError) -> str:
     what = "disk full" if disk_full(e) else f"write failed ({type(e).__name__})"
     return (f"{name}: {what} saving its output: {e}. The previous output is kept unchanged; free space and rerun "
@@ -489,6 +513,7 @@ def render_status(st: dict) -> str:
         L += ["", f"Fact gate: **{st['fact_gate']['state']}** ({st['fact_gate']['detail']})"]
     for stage, fs in (st.get("fallbacks") or {}).items():
         L += [f"FALLBACK in {stage}: {f}" for f in fs]
+    L += _note_lines(st)
     L += ["", "| stage | state | seconds | key |", "|---|---|---|---|"]
     L += [f"| {r['stage']} | {r['state']} | {r.get('seconds', 0)} | {r.get('key', '')} |" for r in st.get("stages", [])]
     tot = (st.get("spend") or {}).get("total", {})

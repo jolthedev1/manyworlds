@@ -331,3 +331,14 @@ def test_script_to_directed_bridges_final_txt_to_the_voice_stage():
     from studio.run.pipeline import script_to_directed
     ds = script_to_directed("First line. Second line?\n\n# heading\n\nThird para!", "T", "v1")
     assert [len(s.lines) for s in ds.sections] == [2, 1] and ds.sections[0].lines[1].text == "Second line?"
+
+
+def test_status_md_shows_what_each_stage_noted(tmp_path):
+    """Was: a stage's notes (the packaging decision, the planner's leftover lint) were only in its JSON, so the
+    salad-oil run's 155 unresolved shot-plan findings never reached the person reading STATUS.md."""
+    res, st = run(tmp_path, {"stages": {"qc": {"mode": "never"}}})
+    from studio.run.orchestrator import render_status
+    s = render_status({"status": "LOCKED", "stage": "qc", "reasons": [], "stages": [],
+                       "notes": {"shots": ["157 shots; lint majors 155"]}})
+    assert "Stage notes:" in s and "**shots**: 157 shots; lint majors 155" in s
+    assert "Stage notes:" not in render_status({"status": "LOCKED", "stage": "qc", "reasons": [], "stages": []})

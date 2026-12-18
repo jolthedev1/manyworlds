@@ -104,8 +104,15 @@ def run_shots(ctx) -> ShotPlanOut:
     out = ctx.work / "shotplan.json"
     out.write_text(sp.model_dump_json(indent=1))
     (ctx.work / "shotlist.md").write_text(shotlist_md(sp))
-    notes = [f"{len(sp.shots)} shots; lint majors {sp.stats.get('lint', {}).get('major')}; "
-             f"{len(sp.violations)} relaxed constraints; {len(sp.sendbacks)} sourcing requests"]
+    lint = sp.stats.get("lint", {})
+    fams: dict[str, int] = {}
+    for x in sp.shots:
+        fams[x.move] = fams.get(x.move, 0) + 1
+    top = ", ".join(f"{k} {v}" for k, v in sorted(fams.items(), key=lambda kv: -kv[1])[:4])
+    notes = [f"{len(sp.shots)} shots ({top}); unresolved lint majors {lint.get('major')}"
+             + (f" ({', '.join(f'{k} {v}' for k, v in sorted(lint.get('by_check', {}).items(), key=lambda kv: -kv[1]))})"
+                if lint.get("major") else "")
+             + f"; {len(sp.violations)} relaxed constraints; {len(sp.sendbacks)} sourcing requests"]
     if issues:
         changed = _diff(previous, [s.model_dump() for s in sp.shots])
         (ctx.work / "repair_diff.md").write_text(changed + "\n")
