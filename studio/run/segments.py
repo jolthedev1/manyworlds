@@ -234,8 +234,8 @@ def render_segmented(plan_json: Path, public_dir: Path, out: Path, *, audio: Pat
     segs = keyed_segments(plan, public_dir, settings, bundle)
     rep = SegmentReport(video=out, segments=segs)
     missing = []
-    for s in segs:
-        if store.lookup(s.key, ".mp4") is not None:
+    for s in segs:  # a cached segment must still be a whole video of its frame count (a torn or rotted file re-renders)
+        if store.lookup(s.key, ".mp4", valid=lambda f, n=s.frames: count_frames(f) == n) is not None:
             rep.reused.append(s.id)
         else:
             missing.append(s)

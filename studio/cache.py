@@ -17,19 +17,22 @@ Kinds and where they live (STUDIO_CACHE_DIR moves the root, default data/; STUDI
 Design:
 - Keys are sha256 over the parts that decide the answer, so a changed input is a miss, never a stale hit.
 - Writes are atomic (tmp file in the same directory, then rename): a killed process never leaves half an entry,
-  and a reader in another process never sees one.
+  and a reader in another process never sees one. A failed write (a full disk) removes its temp file.
+- Hits can be checked (`valid=`: a JSON parse, a schema, a frame count). An entry that fails is discarded and
+  remade, so bit rot or a hand edit costs a recompute, never a crash or a wrong answer.
 - Eviction is LRU by size: every kind has a byte cap (STUDIO_CACHE_CAP_<KIND>_MB overrides the default). A hit
   stamps the file's access time explicitly (os.utime), so the order is right on noatime mounts too. When a write
   takes a kind over its cap, the least recently used entries go until it is under 90% of the cap.
 - TTL (optional, per kind) is measured from the write (mtime), so hits do not keep stale search answers alive.
 - The same key asked twice at once in one process is made once (the second caller waits for the first).
-- Stats (hits, misses, bytes written, evictions) per kind, for the run report.
+- Stats (hits, misses, bytes written, evictions, corrupt entries) per kind, for the run report.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import threading
 import time
@@ -37,6 +40,12 @@ from pathlib import Path
 from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
+log = logging.getLogger("studio.cache")
+
+
+def _parses_as_json(data: bytes) -> bool:
+    json.loads(data)
+    return True
 
 MB = 1024 * 1024
 # Default caps. Segments and depth maps are large and cheap to remake relative to their size; model answers
@@ -97,11 +106,15 @@ def atomic_write_bytes(path: Path, data: bytes) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-    with tmp.open("wb") as f:
-        f.write(data)
-        f.flush()
-        os.fsync(f.fileno())
-    tmp.replace(path)
+    try:
+        with tmp.open("wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        tmp.replace(path)
+    except BaseException:  # a full disk, a signal: the old file stays as it was and no half temp file is left
+        tmp.unlink(missing_ok=True)
+        raise
     return path
 
 
@@ -120,7 +133,7 @@ class ContentCache:
         self.cap = cap_bytes
         self.ttl = ttl_s
         self.enabled = enabled
-        self.hits = self.misses = self.evictions = self.bytes_written = 0
+        self.hits = self.misses = self.evictions = self.bytes_written = self.corrupt = 0
         self._lock = threading.Lock()
         self._inflight: dict[str, threading.Event] = {}
         self._size: int | None = None  # running total, computed on first need
@@ -152,26 +165,60 @@ class ContentCache:
         except OSError:
             pass
 
-    def lookup(self, key: str, suffix: str = "") -> Path | None:
-        """The entry's path on a hit (and it counts as a use), else None."""
+    def discard(self, key: str, suffix: str = "", why: str = "corrupt") -> None:
+        """Drop an entry that failed its check (it is remade on the next miss)."""
+        p = self.path(key, suffix)
+        try:
+            size = p.stat().st_size
+            p.unlink()
+        except FileNotFoundError:
+            return
+        log.warning("cache %s: discarded %s entry %s", self.kind, why, p.name)
+        with self._lock:
+            self.corrupt += 1
+            if self._size is not None:
+                self._size -= size
+
+    def lookup(self, key: str, suffix: str = "", *, valid: Callable[[Path], bool] | None = None) -> Path | None:
+        """The entry's path on a hit (and it counts as a use), else None. `valid(path)` checks the entry (a frame
+        count, a parse): one that fails is discarded and reads as a miss, so corruption costs a remake, not a crash."""
         if not self.enabled:
             return None
         p = self.path(key, suffix)
         if self._fresh(p):
+            if valid is not None:
+                try:
+                    ok = bool(valid(p))
+                except Exception:  # noqa: BLE001 - a checker that cannot read the entry: the entry is bad
+                    ok = False
+                if not ok:
+                    self.discard(key, suffix)
+                    return None
             self._touch(p)
             with self._lock:
                 self.hits += 1
             return p
         return None
 
-    def get_bytes(self, key: str, suffix: str = "") -> bytes | None:
+    def get_bytes(self, key: str, suffix: str = "", *, valid: Callable[[bytes], bool] | None = None) -> bytes | None:
         p = self.lookup(key, suffix)
         if p is None:
             return None
         try:
-            return p.read_bytes()
+            data = p.read_bytes()
         except OSError:
             return None
+        if valid is not None:
+            try:
+                ok = bool(valid(data))
+            except Exception:  # noqa: BLE001
+                ok = False
+            if not ok:
+                with self._lock:
+                    self.hits -= 1  # it was not a hit after all
+                self.discard(key, suffix)
+                return None
+        return data
 
     # ---- write
     def put_bytes(self, key: str, data: bytes, suffix: str = "") -> Path:
@@ -233,7 +280,9 @@ class ContentCache:
                     self._inflight.pop(key, None)
                 ev.set()
 
-    def get_or_make_bytes(self, key: str, fn: Callable[[], bytes], suffix: str = "") -> bytes:
+    def get_or_make_bytes(self, key: str, fn: Callable[[], bytes], suffix: str = "", *,
+                          valid: Callable[[bytes], bool] | None = None) -> bytes:
+        """`valid(data)` checks a hit; a failing entry is discarded and remade."""
         if not self.enabled:
             with self._lock:
                 self.misses += 1
@@ -243,13 +292,15 @@ class ContentCache:
             data = fn()
             self.put_bytes(key, data, suffix)
             return data
-        return self._single_flight(key, lambda: self.get_bytes(key, suffix), make)
+        return self._single_flight(key, lambda: self.get_bytes(key, suffix, valid=valid), make)
 
     def get_or_make_json(self, key: str, fn: Callable[[], Any]) -> Any:
-        raw = self.get_or_make_bytes(key, lambda: json.dumps(fn(), sort_keys=True).encode(), ".json")
+        raw = self.get_or_make_bytes(key, lambda: json.dumps(fn(), sort_keys=True).encode(), ".json",
+                                     valid=_parses_as_json)
         return json.loads(raw)
 
-    def get_or_make_file(self, key: str, suffix: str, fn: Callable[[Path], None]) -> Path:
+    def get_or_make_file(self, key: str, suffix: str, fn: Callable[[Path], None], *,
+                         valid: Callable[[Path], bool] | None = None) -> Path:
         """fn(tmp_path) writes the entry (e.g. a renderer writing an MP4); the finished file is renamed in."""
         def make():
             tmp = self.root / f".{key}.{os.getpid()}.{threading.get_ident()}.tmp{suffix}"
@@ -263,7 +314,7 @@ class ContentCache:
                 tmp.unlink(missing_ok=True)
         if not self.enabled:
             raise RuntimeError("get_or_make_file needs an enabled cache")
-        return self._single_flight(key, lambda: self.lookup(key, suffix), make)
+        return self._single_flight(key, lambda: self.lookup(key, suffix, valid=valid), make)
 
     # ---- size and eviction
     def entries(self) -> list[Path]:
@@ -312,6 +363,7 @@ class ContentCache:
 
     def stats(self) -> dict:
         return {"kind": self.kind, "hits": self.hits, "misses": self.misses, "evictions": self.evictions,
+                "corrupt": self.corrupt,
                 "bytes_written": self.bytes_written, "size": self.size() if self.enabled else 0, "cap": self.cap}
 
 
