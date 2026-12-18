@@ -593,9 +593,6 @@ def test_a_budget_that_cannot_fund_a_script_stops_before_anything_is_paid(tmp_pa
 
 # ---------------------------------------------------------------- open findings in other owners' files (proofs)
 
-@pytest.mark.xfail(reason="planner (studio/planner/inputs.py): parse_facts reads only the ep01 lab facts table; "
-                          "the Story Engine's facts (F-rows, FactBase JSON) give the planner no facts and no evidence",
-                   strict=False)
 def test_open_planner_reads_the_story_engines_facts():
     from studio.planner.inputs import parse_facts
     assert parse_facts((EP02 / "facts.md").read_text())[0]
