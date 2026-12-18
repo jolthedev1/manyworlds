@@ -1,7 +1,0 @@
-{"time": "2026-12-18T02:26:02Z", "stage": "story", "need": 8.0, "credits_remaining": 11.5506, "key_remaining": null, "errors": [], "remaining": 11.5506, "ok": true}
-{"time": "2026-12-18T02:29:23Z", "stage": "story", "need": 7.6543, "credits_remaining": 11.192, "key_remaining": null, "errors": [], "remaining": 11.192, "ok": true}
-{"time": "2026-12-18T02:41:17Z", "stage": "story", "need": 4.5789, "credits_remaining": 7.6461, "key_remaining": null, "errors": [], "remaining": 7.6461, "ok": true}
-{"time": "2026-12-18T02:51:41Z", "stage": "story", "need": 3.0386, "credits_remaining": 6.1828, "key_remaining": null, "errors": [], "remaining": 6.1828, "ok": true}
-{"time": "2026-12-18T03:09:31Z", "stage": "story", "need": 0.9031, "credits_remaining": 3.8794, "key_remaining": null, "errors": [], "remaining": 3.8794, "ok": true}
-{"time": "2026-12-18T03:19:01Z", "stage": "story", "need": 0.4878, "ok": true, "skipped": "--no-preflight"}
-{"time": "2026-12-18T03:19:07Z", "stage": "story", "need": 0.4878, "ok": true, "skipped": "--no-preflight"}

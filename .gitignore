@@ -33,3 +33,6 @@ out/
 data/
 # run logs that record the account balance
 examples/pipeline_runs/**/preflight.jsonl
+examples/**/preflight.jsonl
+# raw console logs of example runs (tracebacks; run_log.md and STATUS.md are the tracked record)
+examples/**/run.log
