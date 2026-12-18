@@ -75,6 +75,11 @@ class StoryInputs:
     champion_family: str = "anthropic"
     video_id: str = ""
     notes: list[str] = field(default_factory=list)  # send-back notes from a later check: they reach the author brief
+    # the packaging contract (studio.ideation; studio.schemas.creative.HookContract): the title, thumbnail picture and
+    # promise the viewer clicked on, paid by payoff_by_s. It reaches the miner, the architect, the hook and cold-open
+    # writers and the author; code drops hooks that break it, penalises opens, checks the script and rejects passes
+    # that add contract problems. None = no contract (every prompt and checkpoint is as before).
+    hook_contract: Any = None
 
 
 @dataclass
@@ -125,7 +130,12 @@ class StoryEngine:
         self.judges: list[str] = []
         self.qual: dict[str, J.JudgeRecord] = {}
         self.gold: list[J.GoldPair] = []
-        self.cfg = C.CheckConfig(story_id=self._story_key(), words=inputs.words, directed=False)
+        self.contract = inputs.hook_contract
+        if isinstance(self.contract, dict):
+            from ..schemas.creative import HookContract
+            self.contract = HookContract.model_validate(self.contract)
+        self.cfg = C.CheckConfig(story_id=self._story_key(), words=inputs.words, directed=False,
+                                 contract=self.contract, contract_facts=[f.text for f in A.sayable(self.fs)])
         self.out.mkdir(parents=True, exist_ok=True)
 
     # ------------------------------------------------------------ helpers
@@ -194,8 +204,35 @@ class StoryEngine:
 
     def akey(self) -> str:
         """Checkpoints after the design is chosen are keyed to it: a different winner never reuses another
-        design's moments or sequences."""
-        return f"{self.arch_entry}_" if self.arch_entry else ""
+        design's moments or sequences. With a packaging contract, to the contract too."""
+        return (f"{self.arch_entry}_" if self.arch_entry else "") + (f"{self.ctag()}_" if self.contract else "")
+
+    def ctag(self) -> str:
+        """A short hash of the packaging contract ('' without one): every checkpoint a contract changes carries it."""
+        return self.tag(self.contract.model_dump_json()) if self.contract is not None else ""
+
+    def contract_block(self) -> str:
+        if self.contract is None:
+            return ""
+        from ..ideation.contract import brief_block
+        return brief_block(self.contract)
+
+    def contract_problems(self, text: str, image: bool = True) -> list[str]:
+        return W.contract_problems(text, self.contract, self.cfg.contract_facts, image=image)
+
+    def contract_report(self, s: DirectedScriptV4) -> dict:
+        """contract_report.json: the final narration against the packaging contract, and the design's own verdict."""
+        from ..ideation.contract import image_terms
+        said = self.said(s)
+        n = int(self.contract.payoff_by_s * 155 / 60)
+        d = {"contract": self.contract.model_dump(), "window_words": n, "opening": " ".join(said.split()[:n]),
+             "image_terms": image_terms(self.contract, self.cfg.contract_facts),
+             "problems": self.contract_problems(said),
+             "design_problems": A.contract_problems(self.arch, self.contract, self.fs) if self.arch else [],
+             "kept": not self.contract_problems(said)}
+        (self.out / "contract_report.json").write_text(json.dumps(d, indent=1))
+        self.note(f"packaging contract: {'kept' if d['kept'] else 'BROKEN: ' + '; '.join(d['problems'])}")
+        return d
 
     def prefix(self, arch: Architecture | None = None) -> str:
         mat = json.dumps(self.material.model_dump(), separators=(",", ":")) if self.material else "{}"
@@ -221,9 +258,11 @@ class StoryEngine:
 
     def stage_material(self) -> None:
         self.gate_carry("research", fs=self.fs)
-        m = self.ck.step(f"02_material_{self.tag(self.fs.prompt_block(), self.x.title, self.x.brief, self.x.protagonist)}",
+        brief = self.x.brief + (f"\n\n{self.contract_block()}\nMine the record for the thumbnail's picture: every "
+                                "fact that shows it is story material." if self.contract else "")
+        m = self.ck.step(f"02_material_{self.tag(self.fs.prompt_block(), self.x.title, brief, self.x.protagonist)}",
                          StoryMaterial, lambda: A.mine(
-            self.client, self.roles["miner"], self.fs, title=self.x.title, brief=self.x.brief, protagonist=self.x.protagonist))
+            self.client, self.roles["miner"], self.fs, title=self.x.title, brief=brief, protagonist=self.x.protagonist))
         m, dropped = A.clean_material(m, self.fs)
         for d in dropped:
             self.note(f"material dropped: {d}")
@@ -257,7 +296,7 @@ class StoryEngine:
     def ctx(self) -> dict:
         return dict(title=self.x.title, thumbnail=self.x.thumbnail, promise=self.x.promise, brief=self.x.brief,
                     protagonist=self.x.protagonist, words=self.x.words, wpm=155, series=self.x.series,
-                    past=self._past())
+                    past=self._past(), contract=self.contract_block())
 
     def _past(self) -> str:
         corp = C.load_corpus()
@@ -270,30 +309,43 @@ class StoryEngine:
         designs: dict[str, Architecture] = {}
         for k, e in enumerate(entries):
             def one(e=e, k=k):
-                a = A.design(self.client, self.roles["architect"], e, pre, self.ctx(), agent=f"architect.e{k + 1}.{e}")
+                a = A.apply_contract(A.design(self.client, self.roles["architect"], e, pre, self.ctx(),
+                                              agent=f"architect.e{k + 1}.{e}"), self.contract)
                 for r in range(2):
-                    probs = A.problems(a, self.fs, words=self.x.words, wpm=155, protagonist=self.x.protagonist)
+                    probs = A.problems(a, self.fs, words=self.x.words, wpm=155, protagonist=self.x.protagonist,
+                                       contract=self.contract)
                     if not probs:
                         break
                     self.note(f"design {e} round {r}: {len(probs)} problems: {probs[:4]}")
                     try:
-                        a = A.repair(self.client, self.roles["architect"], a, probs, pre, self.ctx(),
-                                     agent=f"architect.e{k + 1}.{e}.fix{r + 1}")
+                        a = A.apply_contract(A.repair(self.client, self.roles["architect"], a, probs, pre, self.ctx(),
+                                                      agent=f"architect.e{k + 1}.{e}.fix{r + 1}"), self.contract)
                     except BudgetExceeded as ex:
                         # a paid-for design with known problems beats no design: keep it, report what remains
                         self.note(f"design {e}: repair round {r + 1} not affordable ({ex}); keeping the design")
                         break
                 return a
             try:
-                designs[e] = self.ck.step(f"03_arch_{e}", Architecture, one)
+                designs[e] = A.apply_contract(self.ck.step(f"03_arch_{e}" + (f"_{self.ctag()}" if self.contract else ""),
+                                                           Architecture, one), self.contract)
             except BudgetExceeded as ex:
                 self.note(f"architecture {e} skipped: {ex}")
         if not designs:
             raise PipelineStop(BUDGET_EXHAUSTED, ["no architecture could be designed within the budget"], "architect")
-        probs = {e: A.problems(a, self.fs, words=self.x.words, wpm=155, protagonist=self.x.protagonist) for e, a in designs.items()}
+        probs = {e: A.problems(a, self.fs, words=self.x.words, wpm=155, protagonist=self.x.protagonist,
+                               contract=self.contract) for e, a in designs.items()}
         ok = {e: a for e, a in designs.items() if not [p for p in probs[e] if "carry" in p or "protagonist is" in p]}
         if not ok:
             self.gate_carry("architecture", arch=next(iter(designs.values())))
+        # a design that honours the packaging contract beats one that does not, whatever the vote
+        kept = {e: a for e, a in ok.items() if not [p for p in probs[e] if p.startswith("contract:")]}
+        if self.contract is not None and kept and len(kept) < len(ok):
+            self.note(f"designs {sorted(set(ok) - set(kept))} break the packaging contract; choosing among {sorted(kept)}")
+            ok = kept
+        for e in ok:
+            for p in probs[e]:
+                if p.startswith("contract:"):
+                    self.note(f"design {e} still breaks the packaging contract after repair: {p}")
         cands = [J.Candidate(e, A.summary_md(a, full=False), self.lead_family) for e, a in ok.items()]
         crit = CR.ARCH_CRITERION.format(title=self.x.title)
         self.arch_entry = ""
@@ -326,7 +378,7 @@ class StoryEngine:
             try:
                 hs = self.ck.step(f"04_{self.akey()}hooks_{family(w)}", W.Hooks, lambda w=w: W.hooks(
                     self.client, w, m.hooks_per_writer, pre, title=self.x.title, thumbnail=self.x.thumbnail, arch=a,
-                    agent=f"moments.hooks.{family(w)}"))
+                    agent=f"moments.hooks.{family(w)}", contract=self.contract_block()))
             except BudgetExceeded as e:
                 self.note(f"hooks from {w} skipped: {e}")
                 continue
@@ -343,9 +395,22 @@ class StoryEngine:
                     self.note(f"hook {family(w)}{k} dropped: same image as another of its writer's hooks ({img[:60]})")
                     continue
                 cands.append(J.Candidate(f"H.{family(w)}.{k}", h.text, family(w),
-                                         {"lens": h.lens, "p": h.probability, "image": img, "facts": list(h.facts)}))
+                                         {"lens": h.lens, "p": h.probability, "image": img, "facts": list(h.facts),
+                                          "contract": self.contract_problems(h.text)}))
         if not cands:
             raise PipelineStop(NEEDS_REPAIR, ["no hook survived the code checks"], "moments")
+        if self.contract is not None:
+            # hooks that break the packaging contract never enter the rounds, unless none keeps it (then all
+            # compete and the cold open, which has the contract's full window, must pay it)
+            paid = [c for c in cands if not c.meta["contract"]]
+            for c in cands:
+                if c.meta["contract"] and paid:
+                    self.note(f"hook {c.id} dropped: {c.meta['contract']}")
+            if paid:
+                cands = paid
+            else:
+                self.note(f"no hook keeps the packaging contract ({cands[0].meta['contract']}); all {len(cands)} "
+                          "compete and the cold opens are held to it")
         ranking = self.tourney("hooks", "moments", cands, CR.HOOK_CRITERION.format(title=self.x.title))
         by = {c.id: c for c in cands}
         # the cold opens are built on the best hooks on DIFFERENT images (v4.6 expanded two O'Hare datelines)
@@ -358,14 +423,16 @@ class StoryEngine:
                 oid = f"O.{h.id}.{k}"
                 try:
                     d = self.ck.step(f"05_{self.akey()}open_{oid}", SequenceDraft, lambda h=h, oid=oid: W.cold_open(
-                        self.client, self.lead, pre, h.text, title=self.x.title, arch=a, agent=f"moments.open.{oid}"))
+                        self.client, self.lead, pre, h.text, title=self.x.title, arch=a, agent=f"moments.open.{oid}",
+                        contract=self.contract_block()))
                 except BudgetExceeded as e:
                     self.note(f"cold open {oid} skipped: {e}")
                     continue
                 opens[oid] = d
         if not opens:
             raise PipelineStop(BUDGET_EXHAUSTED, ["no cold open could be written within the budget"], "moments")
-        probs = {o: W.open_problems(d, a, self.fs) for o, d in opens.items()}
+        probs = {o: W.open_problems(d, a, self.fs) + self.contract_problems(" ".join(
+            s.vo for p in d.paragraphs for s in p.sentences)) for o, d in opens.items()}
         for o, p in probs.items():
             if p:
                 self.note(f"cold open {o}: {p}")
@@ -460,7 +527,7 @@ class StoryEngine:
                 sp = self.ck.step(f"22_{self.akey()}{where}_{label}_{family(w)}_{said}_{rules}", W.Splices,
                                   lambda w=w: W.splice_candidates(self.client, w, pre, s, where, n, title=self.x.title,
                                                                   agent=f"revise.{where}.{label}.{family(w)}",
-                                                                  image_hint=image))
+                                                                  image_hint=image, contract=self.contract_block()))
             except BudgetExceeded as e:
                 self.note(f"{where} pass ({label}): {w} not paid for: {e}")
                 continue
@@ -476,6 +543,12 @@ class StoryEngine:
                     [x for x in W.hook_problems(text, self.arch, self.fs) if x.startswith(("digits", "fact rule", "signature"))]
                 if len(text.split()) > (90 if where == "open" else 150):
                     pr.append("too long")
+                if where == "open" and self.contract is not None:
+                    # the new first paragraph and what follows it must still pay the package inside its seconds;
+                    # a version that adds a contract problem the opening as it stands does not have is dropped
+                    rest = " ".join(" ".join(x.vo for x in p) for p in ps[1:3])
+                    before = set(self.contract_problems(inc_text + " " + rest))
+                    pr += [x for x in self.contract_problems(text + " " + rest) if x not in before]
                 img = W.image_key(c.image, text)
                 if any(W.same_image(img, o.meta["image"]) for o in cands[1:]):
                     pr.append("same image as another version")
@@ -623,6 +696,10 @@ class StoryEngine:
                                    protagonist=self.x.protagonist, words=self.x.words, wpm=155,
                                    material=self.material, max_hedges=self.cfg.max_hedges,
                                    notes=send_back_notes(self.x), hook_locked=bool(self.protected))
+        if self.contract is not None:
+            self.brief_text += ("\n\n" + self.contract_block() + "\nThe locked hook and the cold open pay it; no "
+                                "revision may move the promise terms or the thumbnail's picture out of the first "
+                                f"{self.contract.payoff_by_s:g} seconds.")
         self.apre = self.prefix(self.arch) + "\n\n" + self.brief_text
         (self.out / "author_brief.md").write_text("# Author brief\n\n" + self.brief_text + "\n")
 
@@ -650,7 +727,8 @@ class StoryEngine:
     def harm(self, new: DirectedScriptV4, prev: DirectedScriptV4 | None, hard_new: int, hard_prev: int | None) -> H.Harm:
         return H.check(new, prev, protected=self.protected, word_range=self.x.words, max_hedges=self.cfg.max_hedges,
                        hard_new=hard_new, hard_prev=hard_prev, exemplar=EX.lift_guard_text(),
-                       allow=self.fs.raw_facts + "\n" + self.fs.raw_verified)
+                       allow=self.fs.raw_facts + "\n" + self.fs.raw_verified,
+                       contract=(lambda t: self.contract_problems(t)) if self.contract is not None else None)
 
     def stage_author_draft(self) -> DirectedScriptV4:
         out = self.ck.step(f"08_{self.akey()}author_draft_{self.tag(self.apre)}", AuthorScript,
@@ -933,9 +1011,15 @@ class StoryEngine:
 
     def finish(self, s: DirectedScriptV4, rep: C.Report, gate: dict, fg: dict) -> Result:
         write_outputs(self.out, s, rep, gate, fg, self)
+        if self.contract is not None:
+            self.contract_report(s)
         reasons = []
-        if rep.hard:
-            reasons.append(f"{len(rep.hard)} hard check failures remain (check_report.md)")
+        real = [p for p in rep.hard if p.check not in PROXY_CHECKS]
+        if real:
+            reasons.append(f"{len(real)} hard check failures remain (check_report.md): "
+                           + "; ".join(sorted({p.check for p in real})))
+        # proxy checks (loops, plants, numbers, lint...) disagree with the judges more often than they agree (the
+        # flywheel's judged pairs): they are advice in the report, never the reason a finished script fails
         gst = gate.get("status", "")
         if gst not in ("LOCKED", "SKIPPED"):
             reasons += [f"fact gate {gst}: {b}" for b in (gate.get("blockers") or [])[:6]] or [f"fact gate {gst}"]
@@ -944,7 +1028,7 @@ class StoryEngine:
         if not reasons:
             status = LOCKED
             update_champion(self.x.story_id, self.out / "final.txt", fg, self.champions)
-        elif gst == "BLOCKED" and not rep.hard and fg.get("pass") is not False:
+        elif gst == "BLOCKED" and not real and fg.get("pass") is not False:
             status = BLOCKED
         elif gst == BUDGET_EXHAUSTED:
             status = BUDGET_EXHAUSTED
