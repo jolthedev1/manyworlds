@@ -333,3 +333,31 @@ def test_a_plate_leans_to_the_paragraphs_it_was_drawn_for():
     assert _beat_fit(units, units[2], ["P03"]) == 0.04
     assert _beat_fit(units, units[0], ["P03"]) < 0
     assert _beat_fit(units, units[0], None) == 0.0 and _beat_fit(units, units[0], []) == 0.0
+
+
+def test_texture_stills_are_held_like_plates_but_a_storys_own_photos_are_not(tmp_path):
+    """Texture photos (generic period b-roll, studio/sourcing/texture.py) are single-use and fit few lines: they get a
+    home line like plates. The story's own pictures keep their ordinary picks (ep01's plan eval is unchanged)."""
+    from studio.editorial.variety import load_rules
+    from studio.planner.inputs import load_manifest
+    from studio.planner.intent import extract
+    from studio.planner.search import Planner
+    from studio.planner.units import make_units
+    from tests.test_shot_planner import episode
+
+    pdir = tmp_path / "ep"
+    pdir.mkdir(parents=True)
+    rows = []
+    for name, use, shows in (("tex", "texture", "an airport departures board"), ("own", "", "an airport departures board")):
+        Image.fromarray(np.full((720, 1280, 3), 90, np.uint8)).save(pdir / f"{name}.jpg")
+        rows.append({"id": name, "file": f"{name}.jpg", "shows": shows, "suggested_use": use, "licence": "PD",
+                     "width": 1280, "height": 720, "texture_terms": ["airport", "airline"]})
+    (pdir / "manifest.json").write_text(json.dumps(rows))
+    inp = episode(pdir, assets=False)
+    inp.assets += load_manifest(pdir / "manifest.json")
+    units = make_units(inp)
+    extract(inp, units)
+    P = Planner(inp, units, load_rules(), beam=4)
+    assert "photo:own" not in P.plate_home
+    offered = any(c.asset == "photo:tex" for cs in P.static for c in cs)
+    assert offered and "photo:tex" in P.plate_home

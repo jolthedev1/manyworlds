@@ -8,8 +8,8 @@ window closes inside the planned prefix:
 - hold caps and the diagram's change cadence per shot (`moves.holds_ok`);
 - >= 4 moves and >= 3 families in every 60 s lint window; one family <= 45 % of every 2 min window (mechanism 55 %);
 - a real picture at least every 45 s, real moving footage at least every 90 s;
-- accent-field hero cards >= 45 s apart, one text card per act, one plate per 2 min; a plate held back from lines
-  before the starved line it was matched to (plate_hold);
+- accent-field hero cards >= 45 s apart, one text card per act, one plate per 2 min; a plate or texture still held back
+  from lines before the starved line it was matched to (plate_hold);
 - the same component back to back only as a diagram chain, a figure carry (hero -> hero) or a camera sequence.
 
 When every state in the beam breaks a constraint at some unit, the constraint that blocks is relaxed for that unit
@@ -118,20 +118,36 @@ class Planner:
                 read[q.evidence] = (q.t0, q.highlight)
         self.log: list[str] = []
         self.real_pool = {c.asset for cs in self.static for c in cs if c.real and c.asset}
-        # a plate is drawn once and shown once. A left-to-right search spends it on the first line it fits, so all the
-        # plates land in the opening minutes. Match each plate to its best line first (best fit first, 60 s apart, one
-        # line each) and hold it back from earlier lines: shown before its match it is spent where it fits worse.
-        def starved(k: int) -> bool:   # nothing but plates and a type card (diagram moves aside)
-            return not any(c.component != "illustration_plate" and c.move != "text_card" for c in self.static[k])
-        pairs = sorted(((c.relevance, u.idx, c.asset) for u in units if starved(u.idx)
-                        for c in self.static[u.idx] if c.component == "illustration_plate" and c.asset), reverse=True)
+        # A plate or a texture still is shown once. A left-to-right search spends each on the first line it fits, so they
+        # all land in the opening minutes (24 salad-oil photos inside 160 s of a 722 s film, 16 of them on lines they
+        # do not show). Match each to its best line first (best fit first; plates 60 s apart, one picture a line) and
+        # hold it back from earlier lines: shown before its match it is spent where it fits worse.
+        # stills sourced as generic period/place texture only: a story's own pictures keep their ordinary picks
+        texture = {f"photo:{a.id}" for a in inp.assets if (a.meta or {}).get("suggested_use") == "texture"}
+
+        def scarce(c: Cand) -> bool:
+            return bool(c.asset) and (c.component == "illustration_plate" or c.asset in texture)
+
+        def starved(k: int) -> bool:   # nothing but plates, stills and a type card (diagram moves aside)
+            return not any(not scarce(c) and c.move != "text_card" for c in self.static[k])
+        best: dict[tuple[str, int], float] = {}
+        for u in units:
+            if starved(u.idx):
+                for c in self.static[u.idx]:
+                    if scarce(c):
+                        key = (c.asset, u.idx)
+                        best[key] = max(best.get(key, -9.0), c.relevance)
         self.plate_home: dict[str, tuple[int, float]] = {}
-        taken: list[float] = []
-        for rel, k, aid in pairs:
-            if aid in self.plate_home or any(abs(units[k].start - t) < 60 for t in taken):
+        lines: set[int] = set()
+        plate_t: list[float] = []
+        for (aid, k), rel in sorted(best.items(), key=lambda kv: -kv[1]):
+            plate = aid.startswith("plate:")
+            if aid in self.plate_home or k in lines or (plate and any(abs(units[k].start - t) < 60 for t in plate_t)):
                 continue
             self.plate_home[aid] = (k, rel)
-            taken.append(units[k].start)
+            lines.add(k)
+            if plate:
+                plate_t.append(units[k].start)
         self._yield_cache: dict[tuple, list] = {}
         # units with candidates in one family only (and no diagram option): forced, for the share look-ahead
         self.only_family = []
@@ -205,7 +221,7 @@ class Planner:
             bad.append("text_cards")
         if c.kind == "graphic" and c.component == "illustration_plate" and u.start - st.last_plate < 60:
             bad.append("plate_spacing")
-        if c.component == "illustration_plate" and c.asset in self.plate_home:
+        if c.asset in self.plate_home:
             k, best = self.plate_home[c.asset]
             if k > u.idx and best > c.relevance + 0.05:
                 bad.append("plate_hold")   # matched to a later line it fits better (see __init__)
@@ -546,9 +562,10 @@ class Planner:
 
     # When nothing fits a unit, constraints give way cumulatively in this order (softest first). The plan lint's own
     # repair bans ("banned") and then QC send-back constraints ("repair") come late: they record a finding about this
-    # very unit; a picture shown twice ("reuse") is the last thing to give. Every relaxation is reported.
+    # very unit; then a single-use picture held for the later line it fits ("plate_hold": a lint ban on a type
+    # card is no reason to spend a picture where it fits worse); a picture shown twice ("reuse") is the last to give. Every relaxation is reported.
     RELAX_ORDER = ("literal_wrong", "reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
-                   "back_to_back", "text_cards", "plate_hold", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "banned",
+                   "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "banned", "plate_hold",
                    "repair", "reuse")
 
     def _relax(self, beam: list[State], u: Unit, blocked: dict[str, int]) -> list[State]:
