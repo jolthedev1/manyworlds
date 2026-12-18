@@ -36,6 +36,7 @@ class RoomResult:
 
 
 # The artifact kinds the room writes (studio.run.artifacts); a rerun supersedes them.
+ENGINES = ("story", "legacy")  # story = Story Engine v4 (default); legacy = the script lab, opt-in only
 ROOM_KINDS = ["idea_card", "packaging", "dossier", "outline", "script_draft", "fact_check", "directed_script"]
 
 
@@ -46,15 +47,17 @@ def pick_idea(ideas):
 def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_id: str, past_titles=(),
         reference_titles=(), reference_notes: str = "", max_revisions: int = 2,
         fetch=creative._page_text, data_resolver=None, thumb_grammar=None, thumb_card=None,
-        engine: str = "legacy") -> RoomResult:
-    """The script is written by the script lab in the channel's voice (bible.voice is required), or, with
-    engine="story", by Story Engine v4 (studio.story.adapter; docs/STORY_ENGINE.md) from the same research.
+        engine: str = "story") -> RoomResult:
+    """The script is written by Story Engine v4 (studio.story.adapter; docs/STORY_ENGINE.md) from the room's
+    research (the default, engine="story"), or, only when asked for with engine="legacy", by the script lab in the
+    channel's voice (which needs bible.voice). Any other engine name is refused (no silent fallback).
     `thumb_grammar` (the property's ThumbnailGrammar) turns on the art-directed packaging stage after research;
     it renders only when image models and STUDIO_IMAGE_BUDGET_USD are set, otherwise it saves the art plan."""
-    if bible.voice is None:
-        raise ValueError(f"channel {bible.id!r} has no voice: the writers' room writes with the script lab, "
-                         "which needs bible.voice (see fixtures/channel_business.json)")
-    from .writing import lab
+    if engine not in ENGINES:
+        raise ValueError(f"unknown script engine {engine!r}: one of {', '.join(ENGINES)}")
+    if engine == "legacy" and bible.voice is None:
+        raise ValueError(f"channel {bible.id!r} has no voice: the legacy script lab needs bible.voice "
+                         "(see fixtures/channel_business.json); the default engine (story) does not")
     out.mkdir(parents=True, exist_ok=True)
     conn = connect(out / "studio.db")
     store = ArtifactStore(conn, out)
@@ -80,6 +83,10 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     if len(dossier.claims) < 8:
         res.stopped_at = "research: fewer than 8 verified claims"
         return res
+    # packaging first: the chosen title + thumbnail become a contract the hook must pay off by 30 s, bound to the
+    # verified research (studio.ideation.contract; the Story Engine reads concept.hook_contract)
+    from .ideation.contract import from_concept
+    concept = res.concept = concept.model_copy(update={"hook_contract": from_concept(concept, dossier)})
     if thumb_grammar is not None:  # v1.7: package from the verified story, not the topic
         from .packaging_stage import run as package_art
         pk = package_art(llm, idea, concept, dossier, grammar=thumb_grammar, card=thumb_card,
@@ -98,6 +105,8 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
         res.script = ds
         return res
 
+    from .writing import lab  # the legacy path: engine="legacy" only
+    res.log.append("script: written by the legacy script lab (engine=legacy was asked for)")
     ol = creative.outline(llm, idea, concept, dossier, bible, video_id=video_id)
     store.put(video_id, "outline", ol, created_by="writer.outline", note="; ".join(ol.arc_problems()) or "arc ok")
 
@@ -137,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--opportunities", type=Path, required=True, help="Scout output or notes (text)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--video-id", default="v-0001")
-    ap.add_argument("--engine", choices=["legacy", "story"], default="legacy")
+    ap.add_argument("--engine", choices=list(ENGINES), default="story")
     a = ap.parse_args(argv)
     from .run.contracts import EXIT, RoomOut
     from .run.make_pipeline import load_output, run_make

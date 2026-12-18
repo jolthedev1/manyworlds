@@ -5,12 +5,12 @@
     python -m studio.script_engine script --out DIR [--topic T] [--facts facts.md|facts.json]     # stage 2 (default)
     python -m studio.factcheck --out DIR                                                          # stage 3
 
-    python -m studio.script_engine script --committee --dossier DOSSIER.md --out DIR [--old OLD.txt] [--config C]
-        the v2 writers' room (angle tournament, story bible, punch-up passes, persona panel). It lost blind
-        tests 0-3 twice against the single-author process, so it only runs behind --committee.
+The orchestrator (`python -m studio run`) writes scripts with Story Engine v4; this CLI is the standalone
+single-author loop. The v2 committee (`--committee`, engine.py) lost its blind tests 0-3 twice and was removed
+(docs/audit/INTEGRITY_2026-12.md); `--committee` now says so and stops.
 
-A bare `python -m studio.script_engine --dossier D --out DIR` (the v2 form) now runs the single-author loop
-with D as the facts file; add --committee for the old behaviour.
+A bare `python -m studio.script_engine --dossier D --out DIR` (the v2 form) runs the single-author loop with D as
+the facts file.
 
 Every stage resumes from <out>/state/. Spend is capped per stage (--caps) and per run (--budget). Before a paid
 run, the OpenRouter credit is read (free) and the run refuses to start if the account holds less than the run
@@ -58,14 +58,8 @@ def parse(argv: list[str]) -> argparse.Namespace:
                                                       "instead of the research step")
             p.add_argument("--brief", type=Path, help="angle brief text/JSON (default: <out>/angle.json)")
         if name == "script":
-            p.add_argument("--committee", action="store_true", help="run the v2 writers' room instead")
-            p.add_argument("--dossier", type=Path, help="committee: the dossier; single author: same as --facts")
-            p.add_argument("--old", type=Path)
-            p.add_argument("--config", type=Path)
-            p.add_argument("--prior", default="")
-            p.add_argument("--rounds", type=int, default=3)
-            p.add_argument("--angles", type=int, default=12)
-            p.add_argument("--channel", type=Path, default=Path("fixtures/channel_business.json"))
+            p.add_argument("--committee", action="store_true", help="removed (the retired v2 committee)")
+            p.add_argument("--dossier", type=Path, help="the facts file (same as --facts; the v2 form)")
     if argv and argv[0] not in SUBCOMMANDS and not argv[0] in ("-h", "--help"):
         argv = ["script", *argv]  # the v2 form: flags only
     return ap.parse_args(argv)
@@ -145,7 +139,8 @@ def cmd_angle(a) -> dict:
 
 def cmd_script(a) -> dict:
     if a.committee:
-        return committee(a)
+        sys.exit("--committee: the v2 committee was removed (it lost its blind tests 0-3 twice); the orchestrator "
+                 "writes with Story Engine v4 (python -m studio run), this CLI with the single-author loop")
     from .author import ScriptStage
     ledger, roles, llm, search = setup(a)
 
@@ -197,39 +192,6 @@ def cmd_run(a) -> dict:
     (a.out / "run_summary.json").write_text(json.dumps(summary, indent=1))
     print(f"total ${ledger.spent():.2f} of ${ledger.total_cap:.2f}")
     return summary
-
-
-def committee(a) -> dict:
-    """The v2 writers' room, unchanged (kept for comparison; it lost the blind tests)."""
-    from ..llm import OpenRouterLLM
-    from .engine import EngineConfig, Ledger, ScriptEngine
-    if not a.dossier:
-        sys.exit("--committee needs --dossier")
-    rc = json.loads(a.config.read_text()) if a.config else {}
-    budget = float(rc.get("budget_usd", a.budget if a.budget is not None else 6.0))
-    voice, channel = "", ""
-    if a.channel.exists():
-        from ..schemas.channel import ChannelBible
-        from ..writing.lab import voice_brief
-        bible = ChannelBible.model_validate(json.loads(a.channel.read_text()))
-        voice = voice_brief(bible)
-        channel = f"THE CHANNEL\n{bible.name}: {bible.niche}. {bible.angle}"
-    cfg = EngineConfig(out_dir=a.out, budget_usd=budget, panel_rounds=a.rounds, n_angles=a.angles, voice=voice,
-                       channel=channel, market=rc.get("market", ""), visual_brief=rc.get("visual_brief", ""))
-    for k in ("pass_effort", "writer_effort", "panel_rounds", "hook_options", "n_angles", "max_rewrites"):
-        if k in rc:
-            setattr(cfg, k, rc[k])
-    cfg.models.update(rc.get("models", {}))
-    if a.models:
-        cfg.models.update(json.loads(a.models.read_text()))
-    ledger = Ledger(a.out / "costs.jsonl", budget)
-    eng = ScriptEngine(OpenRouterLLM(costs=ledger), cfg, ledger=ledger)
-    res = eng.run(a.dossier.read_text(), prior_angle=rc.get("prior", a.prior),
-                  old_script=a.old.read_text() if a.old else None, topic=rc.get("topic", a.topic))
-    print(f"done: {len(res['final'].split())} words, ${res['cost']:.2f}; see {a.out}/README.md")
-    if res.get("ab"):
-        print(f"A/B: new {res['ab'].wins_new} : old {res['ab'].wins_old}")
-    return res
 
 
 def main(argv=None) -> dict | None:

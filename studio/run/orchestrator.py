@@ -140,6 +140,8 @@ class Orchestrator:
         self.max_iterations = int(self.ov.get("max_iterations", DEFAULT_MAX_ITERATIONS))
         self.ledger = ledger or self._ledger()
         self.table: dict[str, dict] = {}
+        self.fallbacks: dict[str, list[str]] = {}
+        self._unreadable: set[str] = set()
 
     def _ledger(self):
         from ..script_engine.runtime import StageLedger
@@ -155,10 +157,19 @@ class Orchestrator:
         return {n for n in self.dag.stages if "provide" in self.stage_ov(n)}
 
     def key(self, stage: Stage, inputs: dict[str, StageOutput], issues: list[dict]) -> str:
-        return content_key("stage", stage.name, stage.version, json.dumps(stage.config(), sort_keys=True, default=str),
-                           json.dumps(self.stage_ov(stage.name), sort_keys=True, default=str),
-                           json.dumps({k: v.model_dump(mode="json") for k, v in sorted(inputs.items())}, sort_keys=True),
-                           json.dumps(issues, sort_keys=True))
+        sov = self.stage_ov(stage.name)
+        parts = ["stage", stage.name, stage.version, json.dumps(stage.config(), sort_keys=True, default=str),
+                 json.dumps(sov, sort_keys=True, default=str),
+                 json.dumps({k: key_dump(v) for k, v in sorted(inputs.items())}, sort_keys=True),
+                 json.dumps(issues, sort_keys=True)]
+        # a file an override names is an input too: editing facts.md in place must rerun the story stage
+        files = override_files({k: v for k, v in sov.items() if k not in stage.state_overrides})
+        if files:
+            parts.append(json.dumps(files, sort_keys=True))
+        extra = stage.key_extra(inputs, self.store.dir) if "provide" not in sov else {}
+        if extra:
+            parts.append(json.dumps(extra, sort_keys=True, default=str))
+        return content_key(*parts)
 
     def _load(self, name: str) -> StageOutput | None:
         rec = self.store.record(name)
@@ -166,7 +177,11 @@ class Orchestrator:
             return None
         try:
             return self.dag.stages[name].output.model_validate(rec["output"])
-        except Exception:  # noqa: BLE001 - an output from an older contract: rerun
+        except Exception as e:  # noqa: BLE001 - an output from an older contract: rerun, and say so (it may pay)
+            if name not in self._unreadable:
+                self._unreadable.add(name)
+                self.store.event("output_unreadable", stage=name, error=str(e)[:300])
+                self.say(f"[run] {name}: its saved output no longer validates ({type(e).__name__}); it runs again")
             return None
 
     # ---- the run
@@ -226,6 +241,11 @@ class Orchestrator:
                         return res
                     out = res
                 outputs[name] = out
+                if out.fallbacks:
+                    self.fallbacks[name] = list(out.fallbacks)
+                    if not (sov_allows(self.stage_ov(name)) or self.ov.get("allow_fallbacks")):
+                        return self._finish(BLOCKED, [f"{name}: fell back without permission (allow it with "
+                                                      f"stages.{name}.allow_fallback): {f}" for f in out.fallbacks], name)
                 if out.status != READY:
                     return self._finish(out.status, out.reasons or [f"{name} returned {out.status}"], name)
                 routed = [i for i in out.issues if i.send_back_to and i.severity in ROUTED]
@@ -263,7 +283,8 @@ class Orchestrator:
         ctx = StageContext(run_dir=self.store.dir, stage=name, work=self.store.work_dir(name), inputs=inputs,
                            overrides={k: v for k, v in sov.items() if k != "provide"},
                            issues=[SendBack.model_validate(i) for i in issues], previous=prev, attempt=attempt,
-                           topic=topic, ledger=self.ledger, say=self.say)
+                           topic=topic, ledger=self.ledger, say=self.say, event=self.store.event,
+                           allow_fallbacks=bool(self.ov.get("allow_fallbacks")))
         self.say(f"[run] {name}: running (attempt {attempt}" + (f", {len(issues)} send-back issues" if issues else "") + ")")
         self.store.event("start", stage=name, key=key[:16], attempt=attempt, issues=len(issues))
         try:
@@ -305,6 +326,9 @@ class Orchestrator:
         except OSError as e:  # the save is atomic: the previous output (if any) is still there, untouched
             return self._stop(name, BLOCKED, _write_failed(name, e), t0)
         self.table[name] = {"stage": name, "state": "ran", "seconds": round(secs, 1), "key": key[:10], "status": out.status}
+        for f in out.fallbacks:
+            self.store.event("fallback", stage=name, detail=f[:500], allowed=bool(sov_allows(sov) or
+                                                                                  self.ov.get("allow_fallbacks")))
         self.store.event("done", stage=name, key=key[:16], seconds=round(secs, 2), status=out.status,
                          issues=len(out.issues))
         return out
@@ -356,6 +380,8 @@ class Orchestrator:
               "send_backs": self.store.sendbacks().get("iterations", 0)}
         if gate is not None:
             st["fact_gate"] = gate
+        if self.fallbacks:
+            st["fallbacks"] = dict(self.fallbacks)
         from ..cache import atomic_write_text
         try:
             atomic_write_text(self.store.dir / "status.json", json.dumps(st, indent=1, default=str))
@@ -374,6 +400,56 @@ class Orchestrator:
         from .pipeline import fact_gate_state
         out = self._load("factcheck")
         return fact_gate_state(out if out is not None and out.status == READY else None)
+
+
+# Output fields added after runs were saved: left out of the key while they hold their default, so a resumed run
+# made before they existed keeps its keys (and does not pay again) - a migration, not a contract break.
+_NEW_FIELD_DEFAULTS = {"fallbacks": [], "gate": None, "by": ""}
+
+
+def key_dump(out: StageOutput) -> dict:
+    d = out.model_dump(mode="json")
+    for k, v in _NEW_FIELD_DEFAULTS.items():
+        if k in d and d[k] == v:
+            del d[k]
+    if "script" in d and d["script"] is None and type(out).__name__ == "FactGateOut":
+        del d["script"]
+    return d
+
+
+def sov_allows(sov: dict) -> bool:
+    return bool(sov.get("allow_fallback"))
+
+
+MAX_DIR_FILES = 2000
+
+
+def override_files(sov: dict) -> dict[str, str]:
+    """{path: sha256} for every override value that names an existing file (or a small directory: the sha of its
+    files' names and contents), so the stage's key changes when the file's content does."""
+    from ..cache import file_sha
+    out: dict[str, str] = {}
+
+    def visit(v):
+        if isinstance(v, dict):
+            for x in v.values():
+                visit(x)
+        elif isinstance(v, list):
+            for x in v:
+                visit(x)
+        elif isinstance(v, str) and 0 < len(v) < 1024 and "\n" not in v:
+            try:
+                p = Path(v).expanduser()
+                if p.is_file():
+                    out[v] = file_sha(p)
+                elif p.is_dir() and p.resolve() != Path.cwd().resolve():
+                    files = sorted(f for f in p.rglob("*") if f.is_file())
+                    if len(files) <= MAX_DIR_FILES:
+                        out[v] = content_key("dir", *[f"{f.relative_to(p)}:{file_sha(f)}" for f in files])
+            except OSError:
+                pass
+    visit({k: x for k, x in sov.items() if k != "provide"})
+    return out
 
 
 def _cause(e: BaseException, types: tuple) -> BaseException | None:
@@ -399,6 +475,8 @@ def render_status(st: dict) -> str:
     L += [f"- {r}" for r in st.get("reasons") or []] or ["- no open items"]
     if st.get("fact_gate"):
         L += ["", f"Fact gate: **{st['fact_gate']['state']}** ({st['fact_gate']['detail']})"]
+    for stage, fs in (st.get("fallbacks") or {}).items():
+        L += [f"FALLBACK in {stage}: {f}" for f in fs]
     L += ["", "| stage | state | seconds | key |", "|---|---|---|---|"]
     L += [f"| {r['stage']} | {r['state']} | {r.get('seconds', 0)} | {r.get('key', '')} |" for r in st.get("stages", [])]
     tot = (st.get("spend") or {}).get("total", {})

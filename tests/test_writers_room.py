@@ -74,22 +74,22 @@ def fake(fact_check_passes=True, first_outline=None):
 
 
 def test_room_produces_directed_script_with_cues(tmp_path):
-    r = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
+    r = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE, engine="legacy")
     assert r.stopped_at is None and r.script.plain_text() == "Fact one is true."
     assert r.script.all_lines()[0].visual_cue == "SHOW: the pledge headline"  # backstop copied the cue
     assert any("e2 dropped" in m for m in r.log)  # invented headline text never reaches the video
 
 
 def test_room_rerun_in_the_same_folder_starts_again(tmp_path):
-    first = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
-    again = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
+    first = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE, engine="legacy")
+    again = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE, engine="legacy")
     assert first.stopped_at is None and again.stopped_at is None
     assert again.script.plain_text() == first.script.plain_text() and "rerun" in again.log[0]
 
 
 def test_room_revises_after_failed_fact_check(tmp_path):
     llm = fake(False)
-    r = writers_room.run(llm, BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
+    r = writers_room.run(llm, BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE, engine="legacy")
     assert r.script is not None
     revision = [c for c in llm.calls if c["agent"] == "writer.revise"][-1]
     assert "fact check" in revision["prompt"]
@@ -97,18 +97,39 @@ def test_room_revises_after_failed_fact_check(tmp_path):
 
 def test_outline_with_broken_arc_gets_a_corrective_pass(tmp_path):
     llm = fake(first_outline=outline(stages=["stakes", "cold_open", "payoff"]))
-    writers_room.run(llm, BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
+    writers_room.run(llm, BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE, engine="legacy")
     fix = [c for c in llm.calls if c["agent"] == "writer.outline"][-1]
     assert "must open cold" in fix["prompt"] and "missing" in fix["prompt"]
 
 
 def test_room_needs_a_channel_voice(tmp_path):
     with pytest.raises(ValueError, match="voice"):
-        writers_room.run(fake(), BIBLE.model_copy(update={"voice": None}), "opps", out=tmp_path, video_id="v1")
+        writers_room.run(fake(), BIBLE.model_copy(update={"voice": None}), "opps", out=tmp_path, video_id="v1",
+                         engine="legacy")
+
+
+def test_room_writes_with_the_story_engine_by_default_and_refuses_unknown_engines(tmp_path, monkeypatch):
+    """INTEGRITY_2026-12 #1: the room's default was the legacy lab; the Story Engine is the default now, and a
+    misspelt engine is an error, never a quiet fall back to another writer."""
+    import inspect
+    from studio.story import adapter
+    assert inspect.signature(writers_room.run).parameters["engine"].default == "story"
+    called = {}
+
+    def fake_write(bible, idea, concept, dossier, *, out, video_id, mode=None):
+        from studio.story.pipeline import Result
+        called["yes"] = True
+        return None, Result("NEEDS_REPAIR", ["stub"], "draft")
+    monkeypatch.setattr(adapter, "write_for_room", fake_write)
+    r = writers_room.run(fake(), BIBLE.model_copy(update={"voice": None}), "opps", out=tmp_path, video_id="v1",
+                         fetch=lambda u: PAGE)
+    assert called and r.stopped_at.startswith("script (story v4)")
+    with pytest.raises(ValueError, match="unknown script engine"):
+        writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", engine="lab")
 
 
 def test_room_stops_when_research_cannot_be_verified(tmp_path):
-    r = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: "nothing here")
+    r = writers_room.run(fake(), BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: "nothing here", engine="legacy")
     assert r.stopped_at.startswith("research")
 
 

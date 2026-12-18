@@ -48,8 +48,8 @@ angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> re
 | stage | today | output contract |
 |---|---|---|
 | angle | `script_engine.angle.AngleStage`, or `stages.angle.brief` in the overrides | `AngleOut` |
-| story | the v4 Story Engine when `studio.story.engine.run_story` exists (engine `auto`/`v4`), else the single-author `ScriptStage` (`engine: script_engine`) | `StoryOut` (script, display, DirectedScriptV4, facts, beat sheet) |
-| factcheck | `factcheck.run_gate`. Blockers are **sent back to story** with the claim attached. A `needs` of tts, so every run to package runs it (see "The fact gate" below) | `FactGateOut` |
+| story | Story Engine v4 through `run.story_v4.run_story` (the default). The single-author `ScriptStage` only with `engine: script_engine` (the golden e2e fixture). No silent fallback (see "Fallbacks") | `StoryOut` (script, display, DirectedScriptV4, facts, beat sheet, the engine's gate result) |
+| factcheck | The v4 engine's in-run gate (the same `studio.factcheck` gate) is accepted for the exact `final.txt` it checked; otherwise `factcheck.run_gate` in a directory keyed by the text. Blockers are **sent back to story** with the claim attached. A `needs` of tts, so every run to package runs it (see "The fact gate" below) | `FactGateOut` (`script` = the locked narration the voice records) |
 | tts | `agents.voice.run_voice` over the locked script (`script_to_directed` / `directed_v4_to_directed` bridge) | `VoiceOut` (vo.wav, words.json) |
 | sourcing | `sourcing.real_library.RealLibraryStage` (needs from `stages.sourcing.needs` / `visuals`) | `SourcingOut` |
 | diagram | `diagrams.draft_spec` from the beat sheet (resumes from its saved raw draft), or `stages.diagram.spec` | `DiagramOut` |
@@ -59,9 +59,13 @@ angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> re
 | qc | `editorial.cut_qc.check_cut`; every finding routed by `CHECK_OWNER` | `QCOut` (issues with `send_back_to`) |
 | package | MP4, SRT (`render.clean_srt`), credits, QC report, description with chapters | `PackageOut` |
 
-The v4 Story Engine plugs in through one function (documented on `pipeline.Story`):
-`run_story(topic, brief, out, ledger, *, notes) -> {status, reasons, title, script, display, directed, facts, beats}`.
-`notes` carries the send-back issues (fact-gate blockers, later QC findings routed to story). The single-author
+The v4 Story Engine plugs in through `run.story_v4.run_story(ctx, angle) -> StoryOut` (the module docstring
+lists every mapping). Facts come from `stages.story.facts` (+ `verified`, `fixes`) or the script engine's research
+step; the engine's checkpoints live under a directory keyed by every input it reads (facts, brief, notes, models),
+because its checkpoint names are not keyed; its ledger caps are scaled to what the run can give `story`, and every
+row is also written to the run's ledger as `story.<agent>`. A run that cannot fund one draft and two revision passes
+stops BUDGET_EXHAUSTED before anything is paid (lean mode needs about $5.4; the default run budget is $6 including
+the angle stage). Send-back notes become fixes the engine compiles into hard rules. The single-author
 `ScriptStage.run(..., notes=)` keys its drafting checkpoints (beats, drafts, blind tests, revisions, rubric repair)
 on the notes (`state/script/notes_<hash>/`), so a send-back really writes again with them; research, facts and the
 generic baseline are reused.
@@ -74,7 +78,19 @@ search (`planner/repair.py`, docs/SHOT_PLANNER.md "QC send-backs"): the finding'
 ### Keys, resume and isolation
 
 - A stage's key is `sha256(name, version, config(), its overrides, the upstream outputs it reads, its send-back
-  issues)`. Outputs reference files as `Artifact(path, sha256)`, so an upstream file change changes the key.
+  issues)`, plus the sha of every file an override names (except `state_overrides`, files the stage itself writes)
+  and the stage's `key_extra` (render: the sha of every media file the plan names). Outputs reference files as
+  `Artifact(path, sha256)`, so an upstream file change changes the key. Output fields added later (`fallbacks`,
+  `gate`, `by`, `FactGateOut.script`) are left out of the key while at their default, so older runs keep their keys.
+
+### Fallbacks
+
+A stage that does something other than what it was asked (another engine, a degraded check) lists it in its
+output's `fallbacks`. The orchestrator writes each one to `events.jsonl` and `status.json` / STATUS.md and stops the
+run BLOCKED unless the stage's overrides say `allow_fallback: true` (or the run's `allow_fallbacks: true`). Today:
+the story stage's `fallback: script_engine` when the v4 engine cannot load, and a fact gate that LOCKed on a degraded
+check (claim extraction failed, or the evidence judge was skipped). An output that no longer validates is recorded
+(`output_unreadable`) before its stage reruns.
 - A stage is skipped when its saved key matches and every artifact is intact (an edited or deleted file reruns it).
 - Outputs are written atomically (`stages/<name>/output.json`). A process killed mid-stage leaves no output for that
   stage, so the next run resumes there. Stages keep their own fine-grained checkpoints in `stages/<name>/work/`
@@ -279,8 +295,8 @@ call it again.
 
 1. **The score and master in the plan stage.** The shot planner and the plan stage are built
    (docs/SHOT_PLANNER.md); `run_plan` ships the VO as the audio. The score from `score/` and one master remain.
-2. **The v4 Story Engine's `run_story`** (the interface above). Until then `engine: script_engine`, or provide the
-   locked ep02 script (`examples/ep02_aairpass/script_lab/final.txt`) as `stages.story.provide`.
+2. **The v4 Story Engine** is the default story stage (`run.story_v4`). The planner still reads facts only in the
+   ep01 lab table format (docs/audit/INTEGRITY_2026-12.md), so a v4 run plans with no evidence shots.
 3. **Sourcing needs from the story**: today `real_needs.yaml`/`visuals.md`; the v4 DirectedScriptV4 `visual`
    fields should generate them.
 4. **QC registry**: the QC stage uses `cut_qc` (its `empty_graphic` thresholds were tuned on paper and fire on navy

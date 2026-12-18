@@ -27,7 +27,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from .engine import BudgetExceeded
+from .errors import BudgetExceeded
 from .runtime import (BLOCKED, BUDGET_EXHAUSTED, NEEDS_REPAIR, Checkpoint, Citation, PipelineStop, Roles, StageLedger,
                       cap_tokens, norm_url, slugify)
 

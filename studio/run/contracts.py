@@ -75,6 +75,10 @@ class StageOutput(BaseModel):
     reasons: list[str] = Field(default_factory=list)
     issues: list[SendBack] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
+    # Every time a stage did something other than what it was asked (another engine, a degraded path), it says so
+    # here. The orchestrator records each one in events.jsonl and status.json, and stops the run BLOCKED unless the
+    # stage's overrides allow it (`allow_fallback: true`) or the run's do (`allow_fallbacks: true`).
+    fallbacks: list[str] = Field(default_factory=list)
 
     def artifacts(self) -> list[Artifact]:
         out: list[Artifact] = []
@@ -106,7 +110,12 @@ class AngleOut(StageOutput):
 class StoryOut(StageOutput):
     """The story stage's product. `script` is the narration (plain text, one paragraph per beat); `directed`
     is the v4 Story Engine's DirectedScriptV4 when that engine wrote it (timed sentences, roles, visuals,
-    spine states, metaphor family), which the voice, diagram and shot-planner stages prefer when present."""
+    spine states, metaphor family), which the voice, diagram and shot-planner stages prefer when present.
+    `facts` is a FactBase JSON (studio.script_engine.author) or a facts.md. `gate` is the v4 engine's own fact
+    gate result, bound to the sha of `script` (the fact gate stage accepts it only for that exact text).
+
+    `engine` defaults to "script_engine" only so that outputs saved before the v4 engine was the default still
+    validate on resume (a migration, not a choice): the story stage always sets it."""
     engine: Literal["story_v4", "script_engine", "provided"] = "script_engine"
     title: str = ""
     script: Artifact
@@ -114,6 +123,7 @@ class StoryOut(StageOutput):
     directed: Artifact | None = None
     facts: Artifact | None = None
     beats: Artifact | None = Field(None, description="the beat sheet (markdown) the diagram drafter reads")
+    gate: Artifact | None = Field(None, description="v4: the engine's fact gate result for exactly `script`")
     words: int = 0
 
 
@@ -124,6 +134,9 @@ class FactGateOut(StageOutput):
     skipped: str | None = None
     report: Artifact | None = None
     counts: dict[str, int] = Field(default_factory=dict)
+    # the narration the gate locked (what the voice records); None when the gate did not lock
+    script: Artifact | None = None
+    by: str = Field("", description="who ran the gate: 'factcheck' (this stage) or 'story_v4' (the engine, in-run)")
 
 
 class VoiceOut(StageOutput):

@@ -4,7 +4,7 @@
 
 | stage      | what runs                                                          | output     |
 |------------|--------------------------------------------------------------------|------------|
-| room       | writers_room.run (script lab, or Story Engine v4 with engine=story) | RoomOut    |
+| room       | writers_room.run (Story Engine v4; the script lab only with engine=legacy) | RoomOut    |
 | backend    | backend.run with the director's shot list (plan_only stops early)  | BackendOut |
 | thumbnails | make.brand_thumbnails from the video's own licensed pictures       | ThumbsOut  |
 | review     | the final QC verdict: NEEDS_REPAIR with its issues when it failed  | StageOutput|
@@ -57,9 +57,12 @@ class Room(Stage):
             from ..costlog import CostLog
             from ..db import connect
             from ..llm import make_llm
-            llm = make_llm(CostLog(connect(ctx.run_dir / "studio.db")))
-        room = writers_room.run(llm, bible, ctx.topic, out=ctx.run_dir, video_id=vid,
-                                engine=ctx.overrides.get("engine", "story"))
+            llm = make_llm(TeeCosts(CostLog(connect(ctx.run_dir / "studio.db")), ctx.ledger, "room"))
+        try:
+            room = writers_room.run(llm, bible, ctx.topic, out=ctx.run_dir, video_id=vid,
+                                    engine=ctx.overrides.get("engine", "story"))
+        finally:  # the Story Engine keeps its own ledger: its spend is the run's spend too, paid or stopped
+            forward_costs(ctx.run_dir / "videos" / vid / "story_v4" / "costs.jsonl", ctx.ledger, ctx.work, "room.story")
         concept = room.concept
         if room.script is None:
             return RoomOut(status=NEEDS_REPAIR, reasons=[f"writers' room stopped: {room.stopped_at}"], video_id=vid,
@@ -69,6 +72,37 @@ class Room(Stage):
         title = getattr(concept, "title", "") or room.script.title
         return RoomOut(directed_script=ctx.artifact(ds), video_id=vid, title=title,
                        thumbnail_text=getattr(concept, "thumbnail_text", "") or room.script.title, log=room.log)
+
+
+class TeeCosts:
+    """A CostLog-compatible sink that also logs every call to the run's ledger (as `<prefix>.<agent>`), so the
+    run's budget sees the room's model spend (it used to reach only studio.db)."""
+
+    def __init__(self, costs, ledger, prefix: str):
+        self.costs, self.ledger, self.prefix = costs, ledger, prefix
+
+    def log(self, *, agent: str, **kw) -> None:
+        self.costs.log(agent=agent, **kw)
+        if self.ledger is not None:
+            self.ledger.log(agent=f"{self.prefix}.{agent}", **{k: v for k, v in kw.items()
+                                                               if k in ("provider", "model", "usd", "video_id")})
+
+    def __getattr__(self, name):
+        return getattr(self.costs, name)
+
+
+def forward_costs(src: Path, ledger, work: Path, prefix: str) -> int:
+    """Rows of another StageLedger file not yet copied into the run's ledger (a marker in `work` counts them, so a
+    rerun copies only new rows). Returns how many were copied."""
+    if ledger is None or not src.exists():
+        return 0
+    rows = [json.loads(x) for x in src.read_text(errors="replace").splitlines() if x.strip().startswith("{")]
+    mark = work / f"forwarded_{prefix.replace('.', '_')}.json"
+    done = json.loads(mark.read_text()).get("n", 0) if mark.exists() else 0
+    for r in rows[done:]:
+        ledger.log(agent=f"{prefix}.{r.get('agent', 'unknown')}", model=r.get("model"), usd=float(r.get("usd") or 0))
+    atomic_write_text(mark, json.dumps({"n": len(rows)}))
+    return len(rows) - done
 
 
 class Backend(Stage):

@@ -17,7 +17,7 @@ from studio.llm import FakeLLM
 from studio.script_engine import pairs as P
 from studio.script_engine.angle import AngleStage
 from studio.script_engine.author import ScriptConfig, ScriptStage, tally, won
-from studio.script_engine.engine import BudgetExceeded
+from studio.script_engine.errors import BudgetExceeded
 from studio.script_engine.runtime import (Checkpoint, FakeSearch, RecordingLLM, RecordingSearch, ReplayLLM, Roles,
                                           StageLedger)
 from studio.verified_data import DataPoint
@@ -482,7 +482,7 @@ def test_cli_parses_subcommands_and_legacy_form():
     a = parse(["--dossier", "d.md", "--out", "o"])
     assert a.cmd == "script" and not a.committee and str(a.dossier) == "d.md"
     a = parse(["script", "--committee", "--dossier", "d.md", "--out", "o"])
-    assert a.committee
+    assert a.committee  # parsed, then refused by cmd_script: the committee was removed
     a = parse(["run", "--topic", "t", "--out", "o", "--budget", "3", "--caps", "angle=0.4"])
     assert a.cmd == "run" and a.budget == 3.0
 

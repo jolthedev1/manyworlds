@@ -1,4 +1,8 @@
-# Script Engine v2: the writers' room (now behind `--committee`)
+# Script Engine v2: the writers' room (REMOVED)
+
+> **Removed in 2026-12** (docs/audit/INTEGRITY_2026-12.md): `studio/script_engine/engine.py` and `voice.py` are
+> gone and `--committee` stops with a message. The orchestrator writes with Story Engine v4 (docs/STORY_ENGINE.md).
+> This page is kept as the record of what was tried.
 
 > **Not the default any more.** This committee lost its blind tests 0–3 twice against the single-author process
 > used by hand for ep01 v3 and ep02. The default script path is now the pipeline in

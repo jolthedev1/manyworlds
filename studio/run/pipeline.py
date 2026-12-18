@@ -6,9 +6,10 @@ contract stubs for the ones still being built.
 | stage     | today                                                         | contract (output)  |
 |-----------|---------------------------------------------------------------|--------------------|
 | angle     | script_engine.angle.AngleStage (or a brief in the overrides)   | AngleOut           |
-| story     | v4 Story Engine (studio.story.engine.run_story) when present, | StoryOut           |
-|           | else script_engine.author.ScriptStage                         |                    |
-| factcheck | factcheck.run_gate; blockers are SENT BACK to story           | FactGateOut        |
+| story     | Story Engine v4 via run.story_v4.run_story (the default);     | StoryOut           |
+|           | script_engine.author.ScriptStage only with engine=script_engine|                    |
+| factcheck | the v4 engine's in-run gate for that exact text, else          | FactGateOut        |
+|           | factcheck.run_gate; blockers are SENT BACK to story           |                    |
 | tts       | agents.voice.run_voice over the locked script                 | VoiceOut           |
 | sourcing  | sourcing.real_library.RealLibraryStage (needs from overrides) | SourcingOut        |
 | diagram   | diagrams.draft_spec from the beat sheet, or a given spec      | DiagramOut         |
@@ -32,8 +33,9 @@ from pathlib import Path
 
 from .contracts import (BLOCKED, BUDGET_EXHAUSTED, NEEDS_REPAIR, READY, AngleOut, DiagramOut, FactGateOut, PackageOut,
                         PlanOut, QCOut, RenderOut, SendBack, ShotPlanOut, SourcingOut, StoryOut, VoiceOut)
+from ..cache import content_key
 from .orchestrator import DAG
-from .stage import NotBuilt, Stage, StageContext, StageFailed
+from .stage import Stage, StageContext, StageFailed
 
 
 def _script_engine(ctx: StageContext):
@@ -66,8 +68,7 @@ class Angle(Stage):
         roles, llm, search = _script_engine(ctx)
         d = AngleStage(llm, search, roles, ctx.ledger, ctx.work).run(ctx.topic)
         f = ctx.work / "angle.json"
-        if not f.exists():
-            f.write_text(d.model_dump_json(indent=1))
+        f.write_text(d.model_dump_json(indent=1))  # always this run's decision, never a stale one
         return AngleOut(topic=ctx.topic, angle_id=d.chosen.id, title=d.chosen.title, brief=decision_brief(d),
                         decision=ctx.artifact(f))
 
@@ -75,47 +76,57 @@ class Angle(Stage):
 # ---------------------------------------------------------------- story
 
 class Story(Stage):
-    """The v4 Story Engine's interface (built in studio/story/): a module `studio.story.engine` exposing
+    """The script writer. The default (and `engine: story_v4`, aliases v4 / auto / story) is Story Engine v4 through
+    run.story_v4.run_story. `engine: script_engine` (alias legacy) is the earlier single-author loop, kept for runs
+    and fixtures made with it; choosing it is recorded as a note.
 
-        run_story(topic: str, brief: str, out: Path, ledger: StageLedger, *, notes: list[str]) -> dict
-          {"status": READY | NEEDS_REPAIR | ..., "reasons": [...], "title": str,
-           "script": Path (final.txt), "display": Path | None, "directed": Path (DirectedScriptV4 JSON) | None,
-           "facts": Path | None, "beats": Path | None}
-
-    engine = "v4" requires it, "script_engine" uses the single-author loop, "auto" (default) prefers v4."""
+    Nothing falls back silently: if the v4 engine cannot be loaded, the stage stops BLOCKED, unless the overrides
+    name a fallback (`fallback: script_engine`) AND allow it (`allow_fallback: true`, or the run's
+    `allow_fallbacks`); an allowed fallback is recorded in StoryOut.fallbacks, events.jsonl and status.json."""
     name = "story"
-    version = "1"
+    version = "2"
     needs = {"angle": AngleOut}
     output = StoryOut
     paid = True
-    contract = "brief -> narration (final.txt) + DirectedScriptV4 + facts + beat sheet"
+    contract = "brief (+ facts) -> narration (final.txt) + DirectedScriptV4 + facts + beat sheet + in-run fact gate"
+
+    state_overrides = frozenset({"champions", "qual_cache"})  # the engine updates these registries itself
+    ENGINES = {"story_v4": "story_v4", "v4": "story_v4", "auto": "story_v4", "story": "story_v4",
+               "script_engine": "script_engine", "legacy": "script_engine"}
+
+    # every environment setting that changes what the engines write (providers, mode, each role's model)
+    ENV = ("STUDIO_STORY_LLM", "STUDIO_STORY_MODE", "STUDIO_STORY_MODEL_", "STUDIO_STORY_CHAMPIONS",
+           "STUDIO_STORY_QUAL_CACHE", "STUDIO_PIPELINE_LLM", "STUDIO_PIPELINE_SEARCH", "STUDIO_PIPELINE_MODEL_")
 
     def config(self):
-        return {"pipeline_llm": os.environ.get("STUDIO_PIPELINE_LLM", "openrouter")}
+        return {k: v for k, v in sorted(os.environ.items()) if k.startswith(self.ENV)}
 
     def run(self, ctx):
         angle: AngleOut = ctx.inputs["angle"]
-        engine = ctx.overrides.get("engine", "auto")
-        v4 = None
-        if engine in ("auto", "v4"):
+        asked = str(ctx.overrides.get("engine") or "story_v4")
+        engine = self.ENGINES.get(asked)
+        if engine is None:
+            raise StageFailed(f"story: unknown engine {asked!r} (one of {', '.join(sorted(self.ENGINES))})")
+        if engine == "story_v4":
             try:
-                from ..story import engine as v4mod  # type: ignore[attr-defined]
-                v4 = getattr(v4mod, "run_story", None)
-            except ImportError:
-                v4 = None
-            if v4 is None and engine == "v4":
-                raise NotBuilt("story: the v4 Story Engine has no studio.story.engine.run_story yet "
-                               "(engine=script_engine runs the single-author loop)")
-        notes = [f"[{i.check}] {i.message}" for i in ctx.issues]
-        if v4 is not None:
-            r = v4(angle.topic, angle.brief, ctx.work, ctx.ledger, notes=notes)
-            return StoryOut(engine="story_v4", status=r.get("status", READY), reasons=r.get("reasons", []),
-                            title=r.get("title", angle.title), script=ctx.artifact(r["script"]),
-                            display=ctx.artifact(r["display"]) if r.get("display") else None,
-                            directed=ctx.artifact(r["directed"]) if r.get("directed") else None,
-                            facts=ctx.artifact(r["facts"]) if r.get("facts") else None,
-                            beats=ctx.artifact(r["beats"]) if r.get("beats") else None,
-                            words=len(Path(r["script"]).read_text().split()))
+                from .story_v4 import run_story
+            except ImportError as e:
+                fb = ctx.overrides.get("fallback")
+                why = f"the v4 Story Engine could not be loaded ({type(e).__name__}: {str(e)[:200]})"
+                if fb != "script_engine" or not ctx.fallback_allowed():
+                    raise StageFailed(f"story: {why}; no fallback allowed (stages.story.fallback: script_engine "
+                                      "with allow_fallback: true runs the single-author loop instead)") from e
+                ctx.record("fallback", detail=why, to="script_engine")
+                out = self.script_engine(ctx, angle)
+                out.fallbacks.append(f"{why}: the script was written by script_engine instead")
+                return out
+            return run_story(ctx, angle)
+        out = self.script_engine(ctx, angle)
+        out.notes.append("engine=script_engine was chosen by the overrides (the default is story_v4)")
+        return out
+
+    @staticmethod
+    def script_engine(ctx, angle: AngleOut) -> StoryOut:
         from ..script_engine.__main__ import load_facts
         from ..script_engine.author import ScriptConfig, ScriptStage
         roles, llm, search = _script_engine(ctx)
@@ -151,12 +162,24 @@ def _placeholder(d: Path) -> Path:
 
 class FactGate(Stage):
     """Every claim, number and quote against its evidence. Blockers go back to the story stage (with the
-    claim and the fix) instead of ending the run: the orchestrator reruns the story with them attached."""
+    claim and the fix) instead of ending the run: the orchestrator reruns the story with them attached.
+
+    A v4 story arrives with the engine's own run of this same gate (studio.factcheck) bound to the sha of its
+    final.txt: accepted for that exact text (the gate is paid once), its blockers sent back. Otherwise the gate
+    runs here, in a directory keyed by the script, display and facts it checks (the gate's checkpoints are named,
+    not keyed: a rerun on new text in the same directory would replay the old text's claims and verdicts). A gate
+    that changes the narration of a directed (v4) script sends the change back to the story stage rather than
+    letting the voice record text the DirectedScriptV4 does not hold."""
     name = "factcheck"
+    version = "2"
     needs = {"story": StoryOut}
     output = FactGateOut
     paid = True
     contract = "script + facts -> LOCKED script (claims verified) or blockers routed to story"
+
+    def config(self):
+        return {k: v for k, v in sorted(os.environ.items()) if k.startswith(("STUDIO_PIPELINE_LLM", "STUDIO_PIPELINE_SEARCH",
+                                                                                 "STUDIO_PIPELINE_MODEL_"))}
 
     def run(self, ctx):
         skip = ctx.overrides.get("skip")
@@ -167,18 +190,52 @@ class FactGate(Stage):
                                   "--skip-factcheck 'layout test, not for publishing'")
             return FactGateOut(locked=False, skipped=skip.strip(),
                                notes=[f"UNCHECKED: the fact gate was skipped by a dev override ({skip.strip()})"])
-        from ..factcheck.__main__ import run_gate
         story: StoryOut = ctx.inputs["story"]
+        if story.gate is not None:
+            g = json.loads(ctx.path(story.gate).read_text())
+            if g.get("script_sha") != story.script.sha256:
+                ctx.say("[factcheck] the story's in-run gate result is for other text; running the gate here")
+            elif g.get("status") == "LOCKED":
+                return FactGateOut(locked=True, counts=dict(g.get("counts") or {}), report=story.gate,
+                                   script=story.script, by="story_v4", fallbacks=degraded(g.get("notes") or []),
+                                   notes=["locked by the story engine's in-run fact gate (studio.factcheck) on this "
+                                          "exact final.txt"] + [f"fact patch: {x}" for x in g.get("patch_log", [])][:20]
+                                   + [f"gate: {n}" for n in g.get("notes") or []][:20])
+            elif g.get("blockers"):
+                return FactGateOut(locked=False, report=story.gate, by="story_v4", counts=dict(g.get("counts") or {}),
+                                   issues=[SendBack(check="factcheck", severity="blocker", message=str(b)[:500],
+                                                    send_back_to="story") for b in g["blockers"]])
+        from ..factcheck.__main__ import run_gate
+        from ..cache import file_sha
         roles, llm, search = _script_engine(ctx)
-        rep = run_gate(ctx.work, ctx.ledger, roles, llm, search, script=ctx.path(story.script),
-                       display=ctx.path(story.display), facts=ctx.path(story.facts))
-        final = ctx.work / "final.txt"
-        report = next((p for p in (ctx.work / "factcheck.md", ctx.work / "factcheck.json") if p.exists()), None)
-        out = FactGateOut(locked=bool(rep.locked), counts=dict(rep.counts or {}),
-                          report=ctx.artifact(report) if report else None)
+        sp, dp, fp = ctx.path(story.script), ctx.path(story.display), ctx.path(story.facts)
+        gdir = ctx.work / ("gate_" + content_key("gate", file_sha(sp), file_sha(dp) if dp else "",
+                                                 file_sha(fp) if fp else "")[:12])
+        gdir.mkdir(parents=True, exist_ok=True)
+        rep = run_gate(gdir, ctx.ledger, roles, llm, search, script=sp, display=dp, facts=fp)
+        final = gdir / "final.txt"
+        report = next((p for p in (gdir / "factcheck.md", gdir / "factcheck.json") if p.exists()), None)
+        out = FactGateOut(locked=bool(rep.locked), counts=dict(rep.counts or {}), by="factcheck",
+                          report=ctx.artifact(report) if report else None,
+                          notes=[f"gate: {n}" for n in (getattr(rep, "notes", None) or [])][:20])
         if rep.locked:
-            if final.exists():
-                out.notes.append("final.txt is the locked script")
+            out.fallbacks = degraded(getattr(rep, "notes", None) or [])
+        if rep.locked:
+            locked = final if final.exists() else sp
+            if story.directed is not None:
+                from .story_v4 import directed_text, same_text
+                if not same_text(locked.read_text(), directed_text(ctx.path(story.directed))):
+                    # the directed script is the one source of the narration: the story engine writes the fix in
+                    out.locked = False
+                    out.issues = [SendBack(check="factcheck", severity="blocker", send_back_to="story",
+                                           message=(f"the fact gate changed \"{e.get('spoken_before', '')}\" to "
+                                                    f"\"{e.get('spoken_after', '')}\" ({e.get('why', '')})")[:500])
+                                  for e in (rep.edits or [])[:12] if isinstance(e, dict) and e.get("applied")] or [
+                        SendBack(check="factcheck", severity="blocker", send_back_to="story",
+                                 message="the fact gate changed the narration of the directed script")]
+                    return out
+            out.script = ctx.artifact(locked)
+            out.notes.append(f"{locked.name} is the locked script")
             return out
         if rep.blockers:  # claims the script must change: the story stage owns the fix
             out.issues = [SendBack(check="factcheck", severity="blocker", message=str(b)[:500], send_back_to="story")
@@ -187,6 +244,15 @@ class FactGate(Stage):
         out.status = rep.status if rep.status in (BLOCKED, NEEDS_REPAIR, BUDGET_EXHAUSTED) else BLOCKED
         out.reasons = list(rep.blockers) + list(rep.incomplete)
         return out
+
+
+# The gate's degraded paths (studio/factcheck/gate.py): it still LOCKs, on a far weaker check. A lock on one of
+# them is a fallback (loud, and BLOCKED unless allowed), not a pass.
+DEGRADED = ("claim extraction failed", "evidence judge skipped")
+
+
+def degraded(notes: list[str]) -> list[str]:
+    return [f"the fact gate locked on a degraded check: {n}" for n in notes if any(d in n for d in DEGRADED)]
 
 
 # ---------------------------------------------------------------- voice
@@ -226,8 +292,13 @@ def directed_v4_to_directed(raw: dict, video_id: str, voice_id: str = ""):
 class Voice(Stage):
     """The narration is recorded from the script the fact gate locked. The gate is a `needs` (not a `wants`): a
     run to package can never leave it out; a dev run skips it only by the explicit `stages.factcheck.skip`
-    override, which marks the run and its package UNCHECKED."""
+    override, which marks the run and its package UNCHECKED.
+
+    A v4 story is voiced from its DirectedScriptV4 (delivery per sentence) only when that script says exactly
+    what the gate locked; otherwise the stage stops (the gate sends such a change back to the story, so this is a
+    contract breach, not a case to paper over). TTS spend is logged to the run's ledger (stage `tts`)."""
     name = "tts"
+    version = "2"
     needs = {"story": StoryOut, "factcheck": FactGateOut}
     output = VoiceOut
     paid = True
@@ -235,21 +306,33 @@ class Voice(Stage):
 
     def config(self):
         return {"tts": os.environ.get("STUDIO_TTS") or ("fish" if os.environ.get("FISH_API_KEY") else "espeak"),
-                "aligner": os.environ.get("STUDIO_ALIGNER", "provider")}
+                "aligner": os.environ.get("STUDIO_ALIGNER", "provider"),
+                "voice_id": os.environ.get("FISH_VOICE_ID", ""), "model": os.environ.get("FISH_MODEL", "")}
 
     def run(self, ctx):
         from ..agents.voice import run_voice
         from ..providers import tts_provider
         story: StoryOut = ctx.inputs["story"]
         gate: FactGateOut | None = ctx.input("factcheck")
-        locked = ctx.run_dir / "stages" / "factcheck" / "work" / "final.txt"
         vid = ctx.run_dir.name
+        if gate is not None and gate.locked and gate.script is not None:
+            locked = ctx.path(gate.script)
+        elif gate is not None and gate.locked:  # a FactGateOut saved before `script` existed (migration)
+            old = ctx.run_dir / "stages" / "factcheck" / "work" / "final.txt"
+            locked = old if old.exists() else ctx.path(story.script)
+        else:
+            locked = ctx.path(story.script)  # the dev skip: the run is marked UNCHECKED
         if story.directed is not None:
+            from .story_v4 import directed_text, same_text
+            if not same_text(locked.read_text(), directed_text(ctx.path(story.directed))):
+                raise StageFailed("tts: the directed script does not say what the fact gate locked; the story stage "
+                                  "must write the gate's fixes into it (rerun --from story)")
             ds = directed_v4_to_directed(json.loads(ctx.path(story.directed).read_text()), vid)
         else:
-            text = (locked if gate and gate.locked and locked.exists() else ctx.path(story.script)).read_text()
-            ds = script_to_directed(text, story.title, vid)
+            ds = script_to_directed(locked.read_text(), story.title, vid)
         res = run_voice(ds, tts_provider(), ctx.work)
+        if res.cost_usd and ctx.ledger is not None:
+            ctx.ledger.log(agent="tts.narration", provider=os.environ.get("STUDIO_TTS", ""), usd=float(res.cost_usd))
         words = ctx.work / "words.json"
         words.write_text(res.alignment.model_dump_json(indent=1))
         out = VoiceOut(vo=ctx.artifact(ctx.work / "vo.wav"), words=ctx.artifact(words), duration=res.alignment.duration)
@@ -327,15 +410,24 @@ class Diagram(Stage):
         from ..diagrams import draft_spec
         from ..llm import OpenRouterLLM
         beats_md = ctx.path(story.beats).read_text() + _issue_notes(ctx)
-        raw = ctx.work / "draft_raw.json"
+        # the saved draft resumes only the same beat sheet: a new story never repairs the old story's diagram
+        raw = ctx.work / f"draft_raw_{content_key('diagram', beats_md)[:12]}.json"
         resume = json.loads(raw.read_text()) if raw.exists() else None
         spec, problems, meta = draft_spec(beats_md, llm=OpenRouterLLM(costs=ctx.ledger), resume=resume,
                                           budget_usd=float(ctx.overrides.get("budget_usd", 0.25)))
+        # draft_spec sends its requests itself (llm._send), past the client's cost log: its spend is logged here
+        if meta.get("usd") and ctx.ledger is not None:
+            ctx.ledger.log(agent="diagram.draft", model=meta.get("model"), usd=float(meta["usd"]),
+                           input_tokens=meta.get("input_tokens"), output_tokens=meta.get("output_tokens"))
         if meta.get("raw") is not None:
             raw.write_text(json.dumps(meta["raw"], indent=1))
         if spec is None:
             return DiagramOut(status=NEEDS_REPAIR, reasons=["diagram draft did not validate"] + problems[:10],
                               problems=problems)
+        if problems:  # a spec that breaks the layout rules crashes the shot planner three stages later
+            return DiagramOut(status=NEEDS_REPAIR, problems=problems,
+                              reasons=["the drafted diagram breaks the layout rules (rerun --from diagram, or provide "
+                                       "a spec / an empty diagram)"] + problems[:10])
         dst = ctx.work / "spec.json"
         dst.write_text(spec.model_dump_json(by_alias=True, exclude_none=True, indent=1))
         return DiagramOut(spec=ctx.artifact(dst), problems=problems)
@@ -388,9 +480,20 @@ class Render(Stage):
         from .segments import SEGMENT_VERSION, bundle_hash
         return {"bundle": bundle_hash(), "segment_version": SEGMENT_VERSION}
 
+    def key_extra(self, inputs, run_dir):
+        """The media the plan puts on screen: PlanOut names the public dir but not its files, so a re-sourced
+        picture under the same name would otherwise reuse the old video."""
+        plan = inputs.get("plan")
+        if plan is None:
+            return {}
+        return {"media": plan_media_shas(plan.render_plan.resolve(run_dir), Path(plan.public_dir))}
+
     def run(self, ctx):
         from .segments import render_segmented
         plan: PlanOut = ctx.inputs["plan"]
+        _, missing = plan_media(ctx.path(plan.render_plan), Path(plan.public_dir))
+        if missing:  # a frame with a hole in it is never rendered
+            raise StageFailed(f"render: the plan names media missing from its public dir: {missing[:10]}")
         out = ctx.work / "video.mp4"
         fps = int(json.loads(ctx.path(plan.render_plan).read_text())["fps"])
         # a QC join finding (seam_join) re-renders the segments around the bad frame instead of reusing them
@@ -472,6 +575,11 @@ class Package(Stage):
     contract = "the publish folder: MP4, SRT, credits, QC report, description with chapters (thumbnail: next)"
 
     def run(self, ctx):
+        plan_in: PlanOut | None = ctx.input("plan")
+        if plan_in is not None:
+            bad = rights_problems(ctx, plan_in, ctx.input("tts"), ctx.input("sourcing"))
+            if bad:  # nothing is packaged for publishing with an unlicensed asset in it
+                return PackageOut(status=NEEDS_REPAIR, dir="", reasons=["rights: " + b for b in bad[:20]])
         d = ctx.run_dir / "package"
         d.mkdir(parents=True, exist_ok=True)
         rid = ctx.run_dir.name
@@ -514,6 +622,62 @@ class Package(Stage):
         (d / "description.md").write_text("\n".join(desc) + "\n")
         files.append(d / "description.md")
         return PackageOut(dir=str(d.relative_to(ctx.run_dir)), files=[ctx.artifact(f) for f in files], notes=notes)
+
+
+# ---------------------------------------------------------------- media and rights (render, package)
+
+MEDIA_REF = re.compile(r'"((?:[\w.-]+/)*[\w.-]+\.(?:jpe?g|png|webp|gif|svg|mp4|mov|webm|wav|mp3|m4a|aac|flac))"', re.I)
+
+
+def plan_media(plan_json: Path, public: Path) -> tuple[list[str], list[str]]:
+    """(present, missing): the media files the render plan names, relative to its public dir (fonts aside)."""
+    refs = sorted({r for r in MEDIA_REF.findall(Path(plan_json).read_text()) if not r.startswith(("fonts/", "http"))})
+    present = [r for r in refs if (public / r).is_file()]
+    return present, [r for r in refs if r not in present]
+
+
+def plan_media_shas(plan_json: Path, public: Path) -> dict[str, str]:
+    from ..cache import file_sha
+    present, missing = plan_media(plan_json, public)
+    return {**{r: file_sha(public / r) for r in present}, **{r: "missing" for r in missing}}
+
+
+def rights_problems(ctx, plan: PlanOut, voice: VoiceOut | None, src: SourcingOut | None) -> list[str]:
+    """Every picture, clip or music take the cut uses needs a rights-ledger entry: the sourcing ledger
+    (license_status confirmed), the score's ledger, or a ledger JSON the overrides name (`ledgers`). The run's own
+    narration needs none."""
+    from ..schemas.ledger import LedgerEntry
+    plan_json = ctx.path(plan.render_plan)
+    used, _ = plan_media(plan_json, Path(plan.public_dir))
+    ok: set[str] = set()
+    problems: list[str] = []
+    entries: list[LedgerEntry] = []
+    if src is not None and src.ledger is not None:
+        entries += [LedgerEntry.model_validate(e) for e in json.loads(ctx.path(src.ledger).read_text())]
+    for f in ctx.overrides.get("ledgers") or []:
+        entries += [LedgerEntry.model_validate(e) for e in json.loads(Path(f).read_text())]
+    for e in entries:
+        if e.license_status in (None, "confirmed"):
+            ok.add(Path(e.asset_uri).name)
+        else:
+            problems.append(f"{Path(e.asset_uri).name}: licence is {e.license_status!r}, not confirmed")
+    music = False
+    db = plan_json.parent / "score" / "ledger.db"
+    if db.exists():
+        from ..db import connect
+        from ..ledger import RightsLedger
+        vid = json.loads(plan_json.read_text()).get("video_id", "")
+        takes = {Path(e.asset_uri).name for e in RightsLedger(connect(db)).for_video(vid)}
+        ok |= takes
+        music = bool(takes)
+    narration = {Path(voice.vo.path).name} if voice else set()
+    for r in used:
+        name = Path(r).name
+        if name in narration or (name == "mix.wav" and (music or not db.exists())):
+            continue  # the run's own voice; the mix of it with ledgered takes
+        if name not in ok:
+            problems.append(f"{r}: on screen or on the soundtrack with no rights-ledger entry")
+    return problems
 
 
 def fact_gate_state(gate: FactGateOut | None) -> dict:

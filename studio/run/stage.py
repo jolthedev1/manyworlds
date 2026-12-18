@@ -49,6 +49,16 @@ class StageContext:
     topic: str = ""
     ledger: Any = None
     say: Any = print
+    event: Any = None  # event(name, **fields): appends to the run's events.jsonl (the orchestrator sets it)
+    allow_fallbacks: bool = False  # the run's `allow_fallbacks` (a stage's own `allow_fallback` is in overrides)
+
+    def record(self, name: str, **fields) -> None:
+        if self.event is not None:
+            self.event(name, stage=self.stage, **fields)
+
+    def fallback_allowed(self) -> bool:
+        """A stage may take a path other than the one it was asked for only when the overrides say so."""
+        return bool(self.overrides.get("allow_fallback") or self.allow_fallbacks)
 
     def artifact(self, path: Path | str) -> Artifact:
         return Artifact.of(Path(path), self.run_dir)
@@ -73,9 +83,17 @@ class Stage:
     output: ClassVar[type[StageOutput]] = StageOutput
     paid: ClassVar[bool] = False
     contract: ClassVar[str] = ""  # one line, shown when the stage is a stub
+    # override keys that name files the stage WRITES (a registry, a cache), not inputs: left out of its key, or
+    # the stage's own write would change its key and make every resume pay again
+    state_overrides: ClassVar[frozenset[str]] = frozenset()
 
     def config(self) -> dict:
         """Settings (env, models, versions of external tools) that change the output for the same inputs."""
+        return {}
+
+    def key_extra(self, inputs: dict[str, StageOutput], run_dir: Path) -> dict:
+        """Inputs the stage reads that its upstream outputs do not carry (files under a directory an output only
+        names, say): their content enters the stage's key, so a change to them reruns it."""
         return {}
 
     def run(self, ctx: StageContext) -> StageOutput:
