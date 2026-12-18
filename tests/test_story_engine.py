@@ -1071,3 +1071,15 @@ def test_checkpoint_tags_follow_content():
     from studio.story.pipeline import StoryEngine
     assert StoryEngine.tag("a", "notes 1") != StoryEngine.tag("a", "notes 2")
     assert StoryEngine.tag("a", "b") == StoryEngine.tag("a", "b")
+
+
+def test_embargo_clock_scales_with_a_shorter_script():
+    from types import SimpleNamespace as NS
+    from studio.story.checks import Report, check_embargo
+    em = NS(not_before_s=600.0, anchor_terms=["determines"], what="paragraph 12")
+    arch = NS(embargo=[em], target_words=2325)  # a 15-minute design
+    sents = [NS(vo="filler", t_start=float(t), id=f"s{t}") for t in range(0, 600, 30)]
+    sents[17] = NS(vo="American determines it", t_start=510.0, id="s510")  # 8:30 of a 10-minute cut
+    R = Report()
+    check_embargo(NS(sentences=sents, embargo=[]), arch, None, R)
+    assert not R.problems  # 600 s scaled to the cut (~6:20) is already past by 8:30

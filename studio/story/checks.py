@@ -313,13 +313,22 @@ def check_plants(s: DirectedScriptV4, arch: Architecture | None, cfg: CheckConfi
 
 def check_embargo(s: DirectedScriptV4, arch: Architecture | None, cfg: CheckConfig, R: Report) -> None:
     R.ran.append("embargo")
+    # embargo times are set for the design's length; a script cut shorter keeps each reveal at the same point in
+    # the story, so the clock scales with it (a cut must never read as "revealing early")
+    scale = 1.0
+    if arch and getattr(arch, "target_words", 0) and s.sentences:
+        designed = arch.target_words / 155 * 60  # the house read, 155 wpm
+        actual = max(x.t_start for x in s.sentences)
+        if designed > 0 and actual > 0:
+            scale = min(1.0, actual / designed)
     for em in (arch.embargo if arch else s.embargo):
+        limit = em.not_before_s * scale
         for x in s.sentences:
-            if x.t_start >= em.not_before_s:
+            if x.t_start >= limit:
                 break
             hit = [t for t in em.anchor_terms if t.strip() and has_topic(x.vo, t)]
             if hit:
-                R.problems.append(Problem("embargo", f"says '{hit[0]}' before {K.T.mmss(em.not_before_s)} "
+                R.problems.append(Problem("embargo", f"says '{hit[0]}' before {K.T.mmss(limit)} "
                                                      f"(embargoed: {em.what[:80]})", x.id, x.t_start))
                 break
 

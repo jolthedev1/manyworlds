@@ -47,7 +47,7 @@ from .facts import FactSheet, check_rules, compile_rules
 from .models import MODES, Mode, StoryRoles, family, pass_estimate
 
 # checks that stand in for attention rather than measure it: their failures become advice, never must-fix notes
-PROXY_CHECKS = frozenset({"loops", "plants", "numbers", "scenes", "lint", "visual"})
+PROXY_CHECKS = frozenset({"loops", "plants", "embargo", "numbers", "scenes", "lint", "visual"})
 from .schemas import (Architecture, AuthorScript, DirectedScriptV4, RuleList, SentenceEdit, SentenceEdits,
                       SequenceDraft, StoryMaterial)
 
