@@ -195,3 +195,25 @@ def test_a_state_that_adds_nothing_does_not_crash_the_mechanism_pass(tmp_path):
     ev = {u.intent.mechanism.state: u.intent.mechanism for u in units if u.intent.mechanism}
     assert "S2" in ev and ev["S2"].element == "bank"           # the state's accent
     assert "S3" in ev and ev["S3"].element == ""               # neither: no element, no crash
+
+
+def test_a_picture_naming_another_company_is_ruled_out(tmp_path):
+    """The worlds-slice review: "a United bankruptcy" was illustrated with a "Goldman Sachs HQ, 2024" photo. A
+    picture that names one company may not illustrate a line naming another unless a fact of the line's paragraph
+    links them; a picture naming the line's own company, or nobody, stays."""
+    from studio.planner.model import Asset
+    inp = episode(tmp_path)
+    inp.assets.append(Asset(id="p_hq", kind="photo", file=tmp_path / "hq.jpg", text="Goldman Sachs HQ, 2024",
+                            credit="Test", year=2024, width=1920, height=1080))
+    units = make_units(inp)
+    extract(inp, units)
+    P = Planner(inp, units, R, beam=1)
+    at = lambda s: next(u for u in units if s in u.display)  # noqa: E731
+    offered = lambda u, aid: any(c.asset == f"photo:{aid}" for c in P.static[u.idx])  # noqa: E731
+    bankrupt = at("a United bankruptcy")
+    assert not offered(bankrupt, "p_hq") and not offered(bankrupt, "p_goldman")
+    assert "goldman" in P.M.entity_conflict(bankrupt, next(a for a in inp.assets if a.id == "p_hq"))
+    lend = at("Goldman Sachs, Morgan Stanley and Barclays")
+    assert P.M.entity_conflict(lend, next(a for a in inp.assets if a.id == "p_hq")) == ""
+    assert P.M.entity_conflict(bankrupt, next(a for a in inp.assets if a.id == "p_parked")) == ""   # United's own
+    assert P.M.entity_conflict(bankrupt, next(a for a in inp.assets if a.id == "p_cabin")) == ""    # names nobody

@@ -1,9 +1,31 @@
 {
  "suite": "plan",
  "cases": {
+  "picture_entities": {
+   "wrong_offered": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "right_ruled_out": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "pairs_unplaced": {
+    "value": 0.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "pairs": {
+    "value": 14.0,
+    "better": "equal",
+    "tol": 0
+   }
+  },
   "planner_ep01": {
    "lint_blocking": {
-    "value": 2.0,
+    "value": 1.0,
     "better": "lower",
     "tol": 0
    },
@@ -13,12 +35,12 @@
     "tol": 2
    },
    "relaxed_constraints": {
-    "value": 1.0,
+    "value": 3.0,
     "better": "lower",
     "tol": 1
    },
    "sendbacks": {
-    "value": 4.0,
+    "value": 5.0,
     "better": "lower",
     "tol": 0
    },
@@ -33,17 +55,17 @@
     "tol": 0.03
    },
    "family_share_max": {
-    "value": 0.335,
+    "value": 0.33,
     "better": "lower",
     "tol": 0.03
    },
    "designed_camera_share": {
-    "value": 0.969,
+    "value": 0.968,
     "better": "higher",
     "tol": 0.05
    },
    "real_picture_share": {
-    "value": 0.318,
+    "value": 0.331,
     "better": "higher",
     "tol": 0.03
    },

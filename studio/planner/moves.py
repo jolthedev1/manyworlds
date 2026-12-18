@@ -137,10 +137,70 @@ def _count_word(w: str) -> int | None:
     return int(w) if w.isdigit() else _NUMW.get(w)
 
 
+# ---------------------------------------------------------------- named entities (picture <-> line)
+
+# Capitalised words that do not name anyone: sentence furniture, calendar words, and the generic halves of names
+# ("United Airlines" and "Delta Air Lines" are told apart by United / Delta, not by Airlines).
+NOT_NAMES = {"the", "a", "an", "and", "but", "or", "so", "in", "on", "at", "of", "for", "to", "by", "with", "from",
+             "i", "it", "its", "this", "that", "these", "those", "he", "she", "they", "we", "you", "his", "her",
+             "their", "our", "your", "if", "when", "then", "now", "no", "not", "yes", "one", "two", "three",
+             "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+             "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+             "airlines", "airline", "air", "lines", "bank", "banks", "inc", "corp", "corporation", "company", "co",
+             "group", "holdings", "hq", "headquarters", "building", "tower", "plc", "llc", "ltd", "file", "photo",
+             "image", "street", "avenue", "city", "state", "states", "united states", "us", "usa", "u.s."}
+_TOK = re.compile(r"[A-Za-z][A-Za-z.&'’-]*")
+# Places do not decide a mismatch (a harbour in the Caymans may illustrate a line about the lenders' company there):
+# the named-entity rule is about who (a company, a person). A capitalised run after in/at/near/from is a place, and so
+# are these.
+PLACES = {"new", "york", "chicago", "hare", "o'hare", "washington", "london", "hawaii", "california", "texas", "florida",
+          "delaware", "cayman", "caymans", "islands", "island", "georgetown", "denver", "houston", "newark", "atlanta",
+          "dallas", "san", "francisco", "los", "angeles", "boston", "seattle", "america", "europe", "asia", "paris",
+          "tokyo", "desert", "mojave", "arizona", "virginia"}
+
+
+def _places(text: str) -> set[str]:
+    out = {m.lower() for m in re.findall(r"\b(?:in|at|near|from|over)\s+((?:[A-Z][\w'’-]*\s*)+)", text or "")
+           for m in m.split()}
+    return {re.sub(r"['’]s$", "", w).strip(".,") for w in out}
+
+
+def _name_tokens(text: str, proper: set[str] | None = None) -> set[str]:
+    """The proper-name tokens of `text` (lowercased, possessives cut): capitalised words not at a sentence start,
+    and a sentence-initial one when `proper` (the narration's own names) knows it or the next word is a name too."""
+    out: set[str] = set()
+    for sent in re.split(r"(?<=[.!?:;])\s+|\n+|\s+[-—–]\s+|[(\"“”]", text or ""):
+        toks = _TOK.findall(sent)
+        for k, t in enumerate(toks):
+            w = re.sub(r"['’]s$", "", t).strip(".'’-")
+            low = w.lower()
+            if not w or not w[0].isupper() or low in NOT_NAMES or len(low) < 3 or "'" in low or "’" in low:
+                continue
+            if k == 0:
+                nxt = toks[1] if len(toks) > 1 else ""
+                if not ((proper and low in proper) or (nxt[:1].isupper() and nxt.lower() not in NOT_NAMES)):
+                    continue
+            out.add(low)
+    return out
+
+
 class Matcher:
     """IDF-weighted overlap between a unit's words (and its paragraph's, at half weight) and an asset's text."""
 
     def __init__(self, inp: Inputs, units: list[Unit]):
+        # named entities: the narration's own proper names, the facts that link two names (a picture of one may
+        # illustrate a line about the other only through such a link)
+        script = " ".join(u.display for u in units)
+        lower_words = {w for w in re.findall(r"[a-z][a-z'’-]*", script) if w[0].islower()}
+        self.proper = {n for n in _name_tokens(script) if n not in lower_words}   # a name is never said lowercase
+        self._facts = [(f.para, " ".join([f.claim] + list(f.quotes)).lower()) for f in inp.facts]
+        self.unit_people = {u.idx: {t.lower() for e in u.intent.entities if e.kind == "person" for t in e.name.split()}
+                            for u in units}
+        self.unit_names = {u.idx: ((_name_tokens(u.display, self.proper) & self.proper) |
+                                   {t.lower() for e in u.intent.entities if e.kind != "place" for t in e.name.split()
+                                    if t.lower() not in NOT_NAMES}) - PLACES
+                           for u in units}
+        self.asset_names = {a.id: _name_tokens(a.text, self.proper) - PLACES - _places(a.text) for a in inp.assets}
         docs = [_bag(a.text) for a in inp.assets] + [_bag(u.text) for u in units]
         df = Counter(t for d in docs for t in set(d))
         n = len(docs)
@@ -151,6 +211,27 @@ class Matcher:
             para.setdefault(u.para, []).extend(_bag(u.text))
         self.para = {k: set(v) for k, v in para.items()}
         self.rel = None   # embed.Relevance, set by the planner when the model is available
+
+    def entity_conflict(self, u: Unit, a: Asset) -> str:
+        """'' when the picture may illustrate the line; else why not: the picture names someone (a company, a person,
+        a place) and the line names someone else, and no fact links the two. The link must be one the line's own
+        paragraph rests on (its facts): that Goldman lent to United somewhere in the film does not make a Goldman
+        HQ photo a picture of "a United bankruptcy". A person is linked through any fact (Kirby is United's chief
+        executive in every paragraph)."""
+        mine = self.unit_names.get(u.idx) or set()
+        theirs = self.asset_names.get(a.id) or set()
+        if not mine or not theirs or mine & theirs:
+            return ""
+        people = (self.unit_people.get(u.idx) or set()) | {t.lower() for p in a.people for t in p.split()}
+        anywhere = bool((mine | theirs) & people)
+        for para, text in self._facts:
+            if not (anywhere or para == u.para):
+                continue
+            if any(re.search(rf"\b{re.escape(x)}\b", text) for x in mine) and \
+                    any(re.search(rf"\b{re.escape(y)}\b", text) for y in theirs):
+                return ""
+        return (f"the picture names {', '.join(sorted(theirs))}; the line names {', '.join(sorted(mine))} "
+                "(no fact links them)")
 
     def score(self, u: Unit, a: Asset) -> tuple[float, list[str]]:
         own = set(_bag(u.text + " " + " ".join(e.name for e in u.intent.entities)))
@@ -635,6 +716,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     for a in inp.assets:
         if a.kind not in ("photo", "video"):
             continue
+        if M.entity_conflict(u, a):
+            continue   # a named-entity mismatch rules the picture out (no budget may force it)
         s, hit = M.score(u, a)
         base = s
         if a.kind == "video":

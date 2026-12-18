@@ -1,0 +1,23 @@
+{
+ "note": "Named-entity relevance on ep01 (planner_ep01 inputs) plus the picture from the v9.1/v9.2 worlds-slice review: a 'Goldman Sachs HQ, 2024' photo illustrated 'a United bankruptcy'. Each pair: a line (a substring of one unit's display text), a picture id, and whether the planner may offer that picture for that line. allowed=false pairs must not be candidates; allowed=true pairs must not be ruled out by the entity rule.",
+ "extra_assets": [
+  {"id": "p_goldman_hq", "kind": "photo", "file": "p_goldman_hq.jpg", "text": "Goldman Sachs HQ, 2024", "credit": "Test, CC BY",
+   "year": 2024, "width": 1920, "height": 1080}
+ ],
+ "pairs": [
+  {"line": "a United bankruptcy couldn't easily reach it", "picture": "p_goldman_hq", "allowed": false},
+  {"line": "And if United goes bankrupt", "picture": "p_goldman_hq", "allowed": false},
+  {"line": "And if United goes bankrupt", "picture": "p_goldman", "allowed": false},
+  {"line": "So why would Goldman Sachs lend billions", "picture": "p_chase", "allowed": false},
+  {"line": "So why would Goldman Sachs lend billions", "picture": "p_parked", "allowed": false},
+  {"line": "the bank behind it, Chase, buys miles", "picture": "p_goldman", "allowed": false},
+  {"line": "Goldman Sachs, Morgan Stanley and Barclays agreed to lend", "picture": "p_goldman_hq", "allowed": true},
+  {"line": "Goldman Sachs, Morgan Stanley and Barclays agreed to lend", "picture": "p_parked", "allowed": true},
+  {"line": "So why would Goldman Sachs lend billions", "picture": "p_goldman", "allowed": true},
+  {"line": "the bank behind it, Chase, buys miles", "picture": "p_chase", "allowed": true},
+  {"line": "Kirby found a way to buy time", "picture": "p_parked", "allowed": true},
+  {"line": "And if United goes bankrupt", "picture": "p_parked", "allowed": true},
+  {"line": "a United bankruptcy couldn't easily reach it", "picture": "p_787", "allowed": true},
+  {"line": "seventy eight percent fewer miles", "picture": "p_board", "allowed": true}
+ ]
+}

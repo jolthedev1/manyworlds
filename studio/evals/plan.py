@@ -6,6 +6,10 @@ Cases (inputs under fixtures/evals/plan/):
   frozen word timings and a frozen, file-less asset library. Scores the ShotPlan it makes: blocking lint findings,
   relaxed constraints, sourcing send-backs, move variety, family balance, camera design, the look system's range
   violations. This is the case that moves when the planner (or look.py, or variety.yaml) changes.
+- `picture_entities`: named-entity relevance of real pictures on hand-labelled (line, picture) pairs over the
+  planner_ep01 inputs, with the review's "Goldman Sachs HQ, 2024" photo that illustrated "a United bankruptcy". A
+  picture that names one company may not illustrate a line naming another unless a fact of the line's paragraph
+  links them.
 - `slice_v91_lint`: the plan lint on the frozen v9.1 render plan for ep01 3:20-4:50 (the slice the v8/v9/v9.1
   comparison used). Moves when the lint or the rules change, or when a new plan for the slice is scored with --plan.
 - `slice_v91_pixels`: pixel QC (D1 occupancy, D3 static holds, M1 monotony, V3, T4) on frozen 192x108 / 4 fps
@@ -96,6 +100,47 @@ def case_planner(shotplan=None, inp=None) -> Case:
     found, stats = lint_shotplan(sp, inp, load_rules())
     return Case("planner_ep01", shotplan_metrics(sp, found, stats),
                 {"shots": len(sp.shots), "runtime_s": sp.duration_s})
+
+
+# ------------------------------------------------------------------------------------------ picture entities
+
+def case_picture_entities(d: Path | None = None) -> Case:
+    """Named-entity relevance of real pictures (studio/planner/moves.py Matcher.entity_conflict) on hand-labelled
+    (line, picture) pairs over the planner_ep01 inputs, plus the picture from the worlds-slice review ("Goldman
+    Sachs HQ, 2024" over "a United bankruptcy"). `wrong_offered`: a picture labelled wrong for its line is still a
+    candidate for it; `right_ruled_out`: a picture labelled right is ruled out by the entity rule."""
+    from ..editorial.variety import load_rules
+    from ..planner.intent import extract
+    from ..planner.model import Asset
+    from ..planner.search import Planner
+    from ..planner.units import make_units
+    d = d or DIR / "picture_entities"
+    spec = json.loads((d / "cases.json").read_text())
+    inp = load_planner_inputs()
+    for a in spec["extra_assets"]:
+        inp.assets.append(Asset(**{**a, "file": d / "media" / a["file"]}))
+    units = make_units(inp)
+    extract(inp, units)
+    P = Planner(inp, units, load_rules(), beam=1)
+    assets = {a.id: a for a in inp.assets}
+    wrong, blocked, missing = [], [], []
+    for pr in spec["pairs"]:
+        u = next((x for x in units if pr["line"] in x.display or pr["line"] in x.text), None)
+        if u is None:
+            missing.append(pr["line"])
+            continue
+        offered = any((c.asset or "").split("@")[0] in (f"photo:{pr['picture']}", f"clip:{pr['picture']}")
+                      for c in P.static[u.idx])
+        if not pr["allowed"] and offered:
+            wrong.append(f"{u.id} {pr['picture']}")
+        if pr["allowed"] and P.M.entity_conflict(u, assets[pr["picture"]]):
+            blocked.append(f"{u.id} {pr['picture']}")
+    return Case("picture_entities", [
+        Metric("wrong_offered", len(wrong), "lower", 0, "; ".join(wrong)),
+        Metric("right_ruled_out", len(blocked), "lower", 0, "; ".join(blocked)),
+        Metric("pairs_unplaced", len(missing), "equal", 0, "labelled lines not found in the units"),
+        Metric("pairs", len(spec["pairs"]), "equal", 0),
+    ], {"wrong": wrong, "blocked": blocked})
 
 
 # ------------------------------------------------------------------------------------------ the slice
@@ -274,7 +319,7 @@ def run(*, plan: Path | None = None, shotplan: Path | None = None, video: Path |
         cases: set[str] | None = None) -> list[Case]:
     """`plan`: a render plan to score in place of the frozen slice (a full ep01 plan is cut to 3:20-4:50).
     `shotplan`: a ShotPlan to score in place of a fresh planner run. `video`: a render of the slice."""
-    want = cases or {"planner_ep01", "slice_v91_lint", "slice_v91_pixels"}
+    want = cases or {"planner_ep01", "picture_entities", "slice_v91_lint", "slice_v91_pixels"}
     out = []
     if "planner_ep01" in want:
         sp = None
@@ -282,6 +327,8 @@ def run(*, plan: Path | None = None, shotplan: Path | None = None, video: Path |
             from ..run.contracts import ShotPlan
             sp = ShotPlan.model_validate_json(Path(shotplan).read_text())
         out.append(case_planner(sp))
+    if "picture_entities" in want:
+        out.append(case_picture_entities())
     p = None
     if plan is not None:
         p = json.loads(Path(plan).read_text())
