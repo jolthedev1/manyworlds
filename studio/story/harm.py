@@ -77,6 +77,11 @@ def words(s: DirectedScriptV4) -> int:
 NUMBER_WORDS = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
                    "sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred "
                    "thousand million billion and point dollars cents percent".split())
+# a dateline is a fact, not a style: months, ordinals and the words that join them count like spoken numbers
+NUMBER_WORDS |= set("january february march april may june july august september october november december first "
+                    "second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
+                    "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth thirtieth of the "
+                    "in on".split())
 
 
 def lifted(s: DirectedScriptV4, exemplar: str, n: int = 6, allow: str = "") -> list[str]:

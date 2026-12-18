@@ -1098,3 +1098,12 @@ def test_consensus_notes_rank_what_every_read_repeats():
     assert lines[0].startswith("CONSENSUS: the champion won ENDING in 8 of 8")
     assert any("HOOK in 7 of 8" in x for x in lines) and not any("HELD" in x for x in lines)
     assert "Judge" in lines[-1]
+
+
+def test_a_shared_dateline_is_not_a_lift_but_a_shared_phrase_is():
+    from types import SimpleNamespace as NS
+    from studio.story.harm import lifted
+    ex = "Chicago O'Hare, the thirteenth of December, two thousand eight. He hadn't bought a ticket in twenty-one years, not one."
+    s1 = NS(sentences=[NS(vo="Chicago O'Hare, the thirteenth of December, two thousand eight. A man checks in.")])
+    s2 = NS(sentences=[NS(vo="He hadn't bought a ticket in twenty-one years, not one, and nobody asked.")])
+    assert lifted(s1, ex) == [] and lifted(s2, ex)
