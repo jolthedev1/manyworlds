@@ -1,0 +1,233 @@
+{
+ "tag": "d3_vs_generic",
+ "new": "examples/ep02_aairpass/script_lab/drafts/d3.txt",
+ "old": "examples/ep02_aairpass/script_lab/drafts/generic.txt",
+ "new_words": 1451,
+ "old_words": 1801,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "old"
+   },
+   "keep_new": [
+    88.0,
+    78.0,
+    66.0
+   ],
+   "keep_old": [
+    72.0,
+    59.0,
+    45.0
+   ],
+   "click_away_new": "\u201cEvery one of those trips also earned frequent flyer miles, which could be cashed in for more free trips. The pass was paying interest on itself.\u201d I would not strongly click away here, but this is the first moment where the script briefly risks over-explaining a point the audience may already understand.",
+   "click_away_old": "\u201cTo understand why American would sell unlimited first-class flying for two hundred fifty thousand dollars, you have to go back to the early eighties, when cash was expensive.\u201d This is clear, but after an already explanatory opening, it signals a conventional setup section rather than forward motion; some viewers will feel the story is being delayed.",
+   "reasoning": "Script 2 hooks much harder because it opens in a scene: \u201cRothstein walked up to the American Airlines counter at Chicago O'Hare\u201d and then immediately creates the contradiction, \u201cHe didn't have a ticket. He hadn't bought one in twenty-one years.\u201d Script 1 is accurate and well-structured, but its first minute is more thesis-like than dramatic: \u201cThe famous version of this story is simple\u2026\u201d and \u201cIt misses the interest rates. It misses the contract language\u201d are smart, but feel like an essay introduction rather than a cold open. Script 2 is much clearer for the ear because it repeatedly turns the business model into simple mental models: \u201cborrow from a customer,\u201d \u201cpay it back in seats, forever,\u201d and \u201ca lender who decided how fast he got paid back.\u201d Script 1 earns more trust on legal precision, especially with lines like \u201cThe court held that it was fully integrated\u201d and the careful caveat that the million-dollar estimate was not \u201ca clean audited cost figure,\u201d but those same details slow the narration. Script 2 is more entertaining without becoming unserious; \u201cSomebody at American typed the ninety-three cents\u201d and \u201cBag Rothstein never once complained about the legroom\u201d are exactly the kind of light touches that keep a business story moving. Script 1\u2019s strongest section is the contrast between AAirpass and AAdvantage, but Script 2 lands that same contrast more memorably with \u201cOne of those promises ended up in a federal courtroom. The other ended up as collateral.\u201d On value per minute, Script 2 wins because it delivers the same core story, legal mechanism, rate environment, and loyalty-program comparison in fewer minutes with less procedural drag. Script 1 is the one I would cite if I needed maximum legal defensibility; Script 2 is the one more viewers would actually finish and remember."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "old",
+    "trust": "old"
+   },
+   "keep_new": [
+    86.0,
+    72.0,
+    58.0
+   ],
+   "keep_old": [
+    68.0,
+    55.0,
+    42.0
+   ],
+   "click_away_new": "\u201cThe reckoning came in two thousand seven. American sent a team from a department called revenue integrity to look at the passes.\u201d This is the first slight procedural downshift after a very strong story run; I would not actually leave, but the energy briefly moves from character-driven to internal-investigation exposition.",
+   "click_away_old": "\u201cBut that version misses the part that actually explains the business decision. It misses the interest rates. It misses the contract language.\u201d This tells me the video is about to become an explanation rather than making me feel the story first, and it risks sounding like a thesis statement before I\u2019m emotionally invested.",
+   "reasoning": "Script 1 hooks much harder because it starts with a scene and a contradiction: \u201cHe didn't have a ticket. He hadn't bought one in twenty-one years,\u201d then immediately lands the stakes with \u201cAmerican had sold this man forever. So how do you take forever back?\u201d Script 2 starts with the correct thesis, but \u201ctwo promises that could not have been more different\u201d feels like an essay opening, not a retention opening, and the early phrasing is more explanatory than dramatic. Script 1 is also better for the ear: \u201cborrow from a customer,\u201d \u201ca loan with no interest rate,\u201d and \u201cBag Rothstein never once complained about the legroom\u201d are clean, memorable, and narratable. Script 2 earns more trust because it qualifies claims carefully \u2014 \u201cSources disagree,\u201d \u201cthat was the airline\u2019s estimate,\u201d \u201cthe record available here does not say\u201d \u2014 but those caveats slow the ride. Script 1\u2019s strongest section is the turn into contract language: \u201cListen to the first words again: if American determines. Not a judge, and not an arbitrator. American.\u201d That is both clear and dramatic. Script 2 gives a slightly more lawyerly understanding of the case, especially around integration, Texas law, and summary judgment, but it sometimes sounds like a legal memo being adapted into narration. Script 1\u2019s AAdvantage comparison is tighter and more satisfying: \u201cOne of those promises ended up in a federal courtroom. The other ended up as collateral.\u201d Overall, Script 1 would retain more viewers because it delivers nearly the same business lesson with more momentum, cleaner reversals, and fewer date-heavy passages."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    88.0,
+    78.0,
+    65.0
+   ],
+   "keep_old": [
+    65.0,
+    45.0,
+    30.0
+   ],
+   "click_away_new": "Perhaps around 'Five months later, American's parent company filed for bankruptcy.' If the viewer feels the main character's arc (Rothstein losing his pass) is fully resolved, they might bounce before the final AAdvantage comparison.",
+   "click_away_old": "Around 'The bank prime rate averaged eighteen point eight seven percent in nineteen eighty one...' It feels like a sudden shift into a dry economics lecture rather than a story.",
+   "reasoning": "Script 2 immediately grabs attention with a specific, high-stakes narrative moment\u2014a man at an airport counter being told his lifetime pass is revoked. It sets a mystery ('how do you take forever back?') that compels the viewer to keep watching. Script 1, by contrast, starts like a textbook, introducing two loyalty programs in 1981 and explicitly stating what the 'famous version misses.' Script 2 is far superior for the ear; it translates exact, clunky financial figures into easily digestible concepts ('A loan with no interest rate'). It also uses humor effectively ('Bag Rothstein never once complained about the legroom') to keep the pacing brisk. Script 1 gets bogged down in exact dates and literal cents ('two hundred thirty-three thousand five hundred nine dollars and ninety-three cents'), which is exhausting to listen to without visuals. Script 2 delivers the exact same business mechanics but packages them in a much tighter, more entertaining narrative that naturally leads the viewer to the broader takeaway about corporate promises."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    85.0,
+    75.0,
+    65.0
+   ],
+   "keep_old": [
+    60.0,
+    45.0,
+    30.0
+   ],
+   "click_away_new": "Around 'By nineteen ninety-three, the prime rate was six percent', as the pivot from the exciting flying narrative back into macroeconomics might cause a slight dip in attention for viewers strictly there for the drama.",
+   "click_away_old": "The line 'The bank prime rate averaged eighteen point eight seven percent in nineteen eighty one, after hitting an all-time high of twenty one point five percent in December nineteen eighty.' The barrage of decimals and dates is instantly fatiguing to hear.",
+   "reasoning": "Script 1 is highly engaging because it opens with a compelling narrative hook: \"He didn't have a ticket. He hadn't bought one in twenty-one years.\" It maintains a rhythmic, punchy pacing with short sentences that are effortless to follow by ear. It masterfully translates complex business mechanics into intuitive concepts, like describing the pass as \"A loan with no interest rate, no end date, and a lender who decided how fast he got paid back.\" In contrast, Script 2 reads like a Wikipedia article or an academic essay. Its hook is abstract and lacks dramatic tension, starting with \"In nineteen eighty one, American Airlines made two promises that could not have been more different.\" It constantly loses momentum by reciting excruciatingly specific numbers that are impossible to digest through audio, such as \"sixteen thousand four hundred ninety dollar and seven cent credit.\" Instead of blending the narrative with the business lesson, Script 2 segregates them, making the financial analysis feel like a dry lecture."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "old"
+   },
+   "keep_new": [
+    86.0,
+    71.0,
+    54.0
+   ],
+   "keep_old": [
+    73.0,
+    55.0,
+    38.0
+   ],
+   "click_away_new": "\"Bag Rothstein never once complained about the legroom.\" \u2014 the first line that winks at the camera and briefly undercuts a fraud case I was taking seriously.",
+   "click_away_old": "\"The court record gives the exact transaction: on October first, nineteen eighty seven, he paid two hundred thirty-three thousand five hundred nine dollars and ninety-three cents, after receiving a sixteen thousand four hundred ninety dollar and seven cent credit\" \u2014 spoken aloud it is an audit trail, not a story, and the cents do not change the business point.",
+   "reasoning": "Script 2 opens inside a scene \u2014 \"He didn't have a ticket. He hadn't bought one in twenty-one years\" \u2014 so by \"So how do you take forever back?\" I am already hooked, while Script 1 spends the opening classifying two promises and telling me the famous version \"misses the interest rates,\" which is a syllabus. Script 1's case is real and careful: the prime-rate math, the caveat that the million-dollar cost \"appears to have included things like seats, taxes, and miles,\" and the holding that Rothstein lost because paragraph twelve let American terminate on its own fraud finding. Heard once, though, \"eighteen point eight seven percent\" and \"two hundred thirty-three thousand five hundred nine dollars and ninety-three cents\" are where I slip; those figures do not change the point and they are miserable aloud. Script 2 turns the same economics into a sentence I can keep \u2014 \"A loan with no interest rate, no end date, and a lender who decided how fast he got paid back\" \u2014 then pays it off when the cash urgency dies and the seats remain. \"Bag Rothstein never once complained about the legroom\" is the first moment it performs for me, but \"if American determines. Not a judge\" and the adverse-selection point make the exit clause clearer than Script 1's longer recitation of Texas law, integration, and the bankruptcy freeze. I trust Script 1 more when it refuses to invent what \"changed hands\" and will not claim the AAirpass caused AAdvantage's flexibility. I would still stay with Script 2, because \"If you have miles, you hold the other kind of promise\" gives the lesson a personal stake Script 1's clean but abstract close never quite earns in the ear."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "old",
+    "trust": "old"
+   },
+   "keep_new": [
+    84.0,
+    62.0,
+    45.0
+   ],
+   "keep_old": [
+    68.0,
+    49.0,
+    33.0
+   ],
+   "click_away_new": "\"Five months later, American's parent company filed for bankruptcy.\" The fight ends and the case 'closed quietly,' so it feels like the credits before the miles comparison, the actual point, has started.",
+   "click_away_old": "\"The famous version of this story is simple.\" Within the first minute it lectures that I have the wrong version of a story it still hasn't shown, instead of putting me at a counter.",
+   "reasoning": "Script 1 puts me at the counter immediately: 'He didn't have a ticket. He hadn't bought one in twenty-one years,' then pays off with a cancelled pass and no refund, so the question 'how do you take forever back' is already mine. Script 2 opens on a thesis, 'two promises that could not have been more different,' and spends the hook correcting 'the famous version' before showing a person. Heard once, 'A loan with no interest rate, no end date, and a lender who decided how fast he got paid back' sticks; 'eighteen point eight seven percent' and the cent-level October 1987 transaction do not. 'Bag Rothstein never once complained about the legroom' keeps the fraud facts alive, while Script 2 flattens the same material with 'almost unbelievable, but some of them are reported plainly.' Script 2 is the one I trust more: it marks the million-dollar figure as an estimate that 'appears to have included' seats, taxes, and miles, and it refuses to claim the pass caused AAdvantage's change-at-will terms. Its extra mechanism, especially prime falling from about forty-seven thousand a year to fifteen thousand, is real, but dates, tariff timing, and 'without prejudice' dilute value per minute. I would finish Script 1; Script 2 loses me before that fuller lesson lands."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "old"
+   },
+   "keep_new": [
+    84.0,
+    73.0,
+    63.0
+   ],
+   "keep_old": [
+    60.0,
+    46.0,
+    31.0
+   ],
+   "click_away_new": "Not until roughly the 6-minute mark, in the legal-reasoning paragraph about Judge Kendall and Texas law, and even then only for viewers who came for the human story and tuned out the contract analysis. The 'Bag Rothstein' joke at ~5:10 recovers most of the audience that was starting to drift.",
+   "click_away_old": "Around the 35-second mark, during the second sentence of meta-commentary ('But that version misses the part that actually explains the business decision'). The viewer has not yet met a person or a scene and is being told what a lecture will cover.",
+   "reasoning": "\nI listened to both scripts once, at roughly 155 wpm, the way a viewer hears narration over footage. No rewinding. Here is what I experienced and where I would have clicked away.\n\n---\n\n## Retention estimates\n\n| Mark | Script 1 | Script 2 |\n|---|---|---|\n| **30 s** | ~60 % | ~84 % |\n| **2 min** | ~46 % | ~73 % |\n| **5 min** | ~31 % | ~63 % |\n\nScript 1 opens with a thesis sentence and then spends its first 45 seconds telling me what the story is *not* about and what it will *miss* if I only know the famous version. That is a syllabus, not a hook. A viewer who clicked for the AAirpass story hears \"The famous version of this story is simple\u2026 But that version misses the part that actually explains the business decision\" and feels a lecture beginning. The interest-rate material that follows is necessary, but it arrives before I care about the characters.\n\nScript 2 drops me at an O'Hare check-in counter. A man who hasn't bought a ticket in twenty-one years gets a letter instead of a boarding pass. By the 20-second mark I have a face, a place, a conflict, and the question \"How do you take forever back?\" That question is doing the work that Script 1's opening paragraph tries to do with abstraction.\n\nAt two minutes Script 1 is still in the macro-economics preamble (prime rate, Crandall wanting cash). Script 2 has already delivered the Crandall quote (\"the public was smarter than we were\"), the insurance analogy, and is moving toward the characters. The ear has had variety.\n\nAt five minutes Script 1 is in the middle of legal reasoning about paragraph twelve and Texas contract law, delivered in long, subordinate-clause-heavy sentences. Script 2 is at \"Bag Rothstein never once complained about the legroom,\" which made me exhale through my nose and stay. The revenue-integrity section in Script 2 also re-anchors the loan metaphor (\"each man had paid around three hundred and fifty thousand\u2026 it was now paying each of them back about three times that, every year\"), giving the listener a handle to grab. Script 1 presents the same cost figure but without the metaphorical callback, so it lands as another number.\n\n---\n\n## Head-to-head judgments\n\n**First 30 seconds \u2013 which hooks harder?**\nScript 2, and it is not close. Scene, character, conflict, question. Script 1 gives me a comparative thesis and a content warning about what I don't yet know. One is a cold open; the other is an abstract.\n\n**Clearer for the ear?**\nScript 2. Its sentences are shorter and rhythmically varied. \"He didn't have a ticket. He hadn't bought one in twenty-one years.\" Two beats. Then a longer line, then a short one again. Script 1 strings together clauses that demand the listener hold three or four ideas simultaneously: \"The court held that it was fully integrated, meaning it would not consider alleged statements by the sales agent about what counted as fraud.\" Spoken once, at 155 wpm, that sentence asks the ear to do filing-cabinet work. Script 2 splits the same information across two sentences and adds the plain-English gloss \"The paper won.\"\n\nScript 2 also sustains a single governing metaphor (the pass as a zero-interest loan with no maturity date) and returns to it three times. That gives the listener a mental model to hang details on. Script 1 presents the interest-rate logic clearly but never wraps it in a recurring image, so the 1981 and 1993 prime-rate comparisons feel like two separate data points rather than one arc.\n\n**Value per minute?**\nScript 2. It runs 9.4 minutes and covers the same causal chain: expensive cash \u2192 pass as alternative borrowing \u2192 adverse selection \u2192 unbounded usage \u2192 contract as the only exit \u2192 paragraph twelve \u2192 revocations \u2192 judge's ruling \u2192 AAdvantage contrast. Script 1 needs 11.6 minutes to cover that chain plus additional legal procedural detail (the exact bankruptcy filing date, the counterclaims about lost companion-seat revenue, the \"without prejudice\" disposition). Those details are accurate but they do not change the business lesson. They add completeness for a legal reader, not insight for a viewer. The two extra minutes in Script 1 are mostly procedural epilogue. The value-per-minute ratio favours Script 2 because the minutes it does spend are denser with memorable framing rather than additional dates.\n\n**More entertaining?**\nScript 2. \"Somebody at American typed the ninety-three cents.\" \"Bag Rothstein never once complained about the legroom.\" \"The pass was paying interest on itself.\" \"That one doesn't need a letter.\" These are small comedic or rhythmic payoffs spaced roughly every ninety seconds, which is the cadence that keeps a documentary narrator from sounding like an audiobook of a legal filing. Script 1 is consistently earnest. I respect it. I do not smile during it.\n\n**Better takeaway about how the business works?**\nBoth reach the same conclusion: contract architecture matters more than product design. But Script 2's phrasing is stickier. \"The price is what you pay up front. The value is whatever the way out allows.\" And then it connects that to the viewer: \"If you have miles, you hold the other kind of promise. That one doesn't need a letter.\" The viewer leaves thinking about their own AAdvantage balance. Script 1's closing (\"the most important part may not be the price. It may be the exit clause\") is true but reads like the last bullet point of a case-study summary. It informs; it does not implicate.\n\n**Which do I trust more?**\nScript 1, narrowly. It flags uncertainty explicitly: \"Sources disagree on exactly how many were sold,\" \"That was the airline's estimate, and it appears to have included things like seats, taxes, and miles rather than being a clean audited cost figure,\" \"What, if anything, changed hands, the record available here does not say.\" That epistemic caution is rare and valuable. Script 2 is not inaccurate, but it presents the million-dollar-a-year figure and the booking counts without as much hedging. A careful viewer might notice. Still, Script 2's confidence reads as narrative command rather than sloppiness, and nothing it asserts is wrong.\n\n**Which would I personally watch to the end?**\nScript 2. The pacing changes register: scene, then history, then character study, then comedy beat, then legal reasoning, then the metaphor returns, then the AAdvantage contrast, then a direct address to me. Script 1 maintains one register\u2014measured, explanatory, thorough\u2014for eleven and a half minutes. I would respect it and I would feel I learned from it, but around minute seven I would be checking my phone during the bankruptcy-procedure paragraph.\n\n---\n\n## Final pick\n\n**Script 2.** More viewers would stay to the end because the script earns attention in every segment instead of asking for a down payment of patience in the first thirty seconds. It is more enjoyable to hear read aloud, the business logic lands through a metaphor the ear can hold, and the final line implicates the viewer's own frequent-flyer account, which turns a historical curiosity into a personal insight. Script 1 is the better research memo; Script 2 is the better video.\n"
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "old"
+   },
+   "keep_new": [
+    89.0,
+    81.0,
+    74.0
+   ],
+   "keep_old": [
+    79.0,
+    69.0,
+    60.0
+   ],
+   "click_away_new": "None in the first 30 s. The scene at O'Hare, the 'no ticket / twenty-one years' beat, and the cancellation letter all land before a viewer has a reason to leave. The first genuine risk point is around 1:20 when the financial-origin section starts, but the 'loan with no interest rate' reframe arrives just in time to re-hook anyone drifting.",
+   "click_away_old": "The thesis-statement opening ('two promises that could not have been more different') and the meta-frame ('the famous version misses\u2026') are familiar YouTube-essay furniture. A viewer who has heard that construction before may not feel pulled into a *story*. The first human being (Crandall) doesn't appear until roughly 1:40. The prime-rate explanation before that is correct and useful but reads as setup, not as scene. That costs roughly eight to ten points of retention versus Script 1 in the same window.",
+   "reasoning": "I listened to both scripts as if narrated once at 155 wpm, no rewinding, judging moment-by-moment whether each section earns the next. Below are my retention estimates and comparative judgments."
+  }
+ ]
+}

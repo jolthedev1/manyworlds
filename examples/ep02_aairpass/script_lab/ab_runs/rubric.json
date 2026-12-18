@@ -1,0 +1,50 @@
+{
+ "judges": {
+  "openai/gpt-5.5": {
+   "click_paid": 9.0,
+   "curiosity": 8.0,
+   "people_stakes": 7.0,
+   "turns": 7.0,
+   "clarity": 8.0,
+   "specificity": 9.0,
+   "voice_humour": 8.0,
+   "originality": 8.0,
+   "payoff": 8.0,
+   "visual_writeability": 7.0,
+   "exits_per_3_min": 0.72,
+   "notes": "Estimated runtime at 155 wpm: about 16 minutes. Overall: strong opening, unusually clean contract mechanism, good ending contrast with AAdvantage. The main weakness is the middle becoming an accounting/legal mechanism with Rothstein mostly disappearing; several personas would drift during rate math, reservation counts, and the court section.\n\nDana exits: ~2:05 NUMBER_FOG: prime rate, $250k, $47k/year, empty-seat economics stack up quickly before she can picture the deal. ~6:25 NUMBER_FOG/SLOW: price raises, prime-rate drop, $15k vs $47k repeats the loan idea. ~8:25 NUMBER_FOG: 3,009 reservations and 2,523 cancellations are precise but not felt visually enough. ~12:20 CONFUSED: Texas law/good faith/written contract is understandable, but dense for couch viewing.\n\nMarcus exits: ~3:10 SEEN_IT: adverse selection is a familiar explainer-channel move. ~6:35 SLOW: the loan metaphor is repeated after already being clear. ~10:40 SEEN_IT: company reads contract to escape an unlimited promise is expected once fraud clause is introduced. ~14:25 TEMPLATE: \u201cprice is what you pay\u2026 value is whatever the way out allows\u201d feels like a polished generic business-doc maxim.\n\nPriya exits: ~2:45 DOUBT: \u201cfirst-class seat that would have flown empty costs very little\u201d needs caveat; inventory displacement and load factors matter. ~7:45 DOUBT: \u201ccosting more than a million dollars a year\u201d is interesting but methodology is thin; she wants the document or assumptions. ~12:45 TONE: \u201cThe paper won\u201d is punchy but legally reductive. ~14:05 DOUBT: AAdvantage as \u201cthe other promise\u201d and $10B collateral is strong, but compressed; she wants the securitization mechanics and collateral package named.\n\nTom exits: ~1:40 SLOW: the story leaves the counter and becomes interest rates before he knows Rothstein as a person. ~3:20 SLOW: adverse selection is an abstraction with no place or human consequence. ~6:20 SLOW: more rates and pass pricing without a scene. ~13:35 NO_QUESTION: after the court result, the human story feels over; the AAdvantage pivot may feel like a new essay. ~14:45 CONFUSED: collateralizing a loyalty program is too financial without a concrete image.\n\nJess exits: ~0:55 likely stays: the no-ticket/pass-cancelled hook pays fast. ~1:35 SLOW: 1981 money problem is a hard gear shift from airport confrontation. ~2:20 NUMBER_FOG: rates and interest before enough motion. ~8:20 SLOW: reservation-count paragraph needs animation or a visible calendar pile to survive phone viewing. ~12:10 SLOW: court/legal language risks losing her unless the document is on screen with the key sentence highlighted.\n\nLuis exits: ~4:55 SEEN_IT: AAirpass basics and mileage earning are known territory. ~5:20 DOUBT: \u201ccashed in for more free trips\u201d raises a practical question: for whom, if the holder already flies free? Needs clearer stake, gifting, companions, or account value. ~8:05 DOUBT: he will want exact program rules on speculative bookings, no-shows, and companion naming. ~13:55 SEEN_IT: AAdvantage terms-can-change-anytime is familiar to points people. ~15:10 TEMPLATE: final warning to miles holders is true but broad; he wants the concrete devaluation risk or creditor/collateral implication.\n\nBest moments: the O\u2019Hare cancellation opening; \u201cAmerican had sold this man forever\u201d; Bob Crandall\u2019s quote; the 93 cents detail; Bag Rothstein; \u201cif American determines\u201d; the side-by-side with AAdvantage. Biggest edit opportunity: make the midpoint a sharper reversal by showing the actual revenue-integrity investigation as a hunt, not just a cost calculation, and move one human scene earlier before the finance lesson."
+  },
+  "google/gemini-3.1-pro-preview": {
+   "click_paid": 10.0,
+   "curiosity": 8.0,
+   "people_stakes": 8.0,
+   "turns": 9.0,
+   "clarity": 9.0,
+   "specificity": 9.0,
+   "voice_humour": 8.0,
+   "originality": 6.0,
+   "payoff": 9.0,
+   "visual_writeability": 8.0,
+   "exits_per_3_min": 0.47,
+   "notes": "Dana exits at NUMBER_FOG during the 1981 interest rate and pricing math. Marcus exits early (SEEN_IT) as this is a famous Wendover and HAI topic. Jess exits at SLOW when the corporate finance history begins. Priya might exit at DOUBT regarding the implication that AA funded itself entirely via these passes to avoid 19 percent interest. Luis exits at SEEN_IT during the explanation of AAdvantage terms. Despite the familiar core topic, the writing is excellent. The specific details (Bag Rothstein, the 93 cents) and the thematic pivot to AAdvantage miles as collateral elevate it above standard retellings."
+  }
+ },
+ "avg": {
+  "click_paid": 9.5,
+  "curiosity": 8.0,
+  "people_stakes": 7.5,
+  "turns": 8.0,
+  "clarity": 8.5,
+  "specificity": 9.0,
+  "voice_humour": 8.0,
+  "originality": 7.0,
+  "payoff": 8.5,
+  "visual_writeability": 7.5
+ },
+ "exits_per_3_min": 0.595,
+ "total": {
+  "total": 8.17,
+  "passed": true,
+  "weakest": "originality"
+ }
+}

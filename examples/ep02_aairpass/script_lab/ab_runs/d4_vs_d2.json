@@ -1,0 +1,187 @@
+{
+ "tag": "d4_vs_d2",
+ "new": "examples/ep02_aairpass/script_lab/drafts/d4.txt",
+ "old": "examples/ep02_aairpass/script_lab/drafts/d2.txt",
+ "new_words": 1487,
+ "old_words": 1461,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "tie",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    86.0,
+    75.0,
+    63.0
+   ],
+   "keep_old": [
+    86.0,
+    74.0,
+    62.0
+   ],
+   "click_away_new": "\u201cFive months later, American's parent company filed for bankruptcy, and the rest of the fight froze.\u201d This is not bad, but it is the first moment where the courtroom thread slightly deflates before the script earns momentum back with the AAdvantage comparison.",
+   "click_away_old": "\u201cBy nineteen ninety-three, the prime rate was six percent. The cash was long spent.\u201d This is the first small place I feel the explanation compress too much; the viewer understands rates fell, but the financial consequence is less vivid than it could be.",
+   "reasoning": "Both scripts have an excellent cold open: \u201cHe didn\u2019t have a ticket. He hadn\u2019t bought one in twenty-one years\u201d creates immediate curiosity, and \u201cAmerican had sold this man forever\u201d states the premise in a clean, memorable way. The first two minutes are almost identical and very strong because they translate the AAirpass into a simple business mechanism: \u201cborrow from a customer\u2026 pay it back in seats, forever.\u201d Script 2 is marginally clearer for the ear because it adds connective tissue like \u201cHe wasn\u2019t the only one\u201d before Jacques Vroom, which helps a listener track the second character without rereading. Script 2 also improves the finance explanation with \u201cAt that rate, borrowing the same quarter of a million would have cost about fifteen thousand a year, not forty-seven,\u201d which makes the interest-rate reversal easier to feel, not just understand. Script 1\u2019s version, \u201cBy nineteen ninety-three, the prime rate was six percent. The cash was long spent,\u201d is elegant but a little less complete for a viewer hearing it once. Both scripts have a strong mid-video retention moment with \u201cBag Rothstein never once complained about the legroom,\u201d which gives the legal section personality right when it could become dry. The late pivot to AAdvantage is valuable in both, and it upgrades the story from quirky airline trivia to a business lesson about contracts, optionality, and escape clauses. Script 2 is not meaningfully more entertaining, but it is slightly more trustworthy and useful because the added comparison numbers make the business logic more concrete. Overall, Script 2 is the better cut by a narrow margin, while the hook is effectively a tie because the opening is identical."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "error": "HTTP Error 402: Payment Required"
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "tie",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    75.0,
+    66.0,
+    57.0
+   ],
+   "keep_old": [
+    75.0,
+    65.0,
+    55.0
+   ],
+   "click_away_new": "The section detailing the exact number of cancelled flights ('He had cancelled two thousand five hundred and twenty-three of them') gets a bit deep into the weeds and might lose casual viewers.",
+   "click_away_old": "The abrupt transition 'In Dallas, a marketing executive named Jacques Vroom bought the same pair of passes...' feels a bit disjointed and might cause a slight dip in attention.",
+   "reasoning": "Script 1 and 2 are nearly identical, but Script 2 includes a crucial piece of math that explains the business reality much better. When discussing the drop in the prime rate, Script 2 adds: 'At that rate, borrowing the same quarter of a million would have cost about fifteen thousand a year, not forty-seven.' This perfectly illustrates why the AAirpass became a massive liability for American Airlines, contrasting the 1981 environment with 1993. Script 1 just says the rate dropped to 6%, leaving the viewer to do the math. Script 2 also has slightly better transitions, like adding 'He wasn't the only one' before introducing Jacques Vroom, which helps the ear follow the narrative shift. Both scripts have an excellent, punchy hook that immediately sets up the mystery of how a lifetime pass gets revoked. The pacing is strong, but Script 2 delivers a slightly better business takeaway without bogging down the narrative."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "error": "HTTP Error 402: Payment Required"
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "tie",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    80.0,
+    64.0,
+    48.0
+   ],
+   "keep_old": [
+    80.0,
+    64.0,
+    46.0
+   ],
+   "click_away_new": "\"Now go back to nineteen eighty-one, because American sold a second promise that year.\" \u2014 after the case closes, this reset announces a second essay, and that is the strongest urge to leave.",
+   "click_away_old": "\"By nineteen ninety-three, the prime rate was six percent. The cash was long spent.\" \u2014 the financing engine stalls without translating six percent into a yearly cost, and that is where I would drift.",
+   "reasoning": "Both open on the same scene \u2014 Rothstein at O'Hare with no ticket, then \"His pass, it said, was cancelled. For good. No refund.\" \u2014 so the first three minutes are the same listen and the hook is a tie. The loan frame lands in both: \"A loan with no interest rate, no end date, and a lender who decided how fast he got paid back.\" I start to drift at the same textbook gloss, \"The prime rate, what banks charged their very best customers,\" which pauses a scene to define a term. Script 1 then under-delivers the turn: \"By nineteen ninety-three, the prime rate was six percent. The cash was long spent\" states the change and moves on, so the financing thesis goes soft just when I need the number. Script 2 earns that minute \u2014 \"borrowing the same quarter of a million would have cost about fifteen thousand a year, not forty-seven\" makes the trap audible against the earlier forty-seven thousand. \"He wasn't the only one\" also hands me Vroom without the slightly cold \"In Dallas, a marketing executive\" cut. The Bag Rothstein beat and \"if American determines\" are identical, so entertainment is a tie, and both hedge the bankruptcy outcome the same way, so trust is a tie. I would stay for either, but script 2 is the one that leaves me holding how the business actually broke."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "tie",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    82.0,
+    64.0,
+    47.0
+   ],
+   "keep_old": [
+    82.0,
+    64.0,
+    44.0
+   ],
+   "click_away_new": "\"Insurers have a name for this: adverse selection.\" The story pauses to name a textbook concept before Rothstein has really flown, and a viewer who came for the cancelled pass can feel the lecture starting.",
+   "click_away_old": "\"By nineteen ninety-three, the prime rate was six percent.\" The earlier forty-seven-thousand setup never gets its spoken payoff, so the loan frame goes slack and the finance thread stops earning the minute.",
+   "reasoning": "Heard once, these are almost the same film, and the shared open earns the seat: \"He didn't have a ticket. He hadn't bought one in twenty-one years\" is a clean scene with a price and a confiscation. Both then turn the pass into a loan, and Crandall's \"the public was smarter than we were\" is the line I stay for. Script 1 pays that frame off: when the prime rate falls, \"borrowing the same quarter of a million would have cost about fifteen thousand a year, not forty-seven.\" Script 2 only says the rate \"was six percent,\" so I have to do the math I can't rewind. Script 2 is slightly cleaner on \"Five months after that ruling\" and on introducing Vroom, but that is housekeeping. The fake-name beat, \"Bag Rothstein never once complained about the legroom,\" and the miles-as-the-other-promise ending land in both. The reservation dump, \"three thousand and nine\" and \"two thousand five hundred and twenty-three,\" is the shared stumble."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "low",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "tie",
+    "value_per_minute": "tie",
+    "entertaining": "tie",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    87.0,
+    74.0,
+    65.0
+   ],
+   "keep_old": [
+    87.0,
+    74.0,
+    64.0
+   ],
+   "click_away_new": "The opening is strong in both. I stay. No difference at 30 seconds.",
+   "click_away_old": "The opening is strong in both. I stay. No difference at 30 seconds.",
+   "reasoning": "These two scripts are nearly identical. I went through both line by line, listening for differences, and found only three small edits. Because the material, structure, voice, and almost every sentence are the same, the retention curves are functionally the same. I'll note the three divergences, assess whether they change anything for the ear, and then judge the scripts on the requested criteria."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "low",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "tie",
+    "value_per_minute": "tie",
+    "entertaining": "tie",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    82.0,
+    74.0,
+    63.0
+   ],
+   "keep_old": [
+    82.0,
+    74.0,
+    62.0
+   ],
+   "click_away_new": "None. The cold open lands cleanly. A listener at 155 wpm gets the image of a man at a counter, no ticket, a letter instead of a boarding pass, and the question 'how do you take forever back?' inside roughly 35 seconds. There is no throat-clearing, no 'in this video we'll explore.' Nothing to click away from.",
+   "click_away_old": "Identical. Same open, same question, same pacing. No difference in the first 30 seconds whatsoever.",
+   "reasoning": "I compared both scripts line by line. They are approximately 98% identical in structure, wording, and pacing. The differences amount to roughly four small edits: (1) Script 1 includes the transition 'He wasn't the only one' before introducing Vroom, while Script 2 restructures that sentence more actively; (2) Script 1 retains the concrete comparison 'about fifteen thousand a year, not forty-seven' when the prime rate drops, while Script 2 cuts it; (3) Script 2 says 'Five months after that ruling' where Script 1 says 'Five months later'; (4) Script 2 splits the case-closure thought into two sentences where Script 1 uses a comma. Everything else\u2014the cold open, the loan metaphor, the Crandall quote, Bag Rothstein, the Paragraph Twelve reveal, the AAdvantage coda, the closing line\u2014is word-for-word the same. My estimates below therefore reflect a near-single video with two micro-edits, not two genuinely different scripts."
+  }
+ ]
+}

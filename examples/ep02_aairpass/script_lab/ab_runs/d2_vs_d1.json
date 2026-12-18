@@ -1,0 +1,233 @@
+{
+ "tag": "d2_vs_d1",
+ "new": "examples/ep02_aairpass/script_lab/drafts/d2.txt",
+ "old": "examples/ep02_aairpass/script_lab/drafts/d1.txt",
+ "new_words": 1461,
+ "old_words": 1460,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "tie",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    84.0,
+    71.0,
+    59.0
+   ],
+   "keep_old": [
+    82.0,
+    69.0,
+    57.0
+   ],
+   "click_away_new": "\u201cFive months after that ruling, American's parent company filed for bankruptcy, and the rest of the fight froze.\u201d This is the first slight sag because it introduces a legal-process loose end without much payoff, though the script quickly recovers with the AAdvantage comparison.",
+   "click_away_old": "\u201cRead the first words again: if American determines.\u201d It is not fatal, but in an audio-first narration it briefly reminds me I\u2019m being read a script rather than told a story, and it breaks immersion.",
+   "reasoning": "Both scripts have an excellent cold open: \u201cHe didn\u2019t have a ticket. He hadn\u2019t bought one in twenty-one years\u201d creates immediate curiosity, and the cancelled-at-check-in letter gives the story a clean inciting incident. Script 2 hooks slightly harder because \u201cAmerican had sold this man forever. So how do you take forever back?\u201d is cleaner and more memorable aloud than Script 1\u2019s longer \u201cSo how does an airline sell somebody forever, and when forever gets expensive, how does it take it back?\u201d Script 2 is also a little better for the ear: phrases like \u201cInsurers have a name for this: adverse selection,\u201d \u201cThe pass was paying interest on itself,\u201d and \u201cListen to the first words again\u201d are more spoken-audio native than Script 1\u2019s \u201cInsurers call it adverse selection\u201d and especially \u201cRead the first words again.\u201d The biggest improvement in Script 2 is the loan analogy around the 4\u20135 minute mark: \u201ceach man had paid around three hundred and fifty thousand dollars\u2026 paying each of them back about three times that, every year\u201d is easier to grasp than Script 1\u2019s \u201cRothstein lent American around three hundred and fifty thousand dollars,\u201d which slightly muddies the exact amount and who paid what. Script 1 has a few punchier formulations, especially \u201ccosts an airline almost nothing,\u201d but that also feels a little less careful than Script 2\u2019s \u201cvery little.\u201d Entertainment is basically tied because both keep the best character moments, especially \u201cBag Rothstein never once complained about the legroom.\u201d The back third is strong in both, but Script 2\u2019s explanation of the court ruling is smoother: \u201cshe sided with American\u201d lands more directly than \u201cruled for American on the contract.\u201d The takeaway is the same in both\u2014contract escape hatches define the real value of a promise\u2014but Script 2 delivers it with marginally less friction. I trust Script 2 slightly more because it adds \u201cCounting the seats, the taxes and the miles\u201d and avoids a couple of absolutist or visually oriented phrasings."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "old",
+    "value_per_minute": "tie",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    86.0,
+    74.0,
+    63.0
+   ],
+   "keep_old": [
+    86.0,
+    74.0,
+    62.0
+   ],
+   "click_away_new": "\u201cFive months after that ruling, American's parent company filed for bankruptcy, and the rest of the fight froze.\u201d This is the first place the story risks becoming procedural after the audience already has the satisfying answer: American found the contract clause and won.",
+   "click_away_old": "\u201cFive months after that ruling, American's parent company filed for bankruptcy, and the rest of the fight froze.\u201d Same issue as Script 1, but Script 2 also slightly jars earlier with \u201cRead the first words again,\u201d because this is narration, not an article.",
+   "reasoning": "These are extremely close; the first 30 seconds are effectively identical, and both open well with a concrete airport scene: \u201cHe didn\u2019t have a ticket. He hadn\u2019t bought one in twenty-one years.\u201d Script 1 has the slightly sharper thesis line: \u201cAmerican had sold this man forever. So how do you take forever back?\u201d which is more memorable than Script 2\u2019s more explanatory version. Script 2 is a little cleaner for the ear in places, especially \u201cAmerican was paying these men twice, once in seats and once in points,\u201d which lands more plainly than Script 1\u2019s \u201cThe pass was paying interest on itself.\u201d But Script 2 has one spoken-format stumble \u2014 \u201cRead the first words again\u201d \u2014 where Script 1 correctly says \u201cListen,\u201d and Script 2 also says the airline had to \u201cprove\u201d the customer broke the rules, which slightly clashes with the key point that the contract said \u201cif American determines.\u201d Script 1 feels a touch more elegant and confident, especially in the loan framing: \u201ca loan with no interest rate, no end date, and a lender who decided how fast he got paid back.\u201d Both scripts maintain attention well through the Rothstein/Vroom abuse details, with \u201cBag Rothstein never once complained about the legroom\u201d providing a needed laugh right before the legal turn. The weakest stretch in both is the bankruptcy/case-closure paragraph, because it introduces procedural fog after the courtroom answer has already emotionally resolved the story. The AAdvantage comparison at the end is strong in both and gives the video a business takeaway beyond trivia: the real product is not just the promise, but the escape clause. Overall, Script 1 is marginally better because it is punchier, slightly more trustworthy in wording, and better tuned for narration, though the difference is small."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    72.0,
+    60.0,
+    51.0
+   ],
+   "keep_old": [
+    68.0,
+    55.0,
+    45.0
+   ],
+   "click_away_new": "At 'Insurers have a name for this: adverse selection.' because it momentarily sounds like it might turn into a dry textbook lecture, though it recovers quickly.",
+   "click_away_old": "At 'So how does an airline sell somebody forever, and when forever gets expensive...' because it's a bit of a mouthful and slightly clumsy sentence construction that breaks the tension built by the opening.",
+   "reasoning": "Script 2 is a carefully polished revision of Script 1, specifically tuned for audio. Right from the hook, Script 2 replaces the slightly clunky 'So how does an airline sell somebody forever' with the punchy 'American had sold this man forever. So how do you take forever back?'. Throughout the text, Script 2 streamlines the phrasing and employs better metaphors. For example, rather than explaining the miles as 'paying these men twice', Script 2 brilliantly states 'The pass was paying interest on itself', tying perfectly into the core loan analogy. Script 2 also uses the word 'Listen' instead of 'Read' when referencing the contract, acknowledging the medium of video/audio. Script 2 clarifies the math by pointing out American was paying them back 'about three times that, every year', making it much easier to digest without a calculator. Overall, Script 2 removes friction and enhances the narrative flow for a listener."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "tie",
+    "entertaining": "new",
+    "takeaway": "old",
+    "trust": "tie"
+   },
+   "keep_new": [
+    85.0,
+    75.0,
+    65.0
+   ],
+   "keep_old": [
+    83.0,
+    74.0,
+    63.0
+   ],
+   "click_away_new": "Around 'In Dallas, a marketing executive named Jacques Vroom bought the same pair of passes' because introducing a second character doing the exact same thing temporarily stalls the forward momentum.",
+   "click_away_old": "Around 'In Dallas, a marketing executive named Jacques Vroom bought his pass' for the exact same pacing reason as Script 1.",
+   "reasoning": "Both scripts are exceptionally well-paced and use a compelling narrative structure to explain a complex business miscalculation. Script 1 has a slightly punchier hook with 'American had sold this man forever. So how do you take forever back?', whereas Script 2 gets a bit wordy here. Script 1 also respects the audio medium better by saying 'Listen to the first words again', while Script 2 mistakenly uses 'Read the first words again', which breaks immersion for a listener. However, Script 2 does a marginally better job explaining the compounding cost of the frequent flyer miles by stating explicitly that American was 'paying these men twice... on flights that brought in no new money at all', compared to Script 1's slightly abstract 'paying interest on itself' metaphor. Overall, Script 1 is selected as the winner because its cadence and auditory cues are better optimized for a voiceover format."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    83.0,
+    68.0,
+    52.0
+   ],
+   "keep_old": [
+    83.0,
+    66.0,
+    49.0
+   ],
+   "click_away_new": "\"What, if anything, changed hands, the record I've seen doesn't say.\" \u2014 after a clean ruling, the narrator shrugs and the revocation story stalls before the miles pivot.",
+   "click_away_old": "\"Go back to the loan. Rothstein lent American around three hundred and fifty thousand dollars, once.\" \u2014 the figure doesn't match the two hundred and thirty-three thousand I just heard, so the payoff math starts to feel slippery.",
+   "reasoning": "Both open on the same cold open\u2014Rothstein at O'Hare, no ticket, a letter instead of a boarding pass\u2014so the first half-minute is identical and both earn the stay. Script 1 then asks a double question, \"how does an airline sell somebody forever, and when forever gets expensive, how does it take it back,\" which is rich but blurs in one pass; Script 2's \"So how do you take forever back?\" is the line I'd actually remember. Script 1 has the sharper business sentences\u2014\"almost nothing\" and \"paying these men twice, once in seats and once in points, on flights that brought in no new money\"\u2014but \"Go back to the loan. Rothstein lent American around three hundred and fifty thousand\" fights the two-hundred-and-thirty-three-thousand figure I just heard. \"She also wouldn't weigh what the sales agent had told Rothstein\" is where the case summary stops being followable, and \"Read the first words again\" is a tell that it was written to be read. Script 2 fits the ear: \"Insurers have a name for this,\" \"The pass was paying interest on itself,\" \"Listen to the first words again,\" and \"paying each of them back about three times that, every year, with no end date\" all land without a rewind, and \"Counting the seats, the taxes and the miles\" makes the million-a-year claim believable. The shared Bag Rothstein beat and the AAdvantage-as-collateral ending are what hold me either way; Script 2 just drops fewer stitches, so more of that lesson survives one hearing."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    84.0,
+    65.0,
+    50.0
+   ],
+   "keep_old": [
+    84.0,
+    63.0,
+    48.0
+   ],
+   "click_away_new": "\"Insurers have a name for this: adverse selection.\" The story pauses to name a textbook term just before Rothstein appears, and I don't need the label to get the point.",
+   "click_away_old": "\"So how does an airline sell somebody forever, and when forever gets expensive, how does it take it back?\" A long double question that restates the open instead of turning it, and I feel the script explaining itself.",
+   "reasoning": "The first forty seconds are the same cold open, and it works: no ticket, a lifetime first-class pass, then \"His pass, it said, was cancelled. For good. No refund.\" Script 1 turns that into two short hits, \"American had sold this man forever. So how do you take forever back?\" Script 2 stretches it into \"So how does an airline sell somebody forever, and when forever gets expensive, how does it take it back?\", which I have to parse instead of feel. Both earn the next stretch by framing the pass as a loan against a nineteen-percent prime rate, though \"what banks charged their very best customers\" is a small stall in each. Script 1 keeps that frame hearable with \"The pass was paying interest on itself\" and \"paying each of them back about three times that, every year.\" Script 2's \"And remember the miles\" and \"paying these men twice... in points\" is teacherly, and \"points\" is the wrong word. \"Listen to the first words again: if American determines\" fits a narration; \"Read the first words again\" does not, and Script 2's later \"prove\" fights the point both scripts just made. The shared close, miles you \"may not rely upon\" and ten billion borrowed against the program, is the business lesson, and Script 1 gets me there with fewer ear-snags."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    0.81,
+    0.71,
+    0.59
+   ],
+   "keep_old": [
+    0.79,
+    0.69,
+    0.56
+   ],
+   "click_away_new": "30s",
+   "click_away_old": "30s",
+   "reasoning": "Both scripts are 95 % identical in structure, anecdotes, and argument. I listened for the small divergences and judged whether they help or hurt the ear at 155 wpm."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "low",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "tie",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    93.0,
+    84.0,
+    75.0
+   ],
+   "keep_old": [
+    92.0,
+    83.0,
+    74.0
+   ],
+   "click_away_new": "I stayed. The cold open drops you into a man at a counter with no ticket and a quarter-million-dollar wallet card, and the one-sentence pivot\u2014'American had sold this man forever. So how do you take forever back?'\u2014is a clean two-beat punch that makes the next section feel necessary rather than expository. The only micro-risk is that 'With one paragraph in a contract' answers the question a beat too early, but the tease of 'the airline's other promise, the one you probably hold' immediately re-opens a second mystery aimed at the viewer personally, so the hook re-arms before it can flatten.",
+   "click_away_old": "I stayed, and the material is identical, but the transition sentence works harder than it needs to. 'So how does an airline sell somebody forever, and when forever gets expensive, how does it take it back?' is a compound question with two clauses and a subordinate 'when' buried in the middle. At 155 words a minute that arrives as one long exhale where Script 1 gave me a statement, then a short question. The ear files it as 'explanation mode' a half-second earlier. The personal hook about 'the promise you probably hold' still lands, so I stay, but the gear-shift into the 1981 origin story feels a touch more procedural because the question answered itself in the asking rather than letting the next section be the answer. Marginally softer first click, which is why I put it one point lower at 30 s and 2 min, even though no single viewer would consciously notice the difference. It is the kind of half-degree tilt that shows up only in aggregate retention curves, not in any individual's decision to keep watching. Everything from the Crandall quote onward is identical, so the gap neither widens nor heals. By five minutes the retention curves are functionally on top of each other. I'd call this a low-confidence, small-margin call: Script 1's two-beat statement-then-question rhythm is simply easier for the ear to parse in real time than Script 2's single compound sentence, and that half-second of cognitive smoothness is the only reason I'd lean one point in its direction on the early retention numbers. Nothing structural separates them at any later checkpoint.",
+   "reasoning": "These two scripts are roughly 95 percent the same text. Same cold open, same loan metaphor, same Bag Rothstein joke, same AAdvantage contrast at the close. The differences are small craft choices that only reveal themselves when you hear the words land in sequence. I listened for rhythm, for whether a phrase earns the next breath, and for the moments where one version trusts the listener and the other over-explains."
+  }
+ ]
+}

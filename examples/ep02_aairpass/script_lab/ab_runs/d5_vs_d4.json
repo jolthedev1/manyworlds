@@ -1,0 +1,233 @@
+{
+ "tag": "d5_vs_d4",
+ "new": "examples/ep02_aairpass/script_lab/drafts/d5.txt",
+ "old": "examples/ep02_aairpass/script_lab/drafts/d4.txt",
+ "new_words": 1532,
+ "old_words": 1487,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "old",
+    "value_per_minute": "old",
+    "entertaining": "new",
+    "takeaway": "old",
+    "trust": "old"
+   },
+   "keep_new": [
+    82.0,
+    69.0,
+    57.0
+   ],
+   "keep_old": [
+    78.0,
+    68.0,
+    56.0
+   ],
+   "click_away_new": "\u201cThe pass was born in nineteen eighty-one, out of a money problem.\u201d Same issue as Script 1, but slightly less risky because the Bag Rothstein mystery is still open and gives the viewer an extra reason to stay.",
+   "click_away_old": "\u201cThe pass was born in nineteen eighty-one, out of a money problem.\u201d After a very dramatic airport scene, this is the first moment where the script shifts into background finance, so a less patient viewer might feel the story slowing down.",
+   "reasoning": "Script 1 has the cleaner documentary cold open: \u201cHe didn\u2019t have a ticket. He hadn\u2019t bought one in twenty-one years\u201d is instantly understandable and creates a strong promise. Script 2 has the more novel hook with \u201cBag Rothstein didn\u2019t exist,\u201d and the joke lands, but it asks the listener to hold a slightly gimmicky premise before they understand the business story. Once both scripts enter the AAirpass economics, they are nearly identical and very strong: \u201cborrow from a customer\u201d is the clearest framing in either version, and \u201ca loan with no interest rate, no end date, and a lender who decided how fast he got paid back\u201d is the core value. The main retention risk in both is the stretch of dates and dollar amounts around the middle, but the writing keeps re-anchoring with concrete behavior: London for lunch, thirty million miles, Bag Rothstein, three thousand reservations. Script 1 feels a little more trustworthy because it opens on the documented cancellation scene rather than calling a fake booking name \u201cone of the most frequent first-class passengers,\u201d which is fun but slightly stylized. Script 2 is more entertaining because it sets up Bag Rothstein early and later pays it off with \u201cThe other you\u2019ve already met.\u201d For ear clarity, Script 1 wins because the timeline is simpler: cancellation, origin, abuse, contract, court, broader takeaway. Script 2 probably gets a slightly better first-30-second retention curve, but Script 1 leaves the business lesson feeling a bit more authoritative and less cute. Overall I\u2019d pick Script 1 for a business/documentary audience, though Script 2 is very close and may outperform with a more entertainment-led channel."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "old",
+    "clarity_for_the_ear": "old",
+    "value_per_minute": "old",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "old"
+   },
+   "keep_new": [
+    83.0,
+    76.0,
+    66.0
+   ],
+   "keep_old": [
+    85.0,
+    78.0,
+    68.0
+   ],
+   "click_away_new": "\u201cAnd the airline's other promise, the one you probably hold, was written very differently.\u201d It is a good thesis, but this early it adds a second abstract promise before the listener has fully settled into the main story, so a few viewers may feel the script is getting ahead of itself.",
+   "click_away_old": "\u201cThe judge, Virginia Kendall, read the contract, and in June twenty eleven she sided with American.\u201d This is the first spot where the energy dips into legal procedural summary; still necessary, but it is less vivid than the check-in-counter and fake-passenger material.",
+   "reasoning": "Both scripts are strong and structurally disciplined: they frame the AAirpass as \u201ca loan with no interest rate, no end date,\u201d which is the clearest business insight in either version. Script 1 has the more stylish opening with \u201cBag Rothstein didn\u2019t exist,\u201d and the empty-seat reveal is memorable, but heard once it asks the listener to track Bag, Steve, fake companions, and the lifetime pass before the basic stakes are fully grounded. Script 2 opens cleaner: \u201cHe hadn\u2019t bought one in twenty-one years\u201d and then \u201cHis pass\u2026 was cancelled. For good. No refund\u201d gives me the promise, the betrayal, and the conflict immediately. Script 1\u2019s callback at the end \u2014 \u201cBag Rothstein lost his seat the same day\u201d \u2014 is elegant, but it is a little more writerly than necessary and slightly less clear for a broad audience. Script 2 improves the ear-flow by introducing Bag later, exactly when the fake companion-seat abuse matters: \u201cAnother was Bag Rothstein. Bag Rothstein never once complained about the legroom.\u201d The middle of both scripts is excellent, especially the adverse selection explanation and the repricing from $250,000 to over $1 million, though the legal section risks getting dense around \u201cTexas\u2026 good faith.\u201d The AAdvantage comparison at the end is the real payoff, and both scripts land it well with \u201cThe value is whatever the way out allows.\u201d I trust Script 2 slightly more because it starts from a dated, concrete incident rather than a clever misdirection, and it keeps the chronology easier to follow aloud. Overall, Script 2 is the safer and stronger retention version, while Script 1 has the more distinctive cold open."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "tie",
+    "value_per_minute": "tie",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    92.0,
+    76.0,
+    65.0
+   ],
+   "keep_old": [
+    85.0,
+    70.0,
+    60.0
+   ],
+   "click_away_new": "The same paragraph starting 'The pass was born in nineteen eighty-one', as the shift from the highly entertaining Bag Rothstein mystery into corporate interest rates might temporarily lose the casual viewer.",
+   "click_away_old": "The paragraph starting 'The pass was born in nineteen eighty-one, out of a money problem', because the sudden pivot to the 1980s prime rate feels dry right after a dramatic airport confrontation.",
+   "reasoning": "Script 2's opening with 'Bag Rothstein didn't exist' is a phenomenal hook that immediately grabs attention through an absurd, compelling mystery. Script 1 opens with a solid but conventional narrative scene at the airport, which is good but less punchy. Both scripts excellently explain the business mechanics, specifically how the pass acted as an interest-free loan and the concept of adverse selection. The transition into 1981 prime rates around the 1.5-minute mark in both scripts is the first major drop-off risk, as the tone shifts abruptly from character drama to macroeconomics. However, Script 2's framing device makes the eventual payoff much more satisfying. Script 2 weaves the quirky detail into a broader lesson about business liabilities perfectly."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "old",
+    "clarity_for_the_ear": "old",
+    "value_per_minute": "old",
+    "entertaining": "old",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    65.0,
+    50.0,
+    40.0
+   ],
+   "keep_old": [
+    80.0,
+    65.0,
+    55.0
+   ],
+   "click_away_new": "At 'Twenty-one years later, American took it away, and Bag Rothstein was part of the reason.' The timeline jumps too quickly and leaves the listener confused about the core narrative.",
+   "click_away_old": "At 'Steve Rothstein worked in investment banking.' It's a slightly dry transition into the biographical details, though the narrative momentum quickly recovers.",
+   "reasoning": "Script 1 attempts a clever opening by introducing 'Bag Rothstein' right away, but it gives away the punchline before the audience even understands what the AAirpass is. Hearing this aloud, jumping from 'Bag Rothstein' to 'Steve Rothstein' to 'Twenty-one years later' and then back to 1981 all within the first minute is disorienting. Script 2 is much clearer for the ear because it starts with a strong, grounded narrative hook: a man checking in for a flight who hasn't bought a ticket in 21 years getting rejected. It sets up the central conflict immediately and flashes back naturally to explain how we got there. Furthermore, saving the 'Bag Rothstein' reveal for the middle of Script 2 serves as a fantastic payoff to the explanation of the companion pass fraud ('Another was Bag Rothstein. Bag Rothstein never once complained about the legroom'). Script 2 paces its reveals perfectly for an audio medium, ensuring the viewer never has to rewind to figure out who is who or when things are happening."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "tie",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    79.0,
+    59.0,
+    44.0
+   ],
+   "keep_old": [
+    72.0,
+    54.0,
+    40.0
+   ],
+   "click_away_new": "\"The prime rate, what banks charged their very best customers, averaged almost nineteen percent.\" The joke-energy is gone, and the parenthetical is the first moment the narration stops to teach a term.",
+   "click_away_old": "\"Somebody at American typed the ninety-three cents.\" The cancellation has already been spent, and this receipt wink restarts a biography I have already heard without advancing the loan.",
+   "reasoning": "Script 2 wins the first half-minute: \"Bag Rothstein didn't exist\" is a finished surprise inside fifteen seconds, while Script 1 is still walking him to the counter and has not yet reached \"His pass, it said, was cancelled.\" Both then plant the same loop, \"With one paragraph in a contract,\" and the loan line \"no interest rate, no end date, and a lender who decided how fast he got paid back\" is the thing that makes the economics stick. I stay through the prime-rate lecture in both because Crandall's \"the public was smarter than we were\" pays for it. The shared sag is the biography restart, and \"Somebody at American typed the ninety-three cents\" is a wink that does not move the argument. Script 1 spends its best scene up front, so \"Five months later, it was Rothstein's turn at O'Hare\" lands as a recap, not a blow. Script 2 holds the counter until paragraph twelve is clear, and \"The agent didn't print a boarding pass\" finally means something. The takeaway is the same and equally trustworthy: members \"may not rely upon the continued availability of any award,\" and American \"borrowed ten billion dollars against it.\" I would finish 2; \"Bag Rothstein lost his seat the same day\" is a little cute, but the saved climax is why more people stay."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    83.0,
+    64.0,
+    50.0
+   ],
+   "keep_old": [
+    75.0,
+    59.0,
+    45.0
+   ],
+   "click_away_new": "\"The prime rate, what banks charged their very best customers, averaged almost nineteen percent.\" \u2014 the first place the story stops to define a banking term, and the parenthetical sounds like a textbook aside before the loan idea has paid off.",
+   "click_away_old": "\"On the thirteenth of December, two thousand eight, a man named Steve Rothstein walked up to the American Airlines counter at Chicago O'Hare to check in for a flight across the Atlantic.\" \u2014 a long dateline with no stake yet, and I'd be tempted to leave before anything strange happens.",
+   "reasoning": "Script 1 earns the first half-minute outright: \"Bag Rothstein didn't exist\" is a twist you hear before you can wander off, and \"Steve didn't pay for that seat. He didn't pay for his own, either\" turns the gag into the premise. Script 2's open is a competent scene, but \"He hadn't bought one in twenty-one years\" is easy to mishear as not having flown, and \"The agent didn't print a boarding pass\" spends the climax before I know why it matters. By two minutes both are inside the same line that actually holds me, \"A loan with no interest rate, no end date, and a lender who decided how fast he got paid back.\" The shared middle is where I drift: \"two hundred and thirty-three thousand, five hundred and nine dollars, and ninety-three cents\" is a mouthful at this pace, though \"Somebody at American typed the ninety-three cents\" pulls me back. Script 1 keeps a live question, so \"The other you've already met\" pays off; script 2's \"Bag Rothstein never once complained about the legroom\" is a joke with no setup and dies on one hearing. The business close is identical and strong\u2014\"if American determines,\" then miles you \"may not rely upon\"\u2014but script 1's O'Hare letter is a climax, while script 2's \"Five months later, it was Rothstein's turn\" is a recap. I trust the facts equally; I would finish script 1."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "tie"
+   },
+   "keep_new": [
+    86.0,
+    79.0,
+    69.0
+   ],
+   "keep_old": [
+    79.0,
+    73.0,
+    63.0
+   ],
+   "click_away_new": "Almost nothing. The Bag Rothstein bit is strange enough and rhythmically tight enough that a viewer is unlikely to leave before 'Bag Rothstein didn't exist.' The only small risk is that a viewer might not immediately grasp why a fake passenger matters, but the next sentence ('Steve didn't pay for that seat. He didn't pay for his own, either') resolves that instantly. The hook earns its seconds.",
+   "click_away_old": "The O'Hare opening is solid documentary grammar but familiar. By the time the narrator says 'About a quarter of a million dollars,' a viewer who has seen a hundred 'man walks up to a counter' cold opens may feel they know the shape of what's coming. The line 'So how do you take forever back?' is good, but it arrives after the initial surprise has already been spent on the ticket-less reveal, which is dramatic but not strange.",
+   "reasoning": "I need to carefully evaluate both scripts as if hearing them read aloud at 155 wpm, judging them as a demanding viewer. Let me work through each criterion systematically.\n\nThe key structural difference: Script 1 opens with the December 2008 O'Hare cancellation scene, then flashes back. Script 2 opens with the 'Bag Rothstein' bit\u2014the fictional passenger who never ate the meal, never used the lounge, never complained about the legroom\u2014then reveals the real Steve Rothstein and the pass, then flashes back. The middle ~7 minutes of both scripts are nearly identical. The endings differ by one callback line.\n\nFor retention estimates, I need to think about what a listener hears at each mark and whether they have a reason to stay.\n\nAt 30 seconds: Script 1 gives a competent documentary cold-open (man at counter, unusual ticket situation, quarter-million-dollar reveal). Script 2 gives a genuinely weird, funny, specific image with excellent rhythmic structure. The three-beat negation ('never ate / never used / never complained') builds to 'Bag Rothstein didn't exist,' which is a real surprise. This is a meaningfully stronger hook.\n\nAt 2 minutes: Both are in the 1981 origin / loan-metaphor section. Content is identical. But Script 2's viewer carries more goodwill from the funnier opening.\n\nAt 5 minutes: Both are in the adverse-selection / flying-habits section. Content is identical. Retention gap narrows but Script 2 still carries the opening advantage.\n\nThe Bag Rothstein callback structure in Script 2 (introduce him \u2192 'the other you've already met' \u2192 'Bag Rothstein lost his seat the same day') gives the script a satisfying architectural shape. Script 1 tells the same joke but buries it mid-script where it's just one detail among many.\n\nThe O'Hare cancellation scene hits harder in Script 2 because it arrives after we've spent minutes with Rothstein and understand the pass, rather than happening to a stranger in the first 15 seconds.\n\nBoth scripts have the same AAdvantage comparison, the same 'one ended up in a courtroom, the other as collateral' line, the same trust-building details. Value per minute of information is essentially identical. But Script 2 delivers that information while keeping the viewer more entertained, which means more of it is actually absorbed."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "low",
+   "criteria": {
+    "hook_30s": "old",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "tie",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    81.0,
+    71.0,
+    61.0
+   ],
+   "keep_old": [
+    86.0,
+    74.0,
+    62.0
+   ],
+   "click_away_new": "around 'For years, one of the most frequent first-class passengers on American Airlines was a man named Bag Rothstein' - a casual listener who arrived via algorithm might hear a name and a setup and think 'this is a character profile, not for me' and leave before the 'didn't exist' reveal. Small risk but it's the one gap.",
+   "click_away_old": "none in the first 30 s. The O'Hare scene is a movie beat; even an indifferent viewer stays to find out what's in the letter.",
+   "reasoning": "I listened to both scripts at narration pace and tracked where my attention tightened, drifted, or snapped back. The middle 80 % of these scripts is essentially the same text, so the comparison lives almost entirely in the first forty seconds, the placement of one comic detail, and the last two sentences."
+  }
+ ]
+}

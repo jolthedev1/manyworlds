@@ -1,0 +1,233 @@
+{
+ "tag": "d3_vs_d2",
+ "new": "examples/ep02_aairpass/script_lab/drafts/d3.txt",
+ "old": "examples/ep02_aairpass/script_lab/drafts/d2.txt",
+ "new_words": 1451,
+ "old_words": 1461,
+ "verdicts": [
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "old"
+   },
+   "keep_new": [
+    84.0,
+    73.0,
+    61.0
+   ],
+   "keep_old": [
+    84.0,
+    72.0,
+    60.0
+   ],
+   "click_away_new": "\u201cBy nineteen ninety-three, the prime rate was six percent. The cash was long spent.\u201d This is necessary context, but it is the first small spreadsheet-style lull before the investigation and fraud material kicks the story back up.",
+   "click_away_old": "\u201cInsurers have a name for this: adverse selection.\u201d It is accurate and useful, but it is the first moment that sounds a little like a business-school lecture instead of the story continuing to pull me forward.",
+   "reasoning": "Both scripts have an excellent cold open: \u201cHe didn\u2019t have a ticket. He hadn\u2019t bought one in twenty-one years\u201d creates immediate story tension, and \u201cAmerican had sold this man forever\u201d gives the premise in a memorable sentence. The first 30 seconds are identical, so the hook is a tie. Script 1 is slightly more rigorous when it says, \u201cInsurers have a name for this: adverse selection,\u201d but heard aloud that phrase adds a tiny textbook bump; Script 2\u2019s \u201cInsurance companies spend their whole lives guarding against that. American had just sold it a lifetime pass\u201d is cleaner and more entertaining. Script 1 also has a small trust advantage near the end with \u201cWhat, if anything, changed hands, the record I\u2019ve seen doesn\u2019t say,\u201d because it openly marks the limit of the reporting. Script 2 is marginally better for retention because it compresses a couple of moments \u2014 \u201cHe wasn\u2019t the only one\u201d and the bankruptcy line \u2014 without losing meaning. The strongest middle-section beat in both is \u201cBag Rothstein never once complained about the legroom,\u201d which arrives right when the contract/legal material risks getting dry. The business takeaway is strong in both: the real lesson is not just that unlimited products get abused, but that \u201cthe value is whatever the way out allows.\u201d Overall, Script 2 would probably hold slightly more viewers because it is a little smoother to hear once, while Script 1 feels a hair more documented."
+  },
+  {
+   "judge": "openai/gpt-5.5",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "old",
+    "entertaining": "new",
+    "takeaway": "tie",
+    "trust": "old"
+   },
+   "keep_new": [
+    84.0,
+    70.0,
+    57.0
+   ],
+   "keep_old": [
+    84.0,
+    69.0,
+    57.0
+   ],
+   "click_away_new": "\u201cBy nineteen ninety-three, the prime rate was six percent.\u201d Not because it is bad, but this is the first spot where the story briefly becomes macro-finance recap rather than active conflict; visuals would need to carry it.",
+   "click_away_old": "\u201cInsurers have a name for this: adverse selection.\u201d It is useful, but it is the first phrase that sounds like a lesson rather than a story, and some casual viewers may feel the video has shifted into explainer mode.",
+   "reasoning": "Both scripts have an excellent cold open: \u201cHe didn\u2019t have a ticket. He hadn\u2019t bought one in twenty-one years\u201d creates immediate curiosity, and \u201cAmerican had sold this man forever\u201d frames the whole video in one memorable line. The first 30 seconds are identical, so the hook is a tie. Script 1 is slightly cleaner for the ear because \u201cInsurance companies spend their whole lives guarding against that. American had just sold it a lifetime pass\u201d explains the economics without introducing a textbook term. Script 2\u2019s \u201cInsurers have a name for this: adverse selection\u201d adds useful business vocabulary, but heard once aloud, it is a tiny bit more lecture-like. Script 2 gains trust with the more careful bankruptcy line: \u201cWhat, if anything, changed hands, the record I\u2019ve seen doesn\u2019t say,\u201d which signals sourcing discipline rather than overclaiming. Script 1 is a little more entertaining and smoother, especially in the punchier transitions like \u201cThe case closed quietly the next year.\u201d The strongest material in both is the contract turn: \u201cif American determines. Not a judge, and not an arbitrator. American,\u201d which is clear, dramatic, and teaches how the business actually escaped the promise. Overall, I think Script 1 would retain marginally better because it is more elegant and less caveated, while Script 2 is the one I would trust slightly more as a documented account."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "old",
+    "entertaining": "tie",
+    "takeaway": "old",
+    "trust": "old"
+   },
+   "keep_new": [
+    85.0,
+    75.0,
+    64.0
+   ],
+   "keep_old": [
+    85.0,
+    75.0,
+    65.0
+   ],
+   "click_away_new": "Also around the 5-minute mark during the revenue integrity calculations, as the math bogs down the narrative momentum slightly.",
+   "click_away_old": "Around the 5-minute mark when discussing the detailed calculations of how much the pass cost American ('Counting the seats, the taxes and the miles...'), as the story slows down slightly for the math.",
+   "reasoning": "Both scripts tell a fantastic story with an identical hook that grabs the viewer instantly. The differences between them are very subtle but impactful for a business-focused audience. In Script 1, introducing the term 'adverse selection' adds immediate educational value, fulfilling the promise of a business documentary by giving the viewer a framework to understand American's mistake. Script 2 simplifies this to 'Insurance companies spend their whole lives guarding against that,' which is fine but loses that punchy piece of jargon. Script 2 does have a slightly better transition ('He wasn't the only one') when introducing Jacques Vroom, whereas Script 1 just jumps to Dallas. However, Script 1's handling of the bankruptcy end ('What, if anything, changed hands, the record I've seen doesn't say') builds trust by admitting the limits of the author's knowledge, compared to Script 2's glossed-over 'case closed quietly.' Because of the higher educational value and transparency, Script 1 edges out."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "old",
+    "value_per_minute": "old",
+    "entertaining": "tie",
+    "takeaway": "old",
+    "trust": "old"
+   },
+   "keep_new": [
+    85.0,
+    70.0,
+    60.0
+   ],
+   "keep_old": [
+    85.0,
+    72.0,
+    63.0
+   ],
+   "click_away_new": "Around the introduction of Jacques Vroom ('He wasn't the only one. In Dallas...'), the phrasing feels slightly disjointed and could cause a momentary dip in engagement.",
+   "click_away_old": "Around the discussion of the prime rate dropping ('By nineteen ninety-three, the prime rate was six percent'), if the viewer is less interested in the macroeconomic context.",
+   "reasoning": "Both scripts tell a fascinating and nearly identical story about the American Airlines AAirpass, capturing attention immediately with the scene at O'Hare. The scripts diverge slightly in their phrasing and pacing around the three-minute mark. Script 2 introduces the specific business term 'adverse selection' ('Insurers have a name for this: adverse selection'), which provides a clear, educational takeaway for a business documentary audience. Script 1 uses a slightly looser analogy ('Insurance companies spend their whole lives guarding against that'). Furthermore, Script 2 handles the introduction of Jacques Vroom with better flow and clarity, integrating the year he bought it more naturally. At the end, Script 2 is more precise about the legal conclusion, noting 'What, if anything, changed hands, the record I've seen doesn't say,' which builds trust through transparency. Because Script 2 provides slightly more concrete educational value and tighter phrasing, it is the better choice."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "tie",
+    "value_per_minute": "old",
+    "entertaining": "new",
+    "takeaway": "old",
+    "trust": "old"
+   },
+   "keep_new": [
+    78.0,
+    66.0,
+    49.0
+   ],
+   "keep_old": [
+    78.0,
+    66.0,
+    49.0
+   ],
+   "click_away_new": "\"American had just sold it a lifetime pass.\" \u2014 heard once, \"it\" does not stick to the risk, the punchline misfires, and the mechanism never gets a name.",
+   "click_away_old": "\"Insurers have a name for this: adverse selection.\" \u2014 the Crandall quote just landed, and this glossary beat is the first time the narration stops earning the next sentence.",
+   "reasoning": "Both cold opens are the same, and I would not leave: \"He didn't have a ticket. He hadn't bought one in twenty-one years\" into \"cancelled. For good. No refund\" is a complete scene before the thesis. The loan line, \"a lender who decided how fast he got paid back,\" and Crandall's \"the public was smarter than we were\" still have me at two minutes, so the early curves match. Script 1 then inserts \"Insurers have a name for this: adverse selection,\" which is the first beat that feels like a lecture, though \"learn it the expensive way\" reopens the plot and hands me a concept I can reuse. Script 2's \"Insurance companies spend their whole lives guarding against that. American had just sold it a lifetime pass\" is more fun to hear, but \"sold it\" does not attach on one pass and the idea stays unnamed. \"He wasn't the only one\" bridges into Vroom more naturally than the jump to Dallas, yet script 1 keeps \"in nineteen eighty-nine,\" which makes the mileage claims feel checked. The shared cents figure, \"two hundred and thirty-three thousand, five hundred and nine dollars, and ninety-three cents,\" taxes the ear in both and is saved only by \"Somebody at American typed the ninety-three cents.\" At the close, script 1's \"What, if anything, changed hands, the record I've seen doesn't say\" is awkward aloud and stalls a landing, but it is the sentence I trust; script 2's \"closed quietly the next year\" is smoother and slightly evasive. Same collateral payoff either way \u2014 I would finish script 1, because the named mechanism and the admitted gap are the part worth having."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "old",
+    "value_per_minute": "old",
+    "entertaining": "new",
+    "takeaway": "old",
+    "trust": "old"
+   },
+   "keep_new": [
+    82.0,
+    64.0,
+    46.0
+   ],
+   "keep_old": [
+    82.0,
+    64.0,
+    48.0
+   ],
+   "click_away_new": "\"American had just sold it a lifetime pass.\" Heard once, \"it\" points nowhere, and the line tries to be clever instead of telling me what American is about to lose.",
+   "click_away_old": "\"What, if anything, changed hands, the record I've seen doesn't say.\" The narrator steps out of the story to shrug, and for a second it sounds like the reporting stopped.",
+   "reasoning": "The opening is the same tape through two minutes: O'Hare, no ticket for twenty-one years, 'American had sold this man forever,' and the loan with no end date, so the early holds match. Script 1 then stumbles on 'American had just sold it a lifetime pass,' where 'it' has no referent when heard once. Script 2 labels a mechanism you have already been shown \u2014 'Insurers have a name for this: adverse selection' \u2014 and pulls you forward with 'American was about to learn it the expensive way.' Script 1's 'He wasn't the only one' is a warmer bridge, but it stacks Vroom's price and mileage into one breath; Script 2's 'in nineteen eighty-nine' is easier on the ear and more specific. Both earn the middle with 'Bag Rothstein never once complained about the legroom' and 'if American determines.' Script 1's 'the case closed quietly the next year' is smoother and slightly invented-sounding. Script 2's 'Five months after that ruling' and 'the record I've seen doesn't say' nick the spell and buy honesty. Same length, so the named concept and the cleaner timeline are free value."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "low",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "tie",
+    "value_per_minute": "tie",
+    "entertaining": "tie",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    86.0,
+    74.0,
+    65.0
+   ],
+   "keep_old": [
+    86.0,
+    73.0,
+    64.0
+   ],
+   "click_away_new": "None. Same opening, same strengths.",
+   "click_away_old": "None. The first 30 seconds are identical in both scripts and they are strong: a concrete scene, a mystery (no ticket, twenty-one years), a number that lands (quarter of a million), then the reversal (letter, cancelled, no refund). The question 'So how do you take forever back?' is the right promise at the right moment.",
+   "reasoning": "I read both scripts aloud in my head at narration pace, listening for where my attention would dip, where a phrase would make me lean in, and where a turn would lose me. The two scripts are more than 95 % identical; the differences are three small local swaps. I'll treat those swaps as the whole basis of the comparison, because everything else cancels out."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "new first",
+   "overall": "old",
+   "watch_to_end": "old",
+   "confidence": "low",
+   "criteria": {
+    "hook_30s": "tie",
+    "clarity_for_the_ear": "tie",
+    "value_per_minute": "tie",
+    "entertaining": "tie",
+    "takeaway": "tie",
+    "trust": "tie"
+   },
+   "keep_new": [
+    80.0,
+    63.0,
+    52.0
+   ],
+   "keep_old": [
+    80.0,
+    63.0,
+    53.0
+   ],
+   "click_away_new": "no meaningful risk in the first ten seconds of either script; they are word-for-word the same cold open",
+   "click_away_old": "no meaningful risk in the first ten seconds of either script; they are word-for-word the same cold open",
+   "reasoning": "I need to compare two scripts that are roughly 98% identical. The differences are three small passages: (1) the adverse-selection paragraph, (2) the Vroom introduction, and (3) the bankruptcy/case-closure paragraph. I'll weigh each for the ear, for retention, and for the overall experience."
+  }
+ ]
+}
