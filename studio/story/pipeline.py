@@ -391,6 +391,20 @@ class StoryEngine:
             caps["revise"] = round(caps["revise"] + left, 4)
             self.note(f"budget: ${left:.2f} unspent in {stage} rolls into revision (now ${caps['revise']:.2f})")
 
+    def lend(self, stage: str, margin: float = 0.10) -> None:
+        """Before an early stage, the revision pool lends it everything above two whole revision passes (plus a
+        margin): fixed stage caps otherwise starve a stage while rolled-over money sits idle (the first live lean
+        run stopped at the cold opens with $1.88 parked in revision). What the stage leaves unspent rolls back."""
+        caps = getattr(self.ledger, "caps", None)
+        if not isinstance(caps, dict) or stage not in caps or "revise" not in caps or not hasattr(self.ledger, "remaining"):
+            return
+        spare = round(self.ledger.remaining("revise") - 2 * pass_estimate(self.lead) - margin, 4)
+        if spare > 0.005:
+            caps["revise"] = round(caps["revise"] - spare, 4)
+            caps[stage] = round(caps[stage] + spare, 4)
+            self.note(f"budget: revision lends ${spare:.2f} to {stage} (now ${caps[stage]:.2f}; revision keeps "
+                      f"${self.ledger.remaining('revise'):.2f})")
+
     def reserve_revisions(self) -> None:
         """Before the draft is paid for, the money for two whole revision passes must be there: a draft nobody can
         revise is the committee's mistake again."""
@@ -596,9 +610,11 @@ class StoryEngine:
             self.stage_qualify()
             self.roll("qualify")
             stage = "architect"
+            self.lend("architect")
             self.stage_architect()
             self.roll("architect")
             stage = "moments"
+            self.lend("moments")
             mom = self.stage_moments()
             self.roll("moments")
             self.set_brief(mom)

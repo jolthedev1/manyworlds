@@ -1026,3 +1026,21 @@ def test_design_stage_uses_the_architect_role():
     from studio.story.pipeline import StoryEngine
     src = inspect.getsource(StoryEngine.stage_architect)
     assert 'self.roles["architect"]' in src and "A.design(self.client, self.lead" not in src
+
+
+def test_revision_lends_its_surplus_to_an_early_stage_and_keeps_two_passes(tmp_path, ep02_facts):
+    from studio.story.models import pass_estimate
+    from studio.story.pipeline import StoryEngine, StoryInputs
+    led = StageLedger(tmp_path / "c.jsonl", dict(MODES["lean"].caps), MODES["lean"].total)
+    inputs = StoryInputs(story_id="t", title="T", facts=ep02_facts, protagonist="Steven Rothstein")
+    eng = StoryEngine(ScriptedLLM({}), inputs, tmp_path, mode="lean", ledger=led)
+    led.caps["revise"] = 1.88
+    before, total = led.caps["moments"], round(sum(led.caps.values()), 4)
+    eng.lend("moments")
+    floor = 2 * pass_estimate(eng.lead) + 0.10
+    assert abs(led.remaining("revise") - floor) < 1e-3 and led.caps["moments"] > before
+    assert round(sum(led.caps.values()), 4) == total  # lending moves money, never makes it
+    lent = led.caps["moments"]
+    eng.lend("moments")  # nothing left to lend
+    assert led.caps["moments"] == lent
+    eng.reserve_revisions()  # two passes still covered
