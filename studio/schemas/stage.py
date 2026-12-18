@@ -19,17 +19,16 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
-# House defaults: ink navy from the house treatment's shadow tint family, the ep01 / treatment accent
-# (burnt orange; deliberately not a red), and the brand paper as the secondary.
-STAGE_BASE = "#0E1520"
-STAGE_ACCENT = "#D9822B"
-STAGE_SECONDARY = "#EDE3CF"
-STAGE_FONTS = {
-    "display": "'Archivo Black', 'Arial Black', 'Helvetica Neue', sans-serif",
-    "condensed": "'Oswald', 'Archivo Narrow', 'Arial Narrow', sans-serif",
-    "serif": "'Playfair Display', Georgia, 'Times New Roman', serif",
-    "label": "'DM Sans', 'Helvetica Neue', Arial, sans-serif",
-}
+# House defaults come from the ONE token source, studio/craft/brand_tokens.json (via studio.tokens): ink navy, the
+# house accent (burnt orange; deliberately not a red) and the brand paper as the secondary. The renderer reads the
+# same file through the generated renderer/src/kit/stage/brand.gen.ts.
+from ..tokens import load as _house_tokens  # noqa: E402
+
+_HOUSE = _house_tokens()
+STAGE_BASE = _HOUSE["stage"]["base"]
+STAGE_ACCENT = _HOUSE["stage"]["accent"]
+STAGE_SECONDARY = _HOUSE["stage"]["secondary"]
+STAGE_FONTS = dict(_HOUSE["fonts"])
 
 
 def _lum(h: str) -> float:

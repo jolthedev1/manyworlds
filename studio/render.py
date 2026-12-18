@@ -195,6 +195,10 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
     from .art.theme import theme_for
     from .editorial.grammar import reveal_frame
     palette, typography, graphics = theme_for(bible, style)
+    plan_stage = render_stage(bible.brand.stage if bible.brand else None, chapters, fps)
+    if plan_stage is not None:  # one accent on screen: captions and kit overlays take the stage accent (T4)
+        from .editorial.palette_qc import unify_palette
+        palette = type(palette)(**unify_palette(palette.model_dump(), plan_stage.model_dump()))
     ledger.gate(sl)
     rel_stage = Path("videos") / (stage_id or sl.video_id)
     stage = public_dir / rel_stage
@@ -267,7 +271,7 @@ def build_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
                                 for e in (caption_plan.emphasis if caption_plan and caption_plan.mode == "emphasis" else [])],
                       texture=RenderTexture(**bible.texture.model_dump()),
                       brand=bible.brand,
-                      stage=render_stage(bible.brand.stage if bible.brand else None, chapters, fps),
+                      stage=plan_stage,
                       audio=[RenderAudio(src=audio_rel.as_posix())])
     _prune_stage(stage, public_dir, plan.model_dump_json())
     return plan

@@ -147,11 +147,15 @@ def test_stage_style_rejects_off_grammar_palettes():
 
 
 def test_python_and_renderer_tokens_agree():
-    tokens = (STAGE_SRC / "tokens.ts").read_text()
+    # one source (studio/craft/brand_tokens.json): the renderer reads the generated brand.gen.ts, tokens.ts imports it
+    tokens = (STAGE_SRC / "brand.gen.ts").read_text()
     for v in (STAGE_BASE, STAGE_ACCENT, STAGE_SECONDARY, deep_accent(STAGE_ACCENT).upper()):
         assert v.upper() in tokens.upper()
     for stack in STAGE_FONTS.values():
-        assert stack in tokens
+        assert stack.replace("'", "\\'") in tokens or stack in tokens or stack.replace("'", '\\"') in tokens
+    assert "HOUSE_TOKENS" in (STAGE_SRC / "tokens.ts").read_text()
+    assert not re.search(r"#[0-9a-fA-F]{6}", (STAGE_SRC / "tokens.ts").read_text().split("export const DEFAULT_STAGE")[1]
+                         .split("};")[0])
 
 
 def test_render_plan_stage_is_optional_and_old_plans_load():

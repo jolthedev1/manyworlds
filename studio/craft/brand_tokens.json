@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "about": "The ONE source of truth for the house look on screen: the Stage palette, the type roles, the type scale and the caption style. Python reads it through studio.tokens (studio.schemas.stage takes its defaults from it); the renderer reads renderer/src/kit/stage/brand.gen.ts, which `python -m studio.tokens --write` generates from this file. A channel may override the palette per plan (plan.stage), never the type scale.",
+  "stage": {
+    "base": "#0E1520",
+    "accent": "#D9822B",
+    "secondary": "#EDE3CF",
+    "muted": "#8E98A5"
+  },
+  "fonts": {
+    "display": "'Archivo Black', 'Arial Black', 'Helvetica Neue', sans-serif",
+    "condensed": "'Oswald', 'Archivo Narrow', 'Arial Narrow', sans-serif",
+    "serif": "'Playfair Display', Georgia, 'Times New Roman', serif",
+    "label": "'DM Sans', 'Helvetica Neue', Arial, sans-serif"
+  },
+  "max_typefaces": 4,
+  "neutrals": ["#FFFFFF", "#000000", "#FFFCF5"],
+  "caption": {
+    "font_role": "label",
+    "weight": 800,
+    "size_px": 52,
+    "size_px_vertical": 84,
+    "text": "#FFFFFF",
+    "emphasis": "accent"
+  },
+  "type_scale": {
+    "min_word_px": 32,
+    "min_figure_px": 48,
+    "key_figure_px": 64,
+    "chrome_px": 18,
+    "hierarchy_ratio": 1.3,
+    "caption_gap_px": 24
+  }
+}

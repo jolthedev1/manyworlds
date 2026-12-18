@@ -1,12 +1,16 @@
 // v2.5 Stage: the house scene grammar's design tokens. Mirrors studio/schemas/stage.py (StageStyle).
 //
-// ONE stage: an ink-navy textured backdrop, ONE accent (burnt orange, the ep01 / treatment accent),
-// ONE secondary (paper cream, the brand paper). THREE type roles:
+// The values come from ONE source, studio/craft/brand_tokens.json, through the generated brand.gen.ts
+// (`python -m studio.tokens --write`); nothing here hard-codes a colour or a face. A plan's `stage`
+// overrides the palette per channel.
+//
+// ONE stage: an ink-navy textured backdrop, ONE accent, ONE secondary (paper cream). THREE type roles:
 //   display  heavy sans for numbers and titles (Archivo Black; Oswald is its condensed cut for names
 //            on walls and long words)
 //   serif    italic serif for sub-lines, names on frames and retypeset quotes (Playfair Display)
 //   label    small tracked caps for labels, roles, sources, chapter tags (DM Sans 700)
 import {RenderBrand, RenderStage, RenderStageChapter} from '../../types';
+import {HOUSE_TOKENS} from './brand.gen';
 
 export type StageTokens = {
   base: string;
@@ -30,19 +34,24 @@ export type StageTokens = {
 };
 
 export const STAGE_FONTS = {
-  display: "'Archivo Black', 'Arial Black', 'Helvetica Neue', sans-serif",
-  condensed: "'Oswald', 'Archivo Narrow', 'Arial Narrow', sans-serif",
-  serif: "'Playfair Display', Georgia, 'Times New Roman', serif",
-  label: "'DM Sans', 'Helvetica Neue', Arial, sans-serif",
+  display: HOUSE_TOKENS.fonts.display as string,
+  condensed: HOUSE_TOKENS.fonts.condensed as string,
+  serif: HOUSE_TOKENS.fonts.serif as string,
+  label: HOUSE_TOKENS.fonts.label as string,
 };
 
+/** The house type scale at 1080p (QC enforces it: studio.editorial.layout_qc). */
+export const TYPE_SCALE = HOUSE_TOKENS.typeScale;
+/** Burned-in caption style: size, weight, role and how the spoken word is marked. */
+export const CAPTION_TOKENS = HOUSE_TOKENS.caption;
+
 export const DEFAULT_STAGE: StageTokens = {
-  base: '#0E1520',
-  lift: '#1B2636',
-  accent: '#D9822B',
-  accentDeep: '#A24F10', // = deepen('#D9822B', '#EDE3CF')
-  secondary: '#EDE3CF',
-  muted: '#8E98A5',
+  base: HOUSE_TOKENS.stage.base,
+  lift: HOUSE_TOKENS.stage.lift, // = mix(base, secondary, 0.07)
+  accent: HOUSE_TOKENS.stage.accent,
+  accentDeep: HOUSE_TOKENS.stage.accentDeep, // = deepen(accent, secondary)
+  secondary: HOUSE_TOKENS.stage.secondary,
+  muted: HOUSE_TOKENS.stage.muted,
   ...STAGE_FONTS,
   texture: 'ledger',
   grain: 0.07,

@@ -2,6 +2,7 @@ import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
 import {overFootage, useTheme} from '../kit/theme';
 import {RenderCaption} from '../types';
+import {CAPTION_TOKENS} from '../kit/stage/tokens';
 
 /** Burned-in subtitles: lower-center, clean sans, soft dark plate. */
 export const Captions: React.FC<{captions: RenderCaption[]}> = ({captions}) => {
@@ -19,6 +20,7 @@ export const Captions: React.FC<{captions: RenderCaption[]}> = ({captions}) => {
   );
   return (
     <div
+      data-qc="caption"
       style={{
         position: 'absolute',
         left: 0,
@@ -110,7 +112,11 @@ const paginate = (words: Word[], maxChars: number): Word[][] => {
  */
 export const WordCaptions: React.FC<{captions: RenderCaption[]}> = ({captions}) => {
   const frame = useCurrentFrame();
-  const {type, palette, width, height} = useTheme();
+  const {type, palette, width, height, stage} = useTheme();
+  // One accent and one caption face: on a Stage plan the caption marks the spoken word in the STAGE accent and
+  // sets in the stage's label face (the plan palette's accent is the pre-Stage kit colour: two oranges on screen).
+  const mark = stage ? stage.accent : palette.accent;
+  const face = stage ? stage[CAPTION_TOKENS.fontRole as 'label'] : type.body;
   const vertical = height > width;
   const cu = vertical ? width / 1080 : Math.min(width / 1920, height / 1080);
   const active = captions.find((c) => frame >= c.start_frame && frame < c.end_frame);
@@ -125,11 +131,12 @@ export const WordCaptions: React.FC<{captions: RenderCaption[]}> = ({captions}) 
   const pageStart = pi === 0 ? active.start_frame : page[0].start;
   const enter = interpolate(frame, [pageStart, pageStart + 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const exit = interpolate(frame, [active.end_frame - 3, active.end_frame], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const fontSize = (vertical ? 84 : 66) * cu;
+  const fontSize = (vertical ? CAPTION_TOKENS.sizePxVertical : CAPTION_TOKENS.sizePx) * cu;
   const stroke = (vertical ? 10 : 8) * cu;
 
   return (
     <div
+      data-qc="caption"
       style={{
         position: 'absolute',
         left: 0,
@@ -145,8 +152,8 @@ export const WordCaptions: React.FC<{captions: RenderCaption[]}> = ({captions}) 
       <div
         style={{
           maxWidth: (vertical ? 920 : 1500) * cu,
-          fontFamily: type.body,
-          fontWeight: 800,
+          fontFamily: face,
+          fontWeight: CAPTION_TOKENS.weight,
           fontSize,
           lineHeight: 1.12,
           letterSpacing: '-0.01em',
@@ -171,7 +178,7 @@ export const WordCaptions: React.FC<{captions: RenderCaption[]}> = ({captions}) 
               <span
                 style={{
                   display: 'inline-block',
-                  color: on ? palette.accent : '#FFFFFF',
+                  color: on ? mark : CAPTION_TOKENS.text,
                   transform: `scale(${on ? 1 + 0.07 * pop : 1})`,
                   WebkitTextStroke: `${stroke}px rgba(0,0,0,0.9)`,
                   paintOrder: 'stroke fill',
