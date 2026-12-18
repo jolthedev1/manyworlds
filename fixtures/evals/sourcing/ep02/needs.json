@@ -1,0 +1,424 @@
+{
+ "needs": [
+  {
+   "id": "P01",
+   "brief": "Chicago O'Hare terminal or concourse interior, ideally the American (Terminal 3) concourse with no legible logos. Search Commons for \"O'Hare Terminal 3\". CC BY-SA is fine.",
+   "use": "backdrop",
+   "beats": [
+    "P01",
+    "P32"
+   ],
+   "entities": [
+    "O'Hare Terminal 3",
+    "Chicago O'Hare",
+    "American"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 2,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "P05",
+   "brief": "Robert Crandall portrait (check Commons; a CC event photo may exist).",
+   "use": "portrait",
+   "beats": [
+    "P05"
+   ],
+   "entities": [
+    "Robert Crandall"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": "Robert Crandall",
+   "max_items": 1,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "P11",
+   "brief": "An American Airlines aircraft from 1985\u20132000 in the polished-metal livery: an MD-80, DC-10 or 767. Commons has many CC BY-SA spotter photos (e.g. the Jon Proctor collection, CC BY-SA 2.0).",
+   "use": "prop",
+   "beats": [
+    "P11"
+   ],
+   "entities": [
+    "American Airlines",
+    "MD-80",
+    "DC-10",
+    "767"
+   ],
+   "era": [
+    1985,
+    2000
+   ],
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 6,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "P12",
+   "brief": "Optional: a Dallas skyline from the late 1980s (Commons or LoC) as a `photo_prop`",
+   "use": "prop",
+   "beats": [
+    "P12"
+   ],
+   "entities": [
+    "Dallas"
+   ],
+   "era": [
+    1985,
+    1989
+   ],
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 2,
+   "optional": true,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "P24",
+   "brief": "London Heathrow terminal interior or check-in hall. Commons has CC BY-SA photos.",
+   "use": "prop",
+   "beats": [
+    "P24"
+   ],
+   "entities": [
+    "London Heathrow"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 2,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "P25",
+   "brief": "Everett McKinley Dirksen U.S. Courthouse, Chicago, exterior. Commons has CC BY-SA, and a GSA photo may be public domain.",
+   "use": "prop",
+   "beats": [
+    "P25"
+   ],
+   "entities": [
+    "Everett McKinley Dirksen U.S. Courthouse",
+    "Chicago"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 2,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "P28",
+   "brief": "An early AAdvantage card or a 1981 brochure, **only** if a licensed image exists (unlikely; skip rather than risk it)",
+   "use": "prop",
+   "beats": [
+    "P28"
+   ],
+   "entities": [
+    "AAdvantage"
+   ],
+   "era": [
+    1981,
+    1981
+   ],
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 2,
+   "optional": true,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "X-777",
+   "brief": "An American Airlines Boeing 777 of the late 1990s-2000s in the polished-metal livery, in flight or at the gate",
+   "use": "prop",
+   "beats": [
+    "X-777"
+   ],
+   "entities": [
+    "Boeing 777",
+    "American Airlines",
+    "777"
+   ],
+   "era": [
+    1999,
+    2012
+   ],
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 3,
+   "optional": false,
+   "pins": [],
+   "era_slack": 0
+  },
+  {
+   "id": "X-CABIN",
+   "brief": "American Airlines first class cabin, seats and suites",
+   "use": "prop",
+   "beats": [
+    "X-CABIN"
+   ],
+   "entities": [
+    "American Airlines",
+    "first class",
+    "cabin"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 2,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "X-CLUB",
+   "brief": "American Airlines Admirals Club lounge interior (pass holders got lifetime membership)",
+   "use": "prop",
+   "beats": [
+    "X-CLUB"
+   ],
+   "entities": [
+    "Admirals Club"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 2,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "X-PASS",
+   "brief": "American Airlines boarding pass or paper ticket, as a prop",
+   "use": "prop",
+   "beats": [
+    "X-PASS"
+   ],
+   "entities": [
+    "American Airlines",
+    "boarding pass"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 2,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "X-CHECKIN",
+   "brief": "American Airlines airport check-in counter, 2000s",
+   "use": "prop",
+   "beats": [
+    "X-CHECKIN"
+   ],
+   "entities": [
+    "American Airlines",
+    "check-in"
+   ],
+   "era": [
+    2000,
+    2012
+   ],
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 1,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "X-RATES",
+   "brief": "Paul Volcker, Federal Reserve chairman, early 1980s (record interest rates)",
+   "use": "portrait",
+   "beats": [
+    "X-RATES"
+   ],
+   "entities": [
+    "Paul Volcker"
+   ],
+   "era": [
+    1979,
+    1987
+   ],
+   "categories": [],
+   "loc_queries": [],
+   "person": "Paul Volcker",
+   "max_items": 1,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "X-COURTROOM",
+   "brief": "Courtroom interior in the Everett McKinley Dirksen U.S. Courthouse, Chicago",
+   "use": "prop",
+   "beats": [
+    "X-COURTROOM"
+   ],
+   "entities": [
+    "Dirksen",
+    "courtroom",
+    "Chicago"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 1,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "X-AD",
+   "brief": "American Airlines print advertisement of the 1950s-1980s, public domain",
+   "use": "prop",
+   "beats": [
+    "X-AD"
+   ],
+   "entities": [
+    "American Airlines",
+    "advertisement"
+   ],
+   "era": [
+    1950,
+    1989
+   ],
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 1,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  },
+  {
+   "id": "X-HQ",
+   "brief": "American Airlines headquarters campus or C.R. Smith Museum at Dallas/Fort Worth",
+   "use": "prop",
+   "beats": [
+    "X-HQ"
+   ],
+   "entities": [
+    "American Airlines",
+    "C.R. Smith Museum",
+    "Fort Worth"
+   ],
+   "era": null,
+   "categories": [],
+   "loc_queries": [],
+   "person": null,
+   "max_items": 1,
+   "optional": false,
+   "pins": [],
+   "era_slack": 5
+  }
+ ],
+ "other": [
+  {
+   "beat": "P02",
+   "kind": "plate",
+   "brief": "A leather wallet holding a cream pass card printed \"FIRST CLASS \u00b7 UNLIMITED \u00b7 LIFETIME\", with no airline logo, on a dark wood table."
+  },
+  {
+   "beat": "P03",
+   "kind": "plate",
+   "brief": "A check-in counter seen from the passenger side, an envelope sliding across, hands only, generic signage."
+  },
+  {
+   "beat": "P05",
+   "kind": "document",
+   "brief": "Federal Reserve H.15 table page as a `doc_quote` thumb (public domain)."
+  },
+  {
+   "beat": "P10",
+   "kind": "document",
+   "brief": "Optional thumb of the opinion's facts page (US court record, public domain), **if** the figure appears there"
+  },
+  {
+   "beat": "P11",
+   "kind": "plate",
+   "brief": "A first-class tray table with a lunch plate, a window showing clouds, generic cabin."
+  },
+  {
+   "beat": "P15",
+   "kind": "document",
+   "brief": "FRED prime-rate chart, rebuilt as our own chart (the data is public domain)"
+  },
+  {
+   "beat": "P16",
+   "kind": "plate",
+   "brief": "Optional: an archive-style office with a desk lamp, printouts and a calculator (illustration-life lights)"
+  },
+  {
+   "beat": "P20",
+   "kind": "plate",
+   "brief": "An empty first-class seat with a luggage tag hanging off the seat-back, reading \"BAG\", generic cabin."
+  },
+  {
+   "beat": "P20",
+   "kind": "document",
+   "brief": "Memorandum Opinion, *Rothstein v. American Airlines*, No. 09-cv-2770, Doc 95 (June 30, 2011), page images from the court PDF (a US government work, public domain)"
+  },
+  {
+   "beat": "P22",
+   "kind": "document",
+   "brief": "Same opinion PDF: the page quoting \u00b612"
+  },
+  {
+   "beat": "P25",
+   "kind": "document",
+   "brief": "Opinion PDF page for the holding."
+  },
+  {
+   "beat": "P26",
+   "kind": "document",
+   "brief": "Opinion PDF"
+  },
+  {
+   "beat": "P27",
+   "kind": "document",
+   "brief": "AMR Chapter 11 press release page (Nov 29, 2011) as a `doc_quote` thumb. It is a company document; use a small thumb plus a retypeset line only."
+  },
+  {
+   "beat": "P29",
+   "kind": "document",
+   "brief": "aa.com terms page: copyrighted, so retypeset only, with source line \"AAdvantage terms and conditions, aa.com\" and the date checked"
+  },
+  {
+   "beat": "P30",
+   "kind": "document",
+   "brief": "AAdvantage 8-K (SEC, March 2021) thumb, reusable from the ep01 assets"
+  }
+ ]
+}

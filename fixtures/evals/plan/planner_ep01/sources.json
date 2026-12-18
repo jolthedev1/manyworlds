@@ -1,0 +1,132 @@
+{
+ "_note": "Evidence in ep01: SEC filings shown as filed with a highlighter on the quoted words; slide images are the filed exhibit images. Archive: Library of Congress posters (no known restrictions). Every other picture is generated and illustrative.",
+ "evidence": {
+  "8k_valuation": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_8k.htm",
+   "credit": "United Airlines Holdings, Form 8-K, filed June 15, 2020",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "repaid": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000023/ual-20251231.htm",
+   "credit": "United Airlines Holdings, Form 10-K for 2025, filed Feb 12, 2026",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "slide_2c1c": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 11 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "slide_covid": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 27 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "slide_swept": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 31 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "slide_exit": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 33 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "slide_covid_b": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 27 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "slide_first": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 13 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "q2_burn": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051720000043/ual06302020erex991.htm",
+   "credit": "United Airlines Q2 2020 earnings release (Ex. 99.1 to 8-K, July 21, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "fin5b": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 6 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "discretion": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 23 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "twocents": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465920073190/tm2022354d3_ex99-1.htm",
+   "credit": "MileagePlus investor presentation, slide 11 (Ex. 99.1 to 8-K, June 15, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "q2_kirby": {
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051720000043/ual06302020erex991.htm",
+   "credit": "United Airlines Q2 2020 earnings release (Ex. 99.1 to 8-K, July 21, 2020)",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  },
+  "amex": {
+   "url": "https://www.sec.gov/Archives/edgar/data/27904/000119312520244688/d27099d8k.htm",
+   "credit": "Delta Air Lines, Form 8-K, filed Sept 14, 2020",
+   "rights": "A public filing with the US SEC, shown as filed and quoted for commentary and criticism (fair use); no licence purchased."
+  }
+ },
+ "posters": {
+  "yosemite": {
+   "title": "Yosemite. United Air Lines",
+   "date": "1945",
+   "loc_item": "https://www.loc.gov/item/2004665776/",
+   "master": "https://tile.loc.gov/storage-services/master/pnp/cph/3g10000/3g11000/3g11900/3g11936u.tif",
+   "call_number": "POS - US .A01, no. 173 (C size) [P&P]"
+  },
+  "hawaii": {
+   "title": "Hawaii - only hours away via Mainliner - United Air Lines",
+   "date": "1950",
+   "loc_item": "https://www.loc.gov/item/2008679042/",
+   "master": "https://tile.loc.gov/storage-services/master/pnp/cph/3g10000/3g13000/3g13600/3g13609u.tif",
+   "call_number": "POS - US .A01, no. 182 (C size) [P&P]"
+  },
+  "newyork": {
+   "title": "New York, United Air Lines / Stan Galli",
+   "date": "1960",
+   "creator": "Stan Galli",
+   "loc_item": "https://www.loc.gov/item/2007676183/",
+   "master": "https://tile.loc.gov/storage-services/master/pnp/cph/3g10000/3g13000/3g13400/3g13498u.tif",
+   "call_number": "POS - US .G3566, no. 2 (C size) [P&P]"
+  }
+ },
+ "crops": {
+  "yosemite": [
+   0.172,
+   0.112,
+   0.785,
+   0.902
+  ],
+  "hawaii": [
+   0.18,
+   0.095,
+   0.758,
+   0.926
+  ],
+  "newyork": [
+   0.158,
+   0.106,
+   0.756,
+   0.884
+  ]
+ },
+ "figures": {
+  "$21.9B": "8-K 2020-06-15, 12x MPH 2019 EBITDA",
+  "$11.5B": "$39.66 (424B5 2020-06-15) x 290.4M shares",
+  "$5.3B/$3.8B/$1.5B": "deck slide: cash flow from sales 2019",
+  "14%": "FY2019 10-K breakage",
+  "$40M/day": "Q2 2020 earnings release",
+  "-97% / +80%": "deck slide 27",
+  "-19% / -2%": "deck: 2008-09 recession",
+  "$6.8B": "8-K 2020-06-26",
+  "Delta $9.0B": "Delta 8-K Sept 2020",
+  "American $10.0B": "American 8-K March 2021",
+  "repaid": "FY2025 10-K"
+ }
+}

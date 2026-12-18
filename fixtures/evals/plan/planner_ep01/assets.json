@@ -1,0 +1,367 @@
+[
+ {
+  "id": "p_parked",
+  "kind": "photo",
+  "file": "p_parked.jpg",
+  "text": "United Airlines planes parked at the airport during the 2020 pandemic",
+  "credit": "Test, CC BY",
+  "year": 2020,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_goldman",
+  "kind": "photo",
+  "file": "p_goldman.jpg",
+  "text": "Goldman Sachs headquarters building in New York",
+  "credit": "Test, CC BY",
+  "year": 2024,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_chase",
+  "kind": "photo",
+  "file": "p_chase.jpg",
+  "text": "Chase bank branch, credit card signage",
+  "credit": "Test, CC BY",
+  "year": 2020,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_checkin",
+  "kind": "photo",
+  "file": "p_checkin.jpg",
+  "text": "empty airline check-in counters in 2020",
+  "credit": "Test, CC BY",
+  "year": 2020,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_kiosk",
+  "kind": "photo",
+  "file": "p_kiosk.jpg",
+  "text": "self-service kiosks, travellers redeem miles for a seat",
+  "credit": "Test, CC BY",
+  "year": 2018,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_787",
+  "kind": "photo",
+  "file": "p_787.jpg",
+  "text": "United Boeing 787 taxiing",
+  "credit": "Test, CC BY",
+  "year": 2026,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_787b",
+  "kind": "photo",
+  "file": "p_787b.jpg",
+  "text": "United Boeing 787 on approach",
+  "credit": "Test, CC BY",
+  "year": 2019,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_cayman",
+  "kind": "photo",
+  "file": "p_cayman.jpg",
+  "text": "Georgetown harbour, Cayman Islands company registry",
+  "credit": "Test, CC BY",
+  "year": 2011,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_cabin",
+  "kind": "photo",
+  "file": "p_cabin.jpg",
+  "text": "an empty flight cabin, seats",
+  "credit": "Test, CC BY",
+  "year": 2020,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_stored",
+  "kind": "photo",
+  "file": "p_stored.jpg",
+  "text": "airliners stored in the desert",
+  "credit": "Test, CC BY",
+  "year": 2026,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_dc10",
+  "kind": "photo",
+  "file": "p_dc10.jpg",
+  "text": "United DC-10 jet at the gate",
+  "credit": "Test, CC BY",
+  "year": 1980,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_727",
+  "kind": "photo",
+  "file": "p_727.jpg",
+  "text": "a frequent flyer boards a 727",
+  "credit": "Test, CC BY",
+  "year": 2010,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_mail",
+  "kind": "photo",
+  "file": "p_mail.jpg",
+  "text": "airmail plane, the first United flights",
+  "credit": "Test, CC BY",
+  "year": 1918,
+  "width": 1920,
+  "height": 1080,
+  "archive": true
+ },
+ {
+  "id": "p_currency",
+  "kind": "photo",
+  "file": "p_currency.jpg",
+  "text": "printing currency notes, a bank",
+  "credit": "Test, CC BY",
+  "year": 1929,
+  "width": 1920,
+  "height": 1080,
+  "archive": true
+ },
+ {
+  "id": "p_poster",
+  "kind": "photo",
+  "file": "p_poster.jpg",
+  "text": "airline travel poster, Hawaii trip",
+  "credit": "Test, CC BY",
+  "year": 1949,
+  "width": 1920,
+  "height": 1080,
+  "archive": true
+ },
+ {
+  "id": "p_lenders",
+  "kind": "photo",
+  "file": "p_lenders.jpg",
+  "text": "bankers sign a loan, lenders at a table",
+  "credit": "Test, CC BY",
+  "year": 2019,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_points",
+  "kind": "photo",
+  "file": "p_points.jpg",
+  "text": "a traveller checks miles balance on a phone",
+  "credit": "Test, CC BY",
+  "year": 2022,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_ord",
+  "kind": "photo",
+  "file": "p_ord.jpg",
+  "text": "United planes at Chicago O'Hare",
+  "credit": "Test, CC BY",
+  "year": 2020,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_seat",
+  "kind": "photo",
+  "file": "p_seat.jpg",
+  "text": "award seat on a plane, passengers",
+  "credit": "Test, CC BY",
+  "year": 2021,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "p_board",
+  "kind": "photo",
+  "file": "p_board.jpg",
+  "text": "departures board, flights cancelled",
+  "credit": "Test, CC BY",
+  "year": 2020,
+  "width": 1920,
+  "height": 1080,
+  "archive": false
+ },
+ {
+  "id": "exec_kirby",
+  "kind": "portrait",
+  "file": "k.jpg",
+  "text": "Scott Kirby portrait",
+  "credit": "Test",
+  "year": 2018,
+  "people": [
+   "Scott Kirby"
+  ],
+  "width": 960,
+  "height": 1200
+ },
+ {
+  "id": "v_takeoff",
+  "kind": "video",
+  "file": "v_takeoff.mp4",
+  "text": "United 737 takeoff, airline flying",
+  "credit": "Test, CC BY",
+  "duration": 45.0,
+  "windows": [
+   [
+    1.0,
+    7.0
+   ],
+   [
+    12.0,
+    7.0
+   ],
+   [
+    23.0,
+    7.0
+   ],
+   [
+    34.0,
+    7.0
+   ]
+  ]
+ },
+ {
+  "id": "v_loading",
+  "kind": "video",
+  "file": "v_loading.mp4",
+  "text": "cargo loading a United 777",
+  "credit": "Test, CC BY",
+  "duration": 45.0,
+  "windows": [
+   [
+    1.0,
+    7.0
+   ],
+   [
+    12.0,
+    7.0
+   ],
+   [
+    23.0,
+    7.0
+   ],
+   [
+    34.0,
+    7.0
+   ]
+  ]
+ },
+ {
+  "id": "v_board",
+  "kind": "video",
+  "file": "v_board.mp4",
+  "text": "split-flap departures board, flights",
+  "credit": "Test, CC BY",
+  "duration": 45.0,
+  "windows": [
+   [
+    1.0,
+    7.0
+   ],
+   [
+    12.0,
+    7.0
+   ],
+   [
+    23.0,
+    7.0
+   ],
+   [
+    34.0,
+    7.0
+   ]
+  ]
+ },
+ {
+  "id": "v_1956",
+  "kind": "video",
+  "file": "v_1956.mp4",
+  "text": "1956 film of an airport, airliners",
+  "credit": "Test, CC BY",
+  "duration": 45.0,
+  "windows": [
+   [
+    1.0,
+    7.0
+   ],
+   [
+    12.0,
+    7.0
+   ],
+   [
+    23.0,
+    7.0
+   ],
+   [
+    34.0,
+    7.0
+   ]
+  ]
+ },
+ {
+  "id": "plate:till",
+  "kind": "plate",
+  "file": "till.jpg",
+  "text": "till a cash till, money",
+  "credit": "Illustration"
+ },
+ {
+  "id": "plate:pawnshop",
+  "kind": "plate",
+  "file": "pawnshop.jpg",
+  "text": "pawnshop a pawnshop counter, a pledged ticket",
+  "credit": "Illustration"
+ },
+ {
+  "id": "plate:asleep",
+  "kind": "plate",
+  "file": "asleep.jpg",
+  "text": "asleep a man asleep at night, the clock",
+  "credit": "Illustration"
+ },
+ {
+  "id": "plate:signing",
+  "kind": "plate",
+  "file": "signing.jpg",
+  "text": "signing a pen signing a loan",
+  "credit": "Illustration"
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "suite": "sourcing",
+ "cases": {
+  "ep02_acceptance": {
+   "files_matched": {
+    "value": 11.0,
+    "better": "higher",
+    "tol": 0
+   },
+   "files_recall": {
+    "value": 0.423,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "needs_covered": {
+    "value": 13.0,
+    "better": "higher",
+    "tol": 0
+   },
+   "picks": {
+    "value": 21.0,
+    "better": "equal",
+    "tol": 3
+   },
+   "photo_gaps": {
+    "value": 3.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "considered": {
+    "value": 1951.0,
+    "better": "equal",
+    "tol": 97
+   },
+   "unrecorded_calls": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   }
+  }
+ }
+}

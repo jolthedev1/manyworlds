@@ -1,0 +1,121 @@
+{
+ "suite": "plan",
+ "cases": {
+  "planner_ep01": {
+   "lint_blocking": {
+    "value": 2.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "lint_minor": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 2
+   },
+   "relaxed_constraints": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 1
+   },
+   "sendbacks": {
+    "value": 4.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "distinct_moves": {
+    "value": 18.0,
+    "better": "higher",
+    "tol": 1
+   },
+   "top_move_share": {
+    "value": 0.156,
+    "better": "lower",
+    "tol": 0.03
+   },
+   "family_share_max": {
+    "value": 0.335,
+    "better": "lower",
+    "tol": 0.03
+   },
+   "designed_camera_share": {
+    "value": 0.969,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "real_picture_share": {
+    "value": 0.318,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "world_violations": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "shots": {
+    "value": 109.0,
+    "better": "equal",
+    "tol": 8
+   }
+  },
+  "slice_v91_lint": {
+   "lint_blocking": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "lint_minor": {
+    "value": 2.0,
+    "better": "lower",
+    "tol": 1
+   },
+   "family_share_max": {
+    "value": 0.435,
+    "better": "lower",
+    "tol": 0.05
+   },
+   "designed_camera_share": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   }
+  },
+  "slice_v91_pixels": {
+   "occupancy_median": {
+    "value": 0.316,
+    "better": "higher",
+    "tol": 0.02
+   },
+   "share_frames_occupancy_lt_25": {
+    "value": 0.281,
+    "better": "lower",
+    "tol": 0.03
+   },
+   "share_frames_occupancy_lt_15": {
+    "value": 0.006,
+    "better": "lower",
+    "tol": 0.02
+   },
+   "bbox_median": {
+    "value": 0.768,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "change_events_per_min": {
+    "value": 151.3,
+    "better": "higher",
+    "tol": 15
+   },
+   "pixel_blocking": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "pixel_minor": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 1
+   }
+  }
+ }
+}

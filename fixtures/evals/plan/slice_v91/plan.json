@@ -1,0 +1,2899 @@
+{
+ "schema_version": "1.3",
+ "video_id": "ep01_v9",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration_frames": 2700,
+ "palette": {
+  "background": "#121418",
+  "surface": "#1C1F24",
+  "text": "#F4EFE4",
+  "muted": "#A49E92",
+  "accent": "#D9822B",
+  "accent_2": "#3F8F7C",
+  "negative": "#D9822B"
+ },
+ "typography": {
+  "heading": "'Fraunces', Georgia, serif",
+  "body": "'Libre Franklin', 'Helvetica Neue', Arial, sans-serif",
+  "numeric": "'Fraunces', Georgia, serif",
+  "heading_weight": 700,
+  "heading_tracking": "-0.02em",
+  "label": "'Archivo Narrow', 'Libre Franklin', Arial, sans-serif"
+ },
+ "beats": [
+  {
+   "id": "u045",
+   "start_frame": 0,
+   "duration_frames": 15,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S2",
+     "from_state": "S2",
+     "focus": "all",
+     "from_focus": "inlets",
+     "cam": [
+      1079.0,
+      334.9,
+      1.322
+     ],
+     "from_cam": [
+      751.0,
+      330.6,
+      1.342
+     ],
+     "light": [],
+     "hide": [],
+     "reveal": [],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": 12,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u046",
+   "start_frame": 15,
+   "duration_frames": 129,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S2",
+     "from_state": "S2",
+     "accent": "reservoir",
+     "focus": "reservoir",
+     "from_focus": "all",
+     "cam": [
+      935.7,
+      378.8,
+      1.646
+     ],
+     "from_cam": [
+      1079.0,
+      334.9,
+      1.322
+     ],
+     "light": [],
+     "hide": [],
+     "reveal": [],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u047",
+   "start_frame": 144,
+   "duration_frames": 192,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S2",
+     "from_state": "S2",
+     "focus": "exits",
+     "from_focus": "reservoir",
+     "cam": [
+      1080.9,
+      300.3,
+      1.381
+     ],
+     "from_cam": [
+      935.7,
+      378.8,
+      1.646
+     ],
+     "exits": true,
+     "light": [
+      "exit:0",
+      "exit:1",
+      "exit:2"
+     ],
+     "hide": [],
+     "reveal": [],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 32,
+     "event": "reveal",
+     "target": "0"
+    },
+    {
+     "frame": 77,
+     "event": "reveal",
+     "target": "1"
+    },
+    {
+     "frame": 111,
+     "event": "reveal",
+     "target": "2"
+    }
+   ],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u048",
+   "start_frame": 336,
+   "duration_frames": 154,
+   "kind": "image",
+   "src": "prints/b05_poster_hawaii_1949.jpg",
+   "camera": {
+    "move": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.07,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": null,
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": "Joseph Feher / public domain",
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u049",
+   "start_frame": 490,
+   "duration_frames": 139,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S3",
+     "from_state": "S2",
+     "accent": "box",
+     "focus": "box",
+     "from_focus": "exits",
+     "cam": [
+      926.5,
+      497.6,
+      1.16
+     ],
+     "from_cam": [
+      1080.9,
+      300.3,
+      1.381
+     ],
+     "light": [],
+     "hide": [],
+     "reveal": [],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 43,
+     "event": "land",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u050",
+   "start_frame": 629,
+   "duration_frames": 151,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.045,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.46
+   },
+   "graphic": {
+    "component": "photo_prop",
+    "props": {
+     "src": "photos/b16_georgetown_harbour.jpg",
+     "style": "print",
+     "aspect": "landscape",
+     "side": "right",
+     "title": "George Town harbour",
+     "pill": "2011",
+     "treatment": "color"
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": "Roger Wollstadt from Sarasota, Florida / CC BY-SA 2.0",
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u051",
+   "start_frame": 780,
+   "duration_frames": 166,
+   "kind": "video",
+   "src": "clips/v_splitflap_changi_1.mp4",
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": null,
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": "Jun Jie Yam / CC BY 4.0",
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u052",
+   "start_frame": 946,
+   "duration_frames": 126,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S3",
+     "from_state": "S3",
+     "focus": "exits",
+     "from_focus": "box",
+     "cam": [
+      1057.2,
+      392.4,
+      1.301
+     ],
+     "from_cam": [
+      926.5,
+      497.6,
+      1.16
+     ],
+     "light": [],
+     "hide": [],
+     "reveal": [],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u053",
+   "start_frame": 1072,
+   "duration_frames": 139,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S4",
+     "from_state": "S3",
+     "accent": "valve",
+     "focus": "valve",
+     "from_focus": "exits",
+     "cam": [
+      909.8,
+      243.1,
+      1.76
+     ],
+     "from_cam": [
+      1057.2,
+      392.4,
+      1.301
+     ],
+     "light": [],
+     "hide": [
+      "ownership"
+     ],
+     "reveal": [],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 36,
+     "event": "land",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u054",
+   "start_frame": 1211,
+   "duration_frames": 144,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "doc_quote",
+    "props": {
+     "text": "swept daily into a segregated collection account",
+     "highlight": "swept",
+     "source": "MileagePlus investor presentation \u00b7 slide 31",
+     "doc_label": "Slide 31",
+     "thumb_src": "thumbs/ev43.jpg",
+     "thumb_mark": {
+      "x": 0.2937,
+      "y": 0.4476,
+      "w": 0.4132,
+      "h": 0.0257
+     }
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 3,
+     "event": "highlight",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u055",
+   "start_frame": 1355,
+   "duration_frames": 125,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "photo_prop",
+    "props": {
+     "src": "photos/b03_ual_787_sfo_taxi.jpg",
+     "style": "print",
+     "aspect": "landscape",
+     "side": "right",
+     "title": "United 787-9 taxiing at SFO",
+     "pill": "2026",
+     "treatment": "color"
+    }
+   },
+   "overlay": null,
+   "transition_in": "push",
+   "credit": "4300streetcar / CC BY 4.0",
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u056",
+   "start_frame": 1480,
+   "duration_frames": 94,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S4",
+     "from_state": "S4",
+     "accent": "ownership",
+     "focus": "all",
+     "from_focus": "valve",
+     "cam": [
+      1006.6,
+      459.6,
+      1.051
+     ],
+     "from_cam": [
+      909.8,
+      243.1,
+      1.76
+     ],
+     "light": [],
+     "hide": [],
+     "reveal": [
+      "ownership"
+     ],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 63,
+     "event": "land",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u057",
+   "start_frame": 1574,
+   "duration_frames": 186,
+   "kind": "image",
+   "src": "stills/b06_aa_727_1981_mem.jpg",
+   "camera": {
+    "move": "push_in",
+    "start_scale": 1.02,
+    "end_scale": 1.1,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": null,
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": "Aero Icarus from Z\u00fcrich, Switzerland / CC BY-SA 2.0",
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u058",
+   "start_frame": 1760,
+   "duration_frames": 158,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S5",
+     "from_state": "S4",
+     "accent": "thread",
+     "focus": "exits",
+     "from_focus": "all",
+     "cam": [
+      1057.2,
+      392.4,
+      1.301
+     ],
+     "from_cam": [
+      1006.6,
+      459.6,
+      1.051
+     ],
+     "light": [],
+     "hide": [],
+     "reveal": [],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 26,
+     "event": "land",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u059",
+   "start_frame": 1918,
+   "duration_frames": 185,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.045,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.46
+   },
+   "graphic": {
+    "component": "doc_quote",
+    "props": {
+     "text": "Exit, termination or cancellation of the MileagePlus program",
+     "highlight": "Exit, termination or cancellation of the MileagePlus program",
+     "source": "MileagePlus investor presentation \u00b7 slide 33",
+     "doc_label": "Slide 33",
+     "thumb_src": "thumbs/ev27.jpg",
+     "thumb_mark": {
+      "x": 0.2538,
+      "y": 0.4412,
+      "w": 0.4935,
+      "h": 0.0252
+     }
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u060",
+   "start_frame": 2103,
+   "duration_frames": 180,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.03,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.46
+   },
+   "graphic": {
+    "component": "illustration_plate",
+    "props": {
+     "src": "plates/till.jpg",
+     "push": "in",
+     "layers": [
+      {
+       "src": "plates/till-abe0a3988163.d0.jpg",
+       "depth": 0.0
+      },
+      {
+       "src": "plates/till-abe0a3988163.d1.png",
+       "depth": 0.5
+      },
+      {
+       "src": "plates/till-abe0a3988163.d2.png",
+       "depth": 1.0
+      }
+     ],
+     "lights": [
+      {
+       "kind": "window",
+       "x": 67.88,
+       "y": 59.9,
+       "r": 3.87,
+       "w": 1.76,
+       "h": 2.08,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 87.01,
+       "y": 41.06,
+       "r": 2.58,
+       "w": 0.88,
+       "h": 2.08,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 88.77,
+       "y": 41.05,
+       "r": 2.58,
+       "w": 0.88,
+       "h": 2.08,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 55.81,
+       "y": 57.25,
+       "r": 1.72,
+       "w": 0.78,
+       "h": 1.04,
+       "layer": 1
+      },
+      {
+       "kind": "window",
+       "x": 79.94,
+       "y": 33.3,
+       "r": 2.15,
+       "w": 0.49,
+       "h": 1.74,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 94.7,
+       "y": 48.9,
+       "r": 2.36,
+       "w": 1.07,
+       "h": 0.69,
+       "layer": 1
+      },
+      {
+       "kind": "window",
+       "x": 81.37,
+       "y": 33.14,
+       "r": 2.15,
+       "w": 0.39,
+       "h": 1.74,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 39.99,
+       "y": 45.4,
+       "r": 1.29,
+       "w": 0.39,
+       "h": 1.04,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 41.02,
+       "y": 45.45,
+       "r": 1.29,
+       "w": 0.29,
+       "h": 1.04,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 43.55,
+       "y": 51.01,
+       "r": 1.29,
+       "w": 0.29,
+       "h": 1.04,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 60.25,
+       "y": 39.62,
+       "r": 1.29,
+       "w": 0.29,
+       "h": 1.04,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 44.54,
+       "y": 50.98,
+       "r": 1.29,
+       "w": 0.29,
+       "h": 1.04,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 68.75,
+       "y": 49.51,
+       "r": 1.07,
+       "w": 0.29,
+       "h": 0.87,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 65.23,
+       "y": 56.86,
+       "r": 0.64,
+       "w": 0.29,
+       "h": 0.35,
+       "layer": 1
+      },
+      {
+       "kind": "window",
+       "x": 78.76,
+       "y": 31.08,
+       "r": 0.64,
+       "w": 0.2,
+       "h": 0.52,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 87.5,
+       "y": 27.69,
+       "r": 0.64,
+       "w": 0.29,
+       "h": 0.35,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 87.16,
+       "y": 36.72,
+       "r": 0.43,
+       "w": 0.2,
+       "h": 0.35,
+       "layer": 0
+      },
+      {
+       "kind": "window",
+       "x": 55.76,
+       "y": 59.72,
+       "r": 0.64,
+       "w": 0.29,
+       "h": 0.17,
+       "layer": 1
+      },
+      {
+       "kind": "window",
+       "x": 77.38,
+       "y": 31.48,
+       "r": 0.43,
+       "w": 0.2,
+       "h": 0.35,
+       "layer": 0
+      }
+     ]
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": "Illustration: Line Item",
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u061",
+   "start_frame": 2283,
+   "duration_frames": 182,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": {
+    "component": "money_pipe",
+    "props": {
+     "state": "S6",
+     "from_state": "S5",
+     "accent": "dial",
+     "focus": "dial",
+     "from_focus": "exits",
+     "cam": [
+      1085.7,
+      413.4,
+      1.4
+     ],
+     "from_cam": [
+      1057.2,
+      392.4,
+      1.301
+     ],
+     "light": [],
+     "hide": [],
+     "reveal": [],
+     "labels": {},
+     "copies": [],
+     "copy_notes": []
+    }
+   },
+   "overlay": null,
+   "transition_in": "dip_to_black",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 2,
+     "event": "land",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0,
+   "transition_frames": 12,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u062",
+   "start_frame": 2465,
+   "duration_frames": 161,
+   "kind": "video",
+   "src": "clips/v_midway_1956_11.mp4",
+   "camera": {
+    "move": "static",
+    "start_scale": 1.0,
+    "end_scale": 1.0,
+    "ease": "easeInOut",
+    "delay_frames": 0,
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "graphic": null,
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": "Unknown authorUnknown author / public domain",
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  },
+  {
+   "id": "u063",
+   "start_frame": 2626,
+   "duration_frames": 74,
+   "kind": "graphic",
+   "src": null,
+   "camera": {
+    "move": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.045,
+    "ease": "easeInOut",
+    "delay_frames": 17,
+    "focus_x": 0.5,
+    "focus_y": 0.46
+   },
+   "graphic": {
+    "component": "doc_quote",
+    "props": {
+     "text": "full discretion to use various levers to change both the awards offered to program members and the value of these awards",
+     "highlight": "full discretion to use various levers to change both the awards offered to program members",
+     "source": "MileagePlus investor presentation \u00b7 slide 23",
+     "doc_label": "Slide 23",
+     "thumb_src": "thumbs/ev31.jpg",
+     "thumb_mark": {
+      "x": 0.2259,
+      "y": 0.4053,
+      "w": 0.6822,
+      "h": 0.0286
+     }
+    }
+   },
+   "overlay": null,
+   "transition_in": "hard_cut",
+   "credit": null,
+   "backdrop": null,
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 17,
+     "event": "highlight",
+     "target": null
+    }
+   ],
+   "reveal_frame": 0,
+   "transition_frames": null,
+   "carry": null,
+   "callback": false,
+   "world": null
+  }
+ ],
+ "captions": [
+  {
+   "start_frame": 0,
+   "end_frame": 12,
+   "text": "What scares you is the borrower.",
+   "words": [
+    {
+     "text": "What",
+     "start_frame": 0,
+     "end_frame": 1
+    },
+    {
+     "text": "scares",
+     "start_frame": 0,
+     "end_frame": 1
+    },
+    {
+     "text": "you",
+     "start_frame": 0,
+     "end_frame": 1
+    },
+    {
+     "text": "is",
+     "start_frame": 0,
+     "end_frame": 1
+    },
+    {
+     "text": "the",
+     "start_frame": 0,
+     "end_frame": 1
+    },
+    {
+     "text": "borrower.",
+     "start_frame": 0,
+     "end_frame": 8
+    }
+   ]
+  },
+  {
+   "start_frame": 17,
+   "end_frame": 77,
+   "text": "United owns MileagePlus,",
+   "words": [
+    {
+     "text": "United",
+     "start_frame": 17,
+     "end_frame": 34
+    },
+    {
+     "text": "owns",
+     "start_frame": 34,
+     "end_frame": 44
+    },
+    {
+     "text": "MileagePlus,",
+     "start_frame": 44,
+     "end_frame": 72
+    }
+   ]
+  },
+  {
+   "start_frame": 77,
+   "end_frame": 111,
+   "text": "and it can do almost",
+   "words": [
+    {
+     "text": "and",
+     "start_frame": 77,
+     "end_frame": 82
+    },
+    {
+     "text": "it",
+     "start_frame": 82,
+     "end_frame": 84
+    },
+    {
+     "text": "can",
+     "start_frame": 84,
+     "end_frame": 89
+    },
+    {
+     "text": "do",
+     "start_frame": 89,
+     "end_frame": 94
+    },
+    {
+     "text": "almost",
+     "start_frame": 94,
+     "end_frame": 108
+    }
+   ]
+  },
+  {
+   "start_frame": 111,
+   "end_frame": 139,
+   "text": "anything to it.",
+   "words": [
+    {
+     "text": "anything",
+     "start_frame": 111,
+     "end_frame": 125
+    },
+    {
+     "text": "to",
+     "start_frame": 128,
+     "end_frame": 130
+    },
+    {
+     "text": "it.",
+     "start_frame": 130,
+     "end_frame": 135
+    }
+   ]
+  },
+  {
+   "start_frame": 147,
+   "end_frame": 183,
+   "text": "It can make miles worth",
+   "words": [
+    {
+     "text": "It",
+     "start_frame": 147,
+     "end_frame": 152
+    },
+    {
+     "text": "can",
+     "start_frame": 152,
+     "end_frame": 156
+    },
+    {
+     "text": "make",
+     "start_frame": 156,
+     "end_frame": 161
+    },
+    {
+     "text": "miles",
+     "start_frame": 161,
+     "end_frame": 176
+    },
+    {
+     "text": "worth",
+     "start_frame": 176,
+     "end_frame": 183
+    }
+   ]
+  },
+  {
+   "start_frame": 183,
+   "end_frame": 219,
+   "text": "less overnight,",
+   "words": [
+    {
+     "text": "less",
+     "start_frame": 183,
+     "end_frame": 195
+    },
+    {
+     "text": "overnight,",
+     "start_frame": 195,
+     "end_frame": 214
+    }
+   ]
+  },
+  {
+   "start_frame": 221,
+   "end_frame": 250,
+   "text": "move the money,",
+   "words": [
+    {
+     "text": "move",
+     "start_frame": 221,
+     "end_frame": 231
+    },
+    {
+     "text": "the",
+     "start_frame": 231,
+     "end_frame": 233
+    },
+    {
+     "text": "money,",
+     "start_frame": 233,
+     "end_frame": 245
+    }
+   ]
+  },
+  {
+   "start_frame": 252,
+   "end_frame": 296,
+   "text": "or shut the program down",
+   "words": [
+    {
+     "text": "or",
+     "start_frame": 252,
+     "end_frame": 255
+    },
+    {
+     "text": "shut",
+     "start_frame": 255,
+     "end_frame": 267
+    },
+    {
+     "text": "the",
+     "start_frame": 267,
+     "end_frame": 268
+    },
+    {
+     "text": "program",
+     "start_frame": 267,
+     "end_frame": 284
+    },
+    {
+     "text": "down",
+     "start_frame": 284,
+     "end_frame": 296
+    }
+   ]
+  },
+  {
+   "start_frame": 296,
+   "end_frame": 331,
+   "text": "and start a new one.",
+   "words": [
+    {
+     "text": "and",
+     "start_frame": 296,
+     "end_frame": 300
+    },
+    {
+     "text": "start",
+     "start_frame": 300,
+     "end_frame": 310
+    },
+    {
+     "text": "a",
+     "start_frame": 310,
+     "end_frame": 311
+    },
+    {
+     "text": "new",
+     "start_frame": 310,
+     "end_frame": 317
+    },
+    {
+     "text": "one.",
+     "start_frame": 317,
+     "end_frame": 327
+    }
+   ]
+  },
+  {
+   "start_frame": 339,
+   "end_frame": 391,
+   "text": "And if United goes bankrupt,",
+   "words": [
+    {
+     "text": "And",
+     "start_frame": 339,
+     "end_frame": 344
+    },
+    {
+     "text": "if",
+     "start_frame": 344,
+     "end_frame": 346
+    },
+    {
+     "text": "United",
+     "start_frame": 346,
+     "end_frame": 360
+    },
+    {
+     "text": "goes",
+     "start_frame": 360,
+     "end_frame": 368
+    },
+    {
+     "text": "bankrupt,",
+     "start_frame": 368,
+     "end_frame": 387
+    }
+   ]
+  },
+  {
+   "start_frame": 394,
+   "end_frame": 435,
+   "text": "you don't want your collateral",
+   "words": [
+    {
+     "text": "you",
+     "start_frame": 394,
+     "end_frame": 399
+    },
+    {
+     "text": "don't",
+     "start_frame": 399,
+     "end_frame": 406
+    },
+    {
+     "text": "want",
+     "start_frame": 406,
+     "end_frame": 413
+    },
+    {
+     "text": "your",
+     "start_frame": 413,
+     "end_frame": 416
+    },
+    {
+     "text": "collateral",
+     "start_frame": 416,
+     "end_frame": 435
+    }
+   ]
+  },
+  {
+   "start_frame": 435,
+   "end_frame": 483,
+   "text": "stuck inside the wreckage.",
+   "words": [
+    {
+     "text": "stuck",
+     "start_frame": 435,
+     "end_frame": 447
+    },
+    {
+     "text": "inside",
+     "start_frame": 447,
+     "end_frame": 459
+    },
+    {
+     "text": "the",
+     "start_frame": 459,
+     "end_frame": 460
+    },
+    {
+     "text": "wreckage.",
+     "start_frame": 459,
+     "end_frame": 478
+    }
+   ]
+  },
+  {
+   "start_frame": 492,
+   "end_frame": 526,
+   "text": "So the deal was built",
+   "words": [
+    {
+     "text": "So",
+     "start_frame": 492,
+     "end_frame": 497
+    },
+    {
+     "text": "the",
+     "start_frame": 497,
+     "end_frame": 502
+    },
+    {
+     "text": "deal",
+     "start_frame": 502,
+     "end_frame": 509
+    },
+    {
+     "text": "was",
+     "start_frame": 509,
+     "end_frame": 516
+    },
+    {
+     "text": "built",
+     "start_frame": 516,
+     "end_frame": 526
+    }
+   ]
+  },
+  {
+   "start_frame": 526,
+   "end_frame": 552,
+   "text": "like a vault,",
+   "words": [
+    {
+     "text": "like",
+     "start_frame": 526,
+     "end_frame": 531
+    },
+    {
+     "text": "a",
+     "start_frame": 531,
+     "end_frame": 533
+    },
+    {
+     "text": "vault,",
+     "start_frame": 533,
+     "end_frame": 547
+    }
+   ]
+  },
+  {
+   "start_frame": 557,
+   "end_frame": 595,
+   "text": "and it started by moving",
+   "words": [
+    {
+     "text": "and",
+     "start_frame": 557,
+     "end_frame": 559
+    },
+    {
+     "text": "it",
+     "start_frame": 559,
+     "end_frame": 564
+    },
+    {
+     "text": "started",
+     "start_frame": 564,
+     "end_frame": 579
+    },
+    {
+     "text": "by",
+     "start_frame": 579,
+     "end_frame": 583
+    },
+    {
+     "text": "moving",
+     "start_frame": 583,
+     "end_frame": 595
+    }
+   ]
+  },
+  {
+   "start_frame": 595,
+   "end_frame": 624,
+   "text": "the valuables.",
+   "words": [
+    {
+     "text": "the",
+     "start_frame": 595,
+     "end_frame": 596
+    },
+    {
+     "text": "valuables.",
+     "start_frame": 595,
+     "end_frame": 619
+    }
+   ]
+  },
+  {
+   "start_frame": 631,
+   "end_frame": 679,
+   "text": "The rights to MileagePlus went",
+   "words": [
+    {
+     "text": "The",
+     "start_frame": 631,
+     "end_frame": 634
+    },
+    {
+     "text": "rights",
+     "start_frame": 634,
+     "end_frame": 646
+    },
+    {
+     "text": "to",
+     "start_frame": 646,
+     "end_frame": 648
+    },
+    {
+     "text": "MileagePlus",
+     "start_frame": 648,
+     "end_frame": 672
+    },
+    {
+     "text": "went",
+     "start_frame": 672,
+     "end_frame": 679
+    }
+   ]
+  },
+  {
+   "start_frame": 679,
+   "end_frame": 723,
+   "text": "into a brand-new company in",
+   "words": [
+    {
+     "text": "into",
+     "start_frame": 679,
+     "end_frame": 687
+    },
+    {
+     "text": "a",
+     "start_frame": 687,
+     "end_frame": 688
+    },
+    {
+     "text": "brand-new",
+     "start_frame": 687,
+     "end_frame": 706
+    },
+    {
+     "text": "company",
+     "start_frame": 706,
+     "end_frame": 720
+    },
+    {
+     "text": "in",
+     "start_frame": 720,
+     "end_frame": 723
+    }
+   ]
+  },
+  {
+   "start_frame": 723,
+   "end_frame": 756,
+   "text": "the Cayman Islands:",
+   "words": [
+    {
+     "text": "the",
+     "start_frame": 723,
+     "end_frame": 725
+    },
+    {
+     "text": "Cayman",
+     "start_frame": 725,
+     "end_frame": 735
+    },
+    {
+     "text": "Islands:",
+     "start_frame": 735,
+     "end_frame": 751
+    }
+   ]
+  },
+  {
+   "start_frame": 759,
+   "end_frame": 780,
+   "text": "the name,",
+   "words": [
+    {
+     "text": "the",
+     "start_frame": 759,
+     "end_frame": 761
+    },
+    {
+     "text": "name,",
+     "start_frame": 761,
+     "end_frame": 775
+    }
+   ]
+  },
+  {
+   "start_frame": 783,
+   "end_frame": 811,
+   "text": "the member data,",
+   "words": [
+    {
+     "text": "the",
+     "start_frame": 783,
+     "end_frame": 785
+    },
+    {
+     "text": "member",
+     "start_frame": 785,
+     "end_frame": 795
+    },
+    {
+     "text": "data,",
+     "start_frame": 795,
+     "end_frame": 807
+    }
+   ]
+  },
+  {
+   "start_frame": 816,
+   "end_frame": 859,
+   "text": "even the word Premier,",
+   "words": [
+    {
+     "text": "even",
+     "start_frame": 816,
+     "end_frame": 823
+    },
+    {
+     "text": "the",
+     "start_frame": 823,
+     "end_frame": 826
+    },
+    {
+     "text": "word",
+     "start_frame": 826,
+     "end_frame": 835
+    },
+    {
+     "text": "Premier,",
+     "start_frame": 835,
+     "end_frame": 855
+    }
+   ]
+  },
+  {
+   "start_frame": 859,
+   "end_frame": 936,
+   "text": "United's name for its top-tier flyers.",
+   "words": [
+    {
+     "text": "United's",
+     "start_frame": 859,
+     "end_frame": 876
+    },
+    {
+     "text": "name",
+     "start_frame": 876,
+     "end_frame": 886
+    },
+    {
+     "text": "for",
+     "start_frame": 886,
+     "end_frame": 891
+    },
+    {
+     "text": "its",
+     "start_frame": 891,
+     "end_frame": 895
+    },
+    {
+     "text": "top-tier",
+     "start_frame": 895,
+     "end_frame": 912
+    },
+    {
+     "text": "flyers.",
+     "start_frame": 912,
+     "end_frame": 931
+    }
+   ]
+  },
+  {
+   "start_frame": 948,
+   "end_frame": 987,
+   "text": "That company was built so",
+   "words": [
+    {
+     "text": "That",
+     "start_frame": 948,
+     "end_frame": 953
+    },
+    {
+     "text": "company",
+     "start_frame": 953,
+     "end_frame": 965
+    },
+    {
+     "text": "was",
+     "start_frame": 965,
+     "end_frame": 970
+    },
+    {
+     "text": "built",
+     "start_frame": 970,
+     "end_frame": 979
+    },
+    {
+     "text": "so",
+     "start_frame": 979,
+     "end_frame": 987
+    }
+   ]
+  },
+  {
+   "start_frame": 987,
+   "end_frame": 1047,
+   "text": "a United bankruptcy couldn't easily",
+   "words": [
+    {
+     "text": "a",
+     "start_frame": 987,
+     "end_frame": 988
+    },
+    {
+     "text": "United",
+     "start_frame": 987,
+     "end_frame": 1003
+    },
+    {
+     "text": "bankruptcy",
+     "start_frame": 1003,
+     "end_frame": 1023
+    },
+    {
+     "text": "couldn't",
+     "start_frame": 1023,
+     "end_frame": 1032
+    },
+    {
+     "text": "easily",
+     "start_frame": 1035,
+     "end_frame": 1047
+    }
+   ]
+  },
+  {
+   "start_frame": 1047,
+   "end_frame": 1065,
+   "text": "reach it.",
+   "words": [
+    {
+     "text": "reach",
+     "start_frame": 1047,
+     "end_frame": 1054
+    },
+    {
+     "text": "it.",
+     "start_frame": 1054,
+     "end_frame": 1061
+    }
+   ]
+  },
+  {
+   "start_frame": 1075,
+   "end_frame": 1108,
+   "text": "The program then had to",
+   "words": [
+    {
+     "text": "The",
+     "start_frame": 1075,
+     "end_frame": 1077
+    },
+    {
+     "text": "program",
+     "start_frame": 1077,
+     "end_frame": 1094
+    },
+    {
+     "text": "then",
+     "start_frame": 1094,
+     "end_frame": 1099
+    },
+    {
+     "text": "had",
+     "start_frame": 1099,
+     "end_frame": 1106
+    },
+    {
+     "text": "to",
+     "start_frame": 1106,
+     "end_frame": 1108
+    }
+   ]
+  },
+  {
+   "start_frame": 1108,
+   "end_frame": 1149,
+   "text": "rent all of it back.",
+   "words": [
+    {
+     "text": "rent",
+     "start_frame": 1108,
+     "end_frame": 1118
+    },
+    {
+     "text": "all",
+     "start_frame": 1120,
+     "end_frame": 1127
+    },
+    {
+     "text": "of",
+     "start_frame": 1127,
+     "end_frame": 1130
+    },
+    {
+     "text": "it",
+     "start_frame": 1130,
+     "end_frame": 1132
+    },
+    {
+     "text": "back.",
+     "start_frame": 1132,
+     "end_frame": 1144
+    }
+   ]
+  },
+  {
+   "start_frame": 1154,
+   "end_frame": 1192,
+   "text": "The rent was every dollar",
+   "words": [
+    {
+     "text": "The",
+     "start_frame": 1154,
+     "end_frame": 1156
+    },
+    {
+     "text": "rent",
+     "start_frame": 1156,
+     "end_frame": 1166
+    },
+    {
+     "text": "was",
+     "start_frame": 1166,
+     "end_frame": 1171
+    },
+    {
+     "text": "every",
+     "start_frame": 1171,
+     "end_frame": 1180
+    },
+    {
+     "text": "dollar",
+     "start_frame": 1180,
+     "end_frame": 1192
+    }
+   ]
+  },
+  {
+   "start_frame": 1192,
+   "end_frame": 1213,
+   "text": "it earned,",
+   "words": [
+    {
+     "text": "it",
+     "start_frame": 1192,
+     "end_frame": 1195
+    },
+    {
+     "text": "earned,",
+     "start_frame": 1195,
+     "end_frame": 1209
+    }
+   ]
+  },
+  {
+   "start_frame": 1214,
+   "end_frame": 1259,
+   "text": "swept up every day into",
+   "words": [
+    {
+     "text": "swept",
+     "start_frame": 1214,
+     "end_frame": 1226
+    },
+    {
+     "text": "up",
+     "start_frame": 1226,
+     "end_frame": 1233
+    },
+    {
+     "text": "every",
+     "start_frame": 1233,
+     "end_frame": 1243
+    },
+    {
+     "text": "day",
+     "start_frame": 1243,
+     "end_frame": 1252
+    },
+    {
+     "text": "into",
+     "start_frame": 1252,
+     "end_frame": 1259
+    }
+   ]
+  },
+  {
+   "start_frame": 1259,
+   "end_frame": 1309,
+   "text": "an account held for the lenders.",
+   "words": [
+    {
+     "text": "an",
+     "start_frame": 1259,
+     "end_frame": 1262
+    },
+    {
+     "text": "account",
+     "start_frame": 1262,
+     "end_frame": 1271
+    },
+    {
+     "text": "held",
+     "start_frame": 1271,
+     "end_frame": 1281
+    },
+    {
+     "text": "for",
+     "start_frame": 1281,
+     "end_frame": 1286
+    },
+    {
+     "text": "the",
+     "start_frame": 1286,
+     "end_frame": 1288
+    },
+    {
+     "text": "lenders.",
+     "start_frame": 1288,
+     "end_frame": 1305
+    }
+   ]
+  },
+  {
+   "start_frame": 1312,
+   "end_frame": 1355,
+   "text": "They took their cut first.",
+   "words": [
+    {
+     "text": "They",
+     "start_frame": 1312,
+     "end_frame": 1317
+    },
+    {
+     "text": "took",
+     "start_frame": 1317,
+     "end_frame": 1322
+    },
+    {
+     "text": "their",
+     "start_frame": 1322,
+     "end_frame": 1329
+    },
+    {
+     "text": "cut",
+     "start_frame": 1329,
+     "end_frame": 1336
+    },
+    {
+     "text": "first.",
+     "start_frame": 1336,
+     "end_frame": 1351
+    }
+   ]
+  },
+  {
+   "start_frame": 1358,
+   "end_frame": 1403,
+   "text": "The program got the change,",
+   "words": [
+    {
+     "text": "The",
+     "start_frame": 1358,
+     "end_frame": 1360
+    },
+    {
+     "text": "program",
+     "start_frame": 1360,
+     "end_frame": 1375
+    },
+    {
+     "text": "got",
+     "start_frame": 1375,
+     "end_frame": 1379
+    },
+    {
+     "text": "the",
+     "start_frame": 1379,
+     "end_frame": 1382
+    },
+    {
+     "text": "change,",
+     "start_frame": 1382,
+     "end_frame": 1399
+    }
+   ]
+  },
+  {
+   "start_frame": 1406,
+   "end_frame": 1439,
+   "text": "to run itself and pay",
+   "words": [
+    {
+     "text": "to",
+     "start_frame": 1406,
+     "end_frame": 1407
+    },
+    {
+     "text": "run",
+     "start_frame": 1406,
+     "end_frame": 1413
+    },
+    {
+     "text": "itself",
+     "start_frame": 1413,
+     "end_frame": 1430
+    },
+    {
+     "text": "and",
+     "start_frame": 1430,
+     "end_frame": 1435
+    },
+    {
+     "text": "pay",
+     "start_frame": 1435,
+     "end_frame": 1439
+    }
+   ]
+  },
+  {
+   "start_frame": 1439,
+   "end_frame": 1480,
+   "text": "for your award seats.",
+   "words": [
+    {
+     "text": "for",
+     "start_frame": 1439,
+     "end_frame": 1444
+    },
+    {
+     "text": "your",
+     "start_frame": 1444,
+     "end_frame": 1451
+    },
+    {
+     "text": "award",
+     "start_frame": 1451,
+     "end_frame": 1463
+    },
+    {
+     "text": "seats.",
+     "start_frame": 1463,
+     "end_frame": 1475
+    }
+   ]
+  },
+  {
+   "start_frame": 1483,
+   "end_frame": 1516,
+   "text": "And who owned the company",
+   "words": [
+    {
+     "text": "And",
+     "start_frame": 1483,
+     "end_frame": 1487
+    },
+    {
+     "text": "who",
+     "start_frame": 1487,
+     "end_frame": 1495
+    },
+    {
+     "text": "owned",
+     "start_frame": 1495,
+     "end_frame": 1502
+    },
+    {
+     "text": "the",
+     "start_frame": 1502,
+     "end_frame": 1504
+    },
+    {
+     "text": "company",
+     "start_frame": 1504,
+     "end_frame": 1516
+    }
+   ]
+  },
+  {
+   "start_frame": 1516,
+   "end_frame": 1540,
+   "text": "in the Caymans?",
+   "words": [
+    {
+     "text": "in",
+     "start_frame": 1516,
+     "end_frame": 1519
+    },
+    {
+     "text": "the",
+     "start_frame": 1519,
+     "end_frame": 1521
+    },
+    {
+     "text": "Caymans?",
+     "start_frame": 1521,
+     "end_frame": 1535
+    }
+   ]
+  },
+  {
+   "start_frame": 1543,
+   "end_frame": 1573,
+   "text": "United did.",
+   "words": [
+    {
+     "text": "United",
+     "start_frame": 1543,
+     "end_frame": 1559
+    },
+    {
+     "text": "did.",
+     "start_frame": 1559,
+     "end_frame": 1569
+    }
+   ]
+  },
+  {
+   "start_frame": 1576,
+   "end_frame": 1619,
+   "text": "So United was renting its",
+   "words": [
+    {
+     "text": "So",
+     "start_frame": 1576,
+     "end_frame": 1581
+    },
+    {
+     "text": "United",
+     "start_frame": 1581,
+     "end_frame": 1598
+    },
+    {
+     "text": "was",
+     "start_frame": 1598,
+     "end_frame": 1603
+    },
+    {
+     "text": "renting",
+     "start_frame": 1603,
+     "end_frame": 1615
+    },
+    {
+     "text": "its",
+     "start_frame": 1615,
+     "end_frame": 1619
+    }
+   ]
+  },
+  {
+   "start_frame": 1619,
+   "end_frame": 1672,
+   "text": "own frequent flyer program from",
+   "words": [
+    {
+     "text": "own",
+     "start_frame": 1619,
+     "end_frame": 1627
+    },
+    {
+     "text": "frequent",
+     "start_frame": 1627,
+     "end_frame": 1641
+    },
+    {
+     "text": "flyer",
+     "start_frame": 1641,
+     "end_frame": 1651
+    },
+    {
+     "text": "program",
+     "start_frame": 1651,
+     "end_frame": 1665
+    },
+    {
+     "text": "from",
+     "start_frame": 1665,
+     "end_frame": 1672
+    }
+   ]
+  },
+  {
+   "start_frame": 1672,
+   "end_frame": 1730,
+   "text": "itself, with the lenders standing",
+   "words": [
+    {
+     "text": "itself,",
+     "start_frame": 1672,
+     "end_frame": 1689
+    },
+    {
+     "text": "with",
+     "start_frame": 1694,
+     "end_frame": 1699
+    },
+    {
+     "text": "the",
+     "start_frame": 1699,
+     "end_frame": 1701
+    },
+    {
+     "text": "lenders",
+     "start_frame": 1701,
+     "end_frame": 1715
+    },
+    {
+     "text": "standing",
+     "start_frame": 1715,
+     "end_frame": 1730
+    }
+   ]
+  },
+  {
+   "start_frame": 1730,
+   "end_frame": 1751,
+   "text": "at the till.",
+   "words": [
+    {
+     "text": "at",
+     "start_frame": 1730,
+     "end_frame": 1732
+    },
+    {
+     "text": "the",
+     "start_frame": 1732,
+     "end_frame": 1735
+    },
+    {
+     "text": "till.",
+     "start_frame": 1735,
+     "end_frame": 1747
+    }
+   ]
+  },
+  {
+   "start_frame": 1762,
+   "end_frame": 1812,
+   "text": "Last, the tripwire.",
+   "words": [
+    {
+     "text": "Last,",
+     "start_frame": 1762,
+     "end_frame": 1779
+    },
+    {
+     "text": "the",
+     "start_frame": 1784,
+     "end_frame": 1786
+    },
+    {
+     "text": "tripwire.",
+     "start_frame": 1786,
+     "end_frame": 1808
+    }
+   ]
+  },
+  {
+   "start_frame": 1820,
+   "end_frame": 1887,
+   "text": "Shutting MileagePlus down counted as",
+   "words": [
+    {
+     "text": "Shutting",
+     "start_frame": 1820,
+     "end_frame": 1832
+    },
+    {
+     "text": "MileagePlus",
+     "start_frame": 1832,
+     "end_frame": 1856
+    },
+    {
+     "text": "down",
+     "start_frame": 1856,
+     "end_frame": 1868
+    },
+    {
+     "text": "counted",
+     "start_frame": 1868,
+     "end_frame": 1880
+    },
+    {
+     "text": "as",
+     "start_frame": 1880,
+     "end_frame": 1887
+    }
+   ]
+  },
+  {
+   "start_frame": 1887,
+   "end_frame": 1910,
+   "text": "a default.",
+   "words": [
+    {
+     "text": "a",
+     "start_frame": 1887,
+     "end_frame": 1888
+    },
+    {
+     "text": "default.",
+     "start_frame": 1887,
+     "end_frame": 1906
+    }
+   ]
+  },
+  {
+   "start_frame": 1920,
+   "end_frame": 1980,
+   "text": "Any new loyalty program United",
+   "words": [
+    {
+     "text": "Any",
+     "start_frame": 1920,
+     "end_frame": 1928
+    },
+    {
+     "text": "new",
+     "start_frame": 1928,
+     "end_frame": 1935
+    },
+    {
+     "text": "loyalty",
+     "start_frame": 1935,
+     "end_frame": 1949
+    },
+    {
+     "text": "program",
+     "start_frame": 1949,
+     "end_frame": 1966
+    },
+    {
+     "text": "United",
+     "start_frame": 1966,
+     "end_frame": 1978
+    }
+   ]
+  },
+  {
+   "start_frame": 1980,
+   "end_frame": 2024,
+   "text": "started on the side would",
+   "words": [
+    {
+     "text": "started",
+     "start_frame": 1980,
+     "end_frame": 1990
+    },
+    {
+     "text": "on",
+     "start_frame": 1990,
+     "end_frame": 1995
+    },
+    {
+     "text": "the",
+     "start_frame": 1995,
+     "end_frame": 1997
+    },
+    {
+     "text": "side",
+     "start_frame": 1997,
+     "end_frame": 2014
+    },
+    {
+     "text": "would",
+     "start_frame": 2019,
+     "end_frame": 2024
+    }
+   ]
+  },
+  {
+   "start_frame": 2024,
+   "end_frame": 2060,
+   "text": "have to be pledged to",
+   "words": [
+    {
+     "text": "have",
+     "start_frame": 2024,
+     "end_frame": 2028
+    },
+    {
+     "text": "to",
+     "start_frame": 2031,
+     "end_frame": 2033
+    },
+    {
+     "text": "be",
+     "start_frame": 2033,
+     "end_frame": 2036
+    },
+    {
+     "text": "pledged",
+     "start_frame": 2036,
+     "end_frame": 2055
+    },
+    {
+     "text": "to",
+     "start_frame": 2057,
+     "end_frame": 2060
+    }
+   ]
+  },
+  {
+   "start_frame": 2060,
+   "end_frame": 2095,
+   "text": "the same lenders.",
+   "words": [
+    {
+     "text": "the",
+     "start_frame": 2060,
+     "end_frame": 2062
+    },
+    {
+     "text": "same",
+     "start_frame": 2062,
+     "end_frame": 2074
+    },
+    {
+     "text": "lenders.",
+     "start_frame": 2074,
+     "end_frame": 2091
+    }
+   ]
+  },
+  {
+   "start_frame": 2105,
+   "end_frame": 2158,
+   "text": "United had pawned its frequent",
+   "words": [
+    {
+     "text": "United",
+     "start_frame": 2105,
+     "end_frame": 2122
+    },
+    {
+     "text": "had",
+     "start_frame": 2122,
+     "end_frame": 2129
+    },
+    {
+     "text": "pawned",
+     "start_frame": 2129,
+     "end_frame": 2141
+    },
+    {
+     "text": "its",
+     "start_frame": 2141,
+     "end_frame": 2146
+    },
+    {
+     "text": "frequent",
+     "start_frame": 2146,
+     "end_frame": 2158
+    }
+   ]
+  },
+  {
+   "start_frame": 2158,
+   "end_frame": 2220,
+   "text": "flyers, and the pawnshop had",
+   "words": [
+    {
+     "text": "flyers,",
+     "start_frame": 2158,
+     "end_frame": 2177
+    },
+    {
+     "text": "and",
+     "start_frame": 2182,
+     "end_frame": 2187
+    },
+    {
+     "text": "the",
+     "start_frame": 2187,
+     "end_frame": 2189
+    },
+    {
+     "text": "pawnshop",
+     "start_frame": 2189,
+     "end_frame": 2211
+    },
+    {
+     "text": "had",
+     "start_frame": 2211,
+     "end_frame": 2216
+    }
+   ]
+  },
+  {
+   "start_frame": 2220,
+   "end_frame": 2258,
+   "text": "thought of everything.",
+   "words": [
+    {
+     "text": "thought",
+     "start_frame": 2220,
+     "end_frame": 2228
+    },
+    {
+     "text": "of",
+     "start_frame": 2228,
+     "end_frame": 2230
+    },
+    {
+     "text": "everything.",
+     "start_frame": 2235,
+     "end_frame": 2254
+    }
+   ]
+  },
+  {
+   "start_frame": 2285,
+   "end_frame": 2323,
+   "text": "Almost everything.",
+   "words": [
+    {
+     "text": "Almost",
+     "start_frame": 2285,
+     "end_frame": 2300
+    },
+    {
+     "text": "everything.",
+     "start_frame": 2300,
+     "end_frame": 2319
+    }
+   ]
+  },
+  {
+   "start_frame": 2333,
+   "end_frame": 2355,
+   "text": "In the pitch to the",
+   "words": [
+    {
+     "text": "In",
+     "start_frame": 2333,
+     "end_frame": 2338
+    },
+    {
+     "text": "the",
+     "start_frame": 2338,
+     "end_frame": 2341
+    },
+    {
+     "text": "pitch",
+     "start_frame": 2341,
+     "end_frame": 2353
+    },
+    {
+     "text": "to",
+     "start_frame": 2353,
+     "end_frame": 2354
+    },
+    {
+     "text": "the",
+     "start_frame": 2353,
+     "end_frame": 2355
+    }
+   ]
+  },
+  {
+   "start_frame": 2355,
+   "end_frame": 2425,
+   "text": "lenders, one power wasn't treated",
+   "words": [
+    {
+     "text": "lenders,",
+     "start_frame": 2355,
+     "end_frame": 2374
+    },
+    {
+     "text": "one",
+     "start_frame": 2379,
+     "end_frame": 2389
+    },
+    {
+     "text": "power",
+     "start_frame": 2389,
+     "end_frame": 2401
+    },
+    {
+     "text": "wasn't",
+     "start_frame": 2401,
+     "end_frame": 2413
+    },
+    {
+     "text": "treated",
+     "start_frame": 2413,
+     "end_frame": 2425
+    }
+   ]
+  },
+  {
+   "start_frame": 2425,
+   "end_frame": 2465,
+   "text": "as a risk at all.",
+   "words": [
+    {
+     "text": "as",
+     "start_frame": 2425,
+     "end_frame": 2429
+    },
+    {
+     "text": "a",
+     "start_frame": 2429,
+     "end_frame": 2432
+    },
+    {
+     "text": "risk",
+     "start_frame": 2432,
+     "end_frame": 2441
+    },
+    {
+     "text": "at",
+     "start_frame": 2441,
+     "end_frame": 2446
+    },
+    {
+     "text": "all.",
+     "start_frame": 2449,
+     "end_frame": 2461
+    }
+   ]
+  },
+  {
+   "start_frame": 2468,
+   "end_frame": 2508,
+   "text": "It was a selling point.",
+   "words": [
+    {
+     "text": "It",
+     "start_frame": 2468,
+     "end_frame": 2470
+    },
+    {
+     "text": "was",
+     "start_frame": 2470,
+     "end_frame": 2477
+    },
+    {
+     "text": "a",
+     "start_frame": 2477,
+     "end_frame": 2478
+    },
+    {
+     "text": "selling",
+     "start_frame": 2477,
+     "end_frame": 2494
+    },
+    {
+     "text": "point.",
+     "start_frame": 2494,
+     "end_frame": 2504
+    }
+   ]
+  },
+  {
+   "start_frame": 2516,
+   "end_frame": 2556,
+   "text": "This is the line.",
+   "words": [
+    {
+     "text": "This",
+     "start_frame": 2516,
+     "end_frame": 2528
+    },
+    {
+     "text": "is",
+     "start_frame": 2528,
+     "end_frame": 2533
+    },
+    {
+     "text": "the",
+     "start_frame": 2533,
+     "end_frame": 2535
+    },
+    {
+     "text": "line.",
+     "start_frame": 2535,
+     "end_frame": 2552
+    }
+   ]
+  },
+  {
+   "start_frame": 2566,
+   "end_frame": 2595,
+   "text": "The program,",
+   "words": [
+    {
+     "text": "The",
+     "start_frame": 2566,
+     "end_frame": 2569
+    },
+    {
+     "text": "program,",
+     "start_frame": 2569,
+     "end_frame": 2593
+    }
+   ]
+  },
+  {
+   "start_frame": 2595,
+   "end_frame": 2624,
+   "text": "says the deck,",
+   "words": [
+    {
+     "text": "says",
+     "start_frame": 2595,
+     "end_frame": 2605
+    },
+    {
+     "text": "the",
+     "start_frame": 2605,
+     "end_frame": 2607
+    },
+    {
+     "text": "deck,",
+     "start_frame": 2607,
+     "end_frame": 2619
+    }
+   ]
+  }
+ ],
+ "burn_in_captions": true,
+ "caption_style": "word_highlight",
+ "caption_preset": "documentary",
+ "emphasis": [],
+ "graphics": {
+  "line_weight": 3.0,
+  "corner_radius": 6.0,
+  "motion": "",
+  "label_provenance": true
+ },
+ "texture": {
+  "grain": 0.06,
+  "vignette": 0.35,
+  "drift": true,
+  "motion_blur": true
+ },
+ "brand": {
+  "name": "Line Item",
+  "tagline": "The business behind the business, read from the filings.",
+  "concept": "The paper trail: every graphic is printed matter from the archive the story comes from - rag paper, engraved ink, a serif headline - and a vermilion editor's mark circles the one figure that matters. Archival engravings, filings and period photographs carry the story; they are finished into the same printed object.",
+  "card": "paper",
+  "paper": {
+   "paper": "#EDE3CE",
+   "surface": "#F4ECDB",
+   "ink": "#1B1A17",
+   "muted": "#6B604E",
+   "rule": "#CDBF9F",
+   "margin": "#B3362B"
+  },
+  "pen": "#B3362B",
+  "pen_marks": true,
+  "hand_font": "'Fraunces', Georgia, serif",
+  "note_style": "italic",
+  "page": "rag",
+  "finish": {
+   "mode": "engraving",
+   "ink": "#1B1A17",
+   "paper": "#EFE6D2",
+   "spot": "#B3362B",
+   "texture": 0.6,
+   "trim": true
+  },
+  "thumbnail": "ledger_plate",
+  "bug": true,
+  "bug_corner": "top_right",
+  "chapter_label": "Item",
+  "thumbnail_rules": [
+   "one real subject photo, cut out or full-bleed, on the left 55%",
+   "a torn paper strip carries at most 3 ink words; the key number circled in red pen",
+   "the Line Item tick mark in the top-left corner, always",
+   "palette: paper, ink and pen red only; no other text colours",
+   "no arrows, emoji or shocked faces"
+  ],
+  "stage": null
+ },
+ "stage": {
+  "base": "#0E1520",
+  "accent": "#D9822B",
+  "secondary": "#EDE3CF",
+  "muted": null,
+  "texture": "ledger",
+  "grain": 0.07,
+  "drift": true,
+  "bug": null,
+  "show_bug": true,
+  "chapter_tag": "stage",
+  "charts": true,
+  "chapters": [
+   {
+    "start_frame": 0,
+    "label": "The vault",
+    "number": 4
+   },
+   {
+    "start_frame": 2283,
+    "label": "The line",
+    "number": 5
+   }
+  ]
+ },
+ "audio": [],
+ "sequences": [
+  {
+   "id": "seq-u054",
+   "beats": [
+    "u054",
+    "u055"
+   ],
+   "direction": "right",
+   "drift": 12.0,
+   "pan_frames": 22
+  }
+ ],
+ "motion": {
+  "micro": true,
+  "carry_frames": 20
+ }
+}

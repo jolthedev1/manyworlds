@@ -1,0 +1,18 @@
+{
+ "u048": {
+  "kind": "print",
+  "src": "b05_poster_hawaii_1949"
+ },
+ "u051": {
+  "kind": "footage",
+  "src": "clip:v_splitflap_changi@1"
+ },
+ "u057": {
+  "kind": "still",
+  "src": "b06_aa_727_1981_mem"
+ },
+ "u062": {
+  "kind": "footage",
+  "src": "clip:v_midway_1956@11"
+ }
+}

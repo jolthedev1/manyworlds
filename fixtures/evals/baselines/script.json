@@ -1,0 +1,194 @@
+{
+ "suite": "script",
+ "cases": {
+  "champion_ep02": {
+   "hard_problems": {
+    "value": 8.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "advisories": {
+    "value": 7.0,
+    "better": "lower",
+    "tol": 2
+   },
+   "hard.loops": {
+    "value": 3.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.plants": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.numbers": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.protagonist": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.scenes": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.honesty": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.lint": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.form": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.facts": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.visual": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.specificity": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.causality": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.template": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.narration": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.promise": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.embargo": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "concrete_per_100": {
+    "value": 17.5,
+    "better": "higher",
+    "tol": 1.0
+   },
+   "min_150w_window": {
+    "value": 13.1,
+    "better": "higher",
+    "tol": 1.0
+   },
+   "scene_share": {
+    "value": 0.163,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "protagonist_longest_absence_s": {
+    "value": 92.0,
+    "better": "lower",
+    "tol": 10
+   },
+   "hedges": {
+    "value": 5.0,
+    "better": "lower",
+    "tol": 1
+   },
+   "loops_opened_first_90s": {
+    "value": 5.0,
+    "better": "higher",
+    "tol": 1
+   },
+   "uncited_figures_or_quotes": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   }
+  },
+  "gold_checks": {
+   "pairs": {
+    "value": 27.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "seen_share": {
+    "value": 0.5926,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "inverted": {
+    "value": 5.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "seen.and_then": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "seen.flattened": {
+    "value": 0.0,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "seen.history": {
+    "value": 0.6667,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "seen.hype": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "seen.info_dump": {
+    "value": 0.3333,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "seen.number_fog": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "seen.protagonist_removed": {
+    "value": 0.0,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "seen.spoiled_loop": {
+    "value": 0.3333,
+    "better": "higher",
+    "tol": 0.0
+   },
+   "seen.template_tics": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.0
+   }
+  }
+ }
+}

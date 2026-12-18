@@ -1,0 +1,261 @@
+{
+ "suite": "diagram",
+ "cases": {
+  "forever_scale_hand": {
+   "hard_issues": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.small": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.cut": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.fill": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.collide": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.spill": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.own_path": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.covers": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.accent": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "spec_errors": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "soft_notes": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "fill_min": {
+    "value": 0.6284,
+    "better": "higher",
+    "tol": 0.02
+   },
+   "type_margin_min": {
+    "value": 1.0209,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "states": {
+    "value": 9.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "elements": {
+    "value": 49.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "figures_missing": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   }
+  },
+  "forever_scale_story": {
+   "compiled": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0
+   },
+   "hard_issues": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.small": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.cut": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.fill": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.collide": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.spill": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.own_path": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.covers": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.accent": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "spec_errors": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "soft_notes": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "fill_min": {
+    "value": 0.6493,
+    "better": "higher",
+    "tol": 0.02
+   },
+   "type_margin_min": {
+    "value": 1.01,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "states": {
+    "value": 9.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "elements": {
+    "value": 49.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "figures_missing": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "compile_problems": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "fill_gap_to_hand": {
+    "value": 0.0209,
+    "better": "lower",
+    "tol": 0.03
+   }
+  },
+  "money_pipe_subset": {
+   "hard_issues": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.small": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.cut": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.fill": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.collide": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.spill": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.own_path": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.covers": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.accent": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "spec_errors": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "soft_notes": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "fill_min": {
+    "value": 0.613,
+    "better": "higher",
+    "tol": 0.02
+   },
+   "type_margin_min": {
+    "value": 1.042,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "states": {
+    "value": 4.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "elements": {
+    "value": 17.0,
+    "better": "equal",
+    "tol": 0
+   }
+  }
+ }
+}

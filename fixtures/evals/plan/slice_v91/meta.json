@@ -1,0 +1,38 @@
+{
+ "slice_s": [
+  200.0,
+  290.0
+ ],
+ "sample_fps": 4,
+ "sample_size": [
+  192,
+  108
+ ],
+ "redaction": "beats with third-party media: 9x16 mean-colour mosaic; coded frames quantised to steps of 8",
+ "full_picture_reference": {
+  "v8": {
+   "samples": 360,
+   "occupancy_median": 0.242,
+   "share_frames_occupancy_lt_15": 0.142,
+   "share_frames_occupancy_lt_25": 0.514,
+   "bbox_median": 0.672,
+   "change_events_per_min": 92.7
+  },
+  "v9": {
+   "samples": 360,
+   "occupancy_median": 0.269,
+   "share_frames_occupancy_lt_15": 0.022,
+   "share_frames_occupancy_lt_25": 0.356,
+   "bbox_median": 0.783,
+   "change_events_per_min": 202.0
+  },
+  "v91": {
+   "samples": 360,
+   "occupancy_median": 0.277,
+   "share_frames_occupancy_lt_15": 0.006,
+   "share_frames_occupancy_lt_25": 0.383,
+   "bbox_median": 0.748,
+   "change_events_per_min": 168.7
+  }
+ }
+}
