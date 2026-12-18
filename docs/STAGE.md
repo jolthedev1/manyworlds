@@ -212,10 +212,30 @@ its `land` sync. A land sync targeted at an element id lands that element on its
 step of a stepped text). `hide` holds an element's change for a later scene, `reveal` plays it again, `light`
 flashes elements on `reveal` syncs (a lit dial ticks one notch).
 
-**Tools.** `python -m studio.diagrams demo SPEC.json OUT.mp4 --sheet SHEET.jpg` renders a step-through and a
-stills sheet; `python -m studio.diagrams draft BEATS.md OUT.json` drafts a spec from a beat sheet in one model call
-and validates it (`validate_draft`: hard errors from the schema, soft advice from `check_spec`: words too small
-for a phone, a state that changes nothing or too much untimed, no accent).
+**Layout is measured, not eyeballed** (`studio/schemas/diagram_layout.py`). It is a model of the renderer at rest
+(beam tilt from the weights, anchors, groups, glyph boxes, and every word's size from `TXT`, which the renderer
+shares). It drives:
+- **fit** (`fit: true`, the default): each wide state's camera fits the drawing to the 90% safe area. A state keeps
+  the previous camera unless the drawing changed.
+- **auto-focus**: a focus `{"on": [ids], "margin": 80}` is computed from those boxes, then widened until no word is
+  cut.
+- **hard rules** (`layout_errors`; `spine_diagram` props are rejected when one is broken):
+  - every word is >= 32 px as rendered (size x group scale x zoom), and money figures and percentages are >= 64 px;
+  - no word is cut by the frame at a state's camera (shapes may bleed; mark a deliberate word bleed `crop_ok`);
+  - the wide view's `subject` fills >= 60% of the safe area.
+- **budgets** (`check_spec`): <= 4 worded elements new per state, and <= 7 on screen at once.
+
+A group drawn below 0.75 drops its members' words: a miniature is read by shape. `compile_spec` gives the renderer
+numbers only.
+
+**Tools.**
+- `python -m studio.diagrams demo SPEC.json OUT.mp4 --sheet SHEET.jpg` renders a step-through and a stills sheet.
+  The sheet captions sit under each still, never over the drawing.
+- `python -m studio.diagrams draft BEATS.md OUT.json` drafts a spec from a beat sheet, then repairs it:
+  1. `validate_draft` returns the schema errors, `layout_errors` and `check_spec` problems, each with its fix
+     ("raise size to >= 1.3").
+  2. Those problems go back to the model.
+  3. It redrafts, at most twice and within `--budget` (USD).
 
 ## Motion (v2.6): continuity between scenes
 

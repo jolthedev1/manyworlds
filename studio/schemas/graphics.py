@@ -760,7 +760,11 @@ class SpineDiagramProps(_Props):
     @model_validator(mode="after")
     def _against_spec(self) -> "SpineDiagramProps":
         from .diagram import DiagramSpec
-        spec = DiagramSpec.model_validate(self.spec)
+        from .diagram_layout import compile_spec, layout_errors
+        spec = compile_spec(DiagramSpec.model_validate(self.spec))  # fit and auto foci -> numbers
+        errs = layout_errors(spec)
+        if errs:
+            raise ValueError("spine_diagram layout: " + "; ".join(errs[:8]))
         names = spec.state_names()
         for s in (self.state, self.from_state):
             if s is not None and s not in names:
@@ -772,6 +776,11 @@ class SpineDiagramProps(_Props):
                 raise ValueError(f"spine_diagram {k}: unknown elements {bad}")
         if self.accent and self.accent != "none" and self.accent not in ids:
             raise ValueError(f"spine_diagram accent: unknown element {self.accent}")
+        rest = {n: st.focus for n, st in zip(names, spec.states)}
+        if self.focus == "all":
+            self.focus = rest[self.state]
+        if self.from_focus == "all" and self.from_state:
+            self.from_focus = rest[self.from_state]
         for f in (self.focus, self.from_focus):
             if f and f != "all" and f not in spec.foci:
                 raise ValueError(f"spine_diagram focus: {f} is not in the spec's foci")

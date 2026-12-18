@@ -87,7 +87,7 @@ def demo_plan(spec: DiagramSpec, *, fps: int = 30, hold: float = 2.4, lead: floa
         build = i == 0
         secs = (0.3 if build else lead) + state_seconds(spec, s.name, build) + hold
         n = round(secs * fps)
-        props = chain.scene(s.name, note=f"{s.name} · {spec.id.replace('_', ' ')}")
+        props = chain.scene(s.name)  # the state is named on the sheet's caption, never over the drawing
         sync = [] if build else [RenderSync(frame=round(lead * fps), event="land")]
         beats.append(RenderBeat(id=f"d{i + 1}", start_frame=t, duration_frames=n, kind="graphic",
                                 graphic={"component": "spine_diagram", "props": props}, sync=sync))
@@ -95,8 +95,22 @@ def demo_plan(spec: DiagramSpec, *, fps: int = 30, hold: float = 2.4, lead: floa
         t += n
     plan = RenderPlan(schema_version="1.2", video_id=f"{spec.id}_demo", fps=fps, duration_frames=t, palette=bible.palette,
                       typography=bible.typography, beats=beats, texture=RenderTexture(), brand=bible.brand,
-                      stage=render_stage(StageStyle(), [(0.0, (spec.title or spec.id)[:32])]), motion=RenderMotion())
+                      stage=render_stage(StageStyle(), [(0.0, chapter_title(spec))]), motion=RenderMotion())
     return plan, marks
+
+
+def chapter_title(spec: DiagramSpec, limit: int = 24) -> str:
+    """The chapter tag: `short_title`, else the title without its parenthetical, cut at a word (never mid-word)."""
+    import re
+    t = spec.short_title or re.sub(r"\s*\(.*?\)\s*", " ", spec.title or spec.id.replace("_", " ")).strip()
+    if len(t) <= limit:
+        return t
+    words, out = t.split(), ""
+    for w in words:
+        if len(out) + len(w) + (1 if out else 0) > limit:
+            break
+        out = f"{out} {w}".strip()
+    return out or t[:limit]
 
 
 def render_demo(spec: DiagramSpec, out: Path, *, sheet: Path | None = None, scale: float | None = None,
@@ -113,7 +127,8 @@ def render_demo(spec: DiagramSpec, out: Path, *, sheet: Path | None = None, scal
         frames = sorted({f for _, f in marks} | set(extra_frames or []))
         subprocess.run(["node", "stills.mjs", str(pp), str(work), "--frames", ",".join(map(str, frames))], cwd=RENDERER, check=True)
         stills = [work / f"frame-{f:05d}.png" for f in frames]
-        labels = {f: n for n, f in marks}
+        what = {st.name: (st.what or "").split(":")[0][:60] for st in spec.states}
+        labels = {f: f"{n}  {what.get(n, '')}" for n, f in marks}
         contact_sheet(stills, [labels.get(f, f"f{f}") for f in frames], sheet)
     if out.suffix == ".mp4":
         cmd = ["node", "render.mjs", str(pp), str(out)] + (["--scale", str(scale)] if scale else [])
@@ -121,19 +136,23 @@ def render_demo(spec: DiagramSpec, out: Path, *, sheet: Path | None = None, scal
     return stills
 
 
+CAPTION_H = 30  # the sheet's caption strip under each still (never drawn over the picture)
+
+
 def contact_sheet(paths: list[Path], labels: list[str], out: Path, cols: int = 3, w: int = 640) -> None:
     from PIL import Image, ImageDraw
     ims = [Image.open(p).convert("RGB").resize((w, w * 9 // 16)) for p in paths]
     rows = (len(ims) + cols - 1) // cols
     h = w * 9 // 16
-    sheet = Image.new("RGB", (cols * w + (cols + 1) * 8, rows * (h + 8) + 8), (8, 11, 16))
+    sheet = Image.new("RGB", (cols * w + (cols + 1) * 8, rows * (h + CAPTION_H + 8) + 8), (8, 11, 16))
     d = ImageDraw.Draw(sheet)
     for i, (im, lab) in enumerate(zip(ims, labels)):
         x = 8 + (i % cols) * (w + 8)
-        y = 8 + (i // cols) * (h + 8)
+        y = 8 + (i // cols) * (h + CAPTION_H + 8)
         sheet.paste(im, (x, y))
-        d.rectangle([x, y, x + 64, y + 26], fill=(217, 130, 43))
-        d.text((x + 8, y + 6), str(lab), fill=(14, 21, 32))
+        d.rectangle([x, y + h, x + w, y + h + CAPTION_H], fill=(20, 27, 38))
+        d.rectangle([x, y + h, x + 6, y + h + CAPTION_H], fill=(217, 130, 43))
+        d.text((x + 14, y + h + 9), str(lab), fill=(226, 220, 205))
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out, quality=90)
 
@@ -141,58 +160,101 @@ def contact_sheet(paths: list[Path], labels: list[str], out: Path, cols: int = 3
 # ---------------------------------------------------------------- drafting a spec from a beat sheet
 
 DRAFT_SYSTEM = """You design ONE evolving diagram for an explainer video: a single drawing built once and then only modified,
-so the viewer learns its symbols once. You write it as a JSON spec, never code. Canvas 1920x1080 (16:9), viewed on a phone:
-numbers big (counters 74-120px), labels >= 24px, few words. Cream line art on navy; ONE accent per state marks what the
-sentence is about (the state's `accent`, an element id).
+so the viewer learns its symbols once. You write it as a JSON spec, never code. Canvas 1920x1080 (16:9), WATCHED ON A PHONE.
+Cream line art on navy; ONE accent per state marks what the sentence is about (the state's `accent`, an element id).
 
 Primitives (element `kind`):
-- beam: a balance scale (pivot x,y; length = half beam; hang = tip to pan). Its pans are anchors "<beam>:left" / "<beam>:right";
-  chain points "<beam>:right_chain" (dy = distance down the chain); "<beam>:pivot". The beam TILTS BY ITSELF toward the
-  heavier pan: give tokens on pans a `weight`; change weights in states to make it tip (it overshoots and settles).
-  Animatable cut_left/cut_right = 1 cuts that chain: the pan falls.
+- beam: a balance scale (pivot x,y; length = half beam, 420-520; hang = tip to pan; pan_width). Its pans are anchors
+  "<beam>:left" / "<beam>:right"; chain points "<beam>:right_chain" (dy = distance down the chain); "<beam>:pivot".
+  The beam TILTS BY ITSELF toward the heavier pan: give tokens on pans a `weight`; change weights in states to make it
+  tip (it overshoots and settles). Animatable cut_left/cut_right = 1 cuts that chain: the pan and all on it fall away.
 - token: a shape (`glyph`: brick seat card coin chip seal lock tag box banknote plane latch dial gate plate key doc) with
-  optional text/sub/label; `on` an anchor or another element (dx, dy); `drop: true` falls in; `swing: true` hangs on a string;
-  `change: "flip"` flips when its text changes. Text may step: "a | b" (two changes in one state).
-- container (a tank with a `level` 0..1), flow (from -> to; style pipe|dots|glyphs|arrow; `rate`, `dir` +1/-1, `width`),
-  arrow, counter (big number; text or value with prefix/suffix; `change: "strike"` strikes the old figure), label
-  (font caps|serif|display, font_size), gauge (dial with min/max/suffix; `value` springs), stamp (style round|rect), group
-  (x, y, scale animate; elements with `parent` move with it).
-Every element: id (snake_case), kind, x/y or on; `enter` (state it appears in), `exit` (state it is gone in).
-States: [{"name": "S1", "what": "...", "accent": "<id>", "focus": "<foci name or all>", "set": {"<id>": {"<key>": value,
-"at": seconds_after_the_word, "dur": seconds}}}]. Animatable keys: show x y value weight grey fall rate dir width level scale
-rot cut_left cut_right strength lit text sub label. "*" in set applies to everything on stage (e.g. {"*": {"grey": 1}}).
-Each state ADDS to the last; nothing is redrawn. Make every state change obvious without narration. foci: {"name": [x, y, zoom]}.
-Return ONLY the JSON object {"id", "title", "foci", "elements", "states"}."""
+  optional text/sub/label; `on` an anchor or another element (dx, dy); `size` scales the shape AND its words;
+  `drop: true` falls in; `swing: true` hangs on a string; `change: "flip"` (an ELEMENT field) flips it when its text changes.
+  Text may step: "a | b" (two changes in one state).
+- container (a tank with a `level` 0..1), flow (from -> to; style pipe|dots|glyphs|arrow; a "glyphs" flow NEEDS `glyph`;
+  `rate`, `dir` +1/-1, `width`), arrow, counter (big number; text, or value with prefix/suffix; element field
+  `change: "strike"` strikes the old figure), label (font caps|serif|display, font_size), gauge (dial with min/max/suffix;
+  `value` springs), stamp (style round|rect), group (x, y, scale animate; elements with `parent` move with it).
+Every element: id (snake_case), kind, x/y or on; `enter` (state it appears in), `exit` (state it is gone in); `crop_ok`.
+States: [{"name": "S1", "what": "...", "accent": "<id>", "focus": "<foci name>" (omit for the wide view), "set": {"<id>":
+{"<key>": value, "at": seconds_after_the_word, "dur": seconds}}}]. The ONLY keys `set` may change: show x y value weight
+grey fall rate dir width level scale rot cut_left cut_right strength lit text sub label (plus at, dur). "*" in set applies
+to everything on stage (e.g. {"*": {"grey": 1}}). Each state ADDS to the last; nothing is redrawn.
+
+LAYOUT RULES (checked by a validator that measures the render; a spec that breaks them is sent back):
+1. Every word renders >= 32px at 1080p, money figures and percentages >= 64px. Rendered = nominal x size x group scale x
+   camera zoom (zoom ~1.0-1.2 with fit). Nominal px: label 36 (or font_size), token label 32, counter 96 (its label 32,
+   sub 28), gauge label 30 / value 64 (x size), stamp rect 46 / round 34, brick text 56 / sub 24, tag 54 / sub 24
+   (text over 9 chars: 30), card 28 / sub 32, box 62 / sub 26, plate 28, gate 38, latch 32. So brick/tag/plate/box
+   tokens usually need size 1.3-1.5; labels font_size >= 36; key numbers font_size >= 72.
+2. `fit` (default on) zooms the camera so each wide state fills the frame: keep the drawing compact (about 16:9), with
+   side parts close to the subject. Name the main thing(s) in "subject" (ids; groups bring their members); they must fill
+   >= 60% of the frame. Do not hand-place foci numbers: write a close-up as foci {"name": {"on": [ids], "margin": 80}};
+   it is computed so no word is cut.
+3. Few words: <= 4 worded elements appear or change their words per state; <= 7 worded elements on screen at once. Let
+   old words exit (`exit`, or set "label": "" / "text": "") and let shapes carry meaning.
+4. A group drawn below scale 0.75 loses all its words (a miniature is read by shape): put words for it outside the group.
+Make every state change obvious without narration.
+Return ONLY the JSON object {"id", "title", "short_title", "fit": true, "subject", "foci", "elements", "states"}."""
+
+REPAIR = """The validator measured your spec and found these problems. Fix ALL of them and return the COMPLETE corrected
+JSON spec (same format, nothing else). Keep what works; change only what the problems require.
+
+{problems}"""
 
 
-def draft_spec(beats_md: str, *, llm=None, model: str | None = None, agent: str = "diagram.draft") -> tuple[DiagramSpec | None, list[str], dict]:
-    """One model call: beat sheet -> a DiagramSpec. Returns (spec or None, problems, raw JSON). Problems lists the hard
-    errors (the spec did not validate) or, when it did, the soft advice from check_spec."""
+def draft_spec(beats_md: str, *, llm=None, model: str | None = None, repairs: int = 2, budget_usd: float = 0.25,
+               agent: str = "diagram.draft") -> tuple[DiagramSpec | None, list[str], dict]:
+    """Beat sheet -> a DiagramSpec, with a repair loop: draft, validate and measure (structure, layout_errors,
+    check_spec), feed the problems back, redraft; at most `repairs` repairs and `budget_usd` spent. Returns (the last spec
+    that parsed or None, its remaining problems ([] = it passes every rule), meta with cost and every attempt)."""
     from .llm import OpenRouterLLM, parse_json
-    from .schemas.diagram import spec_json_schema  # noqa: F401  (the schema is described in the system prompt)
     llm = llm or OpenRouterLLM()
-    body = {"model": model or "google/gemini-3.1-pro-preview", "max_tokens": 8000, "usage": {"include": True},
-            "reasoning": {"effort": "low"},
-            "response_format": {"type": "json_object"},
-            "messages": [{"role": "system", "content": DRAFT_SYSTEM},
-                         {"role": "user", "content": "Beat sheet (the diagram is described under the spine / states):\n\n" + beats_md}]}
-    resp = llm._send(body) if hasattr(llm, "_send") else llm(body)
-    if "error" in resp:
-        raise RuntimeError(f"{agent}: {resp['error']}")
-    raw = parse_json(resp["choices"][0]["message"]["content"])
-    usage = resp.get("usage") or {}
-    meta = {"usd": usage.get("cost"), "input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens"),
-            "model": body["model"]}
-    return (*validate_draft(raw), meta)
+    model = model or "google/gemini-3.1-pro-preview"
+    messages = [{"role": "system", "content": DRAFT_SYSTEM},
+                {"role": "user", "content": "Beat sheet (the diagram is described under the spine / states):\n\n" + beats_md}]
+    meta: dict = {"model": model, "usd": 0.0, "input_tokens": 0, "output_tokens": 0, "attempts": []}
+    best: tuple[DiagramSpec | None, list[str]] = (None, ["no draft"])
+    for attempt in range(repairs + 1):
+        body = {"model": model, "max_tokens": 9000, "usage": {"include": True}, "reasoning": {"effort": "low"},
+                "response_format": {"type": "json_object"}, "messages": messages}
+        resp = llm._send(body) if hasattr(llm, "_send") else llm(body)
+        if "error" in resp:
+            raise RuntimeError(f"{agent}: {resp['error']}")
+        usage = resp.get("usage") or {}
+        cost = float(usage.get("cost") or 0)
+        meta["usd"] += cost
+        meta["input_tokens"] += usage.get("prompt_tokens") or 0
+        meta["output_tokens"] += usage.get("completion_tokens") or 0
+        text = resp["choices"][0]["message"]["content"]
+        try:
+            raw = parse_json(text)
+            spec, problems = validate_draft(raw)
+        except (ValueError, TypeError) as e:  # not JSON at all
+            raw, spec, problems = None, None, [f"the answer was not a JSON object: {str(e)[:200]}"]
+        meta["attempts"].append({"usd": cost, "valid": spec is not None, "problems": problems})
+        if spec is not None or best[0] is None:
+            best = (spec, problems)
+        if spec is not None and not problems:
+            break
+        if attempt == repairs or meta["usd"] + cost > budget_usd:
+            break
+        messages = messages + [{"role": "assistant", "content": json.dumps(raw, ensure_ascii=False) if raw is not None else text[:20000]},
+                               {"role": "user", "content": REPAIR.format(problems="\n".join(f"- {p}" for p in problems[:40]))}]
+    meta["usd"] = round(meta["usd"], 6)
+    return best[0], best[1], meta
 
 
 def validate_draft(raw: dict) -> tuple[DiagramSpec | None, list[str]]:
-    """Validate a drafted spec: (spec, advice) when it renders, (None, errors) when it does not."""
+    """Validate a drafted spec: (None, errors) when it cannot be drawn; else (spec, problems): the hard layout errors
+    (words too small or cut, an empty frame) and the soft advice (word budgets, timing). [] = it passes every rule."""
+    from .schemas.diagram_layout import layout_errors
     try:
         spec = DiagramSpec.model_validate(raw)
     except ValidationError as e:
         return None, [f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()][:40]
-    return spec, check_spec(spec)
+    return spec, layout_errors(spec) + check_spec(spec)
 
 
 def _main(argv: list[str]) -> int:
@@ -208,6 +270,8 @@ def _main(argv: list[str]) -> int:
     g.add_argument("beats")
     g.add_argument("out")
     g.add_argument("--model", default="google/gemini-3.1-pro-preview")
+    g.add_argument("--repairs", type=int, default=2)
+    g.add_argument("--budget", type=float, default=0.25)
     a = ap.parse_args(argv)
     if a.cmd == "demo":
         spec = DiagramSpec.model_validate(json.loads(Path(a.spec).read_text()))
@@ -216,13 +280,16 @@ def _main(argv: list[str]) -> int:
         extra = [int(x) for x in a.frames.split(",") if x]
         render_demo(spec, Path(a.out), sheet=Path(a.sheet) if a.sheet else None, scale=a.scale, extra_frames=extra)
         return 0
-    spec, problems, meta = draft_spec(Path(a.beats).read_text(), model=a.model)
-    print(json.dumps(meta))
+    spec, problems, meta = draft_spec(Path(a.beats).read_text(), model=a.model, repairs=a.repairs, budget_usd=a.budget)
+    print(json.dumps({k: v for k, v in meta.items() if k != "attempts"}))
+    for i, at in enumerate(meta["attempts"]):
+        print(f"attempt {i}: ${at['usd']:.4f} {'valid' if at['valid'] else 'INVALID'}, {len(at['problems'])} problems")
     for p in problems:
-        print("problem:" if spec is None else "advice:", p)
+        print("problem:", p)
     if spec is not None:
         Path(a.out).write_text(json.dumps(spec.model_dump(by_alias=True, exclude_none=True), indent=1, ensure_ascii=False))
-    return 0 if spec is not None else 1
+    print("PASSES every rule" if spec is not None and not problems else "does not pass")
+    return 0 if spec is not None and not problems else 1
 
 
 if __name__ == "__main__":

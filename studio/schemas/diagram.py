@@ -30,7 +30,6 @@ TIMING_KEYS = ("at", "dur")
 ANCHORS = ("left", "right", "left_chain", "right_chain", "pivot")
 ID = r"^[a-z][a-z0-9_]{0,31}$"
 FRAME = (-400.0, 2320.0, -400.0, 1480.0)  # where an element may be placed (off frame is allowed, a little)
-MIN_TEXT_PX = 20  # below this a word is lost on a phone
 MAX_CHANGES_UNTIMED = 12  # a state that changes more than this without `at` times is a slideshow, not a beat
 
 Ref = str | list[float]
@@ -93,6 +92,7 @@ class DiagramElement(BaseModel):
     level: float = 0
     scale: float = 1
     strength: float = Field(1, ge=0, le=1, description="opacity at rest (a part drawn faint that nobody looks at)")
+    crop_ok: bool = Field(False, description="the frame may cut it (a deliberate bleed); words are never cut otherwise")
 
     @model_validator(mode="after")
     def _kind_fields(self) -> "DiagramElement":
@@ -138,12 +138,25 @@ class DiagramState(BaseModel):
         return v
 
 
+class AutoFocus(BaseModel):
+    """A focus computed from elements' boxes (studio.schemas.diagram_layout.auto_focus), widened until no word is cut."""
+    model_config = ConfigDict(extra="forbid")
+
+    on: list[str] = Field(min_length=1, max_length=12)
+    margin: float = Field(80, ge=0, le=400)
+    zoom_max: float = Field(2.2, ge=1, le=4)
+
+
 class DiagramSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str = Field(pattern=ID)
     title: str | None = Field(None, max_length=80)
-    foci: dict[str, list[float]] = Field(default_factory=dict, description="camera targets: name -> [x, y, zoom]")
+    short_title: str | None = Field(None, max_length=24, description="the chapter tag (default: the title, shortened)")
+    fit: bool = Field(True, description="each wide state's camera fits the drawing to the safe area")
+    subject: list[str] = Field(default_factory=list, description="what must fill the wide view (default: the whole drawing)")
+    foci: dict[str, list[float] | AutoFocus] = Field(
+        default_factory=dict, description='camera targets: name -> [x, y, zoom], or {"on": [ids], "margin": 80} (computed)')
     elements: list[DiagramElement] = Field(min_length=1, max_length=120)
     states: list[DiagramState] = Field(min_length=1, max_length=12)
 
@@ -186,8 +199,15 @@ def spec_errors(spec: DiagramSpec) -> list[str]:
     if names != sorted(names, key=lambda n: int(n[1:])):
         errs.append("states must run in order (S1, S2, ...)")
     for name, f in spec.foci.items():
-        if len(f) != 3 or not 0.3 <= f[2] <= 4:
+        if isinstance(f, AutoFocus):
+            bad = [i for i in f.on if i not in idset]
+            if bad:
+                errs.append(f"focus {name}: on names unknown elements {bad}")
+        elif len(f) != 3 or not 0.3 <= f[2] <= 4:
             errs.append(f"focus {name}: [x, y, zoom] with zoom 0.3-4")
+    bad = [i for i in spec.subject if i not in idset]
+    if bad:
+        errs.append(f"subject names unknown elements {bad}")
     for e in spec.elements:
         if e.on and not _ref_ok(e.on, idset - {e.id}, beams):
             errs.append(f"{e.id}: on '{e.on}' names nothing")
@@ -226,13 +246,12 @@ def spec_errors(spec: DiagramSpec) -> list[str]:
 
 
 def check_spec(spec: DiagramSpec) -> list[str]:
-    """Soft advice for a spec that renders but may not read: words too small for a phone, a state that changes
-    nothing or too much at once, an element placed far off frame, nothing marked as the subject."""
+    """Soft advice for a spec that renders but may not read: too many words at once (a per-state budget), a state
+    that changes nothing or too much at once, an element placed far off frame, nothing marked as the subject. (The
+    hard layout rules, words too small or cut and an empty frame, are `diagram_layout.layout_errors`.)"""
+    from .diagram_layout import density_notes
     notes: list[str] = []
     for e in spec.elements:
-        fs = e.font_size
-        if fs is not None and fs * (e.size if e.kind != "label" else 1) < MIN_TEXT_PX:
-            notes.append(f"{e.id}: text {fs:.0f}px is lost on a phone (>= {MIN_TEXT_PX})")
         if not e.on and not e.parent and not (FRAME[0] <= e.x <= FRAME[1] and FRAME[2] <= e.y <= FRAME[3]):
             notes.append(f"{e.id}: placed far off frame ({e.x:.0f}, {e.y:.0f})")
     prev_enter = {e.id for e in spec.elements if not e.enter or e.enter == spec.states[0].name}
@@ -246,7 +265,7 @@ def check_spec(spec: DiagramSpec) -> list[str]:
             notes.append(f"{s.name}: {len(untimed)} untimed changes; time them (`at`) or split the state")
         if not s.accent:
             notes.append(f"{s.name}: no accent (what is the sentence about?)")
-    return notes
+    return notes + density_notes(spec)
 
 
 def window(spec: DiagramSpec, e: DiagramElement, depth: int = 0) -> tuple[int, int]:

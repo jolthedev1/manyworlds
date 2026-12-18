@@ -14,7 +14,8 @@ import pytest
 from PIL import Image
 from pydantic import ValidationError
 
-from studio.diagrams import Chain, demo_plan, draft_spec, state_seconds, validate_draft
+from studio.diagrams import Chain, chapter_title, demo_plan, draft_spec, state_seconds, validate_draft
+from studio.schemas import diagram_layout as L
 from studio.schemas.diagram import NUM_KEYS, TEXT_KEYS, DiagramSpec, check_spec, resolve
 from studio.schemas.graphics import validate_props
 
@@ -43,6 +44,7 @@ def test_both_example_spines_are_specs_only_and_validate():
     for raw in (FOREVER, PIPE):
         spec = DiagramSpec.model_validate(raw)
         assert check_spec(spec) == [], check_spec(spec)
+        assert L.layout_errors(spec) == [], L.layout_errors(spec)  # every word readable, nothing cut, the frame filled
     f = DiagramSpec.model_validate(FOREVER)
     assert f.state_names() == [f"S{k}" for k in range(1, 10)]  # beats.md S1-S9
     kinds = {e.kind for e in f.elements}
@@ -74,11 +76,103 @@ def test_validator_rejects_what_the_renderer_cannot_draw(bad, why):
         DiagramSpec.model_validate(spec)
 
 
-def test_soft_advice_flags_what_a_phone_loses():
-    spec = DiagramSpec.model_validate(mini(elements=mini()["elements"] + [{"id": "tiny", "kind": "label", "text": "x", "font_size": 14}]))
-    notes = check_spec(spec)
-    assert any("tiny" in n and "phone" in n for n in notes)
-    assert not any("S1: no accent" in n for n in notes)
+def test_words_must_render_large_enough_on_a_phone():
+    extra = [{"id": "tiny", "kind": "label", "x": 960, "y": 120, "text": "small words", "font_size": 20},
+             {"id": "figure", "kind": "label", "x": 960, "y": 200, "text": "$47K", "font": "display", "font_size": 40},
+             {"id": "plate", "kind": "token", "glyph": "plate", "on": "scale:right", "dy": 120, "text": "ROTHSTEIN", "size": 0.8}]
+    spec = DiagramSpec.model_validate(mini(elements=mini()["elements"] + extra))
+    errs = L.layout_errors(spec)
+    assert any(e.startswith("S1 tiny:") and "min 32" in e and "font_size to >= " in e for e in errs), errs
+    assert any("figure" in e and "min 64 for a key number" in e for e in errs), errs  # money and % are key numbers
+    assert any("plate" in e and "raise size to >= " in e for e in errs), errs  # the fix is named: tokens scale with size
+    with pytest.raises(ValidationError, match="layout"):
+        validate_props("spine_diagram", {"spec": mini(elements=mini()["elements"] + extra), "state": "S1"})
+    # rendered size counts the camera: the same 34px label passes zoomed in and fails zoomed out
+    ok = mini(elements=mini()["elements"] + [{"id": "w", "kind": "label", "x": 960, "y": 120, "text": "word", "font_size": 30}])
+    assert not [e for e in L.layout_errors(DiagramSpec.model_validate(ok)) if " w:" in e]  # fit zooms ~1.25
+    assert [e for e in L.layout_errors(DiagramSpec.model_validate({**ok, "fit": False})) if " w:" in e]
+
+
+def test_fit_fills_the_safe_area_and_flags_an_empty_frame():
+    spec = DiagramSpec.model_validate(mini())
+    c = L.compile_spec(spec)
+    assert not c.fit and all(isinstance(f, list) for f in c.foci.values())  # the renderer only gets numbers
+    name, f = L.camera_of(c, c.states[0])
+    assert name.startswith("fit_") and f[2] > 1.1  # the drawing is zoomed to the safe area
+    box = L.to_screen(L.content_box(L.layout(c, "S1")), f)
+    sx0, sy0, sx1, sy1 = L.SAFE
+    assert box[0] >= sx0 - 2 and box[2] <= sx1 + 2 and box[1] >= sy0 - 2 and box[3] <= sy1 + 2
+    assert (box[2] - box[0]) > 0.95 * (sx1 - sx0) or (box[3] - box[1]) > 0.95 * (sy1 - sy0)
+    # a small drawing with fit off leaves the frame empty: a hard error naming the fix
+    small = mini(fit=False, elements=[{"id": "scale", "kind": "beam", "x": 960, "y": 300, "length": 300, "hang": 220, "chain": 80,
+                                       "pan_width": 100, "base": False},
+                                      {"id": "cash", "kind": "token", "glyph": "coin", "on": "scale:left", "weight": 1}],
+                 states=[{"name": "S1", "accent": "cash"}])
+    errs = L.layout_errors(DiagramSpec.model_validate(small))
+    assert any("fills" in e and "turn fit on" in e for e in errs), errs
+    assert not [e for e in L.layout_errors(DiagramSpec.model_validate({**small, "fit": True})) if "fills" in e]
+
+
+def test_a_focus_that_cuts_words_is_flagged_and_auto_focus_does_not():
+    els = mini()["elements"] + [{"id": "far", "kind": "label", "x": 1500, "y": 300, "text": "OWED FOR LIFE"}]
+    cut = mini(elements=els, foci={"pan": [1150, 600, 1.8]})
+    errs = L.layout_errors(DiagramSpec.model_validate(cut))
+    assert any(e.startswith("S3 far:") and "cut by the frame" in e for e in errs), errs
+    els_ok = [dict(e, crop_ok=True) if e["id"] == "far" else e for e in els]  # a deliberate bleed
+    assert not [e for e in L.layout_errors(DiagramSpec.model_validate(mini(elements=els_ok, foci={"pan": [1150, 600, 1.8]}))) if "far" in e]
+    auto = mini(elements=els, foci={"pan": {"on": ["cash"], "margin": 60}})
+    spec = DiagramSpec.model_validate(auto)
+    assert not [e for e in L.layout_errors(spec) if "cut" in e]
+    f = L.compile_spec(spec).foci["pan"]
+    assert f[2] >= 1.0  # a close-up, widened until no word is cut
+    placed = L.layout(spec, "S3")
+    for p in placed.values():
+        if p.words:
+            b = L.to_screen(p.box, f)
+            assert not L._cut(b), (p.id, b)
+    with pytest.raises(ValidationError, match="unknown elements"):
+        DiagramSpec.model_validate(mini(foci={"pan": {"on": ["ghost"]}}))
+
+
+def test_word_budget_per_state():
+    many = [{"id": f"w{i}", "kind": "label", "x": 300 + 260 * (i % 6), "y": 120 + 60 * (i // 6), "text": f"WORD{i}", "enter": "S2"}
+            for i in range(5)]
+    notes = check_spec(DiagramSpec.model_validate(mini(elements=mini()["elements"] + many)))
+    assert any(re.match(r"S2: 6 worded elements appear or change at once \(max 4\)", n) for n in notes), notes  # 5 words + the tag
+    more = many + [{"id": f"v{i}", "kind": "label", "x": 300 + 300 * i, "y": 1000, "text": f"OLD{i}"} for i in range(3)]
+    notes = check_spec(DiagramSpec.model_validate(mini(elements=mini()["elements"] + more)))
+    assert any(n.startswith("S2:") and "on screen (max 7)" in n for n in notes), notes
+    # words that exit free the budget
+    gone = [dict(e, exit="S2") for e in more if e["id"].startswith("v")] + many[:3]
+    assert not [n for n in check_spec(DiagramSpec.model_validate(mini(elements=mini()["elements"] + gone))) if "worded" in n]
+
+
+def test_a_miniature_group_drops_its_words():
+    els = mini()["elements"] + [{"id": "mini_g", "kind": "group", "x": 600, "y": 300, "scale": 0.4},
+                                {"id": "mbeam", "kind": "beam", "parent": "mini_g", "x": 960, "y": 330},
+                                {"id": "mbrick", "kind": "token", "glyph": "brick", "parent": "mini_g", "on": "mbeam:left",
+                                 "text": "$356K", "sub": "PAID", "weight": 1}]
+    spec = DiagramSpec.model_validate(mini(elements=els))
+    placed = L.layout(spec, "S1")
+    assert placed["mbrick"].muted and placed["mbrick"].gscale == pytest.approx(0.4)
+    assert not [e for e in L.layout_errors(spec) if "mbrick" in e]  # dropped, so not too small
+    assert not [n for n in check_spec(spec) if "mbrick" in n]
+    assert "GROUP_TEXT_MIN" in SRC and f"GROUP_TEXT_MIN = {L.GROUP_TEXT_MIN}" in SRC
+
+
+def test_renderer_text_sizes_are_the_checkers():
+    body = re.search(r"export const TXT = \{([^}]+)\}", SRC).group(1)
+    ts = {k: float(v) for k, v in re.findall(r"(\w+): (\d+)", body)}
+    assert ts == {k: float(v) for k, v in L.TXT.items()}
+
+
+def test_demo_chrome_is_clean():
+    f = DiagramSpec.model_validate(FOREVER)
+    assert chapter_title(f) == "The Forever Scale"
+    assert chapter_title(DiagramSpec.model_validate(mini(title="Money Pipe, S1-S4 (ep01) as a spec"))) == "Money Pipe, S1-S4 as a"
+    assert chapter_title(DiagramSpec.model_validate(mini(title="A very long diagram title about airline loyalty"))) == "A very long diagram"
+    plan, _ = demo_plan(f)
+    assert "(" not in plan.model_dump_json().split('"chapters"')[-1][:200]
 
 
 def test_states_are_diffs_and_each_adds_to_the_last():
@@ -129,9 +223,33 @@ def test_draft_is_validated_and_never_trusted():
 
     llm = Fake(mini())
     spec, problems, meta = draft_spec("## The spine\nS1 ...", llm=llm)
-    assert spec is not None and meta["usd"] == 0.01 and llm.body["response_format"] == {"type": "json_object"}
-    spec, problems, _ = draft_spec("x", llm=Fake({"id": "x", "elements": [], "states": []}))
-    assert spec is None and problems
+    assert spec is not None and problems == [] and meta["usd"] == 0.01 and llm.body["response_format"] == {"type": "json_object"}
+    assert len(meta["attempts"]) == 1  # it passed: no repair
+    spec, problems, meta = draft_spec("x", llm=Fake({"id": "x", "elements": [], "states": []}))
+    assert spec is None and problems and len(meta["attempts"]) == 3  # two repairs, then it gives up
+
+
+def test_drafter_repairs_from_the_validators_problems():
+    tiny = mini(elements=mini()["elements"] + [{"id": "tiny", "kind": "label", "x": 960, "y": 120, "text": "x", "font_size": 14}])
+
+    class Seq:
+        def __init__(self, answers):
+            self.answers, self.bodies = list(answers), []
+
+        def _send(self, body):
+            self.bodies.append(body)
+            return {"choices": [{"message": {"content": json.dumps(self.answers.pop(0))}}], "usage": {"cost": 0.02}}
+
+    llm = Seq([{"id": "x", "elements": [{"id": "a", "kind": "token"}], "states": [{"name": "S1"}]}, tiny, mini()])
+    spec, problems, meta = draft_spec("beats", llm=llm)
+    assert spec is not None and problems == [] and len(meta["attempts"]) == 3 and meta["usd"] == pytest.approx(0.06)
+    assert not meta["attempts"][0]["valid"] and meta["attempts"][1]["valid"] and meta["attempts"][1]["problems"]
+    fb = llm.bodies[2]["messages"][-1]["content"]  # the second repair is told exactly what the measure found
+    assert "tiny" in fb and "min 32" in fb and llm.bodies[2]["messages"][-2]["role"] == "assistant"
+    # the budget stops the loop before another call would overspend
+    llm = Seq([tiny, tiny, mini()])
+    spec, problems, meta = draft_spec("beats", llm=llm, budget_usd=0.03)
+    assert len(llm.bodies) == 1 and spec is not None and problems
 
 
 def test_renderer_mirrors_the_schema():
@@ -190,16 +308,21 @@ def test_chained_scenes_meet_at_the_cut_and_the_beam_tips_by_weight(tmp_path):
     iou = (a & b).sum() / max(1, (a | b).sum())
     assert iou > 0.85, f"the chained scene does not open where the last one closed (IoU {iou:.2f})"
 
-    def beam_left_tip_y(f):  # the beam's left tip: the topmost bright pixels left of the pivot
-        im = np.asarray(Image.open(tmp_path / f"frame-{f:05d}.png").convert("RGB")).astype(int)
-        col = im[150:450, 480:560].max(2).max(1)
-        return 150 + int(np.argmax(col > 200))
+    spec = L.compile_spec(DiagramSpec.model_validate(FOREVER))
+    _, cam = L.camera_of(spec, spec.states[4])
+    tip = L.to_screen(L.layout(spec, "S5")["scale"].box, cam)[2] - 80 * cam[2]  # just inside the right tip
+    gauge = L.to_screen(L.layout(spec, "S6")["prime"].box, cam)
 
-    pre, post = beam_left_tip_y(79), beam_left_tip_y(269)
-    # S6 spends the cash: the left pan lightens and the beam tips right by itself (its left tip rises)
-    assert post < pre - 40, f"the beam did not tip right after the cash was spent ({pre} -> {post})"
+    def beam_tip_y(f):  # the beam's right tip: the topmost bright pixels there
+        im = np.asarray(Image.open(tmp_path / f"frame-{f:05d}.png").convert("RGB")).astype(int)
+        col = im[140:700, int(tip) - 30:int(tip) + 30].max(2).max(1)
+        return 140 + int(np.argmax(col > 200))
+
+    pre, post = beam_tip_y(79), beam_tip_y(269)
+    # S6 spends the cash: the left pan lightens and the beam tips right by itself (its right tip sinks)
+    assert post > pre + 40, f"the beam did not tip right after the cash was spent ({pre} -> {post})"
     im = np.asarray(Image.open(tmp_path / "frame-00269.png").convert("RGB")).astype(int)
     accent = (im[..., 0] > 150) & (im[..., 0] - im[..., 2] > 70)
     accent[:120] = False
-    ys, xs = np.nonzero(accent)
-    assert len(xs) > 200 and abs(xs.mean() - 900) < 260, "the gauge and the new figure carry the accent"
+    at_gauge = accent[int(gauge[1]):int(gauge[3]), int(gauge[0]):int(gauge[2])]
+    assert at_gauge.sum() > 200, "the gauge (the state's accent) carries the accent colour"
