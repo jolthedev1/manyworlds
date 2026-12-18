@@ -250,10 +250,43 @@ def final_text(content) -> str:
     return "".join(b.text for b in content[last_tool + 1:] if b.type == "text")
 
 
+# ---------------------------------------------------------------- shared call policy (both providers)
+
+# Transient failures are retried on the same schedule whichever provider answers: rate limits, overload,
+# gateway errors and dropped connections; then the caller sees the error (most have a free fallback).
+RETRY_PAUSES = (3.0, 12.0)
+TRANSIENT_STATUS = {402, 408, 409, 429, 500, 502, 503, 504, 529}
+
+# Prompt caching: a system prompt at least this long (about 1k tokens) is marked as a cache breakpoint. The
+# director's system carries renderer/KIT.md (~7.5k tokens) and the judges resend the same facts file; a repeat
+# reads them at a tenth of the price. Shorter prompts are below the providers' minimum and would only pay the
+# cache-write premium. STUDIO_PROMPT_CACHE=0 turns it off.
+CACHE_MIN_CHARS = 4000
+
+
+def prompt_cache_on(system: str) -> bool:
+    return os.environ.get("STUDIO_PROMPT_CACHE", "1") != "0" and len(system or "") >= CACHE_MIN_CHARS
+
+
+def cached_system_blocks(system: str) -> list[dict] | str:
+    """Anthropic-format system: one text block with an ephemeral cache breakpoint (or the plain string)."""
+    if not prompt_cache_on(system):
+        return system
+    return [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+
+
+def _retry_after(e) -> float | None:
+    try:
+        v = e.response.headers.get("retry-after")
+        return min(60.0, float(v)) if v else None
+    except Exception:  # noqa: BLE001 - a header we can't read means "use our own pause"
+        return None
+
+
 class ClaudeLLM:
     def __init__(self, costs: CostLog | None = None):
         import anthropic
-        self.client = anthropic.Anthropic()
+        self.client = anthropic.Anthropic(max_retries=0)  # RETRY_PAUSES is the one retry policy (see _stream)
         self.costs = costs
         self.model = os.environ.get("STUDIO_MODEL", "claude-opus-5-5")
         self.effort = os.environ.get("STUDIO_EFFORT", "high")
@@ -262,7 +295,6 @@ class ClaudeLLM:
                    images=None):
         _guard(agent)
         model = _route(agent, model)
-        import anthropic
         model = model or self.model
         content = image_blocks(images) + [{"type": "text", "text": prompt}] if images else prompt
         messages = [{"role": "user", "content": content}]
@@ -276,7 +308,7 @@ class ClaudeLLM:
             kwargs = dict(
                 model=model,
                 max_tokens=64000,
-                system=system,
+                system=cached_system_blocks(system),
                 messages=messages,
                 thinking={"type": "adaptive"},
                 output_config={"effort": effort or self.effort,
@@ -286,13 +318,7 @@ class ClaudeLLM:
             )
             if tools:
                 kwargs["tools"] = tools
-            try:
-                with self.client.beta.messages.stream(**kwargs) as stream:
-                    resp = stream.get_final_message()
-            except anthropic.RateLimitError:
-                raise
-            except anthropic.APIStatusError as e:
-                raise RuntimeError(f"{agent}: API error {e.status_code}: {e.message}") from e
+            resp = self._stream(kwargs, agent)
             self._log_cost(resp, agent, video_id)
             if resp.stop_reason == "refusal":
                 raise LLMRefused(f"{agent}: refused ({getattr(resp.stop_details, 'category', None)})")
@@ -318,6 +344,33 @@ class ClaudeLLM:
                     {"role": "user", "content": f"That output failed validation:\n{e}\nReturn the corrected JSON."},
                 ]
         raise RuntimeError(f"{agent}: output failed validation twice: {last_err}")
+
+    RETRY_PAUSES = RETRY_PAUSES
+
+    def _stream(self, kwargs: dict, agent: str):
+        """One streamed call with the shared transient-retry policy: rate limits (429), overload (529), gateway
+        errors and dropped connections are retried after RETRY_PAUSES (or the server's retry-after); a
+        permanent error (bad request, auth, refusal) raises at once as RuntimeError, as before."""
+        import time as _time
+
+        import anthropic
+        for pause in (*self.RETRY_PAUSES, None):
+            try:
+                with self.client.beta.messages.stream(**kwargs) as stream:
+                    return stream.get_final_message()
+            except anthropic.APIStatusError as e:
+                if e.status_code not in TRANSIENT_STATUS or pause is None:
+                    if isinstance(e, anthropic.RateLimitError):
+                        raise
+                    raise RuntimeError(f"{agent}: API error {e.status_code}: {e.message}") from e
+                wait = _retry_after(e) or pause
+            except (anthropic.APIConnectionError, anthropic.APITimeoutError) as e:
+                if pause is None:
+                    raise RuntimeError(f"{agent}: Anthropic unreachable: {e}") from e
+                wait = pause
+            log.warning("%s: transient API failure; retrying in %.0fs", agent, wait)
+            _time.sleep(wait)
+        raise AssertionError("unreachable")
 
     def _log_cost(self, resp, agent, video_id):
         u = resp.usage
@@ -414,8 +467,8 @@ class OpenRouterLLM:
 
     # 402 included: OpenRouter reserves credit for every in-flight request's max_tokens, so a burst of
     # parallel calls can be refused for "credit" while the account is fine; it clears in seconds
-    TRANSIENT = {402, 408, 429, 500, 502, 503, 504}
-    RETRY_PAUSES = (3.0, 12.0)  # then give up: callers have free fallbacks or report the gap
+    TRANSIENT = TRANSIENT_STATUS
+    RETRY_PAUSES = RETRY_PAUSES  # then give up: callers have free fallbacks or report the gap
 
     def _send(self, body: dict) -> dict:
         """transport() with bounded retries on temporary failures (rate limits, gateway errors, dropped
@@ -439,6 +492,15 @@ class OpenRouterLLM:
         raise AssertionError("unreachable")
 
     @staticmethod
+    def _system(model: str, system: str):
+        """Anthropic models behind OpenRouter take cache_control breakpoints in content parts (OpenRouter passes
+        them through); OpenAI, Google and the others cache long repeated prefixes automatically, so their system
+        stays a plain string."""
+        if model.startswith("anthropic/") and prompt_cache_on(system):
+            return [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+        return system
+
+    @staticmethod
     def _images(images) -> list[dict]:
         return [{"type": "image_url", "image_url": {"url": f"data:{b['source']['media_type']};base64,{b['source']['data']}"}}
                 for b in image_blocks(images)]
@@ -453,7 +515,7 @@ class OpenRouterLLM:
         in_prompt = union_count(js) > UNION_LIMIT
         if in_prompt:
             system = system + schema_instructions(schema)
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        messages = [{"role": "system", "content": self._system(model, system)}, {"role": "user", "content": user}]
         body = {"model": model, "messages": messages, "max_tokens": max_tokens_for(effort or self.effort, agent),
                 "usage": {"include": True},
                 "reasoning": {"effort": {"max": "high", "xhigh": "high"}.get(effort or self.effort, effort or self.effort)},
@@ -510,18 +572,17 @@ CACHE_AGENTS = ("sourcing.queries", "sourcing.rank", "editorial.context")
 
 
 class CachedLLM:
-    """Disk cache in front of a provider for CACHE_AGENTS. The key covers provider, model, effort, system,
-    prompt, schema and the bytes of every image, so any change to what the model would see is a miss.
-    STUDIO_LLM_CACHE=0 turns it off; STUDIO_LLM_CACHE_DIR moves it (default data/llm_cache)."""
+    """Content-addressed cache (studio.cache, kind "llm") in front of a provider for CACHE_AGENTS. The key covers
+    provider, model, effort, system, prompt, schema and the bytes of every image, so any change to what the model
+    would see is a miss. STUDIO_LLM_CACHE=0 turns it off; STUDIO_LLM_CACHE_DIR moves it (default data/llm_cache).
+    Entries are size-capped with LRU eviction (STUDIO_CACHE_CAP_LLM_MB)."""
 
     def __init__(self, inner, root):
-        from pathlib import Path as _P
-        self.inner, self.root = inner, _P(root)
-        self.root.mkdir(parents=True, exist_ok=True)
+        from .cache import cache
+        self.inner = inner
+        self.store = cache("llm", root=root)
+        self.root = self.store.root
         self.hits = self.misses = 0
-        import threading
-        self._lock = threading.Lock()
-        self._inflight: dict[str, threading.Event] = {}  # the same question asked twice at once is paid once
 
     def __getattr__(self, name):  # costs, model, effort ... of the wrapped provider
         return getattr(self.inner, name)
@@ -541,53 +602,32 @@ class CachedLLM:
 
     def structured(self, *, system, prompt, schema, agent, video_id=None, effort=None, tools=None, model=None,
                    images=None):
-        if tools or agent not in CACHE_AGENTS:
-            return self.inner.structured(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id,
-                                         effort=effort, tools=tools, model=model, images=images)
+        call = dict(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id, effort=effort,
+                    tools=tools, model=model, images=images)
+        if tools or agent not in CACHE_AGENTS or not self.store.enabled:
+            return self.inner.structured(**call)
         try:
-            f = self.root / f"{agent}-{self._key(agent, system, prompt, schema, effort, model, images)}.json"
+            name = f"{agent}-{self._key(agent, system, prompt, schema, effort, model, images)}"
         except OSError:  # an image path that can't be read: let the provider report it
-            f = None
-        if f is None:
-            return self.inner.structured(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id,
-                                         effort=effort, tools=tools, model=model, images=images)
-        while True:
-            hit = self._read(f, schema)
-            if hit is not None:
-                return hit
-            with self._lock:
-                ev = self._inflight.get(f.name)
-                if ev is None:
-                    import threading
-                    ev = self._inflight[f.name] = threading.Event()
-                    mine = True
-                else:
-                    mine = False
-            if not mine:  # someone is asking this right now: wait for their answer, then read it
-                ev.wait(600)
-                continue
-            try:
-                self.misses += 1
-                out = self.inner.structured(system=system, prompt=prompt, schema=schema, agent=agent, video_id=video_id,
-                                            effort=effort, tools=tools, model=model, images=images)
-                tmp = f.with_suffix(f".{id(ev)}.tmp")
-                tmp.write_text(out.model_dump_json())
-                tmp.replace(f)
-                return out
-            finally:
-                with self._lock:
-                    self._inflight.pop(f.name, None)
-                ev.set()
+            return self.inner.structured(**call)
 
-    def _read(self, f, schema):
-        if not f.exists():
-            return None
-        try:
-            out = schema.model_validate_json(f.read_text())
-        except (ValidationError, OSError):
-            return None
-        self.hits += 1
-        return out
+        def read():
+            raw = self.store.get_bytes(name, ".json")
+            if raw is None:
+                return None
+            try:
+                out = schema.model_validate_json(raw)
+            except ValidationError:
+                return None
+            self.hits += 1
+            return out
+
+        def make():
+            self.misses += 1
+            out = self.inner.structured(**call)
+            self.store.put_bytes(name, out.model_dump_json().encode(), ".json")
+            return out
+        return self.store._single_flight(name, read, make)
 
 
 def make_llm(costs: CostLog | None = None):

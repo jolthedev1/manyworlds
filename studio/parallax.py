@@ -87,12 +87,33 @@ def refine_depth(near: np.ndarray, img_bgr: np.ndarray) -> np.ndarray:
     return np.clip(near, 0.0, 1.0)
 
 
+DEPTH_VERSION = "1"  # bump when _estimate's maths change: every cached depth map becomes a miss
+
+
 def estimate_depth(img_bgr: np.ndarray, model: Path | None = None) -> np.ndarray:
-    """Returns nearness in [0, 1] (1 = closest), same size as the image."""
+    """Returns nearness in [0, 1] (1 = closest), same size as the image. Cached by content (studio.cache, kind
+    "depth"): the picture's pixels, the model file (name and size), the DA3 input size and DEPTH_VERSION. A rerun
+    of a video, a thumbnail of a plate already split, or a test suite pays DA3's 5-18 s per still once."""
     model = model or depth_model()
     if model is None or not Path(model).is_file():
         raise FileNotFoundError(f"no depth model: put DA3 Mono-Large at {DA3} (python -m studio.parallax fetch) "
                                 f"or MiDaS small at {MODEL}")
+    import io
+
+    from .cache import cache
+    c = cache("depth")
+    m = Path(model)
+    key = c.key("depth", DEPTH_VERSION, m.name, m.stat().st_size, os.environ.get("STUDIO_DEPTH_SIZE", "518"),
+                str(img_bgr.shape), str(img_bgr.dtype), np.ascontiguousarray(img_bgr).tobytes())
+
+    def make() -> bytes:
+        buf = io.BytesIO()
+        np.save(buf, np.asarray(_estimate(img_bgr, m)))
+        return buf.getvalue()
+    return np.load(io.BytesIO(c.get_or_make_bytes(key, make, ".npy")))
+
+
+def _estimate(img_bgr: np.ndarray, model: Path) -> np.ndarray:
     sess = _session(str(model))
     if _is_da3(Path(model)):
         size = int(os.environ.get("STUDIO_DEPTH_SIZE", "518"))
