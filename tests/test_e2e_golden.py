@@ -177,7 +177,7 @@ def plan_media(store: RunStore, plan_out) -> set[str]:
     public = Path(plan_out.public_dir)
     text = plan_out.render_plan.resolve(store.dir).read_text()
     refs = set(re.findall(r'"((?:[\w.-]+/)*[\w.-]+\.(?:jpe?g|png|webp|gif|mp4|mov|webm|wav|mp3|m4a))"', text))
-    return {r for r in refs if (public / r).is_file() and not r.startswith("fonts/")}
+    return {r for r in refs if (public / r).is_file() and not r.startswith(("fonts/", "geo/"))}
 
 
 def assert_rights(store: RunStore, outs: dict, *, narration: str) -> None:

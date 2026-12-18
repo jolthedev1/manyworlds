@@ -282,3 +282,16 @@ def test_stage_fonts_are_vendored():
         assert (fonts / f).exists()
     loader = (ROOT / "renderer/src/kit/fonts.ts").read_text()
     assert "Oswald" in loader and "'Playfair Display': [400, 500, 700]" in loader
+
+
+def test_every_static_dir_the_renderer_loads_is_copied_into_a_runs_public_dir(tmp_path):
+    """Was: geo/ (the Map Room's world, regions, airports) was not copied, so a real run's render died on
+    geo/world.json: HTTP 404. Every staticFile(`dir/...`) the kit loads by itself must be in SHARED_STATIC."""
+    import re
+    from studio.planner.stage import SHARED_STATIC, shared_static
+    loaded = set()
+    for f in (ROOT / "renderer/src").rglob("*.ts*"):
+        loaded |= set(re.findall(r"staticFile\(`([a-z]+)/", f.read_text()))
+    assert loaded and loaded <= set(SHARED_STATIC), loaded
+    shared_static(tmp_path)
+    assert (tmp_path / "geo" / "world.json").exists() and (tmp_path / "fonts").is_dir()

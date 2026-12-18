@@ -138,6 +138,19 @@ def _diff(before: list[dict], after: list[dict]) -> str:
     return "\n".join(lines)
 
 
+# The renderer's own static data that components load with staticFile() whatever the plan says: the vendored fonts
+# (fonts.ts) and the map data (kit/geo/data.ts: world, regions, airports). A render's public dir is the run's own,
+# so it needs a copy (was: the first Map Room insert in a real run failed the render with geo/world.json: HTTP 404).
+SHARED_STATIC = ("fonts", "geo")
+
+
+def shared_static(pub: Path) -> None:
+    root = Path(__file__).resolve().parents[2] / "renderer" / "public"
+    for d in SHARED_STATIC:
+        if (root / d).is_dir() and not (pub / d).exists():
+            shutil.copytree(root / d, pub / d)
+
+
 def run_plan(ctx) -> PlanOut:
     shots: ShotPlanOut = ctx.inputs["shots"]
     tts = ctx.inputs["tts"]
@@ -146,9 +159,7 @@ def run_plan(ctx) -> PlanOut:
     (pub / "a").mkdir(parents=True, exist_ok=True)
     vo = ctx.path(tts.vo)
     shutil.copyfile(vo, pub / "a" / vo.name)
-    fonts = Path(__file__).resolve().parents[2] / "renderer" / "public" / "fonts"
-    if fonts.is_dir() and not (pub / "fonts").exists():
-        shutil.copytree(fonts, pub / "fonts")
+    shared_static(pub)
     fixes, escalate, notes = plan_repairs(ctx, sp)
     rp = realize(sp, pub, audio=f"a/{vo.name}", repairs=fixes)
     audio = pub / "a" / vo.name

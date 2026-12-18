@@ -700,8 +700,8 @@ MEDIA_REF = re.compile(r'"((?:[\w.-]+/)*[\w.-]+\.(?:jpe?g|png|webp|gif|svg|mp4|m
 
 
 def plan_media(plan_json: Path, public: Path) -> tuple[list[str], list[str]]:
-    """(present, missing): the media files the render plan names, relative to its public dir (fonts aside)."""
-    refs = sorted({r for r in MEDIA_REF.findall(Path(plan_json).read_text()) if not r.startswith(("fonts/", "http"))})
+    """(present, missing): the media files the render plan names, relative to its public dir (fonts and map data aside)."""
+    refs = sorted({r for r in MEDIA_REF.findall(Path(plan_json).read_text()) if not r.startswith(("fonts/", "geo/", "http"))})
     present = [r for r in refs if (public / r).is_file()]
     return present, [r for r in refs if r not in present]
 
