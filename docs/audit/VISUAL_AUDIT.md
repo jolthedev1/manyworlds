@@ -16,7 +16,7 @@ Evidence used:
   and do not repeat them. This audit covers what that document does not: identity, the variety system, the shot
   planner design, the measurable composition defects, the QC checks that are missing, and the plates.
 
-`$S` = `/tmp/claude-0/s/999178746562/scratchpad`. New artefacts are in `out/audit/`:
+`$S` = the session scratch directory. New artefacts are in `out/audit/`:
 
 | file | what it shows |
 |---|---|
