@@ -27,7 +27,7 @@ script ships only if it beats the current champion.
 | 9 | punch | S6: up to 12 targeted edits (specific, rhythm, buttons, callbacks, AI tells); protected best lines from the table read; rejected if checks worsen or runtime grows; then judged pairwise against the unpunched script | Fable | |
 | 10 | direct | S10: per sentence display twin, role, visual engine and what, on-screen text, doc quote, spine change on a spoken word, builds, music/SFX, delivery (pace, stress, pauses). The VO is fixed by code. `autodirect` then fixes coverage deterministically: a visual for every sentence, figures on screen, builds on >8 s holds and >12 s identical runs, the author's spine cue bound to its word, quoted words as doc quotes | Sonnet 5.5 | |
 | 11 | audit | another family reads every sentence against the fact sheet and the hard rules (contradicted wordings, invented scene details such as the boarding-pass refusal, quotes shown as verbatim that the sheet only paraphrases, advice, credentials); fixes are applied as sentence edits | gpt-6.2-sol | |
-| 12 | factcheck | `studio.factcheck` FactGate on the final narration (own subdir, `factcheck/`); its fixes are mapped back onto the directed script by sentence index; a last code-only repair pass runs | terra / gemini-4-hydrogen / sonnet | **carry-through** again |
+| 12 | factcheck | `studio.factcheck` FactGate on the final narration (own subdir, `factcheck/`); its fixes are mapped back onto the directed script by **text** (each edit's `spoken_before` is located as a run of our sentences nearest the gate's index; the gate's own splitter differs from ours, so raw indices drift); a last code-only repair pass runs | terra / gemini-4-hydrogen / sonnet | **carry-through** again |
 | 13 | judge | **final gate**: every qualified judge not of the writer's or the champion's family reads both orders until 8 verdicts exist; pass = 6 of 8 for the new script (ties count against it). On LOCKED the champion registry (`studio/story/gold/champions.json`) points at the new script | qualified judges | |
 
 The run ends with one status: LOCKED (all hard checks pass, fact gate locked, champion beaten), BLOCKED (only the fact
@@ -106,7 +106,7 @@ limits. `narration_wpm` is now 155, the narrator's measured pace, and every sent
 | lead (architect, opens, sequences, repairs, punch-up) | anthropic/claude-fable-5.2, falling back to claude-opus-5.5 on a refusal | claude-opus-5.5, falling back to sonnet-5.5 |
 | diversity (hooks, sequence variants) | qwen/qwen4-max, moonshotai/kimi-k3.1-pro | same (hooks only) |
 | miner, auditor, director | gpt-6.1-terra, gpt-6.2-sol, claude-sonnet-5.5 | same |
-| budget | $8.00 total; per stage: material .25, architect 1.2, moments 1.4, draft 1.6, repair .45, tableread .55, direct .35, qualify .7, judge .4, factcheck .7 | $3.50 total |
+| budget | $8.00 total; per stage: material .1, qualify .45, architect 1.45, moments 2.0, draft 1.3, repair .9, tableread .5, direct .35, factcheck .6, judge .3. Shape: 2 designs, 6 hooks per writer, 4 opens, 4 midpoints, 6 endings, 2 variants per sequence, 4 personas x 3 families, 4 repair windows, 3 Swiss rounds, 1 judge per pair | $3.50 total; material .12, architect .35, moments .5, draft .72, repair .2, tableread .2, direct .25, qualify .45, judge .25, factcheck .45 |
 
 Notes:
 - Every role can be swapped: `STUDIO_STORY_MODEL_<ROLE>=slug` (comma-separated for lists), or `--models file.json`.
@@ -116,6 +116,8 @@ Notes:
 - Schemas whose strict grammar is too big for a provider are sent in JSON mode with the schema in the prompt, and
   validated in code. Anthropic refused Architecture's grammar with a 400.
 - A refusal is retried once on the fallback model.
+- Every call reserves its worst case first (max_tokens x output price x 0.5, at least the call's floor), so a single
+  long answer cannot overrun a stage cap. The first live run showed why: one Fable design wrote 18k tokens ($0.94).
 - The spend ledger is `runtime.StageLedger`, with per-stage and total caps. The credit preflight runs before
   anything is paid; with `--auto-lean`, a run whose credit is short for full mode drops to lean mode and says so.
 
@@ -166,9 +168,43 @@ title and promise as the title promise. It writes `videos/<id>/directed_script.j
 and the full v4 artifacts go to `videos/<id>/story_v4/`. `writers_room.run` itself still defaults to `legacy`, so
 its own callers and tests are unchanged.
 
+## Protected lines and flow
+
+The locked hook paragraph's sentences are `protected`: every repair loop, window rewrite and punch-up skips an edit
+that touches them. The audit prompt has a FLOW rule (a fix that breaks a neighbour's pronoun, contrast or callback
+must also fix that neighbour) and a HEDGE rule (the hedge budget and the current count; fix by cutting, never by
+saying "reportedly" aloud). Attribution hedges ("reportedly", "by his account", "allegedly", "is said to") count
+against the honesty budget of 2.
+
+## First live acceptance run (ep02 AAirpass, full mode): FAILED
+
+`examples/ep02_aairpass/story_v4/`, title "The Man Who Bought Forever", protagonist Steven Rothstein. Spend $7.51 of
+$8 (shared credit about $3.90 left after it). Status NEEDS_REPAIR.
+
+- Qualified judges: gpt-6.2-sol, gemini-4-hydrogen, qwen4-max, sonnet-5.5. Kimi K3.1 Pro did not qualify.
+- Tournaments worked: the protagonist design beat the document design; Fable's "quiet line" hook (stated p=0.05)
+  won; its cold open won with BT 2.45. Diversity writers won 5 of 7 sequences (Qwen 4, Kimi 1; Fable 2), which mixes voices.
+- Table read (12 readers): sag at 1:21-3:30, the interest-rate explainer (ordinal 3.1-3.5, NUMBER_FOG/DOUBT); peak
+  at the document reveal, 8:13-8:44 (4.3-4.6).
+- Hard checks: 8 fail (5 loops active at 6:40; L8 opened twice; a 22 s gap with nothing open; a plant missing its
+  anchor; number fog at 6:15; the protagonist absent for 92 s; 16% scene share against a 30% floor; 5 hedges).
+- Fact gate BLOCKED: 5 on-screen quotes could not be read at their primary source (latimes, justia, triblive and sec.gov
+  are refused by the proxy here) and one quote is contradicted ("Chapter Eleven", the filing says "Chapter 11").
+- Final gate: the champion (script_lab/final.txt) won 8 of 8. The judges name attribution hedging, a lecture that
+  restates the hook, a duplicated sentence (a map-back bug, now fixed; the verdicts predate the fix) and fewer
+  scenes than the champion, which has the ninety-three cents and Bag Rothstein.
+
+What broke, in order of cost: budget calibration (repair used its whole cap in round one, so window repair,
+punch-up and the post repair never ran); edit stages damaging text (a repair split the hook, the audit orphaned
+"The pass is not.", the gate map-back duplicated a sentence; all three are fixed in code and tested); the audit
+adding hedges (now counted and forbidden in its prompt); and low scene share, which no stage is responsible for
+raising. Cassettes and checkpoints for this run stay on disk, not in git.
+
 ## Deviations from the spec, and why
 
 - **Active-loop cap of 4 instead of a cap on all open loops** (see above).
+- **Two architectures in full mode, not three.** A Fable design costs $0.4-0.9; the third design's money buys more
+  repair, which the live run showed was the starved stage.
 - **The author labels its own sentences; a cheaper director adds the direction.** Asking the lead model to also emit
   visuals and delivery for every sentence doubles its output tokens at $40/M. The director cannot change the VO
   (code checks it), and code fills any visual gap.
