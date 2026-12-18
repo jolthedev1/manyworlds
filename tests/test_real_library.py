@@ -363,3 +363,63 @@ def test_vision_is_optional_and_a_failing_ranker_falls_back_to_the_heuristic_onc
     assert [p.candidate.title for p in failing.picks] == [p.candidate.title for p in plain.picks] == [
         "Admirals Club lounge 2009"]  # heuristic: bigger, landscape, matches the subject
     assert any("vision ranking skipped" in e for e in failing.errors)
+
+
+def test_entity_phrases_reject_namesakes_and_numbers_match_word_by_word(tmp_path):
+    st = rl.RealLibraryStage(None, {}, workdir=tmp_path, log=lambda *_: None)
+    jet = rl.Need(id="P11", brief="American Airlines aircraft", entities=["American Airlines", "MD-80"])
+    got = st._rank_categories(["Category:North American Airlines", "Category:American Eagle Airlines",
+                               "Category:American Overseas Airlines", "Category:American Airlines",
+                               "Category:McDonnell Douglas MD-80 of American Airlines"], jet)
+    assert got == ["Category:McDonnell Douglas MD-80 of American Airlines", "Category:American Airlines"]
+    hall = rl.Need(id="P01", brief="Chicago O'Hare terminal interior", entities=["O'Hare Terminal 3", "Chicago O'Hare"])
+    got = st._rank_categories(["Category:Terminal 2 (O'Hare International Airport)",
+                               "Category:Terminal 3 (O'Hare International Airport)"], hall)
+    assert got[0] == "Category:Terminal 3 (O'Hare International Airport)"
+    assert rl.entity_match("Dallas", "Josh Dallas") == 0.0 and rl.entity_match("Dallas", "Dallas skylines") == 1.0
+
+
+def test_openrouter_vision_respects_budget_and_never_retries(tmp_path):
+    p = tmp_path / "a.jpg"
+    p.write_bytes(_jpeg(3))
+    need = rl.Need(id="X", brief="Admirals Club lounge", entities=["Admirals Club"])
+    rows = [(_cand("A"), p), (_cand("B"), p)]
+    bodies = []
+
+    def ok(body):
+        bodies.append(body)
+        return {"choices": [{"message": {"content": 'Sure: {"scores": [0.2, 0.9]}'}}],
+                "usage": {"cost": 0.004}}
+    v = rl.OpenRouterVision(0.05, model="m", transport=ok, log=lambda *_: None)
+    got = v(need, rows)
+    assert got == {"wikimedia:File:A.jpg": 0.2, "wikimedia:File:B.jpg": 0.9} and v.spent == 0.004
+    assert sum(1 for c in bodies[0]["messages"][0]["content"] if c["type"] == "image_url") == 2
+    v.spent = 0.045  # the next call could pass the cap: not made
+    import pytest
+    with pytest.raises(rl.VisionUnavailable, match="budget"):
+        v(need, rows)
+    assert len(bodies) == 1
+
+    calls = []
+
+    def no_credit(body):
+        calls.append(1)
+        return {"error": {"code": 402, "message": "Insufficient credits"}}
+    v = rl.OpenRouterVision(0.5, transport=no_credit, log=lambda *_: None)
+    for _ in range(3):
+        with pytest.raises(rl.VisionUnavailable):
+            v(need, rows)
+    assert calls == [1]  # disabled after the first failure, never retried
+    assert rl.OpenRouterVision(0.0, transport=ok).budget == 0.0
+
+
+def test_vision_scores_reorder_the_shortlist(tmp_path):
+    cats = {"Category:Admirals Club": [_cand("Admirals Club lounge 2009", w=4000, h=2600, creator="a"),
+                                       _cand("Admirals Club bar", w=3000, h=2000, creator="b")]}
+
+    def prefers_bar(need, rows):
+        return {c.key: (1.0 if "bar" in c.title else 0.0) for c, _ in rows}
+    stage = rl.RealLibraryStage(FakeHttp(), {"wikimedia": FakeWiki(cats, {"Admirals Club": ["Category:Admirals Club"]})},
+                                workdir=tmp_path, log=lambda *_: None, sleep=lambda s: None, vision=prefers_bar)
+    need = rl.Need(id="X", brief="Admirals Club lounge", entities=["Admirals Club"], max_items=1)
+    assert [p.candidate.title for p in stage.run([need], download=False).picks] == ["Admirals Club bar"]

@@ -239,6 +239,30 @@ def _tokens(s: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)?", s.lower()) if len(w) > 1}
 
 
+def _all_tokens(s: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)?", s.lower())
+
+
+def entity_match(entity: str, name: str) -> float:
+    """1.0 when `name` carries the entity as a phrase (plural allowed) not extended by another capitalised
+    word; 0.0 for such a namesake; for a name with a number, 0.8 x the share of its words present."""
+    m = re.search(rf"(?<![\w'])({re.escape(entity)})(?:e?s)?(?![\w'])", name, re.I)
+    if m:
+        before = name[:m.start()].split()
+        after = name[m.end():].split()
+        if TYPE_TOKEN.fullmatch(entity):  # "McDonnell Douglas MD-80", "Boeing 767": the maker is no namesake
+            return 1.0
+        if (before and before[-1][:1].isupper() and before[-1].lower() not in {"of", "the"}) or \
+                (after and after[0][:1].isupper() and len(entity.split()) == 1 and not after[0].startswith("(")):
+            return 0.0
+        return 1.0
+    words = _all_tokens(entity)
+    if len(words) >= 2 and any(w.isdigit() for w in words):
+        have = {_singular(w) for w in _all_tokens(name)}
+        return 0.8 * sum(_singular(w) in have for w in words) / len(words)
+    return 0.0
+
+
 def _singular(w: str) -> str:
     if w.endswith(("sses", "shes", "ches", "xes")):
         return w[:-2]
@@ -370,27 +394,25 @@ class RealLibraryStage:
         return out or [need.brief[:60]]
 
     def _rank_categories(self, titles: list[str], need: Need) -> list[str]:
-        """Order found categories by fit: share of the category name the need explains, share of the need it
-        covers, and a bonus for naming the brief's subject (skyline, terminal...). Accident, logo, people
-        and venue categories are dropped (people are kept for a person need)."""
-        def toks(t: str) -> set[str]:
-            return {_singular(w) for w in _tokens(t)} - {"category"}
-        want = set().union(*(toks(e) for e in need.entities)) if need.entities else toks(need.brief)
+        """Order found categories by how well they name the need's entities, the brief's subject first.
+        A multi-word name must appear as a phrase that no other capitalised word extends ("North American
+        Airlines" and "American Eagle Airlines" are not "American Airlines"; "Josh Dallas" is not "Dallas");
+        a name with a number may match word by word ("Terminal 3 (O'Hare International Airport)").
+        Accident, logo, people (unless a person is wanted), venue and hotel categories are dropped."""
         subj = next((w for w in SUBJECTS if w in need.brief.lower()), None)
-        if subj:
-            want |= toks(subj)
+        ents = need.entities or [need.brief[:40]]
         scored: dict[str, tuple] = {}
         for t in titles:
             if REJECT_CATEGORY.search(t) and not (need.person and "people" not in t.lower()):
                 continue
-            ct = toks(t) - {"of", "the", "and", "in", "at", "de", "by"}
-            hit = ct & want
-            has_subj = bool(subj and toks(subj) <= ct)
-            # keep: names the subject, or is fully explained by the need, or matches two need terms
-            ent_only = want - (toks(subj) if subj else set())
-            if not hit or (ent_only and not hit & ent_only) or not (has_subj or hit == ct or len(hit) >= 2):
+            name = t.split(":", 1)[-1]
+            per = [entity_match(e, name) for e in ents]
+            best, total = max(per), sum(per)
+            has_subj = bool(subj and {_singular(w) for w in _all_tokens(subj)} <= {_singular(w) for w in _all_tokens(name)})
+            if best < 0.5 or not (has_subj or total >= 1.0):
                 continue
-            scored[t] = (has_subj, len(hit), len(hit) / max(1, len(ct)))
+            extra = len(_all_tokens(name)) - sum(len(_all_tokens(e)) for e, sc in zip(ents, per) if sc >= 0.5)
+            scored[t] = (has_subj, round(total, 2), -max(0, extra))
         return [t for t, _ in sorted(scored.items(), key=lambda kv: kv[1], reverse=True)]
 
     # ---- search
@@ -619,6 +641,77 @@ class RealLibraryStage:
         return out
 
 
+class VisionUnavailable(RuntimeError):
+    pass
+
+
+class OpenRouterVision:
+    """Optional vision ranking through OpenRouter: one call per need, the shortlist's previews (512px) in
+    one message, scores 0-1 back as JSON. Spend is read from the response's usage.cost and capped by
+    `budget_usd`; a call that would pass the cap is not made. Any error (402 no credit, 429, bad JSON)
+    disables it for the rest of the run, with no retry: the heuristic order stands. Budget 0 = never called."""
+
+    URL = "https://openrouter.ai/api/v1/chat/completions"
+    EST_CALL_USD = 0.01  # pessimistic per-call estimate used to stay under the cap
+
+    def __init__(self, budget_usd: float, model: str | None = None, transport=None, log=print):
+        import os
+        self.budget, self.spent, self.calls, self.disabled = float(budget_usd), 0.0, 0, None
+        self.model = model or os.environ.get("STUDIO_VISION_MODEL", "google/gemini-3.8-flash")
+        self.transport, self.log = transport or self._post, log
+
+    def _post(self, body: dict) -> dict:
+        import os
+        import urllib.request
+        req = urllib.request.Request(self.URL, data=json.dumps(body).encode(), method="POST", headers={
+            "Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', 'proxy-injected')}",
+            "Content-Type": "application/json", "X-Title": "studio-real-library"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read())
+
+    @staticmethod
+    def _b64(path: Path) -> str:
+        import base64
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((512, 512))
+        b = io.BytesIO()
+        im.save(b, "JPEG", quality=80)
+        return base64.b64encode(b.getvalue()).decode()
+
+    def __call__(self, need: Need, rows: list[tuple[SourceCandidate, Path]]) -> dict[str, float]:
+        if self.disabled:
+            raise VisionUnavailable(f"disabled: {self.disabled}")
+        if self.spent + self.EST_CALL_USD > self.budget:
+            raise VisionUnavailable(f"budget ${self.budget:.2f} spent (${self.spent:.3f})")
+        era = f"{need.era[0]}-{need.era[1]}" if need.era else "any"
+        text = (f"Rank candidate photos for a documentary. Need: {need.brief}\nUse: {need.use} (shown as a "
+                f"framed print, not full screen). Era wanted: {era}.\nScore each image 0-1 for: shows the named "
+                "subject, right era (aircraft livery, cars, clothing), strong composition, sharp, no watermark "
+                "or caption burned in. 0 if it shows the wrong subject, a private person as the focus, or a "
+                f'watermark. Answer with JSON only, one number per image in order: {{"scores": [{", ".join(["0.0"] * len(rows))}]}}')
+        content: list[dict] = [{"type": "text", "text": text}]
+        for i, (c, p) in enumerate(rows):
+            content += [{"type": "text", "text": f"Image {i}: {c.title[:80]}"},
+                        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{self._b64(p)}"}}]
+        body = {"model": self.model, "max_tokens": 800, "usage": {"include": True},
+                "response_format": {"type": "json_object"}, "messages": [{"role": "user", "content": content}]}
+        try:
+            resp = self.transport(body)
+            if resp.get("error"):
+                raise VisionUnavailable(str(resp["error"])[:200])
+            self.calls += 1
+            self.spent += float((resp.get("usage") or {}).get("cost") or self.EST_CALL_USD)
+            raw = resp["choices"][0]["message"]["content"] or ""
+            m = re.search(r'"scores"\s*:\s*\[([^\]]*)\]', raw)
+            nums = [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", m.group(1))] if m else []
+            if len(nums) != len(rows):
+                raise VisionUnavailable(f"expected {len(rows)} scores, got {raw[:120]!r}")
+            return {c.key: max(0.0, min(1.0, n)) for (c, _), n in zip(rows, nums)}
+        except Exception as e:  # noqa: BLE001 - no retry: the heuristic order stands
+            self.disabled = str(e)[:200]
+            raise VisionUnavailable(self.disabled) from e
+
+
 def _hamming(a: str, b: str) -> int:
     return bin(int(a, 16) ^ int(b, 16)).count("1")
 
@@ -746,15 +839,21 @@ def main(argv=None) -> None:
     ap.add_argument("--no-pins", action="store_true", help="ignore hand-picked pins (acceptance run)")
     ap.add_argument("--no-download", action="store_true")
     ap.add_argument("--only", nargs="*", help="need ids to run")
+    ap.add_argument("--vision-budget", type=float, default=0.0,
+                    help="USD for OpenRouter vision ranking (default 0: heuristic ranking only)")
     a = ap.parse_args(argv)
     needs, other = parse_visuals(a.visuals.read_text()) if a.visuals else ([], [])
     if a.needs:
         needs = load_needs(a.needs, needs)
     if a.only:
         needs = [n for n in needs if n.id in a.only]
+    vision = OpenRouterVision(a.vision_budget) if a.vision_budget > 0 else None
     stage = RealLibraryStage(http_from_env(), {"wikimedia": WikimediaSource(), "loc": LibraryOfCongressSource()},
-                             workdir=a.out)
+                             workdir=a.out, vision=vision)
     report = stage.run(needs, other, video_id=a.video_id, download=not a.no_download, use_pins=not a.no_pins)
+    if vision:
+        report.errors.append(f"vision: {vision.calls} calls, ${vision.spent:.4f} of ${vision.budget:.2f}"
+                             + (f"; disabled: {vision.disabled}" if vision.disabled else ""))
     rows = write_outputs(report, a.out, a.video_id or a.out.name)
     print(f"{len(rows)} items, {len(report.gaps)} gaps, {len(report.errors)} errors -> {a.out}")
 
