@@ -89,5 +89,5 @@ def test_mount_prints_lays_a_row_at_equal_height(tmp_path):
         assert im.size == (1920, 1080)
         mid = [im.getpixel((x, 470)) for x in range(0, 1920, 8)]
     reds = [i for i, c in enumerate(mid) if c[0] > 180 and c[2] < 90]
-    runs = sum(1 for a, b in zip(reds, reds[1:]) if b - a > 3) + 1
+    runs = sum(1 for a, b in zip(reds, reds[1:], strict=False) if b - a > 3) + 1
     assert runs == 3  # three separate prints across the middle of the frame

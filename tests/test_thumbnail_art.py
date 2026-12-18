@@ -62,7 +62,7 @@ def test_slate_needs_varied_moves_and_not_all_dark():
     probs = ta.slate_problems(ideas)
     assert any("different moves" in p for p in probs) and any("low-key" in p for p in probs)
     varied = [idea(k, move=m, reg=r) for k, (m, r) in enumerate(zip(["M2", "M3", "M4", "M8", "M9", "M12"],
-                                                                     ["toy_3d", "editorial_photo"] * 3))]
+                                                                     ["toy_3d", "editorial_photo"] * 3, strict=True))]
     assert ta.slate_problems(varied) == []
 
 

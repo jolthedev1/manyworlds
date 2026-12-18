@@ -245,7 +245,7 @@ def test_clean_srt_rules():
     al = WordAlignment(audio_file="a", duration=20, method="t",
                        words=[Word(word=w, start=0.3 * i, end=0.3 * i + 0.25) for i, w in enumerate(text)])
     cues = caption_cues(al)
-    for (a, b, lines), nxt in zip(cues, cues[1:] + [None]):
+    for (a, b, lines), nxt in zip(cues, cues[1:] + [None], strict=True):
         assert len(lines) <= 2 and all(len(x) <= 42 for x in lines)
         assert b - a <= 6.2 and (nxt is None or b <= nxt[0])
     srt = clean_srt(al)

@@ -143,7 +143,7 @@ def test_a_draft_within_budget_is_not_cut():
 
 def test_narrator_persona_claims_no_invented_credentials():
     # YouTube's AI-persona rules: the narrator must not pose as a finance professional.
-    import json, re
+    import json
     from pathlib import Path
     ch = json.loads(Path(__file__).resolve().parents[1].joinpath("fixtures/channel_business.json").read_text())
     text = json.dumps(ch).lower()

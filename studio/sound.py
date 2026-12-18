@@ -98,7 +98,7 @@ def plan_sound(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, *, m
                     plan.sfx.append(Cue("hit", t, snd.sfx_gain_db, f"{b.id} reveal"))
                     last_hit = t
     words = alignment.words
-    for a, b in zip(words, words[1:]):
+    for a, b in zip(words, words[1:], strict=False):
         if b.start - a.end >= silence_s:
             plan.silences.append((round(a.end + 0.1, 3), round(b.start - 0.05, 3)))
     if snd.source_audio:

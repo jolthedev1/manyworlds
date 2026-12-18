@@ -61,7 +61,7 @@ def still_for(path: Path, beat: str, ledger: RightsLedger, vid: str, outdir: Pat
     outdir.mkdir(parents=True, exist_ok=True)
     frame = outdir / f"{beat}_frame.jpg"
     dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
-                         capture_output=True, text=True).stdout.strip()
+                         capture_output=True, text=True, check=True).stdout.strip()  # unreadable: fail, don't guess
     at = float(dur or 2) * 0.4
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", str(path), "-frames:v", "1",
                     "-q:v", "2", str(frame)], check=True)

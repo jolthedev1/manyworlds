@@ -776,7 +776,7 @@ class SpineDiagramProps(_Props):
                 raise ValueError(f"spine_diagram {k}: unknown elements {bad}")
         if self.accent and self.accent != "none" and self.accent not in ids:
             raise ValueError(f"spine_diagram accent: unknown element {self.accent}")
-        rest = {n: st.focus for n, st in zip(names, spec.states)}
+        rest = {n: st.focus for n, st in zip(names, spec.states, strict=True)}
         if self.focus == "all":
             self.focus = rest[self.state]
         if self.from_focus == "all" and self.from_state:

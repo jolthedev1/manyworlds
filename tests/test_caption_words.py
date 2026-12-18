@@ -7,4 +7,4 @@ def test_numerals_take_the_time_of_the_spoken_number():
     assert [w for w, *_ in out] == ["About", "$22", "billion."]
     assert out[0][1:] == (0.0, 0.3)
     assert abs(out[1][1] - 0.3) < 1e-9 and out[2][2] == 1.6   # the replaced run keeps its span
-    assert all(a[2] <= b[1] + 1e-9 for a, b in zip(out, out[1:]))   # in order, no overlap
+    assert all(a[2] <= b[1] + 1e-9 for a, b in zip(out, out[1:], strict=False))   # in order, no overlap

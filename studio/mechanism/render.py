@@ -90,7 +90,7 @@ def cache_key(props: dict, theme: dict, seconds: float, delay: float, fps: int, 
 
 
 def _manim(cmd: list[str], env: dict) -> None:
-    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=900)
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=900, check=False)
     if r.returncode != 0:
         raise RuntimeError(f"manim failed ({r.returncode}): {(r.stderr or r.stdout)[-1500:]}")
 

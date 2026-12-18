@@ -172,7 +172,7 @@ def render_thumbnail(image: Path | None, text: str, grammar: ThumbnailGrammar, o
     hl = (highlight or "").lower().strip(".,!?")
     stroke = max(2, size // 18)
     y = y0
-    for line, lw in zip(lines, widths):
+    for line, lw in zip(lines, widths, strict=True):
         x = x0 if side_used == "left" else x1 - lw
         for k, w in enumerate(line):
             colour = grammar.highlight_colour if hl and w.lower().strip(".,!?") == hl else grammar.text_colour

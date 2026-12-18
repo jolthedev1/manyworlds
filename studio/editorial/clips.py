@@ -31,7 +31,7 @@ class Window:
 
 def probe_duration(path: Path) -> float:
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, check=False)  # unreadable: 0.0
     try:
         return float(json.loads(r.stdout)["format"]["duration"])
     except (KeyError, ValueError):
@@ -40,7 +40,8 @@ def probe_duration(path: Path) -> float:
 
 def sample_frames(path: Path, fps: float = 4.0, max_seconds: float = 120.0) -> np.ndarray:
     r = subprocess.run(["ffmpeg", "-v", "error", "-t", f"{max_seconds}", "-i", str(path), "-vf",
-                        f"fps={fps},scale={W}:{H},format=gray", "-f", "rawvideo", "-"], capture_output=True)
+                        f"fps={fps},scale={W}:{H},format=gray", "-f", "rawvideo", "-"], capture_output=True,
+                       check=False)  # a damaged file yields the frames that decoded (none: an empty array)
     buf = np.frombuffer(r.stdout, dtype=np.uint8)
     n = buf.size // (W * H)
     return buf[: n * W * H].reshape(n, H, W).astype(np.float32)

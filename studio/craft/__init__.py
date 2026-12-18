@@ -61,7 +61,7 @@ def lint(text: str, craft: dict[str, Any] | None = None) -> dict[str, Any]:
     r = c["line_level"]["rhythm"]
     frag_run = run = 0
     q_adjacent = qrun = 0
-    for s, n in zip(sents, wc):
+    for s, n in zip(sents, wc, strict=True):
         run = run + 1 if n < 5 else 0
         frag_run = max(frag_run, run)
         qrun = qrun + 1 if s.endswith("?") else 0

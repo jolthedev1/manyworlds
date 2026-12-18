@@ -145,7 +145,7 @@ def chart(points: list[vd.DataPoint], grammar: ThumbnailGrammar, out: Path, *, t
     y0, y1 = H * 0.86, H * 0.34
     xs = np.linspace(x0, x1, len(vals))
     ys = y0 + (vals - lo) / max(hi - lo, 1e-9) * (y1 - y0)
-    pts = list(zip(xs.tolist(), ys.tolist()))
+    pts = list(zip(xs.tolist(), ys.tolist(), strict=True))
     brk = int(np.argmax(np.abs(np.diff(vals)))) + 1
     d.line(pts[:brk], fill=_rgb(grammar.text_colour), width=16, joint="curve")
     d.line(pts[brk - 1:], fill=_rgb(grammar.highlight_colour), width=22, joint="curve")

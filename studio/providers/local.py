@@ -239,7 +239,7 @@ def _pcm(raw: bytes, width: int) -> np.ndarray:
 def _decode(path: Path, rate: int = DECODE_RATE) -> tuple[np.ndarray, int]:
     import subprocess
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(rate),
-                        "-f", "f32le", "-"], capture_output=True)
+                        "-f", "f32le", "-"], capture_output=True, check=False)
     if r.returncode != 0:
         raise ValueError(f"cannot decode {path.name}: {r.stderr.decode(errors='replace')[:200]}")
     return np.frombuffer(r.stdout, dtype=np.float32).copy(), rate

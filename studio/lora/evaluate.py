@@ -86,7 +86,7 @@ def score(adapter: Adapter, ds: Dataset, samples: list[tuple[EvalPrompt, float, 
     sims = style_similarity(vecs, refs)
     out: list[EvalSample] = []
     svs = []
-    for (ep, sc, p), im, s in zip(samples, imgs, sims):
+    for (ep, sc, p), im, s in zip(samples, imgs, sims, strict=True):
         dh, sv = dhash_img(im), structure_vector(im)
         svs.append(sv)
         mem = any(hamming_hex(dh, d) <= 5 or cos(sv, tv) > 0.97 for d, tv in train)
@@ -120,7 +120,7 @@ def score(adapter: Adapter, ds: Dataset, samples: list[tuple[EvalPrompt, float, 
         st = float(np.mean([s.style_score for s in ss]))
         ad = [s.adherence for s in ss if s.adherence is not None]
         adh = float(np.mean(ad)) if ad else None
-        struct = [sv for s, sv in zip(out, svs) if s.scale == sc]
+        struct = [sv for s, sv in zip(out, svs, strict=True) if s.scale == sc]
         div = float(np.mean([1 - cos(a, b) for a, b in itertools.combinations(struct, 2)])) if len(struct) > 1 else 0.0
         mem = float(np.mean([s.memorized for s in ss]))
         per_scale[sc] = (st, adh, div, mem)

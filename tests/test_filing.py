@@ -3,7 +3,7 @@ import shutil
 import numpy as np
 import pytest
 
-from studio.editorial.filing import (FilingCapture, capture_filing, locate_phrase, merge_line_rects, push_window,
+from studio.editorial.filing import (capture_filing, locate_phrase, merge_line_rects, push_window,
                                      render_filing_shot, sweep_mask)
 
 

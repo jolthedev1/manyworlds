@@ -72,7 +72,7 @@ def measure_loudness(path: Path) -> dict[str, float]:
     """Integrated loudness (LUFS) and true peak (dBTP) of a file's audio."""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
                         f"loudnorm=I={TARGET_LUFS}:TP={TRUE_PEAK}:print_format=json", "-f", "null", "-"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, check=False)  # no JSON in stderr raises below
     m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S)
     if not m:
         raise RuntimeError(f"could not measure loudness of {path}")

@@ -88,7 +88,7 @@ def test_loudness_agrees_with_ffmpeg(tmp_path):
     x = np.stack([rng.normal(0, 0.1, 6 * SR), rng.normal(0, 0.05, 6 * SR)], 1)
     p = aio.write(tmp_path / "n.wav", x)
     err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(p), "-af", "ebur128", "-f", "null", "-"],
-                         capture_output=True, text=True).stderr
+                         capture_output=True, text=True, check=True).stderr
     ff = float([ln for ln in err.splitlines() if ln.strip().startswith("I:")][-1].split()[1])
     assert integrated_lufs(aio.read(p), SR) == pytest.approx(ff, abs=0.15)
 
@@ -126,7 +126,7 @@ def test_moments_from_the_narration():
 def test_selection_keeps_hits_apart_and_suspends_on_questions():
     ms = select_moments(detect_moments(WORDS, SCRIPT), hit_gap=3.0, duration=60)
     hits = [m.t for m in ms if m.treat == "hit"]
-    assert hits and all(b - a >= 3.0 for a, b in zip(hits, hits[1:]))
+    assert hits and all(b - a >= 3.0 for a, b in zip(hits, hits[1:], strict=False))
     assert next(m for m in ms if m.kind == "question").treat == "drop"
 
 
@@ -335,7 +335,7 @@ def test_placer_reads_the_render_plan():
     assert any(p.kind == "zip" for p in pl) and any(p.kind == "blip" for p in pl)
     assert any(p.kind == "sub_drop" and p.at == 30.0 for p in pl)
     whooshes = [p.at for p in pl if p.kind == "whoosh" and "move" not in p.why]
-    assert all(b - a >= 4.0 for a, b in zip(whooshes, whooshes[1:]))
+    assert all(b - a >= 4.0 for a, b in zip(whooshes, whooshes[1:], strict=False))
 
 
 def test_placer_hits_come_with_risers_and_win_clashes():

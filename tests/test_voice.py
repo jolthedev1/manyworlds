@@ -109,7 +109,7 @@ def test_map_to_tokens_interpolates_unmatched():
              ("twenty", 1.0, 1.2), ("two", 1.2, 1.4), ("billion", 1.5, 1.9)]
     t = map_to_tokens(toks, timed)
     assert t[4][0] >= 0.9 and t[4][1] <= 1.5 and t[5] == (1.5, 1.9)
-    assert all(b[0] >= a[1] for a, b in zip(t, t[1:]))
+    assert all(b[0] >= a[1] for a, b in zip(t, t[1:], strict=False))
 
 
 def test_whisperx_aligner_is_used_when_selected(tmp_path, monkeypatch):

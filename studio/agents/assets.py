@@ -274,7 +274,7 @@ def fit_clip(src: Path, dest: Path, seconds: float, fps: int = 30, start: float 
     import json as _json
     import subprocess
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(src)],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, check=False)  # unreadable: dur 0, start at 0
     try:
         dur = float(_json.loads(probe.stdout)["format"]["duration"])
     except (KeyError, ValueError):
@@ -295,7 +295,7 @@ def fit_clip(src: Path, dest: Path, seconds: float, fps: int = 30, start: float 
         info["preroll"] = round(pre, 3)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *loop, "-ss", f"{start - pre:.2f}", "-i", str(src),
                     "-t", f"{need + pre:.2f}", "-vn", "-ac", "2", "-ar", "48000", str(dest.with_suffix(".wav"))],
-                   capture_output=True)
+                   capture_output=True, check=False)  # optional: silent footage has no audio stream to keep
     return dest
 
 

@@ -268,7 +268,7 @@ class ActScore:
 
     def beat_times(self) -> list[float]:
         out = []
-        for a, b in zip(self.bars, self.bars[1:]):
+        for a, b in zip(self.bars, self.bars[1:], strict=False):
             k = 0
             while a + k * self.beat_len < b - 1e-3:
                 out.append(round(a + k * self.beat_len, 4))

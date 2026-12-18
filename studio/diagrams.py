@@ -146,7 +146,7 @@ def contact_sheet(paths: list[Path], labels: list[str], out: Path, cols: int = 3
     h = w * 9 // 16
     sheet = Image.new("RGB", (cols * w + (cols + 1) * 8, rows * (h + CAPTION_H + 8) + 8), (8, 11, 16))
     d = ImageDraw.Draw(sheet)
-    for i, (im, lab) in enumerate(zip(ims, labels)):
+    for i, (im, lab) in enumerate(zip(ims, labels, strict=True)):
         x = 8 + (i % cols) * (w + 8)
         y = 8 + (i // cols) * (h + CAPTION_H + 8)
         sheet.paste(im, (x, y))

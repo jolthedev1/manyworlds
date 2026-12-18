@@ -66,7 +66,7 @@ def _footage_frame(assets: Path, key: str | None, clip: Path | None) -> Path | N
         from ..editorial.clips import probe_duration
         t = probe_duration(clip) / 2
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(clip), "-frames:v", "1",
-                        "-vf", "scale=640:-2", str(out)], capture_output=True)
+                        "-vf", "scale=640:-2", str(out)], capture_output=True, check=False)  # checked below
     return out if out.is_file() else None
 
 

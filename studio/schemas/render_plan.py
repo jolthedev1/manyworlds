@@ -227,7 +227,7 @@ class RenderPlan(BaseModel):
             ix = [index[x] for x in sq.beats]
             if ix != list(range(ix[0], ix[0] + len(ix))):
                 raise ValueError(f"sequence {sq.id}: beats must be consecutive, in order")
-            for a, b in zip(sq.beats, sq.beats[1:]):
+            for a, b in zip(sq.beats, sq.beats[1:], strict=False):
                 pa, pb = order[index[a]], order[index[b]]
                 if pa.start_frame + pa.duration_frames != pb.start_frame:
                     raise ValueError(f"sequence {sq.id}: {a} and {b} are not contiguous")

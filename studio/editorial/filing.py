@@ -105,7 +105,7 @@ def capture_filing(html: Path, phrase: str, workdir: Path, *, viewport=(512, 288
     js = _NODE.replace("FIND", _FIND_JS.strip())
     args = json.dumps([Path(html).resolve().as_uri(), phrase, str(out), viewport[0], viewport[1], scale])
     r = subprocess.run(["node", "-e", js, args], capture_output=True, text=True, timeout=120,
-                       cwd=str(workdir))
+                       cwd=str(workdir), check=False)  # the exit code is reported below
     if r.returncode:
         raise RuntimeError(f"capture failed: {r.stderr[-400:]}")
     rects = json.loads(r.stdout or "null")
@@ -251,7 +251,7 @@ def render_filing_shot(cap: FilingCapture, out: Path, *, seconds: float, fps: in
             ts = i / fps
             p = tuple(max(0.0, min(1.0, (ts - t0) / max(1e-6, sw))) for _, _, t0, sw in marks)
             if p != last_p:
-                a = sum(sweep_mask((H, W), cap.rects[r0:r1], q) for (r0, r1, _, _), q in zip(marks, p))
+                a = sum(sweep_mask((H, W), cap.rects[r0:r1], q) for (r0, r1, _, _), q in zip(marks, p, strict=True))
                 a = np.minimum(a, 1.0)[..., None] * 0.85
                 marked = page * (1 - a) + page * col * a       # multiply blend: ink stays dark under the mark
                 last_p = p

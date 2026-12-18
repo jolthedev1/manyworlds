@@ -18,7 +18,7 @@ PLACE_WORDS = {"chicago", "new york", "london", "dallas", "houston", "atlanta", 
                "texas", "california", "europe", "asia", "america", "united states", "u.s.", "wall street", "detroit",
                "seattle", "tokyo", "paris", "frankfurt", "dubai", "singapore", "hong kong", "mojave", "arizona"}
 SKIP = {"the", "a", "an", "and", "but", "in", "on", "at", "it", "this", "that", "then", "so", "by", "for", "of",
-        "to", "when", "what", "why", "how", "who", "now", "here", "there", "one", "two", "and", "or", "not", "if",
+        "to", "when", "what", "why", "how", "who", "now", "here", "there", "one", "two", "or", "not", "if",
         "they", "we", "you", "he", "she", "its", "their", "our", "your", "every", "some", "no", "yes", "show"}
 MONTHS = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
           "november", "december"}

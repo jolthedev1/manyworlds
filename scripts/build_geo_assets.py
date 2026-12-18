@@ -87,12 +87,12 @@ def douglas_peucker(pts: list, tol: float) -> list:
             keep[idx] = True
             stack.append((i, idx))
             stack.append((idx, j))
-    return [p for p, k in zip(pts, keep) if k]
+    return [p for p, k in zip(pts, keep, strict=True) if k]
 
 
 def ring_area(pts: list) -> float:
     s = 0.0
-    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1], strict=True):
         s += x1 * y2 - x2 * y1
     return abs(s) / 2
 

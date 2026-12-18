@@ -156,7 +156,7 @@ def bar_similarity(x: np.ndarray, sr: int, bpm: float, bars: int = 2) -> float:
         be = be / (be.sum() + 1e-12)
         v = np.concatenate([c, be])
         feats.append(v / (np.linalg.norm(v) + 1e-12))
-    sims = [float(np.dot(a, b)) for a, b in zip(feats, feats[1:])]
+    sims = [float(np.dot(a, b)) for a, b in zip(feats, feats[1:], strict=False)]
     return round(float(np.mean(sims)), 4) if sims else float("nan")
 
 

@@ -185,7 +185,7 @@ def run_voice(script: DirectedScript, tts: TTSProvider, workdir: Path, *, extra_
         # inside a line; each is made exact by widening the gap between the two words
         want: dict[int, float] = {}  # index of the word before the gap -> minimum gap in seconds
         k = 0
-        for li, (ln, lt) in enumerate(zip(lines, line_toks)):
+        for li, (ln, lt) in enumerate(zip(lines, line_toks, strict=True)):
             for b in _beat_indices(lt, ln.beats):
                 want[k + b] = max(want.get(k + b, 0.0), BEAT_S)
             k += len(lt)
@@ -204,7 +204,7 @@ def run_voice(script: DirectedScript, tts: TTSProvider, workdir: Path, *, extra_
                     prev = mid
         pieces.append(audio[prev:])
         k = 0
-        for ln, lt in zip(lines, line_toks):
+        for ln, lt in zip(lines, line_toks, strict=True):
             seg_times = shifted[k:k + len(lt)]
             times.extend((round(t + s0, 3), round(t + e0, 3)) for s0, e0 in seg_times)
             line_dur = (seg_times[-1][1] - seg_times[0][0]) if seg_times else 0
@@ -229,7 +229,7 @@ def run_voice(script: DirectedScript, tts: TTSProvider, workdir: Path, *, extra_
         said = " ".join(spoken_form(ln.text, pron) for ln in script.all_lines())
         times = map_to_tokens(expected, whisperx_align(vo_path, said), 0.0, len(full) / SAMPLE_RATE)
         method += "+whisperx"
-    words = [Word(word=w, start=s0, end=e0) for w, (s0, e0) in zip(expected, times)]
+    words = [Word(word=w, start=s0, end=e0) for w, (s0, e0) in zip(expected, times, strict=False)]
     if len(words) != len(expected):
         issues.append("alignment words differ from script tokens")
     alignment = WordAlignment(audio_file=str(vo_path), duration=round(len(full) / SAMPLE_RATE, 3), words=words,

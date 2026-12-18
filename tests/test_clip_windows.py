@@ -80,7 +80,7 @@ def test_vision_judges_a_frame_of_the_footage_not_just_the_poster(tmp_path):
     cands = [cand(str(i), "grounded airliners parked in desert storage").model_copy(
         update={"kind": MediaKind.video, "download_url": f"https://fakestock.test/full/{i}.mp4"}) for i in range(2)]
     files = files_for(cands)
-    for c, p in zip(cands, clips):
+    for c, p in zip(cands, clips, strict=True):
         files[c.download_url] = p.read_bytes()
     judge = Judge()
     ag, src, *_ = make_agent(tmp_path, cands, files, llm=judge)

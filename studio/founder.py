@@ -179,7 +179,7 @@ def found(brief: PropertyBrief, *, library: dict[str, StyleCard] | None = None, 
         adapters.append(PlannedAdapter(kind=AdapterKind.style, subject=card.name, trigger=style_trigger,
                                        base_model=base, stage="E1", est_usd=st["E1"].est_usd,
                                        needs=needs + ["approval of experiment E1"]))
-        for desc, trig in zip(brief.recurring_characters, char_triggers):
+        for desc, trig in zip(brief.recurring_characters, char_triggers, strict=True):
             adapters.append(PlannedAdapter(kind=AdapterKind.character, subject=desc, trigger=trig, base_model=base,
                                            stage="E2", est_usd=st["E2"].est_usd,
                                            needs=["a character sheet approved by you",

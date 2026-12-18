@@ -180,7 +180,8 @@ def live_checks() -> list[Check]:
         except Exception as e:  # noqa: BLE001
             out.append(Check("live", f"search:{s.name}", WARN, f"failed: {str(e)[:100]}"))
     try:
-        v = subprocess.run(["node", "--version"], capture_output=True, text=True, timeout=10).stdout.strip()
+        v = subprocess.run(["node", "--version"], capture_output=True, text=True, timeout=10,
+                           check=False).stdout.strip()
         out.append(Check("live", "node version", OK if v and int(v.lstrip("v").split(".")[0]) >= 18 else WARN, v or "unknown"))
     except Exception as e:  # noqa: BLE001
         out.append(Check("live", "node version", WARN, str(e)[:80]))

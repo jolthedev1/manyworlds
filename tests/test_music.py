@@ -106,7 +106,7 @@ def test_each_act_end_has_a_button(timed):
     plan = plan_score(sl, BIBLE)
     ends = [a.start for a in sl.acts[1:]] + [sl.duration]
     assert [a.end for a in plan.acts] == pytest.approx(ends)
-    for act, end in zip(plan.acts, ends):
+    for act, end in zip(plan.acts, ends, strict=True):
         btn = act.button
         assert btn.act_end == pytest.approx(end)
         assert 0 <= end - btn.at <= 2.0
@@ -154,11 +154,11 @@ def test_snapped_cuts_stay_in_word_gaps_and_within_max_shift(timed):
     c = changes[0]
     assert c.new == pytest.approx(gap[0] + 0.05, abs=1e-3) and abs(c.shift) <= 0.12
     # only cuts inside the high-energy run move; nothing else changes
-    for a, b in zip(sl.beats, out.beats):
+    for a, b in zip(sl.beats, out.beats, strict=True):
         if a.id not in ("b3", "b4"):
             assert (a.start, a.end) == (b.start, b.end)
     # invariants of resolve_timing: contiguous, never inside a word, every beat >= min_beat
-    for prev, nxt in zip(out.beats, out.beats[1:]):
+    for prev, nxt in zip(out.beats, out.beats[1:], strict=False):
         assert prev.end == nxt.start and not _inside_word(prev.end, al.words)
     assert all(b.duration >= 0.4 for b in out.beats)
     # a grid point only inside a word, or beyond max_shift, moves nothing
@@ -177,7 +177,7 @@ def test_snap_cuts_with_the_plan_grid_obeys_limits(timed):
         for c in changes:
             assert abs(c.new - c.old) <= max_shift + 1e-9 and not _inside_word(c.new, al.words)
             assert min(abs(c.new - g) for g in plan.beat_times()) <= 1e-3
-        for prev, nxt in zip(out.beats, out.beats[1:]):
+        for prev, nxt in zip(out.beats, out.beats[1:], strict=False):
             assert not _inside_word(prev.end, al.words)
 
 

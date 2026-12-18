@@ -37,7 +37,7 @@ class HashEmbedder:
     def embed_text(self, text: str) -> list[float]:
         v = np.zeros(DIM, dtype=np.float32)
         words = [w.rstrip("s") for w in re.findall(r"[a-z0-9]{3,}", text.lower())]
-        for tok in words + [a + "_" + b for a, b in zip(words, words[1:])]:
+        for tok in words + [a + "_" + b for a, b in zip(words, words[1:], strict=False)]:
             h = int.from_bytes(hashlib.md5(tok.encode()).digest()[:4], "big")
             v[h % DIM] += 1.0 if "_" not in tok else 0.5
         n = float(np.linalg.norm(v))
@@ -47,7 +47,7 @@ class HashEmbedder:
 def cosine(a, b) -> float:
     if not a or not b:
         return 0.0
-    return float(sum(x * y for x, y in zip(a, b)) / ((math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))) or 1))
+    return float(sum(x * y for x, y in zip(a, b, strict=True)) / ((math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))) or 1))
 
 
 def dhash_file(path: Path) -> str | None:

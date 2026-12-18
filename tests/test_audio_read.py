@@ -43,7 +43,7 @@ def test_resample_keeps_duration_and_pitch(tmp_path):
 
 def test_mp3_is_decoded(tmp_path):
     _write(tmp_path / "t.wav", _tone(48000, 48000), 48000, 2)
-    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp_path / "t.wav"), str(tmp_path / "t.mp3")])
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp_path / "t.wav"), str(tmp_path / "t.mp3")], check=False)
     if r.returncode:
         pytest.skip("ffmpeg has no mp3 encoder")
     y, rate = read_wav(tmp_path / "t.mp3")

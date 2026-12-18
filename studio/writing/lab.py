@@ -349,7 +349,7 @@ def write_sections(llm: LLM, bible: ChannelBible, ol: Outline, dossier: Dossier,
                                        f"visual_cue per line and a delivery note.\n\nSection id {sec.id}, stage "
                                        f"{sec.stage.value if sec.stage else ''}.\n\n{dumps(first)}\n\nResearch:\n{dumps(dossier)}"))
             sections.append(r.model_copy(update={"lines": [ln.model_copy(update={"text": t}) for ln, t in
-                                                           zip(r.lines, opening.lines)] or first.lines}))
+                                                           zip(r.lines, opening.lines, strict=False)] or first.lines}))
             continue
         r = llm.structured(agent="writer.section", schema=SectionVariants, video_id=video_id, effort="high",
                            system=WRITER_SYSTEM.format(voice=voice_brief(bible)),

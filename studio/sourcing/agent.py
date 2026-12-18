@@ -447,7 +447,7 @@ class SourcingAgent:
         frame = self.workdir / "sourcing" / "previews" / f"{_safe(c.key)}_frame.jpg"
         t = w.start + beat.duration / 2
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(path), "-frames:v", "1",
-                        "-vf", "scale=768:-2", str(frame)], capture_output=True)
+                        "-vf", "scale=768:-2", str(frame)], capture_output=True, check=False)  # checked below
         if not frame.exists():
             return None  # can't look: keep the poster's verdict
         check = Ranked(candidate=c, preview=frame, tech=dict(row.tech))
@@ -525,7 +525,8 @@ class SourcingAgent:
             p = p2
         else:
             probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-                                    "stream=width,height", "-of", "csv=p=0", str(p)], capture_output=True, text=True)
+                                    "stream=width,height", "-of", "csv=p=0", str(p)], capture_output=True, text=True,
+                                   check=False)
             if probe.returncode != 0 or not probe.stdout.strip():
                 p.unlink(missing_ok=True)
                 raise ValueError(f"downloaded video has no readable video stream: {probe.stderr.strip()[:120]}")

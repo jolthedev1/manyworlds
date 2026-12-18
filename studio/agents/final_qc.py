@@ -297,7 +297,7 @@ def check_plan(sl: ShotList, alignment: WordAlignment, bible: ChannelBible, ledg
         issues.append(Issue(check="rights_ledger", severity=Severity.blocker, message=p, send_back_to=Stage.assets,
                             beat_id=p.split(":")[0]))
     # cuts never land inside a word, unless the editor asked for a J/L cut on the previous beat
-    for prev, b in zip(sl.beats, sl.beats[1:]):
+    for prev, b in zip(sl.beats, sl.beats[1:], strict=False):
         if prev.picture_offset:
             continue
         for w in alignment.words:
@@ -338,7 +338,8 @@ def _probe_duration(path: Path) -> float:
 
 def black_segments(path: Path, min_s: float = 0.5) -> list[tuple[float, float]]:
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf",
-                        f"blackdetect=d={min_s}:pix_th=0.08", "-an", "-f", "null", "-"], capture_output=True, text=True)
+                        f"blackdetect=d={min_s}:pix_th=0.08", "-an", "-f", "null", "-"], capture_output=True, text=True,
+                       check=True)  # an unreadable render must not pass as "no black frames"
     return [(float(a), float(b)) for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", r.stderr)]
 
 

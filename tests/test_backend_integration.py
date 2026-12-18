@@ -44,7 +44,7 @@ def test_pipeline_to_render_plan_offline(small_fixture, tmp_path, monkeypatch):
     assert plan["audio"][0]["src"].startswith(staged) and all(b["src"].startswith(staged) for b in beats if b.get("src"))
     assert len(beats) == out["beats"] == 8
     # contiguous picture: each beat starts where the last one ended
-    assert all(a["start_frame"] + a["duration_frames"] == b["start_frame"] for a, b in zip(beats, beats[1:]))
+    assert all(a["start_frame"] + a["duration_frames"] == b["start_frame"] for a, b in zip(beats, beats[1:], strict=False))
     # the act change is marked by the grammar, and some cut is not a plain hard cut
     assert any(b["transition_in"] != "hard_cut" for b in beats[1:])
     assert out["edit_decisions"]

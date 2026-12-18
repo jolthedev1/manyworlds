@@ -36,7 +36,7 @@ def test_resolve_timing_cuts_between_words():
     al = make_alignment()
     sl = make_shotlist().resolve_timing(al)
     w = al.words
-    for prev, nxt in zip(sl.beats, sl.beats[1:]):
+    for prev, nxt in zip(sl.beats, sl.beats[1:], strict=False):
         assert prev.end == nxt.start
         assert w[prev.words.end].end < prev.end < w[nxt.words.start].start
     assert sl.beats[0].start == 0 and sl.duration >= al.duration

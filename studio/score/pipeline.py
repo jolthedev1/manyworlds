@@ -44,7 +44,7 @@ def clap_probs(clap: dict[str, float], temperature: float = 100.0) -> tuple[floa
     z = np.array([clap[k] for k in labels]) * temperature
     p = np.exp(z - z.max())
     p /= p.sum()
-    good = float(sum(pi for k, pi in zip(labels, p) if k in GOOD))
+    good = float(sum(pi for k, pi in zip(labels, p, strict=True) if k in GOOD))
     return round(good, 4), round(1.0 - good, 4)
 
 
@@ -88,7 +88,7 @@ def pick_takes(sheet: CueSheet, takes: dict[str, list[Take]], generator: MusicGe
             except Exception as e:  # noqa: BLE001 (the local measures still pick a take)
                 log.setdefault("_judge_errors", []).append(f"{cue.id}: {e!r}"[:300])
         rows = []
-        for t, j in zip(cands, judged):
+        for t, j in zip(cands, judged, strict=True):
             x = aio.read(t.path)
             vshare = t.meta.get("vocal_share")  # measured on the worker (vocals stem itself is not sent)
             if vshare is None and t.stems.get("vocals") is not None:

@@ -134,7 +134,7 @@ def paper_strip(image: Path | None, text: str, grammar: ThumbnailGrammar, out: P
     y = oy + pad_y - int(size * 0.06)
     circled = None
     circled_word = None
-    for ln, lw in zip(lines, widths):
+    for ln, lw in zip(lines, widths, strict=True):
         x = ox + pad_x + int(size * 0.18) if torn_side == "right" else ox + sw - pad_x - lw - int(size * 0.18)
         for k, w in enumerate(ln):
             d.text((x, y), w, font=f, fill=ink + (255,))

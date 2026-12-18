@@ -463,7 +463,8 @@ def test_fit_clip_loops_short_footage_to_the_beat(tmp_path):
                     str(src)], check=True)
     out = fit_clip(src, tmp_path / "o.mp4", 2.5)
     probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height:format=duration",
-                                       "-of", "json", str(out)], capture_output=True, text=True).stdout)
+                                       "-of", "json", str(out)], capture_output=True, text=True,
+                                      check=True).stdout)
     assert probe["streams"][0]["width"] == 1920 and probe["streams"][0]["height"] == 1080
     assert float(probe["format"]["duration"]) == pytest.approx(3.0, abs=0.15)
 

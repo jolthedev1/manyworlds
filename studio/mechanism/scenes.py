@@ -230,7 +230,7 @@ class Transform(Timed):
             if ln.width > 12.5:
                 ln.scale_to_fit_width(12.5)
         steps = [(Write(lines[0]), 1.0)]
-        for a, b in zip(lines, lines[1:]):
+        for a, b in zip(lines, lines[1:], strict=False):
             steps.append((TransformMatchingShapes(a, b, path_arc=0.6), 1.2))
         steps.append((Create(pen_underline(lines[-1])), 0.5))
         self.run(steps)
@@ -284,7 +284,7 @@ class CurveShift(Timed):
             extras = [ghost, dot]
         ghosts = [ax.plot(_line(c["slope"], 0.0), x_range=[0.3, 9.7], color=T["rule"], stroke_width=3) for c in curves]
         steps.append((AnimationGroup(*[FadeIn(g) for g in ghosts], *([FadeIn(extras[0])] if extras else [])), 0.2))
-        moves = [tr.animate.set_value(10 * c["shift"]) for tr, c in zip(trackers, curves) if c.get("shift")]
+        moves = [tr.animate.set_value(10 * c["shift"]) for tr, c in zip(trackers, curves, strict=True) if c.get("shift")]
         steps.append((AnimationGroup(*moves, rate_func=smooth), 1.6))
         if extras:
             final = eq_at(10 * curves[up].get("shift", 0.0), 10 * curves[dn].get("shift", 0.0))

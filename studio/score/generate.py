@@ -216,7 +216,7 @@ class AceStepRunPod(MusicGenerator):
             t0 = time.time()
             out = self.call(inp)
             cost = out["_execution_ms"] / 1000 * RUNPOD_24GB_USD_S
-            for seed, tk in zip(chunk, out["takes"]):
+            for seed, tk in zip(chunk, out["takes"], strict=False):
                 stem = f"{brief.mood or 'cue'}_acestep_s{seed}"
                 raw = out_dir / f"{stem}.ogg"
                 raw.write_bytes(base64.b64decode(tk["audio_b64"]))

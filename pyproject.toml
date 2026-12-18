@@ -11,11 +11,18 @@ dependencies = [
   "onnxruntime",
   "anthropic>=2.20",
   "jsonschema",
+  "scipy>=1.11",    # score/ (mix, loudness, qc, sfx), editorial cut and pixel QC
+  "pyyaml>=6",      # craft rules (house_craft.yaml, variety.yaml), real-image library
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-xdist>=3.5"]
+dev = ["pytest>=8", "pytest-xdist>=3.5", "ruff>=0.15"]
 mechanism = ["manim>=0.19", "fonttools", "brotli"]  # v2.0 mechanism kit (needs Pango/Cairo libs)
+ocr = ["rapidocr-onnxruntime>=1.2"]                 # editorial.filing: find quotes in filing and slide images
+fish = ["fish-audio-sdk>=1.0"]                      # providers.hosted: Fish Audio TTS (import fishaudio)
+align = ["whisperx"]                                # align.py: forced alignment of the narration (heavy: torch)
+lora = ["fal-client"]                               # lora/train.py: hosted LoRA training (dormant)
+all = ["studio[mechanism,ocr,fish,align,lora]"]
 
 [project.scripts]
 studio-run = "studio.backend:main"
@@ -34,3 +41,15 @@ markers = [
   "render: spawns node/Remotion, Manim or a long ffmpeg encode (deselected by default)",
   "model: runs a real ONNX model, e.g. the depth model (deselected by default)",
 ]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["renderer/node_modules", "out", "data"]
+
+[tool.ruff.lint]
+# Correctness only; style is left to the author. B905: zip() must say strict=True (lengths must match) or
+# strict=False (truncation intended). PLW1510: subprocess.run must say check=True or check=False.
+select = ["E9", "F", "B033", "B905", "PLW1510"]
+ignore = ["F403", "F405", "F541"]  # star imports in demo scripts; f-strings without placeholders
+

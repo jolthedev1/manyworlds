@@ -279,7 +279,7 @@ def detect_moments(words: Words, script: str | None = None, *, flagged: Iterable
         sent_text = [s for s in re.split(r"(?<=[.?!])\s+", script.strip()) if s.strip()]
     out: list[Moment] = []
     bounds = starts + [len(words)]
-    for k, (a, b) in enumerate(zip(bounds, bounds[1:])):
+    for k, (a, b) in enumerate(zip(bounds, bounds[1:], strict=False)):
         n = b - a
         gap = words[a][1] - words[a - 1][2] if a > 0 else 0.0
         prev_n = bounds[k] - bounds[k - 1] if k > 0 else 0

@@ -43,7 +43,7 @@ def _shotlist(al: WordAlignment, *, second="motion_graphic", reveal=True) -> Sho
         a += k
     spans[-1] = (spans[-1][0], len(al.words) - 1)
     beats = []
-    for i, ((a, z), t) in enumerate(zip(spans, ("stock", second, "ai_still"))):
+    for i, ((a, z), t) in enumerate(zip(spans, ("stock", second, "ai_still"), strict=True)):
         shot = {"type": t, "prompt_or_query": f"q{i}"}
         if t == "motion_graphic":
             shot["graphic"] = {"component": "big_number", "props": {"value": 7, "label": "billion"}}

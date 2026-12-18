@@ -430,7 +430,7 @@ class ShotList(BaseModel):
         ids = [b.id for b in self.beats]
         if len(ids) != len(set(ids)):
             raise ValueError("duplicate beat ids")
-        for prev, nxt in zip(self.beats, self.beats[1:]):
+        for prev, nxt in zip(self.beats, self.beats[1:], strict=False):
             if nxt.words.start != prev.words.end + 1:
                 raise ValueError(
                     f"beats must cover the words contiguously: {prev.id} ends at word "

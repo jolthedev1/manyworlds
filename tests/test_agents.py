@@ -1,4 +1,3 @@
-import pytest
 
 from studio.agents import creative
 from studio.agents.director import direct, pick_shot_list

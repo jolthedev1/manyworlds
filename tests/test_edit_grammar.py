@@ -85,7 +85,7 @@ def test_consecutive_plain_stills_do_not_repeat_the_same_pan():
     out, _ = realize(_sl(beats))
     moves = [b.shot.camera.move for b in out.beats]
     assert all(m != CameraMove.static for m in moves)
-    assert all(x != y for x, y in zip(moves, moves[1:]))
+    assert all(x != y for x, y in zip(moves, moves[1:], strict=False))
 
 
 def test_footage_keeps_its_own_motion():
@@ -113,7 +113,7 @@ def test_fixture_shot_list_realizes_and_still_resolves(tmp_path):
     assert Transition.hard_cut in kinds and len(kinds) >= 2
     still_moves = [b.shot.camera.move for b in out.beats if b.shot.type.value == "ai_still"]
     assert sum(m != CameraMove.static for m in still_moves) >= len(still_moves) // 2
-    for x, y in zip(out.beats, out.beats[1:]):
+    for x, y in zip(out.beats, out.beats[1:], strict=False):
         assert x.end <= y.start + 1e-6 or abs(x.end - y.start) < 1e-6
     # idempotent: a second pass changes nothing
     again, dec2 = realize(out)
