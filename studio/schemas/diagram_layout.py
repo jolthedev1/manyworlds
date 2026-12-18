@@ -408,6 +408,17 @@ def compile_spec(spec):
     uses it."""
     from .diagram import DiagramSpec
     raw = spec.model_dump(by_alias=True, exclude_none=True)
+
+    def targets(on: list[str]) -> list[str]:  # a beam anchor means what sits there (else the beam)
+        out = []
+        for r in on:
+            if ":" in r:
+                b, a = r.split(":", 1)
+                here = [e.id for e in spec.elements if e.on == r or (a in ("left", "right") and e.on == f"{b}:{a}_chain")]
+                out += here or [b]
+            else:
+                out.append(r)
+        return out
     foci: dict[str, list[float]] = {k: v for k, v in raw.get("foci", {}).items() if isinstance(v, list)}
     autos = {k: v for k, v in raw.get("foci", {}).items() if isinstance(v, dict)}
     last: list[float] | None = None
@@ -418,7 +429,7 @@ def compile_spec(spec):
             if s.focus not in foci:
                 placed = layout(spec, s.name)
                 a = autos[s.focus]
-                foci[s.focus] = auto_focus(placed, a["on"], a.get("margin", 80), a.get("zoom_max", 2.2))
+                foci[s.focus] = auto_focus(placed, targets(a["on"]), a.get("margin", 80), a.get("zoom_max", 2.2))
             continue
         if spec.fit and (s.focus is None or s.focus == "all") and "all" not in raw.get("foci", {}):
             placed = placed or layout(spec, s.name)
@@ -433,9 +444,10 @@ def compile_spec(spec):
             raw["states"][i]["focus"] = name
     for k, a in autos.items():  # a focus only a scene names: computed in the first state that shows all its targets
         if k not in foci:
-            placed = next((pl for pl in (layout(spec, st.name) for st in spec.states) if all(i in pl for i in a["on"])),
+            on = targets(a["on"])
+            placed = next((pl for pl in (layout(spec, st.name) for st in spec.states) if all(i in pl for i in on)),
                           layout(spec, spec.states[-1].name))
-            foci[k] = auto_focus(placed, a["on"], a.get("margin", 80), a.get("zoom_max", 2.2))
+            foci[k] = auto_focus(placed, on, a.get("margin", 80), a.get("zoom_max", 2.2))
     raw["foci"] = foci
     raw["fit"] = False
     return DiagramSpec.model_validate(raw)
@@ -570,7 +582,91 @@ def collisions(spec) -> list[str]:
                             continue
                         found[key] = (f"{s.name} {a.id}: '{w.text}' collides with {b.id} ({hits[0]}; gap < {MIN_GAP_PX}px); "
                                       f"move one apart, or if {b.id} is meant to cover it, give {b.id} covers: [\"{a.id}\"]")
+    # an overlay may only cover what it actually lies on (covers is not a way to silence the rule)
+    for e in spec.elements:
+        if not e.covers:
+            continue
+        if e.kind not in ("stamp", "token"):
+            found[(e.id, "covers", "")] = f"{e.id}: only a stamp or a token can cover something (it is a {e.kind}); drop covers"
+            continue
+        for c in e.covers:
+            if not any(_overlaps(spec, st.name, e.id, c) for st in spec.states):
+                found[(e.id, "covers", c)] = (f"{e.id}: covers {c} but never lies on it; drop covers and move the two apart")
+    # the state's subject is never cut by the frame
+    for st in spec.states:
+        if not st.accent or st.accent == "none":
+            continue
+        name, f = camera_of(spec, st)
+        p = layout(spec, st.name).get(st.accent)
+        if p is not None and p.kind not in ("flow", "arrow", "beam") and not p.crop_ok and _cut(to_screen(p.box, f)):
+            found[(st.accent, "accent", st.name)] = f"{st.name} {st.accent}: the accent (what the sentence is about) is cut by the frame at '{name}'"
     return list(found.values())
+
+
+def _overlaps(spec, state: str, a: str, b: str) -> bool:
+    pl = layout(spec, state)
+    if a not in pl or b not in pl:
+        return False
+    sa = _union(pl[a].shapes) or pl[a].box
+    return _gap_box(sa, pl[b].box) < 0
+
+
+FIGURE = re.compile(r"[$€£]\s?\d[\d,.]*\s?[KMB]?|\d+(?:\.\d+)?\s?%")
+
+
+def _core(t: str) -> str:
+    return re.sub(r"[\s~+,]", "", t).upper()
+
+
+def shown_words(spec, state: str, f: list[float] | None = None) -> str:
+    """Every word on screen at a state's rest (and the steps of stepped texts, and a struck figure), joined."""
+    names = spec.state_names()
+    st = spec.states[names.index(state)]
+    if f is None:
+        f = camera_of(spec, st)[1]
+    out = []
+    for p in layout(spec, state).values():
+        if not _worded(p):
+            continue
+        b = to_screen(p.box, f)
+        if b[2] < 0 or b[0] > 1920 or b[3] < 0 or b[1] > 1080:
+            continue
+        out += [w.text for w in p.words]
+    for eid, ch in st.set.items():  # steps ("a | b") and the old figure a strike leaves on screen
+        for k, v in ch.items():
+            if isinstance(v, str):
+                out += v.split(" | ")
+    return " ".join(out)
+
+
+def figure_notes(spec, figures: dict[str, list[str]]) -> list[str]:
+    """The figures the narration says in each state (from the beat sheet) must be on screen at its start or its end:
+    a diagram that drops its numbers to pass the other rules says nothing."""
+    cspec = compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
+    names = cspec.state_names()
+    notes = []
+    for i, n in enumerate(names):
+        want = figures.get(n) or []
+        if not want:
+            continue
+        seen = _core(shown_words(cspec, n) + " " + (shown_words(cspec, names[i - 1]) if i else ""))
+        miss = [w for w in want if _core(w) not in seen]
+        if miss:
+            notes.append(f"{n}: the beat says {miss} but the diagram never shows it; put each figure on screen (a counter, a tag, a label)")
+    return notes
+
+
+def blank_notes(spec) -> list[str]:
+    """A tag, a box or a plate with no words says nothing."""
+    cspec = compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
+    notes, seen = [], set()
+    for st in cspec.states:
+        for p in layout(cspec, st.name).values():
+            e = cspec.element(p.id)
+            if e.kind == "token" and e.glyph in ("tag", "box", "plate") and not p.words and not p.muted and not p.covered and p.id not in seen:
+                seen.add(p.id)
+                notes.append(f"{st.name} {p.id}: a blank {e.glyph} says nothing; give it text or use a shape that needs none")
+    return notes
 
 
 def _fix(e, ratio: float) -> str:

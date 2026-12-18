@@ -195,6 +195,12 @@ LAYOUT RULES (checked by a validator that measures the render; a spec that break
 3. Few words: <= 4 worded elements appear or change their words per state; <= 7 worded elements on screen at once. Let
    old words exit (`exit`, or set "label": "" / "text": "") and let shapes carry meaning.
 4. A group drawn below scale 0.75 loses all its words (a miniature is read by shape): put words for it outside the group.
+5. No collisions: every word keeps 12px from other words, shapes and lines (a flow's label from its own path: move it with
+   the flow's dx, dy). `covers: [id]` is ONLY for a stamp/token laid ON another element on purpose (SPENT on a brick);
+   it hides the covered element's words. Never use covers or crop_ok to silence a rule.
+6. SHOW THE NUMBERS: every figure the beat sheet says in a state ($, %) must be on screen in that state as words (a
+   counter, a tag's text, a label, a gauge's value). A blank tag/box/plate says nothing. `what` is the state's sentence
+   with its figures, not a heading. Weights are 0.1-3 (the tilt saturates).
 Make every state change obvious without narration.
 Return ONLY the JSON object {"id", "title", "short_title", "fit": true, "subject", "foci", "elements", "states"}."""
 
@@ -205,17 +211,29 @@ JSON spec (same format, nothing else). Keep what works; change only what the pro
 
 
 def draft_spec(beats_md: str, *, llm=None, model: str | None = None, repairs: int = 2, budget_usd: float = 0.25,
-               agent: str = "diagram.draft") -> tuple[DiagramSpec | None, list[str], dict]:
+               resume: dict | None = None, agent: str = "diagram.draft") -> tuple[DiagramSpec | None, list[str], dict]:
     """Beat sheet -> a DiagramSpec, with a repair loop: draft, validate and measure (structure, layout_errors,
     check_spec), feed the problems back, redraft; at most `repairs` repairs and `budget_usd` spent. Returns (the last spec
-    that parsed or None, its remaining problems ([] = it passes every rule), meta with cost and every attempt)."""
+    that parsed or None, its remaining problems ([] = it passes every rule), meta with cost, every attempt and the last
+    raw answer (`meta["raw"]`, kept even when it does not validate). `resume` (a saved raw draft) skips the first draft:
+    the loop starts by repairing it, so no paid answer is thrown away."""
     from .llm import OpenRouterLLM, parse_json
     llm = llm or OpenRouterLLM()
     model = model or "google/gemini-3.1-pro-preview"
     messages = [{"role": "system", "content": DRAFT_SYSTEM},
                 {"role": "user", "content": "Beat sheet (the diagram is described under the spine / states):\n\n" + beats_md}]
     meta: dict = {"model": model, "usd": 0.0, "input_tokens": 0, "output_tokens": 0, "attempts": []}
+    figures = beat_figures(beats_md)
     best: tuple[DiagramSpec | None, list[str]] = (None, ["no draft"])
+    meta["raw"] = resume
+    if resume is not None:
+        spec, problems = validate_draft(resume, figures)
+        meta["attempts"].append({"usd": 0.0, "valid": spec is not None, "problems": problems, "resumed": True})
+        best = (spec, problems)
+        if spec is not None and not problems:
+            return spec, problems, meta
+        messages = messages + [{"role": "assistant", "content": json.dumps(resume, ensure_ascii=False)},
+                               {"role": "user", "content": REPAIR.format(problems="\n".join(f"- {p}" for p in problems[:40]))}]
     for attempt in range(repairs + 1):
         body = {"model": model, "max_tokens": 9000, "usage": {"include": True}, "reasoning": {"effort": "low"},
                 "response_format": {"type": "json_object"}, "messages": messages}
@@ -230,10 +248,12 @@ def draft_spec(beats_md: str, *, llm=None, model: str | None = None, repairs: in
         text = resp["choices"][0]["message"]["content"]
         try:
             raw = parse_json(text)
-            spec, problems = validate_draft(raw)
+            spec, problems = validate_draft(raw, figures)
         except (ValueError, TypeError) as e:  # not JSON at all
             raw, spec, problems = None, None, [f"the answer was not a JSON object: {str(e)[:200]}"]
         meta["attempts"].append({"usd": cost, "valid": spec is not None, "problems": problems})
+        if raw is not None:
+            meta["raw"] = raw
         if spec is not None or best[0] is None:
             best = (spec, problems)
         if spec is not None and not problems:
@@ -246,15 +266,36 @@ def draft_spec(beats_md: str, *, llm=None, model: str | None = None, repairs: in
     return best[0], best[1], meta
 
 
-def validate_draft(raw: dict) -> tuple[DiagramSpec | None, list[str]]:
+def beat_figures(beats_md: str) -> dict[str, list[str]]:
+    """The figures ($, %) the beat sheet's spine table says in each state: `| **S2 Cheap money** | P07 | ... 19% ... |`.
+    They come from the source, not from the draft, so a draft cannot pass by leaving its numbers out."""
+    import re
+    from .schemas.diagram_layout import FIGURE
+    out: dict[str, list[str]] = {}
+    for m in re.finditer(r"^\|\s*\*\*(S\d{1,2})\b[^|]*\|[^|]*\|(.*)\|\s*$", beats_md, re.M):
+        figs = []
+        for fm in FIGURE.finditer(m.group(2)):
+            if re.match(r"\s*(strength|opacity|of (the )?frame|zoom)", m.group(2)[fm.end():]):
+                continue  # a production note ("at 20% strength"), not narration
+            f = re.sub(r"\s", "", fm.group(0))
+            if f not in figs:
+                figs.append(f)
+        out[m.group(1)] = figs
+    return out
+
+
+def validate_draft(raw: dict, figures: dict[str, list[str]] | None = None) -> tuple[DiagramSpec | None, list[str]]:
     """Validate a drafted spec: (None, errors) when it cannot be drawn; else (spec, problems): the hard layout errors
-    (words too small or cut, an empty frame) and the soft advice (word budgets, timing). [] = it passes every rule."""
-    from .schemas.diagram_layout import layout_errors
+    (words too small, cut or colliding, an empty frame), the soft advice (word budgets, blank tags, timing) and, given
+    the beat sheet's `figures`, every figure the narration says that the diagram never shows. A draft may not mark
+    anything crop_ok (that is an editor's call). [] = it passes every rule."""
+    from .schemas.diagram_layout import figure_notes, layout_errors
     try:
         spec = DiagramSpec.model_validate(raw)
     except ValidationError as e:
         return None, [f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()][:40]
-    return spec, layout_errors(spec) + check_spec(spec)
+    own = [f"{e.id}: a draft may not use crop_ok; lay it out so nothing is cut" for e in spec.elements if e.crop_ok]
+    return spec, own + layout_errors(spec) + check_spec(spec) + (figure_notes(spec, figures) if figures else [])
 
 
 def _main(argv: list[str]) -> int:
@@ -272,6 +313,7 @@ def _main(argv: list[str]) -> int:
     g.add_argument("--model", default="google/gemini-3.1-pro-preview")
     g.add_argument("--repairs", type=int, default=2)
     g.add_argument("--budget", type=float, default=0.25)
+    g.add_argument("--resume", help="a saved raw draft (OUT.raw.json) to keep repairing")
     a = ap.parse_args(argv)
     if a.cmd == "demo":
         spec = DiagramSpec.model_validate(json.loads(Path(a.spec).read_text()))
@@ -280,8 +322,11 @@ def _main(argv: list[str]) -> int:
         extra = [int(x) for x in a.frames.split(",") if x]
         render_demo(spec, Path(a.out), sheet=Path(a.sheet) if a.sheet else None, scale=a.scale, extra_frames=extra)
         return 0
-    spec, problems, meta = draft_spec(Path(a.beats).read_text(), model=a.model, repairs=a.repairs, budget_usd=a.budget)
-    print(json.dumps({k: v for k, v in meta.items() if k != "attempts"}))
+    resume = json.loads(Path(a.resume).read_text()) if a.resume else None
+    spec, problems, meta = draft_spec(Path(a.beats).read_text(), model=a.model, repairs=a.repairs, budget_usd=a.budget, resume=resume)
+    if meta.get("raw") is not None:  # every paid answer is kept, valid or not (resume from it with --resume)
+        Path(a.out).with_suffix(".raw.json").write_text(json.dumps(meta["raw"], indent=1, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in meta.items() if k not in ("attempts", "raw")}))
     for i, at in enumerate(meta["attempts"]):
         print(f"attempt {i}: ${at['usd']:.4f} {'valid' if at['valid'] else 'INVALID'}, {len(at['problems'])} problems")
     for p in problems:

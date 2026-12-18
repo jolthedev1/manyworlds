@@ -378,3 +378,64 @@ def test_collisions_are_hard_layout_errors():
     assert any("collides" in e for e in L.layout_errors(DiagramSpec.model_validate(mini(elements=two))))
     with pytest.raises(ValidationError, match="collides"):
         validate_props("spine_diagram", {"spec": mini(elements=two), "state": "S1"})
+
+
+BEATS = (ROOT / "examples/ep02_aairpass/script_lab/beats.md").read_text()
+
+
+def test_the_beat_sheets_figures_must_be_on_screen():
+    from studio.diagrams import beat_figures
+    figs = beat_figures(BEATS)
+    assert figs["S2"] == ["19%", "$47K", "$150K"] and figs["S9"] == ["$10B"]
+    assert "20%" not in figs["S7"] and "$350K" in figs["S7"]  # "drawn at 20% strength" is a production note
+    spec, problems = validate_draft(FOREVER, figs)
+    assert problems == [], problems  # the hand-made spine shows every figure the narration says
+    # a spine that blanks its words to pass the other rules is caught
+    blank = json.loads(json.dumps(FOREVER))
+    for e in blank["elements"]:
+        if e["id"] in ("interest", "prime"):
+            e["strength"] = 0.2  # drawn faint: nobody reads it
+    spec, problems = validate_draft(blank, figs)
+    assert any(p.startswith("S2: the beat says") and "$47K" in p and "19%" in p for p in problems), problems
+
+
+def test_covers_and_crop_ok_cannot_silence_the_rules():
+    els = mini()["elements"] + [{"id": "money", "kind": "token", "glyph": "brick", "x": 1450, "y": 1000, "size": 1.4, "text": "$250K"},
+                                {"id": "pipe", "kind": "flow", "from": [200, 900], "to": [700, 900], "covers": ["money"]},
+                                {"id": "far_stamp", "kind": "stamp", "x": 300, "y": 150, "text": "VOID", "covers": ["money"]}]
+    errs = L.layout_errors(DiagramSpec.model_validate(mini(elements=els)))
+    assert any(e.startswith("pipe: only a stamp or a token can cover") for e in errs), errs
+    assert any(e.startswith("far_stamp: covers money but never lies on it") for e in errs), errs
+    spec, problems = validate_draft(mini(elements=[dict(e, crop_ok=True) if e["id"] == "cash" else e for e in mini()["elements"]]))
+    assert any("may not use crop_ok" in p for p in problems)
+
+
+def test_the_accent_is_never_cut_and_blank_tags_are_flagged():
+    cut = mini(foci={"pan": [900, 600, 2.5]}, states=[{"name": "S1", "accent": "cash"}, {"name": "S2", "accent": "owed"},
+                                                        {"name": "S3", "accent": "cash", "focus": "pan"}])
+    errs = L.layout_errors(DiagramSpec.model_validate(cut))
+    assert any(e.startswith("S3 cash: the accent") for e in errs), errs
+    blank = mini(elements=mini()["elements"] + [{"id": "price", "kind": "token", "glyph": "tag", "x": 1500, "y": 200, "size": 1.3}])
+    assert any("price: a blank tag says nothing" in n for n in check_spec(DiagramSpec.model_validate(blank)))
+
+
+def test_an_auto_focus_may_name_a_beam_anchor():
+    spec = DiagramSpec.model_validate(mini(foci={"pan": {"on": ["scale:left"], "margin": 60}}))
+    f = L.compile_spec(spec).foci["pan"]
+    assert f[0] < 960 and f[2] > 1.0  # it frames what sits on the left pan
+    with pytest.raises(ValidationError, match="beam anchor"):
+        DiagramSpec.model_validate(mini(foci={"pan": {"on": ["scale1_left"]}}))
+
+
+def test_a_repair_can_resume_from_a_saved_draft_and_every_answer_is_kept():
+    calls = []
+
+    class Fake:
+        def _send(self, body):
+            calls.append(body)
+            return {"choices": [{"message": {"content": json.dumps(mini())}}], "usage": {"cost": 0.03}}
+
+    bad = mini(foci={"pan": {"on": ["scale1_left"]}})
+    spec, problems, meta = draft_spec("beats", llm=Fake(), resume=bad)
+    assert spec is not None and problems == [] and len(calls) == 1 and meta["attempts"][0]["resumed"]
+    assert "beam anchor" in calls[0]["messages"][-1]["content"] and meta["raw"] == mini()

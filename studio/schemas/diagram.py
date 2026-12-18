@@ -144,7 +144,7 @@ class AutoFocus(BaseModel):
     """A focus computed from elements' boxes (studio.schemas.diagram_layout.auto_focus), widened until no word is cut."""
     model_config = ConfigDict(extra="forbid")
 
-    on: list[str] = Field(min_length=1, max_length=12)
+    on: list[str] = Field(min_length=1, max_length=12, description="element ids, or beam anchors ('scale:right': what sits there)")
     margin: float = Field(80, ge=0, le=400)
     zoom_max: float = Field(2.2, ge=1, le=4)
 
@@ -202,9 +202,10 @@ def spec_errors(spec: DiagramSpec) -> list[str]:
         errs.append("states must run in order (S1, S2, ...)")
     for name, f in spec.foci.items():
         if isinstance(f, AutoFocus):
-            bad = [i for i in f.on if i not in idset]
+            bad = [i for i in f.on if not _ref_ok(i, idset, beams) or isinstance(i, list)]
             if bad:
-                errs.append(f"focus {name}: on names unknown elements {bad}")
+                errs.append(f"focus {name}: on names unknown elements {bad} (list element ids, or a beam anchor like "
+                            f"'<beam>:right' for what sits on that pan)")
         elif len(f) != 3 or not 0.3 <= f[2] <= 4:
             errs.append(f"focus {name}: [x, y, zoom] with zoom 0.3-4")
     bad = [i for i in spec.subject if i not in idset]
@@ -254,7 +255,7 @@ def check_spec(spec: DiagramSpec) -> list[str]:
     """Soft advice for a spec that renders but may not read: too many words at once (a per-state budget), a state
     that changes nothing or too much at once, an element placed far off frame, nothing marked as the subject. (The
     hard layout rules, words too small or cut and an empty frame, are `diagram_layout.layout_errors`.)"""
-    from .diagram_layout import density_notes
+    from .diagram_layout import blank_notes, density_notes
     notes: list[str] = []
     for e in spec.elements:
         if not e.on and not e.parent and not (FRAME[0] <= e.x <= FRAME[1] and FRAME[2] <= e.y <= FRAME[3]):
@@ -270,7 +271,7 @@ def check_spec(spec: DiagramSpec) -> list[str]:
             notes.append(f"{s.name}: {len(untimed)} untimed changes; time them (`at`) or split the state")
         if not s.accent:
             notes.append(f"{s.name}: no accent (what is the sentence about?)")
-    return notes + density_notes(spec)
+    return notes + density_notes(spec) + blank_notes(spec)
 
 
 def window(spec: DiagramSpec, e: DiagramElement, depth: int = 0) -> tuple[int, int]:

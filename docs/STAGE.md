@@ -226,7 +226,12 @@ shares). It drives:
   - no collisions: a word keeps >= 12 px from every other word, solid shape and line (beam, chains, pipes, its
     own flow path). A word on its own opaque shape (a brick's figure) is only hidden by what is drawn above it. An
     overlay meant to hide something says `covers: [id]`; the covered element's words then hide, in the renderer and
-    the checker. `dx`/`dy` on a flow move its label.
+    the checker. `dx`/`dy` on a flow move its label. `covers` must come from a stamp or token that actually lies on
+    the covered element;
+  - the state's accent is never cut by the frame (beams and flows may bleed).
+- **The story must be shown** (`figure_notes`; the drafter checks it against the beat sheet): every $ or % figure that
+  the beat sheet's spine table says in a state (`beat_figures`) is on screen at that state's start or end. A blank
+  tag, box or plate is flagged. A draft may not use `crop_ok`.
 - **budgets** (`check_spec`): <= 4 worded elements new per state, and <= 7 on screen at once.
 
 A group drawn below 0.75 drops its members' words: a miniature is read by shape. `compile_spec` gives the renderer
@@ -240,6 +245,8 @@ numbers only.
      ("raise size to >= 1.3").
   2. Those problems go back to the model.
   3. It redrafts, at most twice and within `--budget` (USD).
+  Every paid answer is kept in `OUT.raw.json`, even when it is invalid; `--resume OUT.raw.json` continues repairing
+  it instead of drafting from scratch.
 
 ## Motion (v2.6): continuity between scenes
 
