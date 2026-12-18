@@ -159,3 +159,32 @@ def test_youtube_cc_by_template_confirms_cc_by_video():
     ok, why = wm.check_wikitext(text, LicenseType.cc_by)
     assert ok, why
     assert not wm.check_wikitext(text, LicenseType.cc_by_sa)[0]
+
+
+def test_loc_set_items_keep_the_image_the_candidate_shows():
+    """A 'Photographs of the ... Courthouse' item holds a file group per photo: the master of another photo
+    (here a corridor, the smallest TIFF in the set) must not replace the courtroom the search showed."""
+    base = "https://tile.loc.gov/storage-services"
+
+    def grp(n, size):
+        return [{"mimetype": "image/tiff", "url": f"{base}/master/pnp/pplot/13800/13822/{n}u.tif", "size": size},
+                {"mimetype": "image/jpeg", "url": f"{base}/service/pnp/pplot/13800/13822/{n}_150px.jpg", "width": 150},
+                {"mimetype": "image/jpeg", "url": f"{base}/service/pnp/pplot/13800/13822/{n}v.jpg", "width": 1024}]
+    item = {"item": {"rights_advisory": ["No known restrictions on publication."]},
+            "resources": [{"files": [grp("01738", 30_000_000), grp("01739", 9_000_000)]}]}
+    c = SourceCandidate(provider="loc", provider_id="2006678355", kind=MediaKind.photo, title="Dirksen",
+                        page_url="https://www.loc.gov/item/2006678355/",
+                        preview_url=f"{base}/service/pnp/pplot/13800/13822/01738_150px.jpg",
+                        download_url=f"{base}/service/pnp/pplot/13800/13822/01738_150px.jpg", width=150,
+                        extra={"item_url": "https://www.loc.gov/item/2006678355/"})
+    out = LibraryOfCongressSource().confirm_license(ItemHttp(item), c)
+    assert out.download_url.endswith("/13822/01738u.tif")
+
+
+def test_loc_image_id_ignores_rendition_suffixes():
+    from studio.sourcing.sources.loc import _image_id
+    a = _image_id("https://tile.loc.gov/storage-services/master/pnp/pplot/13800/13822/01738u.tif")
+    assert a == _image_id("https://tile.loc.gov/storage-services/service/pnp/pplot/13800/13822/01738_150px.jpg#h=100")
+    assert a == "pplot/13800/13822/01738" != _image_id("https://x/service/pnp/pplot/13800/13822/01739v.jpg")
+    assert _image_id("https://tile.loc.gov/image-services/iiif/service:pnp:highsm:12200:12255/full/pct:50/0/default.jpg") \
+        == "highsm/12200/12255"

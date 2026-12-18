@@ -59,6 +59,31 @@ def rights_text(d: dict) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+def _image_id(u: str | None) -> str | None:
+    """'.../pnp/pplot/13800/13822/01738v.jpg' -> 'pplot/13800/13822/01738' (rendition suffix dropped)."""
+    if not u:
+        return None
+    m = re.search(r"/pnp/(.+?/\d+)(?:_\d+px|[a-z])?\.(?:jpg|gif|tif)", u.split("#")[0])
+    if m:
+        return m.group(1)
+    m = re.search(r"service:pnp:([^/]+)", u)
+    return m.group(1).replace(":", "/") if m else None
+
+
+def _own_group(data: dict, c: SourceCandidate) -> list[dict]:
+    """The file group (all renditions of one image) that the candidate's preview/download shows; the first
+    group when nothing matches."""
+    groups = [[f for f in grp if isinstance(f, dict)] for res in data.get("resources") or []
+              for grp in res.get("files") or [] if isinstance(grp, list)]
+    if not groups:
+        return []
+    want = {i for i in (_image_id(c.download_url), _image_id(c.preview_url)) if i}
+    for g in groups:
+        if want & {_image_id(f.get("url")) for f in g}:
+            return g
+    return groups[0]
+
+
 class LibraryOfCongressSource(MediaSource):
     name = "loc"
     max_queries = 2  # tight anonymous rate limit
@@ -115,6 +140,17 @@ class LibraryOfCongressSource(MediaSource):
             query=query, extra={"item_url": page, "reproduction_number": repro},
             **self._licence(rights_text(r), repro))
 
+    def item(self, http, item_url: str) -> SourceCandidate | None:
+        """The candidate for one known item page (https://www.loc.gov/item/<id>/), e.g. a hand-picked pin."""
+        if not item_url.startswith("http"):
+            item_url = f"https://www.loc.gov/item/{item_url.strip('/')}/"
+        data = http.get_json(item_url, {"fo": "json", "at": "item,resources"})
+        r = dict(data.get("item") or {})
+        if not r:
+            return None
+        r.setdefault("url", item_url)
+        return self._candidate(r, item_url)
+
     def confirm_license(self, http, c: SourceCandidate) -> SourceCandidate:
         url = c.extra.get("item_url") or c.page_url
         data = http.get_json(url, {"fo": "json", "at": "item,resources"})
@@ -124,9 +160,10 @@ class LibraryOfCongressSource(MediaSource):
         if lic["license_type"] is None:
             upd["license_note"] = "not confirmed: " + lic["license_note"]
         else:
-            # The item record lists every rendition: keep the largest JPEG it serves.
-            files = [f for res in data.get("resources") or [] for grp in res.get("files") or [] for f in grp
-                     if isinstance(f, dict) and f.get("mimetype") == "image/jpeg" and f.get("url")]
+            # The item record lists every rendition of every image; a set ("Photographs of the ... Courthouse")
+            # has one file group per photo. Use only the group of the image this candidate shows.
+            group = _own_group(data, c)
+            files = [f for f in group if f.get("mimetype") == "image/jpeg" and f.get("url")]
             if files:
                 best = max(files, key=lambda f: f.get("width") or 0)
                 if (best.get("width") or 0) >= (c.width or 0):
@@ -136,8 +173,7 @@ class LibraryOfCongressSource(MediaSource):
             # original negative, typically 3-6k px) is what a 1080p frame needs. Take it when the JPEG
             # tier is too small for a full frame and the master is a sane size to fetch.
             jpeg_w = upd.get("width") or c.width or 0
-            masters = [f for res in data.get("resources") or [] for grp in res.get("files") or [] for f in grp
-                       if isinstance(f, dict) and f.get("mimetype") == "image/tiff" and f.get("url")
+            masters = [f for f in group if f.get("mimetype") == "image/tiff" and f.get("url")
                        and 0 < (f.get("size") or 0) <= MASTER_MAX_BYTES]
             if masters and jpeg_w < FULL_FRAME_WIDTH:
                 m = min(masters, key=lambda f: f.get("size") or 0)

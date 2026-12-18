@@ -200,6 +200,21 @@ def _preview(thumb: str | None, width: int | None, mime: str | None, want: int =
     return f"{prefix}thumb/{rest}/{fits[-1]}px-{rest.rsplit('/', 1)[-1]}"
 
 
+def bucket_url(url: str | None, width: int | None, mime: str | None, want: int = RENDITION_WIDTH) -> tuple[str | None, int | None]:
+    """(URL, width) of the best file the thumbnail tier will serve a bot: the 1920px rendition of a
+    larger file, else the largest standard bucket narrower than the file. Originals are only returned
+    when no bucket fits (tiny files, TIFF/SVG), because upload.wikimedia.org answers bot fetches of
+    originals with a 429 and a 600-second penalty."""
+    prefix = "https://upload.wikimedia.org/wikipedia/commons/"
+    if not url or not width or mime not in _RENDERABLE or not url.startswith(prefix) or "/thumb/" in url:
+        return url, width
+    fits = [b for b in THUMB_BUCKETS if b < width and b <= want]
+    if not fits:
+        return url, width
+    rest = url[len(prefix):]
+    return f"{prefix}thumb/{rest}/{fits[-1]}px-{rest.rsplit('/', 1)[-1]}", fits[-1]
+
+
 class SearchBusy(HttpError):
     """CirrusSearch said 'too busy': transient, worth a retry after a short pause."""
 
@@ -259,6 +274,30 @@ class WikimediaSource(MediaSource):
                   "maxlag": "5"}
         data = self._get(http, params)
         return [m["title"] for m in (data.get("query") or {}).get("categorymembers") or []]
+
+    def file_candidates(self, http, titles: list[str], kind: MediaKind = MediaKind.photo) -> list[SourceCandidate]:
+        """Candidates for known file titles ("File:Name.jpg"), e.g. hand-picked pins, in the order given."""
+        out: list[SourceCandidate] = []
+        for i in range(0, len(titles), 40):
+            chunk = [t if t.startswith("File:") else f"File:{t}" for t in titles[i:i + 40]]
+            params = {"action": "query", "format": "json", "formatversion": "2", "titles": "|".join(chunk),
+                      **IMAGEINFO, "maxlag": "5"}
+            data = self._get(http, params)
+            by_title = {p.get("title"): p for p in (data.get("query") or {}).get("pages") or []}
+            for t in chunk:
+                c = self._candidate(by_title[t], kind, t) if t in by_title else None
+                if c:
+                    out.append(c)
+        return out
+
+    def find_categories(self, http, text: str, limit: int = 10) -> list[str]:
+        """Category titles whose name matches `text` (namespace 14 search), best first. The entry point
+        from a script entity ("Dirksen courthouse", "MD-80 American Airlines") to a curated category."""
+        params = {"action": "query", "format": "json", "formatversion": "2", "list": "search",
+                  "srsearch": text, "srnamespace": "14", "srlimit": str(max(1, min(limit, 50))),
+                  "srprop": "", "maxlag": "5"}
+        data = self._get(http, params)
+        return [r["title"] for r in (data.get("query") or {}).get("search") or [] if r.get("title")]
 
     def browse_category(self, http, category: str, kind: MediaKind = MediaKind.photo, limit: int = 50,
                         depth: int = 0, min_width: int = 0) -> list[SourceCandidate]:

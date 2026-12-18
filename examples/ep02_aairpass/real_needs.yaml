@@ -1,0 +1,82 @@
+# Real-photo needs for ep02 beyond visuals.md, plus the hand-picked set ("pins") used as the
+# acceptance reference for studio.sourcing.real_library. An entry whose id matches a visuals.md beat
+# only adds pins to that need. Run without pins: --no-pins.
+- id: P01
+  pins: ["loc:2011630452"]
+- id: P05
+  pins: ["wikimedia:File:Robert L. Crandall 01.png"]
+- id: P11
+  max_items: 6
+  pins:
+    - "wikimedia:File:N844AA American AL Boeing 727 St Louis 7th October 1981.jpg"
+    - "wikimedia:File:Boeing 727 - 223 (unidentified) American Airlines, Pittsburg - USA, August 1990. (5620180356).jpg"
+    - "wikimedia:File:N6837 Boeing 727-223 American Airlines.jpg"
+    - "wikimedia:File:8-10-88 N14056 Phoenix (54415207236).jpg"
+    - "wikimedia:File:12aq - American Airlines Airbus A300-605R, N7083A@MIA,24.01.1998 - Flickr - Aero Icarus.jpg"
+    - "wikimedia:File:American Airlines MD-80 well worn paint on nose. (4904050282).jpg"
+- id: P25
+  pins: ["loc:2021755711"]
+- id: X-777
+  brief: An American Airlines Boeing 777 of the late 1990s-2000s in the polished-metal livery, in flight or at the gate
+  use: prop
+  era: [1999, 2012]
+  entities: ["Boeing 777", "American Airlines", "777"]
+  max_items: 3
+  pins:
+    - "wikimedia:File:American 777 (569193630).jpg"
+    - "wikimedia:File:AA 777 at DFW (2719508104) (3).jpg"
+    - "wikimedia:File:American Airlines.Boeing 777-223ER.LAX.2010.jpg"
+- id: X-CABIN
+  brief: American Airlines first class cabin, seats and suites
+  use: prop
+  entities: ["American Airlines", "first class", "cabin"]
+  pins:
+    - "wikimedia:File:American Airlines Boeing 777-300ER First Class.jpg"
+    - "wikimedia:File:First Class Cabin.jpg"
+- id: X-CLUB
+  brief: American Airlines Admirals Club lounge interior (pass holders got lifetime membership)
+  use: prop
+  entities: ["Admirals Club"]
+  pins:
+    - "wikimedia:File:American Airlines.Admirals Club.2007.jpg"
+    - "wikimedia:File:American Airlines.Admirals Club.2009.jpg"
+- id: X-PASS
+  brief: American Airlines boarding pass or paper ticket, as a prop
+  use: prop
+  entities: ["American Airlines", "boarding pass"]
+  pins:
+    - "wikimedia:File:American Airlines boarding pass.jpg"
+    - "wikimedia:File:Plane ticket.jpg"
+- id: X-CHECKIN
+  brief: American Airlines airport check-in counter, 2000s
+  use: prop
+  era: [2000, 2012]
+  entities: ["American Airlines", "check-in"]
+  max_items: 1
+  pins: ["wikimedia:File:American Airlines.Airport Check-in.SJO.2005.jpg"]
+- id: X-RATES
+  brief: Paul Volcker, Federal Reserve chairman, early 1980s (record interest rates)
+  use: portrait
+  person: Paul Volcker
+  era: [1979, 1987]
+  entities: ["Paul Volcker"]
+  max_items: 1
+  pins: ["loc:2024630612"]
+- id: X-COURTROOM
+  brief: Courtroom interior in the Everett McKinley Dirksen U.S. Courthouse, Chicago
+  use: prop
+  entities: ["Dirksen", "courtroom", "Chicago"]
+  max_items: 1
+  pins: ["loc:2006678355"]
+- id: X-AD
+  brief: American Airlines print advertisement, public domain
+  use: prop
+  entities: ["American Airlines", "advertisement"]
+  max_items: 1
+  pins: ["wikimedia:File:Think of her as your mother.jpg"]
+- id: X-HQ
+  brief: American Airlines headquarters campus or C.R. Smith Museum at Dallas/Fort Worth
+  use: prop
+  entities: ["American Airlines", "C.R. Smith Museum", "Fort Worth"]
+  max_items: 1
+  pins: ["loc:2015630845"]

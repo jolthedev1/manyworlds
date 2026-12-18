@@ -1,0 +1,763 @@
+"""Real-image library for an episode: from a visual-needs brief to licensed, ranked, ledger-ready photos.
+
+    needs (visuals.md table, or a needs YAML) -> plan (entities -> Commons categories, LoC queries)
+    -> search (category browse, LoC) -> heuristic score -> confirm licence -> preview dedupe
+    -> pick per need -> download -> manifest.json, credits_draft.txt, ledger_draft.json,
+       real_sheet.jpg, notes.md (gaps)
+
+The per-beat SourcingAgent (agent.py) fills one beat with the best full-frame shot. This stage works at
+episode level for *real photos used as Stage objects* (portrait_frame, photo_prop, an occasional
+full-bleed backdrop): it builds a small, strong, licence-checked set per visual need, and lists what
+real photos can't supply so plates can be planned. It encodes judgement calls from a hand pull
+(ep02, AAirpass): curated categories beat keyword search; era is read from the date and the
+filename; accidents, memorials, scrapping, logos and duplicate Flickr re-uploads are dropped; one
+picture per photographer per need; small files only ever serve as portraits.
+
+Rights: the licence gate is code, not a model. Commons files must pass confirm_license() (metadata
+cross-checked against the file page's templates); LoC items carry the Library's "no known
+restrictions" advisory (a lead a person double-checks). Anything else never reaches the manifest.
+
+CLI: python -m studio.sourcing.real_library --visuals path/visuals.md [--needs extra.yaml] --out data/epNN_real
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import re
+import time
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from ..schemas.ledger import LedgerEntry, LicenseType
+from .http import HttpError
+from .models import LicenseStatus, MediaKind, SourceCandidate
+
+USES = ("portrait", "prop", "backdrop")
+SUBJECTS = ("terminal", "concourse", "check-in", "ticket counter", "skyline", "courthouse", "courtroom", "lounge",
+            "cabin", "first class", "boarding pass", "ticket", "headquarters", "advertisement", "poster", "brochure")
+MIN_LONG_SIDE = {"backdrop": 1600, "prop": 900, "portrait": 300}
+LICENCE_BONUS = {LicenseType.public_domain: 0.06, LicenseType.cc0: 0.06, LicenseType.cc_by: 0.04,
+                 LicenseType.cc_by_sa: 0.0}
+
+# What a person rejected by eye in the ep02 pull, as rules. Matched on title + category/query.
+REJECT = re.compile(
+    r"\b(scrap(ped|ping)?|broken up|being broken|crash(es|ed)?|accident|incident|wreck|memorial|tribute|"
+    r"flight (11|77|93|175|191|587|1420)|9/11|september 11|hijack|funeral|grave(yard|s)?|boneyard|"
+    r"logo|icon|seal of|coat of arms|map|diagram|chart|graph|screenshot|svg|christmas|livery drawing|"
+    r"model|miniature|toy|die-?cast|seatback|meal|snack|pizza|wine|lavatory|toilet|"
+    r"(under )?construction|demolition|renovation|expansion works?)\b", re.I)
+REJECT_CATEGORY = re.compile(r"\b(flight \d+|accidents?|incidents?|crash|memorial|logos?|people|crews|"
+                             r"centers?|arena|in-flight meals|covid|hotels?|inns?|railway|stations?|car parks?|parking)\b", re.I)
+PERSONISH = re.compile(r"\b(portrait|headshot|with [A-Z][a-z]+ [A-Z][a-z]+|family|wedding|selfie)\b")
+COPY_SUFFIX = re.compile(r"\s*\((\d{1,2})\)(?=\.\w+$)|\s*\(\d{1,2}\)\s*$")
+FLICKR_ID = re.compile(r"\((\d{8,11})\)")
+TYPE_TOKEN = re.compile(r"\b(?:[A-Z]{1,3}-\d{1,3}[A-Z]?|7[0-8]7(?:-\d{3})?|A3\d\d)\b")
+YEAR = re.compile(r"(?<!\d)(18[4-9]\d|19\d\d|20[0-3]\d)(?!\d)")
+DMY = re.compile(r"(?<!\d)\d{1,2}[.\-/]\d{1,2}[.\-/](\d{2}|\d{4})(?!\d)")
+MONTHY = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s?(\d{2})\b", re.I)
+DOC_WORDS = re.compile(r"\b(pdf|page|press release|terms|8-k|h\.15|fred|data|opinion|filing|table|document)\b", re.I)
+SKIP_CELL = re.compile(r"^\s*(—|–|-|none|n/a)(?!\w)", re.I)
+NOISE = re.compile(r"\b(commons|search|cc|by-sa|sa|pd|cc0|loc|gsa|public domain|licen[cs]ed?|optional|check|"
+                   r"same|only|ideally|stage|component)\b", re.I)
+
+
+# ------------------------------------------------------------------ needs
+
+@dataclass
+class Need:
+    id: str
+    brief: str
+    use: str = "prop"
+    beats: list[str] = field(default_factory=list)
+    entities: list[str] = field(default_factory=list)
+    era: tuple[int, int] | None = None
+    categories: list[str] = field(default_factory=list)  # explicit Commons categories (skip discovery)
+    loc_queries: list[str] = field(default_factory=list)
+    person: str | None = None
+    max_items: int = 2
+    optional: bool = False
+    pins: list[str] = field(default_factory=list)  # hand-picked provider keys (wikimedia:File:..., loc:id)
+
+    @property
+    def min_px(self) -> int:
+        return MIN_LONG_SIDE.get(self.use, 1000)
+
+
+def era_of(text: str) -> tuple[int, int] | None:
+    """'1985–2000' -> (1985, 2000); 'late 1980s' -> (1985, 1989); '1980s' -> (1980, 1989); '1981' -> (1981, 1981)."""
+    m = re.search(r"(19\d\d|20\d\d)\s*[–\-to]+\s*(19\d\d|20\d\d)", text)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    m = re.search(r"\b(early|mid|late)?[- ]?(19\d0|20\d0)s\b", text, re.I)
+    if m:
+        d = int(m.group(2))
+        part = (m.group(1) or "").lower()
+        return {"early": (d, d + 4), "mid": (d + 3, d + 7), "late": (d + 5, d + 9)}.get(part, (d, d + 9))
+    m = YEAR.search(text)
+    return (int(m.group(1)), int(m.group(1))) if m else None
+
+
+def entities_of(text: str) -> list[str]:
+    """Proper-noun phrases worth a category lookup: quoted phrases, capitalised runs, type codes (MD-80, 767).
+    Licence and workflow words ("Commons", "CC BY-SA", "Optional") are dropped, as are leading articles and
+    any phrase contained in a longer one ("American" inside "American Airlines")."""
+    text = re.sub(r"\([^)]*\b(cc|commons|e\.g\.)[^)]*\)", " ", text, flags=re.I)  # sourcing asides
+    out: list[str] = re.findall(r'"([^"]{3,60})"', text)
+    word = r"(?:(?:[A-Z]\.){1,3}|[A-Z][\w'\-]*)"  # "U.S.", "C.R.", "L." initials, or a capitalised word
+    for m in re.finditer(rf"{word}(?:\s+(?:{word}|of|de|\d{{1,2}}\b))*", text):
+        phrase = re.sub(r"^(an?|the|ideally)\s+", "", m.group(0).strip(" .,"), flags=re.I)
+        phrase = re.sub(r"\s+(of|de)$", "", phrase)
+        if len(phrase) > 2 and not NOISE.search(phrase):
+            out.append(phrase)
+    out += TYPE_TOKEN.findall(text)
+    res: list[str] = []
+    for e in out:
+        if e.lower() not in {r.lower() for r in res} and (not e.isdigit() or TYPE_TOKEN.fullmatch(e)):
+            res.append(e)
+    return [e for e in res if not any(e != o and re.search(rf"\b{re.escape(e)}\b", o) for o in res)]
+
+
+def use_of(component: str) -> str:
+    c = component.lower()
+    if "portrait_frame" in c:
+        return "portrait"
+    if "full-bleed" in c or "full bleed" in c or "backdrop" in c:
+        return "backdrop"
+    return "prop"
+
+
+def _cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def parse_visuals(md: str) -> tuple[list[Need], list[dict]]:
+    """Needs from a visuals.md per-beat table (columns: Beat | ... | Stage component | Real photo | Plate ...).
+    Returns (photo needs, other rows): documents and plates go to the second list for the gap notes.
+    Rows whose photo cell says 'Same as Pnn' fold into that beat's need."""
+    lines = md.splitlines()
+    head = next((i for i, l in enumerate(lines) if l.startswith("|") and "real photo" in l.lower()), None)
+    if head is None:
+        return [], []
+    cols = [c.lower() for c in _cells(lines[head])]
+    ix = {k: next((i for i, c in enumerate(cols) if k in c), None) for k in ("beat", "component", "real photo", "plate")}
+    needs: dict[str, Need] = {}
+    other: list[dict] = []
+    for line in lines[head + 2:]:
+        if not line.startswith("|"):
+            break
+        cells = _cells(line)
+        get = lambda k: cells[ix[k]] if ix[k] is not None and ix[k] < len(cells) else ""  # noqa: E731
+        beat, comp, photo, plate = get("beat"), get("component"), get("real photo"), get("plate")
+        if plate and not SKIP_CELL.match(plate):
+            other.append({"beat": beat, "kind": "plate", "brief": plate})
+        if not photo or SKIP_CELL.match(photo):
+            continue
+        same = re.match(r"same as (P\d+)", photo, re.I)
+        if same and same.group(1) in needs:
+            needs[same.group(1)].beats.append(beat)
+            continue
+        # a cell may hold a photo brief and a document brief ("... exterior. Opinion PDF page ...")
+        sentences = re.split(r"(?<=[.)])\s+(?=[A-Z])", photo)
+        photo_part = " ".join(s for s in sentences if not DOC_WORDS.search(s) or re.search(r"photo|portrait|exterior|interior|aircraft|terminal|skyline", s, re.I))
+        doc_part = " ".join(s for s in sentences if s not in photo_part)
+        if doc_part.strip():
+            other.append({"beat": beat, "kind": "document", "brief": doc_part.strip()})
+        if not photo_part.strip() or (DOC_WORDS.search(photo_part) and not re.search(
+                r"photo|portrait|exterior|interior|aircraft|terminal|skyline|concourse", photo_part, re.I)):
+            continue
+        use = use_of(comp)
+        if re.search(r"portrait", photo_part, re.I):
+            use = "portrait"
+        person = None
+        if use == "portrait":
+            m = re.search(r"([A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z]+)\s+portrait", photo_part)
+            person = m.group(1) if m else None
+        needs[beat] = Need(id=beat, brief=photo_part.strip(), use=use, beats=[beat], entities=entities_of(photo_part),
+                           era=era_of(photo_part), person=person, optional=bool(re.search(r"^optional|only\*{0,2} if|unlikely", photo_part, re.I)),
+                           max_items=1 if use == "portrait" else 2)
+    return list(needs.values()), other
+
+
+def load_needs(path: Path, base: list[Need] | None = None) -> list[Need]:
+    """Needs from YAML/JSON: a list of {id, brief, use, entities, era: [a, b], categories, loc_queries, person,
+    max_items, optional, pins}. An entry whose id names a need in `base` (e.g. parsed from visuals.md) only
+    updates that need (pins, max_items, era...). Returns base plus the new needs."""
+    text = path.read_text()
+    if path.suffix in (".yaml", ".yml"):
+        import yaml
+        rows = yaml.safe_load(text) or []
+    else:
+        rows = json.loads(text)
+    out = list(base or [])
+    by_id = {n.id: n for n in out}
+    for r in rows:
+        r = dict(r)
+        if r.get("era"):
+            r["era"] = tuple(r["era"])
+        if r["id"] in by_id:
+            for k, v in r.items():
+                setattr(by_id[r["id"]], k, v)
+            continue
+        r.setdefault("beats", [r["id"]])
+        if "entities" not in r:
+            r["entities"] = entities_of(r.get("brief", ""))
+        out.append(Need(**r))
+    return out
+
+
+# ------------------------------------------------------------------ scoring
+
+def year_of(c: SourceCandidate) -> int | None:
+    """Capture year from the date field, else from the title (Aero Icarus style '24.01.1998', '3-31-09', 'Nov92')."""
+    for text in (c.date or "", c.title, c.provider_id):
+        m = YEAR.search(text)
+        if m:
+            return int(m.group(1))
+        m = DMY.search(text) or MONTHY.search(text)
+        if m:
+            y = int(m.group(1))
+            return y if y > 1900 else (1900 + y if y > 30 else 2000 + y)
+    return None
+
+
+def stem(c: SourceCandidate) -> str:
+    """Duplicate key: Flickr re-uploads share the photo id; '(2)', '(3)' copies share the rest of the name."""
+    m = FLICKR_ID.search(c.provider_id)
+    if m:
+        return "flickr:" + m.group(1)
+    name = COPY_SUFFIX.sub("", c.provider_id.removeprefix("File:"))
+    return re.sub(r"\W+", " ", name.lower()).strip()
+
+
+def _tokens(s: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)?", s.lower()) if len(w) > 1}
+
+
+def _singular(w: str) -> str:
+    if w.endswith(("sses", "shes", "ches", "xes")):
+        return w[:-2]
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    return w[:-1] if w.endswith("s") and not w.endswith("ss") and len(w) > 3 else w
+
+
+def relevance(c: SourceCandidate, need: Need) -> float:
+    """Share of the need's entity tokens found in the title, categories or the category it came from."""
+    want = set().union(*(_tokens(e) for e in need.entities)) if need.entities else _tokens(need.brief)
+    want |= set().union(*(_tokens(w) for w in SUBJECTS + ("interior", "exterior") if w in need.brief.lower()))
+    want -= {"the", "of", "and", "or", "in", "us", "u.s"}
+    if not want:
+        return 0.5
+    have = {_singular(w) for w in _tokens(" ".join([c.title, c.provider_id, c.query, " ".join(c.tags)]))}
+    want = {_singular(w) for w in want}
+    return min(1.0, len(want & have) / max(1, min(len(want), 4)))
+
+
+def reject_reason(c: SourceCandidate, need: Need) -> str | None:
+    if c.license_type is None or c.license_status == LicenseStatus.unconfirmed:
+        return "licence not PD/CC0/CC BY/CC BY-SA"
+    text = " ".join([c.title, c.provider_id])
+    m = REJECT.search(text)
+    if m and not re.search(re.escape(m.group(0).split()[-1].lower()), need.brief.lower()):
+        return f"subject: {m.group(0).lower()}"
+    if (c.extra or {}).get("mime") in ("image/svg+xml", "image/gif", "image/tiff") and c.provider == "wikimedia":
+        return "not a photo file"
+    long_side = max(c.width or 0, c.height or 0)
+    if long_side and long_side < need.min_px:
+        return f"too small ({long_side}px < {need.min_px})"
+    if need.use != "portrait" and PERSONISH.search(text):
+        return "people photo for a non-person need"
+    if need.use == "backdrop" and c.width and c.height and c.width / c.height < 1.3:
+        return "not landscape (backdrop)"
+    if need.person and not all(t in _tokens(text + " " + c.query) for t in _tokens(need.person.split()[-1])):
+        return "does not name the person"
+    y = year_of(c)
+    if need.era and y and not (need.era[0] - 5 <= y <= need.era[1] + 5):
+        return f"wrong era ({y} vs {need.era[0]}-{need.era[1]})"
+    return None
+
+
+def score(c: SourceCandidate, need: Need) -> float:
+    long_side = max(c.width or 0, c.height or 0)
+    res = min(1.0, long_side / max(need.min_px * 2, 1)) if long_side else 0.3
+    y = year_of(c)
+    if need.era:
+        era = 1.0 if y and need.era[0] <= y <= need.era[1] else (0.5 if y is None else 0.25)
+    else:
+        era = 0.6
+    aspect = 1.0
+    if c.width and c.height and need.use in ("backdrop", "prop"):
+        r = c.width / c.height
+        aspect = 1.0 if 1.3 <= r <= 2.0 else (0.75 if r >= 1.0 else 0.45)
+    if need.use == "portrait" and c.width and c.height:
+        aspect = 1.0 if c.height >= c.width * 0.9 else 0.6
+    src = 0.1 if c.provider == "loc" and need.era and need.era[1] < 2000 else 0.0
+    return round(0.35 * relevance(c, need) + 0.25 * era + 0.2 * res + 0.15 * aspect
+                 + LICENCE_BONUS.get(c.license_type, 0) + src, 4)
+
+
+# ------------------------------------------------------------------ the stage
+
+@dataclass
+class Pick:
+    need: str
+    beats: list[str]
+    use: str
+    score: float
+    candidate: SourceCandidate
+    why: str
+    file: str | None = None
+    size: tuple[int, int] | None = None
+
+
+@dataclass
+class StageReport:
+    picks: list[Pick] = field(default_factory=list)
+    gaps: list[dict] = field(default_factory=list)
+    rejected: dict[str, int] = field(default_factory=dict)
+    errors: list[str] = field(default_factory=list)
+    considered: int = 0
+
+
+class RealLibraryStage:
+    """Callable stage. `sources` maps provider name -> adapter (wikimedia, loc). `vision`, if given, is
+    called as vision(need, [(candidate, preview_path)]) -> {key: 0..1} and blended into the score."""
+
+    def __init__(self, http, sources: dict, *, workdir: Path, per_category: int = 80, category_budget: int = 6,
+                 confirm_top: int = 5, vision=None, sleep=time.sleep, log=print, download_gap: float = 4.0,
+                 retry_wait: float = 620.0):
+        self.download_gap, self.retry_wait = download_gap, retry_wait
+        self.http, self.sources, self.workdir = http, sources, Path(workdir)
+        self.per_category, self.category_budget, self.confirm_top = per_category, category_budget, confirm_top
+        self.vision, self.sleep, self.log = vision, sleep, log
+        self.workdir.mkdir(parents=True, exist_ok=True)
+        (self.workdir / ".previews").mkdir(exist_ok=True)
+
+    # ---- plan
+    def plan(self, need: Need) -> dict:
+        """Commons categories to browse and LoC queries to run, for one need."""
+        wm = self.sources.get("wikimedia")
+        cats = list(need.categories)
+        if wm and not cats:
+            phrases = self._phrases(need)
+            found: list[str] = []
+            for p in phrases[:4]:
+                try:
+                    found += wm.find_categories(self.http, p, limit=10)
+                except HttpError as e:
+                    self.log(f"  [{need.id}] category search failed: {e}")
+            cats = self._rank_categories(found, need)[: self.category_budget]
+        loc = list(need.loc_queries) or ([self._phrases(need)[0]] if self._phrases(need) else [])
+        return {"categories": cats, "loc": loc[:2]}
+
+    def _phrases(self, need: Need) -> list[str]:
+        ents = [e for e in need.entities if not TYPE_TOKEN.fullmatch(e)]
+        types = [e for e in need.entities if TYPE_TOKEN.fullmatch(e)]
+        if need.person:
+            return [need.person]
+        org = next((e for e in ents if re.search(r"airlines?|corporation|bank|inc\b", e, re.I)), None)
+        subj = next((w for w in SUBJECTS if w in need.brief.lower()), None)
+        places = [e for e in ents if e != org]
+        out = [f"{t} {org}" for t in types if org]
+        out += [f"{e} {subj}" for e in places if subj and subj not in e.lower()] + places
+        out += [f"{org} {subj}" if subj else org] if org else []
+        return out or [need.brief[:60]]
+
+    def _rank_categories(self, titles: list[str], need: Need) -> list[str]:
+        """Order found categories by fit: share of the category name the need explains, share of the need it
+        covers, and a bonus for naming the brief's subject (skyline, terminal...). Accident, logo, people
+        and venue categories are dropped (people are kept for a person need)."""
+        def toks(t: str) -> set[str]:
+            return {_singular(w) for w in _tokens(t)} - {"category"}
+        want = set().union(*(toks(e) for e in need.entities)) if need.entities else toks(need.brief)
+        subj = next((w for w in SUBJECTS if w in need.brief.lower()), None)
+        if subj:
+            want |= toks(subj)
+        scored: dict[str, tuple] = {}
+        for t in titles:
+            if REJECT_CATEGORY.search(t) and not (need.person and "people" not in t.lower()):
+                continue
+            ct = toks(t) - {"of", "the", "and", "in", "at", "de", "by"}
+            hit = ct & want
+            has_subj = bool(subj and toks(subj) <= ct)
+            # keep: names the subject, or is fully explained by the need, or matches two need terms
+            ent_only = want - (toks(subj) if subj else set())
+            if not hit or (ent_only and not hit & ent_only) or not (has_subj or hit == ct or len(hit) >= 2):
+                continue
+            scored[t] = (has_subj, len(hit), len(hit) / max(1, len(ct)))
+        return [t for t, _ in sorted(scored.items(), key=lambda kv: kv[1], reverse=True)]
+
+    # ---- search
+    def gather(self, need: Need, plan: dict, report: StageReport) -> list[SourceCandidate]:
+        out: list[SourceCandidate] = []
+        wm, loc = self.sources.get("wikimedia"), self.sources.get("loc")
+        for cat in plan["categories"]:
+            if not wm:
+                break
+            try:
+                out += wm.browse_category(self.http, cat, MediaKind.photo, limit=self.per_category, depth=1,
+                                          min_width=0)
+            except HttpError as e:
+                report.errors.append(f"{need.id}: {cat}: {e}")
+        for q in plan["loc"]:
+            if not loc:
+                break
+            try:
+                out += loc.search(self.http, q, MediaKind.photo, limit=25)
+            except HttpError as e:
+                report.errors.append(f"{need.id}: loc '{q}': {e}")
+        return out
+
+    # ---- choose
+    def choose(self, need: Need, cands: list[SourceCandidate], report: StageReport, taken: set[str],
+               pinned: bool = False) -> list[Pick]:
+        ok: list[tuple[float, SourceCandidate]] = []
+        seen: set[str] = set()
+        for c in cands:
+            k = stem(c)
+            if k in seen or c.key in taken or k in taken:
+                continue
+            seen.add(k)
+            why = reject_reason(c, need)
+            if why and pinned and not why.startswith("licence"):
+                why = None  # a person picked it: only the licence gate applies
+            if why:
+                bucket = why.split(" (")[0]
+                report.rejected[bucket] = report.rejected.get(bucket, 0) + 1
+                continue
+            ok.append((score(c, need), c))
+        ok.sort(key=lambda t: -t[0])
+        report.considered += len(seen)
+        shortlist = ok if pinned else ok[: max(self.confirm_top, need.max_items * 3)]
+        if self.vision and shortlist:
+            prev = [(c, self._preview(c)) for _, c in shortlist]
+            try:
+                v = self.vision(need, [(c, p) for c, p in prev if p])
+                shortlist = sorted(((0.6 * s + 0.4 * v.get(c.key, 0.5), c) for s, c in shortlist), key=lambda t: -t[0])
+            except Exception as e:  # noqa: BLE001 - vision is advisory
+                report.errors.append(f"{need.id}: vision ranking skipped: {e}")
+        picks: list[Pick] = []
+        authors: set[str] = set()
+        hashes: list[str] = []
+        for s, c in shortlist:
+            if len(picks) >= need.max_items:
+                break
+            who = (c.creator or "").lower()
+            if who and who in authors and c.provider == "wikimedia" and not pinned:
+                continue  # one picture per photographer per need: variety
+            confirmed = self._confirm(c, report)
+            if confirmed is None:
+                continue
+            h = self._dhash(confirmed)
+            if h and any(_hamming(h, o) <= 6 for o in hashes):
+                report.rejected["near-duplicate"] = report.rejected.get("near-duplicate", 0) + 1
+                continue
+            hashes.append(h) if h else None
+            authors.add(who)
+            taken.update({c.key, stem(c)})
+            picks.append(Pick(need=need.id, beats=need.beats, use=need.use, score=s, candidate=confirmed,
+                              why=f"rel {relevance(c, need):.2f}, year {year_of(c) or '?'}, "
+                                  f"{max(c.width or 0, c.height or 0)}px, {c.license_name}"))
+        return picks
+
+    def _confirm(self, c: SourceCandidate, report: StageReport) -> SourceCandidate | None:
+        src = self.sources.get(c.provider)
+        try:
+            c2 = src.confirm_license(self.http, c) if src else c
+        except HttpError as e:
+            report.errors.append(f"confirm {c.key}: {e}")
+            return None
+        if c2.license_type is None or c2.license_status == LicenseStatus.unconfirmed:
+            report.rejected["licence not confirmed on file page"] = report.rejected.get("licence not confirmed on file page", 0) + 1
+            return None
+        return c2
+
+    def _preview(self, c: SourceCandidate) -> Path | None:
+        if not c.preview_url:
+            return None
+        p = self.workdir / ".previews" / (hashlib.sha1(c.preview_url.encode()).hexdigest()[:16] + ".jpg")
+        if not p.exists():
+            try:
+                p.write_bytes(self.http.get_bytes(c.preview_url, max_bytes=15_000_000))
+            except HttpError:
+                return None
+        return p
+
+    def _dhash(self, c: SourceCandidate) -> str | None:
+        p = self._preview(c)
+        if not p:
+            return None
+        try:
+            im = Image.open(p).convert("L").resize((9, 8))
+        except Exception:  # noqa: BLE001
+            return None
+        px = list(im.tobytes())
+        bits = "".join("1" if px[r * 9 + i + 1] > px[r * 9 + i] else "0" for r in range(8) for i in range(8))
+        return f"{int(bits, 2):016x}"
+
+    # ---- fetch
+    def download(self, pick: Pick, n: int) -> None:
+        from .sources.wikimedia import bucket_url
+        c = pick.candidate
+        url, width = c.download_url, c.width
+        if c.provider == "wikimedia":
+            url, width = bucket_url(c.download_url, c.width, (c.extra or {}).get("mime"))
+        data = self.http.get_bytes(url, max_bytes=80_000_000)
+        im = Image.open(io.BytesIO(data))
+        im = im.convert("RGB")
+        if max(im.size) > 3200:
+            im.thumbnail((3200, 3200))
+        name = self._name(pick, n)
+        im.save(self.workdir / name, quality=92)
+        pick.file, pick.size = name, im.size
+
+    def _name(self, pick: Pick, n: int) -> str:
+        c = pick.candidate
+        slug = re.sub(r"[^a-z0-9]+", "_", (c.title or c.provider_id).lower()).strip("_")[:48]
+        return f"{n:02d}_{pick.need.lower()}_{slug}.jpg"
+
+    def _have(self, pick: Pick, n: int) -> bool:
+        """A file from an earlier run of the same pick (any number prefix) is renamed into place, not refetched."""
+        want = self._name(pick, n)
+        old = [p for p in self.workdir.glob("*_" + want.split("_", 1)[1])]
+        if not old:
+            return False
+        if old[0].name != want:
+            old[0].rename(self.workdir / want)
+        with Image.open(self.workdir / want) as im:
+            pick.file, pick.size = want, im.size
+        return True
+
+    def fetch_all(self, picks: list[Pick], report: StageReport) -> None:
+        """Download picks one at a time, spaced. upload.wikimedia.org answers a busy shared egress with a
+        robot-policy 429 and a 600-second penalty, thumbnails included: the failed ones get one more pass
+        after the penalty has run out, instead of failing the episode."""
+        todo = list(enumerate(picks, 1))
+        for attempt in range(2):
+            failed = []
+            for n, p in todo:
+                if self._have(p, n):
+                    continue
+                try:
+                    self.download(p, n)
+                    self.sleep(self.download_gap if p.candidate.provider == "wikimedia" else 0.5)
+                except (HttpError, OSError) as e:
+                    failed.append((n, p, e))
+            if not failed or attempt == 1 or not any("429" in str(e) or "wait" in str(e) for _, _, e in failed):
+                report.errors += [f"download {p.candidate.key}: {e}" for _, p, e in failed]
+                break
+            self.log(f"  {len(failed)} downloads throttled; retrying after {self.retry_wait:.0f}s")
+            self.sleep(self.retry_wait)
+            todo = [(n, p) for n, p, _ in failed]
+        self.upgrade(picks, report)
+
+    def upgrade(self, picks: list[Pick], report: StageReport) -> None:
+        """Last, and only once per file: a Commons file the thumbnail tier shrank by more than a quarter (a
+        917px boarding pass served at 500px) is fetched as the original. Originals can draw the 600 s
+        robot-policy penalty, so this runs after every other download and stops at the first refusal; the
+        thumbnail copy stays in place when it does."""
+        for p in picks:
+            c = p.candidate
+            if c.provider != "wikimedia" or not p.file or not p.size or not c.width or not c.download_url:
+                continue
+            if p.size[0] >= 0.75 * c.width or c.width > 1920 or "/thumb/" in c.download_url:
+                continue
+            try:
+                data = self.http.get_bytes(c.download_url, max_bytes=40_000_000)
+                im = Image.open(io.BytesIO(data)).convert("RGB")
+            except (HttpError, OSError) as e:
+                report.errors.append(f"original of {c.key} refused, kept the {p.size[0]}px rendition: {e}")
+                return
+            im.save(self.workdir / p.file, quality=92)
+            p.size = im.size
+            self.sleep(self.download_gap)
+
+    # ---- run
+    def run(self, needs: list[Need], other: list[dict] | None = None, *, video_id: str = "", download: bool = True,
+            use_pins: bool = True) -> StageReport:
+        report = StageReport()
+        taken: set[str] = set()
+        for need in needs:
+            self.log(f"[{need.id}] {need.use}: {need.brief[:80]}")
+            pinned = bool(use_pins and need.pins)
+            if pinned:
+                cands = self._pinned(need, report)
+            else:
+                plan = self.plan(need)
+                self.log(f"  plan: {plan}")
+                cands = self.gather(need, plan, report)
+            picks = self.choose(need, cands, report, taken, pinned=pinned)
+            if not picks:
+                report.gaps.append({"need": need.id, "beats": need.beats, "kind": "photo", "brief": need.brief,
+                                    "why": "no licensed real photo passed the gate" + (" (optional)" if need.optional else "")})
+            report.picks += picks
+        for row in other or []:
+            report.gaps.append({"need": row["beat"], "beats": [row["beat"]], "kind": row["kind"], "brief": row["brief"],
+                                "why": "plate (generated)" if row["kind"] == "plate" else "document thumb: source separately"})
+        if download:
+            self.fetch_all(report.picks, report)
+        return report
+
+    def _pinned(self, need: Need, report: StageReport) -> list[SourceCandidate]:
+        out = []
+        for key in need.pins:
+            prov, _, ident = key.partition(":")
+            try:
+                if prov == "wikimedia":
+                    out += self.sources["wikimedia"].file_candidates(self.http, [ident])
+                elif prov == "loc":
+                    c = self.sources["loc"].item(self.http, ident)
+                    out += [c] if c else []
+            except HttpError as e:
+                report.errors.append(f"pin {key}: {e}")
+        return out
+
+
+def _hamming(a: str, b: str) -> int:
+    return bin(int(a, 16) ^ int(b, 16)).count("1")
+
+
+# ------------------------------------------------------------------ outputs
+
+def ledger_entries(report: StageReport, video_id: str) -> list[LedgerEntry]:
+    out = []
+    for i, p in enumerate(r for r in report.picks if r.file):
+        c = p.candidate
+        out.append(LedgerEntry(
+            id=f"{video_id}-real-{i + 1:02d}", video_id=video_id, beat_id=p.beats[0] if p.beats else None,
+            asset_uri=p.file, source_url=c.page_url, source_name=c.provider, license_type=c.license_type,
+            license_detail=c.license_name, attribution_text=c.attribution_text or f"{c.title} ({c.provider})",
+            verified=c.license_status == LicenseStatus.confirmed, provider=c.provider, provider_asset_id=c.provider_id,
+            creator=c.creator, license_url=c.license_url, terms_url=c.terms_url, license_status=c.license_status.value,
+            restrictions=c.restrictions + (["share-alike: keep overlays as separate layers"]
+                                           if c.license_type == LicenseType.cc_by_sa else []),
+            retrieved_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            review_note=None if c.license_status == LicenseStatus.confirmed else c.license_note))
+    return out
+
+
+def manifest(report: StageReport) -> list[dict]:
+    rows = []
+    for p in report.picks:
+        if not p.file:
+            continue
+        c = p.candidate
+        rows.append({"file": p.file, "need": p.need, "beats": p.beats, "suggested_use": p.use,
+                     "source_url": c.page_url, "download_url": c.download_url, "title": c.title,
+                     "author": c.creator, "license": c.license_name, "license_type": c.license_type.value,
+                     "license_url": c.license_url, "license_status": c.license_status.value,
+                     "license_note": c.license_note, "attribution": c.attribution_text,
+                     "resolution": list(p.size) if p.size else [c.width, c.height],
+                     "source_resolution": [c.width, c.height], "date": c.date, "year": year_of(c),
+                     "tags": c.tags[:12], "score": p.score, "why": p.why, "provider": c.provider,
+                     "provider_id": c.provider_id})
+    return rows
+
+
+def credits(rows: list[dict]) -> str:
+    lines = ["Image credits (draft; check each against its source page before publishing)", ""]
+    for r in rows:
+        lic = r["license"] + (f" ({r['license_url']})" if r.get("license_url") else "")
+        lines.append(f"- \"{r['title']}\" by {r.get('author') or 'unknown'}, {lic}. Source: {r['source_url']}")
+    return "\n".join(lines) + "\n"
+
+
+def contact_sheet(root: Path, rows: list[dict], out: Path, title: str = "") -> None:
+    W, H, cols = 420, 330, 5
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 13)
+        bold = ImageFont.truetype("DejaVuSans-Bold.ttf", 14)
+    except OSError:
+        font = bold = ImageFont.load_default()
+    n = max(1, len(rows))
+    sheet = Image.new("RGB", (cols * W, 40 + ((n + cols - 1) // cols) * H), "#f4efe6")
+    d = ImageDraw.Draw(sheet)
+    d.text((12, 10), title, fill="black", font=bold)
+    for i, r in enumerate(rows):
+        x, y = (i % cols) * W, 40 + (i // cols) * H
+        try:
+            im = Image.open(root / r["file"]).convert("RGB")
+            im.thumbnail((W - 16, H - 74))
+            sheet.paste(im, (x + (W - im.width) // 2, y + 6))
+        except OSError:
+            pass
+        res = "x".join(str(v) for v in r["resolution"])
+        d.text((x + 8, y + H - 64), f"{r['file'][:44]}", fill="black", font=bold)
+        d.text((x + 8, y + H - 46), f"{r['need']} · {r['suggested_use']} · {res} · {r.get('year') or '?'}", fill="black", font=font)
+        d.text((x + 8, y + H - 30), f"{r['license'][:20]} · {(r.get('author') or '?')[:30]}", fill="#333", font=font)
+    sheet.save(out, quality=88)
+
+
+def notes(report: StageReport, rows: list[dict]) -> str:
+    out = ["# Real-image library: notes", "",
+           f"{len(rows)} items picked from {report.considered} distinct candidates.", "",
+           "## Gaps (need illustration plates or separate sourcing)", ""]
+    for g in report.gaps:
+        out.append(f"- **{g['need']}** ({g['kind']}): {g['brief']} *({g['why']})*")
+    out += ["", "## Rejections by reason", ""]
+    out += [f"- {k}: {v}" for k, v in sorted(report.rejected.items(), key=lambda kv: -kv[1])]
+    if report.errors:
+        out += ["", "## Errors (throttling and similar)", ""] + [f"- {e}" for e in report.errors[:40]]
+    share_alike = [r["file"] for r in rows if r["license_type"] == "cc_by_sa"]
+    if share_alike:
+        out += ["", "## Share-alike files (credit + licence link; keep overlays as separate layers)", ""]
+        out += [f"- {f}" for f in share_alike]
+    return "\n".join(out) + "\n"
+
+
+def write_outputs(report: StageReport, root: Path, video_id: str, title: str = "") -> list[dict]:
+    rows = manifest(report)
+    keep = {r["file"] for r in rows}
+    for f in root.glob("[0-9][0-9]_*.jpg"):  # picks of an earlier run that this run did not make
+        if f.name not in keep:
+            (root / ".stale").mkdir(exist_ok=True)
+            f.replace(root / ".stale" / f.name)
+    (root / "manifest.json").write_text(json.dumps(rows, indent=2))
+    (root / "credits_draft.txt").write_text(credits(rows))
+    (root / "ledger_draft.json").write_text(json.dumps([e.model_dump(mode="json") for e in ledger_entries(report, video_id)], indent=2))
+    (root / "notes.md").write_text(notes(report, rows))
+    contact_sheet(root, rows, root / "real_sheet.jpg", title or f"{video_id}: real-image library ({len(rows)})")
+    return rows
+
+
+def compare(picked: list[dict], reference: list[str]) -> dict:
+    """Acceptance: how many reference (hand-picked) provider keys the stage also picked, and per need."""
+    got = {f"{r['provider']}:{r['provider_id']}" for r in picked}
+    hit = [k for k in reference if k in got]
+    return {"reference": len(reference), "matched": len(hit), "recall": round(len(hit) / max(1, len(reference)), 3),
+            "missed": [k for k in reference if k not in got]}
+
+
+def main(argv=None) -> None:
+    from .http import http_from_env
+    from .sources.loc import LibraryOfCongressSource
+    from .sources.wikimedia import WikimediaSource
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--visuals", type=Path, help="visuals.md with a per-beat 'Real photo' column")
+    ap.add_argument("--needs", type=Path, help="extra needs (YAML/JSON)")
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--video-id", default="")
+    ap.add_argument("--no-pins", action="store_true", help="ignore hand-picked pins (acceptance run)")
+    ap.add_argument("--no-download", action="store_true")
+    ap.add_argument("--only", nargs="*", help="need ids to run")
+    a = ap.parse_args(argv)
+    needs, other = parse_visuals(a.visuals.read_text()) if a.visuals else ([], [])
+    if a.needs:
+        needs = load_needs(a.needs, needs)
+    if a.only:
+        needs = [n for n in needs if n.id in a.only]
+    stage = RealLibraryStage(http_from_env(), {"wikimedia": WikimediaSource(), "loc": LibraryOfCongressSource()},
+                             workdir=a.out)
+    report = stage.run(needs, other, video_id=a.video_id, download=not a.no_download, use_pins=not a.no_pins)
+    rows = write_outputs(report, a.out, a.video_id or a.out.name)
+    print(f"{len(rows)} items, {len(report.gaps)} gaps, {len(report.errors)} errors -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()
