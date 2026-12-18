@@ -525,9 +525,7 @@ class OpenRouterLLM:
                                               provider="openrouter", attempts=attempt) from e
             else:
                 err = resp.get("error") if isinstance(resp.get("error"), dict) else {}
-                code = err.get("code")
-                if code == 402 and _credit_message(str(err.get("message"))):  # unmistakably credit: no retry
-                    raise self._gave_up(402, attempt, str(err.get("message")))
+                code = err.get("code")  # 402 too is retried: OpenRouter says "insufficient credits" for a burst
                 if code not in self.TRANSIENT:
                     return resp
                 if pause is None:
@@ -538,9 +536,9 @@ class OpenRouterLLM:
     @staticmethod
     def _gave_up(code: int, attempts: int, detail: str) -> RuntimeError:
         if code == 402:
-            return ProviderCreditExhausted(f"OpenRouter: credit exhausted (HTTP 402 after {attempts} attempts): "
-                                           f"{detail[:200]}")
-        return ProviderUnavailable(f"OpenRouter HTTP {code} after {attempts} attempts: {detail[:200]}",
+            return ProviderCreditExhausted(f"OpenRouter error: credit exhausted (HTTP 402 after {attempts} "
+                                           f"attempts): {detail[:200]}")
+        return ProviderUnavailable(f"OpenRouter error: HTTP {code} after {attempts} attempts: {detail[:200]}",
                                    provider="openrouter", status=code, attempts=attempts)
 
     @staticmethod
