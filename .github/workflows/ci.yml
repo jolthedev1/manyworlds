@@ -84,7 +84,8 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng poppler-utils
-      - run: python -m pip install -e ".[dev]"
+      # fish: the hosted-voice tests check request shapes against a fake client (no key, no call)
+      - run: python -m pip install -e ".[dev,fish]"
       - name: pytest (render, model and e2e markers deselected; see pyproject)
         env:
           # offline by construction: anything that tries the network through urllib/requests meets a dead proxy
