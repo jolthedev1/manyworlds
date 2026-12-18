@@ -22,7 +22,7 @@ from pathlib import Path
 
 from .contract import brief_block, contract_for
 from .schemas import CRITERIA, GoDecision, IdeationResult, PackagedAngle, Ranked
-from .signals import Context, score, total
+from .signals import Context, total
 from .tournament import HeuristicJudge, Judge, run_tournament
 
 MIN_FACTS = 3

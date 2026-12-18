@@ -236,6 +236,19 @@ def test_generate_and_clean():
     assert clean([]) == []
 
 
+def test_coverage_from_saturation_feeds_novelty():
+    from studio.ideation.generate import coverage_from_saturation
+    from studio.script_engine.angle import ExistingWork, Saturation
+    sat = Saturation(works=[ExistingWork(title="The Vacuum That Gave Away Flights", outlet="x", kind="youtube",
+                                         url="u", views="1M", story="Hoover's free flights fiasco")],
+                     default_story="a promotion that backfired", saturated=True, gaps=[])
+    cov = coverage_from_saturation(sat)
+    assert "The Vacuum That Gave Away Flights" in cov and "a promotion that backfired" in cov
+    copy = pkg("The Vacuum That Gave Away Free Flights", "Hoover gave away flights.")
+    assert S.score(copy, S.Context(topic="t", facts=FACTS, coverage=cov)).scores["novelty"] < \
+        S.score(copy, S.Context(topic="t", facts=FACTS)).scores["novelty"] - 0.2
+
+
 def test_from_concepts():
     c = PackagingConcept(idea_id="i", title="T", thumbnail_concept="img", thumbnail_text="TXT", promise="p")
     p = from_concepts([c])[0]

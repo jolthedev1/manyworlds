@@ -241,7 +241,7 @@ def run_tournament(cands: list[PackagedAngle], judge: Judge, ctx: Context, *, rr
                 verdicts = list(ex.map(lambda p: judge.compare(cands[p[0]], cands[p[1]], ctx), prs))
         else:
             verdicts = [judge.compare(cands[i], cands[j], ctx) for i, j in prs]
-        for (i, j), v in zip(prs, verdicts):
+        for (i, j), v in zip(prs, verdicts, strict=True):
             s = 1.0 if v.winner == "A" else 0.0 if v.winner == "B" else 0.5
             games.append((i, j, s))
             played.add((min(i, j), max(i, j)))

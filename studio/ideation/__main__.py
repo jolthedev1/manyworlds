@@ -3,6 +3,7 @@
     python -m studio.ideation run --topic "..." --facts facts.json --out DIR                    # offline ranker, $0
     python -m studio.ideation run --topic "..." --facts facts.json --out DIR --ranker paid --max-usd 0.30
     python -m studio.ideation run ... --candidates cands.json      # rank given packages instead of generating
+    python -m studio.ideation run ... --coverage runs/x/angle.json # novelty also against a saturation search
     python -m studio.ideation research --topic "..." --out facts.json --max-usd 0.10           # web-search facts
     python -m studio.ideation record-gold --ranker free|paid --max-usd 0.20                    # eval cassettes
 
@@ -91,7 +92,16 @@ def cmd_run(a) -> int:
         cands = clean(CandidateSet.model_validate_json(Path(a.candidates).read_text()).candidates)
     elif llm is None:
         raise SystemExit("no --candidates and no budget to generate them (--max-usd)")
-    res = run(a.topic, facts, a.out, llm=llm, judge=judge, n=a.n, cands=cands, gen_model=a.gen_model,
+    coverage = []
+    if a.coverage:
+        d = json.loads(Path(a.coverage).read_text())
+        if isinstance(d, dict) and "saturation" in d:   # script_engine's angle.json (its saturation search)
+            from ..script_engine.angle import Saturation
+            from .generate import coverage_from_saturation
+            coverage = coverage_from_saturation(Saturation.model_validate(d["saturation"]))
+        else:
+            coverage = [str(x) for x in d]
+    res = run(a.topic, facts, a.out, llm=llm, judge=judge, n=a.n, cands=cands, gen_model=a.gen_model, coverage=coverage,
               top_k=a.top_k, ranker=a.ranker, workers=a.workers)
     if llm is not None:
         res.usd = round(llm.spent(), 4)
@@ -140,6 +150,8 @@ def main(argv=None) -> int:
     r.add_argument("--facts", type=Path)
     r.add_argument("--out", type=Path, required=True)
     r.add_argument("--candidates", type=Path, help="a CandidateSet JSON to rank instead of generating")
+    r.add_argument("--coverage", type=Path, help="what is already told: a JSON list of titles/framings, or the "
+                   "angle stage's angle.json (its saturation search)")
     r.add_argument("--ranker", choices=("offline", "free", "paid"), default="offline")
     r.add_argument("--judge-model", help="override the ranker's model")
     r.add_argument("--gen-model", default=GEN_MODEL)

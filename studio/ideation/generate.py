@@ -91,3 +91,13 @@ def from_concepts(concepts) -> list[PackagedAngle]:
     return [PackagedAngle(id=f"C{i + 1}", promise=c.promise, title=c.title,
                           thumbnail=Thumbnail(image=c.thumbnail_concept, text=c.thumbnail_text),
                           click_reason=c.serves_emotional_promise) for i, c in enumerate(concepts)]
+
+
+def coverage_from_saturation(sat) -> list[str]:
+    """script_engine.angle.Saturation (what a web search found already told) -> Context.coverage: each existing
+    work's title and framing, plus the default story. This is the novelty criterion's live data when the angle
+    stage's saturation search has run; without it, novelty uses the hand-written corpus only."""
+    out = [x for w in getattr(sat, "works", []) for x in (w.title, w.story) if x]
+    if getattr(sat, "default_story", ""):
+        out += [s.strip() for s in sat.default_story.split(" / ") if s.strip()]
+    return out
