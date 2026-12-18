@@ -275,6 +275,9 @@ class ScriptStage:
         self.out = Path(out)
         self.cfg = cfg or ScriptConfig()
         self.ck = Checkpoint(self.out, "script")
+        # the steps that write from the brief (beats, drafts, revisions, blind tests, rubric repair); a send-back's
+        # notes key them apart (run(notes=...)), so a rerun with notes writes again instead of replaying the old draft
+        self.ckd = self.ck
         self.craft = load_craft()
         self.netlog = netlog or NetLog(self.out / "network.json")
         self._fetch = fetch  # injectable page fetcher (tests)
@@ -488,7 +491,7 @@ Lay out the question ladder (central question by ~0:45, a second question with t
 midpoint flip around 55%, the payoff), and name where the script will say aloud that the evidence is thin.
 The angle is how we tell it; the topic's core questions are what the viewer clicked for: every one of them
 is answered by a beat that lists it in `answers` and uses a fact that answers it.{missing}""")
-        bs = self.ck.step(name, BeatSheet, run)
+        bs = self.ckd.step(name, BeatSheet, run)
         self.ck.write("beats.md", beats_md(bs))
         return bs
 
@@ -511,7 +514,7 @@ FACTS FILE
 
 Write the full narration now, one paragraph per beat. Answer every core question of the topic plainly, each in
 one paragraph, with its fact.""")
-        d = self.ck.step("05_draft_d1", Draft, run)
+        d = self.ckd.step("05_draft_d1", Draft, run)
         self.ck.write("drafts/d1.txt", d.script)
         return d.script.strip()
 
@@ -574,7 +577,7 @@ one paragraph, with its fact.""")
                 if "error" in r:
                     res[i] = one((r["judge"], r["order"] == "new first"))
             return ABRun(tag=tag, new_words=len(new.split()), old_words=len(old.split()), verdicts=res, tally=tally(res))
-        r = self.ck.step(f"ab_{tag}", ABRun, run)
+        r = self.ckd.step(f"ab_{tag}", ABRun, run)
         (self.out / "ab_runs").mkdir(exist_ok=True)
         (self.out / "ab_runs" / f"{tag}.json").write_text(r.model_dump_json(indent=1))
         return r
@@ -609,7 +612,7 @@ Revise the draft to win the next blind test. Act on what the judges VALUE (hook,
 keep-watching, trust, takeaway), not on every complaint: a judge who calls the named concept or an honesty
 clause "friction" usually rewards it in takeaway and trust. Fix each first-click-away line you agree with.
 Keep what works. Same facts only; same length band.""")
-        r = self.ck.step(f"07_revise_d{k}", Revision, go)
+        r = self.ckd.step(f"07_revise_d{k}", Revision, go)
         self.ck.write(f"drafts/d{k}.txt", r.script)
         return r.script.strip()
 
@@ -725,7 +728,7 @@ Editors' notes:
 {notes}
 
 {self._core}Make the smallest set of changes that lifts the weakest dimensions without losing what already works.""")
-        return self.ck.step(f"10_rubric_fix_{_h(spoken)}", Revision, go).script.strip()
+        return self.ckd.step(f"10_rubric_fix_{_h(spoken)}", Revision, go).script.strip()
 
     # ---- display twin
 
@@ -839,9 +842,20 @@ where it is, quotes included: captions are timed sentence by sentence, so senten
 
     # ---- the loop
 
-    def run(self, topic: str, brief: str, facts: FactBase | None = None) -> dict:
+    def run(self, topic: str, brief: str, facts: FactBase | None = None, notes: list[str] | None = None) -> dict:
         """Returns the stage result with `status`: READY (fact gate may run), NEEDS_REPAIR, BLOCKED or
-        BUDGET_EXHAUSTED, and `status_reasons`. Raises PipelineStop when a gate before drafting fails."""
+        BUDGET_EXHAUSTED, and `status_reasons`. Raises PipelineStop when a gate before drafting fails.
+
+        `notes`: a send-back's editor notes (fact-gate blockers, later checks). They are added to the brief, and
+        the steps that write from the brief are checkpointed under a key of the notes (state/script/notes_<h>/):
+        research, facts and the generic baseline are reused, the beats, drafts, blind tests and repairs are redone
+        with the notes. Without notes the checkpoints are where they always were (a resume repays nothing)."""
+        if notes:
+            brief = brief.rstrip() + "\n\nEDITOR NOTES (sent back by a later check; fix every one):\n" + \
+                "\n".join(f"- {n}" for n in notes)
+            self.ckd = Checkpoint(self.out, f"script/notes_{_h(chr(10).join(notes))}")
+        else:
+            self.ckd = self.ck
         tq = self.topic_questions(topic)
         self._core = _core(topic, tq)
         fb = facts or self.research(brief, topic, tq)
@@ -879,7 +893,7 @@ where it is, quotes included: captions are timed sentence by sentence, so senten
         champion, champ_k = best, best_k
         for p in range(self.cfg.polish_rounds):
             try:
-                last = self.ck.path(f"ab_d{champ_k}_vs_generic")
+                last = self.ckd.path(f"ab_d{champ_k}_vs_generic")
                 prev = ABRun.model_validate_json(last.read_text()) if last.exists() else None
                 if prev is None:
                     break

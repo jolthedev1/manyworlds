@@ -327,6 +327,21 @@ def test_single_author_loop_end_to_end(tmp_path):
     ScriptStage(llm, search, roles(), lg, tmp_path, fetch=fetch, fred=fred).run("x", "{}")  # resume: no calls
     assert len(llm.calls) == n
 
+    # a send-back: the same work dir, the fact gate's blocker as a note. The drafting steps are keyed on the notes,
+    # so the author writes again with the note in the prompt; research and the generic baseline are reused.
+    llm2 = FakeLLM(script_fakes(final_spoken))
+    note = "[factcheck] C03: the $149 figure is per household per year, not per month"
+    ScriptStage(llm2, search, roles(), lg, tmp_path, ScriptConfig(margin=0.75, min_valid=4, max_rounds=3),
+                fetch=fetch, fred=fred).run("how cash payers fund card rewards", '{"topic": "cash payers"}', notes=[note])
+    agents = [c["agent"] for c in llm2.calls]
+    assert "script.draft.d1" in agents and "script.beats" in agents, agents
+    assert note in next(c["prompt"] for c in llm2.calls if c["agent"] == "script.draft.d1")
+    assert not any(a.startswith(("script.research", "script.generic", "script.topic_questions")) for a in agents), agents
+    assert any((tmp_path / "state" / "script").glob("notes_*/05_draft_d1.json"))
+    n2 = len(llm2.calls)  # the same notes again: a resume, nothing is repaid
+    ScriptStage(llm2, search, roles(), lg, tmp_path, fetch=fetch, fred=fred).run("x", "{}", notes=[note])
+    assert len(llm2.calls) == n2
+
 
 def test_loop_stops_on_budget(tmp_path):
     llm = FakeLLM(script_fakes(D2))
