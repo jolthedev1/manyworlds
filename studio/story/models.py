@@ -98,12 +98,12 @@ class Mode:
 
 
 MODES = {
-    # ~$3.20, the DEFAULT until evidence says the extra stages help: one design (Opus), a hook and cold-open
+    # ~$3.70, the DEFAULT until evidence says the extra stages help: one design (Opus), a hook and cold-open
     # tournament, one Fable draft of the whole script, two whole-script Fable revision passes from critics' notes
     # (hard checks, the fact audit, one qualified judge against the champion), the fact gate, the final gate.
     # Unspent stage money rolls into revision (StoryEngine.roll); qualification is usually cached, so most of its
     # cap rolls too.
-    "lean": Mode("lean", 3.2, {"material": 0.08, "qualify": 0.25, "architect": 0.3, "moments": 0.35, "draft": 0.5,
+    "lean": Mode("lean", 3.7, {"material": 0.08, "qualify": 0.25, "architect": 0.8, "moments": 0.35, "draft": 0.5,
                                "critic": 0.08, "revise": 1.04, "factcheck": 0.42, "judge": 0.18},
                  architectures=1, hooks_per_writer=4, hook_writers=3, cold_opens=2, midpoints=0, endings=0,
                  revisions=2, tableread=False, personas=0, panel_families=0, director=False, critic_reads=2,

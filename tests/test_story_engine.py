@@ -929,7 +929,7 @@ def test_budget_rolls_into_revision_and_two_passes_are_reserved(tmp_path, ep02_f
 
 def test_modes_one_author_lean_default():
     lean, full = MODES["lean"], MODES["full"]
-    assert lean.total <= 3.25 and lean.revisions == 2 and not lean.tableread and lean.midpoints == lean.endings == 0
+    assert lean.total <= 3.75 and lean.revisions == 2 and not lean.tableread and lean.midpoints == lean.endings == 0
     assert full.revisions == 3 and full.tableread and full.director
     r = StoryRoles.for_mode()
     assert r["lead"] == "anthropic/claude-fable-5.2" and r["architect"] == "anthropic/claude-opus-5.5"
@@ -1017,7 +1017,8 @@ def test_every_mode_can_afford_its_first_design_call():
     from studio.story.models import MODES, StoryRoles, worst_case_reserve
     for name, mode in MODES.items():
         model = StoryRoles.for_mode(name)["architect"]
-        assert mode.caps["architect"] >= worst_case_reserve(model, 24000, 0.12), name
+        # every design must be affordable (repairs are optional: an unaffordable repair keeps the design)
+        assert mode.caps["architect"] >= mode.architectures * worst_case_reserve(model, 24000, 0.12), name
 
 
 def test_design_stage_uses_the_architect_role():

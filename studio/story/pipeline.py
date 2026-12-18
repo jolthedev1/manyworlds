@@ -253,8 +253,13 @@ class StoryEngine:
                     if not probs:
                         break
                     self.note(f"design {e} round {r}: {len(probs)} problems: {probs[:4]}")
-                    a = A.repair(self.client, self.roles["architect"], a, probs, pre, self.ctx(),
-                                 agent=f"architect.e{k + 1}.{e}.fix{r + 1}")
+                    try:
+                        a = A.repair(self.client, self.roles["architect"], a, probs, pre, self.ctx(),
+                                     agent=f"architect.e{k + 1}.{e}.fix{r + 1}")
+                    except BudgetExceeded as ex:
+                        # a paid-for design with known problems beats no design: keep it, report what remains
+                        self.note(f"design {e}: repair round {r + 1} not affordable ({ex}); keeping the design")
+                        break
                 return a
             try:
                 designs[e] = self.ck.step(f"03_arch_{e}", Architecture, one)
