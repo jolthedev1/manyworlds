@@ -100,6 +100,7 @@ class StoryEngine:
         self.lead_family = family(self.lead)
         self.material: StoryMaterial | None = None
         self.arch: Architecture | None = None
+        self.arch_entry = ""
         self.weights: dict[str, float] = {}
         self.judges: list[str] = []
         self.qual: dict[str, J.JudgeRecord] = {}
@@ -154,10 +155,15 @@ class StoryEngine:
                     return {"ranking": [c.id for c in cands], "strengths": {}, "se": {}, "log": ["no votes (budget)"], "votes": []}
                 ids, bt, se = J._rank(p, cands, p.votes)
                 return {"ranking": ids, "strengths": bt, "se": se, "log": ["partial (budget)"], "votes": [v.__dict__ for v in p.votes]}
-        d = self.stash(f"t_{name}", run)
+        d = self.stash(f"t_{self.akey()}{name}", run)
         self.tourneys[name] = {k: d[k] for k in ("ranking", "strengths", "se", "log")} | {"n_votes": len(d.get("votes", [])),
                                                                                          "candidates": {c.id: c.text[:400] for c in cands}}
         return d["ranking"]
+
+    def akey(self) -> str:
+        """Checkpoints after the design is chosen are keyed to it: a different winner never reuses another
+        design's moments or sequences."""
+        return f"{self.arch_entry}_" if self.arch_entry else ""
 
     def prefix(self, arch: Architecture | None = None) -> str:
         mat = json.dumps(self.material.model_dump(), separators=(",", ":")) if self.material else "{}"
@@ -252,6 +258,7 @@ class StoryEngine:
             self.gate_carry("architecture", arch=next(iter(designs.values())))
         cands = [J.Candidate(e, A.summary_md(a, full=False), self.lead_family) for e, a in ok.items()]
         crit = CR.ARCH_CRITERION.format(title=self.x.title)
+        self.arch_entry = ""
         ranking = self.tourney("architecture", "architect", cands, crit, kind="rr")
         # code problems break ties against a design: a design with fewer unresolved problems wins a near-tie
         best = ranking[0]
@@ -259,6 +266,7 @@ class StoryEngine:
             self.note(f"design {best} won the vote but has {len(probs[best])} code problems; using {ranking[1]}")
             best = ranking[1]
         self.arch = ok[best]
+        self.arch_entry = best
         self.note(f"architecture: {best} (remaining code problems: {probs[best]})")
         self.gate_carry("architecture", arch=self.arch)
         (self.out / "architecture.json").write_text(self.arch.model_dump_json(indent=1))
@@ -278,7 +286,7 @@ class StoryEngine:
         cands = []
         for w in writers:
             try:
-                hs = self.ck.step(f"04_hooks_{family(w)}", W.Hooks, lambda w=w: W.hooks(
+                hs = self.ck.step(f"04_{self.akey()}hooks_{family(w)}", W.Hooks, lambda w=w: W.hooks(
                     self.client, w, m.hooks_per_writer, pre, title=self.x.title, thumbnail=self.x.thumbnail, arch=a,
                     agent=f"moments.hooks.{family(w)}"))
             except BudgetExceeded as e:
@@ -305,7 +313,7 @@ class StoryEngine:
             for k in range(per):
                 oid = f"O.{h.id}.{k}"
                 try:
-                    d = self.ck.step(f"05_open_{oid}", SequenceDraft, lambda h=h, oid=oid: W.cold_open(
+                    d = self.ck.step(f"05_{self.akey()}open_{oid}", SequenceDraft, lambda h=h, oid=oid: W.cold_open(
                         self.client, self.lead, pre, h.text, title=self.x.title, arch=a, agent=f"moments.open.{oid}"))
                 except BudgetExceeded as e:
                     self.note(f"cold open {oid} skipped: {e}")
@@ -334,7 +342,7 @@ class StoryEngine:
         if n <= 0:
             return ""
         try:
-            ps = self.ck.step(f"06_{what}", W.Passages, lambda: W.moment_passages(
+            ps = self.ck.step(f"06_{self.akey()}{what}", W.Passages, lambda: W.moment_passages(
                 self.client, self.lead, pre, kinds, n, what=what, where=where, arch=self.arch, agent=f"moments.{what}"))
         except BudgetExceeded as e:
             self.note(f"{what} passages skipped: {e}")
@@ -376,7 +384,7 @@ class StoryEngine:
             for w in writers:
                 vid = f"{q.id}.{family(w)}"
                 try:
-                    variants[vid] = self.ck.step(f"07_seq_{vid}", SequenceDraft, lambda w=w: W.draft_sequence(
+                    variants[vid] = self.ck.step(f"07_{self.akey()}seq_{vid}", SequenceDraft, lambda w=w: W.draft_sequence(
                         self.client, w, pre, a, k, so_far=so_far, locked=locked, required=req, wpm=155,
                         agent=f"draft.{q.id}.{family(w)}"))
                 except BudgetExceeded as e:

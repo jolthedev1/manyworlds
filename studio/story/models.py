@@ -46,6 +46,18 @@ LEAN_OVERRIDES: dict[str, Any] = {
 }
 
 
+# Output price per million tokens (OpenRouter, 2026-12-18): the client reserves half of a call's worst case
+# (max_tokens at this price) before starting it, so a stage cap is never overshot by a whole expensive call.
+OUT_PRICE = {"anthropic/claude-fable-5.2": 40.0, "anthropic/claude-opus-5.5": 20.0, "anthropic/claude-sonnet-5.5": 10.0,
+             "openai/gpt-6.2-sol": 10.0, "google/gemini-4-hydrogen": 7.5, "qwen/qwen4-max": 4.28,
+             "moonshotai/kimi-k3.1-pro": 8.1, "openai/gpt-6.1-terra": 5.0, "deepseek/deepseek-v4.1-flash-1214": 0.46,
+             "google/gemini-3.1-flash-lite": 1.5}
+
+
+def worst_case_reserve(model: str, max_tokens: int, floor: float = 0.0) -> float:
+    return max(floor, round(max_tokens * OUT_PRICE.get(model, 10.0) / 1e6 * 0.5, 4))
+
+
 @dataclass
 class Mode:
     name: str
@@ -67,12 +79,14 @@ class Mode:
 
 
 MODES = {
-    # ~$8. Prices on 2026-12-18 (per M tokens in/out): Fable 8/40 (cache read 0.20), Opus 4/20, Sonnet 2/10,
+    # ~$8, calibrated on the first live run (ep02): a Fable design costs $0.5-0.95 (12-18k output tokens with its
+    # reasoning), so two designs, not three; a new ~28k cached prefix costs ~$0.28 to write, then ~3% per read.
+    # Prices on 2026-12-18 (per M tokens in/out): Fable 8/40 (cache read 0.20), Opus 4/20, Sonnet 2/10,
     # gpt-6.2-sol 2/10, gemini-4-hydrogen 1.5/7.5, qwen4-max 1.43/4.28, kimi-k3.1-pro 0.21/8.1. The cached prefix
     # (facts + material + design, ~13k tokens) is what makes ~40 lead calls affordable.
-    "full": Mode("full", 8.0, {"material": 0.25, "architect": 1.2, "moments": 1.4, "draft": 1.6, "repair": 0.45,
-                               "tableread": 0.55, "direct": 0.35, "qualify": 0.7, "judge": 0.4, "factcheck": 0.7},
-                 architectures=3, hooks_per_writer=6, hook_writers=3, cold_opens=4, midpoints=4, endings=6,
+    "full": Mode("full", 8.0, {"material": 0.1, "qualify": 0.45, "architect": 1.45, "moments": 2.0, "draft": 1.3,
+                               "repair": 0.9, "tableread": 0.5, "direct": 0.35, "factcheck": 0.6, "judge": 0.3},
+                 architectures=2, hooks_per_writer=6, hook_writers=3, cold_opens=4, midpoints=4, endings=6,
                  seq_variants=2, personas=4, panel_families=3, repair_windows=4, punch_up=True, swiss_rounds=3,
                  judges_per_pair=1),
     # ~$3.5: Opus lead, one architecture, 12 hooks, a smaller table read, no sequence variants

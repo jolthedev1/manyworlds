@@ -9,10 +9,13 @@ import sys
 from pathlib import Path
 
 
-def _ledger(out: Path, mode, budget: float | None):
+def _ledger(out: Path, mode, budget: float | None, caps_arg: str = ""):
     from ..script_engine.runtime import StageLedger
     total = budget if budget is not None else mode.total
     caps = {k: round(v * total / mode.total, 4) for k, v in mode.caps.items()}
+    for kv in filter(None, (caps_arg or "").split(",")):
+        k, v = kv.split("=")
+        caps[k.strip()] = float(v)
     return StageLedger(out / "costs.jsonl", caps, total)
 
 
@@ -24,7 +27,7 @@ def cmd_run(a) -> int:
     from .pipeline import StoryEngine, StoryInputs, champion_for
     mode = MODES[a.mode]
     a.out.mkdir(parents=True, exist_ok=True)
-    ledger = _ledger(a.out, mode, a.budget)
+    ledger = _ledger(a.out, mode, a.budget, a.caps)
     roles = StoryRoles.for_mode(a.mode, json.loads(a.models.read_text()) if a.models else None)
     try:
         pf = preflight(a.out, ledger, skip=a.no_preflight, stage="story")
@@ -121,6 +124,7 @@ def main(argv=None) -> None:
     r.add_argument("--mode", choices=("full", "lean"), default="full")
     r.add_argument("--auto-lean", action="store_true", help="drop to lean mode if credit is short for full")
     r.add_argument("--budget", type=float, default=None, help="total cap (default: the mode's)")
+    r.add_argument("--caps", default="", help="per-stage caps, e.g. architect=1.5,moments=2.2 (override the mode's)")
     r.add_argument("--models", type=Path, help="JSON role overrides")
     r.add_argument("--no-preflight", action="store_true")
     r.add_argument("--no-factgate", action="store_true")

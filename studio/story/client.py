@@ -122,6 +122,8 @@ class StoryLLM:
 
     def _once(self, agent, model, schema, messages, effort, max_tokens, temperature, reserve):
         from .. import llm as L
+        from .models import worst_case_reserve
+        reserve = worst_case_reserve(model, max_tokens, reserve)
         self.ledger.check(agent, reserve)
         js = L.strict_schema(schema)
         # very large schemas exceed some providers' compiled-grammar limit (Anthropic refused Architecture's

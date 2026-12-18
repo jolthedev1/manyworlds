@@ -741,3 +741,14 @@ def test_client_sends_huge_schemas_as_json_mode_and_survives_http_400(tmp_path):
     with pytest.raises(Exception):  # Architecture is answered with a pick here, so validation fails; we only check the body
         cl.call(agent="architect.z", model="anthropic/claude-fable-5.2", schema=Architecture, prompt="q")
     assert bodies[0]["response_format"]["type"] == "json_object"
+
+
+def test_client_reserves_a_calls_worst_case_before_starting(tmp_path):
+    from studio.story.schemas import PairPick
+    calls = []
+    led = StageLedger(tmp_path / "c.jsonl", {"architect": 0.4}, 8.0)
+    cl = StoryLLM(led, transport=lambda b: calls.append(b) or {"choices": [{"message": {"content": '{"winner":"A"}'}}]})
+    with pytest.raises(BudgetExceeded):  # 24k tokens of Fable could cost ~$0.96; half of it is more than $0.40
+        cl.call(agent="architect.e1", model="anthropic/claude-fable-5.2", schema=PairPick, prompt="q", max_tokens=24000)
+    assert not calls
+    cl.call(agent="architect.e1", model="qwen/qwen4-max", schema=PairPick, prompt="q", max_tokens=24000)
