@@ -601,9 +601,6 @@ def test_open_planner_reads_the_story_engines_facts():
     assert parse_facts((EP02 / "facts.md").read_text())[0]
 
 
-@pytest.mark.xfail(reason="story engine (studio/story/pipeline.py stage_factgate): the gate runs in <out>/factcheck "
-                          "whatever the text, and studio.factcheck's checkpoints are named, not keyed: a polish "
-                          "round's new script is gated on the first script's claims and verdicts", strict=False)
 def test_open_story_engine_gates_new_text_in_a_new_directory(tmp_path):
     T = _story_tests()
     from studio.story.schemas import Architecture
