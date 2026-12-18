@@ -1,0 +1,2712 @@
+{
+ "locked": false,
+ "blockers": [
+  "C61 on-screen quote \"the card had promised miles that never expire\" is UNVERIFIABLE-HERE; would be settled by reading: files.consumerfinance.gov"
+ ],
+ "counts": {
+  "CONTRADICTED": 0,
+  "UNVERIFIABLE-HERE": 81,
+  "SNIPPET-ONLY": 0,
+  "VERIFIED-SECONDARY": 0,
+  "VERIFIED-PRIMARY": 1
+ },
+ "claims": [
+  {
+   "claim": {
+    "id": "C01",
+    "sentence": 0,
+    "kind": "event",
+    "claim": "The seat folds flat.",
+    "spoken_span": "The seat folds flat",
+    "display_span": "The seat folds flat",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C02",
+    "sentence": 1,
+    "kind": "event",
+    "claim": "There is a duvet on the seat.",
+    "spoken_span": "There is a duvet on it",
+    "display_span": "There is a duvet on it",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C03",
+    "sentence": 1,
+    "kind": "event",
+    "claim": "There is a printed menu on the seat.",
+    "spoken_span": "a printed menu",
+    "display_span": "a printed menu",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C04",
+    "sentence": 1,
+    "kind": "event",
+    "claim": "There is a glass of something cold on the seat.",
+    "spoken_span": "and a glass of something cold",
+    "display_span": "and a glass of something cold",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C05",
+    "sentence": 1,
+    "kind": "event",
+    "claim": "Nobody paid cash for any of those items.",
+    "spoken_span": "and nobody paid cash for any of it",
+    "display_span": "and nobody paid cash for any of it",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C06",
+    "sentence": 2,
+    "kind": "event",
+    "claim": "The ticket was booked with points.",
+    "spoken_span": "The ticket was booked with points",
+    "display_span": "The ticket was booked with points",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C07",
+    "sentence": 3,
+    "kind": "event",
+    "claim": "The usual story says the points were really paid for by someone else.",
+    "spoken_span": "The usual story says those points were really paid for by someone else",
+    "display_span": "The usual story says those points were really paid for by someone else",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C08",
+    "sentence": 3,
+    "kind": "name",
+    "claim": "The someone else is described as the person in the grocery line paying with cash.",
+    "spoken_span": "the person in the grocery line paying with cash",
+    "display_span": "the person in the grocery line paying with cash",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C09",
+    "sentence": 3,
+    "kind": "causal",
+    "claim": "Store prices quietly carry the swipe fees the store pays on everyone's card.",
+    "spoken_span": "whose prices quietly carry the swipe fees the store pays on everyone's card",
+    "display_span": "whose prices quietly carry the swipe fees the store pays on everyone's card",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C10",
+    "sentence": 4,
+    "kind": "name",
+    "claim": "American Express is the company that prints the points.",
+    "spoken_span": "the company that prints the points",
+    "display_span": "the company that prints the points",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "n d c 20549 form 10 k annual report pursuant to section 13 or 15 d of the securities exchange act of 1934 for the fiscal year ended december 31 2025 or transition report pursuant to section 13 or 15 d of the securities exchange act of 1934 for the transition period from to commission file no 1 7657 american express co mpany exact name of registrant as specified in its charter new york 13 4922250 state or other jurisdiction of incorporation or organization i r s employer identification no 200 vesey street new york new york 10285 address of principal executive offices zip code registrant s telephone number incl",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C11",
+    "sentence": 5,
+    "kind": "number",
+    "claim": "The figure is 96 percent.",
+    "spoken_span": "Ninety-six percent",
+    "display_span": "96 percent",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C12",
+    "sentence": 6,
+    "kind": "attribution",
+    "claim": "The 96 percent figure comes from American Express's latest annual report.",
+    "spoken_span": "That figure comes from the latest annual report of American Express",
+    "display_span": "That figure comes from the latest annual report of American Express",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "n d c 20549 form 10 k annual report pursuant to section 13 or 15 d of the securities exchange act of 1934 for the fiscal year ended december 31 2025 or transition report pursuant to section 13 or 15 d of the securities exchange act of 1934 for the transition period from to commission file no 1 7657 american express co mpany exact name of registrant as specified in its charter new york 13 4922250 state or other jurisdiction of incorporation or organization i r s employer identification no 200 vesey street new york new york 10285 address of principal executive offices zip code registrant s telephone number incl",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C13",
+    "sentence": 7,
+    "kind": "event",
+    "claim": "The figure is the share of Membership Rewards points the company expects will ever be redeemed.",
+    "spoken_span": "It is the share of Membership Rewards points the company expects will ever be redeemed",
+    "display_span": "It is the share of Membership Rewards points the company expects will ever be redeemed",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": " appeal to our target customer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model s",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C14",
+    "sentence": 8,
+    "kind": "number",
+    "claim": "For every 100 points Amex hands out, it plans for 96 to come back.",
+    "spoken_span": "For every hundred points Amex hands out, it plans for ninety-six to come back",
+    "display_span": "For every 100 points Amex hands out, it plans for 96 to come back",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C15",
+    "sentence": 9,
+    "kind": "number",
+    "claim": "Amex expects the other 4 points out of every 100 never will come back.",
+    "spoken_span": "The other four, it expects, never will",
+    "display_span": "The other 4, it expects, never will",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C16",
+    "sentence": 10,
+    "kind": "causal",
+    "claim": "If cash payers fund the rewards, then the bank's rewards budget needs explaining because it includes rewards that will never be paid out.",
+    "spoken_span": "So if cash payers fund the rewards, why does the bank budget for rewards that will never be paid out",
+    "display_span": "So if cash payers fund the rewards, why does the bank budget for rewards that will never be paid out",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C17",
+    "sentence": 11,
+    "kind": "event",
+    "claim": "The answer starts in an accounting note.",
+    "spoken_span": "The answer starts on page after page of an accounting note",
+    "display_span": "The answer starts on page after page of an accounting note",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C18",
+    "sentence": 12,
+    "kind": "name",
+    "claim": "The filing calls the item a Membership Rewards liability.",
+    "spoken_span": "The filing calls it a Membership Rewards liability",
+    "display_span": "The filing calls it a Membership Rewards liability",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": " appeal to our target customer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model s",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C19",
+    "sentence": 12,
+    "kind": "event",
+    "claim": "The filing describes the liability as the company's best estimate of the cost of points that cardholders are expected to redeem.",
+    "spoken_span": "describes it as the company's best estimate of the cost of points that cardholders are expected to redeem",
+    "display_span": "describes it as the company's best estimate of the cost of points that cardholders are expected to redeem",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C20",
+    "sentence": 13,
+    "kind": "number",
+    "claim": "At the end of 2025, the Membership Rewards liability was about $16.5 billion.",
+    "spoken_span": "At the end of twenty twenty-five, that liability stood at about sixteen and a half billion dollars",
+    "display_span": "At the end of 2025, that liability stood at about $16.5 billion",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F02"
+    ],
+    "priority": "high"
+   },
+   "status": "VERIFIED-PRIMARY",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "ity represents management s estimate of the cost of membership rewards points earned that are expected to be redeemed in the future the membership rewards liability was $165 billion as of december 31 2025 the weighted average cost wac per point and the ultimate redemption rate urr are key assumptions used to estimate the liability as disclosed by management the urr assumption is used by management to ",
+     "signal": "supports",
+     "primary": true,
+     "note": "every figure in the sentence was found in the filing (code check)"
+    }
+   ],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C21",
+    "sentence": 15,
+    "kind": "number",
+    "claim": "Two assumptions drive the liability.",
+    "spoken_span": "Two assumptions drive it",
+    "display_span": "2 assumptions drive it",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "ngreceivablemeasurementinputperiodonemember srt maximummember 2024 12 31 0000004962 axp usgdpgrowthcontractionrateinputmember axp financingreceivablemeasurementinputperiodonemember srt minimummember 2024 12 31 0000004962 axp usunemploymentrateinputmember axp financingreceivablemeasurementinputperiodtwomember srt minimummember 2025 12 31 0000004962 axp usunemploymentrateinputmember axp financingreceivablemeasurementinputperiodtwomember srt maximummember 2025 12 31 0000004962 axp usunemploymentrateinputmember axp financingreceivablemeasurementinputperiodtwomember srt minimummember 2024 12 31 000000",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C22",
+    "sentence": 16,
+    "kind": "name",
+    "claim": "The first assumption is the ultimate redemption rate.",
+    "spoken_span": "The first is the ultimate redemption rate",
+    "display_span": "The first is the ultimate redemption rate",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C23",
+    "sentence": 17,
+    "kind": "name",
+    "claim": "The second assumption is the weighted average cost per point.",
+    "spoken_span": "The second is the weighted average cost per point",
+    "display_span": "The second is the weighted average cost per point",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C24",
+    "sentence": 18,
+    "kind": "name",
+    "claim": "The gap between points issued and points redeemed is called breakage.",
+    "spoken_span": "The gap between points issued and points redeemed has a textbook name, breakage",
+    "display_span": "The gap between points issued and points redeemed has a textbook name, breakage",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C25",
+    "sentence": 18,
+    "kind": "event",
+    "claim": "Breakage means value that was sold and never claimed.",
+    "spoken_span": "meaning value that was sold and never claimed",
+    "display_span": "meaning value that was sold and never claimed",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C26",
+    "sentence": 19,
+    "kind": "comparison",
+    "claim": "$16.5 billion is sitting on two dials the company controls.",
+    "spoken_span": "sitting on two dials the company turns itself",
+    "display_span": "sitting on 2 dials the company turns itself",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01",
+     "F02"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C27",
+    "sentence": 21,
+    "kind": "causal",
+    "claim": "Merchants pay swipe fees, prices absorb them, and cash payers help carry that cost.",
+    "spoken_span": "Merchants pay swipe fees, prices absorb them, and cash payers help carry the cost",
+    "display_span": "Merchants pay swipe fees, prices absorb them, and cash payers help carry the cost",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C28",
+    "sentence": 22,
+    "kind": "causal",
+    "claim": "Interest from people who carry balances and annual fees from people who pay them carry a lot more of the rewards cost.",
+    "spoken_span": "Interest from people who carry a balance, and annual fees from people who pay them, carry a lot more",
+    "display_span": "Interest from people who carry a balance, and annual fees from people who pay them, carry a lot more",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C29",
+    "sentence": 23,
+    "kind": "comparison",
+    "claim": "The speaker calls that first funding channel the bigger leg.",
+    "spoken_span": "it is the bigger leg",
+    "display_span": "it is the bigger leg",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C30",
+    "sentence": 24,
+    "kind": "causal",
+    "claim": "A ledger that reserves for 96 percent implies a second funding leg inside the issuer's own books.",
+    "spoken_span": "a ledger that reserves for ninety-six percent implies a second leg, and that one begins inside the issuer's own books",
+    "display_span": "a ledger that reserves for 96 percent implies a second leg, and that one begins inside the issuer's own books",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03",
+     "F01"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C31",
+    "sentence": 31,
+    "kind": "name",
+    "claim": "Jamie Dimon is the chief executive of JPMorgan Chase.",
+    "spoken_span": "Jamie Dimon, the chief executive of JPMorgan Chase",
+    "display_span": "Jamie Dimon, the chief executive of JPMorgan Chase",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F04",
+     "F05"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "goodmoat.com"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C32",
+    "sentence": 31,
+    "kind": "event",
+    "claim": "On the fourth quarter 2016 earnings call, Dimon was explaining the Sapphire Reserve, a premium card with a rich sign-up bonus.",
+    "spoken_span": "On the call for the fourth quarter of twenty sixteen, Jamie Dimon... was explaining the Sapphire Reserve, a premium card with a rich sign-up bonus",
+    "display_span": "On the call for the 4th quarter of 2016, Jamie Dimon... was explaining the Sapphire Reserve, a premium card with a rich sign-up bonus",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F04",
+     "F05"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "goodmoat.com"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C33",
+    "sentence": 32,
+    "kind": "attribution",
+    "claim": "According to a third-party transcript, Dimon said the launch would cut the bank's earnings that quarter by about $200 million to $300 million.",
+    "spoken_span": "According to a third-party transcript of that call, Dimon told analysts the launch would cut the bank's earnings that quarter by about two hundred to three hundred million dollars",
+    "display_span": "According to a third-party transcript of that call, Dimon told analysts the launch would cut the bank's earnings that quarter by about $200 to $300 million",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F04"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "goodmoat.com"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C34",
+    "sentence": 35,
+    "kind": "causal",
+    "claim": "The cost of winning a new cardholder gets expensed over 12 months.",
+    "spoken_span": "The cost of winning a new cardholder, he said, gets expensed over twelve months",
+    "display_span": "The cost of winning a new cardholder, he said, gets expensed over 12 months",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F05"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "goodmoat.com"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C35",
+    "sentence": 36,
+    "kind": "causal",
+    "claim": "Revenue from that cardholder arrives over 5, 6, or 7 years.",
+    "spoken_span": "The revenue from that cardholder arrives over five, six, even seven years",
+    "display_span": "The revenue from that cardholder arrives over 5, 6, even 7 years",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F05"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "goodmoat.com"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C36",
+    "sentence": 40,
+    "kind": "attribution",
+    "claim": "JPMorgan's third-quarter 2016 filing said management expected card revenue to fall by about $200 million in the following quarter.",
+    "spoken_span": "JPMorgan's quarterly filing for the third quarter of twenty sixteen says management expected card revenue to fall by about two hundred million dollars the following quarter",
+    "display_span": "JPMorgan's quarterly filing for the 3rd quarter of 2016 says management expected card revenue to fall by about $200 million the following quarter",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F06"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "www.jpmorganchase.com"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C37",
+    "sentence": 41,
+    "kind": "causal",
+    "claim": "The filing said the decline was caused by higher costs of opening new accounts and strong but tapering demand for Sapphire Reserve.",
+    "spoken_span": "The cause... was higher costs of opening new accounts, on demand for Sapphire Reserve that was strong but starting to taper",
+    "display_span": "The cause... was higher costs of opening new accounts, on demand for Sapphire Reserve that was strong but starting to taper",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F06"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "www.jpmorganchase.com"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C38",
+    "sentence": 42,
+    "kind": "name",
+    "claim": "Origination costs is the formal term for the bank paying many people to say yes.",
+    "spoken_span": "Origination costs is the formal way of saying the bank paid a lot of people to say yes",
+    "display_span": "Origination costs is the formal way of saying the bank paid a lot of people to say yes",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C39",
+    "sentence": 45,
+    "kind": "causal",
+    "claim": "This business model only works if the bank has modeled the long tail: customer tenure, spending, and how many promised points will be claimed.",
+    "spoken_span": "That only works if you have modelled the long tail: how long the customer stays, how much they spend, and how many of the points you promised they will actually come back to claim",
+    "display_span": "That only works if you have modelled the long tail: how long the customer stays, how much they spend, and how many of the points you promised they will actually come back to claim",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01",
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "istrant was required to file such reports and 2 has been subject to such filing requirements for the past 90 days yes no o indicate by check mark whether the registrant has submitted electronically every interactive data file required to be submitted pursuant to rule 405 of regulation s t 232405 of this chapter during the preceding 12 months or for such shorter period that the registrant was required to submit such files yes no o indicate by check mark whether the registrant is a large accelerated filer an accelerated filer a non accelerated filer a smaller reporting company or an emerging growth ",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C40",
+    "sentence": 46,
+    "kind": "event",
+    "claim": "The last line refers to the same dial Amex discloses.",
+    "spoken_span": "That last line is exactly the dial Amex discloses",
+    "display_span": "That last line is exactly the dial Amex discloses",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01",
+     "F03"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C41",
+    "sentence": 47,
+    "kind": "number",
+    "claim": "The discussion returns to 96 percent.",
+    "spoken_span": "So return to ninety-six percent",
+    "display_span": "So return to 96 percent",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C42",
+    "sentence": 50,
+    "kind": "number",
+    "claim": "Amex reserves for 96 points in every 100.",
+    "spoken_span": "Amex reserves for ninety-six points in every hundred",
+    "display_span": "Amex reserves for 96 points in every 100",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C43",
+    "sentence": 51,
+    "kind": "number",
+    "claim": "The remaining 4 points are expected never to come back.",
+    "spoken_span": "The remaining four are, by the company's estimate, never coming back",
+    "display_span": "The remaining 4 are, by the company's estimate, never coming back",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C44",
+    "sentence": 52,
+    "kind": "causal",
+    "claim": "The bank is planning around a cost it expects never to pay.",
+    "spoken_span": "The bank is planning around a cost it expects never to pay",
+    "display_span": "The bank is planning around a cost it expects never to pay",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01",
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C45",
+    "sentence": 53,
+    "kind": "causal",
+    "claim": "Part of the rewards bill is settled by cardholders who never redeem.",
+    "spoken_span": "part of the rewards bill is settled by the cardholders who never redeem",
+    "display_span": "part of the rewards bill is settled by the cardholders who never redeem",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": " registrant s voting shares held by non affiliates of the registrant was approximately $ 2218 billion based on the closing sale price as reported on the new york stock exchange as of january 30 2026 there were 686614005 common shares of the registrant outstanding documents incorporated by reference part iii portions of registrant s proxy statement to be filed with the securities and exchange commission in connection with the annual meeting of shareholders to be held on may 5 2026 table of contents table of contents form 10 k item number page part i 1 business 1 competition 9 supervision and regula",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C46",
+    "sentence": 54,
+    "kind": "causal",
+    "claim": "Their spending earned the bank swipe fees.",
+    "spoken_span": "Their spending earned the bank its swipe fees",
+    "display_span": "Their spending earned the bank its swipe fees",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C47",
+    "sentence": 54,
+    "kind": "event",
+    "claim": "Their points sit unclaimed while someone else's points book the lie-flat seat.",
+    "spoken_span": "their points sit unclaimed while someone else's points book the lie-flat seat",
+    "display_span": "their points sit unclaimed while someone else's points book the lie-flat seat",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C48",
+    "sentence": 56,
+    "kind": "event",
+    "claim": "Amex reports a redemption estimate but does not report a breakage rate.",
+    "spoken_span": "Amex reports a redemption estimate, and it does not report a breakage rate",
+    "display_span": "Amex reports a redemption estimate, and it does not report a breakage rate",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01",
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C49",
+    "sentence": 57,
+    "kind": "number",
+    "claim": "The speaker's arithmetic turns 96 percent into 4 percent.",
+    "spoken_span": "The four percent is my own arithmetic on its ninety-six",
+    "display_span": "The 4 percent is my own arithmetic on its 96",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C50",
+    "sentence": 58,
+    "kind": "event",
+    "claim": "The points are expected not to be redeemed.",
+    "spoken_span": "They are expected not to be redeemed",
+    "display_span": "They are expected not to be redeemed",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C51",
+    "sentence": 59,
+    "kind": "event",
+    "claim": "The record does not say how many of those points are lost for good.",
+    "spoken_span": "the record I have seen doesn't say how many of those points are lost for good",
+    "display_span": "the record I have seen doesn't say how many of those points are lost for good",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C52",
+    "sentence": 61,
+    "kind": "name",
+    "claim": "The weighted average cost per point is what Amex thinks each point will cost when spent.",
+    "spoken_span": "The weighted average cost per point is what Amex thinks each point will cost when it is spent",
+    "display_span": "The weighted average cost per point is what Amex thinks each point will cost when it is spent",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C53",
+    "sentence": 62,
+    "kind": "attribution",
+    "claim": "The CFPB's 2024 report says issuers and merchant partners reduce rewards value by raising the points or miles needed for a given redemption.",
+    "spoken_span": "The Consumer Financial Protection Bureau, in a twenty twenty-four report on credit card rewards, describes issuers and their merchant partners cutting the value of rewards by raising the points or miles needed for a given redemption",
+    "display_span": "The Consumer Financial Protection Bureau, in a 2024 report on credit card rewards, describes issuers and their merchant partners cutting the value of rewards by raising the points or miles needed for a given redemption",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F09"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C54",
+    "sentence": 63,
+    "kind": "attribution",
+    "claim": "The CFPB notes that travel providers have done this for a long time.",
+    "spoken_span": "Travel providers, the bureau notes, have done this for a long time",
+    "display_span": "Travel providers, the bureau notes, have done this for a long time",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F10"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C55",
+    "sentence": 64,
+    "kind": "causal",
+    "claim": "Many loyalty programs have swapped fixed award charts for dynamic pricing.",
+    "spoken_span": "Many loyalty programs have also swapped fixed award charts for dynamic pricing",
+    "display_span": "Many loyalty programs have also swapped fixed award charts for dynamic pricing",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F10"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C56",
+    "sentence": 64,
+    "kind": "causal",
+    "claim": "Dynamic pricing makes the cost of a seat in points harder to forecast.",
+    "spoken_span": "which makes the cost of a seat in points harder to forecast",
+    "display_span": "which makes the cost of a seat in points harder to forecast",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F10"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C57",
+    "sentence": 67,
+    "kind": "causal",
+    "claim": "The bank books below 100 percent because experience tells it some points never come back.",
+    "spoken_span": "The bank books below a hundred percent because experience tells it some points never come back",
+    "display_span": "The bank books below a 100 percent because experience tells it some points never come back",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "isitions and investments that are subject to their prior review or approval enhanced prudential standards the company is subject to the u s federal bank regulatory agencies rules that tailor the application of enhanced prudential standards to bank holding companies and depository institutions with $100 billion or more in total consolidated assets under these rules each such bank holding company is assigned to one of four categories based on its status as a u s global systemically important banking organization and five other risk based indicators i total assets ii cross jurisdictional activity ii",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C58",
+    "sentence": 68,
+    "kind": "causal",
+    "claim": "The cost of points that do come back can be revised after they were earned.",
+    "spoken_span": "the cost of the points that do come back can be revised after they were earned",
+    "display_span": "the cost of the points that do come back can be revised after they were earned",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F10"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C59",
+    "sentence": 70,
+    "kind": "attribution",
+    "claim": "The CFPB report was published on May 9, 2024.",
+    "spoken_span": "published on the ninth of May, twenty twenty-four",
+    "display_span": "published on the 9th of May, 2024",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F07"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "www.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C60",
+    "sentence": 70,
+    "kind": "number",
+    "claim": "The CFPB sorted complaints into four recurring themes.",
+    "spoken_span": "sorted consumer complaints into four recurring themes",
+    "display_span": "sorted consumer complaints into 4 recurring themes",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F07"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "www.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C61",
+    "sentence": 71,
+    "kind": "quote",
+    "claim": "One consumer said, \"the card had promised miles that never expire.\"",
+    "spoken_span": "One consumer told the bureau the card had promised miles that never expire",
+    "display_span": "One consumer told the bureau the card had promised miles that never expire",
+    "quote": "the card had promised miles that never expire",
+    "on_screen": true,
+    "fact_ids": [
+     "F13"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C62",
+    "sentence": 72,
+    "kind": "event",
+    "claim": "A few months later, thousands of those miles had expired and were worth hundreds of dollars.",
+    "spoken_span": "A few months later, thousands of those miles had expired, worth hundreds of dollars",
+    "display_span": "A few months later, thousands of those miles had expired, worth hundreds of dollars",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F13"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C63",
+    "sentence": 72,
+    "kind": "event",
+    "claim": "There was no warning at all.",
+    "spoken_span": "with no warning at all",
+    "display_span": "with no warning at all",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F13"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C64",
+    "sentence": 73,
+    "kind": "event",
+    "claim": "Other complaints describe redemption minimums, cash back switched into merchant credit, and points that vanish when an account closes.",
+    "spoken_span": "Other complaints describe redemption minimums, cash back switched into merchant credit, and points that simply vanish when an account closes",
+    "display_span": "Other complaints describe redemption minimums, cash back switched into merchant credit, and points that simply vanish when an account closes",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F11",
+     "F12"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov",
+    "www.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C65",
+    "sentence": 75,
+    "kind": "attribution",
+    "claim": "The issuer and its partners decide what a point is worth.",
+    "spoken_span": "The issuer and its partners do",
+    "display_span": "The issuer and its partners do",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F09",
+     "F10"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C66",
+    "sentence": 75,
+    "kind": "causal",
+    "claim": "The issuer and its partners can decide again.",
+    "spoken_span": "and they can decide again",
+    "display_span": "and they can decide again",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F09",
+     "F10"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C67",
+    "sentence": 77,
+    "kind": "attribution",
+    "claim": "The bureau calls it a doom loop when consumers bounce from the bank to the airline and back again.",
+    "spoken_span": "Some people describe a doom loop, as the bureau calls it, bounced from the bank to the airline and back again",
+    "display_span": "Some people describe a doom loop, as the bureau calls it, bounced from the bank to the airline and back again",
+    "quote": "doom loop",
+    "on_screen": false,
+    "fact_ids": [
+     "F15"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C68",
+    "sentence": 78,
+    "kind": "event",
+    "claim": "Some issuers refused to refund or prorate an annual fee after a co-brand partner made the card less useful.",
+    "spoken_span": "Some issuers refused to refund or prorate an annual fee after a co-brand partner made the card less useful",
+    "display_span": "Some issuers refused to refund or prorate an annual fee after a co-brand partner made the card less useful",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F14"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C69",
+    "sentence": 79,
+    "kind": "causal",
+    "claim": "Claw-back rules can discourage switching to a cheaper card.",
+    "spoken_span": "Claw-back rules can discourage switching to a cheaper card",
+    "display_span": "Claw-back rules can discourage switching to a cheaper card",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F17"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C70",
+    "sentence": 79,
+    "kind": "causal",
+    "claim": "Claw-back rules can push someone into a second annual fee to avoid repaying rewards already spent.",
+    "spoken_span": "or push someone into a second annual fee to avoid repaying rewards already spent",
+    "display_span": "or push someone into a second annual fee to avoid repaying rewards already spent",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F17"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C71",
+    "sentence": 80,
+    "kind": "event",
+    "claim": "One customer waited months for rewards that a system update had failed to award.",
+    "spoken_span": "One customer waited months for rewards that a system update had failed to award",
+    "display_span": "One customer waited months for rewards that a system update had failed to award",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F16"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C72",
+    "sentence": 81,
+    "kind": "event",
+    "claim": "The card in your wallet is a recipient and sometimes a contributor.",
+    "spoken_span": "the card in your wallet is a recipient, and at times a contributor",
+    "display_span": "the card in your wallet is a recipient, and at times a contributor",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C73",
+    "sentence": 82,
+    "kind": "causal",
+    "claim": "Every expired mile and every repriced seat shifts value from the holder back toward the ledger.",
+    "spoken_span": "Every expired mile and every repriced seat shifts a little value from the holder back toward the ledger",
+    "display_span": "Every expired mile and every repriced seat shifts a little value from the holder back toward the ledger",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F08",
+     "F10",
+     "F12"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "securities exchange act of 1934 during the preceding 12 months or for such shorter period that the registrant was required to file such reports and 2 has been subject to such filing requirements for the past 90 days yes no o indicate by check mark whether the registrant has submitted electronically every interactive data file required to be submitted pursuant to rule 405 of regulation s t 232405 of this chapter during the preceding 12 months or for such shorter period that the registrant was required to submit such files yes no o indicate by check mark whether the registrant is a large accelerated ",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net",
+    "files.consumerfinance.gov",
+    "www.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C74",
+    "sentence": 84,
+    "kind": "event",
+    "claim": "The bureau documents harms, but it does not measure how much breakage or devaluation pays for rewards.",
+    "spoken_span": "The bureau documents harms, and it does not measure how much breakage or devaluation pays for rewards",
+    "display_span": "The bureau documents harms, and it does not measure how much breakage or devaluation pays for rewards",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F07",
+     "F08",
+     "F09",
+     "F10"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov",
+    "www.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C75",
+    "sentence": 85,
+    "kind": "event",
+    "claim": "These documents do not put a number on that.",
+    "spoken_span": "Nothing in these documents puts a number on that",
+    "display_span": "Nothing in these documents puts a number on that",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F07",
+     "F08",
+     "F09",
+     "F10"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov",
+    "www.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C76",
+    "sentence": 86,
+    "kind": "comparison",
+    "claim": "Swipe fees, interest, and annual fees still do most of the lifting.",
+    "spoken_span": "swipe fees, interest and annual fees still do most of the lifting",
+    "display_span": "swipe fees, interest and annual fees still do most of the lifting",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C77",
+    "sentence": 88,
+    "kind": "causal",
+    "claim": "A program promising a fixed price forever would have to be priced for a world that never changes.",
+    "spoken_span": "A program promising a fixed price for every point, forever, would have to be priced for a world that never changes",
+    "display_span": "A program promising a fixed price for every point, forever, would have to be priced for a world that never changes",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F10"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C78",
+    "sentence": 88,
+    "kind": "comparison",
+    "claim": "Airlines and hotels do not live in a world that never changes.",
+    "spoken_span": "airlines and hotels do not live in that world",
+    "display_span": "airlines and hotels do not live in that world",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F10"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C79",
+    "sentence": 89,
+    "kind": "causal",
+    "claim": "Banks budget for rewards that will never be paid because the rewards liability is an estimate the issuer makes and can revise.",
+    "spoken_span": "Banks budget for rewards that will never be paid because the rewards liability is an estimate the issuer makes, and the issuer can revise it",
+    "display_span": "Banks budget for rewards that will never be paid because the rewards liability is an estimate the issuer makes, and the issuer can revise it",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01",
+     "F02",
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": " capabilities of our integrated payments platform card network business we operate a payments network that processes and settles transactions across the globe to enhance and extend the reach of our global network and broaden our customer base we establish and maintain relationships with third party banks and other institutions in approximately 110 countries and territories through our card network business these network partners are licensed to issue american express branded cards in their countries and or serve as the merchant acquirer for local merchants on our network for the year ended december",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C80",
+    "sentence": 90,
+    "kind": "event",
+    "claim": "Breakage and devaluation sit on that ledger beside the swipe fee.",
+    "spoken_span": "Breakage and devaluation sit on that ledger right beside the swipe fee",
+    "display_span": "Breakage and devaluation sit on that ledger right beside the swipe fee",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F01",
+     "F03",
+     "F09",
+     "F10"
+    ],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net",
+    "files.consumerfinance.gov"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C81",
+    "sentence": 92,
+    "kind": "causal",
+    "claim": "The person in the grocery line helped pay for the lie-flat seat.",
+    "spoken_span": "The person in the grocery line helped pay for it",
+    "display_span": "The person in the grocery line helped pay for it",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "no judgement (budget)",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "C82",
+    "sentence": 93,
+    "kind": "number",
+    "claim": "In a small and estimated way, 4 points in every 100 were never spent by someone else.",
+    "spoken_span": "So, in a small and estimated way, did four points in every hundred that someone else will never spend",
+    "display_span": "So, in a small and estimated way, did 4 points in every 100 that someone else will never spend",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [
+     "F03"
+    ],
+    "priority": "high"
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://data.sec.gov/",
+     "excerpt": "",
+     "signal": "unclear",
+     "primary": false,
+     "note": "EDGAR read failed: HTTP 404"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+     "excerpt": "isitions and investments that are subject to their prior review or approval enhanced prudential standards the company is subject to the u s federal bank regulatory agencies rules that tailor the application of enhanced prudential standards to bank holding companies and depository institutions with $100 billion or more in total consolidated assets under these rules each such bank holding company is assigned to one of four categories based on its status as a u s global systemically important banking organization and five other risk based indicators i total assets ii cross jurisdictional activity ii",
+     "signal": "unclear",
+     "primary": true,
+     "note": "filing read; excerpt around key terms"
+    }
+   ],
+   "settle_hosts": [
+    "d18rn0p25nwr6d.cloudfront.net"
+   ],
+   "risk": "normal",
+   "note": "no judgement (budget) [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  }
+ ],
+ "edits": [],
+ "settle_hosts": {
+  "d18rn0p25nwr6d.cloudfront.net": [
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C17",
+   "C18",
+   "C19",
+   "C21",
+   "C22",
+   "C23",
+   "C26",
+   "C30",
+   "C39",
+   "C40",
+   "C41",
+   "C42",
+   "C43",
+   "C44",
+   "C45",
+   "C48",
+   "C49",
+   "C50",
+   "C51",
+   "C52",
+   "C57",
+   "C73",
+   "C79",
+   "C80",
+   "C82"
+  ],
+  "goodmoat.com": [
+   "C31",
+   "C32",
+   "C33",
+   "C34",
+   "C35"
+  ],
+  "www.jpmorganchase.com": [
+   "C36",
+   "C37"
+  ],
+  "files.consumerfinance.gov": [
+   "C53",
+   "C54",
+   "C55",
+   "C56",
+   "C58",
+   "C61",
+   "C62",
+   "C63",
+   "C64",
+   "C65",
+   "C66",
+   "C67",
+   "C68",
+   "C69",
+   "C70",
+   "C71",
+   "C73",
+   "C74",
+   "C75",
+   "C77",
+   "C78",
+   "C80"
+  ],
+  "www.consumerfinance.gov": [
+   "C59",
+   "C60",
+   "C64",
+   "C73",
+   "C74",
+   "C75"
+  ]
+ },
+ "refused_hosts": {
+  "www.americanexpress.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "d18rn0p25nwr6d.cloudfront.net": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "goodmoat.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "files.consumerfinance.gov": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.consumerfinance.gov": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.jpmorganchase.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "lint_after": [
+  "mean sentence length 15.5 outside 9-14"
+ ],
+ "notes": [
+  "factcheck.search.g0: search skipped for 10 claims (factcheck.search.g0: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "factcheck.search.g1: search skipped for 10 claims (factcheck.search.g1: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "factcheck.search.g2: search skipped for 10 claims (factcheck.search.g2: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "factcheck.search.g3: search skipped for 10 claims (factcheck.search.g3: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "factcheck.search.g5: search skipped for 10 claims (factcheck.search.g5: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "factcheck.search.g4: search skipped for 10 claims (factcheck.search.g4: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "factcheck.search.g6: search skipped for 10 claims (factcheck.search.g6: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "factcheck.search.g7: search skipped for 10 claims (factcheck.search.g7: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "factcheck.search.g8: search skipped for 1 claims (factcheck.search.g8: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.11))",
+  "evidence judge skipped (factcheck.judge: factcheck budget spent ($0.13 of $0.13; run $1.27 of $1.35; this call reserves $0.03)); statuses come from the code rules alone"
+ ],
+ "spend": {
+  "angle": {
+   "spent": 0.3661,
+   "cap": 0.4
+  },
+  "factcheck": {
+   "spent": 0.1256,
+   "cap": 0.13
+  },
+  "script": {
+   "spent": 0.7796,
+   "cap": 0.81
+  },
+  "total": {
+   "spent": 1.2713,
+   "cap": 1.35
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "agent": "angle.candidates",
+ "model": "anthropic/claude-opus-5.5",
+ "prompt_sha": "432bae95e853",
+ "response": {
+  "candidates": [
+   {
+    "id": "A1",
+    "title": "The Hair Salon That Took Credit Card Prices to the Supreme Court",
+    "thumbnail": "'DISCOUNT' OK. 'SURCHARGE' ILLEGAL. + a salon price board with two prices crossed out",
+    "angle": "A small New York salon wanted to tell customers the truth: paying by card costs more. New York General Business Law \u00a7518 made that a crime if you called it a 'surcharge', while the same price gap called a 'cash discount' was legal. The turn is that the law never banned the cost cash payers carry. It banned one word, and that word decided whether shoppers ever saw the subsidy.",
+    "not_the_default": "Vox, CNBC and Raymond La explain that merchants fold card fees into prices. None of them ask why the fee is invisible. This video is about the legal machinery that hides the price gap. It is not a model of pass-through like the Boston Fed or HBS papers.",
+    "person": "The owners of Expressions Hair Design and the other New York merchants who sued, against Attorney General Eric Schneiderman",
+    "primary_documents": [
+     "Expressions Hair Design v. Schneiderman, 581 U.S. 37 (2017), opinion of Chief Justice Roberts",
+     "New York General Business Law \u00a7518",
+     "Second Circuit certification order and the NY Court of Appeals answer (2018)",
+     "1981 Cash Discount Act and the lapse of the federal surcharge ban in 1984 (Congressional Record)"
+    ],
+    "central_question": "If charging card users more was legal under one name, why was it a crime under the other?",
+    "midpoint_flip": "At minute 4 the viewer thinks the merchants are fighting to charge card users more. The flip: the price was identical either way. The fight was over framing, because behavioural evidence and the card networks' own rules treated 'surcharge' as the word that makes shoppers switch to cash.",
+    "takeaway": "The cash-payer subsidy survives partly through wording. Merchants may show the gap as a 'discount' but not as a 'fee', and that difference decides whether anyone notices.",
+    "search_query": "Expressions Hair Design v Schneiderman surcharge cash discount credit card rewards video",
+    "risk": "Legal-procedure heavy. The remand outcome is anticlimactic, so the minute 7-9 payoff has to come from the 1981-84 federal history."
+   },
+   {
+    "id": "A2",
+    "title": "The Supreme Court Ruled Your Points Are Part of the Price",
+    "thumbnail": "5-4 FOR AMEX + a gavel resting on a metal card",
+    "angle": "The DOJ and Ohio sued American Express over its anti-steering rules, which barred merchants from nudging customers toward cheaper cards. They won at trial before Judge Garaufis in 2015. The Supreme Court then ruled 5-4 that the card market is two-sided, so higher merchant fees can be offset by cardholder rewards. The turn: the cross-subsidy to cardholders is not a hidden flaw in the law. It became the legal test.",
+    "not_the_default": "The Kellogg, HBS and IMF write-ups treat the transfer as an economic finding. This video shows a court weighing it and choosing to count rewards as a benefit, which no existing video covers. It also differs from Patrick McKenzie's mechanics episode because it is carried by litigation.",
+    "person": "The DOJ Antitrust Division and the State of Ohio against American Express, ending with Justice Thomas's majority and Justice Breyer's dissent",
+    "primary_documents": [
+     "Ohio v. American Express Co., 585 U.S. 529 (2018), majority and Breyer dissent",
+     "United States v. American Express, E.D.N.Y. 2015 trial opinion (Garaufis)",
+     "Second Circuit reversal (2016)",
+     "American Express 10-K: discount revenue and card member rewards expense lines"
+    ],
+    "central_question": "If merchants pay more and cash customers can't be steered, how can a court rule nobody was harmed?",
+    "midpoint_flip": "At minute 4 the government has won and the viewer expects Amex to lose. The flip: the majority says you must count the rewards side of the platform. The cash customer at that store is not part of the market the court is measuring.",
+    "takeaway": "In US antitrust law, cardholder rewards count as part of the price of a card transaction. The people outside the platform, such as cash payers, fall outside the frame the court measures.",
+    "search_query": "Ohio v American Express two-sided market rewards cash customers explained video",
+    "risk": "The two-sided market concept is abstract. Without the Amex 10-K numbers on screen it can drift into an explainer."
+   },
+   {
+    "id": "A3",
+    "title": "How Chime Got Rich Off a Loophole in a Price Cap",
+    "thumbnail": "UNDER $10 BILLION + a green debit card slipping through a gap in a wall",
+    "angle": "In 2010 Senator Durbin capped debit swipe fees so merchants would stop overpaying. Big banks killed debit rewards almost overnight. Banks under $10 billion in assets were exempt, and a fintech industry grew in the gap. Chime's 2025 IPO filing shows a company whose revenue is mostly the uncapped interchange that the cap was meant to stop.",
+    "not_the_default": "Every listed work is about credit rewards. This video follows debit, where a natural experiment already happened. It is not CNBC's revolver-interest story, and it uses an S-1 rather than academic models.",
+    "person": "Senator Dick Durbin, then Chime and its partner banks (The Bancorp, Stride Bank) operating under the small-issuer exemption",
+    "primary_documents": [
+     "Dodd-Frank \u00a71075 (Durbin Amendment) and Federal Reserve Regulation II (2011)",
+     "Federal Reserve biennial debit interchange data reports, exempt vs covered issuers",
+     "Federal Reserve October 2023 proposal to lower the cap",
+     "Chime Financial S-1 (2025): revenue breakdown and interchange share",
+     "Contemporaneous announcements ending big-bank debit rewards (2011)"
+    ],
+    "central_question": "Durbin capped the fee. So why is there still a multibillion-dollar business living on it?",
+    "midpoint_flip": "At minute 4 the viewer thinks the cap worked: big-bank fees fell and debit rewards vanished. The flip: the Fed's own data shows exempt issuers kept earning far more per swipe. The subsidy did not disappear. It moved to a different bank charter.",
+    "takeaway": "A swipe-fee cap changes which bank collects the fee more than whether merchants pay it. The exemption line drew an industry map.",
+    "search_query": "Chime S-1 Durbin exemption interchange revenue video explained",
+    "risk": "Chime's exact figures must be read straight from the S-1. 'Mostly interchange' should be stated only to the precision the filing supports."
+   },
+   {
+    "id": "A4",
+    "title": "Australia Cut Swipe Fees. Did Cash Prices Fall?",
+    "thumbnail": "PRICES DROPPED? + a supermarket receipt next to a shrinking credit card",
+    "angle": "In 2003 the Reserve Bank of Australia did what US merchants lobby for: it capped credit interchange and let merchants surcharge. Rewards were cut back and annual fees rose. The RBA then spent two decades trying to prove that cash payers' prices fell, and twenty years later it is proposing to ban surcharges altogether.",
+    "not_the_default": "US coverage, including Vox, CNBC and the Boston Fed paper, argues about what would happen if fees fell. Australia is the case where they did fall. The research gap list notes the missing international and policy-design coverage, and this video fills it with a regulator's own reviews.",
+    "person": "The Reserve Bank of Australia's Payments System Board, from the 2003 reform through Governor Michele Bullock's 2024-25 review",
+    "primary_documents": [
+     "RBA 'Reform of Credit Card Schemes in Australia' final reforms (2002-03)",
+     "RBA 2007-08 Payments System Review conclusions on pass-through",
+     "RBA 2016 surcharging and interchange standards",
+     "RBA 2025 Review of Merchant Card Payment Costs and Surcharging consultation paper"
+    ],
+    "central_question": "If the cash-payer subsidy is real, why couldn't the regulator that removed it find the refund?",
+    "midpoint_flip": "At minute 4 the viewer expects the cut to have returned money to cash shoppers. The flip: the RBA could measure banks cutting rewards but called retail price pass-through hard to verify. It then found surcharges overshooting costs, so the fix created its own overcharge.",
+    "takeaway": "Fee cuts show up immediately on the bank side, as thinner rewards and higher annual fees. On the shelf-price side they are diffuse and nearly unmeasurable, which is why the cash-payer refund is so hard to point to.",
+    "search_query": "Australia RBA interchange cap 2003 did prices fall surcharge ban 2025 video",
+    "risk": "The 2025 review outcome may change before publication. Characterisations of the RBA's pass-through findings must quote its wording."
+   },
+   {
+    "id": "A5",
+    "title": "The Points You'll Never Spend Are Funding Someone's First Class",
+    "thumbnail": "96% + an hourglass of points draining into an airplane seat",
+    "angle": "Amex's 10-K reveals a number most cardholders never see: the estimated 'ultimate redemption rate' it uses to book its rewards liability. Add the 2016 Chase Sapphire Reserve launch, which Jamie Dimon said cost the bank hundreds of millions in a single quarter, and the CFPB's 2024 report on devaluation. The turn: the funding chain for rewards does not end at the cash payer. It runs through the rewards earners who let points expire or lose value.",
+    "not_the_default": "The default story and the HBS and Boston Fed papers put the funding burden on cash and debit users. This video looks at the issuer ledger, which the research gap list names as missing. It is not George Kamel's 'points are a trap' advice; it describes accounting.",
+    "person": "JPMorgan's Jamie Dimon defending the Sapphire Reserve cost, and the CFPB examining point devaluation",
+    "primary_documents": [
+     "American Express 10-K: Membership Rewards liability and ultimate redemption rate disclosure",
+     "JPMorgan Q4 2016 earnings call transcript on the Sapphire Reserve rewards reserve",
+     "CFPB Issue Spotlight on credit card rewards (May 2024)",
+     "CFPB biennial Consumer Credit Card Market Report"
+    ],
+    "central_question": "If cash payers fund rewards, why do banks budget for rewards that will never be paid out?",
+    "midpoint_flip": "At minute 4 the viewer thinks rewards are a clean pipe from swipe fees to cardholders. The flip: issuers book the liability below 100% and can reprice points later. Part of the bill is paid by other cardholders who never redeem.",
+    "takeaway": "A rewards liability is an estimate an issuer controls. Breakage and devaluation are line items alongside interchange, so the funders include card users as well as cash payers.",
+    "search_query": "Amex ultimate redemption rate breakage who pays rewards Sapphire Reserve Dimon cost video",
+    "risk": "It drifts from the cash-payer framing, so it must be anchored early as the second leg of 'who pays'. The breakage share is small, so overclaiming would be easy."
+   },
+   {
+    "id": "A6",
+    "title": "Why the Judge Killed Visa's $30 Billion Peace Deal",
+    "thumbnail": "REJECTED + a gavel cracking a stack of premium cards",
+    "angle": "In 2024 Visa and Mastercard offered merchants a settlement of roughly $30 billion in fee relief after nearly two decades of the MDL 1720 litigation. Judge Margo Brodie rejected it. The sticking point was the honor-all-cards rule: a merchant who accepts a basic Visa must also accept the premium rewards Visa. The turn: what cash payers subsidise is the premium tier merchants are contractually forbidden to refuse, more than cards in general.",
+    "not_the_default": "The research gap list says creators skip post-2024 litigation and the premium-versus-basic distinction. Vox and CNBC treat every card as the same cost. This video is a courtroom story in which the premium tier is the conflict.",
+    "person": "Judge Margo K. Brodie (E.D.N.Y.), with objecting merchants such as Walmart pushing back against Visa and Mastercard",
+    "primary_documents": [
+     "In re Payment Card Interchange Fee and Merchant Discount Antitrust Litigation, MDL 1720, E.D.N.Y.",
+     "Judge Brodie's June 2024 order denying preliminary approval of the injunctive-relief settlement",
+     "Merchant objection filings (including Walmart)",
+     "Visa USA interchange reimbursement fee schedules comparing traditional and premium/Infinite rates"
+    ],
+    "central_question": "Why would merchants turn down billions in fee cuts?",
+    "midpoint_flip": "At minute 4 the viewer thinks merchants are greedy for rejecting a $30B deal. The flip: the fee schedules show premium cards carry the highest rates, and the deal left merchants unable to decline them. The money was small next to the rule it locked in.",
+    "takeaway": "Card acceptance is sold as a bundle. The honor-all-cards rule is what lets premium rewards ride on every checkout lane, including those used by cash customers.",
+    "search_query": "Judge Brodie rejects Visa Mastercard settlement 2024 honor all cards premium rewards video",
+    "risk": "The case is still active and any later settlement must be checked at publication. The 9-minute runtime needs a tight timeline to avoid a 20-year procedural slog."
+   }
+  ]
+ }
+}

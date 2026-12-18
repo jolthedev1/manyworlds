@@ -1,0 +1,716 @@
+{
+ "refused": {
+  "www.americanexpress.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "d18rn0p25nwr6d.cloudfront.net": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "goodmoat.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "files.consumerfinance.gov": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.consumerfinance.gov": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.jpmorganchase.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "fetched": [
+  {
+   "url": "https://www.americanexpress.com/en-us/company/investor-relations/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.sec.gov/ixviewer/ix.html",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 10268,
+   "error": ""
+  },
+  {
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2016/3rd-quarter/3q16-10-q.pdf#page=7",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=108",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardAcquisitionCostsExpense.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardRevenue.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CardIncomeNoninterestIncome.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CardIncomeNoninterestIncome.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000004962.json",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 160468,
+   "error": ""
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 699075,
+   "error": ""
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000019617.json",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 4642699,
+   "error": ""
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardAcquisitionCostsExpense.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardRevenue.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CardIncomeNoninterestIncome.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000004962.json",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 160468,
+   "error": ""
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 699075,
+   "error": ""
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000019617.json",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 4642699,
+   "error": ""
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardAcquisitionCostsExpense.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardRevenue.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CardIncomeNoninterestIncome.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000004962.json",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 160468,
+   "error": ""
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 699075,
+   "error": ""
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000019617.json",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 4642699,
+   "error": ""
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardAcquisitionCostsExpense.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardRevenue.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CardIncomeNoninterestIncome.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000004962.json",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 160468,
+   "error": ""
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 699075,
+   "error": ""
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/MembershipRewardsUltimateRedemptionRate.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000004962/us-gaap/OtherAccruedLiabilitiesCurrent.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/EntityRegistrantName.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000019617.json",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 4642699,
+   "error": ""
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardAcquisitionCostsExpense.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CreditCardRevenue.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/CardIncomeNoninterestIncome.json",
+   "ok": false,
+   "status": 404,
+   "refused": false,
+   "chars": 0,
+   "error": "HTTP 404"
+  }
+ ]
+}

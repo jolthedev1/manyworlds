@@ -1,0 +1,136 @@
+{
+ "scores": [
+  {
+   "id": "A1",
+   "reasons": "This is a legal-history angle, not the core payments-economics story, so it feels adjacent more than fresh. The salon case is memorable, but the audience has to care about a word fight before they get to the subsidy.",
+   "freshness": 6,
+   "people": 6,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 5,
+   "takeaway": 7,
+   "packaging": 8
+  },
+  {
+   "id": "A2",
+   "reasons": "This is the cleanest twist because it turns the familiar rewards story into a Supreme Court test. The downside is that a lot of viewers have seen some version of Amex two-sided-market coverage already.",
+   "freshness": 5,
+   "people": 7,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 6,
+   "takeaway": 8,
+   "packaging": 8
+  },
+  {
+   "id": "A3",
+   "reasons": "Debit is a genuinely different lane and the exemption loophole is a stronger angle than another credit-card explainer. But it drifts away from the stated topic unless the video explicitly ties debit fees back to the broader rewards ecosystem.",
+   "freshness": 8,
+   "people": 6,
+   "documents": 8,
+   "surprise": 7,
+   "stakes": 7,
+   "takeaway": 7,
+   "packaging": 8
+  },
+  {
+   "id": "A4",
+   "reasons": "International comparison is one of the clearest gaps, so this has real freshness. The problem is that the question is muddy and the policy history is more analytical than emotional unless the visuals do a lot of work.",
+   "freshness": 9,
+   "people": 5,
+   "documents": 9,
+   "surprise": 6,
+   "stakes": 6,
+   "takeaway": 7,
+   "packaging": 7
+  },
+  {
+   "id": "A5",
+   "reasons": "This is the least saturated because it attacks the issuer ledger instead of the merchant-pass-through cliché. It also risks overpromising, because breakage and devaluation do not really answer who funds rewards in the popular sense.",
+   "freshness": 8,
+   "people": 7,
+   "documents": 8,
+   "surprise": 7,
+   "stakes": 6,
+   "takeaway": 7,
+   "packaging": 7
+  },
+  {
+   "id": "A6",
+   "reasons": "Post-2024 litigation plus premium-card mechanics is a real gap and the courtroom hook is strong. Still, the settlement story is procedural and hard to compress, so the click depends on making the premium-card rule instantly legible.",
+   "freshness": 8,
+   "people": 7,
+   "documents": 9,
+   "surprise": 7,
+   "stakes": 6,
+   "takeaway": 8,
+   "packaging": 8
+  },
+  {
+   "id": "A1",
+   "reasons": "Brilliant legal-semantic hook that perfectly visualizes how price concealment works at checkout. It turns an abstract macroeconomic cross-subsidy into a tangible constitutional showdown over a single sign.",
+   "freshness": 8,
+   "people": 7,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 8,
+   "takeaway": 8,
+   "packaging": 8
+  },
+  {
+   "id": "A2",
+   "reasons": "Tackles a landmark Supreme Court case that directly codified the two-sided market argument into antitrust law. However, procedural antitrust and abstract economic theory run a major risk of viewer drop-off midway.",
+   "freshness": 7,
+   "people": 6,
+   "documents": 8,
+   "surprise": 7,
+   "stakes": 7,
+   "takeaway": 8,
+   "packaging": 6
+  },
+  {
+   "id": "A3",
+   "reasons": "A sharp, document-grounded pivot to debit and fintech regulatory arbitrage that escapes the tired credit card explainer loop. The packaging needs punchier consumer framing since Chime users aren't usually thinking about the Durbin amendment.",
+   "freshness": 8,
+   "people": 6,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 7,
+   "takeaway": 8,
+   "packaging": 7
+  },
+  {
+   "id": "A4",
+   "reasons": "Provides the crucial missing empirical counter-test by showing what happened when a Western economy actually capped swipe fees. While economically vital, foreign policy case studies historically struggle to command massive mainstream click-through.",
+   "freshness": 9,
+   "people": 5,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 6,
+   "takeaway": 9,
+   "packaging": 6
+  },
+  {
+   "id": "A5",
+   "reasons": "Inside baseball on issuer balance sheets that breaks away from the standard 'poor people pay for your points' moralizing. It directly targets high-intent credit card churners by revealing how their own unredeemed points subsidize first-class seats.",
+   "freshness": 8,
+   "people": 7,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 8,
+   "takeaway": 8,
+   "packaging": 8
+  },
+  {
+   "id": "A6",
+   "reasons": "Directly hits the 2024 courtroom drama over the 'honor-all-cards' rule that forces bodegas to accept high-fee premium cards. It bridges high-stakes corporate litigation with the exact reason checkout items cost more for everyday cash buyers.",
+   "freshness": 9,
+   "people": 7,
+   "documents": 9,
+   "surprise": 8,
+   "stakes": 8,
+   "takeaway": 8,
+   "packaging": 8
+  }
+ ]
+}

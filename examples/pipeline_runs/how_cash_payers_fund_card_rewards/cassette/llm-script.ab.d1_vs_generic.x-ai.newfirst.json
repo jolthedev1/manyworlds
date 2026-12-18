@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.x-ai.newfirst",
+ "model": "x-ai/grok-4.7",
+ "prompt_sha": "982559b241e4",
+ "response": {
+  "reasoning": "Script 1 opens on a picture I can see: \u201cThe seat folds flat. There is a duvet on it,\u201d then lands the unseen number, \u201cNinety-six percent.\u201d That is a hook. Script 2 opens by announcing that the slogan \u201csounds simple\u201d and \u201cthe story gets more complicated,\u201d which is a thesis paragraph, not a scene, and I am already checking the time. By two minutes Script 1 has $16.5 billion, breakage, and Jamie Dimon\u2019s \u201chole in the floor,\u201d though \u201cwatch one sweat\u201d and \u201cleg one of who pays\u201d stumble on the ear. Script 2 is cleaner once it reaches Sapphire Reserve and the Ultimate Redemption Rate, and its refusal to pretend the filings prove one payer is the more careful claim. I trust that caution more than Script 1\u2019s close, which says the grocery-line payer and \u201cfour points in every hundred\u201d helped buy the seat after admitting the four percent is \u201cmy own arithmetic\u201d and that nothing \u201cputs a number on that.\u201d Still, Script 2\u2019s back half is a bureau-said list\u2014devaluation, minimums, claw-backs, doom loop\u2014and the ending, \u201ca broader business model,\u201d does not teach me how the money moves. Script 1\u2019s bookend and the line about \u201cinflation, in a currency with one central bank and no voters\u201d are what I would stay for.",
+  "keep_30s_1": 80.0,
+  "keep_30s_2": 56.0,
+  "keep_2min_1": 62.0,
+  "keep_2min_2": 42.0,
+  "keep_5min_1": 44.0,
+  "keep_5min_2": 30.0,
+  "hook_30s": "1",
+  "clarity_for_the_ear": "2",
+  "value_per_minute": "1",
+  "entertaining": "1",
+  "takeaway": "1",
+  "trust": "2",
+  "watch_to_end": "1",
+  "overall": "1",
+  "confidence": "medium",
+  "first_click_away_1": "\u201cThe answer starts on page after page of an accounting note.\u201d The cold open promised an answer and then sent me into a filing.",
+  "first_click_away_2": "\u201cThe idea that cash payers fund card rewards sounds simple.\u201d No image, no number, and the complication is announced before I have a reason to care."
+ }
+}

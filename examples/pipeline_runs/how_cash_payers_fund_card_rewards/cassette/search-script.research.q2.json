@@ -1,0 +1,120 @@
+{
+ "agent": "script.research.q2",
+ "answer": {
+  "facts": [
+   {
+    "fact": "The CFPB\u2019s May 9, 2024 Issue Spotlight on credit card rewards identified four recurring complaint themes: unexpected promotional conditions, devaluation, redemption problems, and revocation.",
+    "quote": "\u201cidentified four recurring themes that resulted in consumers not receiving the rewards they were promised: (1) unexpected promotional conditions, (2) devaluation, (3) redemption problems, and (4) revocation.\u201d",
+    "source_url": "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/",
+    "source_title": "Issue Spotlight: Credit Card Rewards",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB press release summarized the harms as consumers losing benefits because of devaluation, limited redemption opportunities, and vague or hidden terms and conditions.",
+    "quote": "\u201cConsumers report losing benefits to devaluation, limited redemption opportunities, and vague or hidden terms and conditions\u201d",
+    "source_url": "https://www.consumerfinance.gov/archive/newsroom/cfpb-report-highlights-consumer-frustrations-with-credit-card-rewards-programs/",
+    "source_title": "CFPB Report Highlights Consumer Frustrations with Credit Card Rewards Programs",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB said consumers often get bait-and-switch treatment because issuers bury terms in vague language or fine print and then change the value of rewards after consumers sign up and earn them.",
+    "quote": "\u201cCredit card companies often use rewards programs as a \u2018bait and switch\u2019 by burying terms in vague language or fine print and changing the value of rewards after people sign up and earn them.\u201d",
+    "source_url": "https://www.consumerfinance.gov/archive/newsroom/cfpb-report-highlights-consumer-frustrations-with-credit-card-rewards-programs/",
+    "source_title": "CFPB Report Highlights Consumer Frustrations with Credit Card Rewards Programs",
+    "kind": "primary"
+   },
+   {
+    "fact": "One example of devaluation in the report is that issuers and merchant partners can increase the number of points or miles needed for redemptions.",
+    "quote": "\u201cIssuers and merchant partners reduce the value of rewards by increasing the number of points or miles needed for specific redemptions.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The report gives a concrete devaluation example in which a consumer said the miles needed for a $100 gift card rose by 25%.",
+    "quote": "\u201cRecently, I noticed that the miles required for a $100 gift card shot up [25%] ... I have been accruing these miles for years ... I want the value of the miles that I have accrued in relation to what I agreed to when I got the card.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB said travel providers have long devalued rewards by requiring more miles or points over time for the same services, and that many loyalty programs now use dynamic pricing that makes the needed rewards hard to predict.",
+    "quote": "\u201cTravel providers have a long history of devaluing rewards by requiring more miles or points over time for the same services. Additionally, while miles and hotel points previously were usually convertible according to a set award chart, many loyalty programs have moved to dynamic pricing where it can be difficult to forecast the number of rewards needed for a flight or room.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The report says some rewards problems happen when the number of rewards needed to book a hotel or flight spikes after a user refreshes the page or starts a transaction.",
+    "quote": "\u201cthere are reported cases where the number of rewards needed to book a hotel or flight spiked after refreshing the page or starting a transaction.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB described redemption barriers where issuers impose minimum cash-back thresholds, switch cash back to merchant credits, or make redemption more complex, opaque, or time-consuming.",
+    "quote": "\u201ccompanies might impose minimum requirements for redemption. One consumer ... \u2018a reward balance of less than $25 cannot be given.\u2019 In another case, rewards changed from cash back through statement credits or direct deposit to merchant credits... consumers have stated that they find the redemption process more complex, opaque, or time-consuming than they had assumed.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The report identifies a specific harm from benefit modifications: consumers can be left with a card that is effectively worthless while still being charged an annual fee.",
+    "quote": "\u201c[Airline and Bank] announced changes to the [frequent flyer] program that basically rendered this card useless and a waste of money for the annual fee.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB said some issuers do not protect cardholders from co-brand partner changes that reduce a product\u2019s utility, and one cited harm was refusing to refund or prorate the annual fee after such changes.",
+    "quote": "\u201cOne particular pain point for consumers occurs when issuers do not protect customers from the consequences of co-brand partner decisions that decrease a product\u2019s utility... the bank did not honor their request to refund or prorate their annual fee.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "For customer service and transfer problems, the CFPB said consumers can be stuck in a \u2018doom loop\u2019 between bank and merchant partner, with both sides sending them back and forth.",
+    "quote": "\u201cConsumers also report that customer service issues can worsen when third-party merchants get involved, as there are more points of failure where consumers can lose out on rewards value... a \u2018doom loop\u2019 \u2013 being redirected from a bank to the merchant partner and back again.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB said technical glitches can block or delay redemption, including when an issuer fails to award rewards for months due to a system update.",
+    "quote": "\u201cConsumers reported problems with issuers\u2019 technology and subsequently unhelpful technical support when attempting to redeem rewards. For example, one consumer described their experience with customer service as \u2018copy paste malarkey\u2019 when the issuer failed to award rewards for months due to a system update.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB said revocation harms include points, cash back, and miles vanishing when an account closes, and rewards being revoked on open accounts through expiration policies without prior communication.",
+    "quote": "\u201cConsumers indicate that their points, cash back, and miles vanish when an account closes. They also describe financial institutions revoking rewards on open accounts through expiration policies, often without prior communication.\u201d",
+    "source_url": "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/",
+    "source_title": "Issue Spotlight: Credit Card Rewards",
+    "kind": "primary"
+   },
+   {
+    "fact": "The report gave a direct example of expiration harm: a consumer said miles that were advertised as never expiring later expired worth hundreds of dollars, with no warning.",
+    "quote": "\u201cWhen I got the card, it said miles never expire. Now I learn a few months after that that thousands of my miles have expired (worth hundreds of dollars), with no explanation, no email warning, no calls from the company.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB said \u2018claw back\u2019 policies can discourage consumers from switching to cheaper products and can cause them to incur a second annual fee if they want to avoid repaying previously used rewards.",
+    "quote": "\u201cThese \u2018claw back\u2019 policies might discourage consumers from switching into cheaper products if their situations change and could cause cardholders to incur a second annual fee if they want to avoid paying back previously used rewards.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   },
+   {
+    "fact": "The CFPB said consumers can lose protection after transferring points to a third-party merchant, and one complaint said customers have \u2018literally no protection at all\u2019 after the transfer.",
+    "quote": "\u201conce the transfer to a third-party merchant occurs, the card issuer is unwilling to reimburse rewards that are ultimately unredeemable... customers literally have no protection at all after they initiate a transfer.\u201d",
+    "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "source_title": "Credit Card Rewards Issue Spotlight",
+    "kind": "primary"
+   }
+  ]
+ },
+ "citations": []
+}

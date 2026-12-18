@@ -1,0 +1,108 @@
+{
+ "agent": "angle.saturation.youtube",
+ "answer": {
+  "works": [
+   {
+    "title": "Who actually pays for your credit card rewards?",
+    "outlet": "Vox",
+    "kind": "article",
+    "url": "https://www.youtube.com/watch?v=ySH5SudRwak",
+    "views": "1.9M",
+    "story": "Classic explainer framing: even if you pay in cash, you still help fund card rewards because merchants build card acceptance costs into prices, so the rewards ecosystem is a hidden cross-subsidy. ([youtube.com](https://www.youtube.com/watch?v=ySH5SudRwak&utm_source=openai))"
+   },
+   {
+    "title": "Who Actually Pays For Credit Card Rewards?",
+    "outlet": "CNBC",
+    "kind": "article",
+    "url": "https://www.youtube.com/watch?v=bkYx9R2k5pk",
+    "views": "1.5M",
+    "story": "Business-news deep dive: rewards are financed by a mix of interest from revolvers, merchant fees, and various card fees, with a strong emphasis on redistribution and inequality. ([youtube.com](https://www.youtube.com/watch?v=bkYx9R2k5pk&utm_source=openai))"
+   },
+   {
+    "title": "Credit Card Points: The Trap 80% of Americans Are Falling For",
+    "outlet": "George Kamel",
+    "kind": "article",
+    "url": "https://www.youtube.com/watch?v=ro7vZksb0d8",
+    "views": "66K",
+    "story": "Personal-finance anti-rewards framing: points and cash back are portrayed as a trap, with the video pushing the idea that there is always a payer behind the 'free' perk. ([youtube.com](https://www.youtube.com/watch?v=ro7vZksb0d8&utm_source=openai))"
+   },
+   {
+    "title": "The SURPRISING TRUTH To Who Actually Pays For Your Credit Card Rewards",
+    "outlet": "Raymond La",
+    "kind": "article",
+    "url": "https://www.youtube.com/watch?v=2Jdm6QkNEcQ",
+    "views": "7.2K",
+    "story": "Explainer-led money channel framing: walks through interchange fees, surcharge fees, and card economics to show how rewards are funded even for non-card users. ([youtube.com](https://www.youtube.com/watch?v=2Jdm6QkNEcQ&utm_source=openai))"
+   },
+   {
+    "title": "Who actually pays for your credit card rewards?",
+    "outlet": "Vox",
+    "kind": "article",
+    "url": "https://www.youtube.com/watch?v=ySH5SudRwak",
+    "views": "1.9M",
+    "story": "Same premise repeated in a highly shareable format; the hook is that cash users subsidize rewards-card users. ([youtube.com](https://www.youtube.com/watch?v=ySH5SudRwak&utm_source=openai))"
+   },
+   {
+    "title": "What is the Future of Credit Card Rewards?",
+    "outlet": "CBS 21 News",
+    "kind": "article",
+    "url": "https://www.youtube.com/watch?v=aORbqB7VP_o",
+    "views": "30K",
+    "story": "Local-news explainer: asks how rewards can exist at all, then answers that the cost is carried by merchant swipe fees rather than being truly free. ([youtube.com](https://www.youtube.com/watch?v=aORbqB7VP_o&utm_source=openai))"
+   },
+   {
+    "title": "What Are Credit Card Rewards & How Do They Work? | Discover | Card Smarts",
+    "outlet": "Discover",
+    "kind": "article",
+    "url": "https://www.youtube.com/watch?v=rxd3NqWv6Bo",
+    "views": "5.8K",
+    "story": "Issuer-branded educational framing: explains what rewards are and how to use them responsibly, with less of a 'who pays' critique than the independent explainers. ([youtube.com](https://www.youtube.com/watch?v=rxd3NqWv6Bo&utm_source=openai))"
+   }
+  ],
+  "default_story": "The default story is: credit card rewards are not really free; they are funded by a combination of interchange/swipe fees, interest paid by revolvers, and other card-related fees, so cash users and merchants indirectly help bankroll the perks. ([youtube.com](https://www.youtube.com/watch?v=bkYx9R2k5pk&utm_source=openai))",
+  "saturated": true,
+  "gaps": [
+   "Very few results focus on the exact mechanics of interchange routing, acquirer economics, and how rewards are allocated across merchant categories and card networks; most videos stay at the 'merchants pay, therefore cash users subsidize' level. ([youtube.com](https://www.youtube.com/watch?v=ySH5SudRwak&utm_source=openai))",
+   "There is little creator coverage of the latest post-2024 regulatory or litigation angles around swipe fees, routing, or merchant steering; the prevailing videos are evergreen explainers rather than updated policy coverage. ([youtube.com](https://www.youtube.com/watch?v=bkYx9R2k5pk&utm_source=openai))",
+   "Few videos show concrete household examples that separate who pays via prices, who pays via interest, and who benefits via travel/status arbitrage; they usually collapse those into one moralized takeaway. ([youtube.com](https://www.youtube.com/watch?v=ySH5SudRwak&utm_source=openai))",
+   "Short-form coverage did not clearly surface in the search results, so there may be a Shorts opportunity for a 30- to 60-second visual explainer that uses a simple transaction diagram and a grocery-store example. ([creatoracademy.youtube.com](https://creatoracademy.youtube.com/page/lesson/using-analytics?utm_source=openai))"
+  ]
+ },
+ "citations": [
+  {
+   "url": "https://www.youtube.com/watch?v=ySH5SudRwak&utm_source=openai",
+   "title": "Who actually pays for your credit card rewards? - YouTube",
+   "snippet": ""
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=bkYx9R2k5pk&utm_source=openai",
+   "title": "Who Actually Pays For Credit Card Rewards? - YouTube",
+   "snippet": ""
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=ro7vZksb0d8&utm_source=openai",
+   "title": "Credit Card Points: The Trap 80% of Americans Are Falling For - YouTube",
+   "snippet": ""
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=2Jdm6QkNEcQ&utm_source=openai",
+   "title": "The SURPRISING TRUTH To Who Actually Pays For Your Credit Card Rewards - YouTube",
+   "snippet": ""
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=aORbqB7VP_o&utm_source=openai",
+   "title": "What is the Future of Credit Card Rewards? - YouTube",
+   "snippet": ""
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=rxd3NqWv6Bo&utm_source=openai",
+   "title": "What Are Credit Card Rewards & How Do They Work? | Discover | Card Smarts - YouTube",
+   "snippet": ""
+  },
+  {
+   "url": "https://creatoracademy.youtube.com/page/lesson/using-analytics?utm_source=openai",
+   "title": "Get started with YouTube Insights - Computer - YouTube Help",
+   "snippet": ""
+  }
+ ]
+}

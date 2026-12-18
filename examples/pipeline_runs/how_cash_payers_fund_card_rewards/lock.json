@@ -1,0 +1,92 @@
+{
+ "locked": false,
+ "blockers": [
+  "C61 on-screen quote \"the card had promised miles that never expire\" is UNVERIFIABLE-HERE; would be settled by reading: files.consumerfinance.gov"
+ ],
+ "settle_hosts": {
+  "d18rn0p25nwr6d.cloudfront.net": [
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C17",
+   "C18",
+   "C19",
+   "C21",
+   "C22",
+   "C23",
+   "C26",
+   "C30",
+   "C39",
+   "C40",
+   "C41",
+   "C42",
+   "C43",
+   "C44",
+   "C45",
+   "C48",
+   "C49",
+   "C50",
+   "C51",
+   "C52",
+   "C57",
+   "C73",
+   "C79",
+   "C80",
+   "C82"
+  ],
+  "goodmoat.com": [
+   "C31",
+   "C32",
+   "C33",
+   "C34",
+   "C35"
+  ],
+  "www.jpmorganchase.com": [
+   "C36",
+   "C37"
+  ],
+  "files.consumerfinance.gov": [
+   "C53",
+   "C54",
+   "C55",
+   "C56",
+   "C58",
+   "C61",
+   "C62",
+   "C63",
+   "C64",
+   "C65",
+   "C66",
+   "C67",
+   "C68",
+   "C69",
+   "C70",
+   "C71",
+   "C73",
+   "C74",
+   "C75",
+   "C77",
+   "C78",
+   "C80"
+  ],
+  "www.consumerfinance.gov": [
+   "C59",
+   "C60",
+   "C64",
+   "C73",
+   "C74",
+   "C75"
+  ]
+ },
+ "refused_hosts": {
+  "www.americanexpress.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "d18rn0p25nwr6d.cloudfront.net": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "goodmoat.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "files.consumerfinance.gov": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.consumerfinance.gov": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.jpmorganchase.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ }
+}

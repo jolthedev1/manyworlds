@@ -1,0 +1,670 @@
+{
+ "evidence": {
+  "C01": [],
+  "C02": [],
+  "C03": [],
+  "C04": [],
+  "C05": [],
+  "C06": [],
+  "C07": [],
+  "C08": [],
+  "C09": [],
+  "C10": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "n d c 20549 form 10 k annual report pursuant to section 13 or 15 d of the securities exchange act of 1934 for the fiscal year ended december 31 2025 or transition report pursuant to section 13 or 15 d of the securities exchange act of 1934 for the transition period from to commission file no 1 7657 american express co mpany exact name of registrant as specified in its charter new york 13 4922250 state or other jurisdiction of incorporation or organization i r s employer identification no 200 vesey street new york new york 10285 address of principal executive offices zip code registrant s telephone number incl",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C11": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C12": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "n d c 20549 form 10 k annual report pursuant to section 13 or 15 d of the securities exchange act of 1934 for the fiscal year ended december 31 2025 or transition report pursuant to section 13 or 15 d of the securities exchange act of 1934 for the transition period from to commission file no 1 7657 american express co mpany exact name of registrant as specified in its charter new york 13 4922250 state or other jurisdiction of incorporation or organization i r s employer identification no 200 vesey street new york new york 10285 address of principal executive offices zip code registrant s telephone number incl",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C13": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": " appeal to our target customer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model s",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C14": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C15": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C16": [],
+  "C17": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C18": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": " appeal to our target customer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model s",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C19": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C20": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "ity represents management s estimate of the cost of membership rewards points earned that are expected to be redeemed in the future the membership rewards liability was $165 billion as of december 31 2025 the weighted average cost wac per point and the ultimate redemption rate urr are key assumptions used to estimate the liability as disclosed by management the urr assumption is used by management to ",
+    "signal": "supports",
+    "primary": true,
+    "note": "every figure in the sentence was found in the filing (code check)"
+   }
+  ],
+  "C21": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "ngreceivablemeasurementinputperiodonemember srt maximummember 2024 12 31 0000004962 axp usgdpgrowthcontractionrateinputmember axp financingreceivablemeasurementinputperiodonemember srt minimummember 2024 12 31 0000004962 axp usunemploymentrateinputmember axp financingreceivablemeasurementinputperiodtwomember srt minimummember 2025 12 31 0000004962 axp usunemploymentrateinputmember axp financingreceivablemeasurementinputperiodtwomember srt maximummember 2025 12 31 0000004962 axp usunemploymentrateinputmember axp financingreceivablemeasurementinputperiodtwomember srt minimummember 2024 12 31 000000",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C22": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C23": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C24": [],
+  "C25": [],
+  "C26": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C27": [],
+  "C28": [],
+  "C29": [],
+  "C30": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C31": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C32": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C33": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C34": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C35": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C36": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C37": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C38": [],
+  "C39": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "istrant was required to file such reports and 2 has been subject to such filing requirements for the past 90 days yes no o indicate by check mark whether the registrant has submitted electronically every interactive data file required to be submitted pursuant to rule 405 of regulation s t 232405 of this chapter during the preceding 12 months or for such shorter period that the registrant was required to submit such files yes no o indicate by check mark whether the registrant is a large accelerated filer an accelerated filer a non accelerated filer a smaller reporting company or an emerging growth ",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C40": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C41": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C42": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C43": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C44": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C45": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": " registrant s voting shares held by non affiliates of the registrant was approximately $ 2218 billion based on the closing sale price as reported on the new york stock exchange as of january 30 2026 there were 686614005 common shares of the registrant outstanding documents incorporated by reference part iii portions of registrant s proxy statement to be filed with the securities and exchange commission in connection with the annual meeting of shareholders to be held on may 5 2026 table of contents table of contents form 10 k item number page part i 1 business 1 competition 9 supervision and regula",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C46": [],
+  "C47": [],
+  "C48": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C49": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C50": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C51": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "axp 20251231 0000004962 false 2025 fy 1667 1667 p3y http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 otherassets http fasb org us gaap 2025 incometaxexpensebenefit http fasb org us gaap 2025 incometaxexpenseben",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C52": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "ustomer base and meet their spending and borrowing needs we seek to provide attractive value propositions to card members in a number of different ways including providing incentives to drive spending on our various card products and increase customer engagement including our membership rewards and amex offers programs cash back reward features statement credits for purchases with partners interest rates offered on deposits and participation in loyalty programs sponsored by our cobrand and other partners offering an array of benefits services and experiences through our membership model such as lo",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C53": [],
+  "C54": [],
+  "C55": [],
+  "C56": [],
+  "C57": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "isitions and investments that are subject to their prior review or approval enhanced prudential standards the company is subject to the u s federal bank regulatory agencies rules that tailor the application of enhanced prudential standards to bank holding companies and depository institutions with $100 billion or more in total consolidated assets under these rules each such bank holding company is assigned to one of four categories based on its status as a u s global systemically important banking organization and five other risk based indicators i total assets ii cross jurisdictional activity ii",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C58": [],
+  "C59": [],
+  "C60": [],
+  "C61": [],
+  "C62": [],
+  "C63": [],
+  "C64": [],
+  "C65": [],
+  "C66": [],
+  "C67": [],
+  "C68": [],
+  "C69": [],
+  "C70": [],
+  "C71": [],
+  "C72": [],
+  "C73": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "securities exchange act of 1934 during the preceding 12 months or for such shorter period that the registrant was required to file such reports and 2 has been subject to such filing requirements for the past 90 days yes no o indicate by check mark whether the registrant has submitted electronically every interactive data file required to be submitted pursuant to rule 405 of regulation s t 232405 of this chapter during the preceding 12 months or for such shorter period that the registrant was required to submit such files yes no o indicate by check mark whether the registrant is a large accelerated ",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C74": [],
+  "C75": [],
+  "C76": [],
+  "C77": [],
+  "C78": [],
+  "C79": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": " capabilities of our integrated payments platform card network business we operate a payments network that processes and settles transactions across the globe to enhance and extend the reach of our global network and broaden our customer base we establish and maintain relationships with third party banks and other institutions in approximately 110 countries and territories through our card network business these network partners are licensed to issue american express branded cards in their countries and or serve as the merchant acquirer for local merchants on our network for the year ended december",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ],
+  "C80": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   }
+  ],
+  "C81": [],
+  "C82": [
+   {
+    "kind": "official-data",
+    "url": "https://data.sec.gov/",
+    "excerpt": "",
+    "signal": "unclear",
+    "primary": false,
+    "note": "EDGAR read failed: HTTP 404"
+   },
+   {
+    "kind": "direct-read",
+    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm",
+    "excerpt": "isitions and investments that are subject to their prior review or approval enhanced prudential standards the company is subject to the u s federal bank regulatory agencies rules that tailor the application of enhanced prudential standards to bank holding companies and depository institutions with $100 billion or more in total consolidated assets under these rules each such bank holding company is assigned to one of four categories based on its status as a u s global systemically important banking organization and five other risk based indicators i total assets ii cross jurisdictional activity ii",
+    "signal": "unclear",
+    "primary": true,
+    "note": "filing read; excerpt around key terms"
+   }
+  ]
+ },
+ "citations": []
+}

@@ -1,0 +1,22 @@
+{
+ "author": "anthropic/claude-opus-5.5",
+ "generic": "openai/gpt-5.4",
+ "judges": [
+  "google/gemini-3.1-pro-preview",
+  "x-ai/grok-4.7",
+  "qwen/qwen3.8-max-0902"
+ ],
+ "rubric": [
+  "google/gemini-3.8-flash"
+ ],
+ "angle_judges": [
+  "openai/gpt-5.4-mini",
+  "google/gemini-3.8-flash"
+ ],
+ "research": "openai/gpt-5.4-mini",
+ "search": "openai/gpt-5.4-mini",
+ "extract": "openai/gpt-5.4-mini",
+ "verify": "google/gemini-3.8-flash",
+ "fixer": "anthropic/claude-sonnet-5.5",
+ "display": "openai/gpt-5.4-mini"
+}

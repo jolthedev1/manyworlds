@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.qwen.newfirst",
+ "model": "qwen/qwen3.8-max-0902",
+ "prompt_sha": "982559b241e4",
+ "response": {
+  "reasoning": "I'll evaluate both scripts as if hearing them read aloud once at ~155 wpm, judging them as a retention-focused editor and a demanding viewer simultaneously.",
+  "keep_30s_1": 0.85,
+  "keep_30s_2": 0.62,
+  "keep_2min_1": 0.71,
+  "keep_2min_2": 0.48,
+  "keep_5min_1": 0.57,
+  "keep_5min_2": 0.34,
+  "hook_30s": "1",
+  "clarity_for_the_ear": "1",
+  "value_per_minute": "1",
+  "entertaining": "1",
+  "takeaway": "1",
+  "trust": "1",
+  "watch_to_end": "1",
+  "overall": "1",
+  "confidence": "high",
+  "first_click_away_1": "The opening image is specific and sensory. A viewer who doesn't care about lie-flat seats still hears 'nobody paid cash for any of it' and feels a small question form. The 96% lands within the first 40 seconds, which is fast enough to reward the viewer for staying through the image.",
+  "first_click_away_2": "The first sentence is a thesis statement: 'The idea that cash payers fund card rewards sounds simple.' A viewer hearing that thinks, 'Yes, I know, that's why I clicked.' The second sentence confirms what they already believe. There is no gap, no image, no reason to stay beyond confirming a hunch. The script doesn't earn the next 30 seconds; it assumes them."
+ }
+}

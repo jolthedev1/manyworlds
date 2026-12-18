@@ -1,0 +1,201 @@
+{
+ "tag": "d1_vs_generic",
+ "new_words": 1461,
+ "old_words": 1321,
+ "verdicts": [
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    85.0,
+    75.0,
+    60.0
+   ],
+   "keep_old": [
+    65.0,
+    45.0,
+    25.0
+   ],
+   "click_away_new": "Around 'A transcript from a third party is secondhand...' as it gets a bit bogged down in sourcing caveats, though it recovers quickly.",
+   "click_away_old": "Around 'In the fourth quarter of twenty sixteen, Jamie Dimon said...' because it suddenly drops into dense financial reporting without enough setup.",
+   "reasoning": "Script 1 reads like a dry summary of financial filings and CFPB reports. It uses repetitive phrasing ('The bureau said...', 'It also said...') and lacks a compelling narrative arc. The hook is abstract and academic. Script 2 opens with a vivid, relatable scene (the lie-flat seat) and immediately introduces a mystery (the 96% redemption rate). It uses the financial documents to tell a story about how the system works, rather than just listing facts. The pacing is better, and the language is more conversational and engaging for the ear. Script 2 successfully explains the concept of 'breakage' and how unredeemed points fund the system, making the business model clear. Script 1 loses me with its endless recitation of CFPB complaint categories without tying them back to the core economic question."
+  },
+  {
+   "judge": "google/gemini-3.1-pro-preview",
+   "order": "new first",
+   "error": "HTTP Error 402: Payment Required"
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    82.0,
+    63.0,
+    46.0
+   ],
+   "keep_old": [
+    61.0,
+    44.0,
+    27.0
+   ],
+   "click_away_new": "The answer starts on page after page of an accounting note. — after the seat and the ninety-six, that line threatens a filing dump before the liability number lands.",
+   "click_away_old": "The idea that cash payers fund card rewards sounds simple. — it meta-narrates the slogan and withholds any picture or number, so the first thirty seconds feel like a disclaimer.",
+   "reasoning": "Script 1 opens by announcing that the slogan is too simple and the records are complicated, which is a thesis about documents rather than a scene I can hear. By the Sapphire Reserve earnings hit and the twelve-month versus five-to-seven-year mismatch I am already in a filing, and the later CFPB run through devaluation, redemption friction, revocation and the doom loop repeats the same complaint shape until the close refuses the question. Script 2 starts in the lie-flat seat and puts ninety-six percent on the table before the books, so I know why the grocery-line story is incomplete. The Dimon quarter, the secondhand-transcript check, and the explicit line that four percent is the narrator’s arithmetic on a forecast rather than a forfeit keep the drama from outrunning the evidence. “Sit in Dimon’s chair” and the pipe-and-dials stretch are the soft spots, but they still orient the ear. Per minute, 2 answers who pays and how small the breakage sliver is; 1 mostly proves that rewards are a managed liability and then stops."
+  },
+  {
+   "judge": "x-ai/grok-4.7",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "medium",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "old",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "old"
+   },
+   "keep_new": [
+    80.0,
+    62.0,
+    44.0
+   ],
+   "keep_old": [
+    56.0,
+    42.0,
+    30.0
+   ],
+   "click_away_new": "“The answer starts on page after page of an accounting note.” The cold open promised an answer and then sent me into a filing.",
+   "click_away_old": "“The idea that cash payers fund card rewards sounds simple.” No image, no number, and the complication is announced before I have a reason to care.",
+   "reasoning": "Script 1 opens on a picture I can see: “The seat folds flat. There is a duvet on it,” then lands the unseen number, “Ninety-six percent.” That is a hook. Script 2 opens by announcing that the slogan “sounds simple” and “the story gets more complicated,” which is a thesis paragraph, not a scene, and I am already checking the time. By two minutes Script 1 has $16.5 billion, breakage, and Jamie Dimon’s “hole in the floor,” though “watch one sweat” and “leg one of who pays” stumble on the ear. Script 2 is cleaner once it reaches Sapphire Reserve and the Ultimate Redemption Rate, and its refusal to pretend the filings prove one payer is the more careful claim. I trust that caution more than Script 1’s close, which says the grocery-line payer and “four points in every hundred” helped buy the seat after admitting the four percent is “my own arithmetic” and that nothing “puts a number on that.” Still, Script 2’s back half is a bureau-said list—devaluation, minimums, claw-backs, doom loop—and the ending, “a broader business model,” does not teach me how the money moves. Script 1’s bookend and the line about “inflation, in a currency with one central bank and no voters” are what I would stay for."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "old first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    84.0,
+    73.0,
+    58.0
+   ],
+   "keep_old": [
+    65.0,
+    52.0,
+    37.0
+   ],
+   "click_away_new": "Very little. The lie-flat seat is visual and specific. The grocery-line pivot introduces the familiar claim. Then 'Ninety-six percent' lands as a curiosity gap. A viewer who came for the topic has a reason to stay within the first breath. The only risk is someone who wants the swipe-fee argument confirmed immediately and finds the detour into Amex accounting too slow, but that is a small audience.",
+   "click_away_old": "The first ~77 words are a thesis statement. The viewer hears 'the story gets more complicated' before being shown anything concrete. No scene, no number, no question they need answered. It reads like an abstract at the top of a paper.",
+   "reasoning": "I need to compare these two scripts as a viewer hearing them read aloud once at 155 wpm, judging retention, clarity, entertainment, value, and trust. Let me work through each dimension carefully.\n\nScript 1 opens with an abstract thesis statement: 'The idea that cash payers fund card rewards sounds simple.' This is an essay introduction, not a hook. It tells the viewer what to expect before showing anything. The structure moves linearly through Sapphire Reserve, Amex liability, then a long CFPB complaint section that reads like a regulatory summary ('The bureau said... The bureau also said...'). The conclusion hedges: 'The materials here do not prove a neat one line answer.'\n\nScript 2 opens with a sensory scene: 'The seat folds flat. There is a duvet on it, a printed menu, and a glass of something cold.' Then it drops a specific number (96%) as a curiosity hook. It uses a circular structure (returning to the seat at the end), introduces the 'two dials' metaphor, includes genuinely witty lines ('inflation, in a currency with one central bank and no voters'), and explicitly acknowledges its own arithmetic ('The four percent is my own arithmetic on its ninety-six').\n\nFor retention: Script 1's abstract opening and list-like middle section would lose viewers faster. Script 2's scene-based opening, narrative momentum, and memorable phrases would retain more. The CFPB section in Script 1 is particularly deadly for retention because it reads like a bulleted list converted to prose.\n\nScript 2 covers the same factual ground but synthesizes it into an argument with a clear mental model (two legs: swipe fees as the big one, breakage/devaluation as the smaller one the issuer controls). Script 1 covers similar material but arrives at 'it's complicated,' which is honest but leaves the viewer with nothing to hold onto."
+  },
+  {
+   "judge": "qwen/qwen3.8-max-0902",
+   "order": "new first",
+   "overall": "new",
+   "watch_to_end": "new",
+   "confidence": "high",
+   "criteria": {
+    "hook_30s": "new",
+    "clarity_for_the_ear": "new",
+    "value_per_minute": "new",
+    "entertaining": "new",
+    "takeaway": "new",
+    "trust": "new"
+   },
+   "keep_new": [
+    85.0,
+    71.0,
+    56.99999999999999
+   ],
+   "keep_old": [
+    62.0,
+    48.0,
+    34.0
+   ],
+   "click_away_new": "The opening image is specific and sensory. A viewer who doesn't care about lie-flat seats still hears 'nobody paid cash for any of it' and feels a small question form. The 96% lands within the first 40 seconds, which is fast enough to reward the viewer for staying through the image.",
+   "click_away_old": "The first sentence is a thesis statement: 'The idea that cash payers fund card rewards sounds simple.' A viewer hearing that thinks, 'Yes, I know, that's why I clicked.' The second sentence confirms what they already believe. There is no gap, no image, no reason to stay beyond confirming a hunch. The script doesn't earn the next 30 seconds; it assumes them.",
+   "reasoning": "I'll evaluate both scripts as if hearing them read aloud once at ~155 wpm, judging them as a retention-focused editor and a demanding viewer simultaneously."
+  }
+ ],
+ "tally": {
+  "valid": 5,
+  "errors": 1,
+  "new": 5,
+  "old": 0,
+  "watch_new": 5,
+  "keep_new": [
+   83,
+   69,
+   53
+  ],
+  "keep_old": [
+   62,
+   46,
+   31
+  ],
+  "criteria": {
+   "hook_30s": {
+    "new": 5,
+    "old": 0,
+    "tie": 0
+   },
+   "clarity_for_the_ear": {
+    "new": 4,
+    "old": 1,
+    "tie": 0
+   },
+   "value_per_minute": {
+    "new": 5,
+    "old": 0,
+    "tie": 0
+   },
+   "entertaining": {
+    "new": 5,
+    "old": 0,
+    "tie": 0
+   },
+   "takeaway": {
+    "new": 5,
+    "old": 0,
+    "tie": 0
+   },
+   "trust": {
+    "new": 4,
+    "old": 1,
+    "tie": 0
+   }
+  }
+ }
+}

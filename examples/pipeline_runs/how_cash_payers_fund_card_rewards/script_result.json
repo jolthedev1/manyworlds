@@ -1,0 +1,140 @@
+{
+ "champion": "d1",
+ "stop": "d1 won 5:0 of 5 (margin 75%)",
+ "won_vs_generic": true,
+ "history": [
+  {
+   "round": 1,
+   "draft": "d1",
+   "vs": "generic",
+   "tally": {
+    "valid": 5,
+    "errors": 1,
+    "new": 5,
+    "old": 0,
+    "watch_new": 5,
+    "keep_new": [
+     83,
+     69,
+     53
+    ],
+    "keep_old": [
+     62,
+     46,
+     31
+    ],
+    "criteria": {
+     "hook_30s": {
+      "new": 5,
+      "old": 0,
+      "tie": 0
+     },
+     "clarity_for_the_ear": {
+      "new": 4,
+      "old": 1,
+      "tie": 0
+     },
+     "value_per_minute": {
+      "new": 5,
+      "old": 0,
+      "tie": 0
+     },
+     "entertaining": {
+      "new": 5,
+      "old": 0,
+      "tie": 0
+     },
+     "takeaway": {
+      "new": 5,
+      "old": 0,
+      "tie": 0
+     },
+     "trust": {
+      "new": 4,
+      "old": 1,
+      "tie": 0
+     }
+    }
+   }
+  }
+ ],
+ "lint": {
+  "before": [
+   "mean sentence length 15.5 outside 9-14"
+  ],
+  "after": [
+   "mean sentence length 15.5 outside 9-14"
+  ],
+  "repairs": [],
+  "rhythm": {
+   "sentences": 94,
+   "words": 1461,
+   "minutes": 9.13,
+   "mean": 15.5,
+   "stdev": 7.5,
+   "long_sentences": 26,
+   "max_fragment_run": 1,
+   "max_adjacent_questions": 1,
+   "questions_per_min": 0.33
+  }
+ },
+ "rubric": {
+  "judges": {
+   "google/gemini-3.8-flash": {
+    "click_paid": 8.0,
+    "curiosity": 6.5,
+    "people_stakes": 5.0,
+    "turns": 5.5,
+    "clarity": 8.5,
+    "specificity": 8.5,
+    "voice_humour": 6.5,
+    "originality": 7.0,
+    "payoff": 6.5,
+    "visual_writeability": 7.5,
+    "exits_per_3_min": 1.8,
+    "notes": "Strong journalistic discipline and precise sourcing (10-K notes, CFPB report, Dimon earnings call), but narrative tension flags in the second half. The core premise promises an explosive revelation about unspent points funding first class, but mathematically 4% breakage is an underwhelming culprit compared to interchange fees and interest, which the script repeatedly and admirably admits. Personas like Marcus and Jess exit early due to repetitive pacing around accounting mechanics (SLOW/NO_QUESTION), while Tom leaves because there are no personal stakes or vivid humans\u2014only balance-sheet items and regulatory filings. Excellent clarity and responsible caveats for financial purists like Priya, but needs more dramatic character-driven conflict and dynamic visual beats to sustain broader retention."
+   }
+  },
+  "avg": {
+   "click_paid": 8.0,
+   "curiosity": 6.5,
+   "people_stakes": 5.0,
+   "turns": 5.5,
+   "clarity": 8.5,
+   "specificity": 8.5,
+   "voice_humour": 6.5,
+   "originality": 7.0,
+   "payoff": 6.5,
+   "visual_writeability": 7.5
+  },
+  "exits_per_3_min": 1.8,
+  "total": {
+   "total": 6.83,
+   "passed": false,
+   "weakest": "people_stakes"
+  }
+ },
+ "words": 1461,
+ "minutes": 9.43,
+ "notes": [
+  "rubric skipped or cut short: script.rubric_fix: script budget spent ($0.78 of $0.81; run $1.20 of $1.32; this call reserves $0.15)"
+ ],
+ "spend": {
+  "angle": {
+   "spent": 0.3661,
+   "cap": 0.4
+  },
+  "factcheck": {
+   "spent": 0.0503,
+   "cap": 0.13
+  },
+  "script": {
+   "spent": 0.7796,
+   "cap": 0.81
+  },
+  "total": {
+   "spent": 1.196,
+   "cap": 1.32
+  }
+ }
+}

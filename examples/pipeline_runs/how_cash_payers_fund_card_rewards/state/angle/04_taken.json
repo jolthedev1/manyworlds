@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "A6": {
+   "already_told": true,
+   "closest": [
+    "Judge sways away from Visa-Mastercard settlement — Payments Dive — https://www.paymentsdive.com/news/judge-court-setttlement-visa-mastercard-payments/719807/",
+    "Visa, Mastercard to Cut Fees, Let Retailers Reject Certain Cards — Bloomberg Tax — https://news.bloombergtax.com/in-house-counsel/visa-mastercard-reach-settlement-in-20-year-merchant-legal-feud",
+    "Credit card suit takes swipe at perks programs — Reuters Breakingviews — https://www.reuters.com/breakingviews/credit-card-suit-takes-swipe-at-perks-programs/",
+    "Judge Officially Rejects Credit Card Settlement — NACS — https://www.convenience.org/stay-current/news/2024/june/26/2-judge-rejects-credit-card-settlement_gr",
+    "The Hidden Win For Merchants–And Their Loyal Customers–In The Visa-Mastercard Settlement — Forbes Europe — https://forbeseurope.uk/?data=zaq1%2Fsites%2Femilymason%2F2024%2F04%2F03%2Fthe-hidden-win-for-merchantsand-their-loyal-customersin-the-visa-mastercard-settlement/",
+    "Visa, Mastercard $30-B swipe fee settlement rejected by U.S. judge | ANC — YouTube — https://www.youtube.com/watch?v=4i0zOcCliIk"
+   ],
+   "note": "Yes. Multiple press pieces and at least one video already cover the core angle that the settlement’s weakness was the honor-all-cards rule and that merchants still had to accept premium/rewards cards alongside basic cards. Your exact framing—cash users subsidize premium tiers that merchants are contractually barred from refusing—is not always stated verbatim, but the underlying argument is already present in coverage."
+  },
+  "A5": {
+   "already_told": false,
+   "closest": [],
+   "note": "unchecked: angle budget spent"
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "agent": "script.research.q0",
+ "answer": {
+  "facts": [
+   {
+    "fact": "American Express\u2019s latest 10-K in the search results is the annual report for fiscal year ended December 31, 2025, filed on February 6, 2026.",
+    "quote": "AMERICAN EXPRESS CO, 10-K filed on 2/6/2026",
+    "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "source_title": "American Express Co, 10-K filed on 2/6/2026",
+    "kind": "primary"
+   },
+   {
+    "fact": "American Express discloses the rewards liability as: \u201cWe record a Membership Rewards liability that represents our best estimate of the cost of points earned that are expected to be redeemed by Card Members in the future.\u201d It also says: \u201cThe weighted average cost (WAC) per point and the Ultimate Redemption Rate (URR) are the key assumptions used to estimate the liability.\u201d",
+    "quote": "We record a Membership Rewards liability that represents our best estimate of the cost of points earned that are expected to be redeemed by Card Members in the future. The weighted average cost (WAC) per point and the Ultimate Redemption Rate (URR) are the key assumptions used to estimate the liability.",
+    "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "source_title": "American Express Co, 10-K filed on 2/6/2026",
+    "kind": "primary"
+   },
+   {
+    "fact": "In the same filing, American Express reports: \u201cThe Membership Rewards liability was $16.5 billion as of December 31, 2025.\u201d",
+    "quote": "The Membership Rewards liability was $16.5 billion as of December 31, 2025.",
+    "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=108",
+    "source_title": "American Express Company Annual Report 2025",
+    "kind": "primary"
+   },
+   {
+    "fact": "The annual report says the Membership Rewards Ultimate Redemption Rate was \u201c96 percent (rounded down) at both December 31, 2025 and 2024.\u201d",
+    "quote": "The Membership Rewards Ultimate Redemption Rate (URR) for current program participants was 96 percent (rounded down) at both December 31, 2025 and 2024.",
+    "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65",
+    "source_title": "American Express Company Annual Report 2025",
+    "kind": "primary"
+   },
+   {
+    "fact": "A 96 percent URR implies about 4 percent breakage, meaning roughly 4 percent of points are not expected to be redeemed under that estimate.",
+    "quote": "96 percent (rounded down)",
+    "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65",
+    "source_title": "American Express Company Annual Report 2025",
+    "kind": "primary"
+   }
+  ]
+ },
+ "citations": []
+}

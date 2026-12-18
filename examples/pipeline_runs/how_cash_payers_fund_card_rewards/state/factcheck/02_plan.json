@@ -1,0 +1,952 @@
+{
+ "plans": [
+  {
+   "id": "C01",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "\"seat folds flat\" lie-flat seat video proof"
+  },
+  {
+   "id": "C02",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "\"duvet on the seat\" airline seat cabin photo"
+  },
+  {
+   "id": "C03",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "\"printed menu on the seat\" airline cabin photo"
+  },
+  {
+   "id": "C04",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "\"glass of something cold on the seat\" cabin drink photo"
+  },
+  {
+   "id": "C05",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "site:youtube.com airline seat duvet menu drink no cash paid"
+  },
+  {
+   "id": "C06",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "\"ticket was booked with points\" airline award booking proof"
+  },
+  {
+   "id": "C07",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "\"points were really paid for by someone else\" loyalty rewards funded by cash payers"
+  },
+  {
+   "id": "C08",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "\"grocery line\" cash payer rewards points someone else funded"
+  },
+  {
+   "id": "C09",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "merchant swipe fees passed through to prices cash customers help pay rewards"
+  },
+  {
+   "id": "C10",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "EntityRegistrantName",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "American Express Membership Rewards issuer official annual report"
+  },
+  {
+   "id": "C11",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "American Express 96 percent Membership Rewards Ultimate Redemption Rate annual report"
+  },
+  {
+   "id": "C12",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "American Express annual report Membership Rewards Ultimate Redemption Rate 96 percent"
+  },
+  {
+   "id": "C13",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "does Amex say 96% is expected to be redeemed Membership Rewards annual report"
+  },
+  {
+   "id": "C14",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "96 out of 100 Membership Rewards points redeemed American Express"
+  },
+  {
+   "id": "C15",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "4 percent of Amex Membership Rewards points not redeemed implied by 96 percent URR"
+  },
+  {
+   "id": "C16",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "rewards budget includes rewards never paid out accounting estimate cash payers fund rewards"
+  },
+  {
+   "id": "C17",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "EntityRegistrantName",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "American Express annual report accounting note Membership Rewards liability"
+  },
+  {
+   "id": "C18",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "American Express Membership Rewards liability note annual report"
+  },
+  {
+   "id": "C19",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "best estimate of cost of points expected to be redeemed annual report Amex"
+  },
+  {
+   "id": "C20",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=108"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "American Express Membership Rewards liability 16.5 billion December 31 2025"
+  },
+  {
+   "id": "C21",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "American Express key assumptions used to estimate Membership Rewards liability weighted average cost per point ultimate redemption rate"
+  },
+  {
+   "id": "C22",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "ultimate redemption rate key assumption American Express annual report"
+  },
+  {
+   "id": "C23",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "weighted average cost per point key assumption American Express annual report"
+  },
+  {
+   "id": "C24",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "breakage loyalty points definition issued and redeemed gap"
+  },
+  {
+   "id": "C25",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "breakage value sold and never claimed loyalty program definition"
+  },
+  {
+   "id": "C26",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=108"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "American Express 16.5 billion liability driven by redemption rate and cost per point"
+  },
+  {
+   "id": "C27",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "swipe fees absorbed in prices cash payers help carry merchant fees rewards economics"
+  },
+  {
+   "id": "C28",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "interest income annual fees fund rewards more than swipe fees rewards economics"
+  },
+  {
+   "id": "C29",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "\"bigger leg\" rewards funding interest annual fees swipe fees transcript"
+  },
+  {
+   "id": "C30",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "Amex 96 percent reserve implies second funding leg accounting estimate"
+  },
+  {
+   "id": "C31",
+   "urls": [
+    "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000019617",
+     "concept": "EntityRegistrantName",
+     "fiscal_year": "2016"
+    }
+   ],
+   "query": "JPMorgan Chase CEO Jamie Dimon 2016 earnings call"
+  },
+  {
+   "id": "C32",
+   "urls": [
+    "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000019617",
+     "concept": "EntityRegistrantName",
+     "fiscal_year": "2016"
+    }
+   ],
+   "query": "Sapphire Reserve premium card sign-up bonus fourth quarter 2016 earnings call Dimon"
+  },
+  {
+   "id": "C33",
+   "urls": [
+    "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000019617",
+     "concept": "EntityRegistrantName",
+     "fiscal_year": "2016"
+    }
+   ],
+   "query": "Dimon earnings by 200 million to 300 million this quarter Sapphire Reserve transcript"
+  },
+  {
+   "id": "C34",
+   "urls": [
+    "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000019617",
+     "concept": "CreditCardAcquisitionCostsExpense",
+     "fiscal_year": "2016"
+    }
+   ],
+   "query": "acquisition costs expensed over 12 months Sapphire Reserve transcript"
+  },
+  {
+   "id": "C35",
+   "urls": [
+    "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000019617",
+     "concept": "CreditCardRevenue",
+     "fiscal_year": "2016"
+    }
+   ],
+   "query": "revenues over 5 years 6 years 7 years Sapphire Reserve transcript"
+  },
+  {
+   "id": "C36",
+   "urls": [
+    "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2016/3rd-quarter/3q16-10-q.pdf#page=7"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000019617",
+     "concept": "CardIncomeNoninterestIncome",
+     "fiscal_year": "2016"
+    }
+   ],
+   "query": "JPMorgan 3Q16 10-Q card revenue decline 200 million fourth quarter 2016 higher new account origination costs"
+  },
+  {
+   "id": "C37",
+   "urls": [
+    "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2016/3rd-quarter/3q16-10-q.pdf#page=7"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000019617",
+     "concept": "CardIncomeNoninterestIncome",
+     "fiscal_year": "2016"
+    }
+   ],
+   "query": "strong but tapering demand for Sapphire Reserve higher card new account origination costs 10-Q"
+  },
+  {
+   "id": "C38",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "origination costs formal term bank paying many people to say yes"
+  },
+  {
+   "id": "C39",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "rewards business model long tail tenure spending points redeemed accounting estimate"
+  },
+  {
+   "id": "C40",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "same dial Amex discloses reward liability redemption rate weighted average cost per point"
+  },
+  {
+   "id": "C41",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "96 percent discussion returns to 96 percent Amex report"
+  },
+  {
+   "id": "C42",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "Amex reserves for 96 points in every 100 Membership Rewards"
+  },
+  {
+   "id": "C43",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "remaining 4 points expected never to come back Amex 96 percent"
+  },
+  {
+   "id": "C44",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "planning around cost it expects never to pay rewards liability estimate"
+  },
+  {
+   "id": "C45",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "part of rewards bill settled by cardholders who never redeem breakage"
+  },
+  {
+   "id": "C46",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "spending earned bank swipe fees rewards funded by cardholders who never redeem"
+  },
+  {
+   "id": "C47",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "unclaimed points lie-flat seat someone else's points booked"
+  },
+  {
+   "id": "C48",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "Amex reports redemption estimate but not breakage rate annual report"
+  },
+  {
+   "id": "C49",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "speaker arithmetic turns 96 percent into 4 percent"
+  },
+  {
+   "id": "C50",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "points are expected not to be redeemed Amex URR"
+  },
+  {
+   "id": "C51",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "Amex record does not say how many points are lost for good breakage"
+  },
+  {
+   "id": "C52",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "weighted average cost per point what each point will cost when spent Amex"
+  },
+  {
+   "id": "C53",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "CFPB 2024 report issuers and merchant partners increase points needed for redemption"
+  },
+  {
+   "id": "C54",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "CFPB travel providers long history devaluing rewards by requiring more miles or points"
+  },
+  {
+   "id": "C55",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "many loyalty programs moved to dynamic pricing award chart CFPB"
+  },
+  {
+   "id": "C56",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "dynamic pricing makes redemption costs harder to forecast CFPB"
+  },
+  {
+   "id": "C57",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "Amex books below 100 percent because experience tells it some points never come back"
+  },
+  {
+   "id": "C58",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "cost of points that do come back can be revised after they were earned dynamic pricing"
+  },
+  {
+   "id": "C59",
+   "urls": [
+    "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "CFPB issue spotlight credit card rewards May 9 2024 publication date"
+  },
+  {
+   "id": "C60",
+   "urls": [
+    "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "CFPB four recurring complaint themes issue spotlight rewards"
+  },
+  {
+   "id": "C61",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "\"the card had promised miles that never expire\" CFPB"
+  },
+  {
+   "id": "C62",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "thousands of miles expired worth hundreds of dollars CFPB"
+  },
+  {
+   "id": "C63",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "no warning at all miles expired CFPB"
+  },
+  {
+   "id": "C64",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "CFPB redemption minimums cash back merchant credit points vanish account closes"
+  },
+  {
+   "id": "C65",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "issuer and merchant partners decide what a point is worth CFPB"
+  },
+  {
+   "id": "C66",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "issuer and partners can decide again rewards value CFPB"
+  },
+  {
+   "id": "C67",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "CFPB doom loop redirected from bank to merchant partner and back again"
+  },
+  {
+   "id": "C68",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "issuer refuse refund prorate annual fee co-brand partner reduced utility CFPB"
+  },
+  {
+   "id": "C69",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "claw back policies discourage switching to cheaper products CFPB"
+  },
+  {
+   "id": "C70",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "claw back policies second annual fee avoid repaying rewards CFPB"
+  },
+  {
+   "id": "C71",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "system update failed to award rewards for months CFPB"
+  },
+  {
+   "id": "C72",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "card in your wallet recipient and contributor rewards essay"
+  },
+  {
+   "id": "C73",
+   "urls": [
+    "https://www.consumerfinance.gov/archive/newsroom/cfpb-report-highlights-consumer-frustrations-with-credit-card-rewards-programs/",
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4",
+    "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "expired mile repriced seat shifts value back toward issuer ledger"
+  },
+  {
+   "id": "C74",
+   "urls": [
+    "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/",
+    "https://www.consumerfinance.gov/archive/newsroom/cfpb-report-highlights-consumer-frustrations-with-credit-card-rewards-programs/",
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "CFPB documents harms but does not measure how much breakage or devaluation pays for rewards"
+  },
+  {
+   "id": "C75",
+   "urls": [
+    "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/",
+    "https://www.consumerfinance.gov/archive/newsroom/cfpb-report-highlights-consumer-frustrations-with-credit-card-rewards-programs/",
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "CFPB report does not put a number on breakage or devaluation"
+  },
+  {
+   "id": "C76",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "rewards mostly funded by swipe fees interest and annual fees comparison"
+  },
+  {
+   "id": "C77",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "fixed price forever loyalty program priced for a world that never changes"
+  },
+  {
+   "id": "C78",
+   "urls": [
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [],
+   "query": "airlines and hotels dynamic pricing rewards world changes CFPB"
+  },
+  {
+   "id": "C79",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=108",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "rewards liability estimate can be revised annual report points never paid"
+  },
+  {
+   "id": "C80",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/8580d7f8-b00e-4182-9cce-d5857e041337.html",
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65",
+    "https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf?hl=en-US#page=4"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "OtherAccruedLiabilitiesCurrent",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "breakage and devaluation beside swipe fee ledger"
+  },
+  {
+   "id": "C81",
+   "urls": [],
+   "fred": [],
+   "edgar": [],
+   "query": "grocery line helped pay for lie-flat seat rewards economics"
+  },
+  {
+   "id": "C82",
+   "urls": [
+    "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000004962/7869a9db-0610-4cac-8d70-30f0e82ee5f6.pdf#page=65"
+   ],
+   "fred": [],
+   "edgar": [
+    {
+     "cik": "0000004962",
+     "concept": "MembershipRewardsUltimateRedemptionRate",
+     "fiscal_year": "2025"
+    }
+   ],
+   "query": "4 points in every 100 were never spent by someone else"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "agent": "angle.score1",
+ "model": "google/gemini-3.8-flash",
+ "prompt_sha": "b16ce9652b8b",
+ "response": {
+  "scores": [
+   {
+    "id": "A1",
+    "reasons": "Brilliant legal-semantic hook that perfectly visualizes how price concealment works at checkout. It turns an abstract macroeconomic cross-subsidy into a tangible constitutional showdown over a single sign.",
+    "freshness": 8,
+    "people": 7,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 8,
+    "takeaway": 8,
+    "packaging": 8
+   },
+   {
+    "id": "A2",
+    "reasons": "Tackles a landmark Supreme Court case that directly codified the two-sided market argument into antitrust law. However, procedural antitrust and abstract economic theory run a major risk of viewer drop-off midway.",
+    "freshness": 7,
+    "people": 6,
+    "documents": 8,
+    "surprise": 7,
+    "stakes": 7,
+    "takeaway": 8,
+    "packaging": 6
+   },
+   {
+    "id": "A3",
+    "reasons": "A sharp, document-grounded pivot to debit and fintech regulatory arbitrage that escapes the tired credit card explainer loop. The packaging needs punchier consumer framing since Chime users aren't usually thinking about the Durbin amendment.",
+    "freshness": 8,
+    "people": 6,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 7,
+    "takeaway": 8,
+    "packaging": 7
+   },
+   {
+    "id": "A4",
+    "reasons": "Provides the crucial missing empirical counter-test by showing what happened when a Western economy actually capped swipe fees. While economically vital, foreign policy case studies historically struggle to command massive mainstream click-through.",
+    "freshness": 9,
+    "people": 5,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 6,
+    "takeaway": 9,
+    "packaging": 6
+   },
+   {
+    "id": "A5",
+    "reasons": "Inside baseball on issuer balance sheets that breaks away from the standard 'poor people pay for your points' moralizing. It directly targets high-intent credit card churners by revealing how their own unredeemed points subsidize first-class seats.",
+    "freshness": 8,
+    "people": 7,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 8,
+    "takeaway": 8,
+    "packaging": 8
+   },
+   {
+    "id": "A6",
+    "reasons": "Directly hits the 2024 courtroom drama over the 'honor-all-cards' rule that forces bodegas to accept high-fee premium cards. It bridges high-stakes corporate litigation with the exact reason checkout items cost more for everyday cash buyers.",
+    "freshness": 9,
+    "people": 7,
+    "documents": 9,
+    "surprise": 8,
+    "stakes": 8,
+    "takeaway": 8,
+    "packaging": 8
+   }
+  ]
+ }
+}

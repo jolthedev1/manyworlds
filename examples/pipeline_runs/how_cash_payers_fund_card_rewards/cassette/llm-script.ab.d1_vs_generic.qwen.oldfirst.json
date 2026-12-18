@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.qwen.oldfirst",
+ "model": "qwen/qwen3.8-max-0902",
+ "prompt_sha": "b4175b6db1c2",
+ "response": {
+  "reasoning": "I need to compare these two scripts as a viewer hearing them read aloud once at 155 wpm, judging retention, clarity, entertainment, value, and trust. Let me work through each dimension carefully.\n\nScript 1 opens with an abstract thesis statement: 'The idea that cash payers fund card rewards sounds simple.' This is an essay introduction, not a hook. It tells the viewer what to expect before showing anything. The structure moves linearly through Sapphire Reserve, Amex liability, then a long CFPB complaint section that reads like a regulatory summary ('The bureau said... The bureau also said...'). The conclusion hedges: 'The materials here do not prove a neat one line answer.'\n\nScript 2 opens with a sensory scene: 'The seat folds flat. There is a duvet on it, a printed menu, and a glass of something cold.' Then it drops a specific number (96%) as a curiosity hook. It uses a circular structure (returning to the seat at the end), introduces the 'two dials' metaphor, includes genuinely witty lines ('inflation, in a currency with one central bank and no voters'), and explicitly acknowledges its own arithmetic ('The four percent is my own arithmetic on its ninety-six').\n\nFor retention: Script 1's abstract opening and list-like middle section would lose viewers faster. Script 2's scene-based opening, narrative momentum, and memorable phrases would retain more. The CFPB section in Script 1 is particularly deadly for retention because it reads like a bulleted list converted to prose.\n\nScript 2 covers the same factual ground but synthesizes it into an argument with a clear mental model (two legs: swipe fees as the big one, breakage/devaluation as the smaller one the issuer controls). Script 1 covers similar material but arrives at 'it's complicated,' which is honest but leaves the viewer with nothing to hold onto.",
+  "keep_30s_1": 65.0,
+  "keep_30s_2": 84.0,
+  "keep_2min_1": 52.0,
+  "keep_2min_2": 73.0,
+  "keep_5min_1": 37.0,
+  "keep_5min_2": 58.0,
+  "hook_30s": "2",
+  "clarity_for_the_ear": "2",
+  "value_per_minute": "2",
+  "entertaining": "2",
+  "takeaway": "2",
+  "trust": "2",
+  "watch_to_end": "2",
+  "overall": "2",
+  "confidence": "high",
+  "first_click_away_1": "The first ~77 words are a thesis statement. The viewer hears 'the story gets more complicated' before being shown anything concrete. No scene, no number, no question they need answered. It reads like an abstract at the top of a paper.",
+  "first_click_away_2": "Very little. The lie-flat seat is visual and specific. The grocery-line pivot introduces the familiar claim. Then 'Ninety-six percent' lands as a curiosity gap. A viewer who came for the topic has a reason to stay within the first breath. The only risk is someone who wants the swipe-fee argument confirmed immediately and finds the detour into Amex accounting too slow, but that is a small audience."
+ }
+}

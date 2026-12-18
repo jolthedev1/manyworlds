@@ -1,0 +1,36 @@
+{
+ "agent": "script.research.q1",
+ "answer": {
+  "facts": [
+   {
+    "fact": "In JPMorgan Chase\u2019s Q4 2016 earnings-call transcript, Jamie Dimon said the Sapphire Reserve launch would reduce the bank\u2019s earnings by about $200 million to $300 million in that quarter.",
+    "quote": "\"it\u2019s going to reduce our earnings by $200 million or $300 million this quarter\"",
+    "source_url": "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter",
+    "source_title": "JPM Q4 2016 Earnings Call Transcript | GoodMoat",
+    "kind": "secondary"
+   },
+   {
+    "fact": "Dimon explained the reason as an accounting mismatch: revenue is recognized over several years, while acquisition costs are expensed over 12 months.",
+    "quote": "\"because how you have to account for acquisition costs in that business, because you have to get the revenues over 5 years, 6 years, 7 years, but your acquisition costs expense over 12 months\"",
+    "source_url": "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter",
+    "source_title": "JPM Q4 2016 Earnings Call Transcript | GoodMoat",
+    "kind": "secondary"
+   },
+   {
+    "fact": "Dimon also described the Sapphire Reserve as having a strong rewards proposition and said the business was doing great.",
+    "quote": "\"It\u2019s got a very attractive reward proposition\" ... \"the card is being doing great\"",
+    "source_url": "https://goodmoat.com/stocks/jpm/transcripts/2016-year/4-quarter",
+    "source_title": "JPM Q4 2016 Earnings Call Transcript | GoodMoat",
+    "kind": "secondary"
+   },
+   {
+    "fact": "The Q4 2016 earnings materials note that Card, Commerce Solutions & Auto revenue was expected to decline by about $200 million in the fourth quarter versus the third quarter because of higher card new-account origination costs tied to strong Sapphire Reserve demand.",
+    "quote": "\"In Card, Commerce Solutions & Auto, management expects revenue to decline approximately $200 million in the fourth quarter of 2016 compared to the third quarter of 2016, driven by higher Card new account origination costs on strong, but tapering demand for Sapphire Reserve\"",
+    "source_url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2016/3rd-quarter/3q16-10-q.pdf#page=7",
+    "source_title": "JPMorgan Chase 3Q16 10-Q",
+    "kind": "primary"
+   }
+  ]
+ },
+ "citations": []
+}

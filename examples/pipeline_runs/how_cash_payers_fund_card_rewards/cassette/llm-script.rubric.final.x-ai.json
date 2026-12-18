@@ -1,0 +1,19 @@
+{
+ "agent": "script.rubric.final.x-ai",
+ "model": "x-ai/grok-4.7",
+ "prompt_sha": "af30e9ef6da4",
+ "response": {
+  "click_paid": 5.0,
+  "curiosity": 7.0,
+  "people_stakes": 5.0,
+  "turns": 6.0,
+  "clarity": 6.0,
+  "specificity": 8.0,
+  "voice_humour": 6.0,
+  "originality": 7.0,
+  "payoff": 6.0,
+  "visual_writeability": 7.0,
+  "exits_per_3_min": 0.8,
+  "notes": "~1500 words, ~9.7 min. First 20s (~52 words) sells the grocery-line swipe-fee story, not unused points funding the seat; 96% lands ~0:35. Dana: NUMBER_FOG ~1:40 (16.5B, two dials), CONFUSED ~4:30 (Dimon/Sapphire/origination), SLOW ~8:40 complaint catalogue. Marcus: SEEN_IT ~0:15 interchange recap, TEMPLATE ~3:10 'only ever on the receiving end', SEEN_IT ~7:40 dynamic-pricing devaluation, SLOW ~9:00 fairness restates the caveat. Priya: DOUBT ~2:10 'dials the company turns itself', DOUBT ~6:20 unredeemed points 'settle' the bill, DOUBT close restates a funding claim the CFPB section says is unmeasured. Tom: SLOW ~1:30\u20133:00 ledger with no person, SLOW ~7:20 second dial; expired-miles anecdote is the only stake that holds him. Jess: leaves ~0:45 at 'page after page of an accounting note' (cold open bought her past 10s, then nothing moves). Luis: DOUBT equating a 4-point forecast with the duvet, and mixing a miles-expiry complaint into Amex MR; SEEN_IT on breakage and chart devaluation. Midpoint earnings-hole is a real turn but a detour; the honest caveat saves trust and kills the send."
+ }
+}

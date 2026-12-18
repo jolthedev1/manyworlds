@@ -1,0 +1,22 @@
+{
+ "agent": "script.research.plan",
+ "model": "openai/gpt-5.4-mini",
+ "prompt_sha": "05dc2112b0e8",
+ "response": {
+  "questions": [
+   "What exact wording does American Express use in its latest 10-K to disclose the rewards liability and the 'ultimate redemption rate,' and what percentage does it imply for breakage in the most recent fiscal year?",
+   "In JPMorgan Chase's Q4 2016 earnings materials, what did Jamie Dimon say about the Sapphire Reserve launch costs, and what dollar amount did he describe as hitting rewards expense in a single quarter?",
+   "In the CFPB's May 2024 Issue Spotlight on credit card rewards, what examples does it give of rewards devaluation or program changes, and what specific consumer harms does it identify?",
+   "In the CFPB's Consumer Credit Card Market Report, what does the bureau say about rewards pricing, redemption, breakage, and issuer control over the value of points over time?"
+  ],
+  "primary_urls": [
+   "https://www.americanexpress.com/en-us/company/investor-relations/",
+   "https://www.sec.gov/ixviewer/ix.html",
+   "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-credit-card-rewards/",
+   "https://www.consumerfinance.gov/data-research/research-reports/consumer-credit-card-market-report/",
+   "https://www.jpmorganchase.com/ir/annual-report"
+  ],
+  "fred": [],
+  "edgar": []
+ }
+}

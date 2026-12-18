@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.google.oldfirst",
+ "model": "google/gemini-3.1-pro-preview",
+ "prompt_sha": "b4175b6db1c2",
+ "response": {
+  "reasoning": "Script 1 reads like a dry summary of financial filings and CFPB reports. It uses repetitive phrasing ('The bureau said...', 'It also said...') and lacks a compelling narrative arc. The hook is abstract and academic. Script 2 opens with a vivid, relatable scene (the lie-flat seat) and immediately introduces a mystery (the 96% redemption rate). It uses the financial documents to tell a story about how the system works, rather than just listing facts. The pacing is better, and the language is more conversational and engaging for the ear. Script 2 successfully explains the concept of 'breakage' and how unredeemed points fund the system, making the business model clear. Script 1 loses me with its endless recitation of CFPB complaint categories without tying them back to the core economic question.",
+  "keep_30s_1": 65.0,
+  "keep_30s_2": 85.0,
+  "keep_2min_1": 45.0,
+  "keep_2min_2": 75.0,
+  "keep_5min_1": 25.0,
+  "keep_5min_2": 60.0,
+  "hook_30s": "2",
+  "clarity_for_the_ear": "2",
+  "value_per_minute": "2",
+  "entertaining": "2",
+  "takeaway": "2",
+  "trust": "2",
+  "watch_to_end": "2",
+  "overall": "2",
+  "confidence": "high",
+  "first_click_away_1": "Around 'In the fourth quarter of twenty sixteen, Jamie Dimon said...' because it suddenly drops into dense financial reporting without enough setup.",
+  "first_click_away_2": "Around 'A transcript from a third party is secondhand...' as it gets a bit bogged down in sourcing caveats, though it recovers quickly."
+ }
+}

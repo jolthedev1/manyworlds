@@ -1,0 +1,246 @@
+{
+ "agent": "script.beats",
+ "model": "anthropic/claude-opus-5.5",
+ "prompt_sha": "a9cd2b6c517d",
+ "response": {
+  "title": "The Points You'll Never Spend Are Funding Someone's First Class",
+  "thumbnail": "96% in huge type, an hourglass of points draining into a lie-flat airplane seat",
+  "central_question": "If cash payers fund rewards, why do banks budget for rewards that will never be paid out?",
+  "question_ladder": [
+   "Q1 (opened P01, closed P04): Who actually pays for card rewards? Opened with the familiar answer: merchants pay swipe fees and cash payers absorb the prices. Closed provisionally by naming that answer as leg one of 'who pays'.",
+   "Q2 (opened P02 at ~0:45, closed P13): Why does Amex book its $16.5 billion rewards liability at 96 percent rather than 100 percent?",
+   "Q3, the viewer's stake (opened P05, closed P15): If you carry a rewards card, are you only on the receiving end of this pipe?",
+   "Q4 (opened P06, closed P09): Why would Jamie Dimon accept a $200 to $300 million hit to one quarter's earnings to launch a card?",
+   "Q5 (opened P10 at the flip, closed P14): Once points are earned, who sets what they are worth?",
+   "Payoff (P15-P16): The funders of rewards include the cash payer and also the cardholders whose points expire or lose value. That share is an estimate the issuer makes, and the issuer can reprice it."
+  ],
+  "midpoint_flip": "Around 5:15, the viewer believes rewards are a clean pipe: swipe fees and interest flow in, points flow out. The flip comes from Amex's own ledger. It reserves for only 96 percent of points, and the CFPB documents issuers raising the points needed per redemption. Part of the bill is paid by other cardholders who never redeem, or who redeem for less.",
+  "payoff": "The rewards liability is a number the issuer estimates. It estimates how many points will ever be cashed (the URR) and what each one will cost (the WAC). Devaluation lowers the second number after the fact. So the funding chain has a second leg that runs through card users themselves. It is small, roughly 4 percent by inference from Amex's disclosure, and it is real.",
+  "takeaway": "A rewards liability is an estimate an issuer controls. Breakage and devaluation are line items alongside interchange, so the funders include card users as well as cash payers.",
+  "spine_name": "The Rewards Ledger: a pipe diagram that ends in a balance-sheet bucket labelled 'Membership Rewards liability'",
+  "spine_tokens": [
+   "Cash payer (coin icon)",
+   "Merchant (shopfront)",
+   "Issuer (bank column with ledger)",
+   "Rewards earner (card with points meter)",
+   "Liability bucket (with fill gauge: URR)",
+   "Price tag on each point (WAC dial)",
+   "Never-redeemer (faded card, hourglass)",
+   "CFPB magnifying glass"
+  ],
+  "states": [
+   {
+    "id": "S1",
+    "label": "The default pipe",
+    "shows": "Cash payer to merchant to issuer to rewards earner, with arrows labelled 'prices' and 'swipe fee'. Leg one of 'who pays' is lit."
+   },
+   {
+    "id": "S2",
+    "label": "The bucket appears",
+    "shows": "The issuer pours points into a liability bucket stamped $16.5B (Dec 31, 2025). Two dials sit on the bucket: URR and WAC."
+   },
+   {
+    "id": "S3",
+    "label": "The upfront cost",
+    "shows": "A Chase Sapphire Reserve card enters. A red bar shows '$200-300M, one quarter' beside a timeline with costs over 12 months and revenue over 5 to 7 years."
+   },
+   {
+    "id": "S4",
+    "label": "The gauge reads 96",
+    "shows": "The bucket's fill gauge stops at 96%. A 4% sliver is hatched and labelled 'expected not redeemed (inference)'."
+   },
+   {
+    "id": "S5",
+    "label": "Second leg drawn",
+    "shows": "A new arrow runs from the never-redeemer's faded card into the hatched 4%. The pipe now has two funding legs: the cash payer and the card user."
+   },
+   {
+    "id": "S6",
+    "label": "The dial turns",
+    "shows": "The WAC dial and the price tag swing. More points are now required per seat, and the dynamic-pricing needle jitters."
+   },
+   {
+    "id": "S7",
+    "label": "Leaks inspected",
+    "shows": "The CFPB glass hovers over four leak points on the earner's side: promo conditions, devaluation, redemption problems, revocation and expiration."
+   },
+   {
+    "id": "S8",
+    "label": "Full ledger",
+    "shows": "The complete diagram. Both legs are lit, the dials are labelled 'set by issuer', and the hatched sliver stays small, with a caption saying it is small."
+   }
+  ],
+  "beats": [
+   {
+    "id": "P01",
+    "at": "0:00",
+    "purpose": "Cold open: a first-class seat booked with points, and the familiar line that the cash payer in the grocery line paid for it",
+    "facts": [],
+    "spine_state": "S1"
+   },
+   {
+    "id": "P02",
+    "at": "0:30",
+    "purpose": "Hook with the number: Amex's filing says it expects 96 percent of points to be redeemed. State the central question.",
+    "facts": [
+     "F03",
+     "F01"
+    ],
+    "spine_state": "S2"
+   },
+   {
+    "id": "P03",
+    "at": "1:05",
+    "purpose": "What the liability is: a best estimate built on two assumptions, URR and WAC. Dry aside that $16.5 billion is held as a guess.",
+    "facts": [
+     "F01",
+     "F02"
+    ],
+    "spine_state": "S2"
+   },
+   {
+    "id": "P04",
+    "at": "1:45",
+    "purpose": "Anchor the frame: the cash-payer story is leg one, and it isn't wrong. Promise a second leg found in the issuer's books.",
+    "facts": [],
+    "spine_state": "S1"
+   },
+   {
+    "id": "P05",
+    "at": "2:15",
+    "purpose": "Viewer's stake: if you hold a rewards card, are you only a recipient?",
+    "facts": [],
+    "spine_state": "S2"
+   },
+   {
+    "id": "P06",
+    "at": "2:40",
+    "purpose": "Person under pressure: Q4 2016, and Dimon facing analysts over the Sapphire Reserve",
+    "facts": [
+     "F04"
+    ],
+    "spine_state": "S3"
+   },
+   {
+    "id": "P07",
+    "at": "3:15",
+    "purpose": "Dimon's explanation: costs are expensed over 12 months and revenue arrives over 5 to 7 years. One quarter only, not the lifetime cost.",
+    "facts": [
+     "F05",
+     "F04"
+    ],
+    "spine_state": "S3"
+   },
+   {
+    "id": "P08",
+    "at": "3:55",
+    "purpose": "The primary filing: the 3Q16 10-Q flagged about $200M lower revenue from origination costs. Note that the transcript is secondary.",
+    "facts": [
+     "F06"
+    ],
+    "spine_state": "S3"
+   },
+   {
+    "id": "P09",
+    "at": "4:30",
+    "purpose": "Close Q4: banks pay upfront because they model a long tail, and that model includes how many points come back",
+    "facts": [
+     "F01",
+     "F05"
+    ],
+    "spine_state": "S3"
+   },
+   {
+    "id": "P10",
+    "at": "5:05",
+    "purpose": "Midpoint flip: return to 96 percent. The 4 percent gap is reserved as never redeemed, and it is an issuer estimate.",
+    "facts": [
+     "F03",
+     "F01"
+    ],
+    "spine_state": "S4"
+   },
+   {
+    "id": "P11",
+    "at": "5:45",
+    "purpose": "Draw the second leg: the never-redeemers carry part of the cost. Honesty: 4 percent is our inference, not a reported breakage figure, and not proof the points are forfeited forever.",
+    "facts": [
+     "F03"
+    ],
+    "spine_state": "S5"
+   },
+   {
+    "id": "P12",
+    "at": "6:30",
+    "purpose": "The other dial, devaluation: the CFPB on issuers and partners raising points per redemption",
+    "facts": [
+     "F09",
+     "F10"
+    ],
+    "spine_state": "S6"
+   },
+   {
+    "id": "P13",
+    "at": "7:05",
+    "purpose": "Close Q2: below 100 percent because experience says some points never come back, and the price per point can move later",
+    "facts": [
+     "F01",
+     "F10"
+    ],
+    "spine_state": "S6"
+   },
+   {
+    "id": "P14",
+    "at": "7:35",
+    "purpose": "The CFPB's four themes, with the 'miles never expire' complaint. Close Q5: issuers and partners set the value.",
+    "facts": [
+     "F07",
+     "F08",
+     "F11",
+     "F12",
+     "F13"
+    ],
+    "spine_state": "S7"
+   },
+   {
+    "id": "P15",
+    "at": "8:20",
+    "purpose": "Further frictions: the doom loop, claw-backs, annual-fee refusals and glitches. Close Q3: card users can be on the paying side.",
+    "facts": [
+     "F15",
+     "F17",
+     "F14",
+     "F16"
+    ],
+    "spine_state": "S7"
+   },
+   {
+    "id": "P16",
+    "at": "8:55",
+    "purpose": "Payoff and honesty: the CFPB documents harms, not the funding chain. The sliver is small, and interest and fees still matter.",
+    "facts": [
+     "F07",
+     "F03"
+    ],
+    "spine_state": "S8"
+   },
+   {
+    "id": "P17",
+    "at": "9:25",
+    "purpose": "Takeaway line: the liability is an estimate the issuer controls. Callback to the first-class seat.",
+    "facts": [
+     "F02",
+     "F03"
+    ],
+    "spine_state": "S8"
+   }
+  ],
+  "honesty_clauses": [
+   "P11: the script says aloud that Amex reports a 96 percent redemption estimate, not a breakage rate. The 4 percent is our own arithmetic, and the filing does not say those points are permanently forfeited.",
+   "P07-P08: the $200-300 million figure comes from a third-party transcript and covers one quarter's earnings, not the card's lifetime cost. JPMorgan's own filing separately projected about $200 million lower revenue.",
+   "P16: the CFPB report documents complaints and harms. It does not measure how much breakage or devaluation funds rewards, and nobody in these documents puts a number on that.",
+   "P04/P16: swipe fees, interest and annual fees remain the bigger legs. This video adds a leg; it does not replace the others.",
+   "Conflict note: the figures are from Amex's 2025 annual report. The script names that document rather than a generic '10-K'."
+  ]
+ }
+}

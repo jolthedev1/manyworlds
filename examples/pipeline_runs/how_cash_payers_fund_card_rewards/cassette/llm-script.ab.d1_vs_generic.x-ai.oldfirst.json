@@ -1,0 +1,25 @@
+{
+ "agent": "script.ab.d1_vs_generic.x-ai.oldfirst",
+ "model": "x-ai/grok-4.7",
+ "prompt_sha": "b4175b6db1c2",
+ "response": {
+  "reasoning": "Script 1 opens by announcing that the slogan is too simple and the records are complicated, which is a thesis about documents rather than a scene I can hear. By the Sapphire Reserve earnings hit and the twelve-month versus five-to-seven-year mismatch I am already in a filing, and the later CFPB run through devaluation, redemption friction, revocation and the doom loop repeats the same complaint shape until the close refuses the question. Script 2 starts in the lie-flat seat and puts ninety-six percent on the table before the books, so I know why the grocery-line story is incomplete. The Dimon quarter, the secondhand-transcript check, and the explicit line that four percent is the narrator\u2019s arithmetic on a forecast rather than a forfeit keep the drama from outrunning the evidence. \u201cSit in Dimon\u2019s chair\u201d and the pipe-and-dials stretch are the soft spots, but they still orient the ear. Per minute, 2 answers who pays and how small the breakage sliver is; 1 mostly proves that rewards are a managed liability and then stops.",
+  "keep_30s_1": 61.0,
+  "keep_30s_2": 82.0,
+  "keep_2min_1": 44.0,
+  "keep_2min_2": 63.0,
+  "keep_5min_1": 27.0,
+  "keep_5min_2": 46.0,
+  "hook_30s": "2",
+  "clarity_for_the_ear": "2",
+  "value_per_minute": "2",
+  "entertaining": "2",
+  "takeaway": "2",
+  "trust": "2",
+  "watch_to_end": "2",
+  "overall": "2",
+  "confidence": "high",
+  "first_click_away_1": "The idea that cash payers fund card rewards sounds simple. \u2014 it meta-narrates the slogan and withholds any picture or number, so the first thirty seconds feel like a disclaimer.",
+  "first_click_away_2": "The answer starts on page after page of an accounting note. \u2014 after the seat and the ninety-six, that line threatens a filing dump before the liability number lands."
+ }
+}
