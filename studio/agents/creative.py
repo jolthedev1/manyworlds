@@ -6,17 +6,14 @@ prompt per agent), with deterministic checks around it where a rule can decide.
 from __future__ import annotations
 
 import html
-import itertools
 import re
 import urllib.request
-from collections import Counter
 
 from pydantic import BaseModel, Field
 
-from ..costlog import ScoreLog
 from ..llm import LLM, dumps
 from ..schemas.channel import ChannelBible
-from ..schemas.creative import (ClaimVerdict, Dossier, FactCheckReport, IdeaCard, Outline, PackagingConcept, PairwiseVerdict,
+from ..schemas.creative import (ClaimVerdict, Dossier, FactCheckReport, IdeaCard, Outline, PackagingConcept,
                                 ScriptDraft)
 from ..schemas.voice import DirectedLine, DirectedScript, DirectedSection
 
@@ -257,31 +254,6 @@ def outline(llm: LLM, idea: IdeaCard, concept: PackagingConcept, dossier: Dossie
     return ol
 
 
-DRAFT_ANGLES = [
-    "Follow one protagonist through the crisis; we see the story through their decisions.",
-    "Tell it as an investigation: the narrator follows the evidence, document by document.",
-    "Frame it as a puzzle the viewer solves alongside the narrator, with the twist held back.",
-]
-
-
-def draft(llm: LLM, ol: Outline, dossier: Dossier, bible: ChannelBible, *, video_id: str, draft_id: str,
-          angle: str, edits: list[str] | None = None) -> ScriptDraft:
-    extra = ("\n\nRevise to address these editor notes:\n- " + "\n- ".join(edits)) if edits else ""
-    return llm.structured(
-        agent="writer.draft", schema=ScriptDraft, video_id=video_id,
-        system=f"You write narration scripts for a documentary YouTube channel. Narrator: {bible.narrator_persona}\n{HOUSE_RULES}",
-        prompt=(f"Outline:\n{dumps(ol)}\n\nDossier:\n{dumps(dossier)}\n\nApproach for this draft: {angle}\n\n"
-                f"Write the full narration, draft_id '{draft_id}', following the outline's arc and scenes. Rules: "
-                "scenes and people over lists; at most one big number per section; short spoken sentences; close open "
-                "loops in the order you opened them. Tag each line with the claim ids it relies on (empty for lines "
-                "with no factual content) and the visual_evidence ids it shows. Give EVERY line a visual_cue starting "
-                "'SHOW:' that names concrete footage, a document, a headline, a map or a person's photo (real media "
-                "first; a stylised illustration when no real media can exist; a graphic only where a number must be "
-                "seen). Give each section its stage and a delivery note for the narrator."
-                f"{extra}"),
-    )
-
-
 def banned_phrase_hits(text: str, banned: list[str]) -> list[str]:
     low = text.lower()
     hits = [p for p in banned if p.lower() in low]
@@ -291,35 +263,6 @@ def banned_phrase_hits(text: str, banned: list[str]) -> list[str]:
     if triplets / lines > 0.15:
         hits.append(f"rhetorical triplets in {triplets}/{lines} lines")
     return hits
-
-
-def compare(llm: LLM, a: ScriptDraft, b: ScriptDraft, criterion: str, rubric: str, reference: str, *,
-            video_id: str, scores: ScoreLog | None = None, judge_model: str | None = None) -> PairwiseVerdict:
-    v = llm.structured(
-        agent=f"judge.{criterion}", schema=PairwiseVerdict, video_id=video_id, model=judge_model,
-        system=("You are a demanding editor comparing two scripts side by side on ONE criterion. Ignore length unless "
-                "the criterion is about it. Position is random; do not favor A or B for being first."),
-        prompt=(f"Criterion: {criterion}\nWhat good looks like: {rubric}\n\nReference (what the best channels in this "
-                f"niche do):\n{reference}\n\n=== Script A ({a.draft_id}) ===\n{a.text()}\n\n=== Script B ({b.draft_id}) "
-                f"===\n{b.text()}\n\nSet judge='{criterion}-judge', criterion='{criterion}', candidate_a='{a.draft_id}', "
-                f"candidate_b='{b.draft_id}'. Say which is better on this criterion and why, with quotes."),
-    )
-    if scores:
-        scores.pairwise(stage="script", judge=v.judge, criterion=criterion, a=a.draft_id, b=b.draft_id,
-                        preferred=v.preferred.value, confidence=v.confidence, video_id=video_id, reasons=v.reasons)
-    return v
-
-
-SCRIPT_CRITERIA = {
-    "hook": "Opens cold in the middle of the action (a person, a place, a moment), confirms the promise fast and "
-            "raises a bigger question; no throat-clearing.",
-    "story": "Cold open, stakes, mystery, reveal, escalation, payoff, short exit; loops close in order; the payoff "
-             "delivers the emotional promise; momentum never sags.",
-    "scenes": "Specific scenes and people over lists of facts; at most one big number per section and it lands.",
-    "ear": "Written for the ear: short spoken sentences, natural to say aloud, sounds like the narrator, no AI tells.",
-    "visuals": "Every line's SHOW cue is concrete and filmable (real footage, documents, headlines, maps), not "
-               "'graphic of X'; the video would look like a documentary, not slides.",
-}
 
 
 _BIG_NUMBER = re.compile(r"(\$\s?\d[\d,.]*\s*(?:billion|million|trillion|[bmk]\b)?|\d[\d,.]*\s*(?:%|percent|billion|million|trillion))", re.I)
@@ -341,21 +284,6 @@ def script_problems(d: ScriptDraft, ol: Outline | None = None, max_words: int = 
     if ol is not None:
         out += ol.arc_problems()
     return out
-
-
-def pick_best(llm: LLM, drafts: list[ScriptDraft], reference: str, *, video_id: str, scores: ScoreLog | None = None,
-              judge_model: str | None = None) -> tuple[ScriptDraft, Counter]:
-    """Round robin of side-by-side comparisons on every criterion; most wins takes it."""
-    wins: Counter = Counter({d.draft_id: 0 for d in drafts})
-    for a, b in itertools.combinations(drafts, 2):
-        for crit, rubric in SCRIPT_CRITERIA.items():
-            v = compare(llm, a, b, crit, rubric, reference, video_id=video_id, scores=scores, judge_model=judge_model)
-            if v.preferred.value == "a":
-                wins[a.draft_id] += v.confidence
-            elif v.preferred.value == "b":
-                wins[b.draft_id] += v.confidence
-    best_id = max(wins, key=lambda k: wins[k])
-    return next(d for d in drafts if d.draft_id == best_id), wins
 
 
 def edit_review(llm: LLM, d: ScriptDraft, bible: ChannelBible, reference: str, *, video_id: str,

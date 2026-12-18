@@ -1,6 +1,11 @@
 # Episode 01: The Airline That Became a Bank
 
-A 2.5-minute explainer built from one file, `make.py`, plus a rights-cleared source list.
+The current cut is v8, built by `make_v8.py` (see its docstring for the work directory it needs).
+
+This README describes v7, the 2.5-minute explainer. Its builder, `make.py`, was removed from the tree; it stays
+reproducible from git history: `git log --diff-filter=D -- examples/ep01_airline_bank/make.py` names the commit, and
+`git show <commit>^:examples/ep01_airline_bank/make.py` restores it. v7 also used plates and posters built by
+`examples/hybrid_short_united`, removed in the same commit.
 
 **Story.** In June 2020, United valued its loyalty program at $21.9 billion, using its own 12× EBITDA math. On the same day the stock market valued all of United at about $11.5 billion. United then borrowed $6.8 billion against the program. Delta and American followed, and about $26 billion was lent against frequent flyer programs in under a year.
 
@@ -35,7 +40,7 @@ A 2.5-minute explainer built from one file, `make.py`, plus a rights-cleared sou
 ## Running it
 
 ```
-PYTHONPATH=. python examples/ep01_airline_bank/make.py <work> [--render | --preview]
+PYTHONPATH=. python make.py <work> [--render | --preview]   # v7, restored from history (see above)
 ```
 
 The work directory needs:

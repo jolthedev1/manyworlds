@@ -105,11 +105,11 @@ def test_liveliness_catches_monotone_rhythm_repeated_openers_and_ai_tells():
     assert lab.liveliness(varied).problems == []
 
 
-def test_the_writers_room_uses_the_lab_when_the_channel_has_a_voice(tmp_path):
-    """Wiring: with a voice, the room's drafting step is the lab (FakeLLM fails loudly on any classic draft call)."""
-    src = Path("tests/test_writers_room.py").read_text()
-    assert "writer.lab" in Path("studio/writers_room.py").read_text() and "lab.revise" in Path("studio/writers_room.py").read_text()
-    assert BIBLE.voice is not None and "model_copy(update={\"voice\": None})" in src
+def test_the_writers_room_writes_with_the_lab(tmp_path):
+    """Wiring: the room's drafting and revision steps are the lab (tests/test_writers_room.py runs it end to end)."""
+    room = Path("studio/writers_room.py").read_text()
+    assert "lab.write(" in room and "lab.revise(" in room and "creative.draft" not in room
+    assert BIBLE.voice is not None
 
 
 def test_the_budget_follows_the_channel_runtime():

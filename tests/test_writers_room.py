@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from studio import writers_room
 from studio.agents import creative
 from studio.llm import FakeLLM
@@ -7,7 +9,10 @@ from studio.schemas.channel import ChannelBible
 from studio.schemas.creative import Dossier, Outline, ScriptDraft
 
 BIBLE = ChannelBible.model_validate_json(
-    (Path(__file__).resolve().parent.parent / "fixtures" / "channel_business.json").read_text()).model_copy(update={"voice": None})  # the classic draft path; the lab has its own tests
+    (Path(__file__).resolve().parent.parent / "fixtures" / "channel_business.json").read_text())
+ENGINE = {"lens": "the central irony", "protagonist": "United's treasurer", "central_irony": "the points beat the planes",
+          "question": "what do lenders accept?", "turn": "the miles", "human_stakes": "jobs",
+          "best_details": ["22 billion"], "why_fun": "nobody expects it"}
 
 PAGE = " ".join(f"fact number {i} is documented here in full." for i in range(10)) + \
     " Headline: Airline pledges its loyalty program for cash."
@@ -33,9 +38,7 @@ def fake(fact_check_passes=True, first_outline=None):
             "emotional_promise": "you'll never see a boarding pass the same way"}
     claims = [{"id": f"c{i}", "text": f"fact {i}", "source_ids": ["s1"],
                "supporting_quote": f"fact number {i} is documented here"} for i in range(10)]
-    draft = lambda did: {"idea_id": "i1", "draft_id": did, "title": "T",
-                         "sections": [{"id": "s1", "title": "Open", "stage": "cold_open", "lines": [LINE]}]}
-    v = lambda: {"judge": "j", "criterion": "c", "candidate_a": "a", "candidate_b": "b", "preferred": "a", "confidence": 0.8}
+    vote = {"votes": [{"persona": 0, "keep_watching": [0.9], "favourite": 0, "why": "x"}]}
     fc_fail = {"draft_id": "d1", "passed": False, "verdicts": [{"claim_id": "c1", "script_text": "x", "verdict": "unsupported"}]}
     fc_ok = {"draft_id": "d1", "passed": True, "verdicts": [{"claim_id": "c1", "script_text": "x", "verdict": "supported"}]}
     review = {"passed": True, "scores": {"hook": 4}, "line_edits": [], "summary": "ok"}
@@ -53,14 +56,20 @@ def fake(fact_check_passes=True, first_outline=None):
                             {"id": "e2", "kind": "headline", "claim_id": "c2", "source_url": "https://example.org",
                              "text": "An invented headline the page never had"}]}],
         "writer.outline": [first_outline or outline()] + ([outline()] if first_outline else []),
-        "writer.draft": [draft("d1"), draft("d2"), draft("d3"), draft("d1r1")],
+        # the script lab: one story, one cold open, the open section kept; later sections come back empty (skipped)
+        "writer.engine": [{"engines": [ENGINE]}],
+        "panel.vote": [vote, vote],
+        "writer.open": [{"opens": [{"lens": "a", "lines": [LINE["text"]]}]}],
+        "writer.section": [{"id": "s0", "title": "Open", "stage": "cold_open", "lines": [LINE]}]
+                          + [{"variants": []} for _ in STAGES[1:]],
+        "writer.punchup": [{"edits": []}],
+        "panel.retention": [{"scores": []}],
+        "writer.revise": [{"edits": []}],
         "script_editor": [review, review],
         "fact_checker": [fc_ok] if fact_check_passes else [fc_fail, fc_ok],
         "voice_director": [{"sections": [{"id": "s1", "delivery": "urgent, low"}],
                             "lines": [{"line": 0, "direction": "steady"}]}],
     }
-    for c in creative.SCRIPT_CRITERIA:
-        resp[f"judge.{c}"] = [v() for _ in range(3)]
     return FakeLLM(resp)
 
 
@@ -82,7 +91,7 @@ def test_room_revises_after_failed_fact_check(tmp_path):
     llm = fake(False)
     r = writers_room.run(llm, BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
     assert r.script is not None
-    revision = [c for c in llm.calls if c["agent"] == "writer.draft"][-1]
+    revision = [c for c in llm.calls if c["agent"] == "writer.revise"][-1]
     assert "fact check" in revision["prompt"]
 
 
@@ -91,6 +100,11 @@ def test_outline_with_broken_arc_gets_a_corrective_pass(tmp_path):
     writers_room.run(llm, BIBLE, "opps", out=tmp_path, video_id="v1", fetch=lambda u: PAGE)
     fix = [c for c in llm.calls if c["agent"] == "writer.outline"][-1]
     assert "must open cold" in fix["prompt"] and "missing" in fix["prompt"]
+
+
+def test_room_needs_a_channel_voice(tmp_path):
+    with pytest.raises(ValueError, match="voice"):
+        writers_room.run(fake(), BIBLE.model_copy(update={"voice": None}), "opps", out=tmp_path, video_id="v1")
 
 
 def test_room_stops_when_research_cannot_be_verified(tmp_path):

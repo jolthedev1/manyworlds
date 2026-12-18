@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .agents import creative
 from .data_grounding import fetch_series, ground_dossier
-from .costlog import CostLog, ScoreLog
+from .costlog import CostLog
 from .db import connect
 from .llm import LLM
 from .pipeline import VideoStateMachine
@@ -38,13 +38,18 @@ def pick_idea(ideas):
 
 
 def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_id: str, past_titles=(),
-        reference_titles=(), reference_notes: str = "", n_drafts: int = 3, max_revisions: int = 2,
+        reference_titles=(), reference_notes: str = "", max_revisions: int = 2,
         fetch=creative._page_text, data_resolver=None, thumb_grammar=None, thumb_card=None) -> RoomResult:
-    """`thumb_grammar` (the property's ThumbnailGrammar) turns on the art-directed packaging stage after research;
+    """The script is written by the script lab in the channel's voice (bible.voice is required).
+    `thumb_grammar` (the property's ThumbnailGrammar) turns on the art-directed packaging stage after research;
     it renders only when image models and STUDIO_IMAGE_BUDGET_USD are set, otherwise it saves the art plan."""
+    if bible.voice is None:
+        raise ValueError(f"channel {bible.id!r} has no voice: the writers' room writes with the script lab, "
+                         "which needs bible.voice (see fixtures/channel_business.json)")
+    from .writing import lab
     out.mkdir(parents=True, exist_ok=True)
     conn = connect(out / "studio.db")
-    store, scores = ArtifactStore(conn, out), ScoreLog(conn)
+    store = ArtifactStore(conn, out)
     sm = VideoStateMachine(conn, store)
     res = RoomResult(video_id, None)
     if sm.start(video_id, bible.id, Stage.idea, by="writers_room"):  # a rerun starts the room again
@@ -79,19 +84,9 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
     ol = creative.outline(llm, idea, concept, dossier, bible, video_id=video_id)
     store.put(video_id, "outline", ol, created_by="writer.outline", note="; ".join(ol.arc_problems()) or "arc ok")
 
-    use_lab = bible.voice is not None  # v1.8: the script lab, when the channel has a voice to write in
-    if use_lab:
-        from .writing import lab
-        best, rep = lab.write(llm, bible, ol, dossier, title=concept.title, video_id=video_id)
-        store.put(video_id, "script_draft", best, created_by="writer.lab", note="; ".join(rep.log))
-        res.log += [f"lab: {x}" for x in rep.log]
-    else:
-        drafts = [creative.draft(llm, ol, dossier, bible, video_id=video_id, draft_id=f"d{i + 1}",
-                                 angle=creative.DRAFT_ANGLES[i % len(creative.DRAFT_ANGLES)]) for i in range(n_drafts)]
-        for d in drafts:
-            store.put(video_id, "script_draft", d, created_by="writer.draft", note=d.draft_id)
-        best, wins = creative.pick_best(llm, drafts, reference_notes, video_id=video_id, scores=scores)
-        res.log.append(f"judges: {dict(wins)} -> {best.draft_id}")
+    best, rep = lab.write(llm, bible, ol, dossier, title=concept.title, video_id=video_id)
+    store.put(video_id, "script_draft", best, created_by="writer.lab", note="; ".join(rep.log))
+    res.log += [f"lab: {x}" for x in rep.log]
 
     for attempt in range(max_revisions + 1):
         review = creative.edit_review(llm, best, bible, reference_notes, video_id=video_id)
@@ -106,12 +101,8 @@ def run(llm: LLM, bible: ChannelBible, opportunities: str, *, out: Path, video_i
             return res
         notes = review.line_edits + rules + [f"remove banned phrase '{b}'" for b in banned] + [
             f"fact check: '{v.script_text}' is {v.verdict}. {v.note}" for v in fc.verdicts if v.verdict != "supported"]
-        if use_lab:
-            best = lab.revise(llm, bible, best, dossier, notes, video_id=video_id, draft_id=f"{best.draft_id}r{attempt + 1}")
-        else:
-            best = creative.draft(llm, ol, dossier, bible, video_id=video_id, draft_id=f"{best.draft_id}r{attempt + 1}",
-                                  angle="revision", edits=notes)
-        store.put(video_id, "script_draft", best, created_by="writer.draft", note="revision")
+        best = lab.revise(llm, bible, best, dossier, notes, video_id=video_id, draft_id=f"{best.draft_id}r{attempt + 1}")
+        store.put(video_id, "script_draft", best, created_by="writer.lab", note="revision")
     sm.advance(video_id, Stage.script)
     sm.advance(video_id, Stage.fact_check)
 

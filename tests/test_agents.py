@@ -35,26 +35,6 @@ def test_strict_schema_closes_objects():
     walk(s)
 
 
-def test_pick_best_round_robin():
-    drafts = [draft("A"), draft("B"), draft("C")]
-    n_crit = len(creative.SCRIPT_CRITERIA)
-    # B beats everyone on every criterion; A beats C
-    answers = []
-    for a, b in [("A", "B"), ("A", "C"), ("B", "C")]:
-        win = "b" if b == "B" else ("a" if a == "B" or a == "A" else "b")
-        answers += [verdict(win)] * n_crit
-    seq = list(answers)
-
-    class Seq(FakeLLM):
-        def structured(self, **kw):
-            self.calls.append(kw)
-            return kw["schema"].model_validate(seq.pop(0))
-
-    best, wins = creative.pick_best(Seq({}), drafts, "reference", video_id="v")
-    assert best.draft_id == "B"
-    assert not seq
-
-
 def test_verify_quotes_drops_claims_not_on_page():
     d = Dossier(idea_id="i", summary="s", sources=[Source(id="s1", url="u1", title="t"), Source(id="s2", url="u2", title="t")],
                 claims=[Claim(id="c1", text="x", source_ids=["s1"], supporting_quote="United Airlines   borrowed $6.8 billion"),

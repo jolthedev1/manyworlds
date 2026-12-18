@@ -109,7 +109,7 @@ Claude credentials: run `ant auth login`, or set `ANTHROPIC_API_KEY`.
 
 ```
 studio/schemas/    contracts (pydantic) -> exported to schemas/*.schema.json
-studio/agents/     creative, voice, director, router, assets, archivist, visual_qc, final_qc, scout
+studio/agents/     creative, voice, director, router, assets, archivist, visual_qc, final_qc
 studio/providers/  local (placeholder/espeak/synth music) and hosted (fal, Fish) back ends
 studio/{db,store,ledger,costlog,jobqueue,pipeline}.py   the spine
 studio/{parallax,audio,render}.py                       2.5D motion, mix, Remotion bridge
