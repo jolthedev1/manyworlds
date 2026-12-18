@@ -781,6 +781,7 @@ STAGE_OBJECT_SCENES = {"portrait_frame", "portrait_roster", "photo_prop", "doc_q
                        "money_pipe", "spine_diagram"}
 BODY_MIN = 0.25         # chart body (title, kicker and source line removed) must cover >= 25% of the frame
 HERO_MIN_PX = 160       # a big-number card's number must stand >= 160 px (box height at 1080p)
+HERO_WORD_MIN_PX = 96   # a phrase card's glyphs (two lines of four words at the stage's fill)
 TEXT_MAJOR_PX = 30      # essential text: OCR box height at 1080p (glyph cap height is ~0.7 of it)
 TEXT_MINOR_PX = 34
 CHROME_MIN_PX = 24      # kicker and source lines
@@ -935,9 +936,13 @@ def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding
     if comp in CARD_COMPONENTS:
         # OCR misses display numerals (~470 px); the tallest glyph-like ink blob stands in for them
         hero = max(metrics["hero_px"], metrics.get("hero_ink_px", 0))
-        if comp in ("big_number", "hero_number") and hero and hero < HERO_MIN_PX:
-            out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the number stands {hero:.0f}px, "
-                               f"under {HERO_MIN_PX}px", "set the number larger; it is the whole card", "major", bid))
+        # a word card ("VALID AND FORGED RECEIPTS", two lines) cannot stand as tall as a lone number, nor should it
+        word = props.get("text") and props.get("value") in (None, "")
+        floor = HERO_WORD_MIN_PX if word else HERO_MIN_PX
+        if comp in ("big_number", "hero_number") and hero and hero < floor:
+            what = "the words stand" if word else "the number stands"
+            out.append(Finding("graphic_fill", t, f"{bid} ({comp}): {what} {hero:.0f}px, under {floor}px",
+                               "set the " + ("words" if word else "number") + " larger; it is the whole card", "major", bid))
     elif comp not in ("route_map", "map") and comp not in STAGE_OBJECT_SCENES and metrics["body_share"] < BODY_MIN:
         out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the chart body covers {metrics['body_share']:.0%} of "
                            f"the frame (title and source excluded); the rest is empty paper",

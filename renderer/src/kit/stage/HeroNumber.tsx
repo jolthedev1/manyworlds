@@ -26,7 +26,25 @@ export type HeroNumberProps = {
 };
 
 /** Share of the frame width the figure fills (the rule is 45-60%). */
-export const HERO_FILL = {figure: 0.52, word: 0.62, maxFigure: 400, maxWord: 190};
+export const HERO_FILL = {figure: 0.52, word: 0.62, wordTwoLine: 0.66, maxFigure: 400, maxWord: 190};
+
+/** A word card's lines: one line for 1-2 words, else the split into two lines whose longer line is shortest. */
+export const balanceLines = (text: string, family: string): string[] => {
+  const w = text.split(/\s+/).filter(Boolean);
+  if (w.length < 3) return [text];
+  let best: string[] = [text];
+  let bestW = Infinity;
+  for (let k = 1; k < w.length; k++) {
+    const a = w.slice(0, k).join(' ');
+    const b = w.slice(k).join(' ');
+    const m = Math.max(measure(a, family, 100, 400), measure(b, family, 100, 400));
+    if (m < bestW) {
+      bestW = m;
+      best = [a, b];
+    }
+  }
+  return best;
+};
 
 /**
  * v2.5 HeroNumber: ONE number on a full-bleed accent field (or the ink stage), fitted to ~52% of the frame
@@ -84,8 +102,11 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   const micro = useMicro();
 
   const fill = isWord ? HERO_FILL.word : HERO_FILL.figure;
-  const size = fitSize(finalText, st.display, 1920 * fill, isWord ? HERO_FILL.maxWord : HERO_FILL.maxFigure, 400);
-  const figW = measure(finalText, st.display, size, 400);
+  // a phrase of 3+ words sets on two balanced lines: one nowrap line of "VALID AND FORGED RECEIPTS" stood ~75px
+  // tall on a near-empty stage (QC: graphic_fill, empty_graphic); two lines double it
+  const lines = isWord ? balanceLines(finalText, st.display) : [finalText];
+  const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1920 * (lines.length > 1 ? HERO_FILL.wordTwoLine : fill), isWord ? HERO_FILL.maxWord : HERO_FILL.maxFigure, 400)));
+  const figW = Math.max(...lines.map((l) => measure(l, st.display, size, 400)));
 
   const pillIn = useLand(0, 10);
   const subIn = useLand(pop ? land + 3 : Math.max(4, land - 6), 14);
@@ -105,7 +126,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
             style={{
               fontFamily: st.display,
               fontSize: size * u,
-              lineHeight: 1,
+              lineHeight: lines.length > 1 ? 0.98 : 1,
               color: tone === 'accent' ? '#FFFCF5' : st.secondary,
               letterSpacing: isWord ? '0.005em' : '-0.02em',
               whiteSpace: 'nowrap',
@@ -117,7 +138,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
               fontVariantNumeric: 'tabular-nums',
             }}
           >
-            {shown}
+            {lines.length > 1 && shown === finalText ? lines.map((l, i) => <div key={i}>{l}</div>) : shown}
           </div>
           {props.sub ? (
             <SubLine slotName="sub" size={sizeSub} color={st.secondary} style={{marginTop: size * 0.12 * u, opacity: subIn, transform: `translateY(${(1 - subIn) * 16 * u}px)`, maxWidth: 1400 * u, textAlign: 'center'}}>

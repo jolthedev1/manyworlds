@@ -350,3 +350,16 @@ def test_spoken_numbers_join_and_after_hundred_or_thousand():
     # the salad-oil headline: was read as 100 (a ledger card said '100') and then 36 million
     assert val("one hundred and thirty-six million dollars in receipts") == [136e6]
     assert val("one hundred and two hundred") == [100, 200]
+
+
+def test_a_word_card_has_its_own_size_floor():
+    """160 px is a lone number's floor; a two-line phrase card ("VALID AND / FORGED RECEIPTS") stands ~100-120 px
+    and passes, while a one-line strip of ~75 px still fails."""
+    from studio.editorial.cut_qc import HERO_WORD_MIN_PX, graphic_layout_findings
+    word = {"id": "u095", "graphic": {"component": "hero_number", "props": {"text": "VALID AND FORGED RECEIPTS"}}}
+    num = {"id": "u096", "graphic": {"component": "hero_number", "props": {"value": 136000000}}}
+    m = lambda px: {"hero_px": 0, "hero_ink_px": px, "body_share": 0.3, "min_text_px": 40}  # noqa: E731
+    assert graphic_layout_findings(word, m(110), 1.0) == []
+    assert [f.check for f in graphic_layout_findings(word, m(75), 1.0)] == ["graphic_fill"]
+    assert [f.check for f in graphic_layout_findings(num, m(110), 1.0)] == ["graphic_fill"]
+    assert HERO_WORD_MIN_PX < 160
