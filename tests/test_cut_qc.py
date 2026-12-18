@@ -363,3 +363,11 @@ def test_a_word_card_has_its_own_size_floor():
     assert [f.check for f in graphic_layout_findings(word, m(75), 1.0)] == ["graphic_fill"]
     assert [f.check for f in graphic_layout_findings(num, m(110), 1.0)] == ["graphic_fill"]
     assert HERO_WORD_MIN_PX < 160
+
+
+def test_two_texture_photos_with_one_generic_caption_are_not_a_reuse():
+    from studio.editorial.cut_qc import asset_reuse
+    beats = [{"id": f"u{i}", "start_frame": i * 150, "graphic": {"component": "photo_prop",
+              "props": {"title": "Newspapers", "src": src}}} for i, src in ((1, "a.jpg"), (2, "b.jpg"), (3, "a.jpg"))]
+    f = asset_reuse(beats, {}, 30)
+    assert [x.beat for x in f] == ["u3"]   # the same picture again is still a reuse

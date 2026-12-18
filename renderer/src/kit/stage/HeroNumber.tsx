@@ -28,10 +28,11 @@ export type HeroNumberProps = {
 /** Share of the frame width the figure fills (the rule is 45-60%). */
 export const HERO_FILL = {figure: 0.52, word: 0.62, wordTwoLine: 0.66, maxFigure: 400, maxWord: 190};
 
-/** A word card's lines: one line for 1-2 words, else the split into two lines whose longer line is shortest. */
+/** A word card's lines: one line for one word or a short pair, else the split into two lines whose longer line is
+ *  shortest ("DEANGELIS / INDICTED": one line of two long words stood small on an empty page). */
 export const balanceLines = (text: string, family: string): string[] => {
   const w = text.split(/\s+/).filter(Boolean);
-  if (w.length < 3) return [text];
+  if (w.length < 2 || (w.length === 2 && text.length < 14)) return [text];
   let best: string[] = [text];
   let bestW = Infinity;
   for (let k = 1; k < w.length; k++) {

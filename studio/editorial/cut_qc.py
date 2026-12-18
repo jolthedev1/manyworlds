@@ -299,6 +299,8 @@ def ghosting(frames: list[np.ndarray], thresh: float = 0.55) -> float:
 def _graphic_identity(g: dict) -> str:
     props = {k: v for k, v in (g.get("props") or {}).items() if k not in ("count", "draw_seconds")}
     title = props.get("title")
+    if props.get("src"):   # a picture graphic is its picture: two texture photos both titled "Newspapers" are two
+        return f"{g.get('component')}:{props['src']}"
     return f"{g.get('component')}:{title}" if title else f"{g.get('component')}:{json.dumps(props, sort_keys=True)}"
 
 
