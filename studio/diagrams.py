@@ -1,7 +1,7 @@
 """v2.8 Evolving diagrams in the pipeline: chain scenes of one spec, render a demo, and draft a spec from a beat sheet.
 
     PYTHONPATH=. python -m studio.diagrams demo SPEC.json OUT.mp4 [--sheet SHEET.jpg] [--scale 0.5]
-    PYTHONPATH=. python -m studio.diagrams draft BEATS.md OUT.json [--model openai/gpt-5.5]
+    PYTHONPATH=. python -m studio.diagrams draft BEATS.md OUT.json [--format story|spec] [--resume OUT.raw.json]
 
 The spec format is studio/schemas/diagram.py; the renderer is renderer/src/kit/stage/SpineDiagram.tsx (component
 `spine_diagram`). An episode's spine is data: the director (or `draft_spec`) writes a spec, and every scene that
@@ -212,28 +212,40 @@ JSON spec (same format, nothing else). Keep what works; change only what the pro
 
 def draft_spec(beats_md: str, *, llm=None, model: str | None = None, repairs: int = 2, budget_usd: float = 0.25,
                resume: dict | None = None, agent: str = "diagram.draft") -> tuple[DiagramSpec | None, list[str], dict]:
-    """Beat sheet -> a DiagramSpec, with a repair loop: draft, validate and measure (structure, layout_errors,
-    check_spec), feed the problems back, redraft; at most `repairs` repairs and `budget_usd` spent. Returns (the last spec
-    that parsed or None, its remaining problems ([] = it passes every rule), meta with cost, every attempt and the last
-    raw answer (`meta["raw"]`, kept even when it does not validate). `resume` (a saved raw draft) skips the first draft:
-    the loop starts by repairing it, so no paid answer is thrown away."""
+    """Beat sheet -> a DiagramSpec written by the model in full (positions and all), with a repair loop: draft,
+    validate and measure (structure, layout_errors, check_spec), feed the problems back, redraft; at most `repairs`
+    repairs and `budget_usd` spent. Returns (the last spec that parsed or None, its remaining problems ([] = it passes
+    every rule), meta with cost, every attempt and the last raw answer (`meta["raw"]`, kept even when it does not
+    validate). `resume` (a saved raw draft) skips the first draft. Prefer `draft_story`: the model writes the story and
+    code does the geometry."""
+    figures = beat_figures(beats_md)
+    system = [{"type": "text", "text": DRAFT_SYSTEM}]
+    user = "Beat sheet (the diagram is described under the spine / states):\n\n" + beats_md
+    return _draft_loop(system, user, lambda raw: validate_draft(raw, figures), llm=llm, model=model, repairs=repairs,
+                       budget_usd=budget_usd, resume=resume, agent=agent)
+
+
+def _draft_loop(system: list[dict], user: str, validate, *, llm=None, model: str | None = None, repairs: int = 2,
+                budget_usd: float = 0.25, resume: dict | None = None, agent: str = "diagram.draft",
+                repair: str | None = None) -> tuple[DiagramSpec | None, list[str], dict]:
+    """Draft, validate, feed the problems back, redraft (at most `repairs` repairs, `budget_usd` spent); every paid
+    answer is kept (`meta["raw"]`) and `resume` starts by repairing a saved one."""
     from .llm import OpenRouterLLM, parse_json
     llm = llm or OpenRouterLLM()
     model = model or "google/gemini-3.1-pro-preview"
-    messages = [{"role": "system", "content": DRAFT_SYSTEM},
-                {"role": "user", "content": "Beat sheet (the diagram is described under the spine / states):\n\n" + beats_md}]
-    meta: dict = {"model": model, "usd": 0.0, "input_tokens": 0, "output_tokens": 0, "attempts": []}
-    figures = beat_figures(beats_md)
+    repair = repair or REPAIR
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    meta: dict = {"model": model, "usd": 0.0, "input_tokens": 0, "output_tokens": 0, "cached_tokens": 0, "attempts": []}
     best: tuple[DiagramSpec | None, list[str]] = (None, ["no draft"])
     meta["raw"] = resume
     if resume is not None:
-        spec, problems = validate_draft(resume, figures)
+        spec, problems = validate(resume)
         meta["attempts"].append({"usd": 0.0, "valid": spec is not None, "problems": problems, "resumed": True})
         best = (spec, problems)
         if spec is not None and not problems:
             return spec, problems, meta
         messages = messages + [{"role": "assistant", "content": json.dumps(resume, ensure_ascii=False)},
-                               {"role": "user", "content": REPAIR.format(problems="\n".join(f"- {p}" for p in problems[:40]))}]
+                               {"role": "user", "content": repair.format(problems="\n".join(f"- {p}" for p in problems[:40]))}]
     for attempt in range(repairs + 1):
         body = {"model": model, "max_tokens": 9000, "usage": {"include": True}, "reasoning": {"effort": "low"},
                 "response_format": {"type": "json_object"}, "messages": messages}
@@ -245,25 +257,154 @@ def draft_spec(beats_md: str, *, llm=None, model: str | None = None, repairs: in
         meta["usd"] += cost
         meta["input_tokens"] += usage.get("prompt_tokens") or 0
         meta["output_tokens"] += usage.get("completion_tokens") or 0
+        meta["cached_tokens"] += (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
         text = resp["choices"][0]["message"]["content"]
         try:
             raw = parse_json(text)
-            spec, problems = validate_draft(raw, figures)
+            spec, problems = validate(raw)
         except (ValueError, TypeError) as e:  # not JSON at all
             raw, spec, problems = None, None, [f"the answer was not a JSON object: {str(e)[:200]}"]
         meta["attempts"].append({"usd": cost, "valid": spec is not None, "problems": problems})
         if raw is not None:
             meta["raw"] = raw
-        if spec is not None or best[0] is None:
+            meta.setdefault("raws", []).append(raw)
+        if (spec is not None and (best[0] is None or len(problems) <= len(best[1]))) or best[0] is None:
             best = (spec, problems)
+            meta["best_raw"] = raw
         if spec is not None and not problems:
             break
         if attempt == repairs or meta["usd"] + cost > budget_usd:
             break
         messages = messages + [{"role": "assistant", "content": json.dumps(raw, ensure_ascii=False) if raw is not None else text[:20000]},
-                               {"role": "user", "content": REPAIR.format(problems="\n".join(f"- {p}" for p in problems[:40]))}]
+                               {"role": "user", "content": repair.format(problems="\n".join(f"- {p}" for p in problems[:40]))}]
     meta["usd"] = round(meta["usd"], 6)
     return best[0], best[1], meta
+
+
+# ---------------------------------------------------------------- drafting a story (the model writes no geometry)
+
+STORY_SYSTEM = """You design ONE evolving diagram for an explainer video: a single drawing built once and then only modified,
+so the viewer learns its symbols once. Watched on a phone. Cream line art on navy; ONE accent per state marks what the
+sentence is about.
+
+You write the STORY of the diagram as JSON: what the parts are, what each belongs to, what each state changes and is
+about. You write NO geometry: no x, y, sizes, offsets, paths or camera numbers. Code places every part, sizes every
+word for a phone, routes every flow and computes the camera, then measures the result. So spend your effort on the
+story: the right metaphor, the right parts, the figures on screen at the right moment, few words.
+
+FORMAT
+{"id": snake_case, "title", "short_title" (<= 24 chars),
+ "scales": [{"id", "role": "main" | "mini" | "twin", "enter", "exit"}],   (omit for a pipeline story)
+ "parts": [...], "states": [...]}
+
+A PART: {"id": snake_case, "kind", "place", "of", ...words, ...behaviour, "enter": "S#", "exit": "S#"}
+kind: token (a shape: "glyph" brick seat card coin chip seal lock tag box banknote plane latch dial gate plate key doc;
+  words: text, sub, label), counter (a big figure: text, label), label (text; font caps|serif|display), gauge (a dial:
+  min, max, suffix, label; value springs), stamp (text; style rect|round; sub), container (a tank: label, level 0..1),
+  flow (from -> to: style pipe|dots|glyphs; glyphs need "glyph"; rate, width), arrow (from -> to; "loop": true comes
+  round from below back into `to`; may carry a glyph and a label).
+place (where it belongs; `of` = what it belongs to):
+  on a scale (of = the scale id, default the main one): left_pan, right_pan (several spread out by themselves), pivot
+  (hangs under the pivot: the deal's card), chain (on the right pan's chain: a latch, a dial), chain_left, pillar (a gauge
+  or counter on the column), base (a gate across the foot);
+  beside a part (of = a part id, a flow id, or a pan "<scale>:left" / "<scale>:right"): below, above, left_of, right_of,
+  on (an overlay: a stamp on a brick covers it; a lock on a tag locks it). Several below the same thing stack;
+  in a pipeline: row (stations left to right in the order listed; connect them with flows);
+  the frame: top_left, top_right, bottom_left, bottom_right (side figures; several stack);
+  a scale's own words: title (above it), caption (below it) with of = the scale id (a mini scale has no words of its
+  own: name it with a caption).
+flows: "from"/"to" = a part id, a flow id (its middle), "<scale>:left|right" (a pan), or off_right|off_left|off_top|off_bottom.
+emphasis: normal | big | huge (how large its words are drawn; code enlarges anything too small anyway).
+weight (on pans: 0.1-3; the beam TIPS BY ITSELF toward the heavier pan), value, level, rate, width, dotted, drop (falls
+in), swing (hangs and swings), change: "flip" | "strike" (how a text change looks: strike leaves the old figure struck
+through), drift (a dial turns on its own), strength (0.2 = drawn faint, nobody looks: a reveal later sets it to 1).
+
+A STATE: {"name": "S1", "what": the narration's sentence WITH ITS FIGURES, "about": the part it is about (the accent),
+ "changes": {"<id>": {"<key>": value, "at": s after the state's word, "dur": s}}, "close_up": [ids] (the camera moves in;
+ omit for the whole drawing), "close_up_at": s, "moves": {"<id>": {"place": below|above|left_of|right_of|on, "of": id}},
+ "order": [ids], "stagger": s}
+changes keys: show weight value grey fall rate dir width level rot cut_left cut_right strength lit text sub label (+ at,
+dur). "text": "a | b" steps through two figures in one state. "*" = everything on stage (e.g. {"*": {"grey": 1}}). A
+part appears in its "enter" state (timed by changes[id].at) and is gone in its "exit" state. A scale that enters with a
+twin role moves the main scale aside by itself. cut_right: 1 on a scale cuts the right chain: the pan falls away.
+
+STORY RULES (a validator checks the compiled drawing and sends problems back):
+1. SHOW THE NUMBERS: every figure the beat sheet says in a state ($, %) is on screen in that state as words (a
+   counter, a tag's text, a label, a gauge's value). A blank tag/box/plate says nothing. `what` is the sentence with its
+   figures, not a heading.
+2. FEW WORDS: <= 4 worded parts appear or change their words per state; <= 7 worded parts on screen at once. Let old
+   words exit; let shapes carry meaning. Short words (<= 20 characters) read on a phone.
+3. ONE THING PER PLACE AT A TIME: two parts in the same place at once are stacked by code, but a crowded place cannot be
+   solved; if the validator says two parts cannot be placed apart, give one another place or let one exit.
+4. The beam's tilt IS the argument: set weights so the scale is level when the deal is fair and tips as it goes wrong.
+5. Every state changes something visible; every state's `about` is the part the sentence is about.
+
+Worked examples follow; each compiles to a drawing that passes every rule. Study how little they say about geometry and
+how much about meaning. Do not copy their parts: design for YOUR beat sheet.
+
+{examples}
+
+Return ONLY the JSON story object."""
+
+STORY_REPAIR = """The validator compiled your story into a drawing, measured it, and found these problems. Fix ALL of them
+and return the COMPLETE corrected story (same format, nothing else). Keep what works; change only what the problems
+require. You cannot move anything by number: change places, what is on stage at once, words, enter/exit.
+
+{problems}"""
+
+EXAMPLES = (
+    ("a scale (ep02 \"The Forever Scale\": a lifetime pass bought for $250K paid once, repaid in seats forever)",
+     ROOT / "examples/ep02_aairpass/forever_scale.story.json"),
+    ("a pipeline (ep01 \"The Money Pipe\", S1-S4: card spend -> the card partner -> the miles program -> the airline)",
+     ROOT / "examples/ep01_airline_bank/money_pipe_subset.story.json"),
+)
+
+
+def story_examples(beats_md: str = "") -> list[tuple[str, dict]]:
+    """The worked examples, leaving out the one this beat sheet is the source of (its short title appears in it): a
+    draft of that episode would copy the answer, and a test of the drafter on it would measure nothing."""
+    out = []
+    for note, path in EXAMPLES:
+        ex = json.loads(path.read_text())
+        if beats_md and ex.get("short_title") and ex["short_title"].lower() in beats_md.lower():
+            continue
+        out.append((note, ex))
+    return out
+
+
+def story_system(beats_md: str = "") -> list[dict]:
+    """The story drafter's system prompt: the format, the rules and the worked examples, as one cached block (the
+    same bytes on every call for a beat sheet, so a repair and a resume read it from the provider's cache)."""
+    exs = story_examples(beats_md)
+    text = STORY_SYSTEM.replace("{examples}", "\n\n".join(
+        f"EXAMPLE {i + 1}, {note}:\n{json.dumps(ex, ensure_ascii=False, separators=(',', ':'))}" for i, (note, ex) in enumerate(exs)))
+    return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
+
+
+def validate_story(raw: dict, figures: dict[str, list[str]] | None = None) -> tuple[DiagramSpec | None, list[str]]:
+    """A drafted story: (None, errors) when it is not a valid story; else compile, solve and measure it: (the spec,
+    the problems left in the writer's terms). [] = the compiled drawing passes every rule."""
+    from .diagram_story import DiagramStory, build, lenient
+    raw, dropped = lenient(raw)
+    try:
+        story = DiagramStory.model_validate(raw)
+    except ValidationError as e:
+        return None, dropped + [f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()][:40]
+    try:
+        spec, problems = build(story, figures)
+    except (ValueError, ValidationError) as e:  # the compiled drawing could not be built at all
+        return None, dropped + [f"the story could not be compiled: {str(e)[:300]}"]
+    return spec, dropped + problems
+
+
+def draft_story(beats_md: str, *, llm=None, model: str | None = None, repairs: int = 2, budget_usd: float = 0.25,
+                resume: dict | None = None, agent: str = "diagram.story") -> tuple[DiagramSpec | None, list[str], dict]:
+    """Beat sheet -> a story (the model) -> a placed, solved spec (code), with the repair loop (`_draft_loop`). The
+    model never writes geometry; the problems fed back are story-level (figures, word budgets, crowded places)."""
+    figures = beat_figures(beats_md)
+    user = "Beat sheet (the diagram is described under the spine / states):\n\n" + beats_md
+    return _draft_loop(story_system(beats_md), user, lambda raw: validate_story(raw, figures), llm=llm, model=model,
+                       repairs=repairs, budget_usd=budget_usd, resume=resume, agent=agent, repair=STORY_REPAIR)
 
 
 def beat_figures(beats_md: str) -> dict[str, list[str]]:
@@ -314,6 +455,8 @@ def _main(argv: list[str]) -> int:
     g.add_argument("--repairs", type=int, default=2)
     g.add_argument("--budget", type=float, default=0.25)
     g.add_argument("--resume", help="a saved raw draft (OUT.raw.json) to keep repairing")
+    g.add_argument("--format", choices=("story", "spec"), default="story",
+                   help="story (default): the model writes the story, code places it; spec: the model writes everything")
     a = ap.parse_args(argv)
     if a.cmd == "demo":
         spec = DiagramSpec.model_validate(json.loads(Path(a.spec).read_text()))
@@ -323,10 +466,14 @@ def _main(argv: list[str]) -> int:
         render_demo(spec, Path(a.out), sheet=Path(a.sheet) if a.sheet else None, scale=a.scale, extra_frames=extra)
         return 0
     resume = json.loads(Path(a.resume).read_text()) if a.resume else None
-    spec, problems, meta = draft_spec(Path(a.beats).read_text(), model=a.model, repairs=a.repairs, budget_usd=a.budget, resume=resume)
+    draft = draft_story if a.format == "story" else draft_spec
+    spec, problems, meta = draft(Path(a.beats).read_text(), model=a.model, repairs=a.repairs, budget_usd=a.budget, resume=resume)
     if meta.get("raw") is not None:  # every paid answer is kept, valid or not (resume from it with --resume)
         Path(a.out).with_suffix(".raw.json").write_text(json.dumps(meta["raw"], indent=1, ensure_ascii=False))
-    print(json.dumps({k: v for k, v in meta.items() if k not in ("attempts", "raw")}))
+        Path(a.out).with_suffix(".attempts.json").write_text(json.dumps(meta.get("raws", []), indent=1, ensure_ascii=False))
+    if meta.get("best_raw") is not None and a.format == "story":  # the story behind the spec written below
+        Path(a.out).with_suffix(".story.json").write_text(json.dumps(meta["best_raw"], indent=1, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in meta.items() if k not in ("attempts", "raw", "raws", "best_raw")}))
     for i, at in enumerate(meta["attempts"]):
         print(f"attempt {i}: ${at['usd']:.4f} {'valid' if at['valid'] else 'INVALID'}, {len(at['problems'])} problems")
     for p in problems:

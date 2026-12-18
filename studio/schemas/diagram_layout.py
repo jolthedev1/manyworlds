@@ -59,6 +59,7 @@ class Word:
     key: bool = False
     box: Box | None = None   # world (after groups)
     backed: bool = False     # drawn on its own opaque shape (only what is drawn above it can hide it)
+    spill: bool = False      # meant to sit on its own shape but wider than it: it runs off the glyph
 
 
 @dataclass
@@ -336,6 +337,12 @@ def layout(spec, state: str) -> dict[str, Placed]:
         def wp(p: tuple[float, float]) -> tuple[float, float]:
             return wb((p[0], p[1], p[0], p[1]))[:2]
 
+        if e.kind == "token" and shapes:  # a word wider than the glyph it is printed on runs off it (and is not backed)
+            own = _union(shapes)
+            tol = 4 * e.size
+            for w in words:
+                if w.backed and (w.box[0] < own[0] - tol or w.box[2] > own[2] + tol):
+                    w.backed, w.spill = False, True
         local = _union(extent) or (0, 0, 0, 0)
         if local[1] > 1480 or local[3] < -400:  # fallen: gone from the picture
             content = False
@@ -472,12 +479,52 @@ def _expand(spec, ids: list[str]) -> set[str]:
     return out
 
 
-def layout_errors(spec) -> list[str]:
-    """Hard: words too small as rendered, words cut by the frame, a wide view that leaves the frame empty. `spec` is
-    compiled first (fit, auto foci)."""
-    spec = compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
-    errs: list[str] = []
-    small: dict[str, tuple[float, str]] = {}
+@dataclass
+class Issue:
+    """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
+    person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
+    how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
+    kind: str            # small | cut | fill | collide | own_path | covers | accent
+    state: str
+    a: str = ""
+    b: str = ""
+    ratio: float = 0.0
+    push: tuple[float, float] = (0.0, 0.0)
+    zoom: float = 1.0
+    msg: str = ""
+
+
+def _push(a: Box, b: Box, gap: float = MIN_GAP_PX) -> tuple[float, float]:
+    """The smallest axis move of box `a` that leaves `gap` between it and box `b`."""
+    opts = [(b[2] + gap - a[0], 0.0), (b[0] - gap - a[2], 0.0), (0.0, b[3] + gap - a[1]), (0.0, b[1] - gap - a[3])]
+    return min(opts, key=lambda v: abs(v[0]) + abs(v[1]))
+
+
+def _near_line(box: Box, pts: list[tuple[float, float]], half: float) -> Box:
+    """The box of a line's point nearest to `box` (its thickness included): what a word must clear."""
+    best, bp = 1e18, pts[0]
+    dense = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:], strict=False):
+        n = max(1, int(math.hypot(x1 - x0, y1 - y0) / 6))
+        dense += [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in range(n)]
+    for x, y in dense + pts[-1:]:
+        d = math.hypot(max(box[0] - x, 0, x - box[2]), max(box[1] - y, 0, y - box[3]))
+        if d < best:
+            best, bp = d, (x, y)
+    return (bp[0] - half, bp[1] - half, bp[0] + half, bp[1] + half)
+
+
+def _compiled(spec):
+    return compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
+
+
+def layout_issues(spec) -> list[Issue]:
+    """Every hard layout problem, structured: words too small as rendered, words cut by the frame, a wide view that
+    leaves the frame empty, collisions (`collision_issues`). `spec` is compiled first (fit, auto foci)."""
+    spec = _compiled(spec)
+    errs: list[Issue] = []
+    small: dict[str, Issue] = {}
+    spilled: set[tuple[str, str]] = set()
     for s in spec.states:
         name, f = camera_of(spec, s)
         z = f[2]
@@ -493,12 +540,19 @@ def layout_errors(spec) -> list[str]:
                 need = MIN_KEY_PX if w.key else MIN_TEXT_PX
                 if px < need - 0.5:
                     ratio = need / max(px, 1)
-                    if p.id not in small or ratio > small[p.id][0]:
-                        small[p.id] = (ratio, f"{s.name} {p.id}: '{w.text}' renders {px:.0f}px (min {need}{' for a key number' if w.key else ''}); "
-                                       f"{_fix(spec.element(p.id), ratio)}")
+                    if p.id not in small or ratio > small[p.id].ratio:
+                        small[p.id] = Issue("small", s.name, p.id, ratio=ratio, zoom=z, msg=(
+                            f"{s.name} {p.id}: '{w.text}' renders {px:.0f}px (min {need}{' for a key number' if w.key else ''}); "
+                            f"{_fix(spec.element(p.id), ratio)}"))
+            for w in p.words:
+                if w.spill and (p.id, w.text) not in spilled:
+                    spilled.add((p.id, w.text))
+                    errs.append(Issue("spill", s.name, p.id, msg=(
+                        f"{s.name} {p.id}: '{w.text}' is wider than its {spec.element(p.id).glyph} and runs off it; shorten it")))
             if _worded(p) and not p.crop_ok and _cut(scr):
-                errs.append(f"{s.name} {p.id}: its words are cut by the frame at focus '{name}'; widen the focus "
-                            f"(write it {{\"on\": [ids]}} to compute it) or mark the element crop_ok")
+                errs.append(Issue("cut", s.name, p.id, zoom=z, push=_into(scr), msg=(
+                    f"{s.name} {p.id}: its words are cut by the frame at focus '{name}'; widen the focus "
+                    f"(write it {{\"on\": [ids]}} to compute it) or mark the element crop_ok")))
         if name.startswith("fit_") or name == "all":
             subj = _expand(spec, spec.subject) if spec.subject else None
             box = content_box(placed, subj)
@@ -506,9 +560,23 @@ def layout_errors(spec) -> list[str]:
                 scr = to_screen(box, f)
                 fill = ((scr[2] - scr[0]) * (scr[3] - scr[1])) / ((SAFE[2] - SAFE[0]) * (SAFE[3] - SAFE[1]))
                 if fill < FILL_MIN:
-                    errs.append(f"{s.name}: the drawing fills {fill:.0%} of the safe area (min {FILL_MIN:.0%}); "
-                                f"{'turn fit on' if not spec.fit and name == 'all' else 'lay it out wider/taller (16:9), or bring the side parts in'}")
-    return [m for _, m in sorted(small.values(), key=lambda t: t[1])] + errs + collisions(spec)
+                    errs.append(Issue("fill", s.name, ratio=fill, zoom=z, msg=(
+                        f"{s.name}: the drawing fills {fill:.0%} of the safe area (min {FILL_MIN:.0%}); "
+                        f"{'turn fit on' if not spec.fit and name == 'all' else 'lay it out wider/taller (16:9), or bring the side parts in'}")))
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec)
+
+
+def _into(b: Box, pad: float = 8) -> tuple[float, float]:
+    """The move (screen px) that brings a box cut by the frame back inside it."""
+    dx = (-b[0] + pad) if b[0] < 0 else (1920 - pad - b[2]) if b[2] > 1920 else 0.0
+    dy = (-b[1] + pad) if b[1] < 0 else (1080 - pad - b[3]) if b[3] > 1080 else 0.0
+    return (dx, dy)
+
+
+def layout_errors(spec) -> list[str]:
+    """Hard: words too small as rendered, words cut by the frame, a wide view that leaves the frame empty, collisions.
+    `spec` is compiled first (fit, auto foci)."""
+    return [i.msg for i in layout_issues(spec)]
 
 
 def _gap_box(a: Box, b: Box) -> float:
@@ -531,13 +599,13 @@ def _gap_line(box: Box, pts: list[tuple[float, float]], half: float) -> float:
     return best
 
 
-def collisions(spec) -> list[str]:
+def collision_issues(spec) -> list[Issue]:
     """Hard: a word must keep MIN_GAP_PX (screen) from every other word, solid shape and line. A word drawn on its own
     opaque shape (a brick's figure) is only hidden by what is drawn above it; a flow's label must also clear its own
     path. An overlay meant to cover something says `covers: [id]`: the covered element's words are hidden and the pair
-    is not checked. `spec` is compiled."""
-    spec = compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
-    found: dict[tuple[str, str, str], str] = {}
+    is not checked (and an overlay may only cover what it lies on). The state's accent is never cut by the frame."""
+    spec = _compiled(spec)
+    found: dict[tuple[str, str, str], Issue] = {}
     for s in spec.states:
         name, f = camera_of(spec, s)
         z = f[2]
@@ -555,43 +623,51 @@ def collisions(spec) -> list[str]:
                     if b.id == a.id:
                         if a.kind in ("flow", "arrow"):
                             for pts, half in b.lines:
-                                g = _gap_line(wbox, [scr((x, y, x, y))[:2] for x, y in pts], half * z)
-                                if g < MIN_GAP_PX:
-                                    found.setdefault((a.id, w.text, b.id), f"{s.name} {a.id}: '{w.text}' sits on its own path; "
-                                                     "move the label off it (dx, dy on a flow move its label)")
+                                spts = [scr((x, y, x, y))[:2] for x, y in pts]
+                                if _gap_line(wbox, spts, half * z) < MIN_GAP_PX:
+                                    found.setdefault((a.id, w.text, b.id), Issue(
+                                        "own_path", s.name, a.id, b.id, zoom=z, push=_push(wbox, _near_line(wbox, spts, half * z)),
+                                        msg=f"{s.name} {a.id}: '{w.text}' sits on its own path; "
+                                            "move the label off it (dx, dy on a flow move its label)"))
                         continue
                     if a.id in b.covers or b.id in a.covers:
                         continue
                     if w.backed and b.order < a.order:
                         continue  # behind the opaque shape the word is drawn on
-                    hits = []
+                    hit: tuple[str, Box] | None = None
                     for ow in b.words if not b.covered else []:
-                        if (b.order > a.order or not w.backed) and _gap_box(wbox, scr(ow.box)) < MIN_GAP_PX:
-                            hits.append(f"the words '{ow.text}'")
-                    for sh in b.shapes:
-                        if _gap_box(wbox, scr(sh)) < MIN_GAP_PX:
-                            hits.append("its shape")
+                        ob = scr(ow.box)
+                        if (b.order > a.order or not w.backed) and _gap_box(wbox, ob) < MIN_GAP_PX:
+                            hit = (f"the words '{ow.text}'", ob)
                             break
-                    for pts, half in b.lines:
-                        if _gap_line(wbox, [scr((x, y, x, y))[:2] for x, y in pts], half * z) < MIN_GAP_PX:
-                            hits.append("its line")
-                            break
-                    if hits:
+                    if hit is None:
+                        for sh in b.shapes:
+                            if _gap_box(wbox, scr(sh)) < MIN_GAP_PX:
+                                hit = ("its shape", scr(sh))
+                                break
+                    if hit is None:
+                        for pts, half in b.lines:
+                            spts = [scr((x, y, x, y))[:2] for x, y in pts]
+                            if _gap_line(wbox, spts, half * z) < MIN_GAP_PX:
+                                hit = ("its line", _near_line(wbox, spts, half * z))
+                                break
+                    if hit:
                         key = (a.id, w.text, b.id)
                         if key in found or any(k[0] == b.id and k[2] == a.id for k in found):
                             continue
-                        found[key] = (f"{s.name} {a.id}: '{w.text}' collides with {b.id} ({hits[0]}; gap < {MIN_GAP_PX}px); "
-                                      f"move one apart, or if {b.id} is meant to cover it, give {b.id} covers: [\"{a.id}\"]")
+                        found[key] = Issue("collide", s.name, a.id, b.id, zoom=z, push=_push(wbox, hit[1]), msg=(
+                            f"{s.name} {a.id}: '{w.text}' collides with {b.id} ({hit[0]}; gap < {MIN_GAP_PX}px); "
+                            f"move one apart, or if {b.id} is meant to cover it, give {b.id} covers: [\"{a.id}\"]"))
     # an overlay may only cover what it actually lies on (covers is not a way to silence the rule)
     for e in spec.elements:
         if not e.covers:
             continue
         if e.kind not in ("stamp", "token"):
-            found[(e.id, "covers", "")] = f"{e.id}: only a stamp or a token can cover something (it is a {e.kind}); drop covers"
+            found[(e.id, "covers", "")] = Issue("covers", "", e.id, msg=f"{e.id}: only a stamp or a token can cover something (it is a {e.kind}); drop covers")
             continue
         for c in e.covers:
             if not any(_overlaps(spec, st.name, e.id, c) for st in spec.states):
-                found[(e.id, "covers", c)] = (f"{e.id}: covers {c} but never lies on it; drop covers and move the two apart")
+                found[(e.id, "covers", c)] = Issue("covers", "", e.id, c, msg=f"{e.id}: covers {c} but never lies on it; drop covers and move the two apart")
     # the state's subject is never cut by the frame
     for st in spec.states:
         if not st.accent or st.accent == "none":
@@ -599,8 +675,14 @@ def collisions(spec) -> list[str]:
         name, f = camera_of(spec, st)
         p = layout(spec, st.name).get(st.accent)
         if p is not None and p.kind not in ("flow", "arrow", "beam") and not p.crop_ok and _cut(to_screen(p.box, f)):
-            found[(st.accent, "accent", st.name)] = f"{st.name} {st.accent}: the accent (what the sentence is about) is cut by the frame at '{name}'"
+            found[(st.accent, "accent", st.name)] = Issue("accent", st.name, st.accent, zoom=f[2], push=_into(to_screen(p.box, f)), msg=(
+                f"{st.name} {st.accent}: the accent (what the sentence is about) is cut by the frame at '{name}'"))
     return list(found.values())
+
+
+def collisions(spec) -> list[str]:
+    """The collision rule's messages (see `collision_issues`)."""
+    return [i.msg for i in collision_issues(spec)]
 
 
 def _overlaps(spec, state: str, a: str, b: str) -> bool:
@@ -642,7 +724,7 @@ def shown_words(spec, state: str, f: list[float] | None = None) -> str:
 def figure_notes(spec, figures: dict[str, list[str]]) -> list[str]:
     """The figures the narration says in each state (from the beat sheet) must be on screen at its start or its end:
     a diagram that drops its numbers to pass the other rules says nothing."""
-    cspec = compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
+    cspec = _compiled(spec)
     names = cspec.state_names()
     notes = []
     for i, n in enumerate(names):
@@ -658,7 +740,7 @@ def figure_notes(spec, figures: dict[str, list[str]]) -> list[str]:
 
 def blank_notes(spec) -> list[str]:
     """A tag, a box or a plate with no words says nothing."""
-    cspec = compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
+    cspec = _compiled(spec)
     notes, seen = [], set()
     for st in cspec.states:
         for p in layout(cspec, st.name).values():
@@ -683,7 +765,7 @@ def _fix(e, ratio: float) -> str:
 def density_notes(spec) -> list[str]:
     """Soft: too many words at once. <= MAX_NEW_TEXT worded elements new (or re-worded) per state, <= MAX_VISIBLE_TEXT
     on screen."""
-    cspec = compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
+    cspec = _compiled(spec)
     notes: list[str] = []
     prev: dict[str, Placed] = {}
     prev_words: dict[str, tuple] = {}

@@ -248,6 +248,28 @@ numbers only.
   Every paid answer is kept in `OUT.raw.json`, even when it is invalid; `--resume OUT.raw.json` continues repairing
   it instead of drafting from scratch.
 
+**Stories (v2.9): the model writes the story, code does the geometry** (`studio/diagram_story.py`). A drafted spec
+asked the model for pixels, and it got them wrong. A `DiagramStory` asks only for what a writer knows:
+- the parts: kind, glyph, words, weight, enter/exit, and where each belongs, in words: `place` (`left_pan`,
+  `right_pan`, `pivot`, `chain`, `pillar`, `base`; `below`/`above`/`left_of`/`right_of`/`on` + `of`; `row` for a
+  pipeline; the frame corners; a scale's `title`/`caption`);
+- the states: `what` (with its figures), `about` (the accent), non-geometric `changes`, `close_up` ids, `moves`.
+
+The pipeline:
+1. `place_story` places every part on its anchor or beside what it belongs to, measured with the layout model. It
+   spreads a pan's load, stacks parts that share a place at the same time, routes flows between parts (facing edges,
+   lanes, elbows, loops), and lays out the mini and twin groups (a twin's entrance moves the main scale aside).
+   Close-ups become computed foci.
+2. `solve` fixes what `layout_issues` measures (the structured form of `layout_errors`). A small word grows. In a
+   collision, the lighter part is pushed clear: a beam never moves, a pan's load moves sideways only, a flow bends
+   or slides its label. A part pushed back and forth is placed by searching the spots around it.
+3. Anything left goes back to the writer in story terms: "too much in one place at once", never "dx".
+
+`examples/*/*.story.json` are the two worked examples (Forever Scale, Money Pipe S1-S4); each compiles to a drawing
+that passes every rule. They sit in the drafter's system prompt as one cached block. Drafting an episode leaves out
+its own example, so a test of the drafter measures the drafter, not a copy. `draft` uses stories by default;
+`--format spec` is the old full-spec drafter.
+
 ## Motion (v2.6): continuity between scenes
 
 Every field below is optional. A plan without them renders exactly as before: it takes the v1 beat path, and

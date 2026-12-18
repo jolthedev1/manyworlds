@@ -1,0 +1,34 @@
+{
+  "id": "money_pipe_subset",
+  "title": "Money Pipe, S1-S4 (ep01) as a story",
+  "short_title": "Money Pipe (ep01)",
+  "parts": [
+    {"id": "card", "kind": "token", "glyph": "card", "place": "row", "label": "YOUR CARD", "dotted": true},
+    {"id": "partner", "kind": "token", "glyph": "banknote", "place": "row", "label": "CHASE"},
+    {"id": "program", "kind": "container", "place": "row", "label": "MILEAGEPLUS", "level": 0.42},
+    {"id": "airline", "kind": "token", "glyph": "seal", "place": "row", "label": "UNITED"},
+    {"id": "plane", "kind": "token", "glyph": "plane", "place": "above", "of": "program"},
+    {"id": "valuables", "kind": "token", "glyph": "doc", "place": "on", "of": "program"},
+    {"id": "box", "kind": "token", "glyph": "box", "place": "below", "of": "program", "text": "CAYMAN CO.", "sub": "OWNED BY UNITED", "enter": "S3"},
+    {"id": "lenders", "kind": "token", "glyph": "doc", "place": "right_of", "of": "box", "label": "LENDERS", "enter": "S4"},
+    {"id": "swipe", "kind": "flow", "from": "card", "to": "partner", "width": 0.9},
+    {"id": "partner_in", "kind": "flow", "from": "partner", "to": "program", "width": 1.2},
+    {"id": "flights_in", "kind": "flow", "from": "plane", "to": "program"},
+    {"id": "cash", "kind": "flow", "from": "program", "to": "airline", "width": 1.1},
+    {"id": "outlet", "kind": "flow", "from": "program", "to": "airline"},
+    {"id": "valve", "kind": "stamp", "style": "rect", "place": "above", "of": "partner_in", "text": "DAILY", "enter": "S4"},
+    {"id": "sweep", "kind": "flow", "from": "partner_in", "to": "box", "enter": "S4"},
+    {"id": "to_lenders", "kind": "flow", "from": "box", "to": "lenders", "enter": "S4"}
+  ],
+  "states": [
+    {"name": "S1", "what": "The machine: a swipe pays the card partner, which buys miles from the program, which pays the airline.", "about": "card"},
+    {"name": "S2", "what": "The pandemic: flights a trickle, the partner halved, award seats flowing back the other way, the reservoir up.",
+     "about": "outlet",
+     "changes": {"flights_in": {"width": 0.12, "at": 0}, "partner_in": {"width": 0.6, "at": 0.4}, "outlet": {"dir": -1, "label": "AWARD SEATS", "at": 0.9, "dur": 1.2},
+                 "program": {"level": 0.8, "at": 1.4, "dur": 1.4}}},
+    {"name": "S3", "what": "The vault: what the program owns is lifted into an offshore box.", "about": "box", "close_up": ["box", "valuables"], "close_up_at": 2.2,
+     "changes": {"box": {"at": 0}}, "moves": {"valuables": {"place": "left_of", "of": "box", "at": 0.8, "dur": 1.3}}},
+    {"name": "S4", "what": "The sweep: every day the inflow is diverted through the box to the lenders.", "about": "valve",
+     "changes": {"valve": {"at": 0}, "sweep": {"at": 0.4}, "to_lenders": {"at": 0.9}, "lenders": {"at": 1.2}, "partner_in": {"width": 0.3, "at": 0.4}, "card": {"label": "", "at": 0}}}
+  ]
+}
