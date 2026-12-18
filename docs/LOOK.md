@@ -100,6 +100,26 @@ World pressure must not pull in weak pictures.
    - The shot beam (`WorldPressure`) applies per-world window caps only to the worlds in `world_caps_in_shot_search` (the Vault). Steering it with the Desk caps too (`world_compose_steer`, `world_film_steer`, both off) pushed shots into the Street and the Vault and gave the test episode 4 to 10 world violations; the world pass alone keeps it at 0, with the Desk at 11% of ep01.
    - Before this, the ep01 plan had 7 `world_composition` breaks (mostly `desk_page` after `desk_page`), a 13 s Desk run and three windows with the Desk at 26 to 30%.
 
+### Map Room, macro inserts and the diagram cap (`studio/planner/inserts.py`)
+
+Before this, a line with no picture, no document and no diagram cue had one shot left: its own first words as a Vault type card. On the directed ep02 script that was 119 of 168 shots, and runs of 26 type cards in a row.
+
+- **Map Room assignment.**
+  - `gazetteer()` maps a city to its main airport (renderer/public/geo/airports.json; `_MAIN_HUB` names the hub for cities with two large airports) and a distinctive large-airport word ("O'Hare") to its airport.
+  - A line that moves (flew, wired, sent, between ...) or names two places gets a `route_map` with real coordinates. A line that lands somewhere new gets a locator: a `route_map` with hubs and `routes: []`, classified `geo_locator`.
+  - Places are read only from capitalised names that the script never says in lower case and that are not part of a person's name.
+- **Macro inserts** (`component: macro_insert`, `renderer/src/kit/MacroInsert.tsx`): an extreme close-up of one physical detail the line names.
+  - `stamp` (cancelled, revoked, denied ...), `signature` (signed, contract), `ticket` (seats, reservations, the pass when something is done to it), `ledger` (money that moved, or a count of 100 or more) and `receipt` (cents, fees, refunds).
+  - Each lands on the word (`hit` / `land` sync). The typed line is the clause with the trigger, at most 44 characters, never the paragraph.
+  - Moves: `macro_paper` (evidence family) and `macro_ledger` (number family). Both hold at most 4.5 s and are affine to the Desk and the Archive.
+  - The search spaces them: the same kind within 60 s costs 0.45, and any insert within 15 s costs 0.2.
+- **Type cards** use `card_text`: a short whole sentence or clause, never a cut-off fragment ("CADE'S TEAM PULLED"). Two type cards are never joined into a camera "sequence", and they no longer pin each other to the Vault.
+- **Quotes**: a quoted run of 24 characters or more becomes a `quote`, with the speaker when the line names one.
+- **Diagram cap** (`budgets.diagram_film_share_max: 0.27`): soft, and on the re-framings only (`diagram_punch`, `diagram_compare`). Past that pace over the film, such a candidate costs `0.1 + 2 × (pace − cap)`, so the beat goes to a substitute the same line offers (a ledger line, a scale, a unit grid, a macro insert). A state change and the full view are never capped. Capping them too, or capping harder, broke the diagram chain on ep01 into 6 relaxed constraints and a clip shown twice within a minute. The 2-minute window cap for the mechanism family stays at 0.55. The beam is sensitive to this term: 0.29, or a world-window slope of 1.0 instead of 1.2, regressed the ep01 lint, so re-run `python -m studio.evals --suite plan` after any change.
+- **The active world** (`kit/worlds/active.tsx`): `WorldFrame` provides `ActiveWorld`, and `useWorld()` returns the world's paper, ink, rule, accent, shadow and whether it draws its own ground.
+  - MacroInsert takes every colour from it. On a dark world the sheet is set down smaller, so the world's ground shows around it.
+  - DocQuote's thumbnail mat, the polaroid mat and its pen caption, and the spine diagram's knock-out fills also follow the world now (before, they were fixed cream, `st.base` or navy).
+
 ## 4. Visual-distinctness QC (`studio/editorial/distinct.py`)
 
 Each shot is sampled once it has settled. It is described by:
@@ -149,7 +169,10 @@ Both are rendered by the real renderer, so they show what the episode would show
 ## 6. Known limits
 
 - Compositions exist for doc_quote, photo_prop, comparison and hero_number. Other components (bar_chart, the number moves, portraits) still draw their own layout on the world's set.
-- Macro inserts are compositions, but the shot planner does not yet create insert shots. A short hero figure becomes a macro; the stamp and signature need a planner move (an interface left for the planner).
+- The planner now creates insert shots (`macro_insert`). The triggers are word lists, so a line about a stamp that never names the act gets no stamp.
+- The signature is a generated pen line. It reads as a signature at insert scale but not in a hold longer than about 3 s.
+- The diagram cap substitutes only where a beat has another candidate. On ep01 most remaining diagram beats are mechanism cues whose only alternatives are weak photos, so the share fell from 0.33 to about 0.30, not to 0.25.
+- A locator shows the whole country at zoom 7. A closer frame and a country tint for places outside the US are not done.
 - `street_paint` needs a photo with a flat surface in the lower third. The planner does not choose that photo yet, so this composition appears only when a plan supplies `world.photo`.
 - The world search runs in two stages plus a soft term; it is not one joint beam state. Composition and scale rotation are linted but not searched.
 - Diagram re-frames are allowed in the Archive (affinity 0.45), but an ink diagram on the ledger has not been checked visually at every diagram size.

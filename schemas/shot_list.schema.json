@@ -778,7 +778,8 @@
         "spine_diagram",
         "running_ledger",
         "scale_chart",
-        "unit_grid"
+        "unit_grid",
+        "macro_insert"
       ],
       "title": "GraphicComponent",
       "type": "string"

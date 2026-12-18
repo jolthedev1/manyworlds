@@ -502,9 +502,9 @@ const Beam: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
               <Chain len={hang - chain} ink={ink} x2={-pw + 8} />
               <Chain len={hang - chain} ink={ink} x2={pw - 8} />
             </g>
-            <circle cx={0} cy={chain} r={11} fill={INK_BG} stroke={ink} strokeWidth={6} />
+            <circle cx={0} cy={chain} r={11} fill={c.C.base} stroke={ink} strokeWidth={6} />
             <path d={`M${-pw - 10} ${hang} L${pw + 10} ${hang} Q${pw - 10} ${hang + 40} ${pw - 60} ${hang + 40} L${-pw + 60} ${hang + 40} Q${-pw + 10} ${hang + 40} ${-pw - 10} ${hang} Z`}
-              fill={INK_BG} stroke={ink} strokeWidth={8} strokeLinejoin="round" />
+              fill={c.C.base} stroke={ink} strokeWidth={8} strokeLinejoin="round" />
           </g>
         ) : null}
       </g>
@@ -521,7 +521,7 @@ const Beam: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
     <g>
       {e.base !== false ? (
         <g opacity={step(0)}>
-          <path d={`M${x - 280} ${baseY} L${x + 280} ${baseY} L${x + 330} ${baseY + 72} L${x - 330} ${baseY + 72} Z`} fill={INK_BG} stroke={ink}
+          <path d={`M${x - 280} ${baseY} L${x + 280} ${baseY} L${x + 330} ${baseY + 72} L${x - 330} ${baseY + 72} Z`} fill={c.C.base} stroke={ink}
             strokeWidth={7} strokeLinejoin="round" />
           <rect x={x - 20} y={y + 30} width={40} height={baseY - y - 30} fill={alpha(c.C.cream, 0.08)} stroke={ink} strokeWidth={6} />
           <path d={`M${x - 60} ${baseY} Q${x - 22} ${baseY - 8} ${x - 22} ${baseY - 40} M${x + 60} ${baseY} Q${x + 22} ${baseY - 8} ${x + 22} ${baseY - 40}`}
@@ -547,10 +547,10 @@ const Beam: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
           ) : null}
           <path d={`M${x - R - 6} ${y - 7} L${x - 46} ${y - 16} L${x + 46} ${y - 16} L${x + R + 6} ${y - 7} L${x + R + 6} ${y + 7} L${x + 46} ${y + 16} L${x - 46} ${y + 16} L${x - R - 6} ${y + 7} Z`}
             fill={ink} />
-          <circle cx={x - R} cy={y} r={13} fill={INK_BG} stroke={ink} strokeWidth={6} />
-          <circle cx={x + R} cy={y} r={13} fill={INK_BG} stroke={ink} strokeWidth={6} />
+          <circle cx={x - R} cy={y} r={13} fill={c.C.base} stroke={ink} strokeWidth={6} />
+          <circle cx={x + R} cy={y} r={13} fill={c.C.base} stroke={ink} strokeWidth={6} />
         </g>
-        <path d={`${seal}Z`} fill={INK_BG} stroke={ink} strokeWidth={4} />
+        <path d={`${seal}Z`} fill={c.C.base} stroke={ink} strokeWidth={4} />
         <circle cx={x} cy={y} r={36} fill="none" stroke={ink} strokeWidth={4} />
         <path transform={`translate(${x} ${y})`} d="M0 -22 L6.5 -7 L23 -7 L10 3.5 L15 20 L0 10 L-15 20 L-10 3.5 L-23 -7 L-6.5 -7 Z" fill={ink} />
       </g>
@@ -640,7 +640,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
   const C = c.C;
   const text = c.txt(e.id, 'text');
   const sub = c.txt(e.id, 'sub');
-  const dark = INK_BG;
+  const dark = C.base;
   const dotted = e.dotted;
   const w = e.w ?? 0;
   switch (e.glyph) {
@@ -943,7 +943,7 @@ const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
       for (let i = 0; i < 4; i++) {
         const u = (c.abs * 0.5 + i / 4) % 1;
         const q = at(u);
-        beads.push(<circle key={i} cx={q.x} cy={q.y} r={11} fill={INK_BG} stroke={ink} strokeWidth={5} opacity={clamp01(u / 0.1) * clamp01((1 - u) / 0.1)} />);
+        beads.push(<circle key={i} cx={q.x} cy={q.y} r={11} fill={c.C.base} stroke={ink} strokeWidth={5} opacity={clamp01(u / 0.1) * clamp01((1 - u) / 0.1)} />);
       }
     }
     return (
@@ -1072,7 +1072,7 @@ const Gauge: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const ticks = Array.from({length: 5}, (_, i) => lo + ((hi - lo) * i) / 4);
   return (
     <g opacity={clamp01(show * 1.5)} transform={`translate(${p.x} ${p.y}) scale(${s})`}>
-      <circle r={r} fill={INK_BG} stroke={ink} strokeWidth={8} />
+      <circle r={r} fill={c.C.base} stroke={ink} strokeWidth={8} />
       {ticks.map((t) => <path key={t} transform={`rotate(${angOf(t)})`} d={`M0 ${-r + 8} L0 ${-r + 30}`} stroke={ink} strokeWidth={6} strokeLinecap="round" />)}
       <Text c={c} x={0} y={-r * 0.36} t={c.txt(e.id, 'label')} size={TXT.gauge_label * (e.size ?? 1)} col={ink} />
       <g transform={`rotate(${angOf(needle)})`}>

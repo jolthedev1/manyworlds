@@ -123,6 +123,10 @@ def classify(beat: dict, sidecar: dict | None = None, rules: dict | None = None)
                 move = "hero_ink" if p.get("tone") == "ink" else "hero_field"
         elif comp == "photo_prop" and (p.get("preset") == "archive"):
             move = "archive_print"
+        elif comp == "macro_insert":
+            move = "macro_ledger" if p.get("kind") in ("ledger", "receipt") else "macro_paper"
+        elif comp == "route_map" and p.get("hubs") and not p.get("routes"):
+            move = "geo_locator"
         elif comp == "bar_chart" and len(p.get("bars") or []) > 3:
             move = "chart_trend"
         elif comp == "title_card" and beat.get("_last"):

@@ -145,7 +145,7 @@ def test_mechanism_events_follow_the_story(tmp_path):
 
 RELAXED_AS = {"variety_share": {"variety_share"}, "variety_window": {"window_variety"},
               "back_to_back": {"back_to_back"}, "hold_cap": {"hold"}, "text_repeat": {"text_repeat"},
-              "hero_spacing": {"hero_spacing"}, "variety_gap": {"real_gap", "footage_gap", "reserve"}}
+              "hero_spacing": {"hero_spacing", "text_cards"}, "variety_gap": {"real_gap", "footage_gap", "reserve"}}
 
 
 def test_budgets_hold_by_construction_or_are_reported(planned):

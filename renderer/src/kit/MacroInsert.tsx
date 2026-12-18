@@ -1,0 +1,409 @@
+// v3.2 Look: macro inserts. An extreme close-up of ONE physical detail the narration names: the stamp coming down
+// on the word, the pen on the signature line, the perforated edge of a ticket, one inked line of a ledger, the torn
+// edge of a receipt. The object fills the frame and bleeds off it; shallow depth of field keeps one band sharp; the
+// camera creeps in. Everything takes its paper, ink, accent and light from the ACTIVE world (useWorld): the same
+// insert is cream paper under a key light in the Vault, white bond on the walnut Desk, ledger stock in the Archive.
+//
+// props (studio/schemas/graphics.py MacroInsertProps):
+//   kind: stamp | signature | ticket | ledger | receipt
+//   stamp:     word, line?, value?          the word slams down on the `hit` sync
+//   signature: lines?                       a generated pen line writes on (never anyone's handwriting)
+//   ticket:    title?, fields? [[L, V]]     a punch lands on the `hit` sync
+//   ledger:    label, value, prefix, suffix, decimals    the amount inks on the `land` sync
+//   receipt:   label, value, ...            the amount prints on the `land` sync
+// Illustrative props: only the narration's own words and figure; no names, logos or record numbers it did not say.
+import React from 'react';
+import {AbsoluteFill, Img, interpolate, spring, useCurrentFrame} from 'remotion';
+import {alpha, easeOut, formatNumber, num, str} from './common';
+import {useSync} from './sync';
+import {useStage, useTheme} from './theme';
+import {fitSize} from './stage/parts';
+import {hash01, seedOf} from './stage/Stage';
+import {mix} from './stage/tokens';
+import {Stamp} from './worlds/grounds';
+import {paperTexture} from './worlds/textures';
+import {WorldObject, useWorld} from './worlds/active';
+
+export type MacroInsertProps = {
+  kind: 'stamp' | 'signature' | 'ticket' | 'ledger' | 'receipt';
+  word?: string;
+  line?: string;
+  lines?: string[];
+  title?: string;
+  fields?: string[][];
+  label?: string;
+  value?: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  kicker?: string;
+};
+
+const ramp = (f: number, a: number, len: number) =>
+  interpolate(f, [a, a + Math.max(1, len)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
+
+const figureOf = (p: MacroInsertProps) => {
+  const v = num(p.value);
+  const d = p.decimals ?? (Number.isInteger(v) ? 0 : 2);
+  return formatNumber(v, d, str(p.prefix), str(p.suffix));
+};
+
+/** Shallow depth of field: the band (in % of the frame, along `angle`) is sharp, the rest goes soft. */
+const DOF: React.FC<{band: [number, number]; angle?: number; blur?: number; children: React.ReactNode}> = ({band, angle = 180, blur = 7, children}) => {
+  const {u} = useTheme();
+  const [a, b] = band;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{filter: `blur(${blur * u}px)`}}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{WebkitMaskImage: `linear-gradient(${angle}deg, transparent ${a - 12}%, black ${a}%, black ${b}%, transparent ${b + 12}%)`}}>{children}</AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Where the sheet sits: on a light world the paper fills the frame (the world is the paper and its edge); on a dark
+ * world (the Vault, a dark Spotlight field, the Street) the whole sheet is set down smaller and a little to the lower
+ * right, so the world's own ground and light read around the close-up. Scaling (not shifting) keeps every word on it. */
+const seatTransform = (w: WorldObject, u: number) => (w.light ? '' : `translate(${50 * u}px, ${46 * u}px) scale(0.84) `);
+
+/** The sheet the detail is printed on: the world's paper, its tooth, the key light's falloff and the cast shadow. */
+const Sheet: React.FC<{w: WorldObject; x: number; y: number; width: number; height: number; rot: number; tint?: string; clip?: string; children?: React.ReactNode}> = ({
+  w, x, y, width, height, rot, tint, clip, children,
+}) => {
+  const {u} = useTheme();
+  const s = seedOf(w.seed) % 4;
+  return (
+    <div style={{position: 'absolute', left: x * u, top: y * u, width: width * u, height: height * u, transform: `${seatTransform(w, u)}rotate(${rot}deg)`, transformOrigin: `${(960 - x) * u}px ${(540 - y) * u}px`}}>
+      <div style={{position: 'absolute', inset: 0, clipPath: clip, background: 'transparent', filter: `drop-shadow(${-14 * u}px ${22 * u}px ${30 * u}px ${w.shadow})`}}>
+        <div style={{position: 'absolute', inset: 0, clipPath: clip, background: tint ?? w.paper, overflow: 'hidden'}}>
+          <Img src={paperTexture(s)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.32}} />
+          {/* the key light from the upper left */}
+          <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(255,250,235,0.22) 0%, rgba(255,250,235,0) 45%, rgba(30,20,10,0.10) 100%)'}} />
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** What the sheet lies on when the world does not draw its own ground (the Vault): the ground and a pool of light. */
+const Bed: React.FC<{w: WorldObject}> = ({w}) =>
+  w.grounded ? null : (
+    <AbsoluteFill style={{background: w.palette.ground}}>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 65% at 42% 40%, ${alpha(mix(w.palette.ground, '#FFFFFF', 0.16), 1)} 0%, ${alpha(w.palette.ground, 0)} 70%)`}} />
+    </AbsoluteFill>
+  );
+
+/** A slow creep in towards the detail: the insert is a camera move, not a held card. */
+const useCreep = (duration: number, from = 1.0, to = 1.07) => {
+  const frame = useCurrentFrame();
+  return interpolate(frame, [0, Math.max(1, duration)], [from, to], {extrapolateRight: 'clamp'});
+};
+
+// ------------------------------------------------------------------------------------------------ the stamp
+
+const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
+  const {u} = useTheme();
+  const st = useStage();
+  const frame = useCurrentFrame();
+  const sy = useSync();
+  const s = seedOf(w.seed);
+  const land = sy.frameOf('hit') ?? sy.frameOf('land') ?? 12;
+  const slam = interpolate(frame, [land - 5, land], [1.5, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const shake = frame >= land && frame < land + 3 ? (frame - land === 1 ? -4 : 2) : 0;
+  const creep = useCreep(duration, 1.0, 1.06);
+  const ink = mix(w.accent, '#5A140C', 0.4);
+  const line = str(p.line);
+  const word = str(p.word, 'FILED').toUpperCase();
+  const typed = ramp(frame, 0, 8);
+  const hasValue = p.value !== undefined && p.value !== null;
+  // the typed line runs across the middle of the sheet; the stamp comes down ON it (that is what a stamp does)
+  const lineSize = line.length > 60 ? 60 : line.length > 36 ? 70 : 84;
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', transform: `translateY(${shake * u}px)`}}>
+      <Bed w={w} />
+      <AbsoluteFill style={{transform: `scale(${creep})`, transformOrigin: '58% 52%'}}>
+        <DOF band={[22, 84]} angle={172} blur={8}>
+          <Sheet w={w} x={-160} y={-140} width={2300} height={1420} rot={-4 + hash01(s) * 2}>
+            {Array.from({length: 8}).map((_, i) => (
+              <div key={i} style={{position: 'absolute', left: 250 * u, right: 160 * u, top: (300 + i * 130) * u, height: 2 * u, background: alpha(w.ink, 0.12)}} />
+            ))}
+            <div style={{position: 'absolute', left: 250 * u, top: (hasValue ? 330 : 520) * u, width: 1650 * u, fontFamily: st.serif, fontSize: lineSize * u, lineHeight: 1.22,
+              color: alpha(w.ink, 0.88), opacity: typed}}>
+              {line}
+            </div>
+            {hasValue ? (
+              <div style={{position: 'absolute', left: 250 * u, top: 620 * u, fontFamily: st.display, fontSize: 250 * u, lineHeight: 1, color: alpha(w.ink, 0.9), letterSpacing: '-0.01em'}}>
+                {formatNumber(num(p.value), p.decimals ?? 0, '', '')}
+              </div>
+            ) : null}
+            <div style={{position: 'absolute', inset: 0, opacity: frame >= land ? 1 : 0, transform: `scale(${slam})`, transformOrigin: '58% 52%'}}>
+              <Stamp x={hasValue ? 1040 : 900} y={hasValue ? 300 : 260} rot={-12 + hash01(s + 3) * 7} color={ink} word={word.length > 11 ? word.slice(0, 11) : word}
+                ring={`${word} · ${word} · `} size={hasValue ? 820 : 880} opacity={0.9} />
+            </div>
+          </Sheet>
+        </DOF>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------ the signature
+
+/** A generated pen line: slanted cursive strokes of varied height and width, a capital swoop first, a flourish under
+ * the end. Never anyone's handwriting, never a name. Points in sheet units. */
+const penLine = (s: number): [number, number][] => {
+  const pts: [number, number][] = [];
+  const letters = 9 + Math.floor(hash01(s) * 4);
+  const n = letters * 30;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const k = Math.min(letters - 1, Math.floor(t * letters));
+    const lt = t * letters - k;
+    // a capital, then a run of small humps with the odd ascender/descender: tight loops and cusps, never a row of o's
+    const r = hash01(s + k * 7);
+    const tall = k === 0 ? 3.4 : r > 0.78 ? 2.6 : r < 0.14 ? -1.6 : 0.55 + 0.5 * hash01(s + k * 13);
+    const wide = k === 0 ? 34 : 7 + 9 * hash01(s + k * 11);
+    const a = lt * Math.PI * 2;
+    const yb = -34 * tall * (0.5 - 0.5 * Math.cos(a));
+    const xb = 600 + 860 * t - wide * Math.sin(a);
+    // italic slant: the higher the stroke, the further right
+    pts.push([xb - yb * 0.5, 700 + yb - 26 * t + 5 * Math.sin(t * 9 + s)]);
+  }
+  // the flourish: a long underline swoop back under the name
+  for (let i = 1; i <= 60; i++) {
+    const t = i / 60;
+    pts.push([1460 - 900 * t + 60 * Math.sin(t * Math.PI), 690 + 46 * Math.sin(t * Math.PI * 0.9) - 10 * t]);
+  }
+  return pts;
+};
+
+const SignatureInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
+  const {u} = useTheme();
+  const st = useStage();
+  const frame = useCurrentFrame();
+  const sy = useSync();
+  const s = seedOf(w.seed) % 997;
+  const start = sy.frameOf('hit') ?? 8;
+  const write = ramp(frame, start, Math.max(24, Math.min(44, duration * 0.5)));
+  const creep = useCreep(duration, 1.0, 1.05);
+  const lines = (p.lines ?? []).slice(0, 4);
+  const pts = penLine(s);
+  const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${(x * u).toFixed(1)},${(y * u).toFixed(1)}`).join('');
+  const head = pts[Math.min(pts.length - 1, Math.round(write * (pts.length - 1)))];
+  const pen = mix('#1F2B5C', w.ink, 0.2);
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <Bed w={w} />
+      <AbsoluteFill style={{transform: `scale(${creep})`, transformOrigin: '52% 64%'}}>
+        <DOF band={[40, 86]} angle={180} blur={7}>
+          <Sheet w={w} x={-120} y={-160} width={2200} height={1420} rot={-2}>
+            <div style={{position: 'absolute', left: 120 * u, top: 160 * u, width: 1920 * u, height: 1080 * u}}>
+              {lines.map((l, i) => (
+                <div key={i} style={{position: 'absolute', left: 220 * u, top: (110 + i * 100) * u, width: 1460 * u, fontFamily: i === 0 ? st.label : st.serif,
+                  fontSize: (i === 0 ? 34 : 56) * u, lineHeight: 1.15, letterSpacing: i === 0 ? '0.3em' : '0.005em', fontWeight: i === 0 ? 700 : 400,
+                  color: alpha(w.ink, i === 0 ? 0.7 : 0.86)}}>{l}</div>
+              ))}
+              <div style={{position: 'absolute', left: 400 * u, top: 660 * u, fontFamily: st.serif, fontSize: 56 * u, color: alpha(w.ink, 0.85)}}>By:</div>
+              <div style={{position: 'absolute', left: 520 * u, top: 734 * u, width: 1080 * u, height: 3 * u, background: alpha(w.ink, 0.75)}} />
+              <svg width={1920 * u} height={1080 * u} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+                <path d={d} fill="none" stroke={pen} strokeWidth={6.5 * u} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - write} />
+                {write > 0 && write < 1 ? (
+                  <g transform={`translate(${head[0] * u}, ${head[1] * u}) rotate(-34)`}>
+                    <path d={`M0 0 L${-15 * u} ${-74 * u} L${15 * u} ${-74 * u} Z`} fill={mix(w.ink, '#000000', 0.3)} />
+                    <rect x={-17 * u} y={-440 * u} width={34 * u} height={368 * u} fill={mix('#2A2A2E', w.accent, 0.12)} />
+                  </g>
+                ) : null}
+              </svg>
+            </div>
+          </Sheet>
+        </DOF>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------ the ticket
+
+const TicketInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
+  const {u} = useTheme();
+  const st = useStage();
+  const frame = useCurrentFrame();
+  const sy = useSync();
+  const s = seedOf(w.seed);
+  const hit = sy.frameOf('hit') ?? 12;
+  const creep = useCreep(duration, 1.02, 1.09);
+  const fields = (p.fields ?? []).filter((f) => Array.isArray(f) && f.length === 2).slice(0, 4);
+  const title = str(p.title, 'TICKET').toUpperCase();
+  const punched = frame >= hit;
+  const punchPop = spring({frame: frame - hit, fps: 30, config: {damping: 11, stiffness: 190}});
+  const card = mix(w.paper, w.light ? '#FFFFFF' : w.paper, 0.3);
+  const cols = fields.length >= 3 ? 2 : 1;
+  const rows = Math.max(1, Math.ceil(fields.length / cols));
+  const colW = cols === 1 ? 1250 : 640;
+  const longest = fields.map((f) => f[1]).reduce((a, b) => (a.length > b.length ? a : b), '');
+  const big = fields.length ? Math.min(rows === 1 ? 260 : 190, fitSize(longest, st.display, colW, rows === 1 ? 260 : 190)) : 0;
+  const rowH = big + 90;
+  // the block sits in the middle of the area under the band (no empty half-ticket)
+  const top0 = 170 + (880 - 170 - rows * rowH) / 2 + 10;
+  const hole = w.grounded ? mix(w.palette.ground, '#000000', 0.25) : w.palette.ground;
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <Bed w={w} />
+      <AbsoluteFill style={{transform: `scale(${creep})`, transformOrigin: '40% 55%'}}>
+        <DOF band={[16, 88]} angle={160} blur={9}>
+          <Sheet w={w} x={-80} y={130} width={2180} height={900} rot={-6 + hash01(s) * 3} tint={card}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 170 * u, background: w.ink}} />
+            <div style={{position: 'absolute', left: 230 * u, top: 42 * u, fontFamily: st.display, fontSize: 90 * u, lineHeight: 1, letterSpacing: '0.06em', color: card}}>{title}</div>
+            {fields.length ? (
+              fields.map(([k, v], i) => {
+                const col = i % cols;
+                const row = Math.floor(i / cols);
+                const last = i === fields.length - 1;
+                return (
+                  <div key={i} style={{position: 'absolute', left: (230 + col * 720) * u, top: (top0 + row * rowH) * u}}>
+                    <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 30 * u, letterSpacing: '0.3em', color: alpha(w.ink, 0.55)}}>{k}</div>
+                    <div style={{position: 'relative', marginTop: 8 * u, fontFamily: st.display, fontSize: big * u, lineHeight: 1, color: w.ink, whiteSpace: 'nowrap'}}>
+                      {v}
+                      {last && punched ? (
+                        <div style={{position: 'absolute', left: -30 * u, top: -22 * u, right: -30 * u, bottom: -22 * u, border: `${8 * u}px solid ${w.accent}`, borderRadius: '50%',
+                          transform: `rotate(-4deg) scale(${0.6 + 0.4 * punchPop})`, opacity: Math.min(1, punchPop * 1.5), mixBlendMode: 'multiply'}} />
+                      ) : null}
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <div style={{position: 'absolute', left: 230 * u, top: 330 * u, fontFamily: st.serif, fontStyle: 'italic', fontSize: 200 * u, lineHeight: 1, color: alpha(w.ink, 0.88)}}>
+                {title.charAt(0) + title.slice(1).toLowerCase()}
+              </div>
+            )}
+            {/* the stub: a perforated tear line, and the punch that lands on the word */}
+            <div style={{position: 'absolute', right: 470 * u, top: 170 * u, bottom: 0, width: 0, borderLeft: `${4 * u}px dashed ${alpha(w.ink, 0.35)}`}} />
+            {Array.from({length: 9}).map((_, i) => (
+              <div key={i} style={{position: 'absolute', right: (470 - 9) * u, top: (210 + i * 78) * u, width: 18 * u, height: 18 * u, borderRadius: '50%', background: hole}} />
+            ))}
+            <div style={{position: 'absolute', right: 150 * u, top: 230 * u, fontFamily: st.label, fontWeight: 700, fontSize: 30 * u, letterSpacing: '0.3em', color: alpha(w.ink, 0.55),
+              writingMode: 'vertical-rl'}}>{title}</div>
+            {punched ? (
+              <div style={{position: 'absolute', right: 250 * u, top: 560 * u, width: 120 * u, height: 120 * u, borderRadius: '50%', background: hole,
+                boxShadow: `inset ${4 * u}px ${6 * u}px ${10 * u}px rgba(0,0,0,0.45)`, transform: `scale(${Math.min(1, 0.2 + punchPop)})`}} />
+            ) : null}
+          </Sheet>
+        </DOF>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------ the ledger line
+
+const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
+  const {u} = useTheme();
+  const st = useStage();
+  const frame = useCurrentFrame();
+  const sy = useSync();
+  const land = sy.frameOf('land') ?? 14;
+  const ink = ramp(frame, land - 10, 14);
+  const creep = useCreep(duration, 1.0, 1.06);
+  const text = figureOf(p);
+  // the amount owns the money columns (x 1140..1990 on the sheet); the label owns the description column
+  const fsz = Math.min(250, fitSize(text, st.display, 840, 250));
+  const label = str(p.label);
+  const lsz = Math.min(92, fitSize(label, st.serif, 700, 92));
+  const blue = mix('#5F86A8', w.paper, 0.15);
+  const red = mix(w.accent, '#A8321A', 0.5);
+  const base = 760;   // the ruled line the entry is written on (sheet units)
+  const gap = 250;
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <Bed w={w} />
+      <AbsoluteFill style={{transform: `scale(${creep}) rotate(-3deg)`, transformOrigin: '62% 52%'}}>
+        <DOF band={[30, 74]} angle={177} blur={8}>
+          <Sheet w={w} x={-140} y={-160} width={2260} height={1420} rot={0}>
+            <svg width={2260 * u} height={1420 * u} style={{position: 'absolute', inset: 0}}>
+              {[-3, -2, -1, 0, 1, 2].map((i) => (
+                <line key={i} x1={0} x2={2260 * u} y1={(base + i * gap) * u} y2={(base + i * gap) * u} stroke={blue} strokeOpacity={i === 0 ? 0.7 : 0.45} strokeWidth={3 * u} />
+              ))}
+              <line x1={380 * u} x2={380 * u} y1={0} y2={1420 * u} stroke={red} strokeOpacity={0.7} strokeWidth={3 * u} />
+              <line x1={392 * u} x2={392 * u} y1={0} y2={1420 * u} stroke={red} strokeOpacity={0.7} strokeWidth={3 * u} />
+              {[1120, 1560, 2000].map((x) => (
+                <line key={x} x1={x * u} x2={x * u} y1={0} y2={1420 * u} stroke={blue} strokeOpacity={0.4} strokeWidth={2.5 * u} />
+              ))}
+            </svg>
+            <div style={{position: 'absolute', left: 440 * u, top: (base - lsz * 1.08) * u, width: 700 * u, fontFamily: st.serif, fontStyle: 'italic', fontSize: lsz * u, lineHeight: 1,
+              whiteSpace: 'nowrap', color: alpha(w.ink, 0.9)}}>{label}</div>
+            <div style={{position: 'absolute', right: (2260 - 1990) * u, top: (base - fsz * 0.86) * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: red,
+              clipPath: `inset(-10% ${(1 - ink) * 100}% -10% 0)`, whiteSpace: 'nowrap', letterSpacing: '-0.01em'}}>{text}</div>
+            {/* the double rule under the amount: a ledger's "this is the line" */}
+            {[18, 34].map((dy) => (
+              <div key={dy} style={{position: 'absolute', left: 1140 * u, width: 850 * u * ink, top: (base + dy) * u, height: 4.5 * u, background: alpha(w.ink, 0.82)}} />
+            ))}
+          </Sheet>
+        </DOF>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------ the receipt
+
+const ReceiptInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
+  const {u} = useTheme();
+  const st = useStage();
+  const frame = useCurrentFrame();
+  const sy = useSync();
+  const land = sy.frameOf('land') ?? 14;
+  const printed = ramp(frame, land - 6, 8);
+  const circle = ramp(frame, land + 6, 14);
+  const creep = useCreep(duration, 1.02, 1.08);
+  const text = figureOf(p);
+  const label = str(p.label).toUpperCase();
+  const teeth = 28;
+  const zig = Array.from({length: teeth + 1}).map((_, i) => `${(i / teeth) * 100}% ${i % 2 ? 2.2 : 0}%`).join(', ');
+  const clip = `polygon(${zig}, 100% 100%, 0 100%)`;
+  const paper = mix(w.light ? '#FBFAF6' : '#F3F1EA', w.paper, 0.25);
+  const fsz = Math.min(280, fitSize(text, st.display, 1150, 280));
+  const tw = fsz * 0.62 * text.length;   // the printed amount's width, for the pen circle
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <Bed w={w} />
+      <AbsoluteFill style={{transform: `scale(${creep})`, transformOrigin: '56% 56%'}}>
+        <DOF band={[26, 86]} angle={170} blur={8}>
+          <Sheet w={w} x={220} y={90} width={1560} height={1300} rot={-5} tint={paper} clip={clip}>
+            <div style={{position: 'absolute', left: 120 * u, right: 120 * u, top: 230 * u, borderTop: `${4 * u}px dashed ${alpha(w.ink, 0.4)}`}} />
+            <div style={{position: 'absolute', left: 120 * u, top: 290 * u, fontFamily: st.label, fontWeight: 700, fontSize: 52 * u, letterSpacing: '0.14em', color: alpha(w.ink, 0.82), opacity: printed}}>
+              {label}
+            </div>
+            <div style={{position: 'absolute', right: 140 * u, top: 410 * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: w.ink, whiteSpace: 'nowrap',
+              clipPath: `inset(0 0 ${(1 - printed) * 100}% 0)`}}>{text}</div>
+            <svg width={1560 * u} height={1300 * u} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+              <ellipse cx={(1560 - 140 - tw / 2) * u} cy={(410 + fsz * 0.52) * u} rx={(tw / 2 + 60) * u} ry={(fsz * 0.66) * u}
+                fill="none" stroke={w.accent} strokeWidth={9 * u} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - circle}
+                transform={`rotate(-3 ${(1560 - 140 - tw / 2) * u} ${(410 + fsz * 0.52) * u})`} />
+            </svg>
+            <div style={{position: 'absolute', left: 120 * u, right: 120 * u, top: (470 + fsz + 40) * u, borderTop: `${4 * u}px dashed ${alpha(w.ink, 0.4)}`}} />
+          </Sheet>
+        </DOF>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------------------------------------ dispatch
+
+export const MacroInsert: React.FC<{props: MacroInsertProps; duration: number}> = ({props, duration}) => {
+  const w = useWorld();
+  switch (props.kind) {
+    case 'signature':
+      return <SignatureInsert p={props} duration={duration} w={w} />;
+    case 'ticket':
+      return <TicketInsert p={props} duration={duration} w={w} />;
+    case 'ledger':
+      return <LedgerInsert p={props} duration={duration} w={w} />;
+    case 'receipt':
+      return <ReceiptInsert p={props} duration={duration} w={w} />;
+    case 'stamp':
+    default:
+      return <StampInsert p={props} duration={duration} w={w} />;
+  }
+};

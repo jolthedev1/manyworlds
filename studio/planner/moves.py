@@ -784,6 +784,15 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             out.append(Cand("", "", "graphic", "illustration_plate", {"src": a.id, "push": "in"}, a.id, [], rel, why,
                             provenance="generated", credit=a.credit, media={"type": "plate", "asset": a.id},
                             metaphor=meta))
+    # --- the Map Room and macro inserts (studio/planner/inserts.py): what a line with no picture can still SHOW
+    from .inserts import Places, card_text, macro_candidates, place_candidates, quote_candidates
+    P = inp.__dict__.get("_places")
+    if P is None or P[0] is not units:
+        P = (units, Places(inp, units))
+        inp.__dict__["_places"] = P
+    out += place_candidates(inp, units, u, P[1])
+    out += macro_candidates(inp, units, u, P[1])
+    out += quote_candidates(inp, units, u)
     # --- the question
     if it.question and u.intent.labels.get("card"):
         txt = _clip(u.intent.labels["card"], 28)
@@ -801,7 +810,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             tw.pop()
         return " ".join(tw) if len(tw) >= 3 else ""
     sentences = [x.strip() for x in re.split(r"[.;:!?]", u.display or u.text) if x.strip()]
-    txt = next((c for c in map(_card, sentences) if c), "")
+    txt = card_text(u.display or u.text) or next((c for c in map(_card, sentences) if c), "")
     if not txt and sentences:   # nothing trims cleanly: the first words as said, so the last resort always exists
         txt = " ".join(sentences[0].split()[:4])[:28].rstrip(",")
     if u.intent.labels.get("card"):

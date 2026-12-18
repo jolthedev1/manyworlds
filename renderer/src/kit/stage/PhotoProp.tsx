@@ -3,6 +3,8 @@ import {arrive, useArrival} from '../../motion/context';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {alpha, easeOut, progress} from '../common';
 import {StageTheme, useStage, useTheme} from '../theme';
+import {mix} from './tokens';
+import {useWorld} from '../worlds/active';
 import {FramedPhoto, Label, Pill, PillTone, Treatment, useLand} from './parts';
 import {StageBackdrop, seedOf} from './Stage';
 
@@ -39,6 +41,7 @@ export const PhotoProp: React.FC<{props: PhotoPropProps; duration: number}> = ({
 
 const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, duration}) => {
   const st = useStage();
+  const world = useWorld();
   const {u, captionSafe} = useTheme();
   const frame = useCurrentFrame();
   const arr = useArrival();
@@ -79,11 +82,11 @@ const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, 
           }}
         >
           <FramedPhoto slotName="photo" src={props.src} w={w} h={h} mat={mat} bottomMat={bottom} treatment={props.treatment ?? 'color'}
-            focus={{x: props.focus_x ?? 50, y: props.focus_y ?? 45}} duration={duration} matColor={polaroid ? '#F4EFE6' : st.paper ?? st.secondary}
+            focus={{x: props.focus_x ?? 50, y: props.focus_y ?? 45}} duration={duration} matColor={polaroid ? mix(world.paper, '#FFFFFF', 0.45) : st.paper ?? st.secondary}
             shadow={0.6 + 0.6 * p} push={[1.0, 1.05]}>
             {polaroid && props.caption ? (
               <div style={{position: 'absolute', left: mat * u, right: mat * u, bottom: 22 * u, textAlign: 'center',
-                fontFamily: st.serif, fontStyle: 'italic', fontSize: 40 * u, color: st.base, whiteSpace: 'nowrap', overflow: 'hidden'}}>
+                fontFamily: st.serif, fontStyle: 'italic', fontSize: 40 * u, color: mix(world.ink, '#1F2B5C', 0.35), whiteSpace: 'nowrap', overflow: 'hidden'}}>
                 {props.caption}
               </div>
             ) : null}

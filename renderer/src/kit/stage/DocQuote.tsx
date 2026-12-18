@@ -1,8 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, useCurrentFrame} from 'remotion';
 import {alpha, easeOut, progress, resolveSrc, str} from '../common';
+import {useWorld} from '../worlds/active';
 import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
+import {mix} from './tokens';
 import {Label, Pill, measure, useLand} from './parts';
 import {StageBackdrop, seedOf} from './Stage';
 import {slot, useMicro, arrive, useArrival} from '../../motion/context';
@@ -170,11 +172,12 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
 /** The real page as a small paper prop, the passage boxed in the accent once the highlight sweeps. */
 const PageProp: React.FC<{src: string; mark?: DocQuoteProps['thumb_mark']; focusY: number; p: number; markP: number}> = ({src, mark, focusY, p, markP}) => {
   const st = useStage();
+  const world = useWorld();
   const {u} = useTheme();
   const w = 440;
   const h = 560;
   return (
-    <div {...slot('thumb')} style={{position: 'absolute', left: 1360 * u, top: 250 * u, width: w * u, height: h * u, background: '#FBF8F2',
+    <div {...slot('thumb')} style={{position: 'absolute', left: 1360 * u, top: 250 * u, width: w * u, height: h * u, background: mix(world.paper, '#FFFFFF', 0.55),
       transform: `rotate(${3 - (1 - p) * 3}deg) translateY(${(1 - p) * 30 * u}px)`, opacity: p,
       boxShadow: `0 ${3 * u}px ${4 * u}px rgba(0,0,0,0.45), 0 ${26 * u}px ${54 * u}px rgba(0,0,0,0.55)`}}>
       <div style={{position: 'absolute', inset: 14 * u, overflow: 'hidden'}}>

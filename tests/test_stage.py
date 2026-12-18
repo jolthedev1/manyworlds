@@ -50,6 +50,7 @@ SAMPLES = {
     "scale_chart": {"items": [{"label": "the program's valuation", "value": 22, "prefix": "$", "suffix": "B"},
                               {"label": "a day of cash burn", "value": 0.04, "prefix": "$", "suffix": "B", "decimals": 2}]},
     "unit_grid": {"total": 7, "count": 1, "headline": "1 in 7", "label": "miles never spent"},
+    "macro_insert": {"kind": "stamp", "word": "REVOKED", "line": "His pass is revoked."},
 }
 
 

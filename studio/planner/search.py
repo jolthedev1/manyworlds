@@ -215,8 +215,9 @@ class Planner:
     def _joinable(self, a: Cand, b: Cand) -> str:
         if a.component == b.component == "hero_number" and a.figure is not None and b.figure is not None:
             return "carry"
-        if a.component == b.component and a.component in STAGE_WORLDABLE and a.component != "doc_quote":
-            return "sequence"
+        if a.component == b.component and a.component in STAGE_WORLDABLE and a.component != "doc_quote" \
+                and a.move != "text_card" and b.move != "text_card":
+            return "sequence"   # never two type cards: back to back they are the boilerplate look
         return ""
 
     def _windows_ok(self, picks: tuple, upto: float, i60: int, i120: int, final: bool) -> tuple[bool, int, int, str]:
@@ -301,6 +302,19 @@ class Planner:
         recent = [p for p in st.picks if p.end > u.start - 45]
         if any(p.cand.move == c.move for p in recent) and c.family != "mechanism":
             s -= 0.08 * sum(1 for p in recent if p.cand.move == c.move)
+        if c.component == "macro_insert":
+            # inserts punctuate: the same kind of insert (a second ticket, a second stamp) within a minute is the
+            # boilerplate this move exists to break, and any insert right after another is a stutter
+            kind = (c.props or {}).get("kind")
+            for p in reversed(st.picks):
+                if p.end < u.start - 60:
+                    break
+                if p.cand.component == "macro_insert":
+                    s -= 0.45 if (p.cand.props or {}).get("kind") == kind else 0.0
+                    s -= 0.2 if p.end >= u.start - 15 else 0.0
+        if c.move == "text_card":
+            # type cards are the last resort; each one in the last minute makes the next dearer
+            s -= 0.12 * sum(1 for p in st.picks[-12:] if p.cand.move == "text_card" and p.end > u.start - 60)
         if c.diagram is not None:
             # no ping-pong: a punch back to a focus one of the last two diagram shots rested on
             recent_f = [p.cand.diagram.get("focus") for p in st.picks[-6:] if p.cand.diagram][-2:]
@@ -376,6 +390,20 @@ class Planner:
             pace = (share.get(c.family, 0.0) + u.dur) / elapsed
             if pace > 0.9 * cap:
                 s -= 3.0 * (pace - 0.9 * cap)
+        # the film-level diagram cap: the 2 min window may run a diagram chapter long, but over the film the diagram
+        # is one voice among several. Past the cap's pace a number beat goes to its substitutes (a ledger line, a
+        # scale, a unit grid, a macro insert), which the same beat already offers as candidates.
+        film_cap = B.get("diagram_film_share_max")
+        if film_cap and c.move in ("diagram_punch", "diagram_compare") and u.end > 60:
+            # only the re-framings: a state change is the story's step and the full view its establishing shot,
+            # shown whatever the pace (capping those too broke the chain into relaxed constraints on ep01)
+            fc = st.__dict__.setdefault("_fs", {})
+            mech = fc.get("m")
+            if mech is None:
+                mech = fc["m"] = sum(p.end - p.start for p in st.picks if p.cand.family == "mechanism")
+            pace = (mech + u.dur) / u.end
+            if pace > film_cap:
+                s -= 0.1 + 2.0 * (pace - film_cap)
         return s
 
     # ------------------------------------------------------------ the search

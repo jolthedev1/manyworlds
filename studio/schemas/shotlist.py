@@ -113,6 +113,8 @@ class GraphicComponent(str, Enum):
     running_ledger = "running_ledger"
     scale_chart = "scale_chart"
     unit_grid = "unit_grid"
+    # v3.2 Look: a macro insert (one physical detail, very close)
+    macro_insert = "macro_insert"
 
 
 class Provenance(str, Enum):

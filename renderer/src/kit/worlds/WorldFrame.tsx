@@ -11,8 +11,25 @@ import {useStage, WorldTheme} from '../theme';
 import {STREET_FILTER, StreetGrade, WorldGround, WorldOver} from './grounds';
 import {WorldSpec, adaptProps, worldPalette, worldTokens} from './looks';
 import {WORLD_KIT} from './compositions';
+import {ActiveWorld} from './active';
 
 export const WorldFrame: React.FC<{spec: WorldSpec; duration: number; component?: string; props?: Record<string, unknown> | null; children: React.ReactNode}> = ({
+  spec,
+  duration,
+  component,
+  props,
+  children,
+}) => {
+  return (
+    <ActiveWorld spec={spec}>
+      <WorldBody spec={spec} duration={duration} component={component} props={props}>
+        {children}
+      </WorldBody>
+    </ActiveWorld>
+  );
+};
+
+const WorldBody: React.FC<{spec: WorldSpec; duration: number; component?: string; props?: Record<string, unknown> | null; children: React.ReactNode}> = ({
   spec,
   duration,
   component,
@@ -42,14 +59,16 @@ export const WorldFrame: React.FC<{spec: WorldSpec; duration: number; component?
     return <WorldTheme stage={{...tokens, texture: house.texture, paper: undefined}}>{children}</WorldTheme>;
   }
   const p = worldPalette(spec);
+  // a macro insert IS the set: the world keeps its material and light, not its props (no clip floating over a close-up)
+  const bare = component === 'macro_insert';
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <WorldTheme stage={tokens}>
-        <WorldGround spec={spec} p={p} duration={duration} />
+        <WorldGround spec={spec} p={p} duration={duration} bare={bare} />
         <WorldSceneProvider>
           <AbsoluteFill>{children}</AbsoluteFill>
         </WorldSceneProvider>
-        <WorldOver spec={spec} p={p} duration={duration} component={component} />
+        <WorldOver spec={spec} p={p} duration={duration} component={component} bare={bare} />
       </WorldTheme>
     </AbsoluteFill>
   );

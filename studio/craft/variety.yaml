@@ -17,9 +17,9 @@ block_on: major
 
 # --- A. The shot-move vocabulary: 7 families. Every plan beat maps to one move (classify() in variety.py).
 families:
-  evidence:    [doc_pull, doc_page_scan, doc_stack, headline_wall, signature_close]
+  evidence:    [doc_pull, doc_page_scan, doc_stack, headline_wall, signature_close, macro_paper]
   mechanism:   [diagram_full, diagram_punch, diagram_change, diagram_compare]
-  number:      [ledger_post, hero_field, hero_ink, scale_compare, count_unit, chart_versus, chart_trend]
+  number:      [ledger_post, hero_field, hero_ink, scale_compare, count_unit, chart_versus, chart_trend, macro_ledger]
   people:      [portrait_frame, roster, name_wall, quote_with_face]
   place_time:  [geo_locator, route, timeline_scrub, archive_print]
   world:       [footage_full, footage_detail, photo_print, plate_scene, plate_motion, plate_object]
@@ -56,6 +56,7 @@ components:
   bullet_list: text_card
   quote: text_card
   ticker: headline_wall
+  macro_insert: macro_paper       # kind ledger / receipt: macro_ledger (classify)
 
 # moves that show something real (licensed / public-domain material), and moves that are real MOTION
 real_picture_moves: [footage_full, footage_detail, photo_print, portrait_frame, roster, archive_print, quote_with_face]
@@ -77,6 +78,8 @@ budgets:
   family_share_max: 0.45           # one family's share of any 2 min window
   family_share_max_by_family:
     mechanism: 0.55                # diagram chapters may run long
+  diagram_film_share_max: 0.27     # ... but over the film the diagram's re-framings are held near a quarter (soft:
+                                   # past this pace a punch goes to a ledger line, scale, unit grid or insert)
   hero_field_spacing_s: 45         # accent-field hero cards at most one per 45 s
   text_cards_per_act: 1            # a text-only card (no figure) at most once per act
   back_to_back_allowed_families: [mechanism]   # diagram chains; carries and sequences are always allowed
@@ -118,6 +121,8 @@ holds:
   timeline_scrub: {cap: 9.0}
   geo_locator: {cap: 9.0}
   route: {cap: 9.0}
+  macro_paper: {cap: 4.5, entry_sync: true}    # an insert: one detail, close, then out
+  macro_ledger: {cap: 4.5, entry_sync: true}
   diagram_full: {cap: 12.0, change_every_s: 6.0}
   diagram_punch: {cap: 12.0, change_every_s: 6.0}
   diagram_change: {cap: 12.0, change_every_s: 6.0}
@@ -199,6 +204,8 @@ range:
     doc_stack: {desk: 1.0}
     headline_wall: {desk: 0.8, archive: 0.7}
     signature_close: {desk: 1.0}
+    macro_paper: {desk: 1.0, archive: 0.8, vault: 0.35, spotlight: 0.3}   # the stamp, the pen, the ticket edge
+    macro_ledger: {archive: 1.0, desk: 0.75, vault: 0.35}                 # one ledger line, a receipt edge
     ledger_post: {archive: 1.0, desk: 0.5}
     hero_field: {spotlight: 1.0, vault: 0.4}
     hero_ink: {archive: 0.75, spotlight: 0.7, desk: 0.55, vault: 0.55}

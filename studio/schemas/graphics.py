@@ -317,7 +317,8 @@ class RouteMapProps(_Header):
     routes drawn on as great-circle arcs, an optional camera move from `view` to `view_to`."""
     map_src: str | None = None
     points: list[RoutePoint] | None = Field(None, min_length=2, max_length=16)
-    routes: list[Route] = Field(min_length=1, max_length=80)
+    routes: list[Route] = Field(default_factory=list, max_length=80,
+                                description="geographic mode may have none: a locator (hubs only)")
     region_label: str | None = None
     source: str | None = None
     # v2.2 geographic mode
@@ -343,6 +344,8 @@ class RouteMapProps(_Header):
         if not self.is_geographic():
             if not self.points:
                 raise ValueError("route_map needs points (plate mode) or hubs/view/projection (geographic mode)")
+            if not self.routes:
+                raise ValueError("a plate-mode route_map needs at least one route")
             return self
         from studio.geo import VIEW_PRESETS, is_airport_code, region_codes
         if self.points:
@@ -873,8 +876,40 @@ class UnitGridProps(_Props):
         return self
 
 
+class MacroInsertProps(_Props):
+    """v3.2 Look: a macro insert, an extreme close-up of ONE physical detail the line names (studio/planner/inserts.py).
+    Drawn in the active world's paper, ink and accent. Illustrative props only: the narration's own words and figure,
+    never a name, logo or record number it did not say.
+    stamp: `word` comes down on `line` on the hit sync; signature: a pen line written under `lines`;
+    ticket: the perforated edge of a ticket / pass with up to four `fields`; ledger: one inked ledger line, `label` and
+    the figure; receipt: the torn edge of a receipt, the figure printing on the land sync."""
+    kind: Literal["stamp", "signature", "ticket", "ledger", "receipt"]
+    word: str | None = Field(None, max_length=16, description="stamp: the stamped word (CANCELLED, FILED ...)")
+    line: str | None = Field(None, max_length=80, description="stamp: the typed line under the stamp")
+    lines: list[str] | None = Field(None, max_length=4, description="signature: typed lines above the signature")
+    title: str | None = Field(None, max_length=24, description="ticket: TICKET, PASS, RESERVATION")
+    fields: list[list[str]] | None = Field(None, max_length=4, description="ticket: [[LABEL, VALUE], ...]")
+    label: str | None = Field(None, max_length=40, description="ledger / receipt: what the figure is")
+    value: Num | None = None
+    prefix: str | None = Field(None, max_length=3)
+    suffix: str | None = Field(None, max_length=4)
+    decimals: int | None = Field(None, ge=0, le=3)
+    kicker: str | None = Field(None, max_length=30)
+
+    @model_validator(mode="after")
+    def _kind(self) -> "MacroInsertProps":
+        if self.kind == "stamp" and not self.word:
+            raise ValueError("macro_insert stamp needs a word")
+        if self.kind in ("ledger", "receipt") and self.value is None:
+            raise ValueError(f"macro_insert {self.kind} needs a value")
+        for f in self.fields or []:
+            if len(f) != 2 or not all(isinstance(x, str) and 0 < len(x) <= 16 for x in f):
+                raise ValueError("ticket fields are [LABEL, VALUE] pairs of short strings")
+        return self
+
+
 STAGE_COMPONENTS = ("hero_number", "portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall",
-                    "illustration_plate", "money_pipe", "spine_diagram", "running_ledger", "scale_chart", "unit_grid")
+                    "illustration_plate", "money_pipe", "spine_diagram", "running_ledger", "scale_chart", "unit_grid", "macro_insert")
 
 
 class GraphicLayer(str, Enum):
@@ -919,6 +954,8 @@ PROPS: dict[str, tuple[type[_Props], GraphicLayer]] = {
     "running_ledger": (RunningLedgerProps, GraphicLayer.chart),
     "scale_chart": (ScaleChartProps, GraphicLayer.chart),
     "unit_grid": (UnitGridProps, GraphicLayer.chart),
+    # v3.2 Look
+    "macro_insert": (MacroInsertProps, GraphicLayer.evidence),
 }
 
 

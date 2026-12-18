@@ -29,6 +29,14 @@ def _words_json(ctx, tts) -> Path:
     return dst
 
 
+def locked_script(ctx, gate) -> Path | None:
+    """The narration the fact gate locked (FactGateOut.script), when the gate ran and locked a text."""
+    if gate is None or not getattr(gate, "locked", False) or getattr(gate, "script", None) is None:
+        return None
+    p = ctx.path(gate.script)
+    return p if p.exists() else None
+
+
 def inputs_from_run(ctx):
     """The planner's Inputs from the upstream stage outputs (and the overrides above)."""
     story = ctx.inputs["story"]
@@ -60,6 +68,15 @@ def inputs_from_run(ctx):
                     ("facts.md", story.facts)):
         if a is not None:
             shutil.copyfile(ctx.path(a), lab / name)
+    # the voice recorded the text the fact gate LOCKED (words.json), which may differ from the story's draft: plan
+    # against the locked text, and when it differs, show it too (the draft's display text no longer matches it)
+    gate = ctx.input("factcheck") if hasattr(ctx, "input") else ctx.inputs.get("factcheck")
+    locked = locked_script(ctx, gate)
+    if locked is not None:
+        text = locked.read_text()
+        if story.script is None or ctx.path(story.script).read_text().strip() != text.strip():
+            (lab / "final.txt").write_text(text)
+            (lab / "final_display.txt").write_text(text)
     return load_lab_episode(lab, ctx.work, video_id=video_id, title=story.title or video_id, manifests=manifests,
                             plates=Path(ov["plates"]) if ov.get("plates") else None,
                             captures=Path(ov["captures"]) if ov.get("captures") else None,

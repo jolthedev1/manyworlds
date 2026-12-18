@@ -22,7 +22,7 @@ export const KIT_COMPONENTS = [
   'money_pipe',
   'spine_diagram',
   // v2.9 number moves
-  'running_ledger', 'scale_chart', 'unit_grid',
+  'running_ledger', 'scale_chart', 'unit_grid', 'macro_insert',
 ];
 
 const SYNC_EVENTS = ['land', 'highlight', 'reveal', 'hit'];

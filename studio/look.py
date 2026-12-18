@@ -385,7 +385,8 @@ class WorldPressure:
         """The world `c` will sit in after `prev`: a pair the shot search joins as a camera sequence is drawn on the
         Vault set (studio.look.sequence_locks), whatever its own affinity."""
         if prev is not None and getattr(c, "component", None) and getattr(prev, "component", None) == c.component \
-                and c.component in self.joinable and c.component != "doc_quote" and not getattr(c, "carry", False):
+                and c.component in self.joinable and c.component != "doc_quote" and not getattr(c, "carry", False) \
+                and not (_text_card(prev) or _text_card(c)):
             return "vault"
         return self.world_of(c)
 
@@ -442,7 +443,7 @@ class WorldPressure:
         frac = (sh.get(w, 0.0) + (end - start)) / span
         s = 0.0
         if frac > 0.85 * cap:
-            s -= 0.8 * (frac - 0.85 * cap) / cap
+            s -= 1.2 * (frac - 0.85 * cap) / cap   # 0.8 let ep01's Street overflow a window by 1% once inserts landed
         pace = light / max(1.0, start)
         if w in rr["light_worlds"] and start > 15 and pace < rr["light_share_min"] + 0.05:
             s += 0.3 * (rr["light_share_min"] + 0.05 - pace) / rr["light_share_min"]
@@ -470,6 +471,13 @@ class WorldPressure:
 
 # ------------------------------------------------------------------------------------------------ to the renderer
 
+def _text_card(s) -> bool:
+    """A hero card of words (no figure): never filmed as a camera sequence (two type cards in a row are the
+    boilerplate look this system exists to stop)."""
+    p = _get(s, "props") or {}
+    return _get(s, "component") == "hero_number" and p.get("value") is None and bool(p.get("text"))
+
+
 def sequence_locks(shots: Iterable, joinable: set[str], exclude: Iterable[str] = ("doc_quote",)) -> dict[str, str]:
     """Shots the shot search placed back to back on the promise of a camera sequence (same component, a component
     the Stage can film as one set). The sequence is drawn on the Vault set, so both shots stay in the Vault: in any
@@ -479,7 +487,8 @@ def sequence_locks(shots: Iterable, joinable: set[str], exclude: Iterable[str] =
     ex = set(exclude)
     for a, b in zip(L, L[1:]):
         ca, cb = _get(a, "component"), _get(b, "component")
-        if ca and ca == cb and ca in joinable and ca not in ex and not _get(b, "carry"):
+        if ca and ca == cb and ca in joinable and ca not in ex and not _get(b, "carry") \
+                and not (_text_card(a) or _text_card(b)):
             out[str(_get(a, "id"))] = out[str(_get(b, "id"))] = "vault"
     return out
 
@@ -576,6 +585,8 @@ def composition_of(component: str, props: dict | None = None, kind: str = "graph
     if compose:
         return {"desk_page": "layered", "desk_print": "layered", "spot_type": "centred", "ledger_entries": "ledger", "engraved_number": "centred", "spot_bleed": "bleed",
                 "spot_split": "split", "spot_words": "bleed", "street_paint": "full_bleed"}.get(compose, "macro")
+    if component == "macro_insert":
+        return "macro"
     if kind in ("image", "video") or component == "illustration_plate" or world == "street":
         return "full_bleed"
     if world in ("desk", "map") or component in ("route_map", "map_pins"):
@@ -591,7 +602,7 @@ def scale_of(component: str, props: dict | None = None, kind: str = "graphic", m
     p = props or {}
     if component in ("money_pipe", "spine_diagram"):
         return "wide" if (p.get("focus") or "all") == "all" else "macro"
-    if component in ("hero_number", "number_callout", "big_number") or move in ("signature_close", "footage_detail"):
+    if component in ("hero_number", "number_callout", "big_number", "macro_insert") or move in ("signature_close", "footage_detail", "macro_paper", "macro_ledger"):
         return "macro"
     if kind in ("video", "image") or component in ("route_map", "map_pins", "illustration_plate", "name_wall", "timeline"):
         return "wide"

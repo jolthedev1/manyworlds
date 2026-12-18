@@ -129,8 +129,69 @@ def parse_beats(md: str) -> tuple[list[tuple[str, str]], dict[str, list[str]]]:
     return chapters, states
 
 
+def _src_quotes(src: str) -> tuple[list[str], dict[str, str]]:
+    """The document passages a fact's source note quotes, and the document named just before each."""
+    quotes, docs = [], {}
+    for m in re.finditer(r"\"([^\"]*)\"", src):
+        q = m.group(1).strip()
+        before = src[max(0, m.start() - 40):m.start()]
+        if re.search(r"narration|script", before, re.I) or re.search(r"\bnot\s*$|\bnever\s*$", before, re.I):
+            continue   # the narration's wording, or a phrase the note says NOT to use
+        quotes.append(q)
+        doc = re.search(r"((?:FY\d{4} |Q\d \d{4} )?(?:10-K|10-Q|8-K|S-1|annual report|earnings release)"
+                        r"(?: \d{4}-\d{2}-\d{2})?)\s*:[^:;]*$", before, re.I)
+        if doc:
+            docs[q] = doc.group(1)
+    return quotes, docs
+
+
+def _keep_quotes(quotes: list[str]) -> list[str]:
+    return list(dict.fromkeys(q for q in quotes if len(q) >= 18 and len(q.split()) >= 3 and "**" not in q))
+
+
+def _story_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
+    """The Story Engine's facts: a FactBase JSON ({"facts": [{id, fact, status, source, quote, ...}]}) or a facts.md
+    of F-rows (| F01 | claim | status | source |) with a source-key table (| S-LAT | source | url |). They name no
+    paragraph (the script cites fact ids, not P rows), so `para` is empty: a quote the narration reads or
+    paraphrases still finds its evidence; a passage is not tied to a paragraph."""
+    keys: dict[str, str] = {}
+    facts: list[Fact] = []
+    if md.lstrip().startswith("{"):
+        data = json.loads(md)
+        for f in data.get("facts") or []:
+            q = (f.get("quote") or "").strip().strip('"')
+            facts.append(Fact(id=str(f.get("id", "")), para="", claim=f.get("fact", ""), status=str(f.get("status", "")),
+                              source=f.get("source_url") or f.get("source") or "", quotes=_keep_quotes([q] if q else []),
+                              source_key=f.get("source", "") or ""))
+            if f.get("source"):
+                keys.setdefault(f["source"], f.get("source") or "")
+        return facts, keys
+    from ..story.facts import ROW
+    for line in md.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 2 and re.fullmatch(r"S-[A-Z0-9-]+", cells[0]):
+            # the credit: the publication in italics (*Los Angeles Times*), else the source up to its first comma
+            pub = re.search(r"\*([^*]{3,60})\*", cells[1])
+            keys[cells[0]] = (pub.group(1) if pub else re.split(r",\s", re.sub(r"[*_]", "", cells[1]))[0]).strip()
+    for line in md.splitlines():
+        if not ROW.match(line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        claim = re.sub(r"\*\*", "", cells[1]) if len(cells) > 1 else ""
+        status = cells[2] if len(cells) > 2 else ""
+        src = cells[3] if len(cells) > 3 else ""
+        quotes, docs = _src_quotes(src)
+        key = next((k for k in keys if re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", src)), "")
+        facts.append(Fact(id=cells[0], para="", claim=claim, status=status, source=src, quotes=_keep_quotes(quotes),
+                          source_key=key, quote_docs=docs))
+    return facts, keys
+
+
 def parse_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
-    """Rows of a facts table (| P | claim | status | source |) and the source-key legend (**PRES**: ...)."""
+    """Rows of a facts table (| P | claim | status | source |) and the source-key legend (**PRES**: ...); else the
+    Story Engine's facts (F-rows or FactBase JSON, `_story_facts`)."""
+    if md.lstrip().startswith("{"):
+        return _story_facts(md)
     keys = {}
     for m in re.finditer(r"^- \*\*([A-Z0-9]+)\*\*:\s*(.+)$", md, re.M):
         keys[m.group(1)] = m.group(2).strip()
@@ -162,6 +223,8 @@ def parse_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
         key = next((k for k in keys if re.search(rf"\b{k}\b", src)), "")
         facts.append(Fact(id=f"{para}.f{n}", para=para, claim=cells[1], status=cells[2], source=src,
                           quotes=list(dict.fromkeys(quotes)), source_key=key, quote_docs=docs))
+    if not facts:
+        return _story_facts(md)
     return facts, keys
 
 

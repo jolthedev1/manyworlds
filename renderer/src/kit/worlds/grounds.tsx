@@ -66,9 +66,13 @@ export const Stamp: React.FC<{x: number; y: number; rot: number; color: string; 
         <circle cx="100" cy="100" r="93" strokeWidth="6" />
         <circle cx="100" cy="100" r="60" strokeWidth="2.5" />
         <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize="17" letterSpacing="4.2">
-          <textPath href={`#${id}p`}>{ring}</textPath>
+          <textPath href={`#${id}p`} textLength={452} lengthAdjust="spacingAndGlyphs">{ring}</textPath>
         </text>
-        <text x="100" y="111" textAnchor="middle" fill={color} stroke="none" fontFamily={st.display} fontSize={word.length > 6 ? 24 : 32} letterSpacing="1">
+        {/* the word sits in a band across the ring, fitted to it (a long word is squeezed, never spilt over the ring) */}
+        <line x1="12" x2="188" y1={word.length > 6 ? 84 : 80} y2={word.length > 6 ? 84 : 80} strokeWidth="3" />
+        <line x1="12" x2="188" y1={word.length > 6 ? 116 : 120} y2={word.length > 6 ? 116 : 120} strokeWidth="3" />
+        <text x="100" y={word.length > 6 ? 109 : 111} textAnchor="middle" fill={color} stroke="none" fontFamily={st.display} fontSize={word.length > 6 ? 26 : 32} letterSpacing="1"
+          textLength={Math.min(168, word.length * (word.length > 6 ? 19 : 23))} lengthAdjust="spacingAndGlyphs">
           {word}
         </text>
       </g>
@@ -351,11 +355,11 @@ const MapOver: React.FC<GP & {component?: string}> = ({spec, p, component}) => {
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {component === 'route_map' || component === 'map_pins' ? <Tex src={paperTexture((s + 2) % 4)} blend="multiply" opacity={0.3} /> : null}
       <CompassRose x={1760} y={880} r={78} ink={p.ink} accent={p.accent} opacity={0.6} />
-      {/* scale bar */}
-      <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
+      {/* scale bar: set dressing only; over a real projected map it would be a false scale, so it goes */}
+      {component === 'route_map' || component === 'map_pins' ? null : <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
         {[0, 1, 2, 3].map((k) => <rect key={k} x={(1610 + k * 60) * u} y={78 * u} width={60 * u} height={7 * u} fill={k % 2 ? 'none' : p.ink} stroke={p.ink} strokeWidth={1 * u} fillOpacity={0.7} />)}
         <text x={1610 * u} y={68 * u} fontFamily={st.label} fontWeight={700} fontSize={13 * u} letterSpacing={2 * u} fill={p.ink} fillOpacity={0.7}>0 · · · 100 MI</text>
-      </svg>
+      </svg>}
       <Neatline ink={p.ink} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 90% 90% at 40% 35%, rgba(0,0,0,0) 60%, rgba(30,42,51,0.22) 100%)', mixBlendMode: 'multiply'}} />
     </AbsoluteFill>

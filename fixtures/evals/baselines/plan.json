@@ -25,7 +25,7 @@
   },
   "planner_ep01": {
    "lint_blocking": {
-    "value": 1.0,
+    "value": 0.0,
     "better": "lower",
     "tol": 0
    },
@@ -35,17 +35,17 @@
     "tol": 2
    },
    "relaxed_constraints": {
-    "value": 3.0,
+    "value": 2.0,
     "better": "lower",
     "tol": 1
    },
    "sendbacks": {
-    "value": 5.0,
+    "value": 2.0,
     "better": "lower",
     "tol": 0
    },
    "distinct_moves": {
-    "value": 18.0,
+    "value": 19.0,
     "better": "higher",
     "tol": 1
    },
@@ -55,17 +55,17 @@
     "tol": 0.03
    },
    "family_share_max": {
-    "value": 0.33,
+    "value": 0.307,
     "better": "lower",
     "tol": 0.03
    },
    "designed_camera_share": {
-    "value": 0.968,
+    "value": 0.969,
     "better": "higher",
     "tol": 0.05
    },
    "real_picture_share": {
-    "value": 0.331,
+    "value": 0.306,
     "better": "higher",
     "tol": 0.03
    },
