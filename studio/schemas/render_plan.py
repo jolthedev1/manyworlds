@@ -125,6 +125,9 @@ class RenderBeat(BaseModel):
     # 1.3
     callback: bool = Field(False, description="1.3: a deliberate callback to words shown >= 90 s earlier, with a new "
                            "highlight (the variety lint does not count it as repeated text)")
+    # v3 Look (docs/LOOK.md): the world the beat is set in; None = the Stage as before
+    world: dict | None = Field(None, description="v3 Look: {name: vault|desk|archive|map|street|spotlight, temp, field, "
+                               "photo, kicker, title, set_piece, props, seed}; written by studio.look.apply_worlds")
 
 
 class RenderCaptionWord(BaseModel):

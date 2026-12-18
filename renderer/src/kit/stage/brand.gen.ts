@@ -38,3 +38,99 @@ export const HOUSE_TOKENS = {
     "captionGapPx": 24
   }
 } as const;
+export const LOOK_TOKENS = {
+  "worlds": {
+    "vault": {
+      "light": false,
+      "ground": "#0E1520",
+      "ground_hot": "#1B1316",
+      "ground_cool": "#0A1626",
+      "ink": "#EDE3CF",
+      "accent": "#D9822B",
+      "muted": "#8E98A5",
+      "use": "mechanism and diagram moments only"
+    },
+    "desk": {
+      "light": true,
+      "ground": "#6F4C30",
+      "ground_cool": "#5E554B",
+      "paper": "#FAF7F0",
+      "ink": "#1F1C17",
+      "accent": "#E27A1C",
+      "muted": "#776C5B",
+      "lamp_warm": "#FFE2B0",
+      "lamp_cool": "#E8EEF8",
+      "use": "documents, filings, evidence, contracts"
+    },
+    "archive": {
+      "light": true,
+      "ground": "#F0E7D3",
+      "ground_hot": "#E8D7B4",
+      "paper": "#EDE3CE",
+      "ink": "#1B1A17",
+      "accent": "#B8401F",
+      "rule": "#CDBF9F",
+      "muted": "#6B604E",
+      "use": "history, timelines, money tallies, the running ledger"
+    },
+    "map": {
+      "light": true,
+      "ground": "#E9E4D4",
+      "sea": "#C9D7D4",
+      "ink": "#1E2A33",
+      "accent": "#C9601B",
+      "muted": "#6E7B80",
+      "use": "places, routes, jurisdictions"
+    },
+    "street": {
+      "light": false,
+      "ink": "#F4EFE4",
+      "accent": "#E58A2E",
+      "shadow_cool": "#0E2A33",
+      "shadow_hot": "#2A1410",
+      "highlight": "#FFE7C2",
+      "use": "real footage and photographs, full bleed, with the house grade"
+    },
+    "spotlight": {
+      "light": false,
+      "use": "hero numbers and quotes on a bold colour field whose colour follows the act's temperature",
+      "fields": {
+        "cobalt": {
+          "field": "#22396B",
+          "ink": "#F4EEE2",
+          "accent": "#E8923A",
+          "temp": -0.8
+        },
+        "bottle": {
+          "field": "#17443A",
+          "ink": "#F2EEE2",
+          "accent": "#E8923A",
+          "temp": -0.3
+        },
+        "amber": {
+          "field": "#C8661E",
+          "ink": "#FFF8EC",
+          "accent": "#1B1A17",
+          "temp": 0.3
+        },
+        "oxblood": {
+          "field": "#6A1C19",
+          "ink": "#F6E9DC",
+          "accent": "#EE9440",
+          "temp": 0.85
+        },
+        "bone": {
+          "field": "#E9DFCA",
+          "ink": "#1B1A17",
+          "accent": "#C24E1A",
+          "temp": 0.0,
+          "light": true
+        }
+      }
+    }
+  },
+  "accentFamilyHue": [
+    8,
+    38
+  ]
+} as const;

@@ -7,6 +7,7 @@ import {BeatContextProvider, useSync} from '../kit/sync';
 import {PaperTheme, StageTheme, useTheme} from '../kit/theme';
 import {RenderBackdrop, RenderBeat} from '../types';
 import {CameraMove, StillDrift} from './Camera';
+import {WorldFrame, WorldMedia, worldProps} from '../kit/worlds';
 
 const cover: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover'};
 
@@ -115,7 +116,14 @@ export const BeatVisual: React.FC<{beat: RenderBeat}> = ({beat}) => {
           // v2.5: with a plan stage it sits on the Stage instead (a no-op without one)
           <GraphicCamera beat={beat}>
             <StageOrPaper>
-              <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
+              {beat.world ? (
+                // v3 Look: the beat's world draws the ground and re-points the palette; the component draws as usual
+                <WorldFrame spec={beat.world} duration={duration} component={beat.graphic.component}>
+                  <KitGraphic component={beat.graphic.component} props={worldProps(beat.world, beat.graphic.component, beat.graphic.props ?? {})} duration={duration} />
+                </WorldFrame>
+              ) : (
+                <KitGraphic component={beat.graphic.component} props={beat.graphic.props} duration={duration} />
+              )}
             </StageOrPaper>
           </GraphicCamera>
         )}
@@ -139,6 +147,8 @@ export const BeatVisual: React.FC<{beat: RenderBeat}> = ({beat}) => {
       </CameraMove>
     );
   }
+  // v3 Look: real pictures in the Street world take the house grade and the house type
+  if (beat.kind !== 'graphic' && beat.world?.name === 'street') body = <WorldMedia spec={beat.world} duration={duration}>{body}</WorldMedia>;
   return (
     <BeatContextProvider sync={beat.sync} transparent={Boolean(backdrop)}>
       <HitPunch>{body}</HitPunch>

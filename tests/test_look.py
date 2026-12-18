@@ -1,0 +1,141 @@
+"""The look: worlds, range rules and the world search (studio/look.py, brand_tokens look block)."""
+from __future__ import annotations
+
+import colorsys
+import json
+from pathlib import Path
+
+import pytest
+
+from studio import look
+from studio.editorial.variety import load_rules
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _cut(n: int = 48, dur: float = 5.0) -> tuple[list[dict], list]:
+    """A 4 min synthetic cut in three acts that leans on diagrams (the shape that made everything navy)."""
+    cycle = [("diagram_full", "money_pipe", "graphic"), ("doc_pull", "doc_quote", "graphic"),
+             ("diagram_change", "mechanism", "graphic"), ("chart_versus", "bar_chart", "graphic"),
+             ("footage_full", "", "video"), ("diagram_punch", "money_pipe", "graphic"),
+             ("hero_ink", "big_number", "graphic"), ("route", "route_map", "graphic")]
+    shots = []
+    for i in range(n):
+        m, c, k = cycle[i % len(cycle)]
+        shots.append({"id": f"s{i:02d}", "start": i * dur, "end": (i + 1) * dur, "move": m, "component": c, "kind": k})
+    return shots, [(0.0, "one"), (80.0, "two"), (160.0, "three")]
+
+
+def test_every_affinity_move_is_in_the_vocabulary_and_every_world_is_known():
+    R = load_rules()
+    rr = look.world_rules(R)
+    vocab = {m for fam in R["families"].values() for m in fam}
+    assert set(rr["affinity"]) <= vocab
+    for move, aff in rr["affinity"].items():
+        assert set(aff) <= set(look.WORLDS), move
+        assert all(0 < v <= 1 for v in aff.values()), move
+    assert set(rr["light_worlds"]) <= set(look.WORLDS)
+
+
+def test_options_put_footage_on_the_street_and_unknown_moves_in_the_vault():
+    S = look.LShot
+    assert look.options(S("a", 0, 1, "footage_full", "", "video")) == {"street": 1.0}
+    assert look.options(S("b", 0, 1, "", "route_map", "graphic")) == {"map": 1.0}
+    assert look.options(S("c", 0, 1, "nonsense", "x", "graphic")) == {"vault": 1.0}
+    assert "desk" in look.options(S("d", 0, 1, "doc_pull", "doc_quote", "graphic"))
+
+
+def test_world_search_keeps_the_range_rules_on_a_diagram_heavy_cut():
+    shots, chapters = _cut()
+    assign, rep = look.assign_worlds(shots, chapters)
+    assert set(assign) == {s["id"] for s in shots}
+    assert rep["violations"] == []
+    assert rep["light_share"] >= look.world_rules()["light_share_min"]
+    assert max(rep["world_share"].values()) <= 0.45 + 1e-6
+    assert len([w for w, v in rep["world_share"].items() if v > 0]) >= 3
+    # every choice is one the shot allows
+    for s in shots:
+        assert assign[s["id"]] in look.options(look._shots([s], chapters)[0])
+    # one set piece per act
+    assert len(rep["set_pieces"]) == len(chapters)
+
+
+def test_temperature_arc_and_fields():
+    t = look.temperatures([(0, "a"), (60, "b"), (120, "c"), (180, "d")])
+    assert t[0] < 0 < t[2] and t[2] == max(t)
+    assert look.field_for(-0.9) == "cobalt"
+    assert look.field_for(-0.2) == "bottle"
+    assert look.field_for(0.3) == "amber"
+    assert look.field_for(0.9) == "oxblood"
+    assert look.field_for(0.9, last_act=True) == "bone"
+    assert look.is_light("archive") and not look.is_light("vault")
+    assert look.is_light("spotlight", "bone") and not look.is_light("spotlight", "cobalt")
+
+
+def test_world_spec_specs_for_and_apply_worlds():
+    with pytest.raises(ValueError):
+        look.world_spec("moon")
+    sp = look.world_spec("spotlight", temp=-0.8)
+    assert sp["field"] == "cobalt"
+    shots, chapters = _cut(16)
+    assign, rep = look.assign_worlds(shots, chapters)
+    specs = look.specs_for(assign, rep)
+    plan = {"fps": 30, "beats": [{"id": s["id"], "start_frame": int(s["start"] * 30), "duration_frames": 150,
+                                  "kind": s["kind"], "graphic": {"component": s["component"], "props": {}}} for s in shots]}
+    look.apply_worlds(plan, specs)
+    assert all(b["world"]["name"] == assign[b["id"]] for b in plan["beats"])
+    assert sum(1 for b in plan["beats"] if b["world"].get("set_piece")) == len(rep["set_pieces"])
+
+
+def test_lint_flags_an_all_vault_plan():
+    shots, _ = _cut(48)
+    plan = {"fps": 30, "stage": {"chapters": [{"start_frame": 0}]},
+            "beats": [{"id": s["id"], "start_frame": int(s["start"] * 30), "duration_frames": 150, "kind": "graphic",
+                       "graphic": {"component": "money_pipe", "props": {}}} for s in shots]}
+    findings, stats = look.lint_worlds(plan)
+    checks = {f.check for f in findings if f.severity == "major"}
+    assert checks, findings
+    assert stats.get("light_share", 0) == 0
+
+
+def test_world_pressure_prefers_a_new_world_after_a_vault_run():
+    from types import SimpleNamespace as NS
+    C = lambda w: NS(world=w)
+    P = look.WorldPressure()
+    picks = tuple(NS(cand=C("vault"), start=i * 5.0, end=(i + 1) * 5.0) for i in range(12))
+    assert P.score(picks, C("archive"), 60.0, 65.0) > P.score(picks, C("vault"), 60.0, 65.0)
+    # a candidate with no world falls back to its best affinity
+    assert P.world_of(NS(move="route", component="route_map", kind="graphic")) == "map"
+
+
+def test_look_tokens_are_in_the_brand_and_the_generated_ts():
+    tok = json.loads((ROOT / "studio/craft/brand_tokens.json").read_text())["look"]
+    assert set(tok["worlds"]) == set(look.WORLDS)
+    for key in ("type", "line", "accent_grammar", "grain", "corners", "motion", "caption", "sound"):
+        assert key in tok["dna"], key
+    gen = (ROOT / "renderer/src/kit/stage/brand.gen.ts").read_text()
+    assert "LOOK_TOKENS" in gen
+
+
+def _hue(hexc: str) -> float:
+    r, g, b = (int(hexc.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return colorsys.rgb_to_hls(r, g, b)[0] * 360
+
+
+def test_one_accent_family_across_worlds():
+    tok = json.loads((ROOT / "studio/craft/brand_tokens.json").read_text())["look"]
+    lo, hi = tok["dna"]["accent_family_hue"]
+    for name, w in tok["worlds"].items():
+        if "accent" in w:
+            assert lo <= _hue(w["accent"]) <= hi, (name, w["accent"])
+
+
+def test_sequence_pairs_stay_in_the_vault():
+    shots = [{"id": "a", "component": "bar_chart"}, {"id": "b", "component": "bar_chart"},
+             {"id": "c", "component": "doc_quote"}, {"id": "d", "component": "doc_quote"}, {"id": "e", "component": "hero_number"}]
+    locks = look.sequence_locks(shots, {"bar_chart", "doc_quote", "hero_number"})
+    assert locks == {"a": "vault", "b": "vault"}
+    full = [dict(s, start=i * 5.0, end=(i + 1) * 5.0, move="chart_versus" if s["component"] == "bar_chart" else "doc_pull",
+                 kind="graphic") for i, s in enumerate(shots)]
+    assign, _ = look.assign_worlds(full, fixed=locks)
+    assert assign["a"] == assign["b"] == "vault"

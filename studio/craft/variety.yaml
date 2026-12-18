@@ -157,3 +157,78 @@ pixels:
   monotony_look_threshold: 12
   monotony_luma_sd_min: 12
   diagram_same_ssim: 0.95   # V3
+
+# --- R. Range: the LOOK system (docs/LOOK.md). The style DNA is fixed; the WORLD a shot is set in varies.
+# Read by studio/look.py (the world beam search, `assign_worlds`, and `lint_worlds`) and by
+# studio/editorial/distinct.py (`range.distinct`, the pixel check on the rendered cut).
+range:
+  worlds: [vault, desk, archive, map, street, spotlight]
+  light_worlds: [desk, archive, map]          # the Spotlight's bone field is light too (resolution acts)
+  window_s: 120
+  window_step_s: 15
+  min_worlds_per_window: 3                    # at least 3 worlds in every 2 min window ...
+  world_share_max: 0.40                       # ... and none over 40% of it
+  world_share_max_by_world:
+    vault: 0.45                               # diagram chapters run long; the Vault is still capped
+  light_share_min: 0.30                       # of the runtime, on a light ground
+  light_window_min: 0.15                      # of every 2 min window
+  same_world_run_max_s: 24                    # one world this long without a cut to another (Vault chains exempt below)
+  same_world_run_exempt: [vault]
+  temperature_arc: [[0.0, -0.5], [0.35, 0.1], [0.7, 0.9], [1.0, -0.3]]   # act position -> temperature (-1 cool .. +1 hot)
+  set_piece_per_act: 1
+  set_piece_moves: [route, geo_locator, diagram_change, doc_page_scan, timeline_scrub, ledger_post]
+  # world affinity by move (0..1): which worlds a move may be set in. A move not listed sits in the Vault.
+  affinity:
+    diagram_full: {vault: 1.0, archive: 0.45}      # a re-frame of the diagram may be drawn in ink on the ledger
+    diagram_punch: {vault: 1.0}
+    diagram_change: {vault: 1.0}
+    diagram_compare: {vault: 1.0}
+    doc_pull: {desk: 1.0, archive: 0.55, spotlight: 0.45, vault: 0.35}
+    doc_page_scan: {desk: 1.0}
+    doc_stack: {desk: 1.0}
+    headline_wall: {desk: 0.8, archive: 0.7}
+    signature_close: {desk: 1.0}
+    ledger_post: {archive: 1.0, desk: 0.5}
+    hero_field: {spotlight: 1.0, vault: 0.4}
+    hero_ink: {archive: 0.75, spotlight: 0.7, desk: 0.55, vault: 0.55}
+    scale_compare: {archive: 0.9, spotlight: 0.6, vault: 0.5}
+    count_unit: {archive: 0.9, desk: 0.5, vault: 0.5}
+    chart_versus: {archive: 0.9, spotlight: 0.6, desk: 0.55, vault: 0.5}
+    chart_trend: {archive: 0.9, desk: 0.5, vault: 0.5}
+    portrait_frame: {vault: 0.7, archive: 0.7, desk: 0.5}
+    roster: {vault: 0.7, archive: 0.6}
+    name_wall: {vault: 0.8, archive: 0.5}
+    quote_with_face: {vault: 0.7, spotlight: 0.6}
+    geo_locator: {map: 1.0}
+    route: {map: 1.0}
+    timeline_scrub: {archive: 1.0, map: 0.3}
+    archive_print: {archive: 1.0, street: 0.6}
+    footage_full: {street: 1.0}
+    footage_detail: {street: 1.0}
+    photo_print: {desk: 0.9, archive: 0.7, vault: 0.4}
+    plate_scene: {street: 1.0}
+    plate_motion: {street: 1.0}
+    plate_object: {street: 1.0}
+    chapter_stamp: {spotlight: 0.9, archive: 0.6}
+    text_card: {spotlight: 0.9, archive: 0.5}
+    black_beat: {vault: 1.0}
+    callback: {desk: 0.8, archive: 0.7}
+    end_card: {vault: 1.0}
+  # composition and scale of a shot (studio.look.composition_of / scale_of)
+  composition_run_max: 3                      # the same composition at most 3 shots in a row
+  compositions_per_60s_min: 3
+  scales_per_60s_min: 2
+  macro_every_s: 90                           # a macro insert (a stamp, a number, a signature) at least this often
+  distinct:                                   # pixel check on the rendered cut (studio/editorial/distinct.py)
+    window_s: 30
+    dup_d: 0.16
+    consecutive_min: 0.20
+    consecutive_share_max: 0.35
+    window_mean_min: 0.24
+    window_dup_share_max: 0.40
+    light_share_min: 0.30
+    light_luma: 0.45
+    luma_range_min: 0.30
+    palette_entropy_min: 0.55
+    ground_share_max: 0.45
+    sameness_max: 45

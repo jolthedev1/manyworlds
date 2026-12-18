@@ -430,6 +430,20 @@
           "description": "1.3: a deliberate callback to words shown >= 90 s earlier, with a new highlight (the variety lint does not count it as repeated text)",
           "title": "Callback",
           "type": "boolean"
+        },
+        "world": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "v3 Look: {name: vault|desk|archive|map|street|spotlight, temp, field, photo, kicker, title, set_piece, props, seed}; written by studio.look.apply_worlds",
+          "title": "World"
         }
       },
       "required": [

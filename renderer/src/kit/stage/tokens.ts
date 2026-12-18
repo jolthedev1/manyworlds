@@ -31,6 +31,8 @@ export type StageTokens = {
   chapters: RenderStageChapter[];
   chapterTag: 'stage' | 'always' | 'off';
   charts: boolean;
+  /** v3 Look: the paper objects are mounted on (photo mats); a light world sets it, the Stage uses `secondary` */
+  paper?: string;
 };
 
 export const STAGE_FONTS = {

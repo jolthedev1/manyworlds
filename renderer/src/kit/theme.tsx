@@ -148,7 +148,20 @@ export const StageTheme: React.FC<{children: React.ReactNode; force?: boolean}> 
   const ctx = useContext(ThemeContext);
   if (!force && (!ctx.stage || !ctx.stage.charts)) return <>{children}</>;
   if (ctx.onStage) return <>{children}</>;
-  const st = ctx.stage ?? DEFAULT_STAGE;
+  return <ThemeContext.Provider value={stageValue(ctx, ctx.stage ?? DEFAULT_STAGE)}>{children}</ThemeContext.Provider>;
+};
+
+/**
+ * v3 Look: a world (renderer/src/kit/worlds) re-points the Stage tokens for everything inside it (a light world's
+ * base is its paper, its secondary the ink), exactly as StageTheme points the kit at the Stage. Nested StageThemes
+ * pass through, so every Stage component and kit graphic follows the world without knowing about it.
+ */
+export const WorldTheme: React.FC<{stage: StageTokens; children: React.ReactNode}> = ({stage, children}) => {
+  const ctx = useContext(ThemeContext);
+  return <ThemeContext.Provider value={stageValue(ctx, stage)}>{children}</ThemeContext.Provider>;
+};
+
+const stageValue = (ctx: ThemeValue, st: StageTokens): ThemeValue => {
   const value: ThemeValue = {
     ...ctx,
     paper: false,
@@ -174,5 +187,5 @@ export const StageTheme: React.FC<{children: React.ReactNode; force?: boolean}> 
       label: st.label,
     },
   };
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return value;
 };

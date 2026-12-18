@@ -3,7 +3,7 @@ import React from 'react';
 import {Img, interpolate, useCurrentFrame} from 'remotion';
 import {alpha, easeOut, estWidth, progress, resolveSrc, useSafeId} from '../common';
 import {useStage, useTheme} from '../theme';
-import {StageTokens, mix} from './tokens';
+import {StageTokens, contrast, mix} from './tokens';
 import {arrive, useArrival} from '../../motion/context';
 
 // ---------------------------------------------------------------- measuring type
@@ -103,8 +103,10 @@ export const Pill: React.FC<{text: string; tone?: PillTone; size?: number; style
 }) => {
   const st = useStage();
   const {u} = useTheme();
-  const bg = tone === 'accent' ? st.accentDeep : tone === 'paper' ? st.secondary : mix(st.base, '#000000', 0.25);
-  const fg = tone === 'paper' ? st.base : st.secondary;
+  let bg = tone === 'accent' ? st.accentDeep : tone === 'paper' ? st.secondary : mix(st.base, '#000000', 0.25);
+  let fg = tone === 'paper' ? st.base : st.secondary;
+  // v3 Look: on a light world the ink pill is an ink label with paper type (a darkened paper pill would not read)
+  if (tone === 'ink' && contrast(st.base, '#000000') > contrast(st.secondary, '#000000')) [bg, fg] = [st.secondary, st.base];
   return (
     <div
       data-accent={tone === 'accent' ? '1' : undefined}
@@ -147,8 +149,10 @@ const hexTo01 = (h: string) => [0, 1, 2].map((i) => parseInt(h.slice(1 + i * 2, 
  */
 export const TreatmentFilter: React.FC<{id: string; treatment: Treatment; st: StageTokens}> = ({id, treatment, st}) => {
   if (treatment === 'none' || treatment === 'color') return null;
-  const lo = hexTo01(treatment === 'duotone' ? mix(st.base, '#000000', 0.2) : '#17181B');
-  const hi = hexTo01(treatment === 'duotone' ? st.secondary : '#F2ECE1');
+  // v3 Look: on a light world (paper base, ink secondary) the duotone runs ink -> paper, not paper -> paper
+  const lightWorld = contrast(st.base, '#000000') > contrast(st.secondary, '#000000');
+  const lo = hexTo01(treatment === 'duotone' ? (lightWorld ? st.secondary : mix(st.base, '#000000', 0.2)) : '#17181B');
+  const hi = hexTo01(treatment === 'duotone' ? (lightWorld ? st.base : st.secondary) : '#F2ECE1');
   // a soft S-curve through the tone table (5 points)
   const curve = [0, 0.16, 0.5, 0.84, 1];
   const table = (k: number) => curve.map((c) => (lo[k] + (hi[k] - lo[k]) * c).toFixed(4)).join(' ');
@@ -239,7 +243,7 @@ export const FramedPhoto: React.FC<{
         position: 'relative',
         width: (w + 2 * mat) * u,
         height: (h + mat + bm) * u,
-        background: matColor ?? st.secondary,
+        background: matColor ?? st.paper ?? st.secondary,
         boxShadow: `0 ${3 * u}px ${4 * u}px rgba(0,0,0,${0.45 * shadow}), 0 ${22 * u}px ${48 * u}px rgba(0,0,0,${0.5 * shadow})`,
         outline: frameColor ? `${5 * u}px solid ${frameColor}` : undefined,
       }}

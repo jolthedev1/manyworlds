@@ -153,7 +153,7 @@ def _media_files(inp: Inputs, shots: list[PlannedShot]) -> None:
 
 
 def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair_rounds: int = 3, llm=None,
-               public_dir: Path | None = None, embed: bool = True,
+               public_dir: Path | None = None, embed: bool = True, worlds: bool = True,
                say=print) -> tuple[ShotPlan, dict]:
     """The whole planner: units, intents (+ the optional model pass), candidates, beam search, the lint repair
     loop. Returns the ShotPlan and a report (rounds, relaxations, lint counts, spend)."""
@@ -176,6 +176,9 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
     for rnd in range(repair_rounds + 1):
         P = Planner(inp, units, R, beam=beam, end_card=span, banned=banned, relevance=relevance)
         P.end_cand = ec
+        if worlds:
+            from ..look import WorldPressure
+            P.look = WorldPressure(R)
         final = P.run()
         shots = _shots_of(P, final, units, (ec, span))
         _media_files(inp, shots)
@@ -201,6 +204,15 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
             break
         banned |= new
     sp, final, n_major, found, stats = best
+    if worlds:
+        # the look system: one world per shot under the range rules (studio/look.py); realize writes them
+        from ..look import assign_worlds, sequence_locks, specs_for
+        from .moves import STAGE_WORLDABLE
+        assign, wrep = assign_worlds(sp.shots, [tuple(c) for c in sp.chapters] or None, R=R,
+                                     fixed=sequence_locks(sp.shots, STAGE_WORLDABLE))
+        sp.stats["world_specs"] = specs_for(assign, wrep)
+        sp.stats["worlds"] = {k: v for k, v in wrep.items() if k != "chapter_of"}
+        say(f"worlds: {wrep['world_share']}, light {wrep['light_share']:.0%}, {len(wrep['violations'])} range violation(s)")
     sp.stats.update({"rounds": rounds, "lint": {"major": n_major, "by_check": _count(found)},
                      "family_share": stats.get("family_share"), "designed_camera_share":
                          stats.get("designed_camera_share"), "llm_usd": round(spend, 4),
@@ -384,11 +396,14 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
                 rp = carry(rp, s.id, src, "figure")
             except ValueError:
                 pass
+    # the look system: the worlds the planner chose (studio/look.py); a camera world (sequence) is one navy set, so
+    # only Vault scenes may join one
+    world_specs = (sp.stats or {}).get("world_specs") or {}
     runs, cur = [], []
     carried = {s.id for s in order if s.carry} | {order[k - 1].id for k, s in enumerate(order) if s.carry and k}
     for b, s in zip(rp.beats, order):
         ok = (b.kind == "graphic" and s.component in WORLD_COMPONENTS and s.id not in carried
-              and b.transition_in == "hard_cut")
+              and b.transition_in == "hard_cut" and world_specs.get(s.id, {}).get("name", "vault") == "vault")
         if ok and cur and (len(cur) < 3 or (s.sequence and len(cur) < 5)):
             cur.append(b.id)
         elif ok:
@@ -408,6 +423,9 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
             if b["id"] in run:
                 b["camera"] = RenderCamera().model_dump()   # the world's camera films them
         rp = RenderPlan.model_validate(data)
+    if world_specs:
+        from ..look import apply_worlds
+        rp = RenderPlan.model_validate(apply_worlds(rp.model_dump(), world_specs))
     return rp
 
 

@@ -60,6 +60,20 @@ export type RenderBeat = {
   transition_frames?: number | null; // v2.6: length of transition_in (null = house default)
   carry?: RenderCarry | null; // v2.6: a shared element carried in from the previous scene
   callback?: boolean; // 1.3: a deliberate callback (the shot planner); render-neutral
+  world?: RenderWorld | null; // v3 Look: the world the beat is set in (docs/LOOK.md); absent = the Stage as before
+};
+
+/** v3 Look: the world a beat is set in (renderer/src/kit/worlds). */
+export type RenderWorld = {
+  name: 'vault' | 'desk' | 'archive' | 'map' | 'street' | 'spotlight';
+  temp?: number; // the act's temperature, -1 cool .. +1 hot
+  field?: 'cobalt' | 'bottle' | 'amber' | 'oxblood' | 'bone' | null; // Spotlight colour field
+  photo?: string | null; // Street: the picture under the type (graphic beats)
+  kicker?: string | null;
+  title?: string | null;
+  set_piece?: boolean;
+  props?: string[] | null;
+  seed?: string | null;
 };
 
 /** v2.6: the previous scene's `source` slot flies and morphs into this scene's `target` slot. */

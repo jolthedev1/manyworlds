@@ -79,7 +79,7 @@ const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, 
           }}
         >
           <FramedPhoto slotName="photo" src={props.src} w={w} h={h} mat={mat} bottomMat={bottom} treatment={props.treatment ?? 'color'}
-            focus={{x: props.focus_x ?? 50, y: props.focus_y ?? 45}} duration={duration} matColor={polaroid ? '#F4EFE6' : st.secondary}
+            focus={{x: props.focus_x ?? 50, y: props.focus_y ?? 45}} duration={duration} matColor={polaroid ? '#F4EFE6' : st.paper ?? st.secondary}
             shadow={0.6 + 0.6 * p} push={[1.0, 1.05]}>
             {polaroid && props.caption ? (
               <div style={{position: 'absolute', left: mat * u, right: mat * u, bottom: 22 * u, textAlign: 'center',

@@ -296,6 +296,9 @@ class Planner:
         if c.moving:
             s += 0.45 * max(0.0, g_move - 0.4) + 0.05
         s += self._window_pressure(st, c, u)
+        if self.look is not None:
+            # the look system's world dimension (studio/look.py WorldPressure, docs/LOOK.md)
+            s += self.look.score(st.picks, c, u.start, u.end)
         if c.provenance == "generated":
             s -= 0.08
         if c.move == "hero_field":
@@ -455,6 +458,7 @@ class Planner:
         return st
 
     end_cand: Cand | None = None
+    look = None   # studio.look.WorldPressure: scores the world a candidate would sit in (None = off)
 
     RELAX_ORDER = ("reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
                    "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "reuse")
