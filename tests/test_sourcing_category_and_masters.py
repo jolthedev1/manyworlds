@@ -188,3 +188,27 @@ def test_loc_image_id_ignores_rendition_suffixes():
     assert a == "pplot/13800/13822/01738" != _image_id("https://x/service/pnp/pplot/13800/13822/01739v.jpg")
     assert _image_id("https://tile.loc.gov/image-services/iiif/service:pnp:highsm:12200:12255/full/pct:50/0/default.jpg") \
         == "highsm/12200/12255"
+
+
+def test_confirm_many_checks_a_shortlist_in_one_request():
+    class H:
+        def __init__(self):
+            self.calls = []
+
+        def get_json(self, url, params=None, headers=None):
+            self.calls.append(params)
+            return {"query": {"normalized": [{"from": "File:A_b.jpg", "to": "File:A b.jpg"}], "pages": [
+                {"title": "File:A b.jpg", "revisions": [{"slots": {"main": {"content": "{{cc-by-sa-2.0}}"}}}]},
+                {"title": "File:C.jpg", "revisions": [{"slots": {"main": {"content": "{{copyvio}}{{cc-by-sa-2.0}}"}}}]},
+                {"title": "File:D.jpg", "missing": True}]}}
+
+    def cand(t):
+        return SourceCandidate(provider="wikimedia", provider_id=t, kind=MediaKind.photo, page_url="u",
+                               license_type=LicenseType.cc_by_sa, license_name="CC BY-SA 2.0",
+                               license_status=LicenseStatus.lead)
+    h = H()
+    got = WikimediaSource().confirm_many(h, [cand("File:A_b.jpg"), cand("File:C.jpg"), cand("File:D.jpg")])
+    assert len(h.calls) == 1 and h.calls[0]["titles"] == "File:A_b.jpg|File:C.jpg|File:D.jpg"
+    assert got["wikimedia:File:A_b.jpg"].license_status == LicenseStatus.confirmed
+    assert got["wikimedia:File:C.jpg"].license_status == LicenseStatus.unconfirmed
+    assert got["wikimedia:File:D.jpg"].license_status == LicenseStatus.unconfirmed

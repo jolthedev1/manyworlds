@@ -464,6 +464,7 @@ class RealLibraryStage:
                 shortlist = sorted(((0.6 * s + 0.4 * v.get(c.key, 0.5), c) for s, c in shortlist), key=lambda t: -t[0])
             except Exception as e:  # noqa: BLE001 - vision is advisory
                 report.errors.append(f"{need.id}: vision ranking skipped: {e}")
+        self._batch_confirm([c for _, c in shortlist], report)
         picks: list[Pick] = []
         authors: set[str] = set()
         hashes: list[str] = []
@@ -488,10 +489,26 @@ class RealLibraryStage:
                                   f"{max(c.width or 0, c.height or 0)}px, {c.license_name}"))
         return picks
 
+    def _batch_confirm(self, cands: list[SourceCandidate], report: StageReport) -> None:
+        """One request for a whole shortlist where the source can (Commons): results are kept for _confirm."""
+        self._confirmed = getattr(self, "_confirmed", {})
+        by: dict[str, list[SourceCandidate]] = {}
+        for c in cands:
+            if c.key not in self._confirmed:
+                by.setdefault(c.provider, []).append(c)
+        for prov, cs in by.items():
+            src = self.sources.get(prov)
+            if src is not None and hasattr(src, "confirm_many") and cs:
+                try:
+                    self._confirmed.update(src.confirm_many(self.http, cs))
+                except HttpError as e:
+                    report.errors.append(f"batch confirm ({prov}, {len(cs)} files): {e}")
+
     def _confirm(self, c: SourceCandidate, report: StageReport) -> SourceCandidate | None:
         src = self.sources.get(c.provider)
         try:
-            c2 = src.confirm_license(self.http, c) if src else c
+            done = getattr(self, "_confirmed", {}).get(c.key)
+            c2 = done if done is not None else (src.confirm_license(self.http, c) if src else c)
         except HttpError as e:
             report.errors.append(f"confirm {c.key}: {e}")
             return None

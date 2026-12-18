@@ -382,6 +382,38 @@ class WikimediaSource(MediaSource):
             extra={"pageid": p.get("pageid"), "mime": mime, "license_code": code, "size": ii.get("size"),
                    "usage_terms": strip_html(_meta(ext, "UsageTerms"))})
 
+    def confirm_many(self, http, cands: list[SourceCandidate]) -> dict[str, SourceCandidate]:
+        """confirm_license() for many files in one request per 50 (prop=revisions takes a title list):
+        under Commons' rate limits a shortlist costs one API call instead of one per file."""
+        todo = [c for c in cands if c.license_type is not None and c.license_status != LicenseStatus.unconfirmed]
+        out = {c.key: c for c in cands if c not in todo}
+        for i in range(0, len(todo), 50):
+            chunk = todo[i:i + 50]
+            params = {"action": "query", "format": "json", "formatversion": "2", "prop": "revisions",
+                      "rvprop": "content", "rvslots": "main", "titles": "|".join(c.provider_id for c in chunk),
+                      "maxlag": "5"}
+            data = self._get(http, params)
+            norm = {n.get("from"): n.get("to") for n in (data.get("query") or {}).get("normalized") or []}
+            pages = {p.get("title"): p for p in (data.get("query") or {}).get("pages") or []}
+            for c in chunk:
+                out[c.key] = self._judge(c, pages.get(norm.get(c.provider_id, c.provider_id)))
+        return out
+
+    def _judge(self, c: SourceCandidate, page: dict | None) -> SourceCandidate:
+        text = ""
+        if page and not page.get("missing"):
+            revs = page.get("revisions") or []
+            if revs:
+                text = ((revs[0].get("slots") or {}).get("main") or {}).get("content") or revs[0].get("content") or ""
+        if not text:
+            return c.model_copy(update={"license_status": LicenseStatus.unconfirmed,
+                                        "license_note": "file page not found or empty; licence not confirmed"})
+        ok, why = check_wikitext(text, c.license_type)
+        if ok:
+            return c.model_copy(update={"license_status": LicenseStatus.confirmed,
+                                        "license_note": f"Commons metadata ({c.license_name}) cross-checked: {why}"})
+        return c.model_copy(update={"license_status": LicenseStatus.unconfirmed, "license_note": f"not confirmed: {why}"})
+
     def confirm_license(self, http, c: SourceCandidate) -> SourceCandidate:
         if c.license_type is None or c.license_status == LicenseStatus.unconfirmed:
             return c
