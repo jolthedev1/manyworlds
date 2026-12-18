@@ -29,7 +29,10 @@ class TopicQuestion(BaseModel):
                                            "words each). A fact that answers the question contains a term from "
                                            "EVERY group. Pick words the answer cannot avoid, e.g. for 'how much "
                                            "does a cash-paying household pay?': ['cash|cash-paying|pay cash', "
-                                           "'household|households|family', 'dollar|dollars|$|a year|per year']")
+                                           "'household|households|family', 'dollar|dollars|$|a year|per year']. "
+                                           "Anchors are words the ANSWER contains (names, things, units), never "
+                                           "the question's own words: not who/how/what/how much/mechanism/"
+                                           "consequences/impact.")
 
 
 class TopicQuestions(BaseModel):
@@ -54,11 +57,19 @@ def _norm(s: str) -> str:
 def term_pattern(term: str) -> str:
     """Each word of the term matches as a word start, inflections allowed: 'low income' finds 'lowest-income'
     and 'lower income', 'price' finds 'prices'. (The v2 live run's first coverage check missed 'lowest-income
-    cohort ... highest-income cohort ... retail prices' for 'low-income + high-income + price'.)"""
+    cohort ... highest-income cohort ... retail prices' for 'low-income + high-income + price'.) A long single word
+    also matches by its stem ('regulation' finds 'regulatory', 'controls' finds 'control'), and a two-word name
+    matches written as one ('De Angelis' finds 'DeAngelis')."""
     n = _norm(term).strip()
     if not n[0].isalnum():
         return re.escape(n)
-    return r"\b" + r"\s+".join(re.escape(w) + r"\w*" for w in n.split())
+    words = n.split()
+    if len(words) == 1 and len(n) >= 7 and n.isalpha():
+        return r"\b" + re.escape(n[:max(5, len(n) - 3)]) + r"\w*"
+    spaced = r"\b" + r"\s+".join(re.escape(w) + r"\w*" for w in words)
+    if len(words) == 2:
+        return f"(?:{spaced}|\\b{re.escape(''.join(words))}\\w*)"
+    return spaced
 
 
 def group_hit(text: str, group: str) -> str | None:
@@ -70,18 +81,64 @@ def group_hit(text: str, group: str) -> str | None:
     return None
 
 
+# Words of the QUESTION, not of its answer. The salad-oil run (a new topic) wrote anchor groups such as
+# "who|mastermind|perpetrator" and "consequences|aftermath|impact": no fact says "perpetrator", so every question
+# read as unanswered over 49 good facts (several from court records) and the run stopped before a word was drafted.
+META_TERMS = frozenset([
+    "who", "whom", "whose", "what", "which", "when", "where", "why", "how", "how much", "how many", "so what",
+    "mastermind", "perpetrator", "culprit", "mechanism", "method", "methods", "way", "ways", "means", "process",
+    "consequence", "consequences", "aftermath", "impact", "impacts", "effect", "effects", "result", "results",
+    "outcome", "outcomes", "significance", "amount", "amounts", "volume", "size", "scale", "role", "roles"])
+
+
+def content_anchors(q: TopicQuestion) -> list[str]:
+    """The anchor groups with the question's own words removed; a group of nothing but question words is dropped."""
+    out = []
+    for g in q.anchors:
+        terms = [t.strip() for t in g.split("|") if t.strip() and _norm(t.strip()) not in META_TERMS]
+        if terms:
+            out.append("|".join(terms))
+    return out
+
+
 def answers(text: str, q: TopicQuestion) -> bool:
-    return bool(q.anchors) and all(group_hit(text, g) for g in q.anchors)
+    groups = content_anchors(q)
+    return bool(groups) and all(group_hit(text, g) for g in groups)
 
 
 def missing_groups(text: str, q: TopicQuestion) -> list[str]:
-    return [g for g in q.anchors if not group_hit(text, g)]
+    return [g for g in content_anchors(q) if not group_hit(text, g)]
 
 
 def check_facts(tq: TopicQuestions, facts: list[tuple[str, str]]) -> dict[str, list[str]]:
     """{question id: ids of facts that answer it} for every question; [] = uncovered.
-    `facts` is [(id, text)] where text is the fact and its supporting words."""
-    return {q.id: [fid for fid, text in facts if answers(text, q)] for q in tq.questions}
+    `facts` is [(id, text)] where text is the fact and its supporting words.
+
+    A question is answered by one fact that holds every anchor group, or else by facts that each hold at least two
+    groups (one, for a question with three or fewer, if one fact still ties two together) and together hold them all: "DeAngelis of Allied ... indicted" and
+    "Ira Haupt advanced $37 million to Allied against American Express receipts" answer "who did it and which firms
+    fell" between them, and a four-part question is rarely answered by one sentence."""
+    out = {}
+    for q in tq.questions:
+        groups = content_anchors(q)
+        if not groups:
+            out[q.id] = []
+            continue
+        whole = [fid for fid, text in facts if answers(text, q)]
+        if whole:
+            out[q.id] = whole
+            continue
+        need = 1 if len(groups) <= 3 else 2
+        part, seen, best = [], set(), 0
+        for fid, text in facts:
+            hit = {g for g in groups if group_hit(text, g)}
+            if len(hit) >= need:
+                part.append(fid)
+                seen |= hit
+                best = max(best, len(hit))
+        # together they hold every group, and at least one fact ties two of them together
+        out[q.id] = part if seen == set(groups) and best >= min(2, len(groups)) else []
+    return out
 
 
 def check_beats(tq: TopicQuestions, beats: list, fact_text: dict[str, str]) -> dict[str, list[str]]:
@@ -94,7 +151,7 @@ def check_beats(tq: TopicQuestions, beats: list, fact_text: dict[str, str]) -> d
             if q.id not in (getattr(b, "answers", None) or []):
                 continue
             texts = [fact_text.get(f, "") for f in b.facts] or [b.purpose]
-            if any(answers(t, q) for t in texts):
+            if any(answers(t, q) for t in texts) or answers(" ".join(texts), q):
                 hits.append(b.id)
         out[q.id] = hits
     return out
