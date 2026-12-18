@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field
 
 from .cut_qc import SEVERITY_RANK, Finding, grab
 
-PROMPT_VERSION = "vqc-4"
+PROMPT_VERSION = "vqc-5"
 DEFAULT_MODEL = "claude-haiku-5-5"
 
 SYSTEM = """You are the picture editor and QC reviewer for a premium finance explainer channel (think \
@@ -44,7 +44,18 @@ clashing type, low-resolution or blurry upscales, flat stock-photo feel)
 - slop_signs: concrete AI-generation tells you can see (warped hands or faces, melted objects, garbled \
 or fake text, impossible machinery e.g. wrong engine count, plastic over-smooth look, duplicated limbs). \
 Empty list if none. Do not list stylisation as slop when it is deliberate and consistent.
-- fix: one concrete, buildable change (what to show instead, or how to change the graphic)."""
+- fix: one concrete, buildable change (what to show instead, or how to change the graphic).
+
+Context you are given and must respect:
+- PROVENANCE. Each shot says whether its picture is REAL (licensed or public-domain photos and footage, often \
+archival), GENERATED (made by an image or video model) or CODED (drawn by the renderer: charts, diagrams, type). \
+slop_signs are for GENERATED pictures only. Film grain, period colour, softness, interlacing, scratches and \
+compression in REAL archival material are properties of old film, never AI slop: leave slop_signs empty for REAL \
+and CODED shots.
+- WHAT THE COMPONENT IS. The shot says what each part of the frame is for. Judge it for that job: a decorative \
+paper prop is not meant to be read; a ghosted element may be a deliberate pre-reveal.
+- CHROME. A small chapter tag (top-left), the channel bug (bottom-right), a credit line for licensed pictures and \
+the burned-in captions are deliberate on every shot; they are not leftovers or UI overlays."""
 
 
 class BeatReview(BaseModel):
@@ -94,23 +105,58 @@ def spoken_between(words: list[tuple[str, float, float]], a: float, b: float) ->
     return " ".join(w for w, s, e in words if (s + e) / 2 >= a and (s + e) / 2 < b)
 
 
+# What each component is for, so the reviewer judges it for its job (the doc quote's paper prop is a texture,
+# not text to read; the diagram recurs by design and changes state).
+COMPONENT_MEANING = {
+    "doc_quote": "a Stage document quote: the passage RETYPESET in large serif type (left) with the key phrase "
+                 "highlighted, and a small photo of the real filing page (right) as a decorative paper prop. The "
+                 "paper prop is a texture and is NOT meant to be read; judge legibility on the retypeset quote only",
+    "hero_number": "a hero figure card: one big number or word on the orange field (accent tone) or the navy stage "
+                   "(ink tone), with a small pill and a sub-line",
+    "money_pipe": "the episode's evolving mechanism diagram (coded vector drawing); it recurs through the video in "
+                  "different states, and each shot should change or punch in on something",
+    "spine_diagram": "the episode's evolving mechanism diagram (coded vector drawing); it recurs through the video in "
+                     "different states, and each shot should change or punch in on something",
+    "photo_prop": "a real photograph shown as a printed photo object on the stage (mat, shadow, slight tilt), with a "
+                  "title and a date pill",
+    "portrait_frame": "a real portrait in a frame on the stage, with name and role",
+    "portrait_roster": "a row of real portraits with names",
+    "name_wall": "a wall of names set as type",
+    "illustration_plate": "a generated illustration plate in the house style, with a slow depth-parallax push",
+    "bar_chart": "a coded data chart", "comparison": "a coded two-value comparison", "timeline": "a coded timeline",
+    "title_card": "the title / end card",
+}
+
+
+def provenance_of(beat: dict, sidecar: dict | None) -> str:
+    from .variety import classify, provenance
+    move, _ = classify(beat, sidecar)
+    return provenance(beat, move, sidecar)
+
+
 def describe(beat: dict, sidecar: dict | None) -> str:
+    prov = provenance_of(beat, sidecar).upper()
+    credit = f"; on-screen credit '{beat['credit']}'" if beat.get("credit") else ""
     g = beat.get("graphic") or {}
     if g:
-        props = {k: v for k, v in (g.get("props") or {}).items() if k in ("title", "kicker", "label", "value", "bars",
-                                                                         "left", "right", "verdict", "steps", "events")}
-        return f"coded graphic '{g.get('component')}' with props {json.dumps(props)[:500]}"
+        comp = g.get("component")
+        props = {k: v for k, v in (g.get("props") or {}).items() if k in (
+            "title", "kicker", "label", "value", "bars", "left", "right", "verdict", "steps", "events", "text",
+            "highlight", "pill", "sub", "state", "focus", "name", "role", "subtitle")}
+        meaning = COMPONENT_MEANING.get(comp, f"coded graphic '{comp}'")
+        return (f"PROVENANCE {prov}. {meaning} (component '{comp}', props {json.dumps(props)[:500]}){credit}")
     side = sidecar or {}
     kind = side.get("kind") or beat.get("kind")
     what = {"wan": "AI-generated video clip", "still": "AI-generated still with a camera move", "evidence":
             "real document (filing / investor slide) with highlights", "print": "archive print(s)"}.get(kind, kind)
+    if prov == "REAL" and kind in ("video", None):
+        what = ("REAL licensed footage (archival or stock film): grain, period colour and softness are the film's, "
+                "not generation artefacts")
     extra = f"; source '{side.get('src')}'" if side.get("src") else ""
     marks = side.get("marks")
     if marks:
         extra += f"; highlighted phrases {[m[0] for m in marks]}"
-    if beat.get("credit"):
-        extra += f"; on-screen credit '{beat['credit']}'"
-    return what + extra
+    return f"PROVENANCE {prov}. {what}{extra}{credit}"
 
 
 def cache_key(model: str, images: list[Path], prompt: str) -> str:
@@ -156,7 +202,8 @@ def review_beats(plan: dict, video: Path, words: list[tuple[str, float, float]],
             return b["id"], {"error": "no frames", "t": a}
         key = cache_key(model, ims, prompt)
         f = cache / f"{b['id']}-{key}.json"
-        base = {"t": round(a, 2), "end": round(e, 2), "frames": [str(p) for p in ims], "line": line}
+        base = {"t": round(a, 2), "end": round(e, 2), "frames": [str(p) for p in ims], "line": line,
+                "provenance": provenance_of(b, sidecars.get(b["id"]))}
         if f.exists():
             try:
                 return b["id"], {**base, "review": BeatReview.model_validate_json(f.read_text()).model_dump(), "cached": True}
@@ -191,7 +238,7 @@ def vision_findings(reviews: dict[str, dict]) -> list[Finding]:
         if v["relevance"] <= 5:
             probs.append(("vision_relevance", "major" if v["relevance"] <= 3 else "minor",
                           f"fits the line {v['relevance']}/10 (\"{r['line'][:90]}\")"))
-        if v["slop_signs"]:
+        if v["slop_signs"] and r.get("provenance", "generated") == "generated":  # slop is a generated-asset check
             probs.append(("vision_slop", "major", "; ".join(v["slop_signs"][:2])))
         if v["legibility"] <= 5:
             probs.append(("vision_legibility", "major" if v["legibility"] <= 3 else "minor", f"legibility {v['legibility']}/10"))
@@ -213,3 +260,127 @@ def beat_score(v: dict) -> float:
     """0 (bad) - 10 (good) summary for ranking beats."""
     s = (v["relevance"] + v["legibility"] + v["aesthetic"]) / 3
     return round(s - (4 if v["contradicts"] else 0) - min(3, len(v["slop_signs"])), 2)
+
+
+# ------------------------------------------------------------------------------------- sequence pass (60 s windows)
+
+SEQUENCE_SYSTEM = """You are the picture editor of a premium documentary channel (Wendover, Vox, Johnny Harris). You \
+see a contact sheet: the settled frame of every shot in one minute of a video, in order, numbered, with its time. \
+Judge ONLY the sequence, not single frames: would a viewer feel this minute is a slideshow? Do the shots repeat one \
+template (same layout, same ground, same kind of picture) without new meaning? Is there real footage or a real \
+picture, a change of ground, a change of scale? The same template is fine when its MEANING changes (an evolving \
+diagram in a new state); it is a problem when it is the same thing again. Be strict and specific."""
+
+
+class SequenceReview(BaseModel):
+    distinct_looks: int = Field(description="how many visually distinct kinds of shot the minute has")
+    slideshow_risk: int = Field(description="0-10: 10 = this minute reads as a slideshow of one template")
+    repeats: list[str] = Field(description="shot numbers that repeat an earlier shot's template with no new meaning, "
+                                           "each with a few words why (max 4)")
+    monotony: str = Field(description="one sentence on what makes the minute monotonous; empty if it is not")
+    fix: str = Field(description="one concrete change for this minute (what to cut to, where)")
+
+
+def window_sheet(plan: dict, video: Path, a: float, b: float, root: Path, max_tiles: int = 12,
+                 tile_w: int = 384) -> Path | None:
+    """A numbered contact sheet of the settled frames of the beats overlapping [a, b) (at most max_tiles)."""
+    import cv2
+    import numpy as np
+
+    from .pixel_qc import settled_time
+    fps = plan["fps"]
+    beats = [x for x in sorted(plan["beats"], key=lambda x: x["start_frame"])
+             if x["start_frame"] / fps < b and (x["start_frame"] + x["duration_frames"]) / fps > a]
+    if not beats:
+        return None
+    if len(beats) > max_tiles:
+        idx = np.linspace(0, len(beats) - 1, max_tiles).round().astype(int)
+        beats = [beats[i] for i in sorted(set(idx))]
+    frames = {int(round(settled_time(x, fps) * fps)): x for x in beats}
+    got = grab(video, list(frames), lambda i, im: cv2.resize(im, (tile_w, int(tile_w * im.shape[0] / im.shape[1])),
+                                                             interpolation=cv2.INTER_AREA))
+    tiles = []
+    for k, (f, x) in enumerate(sorted(frames.items())):
+        im = got.get(f)
+        if im is None:
+            continue
+        im = im.copy()
+        label = f"{k + 1}  {int(f / fps // 60)}:{int(f / fps % 60):02d}"
+        cv2.rectangle(im, (0, 0), (150, 30), (0, 0, 0), -1)
+        cv2.putText(im, label, (6, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2, cv2.LINE_AA)
+        tiles.append(im)
+    if not tiles:
+        return None
+    cols = 4
+    th, tw = tiles[0].shape[:2]
+    rows = (len(tiles) + cols - 1) // cols
+    sheet = np.zeros((rows * th, cols * tw, 3), np.uint8)
+    for k, im in enumerate(tiles):
+        r, c = divmod(k, cols)
+        sheet[r * th:(r + 1) * th, c * tw:c * tw + im.shape[1]] = im[:th]
+    out = Path(root) / "sequence" / f"w{int(a):04d}.jpg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(out), sheet, [cv2.IMWRITE_JPEG_QUALITY, 82])
+    return out
+
+
+def review_windows(plan: dict, video: Path, words: list[tuple[str, float, float]], *, root: Path, llm=None,
+                   model: str | None = None, window: float = 60.0, only: list[int] | None = None,
+                   log=None) -> dict[int, dict]:
+    """window start (s) -> {"review": SequenceReview dict, "sheet", "cached"} or {"error"}: one call per window
+    (cached on disk like the per-beat pass). `only` limits the pass to some window starts (a cheap spot check)."""
+    from ..llm import LLMBudgetExceeded, make_llm
+    say = log or (lambda *_: None)
+    model = model or os.environ.get("STUDIO_VISION_QC_MODEL", DEFAULT_MODEL)
+    total = plan["duration_frames"] / plan["fps"]
+    cache = Path(root) / "vision_cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    llm = llm or make_llm()
+    out = {}
+    starts = [int(x) for x in range(0, int(total), int(window))]
+    for a in starts:
+        if only is not None and a not in only:
+            continue
+        b = min(total, a + window)
+        sheet = window_sheet(plan, video, a, b, root)
+        if sheet is None:
+            continue
+        line = spoken_between(words, a, b)
+        prompt = (f"Minute {a / 60:.0f} ({a:.0f}-{b:.0f}s) of a {total:.0f}s finance documentary. Narration in this "
+                  f"window: \"{line[:900]}\"\nReview the sequence on the sheet.")
+        key = hashlib.sha256((PROMPT_VERSION + model + SEQUENCE_SYSTEM + prompt).encode() + sheet.read_bytes()).hexdigest()[:32]
+        f = cache / f"seq{a:04d}-{key}.json"
+        base = {"t": float(a), "end": float(b), "sheet": str(sheet)}
+        if f.exists():
+            try:
+                out[a] = {**base, "review": SequenceReview.model_validate_json(f.read_text()).model_dump(), "cached": True}
+                continue
+            except ValueError:
+                pass
+        try:
+            r = llm.structured(system=SEQUENCE_SYSTEM, prompt=prompt, schema=SequenceReview, agent="qc.vision.sequence",
+                               model=model, effort="low", images=[sheet], video_id=plan.get("video_id"))
+        except LLMBudgetExceeded as err:
+            out[a] = {**base, "error": f"budget: {err}"}
+            break
+        except Exception as err:  # one failed window must not sink the report
+            out[a] = {**base, "error": f"{type(err).__name__}: {str(err)[:200]}"}
+            continue
+        f.write_text(r.model_dump_json())
+        say(f"reviewed window {a}s")
+        out[a] = {**base, "review": r.model_dump(), "cached": False}
+    return out
+
+
+def sequence_findings(windows: dict[int, dict], risk_major: int = 7, risk_minor: int = 5) -> list[Finding]:
+    out = []
+    for a, r in sorted(windows.items()):
+        v = r.get("review")
+        if not v or v["slideshow_risk"] < risk_minor:
+            continue
+        sev = "major" if v["slideshow_risk"] >= risk_major else "minor"
+        detail = (f"{int(a // 60)}:{int(a % 60):02d}-{int(r['end'] // 60)}:{int(r['end'] % 60):02d}: slideshow risk "
+                  f"{v['slideshow_risk']}/10, {v['distinct_looks']} distinct looks. {v['monotony']}"
+                  + (f" Repeats: {'; '.join(v['repeats'][:3])}" if v["repeats"] else ""))
+        out.append(Finding("vision_sequence", float(a), detail, v["fix"], sev, data={"sheet": r.get("sheet")}))
+    return out
