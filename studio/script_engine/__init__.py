@@ -1,4 +1,13 @@
-"""Script Engine v2: a writers' room for narration people want to finish.
+"""Script engine.
+
+The DEFAULT path is the script pipeline (docs/SCRIPT_PIPELINE.md): angle.py (stage 1, angle discovery),
+author.py (stage 2, the single-author loop with blind A/B against a generic baseline, house lint and rubric
+with repair) and studio/factcheck (stage 3). runtime.py holds checkpoints, per-stage spend caps and the
+env-swappable providers. `python -m studio.script_engine run --topic T --out DIR`.
+
+Below: the v2 committee ("writers' room"), kept behind --committee. It lost its blind tests 0-3 twice.
+
+Script Engine v2: a writers' room for narration people want to finish.
 
 The v1 lab (studio/writing/lab.py) polishes a script whose angle and structure were fixed before it
 started, so its output is accurate and average. v2 moves the effort upstream and adds an audience:
@@ -23,4 +32,4 @@ Craft rules come from studio/craft/house_craft.yaml when present, with built-in 
 See docs/SCRIPT_ENGINE.md.
 """
 
-from .engine import EngineConfig, ScriptEngine  # noqa: F401
+from .engine import EngineConfig, ScriptEngine  # noqa: F401  (the committee, behind --committee)

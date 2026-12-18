@@ -1,4 +1,10 @@
-# Script Engine v2: the writers' room
+# Script Engine v2: the writers' room (now behind `--committee`)
+
+> **Not the default any more.** This committee lost its blind tests 0–3 twice against the single-author process
+> used by hand for ep01 v3 and ep02. The default script path is now the pipeline in
+> [SCRIPT_PIPELINE.md](SCRIPT_PIPELINE.md) (angle discovery → single-author loop with blind A/B against a generic
+> baseline → fact-check gate). The room below still runs with
+> `python -m studio.script_engine script --committee --dossier D --out DIR`.
 
 `studio/script_engine/` turns a research dossier into narration people finish. The v1 lab
 (`studio/writing/lab.py`) polishes a script after its angle and structure are already fixed. Its output is
@@ -15,7 +21,7 @@ dossier ─► 1 angles ─► 2 story bible ─► 3 draft ─► 4 punch-up ×
 ## Run it
 
 ```
-PYTHONPATH=. python -m studio.script_engine \
+PYTHONPATH=. python -m studio.script_engine script --committee \
   --dossier examples/ep01_airline_bank/script_lab_v2/dossier.md \
   --out     examples/ep01_airline_bank/script_lab_v2 \
   --old     examples/ep01_airline_bank/script_lab/final.txt \
