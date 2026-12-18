@@ -1,0 +1,507 @@
+{
+ "facts": [
+  {
+   "id": "F01",
+   "fact": "Anthony DeAngelis, president of Allied Crude Oil Refining Corporation of Bayonne, New Jersey, was indicted by a federal grand jury in Newark after the scandal broke.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "New York Times, 1964-01-06",
+   "quote": "the indictment by a Federal grand jury in Newark of Anthony DeAngelis, president of the bankrupt Allied Crude Oil Refining Corporation of Bayonne, N. J.",
+   "seen_via": "search-excerpt",
+   "note": "Contemporaneous reporting; no primary indictment document was provided in the search set."
+  },
+  {
+   "id": "F02",
+   "fact": "Allied Crude speculated heavily in soybean-oil and cottonseed-oil futures and became a major force in the vegetable-oil futures trade.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "New York Times, 1964-01-06",
+   "quote": "Allied Crude, the keystone company of Mr. DeAngelis, speculated heavily in the futures market on soybean oil and cottonseed oil. It thus became the biggest factor in the entire trade for vegetable‐oil futures",
+   "seen_via": "search-excerpt",
+   "note": "Useful for scale and market exposure."
+  },
+  {
+   "id": "F03",
+   "fact": "The scam turned on warehouse receipts for oil supposedly stored at Bayonne; Allied used those receipts as collateral to finance its operations by borrowing from banks and brokers.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "New York Times, 1964-01-06",
+   "quote": "Allied Crude used warehouse receipts for oil supposedly in storage as collateral to help finance its mammoth market operations. It borrowed money from banks and various brokers on the basis of these receipts.",
+   "seen_via": "search-excerpt",
+   "note": "Directly addresses how fake inventory became real financing."
+  },
+  {
+   "id": "F04",
+   "fact": "In the commodity trade, warehouse receipts were treated as highly financeable instruments—\"as good as cash\" in ordinary use—and could be used as collateral for more commodity purchases or as futures margin.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/11/15/archives/the-great-vegetableoil-mystery-scandal-now-one-year-old-remains-a.html",
+   "source": "New York Times, 1964-11-15",
+   "quote": "Theoretically backed by oil, the receipts were as good as cash. Exporters like Allied Crude would, in the ordinary course of business, use them as collateral either to buy more commodities or as margin in commodities futures trading.",
+   "seen_via": "search-excerpt",
+   "note": "Explains the financing chain from warehouse paper to market exposure."
+  },
+  {
+   "id": "F05",
+   "fact": "The spot or cash market, where physical delivery mattered, is where tank farms and warehouse receipts entered the fraud mechanism.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "New York Times, 1964-01-06",
+   "quote": "In addition to buying up these contracts, the DeAngelis company also became involved in the spot, or cash, market for these commodities. It is here—in the process of taking physi‐ cal delivery of oil—that tank farms and warehouse receipts came into the picture.",
+   "seen_via": "search-excerpt",
+   "note": "Supports the physical-collateral angle."
+  },
+  {
+   "id": "F06",
+   "fact": "The Bayonne receipts were connected to American Express Warehousing, Ltd., described by the New York Times as a wholly owned subsidiary of American Express.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "New York Times, 1964-01-06",
+   "quote": "It stated also that these receipts purported to show that Allied Crude had stored varying amounts of soybean oil in the Bayonne tanks of American Express warehousing, Ltd. This concern, a wholly owned subsidiary of American",
+   "seen_via": "search-excerpt",
+   "note": "Excerpt truncates the final corporate name, but clearly identifies the subsidiary relationship."
+  },
+  {
+   "id": "F07",
+   "fact": "Contemporaneous reporting said forged receipts purported to show that Allied had stored 400 million pounds of soybean oil in Bayonne, valued at about $40 million.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "New York Times, 1964-01-06",
+   "quote": "The Attorney General said that the forged receipts purported to show that Allied Crude had stored 400 million pounds of soybean oil in tanks at Bayonne. A value of 10 cents a pound is attached to this oil to make up the figure of $40 million.",
+   "seen_via": "search-excerpt",
+   "note": "A contemporaneous claim about the purported inventory shown on forged receipts, not a verified physical stock count."
+  },
+  {
+   "id": "F08",
+   "fact": "Another contemporaneous New York Times account described the Bayonne papers as certifying 'hundreds of millions of pounds' of soybean and cottonseed oil in more than 100 tanks.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/11/15/archives/the-great-vegetableoil-mystery-scandal-now-one-year-old-remains-a.html",
+   "source": "New York Times, 1964-11-15",
+   "quote": "They were deposit slips certifying that Allied Crude held hundreds of millions of pounds of soybean and cottonseed oil in more than 100 tanks operated on the Bayonne, N. J., waterfront",
+   "seen_via": "search-excerpt",
+   "note": "Good descriptive scale, but less precise than the 400 million-pound figure."
+  },
+  {
+   "id": "F09",
+   "fact": "The fraud depended on trust in custodians: contemporaneous reporting said the government aimed to prove that DeAngelis had packed the field staffs of the storage companies with old friends willing to juggle inventory figures.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/11/15/archives/the-great-vegetableoil-mystery-scandal-now-one-year-old-remains-a.html",
+   "source": "New York Times, 1964-11-15",
+   "quote": "A warehouse receipt, however, is no better than the integrity of the custodian who issues it. The Government is intent on proving that DeAngelis managed to pack the field staffs of both storage companies with old friends who were not above juggling inventory figures in his favor.",
+   "seen_via": "search-excerpt",
+   "note": "Strong mechanism evidence from contemporaneous press, but phrased as what the government was 'intent on proving,' not as a final adjudicated finding."
+  },
+  {
+   "id": "F10",
+   "fact": "Ira Haupt & Co. advanced huge sums to Allied against warehouse receipts attesting to oil in Bayonne tanks, then passed most of those receipts to banks as collateral for its own borrowings.",
+   "status": "PRESS",
+   "source_url": "https://www.newyorker.com/magazine/1964/11/14/making-the-customers-whole",
+   "source": "The New Yorker, 1964-11-14",
+   "quote": "it had accepted as collateral for some of these advances enormous amounts of actual cottonseed oil and soybean oil from Allied’s inventory, the presence of which in tanks at Bayonne was attested to by warehouse receipts stating the precise amount and kind of oil on hand. Haupt had borrowed the money it supplied Allied with from various banks, passing along most of the warehouse receipts to the banks as collateral.",
+   "seen_via": "search-excerpt",
+   "note": "Key link between Allied's paper collateral and Wall Street financing exposure."
+  },
+  {
+   "id": "F11",
+   "fact": "The New Yorker reported that Haupt's capital in early November 1963 was about $8 million, but it had borrowed enough to supply Allied with about $37 million to finance the oil speculation.",
+   "status": "PRESS",
+   "source_url": "https://www.newyorker.com/magazine/1964/11/14/making-the-customers-whole",
+   "source": "The New Yorker, 1964-11-14",
+   "quote": "while the firm’s capital in early November had amounted to only about eight million dollars, it had borrowed enough money to supply a single customer—Allied—with some thirty-seven million dollars to finance the oil speculations.",
+   "seen_via": "search-excerpt",
+   "note": "Strong contemporaneous figure for Haupt's exposure; not a primary filing."
+  },
+  {
+   "id": "F12",
+   "fact": "The New Yorker also reported that many of the warehouse receipts involved in Haupt's Allied financing were forged.",
+   "status": "PRESS",
+   "source_url": "https://www.newyorker.com/magazine/1964/11/14/making-the-customers-whole",
+   "source": "The New Yorker, 1964-11-14",
+   "quote": "many of the warehouse receipts were forged",
+   "seen_via": "search-excerpt",
+   "note": "Short quote, but directly supports the forged-paper mechanism."
+  },
+  {
+   "id": "F13",
+   "fact": "Later secondary summaries say Allied posted 900,000 short tons of oil as collateral for $180 million in loans when actual stock was only 55,000 short tons.",
+   "status": "SECONDARY",
+   "source_url": "https://en.wikipedia.org/wiki/Salad_oil_scandal",
+   "source": "Wikipedia summary",
+   "quote": "In all, Allied posted 900,000 short tons (820,000 tonnes) of oil as collateral for $180 million in loans, when the actual stock was a mere 55,000 short tons (50,000 tonnes).",
+   "seen_via": "search-excerpt",
+   "note": "Potentially useful scale figure, but only supported here by a secondary source and should not be load-bearing without primary or contemporaneous confirmation."
+  },
+  {
+   "id": "F14",
+   "fact": "Later secondary summaries say American Express Warehousing filed for bankruptcy with $130,000 in assets against $210 million in claims.",
+   "status": "SECONDARY",
+   "source_url": "https://en.wikipedia.org/wiki/Salad_oil_scandal",
+   "source": "Wikipedia summary",
+   "quote": "the American Express subsidiary, American Express Warehousing, Ltd., was liable for the losses. As a result, American Express Warehousing filed for bankruptcy with $130,000 in assets against $210 million in claims.",
+   "seen_via": "search-excerpt",
+   "note": "Not corroborated here by primary or contemporaneous press."
+  },
+  {
+   "id": "F15",
+   "fact": "Later secondary summaries say American Express offered $60 million to settle claimants' losses and that its stock dropped more than a third, cutting market value by about $80 million.",
+   "status": "SECONDARY",
+   "source_url": "https://en.wikipedia.org/wiki/Salad_oil_scandal",
+   "source": "Wikipedia summary",
+   "quote": "American Express settled on behalf of its subsidiary by offering $60 million to the claimants. American Express stock dropped more than a third, reducing overall value by $80 million.",
+   "seen_via": "search-excerpt",
+   "note": "Useful consequence claim, but only secondary in this evidence set."
+  },
+  {
+   "id": "F16",
+   "fact": "A later secondary account says 51 financial institutions were left with bad loans or claims against nonexistent inventory, including Bank of America, Chase Manhattan Bank, and Bank Leumi.",
+   "status": "SECONDARY",
+   "source_url": "https://en.wikipedia.org/wiki/Salad_oil_scandal",
+   "source": "Wikipedia summary",
+   "quote": "Overall 51 financial institutions were left with bad loans or claims against nonexistent inventory, including Bank of America, Chase Manhattan Bank, and Bank Leumi.",
+   "seen_via": "search-excerpt",
+   "note": "Only secondary support provided here."
+  },
+  {
+   "id": "F17",
+   "fact": "Later secondary summaries describe the tank-farm deception as using water-filled tanks, hidden compartments, and repeated movement of the same oil from tank to tank so it could be counted multiple times.",
+   "status": "SECONDARY",
+   "source_url": "https://en.wikipedia.org/wiki/Salad_oil_scandal",
+   "source": "Wikipedia summary",
+   "quote": "Allied fooled American Express's warehouse inspectors by building hidden compartments in tanks to reduce the oil needed to fill them. Other times, the same oil would be moved from one tank to the next so the same oil would be counted multiple times, and the tanks were otherwise filled with water.",
+   "seen_via": "search-excerpt",
+   "note": "This is the clearest mechanism statement in the set, but it is only secondary here; treat as color until primary or contemporaneous support is added."
+  },
+  {
+   "id": "F18",
+   "fact": "Later secondary summaries say American Express took control of an Allied storage facility so banks could regard the inventory as under third-party control, but retained the existing staff who remained close to DeAngelis.",
+   "status": "SECONDARY",
+   "source_url": "https://en.wikipedia.org/wiki/Salad_oil_scandal",
+   "source": "Wikipedia summary",
+   "quote": "To provide this service for Allied, the American Express Warehouse company took control of an Allied storage facility so the inventory could be under third-party control as required by the banks. However, American Express kept the existing staff who maintained close ties to De Angelis.",
+   "seen_via": "search-excerpt",
+   "note": "Plausible and relevant to control failure, but only secondary in this record."
+  },
+  {
+   "id": "F19",
+   "fact": "A later secondary source says DeAngelis eventually moved from deceiving auditors to forging warehouse receipts directly.",
+   "status": "SECONDARY",
+   "source_url": "https://en.wikipedia.org/wiki/Salad_oil_scandal",
+   "source": "Wikipedia summary",
+   "quote": "Later, De Angelis even skipped attempts to deceive auditors and resorted to forging warehouse receipts directly.",
+   "seen_via": "search-excerpt",
+   "note": "Only secondary support here."
+  },
+  {
+   "id": "F20",
+   "fact": "Anthony DeAngelis carried out the 1963 salad oil swindle.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "the indictment by a Federal grand jury in Newark of Anthony DeAngelis, president of the bankrupt Allied Crude Oil Refining Corporation of Bayonne, N. J.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q1"
+  },
+  {
+   "id": "F21",
+   "fact": "DeAngelis's company was Allied Crude Oil Refining Corporation, which was central to the scandal.",
+   "status": "SECONDARY",
+   "source_url": "https://history.whitecase.com/chapter-4-in-the-courtroom",
+   "source": "Chapter 4: In the Courtroom",
+   "quote": "Anthony \"Tino\" De Angelis, whose company, Allied Crude Vegetable Oil Refining Corporation, purchased and refined cottonseed and soybean oil",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q1"
+  },
+  {
+   "id": "F22",
+   "fact": "American Express's warehouse-receipts subsidiary was fooled by the swindle.",
+   "status": "SECONDARY",
+   "source_url": "https://history.whitecase.com/chapter-4-in-the-courtroom",
+   "source": "Chapter 4: In the Courtroom",
+   "quote": "He retained American Express Field Warehousing Corporation, a subsidiary of American Express Company, to issue warehouse receipts certifying the existence of the oil.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q1"
+  },
+  {
+   "id": "F23",
+   "fact": "Ira Haupt & Co. was brought down by the scandal.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "In rapid‐fire fashion, one prominent brokerage house went into liquidation and a second was absorbed by another concern.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q1"
+  },
+  {
+   "id": "F24",
+   "fact": "Ira Haupt & Co. was the brokerage firm that filed for bankruptcy after Allied's collapse.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/378/1076/2125119/",
+   "source": "Seligson v. New York Produce Exchange, 378 F. Supp. 1076 (S.D.N.Y. 1974) :: Justia",
+   "quote": "On March 23, 1964, an involuntary petition in bankruptcy was filed against Haupt.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q1"
+  },
+  {
+   "id": "F25",
+   "fact": "In the Allied/Amexco scandal, there were \"$136,000,000 in valid and forged warehouse receipts\" in circulation.",
+   "status": "PRIMARY",
+   "source_url": "https://www.courtlistener.com/opinion/6320258/heimann-v-american-express-co/",
+   "source": "Heimann v. American Express Co., New York Supreme Court, 1967",
+   "quote": "\"The settlements arose out of the fraudulent disappearance of oil for which $136,000,000 in valid and forged warehouse receipts were in circulation\"",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q2"
+  },
+  {
+   "id": "F26",
+   "fact": "When the fraud was discovered, \"the relatively small quantity of oil that remained in the warehouse tanks\" sold for \"$6,000,000\".",
+   "status": "PRIMARY",
+   "source_url": "https://www.courtlistener.com/opinion/6320258/heimann-v-american-express-co/",
+   "source": "Heimann v. American Express Co., New York Supreme Court, 1967",
+   "quote": "\"the relatively small quantity of oil that remained in the warehouse tanks after the discovery of the fraud realized $6,000,000.\"",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q2"
+  },
+  {
+   "id": "F27",
+   "fact": "A later New York Times report said the subsidiaries were charged with issuing about \"$82 million in warehouse receipts\" on oil \"valued at not more than $4 million,\" and that \"$39-million in warehouse receipts had been forged.\"",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1972/06/07/archives/settlements-set-in-saladoil-suits-payments-of-750000-to-american.html",
+   "source": "SETTLEMENTS SET IN SALAD‐OIL SUITS",
+   "quote": "\"some $82million in warehouse receipts for edible oils were issued by the subsidiaries on stored oil, valued at not more than $4million and that some $39-million in warehouse receipts had been forged.\"",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q2"
+  },
+  {
+   "id": "F28",
+   "fact": "A contemporaneous New York Times account said \"One estimate put the potential total losses at $100 million or more.\"",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "\"One estimate put the potential total losses at $100 million or more.\"",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q2"
+  },
+  {
+   "id": "F29",
+   "fact": "Allied used warehouse receipts for oil supposedly in storage as collateral to finance its operations from banks and brokers.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "Allied Crude used warehouse receipts for oil supposedly in storage as collateral to help finance its mammoth market operations. It borrowed money from banks and various brokers on the basis of these receipts.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q3"
+  },
+  {
+   "id": "F30",
+   "fact": "The Bayonne tanks were interconnected, making it possible to move oil between tanks and obscure shortages.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/304/917/1867870/",
+   "source": "In Re Ira Haupt & Company, 304 F. Supp. 917 (S.D.N.Y. 1969) :: Justia",
+   "quote": "These tanks were all interconnected by a maze of pipes. It appears that it was possible to siphon off oil from one of these interconnected tanks to the other.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q3"
+  },
+  {
+   "id": "F31",
+   "fact": "American Express's warehouse custodian said he had no system for checking inventories against physical movements of food oils.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/07/14/archives/foodoil-checking-described-as-weak.html",
+   "source": "Food‐Oil Checking Described as Weak - The New York Times",
+   "quote": "conceded yesterday that he had no system for checking his inventories against physical movements of food oils.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q3"
+  },
+  {
+   "id": "F32",
+   "fact": "The warehouse custodian took weekly inventories of the oil tanks at Bayonne, usually on Fridays, which could be used to match paper receipts rather than continuous physical monitoring.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/07/14/archives/foodoil-checking-described-as-weak.html",
+   "source": "Food‐Oil Checking Described as Weak - The New York Times",
+   "quote": "Mr. McLarney described how le would take weekly inventories of the oil tanks at Bayonne. He said the inventories were usually made on Fridays or",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q3"
+  },
+  {
+   "id": "F33",
+   "fact": "The scheme relied on warehouse receipts that purported to show oil stored in the Bayonne tanks, and forged receipts were taken from Bayonne to New York.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "The forged receipts purported to show that Allied Crude had stored 400 million pounds of soybean oil in tanks at Bayonne. ... The forged receipts assertedly were taken from Bayonne to New York, the indictment said.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q3"
+  },
+  {
+   "id": "F34",
+   "fact": "After the bankruptcy, investigators found some warehouse receipts represented commodities far in excess of the actual oil stored in the tanks at Bayonne.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/304/917/1867870/",
+   "source": "In Re Ira Haupt & Company, 304 F. Supp. 917 (S.D.N.Y. 1969) :: Justia",
+   "quote": "it was discovered that a number of warehouse receipts issued or purportedly issued by Limited and Field relating to Allied's account were issued for commodities far in excess of the actual commodities stored in the tanks at Bayonne.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q3"
+  },
+  {
+   "id": "F35",
+   "fact": "Allied Crude used warehouse receipts for oil supposedly in storage as collateral to help finance its operations.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "Allied Crude used warehouse receipts for oil supposedly in storage as collateral to help finance its mammoth market operations.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F36",
+   "fact": "Banks and brokers lent money on the strength of those warehouse receipts.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "It borrowed money from banks and various brokers on the basis of these receipts.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F37",
+   "fact": "The oil scandal spread through American Express Warehousing's role as field warehouser for Allied-Crude Vegetable Oil Refining Corporation.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/07/14/archives/foodoil-checking-described-as-weak.html",
+   "source": "Food-Oil Checking Described as Weak - The New York Times",
+   "quote": "American Express Warehousing acted as field warehouser for the Allied -Crude Vegetable Oil Refining Corporation, headed by De Angelis.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F38",
+   "fact": "The control of the futures market became extreme because Allied bought about 90% of the cottonseed oil futures traded on the Exchange by November 14, 1963.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/378/1076/2125119/",
+   "source": "Seligson v. New York Produce Exchange, 378 F. Supp. 1076 (S.D.N.Y. 1974)",
+   "quote": "By November 14, 1963, Allied was the buyer in approximately 90% of the futures contracts traded on the Exchange.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F39",
+   "fact": "The exchange's records show Allied had 10,273 futures contracts, with 8,043 held for it by Haupt.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/378/1076/2125119/",
+   "source": "Seligson v. New York Produce Exchange, 378 F. Supp. 1076 (S.D.N.Y. 1974)",
+   "quote": "Also disclosed was the fact that of the 10,273 futures contracts in which Allied was the buyer, 8,043 were held for it by Haupt.",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F40",
+   "fact": "When Allied could not meet margin calls, Haupt could not meet its own margin requirements as prices fell.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/378/1076/2125119/",
+   "source": "Seligson v. New York Produce Exchange, 378 F. Supp. 1076 (S.D.N.Y. 1974)",
+   "quote": "During that period Haupt was called upon by the Clearing Association to put up variation margin, and in turn Haupt called upon Allied for reimbursement. By November 19, Allied was unable to respond to Haupt's margin calls",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q4"
+  },
+  {
+   "id": "F41",
+   "fact": "American Express’s warehousing subsidiaries were implicated in the scandal because they had issued “some $82 million in warehouse receipts for edible oils.”",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1972/06/07/archives/settlements-set-in-saladoil-suits-payments-of-750000-to-american.html",
+   "source": "SETTLEMENTS SET IN SALAD‐OIL SUITS",
+   "quote": "“The American Express Company was involved through its warehousing subsidiaries—American Warehousing, Ltd., and the American Express Field Warehousing Corporation. It was charged that some $82million in warehouse receipts for edible oils were issued by the subsidiaries”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  },
+  {
+   "id": "F42",
+   "fact": "A 1972 settlement ended part of the American Express litigation with a payment of $750,000.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1972/06/07/archives/settlements-set-in-saladoil-suits-payments-of-750000-to-american.html",
+   "source": "SETTLEMENTS SET IN SALAD‐OIL SUITS",
+   "quote": "“Justice Jacob Markowitz confirmed yesterday a referee's report on the settlements of two suits brought as a result of the famous 1963 salad‐oil scandal.” ... “payments of 750,000 to american”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  },
+  {
+   "id": "F43",
+   "fact": "The brokerage firm Ira Haupt & Co. went into liquidation after the scandal.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "“In its wake it left the old‐line brokerage house of Ira Haupt & Co. in liquidation.”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  },
+  {
+   "id": "F44",
+   "fact": "Ira Haupt & Co. was suspended by the New York Stock Exchange on November 20, 1963.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "“Both Ira Haupt and Williston & Beane were suspended by the New York Stock Exchange on Nov. 20”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  },
+  {
+   "id": "F45",
+   "fact": "The exchange said the brokerages violated its net capital rule, which limited liabilities to 20 times net capital.",
+   "status": "PRESS",
+   "source_url": "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil-a-100-million-mystery.html",
+   "source": "The Vanishing Salad Oil: A $100 Million Mystery",
+   "quote": "“after these brokerage houses violated the exchange's net capital rule. This requirement rigidly holds that at all times a firm's liabilities may not exceed 20 times its net capital.”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  },
+  {
+   "id": "F46",
+   "fact": "After the collapse, the New York Stock Exchange and creditor banks arranged a fund to pay customers and defer bank claims.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/304/917/1867870/",
+   "source": "In Re Ira Haupt & Company, 304 F. Supp. 917 (S.D.N.Y. 1969) :: Justia",
+   "quote": "“the New York Stock Exchange and Haupt's creditor banks entered into an agreement whereby the Exchange would advance a fund to pay Haupt's approximately 20 thousand customers and the banks would defer their claims against Haupt”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  },
+  {
+   "id": "F47",
+   "fact": "The court described Haupt’s capital deficiency at the time as about $20 million.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/304/917/1867870/",
+   "source": "In Re Ira Haupt & Company, 304 F. Supp. 917 (S.D.N.Y. 1969) :: Justia",
+   "quote": "“the extent of Haupt's capital deficiencies at that time was in the neighborhood of $20,000,000.”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  },
+  {
+   "id": "F48",
+   "fact": "The scandal led to regulatory concern about market concentration and disorderly liquidation because Allied held about 90% of the cottonseed oil futures market by November 14, 1963.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/378/1076/2125119/",
+   "source": "Seligson v. New York Produce Exchange, 378 F. Supp. 1076 (S.D.N.Y. 1974) :: Justia",
+   "quote": "“By November 14, 1963, Allied was the buyer in approximately 90% of the futures contracts traded on the Exchange.”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  },
+  {
+   "id": "F49",
+   "fact": "The court explained why that concentration mattered for risk controls and market stability: it reduced liquidity, lessened price stability, and threatened an orderly market.",
+   "status": "PRIMARY",
+   "source_url": "https://law.justia.com/cases/federal/district-courts/FSupp/378/1076/2125119/",
+   "source": "Seligson v. New York Produce Exchange, 378 F. Supp. 1076 (S.D.N.Y. 1974) :: Justia",
+   "quote": "“A concentration in the long interest like that achieved by Allied is fraught with potential danger to the market, inasmuch as it reduces liquidity, lessens price stability, heightens the risk of a disorderly liquidation of contracts ... and in general threatens the maintenance of an orderly market.”",
+   "seen_via": "search-excerpt",
+   "note": "added for topic question Q5"
+  }
+ ],
+ "do_not_say": [
+  "Do not say the mechanics of the seawater fraud are proven by primary documents in this evidence set; the seawater/hidden-compartment/tank-to-tank method appears here only in secondary summaries.",
+  "Do not say exact rescue-fund amounts, NYSE customer-protection payments, or that this scandal directly created SIPC; no primary or contemporaneous sources for those claims were provided here.",
+  "Do not say American Express definitively lost a specific amount, paid a specific settlement, or that its warehousing subsidiary had exact bankruptcy assets and claims unless you label those figures as secondary-only.",
+  "Do not say Allied's posted collateral and actual stock were definitively 900,000 versus 55,000 short tons without stronger sourcing than the secondary summary in this set.",
+  "Do not say which firm was 'ultimately brought down' in a formal causal sense beyond supported reporting that Ira Haupt had major Allied exposure; no primary failure order or court finding was provided here.",
+  "Do not present the government allegations about staffing storage companies with DeAngelis allies as already adjudicated fact; the cited contemporaneous wording says the government was 'intent on proving' it."
+ ],
+ "conflicts": [
+  "Inventory scale is described in different ways: contemporaneous reporting says receipts purported to show 400 million pounds of soybean oil in Bayonne, while another contemporaneous account says 'hundreds of millions of pounds' of soybean and cottonseed oil in more than 100 tanks, and a later secondary summary gives 900,000 short tons posted as collateral. Safe wording: forged or suspect warehouse receipts represented enormous Bayonne oil holdings far beyond the oil actually on hand.",
+  "Loss figures for American Express and related claims appear only in secondary sources in this set ($210 million in claims, $60 million settlement, $80 million market-value drop). Safe wording: the scandal exposed American Express to very large claims and a sharp stock-market reaction, but exact figures here need primary or contemporaneous confirmation.",
+  "Mechanics of the tank fraud are richly described only by secondary summaries (water-filled tanks, hidden compartments, repeated counting of the same oil). Safe wording: later accounts say the tank farm used water and deceptive tank/inspection practices to make small amounts of oil appear much larger; this specific mechanism is not primary-sourced in the present record."
+ ]
+}

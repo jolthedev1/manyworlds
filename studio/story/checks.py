@@ -29,6 +29,13 @@ Checks (thresholds are initial values, to be calibrated on real retention curves
   lint         the house lint (banned phrases and patterns are hard; rhythm is advice)
   form         runtime within the format band; no digits in the voice-over; display twin aligned
   facts        known fact ids only, no banned facts, no forbidden wording, every figure cites a fact
+  repetition   (studio.story.shape) no non-name phrase of 3+ words, weekday or spoken figure said more than 3
+               times: the one story-shape rule that may veto (13 of 13 decisive judged/gold pairs agree)
+  shape        (studio.story.shape, advice) the salad-oil critique's rules: the cold-open checklist, the starkest
+               contrast and the visual mechanism in the first ~150 words, teases paid within ~300 words, no recap
+               before 70%, at most 2 new figures a paragraph, one value per quantity, distinct labels for
+               look-alike entities, an ending on the opening's person and image, people (not institutions) as the
+               sentences' subjects
 """
 
 from __future__ import annotations
@@ -725,6 +732,21 @@ def check_facts(s: DirectedScriptV4, arch, cfg: CheckConfig, R: Report, facts: F
     R.metrics["facts"] = {"uncited_figures_or_quotes": uncited}
 
 
+def check_shape(s: DirectedScriptV4, arch: Architecture | None, cfg: CheckConfig, R: Report, facts: FactSheet | None) -> None:
+    """The story-shape rules (studio.story.shape). Only those whose agreement with the judges was measured high
+    enough (shape.VETO) are hard; the rest are advice, routed to the author as SHOULD notes."""
+    from . import shape as SH
+    R.ran.append("repetition")
+    R.ran.append("shape")
+    text = "\n\n".join(" ".join(x.vo for x in p) for p in s.paragraphs())
+    found = SH.check(text, **SH.inputs(arch, facts))
+    found.sort(key=lambda f: SH.RANK.get(f.rule, 99))  # most predictive of the judges first: the notes are capped
+    for f in found:
+        veto = f.rule in SH.VETO
+        R.problems.append(Problem("repetition" if veto else "shape", f.line(), hard=veto))
+    R.metrics["shape"] = {"cold_open": SH.cold_open(text)[0], **{r: sum(f.rule == r for f in found) for r in SH.ALL}}
+
+
 ALL = (check_loops, check_causality, check_plants, check_embargo, check_promise, check_specificity, check_numbers,
        check_protagonist, check_scenes, check_honesty, check_narration, check_template, check_visual, check_lint,
        check_form)
@@ -737,4 +759,5 @@ def run_all(s: DirectedScriptV4, arch: Architecture | None, facts: FactSheet | N
     for fn in ALL:
         fn(s, arch, cfg, R)
     check_facts(s, arch, cfg, R, facts)
+    check_shape(s, arch, cfg, R, facts)
     return R

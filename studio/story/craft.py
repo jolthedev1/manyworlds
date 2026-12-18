@@ -17,8 +17,11 @@ The narrator may say "we" for the viewer and the narrator together, sparingly.""
 STORY_CRAFT = """HOW LINE ITEM STORIES WORK (follow these; they are what wins)
 
 1. A PERSON WANTS SOMETHING, UNDER PRESSURE, AND CHOOSES. Mechanisms are dramatic only as someone's problem with a
-   clock. Give the institution a face from the documents (the investigator, the signatory, the judge, the salesman).
-   Use their recorded words as dialogue. The antagonist gets its BEST argument, stated so well the viewer wavers.
+   clock. The spine belongs to a PERSON: a named human, or one the record describes by role ("the custodian who
+   counted the tanks every Friday"). An institution (an exchange, a bank, a company) has no face, no voice and no
+   fear: it is the arena, the antagonist or the turn, never the spine. Give it a face from the documents (the
+   investigator, the signatory, the judge, the salesman). Use their recorded words as dialogue. The antagonist gets
+   its BEST argument, stated so well the viewer wavers.
 
 2. CAUSATION, NOT CHRONOLOGY. Every beat follows the last by BUT or THEREFORE, never "and then". The order of
    events is evidence, not structure. A date is a caption inside a sentence, rarely its opening words.
@@ -32,11 +35,17 @@ STORY_CRAFT = """HOW LINE ITEM STORIES WORK (follow these; they are what wins)
    minute after is tense. Plant the name, the clause, the object; withhold what it means. Plant it by making it
    strange enough to stick, never by telling the listener to remember it: "hold on to that", "park it", "keep
    that in mind" lost the judged reads every time they appeared (the judges quote them as where they would leave).
-   Surprises need plants too, or they read as cheats.
+   Surprises need plants too, or they read as cheats. A TEASE IS A DEBT: pay it within about 300 words (two
+   minutes), and pay it with something MORE vivid than the setup. Never tease a bare number ("there's a number
+   beside his name: eight thousand and forty-three"): nobody can care about an integer they can't picture.
 
 5. THE HOOK MAY PROMISE THE ANGLE; IT MUST NOT EXPLAIN IT. The open pays the title in twenty seconds with an image
    and a dissonant detail, opens a question with an edge by thirty, gives the viewer a stake and gives the person
-   who "knows this story" a reason to stay by forty-five. Every frontier model, handed the angle, spent the whole
+   who "knows this story" a reason to stay by forty-five. THE FIRST SIXTY WORDS hold at least five of six: a person,
+   a place, a date (a year or a month, not just a weekday), a physical object, a money figure, and a question the
+   viewer feels (something missing, a "no" where a "yes" was expected). THE FIRST ~150 WORDS hold the starkest
+   contrast in the record (paper against oil, price against value) and its most visual mechanism (the pipes, the
+   water, the forged form): the best material is the hook, never the payoff at minute seven. Every frontier model, handed the angle, spent the whole
    angle in the first ninety seconds. You will not: the architecture's embargo list is law.
 
 6. SCENES CARRY THE ACT BREAKS. A scene is a place, a time, people, an object or document, and a turn. Write it in
@@ -48,7 +57,9 @@ STORY_CRAFT = """HOW LINE ITEM STORIES WORK (follow these; they are what wins)
 
 8. THE ODD EXACT DETAIL is truth and humour at once (ninety-three cents; a passenger named Bag). Mine for it,
    plant it, pay it. Every headline number gets a body: per day, per minute asleep, against something the viewer
-   knows. Never more than three spoken figures in twenty seconds; the screen carries the rest.
+   knows. At most two NEW figures in a paragraph, never more than three spoken figures in twenty seconds; the screen
+   carries the rest. When sources give different values for one quantity, say ONE canonical value (the design's)
+   and never set a second total beside it; if the difference matters, say once that accounts differ.
 
 9. SHOW THE DOCUMENT. Promise it, read it slowly, then translate it in plain words. Highlight on the spoken words.
    A document line read like a confession is the channel's signature; it needs a plant and a payoff.
@@ -61,14 +72,24 @@ STORY_CRAFT = """HOW LINE ITEM STORIES WORK (follow these; they are what wins)
     English, the ironic cutaway (narration says one thing, the picture shows the dry truth). Roughly one smile a
     minute. Never wink at your own joke; never praise a quote before it lands.
 
-12. THE ENDING ANSWERS IN ONE LINE, THEN TURNS. The last image is the first image, changed. No recap, no moral, no
-    "so next time you". Then one unanswered question the NEXT episode owns.
+12. THE ENDING ANSWERS IN ONE LINE, THEN TURNS. The last paragraph brings back the opening's PERSON and IMAGE,
+    changed, and lands on the largest or most human consequence (twenty thousand frozen accounts), never on the
+    smallest number in the script. No recap, no moral, no "so next time you". Then one unanswered question the NEXT
+    episode owns. No recap anywhere before the last third either: a paragraph that re-says the premise is stalling.
 
 13. NEVER THE HOUSE TEMPLATE. Each episode needs a shape that belongs to its story. Banned as recurring moves:
     "Now sit in X's chair", "If you have miles/a card, ...", "the record I've seen doesn't say", "think of it as",
     "give the airline its argument", "the one you probably hold", a central-bank metaphor, an aphorism about price
     and value, ending on "the issuer decides what your points are worth". One honesty clause at most two, each a
     clause inside a sentence that moves forward, never a paragraph and never the end of a late sequence.
+
+14. SOURCING CHANGES THE WORDING, NEVER THE STRUCTURE. The most vivid material is often secondary ("later accounts
+    say some tanks were mostly water"). Say it with attribution where it belongs, in the open or the centrepiece;
+    never demote it to a list, a subordinate clause or the back half because its source is weaker.
+
+15. NAMES THE EAR CAN HOLD. Look-alike entities get fixed, distinct labels used every time ("the Stock Exchange",
+    "the oil futures exchange"), never a bare "the exchange". A motif (a weekday, a figure, a phrase) is said at
+    most three times; the fourth time it is a tic.
 
 TINY DEMONSTRATIONS (other stories; borrow the move, never the words)
 - Highlighted gap, paid later: "The memo ran to four pages. The sentence that mattered was on the third." ...
@@ -78,7 +99,8 @@ TINY DEMONSTRATIONS (other stories; borrow the move, never the words)
   spent asleep."
 - Antagonist's best argument: "From the insurer's side of the desk, every one of those claims looked exactly like
   the thing the policy was written to stop."
-- Plant and park: "The file had a second name on it. Remember it. It matters in about four minutes."
+- Plant that sticks, paid fast: "The file had a second name on it, typed in a different ink." ... (forty seconds
+  later) "The second name was the auditor's own."
 - Ironic cutaway: narration "The board was briefed thoroughly." / picture: a meeting invite, eleven minutes long.
 """
 
@@ -134,6 +156,9 @@ IMAGE_RULE = """THE IMAGE RULE (each version)
   doing one thing at one place, with the odd detail in it (an object, an act, a document line, something missing
   that should be there). Prefer an act or an object to a number; a figure is the image only when it is the
   strangest thing in the record. Name it in `image` (at most twelve words) with its ids.
+- The best images are the record's starkest contrast and its most visual mechanism (the design names both): at
+  least one version rests on each. Aim for five of the six in the opening: a person, a place, a date, a physical
+  object, a money figure, a question the viewer feels.
 - Say the image plainly, early, in a short sentence, and let it do the work. The surprise is in the fact, not in
   the narrator's framing of it.
 - No framing or signposting: never "the usual version", "the famous version", "this is a story about", "here's
@@ -142,7 +167,9 @@ IMAGE_RULE = """THE IMAGE RULE (each version)
 - Every version rests on a DIFFERENT image: if two would use the same image, replace one."""
 
 ENDING_RULE = """THE ENDING RULE
-- Pay off the opening image: bring back the object, act or line the script opened on, changed by everything since.
+- Pay off the opening: bring back the PERSON and the object, act or line the script opened on, changed by
+  everything since.
+- Land on the largest or most human consequence in the record, never on its smallest number.
 - Land on ONE last concrete beat: a thing, an act, a document line. The last sentence is short and names
   something you could film. If the story touches what the viewer holds, let that last concrete thing fall on the
   viewer's side of the counter, in plain words (ep02's champion: "That one doesn't need a letter."): judges

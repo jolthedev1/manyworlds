@@ -40,6 +40,7 @@ from . import directed as D
 from . import exemplars as EX
 from . import harm as H
 from . import judging as J
+from . import shape as SH
 from . import tableread as TR
 from . import writing as W
 from . import textkit as K
@@ -411,6 +412,16 @@ class StoryEngine:
             else:
                 self.note(f"no hook keeps the packaging contract ({cands[0].meta['contract']}); all {len(cands)} "
                           "compete and the cold opens are held to it")
+        # the cold-open checklist (a person, a place, a date, an object, a money figure, a question in the first
+        # 60 words; studio.story.shape): hooks with 5+ of 6 compete, unless fewer than two have it
+        scores = {c.id: W.cold_open_score(c.text)[0] for c in cands}
+        keep = W.keep_cold_opens(scores)
+        for c in cands:
+            c.meta["cold_open"] = scores[c.id]
+            if c.id not in keep:
+                self.note(f"hook {c.id} dropped: cold open checklist {scores[c.id]}/6 "
+                          f"(missing {', '.join(W.cold_open_score(c.text)[1])})")
+        cands = [c for c in cands if c.id in keep] or cands
         ranking = self.tourney("hooks", "moments", cands, CR.HOOK_CRITERION.format(title=self.x.title))
         by = {c.id: c for c in cands}
         # the cold opens are built on the best hooks on DIFFERENT images (v4.6 expanded two O'Hare datelines)
@@ -539,7 +550,8 @@ class StoryEngine:
                 if not text:
                     continue
                 pr = [x for x in W.hook_problems(text, self.arch, self.fs) if x != "too long"] if where == "open" else \
-                    W.ending_problems(text, image, self.x.protagonist) + \
+                    W.ending_problems(text, image, self.x.protagonist, person=SH.opening_person(SH.Script(opening), SH.inputs(self.arch)["people"]),
+                                      values=SH.said_values(self.said(s))) + \
                     [x for x in W.hook_problems(text, self.arch, self.fs) if x.startswith(("digits", "fact rule", "signature"))]
                 if len(text.split()) > (90 if where == "open" else 150):
                     pr.append("too long")
@@ -549,6 +561,13 @@ class StoryEngine:
                     rest = " ".join(" ".join(x.vo for x in p) for p in ps[1:3])
                     before = set(self.contract_problems(inc_text + " " + rest))
                     pr += [x for x in self.contract_problems(text + " " + rest) if x not in before]
+                if where == "open":
+                    # the cold-open checklist: a version that scores below 5 of 6 AND below the opening as it stands
+                    # is dropped (the salad-oil open pass swapped in a Friday inventory with no money and no year)
+                    nxt = " ".join(" ".join(x.vo for x in p) for p in ps[1:2])
+                    new_sc = W.cold_open_score(text + " " + nxt)[0]
+                    if new_sc < min(5, W.cold_open_score(inc_text + " " + nxt)[0]):
+                        pr.append(f"cold open checklist {new_sc}/6, below the opening as it stands")
                 img = W.image_key(c.image, text)
                 if any(W.same_image(img, o.meta["image"]) for o in cands[1:]):
                     pr.append("same image as another version")
@@ -750,7 +769,10 @@ class StoryEngine:
         proxy = [x for x, pr in zip(hard, rep.hard) if pr.check in PROXY_CHECKS]
         # the flywheel's mined rules (78% held-out agreement with the judges) lead the SHOULD notes; the old proxy
         # checks (37% on judged pairs, anti-correlated) follow, so the notes limit cuts them first
-        n = AU.Notes(must=[x for x in hard if x not in proxy] + [AU.SPOKEN], should=flywheel_notes(self.said(s), 4) + proxy[:6])
+        # then the story-shape advice (studio.story.shape: measured on the judged pairs, most predictive first),
+        # then the old proxy checks
+        n = AU.Notes(must=[x for x in hard if x not in proxy] + [AU.SPOKEN],
+                     should=flywheel_notes(self.said(s), 4) + shape_notes(rep) + proxy[:6])
         try:
             au = self.ck.step(f"19_{self.akey()}audit_p{p}_{self.tag(self.said(s))}", W.Audit, lambda: W.audit(
                 self.client, self.roles["auditor"], self.fs, s, agent=f"critic.audit.p{p}", max_hedges=self.cfg.max_hedges))
@@ -817,7 +839,7 @@ class StoryEngine:
         unlock = bool(n) and lost / n >= 0.75
         notes = AU.Notes(listener=AU.consensus_notes(fg) + AU.notes_from_judge(fg)[0],
                          must=[p.line() for p in rep.hard if p.check not in PROXY_CHECKS] + [AU.SPOKEN],
-                         should=flywheel_notes(self.said(s), 4), keep=AU.notes_from_judge(fg)[1])
+                         should=flywheel_notes(self.said(s), 4) + shape_notes(rep), keep=AU.notes_from_judge(fg)[1])
         if unlock:
             notes.must.insert(0, f"HOOK: the judges preferred the champion's opening in {lost} of {n} reads. Rewrite "
                                  "the first paragraph: open on the single most surprising concrete fact, in a scene, "
@@ -1047,6 +1069,11 @@ def send_back_notes(x: StoryInputs) -> list[str]:
         tail = x.brief.split("EDITOR NOTES", 1)[1].split("\n", 1)[1] if "\n" in x.brief.split("EDITOR NOTES", 1)[1] else ""
         out += [ln.strip()[2:].strip() for ln in tail.splitlines() if ln.strip().startswith("- ")]
     return list(dict.fromkeys(n for n in out if n))
+
+
+def shape_notes(rep: C.Report, limit: int = 6) -> list[str]:
+    """The story-shape advice (checks.check_shape) as SHOULD notes, in the order check_shape ranked them."""
+    return [f"SHAPE {p.msg}" for p in rep.problems if p.check == "shape"][:limit]
 
 
 def flywheel_notes(text: str, limit: int = 4) -> list[str]:

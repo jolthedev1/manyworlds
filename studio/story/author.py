@@ -33,11 +33,30 @@ REVISION_CRAFT = """HOW YOU REVISE (a full pass over the whole script, in your o
 - A fact problem is fixed by CUTTING the claim or by saying only what the record shows. Never by adding
   "reportedly", "by his account", "allegedly" or "it is said": attribution belongs on screen, not in the voice.
 - Every question still opens, re-arms and closes on time; every plant still says its anchor word and still pays.
+- SHAPE notes are the story-shape checks (studio.story.shape): treat a cold open, an ending, a late contrast or an
+  unpaid tease as a structural note (move material, don't patch a sentence); a recap is cut, not reworded.
 - Do not grow the script: a revision is usually shorter. Stay inside the word range.
 - The first paragraph (the locked hook) stays exactly as it is.
 - Then read the whole thing aloud in your head once more, for flow: no sentence may lean on a line you removed."""
 
 AUTHOR_SYSTEM = WRITER_SYSTEM + "\n\n" + REVISION_CRAFT
+
+# The salad-oil critique's systemic rules (docs/audit/critiques/salad_oil_v1.md), as the author reads them. Code
+# checks every one (studio.story.shape); only the repetition cap vetoes a pass, the rest come back as SHOULD notes.
+SHAPE_RULES = """THE STORY'S SHAPE (code checks each one on your script)
+- First 60 words: at least five of a person, a place, a date (a year or month), a physical object, a money
+  figure, a question the viewer feels.
+- First ~150 words: the design's contrast (both figures) and its mechanism, said plainly. The best material is
+  the hook. A secondary account is said with attribution ("later accounts say"), never moved to a list or the end.
+- People are the subjects of your sentences; institutions are where it happens.
+- Every tease is paid within about 300 words, with something more vivid than the setup; never tease a bare number.
+- No recap or restated premise before the last third.
+- No phrase of three or more words, no weekday, no figure said more than three times (THIS ONE VETOES A PASS).
+- At most two new figures in a paragraph; one canonical value per quantity (the design's), never two totals side
+  by side.
+- Look-alike entities keep the design's fixed labels every time; never a bare "the exchange".
+- The last paragraph brings back the opening's person and image and lands on the largest or most human
+  consequence, never on the smallest number."""
 
 
 @dataclass
@@ -123,6 +142,7 @@ def brief(arch: Architecture, mom: Moments, *, title: str, protagonist: str, wor
         "every sixty seconds; never twenty seconds with no question open, never more than four questions active at "
         "once; every plant says its anchor word; no sentence repeated"
         + ("; the hook paragraph exactly as given." if hook_locked else "."),
+        SHAPE_RULES,
     ]
     return "\n\n".join(p for p in parts if p)
 

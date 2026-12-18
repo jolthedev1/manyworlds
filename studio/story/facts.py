@@ -37,6 +37,7 @@ class Fact:
     verified: str = ""  # fact-check status, when a check exists
     note: str = ""
     source: str = ""
+    quote: str = ""  # the source's supporting words (names, counts and phrases the fact row paraphrases away)
 
     @property
     def effective(self) -> str:
@@ -60,6 +61,7 @@ class FactSheet:
     raw_verified: str = ""
     raw_fixes: str = ""
     market: str = ""
+    conflicts: list[str] = field(default_factory=list)  # where the research found sources disagreeing
 
     # ---- for prompts
 
@@ -68,12 +70,17 @@ class FactSheet:
         for f in self.facts.values():
             st = f.effective + (f" (research: {f.status})" if f.verified and f.verified != f.status else "")
             tail = f" NOTE: {f.note}" if f.note else ""
-            L.append(f"{f.id} [{st}] {f.text}{tail}")
+            q = " ".join(f.quote.split())
+            words = f' SOURCE WORDS: "{q[:260]}{"..." if len(q) > 260 else ""}"' if q else ""
+            L.append(f"{f.id} [{st}] {f.text}{words}{tail}")
         L += ["", "STATUS RULES", "- CONTRADICTED: use ONLY the corrected value in the note; the original wording is banned.",
               "- CONFLICT: use only the safe wording in the note.",
               "- SNIPPET-ONLY / UNVERIFIABLE-HERE / SECONDARY: may be spoken (attribute it), never shown on screen as a verbatim quote.",
               "- UNVERIFIED or DO NOT SAY: never use.", "", "DO-NOT-SAY LIST"]
         L += [f"- {d}" for d in self.do_not_say] or ["- (none)"]
+        if self.conflicts:
+            L += ["", "WHERE SOURCES DISAGREE (use one canonical value; say so once if it matters)"]
+            L += [f"- {c}" for c in self.conflicts]
         if self.rules:
             L += ["", "HARD FACT RULES (from the fact check; breaking one fails the script)"]
             L += [f"- {r.id}: {r.rule}" for r in self.rules]
@@ -122,7 +129,11 @@ def _cells(line: str) -> list[str]:
 
 def parse_facts_md(md: str) -> tuple[dict[str, Fact], list[str], str]:
     facts: dict[str, Fact] = {}
+    qcol = -1
     for line in md.splitlines():
+        if line.startswith("|") and not ROW.match(line) and re.search(r"(?i)supporting|quote", line):
+            hdr = [c.lower() for c in _cells(line)]
+            qcol = next((i for i, c in enumerate(hdr) if "supporting" in c or "quote" in c), -1)
         m = ROW.match(line)
         if not m:
             continue
@@ -136,14 +147,21 @@ def parse_facts_md(md: str) -> tuple[dict[str, Fact], list[str], str]:
         note = " ".join(re.findall(r"\*\*(Script wording|Do not say)[^*]*\*\*[:]?\s*([^|]*)", src) and
                         [x for pair in re.findall(r"\*\*((?:Script wording|Do not say)[^*]*)\*\*:?\s*([^|]*?)(?=\*\*|$)", src)
                          for x in pair] or [])
+        quote = cells[qcol] if 0 <= qcol < len(cells) else ""
         facts[fid] = Fact(id=fid, text=re.sub(r"\*\*", "", text), status=st, note=note.strip(),
-                          source=urls[0] if urls else "")
+                          source=urls[0] if urls else "", quote=quote)
     dns: list[str] = []
     sec = re.search(r"^##+\s*Do-not-say list\s*$(.*?)(?=^##\s|\Z)", md, re.S | re.M | re.I)
     if sec:
         dns = [re.sub(r"^\s*[-*]\s*", "", x).strip() for x in sec.group(1).splitlines() if x.strip().startswith(("-", "*"))]
     mk = re.search(r"^##+\s*Market[^\n]*$(.*?)(?=^##\s|\Z)", md, re.S | re.M | re.I)
     return facts, dns, (mk.group(1).strip()[:2500] if mk else "")
+
+
+def parse_conflicts_md(md: str) -> list[str]:
+    sec = re.search(r"^##+\s*Conflicts\s*$(.*?)(?=^##\s|\Z)", md, re.S | re.M | re.I)
+    return [re.sub(r"^\s*[-*]\s*", "", x).strip() for x in sec.group(1).splitlines()
+            if x.strip().startswith(("-", "*"))] if sec else []
 
 
 def parse_verified_md(md: str) -> dict[str, tuple[str, str]]:
@@ -178,12 +196,15 @@ def load(facts: Path | None = None, verified: Path | None = None, fixes: Path | 
             raw = json.loads(facts.read_text())
             for f in raw.get("facts", []):
                 fs.facts[f["id"]] = Fact(id=f["id"], text=f.get("fact", ""), status=f.get("status", "SECONDARY"),
-                                         note=f.get("note", ""), source=f.get("source_url", ""))
+                                         note=f.get("note", ""), source=f.get("source_url", ""),
+                                         quote=f.get("quote", "") or "")
             fs.do_not_say = list(raw.get("do_not_say", []))
+            fs.conflicts = [str(c) for c in raw.get("conflicts", []) or []]
             fs.raw_facts = json.dumps(raw)[:60000]
         else:
             md = facts.read_text()
             fs.facts, fs.do_not_say, fs.market = parse_facts_md(md)
+            fs.conflicts = parse_conflicts_md(md)
             fs.raw_facts = md
     if verified and verified.exists():
         fs.raw_verified = verified.read_text()
@@ -208,7 +229,8 @@ def from_dossier(dossier) -> FactSheet:
     for c in dossier.claims:
         st = "CONFLICT" if c.contested else "PRIMARY" if getattr(c, "verified", None) else \
             "PRESS" if c.supporting_quote else "SECONDARY"
-        fs.facts[c.id] = Fact(id=c.id, text=c.text, status=st, note=(c.supporting_quote or "")[:300])
+        fs.facts[c.id] = Fact(id=c.id, text=c.text, status=st, note=(c.supporting_quote or "")[:300],
+                              quote=c.supporting_quote or "")
     fs.raw_facts = dossier.summary
     return fs
 

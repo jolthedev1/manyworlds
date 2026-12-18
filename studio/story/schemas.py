@@ -216,6 +216,22 @@ class Architecture(BaseModel):
     ending_image: str = Field(description="the final image: the opening image, changed")
     series_hook: str = Field(description="one unanswered question the NEXT episode owns")
     target_words: int
+    # the story's shape (studio.story.shape; docs/STORY_ENGINE.md "Story shape"): checked in code against the open
+    person_note: str = Field("", description="only if the protagonist is NOT a person: why no person in the record "
+                                             "(named, or described by role, e.g. 'the custodian') can carry the spine")
+    contrast: str = Field("", description="the starkest contrast in the record, two money figures with fact ids "
+                                          "(e.g. '$136 million of receipts against $6 million of oil [F25, F26]'); "
+                                          "Q1 sets them side by side inside the first ~150 spoken words")
+    mechanism: str = Field("", description="the most visual mechanism in the record, with fact ids (a secondary "
+                                           "source is said with attribution, never demoted); shown in Q1, inside "
+                                           "the first ~150 spoken words")
+    mechanism_words: list[str] = Field(default_factory=list, description="2-4 lower-case words the narration says "
+                                                                         "when it shows the mechanism (e.g. 'pipes', 'water')")
+    canonical: list[str] = Field(default_factory=list, description="one line per quantity the sources disagree on: "
+                                                                   "the ONE value the script says (fact id), and the values it never says")
+    labels: list[str] = Field(default_factory=list, description="fixed labels for look-alike entities, one per line "
+                                                                "('New York Stock Exchange = the Stock Exchange; New York "
+                                                                "Produce Exchange = the oil futures exchange')")
 
     def protagonist(self) -> Character | None:
         return next((c for c in self.characters if c.role == "protagonist"), None)

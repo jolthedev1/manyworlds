@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import re
 
+from . import shape as SH
 from . import textkit as K
 from .craft import ARCHITECT_SYSTEM, ENTRIES
 from .facts import FactSheet
@@ -41,6 +42,8 @@ PROTAGONIST CHOSEN BY THE ANGLE STAGE: {protagonist or '(choose the person the r
 
 {fs.prompt_block()}
 
+{SH.brief_block(fs)}
+
 Method: let each perspective below ask the record three story questions (where is the scene? who said what? what
 is the strangest specific?), then answer them ONLY from the fact sheet:
 {persp}
@@ -49,6 +52,10 @@ Return the story material. Requirements:
 - at least 4 scenes, 3 voices, 6 details, 2 documents, every face on every side (name the institution's people if
   the sheet names them);
 - mine specifically for {protagonist or 'the protagonist'}: their scenes, their words, their details;
+- mine the PEOPLE: every named person and every person the record describes by role (the custodian, the
+  inspector, the clerk), with their own words and what they did; the supporting quotes ("SOURCE WORDS") often
+  name people the fact rows leave anonymous. If the chosen protagonist is an institution, find the person who
+  acts for it or against it;
 - strangest_detail: the single strangest TRUE detail in the record, with why it lands;
 - respect statuses: never build on an UNVERIFIED or contradicted wording; verbatim_ok only for exact quoted words."""
     return client.call(agent="material.mine", model=model, schema=StoryMaterial, system=MINER_SYSTEM, prompt=prompt,
@@ -107,7 +114,13 @@ def carry_through(stage: str, protagonist: str, *, fs: FactSheet | None = None, 
                        "to the angle stage or research the protagonist")
     if arch is not None:
         p = arch.protagonist()
-        if p is None or not any(t.lower() in (p.name + " " + " ".join(p.aliases)).lower() for t in name_terms(protagonist)):
+        same = p is not None and any(t.lower() in (p.name + " " + " ".join(p.aliases)).lower() for t in name_terms(protagonist))
+        # the angle named an institution: the design may give the spine to a person, if the institution stays in
+        # the cast (the salad-oil design kept "the New York Stock Exchange" as protagonist and lost the story)
+        kept = SH.institutional(protagonist) and p is not None and not SH.institutional(p.name) and any(
+            any(t.lower() in (c.name + " " + " ".join(c.aliases)).lower() for t in name_terms(protagonist))
+            for c in arch.characters)
+        if not same and not kept:
             out.append(f"{stage}: the design's protagonist is {p.name if p else 'nobody'}, not {protagonist}")
     if text:
         n = mentions(text, protagonist)
@@ -141,8 +154,10 @@ THUMBNAIL TEXT: {thumbnail or '(none)'}
 PROMISE: {promise or '(derive it from the title)'}
 SERIES / FORMAT: {series or 'flagship'}; {lo}-{hi} narrated words at {wpm} wpm (about {lo * 60 // wpm // 60}-{hi * 60 // wpm // 60 + 1} minutes); aim for {mid}.
 ANGLE BRIEF: {brief or '(none)'}
-PROTAGONIST (fixed by the angle stage; do not swap): {protagonist or '(choose from the record)'}
+PROTAGONIST: {protagonist_line(protagonist)}
 ENTRY-POINT CONSTRAINT: {ENTRIES[entry]}
+
+{SPINE_RULES}
 
 WHAT PAST EPISODES ALREADY DID (do NOT repeat their shape, thesis or signature moves):
 {past}
@@ -174,7 +189,37 @@ Produce the architecture:
 12. promise_terms: 1-3 lower-case words from the title the first 20 seconds must say.
 13. thesis: the idea the viewer leaves with. It must NOT be "the issuer decides what your points are worth" or any
     past thesis; find the one this story owns.
+14. contrast and mechanism (from SPINE FIRST): `contrast` names the two money figures with fact ids; `mechanism`
+    the visual mechanism with fact ids and `mechanism_words` the 2-4 words the narration will say. Q1's beats and
+    scenes contain both; no embargo item may hold back either.
+15. canonical: one line per quantity whose values disagree in the record ("receipts: $136 million [F25]; never
+    $82 million or $40 million"). labels: a fixed label for each look-alike entity. person_note: only if the
+    protagonist is not a person.
 Use only fact ids; invent nothing."""
+
+
+SPINE_RULES = """SPINE FIRST (before anything else; code checks these):
+- List to yourself the three most surprising or visual facts in the record (the sheet, its SOURCE WORDS and the
+  MOST VIVID MATERIAL block). The cold open and the second act are built around them.
+- The protagonist is a PERSON: a named human, or one the record describes by role ("the custodian"). An
+  institution may be the arena, the antagonist or the third-act turn, never the spine. Only if no person in the
+  record can carry it, say why in `person_note`.
+- The starkest contrast in the record (STARKEST CONTRASTS, first line, unless you have a better one) and its most
+  visual mechanism (MOST VISUAL MECHANISMS) land in Q1, inside the first ~150 spoken words. Never embargo them.
+- A secondary or later account is said with attribution ("later accounts say"); its source changes the wording,
+  never the structure. It is never demoted to a list or the back half.
+- The ending brings back the opening's person and image and lands on the largest or most human consequence."""
+
+
+def protagonist_line(protagonist: str) -> str:
+    if not protagonist:
+        return "(choose a person from the record)"
+    if SH.institutional(protagonist):
+        return (f"the angle stage named an institution, {protagonist}. Keep it in the cast (as the arena, the "
+                "antagonist or the turn), and give the spine to the PERSON in the record who acts for it, against "
+                "it or under it; name that person as protagonist. Only if the record has no such person, keep "
+                f"{protagonist} and say why in person_note.")
+    return f"{protagonist} (fixed by the angle stage; do not swap)"
 
 
 def problems(a: Architecture, fs: FactSheet, *, words: tuple[int, int], wpm: int, protagonist: str = "",
@@ -275,6 +320,55 @@ def problems(a: Architecture, fs: FactSheet, *, words: tuple[int, int], wpm: int
         if K.jaccard(K.content_words(a.thesis), K.content_words(ep.get("thesis", ""))) >= 0.45:
             out.append(f"the thesis restates {ep['id']}'s")
     out += carry_through("architecture", protagonist, arch=a)
+    out += shape_problems(a, fs)
+    return out
+
+
+def shape_problems(a: Architecture, fs: FactSheet) -> list[str]:
+    """The salad-oil lessons, held against the design before anyone writes: a person as protagonist (or a reason),
+    the starkest contrast and the most visual mechanism in Q1 and never embargoed, one value per disputed quantity."""
+    out = []
+    p = a.protagonist()
+    if p is not None and SH.institutional(p.name) and not a.person_note.strip():
+        out.append(f"the protagonist, {p.name}, is an institution: give the spine to a person from the record (named, "
+                   "or by role) and keep the institution as arena, antagonist or turn; or say in person_note why no "
+                   "person can carry it")
+    q1 = opening_text(a)
+    cs = SH.contrasts(fs) if fs.facts else []
+    if cs and not a.contrast.strip():
+        out.append(f"no `contrast`: name the starkest contrast in the record (e.g. {cs[0].line()[:140]}) and put it in Q1")
+    want = SH.parse_contrast(a.contrast) if a.contrast.strip() else None
+    if want:
+        said = [m["value"] for m in SH.digit_money(q1)]
+        for ss in K.sentences(q1) or [q1]:
+            said += [m["value"] for m in SH.money_figures(ss)]
+        miss = [SH.fmt_money(v) for v in want if not any(SH.close(v, x) for x in said)]
+        if miss:
+            out.append(f"Q1 (the first ~150 words) does not hold the contrast ({', '.join(miss)} missing from its "
+                       "beats, scenes and set piece)")
+    ms = SH.mechanisms(fs) if fs.facts else []
+    if ms and not a.mechanism.strip():
+        out.append(f"no `mechanism`: name the most visual mechanism in the record (e.g. {ms[0][0]}: "
+                   f"{', '.join(ms[0][1][:5])}) and show it in Q1")
+    words = [w.lower() for w in a.mechanism_words if w.strip()]
+    if a.mechanism.strip() and words and not any(re.search(r"(?<![a-z])" + re.escape(w), q1.lower()) for w in words):
+        out.append(f"Q1 does not show the mechanism (none of {', '.join(words)} in its beats, scenes or set piece)")
+    hidden = []
+    pair = want or ((cs[0].big, cs[0].small) if cs else None)  # undeclared: the record's own starkest contrast
+    for e in a.embargo:
+        if e.not_before_s <= 60:
+            continue
+        terms = [t.lower() for t in e.anchor_terms]
+        if any(t and (t in a.contrast.lower() or t in words) for t in terms) or \
+                (pair and any(SH.close(v, x) for v in pair for x in [m["value"] for m in SH.digit_money(e.what)])):
+            hidden.append(f"{e.what[:60]} (not before {e.not_before_s:.0f}s)")
+    if hidden:
+        out.append("the embargo holds back the opening's contrast or mechanism: " + "; ".join(hidden) +
+                   ": the best material is the hook, not a payoff at minute seven")
+    if SH.value_conflicts(fs) and not a.canonical:
+        vc = SH.value_conflicts(fs)
+        out.append("no `canonical`: the record gives different values for " + ", ".join(h for h, _ in vc[:4]) +
+                   "; choose one per quantity")
     return out
 
 
@@ -367,6 +461,13 @@ def summary_md(a: Architecture, *, full: bool = True) -> str:
         L += [f"- not before {K.T.mmss(e.not_before_s)}: {e.what} ({', '.join(e.anchor_terms)})" for e in a.embargo]
     L += ["", f"**Midpoint.** {a.midpoint}", "", f"**False resolution.** {a.false_resolution}", "",
           f"**Ending image.** {a.ending_image}", "", f"**Series hook.** {a.series_hook}"]
+    shape = [(k, v) for k, v in (("Contrast (first ~150 words)", a.contrast),
+                                 ("Mechanism (first ~150 words)", a.mechanism + (f" (words: {', '.join(a.mechanism_words)})"
+                                                                                if a.mechanism_words else "")),
+                                 ("Canonical values", "; ".join(a.canonical)), ("Fixed labels", "; ".join(a.labels)),
+                                 ("Why not a person", a.person_note)) if v and v.strip()]
+    if shape:
+        L += [""] + [f"**{k}.** {v}" for k, v in shape]
     return "\n".join(L) + "\n"
 
 

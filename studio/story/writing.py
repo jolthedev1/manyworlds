@@ -36,7 +36,9 @@ Numbers spelled as spoken words; no digits or symbols."""
 
 
 def prefix(fs: FactSheet, material_json: str, arch: Architecture | None) -> str:
-    p = fs.prompt_block() + "\n\nSTORY MATERIAL (mined from the facts)\n" + material_json
+    from . import shape as SH
+    sb = SH.brief_block(fs)
+    p = fs.prompt_block() + (f"\n\n{sb}" if sb else "") + "\n\nSTORY MATERIAL (mined from the facts)\n" + material_json
     if arch is not None:
         p += "\n\nTHE ARCHITECTURE (the design you write to; JSON)\n" + json.dumps(arch.model_dump(), separators=(",", ":"))
     return p
@@ -114,6 +116,30 @@ def contract_problems(text: str, contract, facts=(), *, image: bool = True) -> l
         if gone:
             out.append(f"contract: the first {contract.payoff_by_s:g} s never show the thumbnail's {', '.join(gone)}")
     return out
+
+
+def cold_open_score(text: str) -> tuple[int, list[str]]:
+    """The cold-open checklist (studio.story.shape.cold_open) on the first 60 words: (score of 6, what is missing)."""
+    from . import shape as SH
+    score, got = SH.cold_open(text)
+    return score, [k for k, v in got.items() if not v]
+
+
+def cold_open_problems(text: str, need: int = 5) -> list[str]:
+    score, miss = cold_open_score(text)
+    return [] if score >= need else [f"cold open checklist {score}/6 (missing {', '.join(miss)})"]
+
+
+def keep_cold_opens(scores: dict[str, int], need: int = 5, least: int = 2) -> set[str]:
+    """Hook selection by the cold-open checklist: the hooks with `need`+ of 6 when at least `least` have it, else
+    the best-scoring ones (never fewer than `least` when there are that many)."""
+    if not scores:
+        return set()
+    for t in range(max(need, max(scores.values())), -1, -1):
+        keep = {k for k, v in scores.items() if v >= t}
+        if len(keep) >= min(least, len(scores)) and (t <= need or len(keep) >= least):
+            return keep
+    return set(scores)
 
 
 def framing_problems(text: str) -> list[str]:
@@ -196,6 +222,7 @@ def open_problems(d: SequenceDraft, arch: Architecture, fs: FactSheet) -> list[s
     first = " ".join(text.split()[:55]).lower()
     if arch.promise_terms and not any(has_topic(first, t) for t in arch.promise_terms):
         out.append("title promise not paid in 20 s")
+    out += cold_open_problems(text)
     return out
 
 
@@ -247,9 +274,11 @@ link is {'OPEN' if where == 'open' else 'BUT or THEREFORE'}. Numbers in words, n
                        effort="low", max_tokens=9000, temperature=1.0, reserve=0.03)
 
 
-def ending_problems(text: str, opening: str, protagonist: str = "") -> list[str]:
+def ending_problems(text: str, opening: str, protagonist: str = "", *, person: str = "",
+                    values: list[float] | None = None) -> list[str]:
     """An ending that sums up instead of landing: a moral or lesson, a closing question, a last sentence with no
-    concrete thing in it, or no word of the opening's image coming back."""
+    concrete thing in it, or no word of the opening's image coming back. With `person` (the opening's person): it
+    must come back too. With `values` (the script's money figures): the ending may not land on the smallest."""
     out = []
     ss = K.sentences(text.strip()) or [text.strip()]
     last = ss[-1] if ss else ""
@@ -262,6 +291,15 @@ def ending_problems(text: str, opening: str, protagonist: str = "") -> list[str]
     names = K.content_words(protagonist)
     if opening and not ((K.content_words(text) & K.content_words(opening)) - names):
         out.append("does not pay off the opening image")
+    if person and person != "he/she":
+        terms = [w for w in K.content_words(person) if w not in ("man", "woman")] or [person.split()[-1].lower()]
+        if not any(t in text.lower() for t in terms):
+            out.append(f"does not bring back the opening's person ({person})")
+    if values and len(set(values)) >= 3:
+        from . import shape as SH
+        mine = SH.said_values(text)
+        if mine and mine[-1] <= min(values):
+            out.append(f"lands on the smallest money figure in the script ({SH.fmt_money(mine[-1])})")
     return out
 
 
