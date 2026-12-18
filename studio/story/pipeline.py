@@ -39,6 +39,7 @@ from . import directed as D
 from . import judging as J
 from . import tableread as TR
 from . import writing as W
+from . import textkit as K
 from .facts import FactSheet, check_rules, compile_rules
 from .models import MODES, Mode, StoryRoles, family
 from .schemas import (Architecture, DirectedScriptV4, RuleList, SentenceEdit, SentenceEdits, SequenceDraft,
@@ -572,6 +573,9 @@ class StoryEngine:
             self.note(f"audit: [{v.sentence}] {v.rule}: {v.why[:120]}")
         if not edits.edits:
             return s
+        added = [e.i for e in edits.edits if K.HEDGE.search(e.vo) and not K.HEDGE.search(s.sentences[e.i].vo)]
+        if added:  # applied anyway (a fact fix outranks style), but the honesty check will see them
+            self.note(f"audit added hedges at sentences {added}; the honesty check counts them")
         s2, lg = W.apply_edits(s, edits)
         return safe_display(W.autodirect(C.retime(s2), self.arch))
 
@@ -721,10 +725,50 @@ def map_back(s: DirectedScriptV4, new_sp: str, new_dp: str, edits: list[dict]) -
             if a != x.vo:
                 x.vo, x.display, x.visual = a, b, None
         return out
-    ed = SentenceEdits(edits=[SentenceEdit(i=e["sentence"], vo=e.get("spoken_after", ""), why=e.get("why", ""))
-                              for e in edits if e.get("applied") and "sentence" in e])
-    out, _ = W.apply_edits(out, ed)
+    # The gate splits the narration with its own sentence splitter (it keeps a closing quote and the next sentence
+    # together, for one), so its indices are not ours: locate each edit by its spoken_before text instead, as a
+    # run of one or more of our sentences, nearest the gate's index. An edit whose text is not found is skipped.
+    vos = [_norm_text(x.vo) for x in out.sentences]
+    todo = []
+    for e in edits:
+        if not e.get("applied"):
+            continue
+        span = _locate(vos, _norm_text(e.get("spoken_before", "")), e.get("sentence", 0))
+        if span is None:
+            continue
+        i, n = span
+        todo.append(SentenceEdit(i=i, vo=e.get("spoken_after", ""), why=e.get("why", "")))
+        todo += [SentenceEdit(i=k, vo="", why="merged into the fact gate's edit") for k in range(i + 1, i + n)]
+    seen, uniq = set(), []
+    for t in todo:
+        if t.i not in seen:
+            seen.add(t.i)
+            uniq.append(t)
+    out, _ = W.apply_edits(out, SentenceEdits(edits=uniq))
     return out
+
+
+def _norm_text(t: str) -> str:
+    return " ".join(re.sub(r"[\u201c\u201d]", '"', t or "").split()).lower()
+
+
+def _locate(vos: list[str], before: str, hint: int) -> tuple[int, int] | None:
+    """(start, length) of the run of sentences whose joined text is `before`, the one nearest `hint`."""
+    if not before:
+        return None
+    hits = []
+    for i in range(len(vos)):
+        acc = ""
+        for n in range(1, 6):
+            if i + n > len(vos):
+                break
+            acc = (acc + " " + vos[i + n - 1]).strip()
+            if acc == before:
+                hits.append((abs(i - hint), i, n))
+                break
+            if not before.startswith(acc):
+                break
+    return min(hits)[1:] if hits else None
 
 
 def run_factgate(gate_out: Path, sp: str, dp: str, eng: StoryEngine) -> dict:

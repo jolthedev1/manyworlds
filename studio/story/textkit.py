@@ -38,7 +38,9 @@ HEDGE = re.compile(r"(?i)\b(?:the record(?: I've seen| we have)? (?:doesn't|does
                    r"it(?:'s| is) not clear|it is unclear|it's unclear|unclear whether|we don't know|we do not know|"
                    r"in fairness|to be fair|to be clear|fairness to|caveat|admittedly|it's worth noting|"
                    r"as far as (?:the record|anyone|we) (?:shows?|knows?|can tell)|can't be sure|cannot be sure|"
-                   r"the record is silent|no record (?:says|shows))\b")
+                   r"the record is silent|no record (?:says|shows)|reportedly|allegedly|purportedly|is said to|was said to|"
+                   r"by (?:his|her|their|the|one|some) (?:own )?(?:reported )?accounts?|by most accounts|"
+                   r"according to (?:some|one|his|her|their) (?:accounts?|reports?|telling))\b")
 VERIFY = re.compile(r"(?i)\b(?:third[- ]party transcript|secondhand|second-hand|worth checking|we checked|I checked|"
                     r"fact[- ]check|search (?:results?|excerpts?|snippets?)|couldn't (?:verify|confirm)|could not "
                     r"(?:verify|confirm)|unverified|one source says|sources disagree|according to (?:a|one) "

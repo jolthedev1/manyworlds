@@ -450,7 +450,8 @@ AUDIT_SYSTEM = ("You are the fact-discipline auditor of a documentary. You compa
                 "that the sheet only paraphrases, advice to the viewer, or narrator credentials. Not style.")
 
 
-def audit(client, model: str, fs: FactSheet, s: DirectedScriptV4, *, agent: str) -> Audit:
+def audit(client, model: str, fs: FactSheet, s: DirectedScriptV4, *, agent: str, max_hedges: int = 2) -> Audit:
+    n_hedges = sum(bool(K.HEDGE.search(x.vo)) for x in s.sentences)
     lines = "\n".join(f"{i}: {x.vo}  [F:{','.join(x.facts)}]" for i, x in enumerate(s.sentences))
     prompt = f"""{fs.prompt_block()}
 
@@ -461,6 +462,9 @@ List every violation with the sentence number, the rule or fact it breaks, why, 
 the story's job (numbers in words), or '' to delete it. If there are none, return an empty list.
 FLOW: each fix is read aloud between its neighbours. If a nearby sentence leans on what you change or delete (a
 pronoun, a contrast like "The pass is not.", an echo, a callback), add a second entry for that sentence with rule
-"flow" and its corrected wording, so the passage still reads as one voice."""
+"flow" and its corrected wording, so the passage still reads as one voice.
+HEDGES: the script may carry at most {max_hedges} hedges in total and has {n_hedges} now. Never fix a sentence by
+adding "reportedly", "by his account", "allegedly", "it is said" or the like: attribution lives on screen, in the
+source card, not in the voice. Fix by cutting the unsupported detail or by saying only what the document shows."""
     return client.call(agent=agent, model=model, schema=Audit, system=AUDIT_SYSTEM, prompt=prompt, effort="medium",
                        max_tokens=12000, reserve=0.03)

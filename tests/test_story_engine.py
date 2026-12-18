@@ -526,6 +526,27 @@ def test_map_back_from_the_fact_gate(arch):
     assert s2.sentences[0].loops  # labels survive
 
 
+def test_map_back_aligns_by_text_not_the_gates_indices(arch):
+    """The gate splits differently (a quote stays joined to the next sentence), so its indices are off by one
+    here: the edit must land on the sentence whose text it names, and nothing may be duplicated."""
+    from studio.story.pipeline import map_back
+    s = script([("OPEN", [sent('He said "it was for top employees."'), sent("Compared with that, the pass was cheap."),
+                          sent("The prime rate averaged six percent."), sent("Borrowed, it cost about fifteen thousand a year."),
+                          sent("Rothstein kept flying.")])], arch)
+    edits = [{"sentence": 2, "applied": True, "spoken_before": "Borrowed, it cost about fifteen thousand a year.",
+              "spoken_after": ""},
+             {"sentence": 0, "applied": True,
+              "spoken_before": 'He said "it was for top employees." Compared with that, the pass was cheap.',
+              "spoken_after": 'He said "it was for top employees." The pass was cheap.'},
+             {"sentence": 3, "applied": True, "spoken_before": "Not in the script at all.", "spoken_after": "x"}]
+    s2 = map_back(s, "different text", "different text", edits)
+    vos = [x.vo for x in s2.sentences]
+    assert "Borrowed, it cost about fifteen thousand a year." not in vos
+    assert vos.count("The prime rate averaged six percent.") == 1
+    assert "Compared with that, the pass was cheap." not in vos
+    assert "Rothstein kept flying." in vos and len(vos) == 3
+
+
 # ---------------------------------------------------------------- table read
 
 def test_tableread_no_lookahead_and_worst_windows(arch):
@@ -773,3 +794,23 @@ def test_locked_hook_is_protected_from_craft_repairs(tmp_path, ep02_facts):
     assert s2.sentences[0].vo == s.sentences[0].vo and any("protected" in x for x in lg)
     audit_prompts = [c["prompt"] for c in client.calls if c["agent"].startswith("factcheck.audit")]
     assert audit_prompts and "FLOW" in audit_prompts[0]
+
+
+def test_attribution_hedges_count_against_the_honesty_budget():
+    from studio.story import textkit as K
+    for t in ["He reportedly flew to London.", "By his own account, he flew.", "He is said to have flown."]:
+        assert K.HEDGE.search(t), t
+    assert not K.HEDGE.search("He flew to London sixteen times a month.")
+
+
+def test_audit_prompt_carries_the_hedge_budget(arch, ep02_facts):
+    from studio.story import writing as W
+    seen = {}
+
+    class C:
+        def call(self, **kw):
+            seen.update(kw)
+            return W.Audit(violations=[])
+    s = script([("OPEN", [sent("He reportedly flew."), sent("Rothstein kept flying.")])], arch)
+    W.audit(C(), "m", ep02_facts, s, agent="a")
+    assert "at most 2 hedges" in seen["prompt"] and "has 1 now" in seen["prompt"]
