@@ -9,11 +9,9 @@
   "time": "2026-12-18T01:47:43Z",
   "stage": "run",
   "need": 2.528,
-  "credits_remaining": 12.8687,
-  "key_remaining": null,
   "errors": [],
-  "remaining": 12.8687,
-  "ok": true
+  "ok": true,
+  "note": "account balance removed before publishing"
  },
  "spend": {
   "angle": {

@@ -11,12 +11,15 @@ from PIL import Image
 
 from studio.brand import ledger_plate, mark, paper_strip, thumbnail_grammar
 from studio.brand_board import SAMPLE, board_plan
+from studio.mechanism.render import available as manim_available
 from studio.packaging import H, W, qc_thumbnail
 from studio.schemas.channel import Brand, ChannelBible
 from studio.schemas.graphics import validate_props
 from studio.schemas.packaging import ThumbConcept
 from studio.schemas.render_plan import RenderPlan
 from studio.thumbnail_render import render_concept, typographic
+
+needs_manim = pytest.mark.skipif(not manim_available(), reason="the board's mechanism sample needs Manim (pip install -e '.[mechanism]')")
 
 ROOT = Path(__file__).resolve().parent.parent
 BIBLE = ChannelBible.model_validate_json((ROOT / "fixtures" / "channel_business.json").read_text())
@@ -84,6 +87,7 @@ def test_pen_notes_are_short_and_only_where_a_figure_is():
         validate_props("quote", {"text": "q", "pen_note": "no figure to mark"})
 
 
+@needs_manim
 def test_brand_board_plan_is_valid_and_uses_the_chapter_label(tmp_path):
     foot = tmp_path / "f.jpg"
     Image.new("RGB", (64, 36), (90, 70, 40)).save(foot)
@@ -181,6 +185,7 @@ def test_generated_stills_get_the_brand_finish_and_a_ledger_note(conn, tmp_path)
     assert all("_fin" in Path(e.asset_uri).name or Path(e.asset_uri).suffix == ".mp4" for e in stills)
 
 
+@needs_manim
 def test_brand_board_plate_goes_on_the_title_and_quote_cards(tmp_path):
     plate = tmp_path / "plate.jpg"
     Image.new("RGB", (60, 80), (120, 100, 80)).save(plate)

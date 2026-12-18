@@ -29,7 +29,7 @@ EMAIL_OK = {
 EMAIL_OK_DOMAINS = (".example", "example.com", "example.org", "example.net", ".invalid", ".test")
 EMAIL_OK_FILES = {"renderer/public/fonts/patrick-hand.LICENSE.txt"}  # the OFL font licence names its author
 
-HOME_PATH = re.compile(r"(?<![\w.])/(?:home|Users)/[A-Za-z0-9_.-]+/")
+HOME_PATH = re.compile(r"(?<![\w.])/(?:(?:home|Users)/[A-Za-z0-9_.-]+|root)/")
 HOME_PATH_OK_FILES = {"docs/audit/CODE_AUDIT.md"}  # quotes the paths it found (now removed)
 
 SECRET = re.compile(
@@ -54,7 +54,12 @@ UUID = re.compile(r"(?<![\w-])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0
 UUID_EXEMPT = re.compile(r"^fixtures/|^examples/pipeline_runs/")
 CODE_SUFFIXES = {".py", ".ts", ".tsx", ".mjs", ".js", ".json", ".toml", ".yaml", ".yml", ".md", ".example", ".cfg"}
 
-FORBIDDEN_PATHS = re.compile(r"^data/|(^|/)preflight\.jsonl$|(^|/)\.env$|\.pem$")
+FORBIDDEN_PATHS = re.compile(r"^data/|(^|/)preflight\.jsonl$|(^|/)\.env$|\.pem$|(^|/)\.env\.(?!example$)[\w.-]+$"
+                             r"|(^|/)(?:balance|credits?)[\w.-]*\.(?:json|jsonl|log|txt)$|\.(?:key|p12|pfx)$")
+# A provider account's balance (the preflight credit check: OpenRouter /credits and /key) in any tracked file.
+# Test files are exempt: they feed made-up balances to the check.
+BALANCE = re.compile(r"[\"']?(?:credits_remaining|key_remaining|total_credits|total_usage|limit_remaining)[\"']?\s*[:=]\s*"
+                     r"\d+(?:\.\d+)?")
 
 
 def _tracked() -> list[str]:
@@ -105,6 +110,10 @@ def test_no_credentials():
     assert _hits(SECRET) == []
 
 
+def test_no_provider_balance_logs():
+    assert _hits(BALANCE, lambda rel, m: rel.startswith("tests/")) == []
+
+
 def test_no_voice_or_notion_ids():
     assert _hits(VOICE_ID) == [] and _hits(NOTION_ID) == []
 
@@ -118,6 +127,10 @@ def test_no_uuid_ids_in_code_config_or_docs():
 def test_patterns_catch_what_they_should():
     assert EMAIL.search("uploader: someone.real99@gmail.com") and not EMAIL.search("@pytest.mark.render")
     assert HOME_PATH.search('"asset_uri": "/home/alice/runs/x.mp4"') and not HOME_PATH.search("~/home/x")
+    assert HOME_PATH.search('cafile = "/root/.ssh/ca.crt"') and not HOME_PATH.search("site/root/x")
+    assert BALANCE.search('"credits_remaining": 12.8687,') and not BALANCE.search('"credits_remaining": null')
+    assert all(FORBIDDEN_PATHS.search(p) for p in ("runs/x/preflight.jsonl", "a/.env", "a/.env.local", "logs/balance-2026-12.json"))
+    assert not any(FORBIDDEN_PATHS.search(p) for p in (".env.example", "studio/ledger.py", "docs/credits.md"))
     assert SECRET.search("OPENROUTER_API_KEY=sk-or-v1-" + "a" * 40) and not SECRET.search("risk-termination-old-ch")
     assert VOICE_ID.search('FISH_VOICE_ID="' + "0123456789abcdef" * 2 + '"')
     assert NOTION_ID.search('"knowledge": "x"') is None

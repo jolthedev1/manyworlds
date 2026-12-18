@@ -1,4 +1,5 @@
 import shutil
+import subprocess
 
 import numpy as np
 import pytest
@@ -40,7 +41,13 @@ def test_locate_phrase_spans_lines_and_tolerates_ocr_slips():
     assert locate_phrase(lines, "nothing like this at all here") is None
 
 
-@pytest.mark.skipif(not shutil.which("node"), reason="needs node playwright")
+def _playwright() -> bool:
+    if not shutil.which("node"):
+        return False
+    return subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, check=False).returncode == 0
+
+
+@pytest.mark.skipif(not _playwright(), reason="needs node with the playwright module")
 def test_capture_finds_the_quote_and_refuses_a_misquote(tmp_path):
     html = tmp_path / "f.htm"
     html.write_text("<html><body><p>Intro text.</p><p>Multiplying MPH 2019 EBITDA by a factor of 12 equates "

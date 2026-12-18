@@ -101,7 +101,7 @@ class LiveHttp:
         contact = os.environ.get("STUDIO_HTTP_CONTACT")
         self.ua = USER_AGENT
         self.contact_ua = USER_AGENT.replace("python-urllib", f"python-urllib; {contact}") if contact else USER_AGENT
-        cafile = os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if Path("/root/.ccr/ca-bundle.crt").exists() else None)
+        cafile = os.environ.get("SSL_CERT_FILE")  # a proxy's CA bundle, when the environment has one
         self.ctx = ssl.create_default_context(cafile=cafile) if cafile else ssl.create_default_context()
 
     def _interval(self, host: str) -> float:
