@@ -239,7 +239,8 @@ def notes_from_tableread(tr, s: DirectedScriptV4, n: int = 4) -> tuple[list[str]
 SPOKEN = ("SPOKEN REGISTER (standing): this is heard once, at 155 wpm, never read. One setup at most before the story "
           "starts moving; no sentences about the telling itself ('There is an older question underneath', 'The usual "
           "telling stops here', 'So the answer has to be somewhere else', 'We know now which…'); never announce a "
-          "question you could simply let the listener feel. Contractions. Short sentences. The concrete thing (a "
+          "question you could simply let the listener feel; never tell the listener to hold on to, remember or park something. Don't
+open sections the same way twice (a bare year, then another bare year). Contractions. Short sentences. The concrete thing (a "
           "person, an object, a sum, a place) before any idea about it. Cut every sentence that only restates. Cut "
           "legal and procedural detail the story doesn't need to land. Shorter beats longer: stay inside the word "
           "band, and when in doubt, cut.")
