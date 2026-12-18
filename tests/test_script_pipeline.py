@@ -168,7 +168,9 @@ def angle_fakes():
            "gaps": ["nobody shows the merchant's price list"]}
     cands = {"candidates": [
         {"id": f"A{i}", "title": f"Title {i}", "thumbnail": "t", "angle": f"angle {i}", "not_the_default": "d",
-         "person": "a named merchant", "primary_documents": ["Boston Fed PPDP 10-03"], "central_question": "q",
+         "person": "a grocer under pressure", "protagonist": f"Ana Ruiz {i}",
+         "consequence": "loses two percent of every sale to card fees, per her processor statement",
+         "primary_documents": ["Boston Fed PPDP 10-03"], "central_question": "q",
          "midpoint_flip": "f", "takeaway": "t", "search_query": f"query {i}", "risk": "r"} for i in (1, 2, 3)]}
     sc = lambda a1, a2, a3: {"scores": [{"id": "A1", "reasons": "x", **{k: a1 for k in
                              ("freshness", "people", "documents", "surprise", "stakes", "takeaway", "packaging")}},
@@ -231,6 +233,10 @@ D2_PARAS = [
 D2 = "\n\n".join(D2_PARAS)
 
 
+TQ = {"questions": [{"id": "Q1", "question": "How much do cash payers hand to card users?",
+                     "anchors": ["cash|cash-using|paid cash|pays cash", "household|households"]}]}
+
+
 def verdict(new_first: bool, new_wins: bool) -> dict:
     new, old = ("1", "2") if new_first else ("2", "1")
     w = new if new_wins else old
@@ -265,11 +271,13 @@ def script_fakes(final_spoken: str) -> dict:
              "source_url": "https://www.bostonfed.org/ppdp1003.pdf", "source": "Boston Fed",
              "quote": "each cash-using household pays $149", "seen_via": "direct-read", "note": ""}],
             "do_not_say": ["that rewards are a scam"], "conflicts": []}],
+        "script.topic_questions": [TQ],
         "script.beats": [{"title": "Ana's Fee", "thumbnail": "a receipt", "central_question": "who pays?",
                           "question_ladder": ["who pays (0:40 -> 8:00)"], "midpoint_flip": "the cash payer",
                           "payoff": "p", "takeaway": "t", "spine_name": "The Till", "spine_tokens": ["grocer", "bank"],
                           "states": [{"id": "S1", "label": "till", "shows": "a till"}],
-                          "beats": [{"id": "P01", "at": "0:00", "purpose": "open", "facts": ["F01"], "spine_state": "S1"}],
+                          "beats": [{"id": "P01", "at": "0:00", "purpose": "open", "facts": ["F01"], "spine_state": "S1",
+                                     "answers": ["Q1"]}],
                           "honesty_clauses": ["the paper's model is an estimate"]}],
         "script.draft.d1": [{"script": D1, "notes": "n"}],
         "script.generic": [{"script": "Credit card rewards are funded in part by merchants. " * 20, "notes": "g"}],
@@ -300,7 +308,9 @@ def test_single_author_loop_end_to_end(tmp_path):
     st = ScriptStage(llm, search, roles(), lg, tmp_path, ScriptConfig(margin=0.75, min_valid=4, max_rounds=3),
                      fetch=fetch, fred=fred)
     res = st.run("how cash payers fund card rewards", '{"topic": "cash payers"}')
-    assert res["champion"] == "d2" and res["won_vs_generic"]
+    assert res["champion"] == "d2" and res["won_vs_generic"] and res["status"] == "READY"
+    assert res["coverage"]["facts"]["Q1"] == ["F01"] and res["coverage"]["beats"]["Q1"] == ["P01"]
+    assert res["coverage"]["script"]["Q1"]
     assert [h["tally"]["new"] for h in res["history"]] == [2, 4]
     assert any("date opener moved inside" in r for r in res["lint"]["repairs"])
     assert res["rubric"]["total"]["passed"]
@@ -497,13 +507,302 @@ LIVE = Path("examples/pipeline_runs/how_cash_payers_fund_card_rewards")
 
 
 @pytest.mark.skipif(not (LIVE / "cassette").exists(), reason="live acceptance run not present")
-def test_live_acceptance_angle_replays_from_its_recording(tmp_path, monkeypatch):
-    """Stage 1 of the live acceptance run, replayed from its recorded responses: same angle, no spend."""
+def test_live_acceptance_angle_replay_now_stops_at_the_protagonist_gate(tmp_path, monkeypatch):
+    """Stage 1 of the live acceptance run, replayed from its recorded responses under today's rules: none of its
+    six pitches named one protagonist with a stated consequence (A5, the angle it chose, was 'JPMorgan's Jamie
+    Dimon defending the Sapphire Reserve cost, and the CFPB examining...'), so the stage now stops NEEDS_REPAIR
+    instead of choosing one. No spend."""
     monkeypatch.setenv("STUDIO_PIPELINE_LLM", f"replay:{LIVE / 'cassette'}")
     monkeypatch.setenv("STUDIO_PIPELINE_SEARCH", f"replay:{LIVE / 'cassette'}")
     from studio.script_engine.__main__ import main
-    main(["angle", "--topic", "how cash payers fund card rewards", "--out", str(tmp_path),
-          "--models", str(LIVE / "run_models.json")])
-    got = json.loads((tmp_path / "angle.json").read_text())["chosen"]
-    assert got["id"] == json.loads((LIVE / "angle.json").read_text())["chosen"]["id"]
+    r = main(["angle", "--topic", "how cash payers fund card rewards", "--out", str(tmp_path),
+              "--models", str(LIVE / "run_models.json")])
+    assert r["status"] == "NEEDS_REPAIR" and r["stage"] == "angle"
+    assert "A5: no named protagonist" in r["reasons"][0]
+    assert (tmp_path / "STATUS.md").read_text().startswith("# STATUS: NEEDS_REPAIR")
+    assert not (tmp_path / "angle.json").exists()
     assert not (tmp_path / "costs.jsonl").exists() or StageLedger(tmp_path / "costs.jsonl").spent() == 0
+
+
+# ---------------------------------------------------------------- follow-ups: gates, anchoring, status, preflight
+
+from studio.script_engine import coverage as COV  # noqa: E402
+from studio.script_engine.runtime import PipelineStop, openrouter_credit, preflight  # noqa: E402
+
+
+def test_protagonist_gate_is_a_rule_not_a_weight(tmp_path):
+    """The highest-scoring pitch is carried by a group, the next by a commentator the judges say has no stakes:
+    both are rejected whatever they scored; the third, with a named protagonist and a consequence, is chosen."""
+    llm, search = angle_fakes()
+    c = llm.responses["angle.candidates"][0]["candidates"]
+    c[0].update(protagonist="cash payers", consequence="pay more at the till")  # a group, not a name
+    c[1].update(protagonist="Jamie Dimon", consequence="defends the card's cost on an earnings call")
+    for k in ("angle.score0", "angle.score1"):
+        for sc in llm.responses[k][0]["scores"]:
+            sc["protagonist_ok"] = sc["id"] != "A2"  # the judges: a spokesman defending a policy has no stakes
+    d = AngleStage(llm, search, roles(), StageLedger(tmp_path / "c.jsonl"), tmp_path).run("t")
+    assert d.chosen.id == "A3"
+    assert "no named protagonist" in d.rejected["A1"] and "judges found no real stakes" in d.rejected["A2"]
+    assert "Rejected by the protagonist gate" in (tmp_path / "angle.md").read_text()
+    assert list(d.taken_checks) == ["A3"]  # the chosen angle was checked; rejected ones cost no search
+
+
+def test_gate_helpers():
+    from studio.script_engine.angle import AngleCandidate, AngleStage as A, _proper_name
+    assert _proper_name("Ana Ruiz") and _proper_name("Expressions Hair Design") and _proper_name("CFPB")
+    assert not _proper_name("The consumers") and not _proper_name("cash payers") and not _proper_name("")
+    base = angle_fakes()[0].responses["angle.candidates"][0]["candidates"][0]
+    no_cons = AngleCandidate(**{**base, "consequence": ""})
+    assert "no concrete consequence" in A.protagonist_gate(no_cons, [])
+
+
+def test_chosen_angle_must_be_checked_or_the_stage_stops(tmp_path):
+    llm, search = angle_fakes()
+    search.responses.pop("angle.taken.A1")
+    search.responses["angle.taken.A1"] = [(None, [])]  # search answered nothing: unchecked
+    with pytest.raises(PipelineStop) as e:
+        AngleStage(llm, search, roles(), StageLedger(tmp_path / "c.jsonl"), tmp_path).run("t")
+    assert e.value.status == "BLOCKED" and "could not be checked" in e.value.reasons[0]
+    assert not (tmp_path / "angle.json").exists()
+
+    llm, search = angle_fakes()
+
+    class Tight(StageLedger):  # room for everything except the coverage check of the chosen angle
+        def check(self, agent, reserve=0.0):
+            if agent.startswith("angle.taken"):
+                raise BudgetExceeded("angle budget spent")
+    with pytest.raises(PipelineStop) as e:
+        AngleStage(llm, search, roles(), Tight(tmp_path / "c2.jsonl"), tmp_path / "b").run("t")
+    assert e.value.status == "BUDGET_EXHAUSTED" and "A1" in e.value.reasons[0]
+
+
+CASH_TQ = COV.TopicQuestions.model_validate({"questions": [
+    {"id": "Q1", "question": "Who ends up paying for card rewards?",
+     "anchors": ["cash payer|cash payers|pay cash|pays cash|paying cash|cash-paying|cash-using|cash users|cash customers",
+                 "price|prices|surcharge"]},
+    {"id": "Q2", "question": "How much does a cash-paying household hand to card users each year?",
+     "anchors": ["cash payer|cash payers|pay cash|pays cash|paying cash|cash-paying|cash-using|cash users",
+                 "household|households|family|families", "a year|per year|annual|annually|each year"]},
+    {"id": "Q3", "question": "Through what fee does the money move from the till to the rewards?",
+     "anchors": ["interchange|swipe fee|swipe fees|merchant fee|merchant fees|merchant discount",
+                 "reward|rewards|points|miles|cash back"]}]})
+
+
+@pytest.mark.skipif(not (LIVE / "facts.json").exists(), reason="live acceptance run not present")
+def test_coverage_check_catches_the_live_runs_cash_payer_drift():
+    """The live run's facts (17, researched from the unspent-points angle) never say who pays, how much, or
+    through what fee: the coverage check would have stopped it before drafting (and before $0.6 of drafts and
+    blind tests)."""
+    from studio.script_engine.author import FactBase
+    fb = FactBase.model_validate_json((LIVE / "facts.json").read_text())
+    got = COV.check_facts(CASH_TQ, [(f.id, f"{f.fact} {f.quote}") for f in fb.facts])
+    assert COV.uncovered(got) == ["Q1", "Q2", "Q3"]  # the drift: no fact answers any of the topic's questions
+    script = (LIVE / "script_final.txt").read_text()
+    on_page = COV.check_script(CASH_TQ, [" ".join(p) for p in P.paragraphs(script)])
+    assert not on_page["Q2"]  # the script names the cash-payer story once, as "the usual story", and moves on
+    # the fact a hand-made run on this topic would have carried (Boston Fed PPDP 10-03) answers all three
+    boston = ("Merchant fees and card rewards: each cash-using household pays $149 a year to card-using "
+              "households, because merchants pass interchange swipe fees into retail prices.")
+    assert not COV.uncovered(COV.check_facts(CASH_TQ, [("F1", boston)]))
+
+
+def test_coverage_stops_drift_before_drafting_after_one_repair_search(tmp_path):
+    fake = script_fakes(D2)
+    fake["script.topic_questions"] = [CASH_TQ.model_dump()]
+    llm = FakeLLM(fake)
+    search = FakeSearch({"script.research.cover.Q3": [({"facts": [
+        {"fact": "Merchants pay interchange, the swipe fees that fund rewards points", "quote": "interchange funds rewards",
+         "source_url": "https://www.example.org/a", "source_title": "Example", "kind": "press"}]}, [])]})
+    st = ScriptStage(llm, search, roles(), StageLedger(tmp_path / "c.jsonl"), tmp_path,
+                     fetch=lambda u: net.Page(u, ok=False), fred=lambda s: [])
+    with pytest.raises(PipelineStop) as e:
+        st.run("how cash payers fund card rewards", "{}")
+    assert e.value.status == "NEEDS_REPAIR" and e.value.stage == "script"
+    assert any("Q1" in r for r in e.value.reasons) and not any("Q3" in r for r in e.value.reasons)  # Q3 repaired
+    assert "added for topic question Q3" in (tmp_path / "facts.json").read_text()
+    assert not any(c["agent"].startswith("script.draft") for c in llm.calls)  # stopped before drafting
+    assert "**none**" in (tmp_path / "coverage.md").read_text()
+
+
+def test_beats_must_answer_the_topic_questions(tmp_path):
+    fake = script_fakes(D2)
+    bad = json.loads(json.dumps(fake["script.beats"][0]))
+    bad["beats"][0]["answers"] = []
+    fake["script.beats"] = [bad]
+    fake["script.beats_r2"] = [bad]
+    st = ScriptStage(FakeLLM(fake), FakeSearch(), roles(), StageLedger(tmp_path / "c.jsonl"), tmp_path,
+                     fetch=lambda u: net.Page(u, ok=False), fred=lambda s: [])
+    with pytest.raises(PipelineStop) as e:
+        st.run("t", "{}")
+    assert "Q1 is answered by no beat (after one re-plan)" in e.value.reasons[0]
+
+
+def _rubric_fail_fakes():
+    pair = P.ScriptPair.from_text(D2)
+    P.repair_date_openers(pair, P.house_cap("date_openers", 3))
+    fake = script_fakes(P.join(pair.spoken))
+    dims = [d["id"] for d in house.load()["critic_rubric"]["dimensions"]]
+    low = {**{d: 5.0 for d in dims}, "exits_per_3_min": 2.0, "notes": "no protagonist"}
+    fake["script.rubric.final.openai"] = [low]
+    fake["script.rubric.final.google"] = [low]
+    return fake
+
+
+def test_failed_rubric_with_no_budget_for_repair_ends_needs_repair(tmp_path):
+    fake = _rubric_fail_fakes()
+
+    class NoRepair(StageLedger):
+        def check(self, agent, reserve=0.0):
+            if agent == "script.rubric_fix":
+                raise BudgetExceeded("script budget spent")
+    st = ScriptStage(FakeLLM(fake), FakeSearch(), roles(), NoRepair(tmp_path / "c.jsonl"), tmp_path,
+                     fetch=lambda u: net.Page(u, ok=False), fred=lambda s: [])
+    res = st.run("how cash payers fund card rewards", "{}")
+    assert res["status"] == "NEEDS_REPAIR" and res["won_vs_generic"]
+    assert "mandatory repair pass could not run" in res["status_reasons"][0]
+    assert (tmp_path / "script_final.txt").exists()  # the script is kept, marked, never called done
+
+
+def test_failed_rubric_is_repaired_and_still_failing_is_needs_repair(tmp_path):
+    fake = _rubric_fail_fakes()
+    dims = [d["id"] for d in house.load()["critic_rubric"]["dimensions"]]
+    fixed = D2.replace("On a Tuesday in March", "On a wet Tuesday in March")
+    fake["script.rubric_fix"] = [{"changes": ["c"], "kept_on_purpose": [], "script": fixed}]
+    mid = {**{d: 6.0 for d in dims}, "exits_per_3_min": 1.5, "notes": "better"}
+    fake["script.rubric.rubric_fix.openai"] = [mid]
+    fake["script.rubric.rubric_fix.google"] = [mid]
+    llm = FakeLLM(fake)
+    res = ScriptStage(llm, FakeSearch(), roles(), StageLedger(tmp_path / "c.jsonl"), tmp_path,
+                      fetch=lambda u: net.Page(u, ok=False), fred=lambda s: []).run("t", "{}")
+    assert any(c["agent"] == "script.rubric_fix" for c in llm.calls)
+    assert res["status"] == "NEEDS_REPAIR" and "still fails after the repair pass" in res["status_reasons"][0]
+    assert "wet Tuesday" in (tmp_path / "script_final.txt").read_text()  # the better total was kept
+
+
+def test_run_ends_before_the_fact_gate_when_the_script_needs_repair(tmp_path, monkeypatch):
+    import studio.script_engine.__main__ as M
+    from studio.script_engine import author as AU
+    llm, search = angle_fakes()
+    fake = _rubric_fail_fakes()
+    for k, v in fake.items():
+        llm.responses[k] = v
+
+    class NoRepair(StageLedger):
+        def check(self, agent, reserve=0.0):
+            if agent == "script.rubric_fix":
+                raise BudgetExceeded("script budget spent")
+    monkeypatch.setattr(M, "setup", lambda a, stage_caps=True: (NoRepair(a.out / "costs.jsonl"), roles(), llm, search))
+    monkeypatch.setattr(AU.ScriptStage, "__init__", _patched_init(AU.ScriptStage.__init__))
+    gate_called = []
+    monkeypatch.setattr("studio.factcheck.__main__.run_gate", lambda *a, **k: gate_called.append(1))
+    r = M.main(["run", "--topic", "t", "--out", str(tmp_path), "--no-preflight"])
+    assert r["status"] == "NEEDS_REPAIR" and r["stage_reached"] == "script" and not gate_called
+    assert (tmp_path / "STATUS.md").read_text().startswith("# STATUS: NEEDS_REPAIR")
+    assert json.loads((tmp_path / "preflight.jsonl").read_text().splitlines()[0])["skipped"] == "--no-preflight"
+
+
+def _patched_init(orig):
+    def init(self, *a, **k):
+        k.setdefault("fetch", lambda u: net.Page(u, ok=False))
+        k.setdefault("fred", lambda s: [])
+        orig(self, *a, **k)
+    return init
+
+
+def test_gate_with_budget_cut_checks_is_not_locked(tmp_path):
+    llm, search = gate_fakes()
+
+    class NoSearch(StageLedger):
+        def check(self, agent, reserve=0.0):
+            if agent.startswith("factcheck.search") or agent == "factcheck.judge":
+                raise BudgetExceeded("factcheck budget spent")
+    sp = "By nineteen ninety-three, the prime rate was down to six percent. He flew a lot."
+    dp = "By 1993, the prime rate was down to 6%. He flew a lot."
+    llm.responses["factcheck.extract"] = [{"claims": [llm.responses["factcheck.extract"][0]["claims"][0] |
+                                                      {"display_span": "6%", "spoken_span": "six percent"}]}]
+    fred = lambda s: [DataPoint(value=6.0, period=f"1993-{m:02d}-01", label=s, source="FRED", url="u") for m in range(1, 13)]
+    rep = FactGate(llm, search, roles(), NoSearch(tmp_path / "c.jsonl"), tmp_path, fred=fred,
+                   fetch=lambda u: net.Page(u, ok=False)).run(sp, dp, "", [])
+    assert not rep.blockers and rep.incomplete and not rep.locked and rep.status == "BUDGET_EXHAUSTED"
+    assert json.loads((tmp_path / "lock.json").read_text())["status"] == "BUDGET_EXHAUSTED"
+
+
+# ---- the figure check: number, unit and subject in one sentence or table row
+
+PAGE = ("Membership Rewards. The Membership Rewards liability was $16.5 billion as of December 31, 2025. "
+        "Card Member loans grew 9 percent.\n"
+        "Delta SkyMiles co-brand liability was $16.5 billion in a scenario we describe elsewhere.\n"
+        "Segment | Membership Rewards liability | $16.5 billion | 2025\n"
+        "Other | Card Member services expense | $4.1 million | 2025")
+
+
+def test_figure_check_accepts_the_sentence_and_the_table_row():
+    from studio.factcheck.gate import _figures_on_page
+    assert "liability was $16.5 billion" in _figures_on_page("$16.5 billion", PAGE, "", "Membership Rewards liability")
+    row = "Segment | Membership Rewards liability | $16.5 billion | 2025"
+    assert _figures_on_page("$16.5 billion in 2025", row, "", "Membership Rewards liability") == row
+    assert _figures_on_page("9%", PAGE, "", "Card Member loans")  # % and percent are one unit
+    page = "<table><tr><td>Membership Rewards liability</td><td>$16.5 billion</td></tr></table>"
+    assert _figures_on_page("$16.5 billion", net.html_to_text(page), "", "Membership Rewards liability")
+
+
+def test_figure_check_rejects_near_misses():
+    from studio.factcheck.gate import _figures_on_page
+    subj = "Membership Rewards liability"
+    # number in one sentence, subject in the next
+    assert not _figures_on_page("$16.5 billion", "The total was $16.5 billion. The Membership Rewards liability grew.",
+                                "", subj)
+    # right number, wrong unit
+    assert not _figures_on_page("$16.5 billion", "The Membership Rewards liability was $16.5 million.", "", subj)
+    # right number and unit, but a currency figure found as a bare number
+    assert not _figures_on_page("$16.5 billion", "The Membership Rewards liability index was 16.5 billion points.", "", subj)
+    # right number and unit, another subject in the sentence
+    assert not _figures_on_page("$16.5 billion", "Delta SkyMiles co-brand liability was $16.5 billion.", "", subj)
+    # table: the subject in one row, the figure in the next
+    assert not _figures_on_page("$4.1 billion", "Membership Rewards liability | $16.5 billion\nOther | x | $4.1 billion",
+                                "", subj)
+    # a percent that is only a bare number on the page
+    assert not _figures_on_page("96%", "Ultimate redemption rate 96 basis points for Membership Rewards", "",
+                                "Membership Rewards ultimate redemption rate")
+    # two figures: both must be in the same sentence
+    assert not _figures_on_page("$16.5 billion in 2025", "The Membership Rewards liability was $16.5 billion. "
+                                "In 2025 it rained.", "", subj)
+    # initials and abbreviations do not split a sentence
+    assert _figures_on_page("$16.5 billion", "American Express Co. said its U.S. Membership Rewards liability was "
+                            "$16.5 billion.", "", subj)
+
+
+# ---- budget preflight
+
+def test_preflight_refuses_a_run_the_account_cannot_pay_for(tmp_path, monkeypatch):
+    monkeypatch.delenv("STUDIO_PIPELINE_LLM", raising=False)
+    monkeypatch.delenv("STUDIO_PIPELINE_SEARCH", raising=False)
+    lg = StageLedger(tmp_path / "c.jsonl", total_cap=3.0)
+    low = lambda url: {"data": {"total_credits": 212.0, "total_usage": 211.2}} if url.endswith("/credits") \
+        else {"data": {"limit_remaining": None}}
+    with pytest.raises(PipelineStop) as e:
+        preflight(tmp_path, lg, get=low)
+    assert e.value.status == "BUDGET_EXHAUSTED" and "$0.80" in e.value.reasons[0]
+    ok = lambda url: {"data": {"total_credits": 220.0, "total_usage": 212.0}} if url.endswith("/credits") \
+        else {"data": {"limit_remaining": 5.0}}
+    row = preflight(tmp_path, lg, get=ok)
+    assert row["ok"] and row["remaining"] == 5.0  # the key's own limit binds before the account's credit
+    lg.log(agent="angle.x", usd=2.5)  # a resumed run needs only what its cap has left
+    assert preflight(tmp_path, lg, get=low)["need"] == 0.5
+
+    def down(url):
+        raise urllib.error.URLError("unreachable")
+    with pytest.raises(PipelineStop) as e:
+        preflight(tmp_path, StageLedger(tmp_path / "d.jsonl"), get=down)
+    assert e.value.status == "BLOCKED" and "could not be read" in e.value.reasons[0]
+    rows = [json.loads(x) for x in (tmp_path / "preflight.jsonl").read_text().splitlines()]
+    assert [r["ok"] for r in rows] == [False, True, True, False]
+    monkeypatch.setenv("STUDIO_PIPELINE_LLM", "replay")
+    monkeypatch.setenv("STUDIO_PIPELINE_SEARCH", "none")
+    assert preflight(tmp_path, lg, get=down)["skipped"] == "provider is not OpenRouter"
+
+
+def test_openrouter_credit_reads_both_endpoints():
+    got = openrouter_credit(lambda u: {"data": {"total_credits": 10, "total_usage": 4.5}} if "credits" in u
+                            else {"data": {"limit_remaining": None, "usage": 3}})
+    assert got["remaining"] == 5.5 and got["key_remaining"] is None and not got["errors"]

@@ -11,6 +11,19 @@ STUDIO_PIPELINE_RECORD=1 PYTHONPATH=. python -m studio.script_engine run \
   --models examples/pipeline_runs/how_cash_payers_fund_card_rewards/run_models.json
 ```
 
+## Status today: NEEDS_REPAIR (see `STATUS.md`)
+
+This run predates the follow-up rules. Re-evaluated under them, it would not reach a script:
+- **Protagonist gate.** None of the six recorded pitches names a protagonist with a stated consequence, so the
+  angle stage would stop (`test_live_acceptance_angle_replay_now_stops_at_the_protagonist_gate` replays it).
+- **Coverage gate.** Its 17 facts answer none of the topic's core questions (who pays, how much a cash-paying
+  household pays, through what fee), so research would stop before drafting
+  (`test_coverage_check_catches_the_live_runs_cash_payer_drift`).
+- **Rubric.** The rubric failed (6.83) with no repair, which is now `NEEDS_REPAIR`, not done.
+
+The fact gate result below was produced under the old rules. It would now be both BLOCKED and incomplete:
+its search and judge were skipped for budget.
+
 ## Spend: $1.27 of OpenRouter, under the $3 cap
 
 | Stage | Calls | USD |

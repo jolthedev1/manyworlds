@@ -12,7 +12,13 @@
 A bare `python -m studio.script_engine --dossier D --out DIR` (the v2 form) now runs the single-author loop
 with D as the facts file; add --committee for the old behaviour.
 
-Every stage resumes from <out>/state/. Spend is capped per stage (--caps) and per run (--budget).
+Every stage resumes from <out>/state/. Spend is capped per stage (--caps) and per run (--budget). Before a paid
+run, the OpenRouter credit is read (free) and the run refuses to start if the account holds less than the run
+may spend (--no-preflight overrides; every check is logged to <out>/preflight.jsonl).
+
+Every command ends with one status, printed as a banner and written to <out>/STATUS.md and status.json:
+LOCKED, BLOCKED (reasons), NEEDS_REPAIR (reasons) or BUDGET_EXHAUSTED (reasons); READY after a single stage
+that finished. Exit codes: 0 LOCKED/READY, 2 BLOCKED, 3 NEEDS_REPAIR, 4 BUDGET_EXHAUSTED.
 Providers: STUDIO_PIPELINE_LLM, STUDIO_PIPELINE_SEARCH, STUDIO_PIPELINE_MODEL_<ROLE> (see runtime.py).
 """
 
@@ -33,6 +39,7 @@ def _common(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--budget", type=float, default=None, help="cap for the whole run in USD (default 3.0)")
     ap.add_argument("--caps", default="", help="per-stage caps, e.g. angle=0.45,script=1.85,factcheck=0.7")
     ap.add_argument("--models", type=Path, help="JSON file overriding model roles (see runtime.DEFAULT_ROLES)")
+    ap.add_argument("--no-preflight", action="store_true", help="skip the OpenRouter credit check (logged)")
 
 
 def parse(argv: list[str]) -> argparse.Namespace:
@@ -62,6 +69,25 @@ def parse(argv: list[str]) -> argparse.Namespace:
     if argv and argv[0] not in SUBCOMMANDS and not argv[0] in ("-h", "--help"):
         argv = ["script", *argv]  # the v2 form: flags only
     return ap.parse_args(argv)
+
+
+EXIT = {"LOCKED": 0, "READY": 0, "BLOCKED": 2, "NEEDS_REPAIR": 3, "BUDGET_EXHAUSTED": 4}
+
+
+def guarded(a, ledger, stage: str, fn) -> dict:
+    """Preflight, run, and always end with one status (banner + STATUS.md + status.json)."""
+    from .engine import BudgetExceeded
+    from .runtime import BUDGET_EXHAUSTED, PipelineStop, preflight, write_status
+    try:
+        pf = preflight(a.out, ledger, skip=getattr(a, "no_preflight", False), stage=stage)
+        status, reasons, reached, extra = fn()
+        extra = {"preflight": pf, **extra}
+    except PipelineStop as e:
+        status, reasons, reached, extra = e.status, e.reasons, e.stage, {}
+    except BudgetExceeded as e:
+        status, reasons, reached, extra = BUDGET_EXHAUSTED, [str(e)], stage, {}
+    st = write_status(a.out, status, reasons, reached, {**extra, "spend": ledger.summary()})
+    return st
 
 
 def setup(a: argparse.Namespace, stage_caps: bool = True):
@@ -108,9 +134,13 @@ def script_config(a):
 def cmd_angle(a) -> dict:
     from .angle import AngleStage
     ledger, roles, llm, search = setup(a)
-    d = AngleStage(llm, search, roles, ledger, a.out).run(a.topic)
-    print(f"angle: {d.chosen.id} '{d.chosen.title}' (score {d.score}); ${ledger.spent('angle'):.2f}; see {a.out}/angle.md")
-    return d.model_dump()
+
+    def go():
+        d = AngleStage(llm, search, roles, ledger, a.out).run(a.topic)
+        print(f"angle: {d.chosen.id} '{d.chosen.title}' (score {d.score}); ${ledger.spent('angle'):.2f}; "
+              f"see {a.out}/angle.md")
+        return "READY", [], "angle", {"angle": d.chosen.id}
+    return guarded(a, ledger, "angle", go)
 
 
 def cmd_script(a) -> dict:
@@ -118,17 +148,19 @@ def cmd_script(a) -> dict:
         return committee(a)
     from .author import ScriptStage
     ledger, roles, llm, search = setup(a)
-    topic, brief = brief_for(a, a.out)
-    cfg = script_config(a)
-    st = ScriptStage(llm, search, roles, ledger, a.out, cfg)
-    facts = None
-    src = a.facts or getattr(a, "dossier", None)
-    if src:
-        facts, st.facts_override = load_facts(src)
-    res = st.run(topic, brief, facts)
-    print(f"script: {res['champion']} ({res['stop']}), {res['words']} words, {res['minutes']} min; "
-          f"${ledger.spent('script'):.2f}; see {a.out}/ab.md")
-    return res
+
+    def go():
+        topic, brief = brief_for(a, a.out)
+        st = ScriptStage(llm, search, roles, ledger, a.out, script_config(a))
+        facts = None
+        src = a.facts or getattr(a, "dossier", None)
+        if src:
+            facts, st.facts_override = load_facts(src)
+        res = st.run(topic, brief, facts)
+        print(f"script: {res['champion']} ({res['stop']}), {res['words']} words, {res['minutes']} min; "
+              f"${ledger.spent('script'):.2f}; see {a.out}/ab.md")
+        return res["status"], res["status_reasons"], "script", {}
+    return guarded(a, ledger, "script", go)
 
 
 def cmd_run(a) -> dict:
@@ -138,18 +170,30 @@ def cmd_run(a) -> dict:
     ledger, roles, llm, search = setup(a)
     if not a.topic:
         sys.exit("--topic is required")
-    dec = AngleStage(llm, search, roles, ledger, a.out).run(a.topic)
-    print(f"[1] angle: {dec.chosen.title} (${ledger.spent('angle'):.2f})")
-    st = ScriptStage(llm, search, roles, ledger, a.out, script_config(a))
-    facts = None
-    if a.facts:
-        facts, st.facts_override = load_facts(a.facts)
-    res = st.run(a.topic, a.brief.read_text() if a.brief else decision_brief(dec), facts)
-    print(f"[2] script: {res['champion']} ({res['stop']}), {res['words']} words (${ledger.spent('script'):.2f})")
-    rep = run_gate(a.out, ledger, roles, llm, search)
-    print(f"[3] fact gate: lock {'ALLOWED' if rep.locked else 'BLOCKED'}; {rep.counts} (${ledger.spent('factcheck'):.2f})")
-    summary = {"angle": dec.chosen.model_dump(), "script": res, "factcheck": {"locked": rep.locked, "counts": rep.counts,
-               "blockers": rep.blockers}, "spend": ledger.summary()}
+    summary: dict = {}
+
+    def go():
+        dec = AngleStage(llm, search, roles, ledger, a.out).run(a.topic)
+        summary["angle"] = dec.chosen.model_dump()
+        print(f"[1] angle: {dec.chosen.title} (${ledger.spent('angle'):.2f})")
+        st = ScriptStage(llm, search, roles, ledger, a.out, script_config(a))
+        facts = None
+        if a.facts:
+            facts, st.facts_override = load_facts(a.facts)
+        res = st.run(a.topic, a.brief.read_text() if a.brief else decision_brief(dec), facts)
+        summary["script"] = res
+        print(f"[2] script: {res['champion']} ({res['stop']}), {res['words']} words (${ledger.spent('script'):.2f}); "
+              f"{res['status']}")
+        if res["status"] != "READY":  # the run ends here: fact-checking a script that must change wastes the budget
+            return res["status"], res["status_reasons"], "script", {}
+        rep = run_gate(a.out, ledger, roles, llm, search)
+        summary["factcheck"] = {"status": rep.status, "locked": rep.locked, "counts": rep.counts,
+                                "blockers": rep.blockers, "incomplete": rep.incomplete}
+        print(f"[3] fact gate: {rep.status}; {rep.counts} (${ledger.spent('factcheck'):.2f})")
+        return rep.status, rep.blockers + rep.incomplete, "factcheck", {}
+    st = guarded(a, ledger, "run", go)
+    summary |= {"status": st["status"], "status_reasons": st["reasons"], "stage_reached": st["stage"],
+                "spend": ledger.summary()}
     (a.out / "run_summary.json").write_text(json.dumps(summary, indent=1))
     print(f"total ${ledger.spent():.2f} of ${ledger.total_cap:.2f}")
     return summary
@@ -188,10 +232,14 @@ def committee(a) -> dict:
     return res
 
 
-def main(argv=None) -> None:
+def main(argv=None) -> dict | None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     a = parse(list(sys.argv[1:] if argv is None else argv))
-    {"angle": cmd_angle, "script": cmd_script, "run": cmd_run}[a.cmd](a)
+    r = {"angle": cmd_angle, "script": cmd_script, "run": cmd_run}[a.cmd](a)
+    code = EXIT.get((r or {}).get("status", "READY"), 0)
+    if code and argv is None:
+        sys.exit(code)
+    return r
 
 
 if __name__ == "__main__":

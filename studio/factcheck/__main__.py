@@ -41,7 +41,7 @@ def run_gate(out: Path, ledger, roles, llm, search, *, script=None, display=None
 
 
 def main(argv=None) -> None:
-    from ..script_engine.__main__ import setup
+    from ..script_engine.__main__ import EXIT, guarded, setup
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     ap = argparse.ArgumentParser(prog="studio.factcheck")
     ap.add_argument("--out", required=True, type=Path)
@@ -52,14 +52,17 @@ def main(argv=None) -> None:
     ap.add_argument("--caps", default="")
     ap.add_argument("--models", type=Path)
     ap.add_argument("--no-weak", action="store_true", help="fix contradicted claims only")
+    ap.add_argument("--no-preflight", action="store_true", help="skip the OpenRouter credit check (logged)")
     a = ap.parse_args(argv)
     ledger, roles, llm, search = setup(a)
-    rep = run_gate(a.out, ledger, roles, llm, search, script=a.script, display=a.display, facts=a.facts,
-                   cfg=GateConfig(apply_weak=not a.no_weak))
-    print(f"fact gate: lock {'ALLOWED' if rep.locked else 'BLOCKED'}; {rep.counts}; ${ledger.spent('factcheck'):.2f}")
-    for b in rep.blockers:
-        print(" -", b)
-    sys.exit(0 if rep.locked else 2)
+
+    def go():
+        rep = run_gate(a.out, ledger, roles, llm, search, script=a.script, display=a.display, facts=a.facts,
+                       cfg=GateConfig(apply_weak=not a.no_weak))
+        print(f"fact gate: {rep.status}; {rep.counts}; ${ledger.spent('factcheck'):.2f}")
+        return rep.status, rep.blockers + rep.incomplete, "factcheck", {}
+    st = guarded(a, ledger, "factcheck", go)
+    sys.exit(EXIT.get(st["status"], 0))
 
 
 if __name__ == "__main__":

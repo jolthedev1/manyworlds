@@ -57,6 +57,8 @@ class Claim(BaseModel):
     on_screen: bool = Field(description="true for a direct quotation (shown on screen as a document quote)")
     fact_ids: list[str] = Field(description="ids of facts in the facts file that this claim relies on")
     priority: Literal["high", "normal"] = Field(description="high = load-bearing for the story, or a quote")
+    subject: str = Field("", description="for a figure: the named thing it measures, as a source would name it "
+                                         "(e.g. 'Membership Rewards liability', 'prime rate'); else ''")
 
 
 class Claims(BaseModel):
@@ -154,7 +156,12 @@ class GateReport(BaseModel):
     refused_hosts: dict[str, str]
     lint_after: list[str]
     notes: list[str] = []
+    incomplete: list[str] = []  # checks the budget did not cover: not locked, status BUDGET_EXHAUSTED
     spend: dict = {}
+
+    @property
+    def status(self) -> str:
+        return "BLOCKED" if self.blockers else "BUDGET_EXHAUSTED" if self.incomplete else "LOCKED"
 
 
 @dataclass
@@ -290,6 +297,7 @@ FACTS FILE
     class Bundle(BaseModel):
         evidence: dict[str, list[Evidence]]
         citations: list[Citation] = []
+        skipped: list[str] = []  # checks the budget did not cover (the gate is then incomplete, not locked)
 
     def evidence(self, claims: Claims, plans: Plans) -> "FactGate.Bundle":
         def run():
@@ -312,9 +320,10 @@ FACTS FILE
                     if hit:
                         ev[cid].append(Evidence(kind="direct-read", url=u, excerpt=hit, signal="match", primary=prim,
                                                 note="quoted words found verbatim on the page"))
-                    elif not c.quote and (win := _figures_on_page(c.display_span, pg.text, c.claim + ' ' + c.spoken_span)):
+                    elif not c.quote and (win := _figures_on_page(c.display_span, pg.text, c.claim + ' ' + c.spoken_span, c.subject)):
                         ev[cid].append(Evidence(kind="direct-read", url=u, primary=prim, signal="supports", excerpt=win,
-                                                note="every figure in the sentence was found on the page (code check)"))
+                                                note="each figure, its unit and the subject found in one sentence or "
+                                                     "table row of the page (code check)"))
                     else:
                         keys = _keys(c)
                         for x in keyword_excerpts(pg.text, keys, limit=2):
@@ -332,6 +341,7 @@ FACTS FILE
             todo = [c for c in claims.claims if not any(e.primary and e.signal in ("match", "supports") for e in ev[c.id])]
             cites: list[Citation] = []
             groups = [todo[i:i + self.cfg.search_batch] for i in range(0, len(todo), self.cfg.search_batch)]
+            skipped: list[str] = []
 
             def ask(gi_group):
                 gi, g = gi_group
@@ -340,6 +350,8 @@ FACTS FILE
                     self.ledger.check(agent, 0.03 + 0.08)  # keep enough for the judge and the fixes
                 except BudgetExceeded as e:
                     self.notes.append(f"{agent}: search skipped for {len(g)} claims ({str(e)[:120]})")
+                    skipped.append(f"search for {len(g)} claims ({', '.join(c.id for c in g[:6])}"
+                                   f"{', ...' if len(g) > 6 else ''}) skipped: budget")
                     return None, []
                 try:
                     return self._search(agent, g, plan_by)
@@ -361,7 +373,7 @@ FACTS FILE
                                                                         if returned else ""))[:1500],
                                              signal=f.verdict, note=(f"correct value: {f.correct_value}. " if f.correct_value else "")
                                              + ("" if returned else "URL not among the search results")))
-            return FactGate.Bundle(evidence=ev, citations=cites)
+            return FactGate.Bundle(evidence=ev, citations=cites, skipped=skipped)
         return self.ck.step("03_evidence", FactGate.Bundle, run)
 
     def _search(self, agent: str, group: list[Claim], plan_by: dict) -> tuple:
@@ -398,9 +410,10 @@ FACTS FILE
         if c.quote and (hit := find(pg.text, c.quote)):
             return [Evidence(kind="direct-read", url=url, excerpt=hit, signal="match", primary=True,
                              note="quoted words found verbatim in the filing")]
-        if not c.quote and (win := _figures_on_page(c.display_span, pg.text, c.claim + ' ' + c.spoken_span)):
+        if not c.quote and (win := _figures_on_page(c.display_span, pg.text, c.claim + ' ' + c.spoken_span, c.subject)):
             return [Evidence(kind="direct-read", url=url, primary=True, signal="supports", excerpt=win,
-                             note="every figure in the sentence was found in the filing (code check)")]
+                             note="each figure, its unit and the subject found in one sentence or table row of "
+                                  "the filing (code check)")]
         return [Evidence(kind="direct-read", url=url, excerpt=x, primary=True, note="filing read; excerpt around key terms")
                 for x in keyword_excerpts(pg.text, _keys(c), limit=1)]
 
@@ -554,9 +567,12 @@ SENTENCES (spoken | display)
         claims = self.extract(pair, facts)
         plans = self.plan(claims, self._facts_json, facts)
         bundle = self.evidence(claims, plans)
+        incomplete = list(bundle.skipped)
         try:
             js = {j.id: j for j in self.judge(claims, bundle).judgements}
         except Exception as e:  # budget or provider failure: statuses then come from the code rules alone
+            if isinstance(e, BudgetExceeded):
+                incomplete.append(f"evidence judge skipped: budget ({str(e)[:120]})")
             log.warning("judge skipped: %s", e)
             self.notes.append(f"evidence judge skipped ({str(e)[:160]}); statuses come from the code rules alone")
             js = {}
@@ -608,13 +624,14 @@ SENTENCES (spoken | display)
                 for h in r.settle_hosts:
                     settle.setdefault(h, []).append(r.claim.id)
         counts = {s: sum(r.status == s for r in results) for s in ORDER}
-        rep = GateReport(locked=not blockers, blockers=blockers, counts=counts, claims=results, edits=applied,
+        rep = GateReport(locked=not blockers and not incomplete, blockers=blockers, incomplete=incomplete, counts=counts, claims=results, edits=applied,
                          settle_hosts=settle, refused_hosts=dict(self.netlog.refused), lint_after=lint_after,
                          notes=self.notes, spend=self.ledger.summary())
         self.ck.write("final.txt", new_sp)
         self.ck.write("final_display.txt", new_dp)
         (self.out / "claims.json").write_text(rep.model_dump_json(indent=1))
-        (self.out / "lock.json").write_text(json.dumps({"locked": rep.locked, "blockers": blockers,
+        (self.out / "lock.json").write_text(json.dumps({"locked": rep.locked, "status": rep.status, "blockers": blockers,
+                                                        "incomplete": incomplete,
                                                         "settle_hosts": settle, "refused_hosts": rep.refused_hosts}, indent=1))
         self.ck.write("factcheck.md", report_md(rep))
         self.ck.write("script_fixes.md", fixes_md(applied))
@@ -631,23 +648,88 @@ would where other every first never still since often under until again among mu
 this with from into over also only some such them they were what when your said says just like percent billion
 million thousand hundred dollars dollar points point years year cents""".split())
 
+SCALE = {"thousand": "thousand", "k": "thousand", "million": "million", "mn": "million", "m": "million",
+         "billion": "billion", "bn": "billion", "b": "billion", "trillion": "trillion", "tn": "trillion"}
+_FIG = re.compile(r"(?P<cur>\$|us\$|usd\s?)?\s?(?P<num>\d[\d,]*(?:\.\d+)?)\s?(?P<unit>%|percent|per cent|"
+                  r"thousand|million|billion|trillion|bn|mn|tn|k\b|m\b|b\b|basis points|bps)?", re.I)
 
-def _figures_on_page(display_span: str, page: str, context: str = "", window: int = 200) -> str | None:
-    """Code check for a figure claim: every figure (two digits or more) in the sentence occurs within one short
-    window of the page, and that window also holds at least two distinct content words of the claim (units and
-    common words don't count). A lone '96' somewhere in a 10-K proves nothing; '$16.5 billion' beside
-    'Membership Rewards liability' does."""
+
+def figures(text: str) -> list[dict]:
+    """Each figure in a text with its unit: {"num": "16.5", "cur": True, "unit": "billion"|"percent"|"", "raw"}.
+    Years and other bare numbers keep unit ''. Single digits are ignored (counts like 'two cards' are words)."""
+    out = []
+    for m in _FIG.finditer(text):
+        num = m.group("num").rstrip(",.")
+        digits = re.sub(r"[.,]", "", num)
+        if len(digits) < 2 and not m.group("cur") and not m.group("unit"):
+            continue
+        u = (m.group("unit") or "").lower()
+        unit = "percent" if u in ("%", "percent", "per cent") else "bps" if u in ("basis points", "bps") else SCALE.get(u, "")
+        out.append({"num": num.replace(",", ""), "cur": bool(m.group("cur")), "unit": unit, "raw": m.group(0).strip()})
+    return out
+
+
+def page_units(page: str) -> list[str]:
+    """The page as sentences and table rows: a line is a row (html_to_text ends rows with a newline; pdftotext
+    -layout keeps rows on one line); within a line, sentences split at . ! ? followed by a capital, but not
+    after initials or common abbreviations (U.S., Inc., No.)."""
+    units = []
+    for line in page.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        start = 0
+        for m in re.finditer(r"[.!?][\"'\u201d)]*\s+(?=[A-Z\"\u201c(])", line):
+            prev = line[start:m.start() + 1].split()[-1] if line[start:m.start() + 1].split() else ""
+            if re.fullmatch(r"(?:[A-Z]\.)+|Inc\.|Co\.|Corp\.|No\.|Mr\.|Ms\.|Mrs\.|Dr\.|St\.|vs\.|Jr\.|Ltd\.", prev):
+                continue
+            units.append(line[start:m.end()].strip())
+            start = m.end()
+        units.append(line[start:].strip())
+    return [u for u in units if u]
+
+
+def _num_in(unit_text: str, f: dict) -> bool:
+    """The figure's number, with its unit (and $ if it had one), in this sentence or row."""
+    for g in figures(unit_text):
+        if g["num"] != f["num"]:
+            continue
+        if f["unit"] and g["unit"] != f["unit"]:
+            continue
+        if f["cur"] and not g["cur"]:
+            continue
+        return True
+    return False
+
+
+def _subject_terms(subject: str, context: str) -> tuple[list[str], int]:
+    """Content words of the claim's subject (or, with no subject, of the claim) and how many must occur."""
     from .net import _norm
-    figs = [re.sub(r"[.,]", "", f) for f in re.findall(r"\d[\d,.]*\d|\d", display_span)]
-    figs = sorted({f for f in figs if len(f) >= 2}, key=len, reverse=True)
+    src = subject or context
+    words = list(dict.fromkeys(w for w in re.findall(r"[a-z][a-z&'-]{2,}", _norm(src)) if w not in STOP))
+    if subject:
+        return words, min(2, len(words))
+    return [w for w in words if len(w) >= 5], 2
+
+
+def _figures_on_page(display_span: str, page: str, context: str = "", subject: str = "") -> str | None:
+    """Code check for a figure claim: ONE sentence or table row of the page holds every figure of the claim with
+    its unit (and currency), and the claim's subject (the named thing the figure measures: two of its content
+    words, or the claim's own content words when no subject is given). A '16.5' in one sentence and
+    'Membership Rewards' in the next proves nothing; neither does '$16.5 million' for '$16.5 billion'."""
+    from .net import _norm
+    figs = figures(display_span)
     if not figs:
         return None
-    words = {w for w in re.findall(r"[a-z]{5,}", _norm(context or display_span)) if w not in STOP}
-    t = _norm(page)
-    for m in re.finditer(rf"(?<!\d){re.escape(figs[0])}(?!\d)", t):
-        w = t[max(0, m.start() - window): m.end() + window]
-        if all(re.search(rf"(?<!\d){re.escape(f)}(?!\d)", w) for f in figs[1:]) and sum(re.search(rf"\b{x}", w) is not None for x in words) >= 2:
-            return w  # the window that proves it, kept as the excerpt
+    terms, need = _subject_terms(subject, context or display_span)
+    if not terms or need == 0:
+        return None
+    for u in page_units(page):
+        if not all(_num_in(u, f) for f in figs):
+            continue
+        nu = _norm(u)
+        if sum(re.search(rf"\b{re.escape(t)}", nu) is not None for t in terms) >= need:
+            return u[:700]  # the sentence or row that proves it, kept as the excerpt
     return None
 
 
@@ -662,9 +744,11 @@ def _clip(snippet: str, words: str, n: int = 700) -> str:
 
 
 def report_md(r: GateReport) -> str:
-    L = ["# Fact check", "", f"**Lock: {'ALLOWED' if r.locked else 'BLOCKED'}**", ""]
+    L = ["# Fact check", "", f"**Gate status: {r.status}** (lock {'ALLOWED' if r.locked else 'refused'})", ""]
     if r.blockers:
         L += ["## Blockers", *[f"- {b}" for b in r.blockers], ""]
+    if r.incomplete:
+        L += ["## Not checked (budget)", *[f"- {b}" for b in r.incomplete], ""]
     if r.notes:
         L += ["## Run notes", *[f"- {n}" for n in r.notes], ""]
     L += ["## Status counts", *[f"- {k}: {v}" for k, v in r.counts.items()], "",

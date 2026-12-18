@@ -6,8 +6,12 @@ The ep02 process, as code:
 2. candidates   the author pitches angles that are explicitly the part the existing coverage missed; each
                 must be carried by a person (the people rule) and rest on a primary document
 3. scores       judges of other families score freshness, people, documents, surprise, stakes, takeaway
-4. taken?       the best few are searched again: is anybody already telling THIS angle?
-5. decision     the best angle not already taken, with its rationale -> angle.json + angle.md
+4. gates        hard gate: a named person or institution facing a concrete consequence (the people rule is
+                a rule, not a weight); an angle without one is rejected whatever it scored
+5. taken?       the best surviving angles are searched again, in rank order, until one is not already told.
+                The CHOSEN angle is always checked: if the budget or the search can't check it, the stage
+                stops (BUDGET_EXHAUSTED / BLOCKED) instead of choosing it unchecked
+6. decision     the best gated, checked angle, with its rationale -> angle.json + angle.md
 
     python -m studio.script_engine angle --topic "how cash payers fund card rewards" --out DIR
 """
@@ -16,6 +20,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Literal
@@ -23,7 +28,8 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from .engine import BudgetExceeded
-from .runtime import Checkpoint, Citation, Roles, StageLedger, cap_tokens, norm_url, slugify
+from .runtime import (BLOCKED, BUDGET_EXHAUSTED, NEEDS_REPAIR, Checkpoint, Citation, PipelineStop, Roles, StageLedger,
+                      cap_tokens, norm_url, slugify)
 
 log = logging.getLogger("studio.pipeline.angle")
 
@@ -51,6 +57,11 @@ class AngleCandidate(BaseModel):
     angle: str = Field(description="the angle in 2-3 sentences: the story we tell and the turn")
     not_the_default: str = Field(description="how this differs from the default story and from the named works")
     person: str = Field(description="the named person or actor under pressure who carries it (the people rule)")
+    protagonist: str = Field("", description="the ONE named person or institution the story follows, by its proper "
+                                             "name (e.g. 'Ana Ruiz', 'Expressions Hair Design'); never a group "
+                                             "such as 'consumers' or 'cash payers'")
+    consequence: str = Field("", description="what that protagonist concretely stands to lose or win in the story "
+                                             "(money, a case, a business, a licence), and the document that records it")
     primary_documents: list[str] = Field(description="the primary documents or official data that carry it")
     central_question: str
     midpoint_flip: str = Field(description="what the viewer believes at minute 4 and how it flips")
@@ -73,6 +84,10 @@ class AngleScore(BaseModel):
     stakes: int = Field(ge=1, le=10, description="including the viewer's own wallet or life")
     takeaway: int = Field(ge=1, le=10)
     packaging: int = Field(ge=1, le=10, description="would the title and thumbnail earn the click")
+    protagonist_ok: bool | None = Field(None, description="true only if a NAMED person or institution in the pitch "
+                                        "faces a concrete consequence the story turns on (loses money, a case, a "
+                                        "business, a job); a commentator, a spokesman defending a policy, or a "
+                                        "group ('consumers', 'merchants') is false")
 
 
 class AngleScores(BaseModel):
@@ -93,6 +108,7 @@ class AngleDecision(BaseModel):
     score: float
     ranking: list[dict]
     taken_checks: dict[str, dict]
+    rejected: dict[str, str] = {}  # angle id -> why the protagonist gate rejected it
     saturation: Saturation
     citations: list[Citation] = []
 
@@ -108,7 +124,7 @@ paper), never by an explanation alone. The narrator is a storyteller reading doc
 
 class AngleStage:
     def __init__(self, llm, search, roles: Roles, ledger: StageLedger, out: Path, *, n_candidates: int = 6,
-                 check_top: int = 2, workers: int = 4, channel_notes: str = ""):
+                 check_top: int = 3, workers: int = 4, channel_notes: str = ""):
         self.llm, self.search, self.roles, self.ledger = llm, search, roles, ledger
         self.out = Path(out)
         self.ck = Checkpoint(self.out, "angle")
@@ -182,6 +198,8 @@ WHAT ALREADY EXISTS (search results; the saturation check)
 Pitch {self.n} genuinely different angles on this topic for a 9-10 minute video. Each must be the part the
 existing coverage missed, not a remake of the default story. Rules that won our last two blind tests:
 - A named person or institution under pressure carries it, with a want and an obstacle (the people rule).
+  This is a hard gate: give its proper name in `protagonist` and what it concretely stands to lose or win in
+  `consequence`. A pitch carried by a group ("consumers", "cash payers") or a commentator is rejected unread.
 - A primary document or official data series proves the turn (court record, filing, Federal Reserve
   paper, regulator's data). Name it.
 - A central question the viewer can't stop asking, and a midpoint flip.
@@ -195,10 +213,13 @@ existing coverage missed, not a remake of the default story. Rules that won our 
         listing = "\n\n".join(c.model_dump_json(indent=1) for c in cands.candidates)
         system = ("You are a ruthless YouTube development executive and a viewer who has seen every explainer on "
                   "this subject. Score every pitch 1-10 on each criterion; 7 is good, 9 is rare. 'freshness' "
-                  "punishes anything the existing coverage already tells (listed below).")
+                  "punishes anything the existing coverage already tells (listed below). protagonist_ok: is a "
+                  "named person or institution really facing a consequence the story turns on?")
 
         def one(i, m):
+            # reserve keeps room for the mandatory coverage check of the chosen angle after scoring
             return lambda: self.call(agent=f"score{i}", schema=AngleScores, model=m, effort="low", max_tokens=12000,
+                                     reserve=0.03 + 0.05,
                                      system=system, prompt=f"TOPIC: {topic}\n\nEXISTING COVERAGE\n"
                                      f"{sat.model_dump_json(indent=1)}\n\nPITCHES\n{listing}")
 
@@ -218,32 +239,46 @@ existing coverage missed, not a remake of the default story. Rules that won our 
             why.setdefault(s.id, []).append(s.reasons)
         return sorted(((k, round(sum(v) / len(v), 2), why[k]) for k, v in acc.items()), key=lambda x: -x[1])
 
-    # ---- 4. is it taken?
+    # ---- 4. the protagonist gate
 
-    def taken(self, cands: AngleSet, ranked) -> dict[str, TakenCheck]:
-        class Checks(BaseModel):
-            checks: dict[str, TakenCheck]
+    @staticmethod
+    def protagonist_gate(c: AngleCandidate, scores: list[AngleScore]) -> str | None:
+        """Why the candidate fails the people rule, or None. Code checks a proper name and a stated consequence;
+        the judges' protagonist_ok votes (when given) must be a majority yes."""
+        name = c.protagonist or ""
+        if not _proper_name(name):
+            return f"no named protagonist (protagonist: {name!r})" if name else "no named protagonist given"
+        if len(re.findall(r"[A-Za-z]{3,}", c.consequence)) < 3:
+            return f"{name}: no concrete consequence stated"
+        votes = [s.protagonist_ok for s in scores if s.id == c.id and s.protagonist_ok is not None]
+        if votes and sum(votes) * 2 <= len(votes):
+            return f"{name}: judges found no real stakes ({sum(votes)} of {len(votes)} said yes)"
+        return None
 
-        by = {c.id: c for c in cands.candidates}
+    # ---- 5. is it taken? (always for the chosen one)
+
+    def check_one(self, c: AngleCandidate) -> TakenCheck:
+        legacy = self.ck.path("04_taken")
+        if legacy.exists():  # runs from before per-angle checkpoints
+            old = json.loads(legacy.read_text()).get("checks", {}).get(c.id)
+            if old and not old["note"].startswith(("unchecked", "search unavailable")):
+                return TakenCheck.model_validate(old)
 
         def run():
-            out = {}
-            for cid, _, _ in ranked[: self.check_top]:
-                c = by.get(cid)
-                if not c:
-                    continue
-                try:
-                    self.ledger.check(f"angle.taken.{cid}", 0.04)
-                except BudgetExceeded:
-                    out[cid] = TakenCheck(already_told=False, closest=[], note="unchecked: angle budget spent")
-                    continue
-                ans, cites = self.ask(agent=f"taken.{cid}", schema=TakenCheck, max_results=4, prompt=(
-                    f"Is anyone (YouTube or press) already telling this specific angle?\nANGLE: {c.title}. {c.angle}\n"
-                    f"Search for: {c.search_query}\nAnswer already_told=true only if a piece tells this angle, "
-                    "not merely the same topic."))
-                out[cid] = ans or TakenCheck(already_told=False, closest=[], note="search unavailable: unchecked")
-            return Checks(checks=out)
-        return self.ck.step("04_taken", Checks, run).checks
+            try:
+                self.ledger.check(f"angle.taken.{c.id}", 0.04)
+            except BudgetExceeded as e:
+                raise PipelineStop(BUDGET_EXHAUSTED, [f"the chosen angle {c.id} '{c.title}' could not be checked "
+                                                      f"for existing coverage ({e})"], "angle") from e
+            ans, _ = self.ask(agent=f"taken.{c.id}", schema=TakenCheck, max_results=4, prompt=(
+                f"Is anyone (YouTube or press) already telling this specific angle?\nANGLE: {c.title}. {c.angle}\n"
+                f"Search for: {c.search_query}\nAnswer already_told=true only if a piece tells this angle, "
+                "not merely the same topic."))
+            if ans is None:
+                raise PipelineStop(BLOCKED, [f"the chosen angle {c.id} '{c.title}' could not be checked for existing "
+                                             "coverage: search unavailable"], "angle")
+            return ans
+        return self.ck.step(f"04_taken_{c.id}", TakenCheck, run)
 
     # ---- 5. decision
 
@@ -260,23 +295,38 @@ existing coverage missed, not a remake of the default story. Rules that won our 
         cands = self.candidates(topic, sat)
         sc = self.scores(topic, sat, cands)
         ranked = self.rank(sc)
-        checks = self.taken(cands, ranked)
         by = {c.id: c for c in cands.candidates}
-        pick = next((r for r in ranked if r[0] in by and not checks.get(r[0], TakenCheck(
-            already_told=False, closest=[], note="")).already_told), None) or ranked[0]
+        rejected = {k: why for k, _, _ in ranked if k in by and (why := self.protagonist_gate(by[k], sc.scores))}
+        eligible = [r for r in ranked if r[0] in by and r[0] not in rejected]
+        if not eligible:
+            raise PipelineStop(NEEDS_REPAIR, ["no candidate angle has a named protagonist facing a consequence: " +
+                                              "; ".join(f"{k}: {v}" for k, v in rejected.items())], "angle")
+        checks: dict[str, TakenCheck] = {}
+        pick = None
+        for r in eligible[: max(self.check_top, 1)]:
+            checks[r[0]] = self.check_one(by[r[0]])  # stops the stage if it can't check
+            if not checks[r[0]].already_told:
+                pick = r
+                break
+        if pick is None:
+            raise PipelineStop(NEEDS_REPAIR, ["every checked angle is already told: " + ", ".join(checks)], "angle")
         chosen = by[pick[0]]
-        skipped = [r[0] for r in ranked[: ranked.index(pick)] if r[0] in by]
+        skipped = [k for k in checks if k != chosen.id]
         rationale = (f"Chosen {chosen.id} '{chosen.title}' (weighted score {pick[1]}). "
                      f"Default story in the existing coverage: {sat.default_story} "
-                     f"This angle differs: {chosen.not_the_default} Carried by: {chosen.person}. "
+                     f"This angle differs: {chosen.not_the_default} Carried by: {chosen.protagonist}, who stands "
+                     f"to {chosen.consequence} ({chosen.person}). "
                      f"Proven by: {'; '.join(chosen.primary_documents)}. "
                      + (f"Higher-ranked angles skipped because search found them already told: {', '.join(skipped)}. "
                         if skipped else "")
+                     + (f"Rejected by the protagonist gate: {'; '.join(f'{k} ({v})' for k, v in rejected.items())}. "
+                        if rejected else "")
                      + "Judges: " + " | ".join(pick[2]))
         dec = AngleDecision(topic=topic, slug=slugify(topic), chosen=chosen, rationale=rationale, score=pick[1],
                             ranking=[{"id": k, "score": v, "title": by[k].title if k in by else "", "why": w}
                                      for k, v, w in ranked],
                             taken_checks={k: v.model_dump() for k, v in checks.items()}, saturation=sat,
+                            rejected=rejected,
                             citations=cites)
         f.write_text(dec.model_dump_json(indent=1))
         self.ck.write("angle.md", self.md(dec))
@@ -286,7 +336,8 @@ existing coverage missed, not a remake of the default story. Rules that won our 
     def md(d: AngleDecision) -> str:
         c = d.chosen
         L = [f"# Angle: {c.title}", "", f"**Topic:** {d.topic}", "", f"**Thumbnail:** {c.thumbnail}", "",
-             f"**Angle.** {c.angle}", "", f"**Carried by:** {c.person}", "",
+             f"**Angle.** {c.angle}", "", f"**Protagonist:** {c.protagonist}", "",
+             f"**What they stand to lose or win:** {c.consequence}", "", f"**Carried by:** {c.person}", "",
              f"**Primary documents:** " + "; ".join(c.primary_documents), "",
              f"**Central question:** {c.central_question}", "", f"**Midpoint flip:** {c.midpoint_flip}", "",
              f"**Takeaway:** {c.takeaway}", "", f"**Risk:** {c.risk}", "", "## Rationale", d.rationale, "",
@@ -297,8 +348,20 @@ existing coverage missed, not a remake of the default story. Rules that won our 
              "", "**Gaps:** " + "; ".join(d.saturation.gaps), "", "## Ranking",
              *[f"- {r['id']} ({r['score']}): {r['title']}" for r in d.ranking], "", "## Is it taken?",
              *[f"- {k}: already told = {v['already_told']}. {v['note']} Closest: {'; '.join(v['closest'])}"
-               for k, v in d.taken_checks.items()]]
+               for k, v in d.taken_checks.items()], "", "## Rejected by the protagonist gate",
+             *([f"- {k}: {v}" for k, v in d.rejected.items()] or ["- none"])]
         return "\n".join(L)
+
+
+GENERIC = {"the", "a", "an", "our", "their", "its", "his", "her", "consumers", "consumer", "merchants", "merchant",
+           "cardholders", "cardholder", "banks", "bank", "users", "people", "americans", "households", "shoppers",
+           "customers", "savers", "cash", "payers", "issuers", "issuer", "regulators", "everyone", "nobody"}
+
+
+def _proper_name(s: str) -> bool:
+    """A proper name in the text: a capitalised word that is not a generic group word (sentence-initial 'The'
+    and 'Consumers' don't count; 'Ana Ruiz', 'Expressions Hair Design', 'CFPB' do)."""
+    return any(w.lower().strip(".'’s") not in GENERIC for w in re.findall(r"\b(?:[A-Z][a-zA-Z&'’.-]+|[A-Z]{2,})", s))
 
 
 def decision_brief(d: AngleDecision) -> str:

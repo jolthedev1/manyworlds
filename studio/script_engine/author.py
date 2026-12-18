@@ -1,6 +1,8 @@
 """Stage 2: the single-author script loop (the process that won ep01 v3 and ep02 blind tests; the committee
 path in engine.py lost 0-3 twice and now sits behind --committee).
 
+    anchor     the TOPIC's core questions, written before research with anchor terms (coverage.py); facts,
+               beats and the final script must each answer every one (code check), or the run stops NEEDS_REPAIR
     research   facts file with source URLs: a research plan, web search with citations, direct reads of
                primary documents where the network allows, official series (FRED, SEC EDGAR) through
                studio.verified_data; compiled with status labels and a do-not-say list   -> facts.md/json
@@ -13,7 +15,8 @@ path in engine.py lost 0-3 twice and now sits behind --committee).
                or budget cap is hit                                                         -> ab_runs/, ab.md
     lint       the house lint with automatic repair (date-opener cap moved inside the sentence; LLM sentence
                fixes for banned phrases and patterns; digits spelled)                            -> lint.json
-    rubric     the house critic rubric by two judges, one repair pass if it fails               -> rubric.json
+    rubric     the house critic rubric by two judges; when it fails the repair pass is MANDATORY: if it can't be
+               afforded, or the repaired script still fails, the stage ends NEEDS_REPAIR (never "done")
     display    final_display.txt (numerals), sentence-aligned with final.txt                -> final*.txt
 
 Every step is checkpointed under <out>/state/script/. Every call is costed under the "script" stage cap.
@@ -31,11 +34,13 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, create_model
 
+from . import coverage as COV
 from . import pairs as P
 from . import text as T
 from .craft import load_craft
 from .engine import BudgetExceeded
-from .runtime import Checkpoint, Citation, Roles, StageLedger, cap_tokens, norm_url
+from .runtime import (BLOCKED, BUDGET_EXHAUSTED, NEEDS_REPAIR, READY, Checkpoint, Citation, PipelineStop, Roles,
+                      StageLedger, cap_tokens, norm_url)
 from .schemas import DisplayLines, SentenceFixes
 
 log = logging.getLogger("studio.pipeline.script")
@@ -112,6 +117,8 @@ class Beat(BaseModel):
     purpose: str
     facts: list[str] = Field(description="fact ids used")
     spine_state: str = Field(description="the diagram state on screen: S1..Sn")
+    answers: list[str] = Field(default_factory=list, description="ids of the topic's core questions (Q1..) this "
+                                                                 "beat answers, if any")
 
 
 class BeatSheet(BaseModel):
@@ -273,6 +280,7 @@ class ScriptStage:
         self._fetch = fetch  # injectable page fetcher (tests)
         self._fred = fred  # injectable FRED reader (tests)
         self.notes: list[str] = []
+        self._core = ""  # the topic's core questions as a prompt block, once known
 
     # ---- plumbing
 
@@ -294,15 +302,27 @@ class ScriptStage:
 
     # ---- research: the facts file
 
-    def research(self, brief: str) -> FactBase:
+    def topic_questions(self, topic: str) -> COV.TopicQuestions:
+        if not topic.strip():
+            return COV.TopicQuestions(questions=[])
+        return self.ck.step("00_topic_questions", COV.TopicQuestions, lambda: self.call(
+            agent="topic_questions", schema=COV.TopicQuestions, model=self.roles["research"], effort="low",
+            reserve=0.02, max_tokens=4000, system=COV.SYSTEM, prompt=COV.prompt(topic)))
+
+    def research(self, brief: str, topic: str = "", tq: COV.TopicQuestions | None = None) -> FactBase:
+        tq = tq or COV.TopicQuestions(questions=[])
+        core = _core(topic, tq)
+        nq = max(self.cfg.research_questions, len(tq.questions))
+
         def plan():
             return self.call(agent="research.plan", schema=ResearchPlan, model=self.roles["research"], effort="low",
                              reserve=0.03, max_tokens=8000,
                              system="You plan research for a finance documentary. Primary documents and official "
                                     "data first: Federal Reserve papers and series, SEC filings, court records, "
                                     "regulators' reports.",
-                             prompt=f"ANGLE BRIEF\n{brief}\n\nPlan the research. Up to {self.cfg.research_questions} "
-                                    "questions (each one web search: specific names, numbers, dates, quotes), "
+                             prompt=f"{core}ANGLE BRIEF\n{brief}\n\nPlan the research. Up to {nq} questions (each one "
+                                    "web search: specific names, numbers, dates, quotes), at least one per core "
+                                    "question of the topic, "
                                     "primary document URLs to read directly, FRED series and SEC XBRL concepts "
                                     "the script may cite (only if they really fit; empty lists are fine).")
         rp = self.ck.step("01_research_plan", ResearchPlan, plan)
@@ -315,14 +335,14 @@ class ScriptStage:
 
         def gather():
             found, cites = [], []
-            for i, q in enumerate(rp.questions[: self.cfg.research_questions]):
+            for i, q in enumerate(rp.questions[: nq]):
                 try:
                     self.ledger.check(f"script.research.q{i}", 0.03 + 0.75 * self.ledger.caps.get("script", 1.0))
                 except BudgetExceeded:
                     self.notes.append(f"research stopped after {i} searches to keep the drafting budget")
                     break
                 ans, cs = self._ask(f"research.q{i}", FoundFacts,
-                                    f"ANGLE BRIEF\n{brief}\n\nRESEARCH QUESTION\n{q}\n\nSearch the web. Return every "
+                                    f"{core}ANGLE BRIEF\n{brief}\n\nRESEARCH QUESTION\n{q}\n\nSearch the web. Return every "
                                     "checkable fact you find that bears on the question, each with the exact "
                                     "supporting words, the URL and the source kind. Prefer primary documents and "
                                     "official data; then contemporaneous press. Never invent a URL.")
@@ -341,7 +361,7 @@ class ScriptStage:
                            reserve=0.04, max_tokens=24000,
                            system="You compile a documentary's fact base. You are strict: a fact is only as good as "
                                   "its source.",
-                           prompt=f"""ANGLE BRIEF
+                           prompt=f"""{core}ANGLE BRIEF
 {brief}
 
 Compile these findings into a numbered fact base (F01, F02...). Merge duplicates (keep the best source URL and
@@ -448,9 +468,14 @@ OFFICIAL DATA (fetched from the series; keep these exactly)
 
     # ---- beats
 
-    def beats(self, brief: str, fb: FactBase) -> BeatSheet:
+    def beats(self, brief: str, fb: FactBase, topic: str = "", tq: COV.TopicQuestions | None = None,
+              missing: str = "") -> BeatSheet:
+        tq = tq or COV.TopicQuestions(questions=[])
+        name = "04_beats" + ("_r2" if missing else "")
+
         def run():
-            return self.author("beats", BeatSheet, max_tokens=14000, effort="low", prompt=f"""ANGLE BRIEF
+            return self.author("beats" + ("_r2" if missing else ""), BeatSheet, max_tokens=14000, effort="low",
+                               prompt=f"""{_core(topic, tq)}ANGLE BRIEF
 {brief}
 
 FACTS FILE
@@ -460,8 +485,10 @@ Write the beat sheet for a nine-to-ten minute video: one beat per paragraph (P01
 155 words a minute. Plan ONE evolving diagram (the spine) that is built once and then only modified: a token
 per actor and 6-9 states (S1..), each adding to or changing the last, and give each beat the state on screen.
 Lay out the question ladder (central question by ~0:45, a second question with the viewer's stake, a
-midpoint flip around 55%, the payoff), and name where the script will say aloud that the evidence is thin.""")
-        bs = self.ck.step("04_beats", BeatSheet, run)
+midpoint flip around 55%, the payoff), and name where the script will say aloud that the evidence is thin.
+The angle is how we tell it; the topic's core questions are what the viewer clicked for: every one of them
+is answered by a beat that lists it in `answers` and uses a fact that answers it.{missing}""")
+        bs = self.ck.step(name, BeatSheet, run)
         self.ck.write("beats.md", beats_md(bs))
         return bs
 
@@ -473,7 +500,7 @@ midpoint flip around 55%, the payoff), and name where the script will say aloud 
 
 {EAR_RULES}
 
-ANGLE BRIEF
+{self._core}ANGLE BRIEF
 {brief}
 
 BEAT SHEET
@@ -482,7 +509,8 @@ BEAT SHEET
 FACTS FILE
 {self.ftext(fb)}
 
-Write the full narration now, one paragraph per beat.""")
+Write the full narration now, one paragraph per beat. Answer every core question of the topic plainly, each in
+one paragraph, with its fact.""")
         d = self.ck.step("05_draft_d1", Draft, run)
         self.ck.write("drafts/d1.txt", d.script)
         return d.script.strip()
@@ -696,7 +724,7 @@ The house rubric failed (total {rr.total}). Weakest dimensions: {', '.join(f'{w}
 Editors' notes:
 {notes}
 
-Make the smallest set of changes that lifts the weakest dimensions without losing what already works.""")
+{self._core}Make the smallest set of changes that lifts the weakest dimensions without losing what already works.""")
         return self.ck.step(f"10_rubric_fix_{_h(spoken)}", Revision, go).script.strip()
 
     # ---- display twin
@@ -733,21 +761,104 @@ where it is, quotes included: captions are timed sentence by sentence, so senten
         P.ScriptPair.from_text(spoken, disp)  # asserts parity
         return disp
 
+    # ---- topic coverage (the anchor against drift)
+
+    def fact_rows(self, fb: FactBase) -> list[tuple[str, str]]:
+        if fb.facts:
+            return [(f.id, f"{f.fact} {f.quote}") for f in fb.facts]
+        rows = [ln for ln in self.facts_override.splitlines() if ln.startswith("|") and not ln.startswith("|--")]
+        return [((ln.split("|")[1].strip() or f"L{i}"), ln) for i, ln in enumerate(rows)]
+
+    def cover_facts(self, topic: str, brief: str, tq: COV.TopicQuestions, fb: FactBase, researched: bool) -> FactBase:
+        got = COV.check_facts(tq, self.fact_rows(fb))
+        miss = COV.uncovered(got)
+        if miss and researched:  # one targeted search per uncovered question, then check again
+
+            class Added(BaseModel):
+                facts: list[Fact]
+                skipped: list[str]
+
+            def run():
+                by, added, skipped = {q.id: q for q in tq.questions}, [], []
+                n = len(fb.facts)
+                for qid in miss:
+                    q = by[qid]
+                    try:
+                        ans, _ = self._ask(f"research.cover.{qid}", FoundFacts, f"TOPIC: {topic}\n\nCORE QUESTION "
+                                           f"{qid}: {q.question}\n\nThe research so far missed this question. Search "
+                                           "the web for the facts that answer it directly (names, numbers, dates; "
+                                           "primary documents and official data first), each with the exact "
+                                           "supporting words and the URL. Never invent a URL.")
+                    except BudgetExceeded as e:
+                        skipped.append(f"{qid}: {e}")
+                        continue
+                    for f in (ans.facts if ans else []):
+                        n += 1
+                        added.append(Fact(id=f"F{n:02d}", fact=f.fact, source_url=f.source_url, source=f.source_title,
+                                          quote=f.quote, seen_via="search-excerpt",
+                                          status={"primary": "PRIMARY", "press": "PRESS"}.get(f.kind, "SECONDARY"),
+                                          note=f"added for topic question {qid}"))
+                return Added(facts=added, skipped=skipped)
+            a = self.ck.step("03b_coverage_repair", Added, run)
+            if a.facts:
+                fb = fb.model_copy(update={"facts": [*fb.facts, *a.facts]})
+                self.ck.write("facts.md", facts_md(fb))
+                (self.out / "facts.json").write_text(fb.model_dump_json(indent=1))
+            self.notes += [f"coverage repair search skipped: {x}" for x in a.skipped]
+            got = COV.check_facts(tq, self.fact_rows(fb))
+            miss = COV.uncovered(got)
+        self._cov = {"facts": got}
+        self.ck.write("coverage.md", COV.report_md(tq, got))
+        if miss:
+            by = {q.id: q for q in tq.questions}
+            raise PipelineStop(NEEDS_REPAIR, [f"topic question {k} ({by[k].question}) is answered by no fact; the "
+                                              f"facts lack {' + '.join(by[k].anchors)}" for k in miss], "script")
+        return fb
+
+    def cover_beats(self, brief, fb, topic, tq) -> BeatSheet:
+        bs = self.beats(brief, fb, topic, tq)
+        if not tq.questions:
+            return bs
+        ftext = dict(self.fact_rows(fb))
+        got = COV.check_beats(tq, bs.beats, ftext)
+        miss = COV.uncovered(got)
+        if miss:
+            by = {q.id: q for q in tq.questions}
+            why = "\n".join(f"- {k}: {by[k].question} (facts that answer it: {', '.join(self._cov['facts'][k])})"
+                             for k in miss)
+            bs = self.beats(brief, fb, topic, tq, missing=f"\n\nYOUR LAST BEAT SHEET LEFT THESE CORE QUESTIONS "
+                            f"UNANSWERED. Give each a beat that lists it in `answers` and uses one of its facts:\n{why}")
+            got = COV.check_beats(tq, bs.beats, ftext)
+            miss = COV.uncovered(got)
+        self._cov["beats"] = got
+        self.ck.write("coverage.md", COV.report_md(tq, self._cov["facts"], got))
+        if miss:
+            raise PipelineStop(NEEDS_REPAIR, [f"topic question {k} is answered by no beat (after one re-plan)"
+                                              for k in miss], "script")
+        return bs
+
     # ---- the loop
 
     def run(self, topic: str, brief: str, facts: FactBase | None = None) -> dict:
-        fb = facts or self.research(brief)
-        bs = self.beats(brief, fb)
+        """Returns the stage result with `status`: READY (fact gate may run), NEEDS_REPAIR, BLOCKED or
+        BUDGET_EXHAUSTED, and `status_reasons`. Raises PipelineStop when a gate before drafting fails."""
+        tq = self.topic_questions(topic)
+        self._core = _core(topic, tq)
+        fb = facts or self.research(brief, topic, tq)
+        self._cov = {"facts": {}}
+        if tq.questions:
+            fb = self.cover_facts(topic, brief, tq, fb, researched=facts is None)
+        bs = self.cover_beats(brief, fb, topic, tq)
         cur = self.draft(brief, fb, bs)
         gen = self.generic(topic, fb)
         history: list[dict] = []
         best, best_share, best_k, k = cur, -1.0, 1, 1
-        stop = "max rounds"
+        stop, budget_stop = "max rounds", False
         for r in range(1, self.cfg.max_rounds + 1):
             try:
                 run = self.ab(f"d{k}_vs_generic", cur, gen, topic)
             except BudgetExceeded as e:
-                stop = f"budget: {e}"
+                stop, budget_stop = f"budget: {e}", True
                 break
             t = run.tally
             share = t["new"] / max(t["valid"], 1)
@@ -763,7 +874,7 @@ where it is, quotes included: captions are timed sentence by sentence, so senten
                 k += 1
                 cur = self.revise(k, brief, fb, bs, cur, run)
             except BudgetExceeded as e:
-                stop = f"budget: {e}"
+                stop, budget_stop = f"budget: {e}", True
                 break
         champion, champ_k = best, best_k
         for p in range(self.cfg.polish_rounds):
@@ -784,12 +895,30 @@ where it is, quotes included: captions are timed sentence by sentence, so senten
         won_generic = any(h["vs"] == "generic" and won(h["tally"], self.cfg.margin, self.cfg.min_valid)
                           for h in history)
 
+        status, reasons = READY, []
+        if not won_generic:
+            if budget_stop or not history:
+                status = BUDGET_EXHAUSTED
+                reasons.append(f"the blind test did not finish: {stop}")
+            else:
+                status = NEEDS_REPAIR
+                reasons.append(f"the draft never beat the generic baseline by the margin in {len(history)} round(s)")
+
         lr = self.lint(champion, "final")
         spoken = lr.spoken
-        rr = rr2 = None
+        rr = None
         try:
             rr = self.rubric(spoken, bs.title, "final")
-            if not rr.total["passed"] and self.cfg.rubric_repair > 0:
+        except BudgetExceeded as e:
+            status = _worse(status, BUDGET_EXHAUSTED)
+            reasons.append(f"house rubric not scored: {str(e)[:160]}")
+        except RuntimeError as e:
+            status = _worse(status, BLOCKED)
+            reasons.append(f"house rubric not scored: {str(e)[:160]}")
+        if rr is not None and not rr.total["passed"]:
+            # the repair pass is mandatory when the rubric fails
+            first = rr.total["total"]
+            try:
                 fixed = self.rubric_fix(brief, fb, spoken, rr)
                 lr2 = self.lint(fixed, "rubric_fix")
                 rr2 = self.rubric(lr2.spoken, bs.title, "rubric_fix")
@@ -798,18 +927,53 @@ where it is, quotes included: captions are timed sentence by sentence, so senten
                     self.notes.append("rubric repair kept (total improved)")
                 else:
                     self.notes.append("rubric repair discarded (total did not improve)")
-        except (BudgetExceeded, RuntimeError) as e:
-            self.notes.append(f"rubric skipped or cut short: {str(e)[:200]}")
+                if not rr.total["passed"]:
+                    status = _worse(status, NEEDS_REPAIR)
+                    reasons.append(f"house rubric failed ({first}) and still fails after the repair pass "
+                                   f"({rr2.total['total']}); weakest: {_weakest(rr)}")
+            except (BudgetExceeded, RuntimeError) as e:
+                status = _worse(status, NEEDS_REPAIR)
+                reasons.append(f"house rubric failed ({first}; weakest: {_weakest(rr)}) and the mandatory repair "
+                               f"pass could not run: {str(e)[:160]}")
+        if tq.questions:
+            got = COV.check_script(tq, [" ".join(x) for x in P.paragraphs(spoken)])
+            self._cov["script"] = got
+            self.ck.write("coverage.md", COV.report_md(tq, self._cov["facts"], self._cov.get("beats"), got))
+            for q in tq.questions:
+                if not got[q.id]:
+                    status = _worse(status, NEEDS_REPAIR)
+                    reasons.append(f"the script never answers topic question {q.id} ({q.question}): no paragraph "
+                                   f"holds {' + '.join(q.anchors)}")
         display = self.display(spoken)
         self.ck.write("script_final.txt", spoken)  # stage 3 reads these and writes final.txt / final_display.txt
         self.ck.write("script_final_display.txt", display)
-        res = {"champion": f"d{champ_k}", "stop": stop, "won_vs_generic": won_generic, "history": history,
+        res = {"status": status, "status_reasons": reasons, "champion": f"d{champ_k}", "stop": stop,
+               "won_vs_generic": won_generic, "history": history,
                "lint": lr.model_dump(exclude={"spoken"}), "rubric": rr.model_dump() if rr else None,
-               "words": len(spoken.split()), "minutes": round(len(spoken.split()) / WPM, 2), "notes": self.notes,
-               "spend": self.ledger.summary()}
+               "coverage": self._cov, "words": len(spoken.split()), "minutes": round(len(spoken.split()) / WPM, 2),
+               "notes": self.notes, "spend": self.ledger.summary()}
         (self.out / "script_result.json").write_text(json.dumps(res, indent=1))
         self.ck.write("ab.md", ab_md(history, self.out))
         return res
+
+
+SEVERITY = {READY: 0, "LOCKED": 0, BLOCKED: 1, NEEDS_REPAIR: 2, BUDGET_EXHAUSTED: 3}
+
+
+def _worse(a: str, b: str) -> str:
+    """The status a run reports when two things are wrong: the one that needs the most to fix it."""
+    return a if SEVERITY.get(a, 0) >= SEVERITY.get(b, 0) else b
+
+
+def _weakest(rr) -> str:
+    return ", ".join(f"{k} {rr.avg[k]}" for k in sorted(rr.avg, key=rr.avg.get)[:2])
+
+
+def _core(topic: str, tq: COV.TopicQuestions) -> str:
+    if not tq.questions:
+        return f"TOPIC: {topic}\n\n" if topic else ""
+    return (f"TOPIC: {topic}\nTHE TOPIC'S CORE QUESTIONS (the viewer clicked for these; the angle must not drop "
+            "them)\n" + "\n".join(f"- {q.id}: {q.question}" for q in tq.questions) + "\n\n")
 
 
 def _h(text: str) -> str:

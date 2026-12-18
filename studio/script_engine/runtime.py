@@ -87,6 +87,113 @@ class StageLedger:
         return out
 
 
+# ---------------------------------------------------------------- run status
+
+# A run ends in exactly one of these. READY is not a final status: a single stage finished and the next may run.
+LOCKED, BLOCKED, NEEDS_REPAIR, BUDGET_EXHAUSTED, READY = "LOCKED", "BLOCKED", "NEEDS_REPAIR", "BUDGET_EXHAUSTED", "READY"
+FINAL_STATUSES = (LOCKED, BLOCKED, NEEDS_REPAIR, BUDGET_EXHAUSTED)
+STATUS_MEANING = {
+    LOCKED: "every stage finished and every check passed; the script is locked",
+    BLOCKED: "something outside the pipeline stops the lock (an unread source, a refused host, no search)",
+    NEEDS_REPAIR: "a check found a defect that is still in the script (or the angle, or the facts)",
+    BUDGET_EXHAUSTED: "a required step could not run within the spend caps (or the account's credit)",
+    READY: "this stage finished; the next stage may run",
+}
+
+
+class PipelineStop(Exception):
+    """A stage ends the run on purpose (a hard gate failed, or a required step can't be afforded)."""
+
+    def __init__(self, status: str, reasons: list[str], stage: str):
+        super().__init__(f"{status}: " + "; ".join(reasons))
+        self.status, self.reasons, self.stage = status, list(reasons), stage
+
+
+def write_status(out: Path, status: str, reasons: list[str], stage: str, extra: dict | None = None,
+                 echo: bool = True) -> dict:
+    """status.json + STATUS.md in <out>, and a banner on stdout: the one line a person reads first."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    st = {"status": status, "reasons": list(reasons), "stage": stage, "meaning": STATUS_MEANING.get(status, ""),
+          **(extra or {})}
+    (out / "status.json").write_text(json.dumps(st, indent=1))
+    L = [f"# STATUS: {status}", "", f"_{st['meaning']}_ (stage reached: {stage})", ""]
+    L += [f"- {r}" for r in reasons] or ["- no open items"]
+    if extra and extra.get("spend"):
+        tot = extra["spend"].get("total", {})
+        L += ["", f"Spend: ${tot.get('spent', 0):.2f} of ${tot.get('cap', 0):.2f}"]
+    (out / "STATUS.md").write_text("\n".join(L) + "\n")
+    if echo:
+        bar = "=" * 72
+        print(f"\n{bar}\n  STATUS: {status}   ({stage})\n" + "".join(f"  - {r}\n" for r in reasons) + bar)
+    return st
+
+
+# ---------------------------------------------------------------- credit preflight
+
+CREDITS_URL = "https://openrouter.ai/api/v1/credits"
+KEY_URL = "https://openrouter.ai/api/v1/key"
+
+
+def _get_json(url: str) -> dict:
+    import urllib.request
+    req = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', 'proxy-injected')}", "X-Title": "studio"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def openrouter_credit(get: Callable[[str], dict] | None = None) -> dict:
+    """What the account (and the key, if it has a limit) can still spend. Reads cost nothing.
+    {"remaining": float | None, "credits_remaining", "key_remaining", "errors"}"""
+    get = get or _get_json
+    out: dict[str, Any] = {"credits_remaining": None, "key_remaining": None, "errors": []}
+    try:
+        d = get(CREDITS_URL).get("data", {})
+        out["credits_remaining"] = round(float(d["total_credits"]) - float(d["total_usage"]), 4)
+    except Exception as e:  # noqa: BLE001 - recorded, decided below
+        out["errors"].append(f"credits: {str(e)[:160]}")
+    try:
+        d = get(KEY_URL).get("data", {})
+        if d.get("limit_remaining") is not None:
+            out["key_remaining"] = round(float(d["limit_remaining"]), 4)
+    except Exception as e:  # noqa: BLE001
+        out["errors"].append(f"key: {str(e)[:160]}")
+    known = [v for v in (out["credits_remaining"], out["key_remaining"]) if v is not None]
+    out["remaining"] = min(known) if known else None
+    return out
+
+
+def needs_openrouter() -> bool:
+    return any(os.environ.get(k, "openrouter") == "openrouter" for k in ("STUDIO_PIPELINE_LLM", "STUDIO_PIPELINE_SEARCH"))
+
+
+def preflight(out: Path, ledger: "StageLedger", *, get: Callable[[str], dict] | None = None, skip: bool = False,
+              stage: str = "run") -> dict:
+    """Refuse to start when the OpenRouter account holds less than what this run may still spend (the run cap
+    minus what a resumed run already spent). Every check is appended to <out>/preflight.jsonl."""
+    import time as _t
+    need = round(ledger.total_cap - ledger.spent(), 4)
+    row: dict[str, Any] = {"time": _t.strftime("%Y-%m-%dT%H:%M:%SZ", _t.gmtime()), "stage": stage, "need": need}
+    if skip or not needs_openrouter():
+        row |= {"ok": True, "skipped": "--no-preflight" if skip else "provider is not OpenRouter"}
+    else:
+        c = openrouter_credit(get)
+        row |= c
+        rem = c["remaining"]
+        row["ok"] = rem is not None and rem >= need
+    Path(out).mkdir(parents=True, exist_ok=True)
+    with (Path(out) / "preflight.jsonl").open("a") as f:
+        f.write(json.dumps(row) + "\n")
+    if not row["ok"]:
+        if row.get("remaining") is None:
+            raise PipelineStop(BLOCKED, ["OpenRouter credit could not be read (" + "; ".join(row["errors"]) +
+                                         "); not starting a paid run blind (--no-preflight to override)"], "preflight")
+        raise PipelineStop(BUDGET_EXHAUSTED, [f"OpenRouter credit ${row['remaining']:.2f} is below what this run may "
+                                              f"spend (${need:.2f}); top up or lower --budget"], "preflight")
+    return row
+
+
 # ---------------------------------------------------------------- checkpoints
 
 class Checkpoint:
