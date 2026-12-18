@@ -21,7 +21,7 @@ from studio.story import textkit as K
 from studio.story import writing as W
 from studio.story.client import ScriptedLLM, StoryLLM
 from studio.story.models import MODES, StoryRoles, family
-from studio.story.schemas import (Architecture, DirectedScriptV4, DParagraph, DSentence, Hooks, SequenceDraft,
+from studio.story.schemas import (Architecture, DirectedScriptV4, DParagraph, DSentence, SequenceDraft,
                                   SentenceEdit, SentenceEdits)
 
 REPO = Path(__file__).resolve().parents[1]
@@ -467,18 +467,10 @@ def test_apply_edits_keeps_events_and_rejects_digits(arch):
     s = script([("OPEN", [sent("Hold on to the name Bag.", ["P:R1", "+L2"]), sent("He paid.", [])])], arch)
     s2, lg = W.apply_edits(s, SentenceEdits(edits=[SentenceEdit(i=0, vo=""), SentenceEdit(i=1, vo="He paid $5.")]))
     assert any("rejected" in x for x in lg)
-    ev = W.events_of(s2.sentences)
+    ev = {r for x in s2.sentences for r in x.reveals} | {"+" + e.id for x in s2.sentences for e in x.loops if e.op == "open"}
     assert {"P:R1", "+L2"} <= ev  # a deleted sentence's events move to its neighbour
     s3, _ = W.apply_edits(s, SentenceEdits(edits=[SentenceEdit(i=1, vo="He paid. Then he flew.")]))
     assert len(s3.sentences) == 3 and s3.sentences[2].id.endswith("s3")
-
-
-def test_window_splice_keeps_structure(arch):
-    s = script([("OPEN", [sent(f"Sentence number {w} about Rothstein.") for w in ("one", "two", "three", "four")])], arch)
-    d = SequenceDraft(paragraphs=[DParagraph(link="BUT", sentences=[sent("A new middle about Rothstein.")])], value_shift="")
-    s2 = W.splice(s, 1, 3, d, arch)
-    assert [x.vo for x in s2.sentences] == ["Sentence number one about Rothstein.", "A new middle about Rothstein.",
-                                            "Sentence number four about Rothstein."]
 
 
 def test_hook_problems(ep02_facts, arch):
@@ -520,9 +512,11 @@ def test_voice_migration_1_0_to_1_1():
 def test_map_back_from_the_fact_gate(arch):
     from studio.story.pipeline import map_back
     s = script([("OPEN", [sent("Rothstein bought forever.", ["+L1"]), sent("It cost a lot.")])], arch)
-    sp, dp = D.plain_texts(s)
-    s2 = map_back(s, sp.replace("a lot", "a quarter of a million dollars"), dp.replace("a lot", "$250,000"), [])
+    s2 = map_back(s, [{"sentence": 1, "applied": True, "spoken_before": "It cost a lot.",
+                       "spoken_after": "It cost a quarter of a million dollars."},
+                      {"sentence": 0, "applied": False, "spoken_before": "Rothstein bought forever.", "spoken_after": ""}])
     assert s2.sentences[1].vo == "It cost a quarter of a million dollars."
+    assert s2.sentences[0].vo == "Rothstein bought forever."  # an edit the gate did not apply stays out
     assert s2.sentences[0].loops  # labels survive
 
 
@@ -539,7 +533,7 @@ def test_map_back_aligns_by_text_not_the_gates_indices(arch):
               "spoken_before": 'He said "it was for top employees." Compared with that, the pass was cheap.',
               "spoken_after": 'He said "it was for top employees." The pass was cheap.'},
              {"sentence": 3, "applied": True, "spoken_before": "Not in the script at all.", "spoken_after": "x"}]
-    s2 = map_back(s, "different text", "different text", edits)
+    s2 = map_back(s, edits)
     vos = [x.vo for x in s2.sentences]
     assert "Borrowed, it cost about fifteen thousand a year." not in vos
     assert vos.count("The prime rate averaged six percent.") == 1
@@ -595,14 +589,24 @@ def _fake_world():
         sent("Twenty-one years later the airline wanted forever back from Rothstein.", ["+L4"]).model_dump()]}],
         "value_shift": "+ to -"}
 
-    def draft(agent):
-        q = agent.split(".")[1]
-        paras = [{"link": l, "sentences": [x.model_dump() for x in ss]} for l, ss in texts[q]]
-        if agent.endswith("anthropic"):
-            for p in paras:
-                for x in p["sentences"]:
-                    x["vo"] = x["vo"].replace("Rothstein", "Rothstein, the passholder,", 1) if "Rothstein" in x["vo"] else x["vo"]
-        return {"paragraphs": paras, "value_shift": "- to +"}
+    def author(agent):
+        """The one author: the whole script. Pass 1 rewrites a line (kept) and the hook (code restores it);
+        pass 2 repeats a sentence (code rejects the pass)."""
+        seqs = []
+        for q, paras in texts.items():
+            ps = [{"link": l, "sentences": [x.model_dump() for x in ss]} for l, ss in paras]
+            if q == "Q1":
+                ps = json.loads(json.dumps(open_draft["paragraphs"])) + ps
+            seqs.append({"id": q, "paragraphs": ps, "value_shift": "- to +"})
+        if agent.startswith("revise."):
+            for q in seqs:
+                for p in q["paragraphs"]:
+                    for x in p["sentences"]:
+                        x["vo"] = x["vo"].replace("back by dinner", "home by dinner")
+            seqs[0]["paragraphs"][0]["sentences"][0]["vo"] = "Rothstein paid for forever once."
+        if agent.startswith("revise.p2"):
+            seqs[2]["paragraphs"][0]["sentences"].append(dict(seqs[2]["paragraphs"][0]["sentences"][0]))
+        return {"sequences": seqs, "notes_addressed": [f"{agent}: done"]}
 
     def responder(agent, schema, text):
         n = schema.__name__
@@ -629,17 +633,14 @@ def _fake_world():
                                "probability": 0.05} for k in range(3)] +
                     [{"lens": "bad", "text": "It was fraud, plain fraud, from the start.", "probability": 0.5}]}
         if n == "SequenceDraft":
-            return open_draft if ".open." in agent else draft(agent)
+            return open_draft
         if n == "Passages":
             return {"passages": [{"kind": "k", "text": f"Rothstein, version {['one', 'two', 'three'][k]}, at the gate.", "notes": ""} for k in range(3)]}
-        if n == "SentenceEdits":
-            return {"edits": []}
         if n == "WindowRead":
             k = int(agent.rsplit(".w", 1)[1])
             return {"p_continue": 2 if k == 2 else 4, "exit_code": "SLOW" if k == 2 else "", "open_questions": ["will they take it back"]}
-        if n == "WindowRewrite":
-            return {"options": [{"paragraphs": [{"link": "BUT", "sentences": [sent("Rothstein, rewritten.").model_dump()]}],
-                                 "value_shift": ""}] * 3}
+        if n == "AuthorScript":
+            return author(agent)
         if n == "Direction":
             m = re.search(r"Return one item per sentence index (\d+)-(\d+)", text)
             lo, hi = int(m.group(1)), int(m.group(2))
@@ -655,50 +656,95 @@ def _fake_world():
     return responder
 
 
-def _engine(tmp_path, ep02_facts, protagonist="Steven Rothstein", champion="The airline sold a pass. It ended."):
+GATE_EDITS = [
+    # verified wording (every added word is in the fact sheet): substituted
+    {"sentence": 9, "applied": True, "spoken_before": "Rothstein called the airline, and the airline called its lawyers.",
+     "spoken_after": "Rothstein called the airline, and American called its lawyers."},
+    # new wording the fact sheet never uses: cut instead
+    {"sentence": 7, "applied": True, "spoken_before": "The letter, when it came, ran to two pages.",
+     "spoken_after": "The letter, when it came, ran to two short pages."},
+    # a hedge: cut instead
+    {"sentence": 10, "applied": True,
+     "spoken_before": "An analyst in Dallas wrote one line in the margin of the file about Rothstein.",
+     "spoken_after": "An analyst in Dallas reportedly wrote one line in the margin of the file about Rothstein."},
+]
+
+
+def _engine(tmp_path, ep02_facts, protagonist="Steven Rothstein", champion="The airline sold a pass. It ended.",
+            mode="lean"):
     from studio.story.pipeline import StoryEngine, StoryInputs
-    led = StageLedger(tmp_path / "out" / "costs.jsonl", dict(MODES["lean"].caps), 3.5)
+    led = StageLedger(tmp_path / "out" / "costs.jsonl", dict(MODES[mode].caps), MODES[mode].total)
     client = ScriptedLLM(_fake_world(), ledger=led)
     gate_calls = []
 
     def gate(out, sp, dp, eng):
         gate_calls.append(sp)
-        return {"status": "LOCKED", "blockers": [], "edits": [], "final_spoken": sp.replace("two pages", "two short pages"),
-                "final_display": dp.replace("two pages", "two short pages")}
+        return {"status": "LOCKED", "blockers": [], "edits": [dict(e) for e in GATE_EDITS]}
     inputs = StoryInputs(story_id="test_forever", title="The Man Who Bought Forever", facts=ep02_facts,
                          protagonist=protagonist, words=(100, 400), champion=champion)
-    eng = StoryEngine(client, inputs, tmp_path / "out", mode="lean", ledger=led, gate=gate,
+    eng = StoryEngine(client, inputs, tmp_path / "out", mode=mode, ledger=led, gate=gate,
                       qual_cache=tmp_path / "qual.json", champions=tmp_path / "champions.json")
     return eng, client, gate_calls
 
 
 def test_end_to_end_scripted(tmp_path, ep02_facts):
+    """Lean (the default): one design, hook and cold-open tournaments, ONE author draft, revision passes from notes,
+    code direction, the fact patch, the final gate."""
     eng, client, gate_calls = _engine(tmp_path, ep02_facts)
     r = eng.run()
     out = tmp_path / "out"
     assert r.script is not None, (r.status, r.reasons)
     for f in ("directed_script.json", "shooting_script.md", "architecture.json", "architecture.md", "tournament_log.json",
-              "tournament_log.md", "table_read.json", "table_read_heatmap.svg", "check_report.md", "judge_qualification.md",
-              "final_gate.md", "final.txt", "tts.txt", "opening_90s.txt", "opening_90s_tts.txt", "material.json"):
+              "tournament_log.md", "check_report.md", "judge_qualification.md", "author_brief.md", "revision_log.md",
+              "revision_notes_p1.md", "final_gate.md", "final.txt", "tts.txt", "opening_90s.txt", "material.json"):
         assert (out / f).exists(), f
     s = DirectedScriptV4.model_validate_json((out / "directed_script.json").read_text())
-    assert s.sentences[0].vo.startswith("In nineteen eighty-seven Steven Rothstein")  # the locked cold open
+    vos = [x.vo for x in s.sentences]
+    assert vos[0].startswith("In nineteen eighty-seven Steven Rothstein")  # the locked hook, restored by code
+    assert any("home by dinner" in v for v in vos)  # pass 1 was accepted
+    assert len(vos) == len({v for v in vos})  # pass 2 repeated a sentence and was rejected
+    assert [p["accepted"] for p in eng.passes] == [True, True, False]
     assert all(x.visual is not None for x in s.sentences)
-    assert "two short pages" in (out / "final.txt").read_text()  # the fact gate's fix mapped back
     agents = [c["agent"] for c in client.calls]
-    assert any(a.startswith("moments.hooks.qwen") for a in agents) and any(a.startswith("moments.hooks.moonshotai") for a in agents)
-    assert any(a.startswith("tableread.") for a in agents) and any(a.startswith("direct.") for a in agents)
-    assert any(a.startswith("factcheck.audit") for a in agents)
-    assert "hooks" in eng.tourneys and "cold_open" in eng.tourneys
-    # the embargo-breaking hook never reached the tournament
-    assert not any("fraud" in t for t in eng.tourneys["hooks"]["candidates"].values())
+    # one author: no per-sequence drafting, no sentence repairs, no punch-up, no window rewrites
+    assert agents.count("draft.author") == 1
+    assert {a for a in agents if a.startswith("revise.")} == {"revise.p1", "revise.p2"}
+    assert not any(a.startswith(("draft.Q", "repair.", "tableread.", "direct.")) for a in agents)
+    assert any(a.startswith("critic.audit.p1") for a in agents) and any(a.startswith("critic.p1.final") for a in agents)
+    # critics re-run only on a new script: pass 2's notes came from pass 1's accepted script
+    assert any(a.startswith("critic.audit.p2") for a in agents)
+    assert any(a.startswith("moments.hooks.qwen") for a in agents)
+    assert "hooks" in eng.tourneys and "cold_open" in eng.tourneys and "midpoint" not in eng.tourneys
+    assert not any("fraud" in t for t in eng.tourneys["hooks"]["candidates"].values())  # embargo-breaking hook
+    # the fact patch: verified wording substituted; new wording and a hedge became cuts
+    final = (out / "final.txt").read_text()
+    assert "American called its lawyers" in final
+    assert "two short pages" not in final and "two pages" not in final
+    assert "reportedly" not in final and "An analyst in Dallas" not in final
+    log_ = (out / "run_log.md").read_text()
+    assert "cut instead of hedging" in log_ and "cut instead of new wording" in log_
+    brief = (out / "author_brief.md").read_text()
+    assert "WORD FOR WORD" in brief and "CRAFT EXAMPLES" in brief and "boarding pass" not in brief.lower()
     fg = json.loads((out / "final_gate.json").read_text())
     assert fg["valid"] == 8 and fg["pass"]
     # resumable: a second run answers every step from checkpoints
-    n = len(client.calls)
     eng2, client2, _ = _engine(tmp_path, ep02_facts)
     eng2.run()
-    assert len([c for c in client2.calls if not c["agent"].startswith("tableread")]) <= 2 or len(client2.calls) < n / 4
+    assert len(client2.calls) <= 2, [c["agent"] for c in client2.calls]
+
+
+def test_end_to_end_full_mode(tmp_path, ep02_facts):
+    """Full mode adds the midpoint and ending tournaments, the table read as a critic, a third pass and the director."""
+    eng, client, _ = _engine(tmp_path, ep02_facts, mode="full")
+    r = eng.run()
+    assert r.script is not None, (r.status, r.reasons)
+    agents = [c["agent"] for c in client.calls]
+    assert any(a.startswith("tableread.") for a in agents) and any(a.startswith("direct.") for a in agents)
+    assert "midpoint" in eng.tourneys and "ending" in eng.tourneys
+    assert (tmp_path / "out" / "table_read.md").exists()
+    notes = (tmp_path / "out" / "revision_notes_p1.md").read_text()
+    assert "AUDIENCE at" in notes  # the table read's worst window became a note, not a rewrite
+    assert agents.count("draft.author") == 1
 
 
 def test_end_to_end_carry_through_failure_goes_back_to_angle(tmp_path, ep02_facts):
@@ -785,14 +831,14 @@ def test_architecture_active_loop_schedule_and_one_problem_per_stretch(ep02_fact
     assert len([p for p in problems(run1(C.check_loops, s, arch), "loops") if "active" in p.msg]) == 1
 
 
-def test_locked_hook_is_protected_from_craft_repairs(tmp_path, ep02_facts):
+def test_fact_patch_never_edits_the_locked_hook_and_audit_prompt_has_flow(tmp_path, ep02_facts):
     eng, client, _ = _engine(tmp_path, ep02_facts)
     eng.run()
     assert eng.protected and eng.protected[0].startswith("In nineteen eighty-seven Steven Rothstein")
     s = DirectedScriptV4.model_validate_json((tmp_path / "out" / "directed_script.json").read_text())
     s2, lg = W.apply_edits(s, SentenceEdits(edits=[SentenceEdit(i=0, vo="He bought it in a year.")]), protect=eng.protected)
     assert s2.sentences[0].vo == s.sentences[0].vo and any("protected" in x for x in lg)
-    audit_prompts = [c["prompt"] for c in client.calls if c["agent"].startswith("factcheck.audit")]
+    audit_prompts = [c["prompt"] for c in client.calls if c["agent"].startswith("critic.audit")]
     assert audit_prompts and "FLOW" in audit_prompts[0]
 
 
@@ -814,3 +860,152 @@ def test_audit_prompt_carries_the_hedge_budget(arch, ep02_facts):
     s = script([("OPEN", [sent("He reportedly flew."), sent("Rothstein kept flying.")])], arch)
     W.audit(C(), "m", ep02_facts, s, agent="a")
     assert "at most 2 hedges" in seen["prompt"] and "has 1 now" in seen["prompt"]
+
+
+# ---------------------------------------------------------------- v4.1: one author, notes, do no harm
+
+def test_harm_rejects_regressions_only(arch):
+    from studio.story import harm as H
+    base = [sent("Rothstein walked up to the counter at O'Hare that morning."), sent("He is, to be clear, still alive."),
+            sent("The pass is not."), sent("Rothstein kept the receipt for twenty-one years.")]
+    prev = script([("OPEN", base)], arch)
+    assert H.check(prev, None, protected=[base[0].vo], word_range=(10, 100)).ok
+    # an edit deletes the line "The pass is not." leans on, and repeats a sentence: both are regressions
+    bad = script([("OPEN", [base[0], base[2], base[3], base[3]])], arch)
+    h = H.check(bad, prev, protected=[base[0].vo], word_range=(10, 100), hard_new=1, hard_prev=1)
+    assert not h.ok and any("duplicate" in p for p in h.problems) and any("dangling" in p for p in h.problems)
+    # the hook changed, hedges past the budget, more hard problems
+    worse = script([("OPEN", [sent("He reportedly walked up."), sent("Reportedly, he flew."), sent("He allegedly paid."),
+                              base[3]])], arch)
+    h = H.check(worse, prev, protected=[base[0].vo], word_range=(10, 100), max_hedges=2, hard_new=3, hard_prev=1)
+    assert any(p.startswith("hook") for p in h.problems) and any(p.startswith("hedges") for p in h.problems)
+    assert any(p.startswith("hard checks") for p in h.problems)
+    assert any("opens on 'He'" in p for p in h.problems)
+    # a problem the previous pass already had is a standing note, not a rejection
+    h = H.check(bad, bad, protected=[base[0].vo], word_range=(10, 100))
+    assert h.ok and h.notes
+
+
+def test_harm_lift_guard_spares_facts_and_numbers(arch):
+    from studio.story import exemplars as EX
+    from studio.story import harm as H
+    ex = EX.lift_guard_text()
+    assert ex and "boarding pass" not in ex.lower()  # the fact-safe rewrite: no invented refusal scene
+    copied = script([("OPEN", [sent("Every version of this story you've heard says American made a dumb mistake.")])], arch)
+    assert H.lifted(copied, ex)
+    price = script([("OPEN", [sent("He paid two hundred and thirty-three thousand, five hundred and nine dollars.")])], arch)
+    assert not H.lifted(price, ex)  # a spoken number is the story's fact, not the exemplar's style
+    facty = script([("OPEN", [sent("Every version of this story you've heard says American made a dumb mistake.")])], arch)
+    assert not H.lifted(facty, ex, allow="every version of this story you've heard says american made a dumb mistake")
+
+
+def test_gold_rewrite_is_fact_safe():
+    from studio.story import degrade as DG
+    rw = DG._rewrite_vo()
+    assert rw and "boarding pass" not in rw.lower() and "hands him a letter" in rw
+    g = next(p for p in J.gold_set() if p.id == "hist.ep02_rewrite_vs_final_open")
+    assert "boarding pass" not in g.good.lower()
+
+
+def test_budget_rolls_into_revision_and_two_passes_are_reserved(tmp_path, ep02_facts):
+    from studio.script_engine.runtime import PipelineStop
+    from studio.story.models import pass_estimate
+    from studio.story.pipeline import StoryEngine, StoryInputs
+    led = StageLedger(tmp_path / "c.jsonl", dict(MODES["lean"].caps), MODES["lean"].total)
+    inputs = StoryInputs(story_id="t", title="T", facts=ep02_facts, protagonist="Steven Rothstein")
+    eng = StoryEngine(ScriptedLLM({}), inputs, tmp_path, mode="lean", ledger=led)
+    led.log(agent="moments.hooks.x", usd=0.15)
+    eng.roll("moments")
+    assert led.caps["moments"] == 0.15 and abs(led.caps["revise"] - (1.04 + 0.20)) < 1e-6
+    eng.roll("moments")  # once only
+    assert abs(led.caps["revise"] - 1.24) < 1e-6
+    assert round(sum(led.caps.values()), 4) <= led.total_cap
+    eng.reserve_revisions()  # 1.24 >= two Fable passes
+    led.caps["revise"] = 2 * pass_estimate(eng.lead) - 0.05
+    with pytest.raises(PipelineStop) as e:
+        eng.reserve_revisions()
+    assert "short of two passes" in e.value.reasons[0]
+
+
+def test_modes_one_author_lean_default():
+    lean, full = MODES["lean"], MODES["full"]
+    assert lean.total <= 3.25 and lean.revisions == 2 and not lean.tableread and lean.midpoints == lean.endings == 0
+    assert full.revisions == 3 and full.tableread and full.director
+    r = StoryRoles.for_mode()
+    assert r["lead"] == "anthropic/claude-fable-5.2" and r["architect"] == "anthropic/claude-opus-5.5"
+    assert StoryRoles.for_mode("full")["architect"] == "anthropic/claude-fable-5.2"
+    from studio.story.models import pass_estimate
+    for m in (lean, full):  # the revision cap alone pays for two passes, before anything rolls into it
+        assert m.caps["revise"] >= 2 * pass_estimate("anthropic/claude-fable-5.2")
+
+
+def test_architecture_must_name_scenes_and_scene_check_names_exposition(ep02_facts, arch):
+    from studio.story.schemas import SceneBeat
+    probs = A.problems(arch, ep02_facts, words=WORDS, wpm=155)
+    assert any("names no scene" in p for p in probs)
+    staged = arch.model_copy(deep=True)
+    for q in staged.sequences:
+        q.scenes = [SceneBeat(when="1987", where="Dallas", who=["Steven Rothstein"], action="pays for the pass", source="SC1 F01")]
+    assert not any("scene" in p for p in A.problems(staged, ep02_facts, words=WORDS, wpm=155))
+    talky = [sent("The prime rate was high that year and money was dear everywhere.", scene=False)] * 1 + \
+            [sent(f"Interest compounds in the {w} year of any loan like this one.", scene=False) for w in ("first", "second", "third")]
+    s = script([("OPEN", talky), ("BUT", [sent("Rothstein walked to the counter in Dallas.")])], staged)
+    ps = problems(run1(C.check_scenes, s, staged), "scenes")
+    share = next(p for p in ps if "of runtime in scene" in p.msg)
+    assert "convert the exposition" in share.msg and "P01" in share.msg
+    assert any("does not open in scene" in p.msg for p in ps)
+
+
+def test_author_brief_has_the_moments_scenes_map_and_craft(arch):
+    from studio.story import author as AU
+    mom = AU.Moments(hook="Steven Rothstein bought forever.", hook_sentences=["Steven Rothstein bought forever."],
+                     cold_open="Steven Rothstein bought forever. Then he flew.", ending="The last letter.")
+    b = AU.brief(arch, mom, title="The Man Who Bought Forever", protagonist="Steven Rothstein", words=(1600, 2200), wpm=155)
+    for want in ("WORD FOR WORD", "THE CURIOSITY MAP", "OPENS IN SCENE", "THE ENDING", "CRAFT EXAMPLES",
+                 "ninety-three cents", "Bag Rothstein", "STYLE EXEMPLAR", "NOT a template"):
+        assert want in b, want
+    assert "THE MIDPOINT" not in b  # no tournament winner, no requirement
+    notes = AU.Notes(must=["fact x"], keep=["best line"])
+    assert "MUST FIX" in notes.text() and not notes.empty()
+
+
+def test_fact_patch_cuts_hedges_and_unverified_wording(ep02_facts):
+    from studio.story.pipeline import fact_patch
+    edits = [{"applied": True, "spoken_before": "He flew to London.", "spoken_after": "He reportedly flew to London."},
+             {"applied": True, "spoken_before": "It cost a lot.", "spoken_after": "It cost a staggering zillion."},
+             {"applied": True, "spoken_before": "He flew altogether.", "spoken_after": "He flew."},
+             {"applied": False, "spoken_before": "x", "spoken_after": "y"}]
+    out, lg = fact_patch(edits, ep02_facts)
+    assert [e["spoken_after"] for e in out] == ["", "", "He flew."]
+    assert any("hedging" in x for x in lg) and any("new wording" in x for x in lg)
+
+
+def test_audit_notes_never_pass_on_a_hedged_suggestion(arch):
+    from studio.story import author as AU
+    s = script([("OPEN", [sent("Rothstein paid a quarter of a million dollars."), sent("He flew.")])], arch)
+    from studio.story.schemas import AuditViolation as AV
+    au = W.Audit(violations=[AV(sentence=0, rule="F16", why="snippet only",
+                                              fix="Rothstein reportedly paid a quarter of a million dollars."),
+                             AV(sentence=1, rule="F2", why="x", fix="He flew often.")])
+    n = AU.notes_from_audit(au, s)
+    assert "Suggested: cut it." in n[0] and "reportedly" not in n[0] and "He flew often." in n[1]
+
+
+def test_notes_group_status_findings_and_stay_actionable(arch):
+    from studio.story import author as AU
+    from studio.story.schemas import AuditViolation as AV
+    s = script([("OPEN", [sent(f"Rothstein claim number {w} stands here.") for w in ("one", "two", "three")])], arch)
+    au = W.Audit(violations=[AV(sentence=i, rule="STATUS RULES - F04", why="snippet-only", fix="x") for i in range(3)])
+    n = AU.notes_from_audit(au, s)
+    assert len(n) == 1 and "3 sentences" in n[0] and "Do NOT attribute it aloud" in n[0]
+    notes = AU.Notes(should=["same note"] * 5 + [f"note {i}" for i in range(20)])
+    t = notes.text()
+    assert t.count("same note") == 1 and "more of the same kind" in t
+
+
+def test_cli_logs_have_no_machine_paths():
+    from studio.story.__main__ import REPO, repo_relative
+    tb = (f'  File "{REPO}/studio/story/pipeline.py", line 1, in run\n'
+          '  File "' + "/" + "home" + '/someone/.venv/lib/python3.13/site-packages/x.py", line 2\n')
+    out = repo_relative(tb)
+    assert str(REPO) not in out and "someone" not in out and "studio/story/pipeline.py" in out

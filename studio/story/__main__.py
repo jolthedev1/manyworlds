@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
+import traceback
 from pathlib import Path
 
 
@@ -121,7 +123,7 @@ def main(argv=None) -> None:
     r.add_argument("--story-id", default="story")
     r.add_argument("--champion", type=Path, help="the current champion script (the final gate's opponent)")
     r.add_argument("--words", default="1500-2300", help="narrated-word band, e.g. 1900-2500 for The Fine Print")
-    r.add_argument("--mode", choices=("full", "lean"), default="full")
+    r.add_argument("--mode", choices=("full", "lean"), default="lean")
     r.add_argument("--auto-lean", action="store_true", help="drop to lean mode if credit is short for full")
     r.add_argument("--budget", type=float, default=None, help="total cap (default: the mode's)")
     r.add_argument("--caps", default="", help="per-stage caps, e.g. architect=1.5,moments=2.2 (override the mode's)")
@@ -146,7 +148,21 @@ def main(argv=None) -> None:
     c.add_argument("--title", default="")
     c.add_argument("--words", default="1200-2600")
     a = ap.parse_args(argv)
-    sys.exit({"run": cmd_run, "qualify": cmd_qualify, "check": cmd_check}[a.cmd](a))
+    try:
+        code = {"run": cmd_run, "qualify": cmd_qualify, "check": cmd_check}[a.cmd](a)
+    except Exception:  # noqa: BLE001 - print the traceback with repo-relative paths, then fail
+        print(repo_relative(traceback.format_exc()), file=sys.stderr)
+        code = 1
+    sys.exit(code)
+
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def repo_relative(text: str) -> str:
+    """Logs that may be kept next to a run: no machine paths (the repo root, the home directory)."""
+    text = text.replace(str(REPO) + "/", "")
+    return re.sub(r"(?<![\w.])/(?:home|root|Users|tmp)/[^\s\"']*?/(site-packages|lib/python[\d.]+)/", r"<env>/\1/", text)
 
 
 if __name__ == "__main__":

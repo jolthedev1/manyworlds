@@ -140,7 +140,9 @@ Produce the architecture:
    with a FACE from the documents and its BEST argument; 2-4 supporting by function; the viewer's seat (one decision).
 3. sequences: 5-8, each 60-150 s with start_s/end_s covering the whole runtime; Story Circle step; value at stake;
    charge_in -> charge_out (must differ); link_in BUT or THEREFORE (OPEN for Q1); the turn; beats as actions; set
-   piece; spine states; at most ONE protagonist_away sequence of <=120 s.
+   piece; spine states; at most ONE protagonist_away sequence of <=120 s. SCENES: 1-3 per sequence, each a time,
+   a place, the people and what someone DOES, taken from the story material (source: its SC id) or the fact
+   sheet (source: fact ids). The sequence OPENS inside its first scene.
 4. chain: the beat-to-beat BUT/THEREFORE chain across the whole video.
 5. reveals: every reveal with plant and payoff (sequence and seconds) and a one-word anchor that both say. The two
    biggest reveals are SUSPENSE (planted early, explanation withheld).
@@ -223,6 +225,19 @@ def problems(a: Architecture, fs: FactSheet, *, words: tuple[int, int], wpm: int
             out.append(f"reveal {rv.id}: anchor must be one word or a short name")
     if sum(r.kind == "suspense" for r in a.reveals) < 2:
         out.append("fewer than two suspense reveals")
+    for q in a.sequences:
+        if not q.scenes:
+            out.append(f"{q.id}: names no scene to open in (time, place, person, action)")
+            continue
+        for sc in q.scenes:
+            if not (sc.when.strip() and sc.where.strip() and sc.who and sc.action.strip()):
+                out.append(f"{q.id}: a scene is missing its time, place, person or action")
+            ids = re.findall(r"\b(?:SC\d+|F\d+[A-Za-z]?)\b", sc.source)
+            if not ids:
+                out.append(f"{q.id}: scene '{sc.action[:40]}' cites no story-material scene or fact id")
+            unk = fs.unknown([i for i in ids if i.startswith("F")])
+            if unk:
+                out.append(f"{q.id}: scene cites unknown facts {unk}")
     if not 3 <= len(a.set_pieces) <= 6:
         out.append(f"{len(a.set_pieces)} set pieces (3-5)")
     if not a.embargo:
@@ -259,7 +274,8 @@ def summary_md(a: Architecture, *, full: bool = True) -> str:
     L += ["", f"**Viewer's seat.** {a.viewer_seat}", "", "**Sequences.**"]
     for q in a.sequences:
         L.append(f"- {q.id} {q.start_s}-{q.end_s}s [{q.link_in}] {q.title}: {q.value} {q.charge_in}->{q.charge_out}; "
-                 f"turn: {q.turn}" + (f"; beats: {' / '.join(q.beats)}" if full else ""))
+                 f"turn: {q.turn}" + (f"; beats: {' / '.join(q.beats)}" if full else "")
+                 + (f"; opens in: {q.scenes[0].when}, {q.scenes[0].where}, {q.scenes[0].action}" if q.scenes else ""))
     L += ["", "**Questions (loops).**"]
     for lp in a.loops:
         L.append(f"- {lp.id} ({lp.kind}) \"{lp.question}\" open {lp.open_s}s, re-arm {lp.raise_s}, close {lp.close_s}s")

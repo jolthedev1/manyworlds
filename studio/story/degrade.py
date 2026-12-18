@@ -54,7 +54,22 @@ def _rewrite_vo() -> str:
             cur = []
     if cur:
         paras.append(" ".join(cur))
-    return "\n\n".join(paras)
+    return fact_safe("\n\n".join(paras))
+
+
+# The audit rewrite (docs/audit/ep02_rewrite_first90s.md) invented one scene detail the fact gate refuses: no source
+# has an agent declining to print a boarding pass (facts_verified.md, script_fixes.md item 5). Every use of the
+# rewrite (gold set, style exemplar) goes through this, so the engine never learns from or reuses the invention.
+FACT_SAFE = [
+    ("The agent doesn't hand him a boarding pass. The agent hands him a letter.",
+     "At the counter, the airline hands him a letter."),
+]
+
+
+def fact_safe(text: str) -> str:
+    for bad, good in FACT_SAFE:
+        text = text.replace(bad, good)
+    return text
 
 
 def seeds() -> list[Seed]:

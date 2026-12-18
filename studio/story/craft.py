@@ -136,14 +136,8 @@ OPEN_CRITERION = ("THE COLD OPEN (first ~90 seconds) of a video titled \"{title}
                   "the two-minute mark? Reward: the title paid by 20 s, a question with an edge by 30 s, a stake for "
                   "the viewer, a reason for someone who already knows the story to stay, several questions pending at "
                   "the end. Penalise: spending the angle, answering its own questions, lecture, hype.")
-SEQUENCE_CRITERION = ("THE NEXT SEQUENCE of the video (the script so far is given as context). Which keeps the viewer "
-                      "more? Reward a scene with people and a turn, questions kept pending, causality, specific detail, "
-                      "numbers with bodies, dry humour. Penalise lecture, recap, number fog, cliche.")
 MOMENT_CRITERION = ("THE {what} of the video (context given). Which is stronger as {what}: more surprising yet set up, "
                     "more specific, more quotable, truer to the story's people? Penalise morals, recaps and cliche.")
-WINDOW_CRITERION = ("A 15-SECOND STRETCH of narration, shown with what comes before and after it. Which version of the "
-                    "stretch would keep more viewers listening, fitting its neighbours? Reward pull, clarity and "
-                    "specificity; penalise anything that breaks the flow or loses a fact.")
 ARCH_CRITERION = ("A STORY DESIGN (logline, cast, sequences, questions, reveals) for a documentary titled \"{title}\". Which "
                   "design would make a better video, one viewers cannot leave? Weigh: a protagonist with a want under "
                   "pressure, an antagonist with a real argument, questions kept pending to the end, suspense set up "

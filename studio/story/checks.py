@@ -18,7 +18,8 @@ Checks (thresholds are initial values, to be calibrated on real retention curves
                figure (a million or more) converted within two sentences
   protagonist  named or unambiguously referred to in every 90 s window (one declared away-sequence <=120 s excepted);
                every sequence has a named person
-  scenes       >=30% of runtime in scene; <=90 s of consecutive exposition with nobody in it
+  scenes       >=30% of runtime in scene (names the exposition to convert); <=90 s of exposition with nobody in
+               it; each sequence the design stages opens in scene
   honesty      at most 2 hedges, never a hedge paragraph, never a hedge ending a sequence in the last 20%
   narration    no narrated fact-checking, no narrator credentials, no advice
   template     no signature move, no shared 5-gram with another story's script, no past thesis or ending, and a
@@ -495,7 +496,25 @@ def check_scenes(s: DirectedScriptV4, arch: Architecture | None, cfg: CheckConfi
                 run_start = None
     share = scene_t / total
     if share < cfg.scene_share:
-        R.problems.append(Problem("scenes", f"{share:.0%} of runtime in scene (floor {cfg.scene_share:.0%})"))
+        # name the exposition to convert: the longest paragraphs with no scene sentence in them
+        expo = sorted((p for p in s.paragraphs() if not any(x.scene for x in p)),
+                      key=lambda p: -(p[-1].t_end - p[0].t_start))[:2]
+        conv = "; ".join(f"{p[0].beat} at {K.T.mmss(p[0].t_start)} ({p[-1].t_end - p[0].t_start:.0f} s, "
+                         f"\"{p[0].vo[:60]}...\")" for p in expo)
+        R.problems.append(Problem("scenes", f"{share:.0%} of runtime in scene (floor {cfg.scene_share:.0%}); convert "
+                                            f"the exposition into scene first: {conv or 'n/a'}",
+                                  expo[0][0].id if expo else "", expo[0][0].t_start if expo else None))
+    # each sequence opens in scene, when the design gave it one
+    staged = {q.id for q in (arch.sequences if arch else []) if q.scenes}
+    seen = set()
+    for p in s.paragraphs():
+        q = p[0].sequence
+        if q in seen:
+            continue
+        seen.add(q)
+        if q in staged and not any(x.scene for x in p):
+            R.problems.append(Problem("scenes", f"sequence {q} does not open in scene (the design stages it in "
+                                                f"one); open on the time, place and person", p[0].id, p[0].t_start))
     R.metrics["scenes"] = {"scene_share": round(share, 3)}
 
 

@@ -1,21 +1,21 @@
-"""StoryEngine: the v4 run, stage by stage, every step checkpointed (a restarted container resumes for free).
+"""StoryEngine v4.1: one author, one voice; critics write notes; every pass must do no harm. Every step is
+checkpointed (a restarted container resumes for free).
 
     rules      hard fact rules compiled from the fact check (cheap model, code-validated regexes)
     material   S1 story mining + carry-through gate (the protagonist has story in the record, or back to angle)
     qualify    judges read the gold set; only qualified judges vote, weighted by accuracy (cached per model)
-    architect  S2 N competing designs under different entry points, code-validated, repaired, tournament
-    moments    S3 hooks (3 writers, verbalized sampling) -> Swiss; cold opens -> round robin; midpoints, endings
-    draft      S4 sequence by sequence, self-labelled; variants from another family judged pairwise; local checks
-    repair     S7 hard checks -> targeted sentence edits (kept only when the hard-problem count falls)
-    tableread  S5 personas x families, 15 s windows, no lookahead; worst windows rewritten 3 ways, picked pairwise
-    punch      S6 punch-up (kept only if checks do not get worse)
-    direct     S10 display twin, visual engine, audio, delivery per sentence; deterministic visual fixes
-    audit      fact discipline: another family reads the script against the hard rules; fixes applied
-    factcheck  studio.factcheck's gate on the final narration (own subdir); its fixes mapped back by sentence
+    architect  S2 competing designs (one in lean mode), each naming the scenes every sequence opens in
+    moments    tournaments CHOOSE the hook and cold open (full mode: also the midpoint and the ending)
+    draft      the ONE author writes the whole script from the brief (design, scenes, curiosity map, winning
+               moments, craft examples); money for two revision passes is reserved before it is paid for
+    revise     critics write notes (hard checks, the fact audit, a qualified judge against the champion, and in
+               full mode the table read); the author rewrites the whole script; harm.check rejects regressions
+    direct     full mode: the director adds display, visual and delivery per sentence; lean: code direction
+    factcheck  studio.factcheck's gate; its fixes go in only through the deterministic fact patcher
     judge      the final gate: beat the CURRENT CHAMPION 6 of 8 with qualified judges, both orders
 
-Each boundary re-checks protagonist / angle carry-through. The run ends with exactly one status (LOCKED,
-NEEDS_REPAIR, BLOCKED, BUDGET_EXHAUSTED) and writes every artifact listed in docs/STORY_ENGINE.md.
+Unspent money of a finished stage rolls into revision. Each boundary re-checks protagonist / angle carry-through.
+The run ends with exactly one status (LOCKED, NEEDS_REPAIR, BLOCKED, BUDGET_EXHAUSTED).
 """
 
 from __future__ import annotations
@@ -33,17 +33,20 @@ from ..script_engine import text as T
 from ..script_engine.errors import BudgetExceeded
 from ..script_engine.runtime import (BLOCKED, BUDGET_EXHAUSTED, LOCKED, NEEDS_REPAIR, Checkpoint, PipelineStop)
 from . import architect as A
+from . import author as AU
 from . import checks as C
 from . import craft as CR
 from . import directed as D
+from . import exemplars as EX
+from . import harm as H
 from . import judging as J
 from . import tableread as TR
 from . import writing as W
 from . import textkit as K
 from .facts import FactSheet, check_rules, compile_rules
-from .models import MODES, Mode, StoryRoles, family
-from .schemas import (Architecture, DirectedScriptV4, RuleList, SentenceEdit, SentenceEdits, SequenceDraft,
-                      StoryMaterial)
+from .models import MODES, Mode, StoryRoles, family, pass_estimate
+from .schemas import (Architecture, AuthorScript, DirectedScriptV4, RuleList, SentenceEdit, SentenceEdits,
+                      SequenceDraft, StoryMaterial)
 
 log = logging.getLogger("studio.story.pipeline")
 GOLD_DIR = Path(__file__).with_name("gold")
@@ -81,7 +84,7 @@ class Result:
 
 
 class StoryEngine:
-    def __init__(self, client, inputs: StoryInputs, out: Path, *, mode: str | Mode = "full", roles: StoryRoles | None = None,
+    def __init__(self, client, inputs: StoryInputs, out: Path, *, mode: str | Mode = "lean", roles: StoryRoles | None = None,
                  ledger=None, gate: Callable[..., dict] | None = None, qualify_force: bool = False,
                  gold_subset: bool = True, skip_factgate: bool = False, qual_cache: Path | None = None,
                  champions: Path | None = None):
@@ -103,6 +106,11 @@ class StoryEngine:
         self.arch: Architecture | None = None
         self.arch_entry = ""
         self.protected: list[str] = []
+        self.hook_para = None
+        self.brief_text = ""
+        self.apre = ""
+        self.passes: list[dict] = []
+        self.rolled: set[str] = set()
         self.weights: dict[str, float] = {}
         self.judges: list[str] = []
         self.qual: dict[str, J.JudgeRecord] = {}
@@ -338,7 +346,7 @@ class StoryEngine:
         end = self._passage_moment("ending", CR.ENDING_KINDS, m.endings,
                                    f"final minute: answer the central question in one line, then the final image "
                                    f"({a.ending_image}) and the series hook ({a.series_hook})", pre)
-        # the hook paragraph won two tournaments: craft repairs may not touch it (only the fact audit may)
+        # the hook paragraph won two tournaments: it is locked verbatim (restore_hook); only a fact fix may change it
         self.protected = [x.vo.strip() for x in locked_open.paragraphs[0].sentences if x.vo.strip()]
         return {"open": locked_open, "open_id": r[0], "hook": by[ranking[0]].text, "midpoint": mid, "ending": end}
 
@@ -364,186 +372,158 @@ class StoryEngine:
                          context=f"THE DESIGN\n{A.summary_md(self.arch, full=False)}", kind="swiss" if len(cands) > 4 else "rr")
         return next(c.text for c in cands if c.id == r[0])
 
-    def stage_draft(self, mom: dict) -> DirectedScriptV4:
-        a = self.arch
-        pre = self.prefix(a)
-        drafts: list[tuple[str, SequenceDraft]] = []
-        mid_k = min(range(len(a.sequences)), key=lambda k: abs((a.sequences[k].start_s + a.sequences[k].end_s) / 2 -
-                                                                a.sequences[-1].end_s / 2))
-        for k, q in enumerate(a.sequences):
-            so_far = D.assemble(story_id=self.x.story_id, title=self.x.title, promise=a.promise, arch=a, drafts=drafts) \
-                if drafts else None
-            locked = mom["open"] if k == 0 else None
-            req = ""
-            if k == mid_k and mom.get("midpoint"):
-                req = ("THE MIDPOINT TURN for this sequence was chosen in a tournament; build the sequence to arrive at "
-                       "it and use its best lines (adapt them to fit):\n" + mom["midpoint"])
-            if k == len(a.sequences) - 1 and mom.get("ending"):
-                req = ("THE ENDING was chosen in a tournament; land the sequence on it, using its best lines (adapt "
-                       "them to fit what came before):\n" + mom["ending"])
-            writers = [self.lead]
-            if self.mode.seq_variants > 1 and self.roles["diversity"]:
-                writers.append(self.roles["diversity"][k % len(self.roles["diversity"])])
-            variants: dict[str, SequenceDraft] = {}
-            for w in writers:
-                vid = f"{q.id}.{family(w)}"
-                try:
-                    variants[vid] = self.ck.step(f"07_{self.akey()}seq_{vid}", SequenceDraft, lambda w=w: W.draft_sequence(
-                        self.client, w, pre, a, k, so_far=so_far, locked=locked, required=req, wpm=155,
-                        agent=f"draft.{q.id}.{family(w)}"))
-                except BudgetExceeded as e:
-                    self.note(f"sequence {vid} skipped: {e}")
-                except Exception as e:  # noqa: BLE001
-                    if w == self.lead:
-                        raise
-                    self.note(f"sequence variant {vid} failed: {str(e)[:160]}")
-            if not variants:
-                raise PipelineStop(BUDGET_EXHAUSTED, [f"sequence {q.id} could not be drafted within the budget"], "draft")
-            # the pick is a checkpoint: later sequences were written after it, so it must never change on resume
-            chosen = self.stash(f"07_{self.akey()}pick_{q.id}", lambda: self._pick_sequence(q.id, variants, drafts, locked))
-            if chosen not in variants:
-                chosen = next(iter(variants))
-            seq = variants[chosen]
-            if locked is not None:
-                seq = SequenceDraft(paragraphs=locked.paragraphs + seq.paragraphs, value_shift=seq.value_shift, notes=seq.notes)
-            drafts.append((q.id, seq))
-        s = D.assemble(story_id=self.x.story_id, title=self.x.title, promise=a.promise, arch=a, drafts=drafts,
-                       series=self.x.series)
-        return s
+    # ------------------------------------------------------------ budget flow
 
-    def _pick_sequence(self, qid: str, variants: dict[str, SequenceDraft], drafts, locked) -> str:
-        if len(variants) == 1:
-            return next(iter(variants))
-        a = self.arch
-        hard = {}
-        for vid, v in variants.items():
-            full = drafts + [(qid, SequenceDraft(paragraphs=(locked.paragraphs if locked else []) + v.paragraphs, value_shift=""))]
-            s = D.assemble(story_id=self.x.story_id, title=self.x.title, promise=a.promise, arch=a, drafts=full)
-            seq_ids = {x.id for x in s.sentences if x.sequence == qid}
-            hard[vid] = sum(1 for p in self.checks(s).hard if p.sid in seq_ids)
-        best_hard = min(hard.values())
-        ok = [v for v in variants if hard[v] <= best_hard + 2]
-        self.note(f"{qid} variants hard problems: {hard}")
-        if len(ok) == 1:
-            return ok[0]
-        ctx_s = D.assemble(story_id=self.x.story_id, title=self.x.title, promise=a.promise, arch=a, drafts=drafts) if drafts else None
-        context = "THE SCRIPT SO FAR (last part):\n" + (" ".join(x.vo for x in ctx_s.sentences[-25:]) if ctx_s else "(start)")
-        cands = [J.Candidate(v, "\n\n".join(" ".join(s.vo for s in p.sentences) for p in variants[v].paragraphs),
-                             v.split(".", 1)[1]) for v in ok]
-        r = self.tourney(f"seq_{qid}", "draft", cands, CR.SEQUENCE_CRITERION, context=context, kind="rr")
-        return r[0]
+    def roll(self, stage: str) -> None:
+        """A finished stage's unspent money moves to revision, the stage that turns a draft into a script."""
+        caps = getattr(self.ledger, "caps", None)
+        if not isinstance(caps, dict) or stage not in caps or "revise" not in caps or stage in self.rolled:
+            return
+        self.rolled.add(stage)
+        left = round(caps[stage] - self.ledger.spent(stage), 4)
+        if left > 0.005:
+            caps[stage] = round(caps[stage] - left, 4)
+            caps["revise"] = round(caps["revise"] + left, 4)
+            self.note(f"budget: ${left:.2f} unspent in {stage} rolls into revision (now ${caps['revise']:.2f})")
 
-    def repair_loop(self, s: DirectedScriptV4, *, tag: str, rounds: int = 3, directed: bool = False,
-                    protect: list[str] | None = None) -> DirectedScriptV4:
-        pre = self.prefix(self.arch)
-        rep = self.checks(s, directed=directed)
-        for r in range(rounds):
-            if not rep.hard:
-                break
-            name = f"10_{tag}_r{r + 1}"
+    def reserve_revisions(self) -> None:
+        """Before the draft is paid for, the money for two whole revision passes must be there: a draft nobody can
+        revise is the committee's mistake again."""
+        if not hasattr(self.ledger, "remaining") or "revise" not in getattr(self.ledger, "caps", {}):
+            return
+        need = 2 * pass_estimate(self.lead)
+        have = self.ledger.remaining("revise")
+        if have + 1e-9 < need:
+            raise PipelineStop(BUDGET_EXHAUSTED, [f"revision money ${have:.2f} is short of two passes (${need:.2f}); "
+                                                  "the draft was not paid for"], "draft")
+        self.note(f"budget: ${have:.2f} reserved for revision (two passes need ${need:.2f})")
+
+    # ------------------------------------------------------------ the one author
+
+    def author_moments(self, mom: dict) -> AU.Moments:
+        o: SequenceDraft = mom["open"]
+        hook_sents = [x.vo.strip() for x in o.paragraphs[0].sentences if x.vo.strip()]
+        return AU.Moments(hook=" ".join(hook_sents), hook_sentences=hook_sents,
+                          cold_open="\n\n".join(" ".join(x.vo for x in p.sentences) for p in o.paragraphs),
+                          midpoint=mom.get("midpoint", ""), ending=mom.get("ending", ""))
+
+    def set_brief(self, mom: dict) -> None:
+        self.hook_para = mom["open"].paragraphs[0]
+        self.brief_text = AU.brief(self.arch, self.author_moments(mom), title=self.x.title,
+                                   protagonist=self.x.protagonist, words=self.x.words, wpm=155,
+                                   material=self.material, max_hedges=self.cfg.max_hedges)
+        self.apre = self.prefix(self.arch) + "\n\n" + self.brief_text
+        (self.out / "author_brief.md").write_text("# Author brief\n\n" + self.brief_text + "\n")
+
+    def assemble(self, au: AuthorScript) -> DirectedScriptV4:
+        a = self.arch
+        return D.assemble(story_id=self.x.story_id, title=self.x.title, promise=a.promise, arch=a,
+                          drafts=AU.to_drafts(au, a), series=self.x.series)
+
+    def restore_hook(self, s: DirectedScriptV4) -> DirectedScriptV4:
+        """The hook won two tournaments and is locked: if a pass rewrote it, code puts it back (the harm check then
+        catches anything the swap breaks)."""
+        if not self.protected or not s.sentences or not H.hook_missing(s, self.protected) or self.hook_para is None:
+            return s
+        drafts = D.to_drafts(s)
+        drafts[0][1].paragraphs[0] = self.hook_para
+        self.note("the locked hook was changed by the author; code restored it")
+        return D.assemble(story_id=self.x.story_id, title=self.x.title, promise=self.arch.promise, arch=self.arch,
+                          drafts=drafts, series=self.x.series)
+
+    def harm(self, new: DirectedScriptV4, prev: DirectedScriptV4 | None, hard_new: int, hard_prev: int | None) -> H.Harm:
+        return H.check(new, prev, protected=self.protected, word_range=self.x.words, max_hedges=self.cfg.max_hedges,
+                       hard_new=hard_new, hard_prev=hard_prev, exemplar=EX.lift_guard_text(),
+                       allow=self.fs.raw_facts + "\n" + self.fs.raw_verified)
+
+    def stage_author_draft(self) -> DirectedScriptV4:
+        out = self.ck.step(f"08_{self.akey()}author_draft", AuthorScript,
+                           lambda: AU.draft(self.client, self.lead, self.apre, agent="draft.author"))
+        return self.restore_hook(self.assemble(out))
+
+    def judge_read(self, s: DirectedScriptV4, p: int) -> dict:
+        qualified = [j for j, r in self.qual.items() if r.qualified()] or list(self.judges)
+        new = J.Candidate("new", "\n\n".join(" ".join(x.vo for x in q) for q in s.paragraphs()), self.lead_family)
+        champ = J.Candidate("champion", self.x.champion, self.x.champion_family)
+        return J.final_gate(self.client, new, champ, qualified, {j: self.weights.get(j, 1.0) for j in qualified},
+                            need=self.mode.critic_reads, of=self.mode.critic_reads, stage=f"critic.p{p}")
+
+    def critics(self, s: DirectedScriptV4, p: int, rep: C.Report) -> AU.Notes:
+        """Notes only: no critic touches the prose."""
+        n = AU.Notes(must=AU.notes_from_checks(rep, s))
+        try:
+            au = self.ck.step(f"19_{self.akey()}audit_p{p}", W.Audit, lambda: W.audit(
+                self.client, self.roles["auditor"], self.fs, s, agent=f"critic.audit.p{p}", max_hedges=self.cfg.max_hedges))
+            n.must += AU.notes_from_audit(au, s)
+        except BudgetExceeded as e:
+            self.note(f"fact audit (pass {p}) skipped: {e}")
+        if self.mode.tableread and p == 1:
+            tr = self.stage_tableread(s)
+            sh, kp = AU.notes_from_tableread(tr, s)
+            n.should += sh
+            n.keep += kp
+        if self.mode.critic_reads and self.x.champion.strip() and self.qual:
             try:
-                ed = self.ck.step(name, SentenceEdits, lambda rep=rep, s=s: W.repair(
-                    self.client, self.lead, pre, s, rep.feedback(), agent=f"repair.{tag}.r{r + 1}", protect=protect or []))
+                fg = self.stash(f"19_{self.akey()}judge_p{p}", lambda: self.judge_read(s, p))
+                sh, kp = AU.notes_from_judge(fg)
+                n.should += sh
+                n.keep += kp
             except BudgetExceeded as e:
-                self.note(f"repair {tag} stopped: {e}")
+                self.note(f"judge critic (pass {p}) skipped: {e}")
+        return n
+
+    def stage_revise(self, s: DirectedScriptV4) -> DirectedScriptV4:
+        """Whole-script passes by the author from critics' notes; harm.check rejects any pass that regresses."""
+        rep = self.checks(s)
+        h0 = self.harm(s, None, len(rep.hard), None)
+        self.passes.append({"pass": "draft", "accepted": True, "hard": len(rep.hard), **h0.metrics, "harm": h0.notes})
+        carry, rejected, notes = list(h0.notes), [], None
+        for p in range(1, self.mode.revisions + 1):
+            if notes is None or not rejected:  # a rejected pass is retried on the same notes (no new critic spend)
+                notes = self.critics(s, p, rep)
+            notes.must = [f"your last pass was REJECTED by code: {x}" for x in rejected] + \
+                         [f"standing problem: {x}" for x in carry] + [x for x in notes.must if not x.startswith(("your last", "standing"))]
+            if notes.empty():
+                self.note(f"revision: nothing left to fix before pass {p}")
                 break
-            s2, lg = W.apply_edits(s, ed, protect=protect)
-            rep2 = self.checks(s2, directed=directed)
-            self.note(f"repair {tag} r{r + 1}: hard {len(rep.hard)} -> {len(rep2.hard)} ({len(ed.edits)} edits)")
-            if len(rep2.hard) < len(rep.hard):
-                s, rep = s2, rep2
+            (self.out / f"revision_notes_p{p}.md").write_text(f"# Notes for pass {p}\n\n" + notes.text() + "\n")
+            try:
+                out = self.ck.step(f"20_{self.akey()}rev_p{p}", AuthorScript, lambda notes=notes: AU.revise(
+                    self.client, self.lead, self.apre, s, notes, agent=f"revise.p{p}"))
+            except BudgetExceeded as e:
+                self.note(f"revision pass {p} not paid for: {e}")
+                break
+            s2 = self.restore_hook(self.assemble(out))
+            rep2 = self.checks(s2)
+            hm = self.harm(s2, s, len(rep2.hard), len(rep.hard))
+            self.passes.append({"pass": p, "accepted": hm.ok, "hard": len(rep2.hard), **hm.metrics,
+                                "harm": hm.problems or hm.notes, "addressed": out.notes_addressed[:20]})
+            if hm.ok:
+                self.note(f"revision pass {p} accepted: hard {len(rep.hard)} -> {len(rep2.hard)}, "
+                          f"{hm.metrics['words']} words, {hm.metrics['hedges']} hedges")
+                s, rep, carry, rejected = s2, rep2, list(hm.notes), []
             else:
-                break
+                self.note(f"revision pass {p} REJECTED: {hm.problems}")
+                rejected = list(hm.problems)
         return s
 
-    def stage_tableread(self, s: DirectedScriptV4) -> tuple[DirectedScriptV4, TR.TableRead | None]:
+    def stage_tableread(self, s: DirectedScriptV4) -> TR.TableRead | None:
+        """The simulated audience as a critic: its worst windows and best lines become notes."""
         panel = self.roles["panel"][: self.mode.panel_families]
         cq = self.arch.central().question if self.arch.central() else self.arch.dramatic_question
 
         def run():
             return TR.read(self.client, s, panel, self.mode.personas, title=self.x.title, central_q=cq).to_dict()
         try:
-            d = self.stash("11_tableread", run)
+            d = self.stash(f"11_{self.akey()}tableread_draft", run)
         except BudgetExceeded as e:
             self.note(f"table read skipped: {e}")
-            return s, None
+            return None
         tr = TR.TableRead(d["windows"], d["readers"], d["grid"], d["exits"], d.get("reads", {}), d.get("recall", {}))
         (self.out / "table_read.json").write_text(json.dumps(tr.to_dict(), indent=1))
         (self.out / "table_read_heatmap.svg").write_text(TR.heatmap_svg(tr))
         (self.out / "table_read.md").write_text(TR.heatmap_md(tr))
-        # --- window repair: worst windows, 3 rewrites each, pairwise against the original, kept only if checks hold
-        pre = self.prefix(self.arch)
-        best_lines = tr.best_lines(6)
-        worst = tr.worst(self.mode.repair_windows)
-        for k in sorted(worst, key=lambda k: -tr.windows[k]["start"]):  # back to front: indices stay valid
-            w = tr.windows[k]
-            a_, b_ = w["start"], w["end"]
-            if b_ > len(s.sentences) or s.sentences[a_].vo not in w["text"]:
-                continue
-            why = "; ".join(sorted({e for g in tr.exits.values() for e in [g[k]] if e})) or "attention dipped"
-            conf = [r[k].get("confusion", "") for r in tr.reads.values() if k < len(r) and r[k] and r[k].get("confusion")]
-            if conf:
-                why += "; lost on: " + " / ".join(conf[:3])
-            try:
-                wr = self.ck.step(f"12_win{k:02d}", W.WindowRewrite, lambda: W.window_rewrites(
-                    self.client, self.lead, pre, s, a_, b_, agent=f"repair.win{k:02d}", why=why, protect=best_lines + self.protected))
-            except BudgetExceeded as e:
-                self.note(f"window repair stopped: {e}")
-                break
-            orig_ev = W.events_of(s.sentences[a_:b_])
-            options = {}
-            for j, opt in enumerate(wr.options[:3]):
-                s2 = W.splice(s, a_, b_, opt, self.arch)
-                new_ev = W.events_of(s2.sentences[a_:a_ + (len(s2.sentences) - len(s.sentences)) + (b_ - a_)])
-                if new_ev != orig_ev:
-                    self.note(f"window {k} option {j}: events changed {sorted(orig_ev ^ new_ev)}; dropped")
-                    continue
-                if len(self.checks(s2).hard) > len(self.checks(s).hard):
-                    self.note(f"window {k} option {j}: hard checks got worse; dropped")
-                    continue
-                options[f"W{k}.{j}"] = (s2, " ".join(x.vo for x in s2.sentences[a_:a_ + (len(s2.sentences) - len(s.sentences)) + (b_ - a_)]))
-            if not options:
-                continue
-            before = " ".join(x.vo for x in s.sentences[max(0, a_ - 6):a_])
-            after = " ".join(x.vo for x in s.sentences[b_:b_ + 6])
-            cands = [J.Candidate(f"W{k}.orig", w["text"], self.lead_family)] + \
-                    [J.Candidate(i, t, self.lead_family) for i, (_, t) in options.items()]
-            r = self.tourney(f"window{k:02d}", "repair", cands, CR.WINDOW_CRITERION,
-                             context=f"BEFORE: ...{before}\nAFTER: {after}...", kind="rr")
-            if r[0] != f"W{k}.orig":
-                s = options[r[0]][0]
-                self.note(f"window {k} ({T.mmss(w['t0'])}): rewrite {r[0]} beat the original")
-            else:
-                self.note(f"window {k}: the original held")
-        return s, tr
-
-    def stage_punch(self, s: DirectedScriptV4, tr: TR.TableRead | None) -> DirectedScriptV4:
-        if not self.mode.punch_up:
-            return s
-        notes = ""
-        if tr:
-            m = tr.mean()
-            notes = "; ".join(f"{T.mmss(tr.windows[k]['t0'])} mean {m[k]}" for k in tr.worst(6))
-        protect = (tr.best_lines(6) if tr else []) + self.protected
-        try:
-            ed = self.ck.step("13_punch", SentenceEdits, lambda: W.punch_up(
-                self.client, self.lead, self.prefix(self.arch), s, agent="repair.punch", protect=protect, notes=notes))
-        except BudgetExceeded as e:
-            self.note(f"punch-up skipped: {e}")
-            return s
-        s2, lg = W.apply_edits(s, ed, protect=protect)
-        h1, h2 = len(self.checks(s).hard), len(self.checks(s2).hard)
-        if h2 > h1 or s2.runtime_s() > s.runtime_s() * 1.03:
-            self.note(f"punch-up rejected (hard {h1} -> {h2}, runtime {s.runtime_s():.0f} -> {s2.runtime_s():.0f})")
-            return s
-        cands = [J.Candidate("before", "\n\n".join(" ".join(x.vo for x in p) for p in s.paragraphs()), self.lead_family),
-                 J.Candidate("punched", "\n\n".join(" ".join(x.vo for x in p) for p in s2.paragraphs()), self.lead_family)]
-        r = self.tourney("punch", "repair", cands, CR.SEQUENCE_CRITERION.replace("THE NEXT SEQUENCE of the video (the script so far is given as context)", "THE WHOLE SCRIPT"), kind="rr")
-        if r[0] == "punched":
-            self.note(f"punch-up kept ({len(ed.edits)} edits)")
-            return s2
-        self.note("punch-up lost to the unpunched script; reverted")
-        return s
+        return tr
 
     def stage_direct(self, s: DirectedScriptV4) -> DirectedScriptV4:
         def run():
@@ -560,26 +540,9 @@ class StoryEngine:
             d = W.autodirect(s.model_copy(deep=True), self.arch)
         return safe_display(C.retime(d))
 
-    def stage_audit(self, s: DirectedScriptV4) -> DirectedScriptV4:
-        try:
-            au = self.ck.step("15_audit", W.Audit, lambda: W.audit(self.client, self.roles["auditor"], self.fs, s,
-                                                                    agent="factcheck.audit"))
-        except BudgetExceeded as e:
-            self.note(f"fact audit skipped: {e}")
-            return s
-        edits = SentenceEdits(edits=[SentenceEdit(i=v.sentence, vo=v.fix, ev=[], f=[], why=f"{v.rule}: {v.why}")
-                                     for v in au.violations if 0 <= v.sentence < len(s.sentences)])
-        for v in au.violations:
-            self.note(f"audit: [{v.sentence}] {v.rule}: {v.why[:120]}")
-        if not edits.edits:
-            return s
-        added = [e.i for e in edits.edits if K.HEDGE.search(e.vo) and not K.HEDGE.search(s.sentences[e.i].vo)]
-        if added:  # applied anyway (a fact fix outranks style), but the honesty check will see them
-            self.note(f"audit added hedges at sentences {added}; the honesty check counts them")
-        s2, lg = W.apply_edits(s, edits)
-        return safe_display(W.autodirect(C.retime(s2), self.arch))
-
     def stage_factgate(self, s: DirectedScriptV4) -> tuple[DirectedScriptV4, dict]:
+        """The fact gate checks the final narration; its fixes go in only through the deterministic patcher (cut, or
+        substitute wording the fact sheet itself uses; never a hedge)."""
         if self.skip_factgate:
             return s, {"status": "SKIPPED", "blockers": [], "note": "--no-factgate"}
         sp, dp = D.plain_texts(s)
@@ -589,11 +552,17 @@ class StoryEngine:
             rep = (self.gate_fn or run_factgate)(gate_out, sp, dp, self)
         except BudgetExceeded as e:
             return s, {"status": BUDGET_EXHAUSTED, "blockers": [], "incomplete": [str(e)]}
-        new_sp = rep.get("final_spoken")
-        new_dp = rep.get("final_display")
-        if new_sp and new_sp.strip() != sp.strip():
-            s = map_back(s, new_sp, new_dp or new_sp, rep.get("edits", []))
-            s = safe_display(W.autodirect(C.retime(s), self.arch))
+        edits, plog = fact_patch(rep.get("edits", []), self.fs)
+        for x in plog:
+            self.note(f"fact patch: {x}")
+        rep["patch_log"] = plog
+        if edits:
+            before = s
+            s = safe_display(W.autodirect(C.retime(map_back(s, edits)), self.arch))
+            hm = self.harm(s, before, 0, None)
+            rep["patch_harm"] = hm.problems
+            for x in hm.problems:
+                self.note(f"fact patch harm: {x}")
         return s, rep
 
     def stage_final_gate(self, s: DirectedScriptV4) -> dict:
@@ -617,37 +586,33 @@ class StoryEngine:
             self.stage_rules()
             stage = "material"
             self.stage_material()
+            self.roll("material")
             stage = "qualify"
             self.stage_qualify()
+            self.roll("qualify")
             stage = "architect"
             self.stage_architect()
+            self.roll("architect")
             stage = "moments"
             mom = self.stage_moments()
+            self.roll("moments")
+            self.set_brief(mom)
             stage = "draft"
-            s = self.ck.step("08_draft", DirectedScriptV4, lambda: self.stage_draft(mom))
+            self.reserve_revisions()
+            s = self.stage_author_draft()
             self.gate_carry("draft", text=" ".join(x.vo for x in s.sentences))
-            stage = "repair"
-            s = self.ck.step("10_repaired", DirectedScriptV4, lambda: self.repair_loop(s, tag="draft", protect=self.protected))
-            stage = "tableread"
-            s, tr = self.stage_tableread(s)
-            s = self.ck.step("12_after_windows", DirectedScriptV4, lambda: s)
-            stage = "punch"
-            s = self.ck.step("13_punched", DirectedScriptV4, lambda: self.stage_punch(s, tr))
-            s = self.ck.step("13_repaired", DirectedScriptV4, lambda: self.repair_loop(s, tag="post", rounds=2,
-                                                                                       protect=self.protected))
+            self.roll("draft")
+            stage = "revise"
+            s = self.stage_revise(s)
+            self.roll("tableread")
             stage = "direct"
-            s = self.stage_direct(s)
-            stage = "audit"
-            s = self.ck.step("15_audited", DirectedScriptV4, lambda: self.stage_audit(s))
+            s = self.stage_direct(s) if self.mode.director else safe_display(W.autodirect(C.retime(s), self.arch))
             stage = "factcheck"
             s, gate = self.stage_factgate(s)
             s = self.ck.step("16_after_gate", DirectedScriptV4, lambda: s)
-            # a last code-only repair of anything the fact fixes broke (directed checks on)
             rep = self.checks(s, directed=True)
-            if rep.hard:
-                s = self.repair_loop(s, tag="final", rounds=1, directed=True, protect=self.protected)
-                s = safe_display(W.autodirect(C.retime(s), self.arch))
-                rep = self.checks(s, directed=True)
+            for x in gate.get("patch_harm", []):
+                rep.problems.append(C.Problem("harm", f"the fact patch made it worse: {x}"))
             self.gate_carry("final", text=" ".join(x.vo for x in s.sentences))
             stage = "judge"
             try:
@@ -714,20 +679,12 @@ def safe_display(s: DirectedScriptV4) -> DirectedScriptV4:
     return s
 
 
-def map_back(s: DirectedScriptV4, new_sp: str, new_dp: str, edits: list[dict]) -> DirectedScriptV4:
-    """The fact gate's fixed narration back onto the directed script. Same sentence count: replace in place (the
-    labels stay). Otherwise apply the gate's sentence edits back to front."""
-    sp = [x for p in new_sp.split("\n\n") for x in T.sentences(p.strip()) if x.strip()]
-    dp = [x for p in new_dp.split("\n\n") for x in T.sentences(p.strip()) if x.strip()]
+def map_back(s: DirectedScriptV4, edits: list[dict]) -> DirectedScriptV4:
+    """The fact gate's edits onto the directed script. The gate splits narration with its own splitter (it keeps a
+    closing quote and the next sentence together, for one), so its indices are not ours: each edit is located by
+    its spoken_before text, as a run of one or more of our sentences nearest the gate's index. An edit whose text
+    is not found is skipped."""
     out = s.model_copy(deep=True)
-    if len(sp) == len(out.sentences):
-        for x, a, b in zip(out.sentences, sp, dp if len(dp) == len(sp) else sp):
-            if a != x.vo:
-                x.vo, x.display, x.visual = a, b, None
-        return out
-    # The gate splits the narration with its own sentence splitter (it keeps a closing quote and the next sentence
-    # together, for one), so its indices are not ours: locate each edit by its spoken_before text instead, as a
-    # run of one or more of our sentences, nearest the gate's index. An edit whose text is not found is skipped.
     vos = [_norm_text(x.vo) for x in out.sentences]
     todo = []
     for e in edits:
@@ -746,6 +703,36 @@ def map_back(s: DirectedScriptV4, new_sp: str, new_dp: str, edits: list[dict]) -
             uniq.append(t)
     out, _ = W.apply_edits(out, SentenceEdits(edits=uniq))
     return out
+
+
+def fact_patch(edits: list[dict], fs: FactSheet) -> tuple[list[dict], list[str]]:
+    """The only prose change after the author's last pass. An applied gate edit goes in as:
+    - a CUT (spoken_after empty): as is;
+    - a SUBSTITUTION: only if it adds no hedge and every content word it adds is wording the fact sheet itself
+      uses (verified wording); otherwise the sentence is cut instead, because an unsupported claim is safer gone
+      than hedged."""
+    facts_words = set(re.findall(r"[a-z][a-z'-]*", (fs.raw_facts + "\n" + fs.raw_verified + "\n" + fs.raw_fixes).lower()))
+    out, log_ = [], []
+    for e in edits:
+        if not e.get("applied"):
+            continue
+        before, after = e.get("spoken_before", ""), e.get("spoken_after", "")
+        e = dict(e)
+        if after.strip():
+            added = sorted(set(K.content_words(after)) - set(K.content_words(before)))
+            unverified = [w for w in added if w.lower() not in facts_words]
+            if len(K.HEDGE.findall(after)) > len(K.HEDGE.findall(before)):
+                log_.append(f"cut instead of hedging: \"{before[:70]}\"")
+                e["spoken_after"] = ""
+            elif unverified:
+                log_.append(f"cut instead of new wording {unverified[:5]}: \"{before[:70]}\"")
+                e["spoken_after"] = ""
+            else:
+                log_.append(f"substituted: \"{before[:50]}\" -> \"{after[:50]}\"")
+        else:
+            log_.append(f"cut: \"{before[:70]}\"")
+        out.append(e)
+    return out, log_
 
 
 def _norm_text(t: str) -> str:
@@ -843,4 +830,14 @@ def write_outputs(out: Path, s: DirectedScriptV4, rep: C.Report, gate: dict, fg:
     (out / "final_gate.md").write_text("\n".join(G) + "\n")
     (out / "fact_gate.json").write_text(json.dumps({k: v for k, v in gate.items() if not k.startswith("final_")}, indent=1, default=str))
     (out / "run_log.md").write_text("# Run log\n\n" + "\n".join(f"- {x}" for x in eng.log) + "\n")
+    R = ["# Revision log", "", "One author, whole-script passes from critics' notes. A pass that regresses (duplicate or "
+         "dangling lines, a changed hook, hedges or length past the budget, more hard-check problems) is rejected by "
+         "code (harm.py).", "", "| pass | accepted | hard | words | hedges | harm / standing issues |", "|---|---|---|---|---|---|"]
+    for p in eng.passes:
+        R.append(f"| {p['pass']} | {'yes' if p['accepted'] else 'REJECTED'} | {p.get('hard')} | {p.get('words')} | "
+                 f"{p.get('hedges')} | {'; '.join(p.get('harm', []))[:300].replace('|', '/')} |")
+    for p in eng.passes:
+        if p.get("addressed"):
+            R += ["", f"## Pass {p['pass']}: what the author says it did", ""] + [f"- {x}" for x in p["addressed"]]
+    (out / "revision_log.md").write_text("\n".join(R) + "\n")
     (out / "spend.json").write_text(json.dumps(eng.ledger.summary(), indent=1))

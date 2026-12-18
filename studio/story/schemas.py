@@ -90,6 +90,15 @@ class Character(BaseModel):
     facts: list[str]
 
 
+class SceneBeat(BaseModel):
+    """A scene the sequence is staged in: the author must open the sequence inside one of these."""
+    when: str = Field(description="the time, as the record gives it")
+    where: str = Field(description="the place")
+    who: list[str] = Field(description="the people in it")
+    action: str = Field(description="what someone DOES in it (a verb, not a topic)")
+    source: str = Field(description="the story-material scene id (SC3) it comes from, or the fact ids it rests on")
+
+
 class Sequence(BaseModel):
     id: str = Field(description="Q1, Q2, ... in order")
     title: str
@@ -105,6 +114,8 @@ class Sequence(BaseModel):
     set_piece: str = Field("", description="set piece id staged here, or ''")
     spine_states: list[str] = Field(description="diagram states reached in this sequence, S1..")
     protagonist_away: bool = Field(False, description="true for at most ONE sequence <=120 s without the protagonist")
+    scenes: list[SceneBeat] = Field(default_factory=list, description="1-3 scenes from the story material; the "
+                                    "sequence OPENS inside the first one")
     facts: list[str]
 
 
@@ -263,6 +274,19 @@ class SequenceDraft(BaseModel):
     paragraphs: list[DParagraph]
     value_shift: str = Field(description="charge in -> charge out, in words")
     notes: str = ""
+
+
+class AuthorSequence(BaseModel):
+    id: str = Field(description="the design's sequence id, Q1, Q2, ... in order")
+    paragraphs: list[DParagraph]
+    value_shift: str = Field("", description="charge in -> charge out, in words")
+
+
+class AuthorScript(BaseModel):
+    """The whole script from the one author, in one voice: the first draft and every revision pass."""
+    sequences: list[AuthorSequence]
+    notes_addressed: list[str] = Field(default_factory=list, description="revision passes: one line per note, what "
+                                       "you changed for it (or why you left it)")
 
 
 # ---------------------------------------------------------------- S5 table read
@@ -455,7 +479,3 @@ class SentenceEdit(BaseModel):
 
 class SentenceEdits(BaseModel):
     edits: list[SentenceEdit]
-
-
-class WindowRewrite(BaseModel):
-    options: list[SequenceDraft] = Field(description="exactly three rewrites of the window")

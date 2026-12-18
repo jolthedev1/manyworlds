@@ -21,7 +21,7 @@ def write_for_room(bible, idea, concept, dossier, *, out: Path, video_id: str, m
     from .directed import to_voice_directed
     from .models import MODES, StoryRoles
     from .pipeline import StoryEngine, StoryInputs
-    mode = mode or os.environ.get("STUDIO_STORY_MODE", "full")
+    mode = mode or os.environ.get("STUDIO_STORY_MODE", "lean")
     m = MODES[mode]
     sdir = Path(out) / "videos" / video_id / "story_v4"
     sdir.mkdir(parents=True, exist_ok=True)

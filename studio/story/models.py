@@ -16,10 +16,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 FULL_ROLES: dict[str, Any] = {
-    # the one author: architect, cold opens, sequences, repairs, punch-up
+    # the ONE author: cold opens, the whole draft, every revision pass (one voice from first word to last)
     "lead": "anthropic/claude-fable-5.2",
     "lead_fallback": "anthropic/claude-opus-5.5",  # on refusal (Fable refused 58/400 fiction prompts on a benchmark)
-    # candidate diversity at the moments that decide retention (hooks, sequence variants)
+    # the story designs (the author's brief, not its prose)
+    "architect": "anthropic/claude-fable-5.2",
+    # candidate diversity for hooks only: the author adapts the winner in its own voice
     "diversity": ["qwen/qwen4-max", "moonshotai/kimi-k3.1-pro"],
     # pairwise preference judges; each must qualify on the gold set before it votes. A judge never sees its own
     # family's text, so the Anthropic judge only votes on pairs with no Anthropic-written side.
@@ -40,8 +42,8 @@ FULL_ROLES: dict[str, Any] = {
 }
 
 LEAN_OVERRIDES: dict[str, Any] = {
-    "lead": "anthropic/claude-opus-5.5",
-    "lead_fallback": "anthropic/claude-sonnet-5.5",
+    # the author stays Fable (one strong author is the point); the single design is Opus's, at half the price
+    "architect": "anthropic/claude-opus-5.5",
     "panel": ["deepseek/deepseek-v4.1-flash-1214", "openai/gpt-6.1-terra"],
 }
 
@@ -54,8 +56,20 @@ OUT_PRICE = {"anthropic/claude-fable-5.2": 40.0, "anthropic/claude-opus-5.5": 20
              "google/gemini-3.1-flash-lite": 1.5}
 
 
+IN_PRICE = {"anthropic/claude-fable-5.2": 8.0, "anthropic/claude-opus-5.5": 4.0, "anthropic/claude-sonnet-5.5": 2.0}
+
+
 def worst_case_reserve(model: str, max_tokens: int, floor: float = 0.0) -> float:
     return max(floor, round(max_tokens * OUT_PRICE.get(model, 10.0) / 1e6 * 0.5, 4))
+
+
+AUTHOR_MAX_TOKENS = 18000  # a whole labelled script is ~10-12k output tokens, plus low-effort reasoning
+
+
+def pass_estimate(model: str) -> float:
+    """What one whole-script author pass costs: ~10k output tokens (the labelled script) and ~14k uncached input
+    tokens (the current script and the notes; the brief is a cached prefix). Fable: about $0.51."""
+    return round(10000 * OUT_PRICE.get(model, 10.0) / 1e6 + 14000 * IN_PRICE.get(model, 2.0) / 1e6, 3)
 
 
 @dataclass
@@ -67,35 +81,46 @@ class Mode:
     hooks_per_writer: int
     hook_writers: int  # 1 = lead only; 3 = lead + both diversity writers
     cold_opens: int
-    midpoints: int
+    midpoints: int  # 0 = no midpoint tournament (the author writes it from the design)
     endings: int
-    seq_variants: int  # 1 = lead only; 2 = lead + a diversity writer, the panel picks
+    revisions: int  # whole-script author passes after the first draft (at least 2 are reserved before drafting)
+    tableread: bool  # the simulated audience as a critic (notes only)
     personas: int
     panel_families: int
-    repair_windows: int
-    punch_up: bool
+    director: bool  # False: code direction only (autodirect)
+    critic_reads: int  # judge reads of the script against the champion per pass (notes only; both orders = 2)
     swiss_rounds: int
     judges_per_pair: int
 
+    def __post_init__(self):
+        assert self.revisions >= 2, "at least two revision passes"
+        assert round(sum(self.caps.values()), 2) <= self.total + 1e-9, "stage caps must fit inside the total"
+
 
 MODES = {
-    # ~$8, calibrated on the first live run (ep02): a Fable design costs $0.5-0.95 (12-18k output tokens with its
-    # reasoning), so two designs, not three; a new ~28k cached prefix costs ~$0.28 to write, then ~3% per read.
-    # Prices on 2026-12-18 (per M tokens in/out): Fable 8/40 (cache read 0.20), Opus 4/20, Sonnet 2/10,
-    # gpt-6.2-sol 2/10, gemini-4-hydrogen 1.5/7.5, qwen4-max 1.43/4.28, kimi-k3.1-pro 0.21/8.1. The cached prefix
-    # (facts + material + design, ~13k tokens) is what makes ~40 lead calls affordable.
-    "full": Mode("full", 8.0, {"material": 0.1, "qualify": 0.45, "architect": 1.45, "moments": 2.0, "draft": 1.3,
-                               "repair": 0.9, "tableread": 0.5, "direct": 0.35, "factcheck": 0.6, "judge": 0.3},
+    # ~$3.20, the DEFAULT until evidence says the extra stages help: one design (Opus), a hook and cold-open
+    # tournament, one Fable draft of the whole script, two whole-script Fable revision passes from critics' notes
+    # (hard checks, the fact audit, one qualified judge against the champion), the fact gate, the final gate.
+    # Unspent stage money rolls into revision (StoryEngine.roll); qualification is usually cached, so most of its
+    # cap rolls too.
+    "lean": Mode("lean", 3.2, {"material": 0.08, "qualify": 0.25, "architect": 0.3, "moments": 0.35, "draft": 0.5,
+                               "critic": 0.08, "revise": 1.04, "factcheck": 0.42, "judge": 0.18},
+                 architectures=1, hooks_per_writer=4, hook_writers=3, cold_opens=2, midpoints=0, endings=0,
+                 revisions=2, tableread=False, personas=0, panel_families=0, director=False, critic_reads=2,
+                 swiss_rounds=3, judges_per_pair=1),
+    # ~$8: two designs (Fable), wider hook/open tournaments plus midpoint and ending tournaments, the table read as
+    # a critic, three revision passes, the direction pass. Calibrated on the first live run (a Fable design costs
+    # $0.5-0.95; the fact gate ~$0.66; the final gate ~$0.16).
+    "full": Mode("full", 8.0, {"material": 0.1, "qualify": 0.45, "architect": 1.4, "moments": 1.5, "draft": 0.7,
+                               "tableread": 0.45, "critic": 0.25, "revise": 1.85, "direct": 0.35, "factcheck": 0.6,
+                               "judge": 0.35},
                  architectures=2, hooks_per_writer=6, hook_writers=3, cold_opens=4, midpoints=4, endings=6,
-                 seq_variants=2, personas=4, panel_families=3, repair_windows=4, punch_up=True, swiss_rounds=3,
-                 judges_per_pair=1),
-    # ~$3.5: Opus lead, one architecture, 12 hooks, a smaller table read, no sequence variants
-    "lean": Mode("lean", 3.5, {"material": 0.12, "architect": 0.35, "moments": 0.5, "draft": 0.72, "repair": 0.2,
-                               "tableread": 0.2, "direct": 0.25, "qualify": 0.45, "judge": 0.25, "factcheck": 0.45},
-                 architectures=1, hooks_per_writer=4, hook_writers=3, cold_opens=2, midpoints=2, endings=4,
-                 seq_variants=1, personas=3, panel_families=2, repair_windows=2, punch_up=False, swiss_rounds=3,
-                 judges_per_pair=1),
+                 revisions=3, tableread=True, personas=4, panel_families=3, director=True, critic_reads=2,
+                 swiss_rounds=3, judges_per_pair=1),
 }
+
+# stages whose unspent money rolls into revision once they are done
+ROLL_FROM = ("material", "qualify", "architect", "moments", "draft", "tableread")
 
 
 def family(model: str) -> str:
@@ -107,7 +132,7 @@ class StoryRoles:
     models: dict[str, Any] = field(default_factory=lambda: json.loads(json.dumps(FULL_ROLES)))
 
     @classmethod
-    def for_mode(cls, mode: str = "full", overrides: dict | None = None) -> "StoryRoles":
+    def for_mode(cls, mode: str = "lean", overrides: dict | None = None) -> "StoryRoles":
         r = cls()
         if mode == "lean":
             r.models.update(json.loads(json.dumps(LEAN_OVERRIDES)))

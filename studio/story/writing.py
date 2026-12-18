@@ -1,4 +1,5 @@
-"""S3 moments, S4 sequence drafting, repairs, S6 punch-up, S10 direction and the fact-discipline audit.
+"""S3 moments (hooks, cold opens, midpoint and ending passages), sentence edits for the fact patch, S10 direction and
+the fact-discipline audit (its findings are notes for the author; it edits nothing).
 
 The author always sees the same cached prefix (fact sheet, story material, architecture), so only the dynamic part
 of each prompt is paid at full price. The author self-labels every sentence (loop and reveal events, fact ids,
@@ -15,12 +16,11 @@ from concurrent.futures import ThreadPoolExecutor
 from ..script_engine import text as T
 from ..script_engine.errors import BudgetExceeded
 from . import textkit as K
-from .craft import ENDING_KINDS, HOOK_LENSES, MIDPOINT_KINDS, WRITER_SYSTEM
-from .directed import assemble, numbered
+from .craft import HOOK_LENSES, WRITER_SYSTEM
 from .checks import has_topic
 from .facts import FactSheet
-from .schemas import (Architecture, Audit, DirectedScriptV4, DirectedSentence, Direction, Hooks, Passages,
-                      SentenceEdits, SequenceDraft, WindowRewrite)
+from .schemas import (Architecture, Audit, DirectedScriptV4, Direction, Hooks, Passages,
+                      SentenceEdits, SequenceDraft)
 
 log = logging.getLogger("studio.story.writing")
 
@@ -137,77 +137,7 @@ Return `kind` (which move), `text`, and in `notes` the loop/reveal ids it pays o
                        effort="low", max_tokens=8000, temperature=1.0, reserve=0.04)
 
 
-# ---------------------------------------------------------------- sequence drafting
-
-def ledger_state(s: DirectedScriptV4 | None, arch: Architecture) -> str:
-    if s is None or not s.sentences:
-        return "(nothing yet)"
-    opened, closed, last = {}, set(), {}
-    for x in s.sentences:
-        for e in x.loops:
-            if e.op == "open":
-                opened[e.id] = x.t_start
-            if e.op in ("open", "raise"):
-                last[e.id] = x.t_start
-            if e.op == "close":
-                closed.add(e.id)
-    q = {lp.id: lp for lp in arch.loops}
-    now = s.runtime_s()
-    L = []
-    for i in opened:
-        if i not in closed:
-            L.append(f"- {i} OPEN since {T.mmss(opened[i])}, last touched {T.mmss(last[i])} "
-                     f"({now - last[i]:.0f} s ago): \"{q[i].question if i in q else ''}\"")
-    planted = sorted({r[2:] for x in s.sentences for r in x.reveals if r.startswith("P:")})
-    paid = sorted({r[2:] for x in s.sentences for r in x.reveals if r.startswith("R:")})
-    return "\n".join(L or ["- none open"]) + f"\nPlanted reveals: {planted or 'none'}; paid: {paid or 'none'}"
-
-
-def draft_sequence(client, model: str, pre: str, arch: Architecture, k: int, *, so_far: DirectedScriptV4 | None,
-                   locked: SequenceDraft | None, required: str, wpm: int, agent: str, lens: str = "",
-                   temperature: float | None = None) -> SequenceDraft:
-    q = arch.sequences[k]
-    nxt = arch.sequences[k + 1] if k + 1 < len(arch.sequences) else None
-    words = max(80, int((q.end_s - q.start_s) * wpm / 60))
-    if locked is not None:
-        have = sum(len(s.vo.split()) for p in locked.paragraphs for s in p.sentences)
-        words = max(60, words - have)
-    now = so_far.runtime_s() if so_far else 0.0
-    upcoming = [e for e in arch.embargo if e.not_before_s > now]
-    em = "\n".join(f"- not before {T.mmss(e.not_before_s)}: {e.what} (words: {', '.join(e.anchor_terms)})"
-                   for e in upcoming) or "- (nothing left under embargo)"
-    nxt_loops = [lp for lp in arch.loops if nxt and lp.open_seq == nxt.id]
-    script = numbered(so_far) if so_far and so_far.sentences else "(this is the first sequence)"
-    lock_txt = ""
-    if locked is not None:
-        lock_txt = ("\nTHE COLD OPEN BELOW IS LOCKED (it won a tournament). Do NOT repeat it; continue this sequence "
-                    "from where it ends:\n" + "\n".join(s.vo for p in locked.paragraphs for s in p.sentences) + "\n")
-    prompt = f"""THE SCRIPT SO FAR (numbered; labels in brackets):
-{script}
-{lock_txt}
-QUESTION LEDGER NOW ({T.mmss(now)}):
-{ledger_state(so_far, arch)}
-
-WRITE SEQUENCE {q.id}: "{q.title}" ({q.start_s}-{q.end_s} s; about {words} spoken words, within 15%).
-Story Circle: {q.story_circle}. Value at stake: {q.value}, charge {q.charge_in} -> {q.charge_out}. It enters on
-{q.link_in}. The turn: {q.turn}. Beats: {' / '.join(q.beats)}. Set piece: {q.set_piece or 'none'}. Spine states:
-{', '.join(q.spine_states)}. {'The protagonist may be away in this sequence.' if q.protagonist_away else 'Keep the protagonist present (named or clearly referred to) at least every 60 seconds.'}
-Loops to open/raise/close here: {', '.join(f"{lp.id}({lp.kind})" for lp in arch.loops if q.id in (lp.open_seq, lp.close_seq) or any(q.start_s <= r <= q.end_s for r in lp.raise_s)) or 'see the design'}.
-Reveals here: {', '.join(f"{r.id} {'plant' if r.plant_seq == q.id else ''}{'payoff' if r.payoff_seq == q.id else ''} '{r.anchor}'" for r in arch.reveals if q.id in (r.plant_seq, r.payoff_seq)) or 'none'}.
-End pulling forward into the next sequence{(': ' + nxt.title + ' (it opens: ' + '; '.join(lp.question for lp in nxt_loops) + ')') if nxt else ' (this is the END: answer the central question in one line, then the final turn and the series hook)'}.
-{required}
-EMBARGO STILL IN FORCE:
-{em}
-{('LENS FOR THIS VARIANT: ' + lens) if lens else ''}
-Write it in scenes where the record has them: a place, a time, people, an object, a turn. Ira Glass: action, action,
-action, then one line of reflection. At most one honesty clause in the WHOLE script.
-
-{LABELS}"""
-    return client.call(agent=agent, model=model, schema=SequenceDraft, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
-                       effort="low", max_tokens=12000, temperature=temperature, reserve=0.08)
-
-
-# ---------------------------------------------------------------- repairs (sentence edits with labels)
+# ---------------------------------------------------------------- sentence edits (the fact patch only)
 
 def apply_edits(s: DirectedScriptV4, edits: SentenceEdits, *, protect: list[str] | None = None) -> tuple[DirectedScriptV4, list[str]]:
     """Back to front, so indices stay valid. An edit may replace one sentence with several, or delete it; a
@@ -258,87 +188,6 @@ def renumber(s: DirectedScriptV4) -> DirectedScriptV4:
         x.beat = x.id.split(".")[0]
     from .checks import retime
     return retime(s)
-
-
-def repair(client, model: str, pre: str, s: DirectedScriptV4, feedback: str, *, agent: str, protect: list[str],
-           extra: str = "") -> SentenceEdits:
-    prompt = f"""THE SCRIPT (numbered sentences; labels in brackets):
-{numbered(s)}
-
-CODE CHECKS FAILED (each with the sentence and time):
-{feedback}
-
-Fix every failure with the SMALLEST sentence edits that do it, in the narrator's voice, keeping the story, the
-labels and the facts. An edit replaces sentence i with new text (one or more sentences) or '' to delete it; give
-the new labels (ev, f) for the replacement. To add a sentence, replace a neighbour with itself plus the new one.
-Never touch these protected lines: {protect or 'none'}. {extra}"""
-    return client.call(agent=agent, model=model, schema=SentenceEdits, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
-                       effort="low", max_tokens=10000, reserve=0.06)
-
-
-def punch_up(client, model: str, pre: str, s: DirectedScriptV4, *, agent: str, protect: list[str], notes: str) -> SentenceEdits:
-    prompt = f"""THE SCRIPT (numbered):
-{numbered(s)}
-
-PUNCH IT UP with at most 12 targeted sentence edits, each better for one reason: an abstraction made specific; a flat
-line given rhythm or dry wit; a sequence ending given a button; a callback to an earlier image; an AI tell removed
-(stock phrasing, tidy triplets, "not X but Y"); a number given a body; a sentence cut to almost nothing because less
-hits harder. Keep every fact and every label; never add a fact the sheet doesn't have; the runtime must not grow.
-The table read flagged: {notes}
-Protected lines (do not touch): {protect or 'none'}"""
-    return client.call(agent=agent, model=model, schema=SentenceEdits, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
-                       effort="low", max_tokens=8000, reserve=0.05)
-
-
-def window_rewrites(client, model: str, pre: str, s: DirectedScriptV4, a: int, b: int, *, agent: str, why: str,
-                    protect: list[str]) -> WindowRewrite:
-    ctx_before = " ".join(x.vo for x in s.sentences[max(0, a - 6):a])
-    ctx_after = " ".join(x.vo for x in s.sentences[b:b + 6])
-    win = "\n".join(f"{i}: {x.vo}  [{' '.join([{'open': '+', 'raise': '~', 'close': '-'}[e.op] + e.id for e in x.loops] + x.reveals)} "
-                    f"F:{','.join(x.facts)}{' scene' if x.scene else ''}]" for i, x in enumerate(s.sentences[a:b], a))
-    must = sorted({({'open': '+', 'raise': '~', 'close': '-'}[e.op] + e.id) for x in s.sentences[a:b] for e in x.loops
-                   if e.op != "raise"} | {r for x in s.sentences[a:b] for r in x.reveals})
-    prompt = f"""BEFORE: ...{ctx_before}
-
-THE WEAK STRETCH (sentences {a}-{b - 1}):
-{win}
-
-AFTER: {ctx_after}...
-
-Listeners drifted or left here: {why}
-Write THREE rewrites of the weak stretch (each about the same length, as one or two paragraphs) that keep its job in
-the story, its facts, and these events exactly: {must or 'none'} (re-arms may move). Each a different fix: sharper
-and stranger; more scene and person; shorter and harder. Protected lines (keep verbatim if inside): {protect or 'none'}.
-{LABELS}"""
-    return client.call(agent=agent, model=model, schema=WindowRewrite, system=WRITER_SYSTEM, prefix=pre, prompt=prompt,
-                       effort="low", max_tokens=9000, reserve=0.05)
-
-
-def splice(s: DirectedScriptV4, a: int, b: int, d: SequenceDraft, arch: Architecture | None) -> DirectedScriptV4:
-    """Replace sentences [a, b) with a drafted stretch, keeping the sequence and the paragraph link."""
-    piece = assemble(story_id=s.story_id, title=s.title, promise=s.promise, arch=arch, drafts=[(s.sentences[a].sequence, d)],
-                     wpm=s.wpm)
-    beats = []
-    for x in s.sentences[a:b]:
-        if x.beat not in beats:
-            beats.append(x.beat)
-    out = s.model_copy(deep=True)
-    new = []
-    for x in piece.sentences:
-        pi = int(x.beat[1:]) - 1
-        x.beat = beats[pi] if pi < len(beats) else f"{beats[-1]}x{pi}"
-        x.sequence = s.sentences[a].sequence
-        x.link = (s.sentences[a].link if x.id.endswith(".s1") and pi == 0 else x.link if x.id.endswith(".s1") else None)
-        new.append(x)
-    if s.sentences[a].link is None and new:
-        new[0].link = None  # the stretch starts mid-paragraph
-    out.sentences[a:b] = new
-    return renumber(out)
-
-
-def events_of(sents: list[DirectedSentence]) -> set[str]:
-    return {({'open': '+', 'raise': '~', 'close': '-'}[e.op] + e.id) for x in sents for e in x.loops if e.op != "raise"} | \
-        {r for x in sents for r in x.reveals}
 
 
 # ---------------------------------------------------------------- S10 direction
