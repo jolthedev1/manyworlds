@@ -58,6 +58,69 @@
           "default": null,
           "description": "v1.9: speaking rate for this line relative to the narrator's normal pace (0.9 = 10% slower for a reveal, 1.1 = brisker for a list). None = normal",
           "title": "Pace"
+        },
+        "sentence_id": {
+          "default": "",
+          "description": "1.1: the story engine's sentence id (P05.s2)",
+          "title": "Sentence Id",
+          "type": "string"
+        },
+        "display": {
+          "default": "",
+          "description": "1.1: the same sentence for the screen (numerals)",
+          "title": "Display",
+          "type": "string"
+        },
+        "fact_ids": {
+          "description": "1.1: fact ids the sentence relies on",
+          "items": {
+            "type": "string"
+          },
+          "title": "Fact Ids",
+          "type": "array"
+        },
+        "role": {
+          "default": "",
+          "description": "1.1: hook, setup, explain, evidence, turn, reveal, payoff, callback, scene, button",
+          "title": "Role",
+          "type": "string"
+        },
+        "visual": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1.1: engine, what, on_screen, doc_quote, spine change, builds",
+          "title": "Visual"
+        },
+        "audio": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1.1: music cue, sfx, duck",
+          "title": "Audio"
+        },
+        "loops": {
+          "description": "1.1: question-ledger events on this sentence",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Loops",
+          "type": "array"
         }
       },
       "required": [
@@ -127,6 +190,11 @@
     }
   },
   "properties": {
+    "schema_version": {
+      "default": "1.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
     "video_id": {
       "title": "Video Id",
       "type": "string"

@@ -42,6 +42,14 @@ class DirectedLine(BaseModel):
     pace: float | None = Field(None, ge=0.8, le=1.25, description=(
         "v1.9: speaking rate for this line relative to the narrator's normal pace (0.9 = 10% slower for a "
         "reveal, 1.1 = brisker for a list). None = normal"))
+    # schema 1.1: the story engine's per-sentence direction rides along (all optional; older readers ignore them)
+    sentence_id: str = Field("", description="1.1: the story engine's sentence id (P05.s2)")
+    display: str = Field("", description="1.1: the same sentence for the screen (numerals)")
+    fact_ids: list[str] = Field(default_factory=list, description="1.1: fact ids the sentence relies on")
+    role: str = Field("", description="1.1: hook, setup, explain, evidence, turn, reveal, payoff, callback, scene, button")
+    visual: dict | None = Field(None, description="1.1: engine, what, on_screen, doc_quote, spine change, builds")
+    audio: dict | None = Field(None, description="1.1: music cue, sfx, duck")
+    loops: list[dict] = Field(default_factory=list, description="1.1: question-ledger events on this sentence")
 
 
 class DirectedSection(BaseModel):
@@ -54,6 +62,7 @@ class DirectedSection(BaseModel):
 
 
 class DirectedScript(BaseModel):
+    schema_version: str = "1.1"
     video_id: str
     channel: str
     title: str
