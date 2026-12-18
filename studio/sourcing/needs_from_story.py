@@ -101,7 +101,11 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
         e = era_of(when) or era  # "A Friday, before the collapse" has no year: the story's own span stands in
         needs.append(Need(id=f"SP-{_slug(sp.get('id', ''))}", brief=f"{where}, {when}: {obj}".strip(", :"),
                           use="prop", beats=beats_for(list(sp.get("facts") or []), directed), entities=ents[:4],
-                          era=e, max_items=2, optional=True, era_slack=3 if e else 5))
+                          era=e, max_items=2, optional=True, era_slack=3 if e else 5,
+                          # the scene's own words, not only its place: "Bayonne" alone found a country club for
+                          # "Bayonne tank farm"
+                          loc_queries=[q for q in dict.fromkeys([re.sub(r"[^\w' -]", " ", where).strip(),
+                                                                  " ".join(ents[:1] + [obj])[:60].strip()]) if q]))
 
     if person_check is not None:
         for c in arch.get("characters", []):
