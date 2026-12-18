@@ -540,7 +540,10 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         # two bars would make the small one a sliver; nested area-true squares make the gap the picture
         far = [(v, g) for v in units[max(0, u.idx - 14):u.idx] if v.chapter == u.chapter for g in v.intent.figures
                if is_key_figure(g) and g.unit == f.unit == "$" and f.t0 - g.t0 <= 60 and g.magnitude > 0
-               and not 0.1 < f.magnitude / g.magnitude < 10 and _rate(v.text) == _rate(u.text)]
+               and not 0.1 < f.magnitude / g.magnitude < 10 and _rate(v.text) == _rate(u.text)
+               # two sums of money of one story, not a price against a total: '$4 of financing for one' against
+               # '$8M' made a 2,000,000x chart of nothing (a square a pixel wide beside one 1,400 wide)
+               and min(f.magnitude, g.magnitude) >= 1000 and max(f.magnitude, g.magnitude) / min(f.magnitude, g.magnitude) <= 1000]
         if far:
             v, g = far[-1]
             ratio = max(f.magnitude, g.magnitude) / min(f.magnitude, g.magnitude)

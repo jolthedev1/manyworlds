@@ -327,6 +327,8 @@ def test_number_moves_from_the_words(tmp_path):
             if c.component == "scale_chart":
                 a, b = (i["magnitude"] for i in c.props["items"])
                 assert max(a, b) / min(a, b) >= 10
+                # was: '$4 of financing for one' set against '$8M' as a 2,000,000x chart (a price against a sum)
+                assert min(a, b) >= 1000 and max(a, b) / min(a, b) <= 1000
     from studio.schemas.graphics import validate_props
     for c in [c for cs in allc.values() for c in cs if c.component in ("unit_grid", "running_ledger", "scale_chart")]:
         validate_props(c.component, c.props)
