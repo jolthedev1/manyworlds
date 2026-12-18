@@ -344,8 +344,10 @@ class Voice(Stage):
 
 class Sourcing(Stage):
     """Real, licensed pictures for the needs: overrides `needs` (YAML/JSON) and/or `visuals` (visuals.md with a
-    per-beat Real photo column). With the v4 engine the needs will come from DirectedScriptV4 visuals."""
+    per-beat Real photo column). With neither, a v4 story's architecture gives them (sourcing.needs_from_story:
+    set pieces, public figures checked on Wikidata, the institutions the narration keeps naming)."""
     name = "sourcing"
+    version = "2"
     needs = {"story": StoryOut}
     output = SourcingOut
     paid = False
@@ -361,8 +363,12 @@ class Sourcing(Stage):
             needs, other = RL.parse_visuals(Path(ctx.overrides["visuals"]).read_text())
         if ctx.overrides.get("needs"):
             needs = RL.load_needs(Path(ctx.overrides["needs"]), needs)
+        auto = []
+        if not needs and not ctx.overrides.get("no_auto_needs"):
+            needs, auto = self.story_needs(ctx)
         if not needs:
-            return SourcingOut(notes=["no visual needs given (overrides stages.sourcing.needs / visuals)"])
+            return SourcingOut(notes=["no visual needs given (overrides stages.sourcing.needs / visuals), and none "
+                                      "derived from the story (a v4 story's architecture.json)"])
         from ..sourcing.http import http_from_env
         from ..sourcing.sources.loc import LibraryOfCongressSource
         from ..sourcing.sources.wikimedia import WikimediaSource
@@ -376,7 +382,25 @@ class Sourcing(Stage):
         rows = RL.write_outputs(rep, root, ctx.run_dir.name)
         return SourcingOut(manifest=ctx.artifact(root / "manifest.json"), ledger=ctx.artifact(root / "ledger_draft.json"),
                            root=str(root.relative_to(ctx.run_dir)), picks=len(rows), gaps=len(rep.gaps),
-                           notes=[str(e) for e in rep.errors][:30])
+                           notes=(auto + [str(e) for e in rep.errors])[:30])
+
+    @staticmethod
+    def story_needs(ctx):
+        """Needs derived from a v4 story's architecture (set pieces, public figures, institutions): see
+        sourcing.needs_from_story. Wikidata decides who is a public figure unless `person_check: false`."""
+        import json as _json
+        from ..sourcing import needs_from_story as NS
+        story: StoryOut = ctx.inputs["story"]
+        if story.directed is None:
+            return [], []
+        dpath = story.directed.resolve(ctx.run_dir)
+        apath = dpath.parent / "architecture.json"
+        if not apath.is_file():
+            return [], [f"auto needs: no architecture.json beside {dpath.name}"]
+        check = NS.wikidata_person_check() if ctx.overrides.get("person_check", True) else None
+        needs = NS.needs_from_architecture(_json.loads(apath.read_text()), _json.loads(dpath.read_text()),
+                                           person_check=check)
+        return needs, [f"auto needs from the story: {len(needs)} ({', '.join(n.id for n in needs)})"]
 
 
 # ---------------------------------------------------------------- diagram
@@ -443,6 +467,7 @@ class Shots(Stage):
     name = "shots"
     version = "1"
     needs = {"story": StoryOut, "tts": VoiceOut, "sourcing": SourcingOut, "diagram": DiagramOut}
+    wants = {"factcheck": FactGateOut}   # the locked narration (what words.json was recorded from)
     output = ShotPlanOut
     contract = ("ShotPlan from story (beats, roles), words.json, facts/evidence, sourcing manifest, diagram spec, "
                 "style library and channel bible (VISUAL_AUDIT §4.2)")
