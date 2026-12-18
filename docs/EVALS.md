@@ -165,6 +165,12 @@ wrong.
 |---|---|---|---|---|---|
 | judged pairs (n=30) | 36.7% (CI 22-55%), 15 inverted | 66.7% | 81.7% | 78.3% (CI 61-89%) | 70.0% (52-83%), 4 wrong, 5 ties |
 | built pairs (n=27) | 59.3% (41-76%), 5 inverted | 92.6% | 90.7% | 87.0% (70-95%) | 77.8% (59-89%), 1 wrong, 5 ties |
+| judged, with the story-shape rules | 43.3% | 66.7% | 86.7% | 85.0% (CI 68-94%) | 80.0%, 3 wrong, 3 ties |
+| built, with the story-shape rules | 70.4% | 92.6% | 90.7% | 88.9% (72-96%) | 81.5%, 1 wrong, 4 ties |
+
+The last two rows are the current numbers: three rules from the salad-oil critique (repetition, ending, cold
+open; studio/story/shape.py, docs/STORY_ENGINE.md "Story shape") joined the ranker, and the plain-text checks gained
+the story-shape checks. The other shape rules are measured but stay out of the ranker (`rules.SHAPE_RULES`).
 
 Read these with care:
 

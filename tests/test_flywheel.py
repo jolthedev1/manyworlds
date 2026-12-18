@@ -93,7 +93,7 @@ def test_rate_rules_normalise_for_length():
 def test_every_rule_has_a_note_and_mining_themes():
     for r in RU.RULES:
         assert r.themes and r.title and (r.note or r.bonus), r.id
-        assert r.kind in ("rate", "flag")
+        assert r.kind in ("rate", "flag", "count")
 
 
 # ------------------------------------------------------------------------------------ mining and agreement
@@ -342,3 +342,13 @@ def test_replay_ignores_the_prompt(tmp_path):
     out = E.replay_is_prompt_blind(tmp_path, "revise.p1")
     assert out == {"checked": True, "agent": "revise.p1", "prompt_blind": True}
     assert E.stage_inputs(tmp_path, "revise")["cassette_agents"] == ["revise.p1"]
+
+
+def test_shape_rules_measured_and_three_in_the_ranker():
+    """The story-shape rules (studio.story.shape) are all measurable; only the three that raised held-out agreement
+    on both gold sets sit in RULES (docs/STORY_ENGINE.md, "Story shape")."""
+    assert {r.id for r in RU.SHAPE_RULES} <= set(RU.BY_ID)
+    assert sorted(r.id for r in RU.RULES if r.id.startswith("shape_")) == sorted(RU.IN_RANKER)
+    d = RU.Doc("Friday. " * 5 + "\n\nOn Friday the man left. Friday again.")
+    rep = RU.BY_ID["shape_repetition"]
+    assert rep.kind == "count" and rep.score(d) >= 1

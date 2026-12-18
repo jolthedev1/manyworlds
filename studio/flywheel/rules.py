@@ -54,7 +54,7 @@ class Rule:
     note: str              # the revision note a writer gets (studio.flywheel.notes_for)
     themes: tuple          # regexes over judges' reasons that voice this complaint (the mining evidence)
     fn: Callable[[Doc], list[Hit]]
-    kind: str = "rate"     # rate (hits per 1,000 words) | flag (0/1)
+    kind: str = "rate"     # rate (hits per 1,000 words) | flag (0/1) | count (hits; equal counts abstain)
     bonus: bool = False    # True: the judges reward this (more is better)
     evidence: str = ""     # a typical reason it was mined from (paraphrased)
 
@@ -63,7 +63,8 @@ class Rule:
 
     def score(self, doc: Doc) -> float:
         h = self.hits(doc)
-        v = (1.0 if h else 0.0) if self.kind == "flag" else 1000.0 * len(h) / doc.words
+        v = (1.0 if h else 0.0) if self.kind == "flag" else float(len(h)) if self.kind == "count" else \
+            1000.0 * len(h) / doc.words
         return -v if self.bonus else v
 
 
@@ -419,3 +420,60 @@ def features(text: str, rules: list[Rule] | None = None) -> dict[str, float]:
 def hits(text: str, rules: list[Rule] | None = None) -> dict[str, list[Hit]]:
     d = Doc(text)
     return {r.id: r.hits(d) for r in (rules or RULES)}
+
+
+# ------------------------------------------------------------------ story-shape rules (studio.story.shape)
+# The salad-oil critique's ranked systemic rules (docs/audit/critiques/salad_oil_v1.md), as plain-text checks.
+# All are measured with mine.table(items, rules=SHAPE_RULES) (docs/STORY_ENGINE.md, "Story shape"). Only the three
+# that raised the ranker's held-out agreement on BOTH sets join RULES (IN_RANKER): judged 78.3% -> 85.0%, built
+# 87.0% -> 88.9% (leave-one-group-out). The rest stay out: adding all seven that fire lowered built to 85.2%.
+
+def _shape(rule: str) -> Callable[[Doc], list[Hit]]:
+    def fn(d: Doc) -> list[Hit]:
+        from ..story import shape as S
+        out = []
+        for f in S.check(d.text, only=(rule,)):
+            key = re.sub(r"\s+", " ", f.text)[:40]
+            i = next((k for k, s in enumerate(d.sentences) if key and key in s), 0)
+            out.append(Hit(i, f.msg))
+        return out
+    return fn
+
+
+SHAPE_RULES: list[Rule] = [
+    Rule("shape_cold_open", "a cold open missing 2+ of: a person, a place, a date, an object, a money figure, a question",
+         "Open on a person at a place on a date, with a physical object, a money figure and a question the viewer feels.",
+         (r"cold open", r"no (?:name|year|money|stakes)", r"no hook"), _shape("cold_open"), kind="flag"),
+    Rule("shape_opening_contrast", "no money figure set against another in the first 150 words",
+         "Put the starkest contrast in the record (paper against oil, price against value) in the first 150 words.",
+         (r"buried", r"should be the cold open", r"payoff at minute"), _shape("opening_contrast"), kind="flag"),
+    Rule("shape_tease", "a tease paid late (300+ words) or paid with a bare figure",
+         "Pay every tease within about 300 words, and make the payoff more vivid than the setup.",
+         (r"tease", r"withh[eo]ld", r"unpaid", r"frustration"), _shape("tease"), kind="count"),
+    Rule("shape_recap", "a paragraph before 70% that mostly re-says what came before",
+         "Cut the recap paragraphs: before the last third, every paragraph moves the story.",
+         (r"recap", r"restat", r"stalling"), _shape("recap"), kind="count"),
+    Rule("shape_repetition", "a non-name phrase (3+ words), weekday or figure said more than 3 times",
+         "Say each motif at most three times; a repeated phrase becomes a tic.",
+         (r"repeat", r"motif", r"tic\b", r"quota"), _shape("repetition"), kind="count"),
+    Rule("shape_new_figures", "more than 2 new figures in a paragraph",
+         "At most two new figures a paragraph; let the screen carry the rest.",
+         (r"number fog", r"too many (?:numbers|figures)", r"spreadsheet"), _shape("new_figures"), kind="count"),
+    Rule("shape_figure_conflict", "different values for the same quantity said in the script",
+         "One canonical value per quantity; drop the others or say once that accounts differ.",
+         (r"conflicting", r"unreconciled", r"which number"), _shape("figure_conflict"), kind="count"),
+    Rule("shape_entity_label", "look-alike entities with a bare 'the exchange'",
+         "Give look-alike entities fixed, distinct labels and use them every time.",
+         (r"ambiguous", r"which exchange", r"referent"), _shape("entity_label"), kind="count"),
+    Rule("shape_ending", "an ending without the opening's person or image, or on the smallest figure",
+         "End on the opening's person and image, changed, and on the largest consequence.",
+         (r"callback", r"smallest number", r"ending"), _shape("ending"), kind="count"),
+    Rule("shape_spine", "institutions, not people, are the subjects of the sentences",
+         "Give the spine to a person: people do things in the sentences, institutions are where it happens.",
+         (r"institution", r"no face", r"procedural"), _shape("spine"), kind="flag"),
+]
+
+BY_ID.update({r.id: r for r in SHAPE_RULES})
+
+IN_RANKER = ("shape_repetition", "shape_ending", "shape_cold_open")
+RULES.extend(r for r in SHAPE_RULES if r.id in IN_RANKER)

@@ -8,7 +8,7 @@
     "tol": 0
    },
    "advisories": {
-    "value": 7.0,
+    "value": 11.0,
     "better": "lower",
     "tol": 2
    },
@@ -135,7 +135,7 @@
     "tol": 0
    },
    "seen_share": {
-    "value": 0.5926,
+    "value": 0.7037,
     "better": "higher",
     "tol": 0.0
    },
@@ -150,7 +150,7 @@
     "tol": 0.0
    },
    "seen.flattened": {
-    "value": 0.0,
+    "value": 0.3333,
     "better": "higher",
     "tol": 0.0
    },
@@ -165,7 +165,7 @@
     "tol": 0.0
    },
    "seen.info_dump": {
-    "value": 0.3333,
+    "value": 0.6667,
     "better": "higher",
     "tol": 0.0
    },
@@ -175,7 +175,7 @@
     "tol": 0.0
    },
    "seen.protagonist_removed": {
-    "value": 0.0,
+    "value": 0.3333,
     "better": "higher",
     "tol": 0.0
    },
@@ -197,7 +197,7 @@
     "tol": 0
    },
    "checks_agree_judged": {
-    "value": 0.3667,
+    "value": 0.4333,
     "better": "higher",
     "tol": 0.04
    },
@@ -207,32 +207,32 @@
     "tol": 0.0
    },
    "ranker_train.judged": {
-    "value": 0.8167,
+    "value": 0.8667,
     "better": "higher",
     "tol": 0.0
    },
    "ranker_heldout.judged": {
-    "value": 0.7833,
+    "value": 0.85,
     "better": "higher",
     "tol": 0.0
    },
    "ranker_heldout_strict.judged": {
-    "value": 0.7,
+    "value": 0.8,
     "better": "higher",
     "tol": 0.0
    },
    "ranker_heldout.built": {
-    "value": 0.8704,
+    "value": 0.8889,
     "better": "higher",
     "tol": 0.0
    },
    "ranker_heldout_strict.built": {
-    "value": 0.7778,
+    "value": 0.8148,
     "better": "higher",
     "tol": 0.0
    },
    "rules_kept": {
-    "value": 15.0,
+    "value": 18.0,
     "better": "equal",
     "tol": 2
    }

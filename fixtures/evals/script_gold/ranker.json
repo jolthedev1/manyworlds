@@ -14,7 +14,10 @@
   "vague_placeholders": 0.2727,
   "role_for_name": 1.0,
   "and_then": 1.0,
-  "long_sentences": 0.6364
+  "long_sentences": 0.6364,
+  "shape_cold_open": 0.5385,
+  "shape_repetition": 1.0,
+  "shape_ending": 0.75
  },
  "scales": {
   "signpost": 3.0995,
@@ -31,7 +34,10 @@
   "vague_placeholders": 10.0489,
   "role_for_name": 20.3276,
   "and_then": 33.2748,
-  "long_sentences": 2.0518
+  "long_sentences": 2.0518,
+  "shape_cold_open": 1.0,
+  "shape_repetition": 1.3846,
+  "shape_ending": 1.0
  },
  "agreement": {
   "signpost": [
@@ -93,6 +99,18 @@
   "long_sentences": [
    18,
    22
+  ],
+  "shape_cold_open": [
+   10,
+   13
+  ],
+  "shape_repetition": [
+   11,
+   11
+  ],
+  "shape_ending": [
+   7,
+   8
   ]
  }
 }
