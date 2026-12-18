@@ -1,0 +1,247 @@
+{
+ "openai/gpt-6.2-sol": {
+  "gold_hash": "e95575210721",
+  "n": 22,
+  "correct": 20,
+  "pairs": 11,
+  "consistent": 11,
+  "accuracy": 0.909,
+  "consistency": 1.0,
+  "weight": 1.9459,
+  "qualified": true,
+  "by_mode": {
+   "history": [
+    4,
+    6
+   ],
+   "spoiled_loop": [
+    2,
+    2
+   ],
+   "number_fog": [
+    2,
+    2
+   ],
+   "and_then": [
+    2,
+    2
+   ],
+   "hype": [
+    2,
+    2
+   ],
+   "flattened": [
+    2,
+    2
+   ],
+   "info_dump": [
+    2,
+    2
+   ],
+   "protagonist_removed": [
+    2,
+    2
+   ],
+   "template_tics": [
+    2,
+    2
+   ]
+  }
+ },
+ "google/gemini-4-hydrogen": {
+  "gold_hash": "e95575210721",
+  "n": 22,
+  "correct": 20,
+  "pairs": 11,
+  "consistent": 11,
+  "accuracy": 0.909,
+  "consistency": 1.0,
+  "weight": 1.9459,
+  "qualified": true,
+  "by_mode": {
+   "info_dump": [
+    2,
+    2
+   ],
+   "template_tics": [
+    2,
+    2
+   ],
+   "history": [
+    4,
+    6
+   ],
+   "number_fog": [
+    2,
+    2
+   ],
+   "and_then": [
+    2,
+    2
+   ],
+   "spoiled_loop": [
+    2,
+    2
+   ],
+   "protagonist_removed": [
+    2,
+    2
+   ],
+   "flattened": [
+    2,
+    2
+   ],
+   "hype": [
+    2,
+    2
+   ]
+  }
+ },
+ "qwen/qwen4-max": {
+  "gold_hash": "e95575210721",
+  "n": 22,
+  "correct": 21,
+  "pairs": 11,
+  "consistent": 10,
+  "accuracy": 0.955,
+  "consistency": 0.909,
+  "weight": 2.3979,
+  "qualified": true,
+  "by_mode": {
+   "protagonist_removed": [
+    2,
+    2
+   ],
+   "info_dump": [
+    2,
+    2
+   ],
+   "flattened": [
+    2,
+    2
+   ],
+   "hype": [
+    2,
+    2
+   ],
+   "history": [
+    5,
+    6
+   ],
+   "number_fog": [
+    2,
+    2
+   ],
+   "spoiled_loop": [
+    2,
+    2
+   ],
+   "and_then": [
+    2,
+    2
+   ],
+   "template_tics": [
+    2,
+    2
+   ]
+  }
+ },
+ "moonshotai/kimi-k3.1-pro": {
+  "gold_hash": "e95575210721",
+  "n": 22,
+  "correct": 20,
+  "pairs": 11,
+  "consistent": 9,
+  "accuracy": 0.909,
+  "consistency": 0.818,
+  "weight": 1.9459,
+  "qualified": false,
+  "by_mode": {
+   "spoiled_loop": [
+    1,
+    2
+   ],
+   "history": [
+    5,
+    6
+   ],
+   "flattened": [
+    2,
+    2
+   ],
+   "protagonist_removed": [
+    2,
+    2
+   ],
+   "hype": [
+    2,
+    2
+   ],
+   "template_tics": [
+    2,
+    2
+   ],
+   "and_then": [
+    2,
+    2
+   ],
+   "number_fog": [
+    2,
+    2
+   ],
+   "info_dump": [
+    2,
+    2
+   ]
+  }
+ },
+ "anthropic/claude-sonnet-5.5": {
+  "gold_hash": "e95575210721",
+  "n": 22,
+  "correct": 21,
+  "pairs": 11,
+  "consistent": 10,
+  "accuracy": 0.955,
+  "consistency": 0.909,
+  "weight": 2.3979,
+  "qualified": true,
+  "by_mode": {
+   "number_fog": [
+    2,
+    2
+   ],
+   "hype": [
+    2,
+    2
+   ],
+   "spoiled_loop": [
+    2,
+    2
+   ],
+   "and_then": [
+    2,
+    2
+   ],
+   "flattened": [
+    2,
+    2
+   ],
+   "history": [
+    5,
+    6
+   ],
+   "template_tics": [
+    2,
+    2
+   ],
+   "info_dump": [
+    2,
+    2
+   ],
+   "protagonist_removed": [
+    2,
+    2
+   ]
+  }
+ }
+}

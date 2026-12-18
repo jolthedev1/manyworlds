@@ -1,0 +1,276 @@
+{
+ "ok": false,
+ "summary": {
+  "loops": {
+   "ok": false,
+   "hard": 3,
+   "advice": 0
+  },
+  "causality": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "plants": {
+   "ok": false,
+   "hard": 1,
+   "advice": 0
+  },
+  "embargo": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "promise": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "specificity": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "numbers": {
+   "ok": false,
+   "hard": 1,
+   "advice": 5
+  },
+  "protagonist": {
+   "ok": false,
+   "hard": 1,
+   "advice": 0
+  },
+  "scenes": {
+   "ok": false,
+   "hard": 1,
+   "advice": 0
+  },
+  "honesty": {
+   "ok": false,
+   "hard": 1,
+   "advice": 0
+  },
+  "narration": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "template": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "visual": {
+   "ok": true,
+   "hard": 0,
+   "advice": 1
+  },
+  "lint": {
+   "ok": true,
+   "hard": 0,
+   "advice": 1
+  },
+  "form": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "facts": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  }
+ },
+ "metrics": {
+  "loops": {
+   "opened": 13,
+   "closed": 12,
+   "max_active": 5,
+   "opened_first_90s": 5
+  },
+  "causality": {
+   "paragraphs": 34,
+   "chronology_openers": 1,
+   "meanwhile": 0,
+   "but": 13,
+   "therefore": 20
+  },
+  "plants": {
+   "reveals": 6,
+   "suspense": 5
+  },
+  "specificity": {
+   "concrete_per_100": 17.5,
+   "abstract_per_100": 0.0,
+   "min_150w_window": 13.1
+  },
+  "numbers": {
+   "figures": 36,
+   "max_per_20s": 4
+  },
+  "protagonist": {
+   "mentions": 37,
+   "longest_absence_s": 92
+  },
+  "scenes": {
+   "scene_share": 0.163
+  },
+  "honesty": {
+   "hedges": 5
+  },
+  "template": {
+   "shared_5grams": {
+    "ep01": 0,
+    "pipeline_cash_payers": 0
+   },
+   "fingerprint": {
+    "open": "Open ON THE PROTAGONIST, in a scene, at the moment the story turns against them.",
+    "midpoint": "At about 368 s the name is paid. The man the viewer has been rooting for since the check-in desk was booking a first-class seat for 'Bag Rothstein', and he admitted it. This is a reframe: the airline's review stops looking like revenge on a heavy user and starts looking like an argument, and the viewer has to decide whether it is fraud before reading the paragraph that settles who decides.",
+    "ending": "The O'Hare check-in desk from the opening, same framing, but with no Rothstein and no envelope: an ordinary queue, and above it the scale diagram's second pan, dated 1981, its labels still being rewritten.",
+    "stake": "Once, at the midpoint, the viewer holds the judge's question: a man who paid for a companion seat books it, leaves it empty and gives it a made-up name. Is that fraud, or is that the thing he bought?"
+   }
+  },
+  "visual": {
+   "engines": {
+    "OBJECT": 73,
+    "SPINE": 32,
+    "ARCHIVE": 3,
+    "DOC": 31,
+    "TITLE": 4,
+    "COUNTER": 8,
+    "MAP": 2,
+    "BLACK": 2,
+    "CUTAWAY": 10,
+    "PLATE": 2,
+    "MONTAGE": 1
+   }
+  },
+  "lint": {
+   "sentences": 161,
+   "words": 2077,
+   "minutes": 13.4,
+   "mean": 12.9,
+   "stdev": 6.8,
+   "long_sentences": 26,
+   "max_fragment_run": 2,
+   "max_adjacent_questions": 2,
+   "questions_per_min": 0.3
+  },
+  "form": {
+   "words": 2077,
+   "minutes": 13.4,
+   "sentences": 168
+  },
+  "facts": {
+   "uncited_figures_or_quotes": 0
+  }
+ },
+ "problems": [
+  {
+   "check": "loops",
+   "msg": "5 active questions at once (L1, L3, L4, L7, L8); the cap is 4 (park one or close one)",
+   "sid": "P19.s1",
+   "t": 399.62,
+   "hard": true
+  },
+  {
+   "check": "loops",
+   "msg": "L8 opened twice",
+   "sid": "P19.s16",
+   "t": 451.38,
+   "hard": true
+  },
+  {
+   "check": "loops",
+   "msg": "nothing open for 22 s",
+   "sid": "P31.s5",
+   "t": 794.99,
+   "hard": true
+  },
+  {
+   "check": "plants",
+   "msg": "the plant for R3 does not say its anchor 'Vroom'",
+   "sid": "P19.s1",
+   "t": 399.62,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P15.s2",
+   "t": 323.66,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'seven million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P25.s2",
+   "t": 614.06,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'hundred and fifteen million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P33.s1",
+   "t": 823.29,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'ten billion' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P33.s2",
+   "t": 832.37,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'ten billion' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P34.s3",
+   "t": 853.17,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "4 spoken figures within 20 s (max 3): number fog",
+   "sid": "P18.s2",
+   "t": 375.29,
+   "hard": true
+  },
+  {
+   "check": "protagonist",
+   "msg": "Steven Rothstein is absent from 12:32 to 14:05 (92 s; max 90)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "scenes",
+   "msg": "16% of runtime in scene (floor 30%)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "honesty",
+   "msg": "5 hedges (budget 2); trust lives on screen, not in apologies",
+   "sid": "P14.s1",
+   "t": 303.45,
+   "hard": true
+  },
+  {
+   "check": "visual",
+   "msg": "spine state S2 right pan accumulating trip weights is not in the visual plan",
+   "sid": "P13.s5",
+   "t": 292.0,
+   "hard": false
+  },
+  {
+   "check": "lint",
+   "msg": "2 questions in a row",
+   "sid": "",
+   "t": null,
+   "hard": false
+  }
+ ]
+}

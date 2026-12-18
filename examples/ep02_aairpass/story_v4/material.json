@@ -1,0 +1,357 @@
+{
+ "perspective_questions": [
+  "Protagonist’s lawyer — Where is the scene that shows what Rothstein bought?",
+  "Protagonist’s lawyer — What did Rothstein say about the pass?",
+  "Protagonist’s lawyer — What exact detail makes the promise concrete?",
+  "Company’s analyst — Where is the scene in which American examined the passes?",
+  "Company’s analyst — What did an American executive say about the product?",
+  "Company’s analyst — What exact detail supports the airline’s concern?",
+  "Product hobbyist — Where do we see the pass and companion feature being acquired?",
+  "Product hobbyist — What did a holder say about the extent of his flying?",
+  "Product hobbyist — What odd booking detail reveals how the product was used?",
+  "Reporter or regulator — Where did forever end for Rothstein?",
+  "Reporter or regulator — What did the contract say American could do?",
+  "Reporter or regulator — What exact detail distinguishes the contract claim from the unresolved counterclaims?"
+ ],
+ "scenes": [
+  {
+   "id": "SC1",
+   "when": "1987; two years later",
+   "where": "Not specified in the fact sheet",
+   "who": [
+    "Steven Rothstein",
+    "American Airlines"
+   ],
+   "what_happened": "Rothstein, then working in investment banking, bought a lifetime AAirpass. Two years later he added a companion feature.",
+   "facts": [
+    "F15",
+    "F17"
+   ]
+  },
+  {
+   "id": "SC2",
+   "when": "2007",
+   "where": "American Airlines’ revenue integrity unit",
+   "who": [
+    "Bridget Cade",
+    "American Airlines investigators",
+    "Steven Rothstein",
+    "Jacques Vroom"
+   ],
+   "what_happened": "The unit led by Cade reviewed pass holders. American estimated that Rothstein and Vroom were each costing it more than $1 million a year; the estimate covered seats, taxes and miles, not an audited cost.",
+   "facts": [
+    "F25"
+   ]
+  },
+  {
+   "id": "SC3",
+   "when": "During the period examined by investigators",
+   "where": "American Airlines’ reservation records",
+   "who": [
+    "Steven Rothstein",
+    "American Airlines investigators"
+   ],
+   "what_happened": "Investigators found 3,009 Rothstein reservations in less than four years, almost always for two seats, and 2,523 cancellations. Rothstein admitted booking companion seats under fictitious names.",
+   "facts": [
+    "F26",
+    "F27"
+   ]
+  },
+  {
+   "id": "SC4",
+   "when": "July 30, 2008",
+   "where": "London Heathrow, during check-in",
+   "who": [
+    "Jacques Vroom",
+    "American Airlines security"
+   ],
+   "what_happened": "Airline security hand-delivered Vroom a letter revoking his pass. American said he sold companion seats; Vroom said money from companions was usually for business advice.",
+   "facts": [
+    "F31"
+   ]
+  },
+  {
+   "id": "SC5",
+   "when": "December 13, 2008",
+   "where": "O’Hare",
+   "who": [
+    "Steven Rothstein",
+    "American Airlines"
+   ],
+   "what_happened": "According to press reporting, American revoked Rothstein’s pass as he checked in for a transatlantic flight, with a letter citing fraudulent use. Accounts conflict about precisely where he received the letter.",
+   "facts": [
+    "F30"
+   ]
+  },
+  {
+   "id": "SC6",
+   "when": "2009–2012",
+   "where": "Federal court",
+   "who": [
+    "Steven Rothstein",
+    "American Airlines",
+    "Judge Virginia M. Kendall"
+   ],
+   "what_happened": "Rothstein sued for breach of contract in 2009. According to court-document excerpts, Kendall granted American summary judgment on that claim in 2011; in 2012 the court denied motions on American’s counterclaims without prejudice, pending bankruptcy.",
+   "facts": [
+    "F33",
+    "F34",
+    "F36"
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "id": "V1",
+   "speaker": "Robert Crandall",
+   "words": "We thought originally it would be something that firms would buy for top employees. … It soon became apparent that the public was smarter than we were.",
+   "context": "Crandall discussing the pass with the Los Angeles Times, as reproduced by independent reposts of its 2012 story.",
+   "verbatim_ok": true,
+   "facts": [
+    "F06"
+   ]
+  },
+  {
+   "id": "V2",
+   "speaker": "Steven Rothstein",
+   "words": "kind of took hold of me",
+   "context": "Rothstein describing the pass after he added the companion feature, in syndication of the Los Angeles Times story.",
+   "verbatim_ok": true,
+   "facts": [
+    "F19"
+   ]
+  },
+  {
+   "id": "V3",
+   "speaker": "Jacques Vroom",
+   "words": "not quite 38 million miles",
+   "context": "Vroom describing his flying to CBS DFW.",
+   "verbatim_ok": true,
+   "facts": [
+    "F22"
+   ]
+  }
+ ],
+ "details": [
+  {
+   "id": "D1",
+   "detail": "The 1981 headline pass offered lifetime unlimited first-class travel for a one-time $250,000.",
+   "why_it_lands": "The title’s promise can be paid immediately, in the terms of the product itself.",
+   "facts": [
+    "F01"
+   ]
+  },
+  {
+   "id": "D2",
+   "detail": "Rothstein added the companion feature two years after his 1987 purchase.",
+   "why_it_lands": "The feature at the center of the later dispute was an addition, not part of his original purchase.",
+   "facts": [
+    "F15",
+    "F17"
+   ]
+  },
+  {
+   "id": "D3",
+   "detail": "By 2012 Rothstein had logged more than 30 million miles.",
+   "why_it_lands": "A lifetime entitlement became a measurable scale of use.",
+   "facts": [
+    "F18"
+   ]
+  },
+  {
+   "id": "D4",
+   "detail": "Investigators counted 3,009 reservations in less than four years and 2,523 cancellations.",
+   "why_it_lands": "The reservation record gives the airline’s scrutiny a precise shape without treating bookings as completed flights.",
+   "facts": [
+    "F26"
+   ]
+  },
+  {
+   "id": "D5",
+   "detail": "One fictitious companion name Rothstein admitted using was “Bag Rothstein.”",
+   "why_it_lands": "A name in a booking turns the abstract fraud dispute into an instantly legible piece of evidence.",
+   "facts": [
+    "F27"
+   ]
+  },
+  {
+   "id": "D6",
+   "detail": "American estimated that Rothstein and Vroom each cost it more than $1 million a year.",
+   "why_it_lands": "It shows why the airline investigated, while remaining explicitly its estimate of seats, taxes and miles.",
+   "facts": [
+    "F25"
+   ]
+  },
+  {
+   "id": "D7",
+   "detail": "The average bank prime rate was 18.87% in 1981 and 6.00% in 1993.",
+   "why_it_lands": "The changing price of borrowing supplies context for a product sold for cash up front; it does not establish American’s actual financing cost.",
+   "facts": [
+    "F11",
+    "F13"
+   ]
+  },
+  {
+   "id": "D8",
+   "detail": "The pass plus companion was reported at $600,000 in 1990 and $1.01 million in 1993.",
+   "why_it_lands": "The combined-product prices show a change without falsely comparing them to the original solo-pass price.",
+   "facts": [
+    "F07"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "DOC1",
+   "document": "AAirpass agreement, paragraph 12, as reproduced by The Points Guy",
+   "line": "Holder will thereupon forfeit all rights to the AAirpass, without refund",
+   "facts": [
+    "F28"
+   ]
+  },
+  {
+   "id": "DOC2",
+   "document": "American Airlines Group FY2025 Form 10-K",
+   "line": "we reserve the right to change the terms of the AAdvantage program at any time and without notice.",
+   "facts": [
+    "F40"
+   ]
+  },
+  {
+   "id": "DOC3",
+   "document": "American Airlines 8-K, November 2011",
+   "line": "On November 29, 2011, AMR Corporation ('AMR') and certain of its subsidiaries, including American Airlines, Inc. … filed voluntary petitions for reorganization under Chapter 11",
+   "facts": [
+    "F35"
+   ]
+  }
+ ],
+ "faces": [
+  {
+   "name": "Steven Rothstein",
+   "side": "protagonist side",
+   "role": "Investment banker and lifetime pass holder who sued American over revocation.",
+   "facts": [
+    "F15",
+    "F33"
+   ]
+  },
+  {
+   "name": "Robert Crandall",
+   "side": "institution side",
+   "role": "American’s president from 1980; later its chairman and CEO. He explained the company’s original expectation for the pass.",
+   "facts": [
+    "F05",
+    "F06"
+   ]
+  },
+  {
+   "name": "Bridget Cade",
+   "side": "institution side",
+   "role": "Leader of American’s revenue integrity unit when it reviewed pass holders in 2007.",
+   "facts": [
+    "F25"
+   ]
+  },
+  {
+   "name": "Jacques Vroom",
+   "side": "witness",
+   "role": "Another unlimited-pass holder whose companion-seat practices American challenged; he offered a different explanation for payments.",
+   "facts": [
+    "F22",
+    "F31"
+   ]
+  },
+  {
+   "name": "Virginia M. Kendall",
+   "side": "referee",
+   "role": "Judge who, according to a court-document excerpt, granted American summary judgment on Rothstein’s contract claim.",
+   "facts": [
+    "F34"
+   ]
+  },
+  {
+   "name": "American Airlines",
+   "side": "institution side",
+   "role": "Seller of the lifetime pass, investigator of its use and defendant in Rothstein’s contract suit.",
+   "facts": [
+    "F01",
+    "F25",
+    "F33"
+   ]
+  }
+ ],
+ "ironies": [
+  {
+   "text": "A lifetime, unlimited first-class pass also carried a fraudulent-use clause permitting revocation without refund. The promise and the exception can be shown side by side.",
+   "facts": [
+    "F01",
+    "F28"
+   ]
+  },
+  {
+   "text": "American launched both AAirpass and AAdvantage in 1981. Its current AAdvantage filing reserves broad power to change program terms; the fact sheet does not establish that AAirpass caused those terms.",
+   "facts": [
+    "F01",
+    "F39",
+    "F40"
+   ]
+  },
+  {
+   "text": "Crandall said the company initially expected firms to buy the pass for executives, then found the public was smarter than the company had expected.",
+   "facts": [
+    "F06"
+   ]
+  }
+ ],
+ "clocks": [
+  {
+   "text": "1987 to 1989: Rothstein bought the pass, then added the companion feature two years later.",
+   "facts": [
+    "F15",
+    "F17"
+   ]
+  },
+  {
+   "text": "Less than four years: the period in which investigators counted 3,009 reservations and 2,523 cancellations.",
+   "facts": [
+    "F26"
+   ]
+  },
+  {
+   "text": "2007: American’s review estimated each of the two men was costing it more than $1 million per year.",
+   "facts": [
+    "F25"
+   ]
+  },
+  {
+   "text": "July to December 2008: Vroom’s pass was revoked first, followed by Rothstein’s.",
+   "facts": [
+    "F30",
+    "F31"
+   ]
+  },
+  {
+   "text": "2009–2012: Rothstein sued; American won summary judgment on the contract claim; according to court-document excerpts, motions on the counterclaims were denied without prejudice pending bankruptcy.",
+   "facts": [
+    "F33",
+    "F34",
+    "F36"
+   ]
+  },
+  {
+   "text": "1994: sales of unlimited AAirpasses stopped.",
+   "facts": [
+    "F08"
+   ]
+  }
+ ],
+ "strangest_detail": {
+  "id": "D5",
+  "detail": "One fictitious companion name Rothstein admitted using was “Bag Rothstein.”",
+  "why_it_lands": "The name compresses the whole fine-print conflict into one reservation: a companion feature, an empty seat and American’s allegation of fraudulent use.",
+  "facts": [
+   "F27"
+  ]
+ }
+}

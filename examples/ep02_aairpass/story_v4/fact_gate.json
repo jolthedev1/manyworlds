@@ -1,0 +1,91 @@
+{
+ "status": "BLOCKED",
+ "blockers": [
+  "CX02 on-screen quote \"We thought originally it would be something that firms would buy for top employe\" is UNVERIFIABLE-HERE; would be settled by reading: www.ibtimes.com, www.latimes.com",
+  "CX03 on-screen quote \"It soon became apparent that the public was smarter than we were.\" is UNVERIFIABLE-HERE; would be settled by reading: www.ibtimes.com, www.latimes.com",
+  "CX06 on-screen quote \"kind of took hold of me.\" is UNVERIFIABLE-HERE; would be settled by reading: archive.triblive.com, www.latimes.com, www.traveller.com.au",
+  "CX16 on-screen quote \"If American determines that an AAirpass has been fraudulently used, American res\" is SNIPPET-ONLY; would be settled by reading: law.justia.com, thepointsguy.com",
+  "CX17 on-screen quote \"Holder will thereupon forfeit all rights to the AAirpass, without refund.\" is SNIPPET-ONLY; would be settled by reading: law.justia.com, thepointsguy.com",
+  "CX21 on-screen quote \"filed voluntary petitions for reorganization under Chapter Eleven.\" is CONTRADICTED; would be settled by reading: www.aa.com, www.sec.gov",
+  "CX21 contradicted and not fixed: The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The ai -> The SEC Form 8-K reads 'filed voluntary petitions for reorganization under Chapter 11' (using the numeral 11, not 'Eleven')."
+ ],
+ "incomplete": [],
+ "counts": {
+  "CONTRADICTED": 4,
+  "UNVERIFIABLE-HERE": 16,
+  "SNIPPET-ONLY": 4,
+  "VERIFIED-SECONDARY": 0,
+  "VERIFIED-PRIMARY": 2
+ },
+ "edits": [
+  {
+   "sentence": 136,
+   "claims": [
+    "CX21"
+   ],
+   "why": "The SEC filing uses the numeral 11, so the quote is corrected to match it verbatim.",
+   "applied": false,
+   "spoken_before": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The airline that had beaten Steven Rothstein was now the debtor.",
+   "display_before": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The airline that had beaten Steven Rothstein was now the debtor.",
+   "spoken_after": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter 11.\" The airline that had beaten Steven Rothstein was now the debtor.",
+   "display_after": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter 11.\" The airline that had beaten Steven Rothstein was now the debtor."
+  },
+  {
+   "sentence": 61,
+   "claims": [
+    "CX11"
+   ],
+   "why": "American offered the unlimited pass again in 2004 in a catalog, so 'altogether' is contradicted and is removed.",
+   "applied": true,
+   "spoken_before": "It stopped selling unlimited passes altogether in nineteen ninety-four.",
+   "display_before": "It stopped selling unlimited passes altogether in 1994.",
+   "spoken_after": "It stopped selling unlimited passes in nineteen ninety-four.",
+   "display_after": "It stopped selling unlimited passes in 1994."
+  },
+  {
+   "sentence": 57,
+   "claims": [
+    "CX09"
+   ],
+   "why": "No source gives the principal or the fifteen thousand dollar annual interest figure, so the unsupported calculation is cut.",
+   "applied": true,
+   "spoken_before": "Borrowed at that rate, the same money costs about fifteen thousand dollars a year.",
+   "display_before": "Borrowed at that rate, the same money costs about $15,000 a year.",
+   "spoken_after": "",
+   "display_after": ""
+  },
+  {
+   "sentence": 56,
+   "claims": [
+    "CX08"
+   ],
+   "why": "FRED confirms the 1993 average prime rate of 6.00 percent, so the sentence is accurate and stays unchanged.",
+   "applied": true,
+   "spoken_before": "The prime rate, in nineteen ninety-three, averaged six percent.",
+   "display_before": "The prime rate, in 1993, averaged 6 percent.",
+   "spoken_after": "The prime rate, in nineteen ninety-three, averaged six percent.",
+   "display_after": "The prime rate, in 1993, averaged 6 percent."
+  }
+ ],
+ "notes": [
+  "claim extraction failed (factcheck.extract: hit max_tokens (10000 output tokens, 31 of them reasoning)); claims come from code coverage only"
+ ],
+ "refused_hosts": {
+  "news.aa.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.ibtimes.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "law.justia.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.foxnews.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.latimes.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.pressherald.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "slate.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "archive.triblive.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.explore.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "thepointsguy.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.traveller.com.au": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "simpleflying.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.dallasnews.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.pacermonitor.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "migflug.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.aa.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ }
+}

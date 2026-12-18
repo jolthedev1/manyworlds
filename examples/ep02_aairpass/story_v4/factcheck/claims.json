@@ -1,0 +1,1188 @@
+{
+ "locked": false,
+ "blockers": [
+  "CX02 on-screen quote \"We thought originally it would be something that firms would buy for top employe\" is UNVERIFIABLE-HERE; would be settled by reading: www.ibtimes.com, www.latimes.com",
+  "CX03 on-screen quote \"It soon became apparent that the public was smarter than we were.\" is UNVERIFIABLE-HERE; would be settled by reading: www.ibtimes.com, www.latimes.com",
+  "CX06 on-screen quote \"kind of took hold of me.\" is UNVERIFIABLE-HERE; would be settled by reading: archive.triblive.com, www.latimes.com, www.traveller.com.au",
+  "CX16 on-screen quote \"If American determines that an AAirpass has been fraudulently used, American res\" is SNIPPET-ONLY; would be settled by reading: law.justia.com, thepointsguy.com",
+  "CX17 on-screen quote \"Holder will thereupon forfeit all rights to the AAirpass, without refund.\" is SNIPPET-ONLY; would be settled by reading: law.justia.com, thepointsguy.com",
+  "CX21 on-screen quote \"filed voluntary petitions for reorganization under Chapter Eleven.\" is CONTRADICTED; would be settled by reading: www.aa.com, www.sec.gov",
+  "CX21 contradicted and not fixed: The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The ai -> The SEC Form 8-K reads 'filed voluntary petitions for reorganization under Chapter 11' (using the numeral 11, not 'Eleven')."
+ ],
+ "counts": {
+  "CONTRADICTED": 4,
+  "UNVERIFIABLE-HERE": 16,
+  "SNIPPET-ONLY": 4,
+  "VERIFIED-SECONDARY": 0,
+  "VERIFIED-PRIMARY": 2
+ },
+ "claims": [
+  {
+   "claim": {
+    "id": "CX01",
+    "sentence": 38,
+    "kind": "number",
+    "claim": "The pass was not the only promise American made in 1981, and the other one is still running.",
+    "spoken_span": "The pass was not the only promise American made in nineteen eighty-one, and the other one is still running.",
+    "display_span": "The pass was not the only promise American made in 1981, and the other one is still running.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "SNIPPET-ONLY",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://news.aa.com/news/news-details/2021/AAdvantage-Celebrates-40-Years-of-Loyalty-Innovation-AADV-04/",
+     "excerpt": "When American Airlines launched the AAdvantage® loyalty program in 1981, it was one of the airline industry’s first frequent flyer programs to reward members for their travel. Forty years later, AAdvantage continues to lead the way with innovative new partnerships\n[engine excerpt] 04 05 2021 aadvantage celebrates 40 years of loyalty innovation english opens in new window pdf 48 kb fort worth texas when american airlines launched the aadvantage loyalty program in 1981 it was one of the airline industry s first frequent flyer programs to reward members for their travel forty years later aadvantage continues to lead the way with innovative new partnerships providing members with more personalized choices in a program that s never been easier for members to use over the past 40 years american airlines has built a loyalty program that makes it easy to earn and r",
+     "signal": "supports",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "news.aa.com",
+    "slate.com"
+   ],
+   "risk": "normal",
+   "note": "Only a search snippet from a 2021 American Airlines press release is available; it confirms AAdvantage launched in 1981 and was still running 40 years later in 2021.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX02",
+    "sentence": 41,
+    "kind": "quote",
+    "claim": "\"We thought originally it would be something that firms would buy for top employees.\" Companies, in other words, buying a perk for their top employees.",
+    "spoken_span": "\"We thought originally it would be something that firms would buy for top employees.\" Companies, in other words, buying a perk for their top employees.",
+    "display_span": "\"We thought originally it would be something that firms would buy for top employees.\" Companies, in other words, buying a perk for their top employees.",
+    "quote": "We thought originally it would be something that firms would buy for top employees.",
+    "on_screen": true,
+    "fact_ids": [],
+    "priority": "high",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "When American introduced the AAirpass in 1981, it saw a chance to raise millions of dollars for expansion at a time of record-high interest rates.\n[engine excerpt] s each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefined their lives as its finances began deteriorating a few years ago the carrier took a hard look at the aairpass program when american introduced the aairpass in 1981 it saw a chance to raise millions of dollars for expansion at a time of record high interest rates it was and still is offered in a variety of formats including prepaid blocks of miles but the marquee item was the lifetime",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "www.ibtimes.com",
+    "www.latimes.com"
+   ],
+   "risk": "normal",
+   "note": "The Los Angeles Times snippet does not contain the quote or mention firms buying the pass for top employees.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX03",
+    "sentence": 43,
+    "kind": "quote",
+    "claim": "\"It soon became apparent that the public was smarter than we were.\" Smarter is a generous word from a man on the wrong end of the trade.",
+    "spoken_span": "\"It soon became apparent that the public was smarter than we were.\" Smarter is a generous word from a man on the wrong end of the trade.",
+    "display_span": "\"It soon became apparent that the public was smarter than we were.\" Smarter is a generous word from a man on the wrong end of the trade.",
+    "quote": "It soon became apparent that the public was smarter than we were.",
+    "on_screen": true,
+    "fact_ids": [],
+    "priority": "high",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "As its finances began deteriorating a few years ago, the carrier took a hard look at the AAirpass program.\n[engine excerpt] limited first class travel for life on american airlines it was almost like owning a fleet of private jets each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefined their lives as its finances began deteriorating a few years ago the carrier took a hard look at the aairpass program when american introduced the aairpass in 1981 it saw a chance to raise millions of dollars for expansion at a time of record high interest rates it was and still is offered in a variety of formats including prepaid blocks of miles but the marquee item was the lifetime",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "www.ibtimes.com",
+    "www.latimes.com"
+   ],
+   "risk": "normal",
+   "note": "The Los Angeles Times snippet does not contain the quote.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX04",
+    "sentence": 45,
+    "kind": "number",
+    "claim": "So Steven Rothstein, working in investment banking in 1987, bought one.",
+    "spoken_span": "So Steven Rothstein, working in investment banking in nineteen eighty-seven, bought one.",
+    "display_span": "So Steven Rothstein, working in investment banking in 1987, bought one.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "There are frequent fliers, and then there are people like Steven Rothstein and Jacques Vroom.\n\nBoth men bought tickets that gave them unlimited first-class travel for life on American Airlines.\n[engine excerpt] the frequent fliers who flew too much by ken bensinger los angeles times may 5 2012 12 am pt there are frequent fliers and then there are people like steven rothstein and jacques vroom both men bought tickets that gave them unlimited first class travel for life on american airlines it was almost like owning a fleet of private jets each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefi",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "archive.triblive.com",
+    "law.justia.com",
+    "www.foxnews.com",
+    "www.latimes.com"
+   ],
+   "risk": "normal",
+   "note": "The Los Angeles Times snippet confirms Steven Rothstein bought an unlimited AAirpass, but does not mention 1987 or investment banking.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX05",
+    "sentence": 46,
+    "kind": "number",
+    "claim": "Two years later he added the companion feature, for $150,000 more.",
+    "spoken_span": "Two years later he added the companion feature, for a hundred and fifty thousand dollars more.",
+    "display_span": "Two years later he added the companion feature, for $150,000 more.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "Each had paid American more than $350,000 for an unlimited AAirpass and a companion ticket that allowed them to take someone along on their adventures.\n[engine excerpt] the frequent fliers who flew too much by ken bensinger los angeles times may 5 2012 12 am pt there are frequent fliers and then there are people like steven rothstein and jacques vroom both men bought tickets that gave them unlimited first class travel for life on american airlines it was almost like owning a fleet of private jets each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefined their lives as its finances began deteriorating a few years ago the carrier took a hard look at the aairpass program when american introduced the aairpass in 1981 it saw a chance to raise millions of dollars for expansion at a time of rec",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "law.justia.com",
+    "www.latimes.com",
+    "www.traveller.com.au"
+   ],
+   "risk": "normal",
+   "note": "The Los Angeles Times snippet mentions paying more than $350,000 total for the pass and companion ticket, but does not mention two years later or $150,000.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX06",
+    "sentence": 48,
+    "kind": "quote",
+    "claim": "The pass, he said, \"kind of took hold of me.\"",
+    "spoken_span": "The pass, he said, \"kind of took hold of me.\"",
+    "display_span": "The pass, he said, \"kind of took hold of me.\"",
+    "quote": "kind of took hold of me.",
+    "on_screen": true,
+    "fact_ids": [],
+    "priority": "high",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "Both agree it was the best purchase they ever made, one that completely redefined their lives.\n[engine excerpt]  are people like steven rothstein and jacques vroom both men bought tickets that gave them unlimited first class travel for life on american airlines it was almost like owning a fleet of private jets each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefined their lives as its finances began deteriorating a few years ago the carrier took a hard look at the aairpass program when american introduced the aairpass in 1981 it saw a chance to raise millions of dollars for expansion at a time of record high interest rates it was and still is offered in a variety of formats including prepaid blocks of miles but the marqu",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "archive.triblive.com",
+    "www.latimes.com",
+    "www.traveller.com.au"
+   ],
+   "risk": "normal",
+   "note": "The Los Angeles Times snippet does not contain the quote.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX07",
+    "sentence": 49,
+    "kind": "number",
+    "claim": "So he flew: more than 30 million miles by 2012.",
+    "spoken_span": "So he flew: more than thirty million miles by twenty twelve.",
+    "display_span": "So he flew: more than 30 million miles by 2012.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "There are frequent fliers, and then there are people like Steven Rothstein and Jacques Vroom.\n[engine excerpt] the frequent fliers who flew too much by ken bensinger los angeles times may 5 2012 12 am pt there are frequent fliers and then there are people like steven rothstein and jacques vroom both men bought tickets that gave them unlimited first class travel for life on american airlines it was almost like owning a fleet of private jets each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made ",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "archive.triblive.com",
+    "www.latimes.com",
+    "www.pressherald.com"
+   ],
+   "risk": "normal",
+   "note": "The Los Angeles Times snippet does not mention 30 million miles or 2012.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX08",
+    "sentence": 56,
+    "kind": "number",
+    "claim": "The prime rate, in 1993, averaged 6 percent.",
+    "spoken_span": "The prime rate, in nineteen ninety-three, averaged six percent.",
+    "display_span": "The prime rate, in 1993, averaged 6 percent.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "CONTRADICTED",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "direct-read",
+     "url": "https://fred.stlouisfed.org/data/RIFSPBLPNA",
+     "excerpt": "1 803 1974 01 01 1081 1975 01 01 786 1976 01 01 684 1977 01 01 683 1978 01 01 906 1979 01 01 1267 1980 01 01 1526 1981 01 01 1887 1982 01 01 1485 1983 01 01 1079 1984 01 01 1204 1985 01 01 993 1986 01 01 833 1987 01 01 821 1988 01 01 932 1989 01 01 1087 1990 01 01 1001 1991 01 01 846 1992 01 01 625 1993 01 01 600 1994 01 01 715 1995 01 01 883 1996 01 01 827 1997 01 01 844 1998 01 01 835 1999 01 01 800 2000 01 01 923 2001 01 01 691 2002 01 01 467 2003 01 01 412 2004 01 01 434 2005 01 01 619 2006 01 01 796 2007 01 01 805 2008 01 01 509 2009 01 01 325 2010 01 01 325 2011 01 01 325 2012 01 01 325 2013",
+     "signal": "unclear",
+     "primary": true,
+     "note": "page read; excerpt around the claim's key terms"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://fred.stlouisfed.org/data/RIFSPBLPNA",
+     "excerpt": "rform hhi analysis stl fed home page release calendar tools fred mcp connector fred add in for excel fred api fred mobile apps news blog about what is fred tutorial digital badges contact us table data bank prime loan rate title bank prime loan rate series id rifspblpna source board of governors of the federal reserve system us release h 15 selected interest rates seasonal adjustment not seasonally adjusted frequency annual units percent date range 1956 01 01 to 2025 01 01 last updated 2026 01 02 3 16 pm cst notes averages of daily figures rate posted by a majority of top 25 by assets in domestic",
+     "signal": "unclear",
+     "primary": true,
+     "note": "page read; excerpt around the claim's key terms"
+    },
+    {
+     "kind": "official-data",
+     "url": "https://fred.stlouisfed.org/series/RIFSPBLPNA",
+     "excerpt": "RIFSPBLPNA 1993: 6 (mean of 1 observations)",
+     "signal": "contradicts",
+     "primary": true,
+     "note": "check_number: contradicted. claim is 33117% off the sourced value 6.00 (1993, FRED, Federal Reserve Bank of St. Louis)"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "When American introduced the AAirpass in 1981, it saw a chance to raise millions of dollars for expansion at a time of record-high interest rates.\n[engine excerpt] s each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefined their lives as its finances began deteriorating a few years ago the carrier took a hard look at the aairpass program when american introduced the aairpass in 1981 it saw a chance to raise millions of dollars for expansion at a time of record high interest rates it was and still is offered in a variety of formats including prepaid blocks of miles but the marquee item was the lifetime",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "fred.stlouisfed.org"
+   ],
+   "risk": "normal",
+   "note": "FRED official data (series RIFSPBLPNA) confirms the 1993 annual average bank prime loan rate was 6 percent (6.00). [code: official data contradicts it]",
+   "fixed": "applied"
+  },
+  {
+   "claim": {
+    "id": "CX09",
+    "sentence": 57,
+    "kind": "number",
+    "claim": "Borrowed at that rate, the same money costs about $15,000 a year.",
+    "spoken_span": "Borrowed at that rate, the same money costs about fifteen thousand dollars a year.",
+    "display_span": "Borrowed at that rate, the same money costs about $15,000 a year.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "CONTRADICTED",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "official-data",
+     "url": "https://fred.stlouisfed.org/series/RIFSPBLPNA",
+     "excerpt": "RIFSPBLPNA 1993: 6 (mean of 1 observations)",
+     "signal": "contradicts",
+     "primary": true,
+     "note": "check_number: contradicted. claim is 249900% off the sourced value 6.00 (1993, FRED, Federal Reserve Bank of St. Louis)"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "When American introduced the AAirpass in 1981, it saw a chance to raise millions of dollars for expansion at a time of record-high interest rates.\n[engine excerpt] s each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefined their lives as its finances began deteriorating a few years ago the carrier took a hard look at the aairpass program when american introduced the aairpass in 1981 it saw a chance to raise millions of dollars for expansion at a time of record high interest rates it was and still is offered in a variety of formats including prepaid blocks of miles but the marquee item was the lifetime",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "fred.stlouisfed.org",
+    "slate.com",
+    "www.latimes.com"
+   ],
+   "risk": "normal",
+   "note": "While FRED confirms the 6 percent rate in 1993, no source here states the principal amount ($250,000) or the $15,000 annual interest figure. [code: official data contradicts it]",
+   "fixed": "applied"
+  },
+  {
+   "claim": {
+    "id": "CX10",
+    "sentence": 60,
+    "kind": "number",
+    "claim": "The pass with a companion went to $600,000, and by the early nineties to just over $1 million.",
+    "spoken_span": "The pass with a companion went to six hundred thousand dollars, and by the early nineties to just over a million.",
+    "display_span": "The pass with a companion went to $600,000, and by the early nineties to just over $1 million.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "Each had paid American more than $350,000 for an unlimited AAirpass and a companion ticket that allowed them to take someone along on their adventures.\n[engine excerpt] the frequent fliers who flew too much by ken bensinger los angeles times may 5 2012 12 am pt there are frequent fliers and then there are people like steven rothstein and jacques vroom both men bought tickets that gave them unlimited first class travel for life on american airlines it was almost like owning a fleet of private jets each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefined their lives as its finances began deteriorating a few years ago the carrier took a hard look at the aairpass program when american introduced the aairpass in 1981 it saw a chance to raise millions of dollars for expansion at a time of rec",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "simpleflying.com",
+    "www.explore.com",
+    "www.latimes.com"
+   ],
+   "risk": "normal",
+   "note": "The snippet attached to this claim does not include the $600,000 or $1 million price increases.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX11",
+    "sentence": 61,
+    "kind": "number",
+    "claim": "It stopped selling unlimited passes altogether in 1994.",
+    "spoken_span": "It stopped selling unlimited passes altogether in nineteen ninety-four.",
+    "display_span": "It stopped selling unlimited passes altogether in 1994.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "CONTRADICTED",
+   "correct_value": "American stopped selling unlimited passes in 1994, but offered the unlimited AAirpass once more in 2004 in the Neiman-Marcus Christmas catalog for $3 million ($2 million more for a companion); none sold (Los Angeles Times, May 5, 2012).",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "In 1994, American stopped selling unlimited passes altogether. ... In 2004, American offered the unlimited AAirpass one last time, in the Neiman-Marcus Christmas catalog. At $3 million, plus a companion pass for $2 million more, none sold.\n[engine excerpt] By Ken Bensinger, Los Angeles Times \n\nMay 5, 2012 12 AM PT\n\n...\n\nEach had paid American more than $350,000 for an unlimited AAirpass and a companion ticket that allowed them to take someone along on their adventures. Both agree it was the best purchase they ever made, one that completely redefined their lives.\n\n...\n\nIn 1990, the airline raised the price of an unlimited AAirpass with companion to $600,000. In 1993, it was bumped to $1.01 million. In 1994, American stopped selling unlimited passes altogether.\n\n Cable TV executive Leo Hindery Jr. bought a\n\n...\n\nIn 2004, American offered the unlimited AAirpass one last time, in the Neiman-Marcus Christmas catalog. At $3 million, plus a companion",
+     "signal": "contradicts",
+     "primary": false,
+     "note": "correct value: American stopped selling unlimited passes in 1994, but offered them once more in 2004; none sold.. "
+    }
+   ],
+   "settle_hosts": [
+    "simpleflying.com",
+    "www.latimes.com"
+   ],
+   "risk": "high",
+   "note": "Saying American stopped selling unlimited passes altogether in 1994 is contradicted by the 2004 Neiman-Marcus catalog offering.",
+   "fixed": "applied"
+  },
+  {
+   "claim": {
+    "id": "CX12",
+    "sentence": 71,
+    "kind": "number",
+    "claim": "By American's own estimate, Rothstein and one other man were each costing the airline more than $1 million a year, in seats, taxes and miles.",
+    "spoken_span": "By American's own estimate, Rothstein and one other man were each costing the airline more than a million dollars a year, in seats, taxes and miles.",
+    "display_span": "By American's own estimate, Rothstein and one other man were each costing the airline more than $1 million a year, in seats, taxes and miles.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.npr.org/2012/05/08/152286127/american-tries-to-take-back-unlimited-airfare",
+     "excerpt": "an investigator for American calculated that Jacques Vroom, in a five year period, flew $5.4 million worth of flights. That same investigator also said that she thought Rothstein was costing them about a million dollars a year in lost business opportunity.\n[engine excerpt] bensinger so american looked at their flight patterns and calculated every flight they had taken what the seat would have cost if it had been sold to a regular customer and an investigator for american calculated that jacques vroom in a five year period flew $54 million worth of flights that same investigator also said that she thought rothstein was costing them about a million dollars a year in lost business opportunity",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "thepointsguy.com",
+    "www.latimes.com",
+    "www.npr.org",
+    "www.pressherald.com"
+   ],
+   "risk": "normal",
+   "note": "The NPR snippet says Rothstein was costing about a million dollars a year in lost business opportunity and Vroom flew $5.4 million worth of flights over five years, but does not mention seats, taxes and miles or more than $1 million for Rothstein.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX13",
+    "sentence": 72,
+    "kind": "number",
+    "claim": "American's estimate was nearly three times what each man had paid: more than $350,000, once.",
+    "spoken_span": "American's estimate was nearly three times what each man had paid: more than three hundred and fifty thousand dollars, once.",
+    "display_span": "American's estimate was nearly three times what each man had paid: more than $350,000, once.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.latimes.com/travel/la-xpm-2012-may-05-la-fi-0506-golden-ticket-20120506-story.html",
+     "excerpt": "Each had paid American more than $350,000 for an unlimited AAirpass and a companion ticket that allowed them to take someone along on their adventures.\n[engine excerpt] by ken bensinger los angeles times may 5 2012 12 am pt each had paid american more than $350000 for an unlimited aairpass and a companion ticket that allowed them to take someone along on their adventures both agree it was the best purchase they ever made one that completely redefined their lives in 1990 the airline raised the price of an unlimited aairpass with companion to $600000 in 1993 it was bumped to $101 million in 1994 american stopped selling unlimited passes altogether cable tv executive leo hindery jr bough",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "www.ibtimes.com",
+    "www.latimes.com",
+    "www.pressherald.com"
+   ],
+   "risk": "normal",
+   "note": "The Los Angeles Times snippet confirms each paid more than $350,000, but does not state American's annual cost estimate.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX14",
+    "sentence": 74,
+    "kind": "number",
+    "claim": "Cade's team pulled Rothstein's bookings: 3,009 reservations in less than four years.",
+    "spoken_span": "Cade's team pulled Rothstein's bookings: three thousand and nine reservations in less than four years.",
+    "display_span": "Cade's team pulled Rothstein's bookings: 3,009 reservations in less than four years.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1:2009cv02770/231263/95/",
+     "excerpt": "Over a period of years, American conducted a thorough investigation into whether Rothstein used his AAirpass fraudulently, including reviewing Rothstein’s and his companions’ booking records.\n[engine excerpt] Court: U.S. District Court for the Northern District of Illinois \n\n Date Decided: June 30, 2011 \n\n Court Description: MEMORANDUM Opinion and Order Signed by the Honorable Virginia M. Kendall on 6/30/2011.(tsa, )\n\n...\n\nAmerican Airlines, Inc. Doc. 95 IN THE UNITED STATES DISTRICT COURT FOR THE NORTHERN DISTRICT OF ILLINOIS EASTERN DIVISION STEVEN ROTHSTEIN, Plaintiff, v. AMERICAN AIRLINES, INC., Defendant. ) ) ) ) ) ) ) ) ) ) Case No. 09 C 2770 Judge Virginia M. Kendall MEMORANDUM OPINION AND ORDER In the late 1980s, Plaintiff Steven Rothstein (“Rothstein”) bought an “AAirpass” from American Airlines, Inc. (“American”) that allowed him and a companion unlimited first-class travel for the rest",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "archive.triblive.com",
+    "law.justia.com",
+    "thepointsguy.com",
+    "www.latimes.com"
+   ],
+   "risk": "normal",
+   "note": "The Justia snippet confirms American reviewed Rothstein's booking records, but does not mention Cade, 3,009 reservations, or less than four years.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX15",
+    "sentence": 104,
+    "kind": "number",
+    "claim": "Number 12, headed Fraudulent Usage.",
+    "spoken_span": "Number twelve, headed Fraudulent Usage.",
+    "display_span": "Number 12, headed Fraudulent Usage.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "SNIPPET-ONLY",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1:2009cv02770/231263/95/",
+     "excerpt": "Paragraph 12 of the agreement states: FRAUDULENT USAGE.\n[engine excerpt] ep 60 rothstein made extensive use of his aairpass for more than 20 years becoming one of american s most frequent flyers rothstein 561 resp 8 according to the aairpass agreement rothstein could reserve one seat or two seats if traveling with a companion for any american flight subject to american s rules tariff in place at the time of travel id 7 paragraph 12 of the agreement states fraudulent usage if american determines that an aairpass has been fraudulently used american reserves the right to revoke the aairpass and all privileges associated with it holder will thereupon forfeit all rights to the aairpass without refund and will return the aairpass card and this agreement shall terminate id 24 the agreement also has an integration clause t",
+     "signal": "supports",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "law.justia.com",
+    "thepointsguy.com"
+   ],
+   "risk": "normal",
+   "note": "Supported by a search snippet of the court opinion quoting Paragraph 12: FRAUDULENT USAGE.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX16",
+    "sentence": 105,
+    "kind": "quote",
+    "claim": "\"If American determines that an AAirpass has been fraudulently used, American reserves the right to revoke the AAirpass and all privileges associated with it.\" Three words do the work: if American determines.",
+    "spoken_span": "\"If American determines that an AAirpass has been fraudulently used, American reserves the right to revoke the AAirpass and all privileges associated with it.\" Three words do the work: if American determines.",
+    "display_span": "\"If American determines that an AAirpass has been fraudulently used, American reserves the right to revoke the AAirpass and all privileges associated with it.\" Three words do the work: if American determines.",
+    "quote": "If American determines that an AAirpass has been fraudulently used, American reserves the right to revoke the AAirpass and all privileges associated with it.",
+    "on_screen": true,
+    "fact_ids": [],
+    "priority": "high",
+    "subject": ""
+   },
+   "status": "SNIPPET-ONLY",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1:2009cv02770/231263/95/",
+     "excerpt": "If American determines that an AAirpass has been fraudulently used, American reserves the right to revoke the AAirpass and all privileges associated with it.\n[engine excerpt]  more than 20 years becoming one of american s most frequent flyers rothstein 561 resp 8 according to the aairpass agreement rothstein could reserve one seat or two seats if traveling with a companion for any american flight subject to american s rules tariff in place at the time of travel id 7 paragraph 12 of the agreement states fraudulent usage if american determines that an aairpass has been fraudulently used american reserves the right to revoke the aairpass and all privileges associated with it holder will thereupon forfeit all rights to the aairpass without refund and will return the aairpass card and this agreement shall terminate id 24 the agreement also has an integration clause that states t his agreement supersedes all prior communications or agreement between the parties regarding aairpass see d",
+     "signal": "supports",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "law.justia.com",
+    "thepointsguy.com"
+   ],
+   "risk": "normal",
+   "note": "The quoted sentence appears verbatim in the Justia search snippet of the court opinion.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX17",
+    "sentence": 108,
+    "kind": "quote",
+    "claim": "\"Holder will thereupon forfeit all rights to the AAirpass, without refund.\" If American determined the pass had been used fraudulently, it could revoke it without a refund.",
+    "spoken_span": "\"Holder will thereupon forfeit all rights to the AAirpass, without refund.\" If American determined the pass had been used fraudulently, it could revoke it without a refund.",
+    "display_span": "\"Holder will thereupon forfeit all rights to the AAirpass, without refund.\" If American determined the pass had been used fraudulently, it could revoke it without a refund.",
+    "quote": "Holder will thereupon forfeit all rights to the AAirpass, without refund.",
+    "on_screen": true,
+    "fact_ids": [],
+    "priority": "high",
+    "subject": ""
+   },
+   "status": "SNIPPET-ONLY",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1:2009cv02770/231263/95/",
+     "excerpt": "If American determines that an AAirpass has been fraudulently used, American reserves the right to revoke the AAirpass and all privileges associated with it. Holder will thereupon forfeit all rights to the AAirpass, without refund, and will return the AAirpass card and this Agreement shall terminate.\n[engine excerpt]  more than 20 years becoming one of american s most frequent flyers rothstein 561 resp 8 according to the aairpass agreement rothstein could reserve one seat or two seats if traveling with a companion for any american flight subject to american s rules tariff in place at the time of travel id 7 paragraph 12 of the agreement states fraudulent usage if american determines that an aairpass has been fraudulently used american reserves the right to revoke the aairpass and all privileges associated with it holder will thereupon forfeit all rights to the aairpass without refund and will return the aairpass card and this agreement shall terminate id 24 the agreement also has an integration clause that states t his agreement supersedes all prior communications or agreement between the parties regarding aairpass see d",
+     "signal": "supports",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "law.justia.com",
+    "thepointsguy.com"
+   ],
+   "risk": "normal",
+   "note": "The quoted clause appears verbatim in the Justia search snippet of the court opinion.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX18",
+    "sentence": 110,
+    "kind": "number",
+    "claim": "Jacques Vroom is checking in at London Heathrow on the thirtieth of July, 2008.",
+    "spoken_span": "Jacques Vroom is checking in at London Heathrow on the thirtieth of July, two thousand and eight.",
+    "display_span": "Jacques Vroom is checking in at London Heathrow on the thirtieth of July, 2008.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://www.npr.org/2012/05/08/152286127/american-tries-to-take-back-unlimited-airfare",
+     "excerpt": "an investigator for American calculated that Jacques Vroom, in a five year period, flew $5.4 million worth of flights.\n[engine excerpt] bensinger so american looked at their flight patterns and calculated every flight they had taken what the seat would have cost if it had been sold to a regular customer and an investigator for american calculated that jacques vroom in a five year period flew $54 million worth of flights that same investigator also said that she thought rothstein was costing them about a million dollars a year in lost business opportunity",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "www.dallasnews.com",
+    "www.latimes.com",
+    "www.npr.org",
+    "www.pressherald.com"
+   ],
+   "risk": "normal",
+   "note": "The NPR snippet does not mention London Heathrow or July 30, 2008.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX19",
+    "sentence": 123,
+    "kind": "number",
+    "claim": "Rothstein filed his suit in 2009, and the reported claim was $7 million.",
+    "spoken_span": "Rothstein filed his suit in two thousand and nine, and the reported claim was seven million dollars.",
+    "display_span": "Rothstein filed his suit in 2009, and the reported claim was $7 million.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "snippet",
+     "url": "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1:2009cv02770/231263/95/",
+     "excerpt": "Rothstein v. American Airlines, Inc., 1:2009cv02770\n[engine excerpt] Court: U.S. District Court for the Northern District of Illinois \n\n Date Decided: June 30, 2011 \n\n Court Description: MEMORANDUM Opinion and Order Signed by the Honorable Virginia M. Kendall on 6/30/2011.(tsa, )\n\n...\n\nAmerican Airlines, Inc. Doc. 95 IN THE UNITED STATES DISTRICT COURT FOR THE NORTHERN DISTRICT OF ILLINOIS EASTERN DIVISION STEVEN ROTHSTEIN, Plaintiff, v. AMERICAN AIRLINES, INC., Defendant. ) ) ) ) ) ) ) ) ) ) Case No. 09 C 2770 Judge Virginia M. Kendall MEMORANDUM OPINION AND ORDER In the late 1980s, Plaintiff Steven Rothstein (“Rothstein”) bought an “AAirpass” from American Airlines, Inc. (“American”) that allowed him and a companion unlimited first-class travel for the rest",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "law.justia.com",
+    "migflug.com",
+    "www.latimes.com",
+    "www.pacermonitor.com"
+   ],
+   "risk": "normal",
+   "note": "The Justia snippet shows the case was filed in 2009 (1:2009cv02770), but does not mention a $7 million claim.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX20",
+    "sentence": 135,
+    "kind": "number",
+    "claim": "American and its parent, AMR, sent a filing of their own to a different court on the 29th of November, 2011, five months after the win.",
+    "spoken_span": "American and its parent, AMR, sent a filing of their own to a different court on the twenty-ninth of November, twenty eleven, five months after the win.",
+    "display_span": "American and its parent, AMR, sent a filing of their own to a different court on the 29th of November, 2011, five months after the win.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "VERIFIED-PRIMARY",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4515/000090951811000394/mm11-2911_aa8k.htm",
+     "excerpt": "On November 29, 2011, AMR Corporation (“AMR”) and certain of its subsidiaries, including American Airlines, Inc. (“American Airlines”) and AMR Eagle Holding Corporation (“Eagle Holding”), (collectively, the “Debtors”) filed voluntary petitions for reorganization under Chapter 11 of the United States Bankruptcy Code (the “Bankruptcy Code”), in the United States Bankruptcy Court for the Southern District of New York (the “Court”).",
+     "signal": "supports",
+     "primary": true,
+     "note": "each figure, its unit and the subject found in one sentence or table row of the page (code check)"
+    }
+   ],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "SEC Form 8-K confirms AMR Corporation and American Airlines, Inc. filed Chapter 11 petitions on November 29, 2011 in the U.S. Bankruptcy Court for the Southern District of New York.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX21",
+    "sentence": 136,
+    "kind": "quote",
+    "claim": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The airline that had beaten Steven Rothstein was now the debtor.",
+    "spoken_span": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The airline that had beaten Steven Rothstein was now the debtor.",
+    "display_span": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The airline that had beaten Steven Rothstein was now the debtor.",
+    "quote": "filed voluntary petitions for reorganization under Chapter Eleven.",
+    "on_screen": true,
+    "fact_ids": [],
+    "priority": "high",
+    "subject": ""
+   },
+   "status": "CONTRADICTED",
+   "correct_value": "The SEC Form 8-K reads 'filed voluntary petitions for reorganization under Chapter 11' (using the numeral 11, not 'Eleven').",
+   "evidence": [
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/4515/000090951811000394/mm11-2911_aa8k.htm",
+     "excerpt": "8 k 1 mm11 2911 aa8k htm form 8 k mm11 2911 aa8k htm united states securities and exchange commission washington d c 20549 form 8 k current report pursuant to section 13 or 15 d of the securities exchange act of 1934 date of earliest event reported november 28 2011 american airlines inc exact name of registrant as specified in its charter delaware 1 2691 13 1502798 state of incorporation commission file number irs employer identification no 4333 amon carter blvd fort worth texas ",
+     "signal": "unclear",
+     "primary": true,
+     "note": "page read; excerpt around the claim's key terms; the quoted words were NOT found verbatim"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1:2009cv02770/231263/95/",
+     "excerpt": "For the foregoing reasons, American’s motion for summary judgment on Rothstein’s breach of contract claim (Doc. 65) is granted.\n[engine excerpt] Court: U.S. District Court for the Northern District of Illinois \n\n Date Decided: June 30, 2011 \n\n Court Description: MEMORANDUM Opinion and Order Signed by the Honorable Virginia M. Kendall on 6/30/2011.(tsa, )\n\n...\n\nAmerican Airlines, Inc. Doc. 95 IN THE UNITED STATES DISTRICT COURT FOR THE NORTHERN DISTRICT OF ILLINOIS EASTERN DIVISION STEVEN ROTHSTEIN, Plaintiff, v. AMERICAN AIRLINES, INC., Defendant. ) ) ) ) ) ) ) ) ) ) Case No. 09 C 2770 Judge Virginia M. Kendall MEMORANDUM OPINION AND ORDER In the late 1980s, Plaintiff Steven Rothstein (“Rothstein”) bought an “AAirpass” from American Airlines, Inc. (“American”) that allowed him and a companion unlimited first-class travel for the rest",
+     "signal": "unclear",
+     "primary": false,
+     "note": ""
+    }
+   ],
+   "settle_hosts": [
+    "www.aa.com",
+    "www.sec.gov"
+   ],
+   "risk": "normal",
+   "note": "The quoted words were not found verbatim in the SEC filing because the filing uses 'Chapter 11' rather than 'Chapter Eleven'; substance is accurate.",
+   "fixed": "rejected: spoken/display would drift"
+  },
+  {
+   "claim": {
+    "id": "CX22",
+    "sentence": 144,
+    "kind": "number",
+    "claim": "American made another promise in 1981, to far more people than a few men in first class, and we have only read one of them.",
+    "spoken_span": "American made another promise in nineteen eighty-one, to far more people than a few men in first class, and we have only read one of them.",
+    "display_span": "American made another promise in 1981, to far more people than a few men in first class, and we have only read one of them.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "search-answer",
+     "url": "[news.aa.com](https://news.aa.com/news/news-details/2021/AAdvantage-Celebrates-40-Years-of-Loyalty-Innovation-AADV-04/)",
+     "excerpt": "When the AAdvantage program began on May 1, 1981, membership was by invitation-only and rewards included a first-class ticket to any destination American flew.",
+     "signal": "unclear",
+     "primary": false,
+     "note": "URL not among the search results"
+    }
+   ],
+   "settle_hosts": [
+    "news.aa.com",
+    "slate.com"
+   ],
+   "risk": "normal",
+   "note": "The search answer confirms AAdvantage began May 1, 1981 by invitation-only, but does not settle the comparison to far more people.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX23",
+    "sentence": 148,
+    "kind": "number",
+    "claim": "On the 1st of May, 1981, American launched AAdvantage, one of the first modern frequent-flyer programs.",
+    "spoken_span": "On the first of May, nineteen eighty-one, American launched AAdvantage, one of the first modern frequent-flyer programs.",
+    "display_span": "On the 1st of May, 1981, American launched AAdvantage, one of the first modern frequent-flyer programs.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "search-answer",
+     "url": "[news.aa.com](https://news.aa.com/news/news-details/2021/AAdvantage-Celebrates-40-Years-of-Loyalty-Innovation-AADV-04/)",
+     "excerpt": "When American Airlines launched the AAdvantage® loyalty program in 1981, it was one of the airline industry’s first frequent flyer programs to reward members for their travel.",
+     "signal": "supports",
+     "primary": false,
+     "note": "URL not among the search results"
+    }
+   ],
+   "settle_hosts": [
+    "news.aa.com"
+   ],
+   "risk": "normal",
+   "note": "Supported by a search answer from American Airlines' newsroom. [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX24",
+    "sentence": 150,
+    "kind": "quote",
+    "claim": "\"we reserve the right to change the terms of the AAdvantage program at any time and without notice.\" In plain words: the cost of an award can move after the miles are earned, and nobody has to announce it.",
+    "spoken_span": "\"we reserve the right to change the terms of the AAdvantage program at any time and without notice.\" In plain words: the cost of an award can move after the miles are earned, and nobody has to announce it.",
+    "display_span": "\"we reserve the right to change the terms of the AAdvantage program at any time and without notice.\" In plain words: the cost of an award can move after the miles are earned, and nobody has to announce it.",
+    "quote": "we reserve the right to change the terms of the AAdvantage program at any time and without notice.",
+    "on_screen": true,
+    "fact_ids": [],
+    "priority": "high",
+    "subject": ""
+   },
+   "status": "VERIFIED-PRIMARY",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620126000014/aal-20251231.htm",
+     "excerpt": "iti aadvantage platinum select world elite mastercard co branded credit card was recognized as the best loyalty credit card in the americas at the 2025 freddie awards the freddie awards recognize the best travel loyalty programs across the world and are based on votes from travelers under our agreements with aadvantage members and program partners we reserve the right to change the terms of the aadvantage program at any time and without notice program rules partners special offers awards and requisite mileage levels for awards are subject to change 10 table of contents during 2025 our members redeemed approximately 18 million awards including travel redemptions for flights and upgrades on american american eagle and other air carriers as well as redemption of car and hotel awards club m",
+     "signal": "match",
+     "primary": true,
+     "note": "quoted words found verbatim on the page"
+    }
+   ],
+   "settle_hosts": [],
+   "risk": "normal",
+   "note": "The quoted words were found verbatim in American Airlines' SEC Form 10-K.",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX25",
+    "sentence": 156,
+    "kind": "number",
+    "claim": "So give that sentence its size: by 2021, its 40th year, the program had 115 million members.",
+    "spoken_span": "So give that sentence its size: by twenty twenty-one, its fortieth year, the program had a hundred and fifteen million members.",
+    "display_span": "So give that sentence its size: by 2021, its 40th year, the program had 115 million members.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "search-answer",
+     "url": "[news.aa.com](https://news.aa.com/news/news-details/2021/AAdvantage-Celebrates-40-Years-of-Loyalty-Innovation-AADV-04/)",
+     "excerpt": "Today, the award-winning AAdvantage program boasts an impressive roster of 115 million members, with 144,000 of those members active since the first year.",
+     "signal": "supports",
+     "primary": false,
+     "note": "URL not among the search results"
+    }
+   ],
+   "settle_hosts": [
+    "news.aa.com"
+   ],
+   "risk": "normal",
+   "note": "Supported by a search answer from American Airlines' 2021 40th-anniversary press release. [code: no supporting evidence in the bundle]",
+   "fixed": ""
+  },
+  {
+   "claim": {
+    "id": "CX26",
+    "sentence": 157,
+    "kind": "number",
+    "claim": "That March, American borrowed $10 billion against it, through a newly formed company in the Cayman Islands.",
+    "spoken_span": "That March, American borrowed ten billion dollars against it, through a newly formed company in the Cayman Islands.",
+    "display_span": "That March, American borrowed $10 billion against it, through a newly formed company in the Cayman Islands.",
+    "quote": "",
+    "on_screen": false,
+    "fact_ids": [],
+    "priority": "normal",
+    "subject": ""
+   },
+   "status": "UNVERIFIABLE-HERE",
+   "correct_value": "",
+   "evidence": [
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620121000029/aal-20210324.htm",
+     "excerpt": "lying with any new or revised financial accounting standards provided pursuant to section 13 a of the exchange act item 101 entry into a material definitive agreement on march 24 2021 the closing date american airlines inc a delaware corporation american and aadvantage loyalty ip ltd a newly formed cayman islands exempted company incorporated with limited liability and an indirect wholly owned subsidiary of american loyalty issuer and together with american the issuers completed their previously announced offering of $35 billion aggregate principal amount of 550% senior secured notes due 2026 the 2026 notes",
+     "signal": "unclear",
+     "primary": true,
+     "note": "page read; excerpt around the claim's key terms"
+    },
+    {
+     "kind": "direct-read",
+     "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620121000029/aal-20210324.htm",
+     "excerpt": "1 03 24 2021 03 24 0000006201 srt subsidiariesmember 2021 03 24 2021 03 24 united states securities and exchange commission washington d c 20549 form 8 k current report pursuant to section 13 or 15 d of the securities exchange act of 1934 date of report date of earliest event reported march 24 2021 american airlines group inc american airlines inc exact name of registrant as specified in its charter delaware 1 8400 75 1825172 delaware 1 2691 13 1502798 state or other jurisdiction of incorporation commission file number irs employer identification no 1 skyview drive fort worth texas 76155 1 skyview dri",
+     "signal": "unclear",
+     "primary": true,
+     "note": "page read; excerpt around the claim's key terms"
+    },
+    {
+     "kind": "search-answer",
+     "url": "[sec.gov](https://www.sec.gov/Archives/edgar/data/6201/000000620122000026/0000006201-22-000026.txt)",
+     "excerpt": "On March 24, 2021 (the AAdvantage Financing Closing Date), American and AAdvantage Loyalty IP Ltd., a Cayman Islands exempted company incorporated with limited liability and an indirect wholly-owned subsidiary of American (Loyalty Issuer and, together with American, the AAdvantage Issuers), completed the offering of $ 3.5 billion aggregate principal amount of 5.50 % Senior Secured Notes due 2026 (the 2026 Notes) and $ 3.0 billion aggregate principal amount of 5.75 % Senior Secured Notes due 2029",
+     "signal": "supports",
+     "primary": false,
+     "note": "URL not among the search results"
+    }
+   ],
+   "settle_hosts": [
+    "www.sec.gov"
+   ],
+   "risk": "normal",
+   "note": "The SEC excerpts confirm the March 24, 2021 financing through AAdvantage Loyalty IP Ltd. (Cayman Islands) and list $3.5 billion in 2026 notes and $3.0 billion in 2029 notes ($6.5 billion), but do not show the remaining $3.5 billion to total $10 billion.",
+   "fixed": ""
+  }
+ ],
+ "edits": [
+  {
+   "sentence": 136,
+   "claims": [
+    "CX21"
+   ],
+   "why": "The SEC filing uses the numeral 11, so the quote is corrected to match it verbatim.",
+   "applied": false,
+   "spoken_before": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The airline that had beaten Steven Rothstein was now the debtor.",
+   "display_before": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter Eleven.\" The airline that had beaten Steven Rothstein was now the debtor.",
+   "spoken_after": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter 11.\" The airline that had beaten Steven Rothstein was now the debtor.",
+   "display_after": "The companies, it reads, \"filed voluntary petitions for reorganization under Chapter 11.\" The airline that had beaten Steven Rothstein was now the debtor."
+  },
+  {
+   "sentence": 61,
+   "claims": [
+    "CX11"
+   ],
+   "why": "American offered the unlimited pass again in 2004 in a catalog, so 'altogether' is contradicted and is removed.",
+   "applied": true,
+   "spoken_before": "It stopped selling unlimited passes altogether in nineteen ninety-four.",
+   "display_before": "It stopped selling unlimited passes altogether in 1994.",
+   "spoken_after": "It stopped selling unlimited passes in nineteen ninety-four.",
+   "display_after": "It stopped selling unlimited passes in 1994."
+  },
+  {
+   "sentence": 57,
+   "claims": [
+    "CX09"
+   ],
+   "why": "No source gives the principal or the fifteen thousand dollar annual interest figure, so the unsupported calculation is cut.",
+   "applied": true,
+   "spoken_before": "Borrowed at that rate, the same money costs about fifteen thousand dollars a year.",
+   "display_before": "Borrowed at that rate, the same money costs about $15,000 a year.",
+   "spoken_after": "",
+   "display_after": ""
+  },
+  {
+   "sentence": 56,
+   "claims": [
+    "CX08"
+   ],
+   "why": "FRED confirms the 1993 average prime rate of 6.00 percent, so the sentence is accurate and stays unchanged.",
+   "applied": true,
+   "spoken_before": "The prime rate, in nineteen ninety-three, averaged six percent.",
+   "display_before": "The prime rate, in 1993, averaged 6 percent.",
+   "spoken_after": "The prime rate, in nineteen ninety-three, averaged six percent.",
+   "display_after": "The prime rate, in 1993, averaged 6 percent."
+  }
+ ],
+ "settle_hosts": {
+  "news.aa.com": [
+   "CX01",
+   "CX22",
+   "CX23",
+   "CX25"
+  ],
+  "slate.com": [
+   "CX01",
+   "CX09",
+   "CX22"
+  ],
+  "www.ibtimes.com": [
+   "CX02",
+   "CX03",
+   "CX13"
+  ],
+  "www.latimes.com": [
+   "CX02",
+   "CX03",
+   "CX04",
+   "CX05",
+   "CX06",
+   "CX07",
+   "CX09",
+   "CX10",
+   "CX11",
+   "CX12",
+   "CX13",
+   "CX14",
+   "CX18",
+   "CX19"
+  ],
+  "archive.triblive.com": [
+   "CX04",
+   "CX06",
+   "CX07",
+   "CX14"
+  ],
+  "law.justia.com": [
+   "CX04",
+   "CX05",
+   "CX14",
+   "CX15",
+   "CX16",
+   "CX17",
+   "CX19"
+  ],
+  "www.foxnews.com": [
+   "CX04"
+  ],
+  "www.traveller.com.au": [
+   "CX05",
+   "CX06"
+  ],
+  "www.pressherald.com": [
+   "CX07",
+   "CX12",
+   "CX13",
+   "CX18"
+  ],
+  "fred.stlouisfed.org": [
+   "CX08",
+   "CX09"
+  ],
+  "simpleflying.com": [
+   "CX10",
+   "CX11"
+  ],
+  "www.explore.com": [
+   "CX10"
+  ],
+  "thepointsguy.com": [
+   "CX12",
+   "CX14",
+   "CX15",
+   "CX16",
+   "CX17"
+  ],
+  "www.npr.org": [
+   "CX12",
+   "CX18"
+  ],
+  "www.dallasnews.com": [
+   "CX18"
+  ],
+  "migflug.com": [
+   "CX19"
+  ],
+  "www.pacermonitor.com": [
+   "CX19"
+  ],
+  "www.aa.com": [
+   "CX21"
+  ],
+  "www.sec.gov": [
+   "CX21",
+   "CX26"
+  ]
+ },
+ "refused_hosts": {
+  "news.aa.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.ibtimes.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "law.justia.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.foxnews.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.latimes.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.pressherald.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "slate.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "archive.triblive.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.explore.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "thepointsguy.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.traveller.com.au": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "simpleflying.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.dallasnews.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.pacermonitor.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "migflug.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.aa.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "lint_after": [
+  "2 questions in a row"
+ ],
+ "notes": [
+  "claim extraction failed (factcheck.extract: hit max_tokens (10000 output tokens, 31 of them reasoning)); claims come from code coverage only"
+ ],
+ "incomplete": [],
+ "spend": {
+  "architect": {
+   "spent": 1.4446,
+   "cap": 1.5
+  },
+  "direct": {
+   "spent": 0.3863,
+   "cap": 0.35
+  },
+  "draft": {
+   "spent": 1.4388,
+   "cap": 1.6
+  },
+  "factcheck": {
+   "spent": 0.658,
+   "cap": 0.75
+  },
+  "judge": {
+   "spent": 0.0836,
+   "cap": 0.3
+  },
+  "material": {
+   "spent": 0.0462,
+   "cap": 0.05
+  },
+  "moments": {
+   "spent": 1.9162,
+   "cap": 2.15
+  },
+  "qualify": {
+   "spent": 0.2995,
+   "cap": 0.3
+  },
+  "repair": {
+   "spent": 0.7715,
+   "cap": 0.7
+  },
+  "tableread": {
+   "spent": 0.3881,
+   "cap": 0.5
+  },
+  "total": {
+   "spent": 7.4328,
+   "cap": 8.0
+  }
+ }
+}

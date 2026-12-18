@@ -1,0 +1,206 @@
+{
+ "refused": {
+  "news.aa.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.ibtimes.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "law.justia.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.foxnews.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.latimes.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.pressherald.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "slate.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "archive.triblive.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.explore.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "thepointsguy.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.traveller.com.au": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "simpleflying.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.dallasnews.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.pacermonitor.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "migflug.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "www.aa.com": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "fetched": [
+  {
+   "url": "https://news.aa.com/centennial/our-stories/the-evolution-of-the-aadvantage/default.aspx",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.ibtimes.com/aairpass-american-airlines-vs-passengers-who-flew-too-much-697417",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://law.justia.com/cases/federal/district-courts/illinois/ilndce/1:2009cv02770/231263/95/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.foxnews.com/us/new-york-man-fights-to-get-back-his-unlimited-ticket-from-american-airlines",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.latimes.com/business/la-xpm-2012-may-05-la-fi-0506-american-airlines-20120506-story.html",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.pressherald.com/2012/05/10/american-targets-too-frequent-fliers_2012-05-10/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://slate.com/business/2012/05/the-men-who-flew-too-much.html",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://archive.triblive.com/news/wire-stories/american-airlines-victim-of-its-penthouse-program/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.explore.com/1511860/american-airlines-unlimited-flight-pass-disaster/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://thepointsguy.com/news/american-aairpass-steven-rothstein/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.traveller.com.au/airlines-ticket-to-trouble-how-a-man-called-vroom-got--unlimited-first-class-flights-for-life-1yese",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://simpleflying.com/american-airlines-aairpass/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://fred.stlouisfed.org/data/RIFSPBLPNA",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 3644,
+   "error": ""
+  },
+  {
+   "url": "https://www.dallasnews.com/news/2012/05/07/la-times-american-airlines-takes-on-holders-of-lifetime-passes-including-dallas-marketing-guru-jacques-vroom/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.pacermonitor.com/public/case/10470235/Rothstein_v_American_Airlines,_Inc",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://migflug.com/afterburner/american-airlines-aairpass-lifetime-unlimited-first-class-rothstein-vroom/",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.aa.com/content/images/restructuring/PressReleaseAMRandAmericanChapter11Filing.pdf",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/4515/000090951811000394/mm11-2911_aa8k.htm",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 14279,
+   "error": ""
+  },
+  {
+   "url": "https://www.aa.com/i18n/aadvantage-program/aadvantage-terms-and-conditions.jsp",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.aa.com/i18n/fragments/aadvantageEnrollment/termsandconditions.jsp",
+   "ok": false,
+   "status": null,
+   "refused": true,
+   "chars": 0,
+   "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620126000014/aal-20251231.htm",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 897948,
+   "error": ""
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620121000029/aal-20210324.htm",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 21352,
+   "error": ""
+  },
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RIFSPBLPNA",
+   "ok": true,
+   "status": 200,
+   "refused": false,
+   "chars": 1157,
+   "error": ""
+  }
+ ]
+}

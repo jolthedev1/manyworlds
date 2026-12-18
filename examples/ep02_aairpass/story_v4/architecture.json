@@ -1,0 +1,956 @@
+{
+ "entry": "Open on Steven Rothstein, in a scene, at the moment the story turns against him: O'Hare, 13 December 2008, checking in for a flight across the Atlantic, when the airline that sold him forever produces a letter.",
+ "logline": "Steven Rothstein, an investment banker who paid American Airlines a quarter of a million dollars for unlimited first-class travel for life, wants to keep flying on it, but the airline that needed his cash in the eighties has counted what he costs in the two-thousands and found a paragraph in his contract, and it costs him the pass, without refund.",
+ "dramatic_question": "Can the company that sold Steven Rothstein forever take it back, and on whose say-so?",
+ "promise": "The title promises a man who literally bought forever. The open pays it inside twenty seconds: a man at an O'Hare check-in desk who bought, for a little under a quarter of a million dollars, first class on American for life, and who is twenty-one years into forever when the airline hands him a letter.",
+ "promise_terms": [
+  "bought",
+  "forever"
+ ],
+ "thesis": "A promise is priced on the day it is sold and judged on the day it gets expensive, and in this contract the party doing the judging was the party paying the bill.",
+ "characters": [
+  {
+   "name": "Steven Rothstein",
+   "aliases": [
+    "Rothstein"
+   ],
+   "role": "protagonist",
+   "function": "The buyer who took 'unlimited' at its word; the viewer's way into the contract.",
+   "want": "To keep the lifetime pass he paid for and go on flying on it.",
+   "need": "To see that what he signed left the meaning of 'fraudulent' to the other side.",
+   "pressure": "American's 2007 review has his name near the top of its list; a warning in April 2004; then a letter on 13 December 2008 as he checks in for a transatlantic flight.",
+   "flaw": "He treats a contract as a possession: books almost always two seats, cancels most of them, and names the empty one.",
+   "interiority": [
+    "The pass 'kind of took hold of me.'",
+    "Admitted at deposition to reserving companion seats under fictitious names such as 'Steven Rothstein, Jr.' and 'Bag Rothstein'."
+   ],
+   "best_argument": "",
+   "facts": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F26",
+    "F27",
+    "F30",
+    "F33"
+   ]
+  },
+  {
+   "name": "American Airlines (Bridget Cade, revenue integrity)",
+   "aliases": [
+    "Cade",
+    "Bridget Cade",
+    "American",
+    "the airline"
+   ],
+   "role": "antagonist",
+   "function": "The institution with a face: the investigator who turns a lifetime promise into an annual cost and a pattern of bookings.",
+   "want": "To stop the two most expensive passes on its books.",
+   "need": "A contractual ground that does not depend on the pass merely being used a lot.",
+   "pressure": "Its own 2007 estimate that Rothstein and Vroom each cost more than a million dollars a year, at an airline that will file for Chapter 11 in November 2011.",
+   "flaw": "",
+   "interiority": [
+    "American's estimate: each man costing more than $1 million a year, in seats, taxes and miles.",
+    "American's finding: 3,009 reservations in under four years, almost always for two seats, 2,523 cancelled."
+   ],
+   "best_argument": "The pass was for one person and one companion. A seat held under the name of someone who does not exist is a seat no paying passenger can buy, and here were three thousand reservations in under four years, most cancelled, some under invented names he later admitted to. The agreement he signed has a paragraph headed Fraudulent Usage. American did not write it in 2008; he signed it in 1987.",
+   "facts": [
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F35"
+   ]
+  },
+  {
+   "name": "Robert Crandall",
+   "aliases": [
+    "Crandall"
+   ],
+   "role": "supporting",
+   "function": "The seller: the president who wanted cash in a year when borrowing was ruinous, and who later says who got the better of the deal.",
+   "want": "Cash to expand without borrowing at record rates.",
+   "need": "A buyer who would not use the product to its limit.",
+   "pressure": "Prime averaging 18.87% in 1981, after touching 21.5% in December 1980.",
+   "flaw": "",
+   "interiority": [
+    "\"We thought originally it would be something that firms would buy for top employees.\"",
+    "\"It soon became apparent that the public was smarter than we were.\""
+   ],
+   "best_argument": "",
+   "facts": [
+    "F04",
+    "F05",
+    "F06",
+    "F11",
+    "F12"
+   ]
+  },
+  {
+   "name": "Jacques Vroom",
+   "aliases": [
+    "Vroom"
+   ],
+   "role": "supporting",
+   "function": "The second name on the list; his revocation at Heathrow comes first and tells the viewer what is coming for Rothstein.",
+   "want": "To keep flying, with companions, on a pass and companion feature he paid more than $350,000 for at the end of the eighties.",
+   "need": "A reading of his contract that predates the rules later cited against him.",
+   "pressure": "A letter hand-delivered by airline security at Heathrow in July 2008; a civil suit by American in 2011, frozen by the bankruptcy.",
+   "flaw": "",
+   "interiority": [
+    "Says he flew \"not quite 38 million miles\".",
+    "Says money from companions was usually for his business advice."
+   ],
+   "best_argument": "",
+   "facts": [
+    "F22",
+    "F31",
+    "F32"
+   ]
+  },
+  {
+   "name": "Judge Virginia M. Kendall",
+   "aliases": [
+    "Kendall",
+    "the judge"
+   ],
+   "role": "referee",
+   "function": "Decides what paragraph twelve means; supplies the false resolution.",
+   "want": "To rule on the contract as written.",
+   "need": "Nothing beyond the text of paragraph twelve.",
+   "pressure": "Cross-motions in a 2009 suit; then a bankrupt defendant.",
+   "flaw": "",
+   "interiority": [
+    "Per excerpts of the ruling: paragraph 12 let American terminate for conduct it judged fraudulent."
+   ],
+   "best_argument": "",
+   "facts": [
+    "F33",
+    "F34",
+    "F36"
+   ]
+  }
+ ],
+ "viewer_seat": "Once, at the midpoint, the viewer holds the judge's question: a man who paid for a companion seat books it, leaves it empty and gives it a made-up name. Is that fraud, or is that the thing he bought?",
+ "sequences": [
+  {
+   "id": "Q1",
+   "title": "Twenty-one years into forever",
+   "story_circle": "you",
+   "start_s": 0,
+   "end_s": 75,
+   "value": "Rothstein's hold on the pass",
+   "charge_in": "+",
+   "charge_out": "-",
+   "link_in": "OPEN",
+   "turn": "A man with a lifetime pass expects a routine check-in and gets a letter saying the lifetime is over.",
+   "beats": [
+    "Rothstein checks in at O'Hare for a flight across the Atlantic, as he has done for two decades on a pass he bought in 1987.",
+    "The airline revokes the pass that day, with a letter; it uses the phrase 'fraudulent use'.",
+    "The narrator states the dissonance: he bought forever, and forever has just been cancelled by the company that sold it.",
+    "Plant one: the letter rests on paragraph twelve of his contract, and three words in it decided everything.",
+    "Plant two: the trouble started with a name on a reservation, a passenger who never boarded. Hold on to that name.",
+    "Ask why an airline would ever sell forever in the first place."
+   ],
+   "set_piece": "SP1",
+   "spine_states": [
+    "S0"
+   ],
+   "protagonist_away": false,
+   "facts": [
+    "F15",
+    "F30",
+    "F01"
+   ]
+  },
+  {
+   "id": "Q2",
+   "title": "Why an airline sells forever",
+   "story_circle": "need",
+   "start_s": 75,
+   "end_s": 185,
+   "value": "Who got the better of the deal",
+   "charge_in": "+",
+   "charge_out": "-",
+   "link_in": "THEREFORE",
+   "turn": "The pass looks like cheap money for American, until its own president admits the buyers understood the product better than the seller did.",
+   "beats": [
+    "1981: by the reported account American had lost money the year before, and its new president, Robert Crandall, wants cash to expand.",
+    "Borrowing is brutal: prime averages 18.87% that year, having touched 21.5% the previous December.",
+    "So American sells the AAirpass: unlimited first class for life for a one-time $250,000, with a companion for $150,000 more.",
+    "The arithmetic, as illustration: a quarter of a million borrowed at about nineteen percent costs about $47,000 a year in interest; the pass costs American seats.",
+    "Plant the year: 1981. American made another promise that year; park it.",
+    "Crandall expected firms to buy it for top employees; the public turned out to be 'smarter than we were'."
+   ],
+   "set_piece": "",
+   "spine_states": [
+    "S1"
+   ],
+   "protagonist_away": true,
+   "facts": [
+    "F01",
+    "F02",
+    "F04",
+    "F05",
+    "F06",
+    "F11",
+    "F12",
+    "F14"
+   ]
+  },
+  {
+   "id": "Q3",
+   "title": "It took hold",
+   "story_circle": "go",
+   "start_s": 185,
+   "end_s": 300,
+   "value": "The worth of the promise to each side",
+   "charge_in": "+",
+   "charge_out": "+-",
+   "link_in": "THEREFORE",
+   "turn": "The more Rothstein gets from the pass, the worse it gets for American; the airline can stop selling the pass but not honouring it.",
+   "beats": [
+    "In 1987 Rothstein, in investment banking, buys the lifetime pass; by the contract as reported, a little under $250,000 after a credit on an earlier pass.",
+    "Two years later he adds the companion feature for $150,000, and the pass, in his words, 'kind of took hold of me'.",
+    "He flies: more than thirty million miles by 2012, London sometimes a dozen times a month by one account, reportedly earning miles on every trip.",
+    "Meanwhile money gets cheap: prime averages 6% in 1993, so the same $250,000 would cost about $15,000 a year to borrow.",
+    "American reprices: pass plus companion at $600,000 in 1990 and just over a million by 1993, then stops selling unlimited passes in 1994.",
+    "The passes already sold stay valid. Re-arm: the airline's only remaining lever is paragraph twelve."
+   ],
+   "set_piece": "",
+   "spine_states": [
+    "S2"
+   ],
+   "protagonist_away": false,
+   "facts": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F03",
+    "F13",
+    "F14",
+    "F07",
+    "F08",
+    "F10"
+   ]
+  },
+  {
+   "id": "Q4",
+   "title": "Revenue integrity",
+   "story_circle": "search",
+   "start_s": 300,
+   "end_s": 420,
+   "value": "The viewer's sympathy for Rothstein",
+   "charge_in": "+-",
+   "charge_out": "-",
+   "link_in": "BUT",
+   "turn": "The viewer expects the airline to be punishing a man for flying too much; the record shows a seat booked for a passenger called Bag.",
+   "beats": [
+    "In 2007 American's revenue integrity unit, led by Bridget Cade, reviews the pass holders.",
+    "It estimates two men each cost the airline more than a million dollars a year, nearly three times what each paid; Crandall's 'smarter' now has a figure, American's own.",
+    "Cade's team pulls Rothstein's bookings: 3,009 reservations in under four years, almost always for two seats, 2,523 cancelled.",
+    "Plant the second man: Jacques Vroom, Dallas. Park him.",
+    "The name is paid: companion seats under 'Steven Rothstein, Jr.' and 'Bag Rothstein', which Rothstein later admitted, so that he could sit beside an empty seat.",
+    "American's best argument is stated in full; the viewer is handed the question: fraud, or the thing he bought?"
+   ],
+   "set_piece": "SP2",
+   "spine_states": [
+    "S3"
+   ],
+   "protagonist_away": false,
+   "facts": [
+    "F25",
+    "F26",
+    "F27",
+    "F17",
+    "F22",
+    "F06"
+   ]
+  },
+  {
+   "id": "Q5",
+   "title": "Paragraph twelve",
+   "story_circle": "find",
+   "start_s": 420,
+   "end_s": 520,
+   "value": "Who decides what fraud is",
+   "charge_in": "-",
+   "charge_out": "--",
+   "link_in": "THEREFORE",
+   "turn": "The viewer expects American to have to prove fraud to someone; the paragraph says only that American has to determine it.",
+   "beats": [
+    "By the court excerpts American had warned Rothstein in April 2004 and he stopped using 'Steven Rothstein, Jr.'; the pass kept working for four more years.",
+    "The agreement is put on screen and read slowly: paragraph 12, Fraudulent Usage.",
+    "The three words are paid: 'If American determines'. Then the rest: revoke, forfeit all rights, without refund.",
+    "American uses it first on Vroom: July 2008, Heathrow, a letter hand-delivered by airline security at check-in; American says he sold companion seats, Vroom says the money was usually for business advice.",
+    "Five months later, O'Hare: the opening scene again, now legible. Rothstein decides to sue."
+   ],
+   "set_piece": "SP3",
+   "spine_states": [
+    "S4"
+   ],
+   "protagonist_away": false,
+   "facts": [
+    "F27",
+    "F28",
+    "F31",
+    "F22",
+    "F30",
+    "F33"
+   ]
+  },
+  {
+   "id": "Q6",
+   "title": "The winner",
+   "story_circle": "take",
+   "start_s": 520,
+   "end_s": 640,
+   "value": "Victory",
+   "charge_in": "--",
+   "charge_out": "-+",
+   "link_in": "BUT",
+   "turn": "American wins the contract claim and, five months later, is the one in bankruptcy court; its own claims against Rothstein are never decided.",
+   "beats": [
+    "In 2009 Rothstein sues for breach of contract; the reported claim is $7 million.",
+    "On 30 June 2011 Judge Virginia Kendall grants American summary judgment on that claim: by the excerpts of the ruling, paragraph twelve let American terminate for conduct it judged fraudulent.",
+    "It looks finished. American still has counterclaims, saying it lost the chance to sell those companion seats.",
+    "On 29 November 2011, AMR and American file for Chapter 11: the airline that sold forever for cash is out of it.",
+    "In February 2012 the court denies both sides' motions on the counterclaims pending the bankruptcy; the case closes that September, reportedly settled, terms undisclosed. Vroom's civil case freezes too."
+   ],
+   "set_piece": "SP4",
+   "spine_states": [
+    "S5"
+   ],
+   "protagonist_away": false,
+   "facts": [
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "F32"
+   ]
+  },
+  {
+   "id": "Q7",
+   "title": "The other promise of 1981",
+   "story_circle": "change",
+   "start_s": 640,
+   "end_s": 740,
+   "value": "What 'forever' is worth in a contract",
+   "charge_in": "-+",
+   "charge_out": "-",
+   "link_in": "THEREFORE",
+   "turn": "The answer about Rothstein is given in a line; then the year planted in Q2 pays: American made a second promise in 1981, and its terms need no finding of fraud at all.",
+   "beats": [
+    "Answer the question in one line: forever lasted until the company paying for it determined otherwise, and the contract let it.",
+    "Pay the year: on 1 May 1981 American also launched AAdvantage, one of the first frequent-flyer programs.",
+    "Put the two contracts side by side, without claiming one caused the other: paragraph twelve needs a determination of fraud; the AAdvantage terms let American change the program at any time and without notice.",
+    "Give the second promise a body: 115 million members by 2021, the year American borrowed $10 billion against the program through a Cayman company.",
+    "Return to the check-in desk at O'Hare, without Rothstein; leave the question of what the lenders were actually promised."
+   ],
+   "set_piece": "",
+   "spine_states": [
+    "S6"
+   ],
+   "protagonist_away": false,
+   "facts": [
+    "F28",
+    "F39",
+    "F40",
+    "F41",
+    "F42",
+    "F10"
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "beat": "Rothstein checks in on a lifetime pass",
+   "link": "BUT",
+   "next_beat": "American revokes it that day with a letter citing fraudulent use"
+  },
+  {
+   "beat": "A company has cancelled a forever it sold",
+   "link": "THEREFORE",
+   "next_beat": "we need to know why it sold forever at all"
+  },
+  {
+   "beat": "In 1981 American wants cash and prime is near nineteen percent",
+   "link": "THEREFORE",
+   "next_beat": "it sells unlimited first class for life for $250,000 instead of borrowing"
+  },
+  {
+   "beat": "Crandall expects companies to buy it for executives",
+   "link": "BUT",
+   "next_beat": "individuals like Rothstein buy it and use it to the limit"
+  },
+  {
+   "beat": "Rothstein adds a companion and the pass takes hold of him",
+   "link": "THEREFORE",
+   "next_beat": "the miles pile past thirty million"
+  },
+  {
+   "beat": "The pass was sold to dodge expensive money",
+   "link": "BUT",
+   "next_beat": "by 1993 prime is six percent and the cash American took is worth a third as much a year"
+  },
+  {
+   "beat": "American raises the price and then stops selling in 1994",
+   "link": "BUT",
+   "next_beat": "the passes already sold stay valid"
+  },
+  {
+   "beat": "American cannot unsell them",
+   "link": "THEREFORE",
+   "next_beat": "in 2007 Bridget Cade's unit goes through the holders' records"
+  },
+  {
+   "beat": "The viewer expects a man punished for flying too much",
+   "link": "BUT",
+   "next_beat": "the bookings show two seats, thousands of cancellations and a companion named Bag"
+  },
+  {
+   "beat": "American has a pattern and an admission",
+   "link": "THEREFORE",
+   "next_beat": "it reaches for paragraph twelve, which needs only that American determines fraud"
+  },
+  {
+   "beat": "American revokes Vroom's pass at Heathrow and Rothstein's at O'Hare",
+   "link": "THEREFORE",
+   "next_beat": "Rothstein sues for breach of contract"
+  },
+  {
+   "beat": "The judge grants American summary judgment on the contract claim",
+   "link": "BUT",
+   "next_beat": "five months later American files for Chapter 11 and its counterclaims are never decided"
+  },
+  {
+   "beat": "The case closes in 2012 with the pass gone",
+   "link": "THEREFORE",
+   "next_beat": "the question shifts to the other promise American made in 1981, whose terms it can change at any time"
+  }
+ ],
+ "reveals": [
+  {
+   "id": "R1",
+   "what": "The passenger who never boarded: Rothstein booked companion seats under fictitious names, including 'Bag Rothstein', and admitted it.",
+   "anchor": "name",
+   "kind": "suspense",
+   "plant_seq": "Q1",
+   "payoff_seq": "Q4",
+   "plant_s": 58,
+   "payoff_s": 368,
+   "facts": [
+    "F27"
+   ]
+  },
+  {
+   "id": "R2",
+   "what": "The three words in paragraph twelve: 'If American determines'. The seller judges the fraud; the holder forfeits without refund.",
+   "anchor": "twelve",
+   "kind": "suspense",
+   "plant_seq": "Q1",
+   "payoff_seq": "Q5",
+   "plant_s": 50,
+   "payoff_s": 450,
+   "facts": [
+    "F28"
+   ]
+  },
+  {
+   "id": "R3",
+   "what": "The second name on Cade's list, Jacques Vroom, lost his pass first: July 2008, Heathrow, a letter hand-delivered by airline security.",
+   "anchor": "Vroom",
+   "kind": "suspense",
+   "plant_seq": "Q4",
+   "payoff_seq": "Q5",
+   "plant_s": 348,
+   "payoff_s": 485,
+   "facts": [
+    "F22",
+    "F31"
+   ]
+  },
+  {
+   "id": "R4",
+   "what": "Crandall's 'smarter than we were' gets a figure: American's own estimate of more than a million dollars a year per man, nearly three times what each paid.",
+   "anchor": "smarter",
+   "kind": "suspense",
+   "plant_seq": "Q2",
+   "payoff_seq": "Q4",
+   "plant_s": 168,
+   "payoff_s": 318,
+   "facts": [
+    "F06",
+    "F25",
+    "F17"
+   ]
+  },
+  {
+   "id": "R5",
+   "what": "The airline that sold forever because it wanted cash wins its ruling and files for Chapter 11 five months later.",
+   "anchor": "cash",
+   "kind": "surprise",
+   "plant_seq": "Q2",
+   "payoff_seq": "Q6",
+   "plant_s": 85,
+   "payoff_s": 590,
+   "facts": [
+    "F04",
+    "F35"
+   ]
+  },
+  {
+   "id": "R6",
+   "what": "The year pays: in 1981 American also launched AAdvantage, whose terms it can change at any time and without notice.",
+   "anchor": "eighty-one",
+   "kind": "suspense",
+   "plant_seq": "Q2",
+   "payoff_seq": "Q7",
+   "plant_s": 140,
+   "payoff_s": 662,
+   "facts": [
+    "F01",
+    "F39",
+    "F40"
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "id": "L1",
+   "question": "Can they actually take back something sold as forever, and did they get away with it?",
+   "kind": "central",
+   "open_seq": "Q1",
+   "open_s": 15,
+   "raise_s": [
+    185,
+    300,
+    420,
+    520,
+    600
+   ],
+   "close_seq": "Q7",
+   "close_s": 652,
+   "parent": ""
+  },
+  {
+   "id": "L2",
+   "question": "What does the letter say?",
+   "kind": "micro",
+   "open_seq": "Q1",
+   "open_s": 25,
+   "raise_s": [],
+   "close_seq": "Q1",
+   "close_s": 40,
+   "parent": "L1"
+  },
+  {
+   "id": "L3",
+   "question": "What are the three words in paragraph twelve?",
+   "kind": "suspense",
+   "open_seq": "Q1",
+   "open_s": 50,
+   "raise_s": [
+    200,
+    290,
+    380
+   ],
+   "close_seq": "Q5",
+   "close_s": 450,
+   "parent": "L1"
+  },
+  {
+   "id": "L4",
+   "question": "Whose name was on that reservation, and why does a name matter?",
+   "kind": "mystery",
+   "open_seq": "Q1",
+   "open_s": 58,
+   "raise_s": [
+    225,
+    335
+   ],
+   "close_seq": "Q4",
+   "close_s": 372,
+   "parent": "L1"
+  },
+  {
+   "id": "L5",
+   "question": "Why would an airline ever sell unlimited first class for life?",
+   "kind": "mystery",
+   "open_seq": "Q1",
+   "open_s": 66,
+   "raise_s": [
+    80,
+    110
+   ],
+   "close_seq": "Q2",
+   "close_s": 150,
+   "parent": ""
+  },
+  {
+   "id": "L6",
+   "question": "How was the public 'smarter'? What does a man actually do with unlimited?",
+   "kind": "character",
+   "open_seq": "Q2",
+   "open_s": 168,
+   "raise_s": [
+    190,
+    230
+   ],
+   "close_seq": "Q3",
+   "close_s": 262,
+   "parent": ""
+  },
+  {
+   "id": "L7",
+   "question": "What did the airline find when it went looking?",
+   "kind": "mystery",
+   "open_seq": "Q3",
+   "open_s": 285,
+   "raise_s": [
+    305
+   ],
+   "close_seq": "Q4",
+   "close_s": 345,
+   "parent": ""
+  },
+  {
+   "id": "L8",
+   "question": "Who is Vroom, and what happened to him?",
+   "kind": "suspense",
+   "open_seq": "Q4",
+   "open_s": 348,
+   "raise_s": [
+    430
+   ],
+   "close_seq": "Q5",
+   "close_s": 490,
+   "parent": ""
+  },
+  {
+   "id": "L9",
+   "question": "Is an empty seat with a made-up name really fraud, and who gets to say?",
+   "kind": "reframe",
+   "open_seq": "Q4",
+   "open_s": 376,
+   "raise_s": [
+    410,
+    470,
+    525
+   ],
+   "close_seq": "Q6",
+   "close_s": 560,
+   "parent": "L1"
+  },
+  {
+   "id": "L10",
+   "question": "Can Rothstein win it back in court?",
+   "kind": "suspense",
+   "open_seq": "Q5",
+   "open_s": 505,
+   "raise_s": [
+    530
+   ],
+   "close_seq": "Q6",
+   "close_s": 560,
+   "parent": "L1"
+  },
+  {
+   "id": "L11",
+   "question": "So the airline won. Did it?",
+   "kind": "payoff",
+   "open_seq": "Q6",
+   "open_s": 565,
+   "raise_s": [
+    585
+   ],
+   "close_seq": "Q6",
+   "close_s": 628,
+   "parent": ""
+  },
+  {
+   "id": "L12",
+   "question": "What was the other promise American made in 1981?",
+   "kind": "reframe",
+   "open_seq": "Q6",
+   "open_s": 632,
+   "raise_s": [
+    645
+   ],
+   "close_seq": "Q7",
+   "close_s": 685,
+   "parent": ""
+  },
+  {
+   "id": "L13",
+   "question": "What exactly did lenders get for ten billion dollars lent against a program American can rewrite at any time?",
+   "kind": "series",
+   "open_seq": "Q7",
+   "open_s": 705,
+   "raise_s": [
+    730
+   ],
+   "close_seq": "",
+   "close_s": -1,
+   "parent": ""
+  }
+ ],
+ "set_pieces": [
+  {
+   "id": "SP1",
+   "sequence": "Q1",
+   "where": "O'Hare, American Airlines check-in",
+   "when": "13 December 2008",
+   "who": [
+    "Steven Rothstein",
+    "American Airlines staff"
+   ],
+   "object": "The revocation letter citing fraudulent use",
+   "turn": "A routine check-in for a flight across the Atlantic becomes the last day of a lifetime pass.",
+   "visual": "A check-in desk seen from the passenger's side; a card on the counter; an envelope enters frame. The letter's wording is not shown verbatim, only the phrase 'fraudulent use' as a caption credited to press reports. No boarding-pass business, no destination named, and the handover point is left unspecific.",
+   "facts": [
+    "F30"
+   ]
+  },
+  {
+   "id": "SP2",
+   "sequence": "Q4",
+   "where": "American Airlines' revenue integrity unit",
+   "when": "2007",
+   "who": [
+    "Bridget Cade",
+    "American's investigators"
+   ],
+   "object": "Rothstein's reservation record: 3,009 bookings, 2,523 cancellations, and a companion's name",
+   "turn": "A list of numbers becomes a face-off when one line of the record reads 'Bag Rothstein'.",
+   "visual": "A scrolling reservation list, pairs of seats, cancelled lines greying out one after another; the counter stops at 2,523; one surviving line is highlighted as the narrator says the name.",
+   "facts": [
+    "F25",
+    "F26",
+    "F27"
+   ]
+  },
+  {
+   "id": "SP3",
+   "sequence": "Q5",
+   "where": "London Heathrow, check-in",
+   "when": "30 July 2008",
+   "who": [
+    "Jacques Vroom",
+    "airline security"
+   ],
+   "object": "A hand-delivered revocation letter",
+   "turn": "The method is shown on the other man first, so the O'Hare scene returns with its meaning supplied.",
+   "visual": "Same framing as SP1, different airport signage, caption 'July 2008'; two captions side by side give American's account (sold companion seats) and Vroom's (business advice).",
+   "facts": [
+    "F31",
+    "F22"
+   ]
+  },
+  {
+   "id": "SP4",
+   "sequence": "Q6",
+   "where": "Federal court, then the SEC filing index",
+   "when": "30 June 2011, then 29 November 2011",
+   "who": [
+    "Judge Virginia M. Kendall",
+    "Steven Rothstein",
+    "American Airlines"
+   ],
+   "object": "The summary-judgment ruling on the contract claim, then American's 8-K reporting Chapter 11",
+   "turn": "The winner of the ruling becomes the debtor in the next document.",
+   "visual": "A docket line for the ruling, paraphrased rather than quoted; a calendar runs five months; the 8-K is shown with 'filed voluntary petitions for reorganization under Chapter 11' highlighted as it is read.",
+   "facts": [
+    "F34",
+    "F35",
+    "F36"
+   ]
+  }
+ ],
+ "visual": {
+  "spine_name": "The Scale: what American got against what American owes",
+  "spine_states": [
+   {
+    "id": "S0",
+    "label": "Forever, paid",
+    "shows": "An empty two-pan scale. Left pan labelled 'what American got', right pan 'what American owes'. One tag on the right: 'forever'.",
+    "trigger": "forever"
+   },
+   {
+    "id": "S1",
+    "label": "1981: heavy cash",
+    "shows": "Left pan takes $250,000 with a rate dial at 18.87%, reading about $47,000 a year; the left pan drops. The right pan holds only a seat icon.",
+    "trigger": "nineteen"
+   },
+   {
+    "id": "S2",
+    "label": "Cheap money, many miles",
+    "shows": "The rate dial winds down to 6% and the left pan lightens to about $15,000 a year untouched; the right pan fills with trip weights past thirty million miles. The scale tips right.",
+    "trigger": "six"
+   },
+   {
+    "id": "S3",
+    "label": "American's estimate",
+    "shows": "A block lands on the right pan: 'more than $1M a year, each (American's estimate)'. On the left, 'more than $350,000, once'. The right pan hits the table.",
+    "trigger": "estimate"
+   },
+   {
+    "id": "S4",
+    "label": "Paragraph twelve",
+    "shows": "A hand labelled American lifts the whole right pan off the scale; the clause heading 'Fraudulent Usage' hangs from the beam.",
+    "trigger": "determines"
+   },
+   {
+    "id": "S5",
+    "label": "The winner",
+    "shows": "The contract claim is struck through; the counterclaims are greyed and stamped 'not decided'; a Chapter 11 stamp lands across American's side of the scale.",
+    "trigger": "Chapter"
+   },
+   {
+    "id": "S6",
+    "label": "The other 1981 scale",
+    "shows": "A second scale slides in beside the first, dated 1 May 1981: 115 million small weights on one pan, and the labels on them being rewritten as we watch.",
+    "trigger": "eighty-one"
+   }
+  ],
+  "metaphor_family": "A balance scale: weights, counterweights and who reads the dial",
+  "metaphors": [
+   {
+    "idea": "Upfront cash was worth more to American when borrowing was expensive.",
+    "image": "The same stack of cash weighs heavy on the pan at nineteen percent and light at six, without anyone touching it.",
+    "relation": "The value of money received once depends on the going rate, not on the amount."
+   },
+   {
+    "idea": "Each trip added to the airline's obligation while the payment stayed fixed.",
+    "image": "Small weights dropped one by one on the far pan against a single weight that never changes.",
+    "relation": "Fixed one-time payment against an open-ended, accumulating obligation."
+   },
+   {
+    "idea": "American's cost figure is its own estimate, not an audit.",
+    "image": "A weight with the airline's own handwriting on the label.",
+    "relation": "The party making the claim is the party doing the measuring."
+   },
+   {
+    "idea": "Paragraph twelve lets American decide what counts as fraud.",
+    "image": "One side of the scale also owns the scale and reads the dial.",
+    "relation": "A party to the bargain is the judge of the bargain."
+   },
+   {
+    "idea": "The AAdvantage terms allow changes at any time, even to value already earned.",
+    "image": "A scale where the labels on weights already placed can be rewritten.",
+    "relation": "An obligation whose size the obligor can restate afterwards."
+   }
+  ],
+  "gags": [
+   "Narration: 'He travelled with a companion.' Picture: an empty first-class seat with a place card reading 'Rothstein, Bag'. Used only after the name is paid.",
+   "Title card: 'Revenue Integrity'. Subtitle fades in underneath: 'the department that counts seats'.",
+   "Narration: 'Unlimited, for life.' Picture: the agreement scrolls past the word 'lifetime' and keeps going, paragraph numbers ticking up, stopping one short of twelve. Cut away.",
+   "A price tag flips: $250,000, then 'pass + companion $600K (1990)', then '$1M+ (1993)', then 'no longer available (1994)', with a small footnote: companion basis of the later prices as reported.",
+   "Narration: 'American had won.' Picture: a calendar running five months, landing on an SEC form.",
+   "Narration: 'He cancelled a few.' Picture: a counter spinning up to 2,523."
+  ]
+ },
+ "retention": [
+  {
+   "at_s": 30,
+   "risk": "Viewers who know the story think they have seen this video.",
+   "rehook": "The micro-question on the letter pays at 40 s with the phrase 'fraudulent use', a word the existing tellings skip, and the promise that the contract itself will be read."
+  },
+  {
+   "at_s": 55,
+   "risk": "The context dip as the scene gives way to 1981.",
+   "rehook": "Two plants back to back before leaving the airport: paragraph twelve and its three words, then the name on a reservation of a passenger who never boarded. The backstory is entered as the answer to 'why would anyone sell this?'"
+  },
+  {
+   "at_s": 180,
+   "risk": "Interest-rate arithmetic ends and attention sags.",
+   "rehook": "Crandall's 'the public was smarter than we were' lands at 168 s and cuts straight to the member of the public in question, Rothstein in 1987, with his own line about the pass taking hold."
+  },
+  {
+   "at_s": 360,
+   "risk": "The midpoint lull after the big numbers; viewers feel they have the gist (he flew a lot, they got angry).",
+   "rehook": "The name is paid at 368 s, 'Bag Rothstein', flipping sympathy; the viewer is immediately handed the fraud-or-not question, with paragraph twelve still unread."
+  },
+  {
+   "at_s": 630,
+   "risk": "The case has closed, so viewers leave before the ending.",
+   "rehook": "At 632 s the year parked in Q2 is called back: American made two promises in 1981, and we have only read one contract."
+  }
+ ],
+ "embargo": [
+  {
+   "what": "The interest arithmetic and the cash-raising logic behind the pass",
+   "not_before_s": 90,
+   "anchor_terms": [
+    "prime",
+    "forty-seven thousand",
+    "18.87"
+   ]
+  },
+  {
+   "what": "The fictitious companion names",
+   "not_before_s": 360,
+   "anchor_terms": [
+    "bag rothstein",
+    "rothstein, jr",
+    "fictitious"
+   ]
+  },
+  {
+   "what": "The wording and effect of paragraph twelve (the plant may name the paragraph only)",
+   "not_before_s": 430,
+   "anchor_terms": [
+    "determines",
+    "forfeit",
+    "without refund"
+   ]
+  },
+  {
+   "what": "Vroom's revocation at Heathrow",
+   "not_before_s": 470,
+   "anchor_terms": [
+    "heathrow",
+    "hand-delivered"
+   ]
+  },
+  {
+   "what": "The court's ruling",
+   "not_before_s": 540,
+   "anchor_terms": [
+    "summary judgment",
+    "kendall"
+   ]
+  },
+  {
+   "what": "American's bankruptcy and the undecided counterclaims",
+   "not_before_s": 575,
+   "anchor_terms": [
+    "chapter 11",
+    "bankruptcy",
+    "counterclaims"
+   ]
+  },
+  {
+   "what": "The AAdvantage twin and its change-at-any-time terms",
+   "not_before_s": 650,
+   "anchor_terms": [
+    "aadvantage",
+    "at any time",
+    "115 million",
+    "cayman"
+   ]
+  }
+ ],
+ "midpoint": "At about 368 s the name is paid. The man the viewer has been rooting for since the check-in desk was booking a first-class seat for 'Bag Rothstein', and he admitted it. This is a reframe: the airline's review stops looking like revenge on a heavy user and starts looking like an argument, and the viewer has to decide whether it is fraud before reading the paragraph that settles who decides.",
+ "false_resolution": "At about 560 s Judge Kendall grants American summary judgment on Rothstein's contract claim, and it seems the airline has simply won. BUT its counterclaims are still open, and five months later American itself files for Chapter 11. Those claims are never decided, and the case closes in 2012, reportedly settled on undisclosed terms.",
+ "ending_image": "The O'Hare check-in desk from the opening, same framing, but with no Rothstein and no envelope: an ordinary queue, and above it the scale diagram's second pan, dated 1981, its labels still being rewritten.",
+ "series_hook": "In 2021 lenders advanced American ten billion dollars against a loyalty program whose terms the airline can change at any time. So what, exactly, were the lenders promised that the members were not?",
+ "target_words": 1900
+}

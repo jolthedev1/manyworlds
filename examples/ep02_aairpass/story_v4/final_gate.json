@@ -1,0 +1,145 @@
+{
+ "pass": false,
+ "wins": 0,
+ "valid": 8,
+ "need": "6/8",
+ "weighted_margin": -17.375,
+ "criteria": {
+  "overall": {
+   "new": 0,
+   "champion": 8,
+   "tie": 0
+  },
+  "hook": {
+   "new": 1,
+   "champion": 7,
+   "tie": 0
+  },
+  "held": {
+   "new": 3,
+   "champion": 5,
+   "tie": 0
+  },
+  "character": {
+   "new": 1,
+   "champion": 7,
+   "tie": 0
+  },
+  "ending": {
+   "new": 0,
+   "champion": 8,
+   "tie": 0
+  }
+ },
+ "verdicts": [
+  {
+   "judge": "qwen/qwen4-max",
+   "tag": "qwen4.0.ab",
+   "order": "new first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\"By the reported account... that same account says he wanted cash\" \u2014 the narrator won't own a single fact, and it reads like a disclaimer, not a story.",
+   "first_exit_champion": "\"the only way out was to show the customer had broken the rules\" \u2014 contradicts \"if American determines\" two minutes earlier. A wobble, not an exit.",
+   "why": "B builds one metaphor \u2014 an interest-free loan with a lender who sets the repayment \u2014 and pays it off. A hedges every fact, repeats lines verbatim, and ends on a question it never answers."
+  },
+  {
+   "judge": "qwen/qwen4-max",
+   "tag": "qwen4.0.ba",
+   "order": "champion first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\"The prime rate, in nineteen ninety-three, averaged six percent.\" repeated verbatim, then \"It stopped selling unlimited passes in nineteen ninety-four\" twice \u2014 the script is visibly unedited; I'm gone.",
+   "first_exit_champion": "\"The prime rate, what banks charged their very best customers, averaged almost nineteen percent\" \u2014 the loan arithmetic briefly turns into a finance lecture, but it pays off fast.",
+   "why": "A moves: scene, loan logic, Bag Rothstein joke, courtroom, then the miles twist that lands on me. B hedges every fact, repeats lines, and ends on a question instead of a punch."
+  },
+  {
+   "judge": "qwen/qwen4-max",
+   "tag": "qwen4.1.ab",
+   "order": "new first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\"Set the two halves of this deal on a scale\u2026\" \u2014 restates the hook as a lecture, then hedges the arithmetic instead of letting it hit.",
+   "first_exit_champion": "\"what, if anything, changed hands, the record I've seen doesn't say\" \u2014 a brief docket sag, but it's honest and short.",
+   "why": "B runs one clean question \u2014 a loan with no end date \u2014 through scenes, the ninety-three cents, Bag Rothstein, and lands on my own miles. A hedges, repeats lines, and ends on an unpaid question."
+  },
+  {
+   "judge": "qwen/qwen4-max",
+   "tag": "qwen4.1.ba",
+   "order": "champion first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "new",
+   "ending": "champion",
+   "first_exit_new": "\"The prime rate, in nineteen ninety-three, averaged six percent\" said twice back-to-back, then \"stopped selling in nineteen ninety-four\" twice \u2014 sounds like an unedited draft; trust breaks.",
+   "first_exit_champion": "\"Insurers have a name for this: adverse selection\" \u2014 a brief lecture beat, but the Bag Rothstein payoff rescues it; I'd stay.",
+   "why": "A carries one clean question, plants the miles twist early, and lands on \"That one doesn't need a letter.\" B repeats lines verbatim, hedges every fact into distance, and ends on an unanswered question."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.0.ab",
+   "order": "new first",
+   "overall": "champion",
+   "hook": "new",
+   "held": "new",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\u201cThe prime rate, in nineteen ninety-three, averaged six percent.\u201d The verbatim repeat makes the story feel stalled.",
+   "first_exit_champion": "\u201cAnd the reason for the whole deal had quietly gone away.\u201d I\u2019m ready to see how American gets out, not revisit borrowing costs.",
+   "why": "A\u2019s opening contradiction and mystery passenger keep a sharper question alive. B makes Rothstein more vivid, explains the economics in fewer beats, and turns the check-in letter into a final callback that makes my own miles feel less secure."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.0.ba",
+   "order": "champion first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\u201cExpansion takes cash.\u201d The narration has paused a good mystery to restate the obvious.",
+   "first_exit_champion": "\u201cBy nineteen ninety-three, the prime rate was down to six percent.\u201d The second interest calculation delays the promised contract reveal.",
+   "why": "A puts me at the counter before explaining the deal, and details like the ninety-three cents make Rothstein feel real. B keeps reminding me what to wait for, then ends by asking a new question instead of paying it off."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.1.ab",
+   "order": "new first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "new",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\u201cThe prime rate, in nineteen ninety-three, averaged six percent.\u201d The verbatim repeat makes the story feel stalled.",
+   "first_exit_champion": "\u201cThink of it as the loan again.\u201d The next paragraph redoes math whose point has already landed.",
+   "why": "A keeps the fake passenger and the contract clause pending more deliberately. B gets me to the counter faster, makes Rothstein memorable down to the ninety-three cents, and pays off the letter instead of ending on another teaser."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.1.ba",
+   "order": "champion first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "new",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\u201cExpansion takes cash.\u201d After several restatements of the deal, this tells me something I already know.",
+   "first_exit_champion": "\u201cAnd the reason for the whole deal had quietly gone away.\u201d The second interest-rate comparison delays the reckoning.",
+   "why": "B keeps paragraph twelve pending more deliberately, but A gets me to the counter faster, makes Rothstein\u2019s obsession feel human, and lands the loyalty-program comparison with \u2018That one doesn\u2019t need a letter.\u2019 B opens a new question at the cut."
+  }
+ ],
+ "judges": [
+  "qwen/qwen4-max",
+  "openai/gpt-6.2-sol",
+  "google/gemini-4-hydrogen"
+ ]
+}
