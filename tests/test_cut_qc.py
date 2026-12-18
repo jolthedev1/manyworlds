@@ -347,3 +347,6 @@ def test_spoken_numbers_join_and_after_hundred_or_thousand():
     assert val("two hundred and fifty") == [250]
     assert val("three thousand and two thousand") == [3000, 2000]   # two numbers stay two
     assert val("eleven and a half billion dollars") == [11.5e9]
+    # the salad-oil headline: was read as 100 (a ledger card said '100') and then 36 million
+    assert val("one hundred and thirty-six million dollars in receipts") == [136e6]
+    assert val("one hundred and two hundred") == [100, 200]

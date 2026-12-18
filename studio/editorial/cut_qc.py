@@ -522,9 +522,13 @@ class SpokenNumber:
 
 
 def _bigger_ahead(toks, j: int, scale: float) -> bool:
-    """Whether the number words from j on reach a scale >= `scale` (then an 'and' before them joins two numbers)."""
+    """Whether the number words from j on start a second number rather than continuing this one across an 'and':
+    they reach the same scale ("three thousand and two thousand", "one hundred and two hundred"), or a bigger one
+    after a thousand or more. After 'hundred' a bigger scale continues: "one hundred and thirty-six million" is
+    136 million (the hundred multiplies inside the million group)."""
     while j < len(toks) and (toks[j][0] in _UNITS or toks[j][0] in _TENS or toks[j][0] in _SCALES):
-        if _SCALES.get(toks[j][0], 0) >= scale:
+        s = _SCALES.get(toks[j][0], 0)
+        if s == scale or (s > scale and scale >= 1e3):
             return True
         j += 1
     return False
