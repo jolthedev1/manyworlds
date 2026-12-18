@@ -30,9 +30,12 @@ from ..cache import content_key
 from .contracts import (BLOCKED, BUDGET_EXHAUSTED, EXIT, LOCKED, MEANING, NEEDS_REPAIR, READY, Artifact, SendBack,
                         StageOutput)
 from .stage import NotBuilt, Stage, StageContext, StageFailed
-from .store import RunStore
+from .store import RunLocked, RunStore, disk_full
 
 DEFAULT_MAX_ITERATIONS = 2
+# A saved output with one of these statuses is final for its key: a resume reuses it. BLOCKED and
+# BUDGET_EXHAUSTED outputs say "not now" (a refused host, an empty budget), so a resume runs the stage again.
+REUSABLE = (READY, LOCKED, NEEDS_REPAIR)
 DEFAULT_TOTAL_BUDGET = 6.0
 ROUTED = ("blocker", "major")  # severities a send-back is executed for (minor and advisory are reported)
 
@@ -168,8 +171,17 @@ class Orchestrator:
 
     # ---- the run
     def run(self, targets: list[str] | None = None, from_stage: str | None = None) -> RunResult:
-        with self.store.lock():
-            return self._run(targets, from_stage)
+        """Run (or resume) under the run's lock. If another orchestrator holds it, nothing is touched and the
+        result is BLOCKED with the holder's pid (status files are the holder's to write)."""
+        try:
+            with self.store.lock():
+                swept = self.store.sweep()
+                if swept:
+                    self.store.event("swept", files=[str(p.relative_to(self.store.dir)) for p in swept])
+                return self._run(targets, from_stage)
+        except RunLocked as e:
+            self.say(f"[run] {e}")
+            return RunResult(BLOCKED, [str(e)], "")
 
     def _run(self, targets, from_stage) -> RunResult:
         targets = list(targets or self.ov.get("targets") or [self.dag.order[-1]])
@@ -202,8 +214,8 @@ class Orchestrator:
                 key = self.key(stage, inputs, issues)
                 rec = self.store.record(name)
                 prev = self._load(name)
-                if rec and rec.get("key") == key and prev is not None and all(a.intact(self.store.dir)
-                                                                            for a in prev.artifacts()):
+                if rec and rec.get("key") == key and prev is not None and prev.status in REUSABLE and all(
+                        a.intact(self.store.dir) for a in prev.artifacts()):
                     out = prev
                     self.table[name] = {"stage": name, "state": "provided" if rec.get("provided") else "cached",
                                         "seconds": rec.get("seconds", 0), "key": key[:10], "status": out.status}
@@ -238,7 +250,10 @@ class Orchestrator:
                 out = _provided_output(stage, sov["provide"], self.store.dir)
             except Exception as e:  # noqa: BLE001 - a bad override is the person's to fix
                 return self._finish(BLOCKED, [f"{name}: provided output is invalid: {str(e)[:400]}"], name)
-            self.store.save(name, key, out.model_dump(mode="json"), seconds=0.0, attempt=attempt, provided=True)
+            try:
+                self.store.save(name, key, out.model_dump(mode="json"), seconds=0.0, attempt=attempt, provided=True)
+            except OSError as e:
+                return self._stop(name, BLOCKED, _write_failed(name, e), t0)
             self.table[name] = {"stage": name, "state": "provided", "seconds": 0.0, "key": key[:10], "status": out.status}
             self.store.event("provided", stage=name, key=key[:16])
             return out
@@ -263,18 +278,32 @@ class Orchestrator:
         except StageFailed as e:
             return self._stop(name, BLOCKED, str(e), t0)
         except Exception as e:  # noqa: BLE001 - every failure ends in one status
-            from ..llm import LLMBudgetExceeded
+            from ..llm import LLMBudgetExceeded, ProviderUnavailable
             from ..script_engine.errors import BudgetExceeded
             from ..script_engine.runtime import PipelineStop
             if isinstance(e, PipelineStop):
                 return self._stop(name, e.status, "; ".join(e.reasons), t0)
-            if isinstance(e, (BudgetExceeded, LLMBudgetExceeded)):
-                return self._stop(name, BUDGET_EXHAUSTED, str(e), t0)
-            self.store.write_error(name, traceback.format_exc())
+            cause = _cause(e, (BudgetExceeded, LLMBudgetExceeded, ProviderUnavailable))  # also when wrapped
+            if isinstance(cause, (BudgetExceeded, LLMBudgetExceeded)):
+                return self._stop(name, BUDGET_EXHAUSTED, f"{name}: {str(cause)[:400]}", t0)
+            if isinstance(cause, ProviderUnavailable):
+                return self._stop(name, BLOCKED, f"{name}: provider unavailable (HTTP {cause.status or 'none'}, "
+                                                 f"gave up after {cause.attempts} attempts): {str(cause)[:300]}; "
+                                                 "rerun later to resume from this stage", t0)
+            try:
+                self.store.write_error(name, traceback.format_exc())
+            except OSError:
+                pass
+            if disk_full(_cause(e, (OSError,))):
+                return self._stop(name, BLOCKED, f"{name}: disk full while it ran ({e}); free space and rerun to "
+                                                 "resume from this stage", t0)
             return self._stop(name, BLOCKED, f"{name} crashed: {type(e).__name__}: {str(e)[:300]} "
                                              f"(traceback in stages/{name}/error.txt)", t0)
         secs = time.time() - t0
-        self.store.save(name, key, out.model_dump(mode="json"), seconds=secs, attempt=attempt)
+        try:
+            self.store.save(name, key, out.model_dump(mode="json"), seconds=secs, attempt=attempt)
+        except OSError as e:  # the save is atomic: the previous output (if any) is still there, untouched
+            return self._stop(name, BLOCKED, _write_failed(name, e), t0)
         self.table[name] = {"stage": name, "state": "ran", "seconds": round(secs, 1), "key": key[:10], "status": out.status}
         self.store.event("done", stage=name, key=key[:16], seconds=round(secs, 2), status=out.status,
                          issues=len(out.issues))
@@ -323,10 +352,32 @@ class Orchestrator:
               "stages": rows, "spend": spend, "caches": all_stats(),
               "send_backs": self.store.sendbacks().get("iterations", 0)}
         from ..cache import atomic_write_text
-        atomic_write_text(self.store.dir / "status.json", json.dumps(st, indent=1, default=str))
-        atomic_write_text(self.store.dir / "STATUS.md", render_status(st))
+        try:
+            atomic_write_text(self.store.dir / "status.json", json.dumps(st, indent=1, default=str))
+            atomic_write_text(self.store.dir / "STATUS.md", render_status(st))
+        except OSError as e:  # the result still reaches the caller; the files keep the previous status
+            reasons = reasons + [f"status files not written: {e}"]
+            self.say(f"[run] could not write the status files: {e}")
         self.store.event("finish", status=status, stage=stage, reasons=reasons[:20])
         return RunResult(status, reasons, stage, rows, spend)
+
+
+def _cause(e: BaseException, types: tuple) -> BaseException | None:
+    """`e` or the first exception in its cause/context chain that is one of `types` (a provider error re-raised
+    by a stage's own wrapper is still a provider error)."""
+    seen = set()
+    while e is not None and id(e) not in seen:
+        if isinstance(e, types):
+            return e
+        seen.add(id(e))
+        e = e.__cause__ or e.__context__
+    return None
+
+
+def _write_failed(name: str, e: OSError) -> str:
+    what = "disk full" if disk_full(e) else f"write failed ({type(e).__name__})"
+    return (f"{name}: {what} saving its output: {e}. The previous output is kept unchanged; free space and rerun "
+            "to resume from this stage")
 
 
 def render_status(st: dict) -> str:

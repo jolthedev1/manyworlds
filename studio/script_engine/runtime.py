@@ -49,8 +49,14 @@ class StageLedger:
         self.total_cap = total_cap
         self.lock = threading.Lock()
         self.rows: list[dict] = []
-        if self.path.exists():
-            self.rows = [json.loads(x) for x in self.path.read_text().splitlines() if x.strip()]
+        if self.path.exists():  # a line torn by a kill mid-append is skipped (its call's cost is unknown)
+            for x in self.path.read_text(errors="replace").splitlines():
+                try:
+                    row = json.loads(x) if x.strip() else None
+                except ValueError:
+                    continue
+                if isinstance(row, dict):
+                    self.rows.append(row)
 
     @staticmethod
     def stage_of(agent: str) -> str:
@@ -62,8 +68,9 @@ class StageLedger:
         with self.lock:
             self.rows.append(row)
             self.path.parent.mkdir(parents=True, exist_ok=True)
+            torn = self.path.exists() and self.path.stat().st_size and self.path.read_bytes()[-1:] != b"\n"
             with self.path.open("a") as f:
-                f.write(json.dumps(row) + "\n")
+                f.write(("\n" if torn else "") + json.dumps(row) + "\n")
 
     def spent(self, stage: str | None = None) -> float:
         with self.lock:

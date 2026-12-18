@@ -7,7 +7,8 @@
     python -m studio run <run> --to tts                               # stop after a stage (status READY)
     python -m studio run <run> --status                               # print the last status, run nothing
 
-Exit codes: 0 LOCKED/READY, 2 BLOCKED, 3 NEEDS_REPAIR, 4 BUDGET_EXHAUSTED.
+Exit codes: 0 LOCKED/READY, 2 BLOCKED (also: another orchestrator holds the run), 3 NEEDS_REPAIR,
+4 BUDGET_EXHAUSTED.
 """
 
 from __future__ import annotations
@@ -33,36 +34,41 @@ def parse(argv: list[str]) -> argparse.Namespace:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from .contracts import EXIT
+    from .contracts import BLOCKED, EXIT
     from .orchestrator import Orchestrator, RunResult, banner
     from .pipeline import target_dag
-    from .store import RunStore
+    from .store import RunLocked, RunStore
     a = parse(list(sys.argv[1:] if argv is None else argv))
     ov = json.loads(a.overrides.read_text()) if a.overrides else None
     p = Path(a.target)
     if (p / "run.json").exists():
         store = RunStore.open(p)
-        if ov is not None:
-            meta = store.meta()
-            meta["overrides"] = ov
-            store.write_meta(meta)
     else:
         if a.status:
             print(f"no run at {p}")
             return 2
-        store = RunStore.create(a.target, run_id=a.run_id, overrides=ov or {})
-    if a.status:
+        store = RunStore.create(a.target, run_id=a.run_id, overrides=None)
+    if a.status:  # read-only: works while another orchestrator runs
         st = store.status() or {}
         print((store.dir / "STATUS.md").read_text() if (store.dir / "STATUS.md").exists() else "no status yet")
         return EXIT.get(st.get("status", ""), 1)
-    ov = store.meta().get("overrides") or {}
-    if a.max_iterations is not None:
-        ov["max_iterations"] = a.max_iterations
-    if a.budget is not None:
-        ov.setdefault("budget", {})["total"] = a.budget
-    print(f"[run] {store.dir}")
-    orch = Orchestrator(target_dag(), store, ov)
-    res: RunResult = orch.run(targets=[a.to_stage] if a.to_stage else None, from_stage=a.from_stage)
+    try:
+        with store.lock():  # before touching run.json: a second orchestrator must change nothing
+            if ov is not None:
+                meta = store.meta()
+                meta["overrides"] = ov
+                store.write_meta(meta)
+            ov = store.meta().get("overrides") or {}
+            if a.max_iterations is not None:
+                ov["max_iterations"] = a.max_iterations
+            if a.budget is not None:
+                ov.setdefault("budget", {})["total"] = a.budget
+            print(f"[run] {store.dir}")
+            orch = Orchestrator(target_dag(), store, ov)
+            res: RunResult = orch.run(targets=[a.to_stage] if a.to_stage else None, from_stage=a.from_stage)
+    except RunLocked as e:
+        print(f"[run] not started: {e}")
+        return EXIT[BLOCKED]
     print(banner(res))
     print(f"[run] status: {store.dir / 'STATUS.md'}")
     return res.exit_code
