@@ -46,6 +46,20 @@ class LLMBudgetExceeded(RuntimeError):
     """STUDIO_LLM_BUDGET_USD is spent: no further model calls in this process."""
 
 
+class ProviderCreditExhausted(LLMBudgetExceeded):
+    """The provider refuses for lack of credit (HTTP 402 through the retry schedule, or Anthropic's credit-balance
+    error). A run ends BUDGET_EXHAUSTED and resumes once the account is topped up."""
+
+
+class ProviderUnavailable(RuntimeError):
+    """The provider stayed rate-limited, overloaded or unreachable through the whole retry schedule. Transient by
+    nature: a run ends BLOCKED with this reason and a later rerun resumes where it stopped."""
+
+    def __init__(self, msg: str, *, provider: str, status: int | None = None, attempts: int = 0):
+        super().__init__(msg)
+        self.provider, self.status, self.attempts = provider, status, attempts
+
+
 # A hard cap on model spend per process (one run). Unset = no cap. Callers that have a free
 # fallback (sourcing queries and ranking) catch the error and carry on without the model.
 _SPENT = {"usd": 0.0}
@@ -276,11 +290,21 @@ def cached_system_blocks(system: str) -> list[dict] | str:
 
 
 def _retry_after(e) -> float | None:
+    """The server's Retry-After (seconds, capped at 60) from an SDK error (e.response.headers) or a urllib
+    HTTPError (e.headers), any header case; None when absent or unreadable."""
     try:
-        v = e.response.headers.get("retry-after")
-        return min(60.0, float(v)) if v else None
+        h = getattr(getattr(e, "response", None), "headers", None)
+        if h is None:
+            h = getattr(e, "headers", None)
+        v = next((v for k, v in (h or {}).items() if str(k).lower() == "retry-after"), None)
+        return min(60.0, max(0.0, float(v))) if v else None
     except Exception:  # noqa: BLE001 - a header we can't read means "use our own pause"
         return None
+
+
+def _credit_message(text: str) -> bool:
+    t = (text or "").lower()
+    return "credit balance" in t or "insufficient credit" in t or "insufficient_quota" in t
 
 
 class ClaudeLLM:
@@ -354,19 +378,26 @@ class ClaudeLLM:
         import time as _time
 
         import anthropic
-        for pause in (*self.RETRY_PAUSES, None):
+        for attempt, pause in enumerate((*self.RETRY_PAUSES, None), 1):
             try:
                 with self.client.beta.messages.stream(**kwargs) as stream:
                     return stream.get_final_message()
             except anthropic.APIStatusError as e:
-                if e.status_code not in TRANSIENT_STATUS or pause is None:
-                    if isinstance(e, anthropic.RateLimitError):
-                        raise
-                    raise RuntimeError(f"{agent}: API error {e.status_code}: {e.message}") from e
-                wait = _retry_after(e) or pause
+                code = e.status_code
+                if _credit_message(getattr(e, "message", "") or str(e)) or (code == 402 and pause is None):
+                    raise ProviderCreditExhausted(f"{agent}: credit exhausted at Anthropic (HTTP {code}): "
+                                                  f"{e.message}") from e
+                if code not in TRANSIENT_STATUS:
+                    raise RuntimeError(f"{agent}: API error {code}: {e.message}") from e
+                if pause is None:
+                    raise ProviderUnavailable(f"{agent}: Anthropic HTTP {code} after {attempt} attempts: {e.message}",
+                                              provider="anthropic", status=code, attempts=attempt) from e
+                wait = _retry_after(e)
+                wait = pause if wait is None else wait
             except (anthropic.APIConnectionError, anthropic.APITimeoutError) as e:
                 if pause is None:
-                    raise RuntimeError(f"{agent}: Anthropic unreachable: {e}") from e
+                    raise ProviderUnavailable(f"{agent}: Anthropic unreachable after {attempt} attempts: {e}",
+                                              provider="anthropic", attempts=attempt) from e
                 wait = pause
             log.warning("%s: transient API failure; retrying in %.0fs", agent, wait)
             _time.sleep(wait)
@@ -471,25 +502,46 @@ class OpenRouterLLM:
     RETRY_PAUSES = RETRY_PAUSES  # then give up: callers have free fallbacks or report the gap
 
     def _send(self, body: dict) -> dict:
-        """transport() with bounded retries on temporary failures (rate limits, gateway errors, dropped
-        connections); permanent errors (bad request, no credit, refusal) are returned or raised at once."""
+        """transport() with bounded retries on temporary failures (rate limits, overload, gateway errors, dropped
+        connections), waiting the server's Retry-After when it sends one. Permanent errors (bad request, refusal)
+        are returned or raised at once. Past the schedule: ProviderCreditExhausted for 402, else
+        ProviderUnavailable, so a run can tell "top up the account" from "try again later"."""
         import time as _time
         import urllib.error
-        for pause in (*self.RETRY_PAUSES, None):
+        for attempt, pause in enumerate((*self.RETRY_PAUSES, None), 1):
+            wait = pause
             try:
                 resp = self.transport(body)
             except urllib.error.HTTPError as e:
-                if e.code not in self.TRANSIENT or pause is None:
+                if e.code not in self.TRANSIENT:
                     raise
+                if pause is None:
+                    raise self._gave_up(e.code, attempt, str(e.reason)) from e
+                ra = _retry_after(e)
+                wait = pause if ra is None else ra
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 if pause is None:
-                    raise RuntimeError(f"OpenRouter unreachable: {e}") from e
+                    raise ProviderUnavailable(f"OpenRouter unreachable after {attempt} attempts: {e}",
+                                              provider="openrouter", attempts=attempt) from e
             else:
-                code = (resp.get("error") or {}).get("code") if isinstance(resp.get("error"), dict) else None
-                if code not in self.TRANSIENT or pause is None:
+                err = resp.get("error") if isinstance(resp.get("error"), dict) else {}
+                code = err.get("code")
+                if code == 402 and _credit_message(str(err.get("message"))):  # unmistakably credit: no retry
+                    raise self._gave_up(402, attempt, str(err.get("message")))
+                if code not in self.TRANSIENT:
                     return resp
-            _time.sleep(pause)
+                if pause is None:
+                    raise self._gave_up(code, attempt, str(err.get("message")))
+            _time.sleep(wait)
         raise AssertionError("unreachable")
+
+    @staticmethod
+    def _gave_up(code: int, attempts: int, detail: str) -> RuntimeError:
+        if code == 402:
+            return ProviderCreditExhausted(f"OpenRouter: credit exhausted (HTTP 402 after {attempts} attempts): "
+                                           f"{detail[:200]}")
+        return ProviderUnavailable(f"OpenRouter HTTP {code} after {attempts} attempts: {detail[:200]}",
+                                   provider="openrouter", status=code, attempts=attempts)
 
     @staticmethod
     def _system(model: str, system: str):
@@ -612,15 +664,15 @@ class CachedLLM:
             return self.inner.structured(**call)
 
         def read():
-            raw = self.store.get_bytes(name, ".json")
-            if raw is None:
-                return None
-            try:
-                out = schema.model_validate_json(raw)
-            except ValidationError:
+            got: list = []
+
+            def valid(raw: bytes) -> bool:  # a torn or rotted entry is discarded and asked again
+                got.append(schema.model_validate_json(raw))
+                return True
+            if self.store.get_bytes(name, ".json", valid=valid) is None:
                 return None
             self.hits += 1
-            return out
+            return got[0]
 
         def make():
             self.misses += 1

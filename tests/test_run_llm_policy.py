@@ -101,8 +101,9 @@ def test_claude_gives_up_after_the_schedule_and_fails_fast_on_permanent_errors(m
     monkeypatch.delenv("STUDIO_LLM_BUDGET_USD", raising=False)
     sent = []
     c = _claude([_status(anthropic.RateLimitError, 429)] * 3, sent)
-    with pytest.raises(anthropic.RateLimitError):
+    with pytest.raises(llm.ProviderUnavailable) as gave_up:  # typed, so a run can say "rerun later"
         c.structured(system="s", prompt="p", schema=Out, agent="x")
+    assert gave_up.value.status == 429 and isinstance(gave_up.value.__cause__, anthropic.RateLimitError)
     assert len(sent) == 1 + len(c.RETRY_PAUSES)
     sent.clear()
     c = _claude([_status(anthropic.BadRequestError, 400)], sent)
