@@ -56,7 +56,7 @@ REJECT = re.compile(
 REJECT_CATEGORY = re.compile(r"\b(flight \d+|accidents?|incidents?|crash|memorial|logos?|people|crews|"
                              r"centers?|arena|in-flight meals|covid|hotels?|inns?|railway|stations?|car parks?|parking)\b", re.I)
 PERSONISH = re.compile(r"\b(portrait|headshot|with [A-Z][a-z]+ [A-Z][a-z]+|family|wedding|selfie)\b"
-                       r"|^(File:)?[A-Z][a-z]+, [A-Z][a-z]+,? and [A-Z][a-z]+")  # "Dowell, Hjalmarsson, and Bolland"
+                       r"|^(File:)?[A-Z][a-z]+(, [A-Z][a-z]+)+,? and [A-Z][a-z]+")  # "Dowell, Hjalmarsson, and Bolland"
 INTERIOR = re.compile(r"\b(interior|inside|courtroom|lobby|corridor|hallway|cabin|lounge|concourse|hall)s?\b", re.I)
 EXTERIOR = re.compile(r"\b(exterior|outside|facade|façade|plaza|skyline|aerial|street view)s?\b", re.I)
 COPY_SUFFIX = re.compile(r"\s*\((\d{1,2})\)(?=\.\w+$)|\s*\(\d{1,2}\)\s*$")
@@ -300,7 +300,7 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     m = REJECT.search(text)
     if m and not re.search(re.escape(m.group(0).split()[-1].lower()), need.brief.lower()):
         return f"subject: {m.group(0).lower()}"
-    if (c.extra or {}).get("mime") in ("image/svg+xml", "image/gif", "image/tiff") and c.provider == "wikimedia":
+    if c.provider == "wikimedia" and (c.extra or {}).get("mime") not in ("image/jpeg", "image/png", "image/webp"):
         return "not a photo file"
     long_side = max(c.width or 0, c.height or 0)
     if long_side and long_side < need.min_px:
@@ -315,6 +315,11 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     if need.era and y and not (need.era[0] - 5 <= y <= need.era[1] + 5):
         return f"wrong era ({y} vs {need.era[0]}-{need.era[1]})"
     seen = " ".join([c.title, c.description[:400], " ".join(c.tags), c.query])
+    names = [e for e in need.entities if not TYPE_TOKEN.fullmatch(e) and e.lower() not in SUBJECTS]
+    has_types = any(TYPE_TOKEN.fullmatch(e) for e in need.entities)  # then the type + organisation checks apply
+    if names and not has_types and not any(re.search(rf"\b{re.escape(w)}", seen, re.I) for e in names for w in e.split()
+                         if len(w) > 3 and w.lower() not in {"airlines", "airport", "international", "courthouse"}):
+        return "names none of the need's entities"
     types = [e for e in need.entities if TYPE_TOKEN.fullmatch(e)]
     if types and not any(re.search(rf"(?<![\d])({re.escape(t)}|{re.escape(t.replace('-', ''))})(?![\d])", seen, re.I)
                          for t in types):
@@ -384,7 +389,9 @@ class RealLibraryStage:
 
     def __init__(self, http, sources: dict, *, workdir: Path, per_category: int = 80, category_budget: int = 6,
                  confirm_top: int = 5, vision=None, sleep=time.sleep, log=print, download_gap: float = 4.0,
-                 retry_wait: float = 620.0, need_seconds: float = 240.0, max_subcats: int = 8):
+                 retry_wait: float = 620.0, need_seconds: float = 240.0, max_subcats: int = 8,
+                 download_passes: int = 2):
+        self.download_passes = download_passes
         self.download_gap, self.retry_wait = download_gap, retry_wait
         self.need_seconds, self.max_subcats = need_seconds, max_subcats
         self.http, self.sources, self.workdir = http, sources, Path(workdir)
@@ -620,12 +627,13 @@ class RealLibraryStage:
             pick.file, pick.size = want, im.size
         return True
 
-    def fetch_all(self, picks: list[Pick], report: StageReport) -> None:
+    def fetch_all(self, picks: list[Pick], report: StageReport, passes: int | None = None) -> None:
         """Download picks one at a time, spaced. upload.wikimedia.org answers a busy shared egress with a
         robot-policy 429 and a 600-second penalty, thumbnails included: the failed ones get one more pass
         after the penalty has run out, instead of failing the episode."""
         todo = list(enumerate(picks, 1))
-        for attempt in range(2):
+        passes = passes or self.download_passes
+        for attempt in range(passes):
             failed = []
             for n, p in todo:
                 if self._have(p, n):
@@ -635,7 +643,7 @@ class RealLibraryStage:
                     self.sleep(self.download_gap if p.candidate.provider == "wikimedia" else 0.5)
                 except (HttpError, OSError) as e:
                     failed.append((n, p, e))
-            if not failed or attempt == 1 or not any("429" in str(e) or "wait" in str(e) for _, _, e in failed):
+            if not failed or attempt == passes - 1 or not any("429" in str(e) or "wait" in str(e) for _, _, e in failed):
                 report.errors += [f"download {p.candidate.key}: {e}" for _, p, e in failed]
                 break
             self.log(f"  {len(failed)} downloads throttled; retrying after {self.retry_wait:.0f}s")
@@ -903,6 +911,8 @@ def main(argv=None) -> None:
     ap.add_argument("--no-pins", action="store_true", help="ignore hand-picked pins (acceptance run)")
     ap.add_argument("--no-download", action="store_true")
     ap.add_argument("--only", nargs="*", help="need ids to run")
+    ap.add_argument("--download-passes", type=int, default=2,
+                    help="passes over throttled downloads, each after Wikimedia's 10-minute penalty")
     ap.add_argument("--vision-budget", type=float, default=0.0,
                     help="USD for OpenRouter vision ranking (default 0: heuristic ranking only)")
     a = ap.parse_args(argv)
@@ -913,7 +923,7 @@ def main(argv=None) -> None:
         needs = [n for n in needs if n.id in a.only]
     vision = OpenRouterVision(a.vision_budget) if a.vision_budget > 0 else None
     stage = RealLibraryStage(http_from_env(), {"wikimedia": WikimediaSource(), "loc": LibraryOfCongressSource()},
-                             workdir=a.out, vision=vision)
+                             workdir=a.out, vision=vision, download_passes=a.download_passes)
     report = stage.run(needs, other, video_id=a.video_id, download=not a.no_download, use_pins=not a.no_pins)
     if vision:
         report.errors.append(f"vision: {vision.calls} calls, ${vision.spent:.4f} of ${vision.budget:.2f}"

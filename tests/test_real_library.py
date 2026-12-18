@@ -479,3 +479,15 @@ def test_rules_from_the_first_acceptance_run():
     inside = rl.Need(id="X", brief="Courtroom interior in the Dirksen Courthouse", entities=["Dirksen"])
     plaza = _cand("Chicago Federal Center, Dirksen Courthouse and plaza")
     assert rl.reject_reason(plaza, inside) == "exterior view for an interior need"
+
+
+def test_rules_from_the_second_acceptance_run():
+    court = rl.Need(id="X-COURTROOM", brief="Courtroom interior in the Dirksen U.S. Courthouse, Chicago",
+                    entities=["Dirksen", "courtroom", "Chicago"])
+    assert rl.reject_reason(_cand("Pike County Courthouse (Arkansas) 009"), court) == "names none of the need's entities"
+    assert rl.reject_reason(_cand("Dirksen courtroom 2006"), court) is None
+    ad = rl.Need(id="X-AD", brief="American Airlines print advertisement", entities=["American Airlines"])
+    assert rl.reject_reason(_cand("Leddy, Brouwer, Stalberg, and Frolik (5441792235)"), ad) == \
+        "people photo for a non-person need"
+    djvu = _cand("United States Reports, Volume 2").model_copy(update={"extra": {"mime": "image/vnd.djvu"}})
+    assert rl.reject_reason(djvu, court) == "not a photo file"
