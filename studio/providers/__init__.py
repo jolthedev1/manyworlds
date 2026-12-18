@@ -19,8 +19,9 @@ from .base import (GeneratedMedia, ImageProvider, MusicProvider, ProviderNotConf
 from .local import EspeakTTS, PlaceholderImageProvider, SynthMusic
 
 
-def image_provider(grade: str = "teal-amber") -> ImageProvider:
-    spec = os.environ.get("STUDIO_IMAGE", "placeholder")
+def image_provider(grade: str = "teal-amber", spec: str | None = None) -> ImageProvider:
+    """The image model STUDIO_IMAGE names (or `spec`, same syntax: the plates stage passes STUDIO_PLATES)."""
+    spec = spec or os.environ.get("STUDIO_IMAGE", "placeholder")
     if spec == "placeholder":
         return PlaceholderImageProvider(grade)
     if spec == "fal:auto":  # v1.3: the style card picks the endpoint per image (hero, bulk, edit ...)

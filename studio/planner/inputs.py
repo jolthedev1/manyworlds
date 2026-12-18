@@ -510,12 +510,22 @@ def video_windows(path: Path, duration: float, *, length: float = 7.0, min_gap: 
 
 def load_manifest(path: Path, *, cache_dir: Path | None = None) -> list[Asset]:
     """A real-picture manifest: the hand/sourcing format (`id`, `shows`, `licence`) or the real_library stage's
-    (`file`, `title`, `license`, `suggested_use`)."""
+    (`file`, `title`, `license`, `suggested_use`). Rows with `kind: plate` are house illustration plates (the plates
+    stage's manifest is sourcing's plus its plates): assets of kind "plate", never photos."""
     root = Path(path).parent
     out = []
     for m in json.loads(Path(path).read_text()):
         f = root / m["file"]
         if not f.exists():
+            continue
+        if m.get("kind") == "plate":  # a house illustration plate the plates stage drew (studio/plates)
+            pid = m.get("id") or f"plate:{f.stem}"
+            out.append(Asset(id=pid if pid.startswith("plate:") else f"plate:{pid}", kind="plate", file=f,
+                             text=" ".join(str(m.get(k) or "") for k in ("shows", "why", "lines")).strip(),
+                             credit=m.get("credit") or "Illustration: Line Item", licence=m.get("license") or "",
+                             width=int((m.get("resolution") or [0, 0])[0] or 0),
+                             height=int((m.get("resolution") or [0, 0])[1] or 0),
+                             meta={**m, "scene": m.get("shows") or ""}))
             continue
         aid = m.get("id") or Path(m["file"]).stem
         is_video = f.suffix.lower() in (".mp4", ".mov", ".webm")

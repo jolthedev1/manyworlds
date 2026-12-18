@@ -54,11 +54,13 @@ class Budget:
         return float(os.environ.get("STUDIO_IMAGE_BUDGET_USD", "0") or 0)
 
     @classmethod
-    def reserve(cls, est: float) -> None:
+    def reserve(cls, est: float, cap: float | None = None) -> None:
+        """`cap`: a caller's own cap (the plates stage's per-run cap) instead of STUDIO_IMAGE_BUDGET_USD."""
         with cls._lock:
-            if cls.spent + est > cls.cap() + 1e-9:
-                raise BudgetExceeded(f"image budget: spent ${cls.spent:.3f} + est ${est:.3f} > cap ${cls.cap():.2f} "
-                                     "(STUDIO_IMAGE_BUDGET_USD)")
+            limit = cls.cap() if cap is None else cap
+            if cls.spent + est > limit + 1e-9:
+                raise BudgetExceeded(f"image budget: spent ${cls.spent:.3f} + est ${est:.3f} > cap ${limit:.2f} "
+                                     + ("(STUDIO_IMAGE_BUDGET_USD)" if cap is None else "(the caller's cap)"))
 
     @classmethod
     def charge(cls, usd: float) -> None:
@@ -84,13 +86,14 @@ def _post(body: dict) -> dict:
 class OpenRouterImageProvider(ImageProvider):
     name = "openrouter"
 
-    def __init__(self, model: str, transport=None):
+    def __init__(self, model: str, transport=None, budget_usd: float | None = None):
         if model not in MODELS:
             raise ProviderNotConfigured(f"openrouter image model {model!r} not on the commercial-use allow-list "
                                         f"({', '.join(MODELS)})")
         self.model = model
         self.transport = transport or _post
         self.est, self.alpha, self.flags = MODELS[model]
+        self.budget_usd = budget_usd  # None: the process-wide STUDIO_IMAGE_BUDGET_USD
 
     def estimate_usd(self, width: int, height: int) -> float:
         return self.est
@@ -98,7 +101,7 @@ class OpenRouterImageProvider(ImageProvider):
     def generate(self, prompt: str, out: Path, *, width: int, height: int, seed: int,
                  negative_prompt: str | None = None, style: str | None = None, transparent: bool = False,
                  references: list[str] | None = None, resolution: str = "2K") -> GeneratedMedia:
-        Budget.reserve(self.est)
+        Budget.reserve(self.est, self.budget_usd)
         body = {"model": self.model, "prompt": prompt + (f"\nAvoid: {negative_prompt}" if negative_prompt else ""),
                 "aspect_ratio": aspect(width, height), "resolution": resolution, "n": 1, "seed": seed,
                 "output_format": "png"}

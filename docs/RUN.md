@@ -42,7 +42,7 @@ renderer/render_segments.mjs   one bundle, many frame ranges of the full composi
 ### The stage DAG
 
 ```
-angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> render -> qc -> package
+angle -> story -> factcheck -> tts -> sourcing -> plates -> diagram -> shots -> plan -> render -> qc -> package
 ```
 
 | stage | today | output contract |
@@ -52,6 +52,7 @@ angle -> story -> factcheck -> tts -> sourcing -> diagram -> shots -> plan -> re
 | factcheck | The v4 engine's in-run gate (the same `studio.factcheck` gate) is accepted for the exact `final.txt` it checked; otherwise `factcheck.run_gate` in a directory keyed by the text. Blockers are **sent back to story** with the claim attached. A `needs` of tts, so every run to package runs it (see "The fact gate" below) | `FactGateOut` (`script` = the locked narration the voice records) |
 | tts | `agents.voice.run_voice` over the locked script (`script_to_directed` / `directed_v4_to_directed` bridge) | `VoiceOut` (vo.wav, words.json) |
 | sourcing | `sourcing.real_library.RealLibraryStage` (needs from `stages.sourcing.needs` / `visuals`) | `SourcingOut` |
+| plates | `plates.stage.run_plates`: house illustration plates for the stretches sourcing left bare (below, "Illustration plates"). A no-op unless `STUDIO_PLATES` is set | `PlatesOut` (a `SourcingOut`: sourcing's manifest and ledger plus the plates) |
 | diagram | `diagrams.draft_story` from the beat sheet (the model writes the story, code the geometry; `draft_spec` is the fallback, `stages.diagram.format: spec` puts it first; both resume from their saved raw drafts; the layout solver runs on what is left), or `stages.diagram.spec` | `DiagramOut` |
 | shots | `planner.stage.run_shots`: the shot planner (docs/SHOT_PLANNER.md); scarcity -> sourcing send-backs | `ShotPlanOut` (`ShotPlan` of `PlannedShot` with `reason` and `alternatives`) |
 | plan | `planner.stage.run_plan`: `planner.plan.realize` (media mounts, cameras, carries, worlds, captions, palette, house motion). Score/mix: VO only so far | `PlanOut` (RenderPlan, public dir, mixed audio) |
@@ -74,6 +75,70 @@ The shot planner's slot is `pipeline.Shots`: it reads story, tts, sourcing and d
 `contracts.ShotPlan` (units with move, component, props, syncs, transition/carry/sequence, camera, asset, `reason`,
 `alternatives`, `costs`). QC issues it owns arrive in `ctx.issues`, and each becomes repair constraints in the
 search (`planner/repair.py`, docs/SHOT_PLANNER.md "QC send-backs"): the finding's shot may not come back unchanged.
+
+### Illustration plates: what fills the film when the archives are empty
+
+Free archives hold almost nothing for most topics. The first fresh run (the 1963 salad oil swindle) found one
+licensed photo for twelve minutes, and the shot planner set 119 of 156 shots as type cards. The `plates` stage
+(`studio/plates/`) supplies designed pictures for those stretches: generic scenes in the house illustration style
+(`styles/lamplight-vector.json`), never a real person, brand, logo, legible document or depiction of the real event.
+
+**Where.** It is a stage of its own, after sourcing and before shots, not more code inside sourcing. It reads
+sourcing's result (which needs got a real picture, which paragraphs are still bare). It is the only step that spends
+on image generation. Its key is its own, so a new style or a raised cap never re-downloads the archives, and a
+`sourcing` send-back (asset scarcity) re-plans the plates around whatever new real pictures came in. Its output is a
+`SourcingOut` whose manifest and ledger are sourcing's plus the plates. `Shots` (a need) and `Package` (a want) read
+it in place of sourcing's (`plates.stage.with_plates`), so a plate is an asset like any other. In the planner it is
+an asset of kind `plate` (`planner/inputs.load_manifest` reads `kind: plate` rows), a candidate for the
+`illustration_plate` move. At package it is a rights-ledger entry, depth layers included.
+
+**What to draw** (`plates/scenes.py`). With the paid path on, one model call (`plates.scenes`, about $0.02-0.10)
+reads the narration paragraph by paragraph and writes one scene per stretch with no real picture. Otherwise the
+free writer uses the pictures the v4 architecture already describes: set pieces' `visual` (the ones sourcing left
+uncovered first), metaphor images, the gags' "Picture:" halves, sequence scenes and the ending image. Both pass
+through `generic()` (real names to roles, quotes and numbers out, the story's period in, "tank" made "storage tank")
+and are refused on the style's `never` list, portraits, logos and anything violent. Each plate's caption carries the
+narration it was drawn for, so the planner places it there.
+
+**How** (`plates/stage.py`). The style's exact prompt recipe and house seed, at most one reference image (two
+defaults carried an airport lounge into a trading pit), the `night` treatment and look report, and the
+originality guard and record in the generated-media collection (`generated_library.py`; `data/generated_library.db`
+for paid plates, the run's `studio.db` for stand-ins). Raw outputs are cached by (provider, prompt, seed,
+reference), so a rerun never pays twice. Outputs: `stages/plates/work/{plates/, manifest.json, ledger_draft.json,
+credits_draft.txt, plates.json, plates_sheet.jpg}`.
+
+**Money: never a hidden paid call.**
+
+| setting | effect |
+|---|---|
+| `STUDIO_PLATES` unset, or `provider: none` | no-op: sourcing's manifest passes through, nothing is written or spent |
+| `STUDIO_PLATES=stub` | local stand-ins (tests, dry runs, measuring the planner). Their ledger entries are `lead` with a review note, so the package's rights check refuses a cut that shows one |
+| `STUDIO_PLATES=openrouter:<model>` (or `comfyui:<workflow>`, `fal:<model>`: the `STUDIO_IMAGE` syntax) | paid, and only with a per-run cap: `STUDIO_PLATES_USD` or `stages.plates.max_usd` > 0. Without one: no plates, nothing spent, a note says why |
+
+The cap becomes the run ledger's cap for stage `plates` (in `status.json`'s budget summary). Every picture and the
+scene call are logged there as `plates.image` / `plates.scenes`, and no call starts that would cross the cap or the
+run's total. A cached picture costs nothing and is not checked. Other overrides: `max_plates` (default one per
+`every_s` = 15 s of narration, at most 60), `scenes` (`auto`: the model writer only on the paid path; `llm` needs a
+cap too; `architecture`), `style`, `references`, `library_db`.
+
+**Measured** on salad_back (offline replay of the shots stage on the run's recorded inputs, labels off; the plates
+are stand-ins at the same scenes, so CLIP's picture score is blind and only the captions match):
+
+| plates in the library | text cards (of 156 shots) | share of runtime |
+|---|---|---|
+| none (today) | 119 (76%) | 76% |
+| 21 (free architecture writer) | 98 (63%) | 63% |
+| 40 (scene writer) | 79 (51%) | 53% |
+| 60 (scene writer) | 60 (38%) | 41% |
+
+Each plate takes the place of about one type card: the planner uses almost every plate once (39 of 40, 59 of 60),
+so the supply sets the share. Live: 8 plates (the style card's image model through OpenRouter, $0.028-0.036 each) cut the
+text cards from 119 to 111. A 12-minute film at the default 48 plates costs about $1.4-1.8 with the scene call.
+
+Open (planner side): with a scarce supply, plates are used on the first line that fits. All 8 live plates landed in
+the first two minutes, though their captions name later paragraphs. The plate candidate does not read the plate's
+`beats`. Each plate is also one unit long: a plate held across two lines of its paragraph would halve the supply
+needed.
 
 ### Packaging first: from a topic to a script that pays its package
 
