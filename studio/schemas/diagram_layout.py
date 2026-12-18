@@ -35,6 +35,7 @@ MIN_KEY_PX = 64        # a key number: a money figure or a percentage
 FILL_MIN = 0.60        # the wide view: the subject's box over the safe area
 MAX_NEW_TEXT = 4       # worded elements that appear (or change words) in one state
 MAX_VISIBLE_TEXT = 7   # worded elements on screen at once
+MIN_GAP_PX = 12        # between a word and any other word, solid shape or line (screen px)
 SAFE = (96.0, 54.0, 1824.0, 1026.0)  # 90% title-safe area of the 1920x1080 frame
 FIT_ZOOM = (0.5, 3.0)
 KEY = re.compile(r"[$€£¥]\s?~?\d|\d\s?%")
@@ -56,6 +57,8 @@ class Word:
     text: str
     px: float          # nominal, in the element's frame (after its own size)
     key: bool = False
+    box: Box | None = None   # world (after groups)
+    backed: bool = False     # drawn on its own opaque shape (only what is drawn above it can hide it)
 
 
 @dataclass
@@ -69,6 +72,11 @@ class Placed:
     faint: bool = False
     content: bool = True      # counts toward the drawing's extent (flows and fallen things do not)
     crop_ok: bool = False
+    order: int = 0            # drawing order (later is on top)
+    shapes: list[Box] = field(default_factory=list)                       # solid parts, world
+    lines: list[tuple[list[tuple[float, float]], float]] = field(default_factory=list)  # (points, half width), world
+    covers: list[str] = field(default_factory=list)
+    covered: bool = False     # an overlay that `covers` it is on stage: its words are hidden
 
 
 def tilt_for(left: float, right: float, mx: float = 20) -> float:
@@ -87,13 +95,40 @@ def text_w(text: str, px: float, font: str = "caps") -> float:
 
 
 def text_box(x: float, y: float, text: str, px: float, font: str = "caps", anchor: str = "middle") -> Box:
+    """A word's box from its baseline: caps have no descenders; serif and display may."""
     w = text_w(text, px, font)
     x0 = x - w / 2 if anchor == "middle" else x - w if anchor == "end" else x
-    return (x0, y - 0.78 * px, x0 + w, y + 0.22 * px)
+    return (x0, y - 0.74 * px, x0 + w, y + (0.06 if font == "caps" else 0.2) * px)
+
+
+GLYPH_H = {"brick": 128, "seat": 72, "card": 124, "coin": 32, "chip": 52, "seal": 100, "lock": 46, "tag": 116, "box": 142,
+           "banknote": 104, "plane": 60, "latch": 50, "dial": 104, "gate": 92, "plate": 54, "key": 60, "doc": 140}
+
+
+def _glyph_words(glyph: str | None, text: str, sub: str) -> list[tuple[str, str, float, float, float, str, bool]]:
+    """(role, text, px, x, y, font, backed) at size 1, origin at the glyph's bottom centre (as drawn)."""
+    T = TXT
+    table = {
+        "brick": [("text", text, T["brick"], 22, -50, "display", True), ("sub", sub, T["brick_sub"], 22, -18, "caps", True)],
+        "tag": [("text", text, T["tag_long"] if len(text) > 9 else T["tag"], 14, -46, "display", True),
+                ("sub", sub, T["tag_sub"], 14, -14, "caps", True)],
+        "card": [("text", text, T["card"], 8, -70, "caps", True), ("sub", sub, T["card_sub"], 8, -28, "serif", True)],
+        "box": [("sub", sub, T["box_sub"], 0, -106, "caps", True), ("text", text, T["box_long"] if len(text) > 6 else T["box"], 0, -36, "display", True)],
+        "banknote": [("text", text, T["banknote"], 0, -42, "display", True)], "chip": [("text", text, T["chip"], 0, -18, "caps", True)],
+        "latch": [("text", text, T["latch"], -59, -14, "serif", True)], "gate": [("text", text, T["gate"], 0, -32, "display", True)],
+        "plate": [("text", text, T["plate"], 0, -17, "caps", True)], "doc": [("text", text, T["doc"], 0, 24, "serif", False)],
+    }
+    return [w for w in table.get(glyph or "", []) if w[1]]
+
+
+def _quad(a, v, b, n: int = 24) -> list[tuple[float, float]]:
+    return [((1 - u) ** 2 * a[0] + 2 * (1 - u) * u * v[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * v[1] + u * u * b[1])
+            for u in (i / n for i in range(n + 1))]
 
 
 def layout(spec, state: str) -> dict[str, Placed]:
-    """Every element on stage in `state`, at rest: world box, words, scale (the renderer's pos() and drawing, at rest)."""
+    """Every element on stage in `state`, at rest: its words (with boxes), solid shapes and lines, in world coordinates
+    (the renderer's pos() and drawing, at rest)."""
     from .diagram import resolve
     vals = resolve(spec, state)
     by = {e.id: e for e in spec.elements}
@@ -147,17 +182,26 @@ def layout(spec, state: str) -> dict[str, Placed]:
         cache[i] = p
         return p
 
+    def ref_pt(r, e) -> tuple[float, float]:
+        """A flow's endpoint (the renderer's refPt)."""
+        if isinstance(r, list):
+            return (r[0], r[1])
+        ref, _, anchor = r.partition(":")
+        if anchor and ref in beams:
+            b, be = beams[ref], by[ref]
+            if anchor == "left":
+                return (b["tipL"][0] + (be.pan_width + 8 if e.from_ == r else -be.pan_width - 8), b["tipL"][1] + be.hang - 14 + b["dropL"])
+            if anchor == "right":
+                return (b["tipR"][0] + be.pan_width + 8, b["tipR"][1] + be.hang - 14 + b["dropR"])
+            return b["tipL"] if anchor == "left_chain" else b["tipR"] if anchor == "right_chain" else b["pivot"]
+        q, t = pos(ref), by[ref]
+        return (q[0], q[1] - GLYPH_H.get(t.glyph or "", 60) * t.size * 0.5) if t.kind == "token" else q
+
     def group_chain(gid: str | None, depth: int = 0) -> list[tuple[float, float, float]]:
         if not gid or depth > 6:
             return []
         g = by[gid]
         return group_chain(g.parent, depth + 1) + [(num(gid, "x"), num(gid, "y"), num(gid, "scale"))]
-
-    def to_world(box: Box, chain: list[tuple[float, float, float]]) -> Box:
-        x0, y0, x1, y1 = box
-        for gx, gy, gs in reversed(chain):  # innermost group first
-            x0, y0, x1, y1 = gx + gs * x0, gy + gs * y0, gx + gs * x1, gy + gs * y1
-        return (x0, y0, x1, y1)
 
     def cut_away(e) -> bool:
         """On a pan (or below the cut on a chain) whose chain is cut: it fell with the pan and is gone."""
@@ -169,26 +213,42 @@ def layout(spec, state: str) -> dict[str, Placed]:
         return bool(e.on) and ref in by and cut_away(by[ref])  # `on` chains never loop (spec_errors)
 
     out: dict[str, Placed] = {}
-    for e in spec.elements:
+    for order, e in enumerate(spec.elements):
         if e.kind == "group" or num(e.id, "show") < 0.5 or cut_away(e):
             continue
         v = vals[e.id]
         text, sub, label = str(v["text"]), str(v["sub"]), str(v["label"])
         words: list[Word] = []
-        boxes: list[Box] = []
+        shapes: list[Box] = []
+        lines: list[tuple[list[tuple[float, float]], float]] = []
+        extent: list[Box] = []
         content = True
+
+        def word(role, t, px, x, y, font="caps", anchor="middle", key=None, backed=False):
+            if t and t.strip():
+                b = text_box(x, y, t, px, font, anchor)
+                words.append(Word(role, t, px, bool(KEY.search(t)) if key is None else key, b, backed))
+                extent.append(b)
+
         if e.kind == "beam":
             b = beams[e.id]
             x, y = b["pivot"]
-            boxes.append((x - e.length - 20, y - (156 if e.base else 30), x + e.length + 20, y + 30))
-            for side, tip in (("L", b["tipL"]), ("R", b["tipR"])):
-                if b["drop" + side] < 600:
-                    boxes.append((tip[0] - e.pan_width - 12, tip[1] - 14, tip[0] + e.pan_width + 12, tip[1] + e.hang + 42 + b["drop" + side]))
+            lines.append(([b["tipL"], b["tipR"]], 10))
+            shapes.append((x - 50, y - 50, x + 50, y + 50))
             if e.base:
-                boxes.append((x - 330, y, x + 330, y + 622))
-            if label:
-                words.append(Word("label", label, TXT["beam_label"]))
-                boxes.append(text_box(x, y - 180, label, TXT["beam_label"]))
+                by_ = y + 550
+                shapes += [(x - 330, by_, x + 330, by_ + 72), (x - 22, y + 30, x + 22, by_), (x - 60, y - 156, x + 60, y - 100)]
+            for side, tip in (("L", b["tipL"]), ("R", b["tipR"])):
+                d = b["drop" + side]
+                if d < 600:
+                    ring = (tip[0], tip[1] + e.chain + d)
+                    lines.append(([tip, ring], 7))
+                    pan_y = tip[1] + e.hang + d
+                    lines += [([ring, (tip[0] - e.pan_width + 8, pan_y)], 5), ([ring, (tip[0] + e.pan_width - 8, pan_y)], 5)]
+                    shapes.append((tip[0] - e.pan_width - 12, pan_y - 4, tip[0] + e.pan_width + 12, pan_y + 42))
+            extent += shapes + [(min(p[0] for ln, _ in lines for p in ln), min(p[1] for ln, _ in lines for p in ln),
+                                 max(p[0] for ln, _ in lines for p in ln), max(p[1] for ln, _ in lines for p in ln))]
+            word("label", label, TXT["beam_label"], x, y - 180)
         elif e.kind == "token":
             x, y = pos(e.id)
             s = e.size * float(v["scale"])
@@ -200,108 +260,96 @@ def layout(spec, state: str) -> dict[str, Placed]:
                 g = (-pw / 2, -56, pw / 2, 2)
             else:
                 g = GLYPH_BOX.get(e.glyph or "", (-20, -40, 20, 0))
-            boxes.append((x + g[0] * s, y + g[1] * s, x + g[2] * s, y + g[3] * s))
-            for role, t, px in _glyph_words(e.glyph, text, sub):
-                words.append(Word(role, t, px * s, key=role == "text" and bool(KEY.search(t))))
-            if label:
-                lp = (e.font_size or TXT["token_label"]) * s
-                words.append(Word("label", label, lp))
-                boxes.append(text_box(x, y + (44 + 0.4 * (e.font_size or TXT["token_label"])) * s, label, lp))
+            shapes.append((x + g[0] * s, y + g[1] * s, x + g[2] * s, y + g[3] * s))
+            extent += shapes
+            for role, t, px, ox, oy, font, backed in _glyph_words(e.glyph, text, sub):
+                word(role, t, px * s, x + ox * s, y + oy * s, font, key=role == "text" and bool(KEY.search(t)), backed=backed)
+            f = e.font_size or TXT["token_label"]
+            word("label", label, f * s, x, y + (44 + 0.4 * f) * s, key=False)
             if num(e.id, "fall") > 0.02:
                 content = False
         elif e.kind == "container":
             x, y = pos(e.id)
             w, h = e.w or 230, e.h or 270
-            boxes.append((x - w / 2 - 10, y - h, x + w / 2 + 10, y))
-            if label:
-                lp = e.font_size or TXT["container_label"]
-                words.append(Word("label", label, lp))
-                boxes.append(text_box(x, y + 46, label, lp))
+            shapes.append((x - w / 2 - 10, y - h, x + w / 2 + 10, y))
+            extent += shapes
+            word("label", label, e.font_size or TXT["container_label"], x, y + 46, key=False)
         elif e.kind in ("flow", "arrow"):
             content = False
+            a, bpt = ref_pt(e.from_, e), ref_pt(e.to, e)
+            via = tuple(e.via) if e.via else ((a[0] + bpt[0]) / 2, max(a[1], bpt[1]) + 30)
+            pts = _quad(a, via, bpt)
+            style = e.style or ("arrow" if e.kind == "arrow" else "pipe")
+            wv = float(v["width"])
+            half = {"pipe": (22 * wv + 14) / 2, "dots": 4, "arrow": max(4 * wv, 13 if e.glyph else 0)}.get(
+                style, 40 * (e.size or 0.56) / 0.56 * 0.56)
+            lines.append((pts, half))
+            if style == "glyphs" and float(v["rate"]) >= 1.5:
+                for ldy in (-62, 58)[: 1 if float(v["rate"]) < 2.5 else 2]:
+                    lines.append((_quad(a, (via[0], via[1] + 0.6 * ldy), (bpt[0], bpt[1] + ldy)), half))
+            extent.append(_union([(p[0], p[1], p[0], p[1]) for p in pts]))
             if label:
-                words.append(Word("label", label, e.font_size or TXT["flow_label"]))
-            boxes.append(_flow_box(spec, e, pos, beams, by))
+                mid = pts[len(pts) // 2]
+                word("label", label, e.font_size or TXT["flow_label"], mid[0] + e.dx, mid[1] - 22 * wv - 26 + e.dy, key=False)
         elif e.kind == "counter":
             x, y = pos(e.id)
             size = (e.font_size or TXT["counter"]) * float(v["scale"])
             main = text or f"{e.prefix}{float(v['value']):,.{e.decimals}f}{e.suffix}"
-            words.append(Word("text", main, size, key=bool(KEY.search(main))))
-            boxes.append(text_box(x, y, main, size, e.font if e.font != "caps" else "display", e.anchor))
+            word("text", main, size, x, y, e.font if e.font != "caps" else "display", e.anchor)
             lp = max(TXT["counter_label"], size * 0.3)
-            if label:
-                words.append(Word("label", label, lp))
-                boxes.append(text_box(x, y + size * 0.42 + 14, label, lp, "caps", e.anchor))
-            if sub:
-                words.append(Word("sub", sub, TXT["counter_sub"]))
-                boxes.append(text_box(x, y + size * 0.42 + 22 + lp, sub, TXT["counter_sub"], "caps", e.anchor))
+            word("label", label, lp, x, y + size * 0.42 + 14, "caps", e.anchor, key=False)
+            word("sub", sub, TXT["counter_sub"], x, y + size * 0.42 + 22 + lp, "caps", e.anchor, key=False)
         elif e.kind == "label":
             x, y = pos(e.id)
-            px = (e.font_size or TXT["label"]) * float(v["scale"])
-            words.append(Word("text", text, px, key=bool(KEY.search(text))))
-            boxes.append(text_box(x, y, text, px, e.font, e.anchor))
+            word("text", text, (e.font_size or TXT["label"]) * float(v["scale"]), x, y, e.font, e.anchor)
         elif e.kind == "gauge":
             x, y = pos(e.id)
             r = 100 * e.size
-            boxes.append((x - r - 4, y - r - 4, x + r + 4, y + r + 4))
-            if label:
-                words.append(Word("label", label, TXT["gauge_label"] * e.size))
-            words.append(Word("text", f"{e.prefix}{int(round(float(v['value'])))}{e.suffix}", TXT["gauge_value"] * e.size, key=True))
+            shapes.append((x - r - 4, y - r - 4, x + r + 4, y + r + 4))
+            extent += shapes
+            word("label", label, TXT["gauge_label"] * e.size, x, y - r * 0.36, key=False, backed=True)
+            word("text", f"{e.prefix}{int(round(float(v['value'])))}{e.suffix}", TXT["gauge_value"] * e.size, x, y + r * 0.72,
+                 "display", key=True, backed=True)
         elif e.kind == "stamp":
             x, y = pos(e.id)
             s = e.size
             if e.style == "rect":
                 w = (e.w or max(200, len(text) * 34)) * s
-                boxes.append((x - w / 2 - 12, y - 52 * s, x + w / 2 + 12, y + 52 * s))
-                words.append(Word("text", text, TXT["stamp_rect"] * s))
+                shapes.append((x - w / 2 - 12, y - 52 * s, x + w / 2 + 12, y + 52 * s))
+                word("text", text, TXT["stamp_rect"] * s, x, y + 17 * s, "display", key=False, backed=True)
             else:
                 r = 90 * s
-                boxes.append((x - r, y - r, x + r, y + r))
-                words.append(Word("text", text, (TXT["stamp_round_long"] if len(text) > 7 else TXT["stamp_round"]) * s))
-                if sub:
-                    words.append(Word("sub", sub, TXT["stamp_sub"] * s))
-                    boxes.append(text_box(x, y + 126 * s, sub, TXT["stamp_sub"] * s))
-        words = [w for w in words if w.text.strip()]
+                shapes.append((x - r, y - r, x + r, y + r))
+                word("text", text, (TXT["stamp_round_long"] if len(text) > 7 else TXT["stamp_round"]) * s, x, y + 13 * s, "display",
+                     key=False, backed=True)
+                word("sub", sub, TXT["stamp_sub"] * s, x, y + 126 * s, key=False)
+            extent += shapes
         chain = group_chain(e.parent)
         gs = math.prod(c[2] for c in chain) if chain else 1.0
-        local = _union(boxes) or (0, 0, 0, 0)
+
+        def wb(box: Box) -> Box:
+            x0, y0, x1, y1 = box
+            for gx, gy, g in reversed(chain):  # innermost group first
+                x0, y0, x1, y1 = gx + g * x0, gy + g * y0, gx + g * x1, gy + g * y1
+            return (x0, y0, x1, y1)
+
+        def wp(p: tuple[float, float]) -> tuple[float, float]:
+            return wb((p[0], p[1], p[0], p[1]))[:2]
+
+        local = _union(extent) or (0, 0, 0, 0)
         if local[1] > 1480 or local[3] < -400:  # fallen: gone from the picture
             content = False
-        box = to_world(local, chain)
-        out[e.id] = Placed(e.id, e.kind, box, gs, words, muted=gs < GROUP_TEXT_MIN,
-                           faint=float(v["strength"]) < 0.4, content=content, crop_ok=e.crop_ok)
+        for w in words:
+            w.box = wb(w.box)
+        out[e.id] = Placed(e.id, e.kind, wb(local), gs, words, muted=gs < GROUP_TEXT_MIN,
+                           faint=float(v["strength"]) < 0.4, content=content, crop_ok=e.crop_ok, order=order,
+                           shapes=[wb(b) for b in shapes], lines=[([wp(p) for p in ln], h * gs) for ln, h in lines],
+                           covers=list(e.covers))
+    for p in out.values():  # an overlay on stage hides the words of what it covers
+        for c in p.covers:
+            if c in out:
+                out[c].covered = True
     return out
-
-
-def _glyph_words(glyph: str | None, text: str, sub: str) -> list[tuple[str, str, float]]:
-    T = TXT
-    table = {
-        "brick": [("text", text, T["brick"]), ("sub", sub, T["brick_sub"])],
-        "tag": [("text", text, T["tag_long"] if len(text) > 9 else T["tag"]), ("sub", sub, T["tag_sub"])],
-        "card": [("text", text, T["card"]), ("sub", sub, T["card_sub"])],
-        "box": [("text", text, T["box_long"] if len(text) > 6 else T["box"]), ("sub", sub, T["box_sub"])],
-        "banknote": [("text", text, T["banknote"])], "chip": [("text", text, T["chip"])], "latch": [("text", text, T["latch"])],
-        "gate": [("text", text, T["gate"])], "plate": [("text", text, T["plate"])], "doc": [("text", text, T["doc"])],
-    }
-    return [w for w in table.get(glyph or "", []) if w[1]]
-
-
-def _flow_box(spec, e, pos, beams, by) -> Box:
-    pts = []
-    for r in (e.from_, e.to):
-        if isinstance(r, list):
-            pts.append((r[0], r[1]))
-        elif r and ":" in r:
-            b = beams.get(r.split(":")[0])
-            if b:
-                pts.append(b["tipL"] if r.endswith("left") else b["tipR"])
-        elif r in by:
-            pts.append(pos(r))
-    if e.via:
-        pts.append(tuple(e.via))
-    if not pts:
-        return (0, 0, 0, 0)
-    return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
 
 # ---------------------------------------------------------------- the camera
@@ -334,7 +382,7 @@ def _cut(b: Box, pad: float = 2) -> bool:
 
 
 def _worded(p: Placed) -> bool:
-    return bool(p.words) and not p.muted and not p.faint
+    return bool(p.words) and not p.muted and not p.faint and not p.covered
 
 
 def auto_focus(placed: dict[str, Placed], on: list[str], margin: float = 80, zoom_max: float = 2.2) -> list[float]:
@@ -423,7 +471,7 @@ def layout_errors(spec) -> list[str]:
         z = f[2]
         placed = layout(spec, s.name)
         for p in placed.values():
-            if p.muted or p.faint:
+            if p.muted or p.faint or p.covered:
                 continue
             scr = to_screen(p.box, f)
             if scr[2] < 0 or scr[0] > 1920 or scr[3] < 0 or scr[1] > 1080:
@@ -448,7 +496,81 @@ def layout_errors(spec) -> list[str]:
                 if fill < FILL_MIN:
                     errs.append(f"{s.name}: the drawing fills {fill:.0%} of the safe area (min {FILL_MIN:.0%}); "
                                 f"{'turn fit on' if not spec.fit and name == 'all' else 'lay it out wider/taller (16:9), or bring the side parts in'}")
-    return [m for _, m in sorted(small.values(), key=lambda t: t[1])] + errs
+    return [m for _, m in sorted(small.values(), key=lambda t: t[1])] + errs + collisions(spec)
+
+
+def _gap_box(a: Box, b: Box) -> float:
+    """The gap between two boxes (negative: they overlap)."""
+    return max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3])
+
+
+def _gap_line(box: Box, pts: list[tuple[float, float]], half: float) -> float:
+    """The gap between a box and a thick polyline (sampled densely enough at 24 steps per curve)."""
+    best = 1e9
+    dense = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(x1 - x0, y1 - y0) / 6))
+        dense += [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in range(n)]
+    dense += pts[-1:]
+    for x, y in dense:
+        dx = max(box[0] - x, 0, x - box[2])
+        dy = max(box[1] - y, 0, y - box[3])
+        best = min(best, math.hypot(dx, dy) - half)
+    return best
+
+
+def collisions(spec) -> list[str]:
+    """Hard: a word must keep MIN_GAP_PX (screen) from every other word, solid shape and line. A word drawn on its own
+    opaque shape (a brick's figure) is only hidden by what is drawn above it; a flow's label must also clear its own
+    path. An overlay meant to cover something says `covers: [id]`: the covered element's words are hidden and the pair
+    is not checked. `spec` is compiled."""
+    spec = compile_spec(spec) if spec.fit or any(isinstance(v, dict) for v in spec.foci.values()) else spec
+    found: dict[tuple[str, str, str], str] = {}
+    for s in spec.states:
+        name, f = camera_of(spec, s)
+        z = f[2]
+        placed = layout(spec, s.name)
+        live = [p for p in placed.values() if not p.muted and not p.faint]
+        scr = lambda b: to_screen(b, f)  # noqa: E731
+        for a in live:
+            if a.covered:
+                continue
+            for w in a.words:
+                wbox = scr(w.box)
+                if wbox[2] < 0 or wbox[0] > 1920 or wbox[3] < 0 or wbox[1] > 1080:
+                    continue
+                for b in live:
+                    if b.id == a.id:
+                        if a.kind in ("flow", "arrow"):
+                            for pts, half in b.lines:
+                                g = _gap_line(wbox, [scr((x, y, x, y))[:2] for x, y in pts], half * z)
+                                if g < MIN_GAP_PX:
+                                    found.setdefault((a.id, w.text, b.id), f"{s.name} {a.id}: '{w.text}' sits on its own path; "
+                                                     "move the label off it (dx, dy on a flow move its label)")
+                        continue
+                    if a.id in b.covers or b.id in a.covers:
+                        continue
+                    if w.backed and b.order < a.order:
+                        continue  # behind the opaque shape the word is drawn on
+                    hits = []
+                    for ow in b.words if not b.covered else []:
+                        if (b.order > a.order or not w.backed) and _gap_box(wbox, scr(ow.box)) < MIN_GAP_PX:
+                            hits.append(f"the words '{ow.text}'")
+                    for sh in b.shapes:
+                        if _gap_box(wbox, scr(sh)) < MIN_GAP_PX:
+                            hits.append("its shape")
+                            break
+                    for pts, half in b.lines:
+                        if _gap_line(wbox, [scr((x, y, x, y))[:2] for x, y in pts], half * z) < MIN_GAP_PX:
+                            hits.append("its line")
+                            break
+                    if hits:
+                        key = (a.id, w.text, b.id)
+                        if key in found or any(k[0] == b.id and k[2] == a.id for k in found):
+                            continue
+                        found[key] = (f"{s.name} {a.id}: '{w.text}' collides with {b.id} ({hits[0]}; gap < {MIN_GAP_PX}px); "
+                                      f"move one apart, or if {b.id} is meant to cover it, give {b.id} covers: [\"{a.id}\"]")
+    return list(found.values())
 
 
 def _fix(e, ratio: float) -> str:

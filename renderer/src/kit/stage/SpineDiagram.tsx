@@ -28,6 +28,7 @@ type El = {
   min?: number; max?: number; prefix?: string; suffix?: string; decimals?: number; dotted?: boolean; drop?: boolean;
   swing?: boolean; change?: 'fade' | 'flip' | 'strike' | 'roll'; drift?: boolean; enter?: string; exit?: string;
   weight?: number; value?: number; rate?: number; width?: number; level?: number; scale?: number; strength?: number;
+  covers?: string[];
 };
 type St = {name: string; set?: Record<string, Record<string, number | string>>; focus?: string; focus_at?: number; accent?: string;
   stagger?: number; order?: string[]};
@@ -379,7 +380,8 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
           {spec.elements.filter((e) => e.kind !== 'group').map((e) => {
             const show = val(e.id, 'show');
             if (show <= 0.004 && !(e.kind === 'beam')) return null;
-            const muted = groupS(e.parent) < GROUP_TEXT_MIN;
+            // a miniature drops its words; so does what an overlay on stage `covers` (a stamp on a brick)
+            const muted = groupS(e.parent) < GROUP_TEXT_MIN || spec.elements.some((o) => o.covers?.includes(e.id) && val(o.id, 'show') > 0.5);
             if (muted && (e.kind === 'label' || e.kind === 'counter' || e.kind === 'stamp')) return null;
             return (
               <g key={e.id} transform={groupT(e.parent)} opacity={e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1}>
@@ -902,7 +904,7 @@ const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const draw = easeIO(clamp01(show * 1.2));
   const label = c.txt(e.id, 'label');
   const mid = at(0.5);
-  const lbl = label ? <Text c={c} x={mid.x} y={mid.y - w - 26} t={label} size={e.font_size ?? TXT.flow_label} col={ink} o={draw} /> : null;
+  const lbl = label ? <Text c={c} x={mid.x + (e.dx ?? 0)} y={mid.y - w - 26 + (e.dy ?? 0)} t={label} size={e.font_size ?? TXT.flow_label} col={ink} o={draw} /> : null;
   if (style === 'pipe') {
     const off = c.dirIntegral(e.id);
     const dir = c.val(e.id, 'dir');

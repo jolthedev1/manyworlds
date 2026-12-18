@@ -93,6 +93,8 @@ class DiagramElement(BaseModel):
     scale: float = 1
     strength: float = Field(1, ge=0, le=1, description="opacity at rest (a part drawn faint that nobody looks at)")
     crop_ok: bool = Field(False, description="the frame may cut it (a deliberate bleed); words are never cut otherwise")
+    covers: list[str] = Field(default_factory=list, max_length=6,
+                              description="an overlay meant to cover these elements (a stamp on a brick): their words hide")
 
     @model_validator(mode="after")
     def _kind_fields(self) -> "DiagramElement":
@@ -216,6 +218,9 @@ def spec_errors(spec: DiagramSpec) -> list[str]:
         for r in (e.from_, e.to):
             if r is not None and not _ref_ok(r, idset, beams):
                 errs.append(f"{e.id}: endpoint {r!r} names nothing")
+        bad = [c for c in e.covers if c not in idset or c == e.id]
+        if bad:
+            errs.append(f"{e.id}: covers unknown elements {bad}")
         for s in (e.enter, e.exit):
             if s and s not in names:
                 errs.append(f"{e.id}: state {s} does not exist")

@@ -16,7 +16,7 @@
     {"id": "partner", "kind": "token", "glyph": "banknote", "x": 520, "y": 432, "label": "CHASE"},
     {"id": "plane", "kind": "token", "glyph": "plane", "x": 960, "y": 150},
     {"id": "program", "kind": "container", "x": 960, "y": 610, "h": 350, "label": "MILEAGEPLUS", "level": 0.42},
-    {"id": "airline", "kind": "token", "glyph": "seal", "x": 1640, "y": 450, "label": "UNITED"},
+    {"id": "airline", "kind": "token", "glyph": "seal", "x": 1680, "y": 450, "label": "UNITED"},
     {"id": "box", "kind": "token", "glyph": "box", "x": 960, "y": 920, "size": 1.25, "text": "CAYMAN CO.", "sub": "OWNED BY UNITED", "enter": "S3"},
     {"id": "valuables", "kind": "token", "glyph": "doc", "x": 960, "y": 420, "size": 0.6},
     {"id": "valve", "kind": "stamp", "style": "rect", "x": 712, "y": 300, "text": "DAILY", "w": 190, "enter": "S4"},
@@ -32,7 +32,7 @@
      "set": {"flights_in": {"width": 0.12, "at": 0}, "partner_in": {"width": 0.6, "at": 0.4}, "outlet": {"dir": -1, "at": 0.9, "dur": 1.2},
              "program": {"level": 0.8, "at": 1.4, "dur": 1.4}, "outlet_label": {"at": 0.9}}},
     {"name": "S3", "what": "The vault: what the program owns is lifted into an offshore box.", "accent": "box", "focus": "box", "focus_at": 2.2,
-     "set": {"box": {"at": 0}, "valuables": {"x": 1112, "y": 760, "scale": 0.7, "at": 0.8, "dur": 1.3}}},
+     "set": {"box": {"at": 0}, "valuables": {"x": 1110, "y": 735, "scale": 0.7, "at": 0.8, "dur": 1.3}}},
     {"name": "S4", "what": "The sweep: every day the inflow is diverted through the box to the lenders.", "accent": "valve",
      "set": {"valve": {"at": 0}, "sweep": {"at": 0.4}, "to_lenders": {"at": 0.9}, "lenders": {"at": 1.2}, "partner_in": {"width": 0.3, "at": 0.4}, "card": {"label": "", "at": 0}}}
   ]

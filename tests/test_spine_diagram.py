@@ -114,12 +114,12 @@ def test_fit_fills_the_safe_area_and_flags_an_empty_frame():
 
 
 def test_a_focus_that_cuts_words_is_flagged_and_auto_focus_does_not():
-    els = mini()["elements"] + [{"id": "far", "kind": "label", "x": 1500, "y": 300, "text": "OWED FOR LIFE"}]
-    cut = mini(elements=els, foci={"pan": [1150, 600, 1.8]})
+    els = mini()["elements"] + [{"id": "far", "kind": "label", "x": 1500, "y": 150, "text": "OWED FOR LIFE"}]
+    cut = mini(elements=els, foci={"pan": [1300, 450, 1.8]})
     errs = L.layout_errors(DiagramSpec.model_validate(cut))
     assert any(e.startswith("S3 far:") and "cut by the frame" in e for e in errs), errs
     els_ok = [dict(e, crop_ok=True) if e["id"] == "far" else e for e in els]  # a deliberate bleed
-    assert not [e for e in L.layout_errors(DiagramSpec.model_validate(mini(elements=els_ok, foci={"pan": [1150, 600, 1.8]}))) if "far" in e]
+    assert not [e for e in L.layout_errors(DiagramSpec.model_validate(mini(elements=els_ok, foci={"pan": [1300, 450, 1.8]}))) if "far" in e]
     auto = mini(elements=els, foci={"pan": {"on": ["cash"], "margin": 60}})
     spec = DiagramSpec.model_validate(auto)
     assert not [e for e in L.layout_errors(spec) if "cut" in e]
@@ -326,3 +326,55 @@ def test_chained_scenes_meet_at_the_cut_and_the_beam_tips_by_weight(tmp_path):
     accent[:120] = False
     at_gauge = accent[int(gauge[1]):int(gauge[3]), int(gauge[0]):int(gauge[2])]
     assert at_gauge.sum() > 200, "the gauge (the state's accent) carries the accent colour"
+
+
+def _coll(spec_raw) -> list[str]:
+    return L.collisions(DiagramSpec.model_validate(spec_raw))
+
+
+def test_words_must_not_collide_with_words_shapes_or_lines():
+    base = mini()["elements"]
+    # word on word: two labels on top of each other
+    two = base + [{"id": "a", "kind": "label", "x": 960, "y": 120, "text": "FIRST WORDS"},
+                  {"id": "b", "kind": "label", "x": 990, "y": 130, "text": "SECOND"}]
+    errs = _coll(mini(elements=two))
+    assert any("S1 a: 'FIRST WORDS' collides with b" in e and "move one apart" in e for e in errs), errs
+    # a caption run into the beam's base (a solid shape drawn earlier still clutters a free word)
+    cap = base + [{"id": "cap", "kind": "counter", "x": 960, "y": 860, "font_size": 72, "text": "$47K", "label": "A BANK WOULD CHARGE"}]
+    errs = _coll(mini(elements=cap))
+    assert any(e.startswith("S1 cap:") and "collides with scale" in e for e in errs), errs
+    # a brick's figure is drawn on its own opaque shape: the pan behind it is not a collision
+    assert not [e for e in _coll(mini()) if "cash" in e]
+
+
+def test_an_overlay_must_say_what_it_covers_and_then_its_words_hide():
+    els = mini()["elements"] + [{"id": "money", "kind": "token", "glyph": "brick", "x": 1450, "y": 1000, "size": 1.4, "text": "$250K",
+                                 "sub": "PAID ONCE"},
+                                {"id": "spent", "kind": "stamp", "style": "rect", "on": "money", "dy": -90, "text": "SPENT", "enter": "S2"}]
+    errs = _coll(mini(elements=els))
+    assert any("S2 money:" in e and "collides with spent" in e and 'covers: ["money"]' in e for e in errs), errs
+    fixed = [dict(e, covers=["money"]) if e["id"] == "spent" else e for e in els]
+    spec = DiagramSpec.model_validate(mini(elements=fixed))
+    assert not [e for e in L.collisions(spec) if "money" in e]
+    assert L.layout(spec, "S2")["money"].covered and not L.layout(spec, "S1")["money"].covered  # hidden once the stamp lands
+    assert not [n for n in check_spec(spec) if "money" in n and "S2" in n]
+    with pytest.raises(ValidationError, match="covers unknown"):
+        DiagramSpec.model_validate(mini(elements=[dict(e, covers=["ghost"]) if e["id"] == "spent" else e for e in els]))
+    assert "o.covers?.includes(e.id)" in SRC  # the renderer hides the covered words too
+
+
+def test_a_flow_label_must_clear_its_own_path():
+    arc = {"id": "loop", "kind": "arrow", "from": [1500, 900], "to": [1100, 500], "via": [1500, 500], "label": "MILES"}
+    errs = _coll(mini(elements=mini()["elements"] + [arc]))
+    assert any("loop: 'MILES' sits on its own path" in e for e in errs), errs
+    moved = dict(arc, dx=-160, dy=200)  # dx, dy on a flow move its label
+    assert not [e for e in _coll(mini(elements=mini()["elements"] + [moved])) if "own path" in e]
+    assert "mid.x + (e.dx ?? 0)" in SRC
+
+
+def test_collisions_are_hard_layout_errors():
+    two = mini()["elements"] + [{"id": "a", "kind": "label", "x": 960, "y": 120, "text": "FIRST WORDS"},
+                                {"id": "b", "kind": "label", "x": 990, "y": 130, "text": "SECOND"}]
+    assert any("collides" in e for e in L.layout_errors(DiagramSpec.model_validate(mini(elements=two))))
+    with pytest.raises(ValidationError, match="collides"):
+        validate_props("spine_diagram", {"spec": mini(elements=two), "state": "S1"})

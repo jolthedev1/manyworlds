@@ -222,7 +222,11 @@ shares). It drives:
 - **hard rules** (`layout_errors`; `spine_diagram` props are rejected when one is broken):
   - every word is >= 32 px as rendered (size x group scale x zoom), and money figures and percentages are >= 64 px;
   - no word is cut by the frame at a state's camera (shapes may bleed; mark a deliberate word bleed `crop_ok`);
-  - the wide view's `subject` fills >= 60% of the safe area.
+  - the wide view's `subject` fills >= 60% of the safe area;
+  - no collisions: a word keeps >= 12 px from every other word, solid shape and line (beam, chains, pipes, its
+    own flow path). A word on its own opaque shape (a brick's figure) is only hidden by what is drawn above it. An
+    overlay meant to hide something says `covers: [id]`; the covered element's words then hide, in the renderer and
+    the checker. `dx`/`dy` on a flow move its label.
 - **budgets** (`check_spec`): <= 4 worded elements new per state, and <= 7 on screen at once.
 
 A group drawn below 0.75 drops its members' words: a miniature is read by shape. `compile_spec` gives the renderer
