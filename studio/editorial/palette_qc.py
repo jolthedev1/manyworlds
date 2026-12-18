@@ -68,7 +68,8 @@ def active_faces(plan: dict, tokens: dict | None = None) -> set[str]:
 
 
 STAGE_SCENES = {"hero_number", "portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall",
-                "illustration_plate", "money_pipe", "spine_diagram"}
+                "illustration_plate", "money_pipe", "spine_diagram", "running_ledger", "scale_chart",
+                "unit_grid"}
 
 
 def lint_palette(plan: dict, tokens: dict | None = None) -> list[Finding]:

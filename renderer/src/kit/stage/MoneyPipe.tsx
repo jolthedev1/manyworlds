@@ -24,6 +24,9 @@ export type MoneyPipeProps = {
   accent?: string;
   focus?: Focus;
   from_focus?: Focus;
+  /** explicit cameras [cx, cy, zoom] from the planner's bounds fit (studio/planner/framing.py); override FOCI */
+  cam?: [number, number, number];
+  from_cam?: [number, number, number];
   exits?: boolean;
   hide?: string[];
   reveal?: string[];
@@ -223,9 +226,9 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   // the camera: from_focus (default: where the previous state rested) -> focus (default: this state's rest)
   const focus1 = props.focus ?? STATE_FOCUS[state];
   const focus0 = props.from_focus ?? (props.from_state ? STATE_FOCUS[props.from_state as PipeStateName] : focus1);
-  const [fx0, fy0, fz0] = FOCI[focus0];
-  const [fx1, fy1, fz1] = FOCI[focus1];
-  const moving = focus0 !== focus1;
+  const [fx0, fy0, fz0] = props.from_cam ?? (props.cam && !props.from_focus && !props.from_state ? props.cam : FOCI[focus0]);
+  const [fx1, fy1, fz1] = props.cam ?? FOCI[focus1];
+  const moving = fx0 !== fx1 || fy0 !== fy1 || fz0 !== fz1;
   // a state change moves the camera with the morph; a named from_focus moves it across the whole scene
   const camT = props.from_focus || !moving ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01(p));
   // no scene-local push: chained pipe scenes must meet frame-exact at the cut (the dots and the set keep it alive)

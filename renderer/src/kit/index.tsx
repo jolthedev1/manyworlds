@@ -26,6 +26,7 @@ import {NameWall} from './stage/NameWall';
 import {IllustrationPlate} from './stage/IllustrationPlate';
 import {MoneyPipe} from './stage/MoneyPipe';
 import {SpineDiagram} from './stage/SpineDiagram';
+import {RunningLedger, ScaleChart, UnitGrid} from './stage/NumberMoves';
 import {useTheme} from './theme';
 
 export {ThemeProvider, useTheme} from './theme';
@@ -69,11 +70,16 @@ export const KIT: Record<string, KitComponent> = {
   money_pipe: MoneyPipe,
   // v2.8: any episode's evolving diagram, from a declarative spec
   spine_diagram: SpineDiagram,
+  // v2.9: number moves that fill the frame (a running tally, scale by area, a unit grid)
+  running_ledger: RunningLedger,
+  scale_chart: ScaleChart,
+  unit_grid: UnitGrid,
 };
 
 /** v2.5: Stage components draw their own stage (they never sit on the paper page). */
 export const STAGE_COMPONENTS = new Set([
   'hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate', 'money_pipe', 'spine_diagram',
+  'running_ledger', 'scale_chart', 'unit_grid',
 ]);
 
 const Unknown: React.FC<{name: string}> = ({name}) => {

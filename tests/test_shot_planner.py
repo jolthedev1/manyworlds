@@ -232,3 +232,156 @@ def test_realize_builds_a_valid_render_plan(planned, tmp_path):
 def test_render_plan_migration_adds_callback():
     old = {"schema_version": "1.2", "video_id": "x"}
     assert migrate("render_plan", old)["schema_version"] == "1.3"
+
+
+# ---------------------------------------------------------------- v9.1: framing, clip reuse, number moves, score
+
+def test_pipe_framing_never_cuts_a_node():
+    """Every named focus in every state: the bounds fit keeps its targets in the safe area and cuts no node
+    (a node is wholly in frame or wholly out); punch-ins actually punch in; wide shots use the frame."""
+    from studio.planner.framing import CROP_OK, FOCUS_ON, PIPE_STATE_ADDS, SAFE, cut, pipe_cam, to_screen, union, visible
+    for state in PIPE_STATE_ADDS:
+        if state == "S7":
+            continue
+        for focus in ["all"] + list(FOCUS_ON):
+            for exits in (False, True):
+                props = {"state": state, "focus": focus, "exits": exits}
+                cam = pipe_cam(props)
+                vis = visible(state, exits=exits)
+                assert not cut(cam, [e for e in vis if e not in CROP_OK]), (props, cam)
+                on = [t for t in FOCUS_ON.get(focus, ()) if t in vis and not (focus == "machine" and t == "card")]
+                if on and focus != "all":
+                    sb = to_screen(union(on), cam)
+                    assert sb[0] >= SAFE[0] - 49 and sb[2] <= SAFE[2] + 49 and sb[1] >= SAFE[1] - 49 and sb[3] <= SAFE[3] + 49
+    assert pipe_cam({"state": "S2", "focus": "exits", "exits": True})[2] >= 1.3
+    assert pipe_cam({"state": "S2", "focus": "reservoir"})[2] >= 1.4
+    assert pipe_cam({"state": "S4", "focus": "all"})[2] >= 1.0
+
+
+def test_pipe_cameras_chain_frame_exact(planned, tmp_path):
+    inp, sp, rep = planned
+    rp = realize(sp, tmp_path / "public", dry=True)
+    last = None
+    for b in rp.beats:
+        g = b.graphic or {}
+        if g.get("component") != "money_pipe":
+            continue
+        p = g["props"]
+        if p.get("state") == "S7":
+            last = None
+            continue
+        assert p.get("cam") and len(p["cam"]) == 3
+        if last is not None and p.get("from_cam"):
+            assert list(p["from_cam"]) == list(last)
+        last = p["cam"]
+
+
+def test_same_clip_not_within_a_minute_and_capped(tmp_path):
+    from studio.planner.search import Planner, State
+    from studio.planner.plan import end_candidate
+    inp, units = _units(tmp_path)
+    R = load_rules()
+    _, span = end_candidate(inp, units, R)
+    P = Planner(inp, units, R, beam=2, end_card=span)
+    u = units[20]
+    c = next(c for c in P.static[u.idx] if c.asset and "@" in c.asset)
+    base = c.asset.split("@")[0]
+    near = State(clips=((base, u.start - 30.0),))
+    assert "clip_near" in P._hard(near, c, u)
+    far = State(clips=tuple((base, u.start - 100.0 - 70 * k) for k in range(3)))
+    assert "clip_cap" in P._hard(far, c, u)
+    assert not {"clip_near", "clip_cap"} & set(P._hard(State(), c, u))
+
+
+def test_planned_film_never_repeats_a_clip_within_a_minute(planned):
+    inp, sp, rep = planned
+    seen: dict[str, list[float]] = {}
+    for s in sp.shots:
+        if s.asset and "@" in s.asset:
+            seen.setdefault(s.asset.split("@")[0], []).append(s.start)
+    for base, ts in seen.items():
+        assert all(b - a >= 60 for a, b in zip(ts, ts[1:])), (base, ts)
+
+
+def test_number_moves_from_the_words(tmp_path):
+    inp, units = _units(tmp_path)
+    R = load_rules()
+    M = Matcher(inp, units)
+    cmax: dict = {}
+    for u in units:
+        for f in u.intent.figures:
+            cmax[(u.chapter, f.unit)] = max(cmax.get((u.chapter, f.unit), 0.0), f.magnitude)
+    allc = {u.id: unit_candidates(inp, units, u, M, R, chapter_max=cmax, read_before={}) for u in units}
+    # "one mile in seven" -> a unit grid of 7, one lit on "seven"
+    u = next(u for u in units if "one mile in seven" in u.text.lower())
+    g = next(c for c in allc[u.id] if c.component == "unit_grid")
+    assert g.props["total"] == 7 and g.props["count"] == 1 and g.props["headline"] == "1 in 7" and g.move == "count_unit"
+    # "three airlines ... about twenty six billion" totals the ledger of what was borrowed: entries add up
+    u = next(u for u in units if "twenty six billion" in u.text.lower())
+    led = next(c for c in allc[u.id] if c.component == "running_ledger")
+    assert led.move == "ledger_post" and led.props["total"]["value"] == pytest.approx(25.8, abs=0.3)
+    assert abs(sum(r["value"] for r in led.props["rows"]) - led.props["total"]["value"]) < 0.06
+    # a scale chart only for one kind of quantity (a per-day rate is never set against a stock)
+    for cs in allc.values():
+        for c in cs:
+            if c.component == "scale_chart":
+                a, b = (i["magnitude"] for i in c.props["items"])
+                assert max(a, b) / min(a, b) >= 10
+    from studio.schemas.graphics import validate_props
+    for c in [c for cs in allc.values() for c in cs if c.component in ("unit_grid", "running_ledger", "scale_chart")]:
+        validate_props(c.component, c.props)
+
+
+def test_number_move_schemas_refuse_wrong_sums_and_close_scales():
+    from pydantic import ValidationError
+    from studio.schemas.graphics import validate_props
+    rows = [{"label": "a", "value": 6.8}, {"label": "b", "value": 9}]
+    validate_props("running_ledger", {"rows": rows, "total": {"value": 15.8}})
+    with pytest.raises(ValidationError):
+        validate_props("running_ledger", {"rows": rows, "total": {"value": 26}})
+    with pytest.raises(ValidationError):
+        validate_props("scale_chart", {"items": [{"label": "a", "value": 10}, {"label": "b", "value": 12}]})
+    with pytest.raises(ValidationError):
+        validate_props("unit_grid", {"total": 7, "count": 9, "headline": "9 in 7"})
+
+
+def test_library_generator_serves_cached_takes_only(tmp_path):
+    import numpy as np
+    from studio.score import aio
+    from studio.score.generate import Brief, Take
+    from studio.planner.scoring import LibraryGenerator, sections_for
+    cache = tmp_path / "mc"
+    for k, (mood, secs, prov) in enumerate([("tense", 40.0, "acestep"), ("tense", 20.0, "synth"), ("resolve", 60.0, "acestep")]):
+        d = cache / f"t{k}"
+        d.mkdir(parents=True)
+        aio.write(d / "take.wav", np.zeros((48000, 2)))
+        Take(d / "take.wav", k, prov, "m", Brief(caption="x", seconds=secs, mood=mood), secs).save_sidecar()
+    gen = LibraryGenerator(cache)
+    got = gen.generate(Brief(caption="y", seconds=30.0, mood="tense"), tmp_path / "out", seeds=[0, 1])
+    assert [t.provider for t in got] == ["acestep", "synth"] and all(t.path.exists() for t in got)
+    near = gen.generate(Brief(caption="y", seconds=30.0, mood="triumph"), tmp_path / "o2", seeds=[0])
+    assert near and near[0].brief.mood == "resolve"          # the nearest mood the library has
+    assert gen.generate(Brief(caption="y", seconds=30.0, mood="drive"), tmp_path / "o3", seeds=[0])  # drive -> tense
+    secs = sections_for([], [(0.0, "a"), (60.0, "b"), (120.0, "c"), (180.0, "d")], 240.0)
+    assert secs[0].role == "hook" and secs[-1].role == "coda" and secs[-1].end == 240.0
+
+
+def test_clip_tokenizer_matches_openai(tmp_path):
+    from studio.planner.embed import MODEL_DIR, Tokenizer
+    if not (MODEL_DIR / "vocab.json").exists():
+        pytest.skip("CLIP vocabulary not downloaded")
+    assert Tokenizer(MODEL_DIR).encode("a photo of a cat") == [49406, 320, 1125, 539, 320, 2368, 49407]
+
+
+def test_relevance_calibration_prefers_the_matching_picture():
+    import numpy as np
+    from studio.planner.embed import Relevance
+    rng = np.random.default_rng(0)
+    img = rng.normal(size=(6, 8)).astype(np.float32)
+    img /= np.linalg.norm(img, axis=1, keepdims=True)
+    line = img[2] * 0.3 + rng.normal(size=8).astype(np.float32) * 0.05
+    line /= np.linalg.norm(line)
+    R = Relevance([f"a{i}" for i in range(6)], img * 0.27, img * 0.9, line[None], [f"a{i}" for i in range(6)])
+    scores = [R.score(0, f"a{i}")[2] for i in range(6)]
+    assert int(np.argmax(scores)) == 2 and max(scores) > 0.7 and min(scores) < 0.5
+    assert R.score(0, "a2@12") == R.score(0, "a2")           # a footage window falls back to its clip

@@ -14,7 +14,7 @@ export const chapterAt = <C extends {start_frame: number}>(chapters: C[], frame:
   return cur;
 };
 
-const STAGE_SCENES = new Set(['hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate', 'money_pipe', 'spine_diagram']);
+const STAGE_SCENES = new Set(['hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate', 'money_pipe', 'spine_diagram', 'running_ledger', 'scale_chart', 'unit_grid']);
 
 export const StageChrome: React.FC<{beats: RenderBeat[]}> = ({beats}) => {
   const st = useStage();

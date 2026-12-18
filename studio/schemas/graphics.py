@@ -704,6 +704,9 @@ class MoneyPipeProps(_Props):
         Field(None, description="what the sentence is about (default per state)")
     focus: PipeFocus | None = Field(None, description="where the camera ends (default: the state's rest)")
     from_focus: PipeFocus | None = Field(None, description="where the camera starts (a slow move across the scene)")
+    cam: tuple[float, float, float] | None = Field(None, description="an explicit camera [cx, cy, zoom] in diagram "
+                                                   "units (the planner's bounds fit); overrides the named focus")
+    from_cam: tuple[float, float, float] | None = Field(None, description="the camera the scene opens on")
     exits: bool | None = Field(None, description="show the four exits before S3 (they are always shown from S3)")
     light: list[str] = Field(default_factory=list, max_length=6, description="elements that light in turn, one "
                              "per `reveal` sync (target = index)")
@@ -788,8 +791,90 @@ class SpineDiagramProps(_Props):
         return self
 
 
+# ---------- v2.9 number moves: renderer/src/kit/stage/NumberMoves.tsx ----------
+
+class _Fig(_Props):
+    value: Num
+    prefix: str | None = Field(None, max_length=3)
+    suffix: str | None = Field(None, max_length=3)
+    decimals: int | None = Field(None, ge=0, le=2)
+
+
+class LedgerRow(_Fig):
+    label: str = Field(min_length=1, max_length=40)
+    note: str | None = Field(None, max_length=32)
+
+
+class LedgerTotal(_Fig):
+    label: str | None = Field(None, max_length=24)
+    from_: Num | None = Field(None, alias="from")
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+
+class RunningLedgerProps(_Props):
+    """The episode's tally: earlier entries already on the page, the new one (`new_index`, default the last) writes
+    in on its `land` sync; a `total` re-counts on the same beat (only when the rows add up to it)."""
+    title: str | None = Field(None, max_length=48)
+    kicker: str | None = Field(None, max_length=30)
+    rows: list[LedgerRow] = Field(min_length=2, max_length=5)
+    new_index: int | None = Field(None, ge=0, le=4)
+    total: LedgerTotal | None = None
+    tone: Literal["ink", "accent"] | None = Field(None, description="the ground (a look system sets it per world)")
+    source: str | None = Field(None, max_length=80)
+
+    @model_validator(mode="after")
+    def _total_adds_up(self) -> "RunningLedgerProps":
+        if self.new_index is not None and self.new_index >= len(self.rows):
+            raise ValueError("running_ledger new_index: past the last row")
+        if self.total is not None:
+            s = sum(float(r.value) for r in self.rows)
+            if abs(s - float(self.total.value)) > 0.06 * max(abs(s), 1e-9):
+                raise ValueError(f"running_ledger total {self.total.value} is not the sum of the rows ({s:g})")
+        return self
+
+
+class ScaleItem(_Fig):
+    label: str = Field(min_length=1, max_length=44)
+    magnitude: Num | None = Field(None, description="the size in base units for the area (default: value), when the "
+                                  "items are written in different units ($40M and $28,000)")
+
+
+class ScaleChartProps(_Props):
+    """Magnitudes 10x+ apart as nested area-true squares sharing a corner; each grows in on its `reveal` sync."""
+    title: str | None = Field(None, max_length=48)
+    kicker: str | None = Field(None, max_length=30)
+    items: list[ScaleItem] = Field(min_length=2, max_length=3)
+    tone: Literal["ink", "accent"] | None = Field(None, description="the ground (a look system sets it per world)")
+    source: str | None = Field(None, max_length=80)
+
+    @model_validator(mode="after")
+    def _ratio(self) -> "ScaleChartProps":
+        v = sorted(abs(float(i.magnitude if i.magnitude is not None else i.value)) for i in self.items)
+        if v[0] <= 0 or v[-1] / v[0] < 5:
+            raise ValueError("scale_chart is for magnitudes >= 5x apart (use comparison for close ones)")
+        return self
+
+
+class UnitGridProps(_Props):
+    """'1 in 7' / '86%': `total` tokens, the first `count` lighting on the `land` sync, under a display headline."""
+    total: int = Field(ge=2, le=100)
+    count: int = Field(ge=0, le=100)
+    headline: str = Field(min_length=1, max_length=12)
+    label: str | None = Field(None, max_length=60)
+    kicker: str | None = Field(None, max_length=30)
+    icon: Literal["dot", "square", "mile"] | None = None
+    tone: Literal["ink", "accent"] | None = Field(None, description="the ground (a look system sets it per world)")
+    source: str | None = Field(None, max_length=80)
+
+    @model_validator(mode="after")
+    def _count(self) -> "UnitGridProps":
+        if self.count > self.total:
+            raise ValueError("unit_grid: count > total")
+        return self
+
+
 STAGE_COMPONENTS = ("hero_number", "portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall",
-                    "illustration_plate", "money_pipe", "spine_diagram")
+                    "illustration_plate", "money_pipe", "spine_diagram", "running_ledger", "scale_chart", "unit_grid")
 
 
 class GraphicLayer(str, Enum):
@@ -830,6 +915,10 @@ PROPS: dict[str, tuple[type[_Props], GraphicLayer]] = {
     "money_pipe": (MoneyPipeProps, GraphicLayer.chart),
     # v2.8
     "spine_diagram": (SpineDiagramProps, GraphicLayer.chart),
+    # v2.9
+    "running_ledger": (RunningLedgerProps, GraphicLayer.chart),
+    "scale_chart": (ScaleChartProps, GraphicLayer.chart),
+    "unit_grid": (UnitGridProps, GraphicLayer.chart),
 }
 
 

@@ -102,9 +102,30 @@ def run_plan(ctx) -> PlanOut:
     if fonts.is_dir() and not (pub / "fonts").exists():
         shutil.copytree(fonts, pub / "fonts")
     rp = realize(sp, pub, audio=f"a/{vo.name}")
+    audio = pub / "a" / vo.name
+    ov = ctx.overrides or {}
+    if ov.get("score", True):
+        # the score and the master: cue sheet from this plan, takes from the music library (no generation)
+        from ..editorial.cut_qc import load_words
+        from ..schemas.render_plan import RenderAudio
+        from .scoring import score_plan
+        spec = None
+        if ov.get("score_sections"):
+            spec = json.loads(Path(ov["score_sections"]).read_text())
+        try:
+            res = score_plan(json.loads(rp.model_dump_json()), vo, load_words(ctx.path(tts.words)), ctx.work / "score",
+                             chapters=[(c[0], c[1]) for c in sp.chapters], spec=spec,
+                             style=ov.get("score_style", "noir_ledger"), video_id=sp.video_id, say=ctx.say)
+        except Exception as e:  # noqa: BLE001 (the VO alone still makes a cut; the reason is in the notes)
+            ctx.say(f"score: failed ({type(e).__name__}: {str(e)[:120]}); the VO ships alone")
+            res = None
+        if res and res.get("mix"):
+            shutil.copyfile(res["mix"], pub / "a" / "mix.wav")
+            audio = pub / "a" / "mix.wav"
+            rp.audio = [RenderAudio(src="a/mix.wav")]
     out = ctx.work / "plan.json"
     out.write_text(rp.model_dump_json(indent=1))
-    return PlanOut(render_plan=ctx.artifact(out), public_dir=str(pub), audio=ctx.artifact(pub / "a" / vo.name),
+    return PlanOut(render_plan=ctx.artifact(out), public_dir=str(pub), audio=ctx.artifact(audio),
                    duration_s=sp.duration_s)
 
 

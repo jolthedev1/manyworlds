@@ -44,6 +44,12 @@ SAMPLES = {
                                                                                         "on": "b:left", "weight": 1}],
                                "states": [{"name": "S1"}, {"name": "S2", "set": {"w": {"weight": 2}}}]},
                       "state": "S2", "from_state": "S1", "accent": "w"},
+    "running_ledger": {"title": "Borrowed against miles", "rows": [{"label": "United", "value": 6.8, "prefix": "$", "suffix": "B"},
+                                                                  {"label": "Delta", "value": 9, "prefix": "$", "suffix": "B"}],
+                       "total": {"label": "So far", "value": 15.8, "prefix": "$", "suffix": "B", "from": 6.8}},
+    "scale_chart": {"items": [{"label": "the program's valuation", "value": 22, "prefix": "$", "suffix": "B"},
+                              {"label": "a day of cash burn", "value": 0.04, "prefix": "$", "suffix": "B", "decimals": 2}]},
+    "unit_grid": {"total": 7, "count": 1, "headline": "1 in 7", "label": "miles never spent"},
 }
 
 

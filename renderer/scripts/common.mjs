@@ -21,6 +21,8 @@ export const KIT_COMPONENTS = [
   // v2.7
   'money_pipe',
   'spine_diagram',
+  // v2.9 number moves
+  'running_ledger', 'scale_chart', 'unit_grid',
 ];
 
 const SYNC_EVENTS = ['land', 'highlight', 'reveal', 'hit'];

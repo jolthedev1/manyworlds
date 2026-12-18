@@ -81,7 +81,8 @@ def _why_not(bad: str) -> str:
             "back_to_back": "same component as the shot before", "text_repeat": "repeats on-screen text",
             "figure_repeat": "this figure was just on screen", "real_gap": "would leave > 45 s without a real picture",
             "footage_gap": "would leave > 90 s without footage", "window": "breaks a 60 s / 2 min variety window",
-            "reserve": "spends a real picture the last act needs", "banned": "banned by the lint repair"}.get(bad, bad)
+            "reserve": "spends a real picture the last act needs", "banned": "banned by the lint repair",
+            "clip_near": "the same clip < 60 s ago (another offset)", "clip_cap": "this clip has carried its share of the film"}.get(bad, bad)
 
 
 def _alternatives(P: Planner, st: State, u: Unit, chosen: Cand, n: int = 2) -> list[dict]:
@@ -152,7 +153,8 @@ def _media_files(inp: Inputs, shots: list[PlannedShot]) -> None:
 
 
 def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair_rounds: int = 3, llm=None,
-               public_dir: Path | None = None, say=print) -> tuple[ShotPlan, dict]:
+               public_dir: Path | None = None, embed: bool = True,
+               say=print) -> tuple[ShotPlan, dict]:
     """The whole planner: units, intents (+ the optional model pass), candidates, beam search, the lint repair
     loop. Returns the ShotPlan and a report (rounds, relaxations, lint counts, spend)."""
     R = rules or load_rules()
@@ -163,11 +165,16 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
         from .llm import label_units
         spend = label_units(inp, units, llm, say=say)
     ec, span = end_candidate(inp, units, R)
+    relevance = None
+    if embed:
+        from .embed import Relevance
+        relevance = Relevance.load(inp, units, say=say)
+        say("picture relevance: " + ("CLIP (picture + caption), tags as a prior" if relevance else "tags only"))
     banned: set = set()
     rounds = []
     best = None
     for rnd in range(repair_rounds + 1):
-        P = Planner(inp, units, R, beam=beam, end_card=span, banned=banned)
+        P = Planner(inp, units, R, beam=beam, end_card=span, banned=banned, relevance=relevance)
         P.end_cand = ec
         final = P.run()
         shots = _shots_of(P, final, units, (ec, span))
@@ -196,7 +203,8 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
     sp, final, n_major, found, stats = best
     sp.stats.update({"rounds": rounds, "lint": {"major": n_major, "by_check": _count(found)},
                      "family_share": stats.get("family_share"), "designed_camera_share":
-                         stats.get("designed_camera_share"), "llm_usd": round(spend, 4)})
+                         stats.get("designed_camera_share"), "llm_usd": round(spend, 4),
+                     "picture_relevance": "clip" if relevance is not None else "tags"})
     return sp, {"rounds": rounds, "relaxed": list(final.relaxed), "spend": spend, "findings": found, "stats": stats}
 
 
@@ -276,6 +284,7 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
     beats = []
     off_spans = []
     chapter_starts = {round(c[0], 3) for c in sp.chapters[1:]}
+    last_pipe_cam = None
     for i, s in enumerate(sp.shots):
         start = f(s.start)
         dur = max(1, f(s.end) - start)
@@ -318,6 +327,21 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
                          page_rects=m.get("page_rects"))
             if th:
                 props["thumb_src"], props["thumb_mark"] = th
+        if comp == "money_pipe":
+            # the camera from the drawing's bounds (framing.py): no node cut at the frame edge, wide shots filled;
+            # a chained scene opens exactly where the last pipe scene closed
+            from .framing import pipe_cam
+            c1 = pipe_cam(props)
+            if c1 is not None:
+                props["cam"] = list(c1)
+                c0 = last_pipe_cam if (props.get("from_state") or props.get("from_focus")) else None
+                if c0 is None and props.get("from_focus"):
+                    c0 = pipe_cam(props, focus_key="from_focus")
+                if c0 is not None:
+                    props["from_cam"] = list(c0)
+                last_pipe_cam = c1
+            else:
+                last_pipe_cam = None
         props = validate_props(comp, props)
         style = (s.camera or {}).get("style")
         if style == "push" and comp not in ("money_pipe", "spine_diagram"):

@@ -84,6 +84,46 @@ outputs) or from a script-lab directory (`inputs.load_lab_episode`):
      graphics.
    - **Finishing:** captions; one palette (`unify_palette`); house motion.
 
+## v9.1: relevance by meaning, framing by bounds, number moves, the score
+
+- **Picture relevance by embedding** (`embed.py`). A local CLIP ViT-B/32 (open weights, int8 ONNX, CPU, pinned
+  revision of `Xenova/clip-vit-base-patch32`, fetched once into `data/models/clip-vit-b32`) embeds every library
+  picture (photos and plates from their files, footage from one frame per usable window) and every line. The score
+  for a (line, picture) pair is 0.75 x picture + 0.25 x caption similarity, calibrated per line against the whole
+  library (z-score plus an absolute floor, so nothing gets 0.9 by rank alone). The tag overlap is only a 0.25 prior.
+  Embeddings are cached by content (`studio.cache`, kind `embed`): the ep01 library takes about 10 s cold and under
+  1 s warm. With no model (offline, no weights) the planner falls back to tags and says so in its report.
+- **Literal but wrong.** A real picture with a weak CLIP score on an abstract line, or one that names no real
+  subject, loses 0.18. The coded move (plate, diagram, number) wins unless the real-picture or footage budget needs
+  the picture. Plates are eligible on named lines too when nothing in the library shows the idea (best real
+  CLIP < 0.3).
+- **One clip, many offsets, is one picture.** The same clip cannot return within 60 s (`clip_near`). Each clip is
+  capped at 3 shots per film (`clip_cap`). Both are hard constraints that relax last.
+- **Documents.** A paraphrase at sim >= 0.6 now scores 0.86, so the document is the shot. A captured passage cited by
+  a fact in the line's paragraph is a candidate on the line that shares the most words with it (no highlight sync,
+  because it is not said).
+- **Diagram framing from bounds** (`framing.py`). The Money Pipe's bounds export holds each element's box at rest,
+  mirroring `G` in MoneyPipe.tsx with labels, and which elements each state shows. The fit takes the tightest zoom
+  that keeps the targets in the safe area. No node may be cut: each is wholly in frame or wholly out (connector
+  pipes may be cut). Wide shots fit the machine to the frame. The renderer takes the result as `cam` / `from_cam`,
+  and chained scenes open frame-exact on the previous camera. Spine diagrams already auto-focus through
+  `diagram_layout`.
+- **Number moves** (renderer `kit/stage/NumberMoves.tsx`, schemas in `graphics.py`, families `ledger_post`,
+  `scale_compare`, `count_unit`):
+  - `running_ledger`: the film's tally of money borrowed, raised or lent. When a line says a total and the latest
+    entries add up to it within 4%, the entries are on the page and the total counts up on the word. The schema
+    refuses a total that is not the sum.
+  - `scale_chart`: two figures 10x or more apart, as nested area-true squares. They must be the same kind of
+    quantity: a per-day rate is never set against a stock.
+  - `unit_grid`: "one mile in seven", or "86% of" a whole, as tokens lit on the word.
+
+  All three take `tone` (the ground) and draw in stage tokens, so a look system can set the world.
+- **Score and master in the plan stage** (`scoring.py`). `score_episode` runs with `LibraryGenerator`: takes come
+  from the music cache only, chosen by mood and length, with the nearest mood when one is missing. Nothing is ever
+  generated. The cue sheet comes from the plan, with sections from `score_sections` or from the chapters. Ducking
+  and the master come from `studio/score`. The plan's audio becomes `a/mix.wav`; if the library is empty or the
+  score fails, the VO ships alone and the reason goes in the notes.
+
 ## Guarantees and where they come from
 
 | promise | mechanism |
@@ -135,15 +175,11 @@ for `captures`, `sources`, `plates`, `diagram_model`. Tests: `tests/test_shot_pl
 
 ## Known gaps
 
-- **Picture relevance is stem matching on tags** ("licensed photo of what the line names (united)"). It is good at
-  avoiding repeats and weak at meaning. A CLIP or caption-embedding score per (line, asset) would replace
-  `Matcher` without changing the search.
-- **Missing number grammar.** There is no running ledger (a counter that accumulates across the act), no
-  scale/versus chart for wildly different magnitudes (only a two-bar versus), and no unit grids ("1 in 7 miles").
-  These are the strongest finance-explainer moves, and the planner has no component for them yet.
-- **Diagram punch-ins are rule-chosen** (named element → focus). The ping-pong penalty stops A-B-A, but the
-  punches are often only adequate. They need per-element framing from the diagram spec.
+- **CLIP ViT-B/32 is a small model.** It reads "a United plane" well and "collateral" poorly. Abstract lines now
+  go to coded moves, but a larger model (SigLIP) or a captioner would separate near-misses better.
+- **The Money Pipe bounds are hand-mirrored** from MoneyPipe.tsx. Moving the drawing means updating `PIPE_BOXES`;
+  the long-term answer is to express the pipe as a spine_diagram spec.
+- **Ledger labels** come from model labels or companies named nearby; an unnamed entry gets a figure label.
 - **The footage library is thin** (4 clips on ep01). The planner reuses clip offsets and raises an advisory
   send-back. The footage share sits at 14%.
 - **Rule labels are weak without the model** ("Three airlines three"). The model labels fix most of them.
-- **No score or mix** in the plan stage yet: it ships the VO.

@@ -109,6 +109,10 @@ class GraphicComponent(str, Enum):
     money_pipe = "money_pipe"
     # v2.8: any episode's evolving diagram, from a declarative spec
     spine_diagram = "spine_diagram"
+    # v2.9: number moves (a running tally, magnitudes by area, a unit grid)
+    running_ledger = "running_ledger"
+    scale_chart = "scale_chart"
+    unit_grid = "unit_grid"
 
 
 class Provenance(str, Enum):

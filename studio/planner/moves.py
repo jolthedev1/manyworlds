@@ -74,6 +74,9 @@ class Cand:
     captions_off: tuple[float, float] | None = None
     slot: str | None = None
     ground: str = "stage"
+    # the look system's world (Vault, Desk, Archive, Map Room, Street, Spotlight; studio/look.py when it lands):
+    # None = the component's default ground. Set per candidate by a world pass; the search can score rotation on it.
+    world: str | None = None
     metaphor: bool = False
 
     @property
@@ -93,6 +96,42 @@ def _bag(text: str) -> list[str]:
             and norm(w) not in VAGUE]
 
 
+LEDGER_VERBS = re.compile(r"\b(borrow(?:ed|ing)?|rais(?:ed|ing)|lent|lend|loans?|secured|financ(?:ing|ed)|pledged|"
+                          r"owe[ds]?|debt)\b", re.I)
+RATE = re.compile(r"\b(a|per|every|each)\s+(day|minute|hour|week|month|year|second)\b", re.I)
+TOTAL_WORDS = re.compile(r"\b(total|combined|together|in all|altogether|all told|three airlines|between them)\b", re.I)
+_NUMW = {"one": 1, "a": 1, "an": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+         "nine": 9, "ten": 10, "twelve": 12, "twenty": 20, "hundred": 100, "a hundred": 100}
+ONE_IN_N = re.compile(r"\b(one|a|an|two|three|four|five|\d+)\s+((?:[a-z]+\s+){0,2}?)(in|out of)\s+"
+                      r"(two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|a hundred|\d+)\b", re.I)
+
+
+LENDERS = re.compile(r"goldman|morgan stanley|barclays|citi|jpmorgan|bank", re.I)
+
+
+def _subject(units: list[Unit], v: Unit) -> str | None:
+    """The company a money line is about: an organisation named in the line or the one before it in the paragraph
+    (lenders are the counterparty, not the subject)."""
+    for w in (v, units[v.idx - 1] if v.idx > 0 and units[v.idx - 1].para == v.para else None):
+        if w is None:
+            continue
+        orgs = [e.name for e in w.intent.entities if e.kind == "org" and not LENDERS.search(e.name)]
+        if orgs:
+            return orgs[0]
+    return None
+
+
+def _rate(text: str) -> str:
+    """'day' for "a day", '' for a stock (a per-minute and a per-day figure are not one scale)."""
+    m = RATE.search(text)
+    return m.group(2).lower() if m else ""
+
+
+def _count_word(w: str) -> int | None:
+    w = w.strip().lower()
+    return int(w) if w.isdigit() else _NUMW.get(w)
+
+
 class Matcher:
     """IDF-weighted overlap between a unit's words (and its paragraph's, at half weight) and an asset's text."""
 
@@ -106,6 +145,7 @@ class Matcher:
         for u in units:
             para.setdefault(u.para, []).extend(_bag(u.text))
         self.para = {k: set(v) for k, v in para.items()}
+        self.rel = None   # embed.Relevance, set by the planner when the model is available
 
     def score(self, u: Unit, a: Asset) -> tuple[float, list[str]]:
         own = set(_bag(u.text + " " + " ".join(e.name for e in u.intent.entities)))
@@ -287,7 +327,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     if q is not None:
         ev = ev_of[q.evidence]
         if q.highlight and q.highlight in ev.quote:
-            rel = 0.95 if q.verbatim else (0.62 if q.sim >= 0.5 else 0.42)
+            # a line that reads or closely paraphrases a filing the evidence holds: the document is the shot
+            rel = 0.95 if q.verbatim else (0.86 if q.sim >= 0.6 else 0.62 if q.sim >= 0.5 else 0.42)
             why = (f"reads {ev.label} verbatim (sim {q.sim:.2f}): the highlighter sweeps the spoken words" if q.verbatim
                    else f"paraphrases {ev.label} (sim {q.sim:.2f}): highlight on \"{_clip(q.highlight, 30)}\"")
             text = doc_text(ev, q.highlight)
@@ -298,6 +339,30 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                          media={"type": "thumb", "evidence": ev.id} if (ev.capture or ev.page) else {},
                          captions_off=(q.t0, q.t1) if q.verbatim else None)
                 out.append(c)
+    # the document the paragraph cites: a captured passage whose fact sits in this paragraph, shown on the line
+    # that shares the most with it (the passage, not the narration, is the proof: "counted as a default" over
+    # "Exit, termination or cancellation of the MileagePlus program")
+    if q is None or not q.verbatim:
+        said_w = [(norm(w), t0) for w, t0, _ in inp.words[u.i0:u.i1]]
+        for ev in inp.evidence:
+            if u.para not in ev.paras or not (ev.capture or ev.page) or (q is not None and q.evidence == ev.id):
+                continue
+            want = {norm(w)[:5] for w in re.findall(r"[A-Za-z][\w'-]+", ev.quote) if norm(w) not in STOP and len(norm(w)) > 3}
+            hits = [(w, t) for w, t in said_w if w[:5] in want and w not in STOP]
+            if not want or not hits:
+                continue
+            share = len({w[:5] for w, _ in hits}) / len(want)
+            hl = _clip(ev.quote, 70) if len(ev.quote) <= 70 else next(
+                (x.strip() for x in re.split(r"[,;:…]", ev.quote) if len(x.strip()) > 12), _clip(ev.quote, 70))
+            if hl not in ev.quote:
+                continue
+            text = doc_text(ev, hl)
+            rel = 0.52 + 0.6 * min(0.5, share)
+            props = {"text": text, "highlight": hl, "source": screen_credit(ev.credit), "doc_label": ev.label}
+            out.append(Cand("", "", "graphic", "doc_quote", props, f"ev:{ev.id}", [], rel,   # not said: no word to land on
+                            f"the paragraph cites {ev.label}: the passage itself on screen"
+                            + (f" (shares {', '.join(dict.fromkeys(w for w, _ in hits))})" if hits else ""),
+                            texts=[text], highlight=hl, media={"type": "thumb", "evidence": ev.id}))
     # a page scan: the whole page of a document the line quotes or names, the camera pushing to the passage
     page_ev = None
     if q is not None and ev_of[q.evidence].page:
@@ -383,6 +448,70 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                                 [("land", "left", max(u.start + 0.2, g.t0)), ("land", "right", f.t0)], 0.86,
                                 f"{f.display} lands against {g.display} said {f.t0 - g.t0:.0f}s earlier: two magnitudes, "
                                 "side by side", texts=[props["title"]]))
+        # scale: this figure against one said in the last minute of the chapter that is >= 10x bigger or smaller -
+        # two bars would make the small one a sliver; nested area-true squares make the gap the picture
+        far = [(v, g) for v in units[max(0, u.idx - 14):u.idx] if v.chapter == u.chapter for g in v.intent.figures
+               if is_key_figure(g) and g.unit == f.unit == "$" and f.t0 - g.t0 <= 60 and g.magnitude > 0
+               and not 0.1 < f.magnitude / g.magnitude < 10 and _rate(v.text) == _rate(u.text)]
+        if far:
+            v, g = far[-1]
+            ratio = max(f.magnitude, g.magnitude) / min(f.magnitude, g.magnitude)
+            items = [{"label": _clip(w.intent.labels.get(x.key()) or fig_label(w, x, 4), 44), "value": x.value,
+                      "prefix": x.prefix or None, "suffix": x.suffix or None, "decimals": x.decimals,
+                      "magnitude": x.magnitude} for w, x in ((v, g), (u, f))]
+            props = {"items": [{k: y for k, y in i.items() if y is not None} for i in items],
+                     "kicker": _clip(u.chapter_title, 30)}
+            out.append(Cand("", "", "graphic", "scale_chart", props, None,
+                            [("reveal", "0", u.start + 0.2), ("reveal", "1", f.t0)], 0.84,
+                            f"{f.display} against {g.display} said {f.t0 - g.t0:.0f}s earlier: {ratio:,.0f}x apart, "
+                            "so area-true squares, not bars", texts=[]))
+        # the ledger: the film's tally of money moved (borrowed, raised, lent ...). When the line says a total and the
+        # latest entries add up to it, the entries are on the page and the total counts up on the word; otherwise a
+        # new entry by a named company writes in under the earlier ones
+        if f.unit == "$" and f.scale >= 1e6:
+            led = []
+            for v in units[:u.idx + 1]:
+                near = [w for w in units[max(0, v.idx - 1):v.idx + 2] if w.para == v.para and w.idx <= u.idx]
+                if not any(LEDGER_VERBS.search(w.text) for w in near):
+                    continue   # the money moved in this sentence or the ones either side of it
+                for g in v.intent.figures:
+                    if g.unit == "$" and is_key_figure(g) and 0.05 <= g.magnitude / f.magnitude <= 20 and g.key() != f.key():
+                        led.append((v, g, _subject(units, v)))
+            unit_b = 1e9 if f.magnitude >= 1e9 else 1e6
+            sfx = "B" if unit_b == 1e9 else "M"
+
+            def _row(w, x, who):
+                val = round(x.magnitude / unit_b, 2)
+                return {"label": _clip(who or w.intent.labels.get(x.key()) or fig_label(w, x, 3), 40),
+                        "value": val, "prefix": "$", "suffix": sfx, "decimals": 0 if val == int(val) else 1}
+            fval = round(f.magnitude / unit_b, 2)
+            done = False
+            prev_u = units[u.idx - 1] if u.idx > 0 and units[u.idx - 1].para == u.para else None
+            if TOTAL_WORDS.search(u.text) or (prev_u is not None and TOTAL_WORDS.search(prev_u.text)):
+                for k in range(2, min(5, len(led)) + 1):
+                    tail = led[-k:]
+                    tot = sum(round(x.magnitude / unit_b, 2) for _, x, _ in tail)
+                    if abs(tot - fval) <= 0.04 * fval:
+                        rows = [_row(*r) for r in tail]
+                        props = {"rows": rows, "title": _clip(u.intent.title or u.chapter_title, 48),
+                                 "total": {"label": "Total", "value": round(tot, 2), "prefix": "$", "suffix": sfx,
+                                           "decimals": 0 if round(tot, 2) == int(tot) else 1, "from": rows[0]["value"]},
+                                 "new_index": len(rows) - 1}
+                        out.append(Cand("", "", "graphic", "running_ledger", props, None, [("land", None, f.t0)], 0.92,
+                                        f"the line totals the film's ledger ({' + '.join(r['label'] for r in rows)} = "
+                                        f"{f.display}): the entries on the page, the total counts up on the word",
+                                        texts=[props["title"]], figure=f))
+                        done = True
+                        break
+            who = _subject(units, u)
+            named = [r for r in led if r[2]]
+            if not done and who and LEDGER_VERBS.search(u.text) and len({r[2] for r in named} - {who}) >= 1 \
+                    and f.t0 - u.start <= 1.5:
+                rows = ([_row(*r) for r in named if r[2] != who][-3:] + [_row(u, f, who)])
+                props = {"rows": rows, "title": _clip(u.intent.title or u.chapter_title, 48)}
+                out.append(Cand("", "", "graphic", "running_ledger", props, None, [("land", None, f.t0)], 0.68,
+                                f"{who} joins the film's ledger ({len(rows) - 1} entries before it): the new line "
+                                "writes in on the word", texts=[props["title"]], figure=f))
         # bars: 2-3 percentages of different things in this unit and the next (same paragraph)
         pct = [(u, g) for g in figs if g.unit == "%"]
         nxt = units[u.idx + 1] if u.idx + 1 < len(units) and units[u.idx + 1].para == u.para else None
@@ -419,6 +548,29 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                             f"a count with its noun (\"{f.spoken} {noun.group(1)}\"): the number lands on its word",
                             texts=[], figure=f))
             break
+    # --- proportions: "one mile in seven", "86% of members": a grid of tokens, the counted ones lighting on the word
+    m = ONE_IN_N.search(u.text)
+    if m:
+        k, n = _count_word(m.group(1)), _count_word(m.group(4))
+        if k and n and 2 <= n <= 100 and k < n:
+            t = next((a for w, a, _ in inp.words[u.i0:u.i1] if norm(w) == norm(m.group(4).split()[-1])), u.t0)
+            noun = (m.group(2) or "").strip()
+            rest = " ".join(w for w in u.text[m.end():].split()[:5] if norm(w) not in ("at", "all"))
+            label = _clip(" ".join(x for x in (noun + ("s" if noun and not noun.endswith("s") else ""), rest) if x), 60)
+            props = {"total": n, "count": k, "headline": f"{k} in {n}", "label": label or None,
+                     "kicker": _clip(u.chapter_title, 30), "icon": "dot"}
+            out.append(Cand("", "", "graphic", "unit_grid", {x: y for x, y in props.items() if y is not None}, None,
+                            [("land", None, t)], 0.86,
+                            f"says a proportion (\"{m.group(0).strip()}\"): {n} tokens, {k} lit on the word", texts=[]))
+    for g in it.figures:
+        if g.unit == "%" and 1 <= g.value <= 99 and abs(g.value - round(g.value)) < 1e-6 and \
+                re.search(re.escape(g.spoken.split()[-1]) + r"\s+of\b", u.text.lower()):
+            props = {"total": 100, "count": int(round(g.value)), "headline": g.display, "icon": "square",
+                     "label": _clip(fig_label(u, g, 5), 60), "kicker": _clip(u.chapter_title, 30)}
+            out.append(Cand("", "", "graphic", "unit_grid", props, None, [("land", None, g.t0)], 0.64,
+                            f"{g.display} OF a whole: a hundred squares, {int(round(g.value))} lit on the word", texts=[],
+                            figure=g))
+            break
     # --- a dated event: the timeline so far (said events only, in date order), this one lit on its word
     if it.dates and it.dates[0].t <= u.end - 1.0:
         e = it.dates[0]
@@ -449,7 +601,32 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                         f"names {e.name}; a licensed portrait is in the library", provenance="real", credit=a.credit,
                         media={"type": "photo", "asset": a.id}, texts=[]))
     # --- real pictures and footage
+    # relevance = what CLIP sees in the picture (and its caption) against the line, with the tag overlap as a weak
+    # prior (embed.py). Without the model: tags alone, as before.
     concrete = not (it.quote and it.quote.verbatim) and it.mechanism is None
+    abstract = it.abstraction in ("emotion", "consequence", "time") and not figs and it.quote is None and \
+        it.mechanism is None
+    named_real = any(e.kind in ("person", "org", "place") for e in it.entities)
+    coded_line = abstract or (it.abstraction == "concrete" and not named_real)
+
+    def sem_of(key: str) -> tuple[float, str]:
+        if M.rel is None:
+            return 0.0, ""
+        im, cp, comb = M.rel.score(u.idx, key)
+        sem = max(-1.0, min(1.0, (comb - 0.55) / 0.35))
+        return sem, f"CLIP {comb:.2f} (picture {im:.2f}, caption {cp:.2f})"
+
+    def real_rel(tag: float, sem: float, note: str, base_rel: float, tag_w: float) -> tuple[float, str]:
+        if M.rel is None:
+            return base_rel + tag_w * tag, ""
+        r = 0.30 + 0.45 * sem + 0.25 * tag
+        extra = ""
+        if sem < 0.15 and (abstract or not named_real):
+            # literal-but-wrong: the line is about an idea and this picture shows something else; a coded move
+            # (plate, diagram, number) says it better, unless the real-picture budget needs it
+            r -= 0.18
+            extra = "; a literal picture that does not show the line's idea"
+        return r, f" [{note}{extra}]"
     for a in inp.assets:
         if a.kind not in ("photo", "video"):
             continue
@@ -458,20 +635,22 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if a.kind == "video":
             if not concrete:
                 continue
-            rel = 0.18 + 0.75 * base
             for off, ln in a.windows:
-                if ln < min(u.dur, 8.0) - 0.05 and ln < u.dur:
-                    pass
-                why = (f"real footage of what the line names ({', '.join(hit)})" if hit else
-                       "real moving footage (B-roll under the line): the footage budget")
+                sem, note = sem_of(f"{a.id}@{off:g}")
+                rel, tail = real_rel(base, sem, note, 0.18, 0.75)
+                why = (f"real footage of what the line names ({', '.join(hit)})" if hit and sem >= 0 else
+                       "real footage that matches the line" if sem >= 0.4 else
+                       "real moving footage (B-roll under the line): the footage budget") + tail
                 out.append(Cand("", "", "video", None, {}, f"clip:{a.id}@{off:g}", [], rel, why, provenance="real",
                                 credit=a.credit, media={"type": "clip", "asset": a.id, "offset": off}, camera="none",
                                 designed=False))
             continue
-        if base < 0.06 and not concrete:
+        sem, note = sem_of(a.id)
+        if base < 0.06 and not concrete and sem < 0.3:
             continue
-        rel = 0.15 + 0.8 * base
-        why = f"licensed photo of what the line names ({', '.join(hit)})" if hit else "licensed photo (B-roll)"
+        rel, tail = real_rel(base, sem, note, 0.15, 0.8)
+        why = (f"licensed photo of what the line names ({', '.join(hit)})" if hit and sem >= 0 else
+               "licensed photo that matches the line" if sem >= 0.4 else "licensed photo (B-roll)") + tail
         title = _clip(re.split(r"[,(]| - ", a.meta.get("shows") or a.meta.get("title") or a.id)[0], 30)
         props = {"src": a.id, "style": "print", "side": "right", "title": title,
                  "treatment": "bw" if a.archive else "color"}
@@ -480,30 +659,39 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         out.append(Cand("", "", "graphic", "photo_prop", props, f"photo:{a.id}", [], rel, why, provenance="real",
                         credit=a.credit, media={"type": "photo", "asset": a.id}, texts=[title]))
         past = any(_date_key(x.date)[0] < 1990 for x in it.dates) or bool(PAST_WORDS.search(u.text))
-        if a.archive and (base >= 0.1 or past):
+        if a.archive and (base >= 0.1 or past or sem >= 0.4):
             out.append(Cand("", "", "image", None, {}, f"photo:{a.id}", [], rel + 0.06,
                             why + f": an archive print ({a.year}), paper and grain", provenance="real", credit=a.credit,
                             media={"type": "print", "asset": a.id}))
-        elif a.width >= 1500 and base >= 0.12:
+        elif a.width >= 1500 and (base >= 0.12 or sem >= 0.4):
             out.append(Cand("", "", "image", None, {}, f"photo:{a.id}", [], rel + 0.04, why + ", full-bleed",
                             provenance="real", credit=a.credit, media={"type": "still", "asset": a.id}))
-    # --- plates: abstract lines only; metaphor family first
-    abstract = it.abstraction in ("emotion", "consequence", "time") and not figs and it.quote is None and \
-        it.mechanism is None
-    named_real = any(e.kind in ("person", "org", "place") for e in it.entities)
-    if abstract and not named_real:
+    # --- plates: abstract lines first (metaphor family first); a named line only when no real picture shows its idea
+    best_real = max((sem_of(f"{a.id}@{off:g}" if a.kind == "video" else a.id)[0]
+                     for a in inp.assets if a.kind in ("photo", "video")
+                     for off, _ in (a.windows if a.kind == "video" else [(0, 0)])), default=0.0) if M.rel else 1.0
+    plate_ok = abstract and not named_real or (M.rel is not None and not figs and it.quote is None
+                                               and it.mechanism is None and best_real < 0.3)
+    if plate_ok:
         fam = [w for w in re.findall(r"[a-z]+", (inp.metaphor_family or "").lower()) if len(w) > 3]
         for a in inp.assets:
             if a.kind != "plate":
                 continue
             s, hit = M.score(u, a)
             meta = any(w[:5] in a.text.lower() for w in fam)
-            rel = 0.22 + 0.7 * s + (0.12 if meta else 0)
-            if s < 0.05 and not meta:
-                continue
-            why = (f"an abstract line ({it.abstraction}); the house plate "
-                   f"'{a.id.split(':')[1]}' maps it" + (f" (the {inp.metaphor_family} family)" if meta else "")
-                   + (f": {', '.join(hit)}" if hit else ""))
+            sem, note = sem_of(a.id)
+            if M.rel is None:
+                rel = 0.22 + 0.7 * s + (0.12 if meta else 0)
+                if s < 0.05 and not meta:
+                    continue
+            else:
+                rel = 0.30 + 0.35 * sem + 0.3 * s + (0.1 if meta else 0) - (0.08 if named_real else 0)
+                if sem < -0.2 and s < 0.05 and not meta:
+                    continue
+            why = (f"an abstract line ({it.abstraction}); the house plate " if abstract else
+                   "no real picture shows this line's idea; the house plate ") + \
+                f"'{a.id.split(':')[1]}' maps it" + (f" (the {inp.metaphor_family} family)" if meta else "") + \
+                (f": {', '.join(hit)}" if hit else "") + (f" [{note}]" if note else "")
             out.append(Cand("", "", "graphic", "illustration_plate", {"src": a.id, "push": "in"}, a.id, [], rel, why,
                             provenance="generated", credit=a.credit, media={"type": "plate", "asset": a.id},
                             metaphor=meta))
@@ -678,6 +866,12 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
             for k in ("copies", "copy_notes", "counter"):
                 props.pop(k, None)
     props = {k: v for k, v in props.items() if v not in (None, [], "")}
+    if comp == "money_pipe" and props.get("state") == props.get("from_state") and not (
+            props.get("light") or props.get("reveal") or props.get("counter")):
+        # a re-frame whose two foci resolve to the same camera is a held frame, not a move
+        from studio.planner.framing import pipe_cam
+        if pipe_cam(props) == pipe_cam(props, focus_key="from_focus"):
+            return []
     c = Cand("", "", "graphic", comp, props, None, syncs, rel, why,
              diagram={"state": props.get("state"), "focus": props.get("focus") or props.get("from_focus") or rest,
                       "hidden": tuple(props.get("hide") or ()), "revealed": tuple(props.get("reveal") or ())},

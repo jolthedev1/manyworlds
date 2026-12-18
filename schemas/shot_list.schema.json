@@ -775,7 +775,10 @@
         "name_wall",
         "illustration_plate",
         "money_pipe",
-        "spine_diagram"
+        "spine_diagram",
+        "running_ledger",
+        "scale_chart",
+        "unit_grid"
       ],
       "title": "GraphicComponent",
       "type": "string"

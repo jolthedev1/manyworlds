@@ -54,6 +54,7 @@ class State:
     w60: int = 0
     w120: int = 0
     relaxed: tuple = ()
+    clips: tuple = ()        # (clip asset, start) of every footage window used: one source, many offsets
 
     def sig(self) -> tuple:
         last = tuple(p.cand.move for p in self.picks[-3:])
@@ -84,12 +85,13 @@ def _texts(c: Cand) -> list[str]:
 
 class Planner:
     def __init__(self, inp: Inputs, units: list[Unit], R: dict, *, beam: int = BEAM, end_card: tuple[float, float] | None = None,
-                 banned: set[tuple[int, str]] | None = None, bias: dict | None = None):
+                 banned: set[tuple[int, str]] | None = None, bias: dict | None = None, relevance=None):
         self.inp, self.units, self.R, self.beam = inp, units, R, beam
         self.B = R["budgets"]
         self.banned = banned or set()
         self.bias = bias or {}
         self.M = Matcher(inp, units)
+        self.M.rel = relevance
         self.total = end_card[1] if end_card else units[-1].end
         self.end_card = end_card
         self.W60 = _windows(self.total, self.B["window_s"], self.B["window_step_s"])
@@ -136,6 +138,15 @@ class Planner:
             bad.append("banned")
         if c.asset and c.asset in st.used:
             bad.append("reuse")
+        if c.asset and "@" in c.asset:
+            # the same clip at another offset is still the same picture to a viewer: not within a minute, and only
+            # so many times per film (a thin footage library is a sourcing request, not a loop)
+            base = c.asset.split("@")[0]
+            seen = [t for b, t in st.clips if b == base]
+            if any(u.start - t < self.B.get("clip_reuse_gap_s", 60) for t in seen):
+                bad.append("clip_near")
+            elif len(seen) >= self.B.get("clip_reuse_max", 3):
+                bad.append("clip_cap")
         ok, _ = holds_ok(c, u, self.R)
         if not ok:
             bad.append("hold")
@@ -360,7 +371,8 @@ class Planner:
                      last_field=u.start if c.move == "hero_field" else st.last_field,
                      cards=st.cards | ({u.chapter} if c.move == "text_card" else set()),
                      last_plate=u.start if c.component == "illustration_plate" else st.last_plate,
-                     d=d, texts=texts, w60=i60, w120=i120, relaxed=st.relaxed)
+                     d=d, texts=texts, w60=i60, w120=i120, relaxed=st.relaxed,
+                     clips=st.clips + (((c.asset.split("@")[0], u.start),) if c.asset and "@" in c.asset else ()))
 
     def evaluate(self, st: State, u: Unit) -> list[tuple[Cand, float, str, str]]:
         """Every candidate of `u` after state `st`: (candidate, score, join, why not or '')."""
@@ -445,7 +457,7 @@ class Planner:
     end_cand: Cand | None = None
 
     RELAX_ORDER = ("reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
-                   "back_to_back", "text_cards", "figure_repeat", "hold", "text_repeat", "reuse")
+                   "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "reuse")
 
     def _relax(self, beam: list[State], u: Unit, blocked: dict[str, int]) -> list[State]:
         """Nothing fits: allow the softest blocking constraints (cumulatively, in RELAX_ORDER) for this unit only,

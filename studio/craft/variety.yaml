@@ -33,6 +33,9 @@ components:
   news_card: headline_wall
   money_pipe: diagram_full
   spine_diagram: diagram_full
+  running_ledger: ledger_post
+  scale_chart: scale_compare
+  unit_grid: count_unit
   mechanism: diagram_change
   hero_number: hero_field
   big_number: hero_ink
@@ -107,6 +110,9 @@ holds:
   plate_scene: {cap: 6.0}
   plate_motion: {cap: 8.0}
   chart_versus: {cap: 9.0}
+  ledger_post: {cap: 8.0, entry_sync: true}
+  scale_compare: {cap: 9.0}
+  count_unit: {cap: 7.0, entry_sync: true}
   chart_trend: {cap: 9.0}
   timeline_scrub: {cap: 9.0}
   geo_locator: {cap: 9.0}
