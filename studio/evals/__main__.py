@@ -26,6 +26,7 @@ def run_suite(name: str, a) -> list[Case]:
     if name == "sourcing":
         from .sourcing import run
         return run(recording=a.recording, cases=cases)
+    if name == "ideation": return __import__("studio.evals.ideation", fromlist=["run"]).run(cases=cases)  # noqa: E701
     raise SystemExit(f"unknown suite {name!r} (have {', '.join(SUITES)})")
 
 

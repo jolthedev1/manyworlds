@@ -1,0 +1,1322 @@
+{
+"0634d6f9c7d24c91ec70c8e8": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "Both packages are supported by the research and ad-safe. A has the sharper physical incongruity \u2014 oil on a dipstick in a tank that is 'Mostly water' \u2014 and is concrete and novel as a side-door into the known scandal. But A's package stops at the mechanism: no named person, lender, bank, or sum is visibly at risk. B turns the same story into a concrete loss: $100 million in receipts against about $6 million in oil, with receipt holders/lenders exposed. Its title opens the question rather than closing it, and the number mismatch is fully supported by the research. B wins on stakes without losing much on curiosity or concreteness.",
+"stakes": "B",
+"winner": "B"
+},
+"0730e0a0c230831c891e3c4c": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Both packages are supported by the research and both are advertiser-safe. A's $100 million receipts vs. about $6 million of oil is exactly in the research, and the lenders are exporters and banks. B's dipstick cylinder and water-filled tank are also in the research. B has the sharper physical incongruity and the more novel side-door framing, but it is a mechanism package: nobody concrete is shown losing money. A carries the same mismatch with receipt holders/lenders standing to lose against the shortfall, so it has the stakes B lacks.",
+"stakes": "A",
+"winner": "A"
+},
+"0e32685fce6ffa4861304f91": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "A",
+"reason": "B has the sharper open question: 'How do you sell the same oil twice in one day?' is an incongruity with a withheld mechanism, while A's title states the outcome \u2014 a brokerage lost $18M in a day \u2014 even though it withholds the cause. B is also the fresher side door into the salad-oil story. But A is more concrete and has real stakes: Ira Haupt, a named brokerage, loses the exact research-supported figure $18,193,874 in one day, triggering liquidation and creditor-bank/NYSE involvement. B's package is a mechanism/gag with nobody visibly at risk. A's payoff is fully supported by the research; B's title says 'sell the same oil twice,' while the research supports the same oil being counted twice through inspection-shuffle and borrowing against receipts, not literally sold twice. Both are advertiser-safe. Overall winner: A, because it is fully defensible, concrete, and has stakes; B's stronger curiosity does not outweigh its weak stakes and title wording risk.",
+"stakes": "A",
+"winner": "A"
+},
+"0e365ddc1451b31e178231ff": {
+"concreteness": "tie",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "judge failed: ideation.judge: hit max_tokens (4000 output tokens, 4000 of them reasoning)",
+"stakes": "tie",
+"winner": "tie"
+},
+"11ab0f3a35e003f23d0289ac": {
+"concreteness": "A",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "Both open a real question without answering it: A uses the legal-vs-moral incongruity of Amex's 'morally bound' statement; B uses the withheld 'who lent' mystery. A is more concrete: named company, dated statement, signed letter, circled word, and a specific eventual payment ($57.9m plus up to $30m). B's lenders are real but unnamed in the package, and the vault/oil-bottle image is more metaphorical. Stakes are real in both, but A makes the named party and the price of the decision visible. Neither promises unsupported facts or carries demonetization risk. Overall, A is the package to publish.",
+"stakes": "A",
+"winner": "A"
+},
+"12b1fbb5c22ad40801d6de44": {
+"concreteness": "tie",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "B has a concrete named company and real payout at stake, with its \u201cmorally bound\u201d document supported by the research, while A\u2019s promise to show how regulators found out is not supported and it names no one who loses.",
+"stakes": "B",
+"winner": "B"
+},
+"12d034872e50d667990f2e6d": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "A withholds the cause and the firm behind an odd exact figure and a greasy office prop, while B's title and promise state the oil cause and the wind-down outcome up front, and A's dollar figure and tangible phone-and-puddle image are more concrete than a countdown calendar.",
+"stakes": "tie",
+"winner": "A"
+},
+"135ede871a379c000dcded36": {
+"concreteness": "B",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "B",
+"reason": "A opens a strong question (\u201cwho owned 90%?\u201d) and the 90% figure is in the research, but its promise overreaches by saying it reveals \u201chow regulators found out\u201d \u2014 the research only says regulators discovered the position, not the mechanism. A also has no concrete loser in the title/thumbnail: the stake is market concentration, not a named person or firm at risk. B is fully payable from the research: Ira Haupt liquidated Allied\u2019s soybean-oil futures on Nov. 20, 1963, producing the exact $18,193,874 loss. That gives it a concrete brokerage, an exact number, and real stakes \u2014 a firm facing a one-day collapse and orderly liquidation. Both are novel side doors into the known salad-oil story and both are advertiser-safe. B is the package to publish.",
+"stakes": "B",
+"winner": "B"
+},
+"14ed13697e78627826084c80": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "A",
+"reason": "A is the publishable package. B is more curious and more novel, but its title asks 'Why Did Amex Keep...' while the research only supports how Amex kept the account \u2014 in a new subsidiary capitalized with $100,000. The motive is not in the research, so B's title promises an answer the video cannot pay off. A's $57.9M cash figure and settlement are fully supported, and its stakes are concrete: Amex and creditors are facing a real $57.9M cash payment. A's curiosity is weaker because the thumbnail answers the title, and B's safe/padlock image is more metaphor than document, but A wins on the hard payoff rule and on stakes/concreteness.",
+"stakes": "A",
+"winner": "A"
+},
+"15ac672c3275cf6a8b934be2": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A opens a sharper unanswered tension: American Express said it felt \u201cmorally bound\u201d while the title asks whether it was legally off the hook. That is a side door into a known scandal, with a concrete company, document, and payout. B is clear and supported, but it is the familiar De Angelis/swindler arc, and the thumbnail text \u201cGuilty, 1965\u201d states the legal outcome, closing part of the curiosity gap. Both packages are advertiser-safe and both keep their core promises from the research; A\u2019s \u201csigned letter\u201d is a slight visual liberty, since the research supports a statement rather than the artifact, but not a payoff failure. Overall, A is the stronger package to publish.",
+"stakes": "A",
+"winner": "A"
+},
+"16324ead0bbdaccf0c2beffe": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A takes a fresh, concrete side door into the salad-oil story with an absurd logistics question and supported counting trick, while B is a more conventional man-and-guilty-plea arc with stronger stakes but weaker novelty.",
+"stakes": "B",
+"winner": "A"
+},
+"17d481a1686618bb05ff266e": {
+"concreteness": "A",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Both packages are supportable from the research and neither has demonetization risk. A is the stronger package: its title and thumbnail are built on a specific, research-backed number ($18,193,874), a concrete entity (Ira Haupt/brokerage), and a real loss with creditors and the NYSE behind it. It also takes a side door into the known salad-oil story rather than repeating the standard 'swindle explained' or De Angelis arc. B is accurate and has a clear fraud hook, but its thumbnail is more metaphorical (oil-slick silhouette, empty tank), it withholds the name and any number, and its stakes are mostly the legal outcome of one man rather than money at risk. Curiosity is roughly tied, but A wins on concreteness, stakes, and novelty.",
+"stakes": "A",
+"winner": "A"
+},
+"1a83957da4cfc336f9a68a6a": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "A opens a concrete $100 million-versus-$6 million gap that the research can pay off, while B's thumbnail already gives away the $57.9M answer and closes the curiosity gap.",
+"stakes": "tie",
+"winner": "A"
+},
+"1acbcebee8f37231a2c9d1a9": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B's title and thumbnail turn the double-counting trick into a vivid, absurdly concrete question, while A's 90 percent futures position is supported but more abstract and lacks a named person at risk.",
+"stakes": "tie",
+"winner": "B"
+},
+"1b96d50a3b2d2f9b43f15c4b": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A's title asks a real question \u2014 who lent against oil that wasn't there \u2014 and the thumbnail (vault door, oil bottle as the lock, receipt slipped underneath) makes the fraud picturable in one glance. The victims are named in the promise (exporters and banks), and the research supplies hard stakes: $100 million in receipts against about $6 million of oil, ending in American Express's $57.9 million settlement. The lenders'-side whodunit is a side door into a story YouTube already tells from the swindler's or Buffett's side. B is accurate but soft: 'The Oil Exporter That Lived on Credit' describes the business instead of opening a question, the price tag/IOU image is muddled (a price tag marked with a debt is neither a price nor a receipt), and 'Founded 1953' is a date, not a hook \u2014 no one in the title or thumbnail visibly stands to lose anything. Neither package promises anything the research contradicts, and neither trips a demonetization flag. Both are publishable; A is the one I'd run.",
+"stakes": "A",
+"winner": "A"
+},
+"1f6856d1ceed15910ecf9d44": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "A",
+"reason": "A has a clean, supported mismatch ($100M receipts vs ~$6M oil), concrete losers in the receipt holders/lenders, and does not answer its own question. B is fresher and very concrete, but its title says 'sell the same oil twice' while the research only supports the oil being counted twice and borrowed against; it also has no named party at risk. A is the package to publish.",
+"stakes": "A",
+"winner": "A"
+},
+"21e2e2c63d36a17cc12718fa": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "No package fails payoff or demonetization. A is more concrete and has clearer named stakes: American Express and creditors, with a supported $57.9M cash figure. But A\u2019s thumbnail answers its own title\u2014'What did it cost?' \u2192 '$57.9M cash'\u2014so the curiosity gap is largely closed. B keeps an open question ('Who owned 90 percent?'), and the 90 percent market concentration is a stronger, more novel side door into the salad-oil story. B is the package I would publish.",
+"stakes": "A",
+"winner": "B"
+},
+"23082735ab56db37c55c6db2": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "B wins on curiosity and stakes; A wins novelty; concreteness/payoff/demonetization tie.",
+"stakes": "B",
+"winner": "B"
+},
+"23de987c36f9f4ebb0d01566": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B wins on concreteness and stakes with the exact $18,193,874 single-day loss and a named brokerage at risk, and every figure is supported by the research; A asks a more open question but its victim-side framing is vaguer and less concrete.",
+"stakes": "B",
+"winner": "B"
+},
+"2548070a4ab04129fb3fae39": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A turns the researched 90% soybean-oil futures position into a concrete, novel open question, while B is a precise but more procedural liquidation timeline with stronger stakes only on that one axis.",
+"stakes": "B",
+"winner": "A"
+},
+"2786f1c833f076cde6e5449a": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Package A opens a real withheld-why question about a specific corporate decision (Amex retaining the De Angelis account in a $100,000 subsidiary after selling most of the warehousing business). The $100,000 is in the research, and the incongruity is supported. Package B is concrete too \u2014 oil, IOU, 1953 \u2014 and payoff-safe, but its title is more descriptive than puzzling, and it puts no concrete party at risk in the title/thumbnail. A is the fresher side door into a story YouTube already tells as 'the great salad oil swindle' or 'explained'; B is closer to the standard origin/mechanism framing. Neither has demonetization risk. Publish A.",
+"stakes": "A",
+"winner": "A"
+},
+"2828242b918d4de26eff10d3": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "B",
+"reason": "B's $100 million vs $6 million mismatch is concrete, supported exactly by the research, and makes a stranger ask why receipts for $100m were backed by so little oil. A's victims-side angle is a decent side door, but its title phrase 'oil nobody had counted' is not supported: the research says oil was counted, via dipsticks, and even double-counted by moving it between tanks. That is a payoff problem under the hard rule. B also has clearer stakes through the dollar amounts and no demonetization risk.",
+"stakes": "B",
+"winner": "B"
+},
+"2c055adbe32efbed8d78ed7d": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A opens a concrete incongruity \u2014 a dipstick coming out oily from a tank that is mostly water \u2014 and withholds the mechanism. B states the outcome in its title and thumbnail ($18,193,874 lost in a day), which closes the curiosity gap more than it opens one. A is also more concrete and novel: a specific physical fraud device is a side door into the known salad-oil story, while B's desk-phone-and-puddle image is more generic and its loss headline is closer to a familiar collapse format. B clearly wins stakes because a named brokerage stands to lose a real $18 million. Both are supported by the research \u2014 the cylinder-under-the-access-port detail and the exact Haupt loss both appear \u2014 and neither has demonetization risk. With no hard-rule loss, A wins on curiosity, concreteness and novelty.",
+"stakes": "B",
+"winner": "A"
+},
+"36e3a994e29595da21167cf5": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "...",
+"stakes": "tie",
+"winner": "A"
+},
+"372602f57e54ac116cedfcd4": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A's dipstick-in-water incongruity is concrete and opens a genuine why, while B has stronger real stakes but a stated outcome and generic calendar weaken curiosity; both are supported and ad-safe.",
+"stakes": "B",
+"winner": "A"
+},
+"38308c5e7ddbcc2acc787ebf": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A is the more novel and more open-question package: 'How Do You Sell the Same Oil Twice in One Day?' is a concrete side-door mechanism, and 'Counted twice' does not answer the how. B is more conventional and its thumbnail text partly answers its own title ('What Was Behind $100 Million of Receipts?' / '$6 million of oil'), but it has the thing A lacks: real stakes. B puts $100 million of receipts against about $6 million of oil, with lenders/receipt holders exposed. A is a logistics gag with nobody concretely losing. Both are concrete and both are supported by the research; neither has demonetization risk. Overall I would publish B, because the concrete money at risk and the primary-document image outweigh A's extra novelty.",
+"stakes": "B",
+"winner": "B"
+},
+"38fe8a6e04b716c008b02bb0": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns the scandal into a concrete five-day brokerage wind-down with specific dates and real creditors at risk, while A's credit framing is more abstract and lacks a clear person or firm losing something.",
+"stakes": "B",
+"winner": "B"
+},
+"39ae045a0dc576b443fa7ec1": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "B's $100 million-versus-$6 million mismatch is a withheld-why that opens a sharper question and puts real lenders' money at risk, while A's 'how it was wound down' title states the outcome and reads as a procedural timeline; A is slightly more of a side door into a known story, but B's concrete numbers and stakes outweigh that.",
+"stakes": "B",
+"winner": "B"
+},
+"3b3f2d5eb997347f0ad8dc98": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "B is the stronger curiosity/concreteness package: \u201cWhy Did Amex Keep\u2026\u201d plus the tiny padlock and \u201c$100,000\u201d is a sharp, concrete puzzle. But B has a payoff problem: the title asks a \u201cwhy\u201d \u2014 Amex\u2019s motive \u2014 that the research does not supply, and \u201cthe one account everyone else left\u201d slightly overstates \u201csold most of its warehousing business.\u201d Under the hard rule, that makes B unsafe as written. A is fully supported: Nov 20 liquidation loss, Nov 25 orderly-liquidation agreement, five days, brokerage, oil. A\u2019s stakes are also more concrete because a brokerage and its creditors are being wound down. Novelty is a tie: both are side doors into the known salad-oil story rather than \u201cexplained\u201d or Buffett framings. Both are demonetization-safe. Publish A.",
+"stakes": "A",
+"winner": "A"
+},
+"3c0a12a5851352f28099d429": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A opens a sharper unanswered question from the lenders\u2019 side with a concrete bank-vault/salad-oil/receipt image and a fresher side-door angle, while B is a supported but more familiar De Angelis perpetrator arc whose \u201cGuilty, 1965\u201d thumbnail partly closes the question.",
+"stakes": "B",
+"winner": "A"
+},
+"3dd45030fb2a216acb970977": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B's dipstick/water question creates a stronger open incongruity; A's title states the outcome and repeats the loss figure, narrowing the curiosity gap. A still has a concrete stake (Ira Haupt, creditor banks, NYSE liquidation), while B is mostly a mechanism with no named loser in the package. Both are supported by the research and advertiser-friendly.",
+"stakes": "A",
+"winner": "A"
+},
+"3dd5d0dfed7b1e8dc41e0b02": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A is the stronger publish: its $100,000 subsidiary puzzle is a fresh side door into a known scandal and keeps the why open, while B is a conventional De Angelis arc whose 'Guilty, 1965' thumbnail states the outcome; both are supported and ad-safe.",
+"stakes": "B",
+"winner": "A"
+},
+"40397a7ee1356adf43a6160c": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Package A uses a specific, documented incongruity: American Express saying it felt 'morally bound' while the title raises the legal question. That opens a clear why/legal-vs-moral gap without answering it. It is concrete (Amex, the Nov. 27 statement, the word 'morally'), has real stakes (receipt holders and creditors, eventually $57.9 million plus recoveries), and is a side door into the familiar salad-oil story rather than another 'swindle explained' package. Package B is supported and safe, but its title is more declarative than curious, its stakes are vague, and its credit/IOU framing is closer to a generic business-origin story. A's title question is not fully resolved by the research, but the package promises the statement and eventual payment, both supported; it does not assert an unsupported exoneration or cover-up. Both are demonetization-safe. Publish A.",
+"stakes": "A",
+"winner": "A"
+},
+"40d2ceec39a6da001bf80ceb": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns the same-oil double count into a concrete, novel question a stranger wants answered, while A states the outcome in a familiar con-man arc and has weaker curiosity and novelty despite a clearer human stake.",
+"stakes": "A",
+"winner": "B"
+},
+"4169a194c30a693863cd77f5": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A puts a real sum and a real institution at risk ($57.9M from Amex to creditors) through a fresher legal-versus-moral side door, while B's dipstick trick is vivid but a well-known central detail of the swindle with nobody named at stake in the package.",
+"stakes": "A",
+"winner": "A"
+},
+"456720336050ce26ca35bbd5": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A turns the documented mismatch into an open question: $100 million of receipts against about $6 million of oil, with the lenders still unnamed. The thumbnail makes that gap visual and specific. B states the crime and the outcome in the title/thumbnail \u2014 'oil that wasn't there' plus 'Guilty, 1965' \u2014 so the guilt question is already closed; it reads as a familiar rise-and-fall true-crime arc. Both packages are supported by the research and neither has demonetization risk, but A has the stronger curiosity, concreteness, material stakes and novelty.",
+"stakes": "A",
+"winner": "A"
+},
+"459d220469833819bb093f63": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "B has the sharper immediate visual puzzle \u2014 oil on a dipstick in a water-filled tank is a clean incongruity a stranger can picture \u2014 and it is fully supported by the research. But B is mostly a mechanism: no named loser, no money at risk in the package, and the dipstick-in-water trick is the familiar salad-oil anecdote retellings already use. A is less vivid, but it has a concrete company and number ($100,000), a real entity exposed through an undercapitalized subsidiary, and a more novel side-door into the story: why Amex retained the one account after selling the rest. Payoff and demonetization are clean for both, so A wins narrowly on stakes and novelty.",
+"stakes": "A",
+"winner": "A"
+},
+"462a4857e1171de61e378c31": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "A",
+"reason": "Both are advertiser-safe. A's title and thumbnail create a specific, unresolved numerical incongruity ($100 million receipts vs. $6 million oil) and put real money/lenders at risk. B's lender-side framing is a fresher side door, but its bank-vault metaphor and 'Lent on paper' text are more abstract and less concrete than A's receipt stack and tiny oil bottle. A's numbers and lender claim are fully supported by the research.",
+"stakes": "A",
+"winner": "A"
+},
+"4c40fc907b1baf95de7a1228": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "A's title asks what the fake oil stockpile cost American Express, but the thumbnail already answers the question with '$57.9M cash,' so the curiosity gap is largely closed. B's five-day countdown and oil-soaked calendar leave the why and outcome withheld, so B wins curiosity. A is more concrete: American Express, a fake oil stockpile, a receipt, and a specific $57.9M cash figure versus B's unnamed 'brokerage' and dates. A also has clearer stakes in the package itself: a named company and creditors facing a $57.9M cash settlement. B has real stakes in the promise\u2014Ira Haupt and creditor banks\u2014but the title/thumbnail keep them generic. Novelty is a tie: both are side doors into the known salad-oil story rather than repeating 'explained' or Buffett. Payoff ties: A's $57.9M cash and B's Nov 20-to-25 sequence are both supported by the research. Demonetization ties: neither has violence, shock imagery, all-caps sensationalism, or financial advice. Overall, A is the package to publish because it is more concrete and has clearer named stakes, despite B's stronger curiosity.",
+"stakes": "A",
+"winner": "A"
+},
+"4e4455cf5f46812dab6f232a": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns a familiar swindle into a specific one-day brokerage collapse with a precise, research-backed loss, while A is the more conventional man-and-fraud arc and is less concrete on stakes.",
+"stakes": "B",
+"winner": "B"
+},
+"4e4f61ec82025b1c455dc353": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "",
+"stakes": "A",
+"winner": "A"
+},
+"4e8dc5a11be4d1b54e686fce": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B offers a fresher side-door question about American Express's moral-versus-legal exposure and a concrete eventual payout, while A is a more conventional swindler-arc package whose outcome is already given away by the thumbnail.",
+"stakes": "B",
+"winner": "B"
+},
+"539d4f7de5031fcbe2ff0787": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A's open 'how do you sell the same oil twice in one day' question is a vivid, unresolved incongruity and a fresh side door into a story YouTube already tells, whereas B's title states the outcome like a headline; B wins stakes with the concrete $18,193,874 brokerage loss, but A edges it on curiosity and novelty with both promises fully supported by the research.",
+"stakes": "B",
+"winner": "A"
+},
+"54d17abbf9f01885091d0698": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B's legal-vs-moral question stays open while A's thumbnail answers its title's 'what' with '$6 million of oil', and B's Amex angle is a fresher side door into the familiar swindle.",
+"stakes": "tie",
+"winner": "B"
+},
+"54d2480d7c270cadf300c195": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "A is concrete and has real stakes ($57.9M paid by American Express/creditors), and its facts are supported. But its thumbnail text '$57.9M cash' answers the title's question, closing the curiosity gap; it is also a fairly standard 'what did it cost' retrospective on a known scandal. B opens a sharper, unanswered question ('How do you sell the same oil twice in one day?'), is a side-door into the known salad-oil story via a specific logistics trick (morning inspections moved to afternoon tanks), and the research directly supports the double-counting mechanism. B has weaker explicit stakes, but it wins on curiosity and novelty and remains safe and payable.",
+"stakes": "A",
+"winner": "B"
+},
+"57165637f7410447670938de": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B's question is an incongruity a stranger wants resolved; A is a supported but more procedural liquidation timeline. B's image is a specific absurd object; A's calendar is concrete but generic. A has the only real stakes \u2014 Ira Haupt and its creditors \u2014 while B is a mechanism with nobody visibly at risk. Both are side-door framings into the salad-oil story, but B's double-count hook is fresher than A's countdown wind-down. Both promises are supported by the research and neither has demonetization risk.",
+"stakes": "A",
+"winner": "B"
+},
+"5794a90cbbefa873fcbf5d5a": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A wins because its exact $18,193,874 one-day loss is fully supported, puts a concrete brokerage and real money at stake, and offers a fresher Ira Haupt side door into the salad-oil story than the Amex/Buffett angle, though B has the sharper open legal-moral question.",
+"stakes": "A",
+"winner": "A"
+},
+"5a2ea76dfa4bb579d247deed": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B has clearer stakes\u2014Amex facing $100 million in receipts and eventually paying $57.9 million\u2014and a concrete legal-versus-moral hook, while A\u2019s $100,000 subsidiary detail is intriguing but leaves the risk less defined.",
+"stakes": "B",
+"winner": "B"
+},
+"5afc1ad09f130313cff8f37c": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A opens a legal-versus-moral gap: 'Was Amex Legally Off the Hook' paired with 'Morally bound' makes a stranger ask why a company would volunteer to help satisfy a subsidiary\u2019s liabilities. B states the outcome and process in the title ('How a Brokerage Was Wound Down') and its countdown is concrete but explanatory rather than a withheld why. A is also the fresher side door into the known salad-oil story; B\u2019s five-day wind-down is a more procedural timeline template. Both are supported by the research: A\u2019s statement and eventual $57.9M cash plus up to $30M recoveries are present, and B\u2019s Nov 20 loss and Nov 25 liquidation agreement are present. Neither has demonetization risk. A wins on curiosity and novelty, with equal concreteness and no payoff or safety disqualification.",
+"stakes": "A",
+"winner": "A"
+},
+"5c7aab9b5bbaabe13d86b9e9": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "A uses a concrete, research-backed $100 million versus $6 million mismatch to open a clear question and puts lenders' money at risk, while B is vaguer and less concrete.",
+"stakes": "A",
+"winner": "A"
+},
+"5f8ab826c3d8a2a0797f9971": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B offers a fresher side-door question with a concrete 90 percent market figure, while A retells the familiar swindler arc and partly closes its hook with the 1965 guilty outcome.",
+"stakes": "A",
+"winner": "B"
+},
+"607dea74ab656a52f2bc3b21": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Both packages are supported by the research and ad-safe, so neither loses on hard rules. B is more concrete and takes a fresher side door through credit and paper collateral, but its hook is weak: 'Lived on Credit' is close to ordinary business behavior, and 'Founded 1953' adds no question or tension. A has the stronger stakes because a named-in-promise man faces a guilty plea and the nonexistent-oil collateral implies real losses to receipt holders. A's curiosity is also stronger despite 'Guilty, 1965' closing the legal outcome: 'oil that wasn't there' still opens the how-did-this-work gap. Publish A.",
+"stakes": "A",
+"winner": "A"
+},
+"6172628a1565384b292cef23": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns the swindle into a vivid, concrete incongruity\u2014a dipstick reading oil in a water-filled tank\u2014while A better names the losers, but B's sharper visual question and side-door mechanism make it the stronger package.",
+"stakes": "A",
+"winner": "B"
+},
+"63f2ad83a04c7bf64da1758d": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "A wins because its question and $100M/$6M mismatch create stronger curiosity and clear losses for the receipt holders, while B is concrete and a fresher side door but states the loss outcome in its title and centers a secondary brokerage liquidation; both pass payoff and ad-safety.",
+"stakes": "A",
+"winner": "A"
+},
+"653a0e554ebca3f9bd9b6108": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B wins on a sharper unanswered question and a tangible dipstick/tank image, while A\u2019s stronger stakes do not offset its flatter, outcome-stating title.",
+"stakes": "A",
+"winner": "B"
+},
+"6a0074784e5a16092bdbad60": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A offers a concrete, research-supported $57.9M settlement angle that is a fresher side door into the salad-oil story, while B has stronger curiosity but follows the familiar guilty-swindler arc.",
+"stakes": "A",
+"winner": "A"
+},
+"6a980f64669bd1311f5fb58f": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A opens a real question \u2014 why a dipstick reads oil when the tank is mostly water \u2014 and the thumbnail shows the incongruity without explaining the hidden cylinder. B\u2019s title asks what the fake stockpile cost American Express, but the thumbnail already answers with \u201c$57.9M cash,\u201d closing the curiosity gap. A is more concrete and novel: a physical tank/dipstick/water trick is a side door into the well-worn salad-oil story. B has the clearer stakes \u2014 American Express and creditors with $57.9 million at issue \u2014 but its package is closer to a final-bill template and its number answers the title. Both are supported by the research and neither has demonetization risk. Overall, A is the package to publish.",
+"stakes": "B",
+"winner": "A"
+},
+"6c6193fe3c532a09a3ee55f3": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "",
+"stakes": "B",
+"winner": "B"
+},
+"70b8df98c3f54135410ae1eb": {
+"concreteness": "B",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "B",
+"reason": "B has the cleaner research-supported promise and a stronger concrete visual, while A's \u201csell the same oil twice\u201d slightly outruns the research's counted-twice/borrowing mechanism and neither package gives a concrete person real stakes.",
+"stakes": "tie",
+"winner": "B"
+},
+"71edb1e7a8aa940f889e7e23": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "A opens the sharper question: why $100 million of receipts sit behind only about $6 million of oil, and it makes that mismatch visible in one concrete image. B is the more novel side-door timeline, but it states the outcome \u2014 a brokerage wound down \u2014 and its promise is mostly process, so it creates less withheld why and less personal/monetary jeopardy for a stranger to feel. Both packages are supported by the research and ad-safe, so the decision turns on curiosity, concreteness and stakes, which A wins.",
+"stakes": "A",
+"winner": "A"
+},
+"758975fc81d2d2fb45395586": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A is a sharper side door into the story: a physical, absurd mechanism (same oil, two inspections, one day) that the research directly supports and that opens a question without answering it. B is concrete and gives Amex real exposure/stakes, but its title leans on a 'why did Amex keep it' motive the research does not actually supply, and its 'one account everyone else left' framing is an inference rather than a researched fact. Neither package has demonetization risk; A wins overall on curiosity, concreteness, novelty and payoff.",
+"stakes": "B",
+"winner": "A"
+},
+"7aaf4c31942edf0d3bfa8615": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B edges it: the five-day Ira Haupt liquidation is a side-door countdown with a concrete firm and creditors at risk, while A is the familiar De Angelis arc and its 'Guilty, 1965' thumbnail states the outcome; both are supported and ad-safe.",
+"stakes": "B",
+"winner": "B"
+},
+"7afb196793d5f90a5de1ca43": {
+"concreteness": "B",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A ties the concrete $100,000 subsidiary to a real corporate loser in American Express, while B is a clever logistics image but has no one visibly at risk and its 'sell the same oil twice' framing slightly outruns the double-counting evidence.",
+"stakes": "A",
+"winner": "A"
+},
+"7c0695f505a035a9f4e56131": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A turns the story sideways into a five-day countdown (Nov 20 liquidation, Nov 25 NYSE-brokered agreement) where a named broker, its creditor banks and the Exchange are visibly dismantling something real; the oil-soaked calendar is a concrete, odd object and the title withholds why a brokerage was wound down over oil. Everything in it is in the research. B is accurate and has a nice thumbnail, but the promise describes a mechanism (credit, paper collateral) with nobody standing to lose, and it sits closer to the niche's worn 'swindle' origin story.",
+"stakes": "A",
+"winner": "A"
+},
+"7cafcff6d6b71e42efcffbce": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B's exact $18,193,874 one-day loss and vivid phone-and-grease image create sharper curiosity and concreteness than A's generic five-day countdown, while both remain supported by the research and advertiser-safe.",
+"stakes": "tie",
+"winner": "B"
+},
+"7dd0bad7e488be61f79d6301": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Both packages are supported by the research and ad-safe. A has the more concrete object and named company \u2014 American Express, a salad-oil bottle, a receipt for $57.9M cash \u2014 but its title question is effectively answered by the thumbnail, which weakens the click. B states the outcome in the title, but \u201clost $18 Million in a Day\u201d plus the odd precise figure $18,193,874 still withholds how a brokerage could lose that much in one session, and the Ira Haupt collapse is a less-worn side door into the salad-oil story than the AmEx/Buffett framing. Stakes are real in both; B is the more publishable package because its novelty and residual incongruity outweigh A\u2019s slight concreteness edge.",
+"stakes": "tie",
+"winner": "B"
+},
+"804666e7e661b7ce2baeea8b": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "...",
+"stakes": "A",
+"winner": "B"
+},
+"81248279ff9b79e85aafb67f": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "A",
+"reason": "A is fully supported by the research and makes the $100 million/$6 million mismatch a concrete loss for receipt holders, while B's title asks why Amex kept the account after 'everyone else left,' which the research does not substantiate.",
+"stakes": "A",
+"winner": "A"
+},
+"835c58dd366165dba436c399": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "B\u2019s $100 million receipts versus $6 million of oil is a stark, concrete, high-stakes mismatch that opens an immediate question, while A\u2019s legal-vs-moral Amex angle is fresher but less tangible and rests on a legal question the research does not fully settle.",
+"stakes": "B",
+"winner": "B"
+},
+"83c561e4481fc35bac4a253c": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "Both titles open a genuine \u2018how?\u2019 question without answering it, so curiosity is close. But A is more concrete: a tank cutaway, a dipstick, oil, blue water\u2014an object a viewer can picture immediately. B\u2019s oil can with two name tags and two clipboards is a metaphor for double-counting rather than the actual tank-and-inspection mechanism. Stakes are weak in both: neither package names a person, bank, or warehouse receipt holder at risk. Novelty favors A slightly because the hidden cylinder under the access port is a distinctive physical side door into the story, while \u2018counted twice\u2019 is the more familiar fraud mechanism. Payoff is exact for A: the research directly supports the cylinder/dipstick/water trick. B\u2019s promise is supported\u2014oil moved between morning and afternoon inspections and was counted twice\u2014but its title\u2019s word \u2018sell\u2019 is looser than the research, which supports counted inventory and borrowing against receipts. Neither has demonetization risk. A is the package to publish.",
+"stakes": "tie",
+"winner": "A"
+},
+"844d14a6c31a39fa70d57d78": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens a sharper question \u2014 legal liability versus a company saying it is \u201cmorally bound\u201d \u2014 and it does so with a named company, a dated signed letter, and a circled word. A is supported and safe, but it is more abstract: \u201can oil exporter,\u201d \u201ccredit,\u201d and an IOU price tag do not put a specific company or person at risk. B\u2019s stakes are concrete: American Express faces a liability and eventually pays creditors $57.9 million plus up to $30 million. B is also a side door into the familiar salad-oil story rather than another \u201cswindle explained\u201d or Buffett framing. Neither package promises unsupported facts or creates demonetization risk, so the hard rules do not overturn the comparison. Publish B.",
+"stakes": "B",
+"winner": "B"
+},
+"853e0ee67afd698aa42e3669": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B poses a sharper withheld question around a concrete 90 percent market position, while A is vaguer and lacks a named person or firm at risk.",
+"stakes": "tie",
+"winner": "B"
+},
+"85af283f3fab62cc99bf09c0": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "A opens a mild question \u2014 how does an oil exporter 'live on credit'? \u2014 while B's title asks what the fake stockpile cost American Express and its thumbnail answers with '$57.9M cash,' closing the gap. Neither package is unsafe or unsupported. B is much more concrete and has real stakes: American Express and creditors face a specific $57.9M cash settlement. B's settlement angle is also a better side door than A's generic credit framing.",
+"stakes": "B",
+"winner": "B"
+},
+"8754c8e8f5fe5bcbce122d8f": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A's incongruity is visual and specific: oil on a dipstick vs a tank of water. B has a strong number and a question, but the chart-like frying pan is less concrete and the promise to show 'how regulators found out' is not supported by the research, which only says they discovered it.",
+"stakes": "B",
+"winner": "A"
+},
+"87c9633c5fb97243d5f880b3": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "...",
+"stakes": "B",
+"winner": "B"
+},
+"8e569a7be933553a7584df95": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B keeps the question open from the victims' side: who lent against oil that had not really been counted, and what were the receipts worth? A's 'Guilty, 1965' answers the legal outcome and turns the package toward a familiar swindler arc. B is more concrete (vault door, salad-oil bottle, receipt under the door) and has clearer stakes: exporters and banks are out $100 million in receipts against about $6 million in oil. B is also the side door into an over-told story; A is closer to the standard 'great salad oil swindle' portrait. Both pass payoff and advertiser-safety: A's guilty plea and B's $6 million/$100 million gap are in the research, and neither uses shock imagery or sensational promises.",
+"stakes": "B",
+"winner": "B"
+},
+"8fcef889ee1f4c98e760c9c4": {
+"concreteness": "tie",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B pairs a supported $100,000 detail with a concrete Amex decision and clear downside, while A's 90% fact is curious but leaves no concrete party at risk.",
+"stakes": "B",
+"winner": "B"
+},
+"9054d4188657e757c4298d0e": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "A's title/thumbnail open a specific, unresolved question (who owned 90% of soybean-oil futures) with a concrete number and image; B is supported and has a real credit/collateral risk, but its hook is softer and 'Founded 1953' is inert. A wins overall.",
+"stakes": "B",
+"winner": "A"
+},
+"916d10463812e956c0413146": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A wins by turning the known scandal into a legal-versus-moral question with a concrete payer and supported payout, while B is a clever concrete mechanism but lacks a named loser in its promise and retells a core double-counting detail.",
+"stakes": "A",
+"winner": "A"
+},
+"97251fb6ae5ae2b4ee2fa555": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A opens a sharper, more specific question: how can the same oil be sold/counted twice in one day? The thumbnail reinforces it with a concrete, slightly absurd image (oil can, two clipboards, two name tags). B is supported and safe, but 'lived on credit' is a more generic financial-history hook, and 'Founded 1953' is an inert thumbnail fact. B has a slight edge on stakes because credit and collateral imply a borrower/lenders at risk, but it still names no concrete loser. A wins on curiosity, concreteness and novelty. Neither package has a payoff or demonetization violation.",
+"stakes": "B",
+"winner": "A"
+},
+"97d664212c4a2d4daab06715": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens a sharp physical incongruity \u2014 a dipstick that reads oil in a tank that is mostly water \u2014 and the cutaway makes the trick immediately picturable. A is factually safe but more abstract: 'lived on credit' and paper receipts do not create as concrete a question, and the IOU-on-a-bottle image is more conceptual than visual. Neither package gives a named person or institution at risk in the title/thumbnail, so stakes are a tie. B is also the stronger novelty play: it takes a side door into the well-worn 'salad oil swindle explained' story through the tank mechanism. Both promises are supported by the research and neither has demonetization risk. B wins on curiosity, concreteness and novelty.",
+"stakes": "tie",
+"winner": "B"
+},
+"9839a27fe47944a2de469b08": {
+"concreteness": "A",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "Package A keeps its promise with a concrete moral-vs-legal conflict and real money at stake, while Package B promises to show how regulators found out\u2014a detail the research does not support.",
+"stakes": "A",
+"winner": "A"
+},
+"9840aa2931b5ecadabe7ca7e": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Package A opens a genuine withheld question \u2014 legal liability versus a company saying it feels \u201cmorally bound\u201d \u2014 and it is a side door into the well-worn salad-oil story. The signed letter and circled word make the tension concrete, and the research supports both the November 27 statement and the eventual payment. Package B is concrete and safe, but its thumbnail text \u201c$57.9M cash\u201d answers the title\u2019s question before the click, turning it into a settlement-cost summary. Neither package lies or creates demonetization risk, so A wins on curiosity and novelty.",
+"stakes": "tie",
+"winner": "A"
+},
+"991ab812bda0c56949b44a10": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B puts a precise, research-verified $18,193,874 one-day loss and a brokerage on the line, opening the withheld why behind the collapse, while A's 'lived on credit' premise has no incongruity and nobody concrete at risk.",
+"stakes": "B",
+"winner": "B"
+},
+"9bd50934e8269e985255df2b": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A names a concrete loser (Ira Haupt), a precise, research-verified figure and a real $18M hole with NYSE intervention, while B's question-title is more open but hinges on the imprecise 'oil nobody had counted' \u2014 the fraud was double-counted and water-filled tanks, not uncounted oil \u2014 and its lenders stay generic.",
+"stakes": "A",
+"winner": "A"
+},
+"9f5879baa27f86afb12b426a": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "B has the cleaner open question: \u201cWhy did Amex keep the one account everyone else left?\u201d is an explicit incongruity with a withheld why, while A\u2019s title states the outcome (\u201cLost $18 Million in a Day\u201d) and closes more of the gap. But A is stronger where the package has to carry the video: the $18,193,874 loss is exact and fully supported, Ira Haupt\u2019s liquidation is a concrete high-stakes event, and the phone/puddle image is more tangible than B\u2019s metaphorical credit-card safe. B\u2019s stakes are real in the research but not put in front of the viewer; \u201ceveryone else left\u201d is also a slightly loose implication from the facts. Both are demonetization-safe and both avoid the worn \u201csalad oil swindle explained/Buffett\u201d framing, so novelty is a tie. Overall, A is the package I would publish: slightly less curious than B, but much better on stakes, concreteness and payoff.",
+"stakes": "A",
+"winner": "A"
+},
+"a0b1ff935f3d6204e37a0170": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "A is more concrete and novel, but its title promises selling the same oil twice while the research only supports the oil being double-counted at inspection, so it fails payoff; B keeps its lender-and-receipt promise and puts real money at stake.",
+"stakes": "B",
+"winner": "B"
+},
+"a17ae5268b268549d1489bb9": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "Package A turns the research-supported $100 million receipts versus $6 million oil mismatch into a concrete, advertiser-safe question with lenders visibly at risk, while B's 90 percent futures fact is strong but leaves the concrete loser less visible in the package.",
+"stakes": "A",
+"winner": "A"
+},
+"a83ac4843d4b921119cc036b": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A wins on curiosity and novelty: it turns the known swindle into a concrete withheld-why about Amex keeping a $100,000 subsidiary, while B is well-supported and has stronger stakes but reads as a more procedural liquidation timeline.",
+"stakes": "B",
+"winner": "A"
+},
+"a89826ab5a0275863003a6b9": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Package A has the better curiosity gap: \u201cborrowed against oil that wasn\u2019t there\u201d leaves the how unresolved, while \u201cGuilty, 1965\u201d only confirms the outcome. Package B\u2019s title asks what the fake stockpile cost American Express and the thumbnail answers it with \u201c$57.9M cash,\u201d which closes the question too early. But B is much stronger on concreteness and stakes: a salad-oil bottle, a receipt, and a specific $57.9M cash settlement make the loss real and picturable, whereas A offers an oil-slick silhouette and a guilty plea with no named victim or amount. B is also more novel as a side-door into the known salad-oil story: the American Express settlement rather than the standard De Angelis swindle arc. Both packages are supported by the research and neither has demonetization risk. On balance, B is the stronger publishable package despite the weaker curiosity gap.",
+"stakes": "B",
+"winner": "B"
+},
+"afb3479d5464a8af6f04e2b0": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "No hard-rule disqualification: both promises are supported by the research and neither package has demonetization risk. A has the stronger hook and the more concrete image: a dipstick that reads oil in a water-filled tank is an immediate visual incongruity, and the hidden cylinder is exactly in the research. B is more abstract legally, but it has the stakes A lacks: American Express, receipt holders, subsidiary liabilities, and an eventual $57.9 million cash payment plus up to $30 million in recoveries. A is a mechanism with no named party at risk in the package; B is a person/company under pressure with a primary document. That makes B the package I would publish.",
+"stakes": "B",
+"winner": "B"
+},
+"b01a4c89a09c0ede80e84238": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "B has the sharper open question and more concrete hook: 'Who owned 90 percent of soybean oil futures?' with a 90% frying-pan visual. It withholds the answer and makes one firm owning almost an entire market feel incongruous. A is more outcome-stated ('wound down') and its countdown is a format more than a mystery, though the dates and oil-soaked calendar are concrete. A wins stakes: Ira Haupt, creditor banks and the NYSE are concrete parties facing an orderly liquidation; B's 90% fact is striking but the package does not put a named loser or winner at risk. Novelty is a tie: both are side doors away from the worn 'great salad oil swindle / Buffett profited / explained' framings. The decisive difference is payoff: A's promise and title/thumbnail are fully supported by the research (Nov 20 liquidation loss, Nov 25 agreement, five-day span). B's 90% claim is supported, but its promise also says it reveals 'how regulators found out,' which the research does not give. That overreach makes B less publishable as written. Both are demonetization-safe. Overall, publish A.",
+"stakes": "A",
+"winner": "A"
+},
+"b6a025b3d6b038a77e2d6847": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "B's $100M receipts vs $6M oil is an immediate, concrete incongruity with real losers (lenders/receipt holders). A is a more novel side door via Amex's $100k subsidiary, but its stakes are less visible in the package and the title's 'everyone else left' is a little loose. Both are supported by the research and ad-safe.",
+"stakes": "B",
+"winner": "B"
+},
+"b6f089149d4e0c50749f16d0": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B is the package I would publish. Its title and thumbnail put a hard, research-supported incongruity on screen: $100 million of warehouse receipts against only about $6 million of oil. That opens the needed question \u2014 how can that be, and who lent against it? \u2014 without answering it. It is also more concrete: receipts, a tiny bottle, two specific numbers. Stakes are implied and real because the receipts were borrowed against primarily by exporters and banks; A never puts a named loser or a dollar amount at risk. A is accurate and safe, but its promise and title are abstract credit-story language, and the thumbnail's IOU bottle does not create as sharp a gap. Neither package has a payoff or demonetization problem; both sidestep the standard Buffett/'salad oil scandal explained' framing. B wins on curiosity, concreteness and stakes.",
+"stakes": "B",
+"winner": "B"
+},
+"b748afba6c0960d5f342ef94": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "B turns the swindle into a lender-side story with concrete money at risk and receipts the research supports, while A is a clever, well-supported mechanism with no one concrete losing anything.",
+"stakes": "B",
+"winner": "B"
+},
+"bda2f40c9993066cb9f810fd": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "B wins because its $100 million versus $6 million mismatch is concrete, puts real receipt holders and lenders at risk, and is fully supported by the research, while A\u2019s fresher 90-percent-futures angle promises how regulators found out without research support and names no concrete loser.",
+"stakes": "B",
+"winner": "B"
+},
+"bdaa8b565da05fd5d150108b": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A is supported by the research and turns a known scandal into a concrete, answerable puzzle about Amex\u2019s $100,000 subsidiary, while B promises to show how regulators found out\u2014a detail the research does not provide, so it fails payoff.",
+"stakes": "A",
+"winner": "A"
+},
+"be90d67122c3146c60dd0a68": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "Both packages avoid clickbait and demonetization risk, and both are side doors into the known salad-oil story. A is concrete in a symbolic way \u2014 bank vault, oil bottle, receipt \u2014 and its lender-side promise is well supported: $100M in receipts against about $6M of oil. But its title is slightly muddy ('oil nobody had counted') and the thumbnail is more metaphor than document. B has the sharper incongruity: a named company, a signed-statement image, the word 'morally' circled, and the legal-versus-moral question. The research directly supports the Nov. 27 statement and the eventual $57.9M plus up to $30M payment, so the title's question is opened without being answered and without overclaiming. B also gives a clearer person/company under pressure and a real price tag.",
+"stakes": "tie",
+"winner": "B"
+},
+"bf836085facce0716bfee8fe": {
+"concreteness": "A",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "A uses a specific, supported 90% futures-position hook that is more concrete and novel, while B has clearer lender stakes and cleaner payoff but a more familiar victim-side framing.",
+"stakes": "B",
+"winner": "A"
+},
+"bf9f73c239555249cb4ac916": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Package A turns a known scandal into a fresh side-door puzzle about Amex keeping one account in a $100,000 subsidiary, while Package B is concrete but lets the thumbnail answer the cost question and so closes the curiosity gap.",
+"stakes": "B",
+"winner": "A"
+},
+"bfee12f1841f8d2def2725b2": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A is the publishable package: its title and cutaway thumbnail create a concrete incongruity (dipstick shows oil while the tank is mostly water) and the research directly supports the hidden-cylinder trick. B is factually supported and safe, but its title/thumbnail are a generic credit-and-IOU setup with less specific incongruity and no clearer stake. Both packages leave the actual loser off-screen, so stakes are a tie at weak. A wins on curiosity, concreteness and novelty; neither has a payoff or demonetization problem.",
+"stakes": "tie",
+"winner": "A"
+},
+"c501ec4bd3e9aa1cbc0d5889": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "A has the sharper concrete curiosity and a fresher micro-mechanism: the same oil counted twice in one day. But it is a mechanism with no concrete person or institution visibly at risk in the package. B has a real stakeholder (Amex and receipt holders), a primary document, a legal-vs-moral question, and a supported price tag in the research: $6 million of oil behind $100 million in receipts, then $57.9 million plus up to $30 million paid. Both are supported and ad-safe; B wins on stakes and documentary payoff without losing too much curiosity.",
+"stakes": "B",
+"winner": "B"
+},
+"c5139427358a6e7379cb65db": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B's title + thumbnail open a concrete, absurd logistics question grounded in the research: oil moved between morning and afternoon inspections and counted twice. A's lenders-side promise is supported, but the title's phrase 'oil nobody had counted' is contradicted by the research, which shows oil was counted \u2014 twice, via dipsticks and tank-moving. A has better stakes (banks/exporters losing real money) and B has weaker stakes (mechanism, no named victim in the package), but A fails payoff on the title claim. Both are advertiser-safe. B is the package to publish.",
+"stakes": "A",
+"winner": "B"
+},
+"c5c5ee4463932a655302bc2d": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Package B asks who lent money against oil nobody had counted, which opens a direct whodunit question without answering it. Package A's title and thumbnail are supported but drier: 'lived on credit' and 'Founded 1953' do not create a strong incongruity. Both use concrete objects, but B's vault/oil-bottle/receipt image and lenders'-side promise put identifiable exporters and banks at risk of losing real money. Neither package promises something the research cannot support or carries demonetization risk. B is the package to publish.",
+"stakes": "B",
+"winner": "B"
+},
+"c66aad773967b7df73cf0696": {
+"concreteness": "A",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "B fails the payoff hard rule: its title says Amex kept 'the one account everyone else left,' but the research only says Amex sold most of its warehousing business and retained the De Angelis account in a new $100,000 subsidiary. It does not establish that every other client left or that De Angelis was the sole abandoned account. A's dipstick/water-tank mechanism is directly supported by the research (oil-filled cylinder under the access port makes the dipstick read oil while the tank holds water), and its thumbnail claim 'Mostly water' is supported. A is also more concrete and a fresher side door into the known salad-oil story. Both are ad-safe. B has a slightly clearer named party and dollar stake (Amex, $100,000), but that cannot overcome its unsupported title claim.",
+"stakes": "B",
+"winner": "A"
+},
+"c74d955b42d8095a71c73a3d": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A opens a sharper unanswered physical question, is more concrete, and offers a side-door into a familiar scandal; B has stronger personal stakes but states its outcome in the thumbnail and follows a more conventional man-arc.",
+"stakes": "B",
+"winner": "A"
+},
+"cb7262e5165855ae88563b09": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Both packages are supported by the research and both are advertiser-safe. B's title asks a question, but its thumbnail ('$57.9M cash') answers it, closing the curiosity gap. A states a loss but withholds the mechanism, and the greasy puddle under a brokerage desk phone creates an incongruity that needs explaining. A is also the more novel side door: it focuses on Ira Haupt's one-day liquidation rather than the familiar 'salad oil swindle' or 'what did it cost' framing. Concreteness and stakes are comparable; A wins overall on curiosity and novelty.",
+"stakes": "tie",
+"winner": "A"
+},
+"cf85a0204c9281fe5a149198": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens a sharper legal-versus-moral question with a primary-document image and a less-worn angle, while A\u2019s thumbnail already gives away the $57.9M answer, though A is more concrete and has clearer financial stakes.",
+"stakes": "A",
+"winner": "B"
+},
+"d35d5fa7acb61ea30be24462": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "A pairs a precise, research-backed $18 million one-day loss with a concrete greasy-phone image and clear stakes, while B is curious but lacks a concrete person or entity losing something in the package itself.",
+"stakes": "A",
+"winner": "A"
+},
+"d62f964fb79893d1df9ca77b": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A's title/thumbnail open an absurd, concrete mechanism question ('sell the same oil twice in one day' / 'Counted twice') and the research exactly supports the double-counting via morning/afternoon tank inspections. B has the stronger stakes signal because 90% of open soybean-oil futures implies a real market corner, but its promise overreaches: the research says regulators discovered the 90% position in November 1963, not how they found out. A is also more concrete and more novel as a side-door logistics gag into a known scandal; B is closer to a standard scandal-fact reveal. Both are ad-safe.",
+"stakes": "B",
+"winner": "A"
+},
+"d7ca7d4d3955758cc0823ec7": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens a sharper physical incongruity a stranger wants explained, while A\u2019s thumbnail figure largely answers its own question, though A has the clearer financial stake.",
+"stakes": "A",
+"winner": "B"
+},
+"d8b2d2d872f60a8bc0d4099a": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens a genuine unanswered question from the lenders' side, while A's thumbnail already reveals the $57.9M outcome and closes the curiosity gap, even though A is more concrete and stakes-heavy.",
+"stakes": "A",
+"winner": "B"
+},
+"dc5fdd12587dc6a20ed00560": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "A's title asks the cost question and its thumbnail ($57.9M cash) largely answers it, so B leaves slightly more open. But A is far more concrete ($57.9M, American Express, fake oil stockpile, receipt) and has real stakes: a named company and creditors facing a specific settlement. B is supported and safe, but 'lived on credit' names no one who loses or wins anything real. Both are payoff-safe and advertiser-friendly; A wins on concreteness and stakes.",
+"stakes": "A",
+"winner": "A"
+},
+"def92723f584abd55b232dd9": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Package A wins on concreteness and stakes: it names broker Ira Haupt and an exact $18,193,874 one-day loss the research supports, with an incongruous greasy-puddle thumbnail that opens the question, while B stays at the abstract level of an oil exporter living on credit.",
+"stakes": "A",
+"winner": "A"
+},
+"e32ee2c2570d4a59cb11f26b": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "B",
+"reason": "B wins because its dipstick-in-water incongruity is fully supported by the research, while A's promise to show how regulators found out goes beyond the facts.",
+"stakes": "tie",
+"winner": "B"
+},
+"e4466e3c070ba76f31589417": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Both packages are supported by the research and are advertiser-safe. A has the clearer concrete loser: lenders/exporters/banks exposed on warehouse receipts. But B wins on curiosity, concreteness and novelty: '90 percent' of soybean-oil futures is a specific, unresolved ownership question and a side door around the worn 'salad oil scandal explained' / Buffett framings. A's lender-side whodunit is solid but more generic and less immediately concrete. B's weaker stakes are not enough to overcome its advantages.",
+"stakes": "A",
+"winner": "B"
+},
+"e6753c6dcbf1129ce00a2183": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B opens a sharper unanswered question from the victims' side with concrete money at risk, while A's five-day wind-down is supported but reads more like a process summary.",
+"stakes": "B",
+"winner": "B"
+},
+"e71448ab26a1755341db4733": {
+"concreteness": "B",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Package B turns the scandal into a concrete, verifiable mismatch\u2014$100 million in receipts against about $6 million in oil\u2014creating clear stakes for the lenders and a fresher side-door into an over-told story, while A is a more conventional guilty-man arc.",
+"stakes": "B",
+"winner": "B"
+},
+"eb5fe6d507f5b4391de1917f": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B asks an explicit withheld-why question about a concrete company and a concrete number: Amex kept the De Angelis account in a subsidiary capitalized with only $100,000 after selling most of its warehousing business. That is a side-door into a story YouTube already tells as 'the great salad oil swindle.' A is well supported and has a clear person-under-pressure arc, but 'Guilty, 1965' closes the legal outcome and the title/thumbnail largely restate the known swindle framing. Both packages are advertiser-safe and both promises are supported by the research; B is the stronger publish because it is more novel, more concrete, and leaves the better question open.",
+"stakes": "tie",
+"winner": "B"
+},
+"ec431dc7a10ef675b9efcd4b": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "B wins overall because A's package promise overreaches the research with 'how regulators found out'; B is fully supported and has the stronger human stake, even though A is more novel.",
+"stakes": "B",
+"winner": "B"
+},
+"ec4e011cd6b7d54263a00e22": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A is more concrete and novel, turning a supported detail about Amex\u2019s $100,000 subsidiary into a real puzzle, while B\u2019s title claim that nobody had counted the oil is undermined by research showing the oil was counted and double-counted.",
+"stakes": "tie",
+"winner": "A"
+},
+"ed7e2659e95386483c385512": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns the swindle into a concrete, absurd logistics question the research directly answers, while A is vaguer and less distinctive, and neither package names a concrete party at risk.",
+"stakes": "tie",
+"winner": "B"
+},
+"f04e81506458a7ac259276b0": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B turns the salad-oil story into a concrete one-day brokerage collapse with an exact $18,193,874 loss and obvious stakes, while A has the sharper withheld-why but keeps the risk at a $100,000 subsidiary decision.",
+"stakes": "B",
+"winner": "B"
+},
+"f1168c52dca5d67c51252fa6": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "B\u2019s $100 million versus $6 million mismatch opens a concrete unanswered question and is fully supported, while A\u2019s thumbnail already states the $57.9M settlement figure and closes its question.",
+"stakes": "tie",
+"winner": "B"
+},
+"f33064523cb99044d936eb7b": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A has the sharper incongruity: a legal-liability question set against a document saying 'morally bound,' with real money and receipt holders behind it. B's $100,000 subsidiary puzzle is concrete and novel, but the package itself puts less concrete loss at stake. Neither has a demonetization problem; A's payoff is cleaner because the statement and eventual payments are in the research, while B's 'everyone else left' slightly overstates 'sold most of its warehousing business.'",
+"stakes": "A",
+"winner": "A"
+},
+"f4503ca59f6b5958092bd366": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A turns a documented logistics trick into a concrete, novel question, while B\u2019s countdown framing states the wind-down outcome and has weaker curiosity despite clearer stakes.",
+"stakes": "B",
+"winner": "A"
+},
+"f5225101916bef39ee63b5ba": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Package A opens a real question \u2014 who lent against oil nobody had counted? \u2014 and the thumbnail ('Lent on paper', receipt under a vault door) withholds the answer. It takes a side door into a known story: the lenders' side rather than the usual Buffett/explained framing. Package B is more concrete and has stronger named stakes ($57.9M, American Express), but its thumbnail text '$57.9M cash' answers the title's question, closing the curiosity gap. Both packages are supported by the research and are advertiser-friendly; neither triggers a hard-rule loss. On balance, A's open question and fresher angle beat B's answered final-bill framing.",
+"stakes": "B",
+"winner": "A"
+},
+"f5a740ef20b22f6ee87d1b13": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "B wins on concrete financial stakes and a supported $57.9M figure, while A is more curious and novel but its mechanism leaves no concrete loser in the package.",
+"stakes": "B",
+"winner": "B"
+},
+"f76a49c16148ed84f93c81ab": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B asks a specific incongruity \u2014 why Amex retained the De Angelis account in a $100,000 subsidiary after selling most of its warehousing business \u2014 and the thumbnail makes that $100,000 concrete against an empty warehouse. A is accurate and clean, but its title/thumbnail stay at a generic 'lived on credit' level with no named loser or winner. Both packages are supported by the research and advertiser-friendly; B wins on curiosity, concreteness, stakes and novelty.",
+"stakes": "B",
+"winner": "B"
+},
+"fa36dcc8bf70c6e1bfc525f0": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "...",
+"stakes": "B",
+"winner": "A"
+},
+"fef0794bb62581c9bf8923f7": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "B",
+"reason": "B is fully supported by the research and puts a named company\u2019s $57.9M loss at stake, while A\u2019s promise to show how regulators found out is not supported and the package names no concrete loser.",
+"stakes": "B",
+"winner": "B"
+},
+"ff5dfa9fd28e747f9682cf76": {
+"concreteness": "B",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "Both titles open a withheld question, and both are side doors out of the usual Buffett/scandal-explained framing. B is slightly more concrete because it puts Amex and $100,000 in the package, and the tiny-padlock/empty-warehouse image is picturable. A has the cleaner stakes: exporters and banks advanced money against receipts, and the receipts were backed by about $6 million in oil for $100 million in paper. A's payoff is fully supported by the research. B's $100,000 subsidiary detail is supported, but the title premise 'the one account everyone else left' is not: the research says Amex sold most of its warehousing business and retained the De Angelis account, not that every other client left. That is an unsupported title promise, so B loses under the payoff hard rule as written. Demonetization is clean for both. Publish A; retitle B to the supported subsidiary fact if it is to be used.",
+"stakes": "A",
+"winner": "A"
+}
+}

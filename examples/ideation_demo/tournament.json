@@ -1,0 +1,1982 @@
+[
+ {
+  "a": "P1",
+  "b": "P2",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.654",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P3",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.697",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P4",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.667",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P5",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.694",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P6",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.690",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P7",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.773",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P8",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.726",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P9",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.685",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P10",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P11",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P1",
+  "b": "P12",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.617 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P3",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.697",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P4",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.667",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P5",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.694",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P6",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.690",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P7",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.773",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P8",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.726",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P9",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.685",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P10",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P11",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P2",
+  "b": "P12",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.654 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.667",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P5",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "B",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.694",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P6",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.690",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P7",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.773",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P8",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.726",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P9",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.685",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P10",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P11",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P3",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.697 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P4",
+  "b": "P5",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.667 vs 0.694",
+  "judge": "offline"
+ },
+ {
+  "a": "P4",
+  "b": "P6",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.667 vs 0.690",
+  "judge": "offline"
+ },
+ {
+  "a": "P4",
+  "b": "P7",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.667 vs 0.773",
+  "judge": "offline"
+ },
+ {
+  "a": "P4",
+  "b": "P8",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.667 vs 0.726",
+  "judge": "offline"
+ },
+ {
+  "a": "P4",
+  "b": "P9",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.667 vs 0.685",
+  "judge": "offline"
+ },
+ {
+  "a": "P4",
+  "b": "P10",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.667 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P4",
+  "b": "P11",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.667 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P4",
+  "b": "P12",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.667 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P5",
+  "b": "P6",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.694 vs 0.690",
+  "judge": "offline"
+ },
+ {
+  "a": "P5",
+  "b": "P7",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.694 vs 0.773",
+  "judge": "offline"
+ },
+ {
+  "a": "P5",
+  "b": "P8",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.694 vs 0.726",
+  "judge": "offline"
+ },
+ {
+  "a": "P5",
+  "b": "P9",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.694 vs 0.685",
+  "judge": "offline"
+ },
+ {
+  "a": "P5",
+  "b": "P10",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.694 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P5",
+  "b": "P11",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.694 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P5",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.694 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P6",
+  "b": "P7",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.690 vs 0.773",
+  "judge": "offline"
+ },
+ {
+  "a": "P6",
+  "b": "P8",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.690 vs 0.726",
+  "judge": "offline"
+ },
+ {
+  "a": "P6",
+  "b": "P9",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.690 vs 0.685",
+  "judge": "offline"
+ },
+ {
+  "a": "P6",
+  "b": "P10",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.690 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P6",
+  "b": "P11",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.690 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P6",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.690 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P7",
+  "b": "P8",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.773 vs 0.726",
+  "judge": "offline"
+ },
+ {
+  "a": "P7",
+  "b": "P9",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.773 vs 0.685",
+  "judge": "offline"
+ },
+ {
+  "a": "P7",
+  "b": "P10",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.773 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P7",
+  "b": "P11",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.773 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P7",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.773 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P8",
+  "b": "P9",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.726 vs 0.685",
+  "judge": "offline"
+ },
+ {
+  "a": "P8",
+  "b": "P10",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.726 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P8",
+  "b": "P11",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.726 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P8",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.726 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P9",
+  "b": "P10",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.685 vs 0.763",
+  "judge": "offline"
+ },
+ {
+  "a": "P9",
+  "b": "P11",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.685 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P9",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.685 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P10",
+  "b": "P11",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.763 vs 0.722",
+  "judge": "offline"
+ },
+ {
+  "a": "P10",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.763 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P11",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "offline score 0.722 vs 0.672",
+  "judge": "offline"
+ },
+ {
+  "a": "P7",
+  "b": "P10",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Both packages are supported by the research and both are advertiser-safe. B's title asks a question, but its thumbnail ('$57.9M cash') answers it, closing the curiosity gap. A states a loss but withholds the mechanism, and the greasy puddle under a brokerage desk phone creates an incongruity that needs explaining. A is also the more novel side door: it focuses on Ira Haupt's one-day liquidation rather than the familiar 'salad oil swindle' or 'what did it cost' framing. Concreteness and stakes are comparable; A wins overall on curiosity and novelty.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P8",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A withholds the cause and the firm behind an odd exact figure and a greasy office prop, while B's title and promise state the oil cause and the wind-down outcome up front, and A's dollar figure and tangible phone-and-puddle image are more concrete than a countdown calendar.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P11",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Both packages are supportable from the research and neither has demonetization risk. A is the stronger package: its title and thumbnail are built on a specific, research-backed number ($18,193,874), a concrete entity (Ira Haupt/brokerage), and a real loss with creditors and the NYSE behind it. It also takes a side door into the known salad-oil story rather than repeating the standard 'swindle explained' or De Angelis arc. B is accurate and has a clear fraud hook, but its thumbnail is more metaphorical (oil-slick silhouette, empty tank), it withholds the name and any number, and its stakes are mostly the legal outcome of one man rather than money at risk. Curiosity is roughly tied, but A wins on concreteness, stakes, and novelty.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P3",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent:  / A wins because its question and $100M/$6M mismatch create stronger curiosity and clear losses for the receipt holders, while B is concrete and a fresher side door but states the loss outcome in its title and centers a secondary brokerage liquidation; both pass payoff and ad-safety.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P5",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B has the cleaner open question: \u201cWhy did Amex keep the one account everyone else left?\u201d is an explicit incongruity with a withheld why, while A\u2019s title states the outcome (\u201cLost $18 Million in a Day\u201d) and closes more of the gap. But A is stronger where the package has to carry the video: the $18,193,874 loss is exact and fully supported, Ira Haupt\u2019s liquidation is a concrete high-stakes event, and the phone/puddle image is more tangible than B\u2019s metaphorical credit-card safe. B\u2019s stakes are real in the research but not put in front of the viewer; \u201ceveryone else left\u201d is also a slightly loose implication from the facts. Both are demonetization-safe and both avoid the worn \u201csalad oil swindle explained/Buffett\u201d framing, so novelty is a tie. Overall, A is the package I would publish: slightly less curious than B, but much better on stakes, concreteness and payoff.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P6",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A pairs a precise, research-backed $18 million one-day loss with a concrete greasy-phone image and clear stakes, while B is curious but lacks a concrete person or entity losing something in the package itself.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P9",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: A wins because its exact $18,193,874 one-day loss is fully supported, puts a concrete brokerage and real money at stake, and offers a fresher Ira Haupt side door into the salad-oil story than the Amex/Buffett angle, though B has the sharper open legal-moral question. / judge failed: ideation.judge: hit max_tokens (4000 output tokens, 4000 of them reasoning)",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A names a concrete loser (Ira Haupt), a precise, research-verified figure and a real $18M hole with NYSE intervention, while B's question-title is more open but hinges on the imprecise 'oil nobody had counted' \u2014 the fraud was double-counted and water-filled tanks, not uncounted oil \u2014 and its lenders stay generic.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Package A wins on concreteness and stakes: it names broker Ira Haupt and an exact $18,193,874 one-day loss the research supports, with an incongruous greasy-puddle thumbnail that opens the question, while B stays at the abstract level of an oil exporter living on credit.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P2",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B has the sharper open question: 'How do you sell the same oil twice in one day?' is an incongruity with a withheld mechanism, while A's title states the outcome \u2014 a brokerage lost $18M in a day \u2014 even though it withholds the cause. B is also the fresher side door into the salad-oil story. But A is more concrete and has real stakes: Ira Haupt, a named brokerage, loses the exact research-supported figure $18,193,874 in one day, triggering liquidation and creditor-bank/NYSE involvement. B's package is a mechanism/gag with nobody visibly at risk. A's payoff is fully supported by the research; B's title says 'sell the same oil twice,' while the research supports the same oil being counted twice through inspection-shuffle and borrowing against receipts, not literally sold twice. Both are advertiser-safe. Overall winner: A, because it is fully defensible, concrete, and has stakes; B's stronger curiosity does not outweigh its weak stakes and title wording risk. / A's open 'how do you sell the same oil twice in one day' question is a vivid, unresolved incongruity and a fresh side door into a story YouTube already tells, whereas B's title states the outcome like a headline; B wins stakes with the concrete $18,193,874 brokerage loss, but A edges it on curiosity and novelty with both promises fully supported by the research.",
+  "judge": "paid"
+ },
+ {
+  "a": "P7",
+  "b": "P1",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B's dipstick/water question creates a stronger open incongruity; A's title states the outcome and repeats the loss figure, narrowing the curiosity gap. A still has a concrete stake (Ira Haupt, creditor banks, NYSE liquidation), while B is mostly a mechanism with no named loser in the package. Both are supported by the research and advertiser-friendly. / A opens a concrete incongruity \u2014 a dipstick coming out oily from a tank that is mostly water \u2014 and withholds the mechanism. B states the outcome in its title and thumbnail ($18,193,874 lost in a day), which closes the curiosity gap more than it opens one. A is also more concrete and novel: a specific physical fraud device is a side door into the known salad-oil story, while B's desk-phone-and-puddle image is more generic and its loss headline is closer to a familiar collapse format. B clearly wins stakes because a named brokerage stands to lose a real $18 million. Both are supported by the research \u2014 the cylinder-under-the-access-port detail and the exact Haupt loss both appear \u2014 and neither has demonetization risk. With no hard-rule loss, A wins on curiosity, concreteness and novelty.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P8",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: A's title asks what the fake oil stockpile cost American Express, but the thumbnail already answers the question with '$57.9M cash,' so the curiosity gap is largely closed. B's five-day countdown and oil-soaked calendar leave the why and outcome withheld, so B wins curiosity. A is more concrete: American Express, a fake oil stockpile, a receipt, and a specific $57.9M cash figure versus B's unnamed 'brokerage' and dates. A also has clearer stakes in the package itself: a named company and creditors facing a $57.9M cash settlement. B has real stakes in the promise\u2014Ira Haupt and creditor banks\u2014but the title/thumbnail keep them generic. Novelty is a tie: both are side doors into the known salad-oil story rather than repeating 'explained' or Buffett. Payoff ties: A's $57.9M cash and B's Nov 20-to-25 sequence are both supported by the research. Demonetization ties: neither has violence, shock imagery, all-caps sensationalism, or financial advice. Overall, A is the package to publish because it is more concrete and has clearer named stakes, despite B's stronger curiosity. / ...",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P11",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A offers a concrete, research-supported $57.9M settlement angle that is a fresher side door into the salad-oil story, while B has stronger curiosity but follows the familiar guilty-swindler arc.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P3",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B\u2019s $100 million versus $6 million mismatch opens a concrete unanswered question and is fully supported, while A\u2019s thumbnail already states the $57.9M settlement figure and closes its question.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P5",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: A is the publishable package. B is more curious and more novel, but its title asks 'Why Did Amex Keep...' while the research only supports how Amex kept the account \u2014 in a new subsidiary capitalized with $100,000. The motive is not in the research, so B's title promises an answer the video cannot pay off. A's $57.9M cash figure and settlement are fully supported, and its stakes are concrete: Amex and creditors are facing a real $57.9M cash payment. A's curiosity is weaker because the thumbnail answers the title, and B's safe/padlock image is more metaphor than document, but A wins on the hard payoff rule and on stakes/concreteness. / Package A turns a known scandal into a fresh side-door puzzle about Amex keeping one account in a $100,000 subsidiary, while Package B is concrete but lets the thumbnail answer the cost question and so closes the curiosity gap.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P6",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: No package fails payoff or demonetization. A is more concrete and has clearer named stakes: American Express and creditors, with a supported $57.9M cash figure. But A\u2019s thumbnail answers its own title\u2014'What did it cost?' \u2192 '$57.9M cash'\u2014so the curiosity gap is largely closed. B keeps an open question ('Who owned 90 percent?'), and the 90 percent market concentration is a stronger, more novel side door into the salad-oil story. B is the package I would publish. / B is fully supported by the research and puts a named company\u2019s $57.9M loss at stake, while A\u2019s promise to show how regulators found out is not supported and the package names no concrete loser.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P9",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B opens a sharper legal-versus-moral question with a primary-document image and a less-worn angle, while A\u2019s thumbnail already gives away the $57.9M answer, though A is more concrete and has clearer financial stakes.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P12",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B opens a genuine unanswered question from the lenders' side, while A's thumbnail already reveals the $57.9M outcome and closes the curiosity gap, even though A is more concrete and stakes-heavy.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A's title asks the cost question and its thumbnail ($57.9M cash) largely answers it, so B leaves slightly more open. But A is far more concrete ($57.9M, American Express, fake oil stockpile, receipt) and has real stakes: a named company and creditors facing a specific settlement. B is supported and safe, but 'lived on credit' names no one who loses or wins anything real. Both are payoff-safe and advertiser-friendly; A wins on concreteness and stakes.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P2",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: A is concrete and has real stakes ($57.9M paid by American Express/creditors), and its facts are supported. But its thumbnail text '$57.9M cash' answers the title's question, closing the curiosity gap; it is also a fairly standard 'what did it cost' retrospective on a known scandal. B opens a sharper, unanswered question ('How do you sell the same oil twice in one day?'), is a side-door into the known salad-oil story via a specific logistics trick (morning inspections moved to afternoon tanks), and the research directly supports the double-counting mechanism. B has weaker explicit stakes, but it wins on curiosity and novelty and remains safe and payable. / B wins on concrete financial stakes and a supported $57.9M figure, while A is more curious and novel but its mechanism leaves no concrete loser in the package.",
+  "judge": "paid"
+ },
+ {
+  "a": "P10",
+  "b": "P1",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B opens a sharper physical incongruity a stranger wants explained, while A\u2019s thumbnail figure largely answers its own question, though A has the clearer financial stake.",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P11",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: ... / B edges it: the five-day Ira Haupt liquidation is a side-door countdown with a concrete firm and creditors at risk, while A is the familiar De Angelis arc and its 'Guilty, 1965' thumbnail states the outcome; both are supported and ad-safe.",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P3",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B's $100 million-versus-$6 million mismatch is a withheld-why that opens a sharper question and puts real lenders' money at risk, while A's 'how it was wound down' title states the outcome and reads as a procedural timeline; A is slightly more of a side door into a known story, but B's concrete numbers and stakes outweigh that.",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P5",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B is the stronger curiosity/concreteness package: \u201cWhy Did Amex Keep\u2026\u201d plus the tiny padlock and \u201c$100,000\u201d is a sharp, concrete puzzle. But B has a payoff problem: the title asks a \u201cwhy\u201d \u2014 Amex\u2019s motive \u2014 that the research does not supply, and \u201cthe one account everyone else left\u201d slightly overstates \u201csold most of its warehousing business.\u201d Under the hard rule, that makes B unsafe as written. A is fully supported: Nov 20 liquidation loss, Nov 25 orderly-liquidation agreement, five days, brokerage, oil. A\u2019s stakes are also more concrete because a brokerage and its creditors are being wound down. Novelty is a tie: both are side doors into the known salad-oil story rather than \u201cexplained\u201d or Buffett framings. Both are demonetization-safe. Publish A. / A wins on curiosity and novelty: it turns the known swindle into a concrete withheld-why about Amex keeping a $100,000 subsidiary, while B is well-supported and has stronger stakes but reads as a more procedural liquidation timeline.",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P6",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B has the sharper open question and more concrete hook: 'Who owned 90 percent of soybean oil futures?' with a 90% frying-pan visual. It withholds the answer and makes one firm owning almost an entire market feel incongruous. A is more outcome-stated ('wound down') and its countdown is a format more than a mystery, though the dates and oil-soaked calendar are concrete. A wins stakes: Ira Haupt, creditor banks and the NYSE are concrete parties facing an orderly liquidation; B's 90% fact is striking but the package does not put a named loser or winner at risk. Novelty is a tie: both are side doors away from the worn 'great salad oil swindle / Buffett profited / explained' framings. The decisive difference is payoff: A's promise and title/thumbnail are fully supported by the research (Nov 20 liquidation loss, Nov 25 agreement, five-day span). B's 90% claim is supported, but its promise also says it reveals 'how regulators found out,' which the research does not give. That overreach makes B less publishable as written. Both are demonetization-safe. Overall, publish A. / A turns the researched 90% soybean-oil futures position into a concrete, novel open question, while B is a precise but more procedural liquidation timeline with stronger stakes only on that one axis.",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P9",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P12",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B opens a sharper unanswered question from the victims' side with concrete money at risk, while A's five-day wind-down is supported but reads more like a process summary.",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A turns the story sideways into a five-day countdown (Nov 20 liquidation, Nov 25 NYSE-brokered agreement) where a named broker, its creditor banks and the Exchange are visibly dismantling something real; the oil-soaked calendar is a concrete, odd object and the title withholds why a brokerage was wound down over oil. Everything in it is in the research. B is accurate and has a nice thumbnail, but the promise describes a mechanism (credit, paper collateral) with nobody standing to lose, and it sits closer to the niche's worn 'swindle' origin story.",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P2",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B's question is an incongruity a stranger wants resolved; A is a supported but more procedural liquidation timeline. B's image is a specific absurd object; A's calendar is concrete but generic. A has the only real stakes \u2014 Ira Haupt and its creditors \u2014 while B is a mechanism with nobody visibly at risk. Both are side-door framings into the salad-oil story, but B's double-count hook is fresher than A's countdown wind-down. Both promises are supported by the research and neither has demonetization risk.",
+  "judge": "paid"
+ },
+ {
+  "a": "P8",
+  "b": "P1",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B wins on a sharper unanswered question and a tangible dipstick/tank image, while A\u2019s stronger stakes do not offset its flatter, outcome-stating title.",
+  "judge": "paid"
+ },
+ {
+  "a": "P11",
+  "b": "P3",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "B",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Package B turns the scandal into a concrete, verifiable mismatch\u2014$100 million in receipts against about $6 million in oil\u2014creating clear stakes for the lenders and a fresher side-door into an over-told story, while A is a more conventional guilty-man arc.",
+  "judge": "paid"
+ },
+ {
+  "a": "P11",
+  "b": "P5",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B asks an explicit withheld-why question about a concrete company and a concrete number: Amex kept the De Angelis account in a subsidiary capitalized with only $100,000 after selling most of its warehousing business. That is a side-door into a story YouTube already tells as 'the great salad oil swindle.' A is well supported and has a clear person-under-pressure arc, but 'Guilty, 1965' closes the legal outcome and the title/thumbnail largely restate the known swindle framing. Both packages are advertiser-safe and both promises are supported by the research; B is the stronger publish because it is more novel, more concrete, and leaves the better question open.",
+  "judge": "paid"
+ },
+ {
+  "a": "P11",
+  "b": "P6",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B offers a fresher side-door question with a concrete 90 percent market figure, while A retells the familiar swindler arc and partly closes its hook with the 1965 guilty outcome. / B wins overall because A's package promise overreaches the research with 'how regulators found out'; B is fully supported and has the stronger human stake, even though A is more novel.",
+  "judge": "paid"
+ },
+ {
+  "a": "P11",
+  "b": "P9",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "B",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B offers a fresher side-door question about American Express's moral-versus-legal exposure and a concrete eventual payout, while A is a more conventional swindler-arc package whose outcome is already given away by the thumbnail.",
+  "judge": "paid"
+ },
+ {
+  "a": "P11",
+  "b": "P12",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "tie",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B keeps the question open from the victims' side: who lent against oil that had not really been counted, and what were the receipts worth? A's 'Guilty, 1965' answers the legal outcome and turns the package toward a familiar swindler arc. B is more concrete (vault door, salad-oil bottle, receipt under the door) and has clearer stakes: exporters and banks are out $100 million in receipts against about $6 million in oil. B is also the side door into an over-told story; A is closer to the standard 'great salad oil swindle' portrait. Both pass payoff and advertiser-safety: A's guilty plea and B's $6 million/$100 million gap are in the research, and neither uses shock imagery or sensational promises.",
+  "judge": "paid"
+ },
+ {
+  "a": "P11",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Both packages are supported by the research and ad-safe, so neither loses on hard rules. B is more concrete and takes a fresher side door through credit and paper collateral, but its hook is weak: 'Lived on Credit' is close to ordinary business behavior, and 'Founded 1953' adds no question or tension. A has the stronger stakes because a named-in-promise man faces a guilty plea and the nonexistent-oil collateral implies real losses to receipt holders. A's curiosity is also stronger despite 'Guilty, 1965' closing the legal outcome: 'oil that wasn't there' still opens the how-did-this-work gap. Publish A.",
+  "judge": "paid"
+ },
+ {
+  "a": "P11",
+  "b": "P2",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B turns the same-oil double count into a concrete, novel question a stranger wants answered, while A states the outcome in a familiar con-man arc and has weaker curiosity and novelty despite a clearer human stake.",
+  "judge": "paid"
+ },
+ {
+  "a": "P11",
+  "b": "P1",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "...",
+  "judge": "paid"
+ },
+ {
+  "a": "P3",
+  "b": "P5",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A is fully supported by the research and makes the $100 million/$6 million mismatch a concrete loss for receipt holders, while B's title asks why Amex kept the account after 'everyone else left,' which the research does not substantiate.",
+  "judge": "paid"
+ },
+ {
+  "a": "P3",
+  "b": "P6",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Package A turns the research-supported $100 million receipts versus $6 million oil mismatch into a concrete, advertiser-safe question with lenders visibly at risk, while B's 90 percent futures fact is strong but leaves the concrete loser less visible in the package.",
+  "judge": "paid"
+ },
+ {
+  "a": "P3",
+  "b": "P9",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "tie",
+   "stakes": "tie",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B's legal-vs-moral question stays open while A's thumbnail answers its title's 'what' with '$6 million of oil', and B's Amex angle is a fresher side door into the familiar swindle. / B\u2019s $100 million receipts versus $6 million of oil is a stark, concrete, high-stakes mismatch that opens an immediate question, while A\u2019s legal-vs-moral Amex angle is fresher but less tangible and rests on a legal question the research does not fully settle.",
+  "judge": "paid"
+ },
+ {
+  "a": "P3",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "A",
+   "demonetization": "tie"
+  },
+  "reason": "Both are advertiser-safe. A's title and thumbnail create a specific, unresolved numerical incongruity ($100 million receipts vs. $6 million oil) and put real money/lenders at risk. B's lender-side framing is a fresher side door, but its bank-vault metaphor and 'Lent on paper' text are more abstract and less concrete than A's receipt stack and tiny oil bottle. A's numbers and lender claim are fully supported by the research.",
+  "judge": "paid"
+ },
+ {
+  "a": "P3",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A uses a concrete, research-backed $100 million versus $6 million mismatch to open a clear question and puts lenders' money at risk, while B is vaguer and less concrete.",
+  "judge": "paid"
+ },
+ {
+  "a": "P3",
+  "b": "P2",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A has a clean, supported mismatch ($100M receipts vs ~$6M oil), concrete losers in the receipt holders/lenders, and does not answer its own question. B is fresher and very concrete, but its title says 'sell the same oil twice' while the research only supports the oil being counted twice and borrowed against; it also has no named party at risk. A is the package to publish.",
+  "judge": "paid"
+ },
+ {
+  "a": "P3",
+  "b": "P1",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Both packages are supported by the research and both are advertiser-safe. A's $100 million receipts vs. about $6 million of oil is exactly in the research, and the lenders are exporters and banks. B's dipstick cylinder and water-filled tank are also in the research. B has the sharper physical incongruity and the more novel side-door framing, but it is a mechanism package: nobody concrete is shown losing money. A carries the same mismatch with receipt holders/lenders standing to lose against the shortfall, so it has the stakes B lacks.",
+  "judge": "paid"
+ },
+ {
+  "a": "P5",
+  "b": "P6",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A is supported by the research and turns a known scandal into a concrete, answerable puzzle about Amex\u2019s $100,000 subsidiary, while B promises to show how regulators found out\u2014a detail the research does not provide, so it fails payoff.",
+  "judge": "paid"
+ },
+ {
+  "a": "P5",
+  "b": "P9",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "tie",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B has clearer stakes\u2014Amex facing $100 million in receipts and eventually paying $57.9 million\u2014and a concrete legal-versus-moral hook, while A\u2019s $100,000 subsidiary detail is intriguing but leaves the risk less defined.",
+  "judge": "paid"
+ },
+ {
+  "a": "P5",
+  "b": "P12",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: A is more concrete and novel, turning a supported detail about Amex\u2019s $100,000 subsidiary into a real puzzle, while B\u2019s title claim that nobody had counted the oil is undermined by research showing the oil was counted and double-counted. / Both titles open a withheld question, and both are side doors out of the usual Buffett/scandal-explained framing. B is slightly more concrete because it puts Amex and $100,000 in the package, and the tiny-padlock/empty-warehouse image is picturable. A has the cleaner stakes: exporters and banks advanced money against receipts, and the receipts were backed by about $6 million in oil for $100 million in paper. A's payoff is fully supported by the research. B's $100,000 subsidiary detail is supported, but the title premise 'the one account everyone else left' is not: the research says Amex sold most of its warehousing business and retained the De Angelis account, not that every other client left. That is an unsupported title promise, so B loses under the payoff hard rule as written. Demonetization is clean for both. Publish A; retitle B to the supported subsidiary fact if it is to be used.",
+  "judge": "paid"
+ },
+ {
+  "a": "P5",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Package A opens a real withheld-why question about a specific corporate decision (Amex retaining the De Angelis account in a $100,000 subsidiary after selling most of the warehousing business). The $100,000 is in the research, and the incongruity is supported. Package B is concrete too \u2014 oil, IOU, 1953 \u2014 and payoff-safe, but its title is more descriptive than puzzling, and it puts no concrete party at risk in the title/thumbnail. A is the fresher side door into a story YouTube already tells as 'the great salad oil swindle' or 'explained'; B is closer to the standard origin/mechanism framing. Neither has demonetization risk. Publish A.",
+  "judge": "paid"
+ },
+ {
+  "a": "P5",
+  "b": "P2",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: A ties the concrete $100,000 subsidiary to a real corporate loser in American Express, while B is a clever logistics image but has no one visibly at risk and its 'sell the same oil twice' framing slightly outruns the double-counting evidence. / A is a sharper side door into the story: a physical, absurd mechanism (same oil, two inspections, one day) that the research directly supports and that opens a question without answering it. B is concrete and gives Amex real exposure/stakes, but its title leans on a 'why did Amex keep it' motive the research does not actually supply, and its 'one account everyone else left' framing is an inference rather than a researched fact. Neither package has demonetization risk; A wins overall on curiosity, concreteness, novelty and payoff.",
+  "judge": "paid"
+ },
+ {
+  "a": "P5",
+  "b": "P1",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B has the sharper immediate visual puzzle \u2014 oil on a dipstick in a water-filled tank is a clean incongruity a stranger can picture \u2014 and it is fully supported by the research. But B is mostly a mechanism: no named loser, no money at risk in the package, and the dipstick-in-water trick is the familiar salad-oil anecdote retellings already use. A is less vivid, but it has a concrete company and number ($100,000), a real entity exposed through an undercapitalized subsidiary, and a more novel side-door into the story: why Amex retained the one account after selling the rest. Payoff and demonetization are clean for both, so A wins narrowly on stakes and novelty. / B fails the payoff hard rule: its title says Amex kept 'the one account everyone else left,' but the research only says Amex sold most of its warehousing business and retained the De Angelis account in a new $100,000 subsidiary. It does not establish that every other client left or that De Angelis was the sole abandoned account. A's dipstick/water-tank mechanism is directly supported by the research (oil-filled cylinder under the access port makes the dipstick read oil while the tank holds water), and its thumbnail claim 'Mostly water' is supported. A is also more concrete and a fresher side door into the known salad-oil story. Both are ad-safe. B has a slightly clearer named party and dollar stake (Amex, $100,000), but that cannot overcome its unsupported title claim.",
+  "judge": "paid"
+ },
+ {
+  "a": "P6",
+  "b": "P9",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "tie",
+   "stakes": "B",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "B has a concrete named company and real payout at stake, with its \u201cmorally bound\u201d document supported by the research, while A\u2019s promise to show how regulators found out is not supported and it names no one who loses.",
+  "judge": "paid"
+ },
+ {
+  "a": "P6",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "B",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A uses a specific, supported 90% futures-position hook that is more concrete and novel, while B has clearer lender stakes and cleaner payoff but a more familiar victim-side framing.",
+  "judge": "paid"
+ },
+ {
+  "a": "P6",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A's title/thumbnail open a specific, unresolved question (who owned 90% of soybean-oil futures) with a concrete number and image; B is supported and has a real credit/collateral risk, but its hook is softer and 'Founded 1953' is inert. A wins overall.",
+  "judge": "paid"
+ },
+ {
+  "a": "P6",
+  "b": "P2",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "tie",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B's title and thumbnail turn the double-counting trick into a vivid, absurdly concrete question, while A's 90 percent futures position is supported but more abstract and lacks a named person at risk.",
+  "judge": "paid"
+ },
+ {
+  "a": "P6",
+  "b": "P1",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "B wins because its dipstick-in-water incongruity is fully supported by the research, while A's promise to show how regulators found out goes beyond the facts.",
+  "judge": "paid"
+ },
+ {
+  "a": "P9",
+  "b": "P12",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "A",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Both open a real question without answering it: A uses the legal-vs-moral incongruity of Amex's 'morally bound' statement; B uses the withheld 'who lent' mystery. A is more concrete: named company, dated statement, signed letter, circled word, and a specific eventual payment ($57.9m plus up to $30m). B's lenders are real but unnamed in the package, and the vault/oil-bottle image is more metaphorical. Stakes are real in both, but A makes the named party and the price of the decision visible. Neither promises unsupported facts or carries demonetization risk. Overall, A is the package to publish.",
+  "judge": "paid"
+ },
+ {
+  "a": "P9",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "A",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "Package A uses a specific, documented incongruity: American Express saying it felt 'morally bound' while the title raises the legal question. That opens a clear why/legal-vs-moral gap without answering it. It is concrete (Amex, the Nov. 27 statement, the word 'morally'), has real stakes (receipt holders and creditors, eventually $57.9 million plus recoveries), and is a side door into the familiar salad-oil story rather than another 'swindle explained' package. Package B is supported and safe, but its title is more declarative than curious, its stakes are vague, and its credit/IOU framing is closer to a generic business-origin story. A's title question is not fully resolved by the research, but the package promises the statement and eventual payment, both supported; it does not assert an unsupported exoneration or cover-up. Both are demonetization-safe. Publish A.",
+  "judge": "paid"
+ },
+ {
+  "a": "P9",
+  "b": "P2",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A wins by turning the known scandal into a legal-versus-moral question with a concrete payer and supported payout, while B is a clever concrete mechanism but lacks a named loser in its promise and retells a core double-counting detail.",
+  "judge": "paid"
+ },
+ {
+  "a": "P9",
+  "b": "P1",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "tie",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A puts a real sum and a real institution at risk ($57.9M from Amex to creditors) through a fresher legal-versus-moral side door, while B's dipstick trick is vivid but a well-known central detail of the swindle with nobody named at stake in the package.",
+  "judge": "paid"
+ },
+ {
+  "a": "P12",
+  "b": "P4",
+  "winner": "A",
+  "criteria": {
+   "curiosity": "A",
+   "concreteness": "tie",
+   "stakes": "A",
+   "novelty": "A",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "A's title asks a real question \u2014 who lent against oil that wasn't there \u2014 and the thumbnail (vault door, oil bottle as the lock, receipt slipped underneath) makes the fraud picturable in one glance. The victims are named in the promise (exporters and banks), and the research supplies hard stakes: $100 million in receipts against about $6 million of oil, ending in American Express's $57.9 million settlement. The lenders'-side whodunit is a side door into a story YouTube already tells from the swindler's or Buffett's side. B is accurate but soft: 'The Oil Exporter That Lived on Credit' describes the business instead of opening a question, the price tag/IOU image is muddled (a price tag marked with a debt is neither a price nor a receipt), and 'Founded 1953' is a date, not a hook \u2014 no one in the title or thumbnail visibly stands to lose anything. Neither package promises anything the research contradicts, and neither trips a demonetization flag. Both are publishable; A is the one I'd run.",
+  "judge": "paid"
+ },
+ {
+  "a": "P12",
+  "b": "P2",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B's title + thumbnail open a concrete, absurd logistics question grounded in the research: oil moved between morning and afternoon inspections and counted twice. A's lenders-side promise is supported, but the title's phrase 'oil nobody had counted' is contradicted by the research, which shows oil was counted \u2014 twice, via dipsticks and tank-moving. A has better stakes (banks/exporters losing real money) and B has weaker stakes (mechanism, no named victim in the package), but A fails payoff on the title claim. Both are advertiser-safe. B is the package to publish. / A is more concrete and novel, but its title promises selling the same oil twice while the research only supports the oil being double-counted at inspection, so it fails payoff; B keeps its lender-and-receipt promise and puts real money at stake.",
+  "judge": "paid"
+ },
+ {
+  "a": "P12",
+  "b": "P1",
+  "winner": "tie",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "A",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "order-inconsistent: B turns the swindle into a vivid, concrete incongruity\u2014a dipstick reading oil in a water-filled tank\u2014while A better names the losers, but B's sharper visual question and side-door mechanism make it the stronger package. / B turns the swindle into a lender-side story with concrete money at risk and receipts the research supports, while A is a clever, well-supported mechanism with no one concrete losing anything.",
+  "judge": "paid"
+ },
+ {
+  "a": "P4",
+  "b": "P2",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "tie",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B turns the swindle into a concrete, absurd logistics question the research directly answers, while A is vaguer and less distinctive, and neither package names a concrete party at risk.",
+  "judge": "paid"
+ },
+ {
+  "a": "P4",
+  "b": "P1",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "B",
+   "concreteness": "B",
+   "stakes": "tie",
+   "novelty": "B",
+   "payoff": "tie",
+   "demonetization": "tie"
+  },
+  "reason": "B opens a sharp physical incongruity \u2014 a dipstick that reads oil in a tank that is mostly water \u2014 and the cutaway makes the trick immediately picturable. A is factually safe but more abstract: 'lived on credit' and paper receipts do not create as concrete a question, and the IOU-on-a-bottle image is more conceptual than visual. Neither package gives a named person or institution at risk in the title/thumbnail, so stakes are a tie. B is also the stronger novelty play: it takes a side door into the well-worn 'salad oil swindle explained' story through the tank mechanism. Both promises are supported by the research and neither has demonetization risk. B wins on curiosity, concreteness and novelty.",
+  "judge": "paid"
+ },
+ {
+  "a": "P2",
+  "b": "P1",
+  "winner": "B",
+  "criteria": {
+   "curiosity": "tie",
+   "concreteness": "B",
+   "stakes": "tie",
+   "novelty": "tie",
+   "payoff": "B",
+   "demonetization": "tie"
+  },
+  "reason": "B has the cleaner research-supported promise and a stronger concrete visual, while A's \u201csell the same oil twice\u201d slightly outruns the research's counted-twice/borrowing mechanism and neither package gives a concrete person real stakes.",
+  "judge": "paid"
+ }
+]

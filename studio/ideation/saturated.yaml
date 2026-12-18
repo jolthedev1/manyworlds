@@ -1,0 +1,112 @@
+# What YouTube already tells: the novelty criterion's only data, written by hand from general knowledge of the
+# finance / business-documentary niche (no YouTube API, no scraping). Two parts:
+#
+#   templates   title formats so common in the niche that a title built on one reads as "another one of those".
+#               Python regexes, matched case-insensitively against the title.
+#   defaults    for well-known topics, the story nearly every existing video tells. `keys` are words that mark the
+#               topic; `told` are the framings already made many times. A candidate on that topic is scored on how
+#               much of its title and promise repeats a told framing.
+#
+# Add to it when a run's saturation search (script_engine.angle) or a viewer comment shows a framing is taken.
+# The channel's own past titles live in `channel_past`: a new title must not sound like one of ours either.
+
+templates:
+  - "rise and fall of"
+  - "\\bexplained\\b"
+  - "how .{0,30} makes? (its |their )?money"
+  - "the truth about"
+  - "why .{0,30} (is|are) so (expensive|cheap|rich|poor)"
+  - "the dark side of"
+  - "history of"
+  - "everything you need to know"
+  - "what you need to know"
+  - "^top \\d+"
+  - "\\b\\d+ (worst|best|biggest|craziest)\\b"
+  - "of all time"
+  - "\\bvs\\.?\\b"
+  - "is .{0,30} a scam"
+  - "what (really )?happened to"
+  - "lessons (from|for)"
+  - "(biggest|largest) .{0,25} in history"
+  - "most expensive .{0,25} in history"
+  - "how to .{0,30} for free"
+  - "\\bhacks?\\b"
+  - "secrets? of"
+  - "the (incredible|insane|crazy|untold) story"
+  - "\\bcrazy\\b"
+  - "when genius failed?"
+  - "where'?s my jet"
+  - "the full story"
+  - "what is .{0,25}\\?"
+  - "why you('re| are) (broke|poor)"
+  - "\\bfails?\\b"
+  - "(is|are) a trap"
+
+defaults:
+  - keys: [enron]
+    told: ["the rise and fall of enron", "enron the smartest guys in the room", "enron accounting fraud explained",
+           "the biggest accounting fraud in history", "enron scandal explained"]
+  - keys: [tulip, tulips]
+    told: ["tulip mania explained", "the first speculative bubble", "when tulips cost as much as a house",
+           "tulip mania the first bubble in history"]
+  - keys: [bitcoin, pizza]
+    told: ["the most expensive pizza in history", "the 10000 bitcoin pizza", "bitcoin pizza day the man who spent a fortune on pizza"]
+  - keys: [barings, leeson]
+    told: ["how one rogue trader destroyed barings bank", "nick leeson the rogue trader", "the man who broke barings bank"]
+  - keys: [bracket, ncaa, march madness]
+    told: ["the odds of a perfect march madness bracket", "why nobody will ever fill a perfect bracket",
+           "can anyone pick a perfect bracket"]
+  - keys: [payday]
+    told: ["why payday loans are a trap", "how payday lenders make money", "payday loans explained",
+           "the dark side of payday loans"]
+  - keys: [uber, taxi, medallion]
+    told: ["uber vs taxis", "how uber destroyed the taxi industry", "the taxi medallion bubble explained"]
+  - keys: [ltcm, long-term capital]
+    told: ["when genius failed", "long term capital management explained", "the hedge fund that almost broke the world",
+           "what is leverage hedge funds explained"]
+  - keys: [pepsi, harrier]
+    told: ["pepsi where's my jet", "the man who sued pepsi for a fighter jet", "pepsi harrier jet lawsuit explained"]
+  - keys: [hoover]
+    told: ["the worst marketing campaign of all time", "top 10 worst marketing fails", "hoover free flights fiasco"]
+  - keys: [monopoly, mcdonald's, mcdonalds]
+    told: ["mcmillions the mcdonald's monopoly scam", "how the mcdonald's monopoly game was rigged",
+           "the mcdonald's monopoly fraud explained"]
+  - keys: [pudding]
+    told: ["the pudding guy who got a million miles", "man buys pudding for airline miles"]
+  - keys: [overdraft]
+    told: ["how banks make money from fees", "overdraft fees explained", "how to avoid overdraft fees"]
+  - keys: [lottery, winfall]
+    told: ["the mit students who beat the lottery", "how to win the lottery math", "expected value explained"]
+  - keys: [credit card, rewards]
+    told: ["how credit card companies make money", "how credit card points work", "are credit card rewards worth it"]
+  - keys: [madoff]
+    told: ["bernie madoff the biggest ponzi scheme in history", "how bernie madoff fooled everyone"]
+  - keys: [ftx, bankman]
+    told: ["the collapse of ftx explained", "sam bankman-fried the rise and fall"]
+  - keys: [gamestop]
+    told: ["the gamestop short squeeze explained", "how reddit beat wall street"]
+  - keys: [lehman, "2008", subprime]
+    told: ["the 2008 financial crisis explained", "the big short explained", "why lehman brothers collapsed"]
+  - keys: [theranos]
+    told: ["the rise and fall of theranos", "elizabeth holmes the billion dollar lie"]
+  - keys: [wework]
+    told: ["the rise and fall of wework", "how wework lost billions"]
+  - keys: [blockbuster]
+    told: ["why blockbuster failed", "blockbuster turned down netflix"]
+  - keys: [airline, loyalty, miles]
+    told: ["airlines are actually banks", "how airlines make money from credit cards",
+           "why airline miles are worth billions"]
+  - keys: [timeshare]
+    told: ["why timeshares are a scam", "how timeshares trap you"]
+  - keys: [gift card]
+    told: ["how gift cards make companies money", "why companies love gift cards"]
+  - keys: [salad oil, de angelis]
+    told: ["the great salad oil swindle", "how warren buffett profited from the salad oil scandal",
+           "the salad oil scandal explained"]
+  - keys: [casino]
+    told: ["how casinos make money", "the math behind casinos"]
+
+# the channel's own episodes (Line Item); a new title should not sound like a remake of ours
+channel_past:
+  - "The Airline That Became a Bank"
+  - "The Man Who Bought Forever"

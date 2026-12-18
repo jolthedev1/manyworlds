@@ -11,4 +11,4 @@ Suites: script (studio.evals.script), plan (studio.evals.plan), diagram (studio.
 (studio.evals.sourcing). Tier 1 (model judges, opt-in, budgeted, replayed from the cache): studio.evals.tier1.
 """
 
-SUITES = ("script", "plan", "diagram", "sourcing")
+SUITES = ("script", "plan", "diagram", "sourcing", "ideation")

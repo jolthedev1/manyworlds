@@ -1,0 +1,300 @@
+{
+ "suite": "ideation",
+ "cases": {
+  "gold_legacy": {
+   "pairs": {
+    "value": 64.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "accuracy": {
+    "value": 0.5312,
+    "better": "higher",
+    "tol": 0.02
+   },
+   "accuracy_test": {
+    "value": 0.6071,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "accuracy_hard": {
+    "value": 0.4583,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "criterion_accuracy": {
+    "value": 0.5312,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "unrecorded": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "acc_concreteness": {
+    "value": 0.5556,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_curiosity": {
+    "value": 0.75,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_demonetization": {
+    "value": 0.5,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_holistic": {
+    "value": 0.5,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_novelty": {
+    "value": 0.3889,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_payoff": {
+    "value": 0.5556,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_stakes": {
+    "value": 0.45,
+    "better": "higher",
+    "tol": 0.05
+   }
+  },
+  "gold_offline": {
+   "pairs": {
+    "value": 64.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "accuracy": {
+    "value": 0.9844,
+    "better": "higher",
+    "tol": 0.02
+   },
+   "accuracy_test": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "accuracy_hard": {
+    "value": 0.9167,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "criterion_accuracy": {
+    "value": 0.9766,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "unrecorded": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "acc_concreteness": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_curiosity": {
+    "value": 0.9,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_demonetization": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_holistic": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_novelty": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_payoff": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_stakes": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   }
+  },
+  "gold_paid": {
+   "pairs": {
+    "value": 64.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "accuracy": {
+    "value": 0.9609,
+    "better": "higher",
+    "tol": 0.02
+   },
+   "accuracy_test": {
+    "value": 0.9286,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "accuracy_hard": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "criterion_accuracy": {
+    "value": 0.9844,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "unrecorded": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "acc_concreteness": {
+    "value": 0.9444,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_curiosity": {
+    "value": 0.95,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_demonetization": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_holistic": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_novelty": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_payoff": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_stakes": {
+    "value": 0.85,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "consistency": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   }
+  },
+  "gold_paid_gated": {
+   "pairs": {
+    "value": 64.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "accuracy": {
+    "value": 0.9609,
+    "better": "higher",
+    "tol": 0.02
+   },
+   "accuracy_test": {
+    "value": 0.9286,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "accuracy_hard": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "criterion_accuracy": {
+    "value": 0.9844,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "unrecorded": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "acc_concreteness": {
+    "value": 0.9444,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_curiosity": {
+    "value": 0.95,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_demonetization": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_holistic": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_novelty": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_payoff": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "acc_stakes": {
+    "value": 0.85,
+    "better": "higher",
+    "tol": 0.05
+   },
+   "consistency": {
+    "value": 1.0,
+    "better": "higher",
+    "tol": 0.05
+   }
+  },
+  "live_offline_vs_paid": {
+   "agreement": {
+    "value": 0.5417,
+    "better": "higher",
+    "tol": 0.03
+   },
+   "decisive": {
+    "value": 48.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "unrecorded": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   }
+  }
+ }
+}

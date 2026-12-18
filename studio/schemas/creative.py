@@ -55,6 +55,26 @@ class IdeaCard(BaseModel):
     emotional_promise: str = Field("", description="one line: what the viewer will feel or realise by the end")
 
 
+class HookContract(BaseModel):
+    """Packaging first: the chosen title and thumbnail are a promise, and the hook must pay it off within
+    `payoff_by_s` seconds of narration. Written by studio.ideation (the front of the funnel); read by the Story
+    Engine as a constraint on the hook and the cold open. `studio.ideation.contract.hook_problems` checks a
+    narration against it in code."""
+    title: str
+    thumbnail_text: str = ""
+    thumbnail_image: str = Field("", description="the thumbnail's one picture; the open should show or say it")
+    promise: str = Field(description="one sentence the video must pay off")
+    click_reason: str = Field("", description="why a stranger clicked: the open must satisfy this first")
+    promise_terms: list[str] = Field(default_factory=list,
+                                     description="1-3 lower-case words from the title/thumbnail the narration must "
+                                                 "say by payoff_by_s (the specific ones: a number, a name, the object)")
+    payoff_by_s: float = Field(30.0, description="seconds of narration by which the promise is paid")
+    payoff_facts: list[str] = Field(default_factory=list, description="research facts (verbatim) that pay it off")
+    fact_ids: list[str] = Field(default_factory=list)
+    must_not_imply: list[str] = Field(default_factory=list, description="what the package must not be read to promise")
+    source: str = Field("ideation", description="what produced it (ideation/<ranker>)")
+
+
 class PackagingConcept(BaseModel):
     idea_id: str
     title: str
@@ -62,6 +82,8 @@ class PackagingConcept(BaseModel):
     thumbnail_text: str = Field("", max_length=40, description="three words or fewer")
     promise: str = Field(description="what the viewer is promised; the script must pay this off")
     serves_emotional_promise: str = Field("", description="v1.1: how title + thumbnail sell the idea's emotional promise")
+    hook_contract: HookContract | None = Field(None, description="the packaging-first contract the hook must pay "
+                                                                 "off (studio.ideation); None on older runs")
 
 
 class Source(BaseModel):

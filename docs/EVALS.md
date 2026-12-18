@@ -28,6 +28,7 @@ CI runs `PYTHONPATH=. python -m studio.evals --no-history`. The same gate runs i
 | diagram | `forever_scale_story` | the same diagram as a DiagramStory | compiled by `validate_story`: the same metrics, problems left after compiling, and the fill gap to the hand-built version |
 | diagram | `money_pipe_subset` | ep01's money-pipe subset | the same layout metrics |
 | sourcing | `ep02_acceptance` | the ep02 needs, a recording of every archive call the stage made, the hand-picked keys | replays the whole real-image stage offline: hand-picked files matched (11 of 26), needs covered (13 of 15), picks, photo gaps, candidates considered, and `unrecorded_calls` |
+| ideation | `gold_legacy`, `gold_offline`, `gold_free`, `gold_paid` | 64 hand-written pairs of packaged angles (fixtures/evals/ideation/gold.yaml) with the research each must be paid from; model verdicts recorded in `verdicts_*.json` | how often each packaging ranker picks the better package (both orders): overall, dev, test and `hard` splits, per criterion; `unrecorded` pairs (re-record with `python -m studio.ideation record-gold`) |
 
 Every metric has a direction and a tolerance, written in the suite and stored in the baseline:
 

@@ -1,0 +1,11 @@
+{
+ "note": "Live validation of studio.ideation on a fresh topic, 2026-12-18. Spend per step (USD, OpenRouter usage).",
+ "steps": [
+  {"step": "research: one web-search call, 14 facts (facts.json)", "usd": 0.0303},
+  {"step": "generate: 12 packaged angles, one call", "usd": 0.0369},
+  {"step": "judge: model tournament over the offline top 6, both orders (30 calls; the first design)", "usd": 0.035},
+  {"step": "judge: the rest of the full 12-way round robin, both orders (111 calls)", "usd": 0.128},
+  {"step": "re-rank with the final design (every clean package to the model): all verdicts replayed", "usd": 0.0}
+ ],
+ "total_usd": 0.2302
+}

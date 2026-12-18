@@ -1,0 +1,626 @@
+{
+ "schema_version": "ideation/1",
+ "topic": "the 1963 salad oil swindle",
+ "ranker": "paid",
+ "candidates": [
+  {
+   "id": "P1",
+   "promise": "Shows how a dipstick-fooling cylinder hidden under the access port of a tank full of water let inspectors report oil that was not there.",
+   "title": "Why Did the Dipstick Say Oil in a Tank of Water?",
+   "thumbnail": {
+    "image": "A tall storage tank cutaway where a dipstick comes out glossy with oil, but the tank around it is full of blue water",
+    "text": "Mostly water"
+   },
+   "click_reason": "A simple physical trick with a visible gotcha makes a stranger want to know how a trained inspector could be fooled.",
+   "protagonist": "Tino De Angelis",
+   "fact_ids": [
+    "F5",
+    "F3"
+   ],
+   "angle": "The fraud as a magic trick: one small cylinder beneath a port. The story follows what the inspector saw versus what the tank held."
+  },
+  {
+   "id": "P2",
+   "promise": "Follows the same oil as it was moved from tanks inspected in the morning to tanks awaiting afternoon inspection, so it was counted twice.",
+   "title": "How Do You Sell the Same Oil Twice in One Day?",
+   "thumbnail": {
+    "image": "A single oil can sitting on a conveyor between two inspection clipboards, each with a checkmark, with the can wearing two name tags",
+    "text": "Counted twice"
+   },
+   "click_reason": "The question is concrete and a little absurd, and the answer is a logistics gag the viewer wants to hear.",
+   "protagonist": "De Angelis's associates",
+   "fact_ids": [
+    "F6",
+    "F3"
+   ],
+   "angle": "A day in the life of the shell game, told by the clock: morning inspection, midday move, afternoon inspection. The paperwork says there is twice as much oil as there is."
+  },
+  {
+   "id": "P3",
+   "promise": "Explains how $100 million in warehouse receipts turned out to be backed by about $6 million in oil, and who had lent against them.",
+   "title": "What Was Behind $100 Million of Receipts?",
+   "thumbnail": {
+    "image": "A thick stack of official-looking receipts held together by a single tiny bottle of cooking oil at the center",
+    "text": "$6 million of oil"
+   },
+   "click_reason": "The mismatch between $100 million and $6 million is stark and begs for an explanation.",
+   "protagonist": "American Express Warehousing",
+   "fact_ids": [
+    "F9",
+    "F3"
+   ],
+   "angle": "The document is the receipt: a promise to hold oil that could be pledged for loans. The video opens when the count is finally done and the gap appears."
+  },
+  {
+   "id": "P4",
+   "promise": "Tells how a company created in 1953 to buy crude vegetable oil on credit grew into a borrower whose collateral was paper receipts.",
+   "title": "The Oil Exporter That Lived on Credit",
+   "thumbnail": {
+    "image": "A bottle of vegetable oil with a price tag showing an IOU written on it in pen",
+    "text": "Founded 1953"
+   },
+   "click_reason": "A mundane commodity business hints at a hidden catch, and the title raises a question about how it survived on credit.",
+   "protagonist": "Tino De Angelis",
+   "fact_ids": [
+    "F1",
+    "F3",
+    "F2"
+   ],
+   "angle": "Start with Allied's origin and show the business model: buy on credit, export, borrow against inventory. The model needed receipts to keep looking like oil."
+  },
+  {
+   "id": "P5",
+   "promise": "Shows how American Express kept the De Angelis account in a new subsidiary capitalized with only $100,000 after selling most of its warehousing business in 1963.",
+   "title": "Why Did Amex Keep the One Account Everyone Else Left?",
+   "thumbnail": {
+    "image": "A giant credit-card-sized safe with a very small padlock, sitting in an otherwise empty warehouse",
+    "text": "$100,000"
+   },
+   "click_reason": "It poses a puzzle about a decision that looks bad in hindsight and promises the details of a corporate choice.",
+   "protagonist": "American Express",
+   "fact_ids": [
+    "F4",
+    "F2"
+   ],
+   "angle": "The June 1963 restructuring: most of the business was sold, but one account stayed, in a thinly capitalized subsidiary. Five months later that decision was tested."
+  },
+  {
+   "id": "P6",
+   "promise": "Reveals that Allied ultimately held 90 percent of the open soybean-oil futures positions on the Chicago Board of Trade, and how regulators found out in November 1963.",
+   "title": "Who Owned 90 Percent of Soybean Oil Futures?",
+   "thumbnail": {
+    "image": "A pie chart-shaped frying pan in which nearly the whole pan is one giant oil puddle, with a sliver left over",
+    "text": "90 percent"
+   },
+   "click_reason": "One firm owning almost an entire market is an eyebrow-raising fact the viewer needs resolved.",
+   "protagonist": "Regulators and Allied",
+   "fact_ids": [
+    "F7",
+    "F8"
+   ],
+   "angle": "The market view: the swindle was not only in tanks but in futures. Regulators looked at the position and saw how large it was."
+  },
+  {
+   "id": "P7",
+   "promise": "Walks through November 20, 1963, when broker Ira Haupt liquidated Allied's soybean-oil futures contracts and booked a loss of $18,193,874.",
+   "title": "The Brokerage That Lost $18 Million in a Day",
+   "thumbnail": {
+    "image": "A brokerage desk phone off the hook, with a greasy puddle spreading under it",
+    "text": "$18,193,874"
+   },
+   "click_reason": "A precise loss figure over a single day signals a specific, high-stakes collapse.",
+   "protagonist": "Ira Haupt & Co.",
+   "fact_ids": [
+    "F10",
+    "F8"
+   ],
+   "angle": "The other side of the deal: the broker who carried the futures. One day after Allied filed for bankruptcy, the broker had to sell and absorb the loss."
+  },
+  {
+   "id": "P8",
+   "promise": "Follows Ira Haupt from the November 20 liquidation loss to the November 25 agreement with its creditor banks and the New York Stock Exchange for an orderly liquidation.",
+   "title": "Five Days: How a Brokerage Was Wound Down Over Oil",
+   "thumbnail": {
+    "image": "A wall calendar with five days circled, the last page soaked in cooking oil",
+    "text": "Nov 20 to 25"
+   },
+   "click_reason": "A countdown format promises a tight timeline of a firm being dismantled because of a commodity.",
+   "protagonist": "Ira Haupt & Co.",
+   "fact_ids": [
+    "F10",
+    "F11",
+    "F8"
+   ],
+   "angle": "A timeline of one firm in crisis. The oil loss arrives on Wednesday, and by Monday the firm, its banks and the exchange agree to wind it down."
+  },
+  {
+   "id": "P9",
+   "promise": "Shows American Express's November 27, 1963 statement that it felt morally bound to help satisfy its subsidiary's legal liabilities, and what it eventually paid.",
+   "title": "Was Amex Legally Off the Hook for the Oil?",
+   "thumbnail": {
+    "image": "A signed letter with the word 'morally' circled in red, resting on a greasy fingerprint",
+    "text": "Morally bound"
+   },
+   "click_reason": "The legal-versus-moral tension in a famous company's statement is intriguing and hints at a decision with a price tag.",
+   "protagonist": "American Express",
+   "fact_ids": [
+    "F12",
+    "F4",
+    "F14"
+   ],
+   "angle": "The document is the November 27 statement to receipt holders. A subsidiary with $100,000 of capital had liabilities far larger, and the parent had to decide what it owed."
+  },
+  {
+   "id": "P10",
+   "promise": "Details the 1967 settlement in which American Express agreed to pay creditors $57.9 million in cash and up to $30 million from insurance and other recoveries.",
+   "title": "What Did a Fake Oil Stockpile Cost American Express?",
+   "thumbnail": {
+    "image": "A bottle of salad oil with a receipt wrapped around it, the total reading $57.9 million",
+    "text": "$57.9M cash"
+   },
+   "click_reason": "The viewer wants to know the final bill, and a specific cash figure makes it feel answerable.",
+   "protagonist": "American Express",
+   "fact_ids": [
+    "F14",
+    "F12",
+    "F9"
+   ],
+   "angle": "The aftermath as an invoice. From the moral commitment to the 1967 settlement, the video totals what it took to make receipt holders whole."
+  },
+  {
+   "id": "P11",
+   "promise": "Tells the story of Tino De Angelis from founding Allied in 1953 to his January 8, 1965 guilty plea on fraudulent warehouse receipts and conspiracy to defraud.",
+   "title": "The Man Who Borrowed Against Oil That Wasn't There",
+   "thumbnail": {
+    "image": "A man-shaped silhouette made of a single oil slick standing in front of an empty tank, no face visible",
+    "text": "Guilty, 1965"
+   },
+   "click_reason": "A full arc of a single man, with a clear hook of borrowing against nonexistent oil, tells the viewer there will be a payoff.",
+   "protagonist": "Tino De Angelis",
+   "fact_ids": [
+    "F1",
+    "F3",
+    "F13",
+    "F9"
+   ],
+   "angle": "A character arc from founding to plea. The thread is the receipt: a piece of paper that stood in for oil until someone counted."
+  },
+  {
+   "id": "P12",
+   "promise": "Lays out the lenders' side: exporters and banks that advanced money against Allied's warehouse receipts, and what the receipts turned out to be worth.",
+   "title": "Who Lent Money Against Oil Nobody Had Counted?",
+   "thumbnail": {
+    "image": "A bank vault door with a salad oil bottle in place of the lock, and a receipt slipped under the door",
+    "text": "Lent on paper"
+   },
+   "click_reason": "It asks who was fooled and how, a classic whodunit from the victims' side.",
+   "protagonist": "Exporters and banks lending to Allied",
+   "fact_ids": [
+    "F3",
+    "F9",
+    "F2"
+   ],
+   "angle": "Follow the lenders, mostly exporters but also banks, who treated a receipt as proof of oil. When American Express Warehousing counted, about $6 million of oil stood behind $100 million of receipts."
+  }
+ ],
+ "ranking": [
+  {
+   "candidate": {
+    "id": "P3",
+    "promise": "Explains how $100 million in warehouse receipts turned out to be backed by about $6 million in oil, and who had lent against them.",
+    "title": "What Was Behind $100 Million of Receipts?",
+    "thumbnail": {
+     "image": "A thick stack of official-looking receipts held together by a single tiny bottle of cooking oil at the center",
+     "text": "$6 million of oil"
+    },
+    "click_reason": "The mismatch between $100 million and $6 million is stark and begs for an explanation.",
+    "protagonist": "American Express Warehousing",
+    "fact_ids": [
+     "F9",
+     "F3"
+    ],
+    "angle": "The document is the receipt: a promise to hold oil that could be pledged for loans. The video opens when the count is finally done and the gap appears."
+   },
+   "strength": 2.4303,
+   "wins": 10.0,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.69,
+    "concreteness": 0.7756,
+    "stakes": 0.3894,
+    "novelty": 0.705,
+    "payoff": 0.6225,
+    "demonetization": 1.0
+   },
+   "flags": [
+    "no one in the package stands to lose anything by name or role"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "P9",
+    "promise": "Shows American Express's November 27, 1963 statement that it felt morally bound to help satisfy its subsidiary's legal liabilities, and what it eventually paid.",
+    "title": "Was Amex Legally Off the Hook for the Oil?",
+    "thumbnail": {
+     "image": "A signed letter with the word 'morally' circled in red, resting on a greasy fingerprint",
+     "text": "Morally bound"
+    },
+    "click_reason": "The legal-versus-moral tension in a famous company's statement is intriguing and hints at a decision with a price tag.",
+    "protagonist": "American Express",
+    "fact_ids": [
+     "F12",
+     "F4",
+     "F14"
+    ],
+    "angle": "The document is the November 27 statement to receipt holders. A subsidiary with $100,000 of capital had liabilities far larger, and the parent had to decide what it owed."
+   },
+   "strength": 2.4303,
+   "wins": 10.0,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.5987,
+    "concreteness": 0.6201,
+    "stakes": 0.4378,
+    "novelty": 0.744,
+    "payoff": 0.7099,
+    "demonetization": 1.0
+   },
+   "flags": []
+  },
+  {
+   "candidate": {
+    "id": "P7",
+    "promise": "Walks through November 20, 1963, when broker Ira Haupt liquidated Allied's soybean-oil futures contracts and booked a loss of $18,193,874.",
+    "title": "The Brokerage That Lost $18 Million in a Day",
+    "thumbnail": {
+     "image": "A brokerage desk phone off the hook, with a greasy puddle spreading under it",
+     "text": "$18,193,874"
+    },
+    "click_reason": "A precise loss figure over a single day signals a specific, high-stakes collapse.",
+    "protagonist": "Ira Haupt & Co.",
+    "fact_ids": [
+     "F10",
+     "F8"
+    ],
+    "angle": "The other side of the deal: the broker who carried the futures. One day after Allied filed for bankruptcy, the broker had to sell and absorb the loss."
+   },
+   "strength": 1.758,
+   "wins": 9.0,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.5987,
+    "concreteness": 0.8629,
+    "stakes": 0.6225,
+    "novelty": 0.8022,
+    "payoff": 0.7536,
+    "demonetization": 1.0
+   },
+   "flags": []
+  },
+  {
+   "candidate": {
+    "id": "P1",
+    "promise": "Shows how a dipstick-fooling cylinder hidden under the access port of a tank full of water let inspectors report oil that was not there.",
+    "title": "Why Did the Dipstick Say Oil in a Tank of Water?",
+    "thumbnail": {
+     "image": "A tall storage tank cutaway where a dipstick comes out glossy with oil, but the tank around it is full of blue water",
+     "text": "Mostly water"
+    },
+    "click_reason": "A simple physical trick with a visible gotcha makes a stranger want to know how a trained inspector could be fooled.",
+    "protagonist": "Tino De Angelis",
+    "fact_ids": [
+     "F5",
+     "F3"
+    ],
+    "angle": "The fraud as a magic trick: one small cylinder beneath a port. The story follows what the inspector saw versus what the tank held."
+   },
+   "strength": 0.946,
+   "wins": 7.5,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.657,
+    "concreteness": 0.51,
+    "stakes": 0.2315,
+    "novelty": 0.744,
+    "payoff": 0.5586,
+    "demonetization": 1.0
+   },
+   "flags": [
+    "title of 11 words reads as a headline",
+    "no one in the package stands to lose anything by name or role"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "P2",
+    "promise": "Follows the same oil as it was moved from tanks inspected in the morning to tanks awaiting afternoon inspection, so it was counted twice.",
+    "title": "How Do You Sell the Same Oil Twice in One Day?",
+    "thumbnail": {
+     "image": "A single oil can sitting on a conveyor between two inspection clipboards, each with a checkmark, with the can wearing two name tags",
+     "text": "Counted twice"
+    },
+    "click_reason": "The question is concrete and a little absurd, and the answer is a logistics gag the viewer wants to hear.",
+    "protagonist": "De Angelis's associates",
+    "fact_ids": [
+     "F6",
+     "F3"
+    ],
+    "angle": "A day in the life of the shell game, told by the clock: morning inspection, midday move, afternoon inspection. The paperwork says there is twice as much oil as there is."
+   },
+   "strength": 0.2439,
+   "wins": 6.0,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.657,
+    "concreteness": 0.51,
+    "stakes": 0.2315,
+    "novelty": 0.7359,
+    "payoff": 0.7871,
+    "demonetization": 1.0
+   },
+   "flags": [
+    "title of 11 words reads as a headline",
+    "no one in the package stands to lose anything by name or role"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "P5",
+    "promise": "Shows how American Express kept the De Angelis account in a new subsidiary capitalized with only $100,000 after selling most of its warehousing business in 1963.",
+    "title": "Why Did Amex Keep the One Account Everyone Else Left?",
+    "thumbnail": {
+     "image": "A giant credit-card-sized safe with a very small padlock, sitting in an otherwise empty warehouse",
+     "text": "$100,000"
+    },
+    "click_reason": "It poses a puzzle about a decision that looks bad in hindsight and promises the details of a corporate choice.",
+    "protagonist": "American Express",
+    "fact_ids": [
+     "F4",
+     "F2"
+    ],
+    "angle": "The June 1963 restructuring: most of the business was sold, but one account stayed, in a thinly capitalized subsidiary. Five months later that decision was tested."
+   },
+   "strength": 0.0203,
+   "wins": 5.5,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.7408,
+    "concreteness": 0.7484,
+    "stakes": 0.4013,
+    "novelty": 0.8022,
+    "payoff": 0.4721,
+    "demonetization": 1.0
+   },
+   "flags": [
+    "claims the research does not make: everyone"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "P12",
+    "promise": "Lays out the lenders' side: exporters and banks that advanced money against Allied's warehouse receipts, and what the receipts turned out to be worth.",
+    "title": "Who Lent Money Against Oil Nobody Had Counted?",
+    "thumbnail": {
+     "image": "A bank vault door with a salad oil bottle in place of the lock, and a receipt slipped under the door",
+     "text": "Lent on paper"
+    },
+    "click_reason": "It asks who was fooled and how, a classic whodunit from the victims' side.",
+    "protagonist": "Exporters and banks lending to Allied",
+    "fact_ids": [
+     "F3",
+     "F9",
+     "F2"
+    ],
+    "angle": "Follow the lenders, mostly exporters but also banks, who treated a receipt as proof of oil. When American Express Warehousing counted, about $6 million of oil stood behind $100 million of receipts."
+   },
+   "strength": 0.0203,
+   "wins": 5.5,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.832,
+    "concreteness": 0.5474,
+    "stakes": 0.3208,
+    "novelty": 0.7503,
+    "payoff": 0.5826,
+    "demonetization": 1.0
+   },
+   "flags": [
+    "no one in the package stands to lose anything by name or role"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "P10",
+    "promise": "Details the 1967 settlement in which American Express agreed to pay creditors $57.9 million in cash and up to $30 million from insurance and other recoveries.",
+    "title": "What Did a Fake Oil Stockpile Cost American Express?",
+    "thumbnail": {
+     "image": "A bottle of salad oil with a receipt wrapped around it, the total reading $57.9 million",
+     "text": "$57.9M cash"
+    },
+    "click_reason": "The viewer wants to know the final bill, and a specific cash figure makes it feel answerable.",
+    "protagonist": "American Express",
+    "fact_ids": [
+     "F14",
+     "F12",
+     "F9"
+    ],
+    "angle": "The aftermath as an invoice. From the moral commitment to the 1967 settlement, the video totals what it took to make receipt holders whole."
+   },
+   "strength": -0.6556,
+   "wins": 4.0,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.7408,
+    "concreteness": 0.7191,
+    "stakes": 0.6225,
+    "novelty": 0.7503,
+    "payoff": 0.7432,
+    "demonetization": 1.0
+   },
+   "flags": []
+  },
+  {
+   "candidate": {
+    "id": "P6",
+    "promise": "Reveals that Allied ultimately held 90 percent of the open soybean-oil futures positions on the Chicago Board of Trade, and how regulators found out in November 1963.",
+    "title": "Who Owned 90 Percent of Soybean Oil Futures?",
+    "thumbnail": {
+     "image": "A pie chart-shaped frying pan in which nearly the whole pan is one giant oil puddle, with a sliver left over",
+     "text": "90 percent"
+    },
+    "click_reason": "One firm owning almost an entire market is an eyebrow-raising fact the viewer needs resolved.",
+    "protagonist": "Regulators and Allied",
+    "fact_ids": [
+     "F7",
+     "F8"
+    ],
+    "angle": "The market view: the swindle was not only in tanks but in futures. Regulators looked at the position and saw how large it was."
+   },
+   "strength": -0.8923,
+   "wins": 3.5,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.525,
+    "concreteness": 0.7577,
+    "stakes": 0.3318,
+    "novelty": 0.7359,
+    "payoff": 0.7914,
+    "demonetization": 1.0
+   },
+   "flags": [
+    "thumbnail text repeats the title",
+    "stock image (chart)"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "P8",
+    "promise": "Follows Ira Haupt from the November 20 liquidation loss to the November 25 agreement with its creditor banks and the New York Stock Exchange for an orderly liquidation.",
+    "title": "Five Days: How a Brokerage Was Wound Down Over Oil",
+    "thumbnail": {
+     "image": "A wall calendar with five days circled, the last page soaked in cooking oil",
+     "text": "Nov 20 to 25"
+    },
+    "click_reason": "A countdown format promises a tight timeline of a firm being dismantled because of a commodity.",
+    "protagonist": "Ira Haupt & Co.",
+    "fact_ids": [
+     "F10",
+     "F11",
+     "F8"
+    ],
+    "angle": "A timeline of one firm in crisis. The oil loss arrives on Wednesday, and by Monday the firm, its banks and the exchange agree to wind it down."
+   },
+   "strength": -1.1409,
+   "wins": 3.0,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.5622,
+    "concreteness": 0.8629,
+    "stakes": 0.4378,
+    "novelty": 0.744,
+    "payoff": 0.7503,
+    "demonetization": 1.0
+   },
+   "flags": []
+  },
+  {
+   "candidate": {
+    "id": "P11",
+    "promise": "Tells the story of Tino De Angelis from founding Allied in 1953 to his January 8, 1965 guilty plea on fraudulent warehouse receipts and conspiracy to defraud.",
+    "title": "The Man Who Borrowed Against Oil That Wasn't There",
+    "thumbnail": {
+     "image": "A man-shaped silhouette made of a single oil slick standing in front of an empty tank, no face visible",
+     "text": "Guilty, 1965"
+    },
+    "click_reason": "A full arc of a single man, with a clear hook of borrowing against nonexistent oil, tells the viewer there will be a payoff.",
+    "protagonist": "Tino De Angelis",
+    "fact_ids": [
+     "F1",
+     "F3",
+     "F13",
+     "F9"
+    ],
+    "angle": "A character arc from founding to plea. The thread is the receipt: a piece of paper that stood in for oil until someone counted."
+   },
+   "strength": -1.6974,
+   "wins": 2.0,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.657,
+    "concreteness": 0.5597,
+    "stakes": 0.6792,
+    "novelty": 0.6935,
+    "payoff": 0.7413,
+    "demonetization": 1.0
+   },
+   "flags": [
+    "stock image (silhouette)"
+   ]
+  },
+  {
+   "candidate": {
+    "id": "P4",
+    "promise": "Tells how a company created in 1953 to buy crude vegetable oil on credit grew into a borrower whose collateral was paper receipts.",
+    "title": "The Oil Exporter That Lived on Credit",
+    "thumbnail": {
+     "image": "A bottle of vegetable oil with a price tag showing an IOU written on it in pen",
+     "text": "Founded 1953"
+    },
+    "click_reason": "A mundane commodity business hints at a hidden catch, and the title raises a question about how it survived on credit.",
+    "protagonist": "Tino De Angelis",
+    "fact_ids": [
+     "F1",
+     "F3",
+     "F2"
+    ],
+    "angle": "Start with Allied's origin and show the business model: buy on credit, export, borrow against inventory. The model needed receipts to keep looking like oil."
+   },
+   "strength": -3.4628,
+   "wins": 0.0,
+   "games": 11,
+   "signals": {
+    "curiosity": 0.657,
+    "concreteness": 0.6548,
+    "stakes": 0.3318,
+    "novelty": 0.7359,
+    "payoff": 0.6225,
+    "demonetization": 1.0
+   },
+   "flags": []
+  }
+ ],
+ "rejected": {},
+ "decision": {
+  "go": true,
+  "status": "GO",
+  "reasons": [
+   "winner P3 'What Was Behind $100 Million of Receipts?': curiosity 0.69, concreteness 0.78, stakes 0.39, novelty 0.70, payoff 0.62, demonetization 1.00",
+   "beat 11 other package(s); runner-up P9 'Was Amex Legally Off the Hook for the Oil?'"
+  ]
+ },
+ "contract": {
+  "title": "What Was Behind $100 Million of Receipts?",
+  "thumbnail_text": "$6 million of oil",
+  "thumbnail_image": "A thick stack of official-looking receipts held together by a single tiny bottle of cooking oil at the center",
+  "promise": "Explains how $100 million in warehouse receipts turned out to be backed by about $6 million in oil, and who had lent against them.",
+  "click_reason": "The mismatch between $100 million and $6 million is stark and begs for an explanation.",
+  "promise_terms": [
+   "receipts",
+   "oil"
+  ],
+  "payoff_by_s": 30.0,
+  "payoff_facts": [
+   "After Allied’s filing, American Express Warehousing discovered about $6 million in oil covering $100 million in warehouse receipts issued to Allied.",
+   "Warehouse receipts allowed Allied to borrow against its supposed oil inventory, primarily from exporters but also from banks."
+  ],
+  "fact_ids": [
+   "F9",
+   "F3"
+  ],
+  "must_not_imply": [],
+  "source": "ideation/paid"
+ },
+ "comparisons": 132,
+ "usd": 0.0,
+ "notes": []
+}

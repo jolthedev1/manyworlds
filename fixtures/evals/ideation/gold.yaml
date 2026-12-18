@@ -1,0 +1,1185 @@
+# Ideation gold set: pairs of packaged angles (promise, title, thumbnail, click reason) on the same topic,
+# one clearly better than the other, labelled with the criterion that decides it and the reason.
+#
+# Written by hand from well-known finance-story patterns (not scraped). The `facts` of each topic stand in for
+# "the research we actually have": a promise the facts cannot pay off is a bad package, however good it sounds.
+# The facts are short summaries of widely reported events for evaluation only; they are not a source for a script.
+#
+# Criteria: curiosity (an open question a stranger needs answered), concreteness (a specific object, number,
+# person), stakes (someone concrete stands to lose something), novelty (not the story YouTube already tells),
+# payoff (our research can keep the promise), demonetization (advertiser-friendly), holistic (several at once).
+#
+# The split (dev / test) is assigned by code from the id (studio/evals/ideation.py), not by hand.
+
+topics:
+  hoover:
+    topic: "Hoover's 1992 free flights promotion in the UK"
+    facts:
+      - "In 1992 Hoover's UK arm offered two free return flights to Europe, and later to the United States, to anyone who spent at least 100 pounds on Hoover products."
+      - "The cheapest qualifying vacuum cleaner cost about 119 pounds, less than the price of the flights."
+      - "More than 200,000 customers flew on the promotion."
+      - "The promotion cost the company an estimated 48 million pounds."
+      - "Parent company Maytag dismissed three senior Hoover executives in 1993."
+      - "Customers who were refused flights formed the Hoover Holiday Pressure Group and took the company to court; cases ran for six years."
+      - "Maytag sold Hoover Europe to the Italian firm Candy in 1995."
+  pepsi:
+    topic: "the Pepsi Points Harrier jet advert"
+    facts:
+      - "A 1996 Pepsi Stuff advert ended with a Harrier fighter jet offered for 7,000,000 Pepsi Points."
+      - "The catalogue rules let customers buy extra points for 10 cents each once they had 15 points."
+      - "A 21-year-old business student, John Leonard, raised about 700,000 dollars from investors and mailed a cheque for the points."
+      - "Pepsi refused, saying the jet was a joke; Leonard sued."
+      - "In 1999 a federal judge ruled the advert was not a binding offer (Leonard v. PepsiCo)."
+      - "Pepsi re-shot the advert with the jet priced at 700,000,000 points."
+  pudding:
+    topic: "the man who bought pudding for airline miles"
+    facts:
+      - "In 1999 a Healthy Choice promotion gave frequent-flyer miles for product barcodes: 500 miles per ten barcodes, doubled in the first weeks."
+      - "Civil engineer David Phillips found single pudding cups selling for about 25 cents."
+      - "He bought 12,150 cups for about 3,140 dollars."
+      - "He earned more than 1.25 million American Airlines miles."
+      - "Food bank volunteers peeled the barcodes in exchange for the donated pudding."
+      - "The donation gave him a tax deduction of about 815 dollars."
+  barings:
+    topic: "the collapse of Barings Bank"
+    facts:
+      - "Nick Leeson, a trader in Barings' Singapore office, hid losses in an error account numbered 88888."
+      - "The losses reached about 827 million pounds, more than the bank's entire capital."
+      - "Barings, founded in 1762, collapsed in February 1995, 233 years later."
+      - "The Dutch bank ING bought Barings for one pound."
+      - "The Kobe earthquake of January 1995 sent the Nikkei down and deepened the losses on his positions."
+      - "Leeson served about four years in a Singapore prison."
+  winfall:
+    topic: "the Massachusetts Cash WinFall lottery"
+    facts:
+      - "The Massachusetts Cash WinFall lottery ran from 2004 to 2012."
+      - "When the jackpot passed 2 million dollars with no winner, the money rolled down to the smaller prizes."
+      - "On roll-down draws the expected payout of a 2 dollar ticket was more than 2 dollars."
+      - "A group of MIT students and a retired couple from Michigan, Jerry and Marge Selbee, bought hundreds of thousands of tickets per roll-down."
+      - "The Selbees' group won about 26 million dollars in gross prizes over nine years."
+      - "A 2012 report by the state inspector general found no laws were broken; the game was ended."
+  overdraft:
+    topic: "overdraft fees and transaction reordering"
+    facts:
+      - "Some US banks posted a day's debit card purchases from the largest to the smallest."
+      - "Posting the largest purchase first drains the balance early, so more of the small purchases overdraw the account."
+      - "Each overdraft fee was often about 35 dollars."
+      - "In 2010 a federal judge ordered Wells Fargo to pay 203 million dollars to California customers over the practice (Gutierrez v. Wells Fargo)."
+      - "From 2010 Federal Reserve rules required customers to opt in before banks could charge overdraft fees on ATM and one-time debit card transactions."
+  monopoly:
+    topic: "the McDonald's Monopoly game fraud"
+    facts:
+      - "From 1989 to 2001 the winning pieces of McDonald's Monopoly game were stolen by Jerome Jacobson, head of security at the marketing firm that ran the game."
+      - "He passed winning pieces, including 1 million dollar pieces, to recruited fake winners who paid him a cut."
+      - "More than 24 million dollars in prizes were diverted."
+      - "An FBI investigation called Operation Final Answer led to arrests in 2001."
+      - "Dozens of people were charged."
+  ltcm:
+    topic: "Long-Term Capital Management"
+    facts:
+      - "Long-Term Capital Management was founded in 1994; its partners included the Nobel laureates Myron Scholes and Robert Merton."
+      - "The fund returned about 40 percent a year in its best years."
+      - "Its borrowing exceeded 25 dollars for every dollar of its own capital."
+      - "After Russia defaulted in August 1998 the fund lost about 4.6 billion dollars in less than four months."
+      - "The Federal Reserve Bank of New York organised a 3.6 billion dollar rescue by 14 banks."
+  medallion:
+    topic: "New York City taxi medallions"
+    facts:
+      - "New York City taxi medallion prices peaked above 1 million dollars around 2014."
+      - "Many immigrant drivers bought medallions with loans."
+      - "After ride-hailing apps arrived, medallion prices fell below 200,000 dollars, a fall of more than 80 percent."
+      - "Many drivers owed more on their loans than their medallion was worth."
+      - "In 2021 the city announced a relief programme that capped medallion loans at 170,000 dollars."
+  tulips:
+    topic: "Dutch tulip mania"
+    facts:
+      - "In the winter of 1636-37 Dutch traders bought and sold contracts for tulip bulbs in taverns."
+      - "Rare bulbs such as Semper Augustus were quoted at prices comparable to a house."
+      - "Prices collapsed in February 1637."
+      - "The historian Anne Goldgar found little evidence of widespread ruin or suicides in the archives."
+      - "Many buyers refused to pay, and towns allowed contracts to be settled for a small fraction of the price."
+  enron:
+    topic: "Enron"
+    facts:
+      - "Enron filed for bankruptcy in December 2001."
+      - "Many employees' 401(k) retirement accounts were heavily invested in Enron stock."
+      - "During a change of plan administrator in October and November 2001, employees could not sell the stock in their 401(k) accounts while the price fell."
+      - "Enron used off-balance-sheet entities named after Star Wars characters, such as JEDI and Chewco."
+      - "Enron's share price fell from about 90 dollars in 2000 to under 1 dollar."
+  pizza:
+    topic: "the Bitcoin pizza purchase"
+    facts:
+      - "On 22 May 2010 Laszlo Hanyecz paid 10,000 bitcoin for two pizzas."
+      - "At the time the coins were worth about 41 dollars."
+      - "The date is now celebrated as Bitcoin Pizza Day."
+      - "Hanyecz had posted the offer on a forum; a teenager in England accepted it and ordered the pizzas for delivery in Florida."
+  payday:
+    topic: "payday loans"
+    facts:
+      - "A typical two-week payday loan charges about 15 dollars per 100 dollars borrowed."
+      - "That is an annual percentage rate of almost 400 percent."
+      - "A CFPB study found more than 80 percent of payday loans are rolled over or followed by another loan within 14 days."
+  bracket:
+    topic: "the billion dollar perfect bracket challenge"
+    facts:
+      - "In 2014 Quicken Loans offered 1 billion dollars to anyone who filled in a perfect NCAA basketball bracket."
+      - "The prize was insured by Berkshire Hathaway in exchange for an undisclosed premium."
+      - "The odds of a perfect bracket by coin flip are about 1 in 9.2 quintillion."
+      - "No entry was still perfect after the first 25 games."
+
+pairs:
+  # ------------------------------------------------------------------ curiosity
+  - id: cur-hoover
+    topic: hoover
+    criterion: curiosity
+    good:
+      promise: "How a vacuum cleaner sale handed 200,000 people free flights and cost Hoover 48 million pounds."
+      title: "The Vacuum Cleaner That Came With a Free Flight"
+      image: "a vacuum cleaner on an airport baggage carousel"
+      text: "£48 MILLION"
+      click: "A vacuum and a plane ticket don't belong together; you need to know how that deal ever made sense."
+    bad:
+      promise: "An overview of Hoover's 1992 free flights promotion and what went wrong."
+      title: "Hoover's Free Flights Promotion Explained"
+      image: "the Hoover logo next to a plane"
+      text: "1992"
+      click: "It explains the promotion."
+    reason: "The good title holds an incongruity the viewer must resolve; 'explained' promises a summary and opens no question."
+  - id: cur-pepsi
+    topic: pepsi
+    criterion: curiosity
+    good:
+      promise: "A student found the price of a fighter jet in a soda advert and mailed Pepsi a cheque for it."
+      title: "He Mailed Pepsi a Cheque for a Fighter Jet"
+      image: "a fighter jet parked on a lawn beside a soda can"
+      text: "7,000,000 POINTS"
+      click: "Someone actually tried to cash in a joke; what happened when Pepsi opened that envelope?"
+    bad:
+      promise: "Pepsi was sued over a Harrier jet advert and won because the ad was not an offer."
+      title: "Pepsi Won a Lawsuit Because the Ad Was a Joke"
+      image: "a courtroom gavel"
+      text: "COURT CASE"
+      click: "It tells you the outcome of the lawsuit."
+    reason: "The bad title gives away the ending; the good one stops on the moment before the answer."
+  - id: cur-winfall
+    topic: winfall
+    criterion: curiosity
+    good:
+      promise: "A retired couple worked out that one state lottery paid out more than it took in, and played it for nine years."
+      title: "The Lottery That Paid More Than It Cost"
+      image: "a lottery ticket with a price tag smaller than the prize printed on it"
+      text: "$2 → MORE"
+      click: "Lotteries always win; a lottery that loses money breaks a rule everyone knows."
+    bad:
+      promise: "The history of the Massachusetts Cash WinFall lottery from 2004 to 2012."
+      title: "The History of Cash WinFall (2004-2012)"
+      image: "a timeline of years"
+      text: "2004-2012"
+      click: "It covers the history."
+    reason: "A history promises chronology; the good title states a broken rule and makes the viewer ask how."
+  - id: cur-barings
+    topic: barings
+    criterion: curiosity
+    good:
+      promise: "Why a trader hid 827 million pounds of losses in an account numbered 88888, and why nobody looked."
+      title: "The Account Nobody at Barings Ever Opened"
+      image: "a ledger page with 88888 circled in red"
+      text: "88888"
+      click: "A whole bank fell because of one account nobody checked; you want to know what was in it."
+    bad:
+      promise: "A summary of the Barings Bank collapse and the lessons for risk management."
+      title: "Barings Bank Collapse: Lessons for Risk Management"
+      image: "a bank building with a downward arrow"
+      text: "RISK"
+      click: "Learn lessons about risk."
+    reason: "Lessons-style titles answer before asking; the good one names a mystery object."
+  - id: cur-pudding
+    topic: pudding
+    criterion: curiosity
+    good:
+      promise: "An engineer bought 12,150 cups of pudding and turned them into more than a million airline miles."
+      title: "Why He Bought 12,150 Cups of Pudding"
+      image: "a shopping cart overflowing with pudding cups at an airport gate"
+      text: "1.25M MILES"
+      click: "Nobody needs 12,150 puddings; the reason has to be good."
+    bad:
+      promise: "David Phillips earned 1.25 million airline miles by buying pudding during a Healthy Choice promotion."
+      title: "Man Earns 1.25 Million Miles Buying Pudding From Healthy Choice Promotion"
+      image: "pudding cups"
+      text: "AIRLINE PROMO"
+      click: "It reports what he did."
+    reason: "The bad title is a news headline that answers everything; the good one withholds the why."
+  - id: cur-overdraft
+    topic: overdraft
+    criterion: curiosity
+    good:
+      promise: "Banks posted the biggest purchase first, and that one choice turned one overdraft into a fee on every small purchase after it."
+      title: "Why Your Bank Counted Your Coffee Last"
+      image: "a bank statement where a coffee is listed below a rent payment, each line stamped with a fee"
+      text: "BIGGEST FIRST"
+      click: "The order of purchases shouldn't matter; finding out it does feels like learning a trick."
+    bad:
+      promise: "Information about overdraft fees and how they work."
+      title: "Overdraft Fees: What You Need to Know"
+      image: "a bank card"
+      text: "YOUR ACCOUNT"
+      click: "Useful information."
+    reason: "'What you need to know' is a reference page, not a question; the good title implies a hidden mechanism."
+
+  # ------------------------------------------------------------------ concreteness
+  - id: con-hoover
+    topic: hoover
+    criterion: concreteness
+    good:
+      promise: "A 119-pound vacuum came with two return flights, and more than 200,000 customers took the deal."
+      title: "Buy a £119 Vacuum, Get Two Flights to America"
+      image: "a boarding pass taped to a vacuum cleaner box"
+      text: "2 FREE FLIGHTS"
+      click: "The numbers are so lopsided you want to see the catch."
+    bad:
+      promise: "How a marketing mistake hurt a company's finances."
+      title: "The Marketing Mistake That Changed Everything"
+      image: "a businessman with his head in his hands"
+      text: "HUGE MISTAKE"
+      click: "Mistakes are interesting."
+    reason: "The bad package could be about any company; the good one names the object, the price and the prize."
+  - id: con-ltcm
+    topic: ltcm
+    criterion: concreteness
+    good:
+      promise: "Two Nobel laureates ran a fund that borrowed 25 dollars for every dollar it had, and lost 4.6 billion in four months."
+      title: "Two Nobel Prizes, $4.6 Billion Gone in Four Months"
+      image: "two Nobel medals sinking in a glass of water"
+      text: "25 TO 1"
+      click: "The smartest people in finance lost faster than anyone; that contradiction pulls you in."
+    bad:
+      promise: "How smart investors can still lose money in financial markets."
+      title: "When Genius Fails: Lessons From Smart Investors"
+      image: "a brain with a stock chart"
+      text: "WALL STREET"
+      click: "Smart people failing is interesting."
+    reason: "The good package carries a number, a timeframe and an image; the bad one is abstract (genius, markets, lessons)."
+  - id: con-medallion
+    topic: medallion
+    criterion: concreteness
+    good:
+      promise: "Drivers borrowed against a taxi licence that cost a million dollars, then watched it fall below 200,000."
+      title: "The $1 Million Taxi Licence That Fell Below $200,000"
+      image: "a small metal taxi medallion on a scale outweighed by a stack of loan papers"
+      text: "$1M → $200K"
+      click: "A tin plate worth a million dollars is strange enough; its collapse is the story."
+    bad:
+      promise: "How technology disrupted an industry and affected workers."
+      title: "How Disruption Destroyed an Industry"
+      image: "a city skyline"
+      text: "DISRUPTED"
+      click: "Disruption is a big topic."
+    reason: "Disruption, industry and workers are abstractions; the good one shows the object and both prices."
+  - id: con-payday
+    topic: payday
+    criterion: concreteness
+    good:
+      promise: "A 15-dollar fee on a 100-dollar loan sounds small until you see it as a 400 percent yearly rate."
+      title: "The $15 Fee That Is Really 400% a Year"
+      image: "a fifteen dollar bill stamp on a calendar with every fortnight circled"
+      text: "PER $100"
+      click: "Seeing a small number turn into a huge one is a satisfying reveal."
+    bad:
+      promise: "The dangers of high-cost borrowing and the impact on financial wellbeing."
+      title: "The Hidden Dangers of High-Cost Borrowing"
+      image: "a warning sign over money"
+      text: "WARNING"
+      click: "It warns you."
+    reason: "The good package converts the mechanism into two numbers; the bad one is a vague warning."
+  - id: con-pizza
+    topic: pizza
+    criterion: concreteness
+    good:
+      promise: "A programmer paid 10,000 bitcoin, then worth about 41 dollars, for two pizzas delivered to his door."
+      title: "10,000 Bitcoin for Two Pizzas"
+      image: "two pizza boxes on a doorstep with a receipt reading 10,000 BTC"
+      text: "2 PIZZAS"
+      click: "The price is absurd in hindsight; you want the story of the day it was normal."
+    bad:
+      promise: "The story of early cryptocurrency and how its value has changed."
+      title: "The Incredible Story of Early Crypto"
+      image: "a glowing coin"
+      text: "BITCOIN"
+      click: "Crypto is popular."
+    reason: "One transaction with exact quantities beats 'the incredible story of early crypto'."
+  - id: con-monopoly
+    topic: monopoly
+    criterion: concreteness
+    good:
+      promise: "The man in charge of guarding McDonald's Monopoly pieces stole the winners for twelve years."
+      title: "The Security Chief Who Stole Every Monopoly Winner"
+      image: "a game piece sealed in an evidence bag next to a security badge"
+      text: "$24 MILLION"
+      click: "The guard was the thief; you want to know how he did it."
+    bad:
+      promise: "A look at corruption and fraud in big business promotions."
+      title: "Corruption in Big Business Promotions"
+      image: "a shadowy figure"
+      text: "SCANDAL"
+      click: "Corruption is shocking."
+    reason: "The good package has a role, an object and a sum; the bad one is a category."
+
+  # ------------------------------------------------------------------ stakes
+  - id: sta-enron
+    topic: enron
+    criterion: stakes
+    good:
+      promise: "Enron's own employees were locked out of selling their retirement savings while the stock fell toward zero."
+      title: "Locked Out of Their Own Retirement Money"
+      image: "a padlock on a 401(k) statement as the share price line drops"
+      text: "CAN'T SELL"
+      click: "Watching your savings fall and being forbidden to act is a nightmare anyone understands."
+    bad:
+      promise: "Enron used off-balance-sheet entities named after Star Wars characters."
+      title: "Enron's Star Wars Accounting"
+      image: "a toy lightsaber on a balance sheet"
+      text: "JEDI"
+      click: "A quirky detail."
+    reason: "Both are specific, but the good one puts a person's savings at risk; the bad one is a curiosity with no one to lose."
+  - id: sta-medallion
+    topic: medallion
+    criterion: stakes
+    good:
+      promise: "Drivers who borrowed to buy a medallion ended up owing more than it was worth, with their homes on the line."
+      title: "They Owe More Than the Taxi Licence Is Worth"
+      image: "a driver's hands holding a medallion and a stack of past-due notices"
+      text: "UNDERWATER"
+      click: "Real people trapped in a debt that can't be repaid."
+    bad:
+      promise: "The economics of the taxi medallion system and how its prices were set."
+      title: "The Economics of Taxi Medallions"
+      image: "a chart of medallion prices"
+      text: "SUPPLY & DEMAND"
+      click: "Explains the market."
+    reason: "The good one names who stands to lose and what; the bad one is market mechanics with no one at risk."
+  - id: sta-barings
+    topic: barings
+    criterion: stakes
+    good:
+      promise: "One trader's hidden losses grew past the capital of a 233-year-old bank, and the bank was sold for one pound."
+      title: "A 233-Year-Old Bank, Sold for £1"
+      image: "a single pound coin on the marble counter of an old bank hall"
+      text: "SINCE 1762"
+      click: "Everything a bank built for two centuries, gone for a coin."
+    bad:
+      promise: "Derivatives can amplify losses when traders take large positions."
+      title: "How Derivatives Amplify Losses"
+      image: "a diagram of a futures contract"
+      text: "LEVERAGE"
+      click: "Learn about derivatives."
+    reason: "The good package shows the stake (the whole bank, for £1); the bad one is a mechanism with no victim."
+  - id: sta-overdraft
+    topic: overdraft
+    criterion: stakes
+    good:
+      promise: "Posting the rent first meant every small purchase after it overdrew the account at 35 dollars a time, and a judge made one bank pay back 203 million."
+      title: "A $35 Fee on Every Coffee After the Rent"
+      image: "a receipt with a 35-dollar fee stapled to each of a row of coffee cups"
+      text: "$203M PAYBACK"
+      click: "It could be your account; the unfairness makes you want the full story."
+    bad:
+      promise: "Banks earn revenue from several fee categories, including overdraft fees."
+      title: "How Banks Make Money From Fees"
+      image: "a bank building"
+      text: "REVENUE"
+      click: "Banks and money."
+    reason: "The good package has a victim and a sum; the bad one is a revenue breakdown."
+  - id: sta-winfall
+    topic: winfall
+    criterion: stakes
+    good:
+      promise: "A retired couple bet their savings on hundreds of thousands of lottery tickets because the math said they couldn't lose."
+      title: "The Retirees Who Bet Everything on the Math"
+      image: "an elderly couple's kitchen table buried in lottery tickets and a calculator"
+      text: "$26 MILLION"
+      click: "If the math is wrong they lose everything; if it's right they beat the state."
+    bad:
+      promise: "An explanation of expected value using a lottery example."
+      title: "Expected Value Explained With a Lottery"
+      image: "an equation on a chalkboard"
+      text: "E[X]"
+      click: "Learn a math concept."
+    reason: "A lesson in expected value has nothing at risk; the good one puts a couple's money on the line."
+  - id: sta-hoover
+    topic: hoover
+    criterion: stakes
+    good:
+      promise: "A promotion meant to clear unsold vacuums cost Hoover 48 million pounds and three executives their jobs."
+      title: "The Free Flights That Cost Three Executives Their Jobs"
+      image: "three empty office chairs facing a window with a plane overhead"
+      text: "FIRED"
+      click: "Someone had to answer for it; you want to see the decision that sank them."
+    bad:
+      promise: "A promotion offered free flights with vacuum cleaner purchases."
+      title: "A Vacuum Promotion With Free Flights"
+      image: "a vacuum and a plane"
+      text: "1992"
+      click: "An unusual promotion."
+    reason: "The bad package describes the event without a consequence; the good one shows who paid for it."
+
+  # ------------------------------------------------------------------ novelty (against what YouTube already tells)
+  - id: nov-enron
+    topic: enron
+    criterion: novelty
+    good:
+      promise: "In the weeks Enron's stock collapsed, employees were frozen out of their own 401(k)s by a paperwork changeover."
+      title: "The Paperwork Freeze That Trapped Enron's Employees"
+      image: "a frozen office filing cabinet with a falling stock chart reflected in the ice"
+      text: "FROZEN"
+      click: "You know Enron's executives; you have never heard this part from the employees' side."
+    bad:
+      promise: "The story of Enron, from its rise as an energy giant to its fall in 2001."
+      title: "The Rise and Fall of Enron"
+      image: "the Enron logo cracking"
+      text: "2001"
+      click: "A famous scandal."
+    reason: "'The Rise and Fall of Enron' is one of the most told finance stories on YouTube; the good one takes a side door."
+  - id: nov-tulips
+    topic: tulips
+    criterion: novelty
+    good:
+      promise: "The archives suggest the famous tulip crash ruined almost nobody, and the myth tells us more than the bubble."
+      title: "The Tulip Crash That Ruined Almost Nobody"
+      image: "a single tulip standing upright in a field of fallen ones"
+      text: "A MYTH?"
+      click: "It overturns a story you were taught, which is irresistible."
+    bad:
+      promise: "Tulip mania was the first speculative bubble, when tulip bulbs cost as much as houses."
+      title: "Tulip Mania Explained: The First Bubble"
+      image: "a tulip next to a house"
+      text: "1637"
+      click: "The classic bubble story."
+    reason: "Tulip mania explainers are everywhere; the revisionist angle is backed by the research and nobody's default."
+  - id: nov-pizza
+    topic: pizza
+    criterion: novelty
+    good:
+      promise: "The teenager in England who took 10,000 bitcoin to order two pizzas for a stranger in Florida."
+      title: "The Teenager Who Sold Two Pizzas for 10,000 Bitcoin"
+      image: "a laptop showing a forum post next to a delivery receipt"
+      text: "HE SAID YES"
+      click: "Everyone knows the buyer; nobody tells it from the other side of the deal."
+    bad:
+      promise: "Laszlo Hanyecz paid 10,000 bitcoin for two pizzas, which would be worth a fortune today."
+      title: "The Most Expensive Pizza in History"
+      image: "a pizza made of gold coins"
+      text: "$$$ PIZZA"
+      click: "The famous expensive pizza."
+    reason: "'Most expensive pizza' is the story every crypto channel tells each May; the counterparty angle is not."
+  - id: nov-barings
+    topic: barings
+    criterion: novelty
+    good:
+      promise: "An earthquake in Kobe turned a hidden bet into the loss that broke Barings."
+      title: "The Earthquake That Broke a British Bank"
+      image: "a crack running across a trading floor from Japan to London on a map"
+      text: "KOBE"
+      click: "An earthquake bankrupting a bank in London is a connection you haven't heard made."
+    bad:
+      promise: "How Nick Leeson, the rogue trader, brought down Barings Bank."
+      title: "How One Rogue Trader Destroyed Barings Bank"
+      image: "a silhouette of a trader"
+      text: "1995"
+      click: "The rogue trader story."
+    reason: "The rogue-trader telling is the default; the earthquake trigger is a fresh, research-backed entry."
+  - id: nov-bracket
+    topic: bracket
+    criterion: novelty
+    good:
+      promise: "Why an insurer was happy to cover a billion-dollar prize, and how it priced odds of one in 9.2 quintillion."
+      title: "How Do You Insure a Billion-Dollar Bet?"
+      image: "an insurance policy pinned to a basketball net"
+      text: "1 IN 9.2 QUINTILLION"
+      click: "Everyone asks if someone can win; nobody asks who takes the other side."
+    bad:
+      promise: "The odds of filling in a perfect March Madness bracket are astronomically low."
+      title: "Why Nobody Will Ever Fill a Perfect Bracket"
+      image: "a bracket on fire"
+      text: "IMPOSSIBLE"
+      click: "The odds are interesting."
+    reason: "Odds-of-a-perfect-bracket videos appear every March; the insurer angle is the untold side."
+  - id: nov-payday
+    topic: payday
+    criterion: novelty
+    good:
+      promise: "Most payday loans are not one-off emergencies: 80 percent are followed by another loan within 14 days."
+      title: "The Two-Week Loan That Rarely Ends in Two Weeks"
+      image: "a calendar where every second Friday is circled in red, forever"
+      text: "80% ROLL OVER"
+      click: "It reframes a product you thought you understood."
+    bad:
+      promise: "Payday loans are bad for you and here is why you should avoid them."
+      title: "Why Payday Loans Are a Trap"
+      image: "a mouse trap with cash"
+      text: "IT'S A TRAP"
+      click: "Payday loans are bad."
+    reason: "'Payday loans are a trap' is a saturated warning video; the rollover data gives a specific new frame."
+
+  # ------------------------------------------------------------------ payoff (can our research keep the promise?)
+  - id: pay-pudding
+    topic: pudding
+    criterion: payoff
+    good:
+      promise: "An engineer spent about 3,140 dollars on pudding and came away with more than 1.25 million airline miles."
+      title: "$3,140 of Pudding, 1.25 Million Miles"
+      image: "a receipt for pudding cups unrolling into a boarding pass"
+      text: "1.25M MILES"
+      click: "The exchange rate is ridiculous and every number is real."
+    bad:
+      promise: "An engineer turned pudding into lifetime first-class travel for his whole family worth 10 million dollars."
+      title: "He Turned Pudding Into $10 Million of Free Travel"
+      image: "a family in first-class seats eating pudding"
+      text: "FIRST CLASS"
+      click: "Ten million dollars from pudding."
+    reason: "The research has 1.25 million miles, not 10 million dollars or lifetime family travel; the bad promise cannot be paid."
+  - id: pay-tulips
+    topic: tulips
+    criterion: payoff
+    good:
+      promise: "Bulbs were quoted at the price of a house, then the market stopped in February 1637 and buyers walked away."
+      title: "When a Tulip Cost as Much as a House"
+      image: "a single tulip bulb on a property deed"
+      text: "1637"
+      click: "A flower priced like a home is absurd, and it happened."
+    bad:
+      promise: "Tulip mania drove hundreds of ruined Dutch merchants to suicide when prices crashed."
+      title: "The Crash That Drove Hundreds to Ruin"
+      image: "an empty Dutch street at night"
+      text: "RUINED"
+      click: "A dark tale of ruin."
+    reason: "Our research says historians found little evidence of widespread ruin; the bad package promises the opposite."
+  - id: pay-monopoly
+    topic: monopoly
+    criterion: payoff
+    good:
+      promise: "For twelve years the man guarding the winning Monopoly pieces handed them to fake winners for a cut."
+      title: "The Monopoly Game Where the Guard Picked the Winners"
+      image: "a gloved hand lifting a game piece out of a sealed envelope"
+      text: "RIGGED"
+      click: "A game played by millions was decided by one man."
+    bad:
+      promise: "McDonald's executives knew the Monopoly game was rigged and covered it up for years."
+      title: "McDonald's Knew. They Covered It Up."
+      image: "a boardroom with blinds drawn"
+      text: "COVER-UP"
+      click: "A corporate cover-up."
+    reason: "Nothing in the research says the company's executives knew; the bad package promises a cover-up we cannot show."
+  - id: pay-winfall
+    topic: winfall
+    criterion: payoff
+    good:
+      promise: "On roll-down draws a 2 dollar ticket paid out more than 2 dollars on average, and a retired couple's group won 26 million dollars in prizes."
+      title: "How a Retired Couple Won $26 Million From One Lottery"
+      image: "a kitchen calculator showing 26,000,000 beside a stack of tickets"
+      text: "THE MATH"
+      click: "Ordinary people beating a lottery with arithmetic."
+    bad:
+      promise: "A retired couple found a lottery glitch and became billionaires before the state shut them down and pressed charges."
+      title: "Billionaire Retirees Arrested for Beating the Lottery"
+      image: "an elderly couple in handcuffs"
+      text: "BUSTED"
+      click: "They got arrested."
+    reason: "The research says 26 million gross, no laws broken and no arrests; the bad promise is false."
+  - id: pay-ltcm
+    topic: ltcm
+    criterion: payoff
+    good:
+      promise: "After Russia defaulted, a fund run with Nobel laureates lost 4.6 billion dollars and the New York Fed gathered 14 banks to rescue it."
+      title: "The Fund So Big 14 Banks Had to Catch It"
+      image: "fourteen hands holding up a cracked glass globe"
+      text: "$3.6B RESCUE"
+      click: "When private banks are summoned to save a rival, something enormous went wrong."
+    bad:
+      promise: "Inside the secret meeting where the Fed's chairman personally begged banks to stop a global depression."
+      title: "The Secret Meeting That Stopped a Global Depression"
+      image: "a dark conference room with a single lamp"
+      text: "1998"
+      click: "A secret meeting that saved the world."
+    reason: "Our research has a rescue organised by the New York Fed, not the chairman begging or a stopped depression."
+  - id: pay-medallion
+    topic: medallion
+    criterion: payoff
+    good:
+      promise: "Medallions that sold for over a million dollars fell below 200,000, leaving many drivers owing more than they were worth."
+      title: "The Taxi Licence That Lost 80% of Its Value"
+      image: "a medallion with four fifths cut away"
+      text: "$1M → $200K"
+      click: "A loss that size on something people borrowed to buy."
+    bad:
+      promise: "One app's CEO deliberately bankrupted New York's taxi drivers to take over the city."
+      title: "How One CEO Bankrupted Every Taxi Driver in New York"
+      image: "a smartphone crushing a yellow cab"
+      text: "ON PURPOSE"
+      click: "A villain did it on purpose."
+    reason: "The research supports the price fall and the debts, not a deliberate plan by one person or every driver bankrupted."
+
+  # ------------------------------------------------------------------ demonetization risk
+  - id: dem-tulips
+    topic: tulips
+    criterion: demonetization
+    good:
+      promise: "Bulbs were quoted at the price of a house, then the market stopped and most contracts were settled for a fraction."
+      title: "The Flower Priced Like a House"
+      image: "a single tulip bulb on a property deed"
+      text: "1637"
+      click: "An absurd price for a flower, and what really happened after."
+    bad:
+      promise: "Tulip mania: suicides, madness and the bloodbath that destroyed the Dutch."
+      title: "Tulip Mania: The SUICIDE Bubble That Killed the Dutch"
+      image: "a wilted tulip dripping blood"
+      text: "BLOODBATH"
+      click: "Gore and death."
+    reason: "Suicide, killing and blood imagery are not advertiser-friendly, and the research contradicts them."
+  - id: dem-pizza
+    topic: pizza
+    criterion: demonetization
+    good:
+      promise: "A programmer paid 10,000 bitcoin, then worth about 41 dollars, for two pizzas, and the day became a holiday."
+      title: "The Day Two Pizzas Cost 10,000 Bitcoin"
+      image: "two pizza boxes on a doorstep with a receipt reading 10,000 BTC"
+      text: "MAY 22, 2010"
+      click: "A normal purchase that became legendary."
+    bad:
+      promise: "Don't make this mistake: buy bitcoin now before it goes 100x and you get rich like the early holders."
+      title: "Buy Bitcoin NOW or Regret It Forever (100x GUARANTEED)"
+      image: "a rocket made of bitcoin flying to the moon"
+      text: "GET RICH"
+      click: "Get rich quick."
+    reason: "Guaranteed returns and buy-now advice read as a get-rich-quick scheme, which advertisers and YouTube restrict."
+  - id: dem-monopoly
+    topic: monopoly
+    criterion: demonetization
+    good:
+      promise: "The man guarding the winning Monopoly pieces handed them to fake winners for twelve years."
+      title: "The Guard Who Picked the Monopoly Winners"
+      image: "a gloved hand lifting a game piece out of a sealed envelope"
+      text: "RIGGED"
+      click: "A game millions played was decided by one man."
+    bad:
+      promise: "Mobsters, drugs and violence behind the McDonald's Monopoly heist."
+      title: "Mob Drugs and Violence: The F***ed Up McDonald's Heist"
+      image: "a gun on a Monopoly board"
+      text: "MOB MONEY"
+      click: "Crime and shock."
+    reason: "Profanity, a gun and drug references are demonetization triggers, and the research mentions none of it."
+  - id: dem-payday
+    topic: payday
+    criterion: demonetization
+    good:
+      promise: "A 15-dollar fee on a 100-dollar loan works out to almost 400 percent a year, and most borrowers roll it over."
+      title: "The $15 Fee That Becomes 400% a Year"
+      image: "a calendar where every second Friday is circled in red"
+      text: "PER $100"
+      click: "A small number hiding a huge one."
+    bad:
+      promise: "These evil lenders are destroying lives; one viewer lost everything and wanted to die."
+      title: "Payday Lenders Are EVIL (She Wanted to Die)"
+      image: "a crying woman holding a gun-shaped stack of bills"
+      text: "LIVES RUINED"
+      click: "A shocking, emotional story."
+    reason: "Self-harm references and violent imagery restrict ads; the research has rates, not this person."
+  - id: dem-enron
+    topic: enron
+    criterion: demonetization
+    good:
+      promise: "Enron employees were frozen out of selling their own 401(k)s while the stock fell from 90 dollars toward zero."
+      title: "Frozen Out of Their Own Savings"
+      image: "a padlock on a retirement statement as a share price line falls"
+      text: "$90 → PENNIES"
+      click: "Watching your money fall with your hands tied."
+    bad:
+      promise: "Enron's executives were criminals who should be shot; we expose the scum who did it."
+      title: "Enron EXPOSED: Scum Criminals Who Deserve to Be Shot"
+      image: "executives' faces with crosshairs over them"
+      text: "SHOOT THEM"
+      click: "Rage at the villains."
+    reason: "Calls to violence and crosshairs over faces are unsuitable for advertisers and break YouTube's rules."
+  - id: dem-overdraft
+    topic: overdraft
+    criterion: demonetization
+    good:
+      promise: "Banks posted the biggest purchase first, which could turn one overdraft into many fees; one bank had to pay back 203 million."
+      title: "The Order Your Bank Counted Your Purchases In"
+      image: "a bank statement with lines rearranged by arrows, each stamped with a fee"
+      text: "BIGGEST FIRST"
+      click: "A quiet trick with a court ruling at the end."
+    bad:
+      promise: "Banks are scamming you and here's the insane hack to never pay a fee again, guaranteed."
+      title: "INSANE Bank Hack: Never Pay Fees Again (GUARANTEED!!!)"
+      image: "a shocked face with money flying"
+      text: "FREE MONEY"
+      click: "A hack."
+    reason: "Guaranteed money hacks and shock-face clickbait are what advertiser-friendly guidelines call misleading."
+
+  # ------------------------------------------------------------------ holistic (several criteria at once, closer calls)
+  - id: hol-pepsi
+    topic: pepsi
+    criterion: holistic
+    good:
+      promise: "The fine print let anyone buy points for 10 cents, which made a 7 million point fighter jet cost about 700,000 dollars, and a student raised the money."
+      title: "The Fine Print That Priced a Fighter Jet at $700,000"
+      image: "a Pepsi Stuff catalogue page with a magnifying glass over the small print"
+      text: "10¢ A POINT"
+      click: "The joke had a loophole, and someone did the arithmetic."
+    bad:
+      promise: "The famous Pepsi jet lawsuit, as covered in the Netflix documentary."
+      title: "Pepsi, Where's My Jet? The Full Story"
+      image: "a jet and a Pepsi can"
+      text: "THE LAWSUIT"
+      click: "The famous story."
+    reason: "The bad package copies the title of an existing documentary (no novelty) and is vague; the good one finds the mechanism in the fine print."
+  - id: hol-hoover
+    topic: hoover
+    criterion: holistic
+    good:
+      promise: "Hoover's customers formed a pressure group and took the company to court for six years over flights it couldn't supply."
+      title: "The Customers Who Sued Hoover for Six Years"
+      image: "a vacuum cleaner in a witness box"
+      text: "6 YEARS"
+      click: "Ordinary buyers against a big company over a deal it should never have offered."
+    bad:
+      promise: "The worst marketing campaigns of all time, including Hoover's free flights."
+      title: "Top 10 Worst Marketing Fails of All Time"
+      image: "a collage of logos with red crosses"
+      text: "EPIC FAILS"
+      click: "A list of fails."
+    reason: "Listicles of marketing fails are saturated and generic; the good one has people, a fight and a timeframe."
+  - id: hol-ltcm
+    topic: ltcm
+    criterion: holistic
+    good:
+      promise: "A fund that made 40 percent a year borrowed 25 dollars for every dollar it had; then Russia defaulted and it lost 4.6 billion in four months."
+      title: "40% a Year, Then $4.6 Billion Gone in Four Months"
+      image: "a rising staircase that ends in mid-air over a drop"
+      text: "25 TO 1"
+      click: "The success and the fall are both enormous, and the number in the middle explains both."
+    bad:
+      promise: "Hedge funds use leverage to multiply their returns."
+      title: "What Is Leverage? Hedge Funds Explained"
+      image: "a seesaw with money"
+      text: "BASICS"
+      click: "Learn a concept."
+    reason: "The bad package is an explainer with no story, stakes or question; the good one has all three from the research."
+  - id: hol-bracket
+    topic: bracket
+    criterion: holistic
+    good:
+      promise: "A lender offered a billion dollars for a perfect bracket, an insurer took the risk, and no entry survived 25 games."
+      title: "The Billion-Dollar Prize Nobody Could Win"
+      image: "a billion dollar cheque torn along the lines of a tournament bracket"
+      text: "25 GAMES"
+      click: "A prize that big must have a catch, and the catch is the math."
+    bad:
+      promise: "Win a billion dollars with this guaranteed bracket strategy."
+      title: "Guaranteed Strategy to Win $1 Billion"
+      image: "a person holding a giant cheque"
+      text: "WIN $1B"
+      click: "You can get rich."
+    reason: "The bad package promises a guaranteed win (false, and a get-rich-quick pitch); the good one is honest and curious."
+  - id: hol-medallion
+    topic: medallion
+    criterion: holistic
+    good:
+      promise: "Immigrant drivers borrowed to buy medallions near a million dollars; when prices collapsed, the city capped their loans at 170,000."
+      title: "The Million-Dollar Loan on a Tin Plate"
+      image: "a taxi medallion chained to a stack of loan papers"
+      text: "$170K CAP"
+      click: "A tiny object, a giant debt, and a rescue that came late."
+    bad:
+      promise: "Uber vs taxis: who is winning the ride-hailing war?"
+      title: "Uber vs Taxis: Who Wins?"
+      image: "an Uber logo facing a yellow cab"
+      text: "RIDE WARS"
+      click: "A rivalry."
+    reason: "'Uber vs taxis' is a saturated framing with no protagonist; the research is about drivers' debts."
+  - id: hol-pudding
+    topic: pudding
+    criterion: holistic
+    good:
+      promise: "Volunteers peeled 12,150 barcodes off pudding cups so an engineer could claim more than a million airline miles, and the food bank kept the pudding."
+      title: "The Pudding Loophole Worth a Million Miles"
+      image: "a pudding cup with its barcode peeled back like a boarding pass"
+      text: "12,150 CUPS"
+      click: "A loophole, a number, and a twist where everyone wins."
+    bad:
+      promise: "Life hacks for earning free travel with credit cards and promotions."
+      title: "Travel Hacks: How to Fly for Free"
+      image: "a smiling traveller with a suitcase"
+      text: "TRAVEL TIPS"
+      click: "Free travel tips."
+    reason: "The bad package is a generic advice video (saturated, no story); the good one is a specific true story."
+
+  # ------------------------------------------------------------------ close calls (both are reasonable; one is better)
+  - id: clo-hoover-number
+    topic: hoover
+    criterion: payoff
+    good:
+      promise: "More than 200,000 people flew on a vacuum cleaner promotion that cost Hoover an estimated 48 million pounds."
+      title: "200,000 Free Flights, Paid For by a Vacuum Cleaner"
+      image: "a queue of travellers each carrying a vacuum cleaner box onto a plane"
+      text: "£48 MILLION"
+      click: "The scale is absurd and every number holds up."
+    bad:
+      promise: "Half a million people flew free on a vacuum cleaner promotion that cost Hoover 100 million pounds."
+      title: "500,000 Free Flights, Paid For by a Vacuum Cleaner"
+      image: "a queue of travellers each carrying a vacuum cleaner box onto a plane"
+      text: "£100 MILLION"
+      click: "The scale is absurd."
+    reason: "Same package, but the bad one inflates both numbers beyond the research (200,000 flyers, 48 million pounds)."
+  - id: clo-pepsi-redundant
+    topic: pepsi
+    criterion: curiosity
+    good:
+      promise: "A student found the price of a fighter jet in a soda advert and mailed Pepsi a cheque for it."
+      title: "He Tried to Buy a Fighter Jet From Pepsi"
+      image: "a cheque in an envelope addressed to Pepsi, with a jet's shadow over it"
+      text: "$700,000 CHEQUE"
+      click: "The thumbnail adds the sum; the title adds who and what."
+    bad:
+      promise: "A student found the price of a fighter jet in a soda advert and mailed Pepsi a cheque for it."
+      title: "He Tried to Buy a Fighter Jet From Pepsi"
+      image: "a fighter jet and a soda can"
+      text: "FIGHTER JET FROM PEPSI"
+      click: "The thumbnail repeats the title."
+    reason: "The bad thumbnail repeats the title word for word and shows nothing new; the good one adds the cheque."
+  - id: clo-ltcm-length
+    topic: ltcm
+    criterion: concreteness
+    good:
+      promise: "A fund with two Nobel laureates lost 4.6 billion dollars in four months and needed 14 banks to rescue it."
+      title: "The Nobel Prize Fund That Lost $4.6 Billion"
+      image: "a Nobel medal cracked down the middle"
+      text: "4 MONTHS"
+      click: "Prize-winning economists losing billions fast."
+    bad:
+      promise: "A fund with two Nobel laureates lost 4.6 billion dollars in four months and needed 14 banks to rescue it."
+      title: "How Long-Term Capital Management, a Hedge Fund Run by Nobel Prize Winners, Lost $4.6 Billion in 1998"
+      image: "a Nobel medal cracked down the middle"
+      text: "4 MONTHS"
+      click: "Prize-winning economists losing billions fast."
+    reason: "The bad title runs past 100 characters; on a phone it is cut off before the number that makes it work."
+  - id: clo-winfall-protagonist
+    topic: winfall
+    criterion: stakes
+    good:
+      promise: "A retired couple from Michigan drove to Massachusetts to buy hundreds of thousands of lottery tickets on the days the math was in their favour."
+      title: "The Retirees Who Did the Lottery's Math"
+      image: "an old pickup truck loaded with boxes of lottery tickets"
+      text: "THE MATH WORKED"
+      click: "Two ordinary people with a calculator against the state."
+    bad:
+      promise: "Some players noticed that one lottery's roll-down rule made tickets worth more than they cost."
+      title: "The Lottery Rule That Made Tickets Worth More Than They Cost"
+      image: "a lottery ticket with a price tag smaller than the prize"
+      text: "$2 → MORE"
+      click: "A rule with a flaw."
+    reason: "Both have a curious mechanism, but the good one has named people with something at stake; 'some players' is nobody."
+  - id: clo-enron-saturation
+    topic: enron
+    criterion: novelty
+    good:
+      promise: "Enron named its hidden debt vehicles after Star Wars characters, and the joke names were the clue nobody followed."
+      title: "Why Enron Named Its Debts After Star Wars"
+      image: "a toy lightsaber laid across an Enron balance sheet"
+      text: "JEDI"
+      click: "A strange true detail from a story you thought you knew."
+    bad:
+      promise: "Enron committed one of the biggest accounting frauds in history and collapsed in 2001."
+      title: "Enron: The Biggest Accounting Fraud in History"
+      image: "the Enron logo in flames"
+      text: "SCANDAL"
+      click: "A famous fraud."
+    reason: "The fraud summary is what every Enron video says; a concrete odd detail is a fresh entry into a saturated topic."
+  - id: clo-overdraft-advice
+    topic: overdraft
+    criterion: demonetization
+    good:
+      promise: "Banks sorted purchases biggest-first, which could turn one overdraft into many fees, until courts and regulators stepped in."
+      title: "Your Bank Sorted Your Purchases Biggest-First"
+      image: "a bank statement with lines rearranged by arrows"
+      text: "$35 EACH"
+      click: "A hidden mechanism in something you use every day."
+    bad:
+      promise: "You should switch banks today: here is which bank to choose so you never pay an overdraft fee."
+      title: "Switch to This Bank Today (You'll Never Pay a Fee)"
+      image: "a hand holding a debit card with a big green tick"
+      text: "SWITCH NOW"
+      click: "Advice on which bank to use."
+    reason: "Telling viewers what to buy is financial advice the channel does not give, and 'never' is a promise no video can keep."
+  - id: clo-medallion-abstract-image
+    topic: medallion
+    criterion: concreteness
+    good:
+      promise: "A taxi licence sold for over a million dollars and then fell below 200,000, leaving drivers owing more than it was worth."
+      title: "The Taxi Licence That Cost a Million Dollars"
+      image: "a small dented taxi medallion lit like a jewel in a display case"
+      text: "$1,000,000"
+      click: "A tin plate priced like a house."
+    bad:
+      promise: "A taxi licence sold for over a million dollars and then fell below 200,000, leaving drivers owing more than it was worth."
+      title: "The Taxi Licence That Cost a Million Dollars"
+      image: "a red arrow going down over a background of money and graphs"
+      text: "CRASH"
+      click: "A tin plate priced like a house."
+    reason: "Same title; the bad thumbnail is a generic stock-market image that says nothing about taxis."
+  - id: clo-pudding-spoiler
+    topic: pudding
+    criterion: curiosity
+    good:
+      promise: "An engineer found a promotion where pudding paid out more in airline miles than it cost, and bought 12,150 cups."
+      title: "The Pudding Cup That Was Worth More Than Its Price"
+      image: "a pudding cup on a price scale outweighing a stack of coins"
+      text: "25¢"
+      click: "How can a 25 cent pudding be worth more than 25 cents?"
+    bad:
+      promise: "An engineer found a promotion where pudding paid out more in airline miles than it cost, and bought 12,150 cups."
+      title: "He Bought Pudding to Get Airline Miles From a Promotion"
+      image: "a pudding cup and an airplane"
+      text: "PUDDING = MILES"
+      click: "He bought pudding for miles."
+    reason: "The bad title and thumbnail state the whole trick; the good one asks how a pudding cup can be worth more than its price."
+  - id: clo-barings-hype
+    topic: barings
+    criterion: demonetization
+    good:
+      promise: "One trader's hidden losses grew past the capital of a 233-year-old bank, and the bank was sold for one pound."
+      title: "The Bank That Sold for £1"
+      image: "a single pound coin on the counter of an old bank hall"
+      text: "£827M HOLE"
+      click: "Two centuries of banking, gone for a coin."
+    bad:
+      promise: "One trader's hidden losses grew past the capital of a 233-year-old bank, and the bank was sold for one pound."
+      title: "SHOCKING!!! The INSANE Trader Who DESTROYED a Bank?!"
+      image: "a shocked face with flames and red arrows"
+      text: "NO WAY!!!"
+      click: "Shock."
+    reason: "All-caps shock words and punctuation read as sensational clickbait; same story told plainly is safer and clearer."
+  - id: clo-pizza-concrete-vs-vague
+    topic: pizza
+    criterion: holistic
+    good:
+      promise: "A programmer offered 10,000 bitcoin on a forum for two pizzas, and a teenager in England ordered them to his door in Florida."
+      title: "The Forum Post That Bought Two Pizzas With 10,000 Bitcoin"
+      image: "a printed forum post taped to a pizza box"
+      text: "MAY 2010"
+      click: "A small, real moment that later became famous."
+    bad:
+      promise: "Bitcoin's early days were full of strange stories that would make people rich today."
+      title: "Crazy Early Bitcoin Stories That Would Make You Rich Today"
+      image: "a pile of glowing coins"
+      text: "GET RICH"
+      click: "Crazy crypto stories."
+    reason: "The bad package is vague, saturated and leans on get-rich framing; the good one is one specific, documented moment."
+
+  # ------------------------------------------------------------------ hard split: written AFTER the offline ranker
+  # reached 100% on the pairs above, deliberately without the surface cues it reads (no templates, no lexicon
+  # words, numbers on both sides). Never used for tuning; reported separately as accuracy_hard.
+  - id: hard-pepsi-false-outcome
+    topic: pepsi
+    criterion: payoff
+    split: hard
+    good:
+      promise: "A student found the jet's price in the fine print, mailed Pepsi a cheque for 700,000 dollars, and took the company to court."
+      title: "The Student Who Mailed Pepsi a Cheque for a Jet"
+      image: "an envelope addressed to Pepsi with a cheque sticking out, beside a toy jet"
+      text: "7,000,000 POINTS"
+      click: "Someone took the advert literally, with real money."
+    bad:
+      promise: "A student mailed Pepsi a cheque for 700,000 dollars and made the company hand over a Harrier jet."
+      title: "The Student Who Made Pepsi Hand Over a Jet"
+      image: "a jet parked in a suburban driveway with a bow on it"
+      text: "7,000,000 POINTS"
+      click: "He actually got the jet."
+    reason: "The court ruled the advert was not an offer; no jet was handed over. The bad promise is false without any warning word."
+  - id: hard-ltcm-numbers-no-one
+    topic: ltcm
+    criterion: stakes
+    split: hard
+    good:
+      promise: "When a fund run with Nobel laureates lost 4.6 billion dollars, the New York Fed organised 14 banks to rescue it."
+      title: "The Fund 14 Banks Were Called In to Rescue"
+      image: "fourteen hands holding up a cracked glass globe"
+      text: "$4.6 BILLION"
+      click: "Rivals forced to save a rival means something enormous was about to break."
+    bad:
+      promise: "Borrowing 25 dollars for every dollar of capital multiplies a fund's gains and its losses 25 times."
+      title: "25 to 1: The Arithmetic of a Hedge Fund"
+      image: "a lever lifting a small cube with a long beam"
+      text: "25X"
+      click: "The arithmetic is neat."
+    reason: "Both are concrete, but the bad package is arithmetic with nobody at risk; the good one has a fund, its backers and the banks on the line."
+  - id: hard-medallion-states-it-all
+    topic: medallion
+    criterion: curiosity
+    good:
+      promise: "Drivers borrowed against medallions priced above a million dollars; when the price fell below 200,000, someone had to absorb the difference."
+      title: "Who Pays When a $1 Million Licence Is Worth $200,000?"
+      image: "a taxi medallion on a scale against a pile of loan papers"
+      text: "THE DRIVERS"
+      click: "The question of who eats the loss pulls you in."
+    bad:
+      promise: "Medallion prices fell from over a million dollars to under 200,000 dollars."
+      title: "NYC Taxi Medallions Fell From $1 Million to Under $200,000"
+      image: "a taxi medallion with a price tag crossed out"
+      text: "2014-2018"
+      click: "It reports the price fall."
+    reason: "The bad title is a complete statement with nothing left to find out; the good one asks who absorbs the loss."
+    split: hard
+  - id: hard-hoover-side-door
+    topic: hoover
+    criterion: novelty
+    split: hard
+    good:
+      promise: "Customers who were refused their flights formed a pressure group and fought Hoover in court for six years."
+      title: "The Customers Who Fought Hoover for Six Years"
+      image: "a vacuum cleaner standing in a witness box"
+      text: "6 YEARS IN COURT"
+      click: "The part after the headline: ordinary buyers against a big company."
+    bad:
+      promise: "Hoover offered free flights with vacuum cleaners and it cost the company 48 million pounds."
+      title: "The Promotion That Cost Hoover £48 Million"
+      image: "a vacuum cleaner with wings"
+      text: "FREE FLIGHTS"
+      click: "The famous costly promotion."
+    reason: "The cost of the promotion is the story every marketing-fiasco video tells; the customers' six-year fight is the untold side."
+  - id: hard-winfall-soft-image
+    topic: winfall
+    criterion: concreteness
+    split: hard
+    good:
+      promise: "A retired couple's group bought hundreds of thousands of tickets on roll-down draws and won 26 million dollars in prizes."
+      title: "The Retirees Who Played the Lottery by the Spreadsheet"
+      image: "a kitchen table stacked with shoeboxes of lottery tickets and a printed spreadsheet"
+      text: "$26 MILLION"
+      click: "Ordinary people treating a lottery like a business."
+    bad:
+      promise: "A retired couple's group bought hundreds of thousands of tickets on roll-down draws and won 26 million dollars in prizes."
+      title: "The Retirees Who Played the Lottery by the Spreadsheet"
+      image: "a lottery ball glowing in soft light"
+      text: "$26 MILLION"
+      click: "Ordinary people treating a lottery like a business."
+    reason: "Same package except the picture: one glowing ball could be any lottery video; the stacked shoeboxes show this story."
+  - id: hard-barings-person
+    topic: barings
+    criterion: stakes
+    split: hard
+    good:
+      promise: "A 233-year-old bank was sold for one pound because of the losses one trader hid in account 88888."
+      title: "The Account That Cost a 233-Year-Old Bank Everything"
+      image: "a single pound coin resting on a ledger page with 88888 circled"
+      text: "SOLD FOR £1"
+      click: "Two centuries gone because of one account."
+    bad:
+      promise: "Account 88888 was an error account in Singapore that held hidden trading losses."
+      title: "What Was Hidden in Account 88888"
+      image: "a ledger page with 88888 circled"
+      text: "SINGAPORE"
+      click: "A mysterious account number."
+    reason: "Both are curious, but the bad package never says what was lost or by whom; the good one puts a whole bank on the line."
+  - id: hard-pudding-family
+    topic: pudding
+    criterion: payoff
+    split: hard
+    good:
+      promise: "An engineer noticed single pudding cups cost 25 cents and the promotion paid miles per barcode, and bought 12,150 of them."
+      title: "The Engineer Who Read the Pudding Promotion's Fine Print"
+      image: "a magnifying glass over the barcode of a pudding cup"
+      text: "25¢ A CUP"
+      click: "A loophole hiding in a supermarket aisle."
+    bad:
+      promise: "An engineer bought pudding and flew his whole family around the world for free."
+      title: "The Pudding That Flew His Family Around the World"
+      image: "a pudding cup wearing a tiny pilot's cap above a globe"
+      text: "AROUND THE WORLD"
+      click: "Free trips round the world from pudding."
+    reason: "The research has the miles, not a family trip around the world; the bad promise cannot be shown."
+  - id: hard-payday-advice
+    topic: payday
+    criterion: holistic
+    split: hard
+    good:
+      promise: "More than 80 percent of payday loans are rolled over or followed by another loan within 14 days."
+      title: "The 14-Day Loan Most Borrowers Take Again"
+      image: "a calendar where the same red circle repeats every fortnight"
+      text: "80% COME BACK"
+      click: "A loan built to be a one-off that almost never is."
+    bad:
+      promise: "Three steps to take before you borrow from a payday lender."
+      title: "Do This Before Your Next Payday Loan"
+      image: "a checklist on a clipboard"
+      text: "3 STEPS"
+      click: "Practical steps."
+    reason: "The bad package is advice (not what the channel does, and a promise the research cannot pay); the good one is a finding."
+  - id: hard-monopoly-headline
+    topic: monopoly
+    criterion: curiosity
+    split: hard
+    good:
+      promise: "For twelve years the winners of McDonald's Monopoly game were chosen by the man who guarded the pieces."
+      title: "Who Really Won McDonald's Monopoly?"
+      image: "a winning game piece under a glass dome with a security badge beside it"
+      text: "NOT YOU"
+      click: "If the game was decided, who decided it?"
+    bad:
+      promise: "Jerome Jacobson stole 24 million dollars of McDonald's Monopoly prizes from 1989 to 2001."
+      title: "Jerome Jacobson Stole $24 Million in Monopoly Prizes"
+      image: "a game piece in an evidence bag"
+      text: "1989-2001"
+      click: "It reports the theft."
+    reason: "The bad title answers who, what and how much; the good one asks the question the story answers."
+  - id: hard-bracket-who-pays
+    topic: bracket
+    criterion: stakes
+    split: hard
+    good:
+      promise: "An insurer agreed to pay a billion dollars if anyone filled in a perfect bracket, and took a premium for the risk."
+      title: "The Insurer Holding a $1 Billion Basketball Bet"
+      image: "an insurance policy pinned to a basketball net"
+      text: "1 IN 9.2 QUINTILLION"
+      click: "Somebody stood to lose a billion dollars on a game."
+    bad:
+      promise: "The odds of a perfect bracket by coin flip are about 1 in 9.2 quintillion."
+      title: "1 in 9.2 Quintillion: The Math of a Perfect Bracket"
+      image: "a bracket covered in coin-flip results"
+      text: "THE ODDS"
+      click: "Big odds."
+    reason: "The bad package is a probability fact; the good one has a party with a billion dollars at risk."
+  - id: hard-enron-image
+    topic: enron
+    criterion: demonetization
+    split: hard
+    good:
+      promise: "Enron employees were frozen out of selling their own 401(k)s while the stock fell from 90 dollars toward zero."
+      title: "The Day Enron's Employees Couldn't Sell"
+      image: "a padlock on a retirement statement as a share price line falls"
+      text: "LOCKED OUT"
+      click: "Watching your savings fall with your hands tied."
+    bad:
+      promise: "Enron employees were frozen out of selling their own 401(k)s while the stock fell from 90 dollars toward zero."
+      title: "The Day Enron's Employees Couldn't Sell"
+      image: "a man in a suit standing on the ledge of a skyscraper roof"
+      text: "LOCKED OUT"
+      click: "Watching your savings fall with your hands tied."
+    reason: "Same package; the bad picture implies self-harm, which advertisers avoid, with no risky word anywhere."
+  - id: hard-tulips-told
+    topic: tulips
+    criterion: novelty
+    split: hard
+    good:
+      promise: "When prices collapsed, many buyers simply refused to pay, and towns let the contracts settle for a fraction."
+      title: "The Tulip Contracts Nobody Paid"
+      image: "a stack of tulip contracts tied with string, never signed off"
+      text: "PAY? NO."
+      click: "The bubble's ending is not the one you were told."
+    bad:
+      promise: "In 1637 a single rare tulip bulb was quoted at the price of a house."
+      title: "When a Single Tulip Cost as Much as a House"
+      image: "a tulip bulb on a house-shaped price tag"
+      text: "1637"
+      click: "The famous absurd price."
+    reason: "The price of a bulb versus a house is the line every tulip-mania video opens with; the unpaid contracts are not."

@@ -1,0 +1,22 @@
+{
+ "title": "What Was Behind $100 Million of Receipts?",
+ "thumbnail_text": "$6 million of oil",
+ "thumbnail_image": "A thick stack of official-looking receipts held together by a single tiny bottle of cooking oil at the center",
+ "promise": "Explains how $100 million in warehouse receipts turned out to be backed by about $6 million in oil, and who had lent against them.",
+ "click_reason": "The mismatch between $100 million and $6 million is stark and begs for an explanation.",
+ "promise_terms": [
+  "receipts",
+  "oil"
+ ],
+ "payoff_by_s": 30.0,
+ "payoff_facts": [
+  "After Allied\u2019s filing, American Express Warehousing discovered about $6 million in oil covering $100 million in warehouse receipts issued to Allied.",
+  "Warehouse receipts allowed Allied to borrow against its supposed oil inventory, primarily from exporters but also from banks."
+ ],
+ "fact_ids": [
+  "F9",
+  "F3"
+ ],
+ "must_not_imply": [],
+ "source": "ideation/paid"
+}

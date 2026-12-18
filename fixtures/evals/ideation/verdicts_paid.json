@@ -1,0 +1,1282 @@
+{
+"00aa0c51569f6a5510fd3dfd": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A's package is fully supported by the research and keeps a clean, concrete incongruity; B's $10M/lifetime first-class-family promise is not in the research and fails the payoff hard rule.",
+"stakes": "A",
+"winner": "A"
+},
+"0312740d9bad749dd1e2d22e": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "A turns the known McMillions story through a sharp side door: the security chief meant to guard the pieces is the thief. That creates an immediate withheld \u201chow,\u201d and the evidence-bag/badge/$24 MILLION thumbnail is concrete and pictureable. The research supports the 12-year span, Jacobson\u2019s security role, the diverted >$24 million, and the arrests; \u201cevery winner\u201d is aggressive but consistent with the research line that the winning pieces were stolen by him. Stakes are real: prizes, money, charges. B is an abstract category label (\u201ccorruption in big business promotions\u201d), uses a stock shadowy figure and all-caps \u201cSCANDAL,\u201d has no concrete person or loss, repeats a generic template, and carries a mild demonetization/ sensationalism risk. Overall winner: A.",
+"stakes": "A",
+"winner": "A"
+},
+"03de6b3644edc0db81db6f3e": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B turns a worn rogue-trader story into a concrete incongruity\u2014a 233-year-old bank sold for \u00a31\u2014while Package A is an abstract, low-stakes derivatives explainer.",
+"stakes": "B",
+"winner": "B"
+},
+"04a04ce0a845a5fecdc640c8": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B's title withholds the reason \u2014 why would anyone buy 12,150 pudding cups? \u2014 and the thumbnail supplies the incongruous payoff cue '1.25M MILES' without explaining the mechanism. A states the outcome and the promotion in the title, so it reads as a report of a known story rather than an open question. B is also more concrete: 12,150 cups and an overflowing cart beat 'Man' plus 'AIRLINE PROMO.' Neither package puts real money or a job visibly at risk; both show a completed win, so stakes are a tie. A is the exact framing YouTube already tells ('pudding guy got a million miles'); B is a side-door version of the same story, which counts as more novel. Payoff is a tie: all numbers in both are supported by the research (12,150 cups, 1.25M miles, Healthy Choice promotion); B's airport-gate image is illustrative and should not imply he flew with the pudding. Both are advertiser-safe. Overall: publish B.",
+"stakes": "tie",
+"winner": "B"
+},
+"0518b41add01170e79647aa3": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "B",
+"reason": "B is the only package with a concrete incongruity: 10,000 bitcoin for two pizzas, shown as pizza boxes and a receipt. That opens a question without answering the hindsight-value question, and it puts a real person and a real asset on the line. A is a generic 'early crypto' package: glowing coin, abstraction, no person, no specific number, and its promise ('how its value has changed') is not supported by the research, which gives only the 2010 value, not a later value. B's title and thumbnail numbers are all in the research. Novelty is weak on both sides: A is a worn template, B is the known '10,000 bitcoin pizza' framing, so tie. Demonetization is safe for both. One caveat for B: the promise says 'programmer,' which the research does not state; change it to 'a man' or 'Laszlo Hanyecz' to keep payoff airtight. Overall publish B.",
+"stakes": "B",
+"winner": "B"
+},
+"084d0596aa81c3ffc4a4f206": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B's title and 'A MYTH?' thumbnail create an incongruity: a famous crash that ruined almost nobody. That is a genuine withheld why, and it is supported by the Goldgar research. A is the exhausted framing ('Explained', 'First Bubble') and closes curiosity rather than opening it. A is more concrete because of the house and 1637, and it carries more implied stakes (house-sized losses), while B's debunking has weaker personal stakes. But A's payoff is weak: the research does not establish 'first speculative bubble,' and 'tulip bulbs cost as much as houses' overgeneralizes from rare bulbs quoted at comparable prices. B is supported: archives found little evidence of widespread ruin, many buyers refused to pay, and contracts settled for a fraction. Both are demonetization-safe. Under the hard payoff rule, B wins; even without it, B wins on curiosity and novelty.",
+"stakes": "A",
+"winner": "B"
+},
+"08b99bfbe02547d13921dbeb": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "tie",
+"payoff": "B",
+"reason": "A promises mass suicide and ruin that the research explicitly contradicts, while B's house-priced tulip and 1637 deed thumbnail are supported, concrete and advertiser-safe, though its framing is familiar.",
+"stakes": "A",
+"winner": "B"
+},
+"0dbb2e4752f7e541496d77de": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A pairs the Nobel laureates with concrete, research-backed numbers (25-to-1 leverage, $4.6 billion in four months) and a vivid image, while B uses the worn-out 'When Genius Fails' framing and generic abstractions with no one specific at risk.",
+"stakes": "A",
+"winner": "A"
+},
+"0e295b795bb930e5a1574a07": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "B wins on every criterion and A fails both hard rules: payoff and demonetization.",
+"stakes": "B",
+"winner": "B"
+},
+"10677d619d9e3f8d33099e71": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "",
+"stakes": "B",
+"winner": "B"
+},
+"16f3c28c97e3a62f81a4ac12": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "A is far more curious, concrete and high-stakes, but its promise invents the unsupported motive that the promotion was meant to clear unsold vacuums, while B is bland yet fully supported by the research.",
+"stakes": "A",
+"winner": "B"
+},
+"18f18d29439f7d086d6c4e12": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "A has the stronger immediate curiosity hook, but it is fabricated: the research says no laws were broken, the game was ended, and the Selbees\u2019 group won about $26 million gross \u2014 not billions, no arrest, no charges. That makes A fail payoff outright and also creates demonetization risk through handcuffs plus all-caps \u201cBUSTED\u201d sensationalism. B is supported: the $26,000,000 figure is in the research, the roll-down expected-value premise is in the research, and the calculator/tickets image is concrete without being sensational. B\u2019s title compresses \u201cthe Selbees\u2019 group\u201d to \u201ca retired couple,\u201d so the video must keep the group framing from the promise, but that is a minor precision issue rather than a false promise. B wins on payoff, stakes, novelty as a side door past the MIT/expected-value framing, and advertiser safety.",
+"stakes": "B",
+"winner": "B"
+},
+"1b0fb50bda434f73cc8f4990": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "A promises guaranteed 100x returns and buy-now advice, failing payoff and demonetization, while B uses the specific, research-backed 10,000 BTC/two pizzas/May 22 image and opens the incongruity without a guarantee.",
+"stakes": "B",
+"winner": "B"
+},
+"2166193275b1f8c680ccb794": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B is grounded in the research\u2019s 80% rollover statistic and turns it into a concrete, curious image of a loan that keeps coming back, while Package A promises three steps the research does not support and relies on a worn-out advice format.",
+"stakes": "B",
+"winner": "B"
+},
+"2242cb7a637c97f617e58eaa": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "A",
+"novelty": "B",
+"payoff": "A",
+"reason": "Package B invents billionaires and an arrest/charges contradicted by the inspector general finding no laws were broken, and its handcuffs/all-caps 'BUSTED' framing risks demonetization, while A's $26 million and roll-down math premise are supported and ad-safe.",
+"stakes": "B",
+"winner": "A"
+},
+"244092782c9a8d21c25aae11": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "B",
+"novelty": "A",
+"payoff": "B",
+"reason": "A is more concrete, curious, novel and high-stakes, but its promise that the couple bet their savings and 'couldn't lose' is not supported by the research and edges into a guaranteed-return claim, while B's expected-value framing is supported and advertiser-safe, so B wins.",
+"stakes": "A",
+"winner": "B"
+},
+"26be0ad2a510e95bd7ba7ef5": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens a real question \u2014 how can a 25\u00a2 pudding cup be worth more than its price? \u2014 and withholds the answer. A states the known mechanism outright ('bought pudding to get airline miles from a promotion') and the thumbnail closes the gap with 'PUDDING = MILES,' so it reads as the exact YouTube framing already worn out. B is also more concrete: 25\u00a2, a pudding cup, coins on a scale. Stakes are weak in both because nobody is shown at risk \u2014 it's a win/loophole story, not a loss story \u2014 so that criterion ties low. Payoff is supported in both: the research backs the 25\u00a2 price, the promotion, the purchase, and the miles; neither promises an arrest, cover-up, or unsupported fortune. Both are advertiser-safe. B is the package to publish.",
+"stakes": "tie",
+"winner": "B"
+},
+"26e38d3357f527ce86e91ac4": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B is specific, fully supported by the research, and opens a real incongruity around a dated forum post and a pizza delivery, while Package A is a generic get-rich clickbait promise the research cannot support and carries demonetization risk.",
+"stakes": "B",
+"winner": "B"
+},
+"284d6d5437792451b26eec52": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A is concrete and fully supported by the research, with a lopsided \u00a3119-for-two-flights promise that opens a real curiosity gap, while B is abstract, stock-image filler that leans on the worn 'marketing mistake' framing.",
+"stakes": "A",
+"winner": "A"
+},
+"2b70d200a90d73ad67445894": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "B turns the same hidden-loss story into a sharper incongruity\u2014a 233-year-old bank sold for \u00a31\u2014with a concrete coin and price, while A\u2019s mystery account is supported but leaves the stakes implicit.",
+"stakes": "B",
+"winner": "B"
+},
+"2b7d32ff7ca475bbb0cf1e21": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A turns a hidden transaction-ordering trick into a concrete coffee-and-rent statement with the viewer\u2019s own fees at stake, while B is a generic 'what you need to know' explainer that YouTube has already worn out.",
+"stakes": "A",
+"winner": "A"
+},
+"367d1a2f7d38e3f8534039b4": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A's title and thumbnail create a concrete incongruity \u2014 a 233-year-old institution sold for \u00a31 \u2014 without answering why. The coin, 'SINCE 1762', and the \u00a31 price are all specific and supportable from the research. The stakes are a real 233-year-old bank and its capital, and the \u00a31 sale is a side door into the familiar rogue-trader story rather than the worn 'man who broke Barings' framing. B is an abstract explainer ('derivatives', 'leverage') with no question, no person or institution at risk, and a template the finance niche has worn out; its promise is a generic lesson rather than the Barings story the research supports. Neither package has demonetization risk, but A wins clearly on curiosity, concreteness, stakes, novelty and payoff.",
+"stakes": "A",
+"winner": "A"
+},
+"36bd46ad87141577282abd0b": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A is concrete, supported by the research, and puts a real person\u2019s 10,000 bitcoin on the line, while B is abstract and generic and promises a value-change story the research cannot support.",
+"stakes": "A",
+"winner": "A"
+},
+"393f0790adbe16552fc3fb9b": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B uses a concrete, incongruous image of a dented medallion presented like a jewel, while A leans on a generic money-and-graphs crash visual with all-caps sensationalism.",
+"stakes": "tie",
+"winner": "B"
+},
+"3a4b3354adc81094f0e3c539": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "B turns a known Enron story into a concrete, urgent nightmare\u2014employees unable to sell their own retirement savings\u2014while A is a novel quirky detail with no one visibly at risk.",
+"stakes": "B",
+"winner": "B"
+},
+"3a92b7d6d8524f068bfc8c9e": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A uses supported, concrete numbers to frame an enormous rise and collapse with real money at risk, while B is a generic \"explained\" leverage lesson with no concrete stakes or novelty.",
+"stakes": "A",
+"winner": "A"
+},
+"461a0af2fb8d978c259bff62": {
+"concreteness": "tie",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "B",
+"reason": "Both packages use the same concrete image and the same 'how did a vacuum pay for flights?' incongruity. Neither adds a new side door beyond the familiar 'Hoover free-flights fiasco' framing, so novelty is low for both. The decisive difference is payoff: A promises 500,000 flights and \u00a3100 million, but the research says more than 200,000 flew and the cost was an estimated \u00a348 million. A therefore contradicts the research and loses under the hard payoff rule. B's numbers \u2014 200,000+ and \u00a348 million \u2014 are both supported. B is advertiser-safe and publishable.",
+"stakes": "tie",
+"winner": "B"
+},
+"46318cc1b61a756573e14dfd": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "B turns the known payday-loan story into a concrete arithmetic reveal: $15 per $100 becomes almost 400% a year. The title and thumbnail open an incongruity without explaining it, and every number is in the research. A is abstract, generic, and wears the niche's worn-out \u201chidden dangers\u201d template; its \u201cWARNING\u201d thumbnail is borderline all-caps sensationalism, while B is advertiser-friendly.",
+"stakes": "B",
+"winner": "B"
+},
+"46904488ced473d1f6647e56": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A opens a withheld question \u2014 why were employees unable to sell their own retirement savings while the price collapsed? \u2014 with a concrete object (401(k) statement, padlock, falling share-price line) and a concrete loser: employees' savings. It is a side door into the familiar Enron story, and the research supports the core claim: 401(k)s were heavily in Enron stock, employees could not sell during the October\u2013November 2001 administrator change, and the price fell from about $90 to under $1. 'PENNIES' is slightly loose, but 'under $1' is in the research; I would prefer '$90 \u2192 UNDER $1' for strictness. Package B fails the hard rules: it promises criminality and violent punishment ('Scum Criminals Who Deserve to Be Shot', crosshairs, 'SHOOT THEM') that the research does not support, and it carries obvious demonetization risk through violence, crosshairs, all-caps sensationalism and inflammatory language. B also has weaker stakes because nobody concrete is shown losing anything; the package is pure villain-rage.",
+"stakes": "A",
+"winner": "A"
+},
+"481e04e73689d03314a8ef0c": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens an incongruity\u2014a lottery that paid out more than it cost\u2014and the $2 \u2192 MORE thumbnail is directly supported by the research\u2019s expected-payout fact. A is a date-range history package: no withheld question, no person at risk, and a worn-out 'history of' template. Both pass payoff and demonetization, but B wins on curiosity, concreteness, stakes and novelty.",
+"stakes": "B",
+"winner": "B"
+},
+"48965e7c76525d37bb9e0f87": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A is publishable: every number and claim is supported by the research (12,150 cups, more than a million miles, volunteers peeling barcodes, pudding donated), and the pudding-cup-as-boarding-pass image creates a concrete incongruity without giving away the mechanism. Package B is a generic travel-hacks template: no specific object, person, number, or risk; it states the outcome ('Fly for Free') rather than opening a question; and its promise about credit-card and promotion travel hacks is not supported by the research, so it fails payoff. Demonetization is safe for both, but B cannot be published under the hard rule. A wins.",
+"stakes": "A",
+"winner": "A"
+},
+"493502314d1ab665ee2cf36d": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Package A uses a fresh, concrete side door\u2014Kobe\u2019s earthquake deepening Leeson\u2019s hidden losses\u2014while Package B repeats the worn rogue-trader framing with a generic silhouette.",
+"stakes": "tie",
+"winner": "A"
+},
+"4cb265ee2f598815eb0a3f1a": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B is concrete, opens a real question with documented numbers, and puts drivers\u2019 loans at stake, while A is an abstract, worn-out \u2018disruption\u2019 framing that overstates what the research shows.",
+"stakes": "B",
+"winner": "B"
+},
+"4ceabf7ca72e68eb95fbe764": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A's 25\u00a2 pudding-on-a-scale incongruity opens a sharper question and a fresher price-arbitrage angle than B's straightforward restatement of the known 'man buys pudding for miles' story, while both packages are supported and ad-safe.",
+"stakes": "A",
+"winner": "A"
+},
+"4f03557297b9addee839b86c": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B is fully supported by the research: banks did sort some debit purchases largest-first, fees were often about $35, and courts/regulators did intervene. Its title and thumbnail open a hidden-mechanism question rather than closing it, and the $35 statement-line image is concrete. Stakes are concrete\u2014each reordered transaction can cost a customer $35. It is also a side-door into the worn-out 'overdraft fees explained / how to avoid' framing. Package A fails payoff: the research contains no bank recommendation and no basis for 'You'll Never Pay a Fee.' It also carries demonetization risk as guaranteed financial advice/outcome ('Switch now', 'never pay'). Under the hard rules, A loses.",
+"stakes": "B",
+"winner": "B"
+},
+"53f9bf01e7d83a935e6bc268": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B offers a fresh, concrete side door into the Barings story\u2014Kobe\u2019s earthquake as the hidden-bet trigger\u2014while A repeats the worn-out rogue-trader framing with a generic silhouette.",
+"stakes": "tie",
+"winner": "B"
+},
+"5c13d53462706e052060656e": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "A is the sharper package on every editorial instinct \u2014 the 88888 ledger, the 827m loss, the bank capital stake, and a side-door into the overused rogue-trader story. But A's title and promise assert that nobody at Barings ever opened/checked the account and ask why nobody looked; the research only supports that Leeson hid losses in account 88888. That is an unsupported factual promise, so A loses on payoff. B is abstract and template-like, but its collapse summary is supported and it makes no unsupported specific claim; it also has no demonetization risk. Under the hard rules, B is the publishable package.",
+"stakes": "A",
+"winner": "B"
+},
+"60038fd26f4604aeb11a7fdc": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "B is the stronger package across the board. A's title and thumbnail close the curiosity gap and repeat the exact framing YouTube already tells ('why nobody will ever fill a perfect bracket'), while its 'IMPOSSIBLE' all-caps and fire imagery add sensationalism risk. B opens a side door: who insures the bet and takes the other side. Its thumbnail has a concrete object (insurance policy pinned to a net) and a research-backed number (1 in 9.2 quintillion), and the stakes are real money: Quicken's $1B prize and Berkshire's underwriting risk. Payoff is B narrowly: the title and thumbnail are supported by the research ($1B prize, insurance, odds), whereas A's 'Nobody Will Ever' is an absolute the research does not establish. Caveat: B's promise says the insurer was 'happy' and 'how it priced' the odds; neither is in the research, so that sentence should be softened before publishing. As packaged, B wins.",
+"stakes": "B",
+"winner": "B"
+},
+"61ace91f3325888b56c88a2d": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A is supported by the research, opens a curiosity gap around the guard who controlled the winning pieces, and stays advertiser-friendly, while Package B invents mobsters, drugs and violence not in the research and uses profanity and a gun image.",
+"stakes": "A",
+"winner": "A"
+},
+"6357d7185452d5166cb82371": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns the known fraud into an open question with the 'NOT YOU' incongruity, while A merely states the outcome; A is more concrete and stakes-heavy, but B is the stronger publishable hook and remains supported by the research.",
+"stakes": "A",
+"winner": "B"
+},
+"680d46f8f50fc8d22e11f66a": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "A",
+"reason": "A promises a guaranteed get-rich scheme the research contradicts and that reads as financial advice, while B stays inside the facts, turns the odds into a concrete torn-cheque image and a side-door insurance angle, and keeps a real prize at stake.",
+"stakes": "B",
+"winner": "B"
+},
+"68712666e3bb34ebcbb0b354": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "B",
+"reason": "A opens a real debt-trap question with a tangible object (medallion, past-due notices, UNDERWATER) and a concrete loser: drivers owing more than the licence is worth. B is the worn 'medallion economics / supply & demand' explainer; its title and thumbnail announce the explanatory frame and have no person at risk. Payoff is B's only edge: B's explainer fits the research, while A's promise adds 'with their homes on the line,' which the research does not support. A's title and thumbnail themselves are supported (owe more than worth / underwater), so the hard title-or-thumbnail rule does not disqualify A; both packages are demonetization-safe. Publish A, but cut or replace the unsupported 'homes on the line' promise before running it.",
+"stakes": "A",
+"winner": "A"
+},
+"688b8ab7807804262e2be97a": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Same title and promise, but A's thumbnail does more work: the cheque/envelope and '$700,000 CHEQUE' make the money concrete and create a withheld question (what happened when Pepsi got it?), while B's jet-and-soda-can image merely repeats the title and the worn 'fighter jet from Pepsi' framing. A also puts real investor money at stake. Both are supported by the research and advertiser-safe.",
+"stakes": "A",
+"winner": "A"
+},
+"695d287421ba495763534390": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "A is fully supported by the research: $15 per $100, almost 400% APR, and >80% rollover/follow-on within 14 days. Its title/thumbnail create a concrete incongruity \u2014 a small fee becoming a huge annual rate, with every second Friday circled \u2014 without promising an unsupported story. Stakes are real but grounded: a borrower repeatedly loses fees to rollover. Novelty is a side-door arithmetic/rollover angle rather than the worn 'trap/explained/dark side' framing. B fails hard rules: the promise of 'evil lenders', 'lives ruined', 'one viewer lost everything' and 'wanted to die' is not in the research, and the thumbnail/title imply self-harm and gun imagery with all-caps sensationalism, creating demonetization risk. B also uses a stock shock image and a worn dark-side framing.",
+"stakes": "A",
+"winner": "A"
+},
+"69ba9b698fe5db31bac86edc": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B turns the known LTCM story into a concrete 40%-then-$4.6-billion collapse with a 25-to-1 suspense number, while A is a worn 'explained' basics package with no person or stake at risk.",
+"stakes": "B",
+"winner": "B"
+},
+"7078150f0b24e4bef81d1682": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "...",
+"stakes": "B",
+"winner": "B"
+},
+"711ef71a4a1ee4a6ec239be9": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B turns the known Pepsi jet story into a concrete fine-print loophole with supported numbers and a real financial stake, while A relies on an unsupported Netflix reference and repeats the worn framing.",
+"stakes": "B",
+"winner": "B"
+},
+"765eb0926b2d076c0a01d032": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A turns the worn perfect-bracket odds story into a side door: an insurer holding a $1B basketball bet. The title, policy-on-net image and 1-in-9.2-quintillion text create an incongruity without resolving it. B simply restates the odds framing YouTube already tells many times, and 'The Math of...' plus 'THE ODDS' closes rather than opens the question. A is more concrete (insurer, policy, net, $1B) and gives a real party something to lose; B has no person or institution at risk. Both packages are supported by the research, and neither has demonetization risk. Publish A.",
+"stakes": "A",
+"winner": "A"
+},
+"77b9b7cff77c4c5c63bc3450": {
+"concreteness": "B",
+"curiosity": "tie",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "Both share the same supported 401(k) lockout promise, but B's padlock-on-retirement-statement image is concrete and advertiser-safe, while A's roof-ledge image implies suicide/shock not supported by the research and creates demonetization risk.",
+"stakes": "tie",
+"winner": "B"
+},
+"78c819177a4f1cbb2e3e6321": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A uses concrete, research-backed numbers and a tangible medallion to frame a real driver loss, while Package B relies on generic 'disruption' abstractions and overstates with 'Destroyed an Industry.'",
+"stakes": "A",
+"winner": "A"
+},
+"7d8b954571d0163daeeedc72": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "tie",
+"payoff": "A",
+"reason": "Package B's central promise \u2014 that McDonald's executives knew and covered it up \u2014 is not supported by the research. That is a hard payoff failure. Package A is supported: the guard was head of security at the firm running the game, the winning pieces went to fake winners for a cut, and the scheme ran from 1989 to 2001. A is also more concrete and has clearer stakes; B relies on a generic boardroom/cover-up abstraction. B's all-caps 'COVER-UP' and unsupported accusation add mild advertiser risk. Overall: A.",
+"stakes": "A",
+"winner": "A"
+},
+"7e5b1641963c335d512ef37f": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns the known Hoover flights fiasco into a concrete accountability story\u2014three executives fired\u2014while A is a bland restatement with no withheld question or human stake; B's title and thumbnail claims are supported by the research.",
+"stakes": "B",
+"winner": "B"
+},
+"8362b8025c4c13722d5800fd": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Both packages share the same supported promise and title, so the decision turns on the thumbnail. A's jet-and-soda-can image plus \u201cFIGHTER JET FROM PEPSI\u201d mostly restates the known Pepsi-jet story and the title. B's cheque addressed to Pepsi under a jet shadow, with \u201c$700,000 CHEQUE,\u201d creates a sharper withheld why: why is a student sending Pepsi a $700,000 cheque? It is more concrete (document, envelope, amount), makes the money at risk visible, and offers a side-door into a story YouTube already tells. Payoff is a tie: the title/promise are supported, and B\u2019s $700,000 is in the research as the amount raised and mailed as a cheque for points; the exact cheque amount is not separately stated, but this is not a disqualifying unsupported claim on the given research. Neither has demonetization risk. Publish B.",
+"stakes": "B",
+"winner": "B"
+},
+"8376e33f5b2d674bcce2ff04": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "...",
+"stakes": "A",
+"winner": "A"
+},
+"853e79e3347a9e7fee052f65": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B turns the familiar rogue-trader story into a concrete, unanswered question about account 88888, while A is a generic risk-management lesson with a stock arrow and no real stakes.",
+"stakes": "B",
+"winner": "B"
+},
+"857b7cc27fde5610829d880b": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A turns the familiar bubble into a concrete unpaid-contract ending with real parties at risk, while B repeats the worn 'tulip cost a house' framing and states the familiar absurd price.",
+"stakes": "A",
+"winner": "A"
+},
+"861a5334e4102e5da1deb61f": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A opens a real question with concrete objects and numbers \u2014 $35, coffee, rent, a receipt, $203M \u2014 and puts an ordinary account holder at risk. Its numbers are in the research ($35 overdraft fee; $203M Wells Fargo settlement), and the largest-first reordering mechanism supports the rent/coffee illustration, though 'every' is slightly compressed. B is the exact worn framing YouTube already tells ('how banks make money from fees'), uses abstractions and a stock bank building, has no person at stake, and its promise of 'several fee categories' is not supported by the research. Both are ad-safe; A is the publishable package.",
+"stakes": "A",
+"winner": "A"
+},
+"8680acbf61526e69cdaf3f2c": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A uses a concrete, supported image of locked retirement savings, while B's rooftop ledge implies self-harm and shock imagery that is not supported by the research and creates demonetization risk.",
+"stakes": "A",
+"winner": "A"
+},
+"86a969e42fd86c8588e67bf2": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A turns the LTCM story through a concrete side door\u201414 banks called in to rescue a fund that lost $4.6 billion\u2014while B is a generic leverage explainer with no one concretely at risk.",
+"stakes": "A",
+"winner": "A"
+},
+"889a6d1ef6a43d8e8572b71d": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A breaks the rule that lotteries always win with a concrete $2 ticket and a specific retired couple, while B is a dry history package with no question, stakes, or new angle.",
+"stakes": "A",
+"winner": "A"
+},
+"899c63bb8812cafa711fd849": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A opens a real incongruity: a famous crash that 'ruined almost nobody,' plus 'A MYTH?' withholds the why. B's 'Explained: The First Bubble' is a closed, already-worn framing. B is more concrete because 'tulip next to a house' and '1637' are picturable and dated; A's fallen-tulip field is more symbolic. B also carries more implied stakes via house-sized sums, while A explicitly says almost nobody was ruined. But A is novel as a side door into a known story, and its payoff is supported by Goldgar's finding and the contract settlements. B's 'First Bubble' is not supported by the research we have, so it loses on payoff. Both are ad-safe. Publish A.",
+"stakes": "B",
+"winner": "A"
+},
+"89c38b4e41636d6e6f89f510": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B is the clear winner. Its title and thumbnail put a specific, lopsided transaction on screen: a \u00a3119 vacuum and two free flights to America. That opens the right question\u2014what was the catch?\u2014without answering it. The image is concrete and unusual: a boarding pass taped to a vacuum box, not a stock businessman. Stakes are implied by the arithmetic: Hoover is giving away something worth more than the qualifying purchase, so a real company stands to lose real money. Novelty is also stronger: it is a side door into the well-worn Hoover fiasco story rather than another 'worst marketing mistake' template. Payoff is supported: the research has the \u00a3119 cheapest qualifying vacuum, two free return flights including later to the US, and more than 200,000 customers flying. Package A is vague and stock: 'marketing mistake', 'changed everything', businessman with head in hands, 'HUGE MISTAKE'. It has no specific object or number, no concrete person at risk, and it repeats the exact framing YouTube already tells. It also carries mild all-caps sensationalism risk. Publish B.",
+"stakes": "B",
+"winner": "B"
+},
+"8b1349d7940434e137ab91fd": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A is supported by the research and safely packaged, while B's claim of hundreds of suicides and ruin is contradicted by the historian's findings and carries sensational self-harm framing.",
+"stakes": "B",
+"winner": "A"
+},
+"8b5155da18857e4d4c3de0a9": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B is supported by the research and opens a concrete question about the guard who controlled the winning pieces, while A promises an executive cover-up the research does not support.",
+"stakes": "B",
+"winner": "B"
+},
+"8c6bfea76412bc96fd15635f": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A uses a concrete, incongruous image of a dented medallion priced at $1,000,000, while B relies on a stock crash arrow and an all-caps 'CRASH' that both gives away the outcome and adds sensationalism risk.",
+"stakes": "tie",
+"winner": "A"
+},
+"8e45d6c0f6bd266d56fc5ef0": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens a real question (why did 14 banks have to rescue one fund?), uses concrete stakes ($4.6B, 14 banks, a cracked globe), and takes a side-door angle into the LTCM story rather than the worn \u201cleverage explained\u201d framing. A is concrete and factually supportable, but it is an arithmetic explainer with no person or institution at risk and it closely matches the niche\u2019s existing \u201chedge funds explained\u201d template. Both are payoff-safe and demonetization-safe; B wins on curiosity, stakes and novelty.",
+"stakes": "B",
+"winner": "B"
+},
+"8e9bc9ac001dda0440a47e11": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "A is a specific, research-supported side door into the known pizza story, while B is a generic get-rich clickbait package that promises outcomes the research cannot support and carries demonetization risk.",
+"stakes": "A",
+"winner": "A"
+},
+"94484dcc2be25518d2cb2025": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A opens the envelope question with a concrete cheque, jet and 7,000,000-point image and keeps the promise supported, while B states the legal outcome up front on a stock gavel and closes curiosity.",
+"stakes": "A",
+"winner": "A"
+},
+"96c8a73f4c15c92a866461d8": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A wins with a specific, research-backed 80% rollover fact and an open-loop calendar image, while B repeats the worn \u201cpayday loans are a trap\u201d framing with a stock mousetrap metaphor.",
+"stakes": "A",
+"winner": "A"
+},
+"9dfdcd72e4ef66bcc6de43e9": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "Concreteness: A has a pictured insurance policy, basketball net, 'billion-dollar', and the exact researched figure '1 in 9.2 quintillion'. B relies on a burning bracket and the abstraction 'IMPOSSIBLE'.",
+"stakes": "A",
+"winner": "A"
+},
+"9e4e2f05f715ba86c89379d7": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B is a concrete, research-supported side door into a known topic, while Package A is an unsupported all-caps get-rich/avoid-fees promise with clear demonetization risk.",
+"stakes": "B",
+"winner": "B"
+},
+"9e8aa6ae6d6cdec8e18febb7": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package A makes claims the research does not support \u2014 mobsters, drugs and violence are nowhere in the facts \u2014 so it fails payoff. It also carries demonetization risk: profanity in the title, a gun thumbnail, drug/violence framing and all-caps 'MOB MONEY.' Package B is supported by the research: Jacobson was the security head, the fraud ran 1989\u20132001 (twelve years), and he passed winning pieces to fake winners. Its 'guard who picked the winners' framing is a concrete side door into a story YouTube usually tells as 'McMillions/rigged/explained,' and it creates a clean curiosity gap without overpromising. B wins on every criterion and is the package to publish.",
+"stakes": "B",
+"winner": "B"
+},
+"a043d4cb70d51bdff26fd82c": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A is the publishable package. Its title and thumbnail open a concrete incongruity \u2014 a fighter jet priced at $700,000 because of fine print and a 10\u00a2 point rate \u2014 without giving away what Pepsi did or what the court ruled. It has a specific object, number, person and mechanism supported by the research: 7,000,000 points, 10 cents each, ~$700,000, and a 21-year-old student who raised the money. The stakes are real: Leonard and his investors put up about $700,000. It is also a side door into the overused 'man sues Pepsi for a jet' framing: the fine-print arithmetic is the new angle. Package B fails payoff because it promises 'as covered in the Netflix documentary,' which is not in our research; it also leans on the exact worn framing ('Pepsi, Where's My Jet?') and a generic jet-and-can image, with 'THE LAWSUIT' as an abstract label. No demonetization risk in either.",
+"stakes": "A",
+"winner": "A"
+},
+"a1053fe3a5b1b9af01d5b541": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B opens a sharper incongruity: two Nobel laureates, 25-to-1 borrowing, and $4.6 billion gone in under four months. That poses a withheld \u201chow?\u201d without relying on a generic lesson. A repeats the already-worn \u201cWhen Genius Fails\u201d framing and its promise (\u201chow smart investors can still lose money\u201d) is an abstraction, with a stock-chart brain thumbnail that could belong to any finance video. B is concrete: Nobel medals, 25 TO 1, $4.6 billion, four months \u2014 all supported by the research (the loss was \u201cless than four months,\u201d so \u201cin four months\u201d is not a contradiction; borrowing \u201cexceeded 25 dollars\u201d supports 25 TO 1). A has no concrete person or fund at risk, just a lesson; B has a concrete fund and partners losing real capital. Both are advertiser-safe. B wins on curiosity, concreteness, stakes and novelty.",
+"stakes": "B",
+"winner": "B"
+},
+"a382193777762ffac648f8b7": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A turns the known medallion collapse into a concrete who-pays question with drivers visibly at risk, while B states the outcome and includes a thumbnail date (2018) not supported by the research.",
+"stakes": "A",
+"winner": "A"
+},
+"a4b4455c538c4e891f47ae31": {
+"concreteness": "tie",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "Package B invents numbers not supported by the research (500,000 flights and \u00a3100 million), so it fails payoff, while A keeps the same hook with accurate figures.",
+"stakes": "tie",
+"winner": "A"
+},
+"a74fdb4b3d50274825cff90b": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A is supported by the research and makes the medallion's collapse concrete through real numbers and driver debt, while Package B invents a deliberate CEO plot and unsupported claim of bankrupting every driver, so it fails payoff.",
+"stakes": "A",
+"winner": "A"
+},
+"a9411cc568e23289060bca55": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "A",
+"reason": "B is far more concrete and clickable, but its promise and title claim the retirees bet their savings/everything and could not lose, which the research does not support, so B fails payoff and A is the publishable package.",
+"stakes": "B",
+"winner": "A"
+},
+"ab0c87e360f48fbf06e43a9f": {
+"concreteness": "B",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B is more concrete and human\u2014retirees, tickets, a truck, real money at risk\u2014and offers a side door into the overused \u201cMIT students beat the lottery\u201d framing, while both packages\u2019 core claims are supported by the research.",
+"stakes": "B",
+"winner": "B"
+},
+"ae363714ee654c3af9650cd9": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A is more concrete and higher-stakes, putting named retirees and their ticket money at risk in a fresh side door into the known lottery-math story, while B is a more familiar expected-value/rule explanation; both packages are supported by the research and ad-safe.",
+"stakes": "A",
+"winner": "A"
+},
+"ae76d0e89470f680ec66fedd": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A wins because every number and claim in its title and thumbnail is supported by the research (14 banks, $3.6B rescue) and it puts concrete money at stake, while B invents a secret meeting and a global-depression rescue the research does not support.",
+"stakes": "A",
+"winner": "A"
+},
+"af164bd373c2dd8d65076ce3": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B is more concrete and novel, using the research's 80% rollover figure to open a sharper question, while A repeats a worn 'trap' framing and leans on all-caps clickbait.",
+"stakes": "B",
+"winner": "B"
+},
+"b1965b982175024d8ec59593": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "A wins because it opens a real incongruity (Enron's hidden debt vehicles named JEDI/Chewco) with a concrete object and a side-door into an over-told story. B is the exact worn framing YouTube already has ('biggest accounting fraud in history' / 'scandal'), its thumbnail is stock shock imagery with all-caps sensationalism, and its title overclaims beyond the research: the research does not establish 'biggest accounting fraud in history' or even use the word fraud. B also has demonetization risk from the flaming logo + 'SCANDAL.' A has the stronger payoff because JEDI/Chewco and off-balance-sheet entities are in the research, though its promise should be tightened: the research does not support 'the clue nobody followed' or explain the motive behind the Star Wars names. Stakes is B's only narrow win: 'collapsed' at least implies real loss, while A's naming quirk has no concrete loser in the package. Overall publish A, with the promise adjusted to avoid unsupported 'why/nobody followed' claims.",
+"stakes": "B",
+"winner": "A"
+},
+"b25e4f2d49df26646a39fb1f": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A wins. Curiosity: A creates a sharper incongruity \u2014 a 233-year-old bank sold for \u00a31 because of one account \u2014 while B's 'what was hidden' is a more generic mystery. Concreteness: A has 233 years, \u00a31, a ledger, a coin and account 88888; B has only the account number and Singapore. Stakes: A makes a concrete institution lose everything; B describes an error account with nobody visibly at risk. Novelty: both avoid the worn 'rogue trader destroyed Barings' framing, but A's \u00a31-sale side door is the fresher entry into the known story. Payoff: both are supported by the research \u2014 A's 233 years, \u00a31 sale and 88888; B's error account in Singapore and hidden losses \u2014 so tie. Demonetization: both are safe; no shock, violence, all-caps sensationalism or financial advice. Publish A.",
+"stakes": "A",
+"winner": "A"
+},
+"b3170ecbb0984831bef663b5": {
+"concreteness": "A",
+"curiosity": "tie",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A keeps the same supported numbers and cracked-medal incongruity but is more concrete and accurate by naming Long-Term Capital Management and 1998, while B's shorthand 'Nobel Prize Fund' is less precise.",
+"stakes": "tie",
+"winner": "A"
+},
+"b340f07972d687061a9bbf6a": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "A fails payoff: the research supports 1.25 million miles, not that he flew his whole family around the world for free, so its title, thumbnail and promise overclaim. B stays inside the research: 25\u00a2 cups, barcodes, an engineer, 12,150 cups. B also withholds the outcome better, uses concrete objects (barcode, 25\u00a2 cup), and takes a side-door framing (\u201cfine print\u201d) instead of repeating the worn \u201cpudding guy got miles\u201d headline. Stakes are thin in both, but B at least implies the engineer\u2019s $3,140 outlay and a rule being gamed; A has no real loser. Neither has demonetization risk. Publish B.",
+"stakes": "B",
+"winner": "B"
+},
+"b5ec9e13e35aaa412bac9e3a": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B turns a generic bank-fee explainer into a concrete, withheld-why story with a $35 coffee fee, a rent payment and a $203M court payback\u2014all supported by the research\u2014while A repeats the worn-out 'how banks make money' framing with abstractions and no one at risk.",
+"stakes": "B",
+"winner": "B"
+},
+"b6c0865bb89f8cf4914b7771": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B is grounded in the research \u2014 the $4.6B loss, 14 banks, and $3.6B rescue are all supported \u2014 while Package A invents a secret meeting and a global-depression claim the research cannot pay off.",
+"stakes": "B",
+"winner": "B"
+},
+"b797340598e6cab54fdb162b": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A is the package to publish. It turns the CFPB rollover stat into a concrete, visual puzzle: a 14-day loan that 80% of borrowers take again. That is a side door into the familiar payday-loan story rather than another 'trap/explained' package. The thumbnail has a specific object and repeating visual, the stake is the borrower's next fee/rollover, and every claim is in the research. B is safe but generic ('3 STEPS' checklist) and, more importantly, fails payoff: the research contains no three steps or pre-borrowing advice, so the video cannot keep its promise. B loses on the hard payoff rule; A wins on curiosity, concreteness, stakes, novelty and payoff.",
+"stakes": "A",
+"winner": "A"
+},
+"b82a0a39b1be4b5ea14d631d": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B turns the worn-out Uber-vs-taxis framing into a concrete human debt story on a tin plate with $170K cap supported by the research, while A promises a 'who wins' outcome the research cannot deliver.",
+"stakes": "B",
+"winner": "B"
+},
+"b927105ad29662ef8c9e96f0": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A turns the researched $15 fee on $100 into a concrete incongruity: how is that 400% a year? The calendar/fortnight image reinforces the two-week term without answering the mechanism. B is abstract ('high-cost borrowing', 'financial wellbeing') and uses a stock warning-sign image; its 'hidden dangers' framing is close to the worn 'dark side of payday loans' angle. A's numbers are all in the research; B's wellbeing/impact promise is broader than the facts support. Neither package has demonetization risk.",
+"stakes": "A",
+"winner": "A"
+},
+"b9c5cdd7db7a830b424ba6d8": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B's title opens a debt-versus-asset question without answering it, and the medallion/underwater image is concrete and human. A is an 'explained' economics package with abstractions, no identifiable loser, and a supply/demand frame the research does not actually support. B is the side door into the already-told Uber/taxi story: the driver underwater, not the industry collapse. Both are advertiser-safe. One required fix: B's promise says 'with their homes on the line,' which the research does not support; cut that phrase, and avoid 'past-due notices' unless you can source them. Use loan statements/medallion instead. With that edit, B is publishable and A is not.",
+"stakes": "B",
+"winner": "B"
+},
+"bdb6f8117903a4885f198af0": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package A promises suicides and a bloodbath that destroyed the Dutch, but the research explicitly says Anne Goldgar found little evidence of widespread ruin or suicides; towns settled contracts for a fraction. That is a payoff failure and also carries demonetization risk: suicide in the title, blood imagery, and all-caps \u201cBLOODBATH.\u201d Package B opens a real incongruity \u2014 a flower priced like a house \u2014 with a concrete object (tulip bulb), a property deed, and a year. Its promise matches the research: rare bulbs quoted near house prices, collapse in February 1637, many buyers refusing to pay, settlements at a fraction. B\u2019s stakes are real contract money rather than invented mass death, and its aftermath angle is a side door into the worn \u201cfirst bubble\u201d framing. Publish B.",
+"stakes": "B",
+"winner": "B"
+},
+"bdd36525fc1c5b0b34b0011d": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "A's deliberate-bankruptcy premise is unsupported by the research and uses all-caps sensationalism, while B's 80% value collapse and $1M-to-$200K numbers are concrete, supported, and open a question without inventing intent.",
+"stakes": "B",
+"winner": "B"
+},
+"bed8172e7df3e46b2c261f8f": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "tie",
+"payoff": "A",
+"reason": "A is research-supported and advertiser-safe, while B promises guaranteed 100x get-rich outcomes the research cannot support and violates demonetization rules.",
+"stakes": "B",
+"winner": "A"
+},
+"c42d06ce8aa6f6539f47cf4a": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A turns a known taxi story into a concrete human-scale loan trap with supported numbers, while Package B repeats the worn \u201cUber vs taxis\u201d framing and promises a winner the research does not establish.",
+"stakes": "A",
+"winner": "A"
+},
+"c44bfa384a380d9f6c1d3730": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A makes a concrete, supported promise with a \u00a31 sale and \u00a3827M hole, while Package B relies on all-caps shock imagery and a worn-out rogue-trader template that risks demonetization.",
+"stakes": "A",
+"winner": "A"
+},
+"c5e1aa2f3891fcc7a9431ca4": {
+"concreteness": "A",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B reframes the familiar tulip bubble through the unpaid contracts and quiet settlement, opening a fresher question with real parties at risk, while A repeats YouTube's well-worn house-price framing despite being more concrete.",
+"stakes": "B",
+"winner": "B"
+},
+"c6ad1bd8bf60ddd83cc4d6a9": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Package A opens an incongruity (a vacuum cleaner with a plane ticket) with concrete numbers the research supports and Hoover's 48 million pound loss at stake, while Package B leans on the worn-out 'Explained' framing that closes the question before anyone clicks.",
+"stakes": "A",
+"winner": "A"
+},
+"c6bef9eecdd881af61fe9f3f": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "B is concrete, curiosity-driven, supported by the research, and advertiser-safe; A is vague, stock, and relies on all-caps sensationalism.",
+"stakes": "B",
+"winner": "B"
+},
+"caa38c038657dc5e570ef612": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A is fully supported and makes the known pudding-mile story concrete through the 25-cent barcode and fine-print loophole, while B promises a family round-the-world trip that the research never supports, so it fails payoff.",
+"stakes": "A",
+"winner": "A"
+},
+"cd56141c24eecd7eac62f254": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "...",
+"stakes": "B",
+"winner": "B"
+},
+"ce614aba9fc74129b1c68fac": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "B",
+"reason": "B pairs a concrete, research-backed exchange rate with a vivid receipt-to-boarding-pass image, while A invents a $10 million lifetime first-class valuation the research does not support and therefore fails payoff.",
+"stakes": "B",
+"winner": "B"
+},
+"ceef1dccb78b69b6019f4dbd": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A takes a side door into the familiar Hoover story: refused customers forming a pressure group and fighting for six years. That opens a question (who were they, why were they refused, what happened in court) while staying fully supported by the research. B states the known outcome \u2014 free flights cost Hoover \u00a348 million \u2014 which closes the curiosity gap and repeats the worn 'Hoover free flights fiasco' framing. Both are concrete and ad-safe, and both keep their promises, but A is the fresher, more curiosity-driven package.",
+"stakes": "tie",
+"winner": "A"
+},
+"cf7ed7676709ebc1ecf9a5a0": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "B turns a supported odd detail\u2014Enron's Star Wars-named off-balance-sheet entities\u2014into a concrete, novel, safe curiosity gap, while A repeats a worn fraud framing with an unsupported 'biggest' claim and flame/SCANDAL sensationalism.",
+"stakes": "A",
+"winner": "B"
+},
+"d3346326ea52ab5ce4e1b17e": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns the story into a concrete, intriguing image\u2014a 233-year-old bank sold for \u00a31 with an \u00a3827M hole\u2014while A relies on all-caps shock, stock imagery and a worn rogue-trader framing.",
+"stakes": "B",
+"winner": "B"
+},
+"db1e9f36cacde2bfbc66f6da": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A withholds the why: 12,150 pudding cups plus '1.25M MILES' creates an incongruity a stranger wants resolved. B is a headline that states the outcome and the mechanism ('Man Earns 1.25 Million Miles Buying Pudding From Healthy Choice Promotion'), closing the question and repeating the already-worn 'pudding guy' framing. A's visual is more specific (overflowing cart at an airport gate) than B's generic pudding cups and abstract 'AIRLINE PROMO' text. Both are supported by the research and both are advertiser-safe; stakes are effectively tied because the same man wins the same miles, and neither package foregrounds his $3,140 outlay. A is the package to publish.",
+"stakes": "tie",
+"winner": "A"
+},
+"de8e8f379e4532c9a6866dd8": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package B is a concrete, novel side door into a familiar topic\u2014coffee versus rent on a statement, with the ordering trick withheld\u2014while Package A is a generic explainer that closes curiosity and offers no person or loss at stake.",
+"stakes": "B",
+"winner": "B"
+},
+"e09da108525f5e65d8c71d23": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "B",
+"novelty": "B",
+"payoff": "B",
+"reason": "B is a concrete, research-supported side door into the Hoover story with real customer stakes, while A is a worn top-10 template that overpromises a list the research cannot support and uses all-caps sensationalism.",
+"stakes": "B",
+"winner": "B"
+},
+"e154ecd51591268972913d04": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "A turns a known scandal into a concrete employee-side story with a trapped 401(k) and a supported paperwork freeze, while B is the worn \u201crise and fall\u201d framing and promises a rise the research does not provide.",
+"stakes": "A",
+"winner": "A"
+},
+"e67e44252888e4edf11c1a58": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "...",
+"stakes": "B",
+"winner": "B"
+},
+"e71b58df3d55be5e19665fbf": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A is a concrete, supported hidden-mechanism story with real $35 stakes, while Package B promises a bank recommendation and a guaranteed fee-free outcome the research cannot support and reads as financial advice.",
+"stakes": "A",
+"winner": "A"
+},
+"e951b89e1202c21d35cab360": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "Package A promises and implies Leonard got the jet, which the research contradicts, while Package B matches the facts, keeps the outcome withheld, and makes the $700,000 cheque and lawsuit concrete stakes.",
+"stakes": "B",
+"winner": "B"
+},
+"eac4691445bdc24f02fd869e": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A is concrete, grounded in the research, and opens a real question about the insurer and the 25-game collapse, while Package B promises a guaranteed get-rich scheme the research contradicts and which carries demonetization risk.",
+"stakes": "A",
+"winner": "A"
+},
+"eff27e4674dc70ea075b6430": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "B opens a concrete unanswered question around a student actually mailing a cheque for a joke-priced fighter jet, while A states the lawsuit's outcome upfront and leans on a generic gavel.",
+"stakes": "B",
+"winner": "B"
+},
+"f09d5e1a6abd1630366c3e37": {
+"concreteness": "tie",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "tie",
+"payoff": "tie",
+"reason": "Both packages are supported by the research and advertiser-safe, but A puts a concrete person's retirement savings at real risk and withholds the 'why' behind the lockout, while B's Star Wars entity names are a quirky detail with nobody losing anything.",
+"stakes": "A",
+"winner": "A"
+},
+"f2641abc5e2b391a9a192d86": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "Same promise and same thumbnail. A's shorter title keeps the incongruity ('Nobel Prize Fund' + '$4.6 Billion' + cracked medal/4 MONTHS) and leaves the mechanism withheld; B's title is an encyclopedic summary that names the fund and year, which improves specificity but reads like an 'explained' package and reduces the open question.",
+"stakes": "tie",
+"winner": "A"
+},
+"f2808fc36b33a03dba042ec2": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A and B share the same promise, title, and '$26 MILLION' text; the only difference is the thumbnail picture. A's kitchen-table image (shoeboxes of tickets plus a printed spreadsheet) is a specific, picturable incongruity that adds a withheld 'how' and avoids the generic lottery visual. B's glowing lottery ball is a stock symbol: it neither adds a question nor makes the story more concrete, and it leans on the worn lottery-ball imagery. Stakes are tied: both name concrete retirees and a real $26M gross prize; A's shoeboxes make the ticket volume more visible but add no new stakeholder. Payoff is tied: the promise and the only number, about $26M gross, are supported by the research; the title phrase 'by the spreadsheet' is shared by both and should be treated as method framing/metaphor unless the video can show a literal spreadsheet. Demonetization is tied: documentary lottery story, no guarantees, advice, violence, shock imagery, or get-rich framing.",
+"stakes": "tie",
+"winner": "A"
+},
+"f430eb147e8a6285a9b57e2f": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "A states the outcome in the title (\u201cFell From $1 Million to Under $200,000\u201d), which closes the curiosity gap; it is concrete but has no person or loss at risk, and it repeats the familiar \u201cmedallion bubble\u201d framing. A\u2019s thumbnail text \u201c2014-2018\u201d is also not supported by the research, which gives no 2018 date. B keeps the question open (\u201cWho Pays\u2026\u201d), puts concrete numbers and loan papers against a medallion, and makes drivers the people who absorb the loss. Its numbers are all in the research, and it takes a side door into the known Uber-vs-taxis story rather than retelling it. Neither package has demonetization risk. B wins.",
+"stakes": "B",
+"winner": "B"
+},
+"f6811155c60fe7c334483878": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Both share a supported, safe promise, but B\u2019s kitchen-table shoeboxes-and-spreadsheet image makes the retirees\u2019 odd method concrete and opens a sharper question than A\u2019s generic glowing lottery ball.",
+"stakes": "B",
+"winner": "B"
+},
+"f78bd39be1b7ddbc68eca7e4": {
+"concreteness": "tie",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "Package B opens the lesser-told aftermath\u2014ordinary customers refusing to drop their claim and fighting for six years\u2014while A repeats the already worn 'costly marketing fiasco' framing and gives away its outcome in the title.",
+"stakes": "B",
+"winner": "B"
+},
+"fa5c3782d1767b22e37ef7aa": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "B",
+"reason": "A repeats the worn-out 'most expensive pizza' framing and promises a present-day fortune the research does not support, while B is a supported side-door story with concrete details and a fresher question.",
+"stakes": "A",
+"winner": "B"
+},
+"fa8fd6a159ce125299f1d713": {
+"concreteness": "B",
+"curiosity": "B",
+"demonetization": "tie",
+"novelty": "B",
+"payoff": "tie",
+"reason": "B turns the familiar perfect-bracket odds story into a side-door story about the insurer carrying a $1 billion risk, giving it concrete stakes and novelty while staying fully supported by the research.",
+"stakes": "B",
+"winner": "B"
+},
+"fa95fd988ff59b27c0f5ff42": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A uses the other side of the known Bitcoin pizza story: a named-but-unknown teenager in England, a forum post, a Florida delivery, and 'HE SAID YES.' That is concrete and opens a question the known 'most expensive pizza' framing does not. Package B is exactly the worn YouTube framing, its gold-coin pizza is symbolic rather than concrete, and its promise that the coins 'would be worth a fortune today' is not in the research, so it fails payoff. A has a minor wording issue \u2014 'Sold Two Pizzas' should ideally be tightened to 'took 10,000 bitcoin to order two pizzas' \u2014 but its core promise is supported. Both are demonetization-safe. Publish A.",
+"stakes": "tie",
+"winner": "A"
+},
+"fd32fb50ab9454056e3ca94b": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "Package A is concrete, supported by the research, and opens a specific mechanism with a court payout, while Package B is sensational, unsupported, and carries clear demonetization risk.",
+"stakes": "A",
+"winner": "A"
+},
+"fd554614ae06681e140bf530": {
+"concreteness": "B",
+"curiosity": "A",
+"demonetization": "tie",
+"novelty": "A",
+"payoff": "tie",
+"reason": "A opens an unanswered question and a fresh side-door into a familiar story while staying fully supported by the research, whereas B states the outcome and repeats the already-told fraud framing.",
+"stakes": "B",
+"winner": "A"
+},
+"fe59e7a1e334d04ced0eedca": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "A is a specific side-door into the Hoover story: named company, ordinary customers, a six-year court fight, and an incongruous vacuum-cleaner-in-the-witness-box image. The title and thumbnail open a withheld why without answering it, and the research supports the pressure group, refused flights and six-year litigation. B is the worn-out 'top 10 worst marketing fails' template, concrete only as a stock collage, with no person at risk. It also fails payoff: the research only supports Hoover, not a ranked top-10 list of all-time marketing fails. Its all-caps 'EPIC FAILS' text adds mild sensationalism risk. Publish A.",
+"stakes": "A",
+"winner": "A"
+},
+"ff09f7b61224995647be3d41": {
+"concreteness": "A",
+"curiosity": "A",
+"demonetization": "A",
+"novelty": "A",
+"payoff": "A",
+"reason": "B promises suicides and ruin the research explicitly contradicts and pairs it with blood imagery and all-caps sensationalism, while A's house-priced bulb, 1637 deed and fraction-settled contracts are all supported and open a genuine question about what happened after the quote.",
+"stakes": "A",
+"winner": "A"
+}
+}
