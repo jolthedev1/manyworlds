@@ -485,15 +485,37 @@ FACTS FILE
 
     # ---- 4. judge, then the status rules in code
 
+    JUDGE_CHUNK = 30  # claims per judge call: 100+ claims overran the 12k output cap (salad-oil, live)
+
     def judge(self, claims: Claims, bundle: "FactGate.Bundle") -> Judgements:
+        """Statuses from the evidence, in chunks of claims. A chunk the judge could not answer is recorded in
+        self.judge_failed: without a judge no contradiction can be found, so the gate is then incomplete."""
+        self.judge_failed: list[str] = getattr(self, "judge_failed", [])
+
         def run():
             items = []
             for c in claims.claims:
                 items.append({"id": c.id, "claim": c.claim, "quote": c.quote, "sentence": c.display_span,
                               "evidence": [e.model_dump() | {"excerpt": e.excerpt[:700]} for e in bundle.evidence[c.id][:6]]})
-            refused = sorted(self.netlog.refused)
-            return self.call(agent="judge", schema=Judgements, model=self.roles["verify"], effort="medium",
-                             reserve=0.03, max_tokens=12000, prompt=f"""Give each claim a status from its evidence ONLY:
+            out: list[Judgement] = []
+            for a in range(0, len(items), self.JUDGE_CHUNK):
+                part = items[a:a + self.JUDGE_CHUNK]
+                try:
+                    out += self._judge_call(part, a, len(items)).judgements
+                except BudgetExceeded:
+                    raise
+                except Exception as e:  # noqa: BLE001 - recorded; the gate will not lock on code statuses alone
+                    msg = f"evidence judge failed for claims {part[0]['id']}..{part[-1]['id']} ({str(e)[:140]})"
+                    self.judge_failed.append(msg)
+                    self.notes.append(msg)
+            return Judgements(judgements=out)
+        return self.ck.step("04_judge", Judgements, run)
+
+    def _judge_call(self, items: list[dict], a: int, n: int) -> Judgements:
+        refused = sorted(self.netlog.refused)
+        return self.call(agent="judge" if len(items) == n else f"judge.{a:03d}", schema=Judgements,
+                         model=self.roles["verify"], effort="medium",
+                         reserve=0.03, max_tokens=16000, prompt=f"""Give each claim a status from its evidence ONLY:
 - VERIFIED-PRIMARY: the original document or official data, read directly here (kind direct-read with primary
   true, or official-data), says it; for a quote, the words were found verbatim (signal match).
 - VERIFIED-SECONDARY: two or more independent sources support it (mirrors/syndications of one page count once).
@@ -506,7 +528,6 @@ Mark risk high when the claim would be wrong or misleading on air if left as is.
 speak is fine. Hosts the network refused in this run: {', '.join(refused) or 'none'}.
 
 {json.dumps(items, indent=1)}""")
-        return self.ck.step("04_judge", Judgements, run)
 
     @staticmethod
     def finalize(c: Claim, j: Judgement | None, ev: list[Evidence]) -> tuple[str, str]:
@@ -595,6 +616,13 @@ SENTENCES (spoken | display)
             log.warning("judge skipped: %s", e)
             self.notes.append(f"evidence judge skipped ({str(e)[:160]}); statuses come from the code rules alone")
             js = {}
+        # a claim no judge read cannot be found contradicted: the gate is then incomplete, never locked (this
+        # also holds on resume, where a cached partial judgement carries no failure note)
+        unjudged = [c.id for c in claims.claims if c.id not in js]
+        if unjudged and not any(x.startswith("evidence judge skipped: budget") for x in incomplete):
+            incomplete.append(f"{len(unjudged)} of {len(claims.claims)} claims have no judgement "
+                              f"({', '.join(unjudged[:8])}{'...' if len(unjudged) > 8 else ''}): no contradiction "
+                              "can be found there")
         plan_by = {p.id: p for p in plans.plans}
         results = []
         for c in claims.claims:

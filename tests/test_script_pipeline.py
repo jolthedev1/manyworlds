@@ -467,7 +467,8 @@ def test_gate_degrades_when_the_judge_and_fixer_fail(tmp_path):
     rep = g.run(SPOKEN, DISPLAY, "", [])
     st = {r.claim.id: r.status for r in rep.claims}
     assert st["C01"] == "CONTRADICTED" and not rep.locked  # official data still decides; no fixer -> blocker
-    assert any("not fixed" in b for b in rep.blockers) and any("judge skipped" in n for n in rep.notes)
+    assert any("not fixed" in b for b in rep.blockers) and any("judge failed" in n for n in rep.notes)
+    assert any("no judgement" in x for x in rep.incomplete)  # nobody could find a contradiction there
 
 
 def test_cover_adds_missed_figures_and_quotes():
