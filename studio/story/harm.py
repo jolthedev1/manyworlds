@@ -72,7 +72,11 @@ def dangling(s: DirectedScriptV4) -> list[str]:
         if aux in ("do", "does", "did") and prev:
             continue  # "He paid. He did." leans on any finite verb before it
         p = prev.lower().replace("\u2019", "'")
-        if not prev or not re.search(rf"(?:\b|(?<=\w))(?:{ANTECEDENT.get(aux, aux)})\b", p):
+        alts = ANTECEDENT.get(aux, aux).split("|")
+        words = "|".join(a for a in alts if not a.startswith("'"))
+        clit = "|".join(a[1:] for a in alts if a.startswith("'"))
+        pat = rf"\b(?:{words})\b" + (rf"|\w'(?:{clit})\b" if clit else "")
+        if not prev or not re.search(pat, p):
             out.append(f"\"{v}\" leans on a sentence that is not there (the one before it has no '{aux}')")
     return out
 
