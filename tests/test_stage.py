@@ -255,7 +255,8 @@ def test_hero_number_fills_45_to_60_percent_and_lands_on_the_word():
     s = _s("HeroNumber.tsx")
     fill = float(re.search(r"figure: ([0-9.]+)", s).group(1))
     assert 0.45 <= fill <= 0.60
-    assert "fitSize(finalText" in s and "measure(" in s  # fitted by real glyph widths
+    assert "fitSize(l, st.display" in s and "measure(" in s  # each line fitted by real glyph widths
+    assert "balanceLines(finalText" in s and "wordTwoLine" in s  # a 3+ word phrase sets on two balanced lines
     assert "sync.frameOf('land')" in s and "countWindow(" in s
 
 
