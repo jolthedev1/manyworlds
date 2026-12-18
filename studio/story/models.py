@@ -63,13 +63,15 @@ def worst_case_reserve(model: str, max_tokens: int, floor: float = 0.0) -> float
     return max(floor, round(max_tokens * OUT_PRICE.get(model, 10.0) / 1e6 * 0.5, 4))
 
 
-AUTHOR_MAX_TOKENS = 18000  # a whole labelled script is ~10-12k output tokens, plus low-effort reasoning
+AUTHOR_MAX_TOKENS = 40000  # a whole labelled script is ~10-12k output tokens; Fable's always-on reasoning took the
+# whole of an 18k cap on the first live lean draft (36k input) and returned nothing, so the cap leaves room for both
 
 
 def pass_estimate(model: str) -> float:
-    """What one whole-script author pass costs: ~10k output tokens (the labelled script) and ~14k uncached input
-    tokens (the current script and the notes; the brief is a cached prefix). Fable: about $0.51."""
-    return round(10000 * OUT_PRICE.get(model, 10.0) / 1e6 + 14000 * IN_PRICE.get(model, 2.0) / 1e6, 3)
+    """What one whole-script author pass costs, measured on the first live lean run: ~36k input tokens (the brief,
+    the current script and the notes) and ~24k output tokens (reasoning plus the ~11k-token labelled script).
+    Fable: about $1.25."""
+    return round(24000 * OUT_PRICE.get(model, 10.0) / 1e6 + 36000 * IN_PRICE.get(model, 2.0) / 1e6, 3)
 
 
 @dataclass
@@ -98,21 +100,21 @@ class Mode:
 
 
 MODES = {
-    # ~$3.70, the DEFAULT until evidence says the extra stages help: one design (Opus), a hook and cold-open
+    # ~$6 (measured: a whole-script Fable pass is ~$1.25), the DEFAULT until evidence says the extra stages help: one design (Opus), a hook and cold-open
     # tournament, one Fable draft of the whole script, two whole-script Fable revision passes from critics' notes
     # (hard checks, the fact audit, one qualified judge against the champion), the fact gate, the final gate.
     # Unspent stage money rolls into revision (StoryEngine.roll); qualification is usually cached, so most of its
     # cap rolls too.
-    "lean": Mode("lean", 3.7, {"material": 0.08, "qualify": 0.25, "architect": 0.8, "moments": 0.35, "draft": 0.5,
-                               "critic": 0.08, "revise": 1.04, "factcheck": 0.42, "judge": 0.18},
+    "lean": Mode("lean", 6.0, {"material": 0.08, "qualify": 0.25, "architect": 0.8, "moments": 0.35, "draft": 1.3,
+                               "critic": 0.08, "revise": 2.54, "factcheck": 0.42, "judge": 0.18},
                  architectures=1, hooks_per_writer=4, hook_writers=3, cold_opens=2, midpoints=0, endings=0,
                  revisions=2, tableread=False, personas=0, panel_families=0, director=False, critic_reads=2,
                  swiss_rounds=3, judges_per_pair=1),
     # ~$8: two designs (Fable), wider hook/open tournaments plus midpoint and ending tournaments, the table read as
     # a critic, three revision passes, the direction pass. Calibrated on the first live run (a Fable design costs
     # $0.5-0.95; the fact gate ~$0.66; the final gate ~$0.16).
-    "full": Mode("full", 8.0, {"material": 0.1, "qualify": 0.45, "architect": 1.4, "moments": 1.5, "draft": 0.7,
-                               "tableread": 0.45, "critic": 0.25, "revise": 1.85, "direct": 0.35, "factcheck": 0.6,
+    "full": Mode("full", 10.5, {"material": 0.1, "qualify": 0.45, "architect": 1.4, "moments": 1.5, "draft": 1.3,
+                               "tableread": 0.45, "critic": 0.25, "revise": 3.75, "direct": 0.35, "factcheck": 0.6,
                                "judge": 0.35},
                  architectures=2, hooks_per_writer=6, hook_writers=3, cold_opens=4, midpoints=4, endings=6,
                  revisions=3, tableread=True, personas=4, panel_families=3, director=True, critic_reads=2,

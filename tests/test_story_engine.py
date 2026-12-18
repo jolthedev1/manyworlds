@@ -916,11 +916,12 @@ def test_budget_rolls_into_revision_and_two_passes_are_reserved(tmp_path, ep02_f
     eng = StoryEngine(ScriptedLLM({}), inputs, tmp_path, mode="lean", ledger=led)
     led.log(agent="moments.hooks.x", usd=0.15)
     eng.roll("moments")
-    assert led.caps["moments"] == 0.15 and abs(led.caps["revise"] - (1.04 + 0.20)) < 1e-6
+    rev0 = MODES["lean"].caps["revise"]
+    assert led.caps["moments"] == 0.15 and abs(led.caps["revise"] - (rev0 + 0.20)) < 1e-6
     eng.roll("moments")  # once only
-    assert abs(led.caps["revise"] - 1.24) < 1e-6
+    assert abs(led.caps["revise"] - (rev0 + 0.20)) < 1e-6
     assert round(sum(led.caps.values()), 4) <= led.total_cap
-    eng.reserve_revisions()  # 1.24 >= two Fable passes
+    eng.reserve_revisions()  # covers two Fable passes
     led.caps["revise"] = 2 * pass_estimate(eng.lead) - 0.05
     with pytest.raises(PipelineStop) as e:
         eng.reserve_revisions()
@@ -929,7 +930,7 @@ def test_budget_rolls_into_revision_and_two_passes_are_reserved(tmp_path, ep02_f
 
 def test_modes_one_author_lean_default():
     lean, full = MODES["lean"], MODES["full"]
-    assert lean.total <= 3.75 and lean.revisions == 2 and not lean.tableread and lean.midpoints == lean.endings == 0
+    assert lean.total <= 6.0 and lean.revisions == 2 and not lean.tableread and lean.midpoints == lean.endings == 0
     assert full.revisions == 3 and full.tableread and full.director
     r = StoryRoles.for_mode()
     assert r["lead"] == "anthropic/claude-fable-5.2" and r["architect"] == "anthropic/claude-opus-5.5"
@@ -1034,7 +1035,7 @@ def test_revision_lends_its_surplus_to_an_early_stage_and_keeps_two_passes(tmp_p
     led = StageLedger(tmp_path / "c.jsonl", dict(MODES["lean"].caps), MODES["lean"].total)
     inputs = StoryInputs(story_id="t", title="T", facts=ep02_facts, protagonist="Steven Rothstein")
     eng = StoryEngine(ScriptedLLM({}), inputs, tmp_path, mode="lean", ledger=led)
-    led.caps["revise"] = 1.88
+    led.caps["revise"] = 2 * pass_estimate(eng.lead) + 0.95
     before, total = led.caps["moments"], round(sum(led.caps.values()), 4)
     eng.lend("moments")
     floor = 2 * pass_estimate(eng.lead) + 0.10
