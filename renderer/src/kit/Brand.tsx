@@ -20,7 +20,7 @@ export const ChannelBug: React.FC<{beats: RenderBeat[]}> = ({beats}) => {
   const ink = onPaper ? c.ink : '#FFFFFF';
   const right = brand.bug_corner !== 'top_left';
   return (
-    <AbsoluteFill style={{pointerEvents: 'none'}}>
+    <AbsoluteFill data-qc="chrome" style={{pointerEvents: 'none'}}>
       <div
         style={{
           position: 'absolute',

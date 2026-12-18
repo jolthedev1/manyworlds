@@ -58,7 +58,7 @@ export const EmphasisCaptions: React.FC<{events: RenderEmphasis[]; preset: strin
     easing: Easing.out(Easing.cubic),
   });
   return (
-    <div style={{position: 'absolute', display: 'flex', opacity: out, ...place}}>
+    <div data-qc="caption" style={{position: 'absolute', display: 'flex', opacity: out, ...place}}>
       <div
         style={{
           display: 'flex',

@@ -38,7 +38,7 @@ export const StageChrome: React.FC<{beats: RenderBeat[]}> = ({beats}) => {
   const tagIn = steady ? 1 : interpolate(local, [2, 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const bugIn = interpolate(frame, [0.5 * fps, 1.2 * fps], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <AbsoluteFill style={{pointerEvents: 'none'}}>
+    <AbsoluteFill data-qc="chrome" style={{pointerEvents: 'none'}}>
       {showTag && ch ? <ChapterTag number={ch.number} label={ch.label} tone={tone} opacity={tagIn} /> : null}
       {st.bug ? <StageBug text={st.bug} opacity={bugIn} /> : null}
     </AbsoluteFill>

@@ -11,6 +11,7 @@ import {BeatContextProvider} from './kit/sync';
 import {ChannelBug} from './kit/Brand';
 import {StageChrome} from './kit/stage/Chrome';
 import {resolveStage} from './kit/stage/tokens';
+import {LayoutProbe} from './qc/LayoutProbe';
 import {loadVendoredFonts} from './kit/fonts';
 import {MotionProvider, BeatStartProvider} from './motion/context';
 
@@ -114,7 +115,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
                   />
                 </Sequence>
               ) : null}
-              {beat.credit ? <CreditLine text={beat.credit} duration={beat.duration_frames} /> : null}
+              {beat.credit ? <div data-qc="chrome"><CreditLine text={beat.credit} duration={beat.duration_frames} /></div> : null}
             </Sequence>
           ) : null,
         )}
@@ -162,6 +163,9 @@ export const Video: React.FC<RenderPlan> = (plan) => {
             <Captions captions={plan.captions ?? []} />
           )
         ) : null}
+
+        {/* QC: the layout probe (renderer/layout.mjs renders with qc_layout: true) */}
+        {(plan as RenderPlan & {qc_layout?: boolean}).qc_layout ? <LayoutProbe /> : null}
 
         {(plan.audio ?? []).map((a, i) => (
           <Sequence key={`au-${i}`} name={`audio ${a.src}`} from={a.start_frame ?? 0} layout="none">
