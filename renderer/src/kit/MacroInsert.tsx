@@ -116,8 +116,11 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
   const word = str(p.word, 'FILED').toUpperCase();
   const typed = ramp(frame, 0, 8);
   const hasValue = p.value !== undefined && p.value !== null;
-  // the typed line runs across the middle of the sheet; the stamp comes down ON it (that is what a stamp does)
-  const lineSize = line.length > 60 ? 60 : line.length > 36 ? 70 : 84;
+  // the typed line sits left of the stamp and wraps there: a stamp that clips the line's last word reads as a
+  // layout collision, not a stamp (seen in the v3.2 frames: 'revoked.' half under the ring)
+  const stampX = hasValue ? 1040 : 900;
+  const lineW = stampX - 250 - 60;
+  const lineSize = line.length > 60 ? 56 : line.length > 36 ? 66 : 84;
   return (
     <AbsoluteFill style={{overflow: 'hidden', transform: `translateY(${shake * u}px)`}}>
       <Bed w={w} />
@@ -127,7 +130,7 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
             {Array.from({length: 8}).map((_, i) => (
               <div key={i} style={{position: 'absolute', left: 250 * u, right: 160 * u, top: (300 + i * 130) * u, height: 2 * u, background: alpha(w.ink, 0.12)}} />
             ))}
-            <div style={{position: 'absolute', left: 250 * u, top: (hasValue ? 330 : 520) * u, width: 1650 * u, fontFamily: st.serif, fontSize: lineSize * u, lineHeight: 1.22,
+            <div style={{position: 'absolute', left: 250 * u, top: (hasValue ? 330 : 520) * u, width: lineW * u, fontFamily: st.serif, fontSize: lineSize * u, lineHeight: 1.22,
               color: alpha(w.ink, 0.88), opacity: typed}}>
               {line}
             </div>
@@ -137,7 +140,7 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
               </div>
             ) : null}
             <div style={{position: 'absolute', inset: 0, opacity: frame >= land ? 1 : 0, transform: `scale(${slam})`, transformOrigin: '58% 52%'}}>
-              <Stamp x={hasValue ? 1040 : 900} y={hasValue ? 300 : 260} rot={-12 + hash01(s + 3) * 7} color={ink} word={word.length > 11 ? word.slice(0, 11) : word}
+              <Stamp x={stampX} y={hasValue ? 300 : 260} rot={-12 + hash01(s + 3) * 7} color={ink} word={word.length > 11 ? word.slice(0, 11) : word}
                 ring={`${word} · ${word} · `} size={hasValue ? 820 : 880} opacity={0.9} />
             </div>
           </Sheet>
