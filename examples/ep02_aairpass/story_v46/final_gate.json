@@ -1,0 +1,145 @@
+{
+ "pass": false,
+ "wins": 4,
+ "valid": 8,
+ "need": "6/8",
+ "weighted_margin": -1.346,
+ "criteria": {
+  "overall": {
+   "new": 4,
+   "champion": 4,
+   "tie": 0
+  },
+  "hook": {
+   "new": 1,
+   "champion": 7,
+   "tie": 0
+  },
+  "held": {
+   "new": 4,
+   "champion": 4,
+   "tie": 0
+  },
+  "character": {
+   "new": 5,
+   "champion": 3,
+   "tie": 0
+  },
+  "ending": {
+   "new": 2,
+   "champion": 6,
+   "tie": 0
+  }
+ },
+ "verdicts": [
+  {
+   "judge": "google/gemini-4-hydrogen",
+   "tag": "gemini.0.ab",
+   "order": "new first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "The early AAdvantage aside ('Every trip on the pass also earns frequent-flier miles...') feels shoehorned in before Rothstein's story even begins.",
+   "first_exit_champion": "The brief 'adverse selection' textbook definition slows the momentum slightly, though it recovers immediately.",
+   "why": "B sounds like a great narrator talking to you, with sharper wit and smoother transitions. It makes the contract battle personal by tying it directly to the frequent-flier miles in your own pocket, and its ending lands much harder."
+  },
+  {
+   "judge": "google/gemini-4-hydrogen",
+   "tag": "gemini.0.ba",
+   "order": "champion first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "new",
+   "ending": "new",
+   "first_exit_new": "The dense procedural summary of the 2011 bankruptcy shelving American's counterclaims, which feels like reading a court docket.",
+   "first_exit_champion": "The brief dip into explaining the 1981 prime rate and interest math, which slows the narrative momentum slightly.",
+   "why": "A has a more natural, conversational cadence for the ear and connects the financial logic cleanly, though B lands a sharper ending."
+  },
+  {
+   "judge": "google/gemini-4-hydrogen",
+   "tag": "gemini.1.ab",
+   "order": "new first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "Paragraph 7's abrupt aside about AAdvantage interrupts the Crandall setup before the viewer is invested in it.",
+   "first_exit_champion": "The brief 'adverse selection' textbook definition, though it recovers quickly.",
+   "why": "B is written for the ear with sharper wit, cleaner causal transitions, and an ending that lands directly on the viewer rather than trailing off on a rhetorical question about lenders."
+  },
+  {
+   "judge": "google/gemini-4-hydrogen",
+   "tag": "gemini.1.ba",
+   "order": "champion first",
+   "overall": "champion",
+   "hook": "champion",
+   "held": "champion",
+   "character": "new",
+   "ending": "new",
+   "first_exit_new": "The repeated dateline-style transitions ('O'Hare, the thirteenth...', 'London Heathrow, the thirtieth...') start to feel like a police blotter.",
+   "first_exit_champion": "The 1981 prime-rate backstory slows the momentum right after a sharp hook, though it recovers quickly.",
+   "why": "Both scripts are tight, well-researched, and clear. A wins overall for its smoother spoken rhythm, sharper narrator wit, and cleaner thematic framing around promises, even though B lands a slightly stronger final image."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.0.ab",
+   "order": "new first",
+   "overall": "new",
+   "hook": "champion",
+   "held": "new",
+   "character": "new",
+   "ending": "champion",
+   "first_exit_new": "\u201cMarch, twenty twenty-one, and American is raising cash again.\u201d The court story feels finished, and the financing pivot asks me to start over.",
+   "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d The buyer-selection point has already landed; the label delays meeting Rothstein.",
+   "why": "B gets me to the counter faster and lands the final callback. A wins the middle: Vroom flying to see his son gives the miles a human scale, and the three-word reveal answers a question planted at check-in."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.0.ba",
+   "order": "champion first",
+   "overall": "new",
+   "hook": "champion",
+   "held": "new",
+   "character": "new",
+   "ending": "champion",
+   "first_exit_new": "\u201cThat\u2019s about eighty-seven dollars borrowed for every member.\u201d The per-member math stalls the final reveal without clarifying the collateral.",
+   "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d The story pauses to name a point I already got.",
+   "why": "A\u2019s ticketless check-in hooks faster, and its last line lands without reopening the story. B wins overall: the three-word tease keeps the legal question alive, and Vroom flying to watch his son gives the mileage a human scale."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.1.ab",
+   "order": "new first",
+   "overall": "new",
+   "hook": "new",
+   "held": "new",
+   "character": "champion",
+   "ending": "champion",
+   "first_exit_new": "\u201cIt\u2019s called AAdvantage, and its contract reads nothing like this one.\u201d The detour interrupts the first explanation of the pass before Rothstein has made it his own.",
+   "first_exit_champion": "\u201cInsurers have a name for this: adverse selection.\u201d The narrator labels a point I already got instead of showing me what Rothstein did.",
+   "why": "A hooks me with what the letter wasn\u2019t about and keeps those three words pending through the booking investigation. B makes Rothstein more vivid and lands the letter callback, but its claim that American had to show wrongdoing blunts the reveal."
+  },
+  {
+   "judge": "openai/gpt-6.2-sol",
+   "tag": "gpt.1.ba",
+   "order": "champion first",
+   "overall": "new",
+   "hook": "champion",
+   "held": "new",
+   "character": "new",
+   "ending": "champion",
+   "first_exit_new": "\u201cSo the court shelves American\u2019s claims\u2026\u201d \u2014 the central mystery is solved, and this feels like procedural cleanup.",
+   "first_exit_champion": "\u201cEvery one of those trips also earned frequent flyer miles\u201d \u2014 we already know; I\u2019m waiting for the cancellation story.",
+   "why": "A\u2019s ticketless opening is the better cold open. B keeps me listening for the three words and makes the mileage human with Vroom\u2019s trips to see his son play. A\u2019s final letter callback lands; B opens another story."
+  }
+ ],
+ "judges": [
+  "google/gemini-4-hydrogen",
+  "openai/gpt-6.2-sol",
+  "moonshotai/kimi-k3.1-pro"
+ ]
+}

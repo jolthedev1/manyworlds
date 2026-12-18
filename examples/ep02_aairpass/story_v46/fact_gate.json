@@ -1,0 +1,16 @@
+{
+ "status": "LOCKED",
+ "blockers": [],
+ "incomplete": [],
+ "counts": {
+  "CONTRADICTED": 0,
+  "UNVERIFIABLE-HERE": 0,
+  "SNIPPET-ONLY": 0,
+  "VERIFIED-SECONDARY": 0,
+  "VERIFIED-PRIMARY": 0
+ },
+ "edits": [],
+ "notes": [],
+ "refused_hosts": {},
+ "patch_log": []
+}

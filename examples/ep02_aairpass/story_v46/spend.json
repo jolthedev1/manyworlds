@@ -1,0 +1,42 @@
+{
+ "architect": {
+  "spent": 0,
+  "cap": 0.0
+ },
+ "critic": {
+  "spent": 0,
+  "cap": 0.2109
+ },
+ "draft": {
+  "spent": 0,
+  "cap": 0.6094
+ },
+ "factcheck": {
+  "spent": 0,
+  "cap": 0.8
+ },
+ "judge": {
+  "spent": 0.113,
+  "cap": 0.4
+ },
+ "material": {
+  "spent": 0,
+  "cap": 0.0
+ },
+ "moments": {
+  "spent": 0,
+  "cap": 0.0
+ },
+ "qualify": {
+  "spent": 0,
+  "cap": 0.0
+ },
+ "revise": {
+  "spent": 1.0584,
+  "cap": 2.4938
+ },
+ "total": {
+  "spent": 1.1714,
+  "cap": 3.0
+ }
+}

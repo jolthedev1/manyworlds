@@ -1,0 +1,323 @@
+{
+ "ok": false,
+ "summary": {
+  "loops": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "causality": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "plants": {
+   "ok": false,
+   "hard": 2,
+   "advice": 0
+  },
+  "embargo": {
+   "ok": false,
+   "hard": 5,
+   "advice": 0
+  },
+  "promise": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "specificity": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "numbers": {
+   "ok": false,
+   "hard": 6,
+   "advice": 4
+  },
+  "protagonist": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "scenes": {
+   "ok": false,
+   "hard": 2,
+   "advice": 0
+  },
+  "honesty": {
+   "ok": true,
+   "hard": 0,
+   "advice": 1
+  },
+  "narration": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "template": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "visual": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "lint": {
+   "ok": false,
+   "hard": 2,
+   "advice": 1
+  },
+  "form": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  },
+  "facts": {
+   "ok": true,
+   "hard": 0,
+   "advice": 0
+  }
+ },
+ "metrics": {
+  "loops": {
+   "opened": 9,
+   "closed": 8,
+   "max_active": 4,
+   "opened_first_90s": 4
+  },
+  "causality": {
+   "paragraphs": 30,
+   "chronology_openers": 1,
+   "meanwhile": 0,
+   "but": 11,
+   "therefore": 18
+  },
+  "plants": {
+   "reveals": 5,
+   "suspense": 4
+  },
+  "specificity": {
+   "concrete_per_100": 18.4,
+   "abstract_per_100": 0.0,
+   "min_150w_window": 16.9
+  },
+  "numbers": {
+   "figures": 41,
+   "max_per_20s": 4
+  },
+  "protagonist": {
+   "mentions": 37,
+   "longest_absence_s": 66
+  },
+  "scenes": {
+   "scene_share": 0.443
+  },
+  "honesty": {
+   "hedges": 0
+  },
+  "template": {
+   "shared_5grams": {
+    "ep01": 0,
+    "pipeline_cash_payers": 0
+   },
+   "fingerprint": {
+    "open": "Open ON THE PROTAGONIST, in a scene, at the moment the story turns against them.",
+    "midpoint": "At ~420 s: BAG ROTHSTEIN appears in the log. The viewer's sympathy flips from buyer-wronged to buyer-gaming (a reveal that reframes the story).",
+    "ending": "O'Hare check-in again. In the opening a lifetime card meets a counter. In the close, an ordinary queue of AAdvantage members with no paragraph twelve in front of them, because their contract never needed one.",
+    "stake": "Once, in the 1981 position: you have $250,000 in 1981, prime is near nineteen percent, and American offers you forever. Do you buy, knowing the airline also gets to read the contract?"
+   }
+  },
+  "visual": {
+   "engines": {
+    "OBJECT": 113,
+    "SPINE": 9
+   }
+  },
+  "lint": {
+   "sentences": 115,
+   "words": 1416,
+   "minutes": 9.14,
+   "mean": 12.3,
+   "stdev": 5.9,
+   "long_sentences": 8,
+   "max_fragment_run": 1,
+   "max_adjacent_questions": 1,
+   "questions_per_min": 0.11
+  },
+  "form": {
+   "words": 1416,
+   "minutes": 9.14,
+   "sentences": 122
+  },
+  "facts": {
+   "uncited_figures_or_quotes": 0
+  }
+ },
+ "problems": [
+  {
+   "check": "plants",
+   "msg": "the plant for R3 does not say its anchor 'smarter'",
+   "sid": "P08.s4",
+   "t": 125.81,
+   "hard": true
+  },
+  {
+   "check": "plants",
+   "msg": "'Chapter' first appears at its own payoff after the midpoint (reveal R5 is unplanted)",
+   "sid": "P26.s2",
+   "t": 456.77,
+   "hard": true
+  },
+  {
+   "check": "embargo",
+   "msg": "says 'determines' before 7:21 (embargoed: The wording of paragraph 12 ('American determines'))",
+   "sid": "P23.s3",
+   "t": 397.16,
+   "hard": true
+  },
+  {
+   "check": "embargo",
+   "msg": "says 'junior' before 4:54 (embargoed: Bag Rothstein and the fictitious names)",
+   "sid": "P17.s2",
+   "t": 276.0,
+   "hard": true
+  },
+  {
+   "check": "embargo",
+   "msg": "says 'smarter' before 4:03 (embargoed: Crandall's 'smarter than we were')",
+   "sid": "P13.s4",
+   "t": 225.68,
+   "hard": true
+  },
+  {
+   "check": "embargo",
+   "msg": "says 'cayman' before 10:11 (embargoed: AAdvantage change-at-any-time terms and the $10B loan)",
+   "sid": "P28.s2",
+   "t": 486.19,
+   "hard": true
+  },
+  {
+   "check": "embargo",
+   "msg": "says 'summary judgment' before 7:58 (embargoed: Summary judgment outcome)",
+   "sid": "P25.s2",
+   "t": 426.97,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "2 figures in one sentence (three, twelve)",
+   "sid": "P03.s2",
+   "t": 37.94,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "2 figures in one sentence (million, forty-seven thousand)",
+   "sid": "P05.s5",
+   "t": 69.68,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P06.s2",
+   "t": 77.81,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "3 figures in one sentence (six hundred thousand, three, million)",
+   "sid": "P12.s2",
+   "t": 185.42,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P12.s2",
+   "t": 185.42,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "3 figures in one sentence (million, forty-seven thousand, fifteen)",
+   "sid": "P12.s5",
+   "t": 199.74,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "2 figures in one sentence (four, three thousand and nine)",
+   "sid": "P16.s1",
+   "t": 256.26,
+   "hard": true
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'thirty-eight million' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P20.s3",
+   "t": 356.52,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "headline figure 'ten billion' has no body (convert it within two sentences: per day, per person, against something known)",
+   "sid": "P30.s4",
+   "t": 541.16,
+   "hard": false
+  },
+  {
+   "check": "numbers",
+   "msg": "4 spoken figures within 20 s (max 3): number fog",
+   "sid": "P01.s4",
+   "t": 16.65,
+   "hard": true
+  },
+  {
+   "check": "scenes",
+   "msg": "paragraph labelled as a scene has no person, place or object from the set pieces in it",
+   "sid": "P10.s1",
+   "t": 145.94,
+   "hard": true
+  },
+  {
+   "check": "scenes",
+   "msg": "paragraph labelled as a scene has no person, place or object from the set pieces in it",
+   "sid": "P16.s1",
+   "t": 256.26,
+   "hard": true
+  },
+  {
+   "check": "honesty",
+   "msg": "no honesty clause: one, where the evidence is weakest, buys trust",
+   "sid": "",
+   "t": null,
+   "hard": false
+  },
+  {
+   "check": "lint",
+   "msg": "contrastive_negation: 2 (max 1): 'It wasn't X. It was Y.' is the most recognisable machine-written cadence",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "lint",
+   "msg": "then_chain: 4 (max 1): chronology standing in for causality ('and then' beats)",
+   "sid": "",
+   "t": null,
+   "hard": true
+  },
+  {
+   "check": "lint",
+   "msg": "too few long, rolling sentences",
+   "sid": "",
+   "t": null,
+   "hard": false
+  }
+ ]
+}

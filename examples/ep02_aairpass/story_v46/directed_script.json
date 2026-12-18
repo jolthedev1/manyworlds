@@ -1,0 +1,5759 @@
+{
+ "format": "story.directed/1",
+ "story_id": "ep02_aairpass",
+ "title": "The Man Who Bought Forever",
+ "promise": "The title promises a man who bought forever. By 20 s the open shows Rothstein at O'Hare holding a lifetime pass he paid for, and states that he paid a little under $250,000 for unlimited first class for life. The dissonance: he is at the counter, and forever is about to end.",
+ "series": "The Fine Print",
+ "logline": "Steven Rothstein bought a promise of unlimited first-class flight for life and used it the way a financier uses an option. But the airline that sold it, short of cash at nineteen-percent money, later put a price on his forever and found a clause that let it decide when forever ended.",
+ "thesis": "Forever was never the product. It was the airline's way of borrowing money, and the loan carried an exit clause the lender never had to sign.",
+ "metaphor_family": "lending: loans, collateral, the lender's terms",
+ "spine_name": "The Forever Ledger",
+ "spine_states": [
+  {
+   "id": "S0",
+   "label": "Pass",
+   "shows": "A gold pass card, labelled LIFETIME",
+   "trigger": "forever"
+  },
+  {
+   "id": "S1",
+   "label": "Revoked",
+   "shows": "The card stamped REVOKED, with a margin note '¶12'",
+   "trigger": "revoked"
+  },
+  {
+   "id": "S2",
+   "label": "Loan",
+   "shows": "$250K flowing to American, plus a 19% interest meter showing ~$47K/yr saved",
+   "trigger": "nineteen"
+  },
+  {
+   "id": "S3",
+   "label": "Rate falls",
+   "shows": "The meter drops to 6% (~$15K); price tags $600K and $1M+, labelled pass+companion",
+   "trigger": "six percent"
+  },
+  {
+   "id": "S4",
+   "label": "Cost",
+   "shows": "A >$1M/yr estimate bar, labelled 'airline estimate'",
+   "trigger": "estimate"
+  },
+  {
+   "id": "S5",
+   "label": "Two letters",
+   "shows": "Heathrow Jul 2008 and O'Hare Dec 2008 pins",
+   "trigger": "Heathrow"
+  },
+  {
+   "id": "S6",
+   "label": "Clause",
+   "shows": "¶12 switch held by American",
+   "trigger": "determines"
+  },
+  {
+   "id": "S7",
+   "label": "Frozen",
+   "shows": "The ledger iced over: Chapter 11",
+   "trigger": "Chapter 11"
+  },
+  {
+   "id": "S8",
+   "label": "Sibling",
+   "shows": "A second 1981 card, AAdvantage, with 'any time, without notice'; $10B collateral tag",
+   "trigger": "without notice"
+  }
+ ],
+ "wpm": 155,
+ "characters": [
+  "Steven Rothstein",
+  "Bridget Cade",
+  "Robert Crandall",
+  "Jacques Vroom",
+  "Virginia M. Kendall"
+ ],
+ "protagonist": "Steven Rothstein",
+ "loops": [
+  {
+   "id": "L1",
+   "question": "How do you lose something you bought for life?",
+   "kind": "central",
+   "open_seq": "Q1",
+   "open_s": 40,
+   "raise_s": [
+    200,
+    330,
+    480,
+    600
+   ],
+   "close_seq": "Q6",
+   "close_s": 745,
+   "parent": ""
+  },
+  {
+   "id": "L2",
+   "question": "What's in paragraph twelve?",
+   "kind": "suspense",
+   "open_seq": "Q1",
+   "open_s": 55,
+   "raise_s": [
+    250,
+    400,
+    560
+   ],
+   "close_seq": "Q6",
+   "close_s": 620,
+   "parent": ""
+  },
+  {
+   "id": "L3",
+   "question": "Why would an airline sell unlimited flying forever?",
+   "kind": "mystery",
+   "open_seq": "Q1",
+   "open_s": 65,
+   "raise_s": [],
+   "close_seq": "Q2",
+   "close_s": 140,
+   "parent": ""
+  },
+  {
+   "id": "L4",
+   "question": "What did he pay, exactly?",
+   "kind": "micro",
+   "open_seq": "Q1",
+   "open_s": 10,
+   "raise_s": [],
+   "close_seq": "Q1",
+   "close_s": 20,
+   "parent": ""
+  },
+  {
+   "id": "L5",
+   "question": "What was the rest of Crandall's sentence?",
+   "kind": "payoff",
+   "open_seq": "Q2",
+   "open_s": 185,
+   "raise_s": [],
+   "close_seq": "Q4",
+   "close_s": 340,
+   "parent": ""
+  },
+  {
+   "id": "L6",
+   "question": "What did he do with the companion seat?",
+   "kind": "character",
+   "open_seq": "Q3",
+   "open_s": 230,
+   "raise_s": [
+    360
+   ],
+   "close_seq": "Q4",
+   "close_s": 420,
+   "parent": ""
+  },
+  {
+   "id": "L7",
+   "question": "Was it fraud, or just using what he bought?",
+   "kind": "reframe",
+   "open_seq": "Q4",
+   "open_s": 440,
+   "raise_s": [
+    540
+   ],
+   "close_seq": "Q6",
+   "close_s": 700,
+   "parent": ""
+  },
+  {
+   "id": "L8",
+   "question": "Does the airline get anything back?",
+   "kind": "suspense",
+   "open_seq": "Q7",
+   "open_s": 750,
+   "raise_s": [],
+   "close_seq": "Q7",
+   "close_s": 820,
+   "parent": ""
+  },
+  {
+   "id": "L9",
+   "question": "If AAdvantage is collateral for $10 billion, what are 115 million members actually holding?",
+   "kind": "series",
+   "open_seq": "Q8",
+   "open_s": 855,
+   "raise_s": [],
+   "close_seq": "",
+   "close_s": -1,
+   "parent": ""
+  }
+ ],
+ "reveals": [
+  {
+   "id": "R1",
+   "what": "The whole lifetime end rested on three words of paragraph 12: 'If American determines'.",
+   "anchor": "twelve",
+   "kind": "suspense",
+   "plant_seq": "Q1",
+   "payoff_seq": "Q6",
+   "plant_s": 55,
+   "payoff_s": 620,
+   "facts": [
+    "F28",
+    "F34"
+   ]
+  },
+  {
+   "id": "R2",
+   "what": "The empty companion seat was booked as 'Bag Rothstein'.",
+   "anchor": "companion",
+   "kind": "suspense",
+   "plant_seq": "Q3",
+   "payoff_seq": "Q4",
+   "plant_s": 230,
+   "payoff_s": 420,
+   "facts": [
+    "F17",
+    "F27"
+   ]
+  },
+  {
+   "id": "R3",
+   "what": "Crandall's second sentence: 'the public was smarter than we were.'",
+   "anchor": "smarter",
+   "kind": "suspense",
+   "plant_seq": "Q2",
+   "payoff_seq": "Q4",
+   "plant_s": 185,
+   "payoff_s": 340,
+   "facts": [
+    "F06"
+   ]
+  },
+  {
+   "id": "R4",
+   "what": "AAdvantage, launched the same year, can be changed at any time without notice.",
+   "anchor": "AAdvantage",
+   "kind": "suspense",
+   "plant_seq": "Q2",
+   "payoff_seq": "Q8",
+   "plant_s": 150,
+   "payoff_s": 845,
+   "facts": [
+    "F39",
+    "F40"
+   ]
+  },
+  {
+   "id": "R5",
+   "what": "Bankruptcy freezes American's counterclaims.",
+   "anchor": "Chapter",
+   "kind": "surprise",
+   "plant_seq": "",
+   "payoff_seq": "Q7",
+   "plant_s": -1,
+   "payoff_s": 770,
+   "facts": [
+    "F35",
+    "F36"
+   ]
+  }
+ ],
+ "embargo": [
+  {
+   "what": "The wording of paragraph 12 ('American determines')",
+   "not_before_s": 600,
+   "anchor_terms": [
+    "determines",
+    "sole discretion",
+    "fraudulently used"
+   ]
+  },
+  {
+   "what": "Bag Rothstein and the fictitious names",
+   "not_before_s": 400,
+   "anchor_terms": [
+    "bag",
+    "fictitious",
+    "junior"
+   ]
+  },
+  {
+   "what": "Crandall's 'smarter than we were'",
+   "not_before_s": 330,
+   "anchor_terms": [
+    "smarter"
+   ]
+  },
+  {
+   "what": "AAdvantage change-at-any-time terms and the $10B loan",
+   "not_before_s": 830,
+   "anchor_terms": [
+    "without notice",
+    "collateral",
+    "cayman",
+    "ten billion"
+   ]
+  },
+  {
+   "what": "Summary judgment outcome",
+   "not_before_s": 650,
+   "anchor_terms": [
+    "summary judgment",
+    "kendall ruled"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "P01.s1",
+   "t_start": 0.0,
+   "t_end": 3.1,
+   "vo": "O'Hare, the thirteenth of December, two thousand eight.",
+   "display": "O'Hare, the thirteenth of December, two thousand eight.",
+   "beat": "P01",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": "OPEN",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F30"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "O'Hare, the thirteenth of December, two thousand eight.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P01.s2",
+   "t_start": 3.1,
+   "t_end": 9.68,
+   "vo": "Steven Rothstein is checking in for a flight across the Atlantic, on a pass he bought forever.",
+   "display": "Steven Rothstein is checking in for a flight across the Atlantic, on a pass he bought forever.",
+   "beat": "P01",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "open",
+     "id": "L4",
+     "q": "What did he pay, exactly?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F30",
+    "F15"
+   ],
+   "scene": true,
+   "spine_cue": "S0",
+   "spine_word": "forever",
+   "visual": {
+    "engine": "SPINE",
+    "what": "Steven Rothstein is checking in for a flight across the Atlantic, on a pass he b",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": {
+     "to": "S0",
+     "from": "",
+     "on_word": "forever",
+     "action": ""
+    },
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P01.s3",
+   "t_start": 9.68,
+   "t_end": 16.65,
+   "vo": "Unlimited first class on American Airlines, for life, for a little under a quarter of a million dollars.",
+   "display": "Unlimited first class on American Airlines, for life, for a little under a quarter of a million dollars.",
+   "beat": "P01",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "close",
+     "id": "L4",
+     "q": "What did he pay, exactly?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F01",
+    "F16"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Unlimited first class on American Airlines, for life, for a little under a quart",
+    "on_screen": [
+     "million"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P01.s4",
+   "t_start": 16.65,
+   "t_end": 21.68,
+   "vo": "He has carried it for twenty-one years and more than thirty million miles.",
+   "display": "He has carried it for twenty-one years and more than thirty million miles.",
+   "beat": "P01",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F15",
+    "F18"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He has carried it for twenty-one years and more than thirty million miles.",
+    "on_screen": [
+     "twenty-one",
+     "thirty million"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P02.s1",
+   "t_start": 21.68,
+   "t_end": 24.0,
+   "vo": "Today the airline takes it back.",
+   "display": "Today the airline takes it back.",
+   "beat": "P02",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [
+    {
+     "op": "open",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F30"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Today the airline takes it back.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P02.s2",
+   "t_start": 24.0,
+   "t_end": 27.87,
+   "vo": "The pass is revoked, by a letter citing fraudulent use.",
+   "display": "The pass is revoked, by a letter citing fraudulent use.",
+   "beat": "P02",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F30"
+   ],
+   "scene": true,
+   "spine_cue": "S1",
+   "spine_word": "revoked",
+   "visual": {
+    "engine": "SPINE",
+    "what": "The pass is revoked, by a letter citing fraudulent use.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": {
+     "to": "S1",
+     "from": "S0",
+     "on_word": "revoked",
+     "action": ""
+    },
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P02.s3",
+   "t_start": 27.87,
+   "t_end": 28.65,
+   "vo": "No refund.",
+   "display": "No refund.",
+   "beat": "P02",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F28"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "No refund.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P02.s4",
+   "t_start": 28.65,
+   "t_end": 32.13,
+   "vo": "And the letter isn't about how much he flew.",
+   "display": "And the letter isn't about how much he flew.",
+   "beat": "P02",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F30"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "And the letter isn't about how much he flew.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P03.s1",
+   "t_start": 32.13,
+   "t_end": 37.94,
+   "vo": "It leans on the contract he signed in nineteen eighty-seven, on one paragraph, numbered twelve.",
+   "display": "It leans on the contract he signed in nineteen eighty-seven, on one paragraph, numbered twelve.",
+   "beat": "P03",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [
+    {
+     "op": "open",
+     "id": "L2",
+     "q": "What's in paragraph twelve?"
+    }
+   ],
+   "reveals": [
+    "P:R1"
+   ],
+   "facts": [
+    "F15",
+    "F28"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "It leans on the contract he signed in nineteen eighty-seven, on one paragraph, n",
+    "on_screen": [
+     "twelve"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P03.s2",
+   "t_start": 37.94,
+   "t_end": 43.35,
+   "vo": "Three words of paragraph twelve will end up in front of a federal judge.",
+   "display": "Three words of paragraph twelve will end up in front of a federal judge.",
+   "beat": "P03",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L2",
+     "q": "What's in paragraph twelve?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F28",
+    "F34"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Three words of paragraph twelve will end up in front of a federal judge.",
+    "on_screen": [
+     "three",
+     "twelve"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P04.s1",
+   "t_start": 43.35,
+   "t_end": 46.45,
+   "vo": "But airlines don't usually sell the word unlimited.",
+   "display": "But airlines don't usually sell the word unlimited.",
+   "beat": "P04",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [
+    {
+     "op": "open",
+     "id": "L3",
+     "q": "Why would an airline sell unlimited flying forever?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F01"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "But airlines don't usually sell the word unlimited.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P04.s2",
+   "t_start": 46.45,
+   "t_end": 51.1,
+   "vo": "American did, to anyone with the cash, and it wasn't being careless.",
+   "display": "American did, to anyone with the cash, and it wasn't being careless.",
+   "beat": "P04",
+   "sequence": "Q1",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L3",
+     "q": "Why would an airline sell unlimited flying forever?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F01",
+    "F04"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "American did, to anyone with the cash, and it wasn't being careless.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P05.s1",
+   "t_start": 51.1,
+   "t_end": 57.29,
+   "vo": "Robert Crandall became president of American Airlines in nineteen eighty, and he wanted cash to expand.",
+   "display": "Robert Crandall became president of American Airlines in nineteen eighty, and he wanted cash to expand.",
+   "beat": "P05",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F04",
+    "F05"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Robert Crandall became president of American Airlines in nineteen eighty, and he",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P05.s2",
+   "t_start": 57.29,
+   "t_end": 60.39,
+   "vo": "He'd picked a bad moment to need it.",
+   "display": "He'd picked a bad moment to need it.",
+   "beat": "P05",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L3",
+     "q": "Why would an airline sell unlimited flying forever?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F04"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He'd picked a bad moment to need it.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P05.s3",
+   "t_start": 60.39,
+   "t_end": 66.97,
+   "vo": "American had just lost money, and in nineteen eighty-one the prime rate averaged just under nineteen percent.",
+   "display": "American had just lost money, and in nineteen eighty-one the prime rate averaged just under nineteen percent.",
+   "beat": "P05",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F04",
+    "F11"
+   ],
+   "scene": true,
+   "spine_cue": "S2",
+   "spine_word": "nineteen",
+   "visual": {
+    "engine": "SPINE",
+    "what": "American had just lost money, and in nineteen eighty-one the prime rate averaged",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": {
+     "to": "S2",
+     "from": "S1",
+     "on_word": "nineteen",
+     "action": ""
+    },
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P05.s4",
+   "t_start": 66.97,
+   "t_end": 69.68,
+   "vo": "Nobody borrows at that rate for fun.",
+   "display": "Nobody borrows at that rate for fun.",
+   "beat": "P05",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F11"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Nobody borrows at that rate for fun.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P05.s5",
+   "t_start": 69.68,
+   "t_end": 75.87,
+   "vo": "On a quarter of a million dollars, the interest alone runs about forty-seven thousand a year.",
+   "display": "On a quarter of a million dollars, the interest alone runs about forty-seven thousand a year.",
+   "beat": "P05",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F14"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "On a quarter of a million dollars, the interest alone runs about forty-seven tho",
+    "on_screen": [
+     "million",
+     "forty-seven thousand"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P06.s1",
+   "t_start": 75.87,
+   "t_end": 77.81,
+   "vo": "So Crandall's American doesn't borrow.",
+   "display": "So Crandall's American doesn't borrow.",
+   "beat": "P06",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F04"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "So Crandall's American doesn't borrow.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P06.s2",
+   "t_start": 77.81,
+   "t_end": 85.16,
+   "vo": "It sells the AAirpass: pay that quarter million once, and fly first class for the rest of your life.",
+   "display": "It sells the AAirpass: pay that quarter million once, and fly first class for the rest of your life.",
+   "beat": "P06",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F01"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "It sells the AAirpass: pay that quarter million once, and fly first class for th",
+    "on_screen": [
+     "million"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P06.s3",
+   "t_start": 85.16,
+   "t_end": 89.03,
+   "vo": "A companion pass is a hundred and fifty thousand more.",
+   "display": "A companion pass is a hundred and fifty thousand more.",
+   "beat": "P06",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F02"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "A companion pass is a hundred and fifty thousand more.",
+    "on_screen": [
+     "hundred and fifty thousand"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P06.s4",
+   "t_start": 89.03,
+   "t_end": 92.9,
+   "vo": "American gets the cash up front, and no interest bill.",
+   "display": "American gets the cash up front, and no interest bill.",
+   "beat": "P06",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "close",
+     "id": "L3",
+     "q": "Why would an airline sell unlimited flying forever?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F01",
+    "F14"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "American gets the cash up front, and no interest bill.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P06.s5",
+   "t_start": 92.9,
+   "t_end": 97.94,
+   "vo": "It's a loan from the passengers, repaid in seats, with no end date.",
+   "display": "It's a loan from the passengers, repaid in seats, with no end date.",
+   "beat": "P06",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F01",
+    "F14"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "It's a loan from the passengers, repaid in seats, with no end date.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P06.s6",
+   "t_start": 97.94,
+   "t_end": 101.81,
+   "vo": "Six years later, Steven Rothstein becomes one of the lenders.",
+   "display": "Six years later, Steven Rothstein becomes one of the lenders.",
+   "beat": "P06",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F15"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Six years later, Steven Rothstein becomes one of the lenders.",
+    "on_screen": [
+     "six"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P07.s1",
+   "t_start": 101.81,
+   "t_end": 108.39,
+   "vo": "Every trip on the pass also earns frequent-flier miles, in a program American launched that same May.",
+   "display": "Every trip on the pass also earns frequent-flier miles, in a program American launched that same May.",
+   "beat": "P07",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F03",
+    "F39"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Every trip on the pass also earns frequent-flier miles, in a program American la",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P07.s2",
+   "t_start": 108.39,
+   "t_end": 112.65,
+   "vo": "It's called AAdvantage, and its contract reads nothing like this one.",
+   "display": "It's called AAdvantage, and its contract reads nothing like this one.",
+   "beat": "P07",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [
+    "P:R4"
+   ],
+   "facts": [
+    "F39",
+    "F40"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "It's called AAdvantage, and its contract reads nothing like this one.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P08.s1",
+   "t_start": 112.65,
+   "t_end": 117.29,
+   "vo": "Crandall told the Los Angeles Times who the pass was meant for.",
+   "display": "Crandall told the Los Angeles Times who the pass was meant for.",
+   "beat": "P08",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F06"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Crandall told the Los Angeles Times who the pass was meant for.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P08.s2",
+   "t_start": 117.29,
+   "t_end": 122.71,
+   "vo": "'We thought originally it would be something that firms would buy for top employees.'",
+   "display": "'We thought originally it would be something that firms would buy for top employees.'",
+   "beat": "P08",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F06"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "'We thought originally it would be something that firms would buy for top employ",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P08.s3",
+   "t_start": 122.71,
+   "t_end": 125.81,
+   "vo": "Companies, then: a perk for the corner office.",
+   "display": "Companies, then: a perk for the corner office.",
+   "beat": "P08",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F06"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Companies, then: a perk for the corner office.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P08.s4",
+   "t_start": 125.81,
+   "t_end": 127.74,
+   "vo": "That isn't who showed up.",
+   "display": "That isn't who showed up.",
+   "beat": "P08",
+   "sequence": "Q2",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "open",
+     "id": "L5",
+     "q": "What was the rest of Crandall's sentence?"
+    }
+   ],
+   "reveals": [
+    "P:R3"
+   ],
+   "facts": [
+    "F06"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "That isn't who showed up.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P09.s1",
+   "t_start": 127.74,
+   "t_end": 132.39,
+   "vo": "The man who shows up, in nineteen eighty-seven, works in investment banking.",
+   "display": "The man who shows up, in nineteen eighty-seven, works in investment banking.",
+   "beat": "P09",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L5",
+     "q": "What was the rest of Crandall's sentence?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F15"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The man who shows up, in nineteen eighty-seven, works in investment banking.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P09.s2",
+   "t_start": 132.39,
+   "t_end": 140.52,
+   "vo": "Steven Rothstein signs the AAirpass agreement and, after a credit for mileage on an earlier pass, pays a little under list.",
+   "display": "Steven Rothstein signs the AAirpass agreement and, after a credit for mileage on an earlier pass, pays a little under list.",
+   "beat": "P09",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F15",
+    "F16"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Steven Rothstein signs the AAirpass agreement and, after a credit for mileage on",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [
+     "slow push-in",
+     "highlight the key words as spoken"
+    ],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P09.s3",
+   "t_start": 140.52,
+   "t_end": 143.61,
+   "vo": "He isn't a firm rewarding a top employee.",
+   "display": "He isn't a firm rewarding a top employee.",
+   "beat": "P09",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F06",
+    "F15"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He isn't a firm rewarding a top employee.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P09.s4",
+   "t_start": 143.61,
+   "t_end": 145.94,
+   "vo": "He's a financier, buying for himself.",
+   "display": "He's a financier, buying for himself.",
+   "beat": "P09",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F15"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He's a financier, buying for himself.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P10.s1",
+   "t_start": 145.94,
+   "t_end": 152.9,
+   "vo": "Two years later he goes back and adds the companion feature, for another hundred and fifty thousand dollars.",
+   "display": "Two years later he goes back and adds the companion feature, for another hundred and fifty thousand dollars.",
+   "beat": "P10",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [
+    "P:R2"
+   ],
+   "facts": [
+    "F17"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Two years later he goes back and adds the companion feature, for another hundred",
+    "on_screen": [
+     "hundred and fifty thousand"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P10.s2",
+   "t_start": 152.9,
+   "t_end": 158.71,
+   "vo": "All in, American has more than three hundred and fifty thousand dollars of his money.",
+   "display": "All in, American has more than three hundred and fifty thousand dollars of his money.",
+   "beat": "P10",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F17"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "All in, American has more than three hundred and fifty thousand dollars of his m",
+    "on_screen": [
+     "three hundred and fifty thousand"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P10.s3",
+   "t_start": 158.71,
+   "t_end": 162.58,
+   "vo": "He has a second first-class seat, for whoever he brings.",
+   "display": "He has a second first-class seat, for whoever he brings.",
+   "beat": "P10",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F02",
+    "F17"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He has a second first-class seat, for whoever he brings.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P10.s4",
+   "t_start": 162.58,
+   "t_end": 165.68,
+   "vo": "That second seat is where the trouble starts.",
+   "display": "That second seat is where the trouble starts.",
+   "beat": "P10",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "open",
+     "id": "L6",
+     "q": "What did he do with the companion seat?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F17",
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "That second seat is where the trouble starts.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P11.s1",
+   "t_start": 165.68,
+   "t_end": 169.55,
+   "vo": "Rothstein said the pass 'kind of took hold of me.'",
+   "display": "Rothstein said the pass 'kind of took hold of me.'",
+   "beat": "P11",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F19"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Rothstein said the pass 'kind of took hold of me.'",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P11.s2",
+   "t_start": 169.55,
+   "t_end": 170.71,
+   "vo": "The mileage agrees.",
+   "display": "The mileage agrees.",
+   "beat": "P11",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F18"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The mileage agrees.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P11.s3",
+   "t_start": 170.71,
+   "t_end": 178.06,
+   "vo": "Thirty million miles over the life of the pass works out to nearly four thousand a day, every day.",
+   "display": "Thirty million miles over the life of the pass works out to nearly four thousand a day, every day.",
+   "beat": "P11",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F18",
+    "F15"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Thirty million miles over the life of the pass works out to nearly four thousand",
+    "on_screen": [
+     "thirty million",
+     "four thousand"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P11.s4",
+   "t_start": 178.06,
+   "t_end": 181.16,
+   "vo": "London, sometimes a dozen times in a month.",
+   "display": "London, sometimes a dozen times in a month.",
+   "beat": "P11",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F20"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "London, sometimes a dozen times in a month.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P11.s5",
+   "t_start": 181.16,
+   "t_end": 183.48,
+   "vo": "Forever is working exactly as advertised.",
+   "display": "Forever is working exactly as advertised.",
+   "beat": "P11",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F01"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Forever is working exactly as advertised.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P12.s1",
+   "t_start": 183.48,
+   "t_end": 185.42,
+   "vo": "American, meanwhile, keeps repricing forever.",
+   "display": "American, meanwhile, keeps repricing forever.",
+   "beat": "P12",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F07"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "American, meanwhile, keeps repricing forever.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P12.s2",
+   "t_start": 185.42,
+   "t_end": 193.55,
+   "vo": "By nineteen ninety, the pass with a companion costs six hundred thousand dollars, and three years later, just over a million.",
+   "display": "By nineteen ninety, the pass with a companion costs six hundred thousand dollars, and three years later, just over a million.",
+   "beat": "P12",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F07"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "By nineteen ninety, the pass with a companion costs six hundred thousand dollars",
+    "on_screen": [
+     "six hundred thousand",
+     "three",
+     "million"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [
+     "slow push-in",
+     "highlight the key words as spoken"
+    ],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P12.s3",
+   "t_start": 193.55,
+   "t_end": 195.87,
+   "vo": "Then American stops selling it altogether.",
+   "display": "Then American stops selling it altogether.",
+   "beat": "P12",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F08"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Then American stops selling it altogether.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P12.s4",
+   "t_start": 195.87,
+   "t_end": 199.74,
+   "vo": "Money is cheap now: prime is down to six percent.",
+   "display": "Money is cheap now: prime is down to six percent.",
+   "beat": "P12",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F13"
+   ],
+   "scene": false,
+   "spine_cue": "S3",
+   "spine_word": "six percent",
+   "visual": {
+    "engine": "SPINE",
+    "what": "Money is cheap now: prime is down to six percent.",
+    "on_screen": [
+     "six percent"
+    ],
+    "doc_quote": null,
+    "spine": {
+     "to": "S3",
+     "from": "S2",
+     "on_word": "six percent",
+     "action": ""
+    },
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P12.s5",
+   "t_start": 199.74,
+   "t_end": 206.71,
+   "vo": "The quarter million that once spared American forty-seven thousand a year in interest now spares it about fifteen.",
+   "display": "The quarter million that once spared American forty-seven thousand a year in interest now spares it about fifteen.",
+   "beat": "P12",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F14"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The quarter million that once spared American forty-seven thousand a year in int",
+    "on_screen": [
+     "million",
+     "forty-seven thousand",
+     "fifteen"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P12.s6",
+   "t_start": 206.71,
+   "t_end": 212.13,
+   "vo": "But the passes already sold don't expire, and paragraph twelve is sitting in Rothstein's.",
+   "display": "But the passes already sold don't expire, and paragraph twelve is sitting in Rothstein's.",
+   "beat": "P12",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L2",
+     "q": "What's in paragraph twelve?"
+    },
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F10",
+    "F28"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "But the passes already sold don't expire, and paragraph twelve is sitting in Rot",
+    "on_screen": [
+     "twelve"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P12.s7",
+   "t_start": 212.13,
+   "t_end": 213.29,
+   "vo": "He's still flying.",
+   "display": "He's still flying.",
+   "beat": "P12",
+   "sequence": "Q3",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F18"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He's still flying.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P13.s1",
+   "t_start": 213.29,
+   "t_end": 220.26,
+   "vo": "Inside American, in two thousand seven, a unit called revenue integrity starts going through the lifetime pass holders.",
+   "display": "Inside American, in two thousand seven, a unit called revenue integrity starts going through the lifetime pass holders.",
+   "beat": "P13",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F25"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Inside American, in two thousand seven, a unit called revenue integrity starts g",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P13.s2",
+   "t_start": 220.26,
+   "t_end": 222.19,
+   "vo": "It's led by Bridget Cade.",
+   "display": "It's led by Bridget Cade.",
+   "beat": "P13",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F25"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "It's led by Bridget Cade.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P13.s3",
+   "t_start": 222.19,
+   "t_end": 225.68,
+   "vo": "Crandall's sentence about top employees had a second half.",
+   "display": "Crandall's sentence about top employees had a second half.",
+   "beat": "P13",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F06"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Crandall's sentence about top employees had a second half.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P13.s4",
+   "t_start": 225.68,
+   "t_end": 230.32,
+   "vo": "'It soon became apparent that the public was smarter than we were.'",
+   "display": "'It soon became apparent that the public was smarter than we were.'",
+   "beat": "P13",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "close",
+     "id": "L5",
+     "q": "What was the rest of Crandall's sentence?"
+    }
+   ],
+   "reveals": [
+    "R:R3"
+   ],
+   "facts": [
+    "F06"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "'It soon became apparent that the public was smarter than we were.'",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P14.s1",
+   "t_start": 230.32,
+   "t_end": 233.03,
+   "vo": "Cade's team puts a price on smarter.",
+   "display": "Cade's team puts a price on smarter.",
+   "beat": "P14",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F25"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Cade's team puts a price on smarter.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P14.s2",
+   "t_start": 233.03,
+   "t_end": 238.06,
+   "vo": "Two holders stand out: Rothstein, and a Dallas marketing executive named Jacques Vroom.",
+   "display": "Two holders stand out: Rothstein, and a Dallas marketing executive named Jacques Vroom.",
+   "beat": "P14",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F25",
+    "F22"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Two holders stand out: Rothstein, and a Dallas marketing executive named Jacques",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P14.s3",
+   "t_start": 238.06,
+   "t_end": 244.26,
+   "vo": "Each, by the airline's own estimate, is costing it more than a million dollars a year.",
+   "display": "Each, by the airline's own estimate, is costing it more than a million dollars a year.",
+   "beat": "P14",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F25"
+   ],
+   "scene": true,
+   "spine_cue": "S4",
+   "spine_word": "estimate",
+   "visual": {
+    "engine": "SPINE",
+    "what": "Each, by the airline's own estimate, is costing it more than a million dollars a",
+    "on_screen": [
+     "million"
+    ],
+    "doc_quote": null,
+    "spine": {
+     "to": "S4",
+     "from": "S3",
+     "on_word": "estimate",
+     "action": ""
+    },
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P14.s4",
+   "t_start": 244.26,
+   "t_end": 249.68,
+   "vo": "On the airline's arithmetic, that's nearly three times what either man paid, every year.",
+   "display": "On the airline's arithmetic, that's nearly three times what either man paid, every year.",
+   "beat": "P14",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F25",
+    "F17",
+    "F22"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "On the airline's arithmetic, that's nearly three times what either man paid, eve",
+    "on_screen": [
+     "three"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P15.s1",
+   "t_start": 249.68,
+   "t_end": 253.55,
+   "vo": "But expensive isn't a breach, and the pass says unlimited.",
+   "display": "But expensive isn't a breach, and the pass says unlimited.",
+   "beat": "P15",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L2",
+     "q": "What's in paragraph twelve?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F01",
+    "F28"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "But expensive isn't a breach, and the pass says unlimited.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P15.s2",
+   "t_start": 253.55,
+   "t_end": 256.26,
+   "vo": "Then the investigators get to Rothstein's reservations.",
+   "display": "Then the investigators get to Rothstein's reservations.",
+   "beat": "P15",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L6",
+     "q": "What did he do with the companion seat?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F26"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Then the investigators get to Rothstein's reservations.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P16.s1",
+   "t_start": 256.26,
+   "t_end": 260.13,
+   "vo": "In under four years, he's made three thousand and nine.",
+   "display": "In under four years, he's made three thousand and nine.",
+   "beat": "P16",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F26"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "In under four years, he's made three thousand and nine.",
+    "on_screen": [
+     "four",
+     "three thousand and nine"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P16.s2",
+   "t_start": 260.13,
+   "t_end": 263.61,
+   "vo": "Almost always for two seats: his, and the companion's.",
+   "display": "Almost always for two seats: his, and the companion's.",
+   "beat": "P16",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L6",
+     "q": "What did he do with the companion seat?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F26"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Almost always for two seats: his, and the companion's.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P16.s3",
+   "t_start": 263.61,
+   "t_end": 267.87,
+   "vo": "And he's cancelled two thousand five hundred and twenty-three of them.",
+   "display": "And he's cancelled two thousand five hundred and twenty-three of them.",
+   "beat": "P16",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F26"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "And he's cancelled two thousand five hundred and twenty-three of them.",
+    "on_screen": [
+     "two thousand five hundred and twenty-three"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P16.s4",
+   "t_start": 267.87,
+   "t_end": 272.52,
+   "vo": "That's more than two bookings a day, most of them never flown.",
+   "display": "That's more than two bookings a day, most of them never flown.",
+   "beat": "P16",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F26"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "That's more than two bookings a day, most of them never flown.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P17.s1",
+   "t_start": 272.52,
+   "t_end": 276.0,
+   "vo": "Then there are the names in the second seat.",
+   "display": "Then there are the names in the second seat.",
+   "beat": "P17",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F27"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Then there are the names in the second seat.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P17.s2",
+   "t_start": 276.0,
+   "t_end": 277.94,
+   "vo": "One is Steven Rothstein, Junior.",
+   "display": "One is Steven Rothstein, Junior.",
+   "beat": "P17",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F27"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "One is Steven Rothstein, Junior.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P17.s3",
+   "t_start": 277.94,
+   "t_end": 280.65,
+   "vo": "Another companion is booked as Bag Rothstein.",
+   "display": "Another companion is booked as Bag Rothstein.",
+   "beat": "P17",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "close",
+     "id": "L6",
+     "q": "What did he do with the companion seat?"
+    }
+   ],
+   "reveals": [
+    "R:R2"
+   ],
+   "facts": [
+    "F27"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Another companion is booked as Bag Rothstein.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P17.s4",
+   "t_start": 280.65,
+   "t_end": 286.45,
+   "vo": "On paper, he was travelling with a friend, and the friend's first name was Bag.",
+   "display": "On paper, he was travelling with a friend, and the friend's first name was Bag.",
+   "beat": "P17",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "On paper, he was travelling with a friend, and the friend's first name was Bag.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P17.s5",
+   "t_start": 286.45,
+   "t_end": 292.26,
+   "vo": "American said the names were there so he could sit next to an empty seat.",
+   "display": "American said the names were there so he could sit next to an empty seat.",
+   "beat": "P17",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "American said the names were there so he could sit next to an empty seat.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P17.s6",
+   "t_start": 292.26,
+   "t_end": 296.13,
+   "vo": "At his deposition, Rothstein admitted using fictitious names like these.",
+   "display": "At his deposition, Rothstein admitted using fictitious names like these.",
+   "beat": "P17",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "At his deposition, Rothstein admitted using fictitious names like these.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P17.s7",
+   "t_start": 296.13,
+   "t_end": 301.55,
+   "vo": "American had warned him in April two thousand four, and he dropped the Junior.",
+   "display": "American had warned him in April two thousand four, and he dropped the Junior.",
+   "beat": "P17",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "American had warned him in April two thousand four, and he dropped the Junior.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P17.s8",
+   "t_start": 301.55,
+   "t_end": 303.87,
+   "vo": "He kept the pass, for now.",
+   "display": "He kept the pass, for now.",
+   "beat": "P17",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F27",
+    "F30"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He kept the pass, for now.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P18.s1",
+   "t_start": 303.87,
+   "t_end": 306.97,
+   "vo": "To Cade's team, that log says one thing.",
+   "display": "To Cade's team, that log says one thing.",
+   "beat": "P18",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F25",
+    "F26"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "To Cade's team, that log says one thing.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P18.s2",
+   "t_start": 306.97,
+   "t_end": 313.55,
+   "vo": "The pass was sold as flying for one person and a companion, not as a reservation machine.",
+   "display": "The pass was sold as flying for one person and a companion, not as a reservation machine.",
+   "beat": "P18",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F01",
+    "F02"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The pass was sold as flying for one person and a companion, not as a reservation",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P18.s3",
+   "t_start": 313.55,
+   "t_end": 320.13,
+   "vo": "Every seat he held and dropped, American says, was a seat it lost the chance to sell.",
+   "display": "Every seat he held and dropped, American says, was a seat it lost the chance to sell.",
+   "beat": "P18",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F36"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Every seat he held and dropped, American says, was a seat it lost the chance to ",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P18.s4",
+   "t_start": 320.13,
+   "t_end": 323.61,
+   "vo": "And the passenger beside him was nobody at all.",
+   "display": "And the passenger beside him was nobody at all.",
+   "beat": "P18",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "And the passenger beside him was nobody at all.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P18.s5",
+   "t_start": 323.61,
+   "t_end": 328.26,
+   "vo": "It's hard to look at Bag Rothstein and see a wronged customer.",
+   "display": "It's hard to look at Bag Rothstein and see a wronged customer.",
+   "beat": "P18",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "It's hard to look at Bag Rothstein and see a wronged customer.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P18.s6",
+   "t_start": 328.26,
+   "t_end": 334.84,
+   "vo": "Still, the pass said unlimited, and whether using it without limit is fraud is a different matter.",
+   "display": "Still, the pass said unlimited, and whether using it without limit is fraud is a different matter.",
+   "beat": "P18",
+   "sequence": "Q4",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "open",
+     "id": "L7",
+     "q": "Was it fraud, or just using what he bought?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F01",
+    "F28"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Still, the pass said unlimited, and whether using it without limit is fraud is a",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P19.s1",
+   "t_start": 334.84,
+   "t_end": 338.32,
+   "vo": "London Heathrow, the thirtieth of July, two thousand eight.",
+   "display": "London Heathrow, the thirtieth of July, two thousand eight.",
+   "beat": "P19",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F31"
+   ],
+   "scene": true,
+   "spine_cue": "S5",
+   "spine_word": "Heathrow",
+   "visual": {
+    "engine": "SPINE",
+    "what": "London Heathrow, the thirtieth of July, two thousand eight.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": {
+     "to": "S5",
+     "from": "S4",
+     "on_word": "Heathrow",
+     "action": ""
+    },
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P19.s2",
+   "t_start": 338.32,
+   "t_end": 342.97,
+   "vo": "Jacques Vroom is checking in when airline security hands him a letter.",
+   "display": "Jacques Vroom is checking in when airline security hands him a letter.",
+   "beat": "P19",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F31"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Jacques Vroom is checking in when airline security hands him a letter.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P19.s3",
+   "t_start": 342.97,
+   "t_end": 348.39,
+   "vo": "His pass and its companion, three hundred and fifty-six thousand dollars' worth, are revoked.",
+   "display": "His pass and its companion, three hundred and fifty-six thousand dollars' worth, are revoked.",
+   "beat": "P19",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F22",
+    "F31"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "His pass and its companion, three hundred and fifty-six thousand dollars' worth,",
+    "on_screen": [
+     "three hundred and fifty-six thousand"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P20.s1",
+   "t_start": 348.39,
+   "t_end": 351.1,
+   "vo": "American says Vroom sold his companion seats.",
+   "display": "American says Vroom sold his companion seats.",
+   "beat": "P20",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F31"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "American says Vroom sold his companion seats.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P20.s2",
+   "t_start": 351.1,
+   "t_end": 356.52,
+   "vo": "Vroom says that when companions paid him, it was usually for his business advice.",
+   "display": "Vroom says that when companions paid him, it was usually for his business advice.",
+   "beat": "P20",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L7",
+     "q": "Was it fraud, or just using what he bought?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F31"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Vroom says that when companions paid him, it was usually for his business advice",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P20.s3",
+   "t_start": 356.52,
+   "t_end": 365.03,
+   "vo": "He puts his flying at 'not quite thirty-eight million miles,' some of it to Maine, to watch his son play college football.",
+   "display": "He puts his flying at 'not quite thirty-eight million miles,' some of it to Maine, to watch his son play college football.",
+   "beat": "P20",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F22",
+    "F24"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He puts his flying at 'not quite thirty-eight million miles,' some of it to Main",
+    "on_screen": [
+     "thirty-eight million"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [
+     "slow push-in",
+     "highlight the key words as spoken"
+    ],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P20.s4",
+   "t_start": 365.03,
+   "t_end": 367.74,
+   "vo": "But the airline's complaint isn't the miles.",
+   "display": "But the airline's complaint isn't the miles.",
+   "beat": "P20",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F31"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "But the airline's complaint isn't the miles.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P20.s5",
+   "t_start": 367.74,
+   "t_end": 369.68,
+   "vo": "It's the companion seat, again.",
+   "display": "It's the companion seat, again.",
+   "beat": "P20",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F31",
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "It's the companion seat, again.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P21.s1",
+   "t_start": 369.68,
+   "t_end": 372.77,
+   "vo": "Five months later it's Rothstein's turn, at O'Hare.",
+   "display": "Five months later it's Rothstein's turn, at O'Hare.",
+   "beat": "P21",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F30",
+    "F31"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Five months later it's Rothstein's turn, at O'Hare.",
+    "on_screen": [
+     "five"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P21.s2",
+   "t_start": 372.77,
+   "t_end": 377.42,
+   "vo": "Same airline, same kind of letter, and his stands on paragraph twelve.",
+   "display": "Same airline, same kind of letter, and his stands on paragraph twelve.",
+   "beat": "P21",
+   "sequence": "Q5",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L2",
+     "q": "What's in paragraph twelve?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F30",
+    "F28"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Same airline, same kind of letter, and his stands on paragraph twelve.",
+    "on_screen": [
+     "twelve"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P22.s1",
+   "t_start": 377.42,
+   "t_end": 382.84,
+   "vo": "Rothstein takes American to federal court in two thousand nine, for breach of contract.",
+   "display": "Rothstein takes American to federal court in two thousand nine, for breach of contract.",
+   "beat": "P22",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F33"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Rothstein takes American to federal court in two thousand nine, for breach of co",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P22.s2",
+   "t_start": 382.84,
+   "t_end": 385.94,
+   "vo": "The claim is put at seven million dollars.",
+   "display": "The claim is put at seven million dollars.",
+   "beat": "P22",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F33"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The claim is put at seven million dollars.",
+    "on_screen": [
+     "seven million"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P22.s3",
+   "t_start": 385.94,
+   "t_end": 390.58,
+   "vo": "American sues back, for the companion seats it says it couldn't sell.",
+   "display": "American sues back, for the companion seats it says it couldn't sell.",
+   "beat": "P22",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F36"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "American sues back, for the companion seats it says it couldn't sell.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P22.s4",
+   "t_start": 390.58,
+   "t_end": 392.13,
+   "vo": "He wants forever back.",
+   "display": "He wants forever back.",
+   "beat": "P22",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F33"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "He wants forever back.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P23.s1",
+   "t_start": 392.13,
+   "t_end": 395.23,
+   "vo": "But the case turns on what he signed.",
+   "display": "But the case turns on what he signed.",
+   "beat": "P23",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L2",
+     "q": "What's in paragraph twelve?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F34"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "But the case turns on what he signed.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P23.s2",
+   "t_start": 395.23,
+   "t_end": 397.16,
+   "vo": "Paragraph twelve, headed Fraudulent Usage.",
+   "display": "Paragraph twelve, headed Fraudulent Usage.",
+   "beat": "P23",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [
+    "R:R1"
+   ],
+   "facts": [
+    "F28"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Paragraph twelve, headed Fraudulent Usage.",
+    "on_screen": [
+     "twelve"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P23.s3",
+   "t_start": 397.16,
+   "t_end": 406.45,
+   "vo": "'If American determines that an AAirpass has been fraudulently used, American reserves the right to revoke the AAirpass and all privileges associated with it.'",
+   "display": "'If American determines that an AAirpass has been fraudulently used, American reserves the right to revoke the AAirpass and all privileges associated with it.'",
+   "beat": "P23",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "close",
+     "id": "L2",
+     "q": "What's in paragraph twelve?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F28"
+   ],
+   "scene": true,
+   "spine_cue": "S6",
+   "spine_word": "determines",
+   "visual": {
+    "engine": "SPINE",
+    "what": "'If American determines that an AAirpass has been fraudulently used, American re",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": {
+     "to": "S6",
+     "from": "S5",
+     "on_word": "determines",
+     "action": ""
+    },
+    "builds": [
+     "slow push-in",
+     "highlight the key words as spoken"
+    ],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P23.s4",
+   "t_start": 406.45,
+   "t_end": 408.77,
+   "vo": "The holder forfeits everything, 'without refund.'",
+   "display": "The holder forfeits everything, 'without refund.'",
+   "beat": "P23",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F28"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The holder forfeits everything, 'without refund.'",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P24.s1",
+   "t_start": 408.77,
+   "t_end": 411.48,
+   "vo": "Three words carry it: if American determines.",
+   "display": "Three words carry it: if American determines.",
+   "beat": "P24",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F28"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Three words carry it: if American determines.",
+    "on_screen": [
+     "three"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P24.s2",
+   "t_start": 411.48,
+   "t_end": 415.74,
+   "vo": "Not if a court finds, and not if fraud is proven.",
+   "display": "Not if a court finds, and not if fraud is proven.",
+   "beat": "P24",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F28"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Not if a court finds, and not if fraud is proven.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P24.s3",
+   "t_start": 415.74,
+   "t_end": 420.39,
+   "vo": "The airline that owes the seats decides whether it still owes them.",
+   "display": "The airline that owes the seats decides whether it still owes them.",
+   "beat": "P24",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L7",
+     "q": "Was it fraud, or just using what he bought?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F28"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The airline that owes the seats decides whether it still owes them.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P25.s1",
+   "t_start": 420.39,
+   "t_end": 426.97,
+   "vo": "Judge Virginia Kendall has that clause in front of her, and Rothstein's own admission about the names.",
+   "display": "Judge Virginia Kendall has that clause in front of her, and Rothstein's own admission about the names.",
+   "beat": "P25",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F34",
+    "F27"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Judge Virginia Kendall has that clause in front of her, and Rothstein's own admi",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P25.s2",
+   "t_start": 426.97,
+   "t_end": 433.16,
+   "vo": "On the thirtieth of June, twenty eleven, she grants American summary judgment on the contract claim.",
+   "display": "On the thirtieth of June, twenty eleven, she grants American summary judgment on the contract claim.",
+   "beat": "P25",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F34"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "On the thirtieth of June, twenty eleven, she grants American summary judgment on",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P25.s3",
+   "t_start": 433.16,
+   "t_end": 437.03,
+   "vo": "No trial on it, and no jury ever meets Bag.",
+   "display": "No trial on it, and no jury ever meets Bag.",
+   "beat": "P25",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F34",
+    "F27"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "No trial on it, and no jury ever meets Bag.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P25.s4",
+   "t_start": 437.03,
+   "t_end": 444.77,
+   "vo": "Whether it was really fraud, she never had to say, because paragraph twelve had already handed that call to American.",
+   "display": "Whether it was really fraud, she never had to say, because paragraph twelve had already handed that call to American.",
+   "beat": "P25",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "close",
+     "id": "L7",
+     "q": "Was it fraud, or just using what he bought?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F28",
+    "F34"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Whether it was really fraud, she never had to say, because paragraph twelve had ",
+    "on_screen": [
+     "twelve"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P25.s5",
+   "t_start": 444.77,
+   "t_end": 449.81,
+   "vo": "Rothstein's contract claim is gone, but American's claims against him are still alive.",
+   "display": "Rothstein's contract claim is gone, but American's claims against him are still alive.",
+   "beat": "P25",
+   "sequence": "Q6",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F34",
+    "F36"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Rothstein's contract claim is gone, but American's claims against him are still ",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P26.s1",
+   "t_start": 449.81,
+   "t_end": 456.77,
+   "vo": "American now has its ruling, and a bill for those companion seats it would like Rothstein to pay.",
+   "display": "American now has its ruling, and a bill for those companion seats it would like Rothstein to pay.",
+   "beat": "P26",
+   "sequence": "Q7",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [
+    {
+     "op": "open",
+     "id": "L8",
+     "q": "Does the airline get anything back?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F34",
+    "F36"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "American now has its ruling, and a bill for those companion seats it would like ",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P26.s2",
+   "t_start": 456.77,
+   "t_end": 463.35,
+   "vo": "Then, on the twenty-ninth of November, twenty eleven, American and its parent company file for Chapter Eleven.",
+   "display": "Then, on the twenty-ninth of November, twenty eleven, American and its parent company file for Chapter Eleven.",
+   "beat": "P26",
+   "sequence": "Q7",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [
+    "R:R5"
+   ],
+   "facts": [
+    "F35"
+   ],
+   "scene": true,
+   "spine_cue": "S7",
+   "spine_word": "Chapter",
+   "visual": {
+    "engine": "SPINE",
+    "what": "Then, on the twenty-ninth of November, twenty eleven, American and its parent co",
+    "on_screen": [
+     "eleven"
+    ],
+    "doc_quote": null,
+    "spine": {
+     "to": "S7",
+     "from": "S6",
+     "on_word": "Chapter",
+     "action": ""
+    },
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P26.s3",
+   "t_start": 463.35,
+   "t_end": 468.77,
+   "vo": "The airline that sold forever so it wouldn't have to borrow is in bankruptcy.",
+   "display": "The airline that sold forever so it wouldn't have to borrow is in bankruptcy.",
+   "beat": "P26",
+   "sequence": "Q7",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L8",
+     "q": "Does the airline get anything back?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F35",
+    "F04"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The airline that sold forever so it wouldn't have to borrow is in bankruptcy.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P27.s1",
+   "t_start": 468.77,
+   "t_end": 475.35,
+   "vo": "So the court shelves American's claims while the bankruptcy runs, and in twenty twelve the case closes.",
+   "display": "So the court shelves American's claims while the bankruptcy runs, and in twenty twelve the case closes.",
+   "beat": "P27",
+   "sequence": "Q7",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F36"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "So the court shelves American's claims while the bankruptcy runs, and in twenty ",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P27.s2",
+   "t_start": 475.35,
+   "t_end": 477.29,
+   "vo": "Those claims were never decided.",
+   "display": "Those claims were never decided.",
+   "beat": "P27",
+   "sequence": "Q7",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "close",
+     "id": "L8",
+     "q": "Does the airline get anything back?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F36"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Those claims were never decided.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P27.s3",
+   "t_start": 477.29,
+   "t_end": 482.71,
+   "vo": "Rothstein lost his contract claim, and American never got a ruling on its bill.",
+   "display": "Rothstein lost his contract claim, and American never got a ruling on its bill.",
+   "beat": "P27",
+   "sequence": "Q7",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F34",
+    "F36"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Rothstein lost his contract claim, and American never got a ruling on its bill.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P28.s1",
+   "t_start": 482.71,
+   "t_end": 486.19,
+   "vo": "March, twenty twenty-one, and American is raising cash again.",
+   "display": "March, twenty twenty-one, and American is raising cash again.",
+   "beat": "P28",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F41"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "March, twenty twenty-one, and American is raising cash again.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P28.s2",
+   "t_start": 486.19,
+   "t_end": 490.45,
+   "vo": "Ten billion dollars, borrowed through a newly formed Cayman Islands company.",
+   "display": "Ten billion dollars, borrowed through a newly formed Cayman Islands company.",
+   "beat": "P28",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F41"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Ten billion dollars, borrowed through a newly formed Cayman Islands company.",
+    "on_screen": [
+     "ten billion"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P28.s3",
+   "t_start": 490.45,
+   "t_end": 499.74,
+   "vo": "The loan is against AAdvantage, the same program that paid Rothstein miles on his free trips, now a hundred and fifteen million members strong.",
+   "display": "The loan is against AAdvantage, the same program that paid Rothstein miles on his free trips, now a hundred and fifteen million members strong.",
+   "beat": "P28",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "open",
+     "id": "L9",
+     "q": "If AAdvantage is collateral for $10 billion, what are 115 million members actually holding?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F41",
+    "F03",
+    "F42"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "The loan is against AAdvantage, the same program that paid Rothstein miles on hi",
+    "on_screen": [
+     "hundred and fifteen million"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [
+     "slow push-in",
+     "highlight the key words as spoken"
+    ],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P28.s4",
+   "t_start": 499.74,
+   "t_end": 502.84,
+   "vo": "That's about eighty-seven dollars borrowed for every member.",
+   "display": "That's about eighty-seven dollars borrowed for every member.",
+   "beat": "P28",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F41",
+    "F42"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "That's about eighty-seven dollars borrowed for every member.",
+    "on_screen": [
+     "eighty-seven"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P29.s1",
+   "t_start": 502.84,
+   "t_end": 507.87,
+   "vo": "But the AAdvantage contract, born the same year as the pass, isn't Rothstein's.",
+   "display": "But the AAdvantage contract, born the same year as the pass, isn't Rothstein's.",
+   "beat": "P29",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": "BUT",
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F39",
+    "F40",
+    "F01"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "But the AAdvantage contract, born the same year as the pass, isn't Rothstein's.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P29.s2",
+   "t_start": 507.87,
+   "t_end": 513.29,
+   "vo": "American reserves the right to change the program 'at any time and without notice.'",
+   "display": "American reserves the right to change the program 'at any time and without notice.'",
+   "beat": "P29",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [
+    "R:R4"
+   ],
+   "facts": [
+    "F40"
+   ],
+   "scene": false,
+   "spine_cue": "S8",
+   "spine_word": "without notice",
+   "visual": {
+    "engine": "SPINE",
+    "what": "American reserves the right to change the program 'at any time and without notic",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": {
+     "to": "S8",
+     "from": "S7",
+     "on_word": "without notice",
+     "action": ""
+    },
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P29.s3",
+   "t_start": 513.29,
+   "t_end": 518.71,
+   "vo": "Members 'may not rely upon the continued availability of any award or award level.'",
+   "display": "Members 'may not rely upon the continued availability of any award or award level.'",
+   "beat": "P29",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F40"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Members 'may not rely upon the continued availability of any award or award leve",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P29.s4",
+   "t_start": 518.71,
+   "t_end": 523.35,
+   "vo": "Ending Rothstein's forever took a determination of fraudulent use, and a letter.",
+   "display": "Ending Rothstein's forever took a determination of fraudulent use, and a letter.",
+   "beat": "P29",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F28",
+    "F30"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Ending Rothstein's forever took a determination of fraudulent use, and a letter.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P29.s5",
+   "t_start": 523.35,
+   "t_end": 525.29,
+   "vo": "Changing the miles takes neither.",
+   "display": "Changing the miles takes neither.",
+   "beat": "P29",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F40"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Changing the miles takes neither.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P30.s1",
+   "t_start": 525.29,
+   "t_end": 530.32,
+   "vo": "Rothstein bought forever on the seller's paper, and the seller kept the pen.",
+   "display": "Rothstein bought forever on the seller's paper, and the seller kept the pen.",
+   "beat": "P30",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": "THEREFORE",
+   "loops": [
+    {
+     "op": "close",
+     "id": "L1",
+     "q": "How do you lose something you bought for life?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F28",
+    "F34"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Rothstein bought forever on the seller's paper, and the seller kept the pen.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P30.s2",
+   "t_start": 530.32,
+   "t_end": 534.97,
+   "vo": "O'Hare, today: the same counters, and a queue of people earning miles.",
+   "display": "O'Hare, today: the same counters, and a queue of people earning miles.",
+   "beat": "P30",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F42"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "O'Hare, today: the same counters, and a queue of people earning miles.",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P30.s3",
+   "t_start": 534.97,
+   "t_end": 541.16,
+   "vo": "Nobody in that queue gets a letter, because their contract was written not to need one.",
+   "display": "Nobody in that queue gets a letter, because their contract was written not to need one.",
+   "beat": "P30",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [],
+   "reveals": [],
+   "facts": [
+    "F40",
+    "F30"
+   ],
+   "scene": true,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Nobody in that queue gets a letter, because their contract was written not to ne",
+    "on_screen": [],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  },
+  {
+   "id": "P30.s4",
+   "t_start": 541.16,
+   "t_end": 548.13,
+   "vo": "Those miles now stand behind ten billion dollars of American's debt, so what, exactly, did the lenders get?",
+   "display": "Those miles now stand behind ten billion dollars of American's debt, so what, exactly, did the lenders get?",
+   "beat": "P30",
+   "sequence": "Q8",
+   "role": "explain",
+   "link": null,
+   "loops": [
+    {
+     "op": "raise",
+     "id": "L9",
+     "q": "If AAdvantage is collateral for $10 billion, what are 115 million members actually holding?"
+    }
+   ],
+   "reveals": [],
+   "facts": [
+    "F41",
+    "F42"
+   ],
+   "scene": false,
+   "spine_cue": "",
+   "spine_word": "",
+   "visual": {
+    "engine": "OBJECT",
+    "what": "Those miles now stand behind ten billion dollars of American's debt, so what, ex",
+    "on_screen": [
+     "ten billion"
+    ],
+    "doc_quote": null,
+    "spine": null,
+    "builds": [],
+    "metaphor": false,
+    "cutaway": ""
+   },
+   "audio": {
+    "music": "",
+    "sfx": [],
+    "duck": true
+   },
+   "delivery": {
+    "pace": "normal",
+    "stress": [],
+    "pause_before_s": 0.0,
+    "pause_after_s": 0.25,
+    "note": ""
+   }
+  }
+ ]
+}
