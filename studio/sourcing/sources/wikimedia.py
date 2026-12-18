@@ -300,7 +300,7 @@ class WikimediaSource(MediaSource):
         return [r["title"] for r in (data.get("query") or {}).get("search") or [] if r.get("title")]
 
     def browse_category(self, http, category: str, kind: MediaKind = MediaKind.photo, limit: int = 50,
-                        depth: int = 0, min_width: int = 0) -> list[SourceCandidate]:
+                        depth: int = 0, min_width: int = 0, oldest_first: bool = False) -> list[SourceCandidate]:
         """Files in a Commons category (depth>0 also walks subcategories, breadth-first), newest
         uploads first within a category. Candidates are built exactly as search() builds them."""
         out: list[SourceCandidate] = []
@@ -313,7 +313,7 @@ class WikimediaSource(MediaSource):
             visited.add(cat)
             params = {"action": "query", "format": "json", "formatversion": "2", "generator": "categorymembers",
                       "gcmtitle": cat, "gcmtype": "file", "gcmlimit": str(max(1, min(limit, 500))),
-                      "gcmsort": "timestamp", "gcmdir": "desc", **IMAGEINFO, "maxlag": "5"}
+                      "gcmsort": "timestamp", "gcmdir": "asc" if oldest_first else "desc", **IMAGEINFO, "maxlag": "5"}
             data = self._get(http, params)
             for p in (data.get("query") or {}).get("pages") or []:
                 c = self._candidate(p, kind, cat)

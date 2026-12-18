@@ -139,7 +139,7 @@ class FakeWiki:
     def subcategories(self, http, cat, limit=50):
         return []
 
-    def browse_category(self, http, cat, kind, limit=50, depth=0, min_width=0):
+    def browse_category(self, http, cat, kind, limit=50, depth=0, min_width=0, oldest_first=False):
         self.browsed.append(cat)
         return [c.model_copy(update={"query": cat}) for c in self.cats.get(cat, [])]
 
@@ -194,9 +194,9 @@ def test_stage_plans_picks_dedupes_and_writes_ledger_ready_outputs(tmp_path):
 
 
 def test_near_duplicate_previews_are_dropped(tmp_path):
-    cats = {"Category:Admirals Club": [_cand("Admirals Club A", creator="A"), _cand("Admirals Club B", creator="B"),
-                           _cand("Admirals Club C", creator="C")]}
-    http = FakeHttp(same=("Admirals Club A", "Admirals Club B"))
+    cats = {"Category:Admirals Club": [_cand("Admirals Club lounge A", creator="A"), _cand("Admirals Club lounge B", creator="B"),
+                           _cand("Admirals Club lounge C", creator="C")]}
+    http = FakeHttp(same=("Admirals Club lounge A", "Admirals Club lounge B"))
     stage = rl.RealLibraryStage(http, {"wikimedia": FakeWiki(cats, {"Admirals Club": ["Category:Admirals Club"]})},
                                 workdir=tmp_path, log=lambda *_: None, sleep=lambda s: None)
     need = rl.Need(id="X", brief="Admirals Club lounge", entities=["Admirals Club"], max_items=3)
@@ -284,7 +284,7 @@ def test_throttled_downloads_get_one_retry_after_the_penalty_and_existing_files_
     class Flaky(FakeHttp):
         def __init__(self):
             super().__init__()
-            self.fails = {"B"}
+            self.fails = {"Lounge B"}
 
         def get_bytes(self, url, headers=None, max_bytes=None):
             for f in list(self.fails):
@@ -294,7 +294,7 @@ def test_throttled_downloads_get_one_retry_after_the_penalty_and_existing_files_
             return super().get_bytes(url, headers, max_bytes)
 
     slept = []
-    cats = {"Category:Admirals Club": [_cand("A", creator="a"), _cand("B", creator="b")]}
+    cats = {"Category:Admirals Club": [_cand("Lounge A", creator="a"), _cand("Lounge B", creator="b")]}
     http = Flaky()
     stage = rl.RealLibraryStage(http, {"wikimedia": FakeWiki(cats, {"Admirals Club": ["Category:Admirals Club"]})},
                                 workdir=tmp_path, log=lambda *_: None, sleep=slept.append)
@@ -468,7 +468,9 @@ def test_rules_from_the_first_acceptance_run():
         "does not name the organisation"
     assert rl.reject_reason(_cand("Jet airliner's tire arrangement 777", query="Category:Boeing 777"), t7).startswith("subject")
     sky = rl.Need(id="P12", brief="a Dallas skyline", entities=["Dallas"])
-    assert rl.reject_reason(_cand("Devon in Pennsylv'a, the seat of Mr. Dallas"), sky) == "namesake of Dallas"
+    assert rl.reject_reason(_cand("Devon in Pennsylv'a, the seat of Mr. Dallas"), sky) in (
+        "namesake of Dallas", "does not show the subject (skyline)")
+    assert rl.reject_reason(_cand("Devon, the seat of Mr. Dallas, skyline"), sky) == "namesake of Dallas"
     hall = rl.Need(id="P24", brief="London Heathrow terminal interior", entities=["London Heathrow"])
     assert rl.reject_reason(_cand("Anti Heathrow expansion protesters 1"), hall).startswith("subject")
     ad = rl.Need(id="X-AD", brief="American Airlines print advertisement", entities=["American Airlines"])
@@ -491,3 +493,28 @@ def test_rules_from_the_second_acceptance_run():
         "people photo for a non-person need"
     djvu = _cand("United States Reports, Volume 2").model_copy(update={"extra": {"mime": "image/vnd.djvu"}})
     assert rl.reject_reason(djvu, court) == "not a photo file"
+
+
+def test_rules_from_the_third_acceptance_run():
+    sky = rl.Need(id="P12", brief="a Dallas skyline from the late 1980s", entities=["Dallas"], era=(1985, 1989))
+    assert rl.reject_reason(_cand("Alexander James Dallas NYPL"), sky).startswith("does not show the subject")
+    assert rl.reject_reason(_cand("Dusk view of the skyline, Dallas, Texas", date="1987"), sky) is None
+    hall = rl.Need(id="P24", brief="London Heathrow terminal interior", entities=["London Heathrow"])
+    assert rl.reject_reason(_cand("London Heathrow Terminal 5 Panorama", w=1920, h=383), hall) == "panorama strip"
+    court = rl.Need(id="X", brief="Courtroom interior in the Dirksen U.S. Courthouse, Chicago",
+                    entities=["Dirksen", "courtroom", "Chicago"])
+    assert rl.reject_reason(_cand("Custom House and Post Office, Chicago and vicinity"), court).startswith(
+        "does not show the subject")
+
+
+def test_era_needs_browse_the_oldest_uploads_first(tmp_path):
+    class W(FakeWiki):
+        def browse_category(self, http, cat, kind, limit=50, depth=0, min_width=0, oldest_first=False):
+            self.order = oldest_first
+            return []
+    w = W({}, {})
+    st = rl.RealLibraryStage(FakeHttp(), {"wikimedia": w}, workdir=tmp_path, log=lambda *_: None, sleep=lambda s: None)
+    st.run([rl.Need(id="A", brief="x", categories=["Category:X"], era=(1985, 2000))], download=False)
+    assert w.order is True
+    st.run([rl.Need(id="B", brief="x", categories=["Category:X"])], download=False)
+    assert w.order is False

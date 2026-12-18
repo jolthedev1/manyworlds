@@ -309,6 +309,8 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
         return "people photo for a non-person need"
     if need.use == "backdrop" and c.width and c.height and c.width / c.height < 1.3:
         return "not landscape (backdrop)"
+    if c.width and c.height and c.width / c.height > 3.2 and need.use != "backdrop":
+        return "panorama strip"
     if need.person and not all(t in _tokens(text + " " + c.query) for t in _tokens(need.person.split()[-1])):
         return "does not name the person"
     y = year_of(c)
@@ -320,6 +322,12 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     if names and not has_types and not any(re.search(rf"\b{re.escape(w)}", seen, re.I) for e in names for w in e.split()
                          if len(w) > 3 and w.lower() not in {"airlines", "airport", "international", "courthouse"}):
         return "names none of the need's entities"
+    subjects = [w for w in SUBJECTS if re.search(rf"\b{re.escape(w)}", need.brief, re.I)]
+    seen_l = {_singular(w) for w in _all_tokens(seen)}
+    primary = next((e for e in need.entities if not TYPE_TOKEN.fullmatch(e) and e.lower() not in SUBJECTS), None)
+    named = bool(primary and entity_match(primary, c.title.removeprefix("File:")) >= 1.0)
+    if subjects and not named and not any({_singular(x) for x in _all_tokens(w)} <= seen_l for w in subjects):
+        return f"does not show the subject ({', '.join(subjects)})"
     types = [e for e in need.entities if TYPE_TOKEN.fullmatch(e)]
     if types and not any(re.search(rf"(?<![\d])({re.escape(t)}|{re.escape(t.replace('-', ''))})(?![\d])", seen, re.I)
                          for t in types):
@@ -476,7 +484,9 @@ class RealLibraryStage:
             if spent(cat):
                 break
             try:
-                files = wm.browse_category(self.http, cat, MediaKind.photo, limit=self.per_category, depth=0)
+                old_first = bool(need.era and need.era[1] < datetime.now().year - 8)  # older uploads, older photos
+                files = wm.browse_category(self.http, cat, MediaKind.photo, limit=self.per_category, depth=0,
+                                           **({"oldest_first": True} if old_first else {}))
                 out += files
                 if len(files) >= self.per_category // 2:
                     continue
@@ -485,7 +495,7 @@ class RealLibraryStage:
                     if spent(sub):
                         break
                     out += wm.browse_category(self.http, sub, MediaKind.photo, limit=max(10, self.per_category // 4),
-                                              depth=0)
+                                              depth=0, **({"oldest_first": True} if old_first else {}))
             except HttpError as e:
                 report.errors.append(f"{need.id}: {cat}: {e}")
         return out
