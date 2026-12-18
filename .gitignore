@@ -28,3 +28,8 @@ data/music_cache/
 
 # local render and review output (brand boards, previews)
 out/
+
+# downloaded media, caches, models: never publish
+data/
+# run logs that record the account balance
+examples/pipeline_runs/**/preflight.jsonl
