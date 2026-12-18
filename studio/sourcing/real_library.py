@@ -87,6 +87,7 @@ class Need:
     max_items: int = 2
     optional: bool = False
     pins: list[str] = field(default_factory=list)  # hand-picked provider keys (wikimedia:File:..., loc:id)
+    era_slack: int = 5  # years either side of `era` still accepted (0 when a livery or redesign dates the look)
 
     @property
     def min_px(self) -> int:
@@ -314,7 +315,7 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     if need.person and not all(t in _tokens(text + " " + c.query) for t in _tokens(need.person.split()[-1])):
         return "does not name the person"
     y = year_of(c)
-    if need.era and y and not (need.era[0] - 5 <= y <= need.era[1] + 5):
+    if need.era and y and not (need.era[0] - need.era_slack <= y <= need.era[1] + need.era_slack):
         return f"wrong era ({y} vs {need.era[0]}-{need.era[1]})"
     seen = " ".join([c.title, c.description[:400], " ".join(c.tags), c.query])
     names = [e for e in need.entities if not TYPE_TOKEN.fullmatch(e) and e.lower() not in SUBJECTS]
@@ -341,6 +342,14 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
         if not TYPE_TOKEN.fullmatch(e) and re.search(
                 rf"\b(Mr|Mrs|Ms|Miss|Dr|Sir|Lord|Lady|Saint|St|Gen|Col|Capt)\.?\s+{re.escape(e)}\b", c.title):
             return f"namesake of {e}"
+    for e in need.entities:  # "Herbert von Dirksen" for a need about Everett McKinley Dirksen's courthouse
+        given = r"([A-Z][a-z]+)\s+(?:(?:[A-Z][a-z]*\.?|von|van|de|del|da|der)\s+)*"
+        if " " in e or TYPE_TOKEN.fullmatch(e) or not re.search(given + re.escape(e) + r"\b", need.brief):
+            continue  # only surnames: the brief itself gives the entity a first name
+        for m in re.finditer(given + re.escape(e) + r"\b", c.title):
+            names = [w.strip(".") for w in m.group(0).split()[:-1] if w[:1].isupper() and len(w.strip(".")) > 1]
+            if names and not any(re.search(rf"\b{re.escape(w)}\b", need.brief, re.I) for w in names):
+                return f"namesake of {e} ({' '.join(names)})"
     brief_in, brief_out = re.search(r"\binterior\b", need.brief, re.I), re.search(r"\bexterior\b", need.brief, re.I)
     if brief_out and not brief_in and INTERIOR.search(seen) and not EXTERIOR.search(seen):
         return "interior view for an exterior need"

@@ -518,3 +518,19 @@ def test_era_needs_browse_the_oldest_uploads_first(tmp_path):
     assert w.order is True
     st.run([rl.Need(id="B", brief="x", categories=["Category:X"])], download=False)
     assert w.order is False
+
+
+def test_rules_from_the_fourth_acceptance_run():
+    court = rl.Need(id="X-COURTROOM", brief="Courtroom interior in the Everett McKinley Dirksen U.S. Courthouse, Chicago",
+                    entities=["Dirksen", "courtroom", "Chicago"])
+    envoy = _cand("Embajador Herbert von Dirksen", w=1920, h=2687, lic=LicenseType.public_domain, date="1938")
+    assert rl.reject_reason(envoy, court).startswith("namesake of Dirksen")
+    room = _cand("Courtroom, Everett M. Dirksen U.S. Courthouse, Chicago", date="2006")
+    assert rl.reject_reason(room, court) is None
+    # a livery dates the look: era_slack narrows the tolerance a need allows
+    t7 = rl.Need(id="X-777", brief="American Airlines Boeing 777", entities=["Boeing 777", "American Airlines", "777"],
+                 era=(1999, 2012))
+    late = _cand("American Airlines Boeing 777 N733AR", date="2016-05-01")
+    assert rl.reject_reason(late, t7) is None
+    t7.era_slack = 0
+    assert rl.reject_reason(late, t7).startswith("wrong era")
