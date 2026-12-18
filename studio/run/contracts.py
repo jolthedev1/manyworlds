@@ -66,6 +66,9 @@ class SendBack(BaseModel):
     beat_id: str | None = None
     at_seconds: float | None = None
     repair: str | None = None
+    best_effort: bool = Field(False, description=(
+        "the stage that raised it already worked around it (e.g. too few real pictures: the planner used plates and "
+        "the diagram). If it survives its send-back, the run goes on and the issue is reported as a warning"))
 
 
 class StageOutput(BaseModel):

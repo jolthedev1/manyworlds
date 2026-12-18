@@ -138,6 +138,7 @@ class Orchestrator:
         self.ov = overrides if overrides is not None else store.meta().get("overrides", {})
         self.say = say
         self.max_iterations = int(self.ov.get("max_iterations", DEFAULT_MAX_ITERATIONS))
+        self.accepted: list[SendBack] = []  # best-effort issues that survived their send-back: warnings, not stops
         self.ledger = ledger or self._ledger()
         self.table: dict[str, dict] = {}
         self.fallbacks: dict[str, list[str]] = {}
@@ -248,7 +249,8 @@ class Orchestrator:
                                                       f"stages.{name}.allow_fallback): {f}" for f in out.fallbacks], name)
                 if out.status != READY:
                     return self._finish(out.status, out.reasons or [f"{name} returned {out.status}"], name)
-                routed = [i for i in out.issues if i.send_back_to and i.severity in ROUTED]
+                routed = [i for i in out.issues if i.send_back_to and i.severity in ROUTED
+                          and i.model_dump(mode="json") not in [a.model_dump(mode="json") for a in self.accepted]]
                 if routed:
                     stop = self._send_back(name, routed, sb, active)
                     if stop is not None:
@@ -347,12 +349,18 @@ class Orchestrator:
         if fixed:  # a hand-made output cannot be regenerated: the person fixes the provided file
             return self._finish(NEEDS_REPAIR, [f"{', '.join(fixed)} is provided by the overrides; fix the provided "
                                                "output and rerun"] + reasons, name)
+        new = [i for i in routed if i.model_dump(mode="json") not in sb["stages"].get(i.send_back_to, [])]
+        if all(i.best_effort for i in routed) and (not new or sb["iterations"] >= self.max_iterations):
+            # the owning stage had its chance and could not do better; the raising stage already worked around it
+            self.accepted.extend(routed)
+            self.store.event("accepted", stage=name, issues=[i.model_dump(mode="json") for i in routed])
+            self.say(f"[run] {name}: {len(routed)} best-effort issue(s) survived their send-back; going on with warnings")
+            return None
         if sb["iterations"] >= self.max_iterations:
             return self._finish(NEEDS_REPAIR, [f"{len(routed)} issue(s) remain after {sb['iterations']} send-back "
                                                f"round(s) (limit {self.max_iterations})"] + reasons, name)
         if self.ledger.spent() >= self.ledger.total_cap:
             return self._finish(BUDGET_EXHAUSTED, ["send-back needed but the run's budget is spent"] + reasons, name)
-        new = [i for i in routed if i.model_dump(mode="json") not in sb["stages"].get(i.send_back_to, [])]
         if not new:  # every issue was already sent back and the rerun did not clear it: another round is a no-op
             return self._finish(NEEDS_REPAIR, [f"{len(routed)} issue(s) survived their send-back"] + reasons, name)
         sb["iterations"] += 1
@@ -375,6 +383,9 @@ class Orchestrator:
         gate = self._fact_gate()
         if gate is not None and (gate["state"] == "SKIPPED" or (status == LOCKED and gate["state"] != "LOCKED")):
             reasons = [f"UNCHECKED: the fact gate {gate['detail']}; the package is marked not for publishing"] + reasons
+        if self.accepted:
+            reasons = reasons + [f"WARNING (best effort, survived its send-back) {i.check}: {i.message}"
+                                 + (f"; to improve: {i.repair}" if i.repair else "") for i in self.accepted]
         st = {"status": status, "reasons": reasons, "stage": stage, "meaning": MEANING.get(status, ""),
               "stages": rows, "spend": spend, "caches": all_stats(),
               "send_backs": self.store.sendbacks().get("iterations", 0)}

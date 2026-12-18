@@ -251,7 +251,7 @@ def _shotplan(inp: Inputs, units: list[Unit], shots: list[PlannedShot], final: S
                 check="asset_scarcity", severity="major", send_back_to="sourcing", at_seconds=round(t, 1),
                 beat_id=where if where.startswith("u") else None,
                 message=f"not enough {kind} for the budget at {t:.0f}s ({where}): the planner relaxed {what}",
-                repair=f"source more licensed {kind} for the stretch around {t:.0f}s"))
+                repair=f"source more licensed {kind} for the stretch around {t:.0f}s", best_effort=True))
         else:
             violations.append(f"{t:.1f}s {where}: relaxed {what}")
     clips: dict[str, list[str]] = {}

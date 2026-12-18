@@ -77,7 +77,8 @@ class Check(Stage):
         text = ctx.inputs["c"].text
         if mode in ("always", "escalate") or (mode == "fixable" and "fixed" not in text):
             msg = f"b shouts ({len(CALLS)})" if mode == "escalate" else "b shouts"
-            return StageOutput(issues=[SendBack(check="shout", severity="major", message=msg, send_back_to="b"),
+            return StageOutput(issues=[SendBack(check="shout", severity="major", message=msg, send_back_to="b",
+                                                best_effort=bool(ctx.overrides.get("best_effort"))),
                                        SendBack(check="tone", severity="advisory", message="report only",
                                                 send_back_to="a")])
         return StageOutput()
@@ -170,6 +171,22 @@ def test_send_backs_are_bounded_then_the_run_needs_repair(tmp_path):
     assert CALLS.count("b") == 3 and CALLS.count("qc") == 3  # two send-back rounds, then the limit
     assert st.sendbacks()["iterations"] == 2 and "limit 2" in res.reasons[0]
     assert any("b shouts" in r for r in res.reasons)
+
+
+def test_a_best_effort_issue_that_survives_its_send_back_becomes_a_warning(tmp_path):
+    """Was: too few real pictures (the planner had already used plates and the diagram instead) stopped a whole
+    video NEEDS_REPAIR once sourcing could find no more. A best-effort issue gets its send-back; if it survives, the
+    run goes on and the issue is reported."""
+    res, st = run(tmp_path, {"max_iterations": 5, "stages": {"qc": {"mode": "always", "best_effort": True}}})
+    assert res.status == "LOCKED", res.reasons
+    assert CALLS.count("b") == 2 and st.sendbacks()["iterations"] == 1  # it still got its one send-back
+    assert any(r.startswith("WARNING (best effort") and "b shouts" in r for r in res.reasons)
+    assert any(e["event"] == "accepted" for e in st.events())
+
+
+def test_a_best_effort_issue_at_the_iteration_limit_becomes_a_warning(tmp_path):
+    res, st = run(tmp_path, {"max_iterations": 1, "stages": {"qc": {"mode": "escalate", "best_effort": True}}})
+    assert res.status == "LOCKED" and any(r.startswith("WARNING (best effort") for r in res.reasons), res.reasons
 
 
 def test_an_issue_that_survives_its_send_back_is_not_retried(tmp_path):
