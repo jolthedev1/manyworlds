@@ -26,6 +26,8 @@ def lint(plan: dict, words=None, sidecars: dict | None = None, rules: dict | Non
     found, stats = lint_variety(plan, sidecars, R)
     found += lint_sync(plan, words or [], R)
     found += lint_palette(plan)
+    from ..look import lint_world_caps   # the Desk's caps and rotation inside a world (docs/LOOK.md)
+    found += lint_world_caps(plan, R)
     return sorted(found, key=lambda f: (SEVERITY_RANK.get(f.severity, 3), f.at)), stats
 
 

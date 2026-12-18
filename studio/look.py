@@ -110,10 +110,27 @@ class LShot:
     kind: str
     chapter: int = 0
     set_piece: bool = False
+    props: dict = field(default_factory=dict, compare=False, hash=False)
 
     @property
     def dur(self) -> float:
         return max(0.0, self.end - self.start)
+
+    def composition_in(self, world: str) -> str:
+        """How this shot is composed in `world` (world_composition)."""
+        return world_composition(world, self.component, self.props, self.dur, self.kind)
+
+
+def world_composition(world: str, component: str, props: dict | None = None, dur_s: float = 4.0,
+                      kind: str = "graphic", compose: str | None = None) -> str:
+    """The composition a shot has INSIDE its world, for rotation within a world: the world-native composition it is
+    shot as (desk_page, desk_print, macro_figure ...), else the component drawn on the world's set. Coarser than
+    `composition_of`, which calls every Desk shot "layered"."""
+    if compose:
+        return compose
+    if kind in ("image", "video"):
+        return f"{kind}"
+    return compose_for(world, component, props, dur_s, (props or {}).get("src")) or (component or kind)
 
 
 def _shots(shots: Iterable, chapters: list | None) -> list[LShot]:
@@ -125,8 +142,20 @@ def _shots(shots: Iterable, chapters: list | None) -> list[LShot]:
         if ch is None:
             ch = max([i for i, t in enumerate(starts) if t <= a + 1e-6], default=0)
         out.append(LShot(str(_get(s, "id")), a, b, str(_get(s, "move") or ""), str(_get(s, "component") or ""),
-                         str(_get(s, "kind") or "graphic"), int(ch), bool(_get(s, "set_piece", False))))
+                         str(_get(s, "kind") or "graphic"), int(ch), bool(_get(s, "set_piece", False)),
+                         dict(_get(s, "props") or {})))
     return out
+
+
+def rotation_rules(rr: dict) -> tuple[set[str], float]:
+    """The worlds whose consecutive shots must change composition, and how far apart two shots of one world still
+    count as consecutive (variety.yaml range.world_compose_rotation / world_compose_gap_s)."""
+    return set(rr.get("world_compose_rotation") or []), float(rr.get("world_compose_gap_s", 60.0))
+
+
+def film_cap(w: str, rr: dict) -> float:
+    """The most of the whole film one world may hold (range.world_film_share_max_by_world; 1.0 = no cap)."""
+    return float((rr.get("world_film_share_max_by_world") or {}).get(w, 1.0))
 
 
 def options(s: LShot, rules: dict | None = None) -> dict[str, float]:
@@ -154,9 +183,11 @@ class WState:
     run_world: str = ""
     run_start: float = 0.0
     wi: int = 0                     # index of the next 2 min window to close
+    last_comp: tuple = ()           # ((world, composition, end), ...): the last shot in each rotation world
+    secs: tuple = ()                # ((world, seconds), ...) so far, for the film share caps
 
     def sig(self) -> tuple:
-        return (self.picks[-2:], self.run_world, round(self.light / 10))
+        return (self.picks[-2:], self.run_world, round(self.light / 10), tuple(x[:2] for x in self.last_comp))
 
 
 def _windows(total: float, w: float, step: float) -> list[tuple[float, float]]:
@@ -207,6 +238,7 @@ def assign_worlds(shots: Iterable, chapters: list | None = None, *, rules: dict 
     cap_run = lambda w: run_cap(w, rr)
     # `fixed`: shots whose world is already decided (a camera sequence the shot search joined is one Vault set)
     opts = [{fixed[s.id]: 1.0} if fixed and s.id in fixed else options(s, rr) for s in S]
+    rotate, gap = rotation_rules(rr)
 
     def close_windows(st: WState, upto: float, final: bool) -> tuple[int, list]:
         bad, wi = [], st.wi
@@ -254,8 +286,22 @@ def assign_worlds(shots: Iterable, chapters: list | None = None, *, rules: dict 
                 frac = sh.get(w, 0.0) / max(1.0, s.end - a)
                 if frac > 0.8 * cap(w) and len(opts[i]) > 1:
                     sc -= 1.2 * (frac - 0.8 * cap(w)) / cap(w)
+                # rotation inside a world (the Desk must not become boilerplate): the next shot in the same world
+                # may not repeat the last one's composition
+                lc = dict((x[0], x[1:]) for x in st.last_comp)
+                if w in rotate:
+                    comp = s.composition_in(w)
+                    if w in lc and lc[w][0] == comp and s.start - lc[w][1] <= gap + 1e-6:
+                        sc -= 1.5
+                        viol.append((s.start, "world_composition", f"{s.id}: a second {comp} in a row in the {w}"))
+                    lc[w] = (comp, s.end)
+                secs = dict(st.secs)
+                secs[w] = secs.get(w, 0.0) + s.dur
+                if secs[w] / max(1.0, s.end) > film_cap(w, rr) and s.end > 0.25 * total and len(opts[i]) > 1:
+                    sc -= 0.8 * (secs[w] / s.end - film_cap(w, rr)) / film_cap(w, rr)
                 ns = WState(score=st.score + sc, picks=st.picks + (w,), light=light, viol=tuple(viol),
-                            run_world=run_world, run_start=run_start, wi=st.wi)
+                            run_world=run_world, run_start=run_start, wi=st.wi,
+                            last_comp=tuple(sorted((k, *v) for k, v in lc.items())), secs=tuple(sorted(secs.items())))
                 wi, bad = close_windows(ns, s.end, False)
                 ns.wi = wi
                 if bad:
@@ -273,6 +319,9 @@ def assign_worlds(shots: Iterable, chapters: list | None = None, *, rules: dict 
         light_share = st.light / total
         if light_share < rr["light_share_min"]:
             v = v + ((0.0, "light_share", f"{light_share:.0%} of the runtime on a light ground (floor {rr['light_share_min']:.0%})"),)
+        for w, x in st.secs:
+            if x / total > film_cap(w, rr) + 1e-9:
+                v = v + ((0.0, "world_film_share", f"{w} {x / total:.0%} of the film (cap {film_cap(w, rr):.0%})"),)
         finals.append((len(v), -st.score, st, v))
     finals.sort(key=lambda x: (x[0], x[1]))
     _, _, st, viol = finals[0]
@@ -340,7 +389,12 @@ class WorldPressure:
             return "vault"
         return self.world_of(c)
 
-    def _profile(self, picks: tuple, upto: float) -> tuple[dict, float, str, float]:
+    @staticmethod
+    def _comp(c, world: str, dur: float) -> str:
+        return world_composition(world, getattr(c, "component", "") or "", getattr(c, "props", None) or {}, dur,
+                                 getattr(c, "kind", "graphic") or "graphic")
+
+    def _profile(self, picks: tuple, upto: float) -> tuple:
         key = (id(picks), len(picks), round(upto, 2))
         hit = self._cache.get(key)
         if hit is not None and hit[0] is picks:     # the cache holds `picks`, so its id cannot be reused meanwhile
@@ -350,6 +404,11 @@ class WorldPressure:
         light = 0.0
         run_w, run_start = "", upto
         ws = [self._world_after(picks[i - 1].cand if i else None, p.cand) for i, p in enumerate(picks)]
+        rotate, _gap = rotation_rules(self.rr)
+        last_comp: dict[str, tuple[str, float]] = {}
+        for p, w in zip(picks, ws):
+            if w in rotate:
+                last_comp[w] = (self._comp(p.cand, w, p.end - p.start), p.end)
         for p, w in zip(picks, ws):
             if w in self.rr["light_worlds"]:
                 light += p.end - p.start
@@ -360,7 +419,7 @@ class WorldPressure:
             if run_w and w != run_w:
                 break
             run_w, run_start = w, p.start
-        out = (sh, light, run_w, run_start)
+        out = (sh, light, run_w, run_start, last_comp)
         if len(self._cache) > 200000:
             self._cache.clear()
         self._cache[key] = (picks, out)
@@ -372,9 +431,14 @@ class WorldPressure:
             # the look never pays for a weak picture: a coded move in a world says the line better
             return -1.2 * self.w
         w = self._world_after(picks[-1].cand if picks else None, c)
-        sh, light, run_w, run_start = self._profile(picks, start)
+        sh, light, run_w, run_start, last_comp = self._profile(picks, start)
         span = min(rr["window_s"], max(20.0, end))
-        cap = (rr.get("world_share_max_by_world") or {}).get(w, rr["world_share_max"])
+        # only the per-world caps listed for the shot search steer it (the Vault's); the Desk's caps and rotation
+        # are kept by the world search, which decides the world (steering the shot search with them only moved the
+        # overflow into other worlds' windows on the ep01 eval)
+        steer = set(rr.get("world_caps_in_shot_search", ["vault"]))
+        cap = (rr.get("world_share_max_by_world") or {}).get(w, rr["world_share_max"]) if w in steer \
+            else rr["world_share_max"]
         frac = (sh.get(w, 0.0) + (end - start)) / span
         s = 0.0
         if frac > 0.85 * cap:
@@ -388,6 +452,19 @@ class WorldPressure:
             s -= 0.25 + 0.75 * min(1.0, (end - run_start - 0.75 * cap_w) / cap_w)
         if run_w and w != run_w:
             s += 0.04
+        rotate, gap = rotation_rules(rr)
+        if w in rotate and w in last_comp:
+            # rotation inside a world: the same composition twice in a row in the Desk is the boilerplate look; the
+            # world search (assign_worlds) then has to move one of them out, so steer the shot search off it here
+            comp, t = last_comp[w]
+            if comp == self._comp(c, w, end - start) and start - t <= gap:
+                s -= float(rr.get("world_compose_steer", 0.0))
+        fc = film_cap(w, rr)
+        if fc < 1.0 and start > 30 and rr.get("world_film_steer", False):
+            mine = sum(p.end - p.start for i, p in enumerate(picks)
+                       if self._world_after(picks[i - 1].cand if i else None, p.cand) == w) if len(picks) < 400 else 0.0
+            if (mine + end - start) / end > fc:
+                s -= 0.6 * ((mine + end - start) / end - fc) / fc
         return self.w * s
 
 
@@ -530,7 +607,7 @@ def lint_worlds(plan: dict, R: dict | None = None) -> tuple[list[Finding], dict]
     R = R or load_rules()
     rr = world_rules(R)
     fps = plan.get("fps", 30)
-    S, worlds, comp, scale, fields, pieces = [], [], [], [], [], []
+    S, worlds, comp, scale, fields, pieces, wcomp = [], [], [], [], [], [], []
     chap = sorted(c["start_frame"] / fps for c in ((plan.get("stage") or {}).get("chapters") or []))
     for b in plan.get("beats", []):
         g = b.get("graphic") or {}
@@ -544,6 +621,8 @@ def lint_worlds(plan: dict, R: dict | None = None) -> tuple[list[Finding], dict]
         worlds.append(w)
         fields.append((b.get("world") or {}).get("field"))
         comp.append(composition_of(c, g.get("props"), b.get("kind", "graphic"), w, (b.get("world") or {}).get("compose")))
+        wcomp.append(world_composition(w, c, g.get("props"), b["duration_frames"] / fps, b.get("kind", "graphic"),
+                                       (b.get("world") or {}).get("compose")))
         scale.append(scale_of(c, g.get("props"), b.get("kind", "graphic"), S[-1].move))
         if str((b.get("world") or {}).get("compose") or "").startswith("macro"):
             scale[-1] = "macro"
@@ -568,7 +647,7 @@ def lint_worlds(plan: dict, R: dict | None = None) -> tuple[list[Finding], dict]
         for w, v in sh.items():
             if v / (b - a) > cap(w) + 1e-9:
                 out.append(Finding("world_share", round(a, 2), f"{mmss(a)}-{mmss(b)}: {w} holds {v / (b - a):.0%} (cap "
-                                   f"{cap(w):.0%})", f"move shots out of the {w}", "major"))
+                                   f"{cap(w):.0%})", f"move shots out of the {w}", "major", data={"world": w}))
         if lt / (b - a) < rr["light_window_min"]:
             out.append(Finding("light_window", round(a, 2), f"{mmss(a)}-{mmss(b)}: {lt / (b - a):.0%} on a light ground",
                                "put a document on the Desk or a tally in the Archive", "minor"))
@@ -584,7 +663,8 @@ def lint_worlds(plan: dict, R: dict | None = None) -> tuple[list[Finding], dict]
             dur = S[i - 1].end - S[run0].start
             if dur > run_cap(worlds[run0], rr) + 1e-6:
                 out.append(Finding("world_run", round(S[run0].start, 2), f"{S[run0].id}..{S[i - 1].id}: {worlds[run0]} "
-                                   f"for {dur:.0f}s (cap {run_cap(worlds[run0], rr):.0f}s)", "cut to another world", "minor"))
+                                   f"for {dur:.0f}s (cap {run_cap(worlds[run0], rr):.0f}s)", "cut to another world", "minor",
+                                   data={"world": worlds[run0]}))
             run0 = i
     k = 0
     for i in range(1, len(S) + 1):
@@ -614,13 +694,46 @@ def lint_worlds(plan: dict, R: dict | None = None) -> tuple[list[Finding], dict]
         miss = sorted(set(range(n_acts)) - acts_with)
         out.append(Finding("set_piece", 0.0, f"{len(miss)} act(s) without a set piece: {[m + 1 for m in miss]}",
                            "flag one bigger moment per act in the directed script", "minor"))
+    # rotation inside a world: two consecutive shots of a rotation world (the Desk) in the same composition
+    rotate, gap = rotation_rules(rr)
+    last: dict[str, int] = {}
+    for i, s in enumerate(S):
+        w = worlds[i]
+        if w not in rotate:
+            continue
+        j = last.get(w)
+        if j is not None and wcomp[j] == wcomp[i] and s.start - S[j].end <= gap + 1e-6:
+            out.append(Finding("world_composition", round(s.start, 2), f"{S[j].id} and {s.id}: two {w} shots in a row "
+                               f"as {wcomp[i]}", f"rotate the {w}'s compositions (docs/LOOK.md), or set one of them "
+                               "in another world", "major", s.id, {"world": w, "composition": wcomp[i],
+                                                                   "beats": [S[j].id, s.id]}))
+        last[w] = i
     shares: dict[str, float] = {}
     for i, s in enumerate(S):
         shares[worlds[i]] = shares.get(worlds[i], 0.0) + s.dur
+    for w, v in shares.items():
+        if v / total > film_cap(w, rr) + 1e-9:
+            out.append(Finding("world_film_share", 0.0, f"the {w} holds {v / total:.0%} of the film (cap "
+                               f"{film_cap(w, rr):.0%})", f"set fewer shots in the {w}", "major",
+                               data={"world": w, "share": round(v / total, 3)}))
     stats = {"world_share": {w: round(v / total, 3) for w, v in sorted(shares.items(), key=lambda x: -x[1])},
              "light_share": round(light_total / total, 3),
              "composition_share": _share_of(comp, S, total), "scale_share": _share_of(scale, S, total)}
     return out, stats
+
+
+def lint_world_caps(plan: dict, R: dict | None = None) -> list[Finding]:
+    """The world rules the plan lint (studio/editorial/plan_lint.py) enforces before a render: rotation inside a
+    world, film share caps, and the window share and run caps of the worlds in `range.world_lint_in_plan` (the
+    Desk). Plans without worlds have nothing to lint."""
+    R = R or load_rules()
+    rr = world_rules(R)
+    if not any(b.get("world") for b in plan.get("beats", [])):
+        return []
+    watch = set(rr.get("world_lint_in_plan") or [])
+    found, _ = lint_worlds(plan, R)
+    return [f for f in found if f.check in ("world_composition", "world_film_share")
+            or (f.check in ("world_share", "world_run") and (f.data or {}).get("world") in watch)]
 
 
 def _share_of(tags: list[str], S: list[LShot], total: float) -> dict[str, float]:
@@ -630,5 +743,5 @@ def _share_of(tags: list[str], S: list[LShot], total: float) -> dict[str, float]
     return {k: round(v / total, 3) for k, v in sorted(d.items(), key=lambda x: -x[1])}
 
 
-__all__ = ["WorldPressure", "WORLDS", "world_rules", "temperatures", "field_for", "is_light", "options", "assign_worlds", "world_spec",
+__all__ = ["WorldPressure", "WORLDS", "world_rules", "world_composition", "lint_world_caps", "rotation_rules", "film_cap", "temperatures", "field_for", "is_light", "options", "assign_worlds", "world_spec",
            "specs_for", "apply_worlds", "composition_of", "scale_of", "lint_worlds", "arc_at"]

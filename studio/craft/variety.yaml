@@ -171,11 +171,19 @@ range:
   world_share_max: 0.40                       # ... and none over 40% of it
   world_share_max_by_world:
     vault: 0.45                               # diagram chapters run long; the Vault is still capped
+    desk: 0.25                                # the Desk (documents, pinned prints) must not become the boilerplate
+  world_film_share_max_by_world:
+    desk: 0.20                                # ... nor over a fifth of the film
+  world_compose_rotation: [desk]              # two consecutive shots of these worlds never share a composition
+  world_compose_gap_s: 60                     # (consecutive: the next shot in that world, within this many seconds)
+  world_lint_in_plan: [desk]                  # the plan lint enforces these worlds' window share and run caps
+  world_caps_in_shot_search: [vault]          # per-world caps that steer the shot search (the rest: the world search)
   light_share_min: 0.30                       # of the runtime, on a light ground
   light_window_min: 0.15                      # of every 2 min window
   same_world_run_max_s: 24                    # one world this long without a cut to another
   same_world_run_max_by_world:
     vault: 14                                 # a diagram chain: the Vault breaks after ~14 s (a document, a number, a place)
+    desk: 12                                  # two documents on the desk, then somewhere else
   same_world_run_exempt: []
   temperature_arc: [[0.0, -0.5], [0.35, 0.1], [0.7, 0.9], [1.0, -0.3]]   # act position -> temperature (-1 cool .. +1 hot)
   set_piece_per_act: 1

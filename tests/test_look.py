@@ -178,7 +178,8 @@ def test_world_pressure_never_pays_for_a_weak_picture():
 
 def test_a_vault_run_is_capped():
     rr = look.world_rules()
-    assert look.run_cap("vault", rr) < look.run_cap("desk", rr) <= rr["same_world_run_max_s"]
+    assert look.run_cap("vault", rr) < rr["same_world_run_max_s"]
+    assert look.run_cap("desk", rr) < rr["same_world_run_max_s"]      # the Desk is capped too (two documents, then out)
 
 
 def test_real_picture_budget_gives_way_when_every_real_option_is_weak():
@@ -198,3 +199,64 @@ def test_real_picture_budget_gives_way_when_every_real_option_is_weak():
     assert Planner._real_yields(P, NS(idx=1), True) is True  # the only footage is literal-but-wrong
     assert Planner._real_yields(P, NS(idx=1), False, frozenset({"photo:fit"})) is True   # the fit one is spent
     assert load_rules()["budgets"]["real_relevance_floor"] > 0
+
+
+def _desk_plan(composes: list[tuple[str, str]], dur: float = 5.0) -> dict:
+    """A RenderPlan whose beats carry (world, compose)."""
+    return {"fps": 30, "stage": {"chapters": [{"start_frame": 0}]}, "duration_frames": int(len(composes) * dur * 30),
+            "beats": [{"id": f"b{i:02d}", "start_frame": int(i * dur * 30), "duration_frames": int(dur * 30),
+                       "kind": "graphic", "graphic": {"component": "doc_quote", "props": {}},
+                       "world": {"name": w, "compose": c}} for i, (w, c) in enumerate(composes)]}
+
+
+def test_two_desk_shots_in_a_row_may_not_share_a_composition():
+    fill = [("vault", None), ("archive", None), ("street", None), ("map", None)] * 3
+    same = _desk_plan(fill[:4] + [("desk", "desk_page"), ("vault", None), ("desk", "desk_page")] + fill)
+    found = [f for f in look.lint_world_caps(same) if f.check == "world_composition"]
+    assert len(found) == 1 and found[0].severity == "major"
+    assert found[0].data["beats"] == ["b04", "b06"] and found[0].data["composition"] == "desk_page"
+    rotated = _desk_plan(fill[:4] + [("desk", "desk_page"), ("vault", None), ("desk", "desk_print")] + fill)
+    assert not [f for f in look.lint_world_caps(rotated) if f.check == "world_composition"]
+    # far apart (more than world_compose_gap_s) is not "in a row"
+    far = _desk_plan(fill[:4] + [("desk", "desk_page")] + [("vault", None)] * 14 + [("desk", "desk_page")] + fill)
+    assert not [f for f in look.lint_world_caps(far) if f.check == "world_composition"]
+    # the plan lint carries it
+    from studio.editorial import plan_lint
+    assert "world_composition" in {f.check for f in plan_lint.lint(same)[0]}
+
+
+def test_the_desk_has_its_own_share_run_and_film_caps():
+    rr = look.world_rules()
+    assert rr["world_share_max_by_world"]["desk"] < rr["world_share_max"]
+    assert look.film_cap("desk", rr) <= 0.2 < look.film_cap("vault", rr)
+    assert look.run_cap("desk", rr) <= 12
+    heavy = _desk_plan([("desk", "desk_page" if i % 2 else "desk_print") for i in range(6)]
+                       + [("vault", None), ("archive", None)] * 8)
+    checks = {f.check for f in look.lint_world_caps(heavy)}
+    assert {"world_film_share", "world_share", "world_run"} <= checks
+    # the plan lint polices only the Desk's window caps: a long vault run is the world search's business
+    vault = _desk_plan([("vault", None)] * 6 + [("desk", "desk_page"), ("archive", None), ("street", None)] * 4)
+    assert not [f for f in look.lint_world_caps(vault) if (f.data or {}).get("world") == "vault"]
+    # a plan without worlds has nothing to lint
+    bare = _desk_plan([("desk", "desk_page")] * 4)
+    for b in bare["beats"]:
+        b.pop("world")
+    assert look.lint_world_caps(bare) == []
+
+
+def test_the_world_search_rotates_and_caps_the_desk():
+    # a document-heavy cut: every other shot wants the Desk, all as the same page
+    shots = []
+    for i in range(40):
+        m, c = (("doc_pull", "doc_quote") if i % 2 == 0 else ("diagram_full", "money_pipe"))
+        shots.append({"id": f"s{i:02d}", "start": i * 5.0, "end": (i + 1) * 5.0, "move": m, "component": c,
+                      "kind": "graphic"})
+    assign, rep = look.assign_worlds(shots, [(0.0, "one"), (100.0, "two")])
+    rr = look.world_rules()
+    assert rep["world_share"].get("desk", 0) <= look.film_cap("desk", rr) + 1e-6
+    desk = [s for s in look._shots(shots, None) if assign[s.id] == "desk"]
+    assert desk, "the Desk is still used"
+    for a, b in zip(desk, desk[1:]):
+        if b.start - a.end <= look.rotation_rules(rr)[1]:
+            assert a.composition_in("desk") != b.composition_in("desk"), (a.id, b.id)
+    assert not [v for v in rep["violations"] if "world_composition" in str(v) or "world_film_share" in str(v)]

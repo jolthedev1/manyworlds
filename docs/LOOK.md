@@ -73,6 +73,8 @@ The Vault keeps the diagram, which owns the frame there. The Map Room keeps the 
 - No world runs longer than **24 s** without a cut to another; the Vault is capped at **14 s**, so a diagram chain is broken by a document, a number or a place.
 - **One set piece per act.** The pick order is a flagged shot, then a `set_piece_moves` shot, then a Desk or Map shot of 6 s or more.
 - **Composition** never repeats more than 3 times in a row, with at least 3 compositions per 60 s. **Scale** has at least 2 per 60 s, and a macro insert comes every 90 s. These are linted at minor severity and not yet searched; see the limits below.
+- **The Desk has its own caps**, so documents on paper do not become the boilerplate shot: at most **25%** of any 2-minute window (`world_share_max_by_world`), at most **20%** of the film (`world_film_share_max_by_world`), and runs of at most **12 s** (two documents, then somewhere else).
+- **Rotation inside a world** (`world_compose_rotation: [desk]`): two consecutive Desk shots less than `world_compose_gap_s` (60 s) apart never share a world-native composition (`world_composition`: `desk_page`, `desk_print`, a macro insert, else the component on the set). Two `desk_page` quotes in a row is the failure this stops.
 - `affinity` lists which worlds each vocabulary move may be set in. Footage and stills always go to the Street, and moves not in the table go to the Vault.
 
 ### Pictures the look must never buy
@@ -94,6 +96,9 @@ World pressure must not pull in weak pictures.
 2. **After the shots are chosen** (`plan_shots` → `assign_worlds`): a second beam search (width 24) assigns one world per shot from that shot's allowed worlds. It scores affinity, rotation, the window shares, the light pace and the runs, and records any rule it cannot keep in `report["violations"]`.
 3. `realize` writes `RenderBeat.world` (via `apply_worlds`). `ShotPlan.stats["worlds"]` carries the report.
 4. `lint_worlds(plan)` re-measures the rules on the RenderPlan, and `distinct.py` measures the pixels.
+5. The Desk caps and the rotation are **enforced in `assign_worlds`** (a rotation break costs 1.5 and is a violation; the film share has a pace penalty and a final `world_film_share` violation) and **linted before a render**: `lint_world_caps` runs inside the plan lint (`studio/editorial/plan_lint.py`) and reports `world_composition` and `world_film_share` (major), plus window share and run findings for the worlds in `world_lint_in_plan` (the Desk).
+   - The shot beam (`WorldPressure`) applies per-world window caps only to the worlds in `world_caps_in_shot_search` (the Vault). Steering it with the Desk caps too (`world_compose_steer`, `world_film_steer`, both off) pushed shots into the Street and the Vault and gave the test episode 4 to 10 world violations; the world pass alone keeps it at 0, with the Desk at 11% of ep01.
+   - Before this, the ep01 plan had 7 `world_composition` breaks (mostly `desk_page` after `desk_page`), a 13 s Desk run and three windows with the Desk at 26 to 30%.
 
 ## 4. Visual-distinctness QC (`studio/editorial/distinct.py`)
 
