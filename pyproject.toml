@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest>=8", "pytest-xdist>=3.5"]
 mechanism = ["manim>=0.19", "fonttools", "brotli"]  # v2.0 mechanism kit (needs Pango/Cairo libs)
 
 [project.scripts]
@@ -25,3 +25,12 @@ include = ["studio*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# `render` and `model` tests are slow (real Remotion/Manim renders, real ONNX models) and deselected by default.
+#   PYTHONPATH=. pytest                        fast inner loop
+#   PYTHONPATH=. pytest -m "render or model"   only the slow ones;  -m ""  runs everything
+#   add -n 4 (pytest-xdist) to run in parallel
+addopts = "-m 'not render and not model'"
+markers = [
+  "render: spawns node/Remotion, Manim or a long ffmpeg encode (deselected by default)",
+  "model: runs a real ONNX model, e.g. the depth model (deselected by default)",
+]

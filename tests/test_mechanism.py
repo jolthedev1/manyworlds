@@ -182,6 +182,7 @@ def test_doctor_reports_the_mechanism_kit(monkeypatch):
     assert check.status == doctor.OK
 
 
+@pytest.mark.render
 @pytest.mark.skipif(not mech.available() or not shutil.which("ffprobe"), reason="needs Manim and ffprobe")
 def test_real_render_is_transparent_webm(tmp_path):
     out = mech.render_mechanism({"template": "cycle", "title": "t", "steps": ["a", "b", "c"]}, mech.theme_from(BIBLE),

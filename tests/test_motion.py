@@ -315,6 +315,7 @@ BROWSER = os.environ.get("REMOTION_BROWSER",
                          "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell")
 
 
+@pytest.mark.render
 @pytest.mark.skipif(not shutil.which("node") or not Path(BROWSER).exists() or not (ROOT / "renderer/node_modules").exists(),
                     reason="needs node, the renderer's node_modules and headless chromium")
 def test_pre_v26_plan_renders_pixel_identical(tmp_path):

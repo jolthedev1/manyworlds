@@ -287,6 +287,7 @@ def _plan():
                       stage=render_stage(StageStyle(), [(0.0, "Test")]), motion=RenderMotion())
 
 
+@pytest.mark.render
 @pytest.mark.skipif(not shutil.which("node") or not Path(BROWSER).exists() or not (ROOT / "renderer/node_modules").exists(),
                     reason="needs node, the renderer's node_modules and headless chromium")
 def test_chained_scenes_meet_at_the_cut_and_the_beam_tips_by_weight(tmp_path):

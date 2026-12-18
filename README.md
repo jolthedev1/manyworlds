@@ -16,7 +16,7 @@ sudo apt-get install -y ffmpeg espeak-ng          # espeak = offline placeholder
 mkdir -p data && curl -L -o data/midas_small.onnx \
   https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx   # depth model for parallax
 (cd renderer && npm ci)                            # Remotion; needs a Chrome/Chromium (see renderer/README.md)
-pytest
+pytest -n 4                                        # fast suite; -m "render or model" adds the slow renders
 cp .env.example .env                               # then fill in your keys (git-ignored)
 python -m studio.doctor --live                     # what is ready, what is missing, what each gap costs
 ```

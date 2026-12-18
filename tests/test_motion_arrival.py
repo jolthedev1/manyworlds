@@ -57,6 +57,7 @@ def _plan(transition: str) -> RenderPlan:
                       stage=render_stage(StageStyle(), [(0.0, "Test")]), motion=RenderMotion())
 
 
+@pytest.mark.render
 @pytest.mark.skipif(not shutil.which("node") or not Path(BROWSER).exists() or not (ROOT / "renderer/node_modules").exists(),
                     reason="needs node, the renderer's node_modules and headless chromium")
 def test_whip_arrival_is_composed_and_iris_follows_the_accent(tmp_path):

@@ -44,7 +44,8 @@ def depth_model() -> Path | None:
 def _session(path: str):
     import onnxruntime as ort
     so = ort.SessionOptions()
-    so.intra_op_num_threads = os.cpu_count() or 4
+    # STUDIO_ONNX_THREADS caps the threads (parallel test workers or renders would oversubscribe the CPU)
+    so.intra_op_num_threads = int(os.environ.get("STUDIO_ONNX_THREADS") or 0) or os.cpu_count() or 4
     return ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
 
 

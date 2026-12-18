@@ -3,8 +3,9 @@ import subprocess
 
 import cv2
 import numpy as np
+import pytest
 
-from studio.parallax import render_parallax
+from studio.parallax import MODEL, depth_model, render_parallax
 
 
 def _frames(path, w, h):
@@ -67,3 +68,18 @@ def test_doctor_suggests_the_sharper_depth_model(monkeypatch, tmp_path):
     monkeypatch.setattr(px, "depth_model", lambda: None)
     c = next(c for c in doctor.check_tools() if c.name == "depth model")
     assert c.status == doctor.WARN and "missing" in c.detail
+
+
+@pytest.mark.model
+@pytest.mark.skipif(depth_model() is None and not MODEL.is_file(), reason="no depth model in data/")
+def test_real_depth_model_returns_nearness_in_range():
+    """The one test that runs the real ONNX depth model (MiDaS small by default; STUDIO_DEPTH_MODEL picks another).
+    Everything else gets a stub from conftest; run with `pytest -m model`."""
+    import studio.parallax as px
+    h, w = 120, 200
+    img = np.zeros((h, w, 3), np.uint8)
+    img[h // 2:] = (60, 120, 60)  # a ground plane under a sky
+    img[: h // 2] = (220, 180, 120)
+    near = px.estimate_depth(img)
+    assert near.shape == (h, w) and 0.0 <= float(near.min()) and float(near.max()) <= 1.0
+    assert px.estimate_depth.__module__ == "studio.parallax"  # the real one, not conftest's stub
