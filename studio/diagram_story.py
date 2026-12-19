@@ -647,6 +647,7 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
         gbox = _group_box(els, names, k0, group_of[s.id], twin_state=twin.enter if twin else None, main_gid=group_of[main.id] if main else None)
         top = min(gy + gs * (be["y"] - 156), gbox[1]) if gbox else gy + gs * (be["y"] - 156)
         bottom = max(gy + gs * (be["y"] + 622), gbox[3]) if gbox else gy + gs * (be["y"] + 622)
+        d["of"] = group_of[s.id]  # what it names: the layout keeps it with that group (diagram_layout.caption_ties)
         if p.place == "title":
             d.update(x=round(gx + gs * be["x"], 1), y=round(top - GAP - ob[3], 1))
         else:

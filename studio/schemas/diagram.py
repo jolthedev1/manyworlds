@@ -96,6 +96,8 @@ class DiagramElement(BaseModel):
     crop_ok: bool = Field(False, description="the frame may cut it (a deliberate bleed); words are never cut otherwise")
     covers: list[str] = Field(default_factory=list, max_length=6,
                               description="an overlay meant to cover these elements (a stamp on a brick): their words hide")
+    of: str | None = Field(None, description="a title or caption: the part or group it names (a miniature's caption lives "
+                           "outside the miniature, so nothing else ties them); the layout keeps it with that part")
 
     @model_validator(mode="after")
     def _kind_fields(self) -> "DiagramElement":
@@ -220,6 +222,8 @@ def spec_errors(spec: DiagramSpec) -> list[str]:
         for r in (e.from_, e.to):
             if r is not None and not _ref_ok(r, idset, beams):
                 errs.append(f"{e.id}: endpoint {r!r} names nothing")
+        if e.of is not None and (e.of not in idset or e.of == e.id):
+            errs.append(f"{e.id}: of '{e.of}' names nothing")
         bad = [c for c in e.covers if c not in idset or c == e.id]
         if bad:
             errs.append(f"{e.id}: covers unknown elements {bad}")

@@ -551,6 +551,17 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
     return sh === NO_SHADE ? ctx : {...ctx, ...sh,
       C: {...C, cream: sh.shade(C.cream), dim: sh.shade(C.dim), accent: sh.shade(C.accent), deep: sh.shade(C.deep)}};
   };
+  // a weak spot's actor (too small on screen to be the subject: diagram_layout.spot_weak) grows on its anchor as it
+  // lights, with what sits on it in its frame: `|grow=scale,x,y` on the spot's name (ep02 u083: the latch, 132px in
+  // the wide hold, read as nothing)
+  const growSpec = (spotN ?? '').split('|').find((x) => x.startsWith('grow='));
+  const [growS, growX, growY] = growSpec ? growSpec.slice(5).split(',').map(Number) : [1, 0, 0];
+  const growRoot = lights.length === 1 && growS > 1 ? byId[lights[0]] : undefined;
+  const growT = (e: El): string | undefined => {
+    if (!growRoot || e.parent !== growRoot.parent || !onLit(e)) return undefined;
+    const k = 1 + (growS - 1) * lit(growRoot.id);
+    return k === 1 ? undefined : `translate(${growX} ${growY}) scale(${k}) translate(${-growX} ${-growY})`;
+  };
   const camera = `translate(960 540) scale(${cz}) translate(${-ccx} ${-ccy})`;
 
   // groups: an element in a group is drawn in the group's frame (x, y, scale animate)
@@ -569,7 +580,8 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
           </filter>
         </defs>
         <g transform={camera}>
-          {spec.elements.filter((e) => e.kind !== 'group').map((e) => {
+          {/* a grown lit actor comes forward: it may lie over the dimmed icons near it (never their words) */}
+          {spec.elements.filter((e) => e.kind !== 'group').sort((a, b) => Number(!!growT(a)) - Number(!!growT(b))).map((e) => {
             const show = val(e.id, 'show');
             if (show <= 0.004 && !(e.kind === 'beam')) return null;
             // a miniature drops its words; so does what an overlay on stage `covers` (a stamp on a brick), except the
@@ -585,8 +597,10 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
             const hushTag = (id: string) => (named ? tag(id) : '');
             return (
               <g key={e.id} transform={groupT(e.parent)} opacity={e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1}>
-                <Element c={hushed.has(e.id) ? {...shaded(e), txt: () => '', tag: () => '', muted: true}
-                  : muted ? {...shaded(e), txt: hush, tag: hushTag, muted: true} : shaded(e)} e={e} />
+                <g transform={growT(e)}>
+                  <Element c={hushed.has(e.id) ? {...shaded(e), txt: () => '', tag: () => '', muted: true}
+                    : muted ? {...shaded(e), txt: hush, tag: hushTag, muted: true} : shaded(e)} e={e} />
+                </g>
               </g>
             );
           })}

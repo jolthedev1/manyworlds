@@ -484,6 +484,58 @@ def repair_spec(raw: dict, story: dict | None = None, figures: dict[str, list[st
     return min(ok, key=lambda t: len(t[1])) if ok else tried[-1]
 
 
+STALE_KINDS = ("plate", "orphan", "loose", "lit", "weak_spot", "lit_cut")  # rules a spec built before them may break
+
+
+def stale_reasons(spec: DiagramSpec | dict) -> list[str]:
+    """Why a saved spec is stale against the current layout rules: what it breaks of the rules added since specs were
+    first saved (STALE_KINDS: spotlight foci across the caption plate, orphans and weak spots, a caption apart from
+    its miniature, a greyed part out-reading the lit one, a lit part cut by the frame). Empty: current."""
+    from .schemas.diagram_layout import layout_issues
+    spec = spec if isinstance(spec, DiagramSpec) else DiagramSpec.model_validate(spec)
+    return [i.msg for i in layout_issues(spec) if i.kind in STALE_KINDS]
+
+
+def _specs_in(doc, where: str):
+    """Every diagram spec in a saved json: the spec itself, or each spine_diagram's props.spec in a plan/shotplan."""
+    if isinstance(doc, dict):
+        if "elements" in doc and "states" in doc:
+            yield where, doc
+            return
+        g = doc.get("graphic") if isinstance(doc.get("graphic"), dict) else doc
+        if g.get("component") == "spine_diagram" and isinstance((g.get("props") or {}).get("spec"), dict):
+            yield f"{where} {doc.get('id', '')}".strip(), g["props"]["spec"]
+            return
+        for k, v in doc.items():
+            yield from _specs_in(v, where)
+    elif isinstance(doc, list):
+        for v in doc:
+            yield from _specs_in(v, where)
+
+
+def stale_specs(paths: list[Path]) -> list[tuple[str, list[str]]]:
+    """Each stale diagram spec under `paths` (json files, or folders searched for them), read only: [(where, reasons)].
+    A run's spec goes stale when the rules move on after it was planned (ep02: the miniature off its caption, the
+    spent brick out-reading the lit part, cut-ins across the caption plate); rebuild it, never patch it by hand."""
+    out, seen = [], {}
+    files = [f for p in paths for f in ([p] if p.is_file() else sorted(p.rglob("*.json")))]
+    for f in files:
+        try:
+            doc = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        for where, raw in _specs_in(doc, str(f)):
+            key = json.dumps(raw, sort_keys=True)
+            if key not in seen:
+                try:
+                    seen[key] = stale_reasons(raw)
+                except ValueError as e:  # it no longer validates at all
+                    seen[key] = [f"does not validate: {str(e).splitlines()[0]}"]
+            if seen[key]:
+                out.append((where, seen[key]))
+    return out
+
+
 def _main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="studio.diagrams")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -507,7 +559,19 @@ def _main(argv: list[str]) -> int:
     r.add_argument("out")
     r.add_argument("--story", help="the story the spec was compiled from (the diagram stage's draft_raw_story_*.json)")
     r.add_argument("--beats", help="the beat sheet, to check every figure it says is on screen")
+    st = sub.add_parser("stale", help="report saved diagram specs (a run's, a plan's) the current layout rules fail; "
+                        "read only")
+    st.add_argument("paths", nargs="+")
     a = ap.parse_args(argv)
+    if a.cmd == "stale":
+        found = stale_specs([Path(p) for p in a.paths])
+        for where, why in found:
+            print(f"STALE {where}: {len(why)} rule(s) broken; rebuild the spec from its story or example and recompute "
+                  f"the spotlight foci (planner actor_closeups)")
+            for w in why[:4]:
+                print("   ", w)
+        print(f"{len(found)} stale spec(s)" if found else "every spec is current")
+        return 1 if found else 0
     if a.cmd == "repair":
         story = json.loads(Path(a.story).read_text()) if a.story else None
         figs = beat_figures(Path(a.beats).read_text()) if a.beats else None

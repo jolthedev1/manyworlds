@@ -17,6 +17,8 @@ shape, never by squinting. `compile_spec` turns a spec into what the renderer is
 """
 from __future__ import annotations
 
+import copy
+import dataclasses
 import math
 import re
 from dataclasses import dataclass, field
@@ -855,6 +857,14 @@ def _names_clear(placed: dict[str, Placed], ids, z: float) -> bool:
     return True
 
 
+def spot_framed(spec, ids) -> set[str]:
+    """What a spotlight's camera keeps whole in the frame: what it keeps lit (spot_kept) and what hangs with a lit part
+    on the same chain (ep02: the latch's lock, cut by the frame's top over the lit ¶12)."""
+    out = spot_kept(spec, ids)
+    ons = {spec.element(i).on for i in ids if spec.element(i) is not None and (spec.element(i).on or "").endswith("_chain")}
+    return out | {e.id for e in spec.elements if e.on in ons}
+
+
 def spot_kept(spec, ids) -> set[str]:
     """What a spotlight keeps in the light (SpineDiagram.tsx onLit): the lit actors, what sits on them (`on`, through
     any chain) and what covers them."""
@@ -965,16 +975,118 @@ def lit_issues(spec) -> list["Issue"]:
     return errs
 
 
+def spot_grow(name: str) -> tuple[float, float, float] | None:
+    """A spot focus name's `|grow=scale,x,y`, or None."""
+    g = next((r[5:] for r in name.split("|")[1:] if r.startswith("grow=")), None)
+    return tuple(float(v) for v in g.split(",")) if g else None  # type: ignore[return-value]
+
+
+def weak_spot_issues(spec) -> list["Issue"]:
+    """Each spotlight focus whose lit actor, grown as the focus says, is still too small on screen to be the shot's
+    subject (spot_weak): a light on a 132px latch in an 85% grey wide view shows the viewer nowhere to look."""
+    errs = []
+    names = {x.name.lower(): x.name for x in spec.states}
+    for name, f in (spec.foci or {}).items():
+        key = spot_parse(name)[0]
+        if not key.startswith("spot") or not isinstance(f, list):
+            continue
+        state = names.get(key.rsplit("_", 1)[-1])
+        if state is None:
+            continue
+        ids = tuple(key.split("_", 1)[1].rsplit("_", 1)[0].split("+"))
+        placed = layout(spec, state, spot=ids if key.startswith("spot_") else ())
+        if any(i not in placed for i in ids):
+            continue
+        placed = grown_layout(spec, placed, ids, spot_grow(name))
+        if spot_weak(placed, ids, f):
+            u = _lit_screen(placed, ids, f)
+            errs.append(Issue("weak_spot", state, ids[0], name, zoom=f[2], msg=(
+                f"{state} {'+'.join(ids)}: lit on '{key}', it is {u[2] - u[0]:.0f}x{u[3] - u[1]:.0f}px on screen (needs "
+                f"{WEAK_SHARE:.1%} of the frame or {WEAK_SIDE_PX:.0f}px long) and does not read as the subject; push "
+                f"in, grow it (recompute the spotlight foci), or give it room to grow")))
+    return errs
+
+
+def _framed_cut(placed: dict[str, Placed], ids, f) -> list[str]:
+    return [i for i in ids if i in placed and not placed[i].faint
+            and any(not _inside_frame(to_screen(b, f), 2) for b in placed[i].shapes + [w.box for w in placed[i].words])]
+
+
+def lit_cut_issues(spec) -> list["Issue"]:
+    """A lit part is never cropped by the frame, nor what hangs with it (only the dimmed rest may crop): on each
+    spotlight focus, and on each state's resting camera for its accent and the parts it lights (ep02 u094: the lit
+    ¶12 and its lock cut by the frame's top)."""
+    from .diagram import resolve
+    errs = []
+    names = {x.name.lower(): x.name for x in spec.states}
+    for name, f in (spec.foci or {}).items():
+        key = spot_parse(name)[0]
+        if not key.startswith("spot") or not isinstance(f, list):
+            continue
+        state = names.get(key.rsplit("_", 1)[-1])
+        if state is None:
+            continue
+        ids = tuple(key.split("_", 1)[1].rsplit("_", 1)[0].split("+"))
+        placed = grown_layout(spec, layout(spec, state, spot=ids if key.startswith("spot_") else ()), ids, spot_grow(name))
+        for i in _framed_cut(placed, spot_framed(spec, ids), f):
+            errs.append(Issue("lit_cut", state, i, name, zoom=f[2], msg=(
+                f"{state} {i}: the frame cuts it on the spotlight '{key}', which lights it or what it hangs with; a lit "
+                f"part stays whole (recompute the spotlight foci)")))
+    for st in spec.states:
+        _, f = camera_of(spec, st)
+        vals = resolve(spec, st.name)
+        lit = [i for i, v in vals.items() if v["show"] and (i == st.accent or float(v["lit"]) >= 0.5)]
+        placed = layout(spec, st.name)
+        for i in _framed_cut(placed, spot_framed(spec, lit), f):
+            errs.append(Issue("lit_cut", st.name, i, zoom=f[2], msg=(
+                f"{st.name} {i}: lit (or hung with what is lit) and cut by the frame on the resting camera; bring it "
+                f"into the picture")))
+    return errs
+
+
+def spot_reads(spec, state: str, actor: str, focus: str | None = None) -> bool:
+    """Whether lighting `actor` in `state` makes it the shot's subject: on the spotlight the renderer takes on the
+    resting camera (its cut-in or wide hold, grown when weak), or on `focus` when the shot holds another camera, the
+    actor and what hangs with it are whole in the frame and it is not a weak spot (WEAK_SHARE / WEAK_SIDE_PX). A
+    relight should only offer actors for which this is true (ep02: a 20px chip on the miniature lit to a glow)."""
+    from .diagram import DiagramSpec
+    cs = _compiled(spec if isinstance(spec, DiagramSpec) else DiagramSpec.model_validate(spec))
+    st = next((x for x in cs.states if x.name == state), None)
+    if st is None or cs.element(actor) is None:
+        return False
+    rest_name, rest = camera_of(cs, st)
+    ids = (actor,)
+    grow = None
+    if focus is None or focus == rest_name:
+        spots = spot_foci(cs, state, [ids])
+        name, f = next(iter(spots.items()), (None, rest))
+        key = spot_parse(name)[0] if name else ""
+        placed = layout(cs, state, spot=ids if key.startswith("spot_") else ())
+        grow = spot_grow(name) if name else None
+    else:
+        f = cs.foci.get(focus)
+        if not isinstance(f, list):
+            return False
+        placed = layout(cs, state)
+    if actor not in placed or placed[actor].faint or not placed[actor].content:
+        return False
+    placed = grown_layout(cs, placed, ids, grow)
+    return not _framed_cut(placed, spot_framed(cs, ids), f) and not spot_weak(placed, ids, f)
+
+
 LABEL_TIE_CAPS = 2.0  # a caption stays this many of its cap heights (screen) from the group it names
 
 
 def caption_ties(spec) -> dict[str, str]:
-    """The group each free caption names. A miniature's caption lives outside it (diagram_story: its own words would
-    be dropped), so the spec keeps no link; it is read from the stage window: a label in no group and on nothing that
-    enters and exits with exactly one group, which no other such label does (a twin's two titles name no one)."""
-    free = [e for e in spec.elements if e.kind == "label" and not e.parent and not e.on and e.enter]
-    groups = [e for e in spec.elements if e.kind == "group" and e.enter]
-    out = {}
+    """The group each caption names: its `of` (diagram_story fills it for titles and captions). A spec without one (a
+    miniature's caption lives outside it, so nothing else ties them) is read from the stage window: a label in no group
+    and on nothing that enters and exits with exactly one group, which no other such label does (a twin's two titles
+    name no one)."""
+    by = {e.id: e for e in spec.elements}
+    out = {e.id: e.of for e in spec.elements if e.kind == "label" and e.of and by.get(e.of) is not None
+           and by[e.of].kind == "group"}  # said in the spec (`of`): first
+    free = [e for e in spec.elements if e.kind == "label" and not e.parent and not e.on and e.enter and not e.of]
+    groups = [e for e in spec.elements if e.kind == "group" and e.enter and e.id not in out.values()]
     for lb in free:
         gs = [g for g in groups if (g.enter, g.exit) == (lb.enter, lb.exit)]
         rivals = [x for x in free if (x.enter, x.exit) == (lb.enter, lb.exit)]
@@ -1120,6 +1232,7 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
         if not grow:  # no room for larger names: the cut-in alone
             placed = layout(spec, state, probe_tags={i: tag_name(i) for i in ids})
         kept = spot_kept(spec, ids) & set(placed)
+        framed = spot_framed(spec, ids) & set(placed)
         tgt = _union([b for i in kept for b in placed[i].shapes + [w.box for w in placed[i].words]])
         if tgt is None:
             continue
@@ -1141,7 +1254,7 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
                     f0 = [r + SPOT_FROM * (v - r) for r, v in zip(rest, f)]
                     # the opening frame, the cut-in and the drift between (the name grows on the word, mid-drift)
                     cams = [[a + k * (b - a) for a, b in zip(f0, f)] for k in (0.0, 0.25, 0.5, 0.75, 1.0)]
-                    fades = _spot_fades(placed, kept, cams)
+                    fades = _spot_fades(placed, framed, cams)
                     if fades is None or any(plate_straddlers(placed, c, fades[0]) for c in cams):
                         continue
                     b = to_screen(tgt, f)
@@ -1158,12 +1271,150 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
             _, f, (gone, hushed) = found
             gone = gone | spot_orphans(spec, placed, gone, kept)
             hushed = hushed - gone
-            name = spot_key(ids, state, grow) + (f"|out={','.join(sorted(gone))}" if gone else "") + (
-                f"|hush={','.join(sorted(hushed))}" if hushed else "")
-            out[name] = [round(f[0], 1), round(f[1], 1), round(f[2], 3)]
-        elif grow:  # no push holds: the names still grow, in place
-            out[spot_key(ids, state)] = [round(rest[0], 1), round(rest[1], 1), round(rest[2], 3)]
+        else:  # no push holds: the wide view, the names grown in place when they have room
+            f, gone, hushed = [round(rest[0], 1), round(rest[1], 1), round(rest[2], 3)], set(), set()
+        cams = [[r + k * SPOT_FROM * (v - r) for r, v in zip(rest, f, strict=True)] for k in (1.0, 1.25)] if found else [f]
+        up = spot_part_grow(spec, state, placed, ids, kept, gone, cams)
+        if found is None and not grow and up is None:
+            continue  # nothing to show the actor by: the light alone
+        if spot_weak(grown_layout(spec, placed, ids, up), ids, f):
+            continue  # too small to be the subject even grown: no spotlight to cut to (weak_lights tells the planner)
+        name = spot_key(ids, state, grow) + (f"|out={','.join(sorted(gone))}" if gone else "") + (
+            f"|hush={','.join(sorted(hushed))}" if hushed else "") + (
+            f"|grow={up[0]:g},{up[1]:.1f},{up[2]:.1f}" if up else "")
+        out[name] = [round(f[0], 1), round(f[1], 1), round(f[2], 3)]
     return out
+
+
+SPOT_GROW = (1.6, 1.45, 1.3)  # a weak lit actor grows on its anchor by the largest of these that keeps clear
+WEAK_SHARE = 0.0045           # a spotlight's lit actor (its icon and words) covers this share of the frame on screen...
+WEAK_SIDE_PX = 160.0          # ... or runs this long on its longer side; else it is a weak spot (ep02 u083: the latch,
+#                               132px in a wide hold, read as nothing at all)
+
+
+def _lit_screen(placed: dict[str, Placed], ids, f) -> Box | None:
+    # its icon and its own words; a spotlight's name tag only shows when the planner gives one (props.tags), so it
+    # is not counted
+    return _union([to_screen(b, f) for i in ids if i in placed
+                   for b in placed[i].shapes + [w.box for w in placed[i].words if w.role != "tag"]])
+
+
+def spot_weak(placed: dict[str, Placed], ids, f) -> bool:
+    """The lit actors too small on screen to be the shot's subject (WEAK_SHARE of the frame, or WEAK_SIDE_PX long)."""
+    u = _lit_screen(placed, ids, f)
+    if u is None:
+        return False
+    return (u[2] - u[0]) * (u[3] - u[1]) / (1920 * 1080) < WEAK_SHARE and max(u[2] - u[0], u[3] - u[1]) < WEAK_SIDE_PX
+
+
+def grow_anchor(spec, placed: dict[str, Placed], eid: str) -> tuple[float, float] | None:
+    """Where a lit actor grows from (world): what holds it stays put. A load on a pan, its foot; a part hung on a
+    chain or a string, the top of its icon; anything else, its middle."""
+    e, p = spec.element(eid), placed.get(eid)
+    if e is None or p is None or not p.shapes:
+        return None
+    u = _union(p.shapes)
+    anchor = (e.on or "").partition(":")[2]
+    if p.at is not None and anchor in ("left", "right"):
+        return p.at
+    if p.host or anchor.endswith("chain") or (e.on and ":" not in e.on):
+        return ((p.at or _centre(u))[0], u[1])
+    return _centre(u)
+
+
+def _grown(p: Placed, s: float, a: tuple[float, float]) -> Placed:
+    sc = lambda b: (a[0] + s * (b[0] - a[0]), a[1] + s * (b[1] - a[1]), a[0] + s * (b[2] - a[0]), a[1] + s * (b[3] - a[1]))  # noqa: E731
+    q = copy.copy(p)
+    q.box, q.shapes = sc(p.box), [sc(b) for b in p.shapes]
+    q.words = [dataclasses.replace(w, box=sc(w.box), px=w.px * s) for w in p.words]
+    q.lines = [([(a[0] + s * (x - a[0]), a[1] + s * (y - a[1])) for x, y in pts], h * s) for pts, h in p.lines]
+    return q
+
+
+def grown_layout(spec, placed: dict[str, Placed], ids, grow) -> dict[str, Placed]:
+    """`placed` with a spot's grown actor (its `grow` = (scale, x, y) local anchor) and what sits on it in its frame
+    scaled about the anchor, as SpineDiagram.tsx draws it once lit."""
+    if not grow or len(ids) != 1:
+        return placed
+    root = spec.element(ids[0])
+    a = grow_anchor(spec, placed, ids[0])
+    if root is None or a is None:
+        return placed
+    kept = spot_kept(spec, ids)
+    out = dict(placed)
+    for i in kept:
+        e = spec.element(i)
+        if i in out and e is not None and e.parent == root.parent:
+            out[i] = _grown(out[i], grow[0], a)
+    return out
+
+
+def spot_part_grow(spec, state: str, placed, ids, kept, gone, cams) -> tuple[float, float, float] | None:
+    """A weak spot's growth: (scale, anchor x, y in the actor's own frame) for the largest SPOT_GROW that keeps the
+    grown actor whole SPOT_EDGE_PX inside the frame, off the caption plate, and no nearer anything on stage than it
+    was (or MIN_GAP_PX); None when it is not weak, is two actors, or no growth holds."""
+    if len(ids) != 1 or not spot_weak(placed, ids, cams[-1]):
+        return None
+    root = spec.element(ids[0])
+    a = grow_anchor(spec, placed, ids[0])
+    if root is None or a is None:
+        return None
+    mine = {i for i in kept if i in placed and spec.element(i).parent == root.parent}
+    host = (root.on or "").partition(":")[0] or placed[ids[0]].host
+    others = [q for q in placed.values() if q.id not in mine and q.id not in gone and not q.faint]
+
+    def boxes(p: Placed) -> list[Box]:
+        return p.shapes + [w.box for w in p.words if not (p.covered or p.muted)]
+    for s in SPOT_GROW:
+        g = {i: _grown(placed[i], s, a) for i in mine}
+        ok = True
+        for f in cams:
+            z = f[2]
+            for i in mine:
+                if any(not _whole_in(to_screen(b, f), SPOT_EDGE_PX) or _under_plate(to_screen(b, f)) for b in boxes(g[i])):
+                    ok = False
+                # drawn in front of the dimmed rest, it may lie over their icons and lines, never near a word: its
+                # words keep clear of everything, and every word on stage keeps clear of it
+                wo = [w.box for w in placed[i].words]
+                wg = [w.box for w in g[i].words]
+                for q in others:
+                    qw = [w.box for w in q.words if not (q.covered or q.muted)]
+                    pairs = [(b0, b1, c) for b0, b1 in zip(wo, wg, strict=True) for c in q.shapes + qw]
+                    pairs += [(b0, b1, c) for b0, b1 in zip(placed[i].shapes + wo, g[i].shapes + wg, strict=True) for c in qw]
+                    if any(_gap_box(b1, c) * z < min(_gap_box(b0, c) * z, MIN_GAP_PX) - 0.5 for b0, b1, c in pairs):
+                        ok = False
+                    for pts, half in ([] if q.id == host else q.lines):
+                        if any(_gap_line(b1, pts, half) * z < min(_gap_line(b0, pts, half) * z, MIN_GAP_PX) - 0.5
+                               for b0, b1 in zip(wo, wg, strict=True)):
+                            ok = False
+                if not ok:
+                    break
+            if not ok:
+                break
+        if ok:
+            chain = []
+            gid = root.parent
+            while gid:
+                ge = spec.element(gid)
+                chain.append(ge)
+                gid = ge.parent
+            x, y = a
+            from .diagram import resolve
+            vals = resolve(spec, state)
+            for ge in reversed(chain):  # outermost first: world -> the actor's own frame
+                gv = vals[ge.id]
+                x, y = (x - float(gv["x"])) / float(gv["scale"]), (y - float(gv["y"])) / float(gv["scale"])
+            return (s, round(x, 1), round(y, 1))
+    return None
+
+
+def weak_lights(spec, state: str, ids) -> bool:
+    """A light the drawing cannot make the subject of the shot: no spotlight focus for it in `state` (a spec whose
+    foci actor_closeups computed), as when even grown it stays too small (spot_weak). The planner should name it,
+    or light what holds it, rather than light it alone (ep02: the key, 59x119px grown)."""
+    base = spot_key(tuple(ids), state)
+    alt = spot_key(tuple(ids), state, False)
+    return not any(spot_parse(k)[0] in (base, alt) for k in spec.foci or {})
 
 
 def spot_focus(spec, state: str, ids) -> list[float] | None:
@@ -1195,7 +1446,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut
     state: str
     a: str = ""
     b: str = ""
@@ -1278,7 +1529,7 @@ def layout_issues(spec) -> list[Issue]:
                     ci = composition_issue(s.name, composition(placed, f), z)
                     if ci is not None:
                         errs.append(ci)
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:

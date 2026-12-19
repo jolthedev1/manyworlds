@@ -101,8 +101,9 @@ def test_a_name_with_no_room_to_grow_keeps_its_size_on_the_cut_in():
 def test_the_planner_spec_carries_the_cut_ins_and_still_validates():
     spec, _, _ = actor_closeups(FOREVER)
     keys = [k for k in spec["foci"] if k.startswith(("spot_", "spotn_"))]
-    assert keys and all(re.fullmatch(r"spotn?_[a-z0-9_+]+_s\d+(\|(out|hush)=[a-z0-9_,]+)*", k) for k in keys)
+    assert keys and all(re.fullmatch(r"spotn?_[a-z0-9_+]+_s\d+(\|(out|hush)=[a-z0-9_,]+)*(\|grow=[\d.]+,-?[\d.]+,-?[\d.]+)?", k) for k in keys)
     assert any("+" in k for k in keys)  # two actors lit together have theirs
+    assert any("|grow=" in k for k in keys)  # a weak actor grows (round 9: the latch in S8)
     validate_props("spine_diagram", {"spec": spec, "state": "S1", "from_state": "S1", "light": ["card"]})
 
 
