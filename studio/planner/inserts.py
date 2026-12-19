@@ -169,16 +169,22 @@ def place_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places) -> list
                  "draw_seconds": round(max(0.8, min(2.2, u.dur * 0.4)), 2)}
         if kicker:
             props["kicker"] = kicker
-        out.append(Cand("", "", "graphic", "route_map", props, None, [], 0.78 if moving else 0.62,
+        out.append(Cand("", "", "graphic", "route_map", props, "map:" + ">".join(p[1] for p in path), [],
+                        0.78 if moving else 0.62,
                         f"the story moves {' -> '.join(p[4] for p in path)}"
                         + (f" (\"{moving.group(0)}\")" if moving else "") + ": the route on the map", texts=[]))
     else:
         p = path[-1]
+        if here is not None and here[1] == p[1]:
+            # the story is already there: a locator for the place it never left is the same map again (salad_back
+            # put "New York" on screen three times, at 1:13, 4:34 and 5:55, for "a New York firm", "Bayonne to New
+            # York" and "the New York Stock Exchange")
+            return out
         props = {"hubs": [dict(hubs[-1], size=1.4)], "routes": [], "label_mode": "hubs",
                  "view": {"center": [round(p[3], 3), round(p[2], 3)], "zoom": 7}, "title": _clip(p[4], 40)}
         if kicker:
             props["kicker"] = kicker
-        out.append(Cand("", "", "graphic", "route_map", props, None, [], 0.5,
+        out.append(Cand("", "", "graphic", "route_map", props, f"map:{p[1]}", [], 0.5,
                         f"names {p[4]}: where the story is, on the map", texts=[]))
     return out
 

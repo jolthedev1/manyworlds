@@ -293,6 +293,7 @@ def _overlap(a: str, b: str) -> float:
 # ---------------------------------------------------------------- directed script (v4)
 
 _SEQ_ID = re.compile(r"^[A-Z]{1,3}\d{1,3}$")
+CHAPTER_NAME_MAX = 30
 
 
 def chapter_name(seq: str, titles: dict[str, str] | None = None) -> str:
@@ -300,9 +301,11 @@ def chapter_name(seq: str, titles: dict[str, str] | None = None) -> str:
     sequence key itself only when it reads as a name. A bare internal id ('Q3') is never a chapter name: it reached
     every card's kicker, pill and the chapter chip as "Q3" (salad_back), which tells a viewer nothing."""
     t = ((titles or {}).get(seq) or "").strip()
-    if t:
-        return t
-    return "" if _SEQ_ID.match(seq.strip()) else seq.strip()
+    if not t:
+        t = "" if _SEQ_ID.match(seq.strip()) else seq.strip()
+    if len(t) > CHAPTER_NAME_MAX:   # the chapter chip holds 32 characters (StageChapter.label)
+        t = t[:CHAPTER_NAME_MAX - 1].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+    return t
 
 
 def sequence_titles(architecture: dict | None) -> dict[str, str]:

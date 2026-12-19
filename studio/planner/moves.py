@@ -545,7 +545,9 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                 right = {"label": _clip(u.intent.labels.get(f.key()) or fig_label(u, f, 3), 40), "value": f.value,
                          "prefix": f.prefix or None, "suffix": f.suffix or None, "decimals": f.decimals,
                          "tone": "accent" if f.magnitude > g.magnitude else None}
-                props = {"title": _clip(u.intent.title or u.chapter_title, 40), "kicker": _clip(u.chapter_title, 30),
+                # with no title of its own the chart is titled by its chapter: then the chapter is not its kicker too
+                props = {"title": _clip(u.intent.title or u.chapter_title, 40),
+                         "kicker": _clip(u.chapter_title, 30) if u.intent.title else "",
                          "left": {k: x for k, x in left.items() if x is not None},
                          "right": {k: x for k, x in right.items() if x is not None}, "count": "pop"}
                 out.append(Cand("", "", "graphic", "comparison", props, None,

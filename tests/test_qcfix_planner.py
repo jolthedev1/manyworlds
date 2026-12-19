@@ -34,6 +34,7 @@ def test_architecture_titles_name_the_chapters():
     assert [s.chapter_title for s in sents] == ["The Notice", "Eight Million", "Act Three"]
     assert [c[1] for c in chapters] == ["The Notice", "Eight Million", "Act Three"]
     assert chapter_name("Q7") == "" and chapter_name("SEQ12") == "" and chapter_name("Q7", {"Q7": "The Last Hand"}) == "The Last Hand"
+    assert chapter_name("Q2", {"Q2": "Eight Million, Thirty-Seven Million"}) == "Eight Million, Thirty-Seven…"
     assert sequence_titles(None) == {} and sequence_titles({"sequences": [{"id": "Q1"}]}) == {}
 
 
@@ -51,3 +52,20 @@ def test_captions_run_under_a_verbatim_document_read(tmp_path):
                      {"text": "banks make an arrangement.", "words": [["banks", 1.2, 1.7], ["make", 1.8, 2.2], ["an", 2.3, 2.4], ["arrangement.", 2.4, 3.6]]}]})
     rp = realize(sp, tmp_path / "public", dry=True)
     assert [c.text for c in rp.captions] == ["the Exchange and the", "banks make an arrangement."]
+
+
+def test_a_place_the_story_is_already_in_gets_no_second_locator(tmp_path):
+    """salad_back put the same "New York" locator map on screen three times (1:13, 4:34, 5:55): QC asset_reuse."""
+    import copy
+    from dataclasses import replace
+    from studio.planner.inserts import Places, place_candidates
+    from tests.test_planner_inserts import _units
+    inp, units = _units(tmp_path)
+    us = copy.deepcopy(units)
+    for i, text in ((10, "Haupt was a New York firm, and a busy one."), (11, "Nobody read the small print that year."),
+                    (12, "It was a member of the New York Stock Exchange.")):
+        us[i] = replace(us[i], text=text, display=text)
+    P = Places(inp, us)
+    first = place_candidates(inp, us, us[10], P)
+    assert first and first[0].asset == "map:JFK"          # the locator carries a reuse key
+    assert place_candidates(inp, us, us[12], P) == []      # the story never left New York
