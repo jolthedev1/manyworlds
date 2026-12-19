@@ -292,8 +292,8 @@ export const deskDressing = (spec: WorldSpec, bottom: number, opts: {doc?: boole
   const pen = props.has('pen') ? pens[Math.floor(hash01(s + 5) * pens.length)] : null;
   const CLIP_H = 170;
   return {
-    // the top clip's foot sits 10 above the content box
-    clip: props.has('clip') ? {x: pg.x0 + 180 + hash01(s + 3) * 260, y: c.y0 - 10 - CLIP_H, rot: -3 + hash01(s) * 6} : null,
+    // the top clip's foot sits 10 above the content box; it starts right of the widest chapter tag (u070)
+    clip: props.has('clip') ? {x: Math.max(pg.x0 + 180 + hash01(s + 3) * 260, 600), y: c.y0 - 10 - CLIP_H, rot: -3 + hash01(s) * 6} : null,
     clip2: props.has('clip') && hash01(s + 4) > 0.4 ? {x: box.paper.x1 - 18, y: 700, rot: -64, scale: 0.85} : null,
     stamp,
     pen,

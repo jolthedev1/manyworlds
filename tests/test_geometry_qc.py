@@ -222,6 +222,14 @@ def test_caption_under_the_figure_feet_is_clean_by_its_ink():
     assert [x for x in f if x.check == "text_caption"] == []
 
 
+def test_bleed_dressing_behind_the_caption_is_not_a_caption_clash():
+    # salad u006: the giant bleed words are tagged dressing; they sit under the caption by design
+    geo = _cap_geo([60, 495, 1748, 999])
+    geo["texts"][0]["role"] = "dressing"
+    f = frame_findings(beat("u006", "doc_quote", 0, 142), geo, 1, fps=30, settled=False)
+    assert [x for x in f if x.check == "text_caption"] == []
+
+
 def test_caption_painted_over_a_figure_is_flagged_without_an_ink_box():
     geo = _cap_geo(None, hits=[{"text": 0, "by": 1, "glyphs": 1, "chars": "0", "first": 2, "idx": [2]}])
     geo["texts"][0].pop("ink")

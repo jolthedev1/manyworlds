@@ -148,3 +148,13 @@ def test_ground_lays_the_component_in_its_box_and_tags_paper_and_dressing():
     assert "<GroundContent box={box}>" in frame and "groundBox(spec, {bare})" in frame
     assert 'data-qc="paper"' in src and src.count('data-qc="dressing"') >= 2  # the desk's props and the map's
     assert 'data-ground="content"' in src
+
+
+@needs_node
+def test_the_top_clip_stays_right_of_the_chapter_tag(desk):
+    # salad u070: the clip landed over "FORTY-THREE" in the chapter tag (the tag's box is 42% opaque)
+    for d in desk:
+        for key in ("d840", "d970", "doc"):
+            box = dict(_dressing_boxes(d[key])).get("clip")
+            if box:
+                assert box[0] >= 560, (d["seed"], key, box)

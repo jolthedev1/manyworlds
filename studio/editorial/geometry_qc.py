@@ -276,7 +276,7 @@ def caption_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int
     comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
     out = []
     for x in texts:
-        if x["role"] == "caption" or x.get("opacity", 1) < MIN_OPACITY or x.get("px", 0) * k < CAPTION_BIG_PX:
+        if x["role"] in ("caption", "dressing") or x.get("opacity", 1) < MIN_OPACITY or x.get("px", 0) * k < CAPTION_BIG_PX:
             continue
         ink = x.get("ink") or x["box"]
         meet = [p for p in pills if ink[0] < p[2] and ink[2] > p[0] and ink[1] < p[3] and ink[3] > p[1]]
