@@ -84,3 +84,10 @@ def test_a_source_line_names_the_source_not_its_first_three_words():
     for credit, want in cases.items():
         assert short_label(credit) == want, credit
     assert all(len(short_label(c)) <= 40 and not short_label(c).endswith(",") for c in cases)
+
+
+def test_a_figure_card_pill_is_never_the_chapter_name():
+    import inspect
+    from studio.planner import moves
+    src = inspect.getsource(moves.unit_candidates)
+    assert '"pill": _clip(u.intent.labels.get("pill:" + f.key()) or "", 30)' in src

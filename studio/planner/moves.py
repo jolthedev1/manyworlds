@@ -521,7 +521,9 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             fact = next((x for x in inp.facts if x.id in u.facts), None)
             props = {"value": f.value, "prefix": f.prefix or None, "suffix": f.suffix or None, "decimals": f.decimals,
                      "count": "roll", "tone": tone, "sub": _clip(label, 58),
-                     "pill": _clip(u.intent.labels.get("pill:" + f.key()) or u.chapter_title, 30)}
+                     # the figure's own pill label only: the chapter name is on the chapter chip already, and over a
+                     # figure it reads as a second figure ("Eight Million, Thirty-Seven..." over "$4", salad_back)
+                     "pill": _clip(u.intent.labels.get("pill:" + f.key()) or "", 30)}
             # the card's source line: the document behind this unit's fact, as the evidence stage names it
             ev_src = next((e for e in inp.evidence if fact and fact.id in e.facts), None)
             if ev_src is not None:
