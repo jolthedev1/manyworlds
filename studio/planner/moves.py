@@ -863,6 +863,16 @@ class DiagramState:
     last_change_t: float = -1e9
     exits: bool = False
     full_chapters: tuple[int, ...] = ()
+    lit: str | None = None          # the actor the last diagram shot spotlit
+
+
+SPOT_GAP_S = 6.0   # a spotlight never follows a diagram shot this closely (it would read as the same shot, twice)
+
+
+def _labelled(dm, eid: str) -> bool:
+    """Whether a spine element carries its own name on screen (a label, or a token's text)."""
+    e = next((x for x in (dm.spec or {}).get("elements") or [] if x.get("id") == eid), None)
+    return bool(e and (e.get("label") or e.get("text")))
 
 
 def _since(u: Unit, d: "DiagramState") -> str:
@@ -892,9 +902,9 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         return []   # the diagram is first BUILT on a mechanism event, never opened cold
     pre_s3 = order.index(story) < order.index("S3") if comp == "money_pipe" and "S3" in order else False
 
-    def el_focus(eid: str) -> str | None:
+    def el_focus(eid: str, state: str | None = None) -> str | None:
         el = dm.elements.get(eid)
-        return el.focus if el else None
+        return (el.foci.get(state or story) or el.focus) if el else None
 
     syncs: list = []
     props = dict(base)
@@ -935,8 +945,11 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         # a punch-in on an element the line names (never the same frame as the last diagram shot)
         upto = order.index(story) + 1
         on_screen = {e for st_ in dm.states[:upto] for e in st_.adds}
-        known = [m for m in it.mentions if dm.elements.get(m[0]) and (dm.elements[m[0]].focus or dm.elements[m[0]].group)
-                 and (m[0] in on_screen or dm.elements[m[0]].group)]
+        known = [m for m in it.mentions if dm.elements.get(m[0]) and (el_focus(m[0]) or dm.elements[m[0]].group)
+                 and (m[0] in on_screen or dm.elements[m[0]].group or dm.elements[m[0]].foci.get(story))]
+        # an actor on screen with no close-up worth taking (a dense drawing): it can still be spotlit
+        spot = [m for m in it.mentions if dm.elements.get(m[0]) and dm.elements[m[0]].spot and not el_focus(m[0])
+                and (story in dm.elements[m[0]].shown_in if dm.elements[m[0]].shown_in else m[0] in on_screen)]
         grp = [m for m in it.mentions if dm.elements.get(m[0]) and dm.elements[m[0]].group]
         props["from_state"] = story
         props["state"] = story
@@ -965,6 +978,24 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
                 why = f"names \"{word}\": a punch-in to the {foc}" + (_since(u, d)
                                                                        if d.last_t > 0 else "")
                 rel = 0.5 if u.t0 - d.last_t >= 12 else 0.3
+        spot = [m for m in spot if m[0] != d.lit]
+        if not why and spot and comp == "spine_diagram" and u.t0 - d.last_t >= SPOT_GAP_S:
+            # the named actor takes the accent and flashes on its word (one or two of them), on the state's resting
+            # camera (from a close-up that is a pull-out, so the actor is surely in frame)
+            lit = list(dict.fromkeys(m[0] for m in spot))[:2]
+            props["from_focus"] = d.focus or rest
+            props["focus"] = rest
+            props["accent"] = lit[0]
+            props["light"] = lit
+            said = {m[0]: m[2] for m in reversed(spot)}
+            tags = {e: said[e].upper()[:18] for e in lit if not _labelled(dm, e) and said.get(e)}
+            if tags:
+                props["tags"] = tags   # an actor drawn as a bare shape is named as it lights
+            first = {m[0]: m[1] for m in reversed(spot)}
+            syncs += [("reveal", str(k), first[e]) for k, e in enumerate(lit)]
+            why = f"names \"{spot[0][2]}\": the {lit[0].replace('_', ' ')} lights up in the machine" + (
+                _since(u, d) if d.last_t > 0 else "")
+            rel = 0.42 if u.t0 - d.last_t >= 12 else 0.26
         if not why and u.last_in_chapter and d.shown and u.chapter not in d.full_chapters and d.focus not in (None, "all"):
             props.update({"focus": "all", "from_focus": d.focus})
             why = "the chapter's recap: a pull-out to the whole diagram"

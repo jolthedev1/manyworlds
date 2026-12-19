@@ -36,6 +36,8 @@ export type DiagramSpec = {id: string; title?: string; foci?: Record<string, [nu
 export type SpineDiagramProps = {
   spec: DiagramSpec; state?: string; from_state?: string; focus?: string; from_focus?: string; accent?: string;
   hide?: string[]; reveal?: string[]; light?: string[]; note?: string; source?: string;
+  /** names for lit actors that carry no label of their own: shown under them from the moment they light */
+  tags?: Record<string, string>;
 };
 
 // ---------------------------------------------------------------- the state table (mirrors studio.schemas.diagram.resolve)
@@ -126,7 +128,7 @@ type Pt = {x: number; y: number};
 type Ctx = {
   spec: DiagramSpec; byId: Record<string, El>; val: (id: string, key: string) => number; txt: (id: string, key: string) => string;
   textChange: (id: string, key: string) => {from: string; to: string; t: number; at: number} | null;
-  since: (id: string) => number; accent: string; lit: (id: string) => number; flash: (id: string) => number;
+  since: (id: string) => number; accent: string; lit: (id: string) => number; tag: (id: string) => string; flash: (id: string) => number;
   C: {cream: string; dim: string; accent: string; deep: string; base: string; font: string; serif: string; display: string};
   abs: number; t0: number; frame: number; fps: number; beams: Record<string, BeamGeom>; pos: (id: string) => Pt;
   dirIntegral: (id: string) => number;
@@ -344,7 +346,8 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   };
   const C = {cream: st.secondary, dim: alpha(st.secondary, 0.5), accent: st.accent, deep: st.accentDeep, base: st.base, font: st.label,
     serif: st.serif, display: st.display};
-  const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit, flash, C,
+  const tag = (id: string) => (txt(id, 'label') ? '' : props.tags?.[id] ?? '');
+  const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit, flash, tag, C,
     abs: (t0 + frame) / fps, t0, frame, fps, beams, pos, dirIntegral,
     needle: (id) => sim.nd[id] ?? val(id, 'value')};
 
@@ -605,6 +608,7 @@ const Token: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
         </g>
       </g>
       <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s} t={c.txt(e.id, 'label')} size={(e.font_size ?? TXT.token_label) * s} col={ink} />
+      <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s} t={c.muted ? '' : c.tag(e.id)} size={(e.font_size ?? TXT.token_label) * s} col={ink} o={c.lit(e.id)} />
     </g>
   );
 };

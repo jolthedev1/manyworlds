@@ -760,6 +760,8 @@ class SpineDiagramProps(_Props):
     hide: list[str] = Field(default_factory=list, description="elements whose change is held back for a later scene")
     reveal: list[str] = Field(default_factory=list, description="elements whose last change plays again here")
     light: list[str] = Field(default_factory=list, max_length=6, description="elements that flash in turn on `reveal` syncs")
+    tags: dict[str, str] = Field(default_factory=dict, description="lit actors with no label of their own: a name shown "
+                                 "under each from the moment it lights (the word the narrator says)")
     note: str | None = Field(None, max_length=40)
     source: str | None = Field(None, max_length=80)
 
@@ -776,10 +778,12 @@ class SpineDiagramProps(_Props):
             if s is not None and s not in names:
                 raise ValueError(f"spine_diagram: state {s} is not in the spec ({names})")
         ids = {e.id for e in spec.elements}
-        for k in ("hide", "reveal", "light"):
+        for k in ("hide", "reveal", "light", "tags"):
             bad = [x for x in getattr(self, k) if x not in ids]
             if bad:
                 raise ValueError(f"spine_diagram {k}: unknown elements {bad}")
+        if any(not 0 < len(v) <= 18 for v in self.tags.values()) or any(k not in self.light for k in self.tags):
+            raise ValueError("spine_diagram tags: a name of 1-18 characters, for a lit element only")
         if self.accent and self.accent != "none" and self.accent not in ids:
             raise ValueError(f"spine_diagram accent: unknown element {self.accent}")
         rest = {n: st.focus for n, st in zip(names, spec.states, strict=True)}

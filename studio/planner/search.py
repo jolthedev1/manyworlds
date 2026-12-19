@@ -453,6 +453,7 @@ class Planner:
         if c.diagram:
             hidden = tuple(x for x in (d.hidden + tuple(c.diagram.get("hidden") or ())) if x not in (c.diagram.get("revealed") or ()))
             d = replace(d, shown=c.diagram["state"], focus=c.diagram["focus"], last_t=u.end, hidden=hidden,
+                        lit=(c.props.get("light") or [None])[0],
                         last_change_t=u.start if c.move == "diagram_change" else d.last_change_t,
                         full_chapters=d.full_chapters + ((u.chapter,) if c.diagram["focus"] == "all" else ()))
         mech = u.intent.mechanism

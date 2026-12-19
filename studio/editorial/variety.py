@@ -112,8 +112,8 @@ def classify(beat: dict, sidecar: dict | None = None, rules: dict | None = None)
                 move = "diagram_compare"
             elif p.get("from_state") and p.get("from_state") != p.get("state"):
                 move = "diagram_change"
-            elif p.get("focus") not in (None, "", "all"):
-                move = "diagram_punch"
+            elif p.get("focus") not in (None, "", "all") or (p.get("light") and p.get("from_state")):
+                move = "diagram_punch"   # a close-up, or a spotlight on the drawing as it stands
             else:
                 move = "diagram_full"
         elif comp == "hero_number":

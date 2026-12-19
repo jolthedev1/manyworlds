@@ -636,14 +636,58 @@ def money_pipe_model(placement: dict[str, list[str]] | None = None) -> DiagramMo
                         elements=dict(MONEY_PIPE_ELEMENTS), rest_focus=dict(MONEY_PIPE_REST))
 
 
+ACTOR_KINDS = ("token", "container", "counter", "gauge")
+CLOSEUP_GAIN = 1.3   # a close-up must zoom this much past the state's own camera, or it is not a punch-in
+
+
+def actor_closeups(spec: dict) -> tuple[dict, dict[str, dict[str, str]], dict[str, tuple[str, ...]]]:
+    """Per-state close-ups on the diagram's actors, so a line that names one can punch in on it. A close-up is the
+    actor's box widened until no word is cut (diagram_layout.auto_focus); in a dense drawing that widening often gives
+    back the whole frame, so one is kept only where it zooms CLOSEUP_GAIN past the state's resting camera (else the
+    actor is spotlit instead: moves.diagram_candidates). Actors move between states, so each close-up belongs to a
+    state; equal ones share a name. Returns the spec with the close-ups added to its foci (numbers, which compile_spec
+    passes through), {element: {state: focus name}} and {element: the states whose drawing holds it}."""
+    try:
+        from studio.schemas.diagram import DiagramSpec
+        from studio.schemas.diagram_layout import auto_focus, camera_of, compile_spec, layout
+        model = DiagramSpec.model_validate(spec)
+        compiled = compile_spec(model)
+    except Exception:  # noqa: BLE001 - a spec the renderer rejects gets no close-ups; validate_props says why
+        return spec, {}, {}
+    foci = dict(spec.get("foci") or {})
+    out: dict[str, dict[str, str]] = {}
+    shown: dict[str, list[str]] = {}
+    for st, cst in zip(model.states, compiled.states, strict=True):
+        placed = layout(model, st.name)
+        for i in placed:
+            shown.setdefault(i, []).append(st.name)
+        rest_zoom = camera_of(compiled, cst)[1][2]
+        for e in model.elements:
+            if e.kind not in ACTOR_KINDS or e.id not in placed:
+                continue
+            f = [round(v, 1) for v in auto_focus(placed, [e.id], 80, 2.0)]
+            if f[2] < rest_zoom * CLOSEUP_GAIN:
+                continue
+            name = next((k for k, v in foci.items() if k.startswith(f"el_{e.id}") and isinstance(v, list)
+                         and all(abs(a - b) < 1 for a, b in zip(v, f))), None)
+            if name is None:
+                name = f"el_{e.id}_{st.name.lower()}"
+                foci[name] = f
+            out.setdefault(e.id, {})[st.name] = name
+    return ({**spec, "foci": foci} if out else spec), out, {k: tuple(v) for k, v in shown.items()}
+
+
 def spine_model(spec: dict, placement: dict[str, list[str]] | None = None) -> DiagramModel:
     """A spine_diagram DiagramSpec as a DiagramModel: element aliases from their labels and texts, each state's
     added elements from its `set`/`enter` keys and its words from `what`."""
     els: dict[str, ElementDef] = {}
+    spec, close, shown = actor_closeups(spec)
     for e in spec.get("elements") or []:
         words = [str(e.get(k)) for k in ("label", "text", "sub") if e.get(k)]
         aliases = sorted({w.lower() for w in words if len(w) >= 3} | {e["id"].replace("_", " ")})
-        els[e["id"]] = ElementDef(e["id"], aliases, e["id"] if e["id"] in (spec.get("foci") or {}) else None, e["id"])
+        els[e["id"]] = ElementDef(e["id"], aliases, e["id"] if e["id"] in (spec.get("foci") or {}) else None, e["id"],
+                                  foci=close.get(e["id"], {}), spot=e.get("kind") in ACTOR_KINDS,
+                                  shown_in=shown.get(e["id"], ()))
     states = []
     for st in spec.get("states") or []:
         sid = st.get("name") or st.get("id")

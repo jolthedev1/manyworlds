@@ -202,6 +202,9 @@ class ElementDef:
     accent: str | None = None
     part: str | None = None          # the component's part name for hide/reveal
     group: str | None = None         # a light group (exits)
+    foci: dict[str, str] = field(default_factory=dict)  # state -> a close-up focus on this element in that state
+    spot: bool = False               # an actor a line can spotlight (accent + flash) when no close-up is worth it
+    shown_in: tuple[str, ...] = ()   # the states whose drawing holds it (spine specs, from the layout)
 
 
 @dataclass
