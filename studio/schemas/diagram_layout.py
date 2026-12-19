@@ -757,18 +757,24 @@ def compile_spec(spec):
     return DiagramSpec.model_validate(raw)
 
 
-SPOT_PUSH = (1.25, 1.2, 1.15, 1.12, 1.1, 1.08, 1.06)  # a spotlight's cut-in past the resting camera: 15-25% where the
-# drawing allows it; a resting camera fits the drawing to the drawing area, so pushing further than its headroom cuts
-# an edge part, and the largest clean push is taken (often 6-12%); under 6% it would not read as a new shot
+SPOT_PUSH = (1.25, 1.2, 1.15, 1.12, 1.1)  # a spotlight's cut-in past the resting camera: the largest that holds
 SPOT_NAME_SCALE = 1.3  # the lit actor's name on a cut-in (SpineDiagram.tsx SPOT_NAME)
-SPOT_EDGE_PX = 24  # on a cut-in, what stays in the picture keeps this far inside the frame's edges (_framed)
+SPOT_EDGE_PX = 24  # on a cut-in, the lit actors (and what sits on them) keep this far inside the frame's edges
 SPOT_FROM = 0.8  # the cut-in opens this far into its push and drifts the rest of the way over the beat (TSX SPOT_FROM)
 
 
 def spot_key(ids, state: str, grow: bool = True) -> str:
     """The focus a spotlight on `ids` in `state` cuts in to (SpineDiagram.tsx spotKey): ids sorted, joined by '+';
-    `spot_` when the lit names grow SPOT_NAME_SCALE on it, `spotn_` when they keep their size (no room to grow)."""
+    `spot_` when the lit names grow SPOT_NAME_SCALE on it, `spotn_` when they keep their size (no room to grow). A
+    cut-in that fades parts carries them after the key: `|out=a,b` (gone whole), `|hush=c` (its words gone)."""
     return ("spot_" if grow else "spotn_") + "+".join(sorted(ids)) + "_" + state.lower()
+
+
+def spot_parse(name: str) -> tuple[str, list[str], list[str]]:
+    """A spot focus name -> (its spot_key, the parts faded whole, the parts whose words fade)."""
+    key, *rest = name.split("|")
+    lists = {k: [x for x in v.split(",") if x] for k, _, v in (r.partition("=") for r in rest)}
+    return key, lists.get("out", []), lists.get("hush", [])
 
 
 def _names_clear(placed: dict[str, Placed], ids, z: float) -> bool:
@@ -788,40 +794,61 @@ def _names_clear(placed: dict[str, Placed], ids, z: float) -> bool:
     return True
 
 
-def _framed(placed: dict[str, Placed], f: list[float]) -> bool:
-    """At camera `f`, what stays in the picture keeps clear of the frame: every word and icon wholly out of it, or
-    SPOT_EDGE_PX inside its edges and above the caption floor (ep02 S1: a cut-in left the scale's dial ticks on the
-    frame's top edge, whole but hugging it)."""
+def spot_kept(spec, ids) -> set[str]:
+    """What a spotlight keeps in the light (SpineDiagram.tsx onLit): the lit actors, what sits on them (`on`, through
+    any chain) and what covers them."""
+    by = {e.id: e for e in spec.elements}
+    ids = set(ids)
+
+    def on_lit(e, depth=0) -> bool:
+        if e.id in ids or ids & set(e.covers):
+            return True
+        ref = (e.on or "").split(":")[0]
+        return depth < 12 and ref in by and on_lit(by[ref], depth + 1)
+    return {e.id for e in spec.elements if on_lit(e)}
+
+
+def _whole_in(b: Box, pad: float) -> bool:
+    return b[0] >= pad and b[1] >= pad and b[2] <= 1920 - pad and b[3] <= DRAW[3] + 1 and not _band_of(b)
+
+
+def _spot_fades(placed: dict[str, Placed], kept: set[str], cams) -> tuple[set[str], set[str]] | None:
+    """Over the cut-in's cameras: None when a kept part (a lit actor, what sits on it) is not whole and SPOT_EDGE_PX
+    inside the frame; else (parts faded whole, parts whose words fade). A dimmed part's icon and lines may crop at the
+    frame, but its words are never cut: a word cut by the frame, under a band, or left in frame while its icon is cut
+    fades, and the icon with it when the icon is cut too (salad_back: no "EIPTS", no "$USPENDED")."""
+    out: set[str] = set()
+    hush: set[str] = set()
     for p in placed.values():
-        if p.faint or not p.content:
+        if p.faint:
             continue
-        for b in (to_screen(x, f) for x in p.shapes + [w.box for w in p.words]):
-            if b[2] < 0 or b[0] > 1920 or b[3] < 0 or b[1] > 1080:
+        words = [w.box for w in p.words] if _worded(p) else []
+        for f in cams:
+            sw = [to_screen(b, f) for b in words]
+            ss = [to_screen(b, f) for b in p.shapes] if p.content else []
+            if p.id in kept:
+                if any(not _whole_in(b, SPOT_EDGE_PX) for b in sw + ss):
+                    return None
                 continue
-            if b[0] < SPOT_EDGE_PX or b[1] < SPOT_EDGE_PX or b[2] > 1920 - SPOT_EDGE_PX or b[3] > DRAW[3] + 1:
-                return False
-    return True
+            seen = [b for b in sw if _seen(b)]
+            icon_cut = any(_cut(b) or (_seen(b) and _band_of(b)) for b in ss)
+            if any(_cut(b) or _band_of(b) for b in seen) or (seen and any(not _inside_frame(b) for b in ss)):
+                (out if icon_cut or not (p.shapes or p.lines) else hush).add(p.id)  # a line keeps its stroke
+    hush -= out
+    return out, hush
 
 
 def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
-    """Spotlight cut-ins in `state` (a compiled spec), {spot_key: [x, y, zoom]}, for each tuple of actor ids in
-    `id_sets`: the resting camera pushed SPOT_PUSH (the largest that stays clean) toward the lit actors, which sit whole
-    inside the drawing area with their names SPOT_NAME_SCALE larger (or, keyed spotn_, at their size where larger names
-    would crowd a neighbour); nothing cut, under a band or orphaned (camera_intruders) at the cut-in or at the frame it
-    opens on (SPOT_FROM). With no clean push (a drawing as tall as the drawing area: any push puts its top or bottom
-    under a band) a spot_ focus is the resting camera itself, so the names still grow; with neither, the actor is lit
-    as it stands."""
+    """Spotlight cut-ins in `state` (a compiled spec), {name: [x, y, zoom]}, for each tuple of actor ids in `id_sets`:
+    the resting camera pushed SPOT_PUSH (the largest that holds) toward the lit actors. The lit actors, their names
+    (SPOT_NAME_SCALE larger, or at their size under a spotn_ name when larger would crowd a neighbour) and what sits
+    on them stay whole, SPOT_EDGE_PX inside the frame, at the cut-in and at the frame it opens on (SPOT_FROM); the
+    dimmed rest may crop at the frame, its cut words faded (_spot_fades: `|out=`/`|hush=` on the name). With no push
+    that holds, a spot_ name on the resting camera itself still grows the names in place."""
     st = next((x for x in spec.states if x.name == state), None)
     if st is None:
         return {}
     rest = camera_of(spec, st)[1]
-    base = layout(spec, state)
-    clean: dict[float, list[list[float]]] = {}  # the pushes that cut nothing (whoever is lit), by zoom
-    for push in SPOT_PUSH:
-        z = rest[2] * push
-        clean[push] = [f for dx in range(-480, 481, 60) for dy in range(-270, 271, 45)
-                       for f in ([rest[0] + dx / z, rest[1] + dy / z, z],) if not camera_intruders(base, f)]
-        clean[push] = [f for f in clean[push] if _framed(base, f)]
     out: dict[str, list[float]] = {}
     for ids in id_sets:
         ids = tuple(ids)
@@ -831,28 +858,40 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
         grow = _names_clear(placed, ids, rest[2] * SPOT_PUSH[-1])
         if not grow:  # no room for larger names: the cut-in alone
             placed = layout(spec, state, probe_tags={i: tag_name(i) for i in ids})
-        tgt = _union([b for i in ids for b in placed[i].shapes + [w.box for w in placed[i].words]])
+        kept = spot_kept(spec, ids) & set(placed)
+        tgt = _union([b for i in kept for b in placed[i].shapes + [w.box for w in placed[i].words]])
         if tgt is None:
             continue
+        tc = ((tgt[0] + tgt[2]) / 2, (tgt[1] + tgt[3]) / 2)
+        found = None
         for push in SPOT_PUSH:
+            z = rest[2] * push
             best = None
-            for f in clean[push]:
-                b = to_screen(tgt, f)
-                if b[0] < DRAW[0] or b[1] < DRAW[1] or b[2] > DRAW[2] or b[3] > DRAW[3]:
-                    continue
-                off = math.hypot((b[0] + b[2]) / 2 - 960, (b[1] + b[3]) / 2 - (DRAW[1] + DRAW[3]) / 2)
-                if best is not None and off >= best[0]:
-                    continue
-                f0 = [r + SPOT_FROM * (v - r) for r, v in zip(rest, f)]
-                if any(_intrudes(placed[i], f) for i in ids) or camera_intruders(placed, f0):
-                    continue
-                best = (off, f)
+            for t in (1.0, 0.8, 0.6, 0.4, 0.2, 0.0):
+                for ox, oy in ((0, 0), (-90, 0), (90, 0), (0, -60), (0, 60)):
+                    f = [rest[0] + t * (tc[0] - rest[0]) + ox / z, rest[1] + t * (tc[1] - rest[1]) + oy / z, z]
+                    # a cut-in frames part of the resting view, never past it (no empty floor beyond the drawing)
+                    f[0] = min(max(f[0], rest[0] - 960 / rest[2] + 960 / z), rest[0] + 960 / rest[2] - 960 / z)
+                    f[1] = min(max(f[1], rest[1] - 540 / rest[2] + 540 / z), rest[1] + 540 / rest[2] - 540 / z)
+                    f0 = [r + SPOT_FROM * (v - r) for r, v in zip(rest, f)]
+                    fades = _spot_fades(placed, kept, (f0, f))
+                    if fades is None:
+                        continue
+                    b = to_screen(tgt, f)
+                    off = math.hypot((b[0] + b[2]) / 2 - 960, (b[1] + b[3]) / 2 - (DRAW[1] + DRAW[3]) / 2)
+                    score = (len(fades[0]) + 0.5 * len(fades[1]), off)
+                    if best is None or score < best[0]:
+                        best = (score, f, fades)
             if best is not None:
-                out[spot_key(ids, state, grow)] = [round(best[1][0], 1), round(best[1][1], 1), round(best[1][2], 3)]
+                found = best
                 break
-        else:
-            if grow:  # no clean push (a drawing that fills the drawing area's height): the names still grow, in place
-                out[spot_key(ids, state)] = [round(rest[0], 1), round(rest[1], 1), round(rest[2], 3)]
+        if found is not None:
+            _, f, (gone, hushed) = found
+            name = spot_key(ids, state, grow) + (f"|out={','.join(sorted(gone))}" if gone else "") + (
+                f"|hush={','.join(sorted(hushed))}" if hushed else "")
+            out[name] = [round(f[0], 1), round(f[1], 1), round(f[2], 3)]
+        elif grow:  # no push holds: the names still grow, in place
+            out[spot_key(ids, state)] = [round(rest[0], 1), round(rest[1], 1), round(rest[2], 3)]
     return out
 
 

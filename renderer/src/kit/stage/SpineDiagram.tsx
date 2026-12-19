@@ -427,11 +427,21 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   // a spotlight on the resting camera cuts in: the beat opens pushed toward the lit actors (diagram_layout.spot_foci,
   // the largest push that cuts nothing) and drifts the rest of the way in; their names grow, the rest dims
   const lights = (props.light ?? []).filter((id) => byId[id]);
-  const spotOf = (grow: boolean) => (lights.length && !build && k0 === k1 && focus1 === restOf(k1)
-    ? foci[spotKey(lights, names[k1], grow)] : undefined);
-  const spotGrow = spotOf(true);
-  const spot = spotGrow ?? spotOf(false);
+  // its focus name is the spot key, then the parts it fades: `|out=a,b` (gone whole), `|hush=c` (its words gone)
+  const spotName = (grow: boolean) => {
+    if (!lights.length || build || k0 !== k1 || focus1 !== restOf(k1)) return undefined;
+    const base = spotKey(lights, names[k1], grow);
+    return Object.keys(foci).find((k) => k.split('|')[0] === base);
+  };
+  const spotN = spotName(true) ?? spotName(false);
+  const spot = spotN ? foci[spotN] : undefined;
+  const spotGrow = !!spotN && spotN.startsWith('spot_');
   const rest1 = foci[focus1] ?? foci.all;
+  const cutIn = !!spot && spot[2] > rest1[2] * 1.01;
+  const fades = (k: string) => new Set(cutIn ? (spotN ?? '').split('|').filter((x) => x.startsWith(`${k}=`))
+    .flatMap((x) => x.slice(k.length + 1).split(',')) : []);
+  const gone = fades('out');
+  const hushed = fades('hush');
   const focus0 = props.from_focus && foci[props.from_focus] ? props.from_focus : build ? focus1 : restOf(k0);
   const [fx0, fy0, fz0] = spot ? rest1.map((r, i) => lerp(r, spot[i], SPOT_FROM)) : foci[focus0] ?? foci.all;
   const [fx1, fy1, fz1] = spot ?? rest1;
@@ -447,7 +457,8 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   // what stays in the light: the lit actors, what sits on them (a stamp, a figure) and what covers them
   const onLit = (e: El, depth = 0): boolean => lights.includes(e.id) || (e.covers ?? []).some((c) => lights.includes(c))
     || (depth < 12 && !!e.on && !!byId[e.on.split(':')[0]] && onLit(byId[e.on.split(':')[0]], depth + 1));
-  const dimOf = (e: El) => (lights.length && !onLit(e) ? 1 - (1 - SPOT_DIM) * litAll : 1);
+  // a cut-in is a new shot: dimmed from its first frame (its cropped parts are never seen at full ink)
+  const dimOf = (e: El) => (lights.length && !onLit(e) ? 1 - (1 - SPOT_DIM) * (cutIn ? 1 : litAll) : 1);
   const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit, flash, tag, C,
     abs: (t0 + frame) / fps, t0, frame, fps, beams, pos, dirIntegral,
     needle: (id) => sim.nd[id] ?? val(id, 'value'),
@@ -478,13 +489,16 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
             const mini = groupS(e.parent) < GROUP_TEXT_MIN;
             const muted = mini || spec.elements.some((o) => o.covers?.includes(e.id) && val(o.id, 'show') > 0.5);
             if (muted && (e.kind === 'label' || e.kind === 'counter' || e.kind === 'stamp')) return null;
+            // a cut-in never shows a cut word: what the frame would cut fades (diagram_layout._spot_fades)
+            if (gone.has(e.id) || (hushed.has(e.id) && (e.kind === 'label' || e.kind === 'counter' || e.kind === 'stamp'))) return null;
             const named = !mini && (e.kind === 'token' || e.kind === 'container');
             const hush = (id: string, k: string) => (named && k === 'label' ? txt(id, k) : '');
             // ... and a spotlight's name tag: a lit actor under a stamp still says who it is (salad_back S6: BANKS)
             const hushTag = (id: string) => (named ? tag(id) : '');
             return (
               <g key={e.id} transform={groupT(e.parent)} opacity={(e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1) * dimOf(e)}>
-                <Element c={muted ? {...ctx, txt: hush, tag: hushTag, muted: true} : ctx} e={e} />
+                <Element c={hushed.has(e.id) ? {...ctx, txt: () => '', tag: () => '', muted: true}
+                  : muted ? {...ctx, txt: hush, tag: hushTag, muted: true} : ctx} e={e} />
               </g>
             );
           })}
