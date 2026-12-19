@@ -12,7 +12,7 @@ import {useStage, useTheme} from '../kit/theme';
 import {alpha} from '../kit/common';
 import {mix} from '../kit/stage/tokens';
 import {RenderBeat} from '../types';
-import {CarryFlight} from './carry';
+import {CarryFlight, carryCuts} from './carry';
 import {ArrivalProvider, CarryRoleProvider, WorldSceneProvider, useMotion} from './context';
 import {IrisOrigin, irisOriginOf} from './iris';
 import {WorldBackdrop} from './WorldBackdrop';
@@ -130,8 +130,9 @@ export const MotionBeat: React.FC<{beat: RenderBeat; prev?: RenderBeat; next?: R
   const tailBeat = contiguous(prev, beat) ? prev : undefined;
   const tailMember = tailBeat ? worlds.get(tailBeat.id) : undefined;
   const sameWorld = Boolean(member && tailMember && tailMember.group === member.group);
-  const carry = beat.carry && tailBeat ? beat.carry : null;
-  let kind = sameWorld ? 'push' : beat.transition_in ?? 'hard_cut';
+  // a figure carried into a different figure is a cut (carryCuts): no cross-dissolve of two numbers
+  const carry = beat.carry && tailBeat && !carryCuts(tailBeat, beat) ? beat.carry : null;
+  let kind = sameWorld ? 'push' : carryCuts(tailBeat, beat) ? 'hard_cut' : beat.transition_in ?? 'hard_cut';
   if (!(kind in MOTION_FRAMES)) kind = 'hard_cut';
   const reveal = carry?.reveal ?? 'auto';
   if (carry && kind === 'hard_cut' && reveal === 'auto') kind = 'crossfade';

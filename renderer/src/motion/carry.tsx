@@ -12,9 +12,27 @@
 // Clones of pictures wait for their decode (delayRender), so no frame is captured half-drawn.
 import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Easing, continueRender, delayRender} from 'remotion';
-import {RenderCarry} from '../types';
+import {RenderBeat, RenderCarry} from '../types';
 
 type Box = {x: number; y: number; w: number; h: number};
+
+/** What a beat shows as its figure (a hero number's value with its prefix, suffix and unit; or its text), for
+ *  carryCuts. */
+const figureKey = (b: RenderBeat | undefined): string => {
+  const p = ((b?.graphic as {props?: Record<string, unknown>} | undefined)?.props ?? {}) as Record<string, unknown>;
+  return JSON.stringify(['prefix', 'value', 'suffix', 'unit', 'decimals', 'text'].map((k) => p[k] ?? null));
+};
+
+/** A figure carried into a DIFFERENT figure (another value or unit) is cut, never cross-dissolved: the two numbers
+ *  on top of each other read as neither (ep02 u046 "$356,000" into "38,000,000", u066 "3" into "19%": six frames
+ *  of two half-opaque numbers in one place). The same figure still carries (it reads as one thing moving).
+ *  Exported for the test. */
+export const carryCuts = (prev: RenderBeat | undefined, beat: RenderBeat): boolean => {
+  const c = beat.carry;
+  if (!c || !prev) return false;
+  const figure = /^figure\b/.test(c.source) || /^figure\b/.test(c.target);
+  return figure && figureKey(prev) !== figureKey(beat);
+};
 
 export const FLIGHT_EASE = Easing.bezier(0.55, 0, 0.2, 1);
 export const EXPAND_EASE = Easing.bezier(0.6, 0, 0.25, 1);

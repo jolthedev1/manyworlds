@@ -55,6 +55,10 @@ SAFE_X, SAFE_Y = 36, 20      # px at 1080p: brand chrome sits at 40+ px; nothing
 VEIL_AREA = 0.25             # an occluder this big (share of frame) is a veil, a vignette or a backdrop, not a mark
 PLATE_AREA = 0.25            # a plate is smaller than this; a card filling the frame is the ground
 MIN_OPACITY = 0.3            # text fading in or out is not judged
+DISSOLVE_WINDOW = 24         # frames after a cut a transition (a crossfade, a carry) may still be running
+DISSOLVE_MIN_OPACITY = 0.15  # text this faint in a dissolve is not read
+DISSOLVE_COVER = 0.3         # share of the smaller text's ink the other covers: the two read as one jumble
+DISSOLVE_BIG_PX = 60         # both this big (figures, titles): major
 TEXT_REPEAT_RATIO = 1.6       # one word at sizes this far apart in one picture is said twice, not echoed
 TEXT_REPEAT_EXEMPT = {"route_map"}   # a map's title may name the place it marks
 LABEL_RUN_GAP = 1.0          # em: two labels on one baseline closer than this read as one phrase
@@ -62,7 +66,8 @@ LABEL_RUN_DY = 0.4           # em: baselines this close are one line
 COVER_MIN = 0.10             # share of a part's box a callout may cover before the part reads as cut
 OWNER = {"text_repeat": "shots", "label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
-         "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots", "lopsided": "shots"}
+         "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots", "lopsided": "shots",
+         "text_dissolve": "renderer"}
 BALANCE_OPTICAL_Y = 0.46     # the frame's optical centre (share of its height): a picture balanced on it sits a little high
 BALANCE_OFF = 0.15           # the content's ink centroid this far from the frame's centre (share of the frame) is lopsided
 BALANCE_MARGIN = 3.0         # ... or one margin of its ink box this many times its opposite's
@@ -100,6 +105,11 @@ def sample_frames(plan: dict, *, early: float = 0.4) -> dict[int, str]:
             if e < b["duration_frames"]:
                 out.setdefault(b["start_frame"] + e, b["id"])
         out[settled_frame(b, plan["fps"])] = b["id"]
+        # a transition's middle (a crossfade, a carry): dissolve_findings; +6 is ENTRANCE's, +10 the later half
+        if (b.get("transition_in") or "hard_cut") != "hard_cut" or b.get("carry"):
+            for e in (3, 10):
+                if e < b["duration_frames"]:
+                    out.setdefault(b["start_frame"] + e, b["id"])
         # the join: the cut frame and the outgoing frame before it (cut_qc.join_findings: jumps and pops)
         if b["start_frame"] > 0:
             out.setdefault(b["start_frame"] - 1, b["id"])
@@ -210,6 +220,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
         out += text_repeat_findings(beat, geo, frame, fps=fps)
         out += label_run_findings(beat, geo, frame, fps=fps)
         out += covered_part_findings(beat, geo, frame, fps=fps)
+    out += dissolve_findings(beat, geo, frame, fps=fps)
     out += caption_findings(beat, geo, frame, fps=fps, height=height)
     out += paper_findings(beat, geo, frame, fps=fps, height=height)
     out += map_findings(beat, geo, frame, fps=fps, width=width, height=height, settled=settled)
@@ -495,6 +506,53 @@ def covered_part_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> lis
                            "move the callout off the part, or hide the part cleanly while the callout is up",
                            "major", bid, {"text": p["part"], "by": c["by"], "frame": frame,
                                           "send_back_to": OWNER["covered_part"], "cover": c["cov"]}))
+    return out
+
+
+def dissolve_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[Finding]:
+    """`text_dissolve`: in the first DISSOLVE_WINDOW frames of a beat that arrives by a transition (anything but a
+    hard cut, or a carry), two DIFFERENT texts over the same place, at least one of them part-way faded: one picture
+    cross-dissolving into the next with its words on top of each other (ep02 u046: "$356,000" under a 42% "38,000,000"
+    for six frames, neither readable). Text and its own echo (a shadow, an outline copy) is not a dissolve; neither is
+    a word inside a longer one (a counter's digits). Major when both are display size."""
+    start = beat["start_frame"]
+    if not (0 <= frame - start < DISSOLVE_WINDOW):
+        return []
+    if (beat.get("transition_in") or "hard_cut") == "hard_cut" and not beat.get("carry"):
+        return []
+    xs = [x for x in geo.get("texts") or [] if x["role"] not in ("caption", "chrome")
+          and x.get("opacity", 1) >= DISSOLVE_MIN_OPACITY and (x.get("ink") or x.get("box"))]
+    out: list[Finding] = []
+    seen = set()
+    for i, a in enumerate(xs):
+        for c in xs[i + 1:]:
+            ta, tc = _norm(a["text"]), _norm(c["text"])
+            if not ta or not tc or ta == tc or ta in tc or tc in ta:
+                continue
+            if min(a.get("opacity", 1), c.get("opacity", 1)) >= 0.95:
+                continue  # both fully drawn: text_overlap's to judge, not a dissolve
+            ka, kc = a.get("ink") or a["box"], c.get("ink") or c["box"]
+            w = min(ka[2], kc[2]) - max(ka[0], kc[0])
+            h = min(ka[3], kc[3]) - max(ka[1], kc[1])
+            if w <= 0 or h <= 0:
+                continue
+            small = min((ka[2] - ka[0]) * (ka[3] - ka[1]), (kc[2] - kc[0]) * (kc[3] - kc[1]))
+            if w * h < DISSOLVE_COVER * max(small, 1.0):
+                continue
+            key = (ta, tc)
+            if key in seen:
+                continue
+            seen.add(key)
+            big = min(a.get("px", 0), c.get("px", 0)) >= DISSOLVE_BIG_PX
+            comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+            out.append(Finding("text_dissolve", round(frame / fps, 2),
+                               f'{beat["id"]} ({comp}): "{a["text"][:30]}" ({a.get("opacity", 1):.0%}) and '
+                               f'"{c["text"][:30]}" ({c.get("opacity", 1):.0%}) dissolve over each other '
+                               f"{frame - start} frames after the cut",
+                               "cut (or roll one figure into the other): never cross-dissolve two different texts "
+                               "in one place", "major" if big else "minor", beat["id"],
+                               {"text": a["text"][:80], "by": c["text"][:80], "frame": frame,
+                                "send_back_to": OWNER["text_dissolve"]}))
     return out
 
 
