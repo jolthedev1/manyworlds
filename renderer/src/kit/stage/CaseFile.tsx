@@ -84,7 +84,7 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
     return {text: words[0] ?? '', size: Math.max(14, Math.min(20, (room / Math.max(1, labelW(words[0] ?? '', 100))) * 100))};
   };
 
-  // the card: the claim fitted to the room between the tabs and the caption band (60px -> 38px, at most 5 lines)
+  // the card: the claim fitted to the room between the tabs and the caption band (72px -> 38px)
   const cardX = 230;
   const cardW = 1460;
   // the desk world's seeded stamp sits in the top right corner down to y~220: the tabs start below it
@@ -92,16 +92,19 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
   const room = 1080 - (captionSafe ? 200 : 80) - 20 - (top + tabH + 30);
   const claim = str(props.claim).trim();
   const need = (sz: number, k: number) => 150 + k * sz * 1.3 + 100;
-  let size = 60;
+  // a short claim is set larger (up to 72px on at most two lines), so the card holds the frame instead of floating
+  let size = 72;
   let lines = wrap(claim, st.serif, size, cardW - 160);
-  while ((lines.length > 4 || need(size, lines.length) > room) && size > 38) {
+  while ((lines.length > (size > 60 ? 2 : 4) || need(size, lines.length) > room) && size > 38) {
     size -= 2;
     lines = wrap(claim, st.serif, size, cardW - 160);
   }
   const cardH = Math.min(room, need(size, lines.length));
-  // the tabs and the card sit as one group, centred in the frame above the caption band
+  // the tabs and the card sit as one group centred on the frame's optical centre (a little above the middle), never
+  // into the stamp corner above `top` nor into the caption band: no half frame of empty paper above a short card
   const groupH = tabH + 30 + cardH;
-  const tabY = Math.max(top, Math.round(top + (room + tabH + 30 - groupH) / 2 - 20));
+  const bottomY = 1080 - (captionSafe ? 200 : 80) - 20;
+  const tabY = Math.round(Math.max(top, Math.min(bottomY - groupH, 520 - groupH / 2)));
   const cardTop = tabY + tabH + 30;
   // the card's header: the full source name, fitted to the room left of the standing tag (30px -> 20px), never clipped
   const head = files[active]?.source ?? '';

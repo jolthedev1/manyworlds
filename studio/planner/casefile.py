@@ -5,8 +5,8 @@
 |-----------------------------------------------------------|--------------------------------------------------------|
 | rests on a fact (a directed script ties each sentence to  | the sources cited so far as tabs (first-cited order),  |
 | its facts) whose claim the narration has not run ahead of | this line's source pulled forward as an index card:    |
-|                                                           | its name, its standing (court record / press / later   |
-|                                                           | summary) and the story's verified fact from it         |
+|                                                           | its name, its standing (court record / press) and the  |
+|                                                           | story's verified fact from it                          |
 
 The card carries the fact sheet's own claim (what the fact gate checked against that source), with the reporting
 lead-in cut ("The New Yorker reported that ..." -> the source is on the card). It is never a quotation and never a
@@ -74,14 +74,68 @@ def tab_name(name: str, limit: int = 20) -> str:
     return s.strip(" ,;:-")
 
 
+# what may stand on screen as a record: primary documents and the press under a real title. A tertiary source (an
+# encyclopedia, a web summary) or a part of something with no title of its own ("Chapter 4: In the Courtroom" from a
+# firm's history site) is never shown as a source of record; a line resting only on one gets no case file.
+RECORD_STATUS = {"PRIMARY", "PRESS"}
+_TERTIARY = re.compile(r"wikipedia|wikiwand|britannica|investopedia|encyclopedia|fandom\.com|\.wiki\b|\bwiki\b|"
+                       r"\bsummary\b|\bsummaries\b|\boverview\b", re.I)
+_PART = re.compile(r"^(?:chapter|part|section|episode|appendix)\s+[\w.]+\b", re.I)
+# a publication known by its site: (card name, tab name)
+PUBLISHERS = {
+    "nytimes.com": ("The New York Times", "NY Times"), "newyorker.com": ("The New Yorker", "New Yorker"),
+    "wsj.com": ("The Wall Street Journal", "WSJ"), "washingtonpost.com": ("The Washington Post", "Wash. Post"),
+    "latimes.com": ("Los Angeles Times", "LA Times"), "time.com": ("Time", "Time"), "ft.com": ("Financial Times", "FT"),
+    "bloomberg.com": ("Bloomberg", "Bloomberg"), "reuters.com": ("Reuters", "Reuters"), "apnews.com": ("AP", "AP"),
+    "theatlantic.com": ("The Atlantic", "Atlantic"), "economist.com": ("The Economist", "Economist"),
+}
+_MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def _publisher(url: str) -> tuple[str, str] | None:
+    m = re.match(r"^https?://(?:www\.)?([^/]+)", url or "")
+    if not m:
+        return None
+    host = m.group(1).lower()
+    return next((v for k, v in PUBLISHERS.items() if host == k or host.endswith("." + k)), None)
+
+
+def _url_date(f: Fact) -> tuple[int, int, int] | None:
+    m = re.search(r"/(1[6-9]\d{2}|20\d{2})/(\d{2})/(\d{2})/", f.source or "") or \
+        re.search(r"\b(1[6-9]\d{2}|20\d{2})-(\d{2})-(\d{2})\b", f.source_key or "")
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def record_source(f: Fact) -> tuple[str, str, str] | None:
+    """(card name, tab name, tab date) of a fact's source when it may stand on screen as a record, else None.
+    A newspaper or magazine by its name and date ('The New York Times, Jan 6, 1964' / 'NY Times' / 'Jan 1964'), a
+    court case by its caption and year ('Seligson v. New York Produce Exchange' / 'Seligson case' / '1974'), a book
+    or report by its title."""
+    if (f.status or "").upper() not in RECORD_STATUS:
+        return None
+    if _TERTIARY.search(f.source or "") or _TERTIARY.search(f.source_key or ""):
+        return None
+    pub = _publisher(f.source)
+    if pub:
+        d = _url_date(f)
+        if d:
+            y, mo, day = d
+            return f"{pub[0]}, {_MON3[mo - 1]} {day}, {y}", pub[1], f"{_MON3[mo - 1]} {y}"
+        y = _year(f.source_key) or _year(f.source)
+        return (f"{pub[0]}, {y}" if y else pub[0]), pub[1], y
+    name = source_name(f)
+    if not name or _PART.match(name) or _TERTIARY.search(name) or len(name.split()) < 2:
+        return None
+    y = _year(f.source_key or "") or _year(f.source or "")
+    return (f"{name}, {y}" if y and y not in name else name), tab_name(name), y
+
+
 def standing(f: Fact, name: str) -> str:
     st = (f.status or "").upper()
     if st == "PRIMARY":
         return "COURT RECORD" if re.search(r"\bv\.\s|\bIn re\b|Court|F\. Supp", name, re.I) else "PRIMARY SOURCE"
     if st == "PRESS":
         return "PRESS"
-    if st == "SECONDARY":
-        return "LATER SUMMARY"
     return ""
 
 
@@ -133,18 +187,16 @@ def _case_for(inp: Inputs, units: list[Unit], u: Unit) -> list:
     if not u.facts:
         return []
     by_id = {f.id: f for f in inp.facts}
-    # the drawer: the sources the film has cited up to this line, in first-cited order
+    # the drawer: the record sources the film has cited up to this line, in first-cited order
     order: list[str] = []
-    years: dict[str, str] = {}
+    tabs: dict[str, tuple[str, str]] = {}
     for v in units[:u.idx + 1]:
         for fid in v.facts:
             f = by_id.get(fid)
-            if f is None:
-                continue
-            name = source_name(f)
-            if name and name not in order:
-                order.append(name)
-                years[name] = _year(f.source_key or "") or _year(f.source or "")
+            rec = record_source(f) if f is not None else None
+            if rec and rec[0] not in order:
+                order.append(rec[0])
+                tabs[rec[0]] = (rec[1], rec[2])
     said = {norm(w)[:5] for w, _, _ in inp.words[u.i0:u.i1] if norm(w) not in STOP and norm(w) not in VAGUE
             and len(norm(w)) > 3}
     out = []
@@ -152,17 +204,18 @@ def _case_for(inp: Inputs, units: list[Unit], u: Unit) -> list:
         f = by_id.get(fid)
         if f is None:
             continue
-        name = source_name(f)
+        rec = record_source(f)
         claim = claim_text(f)
-        if not name or not claim or spoils_figure(inp, u, claim):
+        if not rec or not claim or spoils_figure(inp, u, claim):
             continue
+        name = rec[0]
         share = len({norm(w)[:5] for w in re.findall(r"[A-Za-z][\w'-]+", claim)} & said)
         if share < 2:          # one shared word ('Exchange') is a coincidence, not the line resting on the claim
             continue
         k = order.index(name)
         lo = max(0, min(k - 2, len(order) - 5))
         files = order[lo:lo + 5]      # the drawer in first-cited order, a window of five around this source
-        props = {"files": [{"source": n, "tab": tab_name(n), **({"year": years[n]} if years.get(n) else {})}
+        props = {"files": [{"source": n, "tab": tabs[n][0], **({"year": tabs[n][1]} if tabs[n][1] else {})}
                            for n in files],
                  "active": files.index(name), "claim": claim}
         tag = standing(f, name)
@@ -175,4 +228,4 @@ def _case_for(inp: Inputs, units: list[Unit], u: Unit) -> list:
     return out[:1]
 
 
-__all__ = ["case_file_candidates", "claim_text", "source_name", "tab_name"]
+__all__ = ["case_file_candidates", "claim_text", "record_source", "source_name", "tab_name"]

@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from studio.planner.casefile import claim_text, source_name, tab_name
+from studio.planner.casefile import _case_for, claim_text, record_source, source_name, tab_name
 from studio.planner.inserts import STAMPS
 from studio.planner.intent import (_label_from, _spoken_date, _spoken_years, date_text, evidence_near,
                                    figure_highlight, parse_date_text)
@@ -198,3 +198,57 @@ def test_case_file_props():
                   claim="Ira Haupt & Co. was suspended.", standing="PRESS")
     with pytest.raises(ValidationError):
         CaseFileProps(files=[{"source": "New York Times"}], active=3, claim="Ira Haupt & Co. was suspended.")
+
+
+# ------------------------------------------------------------------------------------------------ the record only
+
+def _src(key: str, url: str, status: str, claim: str = "Ira Haupt & Co. was suspended by the exchange.") -> Fact:
+    return Fact(id="F9", para="P01", claim=claim, status=status, source=url, source_key=key)
+
+
+def test_tertiary_sources_never_stand_as_a_record():
+    assert record_source(_src("Wikipedia summary", "https://en.wikipedia.org/wiki/Salad_oil_scandal", "SECONDARY")) is None
+    # even when marked press, an encyclopedia is not a record
+    assert record_source(_src("Salad oil scandal", "https://en.wikipedia.org/wiki/Salad_oil_scandal", "PRESS")) is None
+    assert record_source(_src("Britannica overview", "https://www.britannica.com/x", "PRESS")) is None
+
+
+def test_a_chapter_without_its_book_is_not_a_source_name():
+    assert record_source(_src("Chapter 4: In the Courtroom", "https://history.example.com/chapter-4", "PRIMARY")) is None
+    assert record_source(_src("Chapter 4: In the Courtroom", "https://history.example.com/chapter-4", "SECONDARY")) is None
+
+
+def test_a_newspaper_is_named_with_its_date():
+    rec = record_source(_src("The Vanishing Salad Oil: A $100 Million Mystery",
+                             "https://www.nytimes.com/1964/01/06/archives/the-vanishing-salad-oil.html", "PRESS"))
+    assert rec == ("The New York Times, Jan 6, 1964", "NY Times", "Jan 1964")
+    rec = record_source(_src("The New Yorker, 1964-11-14", "https://www.newyorker.com/magazine/1964/11/14/x", "PRESS"))
+    assert rec == ("The New Yorker, Nov 14, 1964", "New Yorker", "Nov 1964")
+
+
+def test_a_court_case_is_named_by_caption_and_year():
+    rec = record_source(_src("Seligson v. New York Produce Exchange, 378 F. Supp. 1076 (S.D.N.Y. 1974) :: Justia",
+                             "https://law.justia.com/cases/x", "PRIMARY"))
+    assert rec == ("Seligson v. New York Produce Exchange, 1974", "Seligson case", "1974")
+
+
+def _case_inputs(fact: Fact):
+    text = "Ira Haupt was suspended by the exchange that week"
+    words = _words(text)
+    inp = SimpleNamespace(facts=[fact], words=words)
+    u = SimpleNamespace(id="u001", idx=0, facts=[fact.id], i0=0, i1=len(words), start=0.0, end=4.0, chapter=0)
+    return inp, [u], u
+
+
+def test_a_line_resting_only_on_a_tertiary_source_gets_no_case_file():
+    inp, units, u = _case_inputs(_src("Wikipedia summary", "https://en.wikipedia.org/wiki/x", "SECONDARY"))
+    assert _case_for(inp, units, u) == []
+
+
+def test_a_line_resting_on_the_press_gets_a_case_file_with_record_tabs_only():
+    inp, units, u = _case_inputs(_src("The Vanishing Salad Oil", "https://www.nytimes.com/1964/01/06/a.html", "PRESS"))
+    (c,) = _case_for(inp, units, u)
+    CaseFileProps(**c.props)
+    assert c.props["files"][c.props["active"]]["source"] == "The New York Times, Jan 6, 1964"
+    assert c.props["standing"] == "PRESS"
+    assert not any("wiki" in f["source"].lower() for f in c.props["files"])
