@@ -184,8 +184,9 @@ export const simplify = (pts: LonLat[], tol: number): LonLat[] => {
 
 export type Piece = {d: string; x0: number; y0: number; x1: number; y1: number};
 
-/** One SVG path piece per polyline, with its plane bbox (for per-frame viewport culling). */
-export const pieces = (lines: XY[][], close: boolean): Piece[] =>
+/** One SVG path piece per polyline, with its plane bbox (for per-frame viewport culling). `dp`: decimals kept (a
+ * close frame needs more: at 2 a plane unit of 0.01 is ~2 px on a 550 km frame). */
+export const pieces = (lines: XY[][], close: boolean, dp = 2): Piece[] =>
   lines
     .filter((ln) => ln.length > 1)
     .map((ln) => {
@@ -196,7 +197,7 @@ export const pieces = (lines: XY[][], close: boolean): Piece[] =>
         if (y < y0) y0 = y;
         if (y > y1) y1 = y;
       }
-      return {d: svgPath([ln], close), x0, y0, x1, y1};
+      return {d: svgPath([ln], close, dp), x0, y0, x1, y1};
     });
 
 /** Concatenated path data of the pieces that touch a plane-space box. */
@@ -206,10 +207,10 @@ export const visiblePath = (ps: Piece[], b: {x0: number; y0: number; x1: number;
   return d;
 };
 
-const fmt = (v: number) => (Math.round(v * 100) / 100).toString();
-
-/** SVG path data for plane polylines; `close` for rings. */
-export const svgPath = (lines: XY[][], close: boolean): string => {
+/** SVG path data for plane polylines; `close` for rings; `dp` decimals. */
+export const svgPath = (lines: XY[][], close: boolean, dp = 2): string => {
+  const m = Math.pow(10, dp);
+  const fmt = (v: number) => (Math.round(v * m) / m).toString();
   let d = '';
   for (const ln of lines) {
     if (ln.length < 2) continue;
@@ -347,4 +348,24 @@ export const VIEW_PRESETS: Record<string, [number, number, number, number]> = {
   middle_east: [25, 12, 63, 42],
   africa: [-20, -36, 53, 38],
   oceania: [110, -48, 180, -8],
+};
+
+/** The lon/lat a plane point stands for (Newton steps from `guess` on the forward projection; good to well under a
+ * metre within a frame of the guess). */
+export const invert = (proj: Projection, [tx, ty]: XY, guess: LonLat): LonLat => {
+  let [lon, lat] = guess;
+  const h = 1e-3;
+  for (let it = 0; it < 12; it++) {
+    const [x, y] = proj.project([lon, lat]);
+    const ex = x - tx, ey = y - ty;
+    if (Math.hypot(ex, ey) < 1e-9) break;
+    const [xl, yl] = proj.project([lon + h, lat]);
+    const [xp, yp] = proj.project([lon, lat + h]);
+    const a = (xl - x) / h, b = (xp - x) / h, c = (yl - y) / h, d = (yp - y) / h;
+    const det = a * d - b * c;
+    if (!Number.isFinite(det) || Math.abs(det) < 1e-12) break;
+    lon -= (d * ex - b * ey) / det;
+    lat = Math.max(-85, Math.min(85, lat - (a * ey - c * ex) / det));
+  }
+  return [lon, lat];
 };

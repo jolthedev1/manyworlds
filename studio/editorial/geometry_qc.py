@@ -224,8 +224,9 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
                     "opaque plate", by=o["name"], glyphs=h["chars"])
         # painted ON: a plate, a line, another text
         backs = [b for b in geo.get("backs") or [] if b["text"] == x["id"]]
+        # a map's terrain (land, coast; data-qc="terrain") is the ground its labels sit on, not a plate or a line
         plates = [b for b in backs if b["on"] >= 0 and occ[b["on"]]["kind"] in ("fill", "box", "media")
-                  and occ[b["on"]].get("area", 1) < PLATE_AREA]
+                  and occ[b["on"]].get("area", 1) < PLATE_AREA and occ[b["on"]].get("role") != "terrain"]
         plate = max(plates, key=lambda b: len(b.get("strong", b["idx"])), default=None)
         if plate and len(plate.get("strong", plate["idx"])) >= 0.5 * n:
             pel = occ[plate["on"]].get("el")
@@ -244,7 +245,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
             if b["on"] < 0:
                 continue
             o = occ[b["on"]]
-            if o.get("area", 0) >= VEIL_AREA or o.get("el") == pel or o.get("role") == "dressing":
+            if o.get("area", 0) >= VEIL_AREA or o.get("el") == pel or o.get("role") in ("dressing", "terrain"):
                 continue
             if o["kind"] == "stroke" and b.get("strong"):
                 add("text_crossed", "major", text, f'has a line ({o["name"]}, {o.get("sw") or "?"}px'

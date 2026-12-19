@@ -4,6 +4,7 @@ import {Grain, SourceNote, Vignette, alpha, num, partialPolyline, str, toneColor
 import {ChartHeader} from './Header';
 import {useGeoData, GeoBundle} from './geo/data';
 import {MapCanvas, MapLayer} from './geo/MapCanvas';
+import {Box4, DETAIL_KM, clipRing, densify, shoreRuns, simplifyCellRing, useDetail} from './geo/detail';
 import {
   Camera,
   LonLat,
@@ -21,6 +22,7 @@ import {
   gcDistance,
   greatCircle,
   interpolateCamera,
+  invert,
   makeProjection,
   Piece,
   pieces,
@@ -79,10 +81,15 @@ export type GeoRouteMapProps = {
   source?: string;
 };
 
-/** Douglas-Peucker tolerances (degrees) of the level-of-detail ladder; 0 = as bundled (0.02). */
+/** Douglas-Peucker tolerances (degrees) of the 1:50m level-of-detail ladder; 0 = as bundled (0.02). The coarse rungs
+ * stand in for 1:110m on continental and world frames. Frames under DETAIL_KM draw the 1:10m tiles instead. */
 const LOD_TOL = [0, 0.05, 0.12, 0.3];
+/** The most a simplified line may stray, in screen px: a frame draws the coarsest rung (or, at 1:10m, the
+ * Douglas-Peucker tolerance) that keeps it. */
+export const MAP_TOL_PX = 0.5;
 
-export const DEFAULT_MAP_SOURCE = 'Map data: Natural Earth · Airports: OurAirports';
+/** Natural Earth and OurAirports are both public domain: the credit is courtesy, not a licence term. */
+export const DEFAULT_MAP_SOURCE = 'Map data: Natural Earth (public domain) · Airports: OurAirports';
 
 // ---------------------------------------------------------------- small helpers
 
@@ -137,8 +144,8 @@ type Placement = {side: 'right' | 'left' | 'top' | 'bottom' | 'tr' | 'br' | 'tl'
 
 // ---------------------------------------------------------------- framing the places
 
-/** The closest the base map frames (Natural Earth 1:50m, simplified to 0.02 deg): about 5 degrees of arc across the frame
- * keeps its coast honest. A locator never frames wider than its places need (a plan's `view` zoom 7 put New York as
+/** The closest the map frames: about 5 degrees of arc (~550 km) across, where the 1:10m coast is still finer than a
+ * pixel needs and a place keeps its region around it. A locator never frames wider than its places need (a plan's `view` zoom 7 put New York as
  * one dot in the whole Northeast, salad_back u015/u057); places closer than the base map can part go in a lens. */
 export const MAP_MIN_SPAN_DEG = 5;
 /** Marked places closer than this on the map (px at 1080) are drawn again, apart, in a lens. */
@@ -165,7 +172,11 @@ export const niceKm = (km: number): number => {
 
 /** Places laid in a lens panel (px): an equirectangular local plot (cos-lat corrected), fitted with padding, and the
  * km one panel px stands for. */
-export const lensLayout = (lls: LonLat[], panel: Box, pad = 0.22): {pts: XY[]; kmPerPx: number} => {
+export const lensLayout = (
+  lls: LonLat[],
+  panel: Box,
+  pad = 0.22,
+): {pts: XY[]; kmPerPx: number; at: (ll: LonLat) => XY; box: Box4; pxPerDeg: number} => {
   const lat0 = lls.reduce((s, l) => s + l[1], 0) / lls.length;
   const c = Math.cos((lat0 * Math.PI) / 180);
   const xy = lls.map(([lon, lat]) => [lon * c, -lat] as XY);
@@ -174,7 +185,10 @@ export const lensLayout = (lls: LonLat[], panel: Box, pad = 0.22): {pts: XY[]; k
   const bw = Math.max(1e-6, Math.max(...xs) - Math.min(...xs)), bh = Math.max(1e-6, Math.max(...ys) - Math.min(...ys));
   const k = Math.min((w * (1 - 2 * pad)) / bw, (h * (1 - 2 * pad)) / bh);
   const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
-  return {pts: xy.map(([x, y]) => [panel.x0 + w / 2 + (x - cx) * k, panel.y0 + h / 2 + (y - cy) * k] as XY), kmPerPx: 111.32 / k};
+  const at = ([lon, lat]: LonLat): XY => [panel.x0 + w / 2 + (lon * c - cx) * k, panel.y0 + h / 2 + (-lat - cy) * k];
+  // the panel's lon/lat extent (its coast is cut to this, a little wider so the cut stays outside the clip)
+  const box: Box4 = [(cx - (w * 0.55) / k) / c, -cy - (h * 0.55) / k, (cx + (w * 0.55) / k) / c, -cy + (h * 0.55) / k];
+  return {pts: lls.map(at), kmPerPx: 111.32 / k, at, box, pxPerDeg: k};
 };
 
 // ---------------------------------------------------------------- component
@@ -302,6 +316,7 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
             .filter((r) => !close || i === 0 || areaDeg(r) >= Math.max(minArea, tol * tol * 4))
             .flatMap((r) => projectPath(proj, tol ? simplify(r, tol) : r)),
           close,
+          3,
         ),
       );
     const rings = (list: number[][], close: boolean) => lodOf(list.map((r) => decodeRing(r, q)), close);
@@ -694,11 +709,77 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
     const m = 18 * u;
     const src: Box = {x0: Math.min(...xs) - m, y0: Math.min(...ys) - m, x1: Math.max(...xs) + m, y1: Math.max(...ys) + m};
     const km = niceKm(lay.kmPerPx * PW * 0.22);
-    return {nodes: g, pts: lay.pts, panel, src, km, barPx: km / lay.kmPerPx, cx: (panel.x0 + panel.x1) / 2, cy: (panel.y0 + panel.y1) / 2};
+    return {nodes: g, pts: lay.pts, panel, src, km, barPx: km / lay.kmPerPx, cx: (panel.x0 + panel.x1) / 2, cy: (panel.y0 + panel.y1) / 2, at: lay.at, box: lay.box, pxPerDeg: lay.pxPerDeg};
   }, [placeKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const lensIn = interpolate(frame, [intro + 8, intro + 22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: drawEase});
   // the frame's span (km) for the geometry probe's map-scale check
   const spanKm = Math.round(camA.s * local.kmPerPlane);
+
+  // ------------------------------------------------ 1:10m: a close frame's coast, and the lens's harbour
+  // A frame under DETAIL_KM across (a held view: a camera move keeps the 1:50m ladder) draws Natural Earth 1:10m,
+  // Douglas-Peucker simplified to MAP_TOL_PX at its own scale; 1:50m at 0.02 deg strays 2+ px there.
+  const useTen = !camB && spanKm < DETAIL_KM && nodes.length > 0;
+  const frameBox: Box4 | null = useMemo(() => {
+    if (!useTen) return null;
+    const [lon, lat] = invert(proj, [camA.cx, camA.cy], mid);
+    const half = (spanKm / 2) * 1.3; // the settle-in and the water-lining margin
+    const dLat = half / 111.2, dLon = half / (111.2 * Math.max(0.15, Math.cos((lat * Math.PI) / 180)));
+    return [lon - dLon, lat - dLat * 0.8, lon + dLon, lat + dLat * 0.8];
+  }, [useTen, proj, camA.cx, camA.cy, spanKm]); // eslint-disable-line react-hooks/exhaustive-deps
+  const detail = useDetail([...(frameBox ? [frameBox] : []), ...(lens ? [lens.box] : [])]);
+  const pxPerDegA = cameraTransform(camA, rect).k * local.perDeg;
+  const ten = useMemo(() => {
+    if (!detail || !frameBox) return null;
+    const tol = MAP_TOL_PX / pxPerDegA;
+    const hit = (r: LonLat[]) => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [x, y] of r) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+      return x1 >= frameBox[0] && x0 <= frameBox[2] && y1 >= frameBox[1] && y0 <= frameBox[3] ? Math.hypot(x1 - x0, y1 - y0) : -1;
+    };
+    const lay = (list: LonLat[][], close: boolean, t = tol, minDiag = 0) =>
+      pieces(list.filter((r) => hit(r) >= minDiag).flatMap((r) => projectPath(proj, simplify(r, t))), close, 4);
+    // fills keep their cell-border vertices (simplified across a cut, neighbouring tiles part along the seam), and
+    // their long cut edges follow the projection's curve
+    const fill = (list: Array<{ring: LonLat[]; cell: Box4}>) =>
+      pieces(list.filter((c) => hit(c.ring) >= 0).flatMap((c) => projectPath(proj, densify(simplifyCellRing(c.ring, c.cell, tol, 1e-4), 0.05))), true, 4);
+    return {
+      land: fill(detail.land),
+      coast: lay(detail.coast, false),
+      lakes: fill(detail.lakes),
+      shores: lay(detail.shores, false),
+      borders: lay(detail.borders, false),
+      admin1: lay(detail.admin1, false),
+      // the water lining follows the long coast only, smoothed (round every islet it would make bullseyes)
+      lining: lay(detail.coast, false, 4 / pxPerDegA, 80 / pxPerDegA),
+    };
+  }, [detail, frameBox, proj, pxPerDegA]);
+  // the lens's own coast, cut to the panel and laid at the panel's scale
+  const lensGeo = useMemo(() => {
+    if (!lens || !detail) return null;
+    const tol = MAP_TOL_PX / lens.pxPerDeg;
+    const d = (pts: LonLat[], close: boolean) => {
+      const xy = simplify(pts, tol).map(lens.at);
+      if (xy.length < 2) return '';
+      return `M${xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L')}${close ? 'Z' : ''}`;
+    };
+    const cut = (list: Array<{ring: LonLat[]; cell: Box4}>) =>
+      list
+        .map((c) => ({ring: clipRing(c.ring, lens.box), cell: c.cell}))
+        .filter((c) => c.ring.length > 2);
+    const land = cut(detail.land), lakes = cut(detail.lakes);
+    return {
+      land: land.map((c) => d(c.ring, true)).join(''),
+      // the coast: the cut rings' edges, less those on a tile's border (the lens box's own edges fall outside the clip)
+      coast: land.flatMap((c) => shoreRuns(c.ring, c.cell, 1e-4).map((r) => d(r, false))).join(''),
+      lakes: lakes.map((c) => d(c.ring, true)).join(''),
+      shores: lakes.flatMap((c) => shoreRuns(c.ring, c.cell, 1e-4).map((r) => d(r, false))).join(''),
+    };
+  }, [lens, detail]);
 
   // ------------------------------------------------ render
   // per-frame viewport culling: only rings that touch the frame (plus the water-lining margin)
@@ -707,14 +788,16 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
   const pxPerDeg = (T.k * WORLD * Math.PI) / 180;
   let lod = 0;
   LOD_TOL.forEach((tol, i) => {
-    if (tol * pxPerDeg <= 0.9) lod = i;
+    if (tol * pxPerDeg <= MAP_TOL_PX) lod = i;
   });
   const at = (levels: Piece[][]) => visiblePath(levels[Math.min(lod, levels.length - 1)], vb);
-  const land = at(base.land);
-  const landMajor = at(base.landMajor);
-  const lakes = at(base.lakes);
-  const borders = at(base.borders);
-  const admin1 = at(base.admin1);
+  const land = ten ? visiblePath(ten.land, vb) : at(base.land);
+  const coast = ten ? visiblePath(ten.coast, vb) : land;
+  const landMajor = ten ? visiblePath(ten.lining, vb) : at(base.landMajor);
+  const lakes = ten ? visiblePath(ten.lakes, vb) : at(base.lakes);
+  const shores = ten ? visiblePath(ten.shores, vb) : lakes;
+  const borders = ten ? visiblePath(ten.borders, vb) : at(base.borders);
+  const admin1 = ten ? visiblePath(ten.admin1, vb) : at(base.admin1);
   const graticule = at(base.graticule);
   const mapLayers: MapLayer[] = [
     // sea
@@ -726,12 +809,16 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
       {d: landMajor, stroke: alpha(ink, 0.2 - ring * 0.045), width: 2 * ring * waterGap + 0.8 * u, clip: true},
       {d: landMajor, stroke: ocean, width: 2 * ring * waterGap - 0.8 * u, clip: true},
     ]),
-    {d: land, fill: transparent ? alpha(landFill, 0.9) : landFill, fillRule: 'evenodd' as CanvasFillRule, clip: true},
+    // 1:10m land comes in 10-degree tiles: a hairline of land colour closes the antialiased seams where tiles meet
+    // (the graticule showed through along 40N); the coast stroke covers it at the shore
+    {d: land, fill: transparent ? alpha(landFill, 0.9) : landFill, fillRule: 'evenodd' as CanvasFillRule, clip: true,
+      ...(ten && !transparent ? {stroke: landFill, width: 1.2 * u} : {})},
     ...tintPaths.map((t) => ({d: visiblePath(t.d, vb), fill: alpha(toneColor(palette, t.tone, palette.accent_2), 0.38 * tintIn), fillRule: 'evenodd' as CanvasFillRule, clip: true})),
-    {d: lakes, fill: transparent ? undefined : ocean, stroke: alpha(ink, 0.55), width: 0.8 * u * L, clip: true},
+    {d: lakes, fill: transparent ? undefined : ocean, clip: true},
+    {d: shores, stroke: alpha(ink, 0.55), width: 0.8 * u * L, clip: true},
     {d: admin1, stroke: alpha(ink, 0.2), width: 0.8 * u, clip: true},
     {d: borders, stroke: alpha(ink, 0.42), width: 0.95 * u, dash: [5 * u, 3 * u], clip: true},
-    {d: land, stroke: alpha(ink, 0.82), width: coastW, clip: true},
+    {d: coast, stroke: alpha(ink, 0.82), width: coastW, clip: true},
     ...(base.outline ? [{d: base.outline, stroke: alpha(ink, 0.7), width: 1.4 * u}] : []),
   ];
 
@@ -747,7 +834,7 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
   };
 
   return (
-    <AbsoluteFill data-map={JSON.stringify({span_km: spanKm, lens: Boolean(lens)})} style={{backgroundColor: transparent ? undefined : ground, overflow: 'hidden'}}>
+    <AbsoluteFill data-map={JSON.stringify({span_km: spanKm, lens: Boolean(lens), coast: ten ? '10m' : '50m', lens_coast: Boolean(lensGeo?.coast)})} style={{backgroundColor: transparent ? undefined : ground, overflow: 'hidden'}}>
       <MapCanvas width={width} height={height} k={T.k} ox={T.ox} oy={T.oy} outline={base.outline} opacity={mapIn} layers={mapLayers} />
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{position: 'absolute', inset: 0}} shapeRendering="geometricPrecision">
         {/* routes */}
@@ -884,8 +971,16 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
               return [a, b].map((l, i) => <line key={i} x1={l[0][0]} y1={l[0][1]} x2={l[1][0]} y2={l[1][1]} stroke={alpha(ink, 0.55)} strokeWidth={1.2 * u} />);
             })()}
             <rect x={lens.panel.x0} y={lens.panel.y0} width={lens.panel.x1 - lens.panel.x0} height={lens.panel.y1 - lens.panel.y0}
-              fill={landFill} stroke={ink} strokeWidth={1.8 * u} />
+              fill={lensGeo ? ocean : landFill} stroke={ink} strokeWidth={1.8 * u} />
             <g clipPath="url(#maplens)">
+              {lensGeo ? (
+                <g data-qc="terrain">
+                  <path d={lensGeo.land} fill={landFill} fillRule="evenodd" />
+                  <path d={lensGeo.lakes} fill={ocean} />
+                  <path d={lensGeo.coast} fill="none" stroke={alpha(ink, 0.82)} strokeWidth={coastW} strokeLinejoin="round" />
+                  <path d={lensGeo.shores} fill="none" stroke={alpha(ink, 0.55)} strokeWidth={0.8 * u * L} strokeLinejoin="round" />
+                </g>
+              ) : null}
               {Array.from({length: 9}).map((_, i) => {
                 const x = lens.panel.x0 + ((i + 1) * (lens.panel.x1 - lens.panel.x0)) / 10;
                 return <line key={`gx${i}`} x1={x} x2={x} y1={lens.panel.y0} y2={lens.panel.y1} stroke={alpha(ink, 0.07)} strokeWidth={1 * u} />;
@@ -907,7 +1002,7 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
                     <circle cx={x} cy={y} r={7.5 * u} fill={ink} />
                     <circle cx={x} cy={y} r={3.2 * u} fill={palette.accent} />
                     <text x={x} y={above ? y - 20 * u : y + 38 * u} textAnchor="middle" fontFamily={labelFont} fontWeight={600} fontSize={hubSize}
-                      letterSpacing="0.06em" fill={ink} stroke={landFill} strokeWidth={5 * u} paintOrder="stroke">
+                      letterSpacing="0.06em" fill={ink} stroke={halo} strokeWidth={5 * u} paintOrder="stroke">
                       {n.name.toUpperCase()}
                     </text>
                   </g>
