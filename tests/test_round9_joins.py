@@ -69,6 +69,23 @@ def test_a_small_reframe_of_the_same_picture_is_a_jump():
     assert not join_findings(_plan(), {"frames": {"99": texts(U047_LAST), "100": texts(U047_LAST)}})
 
 
+# salad u022 > u023 (round 10) as the probe measured them: identical cameras; HAUPT is lit (1.3x) on the outgoing
+# side and at rest on the incoming one, SUSPENDED does not move
+U022_LAST = {"HAUPT": [748.6, 665.6, 1029, 720.6], "SUSPENDED": [641.2, 425.4, 1137.1, 551]}
+U023_FIRST = {"HAUPT": [781.3, 664.5, 997.2, 707.9], "SUSPENDED": [641.2, 425.4, 1137.1, 551]}
+
+
+def test_a_label_changing_size_on_its_own_is_not_a_zoom():
+    """The median of two height ratios (1.00, 0.79) read as a 0.89x jump on identical cameras. The zoom is the one
+    the most labels agree on (JUMP_RATIO_TOL): a lone label that grows or shrinks is not the camera."""
+    side = {"frames": {"99": texts(U022_LAST), "100": texts(U023_FIRST)}}
+    assert join_findings(_plan(), side) == []
+    # the real jump still reads (all its labels agree on one zoom), and with a lit label added to it
+    lit = dict(U048_FIRST, **{"PRIME": [960, 480, 1135, 515]})
+    found = join_findings(_plan(), {"frames": {"99": texts(U047_LAST), "100": texts(lit)}})
+    assert [f.check for f in found] == ["join_jump"] and 1.08 < found[0].data["zoom"] < 1.16
+
+
 def test_one_element_jumping_while_the_picture_holds_is_a_pop():
     moved = dict(U047_LAST, **{"19%": [1254, 600, 1422, 652]})   # 19% jumps 400px right, the rest holds
     found = join_findings(_plan(), {"frames": {"99": texts(U047_LAST), "100": texts(moved)}})

@@ -308,6 +308,7 @@ JUMP_MIN_ZOOM = 0.02      # ... if the zoom changes at least this much,
 JUMP_MIN_MOVE = 12.0      # ... or the picture moves at least this far (px at 1080p),
 JUMP_MOVE_MAX = 320.0     # ... and no farther than this (past it, a new framing)
 JUMP_FIT = 24.0           # the shared elements fit one zoom + shift to within this (px): it is the same picture
+JUMP_RATIO_TOL = 0.08     # labels whose height ratios across a cut agree within this share move with one camera
 POP_MOVE = 40.0           # an element off that fit by more than this (and half its height) jumped on its own
 
 
@@ -364,12 +365,18 @@ def join_findings(plan: dict, sidecar: dict | None = None, images: dict | None =
         shared = [key for key in ta if key in tb]
         if len(shared) < 2:
             continue
-        zoom = float(np.median([tb[x][2] / max(1.0, ta[x][2]) for x in shared]))
-        tx = float(np.median([tb[x][0] - zoom * ta[x][0] for x in shared]))
-        ty = float(np.median([tb[x][1] - zoom * ta[x][1] for x in shared]))
+        # the zoom the most labels agree on: a label that changes size on its own (a lit name grows 1.3x) is not the
+        # camera. Was the median of every ratio: with two shared labels, one lit, the mean of 1.00 and 0.79 read as a
+        # 0.89x jump on identical cameras (salad u022 > u023)
+        ratio = {x: tb[x][2] / max(1.0, ta[x][2]) for x in shared}
+        agree_with = lambda r: [x for x in shared if abs(ratio[x] / r - 1) <= JUMP_RATIO_TOL]  # noqa: E731
+        agree = agree_with(ratio[max(shared, key=lambda x: (len(agree_with(ratio[x])), -abs(ratio[x] - 1)))])
+        zoom = float(np.median([ratio[x] for x in agree]))
+        tx = float(np.median([tb[x][0] - zoom * ta[x][0] for x in agree]))
+        ty = float(np.median([tb[x][1] - zoom * ta[x][1] for x in agree]))
         res = {x: float(np.hypot(tb[x][0] - (zoom * ta[x][0] + tx), tb[x][1] - (zoom * ta[x][1] + ty))) for x in shared}
-        move = float(np.median([np.hypot(tb[x][0] - ta[x][0], tb[x][1] - ta[x][1]) for x in shared]))
-        fits = [x for x in shared if res[x] <= JUMP_FIT]
+        move = float(np.median([np.hypot(tb[x][0] - ta[x][0], tb[x][1] - ta[x][1]) for x in agree]))
+        fits = [x for x in agree if res[x] <= JUMP_FIT]
         popped = [x for x in shared if res[x] > max(POP_MOVE, 0.5 * ta[x][2])]
         if len(fits) >= 2 and popped:
             x = popped[0]
