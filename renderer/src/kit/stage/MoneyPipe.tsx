@@ -120,6 +120,18 @@ export const STATE_FOCUS: Record<PipeStateName, Focus> = {S1: 'machine', S2: 'ma
 export const DEFAULT_ACCENT: Record<PipeStateName, string> = {S1: 'card', S2: 'reservoir', S3: 'box', S4: 'valve', S5: 'thread', S6: 'dial',
   S7: 'counter', S8: 'card', S9: 'card'};
 
+// S7's copies are other airlines' machines: each copy's seal and reservoir carry its own names. Was: the two copies
+// beside United's drew United's labels, so DELTA and AMERICAN each sat over a seal reading UNITED and a MILEAGEPLUS
+// tank (ep01 u082). A copy named by airline or by program gets the other from this table; an unknown name labels
+// the seal and leaves the tank unnamed.
+export const COPY_PROGRAMS: Record<string, string> = {UNITED: 'MILEAGEPLUS', DELTA: 'SKYMILES', AMERICAN: 'AADVANTAGE'};
+export const copyLabels = (name: string): {airline: string; program: string} => {
+  const n = name.toUpperCase().replace(/[^A-Z]/g, '');
+  const byProgram = Object.entries(COPY_PROGRAMS).find(([, prog]) => prog === n);
+  if (byProgram) return {airline: byProgram[0], program: name.toUpperCase()};
+  return {airline: name.toUpperCase(), program: COPY_PROGRAMS[n] ?? ''};
+};
+
 export const PIPE_LABELS: Record<string, string> = {
   card: 'YOUR CARD', partner: 'CHASE', partner_sub: 'BUYS MILES', flights: 'FLIGHTS', program: 'MILEAGEPLUS', airline: 'UNITED',
   cash: 'CASH', outlet: 'AWARD SEATS', box: 'CAYMAN CO.', valve: 'DAILY', lenders: 'LENDERS', thread: 'DEFAULT', door: 'NEW PROGRAM',
@@ -292,7 +304,10 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
           {cop > 0.01
             ? [1, 2].map((i) => (
                 <g key={i} opacity={clamp01((cop - 0.35) / 0.65)} transform={`translate(${slotX[i] - 960 * sc} ${430 - 470 * sc + 12 * (1 - cop)}) scale(${sc})`}>
-                  <Diagram ctx={{...ctx, accent: 'none', lit: () => 0, flash: () => 0}} main={false} />
+                  <Diagram ctx={{...ctx, accent: 'none', lit: () => 0, flash: () => 0, L: (k: string) => {
+                    const own = copyLabels(copies[i]);
+                    return k === 'airline' ? own.airline : k === 'program' ? own.program : L(k);
+                  }}} main={false} />
                 </g>
               ))
             : null}
@@ -689,12 +704,17 @@ const Valuables: React.FC<{c: DrawCtx; o: number; t: number; grey: number}> = ({
   const ink = mix(c.C.cream, '#59616c', grey);
   return (
     <g opacity={o * (1 - 0.4 * grey)} transform={`translate(${x} ${y}) scale(${lerp(1, 0.85, t)})`}>
-      <rect x={-78} y={-30} width={56} height={40} rx={4} fill="none" stroke={ink} strokeWidth={3} />
-      <path d="M-70 -18 L-30 -18 M-70 -8 L-40 -8 M-70 2 L-46 2" stroke={ink} strokeWidth={2} />
-      <path d="M-10 -26 L60 -26 M-10 -14 L60 -14 M-10 -2 L44 -2" stroke={ink} strokeWidth={3} strokeLinecap="round" />
-      <text x={-8} y={36} fontFamily={c.C.serif} fontStyle="italic" fontSize={30} fill={ink}>
-        Premier
-      </text>
+      {/* on a plate, centred, inside the tank's walls: the tank's ruled fill ran through "Premier", and the word
+          hung past the tank's right wall (ep01 u034..u049) */}
+      <rect x={-100} y={-38} width={200} height={84} rx={8} fill={c.C.base} />
+      <g transform="translate(-14 0)">
+        <rect x={-78} y={-30} width={56} height={40} rx={4} fill="none" stroke={ink} strokeWidth={3} />
+        <path d="M-70 -18 L-30 -18 M-70 -8 L-40 -8 M-70 2 L-46 2" stroke={ink} strokeWidth={2} />
+        <path d="M-10 -26 L60 -26 M-10 -14 L60 -14 M-10 -2 L44 -2" stroke={ink} strokeWidth={3} strokeLinecap="round" />
+        <text x={-8} y={36} fontFamily={c.C.serif} fontStyle="italic" fontSize={30} fill={ink}>
+          Premier
+        </text>
+      </g>
     </g>
   );
 };

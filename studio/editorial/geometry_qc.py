@@ -214,6 +214,22 @@ def _quote_run(beat: dict, comp: str, text: str) -> bool:
     return run in _norm(body)
 
 
+def _ink_apart(x: dict, o: dict, texts: list[dict]) -> bool:
+    """The other text's inked glyphs do not reach this text's ink: what the hit test found is only its line box (a
+    738px "2" set in HTML owns a line box from y 93, 170px above its ink, so the pill "Almost" above it read as
+    drawn on it: ep01 u091)."""
+    k = x.get("ink") or x["box"]
+    ob = o.get("box") or [0, 0, 0, 0]
+    for t in texts:
+        if t is x or _norm(t["text"]) != _norm(o.get("text") or "") or not t.get("ink"):
+            continue
+        if not (t["box"][0] < ob[2] and ob[0] < t["box"][2] and t["box"][1] < ob[3] and ob[1] < t["box"][3]):
+            continue   # another text with the same words elsewhere
+        q = t["ink"]
+        return q[2] <= k[0] or k[2] <= q[0] or q[3] <= k[1] or k[3] <= q[1]
+    return False
+
+
 def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 1920, height: int = 1080,
                    settled: bool = True) -> list[Finding]:
     """Findings for one sampled frame of one beat. `geo` is one frame of the geometry sidecar. An unsettled frame
@@ -296,8 +312,8 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
                     "the component's text", always=True, by=o["name"], glyphs=h["chars"])
                 continue
             if o["kind"] == "text":
-                if _norm(o.get("text") or "") == _norm(text):
-                    continue  # an echo of itself: a shadow, a misregistered stamp print, a blur copy
+                if _norm(o.get("text") or "") == _norm(text) or _ink_apart(x, o, geo.get("texts") or []):
+                    continue  # an echo of itself (a shadow, a misregistered print), or only its line box
                 add("text_overlap", "major", text, f'has "{(o.get("text") or "")[:30]}" drawn over {h["chars"][:12]}',
                     "move the labels apart (or drop one): two texts must never overlap", by=o["name"], glyphs=h["chars"])
             elif marquee and o["kind"] != "stroke":
@@ -337,7 +353,8 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
                 add("text_crossed", "major", text, f'has a line ({o["name"]}, {o.get("sw") or "?"}px'
                     f'{" dotted" if o.get("dash") else ""}) running under {b["chars"][:12]} with no plate between',
                     "route the line around the text or give the text an opaque plate", by=o["name"], glyphs=b["chars"])
-            elif o["kind"] == "text" and _norm(o.get("text") or "") != _norm(text) and b.get("strong"):
+            elif o["kind"] == "text" and _norm(o.get("text") or "") != _norm(text) and b.get("strong") \
+                    and not _ink_apart(x, o, geo.get("texts") or []):
                 add("text_overlap", "major", text, f'is drawn over "{(o.get("text") or "")[:30]}" ({b["chars"][:12]})',
                     "move the labels apart (or drop one): two texts must never overlap", by=o["name"], glyphs=b["chars"])
     return out

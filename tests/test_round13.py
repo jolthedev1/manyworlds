@@ -3,6 +3,13 @@ u033: UNITED 20px from the right edge at 60% in, mid pull-back), and every beat'
 
 from __future__ import annotations
 
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
 from studio.editorial.geometry_qc import camera_lands_last, geometry_findings, sample_frames, settled_at
 from studio.editorial.layout_qc import settled_frame
 
@@ -48,3 +55,65 @@ def test_the_last_frame_is_probed_and_the_join_stays_the_incoming_beats():
     b = {**pipe("b", 60, 60), "graphic": {"component": "hero_number", "props": {"value": 2}}}
     fr = sample_frames({"fps": 30, "beats": [a, b]})
     assert fr[59] == "b" and fr[60] == "b" and fr[119] == "b"
+
+
+# ----------------------------------------------------------------------------------- the kit (ep01 census)
+
+ROOT = Path(__file__).resolve().parents[1]
+ESBUILD = ROOT / "renderer" / "node_modules" / ".bin" / "esbuild"
+PIPE_PLAN = ROOT / "tests" / "fixtures" / "pipe_r13.plan.json"
+needs_node = pytest.mark.skipif(not shutil.which("node") or not ESBUILD.exists(), reason="needs node + esbuild")
+
+
+@needs_node
+def test_pipe_copies_carry_their_own_airline_and_program(tmp_path):
+    entry = tmp_path / "entry.ts"
+    mod = ROOT / "renderer" / "src" / "kit" / "stage" / "MoneyPipe"
+    entry.write_text(f"import {{copyLabels}} from {json.dumps(str(mod))};\n"
+                     "console.log(JSON.stringify(['United', 'DELTA', 'AAdvantage', 'Frontier'].map(copyLabels)));\n")
+    out = tmp_path / "e.cjs"
+    subprocess.run([str(ESBUILD), str(entry), "--bundle", "--platform=node", "--format=cjs", "--log-level=error",
+                    "--loader:.json=json", f"--outfile={out}"], check=True, cwd=ROOT / "renderer")
+    got = json.loads(subprocess.run(["node", str(out)], check=True, capture_output=True, text=True).stdout)
+    assert got == [{"airline": "UNITED", "program": "MILEAGEPLUS"}, {"airline": "DELTA", "program": "SKYMILES"},
+                   {"airline": "AMERICAN", "program": "AADVANTAGE"}, {"airline": "FRONTIER", "program": ""}]
+
+
+def _texts(xs):
+    return [{"id": i, "role": "graphic", "opacity": 1, "n": len(t), **x} for i, (t, x) in enumerate(xs)]
+
+
+def test_a_texts_line_box_is_not_its_ink():
+    """ep01 u091: the pill "Almost" sat in the 738px "2"'s line box (from y 93), 100px clear of its ink."""
+    from studio.editorial.geometry_qc import frame_findings
+    texts = _texts([("2", {"text": "2", "px": 738, "box": [710, 134, 1180, 937], "ink": [745, 263, 1171, 782]}),
+                    ("Almost", {"text": "Almost", "px": 86, "box": [715, 66, 967, 181], "ink": [707, 91, 971, 162]})])
+    occ = [{"el": 0, "name": "div", "kind": "box", "role": "graphic", "box": [0, 0, 1920, 1080], "area": 1},
+           {"el": 1, "name": "div", "kind": "text", "text": "2", "role": "graphic", "box": [710, 93, 1180, 979],
+            "area": 0.2}]
+    geo = {"texts": texts, "occluders": occ, "hits": [],
+           "backs": [{"text": 1, "on": 1, "glyphs": 6, "chars": "Almost", "idx": list(range(6)),
+                      "strong": list(range(6))}]}
+    beat = {"id": "u091", "kind": "graphic", "start_frame": 0, "duration_frames": 139,
+            "graphic": {"component": "hero_number", "props": {"value": 2, "pill": "Almost"}}}
+    assert not [f for f in frame_findings(beat, geo, 83, fps=30) if f.check == "text_overlap"]
+    texts[0]["ink"] = [745, 120, 1171, 782]      # ink that does reach the pill: still an overlap
+    assert [f.check for f in frame_findings(beat, geo, 83, fps=30) if f.check == "text_overlap"] == ["text_overlap"]
+
+
+@pytest.mark.render
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_pipe_valuables_sit_on_a_plate_and_copies_name_their_airline(tmp_path):
+    """Rendered: "Premier" in the tank is no longer crossed by the tank's ruled fill (ep01 u034..u049), the S7
+    copies read DELTA / SKYMILES and AMERICAN / AADVANTAGE, not UNITED / MILEAGEPLUS (u082), and the hero's pill is
+    not "drawn over" its figure (u091)."""
+    from studio.editorial.geometry_qc import run_geometry
+    from studio.evals.frames import _public
+    plan = json.loads(PIPE_PLAN.read_text())
+    frames = [settled_at(b, 30) for b in plan["beats"]]
+    _, geo, _ = run_geometry(PIPE_PLAN, tmp_path, public=_public(tmp_path), frames=frames)
+    found = geometry_findings(plan, geo)
+    assert not [f for f in found if f.check in ("text_crossed", "text_overlap")], [f.detail for f in found]
+    words = [t["text"] for t in geo["frames"][str(frames[1])]["texts"]]
+    assert words.count("UNITED") == 2 and words.count("MILEAGEPLUS") == 1
+    assert "SKYMILES" in words and "AADVANTAGE" in words and words.count("DELTA") == 2
