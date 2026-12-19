@@ -148,3 +148,35 @@ def test_bend_moves_a_light_source_part_when_no_bend_is_clear():
     after = len([i for i in L.layout_issues(DiagramSpec.model_validate(raw)) if "v" in (i.a, i.b) and i.kind != "small"])
     assert before and after < before
     assert raw != keep
+
+
+# ---- in any camera, a name comes with its icon and a line with one of its ends
+
+def _orphans() -> DiagramSpec:
+    return spec([{"id": "haupt", "kind": "token", "glyph": "brick", "x": 700, "y": 400, "label": "HAUPT"},
+                 {"id": "cust", "kind": "token", "glyph": "seat", "x": 700, "y": 640, "label": "CUSTOMERS"},
+                 {"id": "fund", "kind": "token", "glyph": "doc", "x": 1300, "y": 200, "text": "FUND"},
+                 {"id": "far", "kind": "token", "glyph": "brick", "x": 1300, "y": 900, "label": "FAR"},
+                 {"id": "fl", "kind": "flow", "style": "pipe", "from": "fund", "to": "far", "via": [900, 560]}])
+
+
+def test_a_name_in_frame_without_its_icon_is_caught():
+    # salad_back el_customers_s3 / el_bayonne_s3: the brick (the Allied box) out of the top, 'HAUPT' ('ALLIED') left
+    # over the seat (the tank), which then read as one two-line name
+    placed = L.layout(_orphans(), "S1")
+    hb, cb = placed["haupt"].words[0].box, placed["cust"].box
+    f = L.fit_box((min(hb[0], cb[0]) - 20, hb[1] - 10, max(hb[2], cb[2]) + 20, cb[3] + 20), (0, L.DRAW[1], 1920, L.DRAW[3]), (0.5, 3))
+    assert L._orphaned(placed["haupt"], f) and not L._orphaned(placed["cust"], f)
+    assert "haupt" in L.camera_intruders(placed, f)
+    bad = [i for i in L.layout_issues(spec(_orphans().model_dump(by_alias=True, exclude_none=True)["elements"], foci={"cust": f}))
+           if i.kind == "band" and i.b == "cust"]
+    assert bad and "a name without its icon" in bad[0].msg
+    wide = L.auto_focus(placed, ["cust"])  # widens to take the brick in with its name
+    assert not L.camera_intruders(placed, wide)
+
+
+def test_a_line_fragment_with_no_end_in_frame_is_caught():
+    placed = L.layout(_orphans(), "S1")
+    mid = [1000.0, 520.0, 3.0]  # the fund's pipe crosses this close-up from edge to edge
+    assert L._orphaned(placed["fl"], mid)
+    assert not L._orphaned(placed["fl"], [960.0, 540.0, 1.0])

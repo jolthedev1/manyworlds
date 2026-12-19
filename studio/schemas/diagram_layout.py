@@ -630,7 +630,8 @@ def _worded(p: Placed) -> bool:
 
 def _intrudes(p: Placed, f: list[float]) -> bool:
     """At camera `f`, a part (its words, or a solid part's icon) is cut by the frame, or lies under the captions or the
-    chapter tag: a close-up must take it in, or leave it wholly out (salad_back u013: a punch-in on Haupt cut the
+    chapter tag, or is orphaned (_orphaned: its name in frame without its icon, a line with no end in frame): a
+    close-up must take it in, or leave it wholly out (salad_back u013: a punch-in on Haupt cut the
     exchange's seal at the top of the frame and put the customers' seat under the caption)."""
     if p.faint:
         return False
@@ -642,7 +643,32 @@ def _intrudes(p: Placed, f: list[float]) -> bool:
             continue
         if _cut(b) or any(_gap_box(b, band) < 0 for band in BANDS.values()):
             return True
+    return _orphaned(p, f)
+
+
+def _seen(b: Box, pad: float = 0) -> bool:
+    return not (b[2] < -pad or b[0] > 1920 + pad or b[3] < -pad or b[1] > 1080 + pad)
+
+
+def _orphaned(p: Placed, f: list[float]) -> bool:
+    """At camera `f`, a part's name is in frame but its icon is not wholly in it (salad_back el_customers_s3: Haupt's
+    brick out of the top, 'HAUPT' left over the customers' seat, which then read 'HAUPT / CUSTOMERS'); or a line shows a
+    stretch with neither end in frame (a fragment from nowhere to nowhere)."""
+    if p.faint:
+        return False
+    if _worded(p) and p.shapes and any(_seen(to_screen(w.box, f)) for w in p.words):
+        if any(not _inside_frame(to_screen(sh, f)) for sh in p.shapes):
+            return True
+    for pts, _half in p.lines:
+        sp = [to_screen((x, y, x, y), f)[:2] for x, y in pts]
+        ends_in = [0 <= x <= 1920 and 0 <= y <= 1080 for x, y in (sp[0], sp[-1])] if sp else []
+        if sp and not any(ends_in) and any(0 <= x <= 1920 and 0 <= y <= 1080 for x, y in sp):
+            return True
     return False
+
+
+def _inside_frame(b: Box, pad: float = 2) -> bool:
+    return b[0] >= -pad and b[1] >= -pad and b[2] <= 1920 + pad and b[3] <= 1080 + pad
 
 
 def camera_intruders(placed: dict[str, Placed], f: list[float], skip: set[str] | frozenset = frozenset()) -> list[str]:
@@ -1264,13 +1290,19 @@ def shape_issues(spec) -> list[Issue]:
         # the caption band and whole in the frame on it too, not only at rest (salad_back u013/u020: a close-up on
         # Haupt cut the exchange's seal at the top and put the customers' seat under the captions)
         for fn, ff in spec.foci.items():
-            if fn == name or not isinstance(ff, list) or fn not in placed or not placed[fn].content:
+            if not isinstance(ff, list):
                 continue
-            bad = camera_intruders(placed, ff)
+            if fn == name:  # the resting camera: cuts and bands have their own checks; an orphan has not
+                bad = [p.id for p in placed.values() if not p.crop_ok and _orphaned(p, ff)]
+            elif fn in placed and placed[fn].content:
+                bad = camera_intruders(placed, ff)
+            else:
+                continue
             if bad:
                 found.setdefault(("band", fn, "punch"), Issue("band", st.name, bad[0], fn, zoom=ff[2], msg=(
-                    f"{st.name} {fn}: the punch-in on it (focus '{fn}') cuts {', '.join(bad[:3])} at the frame edge or "
-                    f"puts it under the captions or the chapter tag; widen that focus to take them in, or drop it")))
+                    f"{st.name} {fn}: the punch-in on it (focus '{fn}') cuts {', '.join(bad[:3])} at the frame edge, puts "
+                    f"it under the captions or the chapter tag, or shows a name without its icon or a line with no "
+                    f"end; widen that focus to take them in, or drop it")))
         for p in placed.values():  # a shape the frame cuts (a plane with its nose off the top): the word rule never saw it
             if not p.shapes or not p.content or p.faint or p.crop_ok:
                 continue
