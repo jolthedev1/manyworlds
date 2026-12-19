@@ -5,7 +5,8 @@ cut) and every check is a vectorised numpy pass over that array:
 
 - `darkspace` (D1): picture-area occupancy, captions and chrome excluded: the share of pixels that differ from the
   stage ground by more than `ink_distance`. A graphic beat's settled frame under `beat_occupancy_min` is major
-  (unless it is a chapter stamp of `stamp_max_s` or less); more than `cut_low_share_max` of all frames under
+  (unless it is a chapter stamp of `stamp_max_s` or less; a hero card is judged by its content box instead,
+  `hero_box_min`); more than `cut_low_share_max` of all frames under
   `cut_low_occupancy` is major for the cut; a content box under `bbox_min` of the picture area is minor.
 - `static_hold` / `change_cadence` (D3): change events are sample pairs whose grid-cell change (16 columns of
   square cells of median-filtered grey, caption band excluded) exceeds `change_cell`, or whose whole-frame mean
@@ -97,6 +98,10 @@ def settled_time(beat: dict, fps: int) -> float:
     return (beat["start_frame"] + max(0, min(n - 2, f))) / fps
 
 
+HERO_CARDS = {"hero_number"}
+HERO_BOX_MIN = 0.12   # a hero card's content box (2-98% ink extent) over the picture area
+
+
 def darkspace(plan: dict, smp: Samples, ink: np.ndarray, box: np.ndarray, S: list[Shot], R: dict) -> list[Finding]:
     P = R["pixels"]
     fps = plan["fps"]
@@ -109,6 +114,19 @@ def darkspace(plan: dict, smp: Samples, ink: np.ndarray, box: np.ndarray, S: lis
         t = settled_time(b, fps)
         i = smp.index(t)
         if s.move == "chapter_stamp" and s.dur <= P["stamp_max_s"]:
+            continue
+        if s.component in HERO_CARDS:
+            # A hero card is one figure (or phrase) set big in the centre: its negative space is the design, and its
+            # glyphs cover 8-15% of the picture however big they stand ($4, $60M on the Vault). Its failure is a
+            # SMALL figure, which the content box measures: the pill, the figure and its line must span
+            # `hero_box_min` of the picture area. (The same card on a non-navy ground scored ~100% ink, because the
+            # ink rule measures the ground: one card, two verdicts, salad_back u024/u134/u151.)
+            hb = P.get("hero_box_min", HERO_BOX_MIN)
+            if box[i] < hb:
+                out.append(Finding("darkspace", round(t, 2), f"{s.id} ({s.component}): the figure and its line span "
+                                   f"{box[i]:.0%} of the picture area (floor {hb:.0%}): a small figure in an empty frame",
+                                   "set the figure to fill the card (a bigger number, the accent field, a bleed), or "
+                                   "give it an object", "major", s.id, {"bbox": round(float(box[i]), 3)}))
             continue
         if ink[i] < P["beat_occupancy_min"]:
             out.append(Finding("darkspace", round(t, 2), f"{s.id} ({s.component}): {ink[i]:.0%} of the picture area "
