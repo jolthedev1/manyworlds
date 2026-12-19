@@ -76,7 +76,7 @@ def test_hero_sub_drops_hedges_and_function_words(tmp_path):
 
 def test_hero_subs_drawn_only_when_they_stand_and_under_the_bleed_figure():
     h = _src("stage/HeroNumber.tsx")
-    assert "const sub = heroSubStands(props.sub) ? str(props.sub) : '';" in h
+    assert "const sub = heroSubStands(props.sub) && !subEcho ? str(props.sub) : '';" in h
     assert "{props.sub}" not in h
     c = _src("worlds/compositions.tsx")
     bleed = c[c.index("export const SpotBleed"):c.index("export const SpotSplit")]
@@ -140,7 +140,7 @@ def test_bleed_words_are_dressing_and_every_doc_quote_strips_marks():
     c = _src("worlds/compositions.tsx")
     words = c[c.index("export const SpotWords"):c.index("// ---", c.index("export const SpotWords"))]
     assert 'data-qc="dressing"' in words
-    assert "&ldquo;{stripOuterQuotes(props.text)}&rdquo;" in words
+    assert "const quote = stripOuterQuotes(props.text);" in words and "&ldquo;{quote}&rdquo;" in words
     assert "stripOuterQuotes(props.text)" in c[c.index("export const DeskPage"):c.index("export const DeskPrint")]
     assert "const text = stripOuterQuotes(props.text);" in _src("stage/DocQuote.tsx")
 
@@ -163,9 +163,9 @@ def test_chapter_tag_stands_down_only_for_drawn_labels(tmp_path):
 @needs_node
 def test_case_file_is_on_the_cut_frame(tmp_path):
     floor = _run(tmp_path, "stage/CaseFile.tsx", "M.CASE_CUT_FLOOR")
-    assert floor >= 0.5
+    assert floor >= 0.8  # round 2: 0.6 read washed out on the cut (u070)
     s = _src("stage/CaseFile.tsx")
-    assert "[0, 8], [CASE_CUT_FLOOR, 1]" in s
+    assert "<AbsoluteFill style={{opacity: fade}}>" not in s  # the drawer itself never fades
     assert "[i * 2, i * 2 + 8], [CASE_CUT_FLOOR, 1], {extrapolateLeft: 'clamp'" in s
     assert "[2, 10], [CASE_CUT_FLOOR, 1]" in s
     assert "[0, 10], [0, 1]" not in s
@@ -210,4 +210,122 @@ def test_doc_quote_draws_its_closing_mark_in_the_last_lines_text_run():
     # the text's own marks are stripped, so the card closes the quote itself: in the same text run as the line's tail,
     # so a quote ending on an elision ('was 3.69 cents...') is not read as a label cut with an ellipsis (text_truncated)
     s = _src("stage/DocQuote.tsx")
-    assert "{post + (i === lines.length - 1 ? '\\u201D' : '')}" in s
+    assert "const pre = has ? text.slice(ln.start, a) : ln.text + close;" in s
+    assert "const post = punctOnly ? '' : tail + (has ? close : '');" in s  # never a lone run of punctuation
+
+
+
+# ------------------------------------------------------------------ round 2
+
+def _lum(h):
+    c = [int(h[1 + 2 * i:3 + 2 * i], 16) / 255 for i in range(3)]
+    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def _contrast(a, b):
+    x, y = sorted([_lum(a), _lum(b)], reverse=True)
+    return (x + 0.05) / (y + 0.05)
+
+
+@needs_node
+def test_case_file_text_reaches_body_and_label_contrast(tmp_path):
+    pairs = [["#8A8780", "#F6F2EA"], ["#C0662A", "#FFFFFF"], ["#6E6A62", "#EEE8DC"], ["#F6F2EA", "#17191E"]]
+    r = _run(tmp_path, "stage/CaseFile.tsx",
+             f"[{json.dumps(pairs)}.map(([f, b]) => M.darkenTo(f, b, M.CASE_BODY_CONTRAST)), "
+             f"{json.dumps(pairs)}.map(([f, b]) => M.darkenTo(f, b, M.CASE_LABEL_CONTRAST)), M.CASE_BODY_CONTRAST]")
+    body, label, k = r
+    assert k >= 7
+    for (f, b), c7, c45 in zip(pairs, body, label):
+        assert _contrast(c7, b) >= 7 and _contrast(c45, b) >= 4.5, (f, b, c7, c45)
+    s = _src("stage/CaseFile.tsx")
+    assert "color={kickerInk}" in s and "color={sourceInk}" in s and "alpha(ink, 0.65)" not in s
+
+
+@needs_node
+def test_a_sub_the_caption_is_saying_is_dropped(tmp_path):
+    cases = [["of capital is short", "with about eight million dollars of capital is short on a bet"],
+             ["Haupt\u2019s capital deficiency", "The point was its own member firm: about twenty million dollars short"],
+             ["of financing for one", "than four dollars of financing for one oil company"],
+             ["receipts", "the receipts"]]
+    r = _run(tmp_path, "../beats/captionTrack.tsx",
+             f"{json.dumps(cases)}.map(([t, w]) => M.echoesWords(t, w.split(' ')))")
+    assert r == [True, False, True, False]  # one word never counts as an echo
+    assert "<CaptionTrackProvider captions={showCaptions ? plan.captions ?? [] : []}>" in (
+        ROOT / "renderer/src/Video.tsx").read_text()
+    h = _src("stage/HeroNumber.tsx")
+    assert "heroSubStands(props.sub) && !subEcho" in h and "!labelEcho" in h
+    c = _src("worlds/compositions.tsx")
+    assert c.count("heroSubStands(props.sub) && !subEcho") == 2  # SpotBleed and the certificate
+
+
+@needs_node
+def test_bleed_words_are_whole_inside_the_frame_and_quiet(tmp_path):
+    phrases = ["Both Ira Haupt and Williston & Beane were suspended", "the indictment by a Federal grand jury",
+               "after these brokerage houses", "Soybean oil in"]
+    r = _run(tmp_path, "worlds/compositions.tsx",
+             f"[{json.dumps(phrases)}.map((p) => M.spotWordsLayout(p, {WIDTH.replace('(s: string) =>', '(s: string) => 100 *')})), M.SPOT_WORDS]")
+    lays, sw = r
+    for lay in lays:
+        assert 1 <= len(lay["words"]) <= 3
+        size, top = lay["size"], lay["top"]
+        for w in lay["words"]:
+            width = size * sum(0.3 if c == " " else 0.35 if c in "IJ,.'" else 1.0 if c in "MW" else 0.72 for c in w)
+            assert sw["margin"] + width + sw["drift"] <= 1920, (w, size)
+        assert top >= sw["top"] and top + size * (len(lay["words"]) * sw["lead"] + 1 - sw["lead"]) <= 1080
+    assert lays[0]["words"] == ["BOTH", "IRA", "HAUPT"]
+    assert sw["tone"] <= 0.3  # one tone off the ground: texture, not a headline
+    c = _src("worlds/compositions.tsx")
+    words = c[c.index("export const SpotWords"):c.index("// ---", c.index("export const SpotWords"))]
+    assert "(-30 + i * 260)" not in words and "* 300" not in words  # no crop, no entrance from off frame
+
+
+@needs_node
+def test_no_type_card_line_ends_on_a_copula_or_function_word(tmp_path):
+    cards = CARDS + ["THE FIRST JOB IS TO PAY", "THE OIL WAS IN BAYONNE AFTER ALL"]
+    r = _run(tmp_path, "stage/linebreak.ts",
+             f"{json.dumps(cards)}.map((t) => {{ const n = t.split(' ').length; "
+             f"return M.breakPhrase(t, n <= 2 ? 1 : n <= 5 ? 2 : 3, {WIDTH}); }})")
+    bad = {"is", "was", "are", "were", "the", "of", "to", "a", "an", "and"}
+    for text, lines in zip(cards, r):
+        assert all(l.split()[-1].lower() not in bad for l in lines[:-1]), (text, lines)
+    assert r[-2] != ["THE FIRST", "JOB IS", "TO PAY"]
+
+
+@needs_node
+def test_certificate_shows_its_figure_outline_on_the_cut(tmp_path):
+    floor = _run(tmp_path, "worlds/compositions.tsx", "M.ENGRAVED_CUT_FLOOR")
+    assert 0.2 <= floor <= 0.6
+    c = _src("worlds/compositions.tsx")
+    eng = c[c.index("export const EngravedNumber"):c.index("export const SPOT_BLEED_MAX")]
+    i = eng.index("strokeOpacity={ENGRAVED_CUT_FLOOR}")
+    assert i < eng.index("clipPath={`url(#${id}c)`}")  # outside the engraving's wipe
+
+
+
+@needs_node
+def test_bleed_words_stand_above_the_quote_box(tmp_path):
+    quote = "the New York Stock Exchange and Haupt's creditor banks entered into an agreement whereby the Exchange " \
+            "would advance a fund to pay Haupt's approximately 20 thousand customers and the banks would defer their claims"
+    r = _run(tmp_path, "worlds/compositions.tsx",
+             f"(() => {{ const top = M.spotQuoteTop({json.dumps(quote)}, true, 840); "
+             f"return [top, M.spotWordsLayout('the New York', (s: string) => 72 * s.length, top - M.SPOT_WORDS.gap), M.SPOT_WORDS]; }})()")
+    top, lay, sw = r
+    bottom = lay["top"] + lay["size"] * (len(lay["words"]) * sw["lead"] + 1 - sw["lead"])
+    assert bottom <= top - sw["gap"] + 0.5 and lay["size"] >= sw["minSize"]
+    assert sw["top"] >= 90  # clear of the chapter tag (y 34..60)
+
+
+@needs_node
+def test_source_tape_keeps_the_outlet_whole_and_strands_no_word(tmp_path):
+    xs = ["FOOD-OIL CHECKING DESCRIBED AS WEAK - THE NEW YORK TIMES", "The Vanishing Salad Oil: A $100 Million Mystery",
+          "The New Yorker \u00b7 1964-11-14"]
+    r = _run(tmp_path, "worlds/compositions.tsx", f"{json.dumps(xs)}.map((x) => M.tapeText(x))")
+    assert r[0].endswith("WEAK\u00a0- THE\u00a0NEW\u00a0YORK\u00a0TIMES")
+    assert r[1].endswith("Million\u00a0Mystery")
+    assert r[2].endswith("\u00b7 1964-11-14")
+    for a, b in zip(xs, r):
+        assert b.replace("\u00a0", " ") == a
+    c = _src("worlds/compositions.tsx")
+    tape = c[c.index("const Tape: React.FC"):c.index("const Paper: React.FC")]
+    assert "const line = tapeText(text);" in tape and "Math.min(need, 1920 - x - 60)" in tape

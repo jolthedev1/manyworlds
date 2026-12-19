@@ -14,6 +14,7 @@ import {resolveStage} from './kit/stage/tokens';
 import {LayoutProbe} from './qc/LayoutProbe';
 import {loadVendoredFonts} from './kit/fonts';
 import {MotionProvider, BeatStartProvider} from './motion/context';
+import {CaptionTrackProvider} from './beats/captionTrack';
 
 loadVendoredFonts();
 import {ResolvedTexture, ThemeProvider} from './kit/theme';
@@ -77,6 +78,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
       stage={stage}
     >
       <MotionProvider plan={plan} beats={beats}>
+      <CaptionTrackProvider captions={showCaptions ? plan.captions ?? [] : []}>
       <AbsoluteFill style={{backgroundColor: '#000'}}>
         {/* Pictures */}
         {beats.map((beat, i) => (
@@ -173,6 +175,7 @@ export const Video: React.FC<RenderPlan> = (plan) => {
           </Sequence>
         ))}
       </AbsoluteFill>
+      </CaptionTrackProvider>
       </MotionProvider>
     </ThemeProvider>
   );

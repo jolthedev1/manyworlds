@@ -120,8 +120,18 @@ const wrap = (words: ClaimWord[], family: string, size: number, maxW: number): C
   return out;
 };
 
-/** The tabs and the card are on the cut frame at this opacity (times the drawer's own fade from it). */
-export const CASE_CUT_FLOOR = 0.6;
+/** The tabs and the card are on the cut frame at this opacity. */
+export const CASE_CUT_FLOOR = 0.85;
+/** WCAG contrast on the card: the claim (body) and its small labels. */
+export const CASE_BODY_CONTRAST = 7;
+export const CASE_LABEL_CONTRAST = 4.5;
+/** `fg` mixed toward black (or white on a dark card) until it reaches `ratio` on `bg`. Exported for the test. */
+export const darkenTo = (fg: string, bg: string, ratio: number): string => {
+  const toward = contrast(bg, '#000000') >= contrast(bg, '#FFFFFF') ? '#000000' : '#FFFFFF';
+  let c = fg;
+  for (let t = 0.1; contrast(c, bg) < ratio && t <= 1.0001; t += 0.1) c = mix(fg, toward, t);
+  return c;
+};
 
 const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, duration}) => {
   const st = useStage();
@@ -131,11 +141,14 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
   const n = Math.max(1, files.length);
   const active = Math.max(0, Math.min(n - 1, props.active ?? n - 1));
   const paper = st.paper ?? st.secondary;
-  const ink = contrast(paper, st.secondary) >= 4.5 ? st.secondary : st.base;
+  // body text at 7:1 or better on the card, the small labels (REPORTED, the source line) at 4.5:1 or better. Was: the
+  // claim drew in the stage's secondary at 4.5:1, washed further by the cut floor (u018, u070 read light grey)
+  const ink = darkenTo(contrast(paper, st.secondary) >= 4.5 ? st.secondary : st.base, paper, CASE_BODY_CONTRAST);
+  const kickerInk = darkenTo(st.accent, paper, CASE_LABEL_CONTRAST);
+  const sourceInk = darkenTo(mix(ink, paper, 0.3), paper, CASE_LABEL_CONTRAST);
   const lift = spring({frame: frame - 4, fps, config: {damping: 11, stiffness: 190, mass: 0.7}});
-  // the drawer is on the cut frame (CASE_CUT_FLOOR), never a cut onto blank paper (salad_back u018, u035, u070, u146
-  // opened on an empty sheet for 4-8 frames while the tabs and the card faded up from 0)
-  const fade = interpolate(frame, [0, 8], [CASE_CUT_FLOOR, 1], {extrapolateRight: 'clamp'});
+  // the drawer is on the cut frame (tabs and card from CASE_CUT_FLOOR), never a cut onto blank paper (salad_back u018,
+  // u035, u070, u146 opened on an empty sheet for 4-8 frames while the tabs and the card faded up from 0)
 
   // tabs: equal widths across the drawer, the active one raised. A tab's name is fitted, never clipped and never cut
   // with an ellipsis ("FOOD-OIL CHECKING…", "IN RE IRA HAUPT &…"): with its year when that fits, else without, on one
@@ -183,7 +196,7 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
 
   return (
     <StageBackdrop duration={duration} seed={seedOf(files.map((f) => f.source).join('|'))} light={{x: 48, y: 46}}>
-      <AbsoluteFill style={{opacity: fade}}>
+      <AbsoluteFill>
         {files.map((f, i) => {
           const on = i === active;
           const appear = interpolate(frame, [i * 2, i * 2 + 8], [CASE_CUT_FLOOR, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -214,7 +227,7 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
           </div>
           {kicker ? (
             <div style={{position: 'absolute', left: 80 * u, top: 138 * u}}>
-              <Label size={22} color={alpha(st.accent, 0.95)} tracking={0.18}>{kicker}</Label>
+              <Label size={22} color={kickerInk} tracking={0.18}>{kicker}</Label>
             </div>
           ) : null}
           <div style={{position: 'absolute', left: 80 * u, right: 80 * u, top: claimTop * u}}>
@@ -227,7 +240,7 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
             ))}
           </div>
           <div style={{position: 'absolute', left: 80 * u, bottom: 30 * u}}>
-            <Label size={22} color={alpha(ink, 0.65)} tracking={0.18}>{`From the record · file ${active + 1} of ${n}`}</Label>
+            <Label size={22} color={sourceInk} tracking={0.18}>{`From the record · file ${active + 1} of ${n}`}</Label>
           </div>
         </div>
       </AbsoluteFill>

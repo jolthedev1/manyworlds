@@ -14,8 +14,9 @@ import {useSync} from '../sync';
 import {useStage, useTheme} from '../theme';
 import {mix} from '../stage/tokens';
 import {fitSize, measure} from '../stage/parts';
-import {breakPhrase} from '../stage/linebreak';
+import {bindPhrase, breakPhrase} from '../stage/linebreak';
 import {heroSubStands} from '../stage/HeroNumber';
+import {useCaptionEcho} from '../../beats/captionTrack';
 import {stripOuterQuotes} from '../stage/DocQuote';
 import {hash01, seedOf} from '../stage/Stage';
 import {Guilloche, Highlighter, PaperClip, STREET_FILTER, Stamp, StreetGrade} from './grounds';
@@ -53,16 +54,30 @@ const DOF: React.FC<{band: [number, number]; angle?: number; blur?: number; chil
   );
 };
 
+/** A source line as the tape types it: the outlet after the last ' - ' / ' \u00B7 ' / ' \u2014 ' kept whole (no-break spaces:
+ *  'THE NEW YORK TIMES' never splits) and bindPhrase's short last word bound, so a wrap never strands a word.
+ *  Exported for the test. */
+export const tapeText = (text: string): string => {
+  const t = str(text).trim().replace(/\s+/g, ' ');
+  const m = t.match(/^(.*\s[-\u00B7\u2014\u2013]\s)([^-\u00B7\u2014\u2013]+)$/);
+  return m ? bindPhrase(m[1].trim()) + ' ' + m[2].trim().replace(/ /g, '\u00A0') : bindPhrase(t);
+};
+
 /** A strip of masking tape with a typed label (the source, stuck to the evidence). */
 const Tape: React.FC<{x: number; y: number; rot: number; text: string; ink: string; w?: number}> = ({x, y, rot, text, ink, w = 760}) => {
   const {u} = useTheme();
   const st = useStage();
+  // the tape takes the width its line needs (up to the frame's right margin) and never strands a word: was
+  // 'FOOD-OIL CHECKING DESCRIBED AS WEAK - THE NEW YORK / TIMES' on a 760px strip (salad_back u009, u049)
+  const line = tapeText(text);
+  const need = measure(line.toUpperCase(), st.label, 17, 700) + 0.18 * 17 * line.length + 2 * 26 + 8;
+  const width = Math.max(w, Math.min(need, 1920 - x - 60));
   return (
-    <div style={{position: 'absolute', left: x * u, top: y * u, width: w * u, padding: `${12 * u}px ${26 * u}px`, transform: `rotate(${rot}deg)`,
+    <div style={{position: 'absolute', left: x * u, top: y * u, width: width * u, padding: `${12 * u}px ${26 * u}px`, transform: `rotate(${rot}deg)`,
       background: 'linear-gradient(180deg, rgba(236,226,196,0.9), rgba(224,212,178,0.88))', boxShadow: `0 ${2 * u}px ${5 * u}px rgba(40,25,10,0.25)`,
       clipPath: 'polygon(0 6%, 2% 0, 98% 3%, 100% 0, 99% 96%, 97% 100%, 3% 97%, 0 100%)',
       fontFamily: st.label, fontWeight: 700, fontSize: 17 * u, letterSpacing: '0.18em', textTransform: 'uppercase', color: alpha(ink, 0.82)}}>
-      {text}
+      {line}
     </div>
   );
 };
@@ -146,7 +161,7 @@ export const DeskPage: React.FC<CP> = ({props, duration, spec}) => {
         </div>
         <Highlighter x={1180} y={940} rot={-10} color={st.accent} />
       </AbsoluteFill>
-      {props.source ? <Tape x={110} y={tapeY} rot={1.2} text={str(props.source)} ink={p.ink} /> : null}
+      {props.source ? <Tape x={170} y={tapeY} rot={1.2} text={str(props.source)} ink={p.ink} /> : null}
     </AbsoluteFill>
   );
 };
@@ -301,6 +316,10 @@ export const LedgerEntries: React.FC<CP> = ({props, spec}) => {
   );
 };
 
+/** The certificate's figure is on the cut frame as an outline at this stroke opacity (a quiet fill), engraved on the
+ *  land. */
+export const ENGRAVED_CUT_FLOOR = 0.35;
+
 /** The certificate's vertical layout (1080p): the figure's centre `cy` (560, lifted so the sub (46px) and the source
  *  slug (16px) end above `bottom`, the theme's caption-safe foot) and the source's baseline `srcY`. Was: the source
  *  at y~950 and a 440px figure's sub at ~880, under the caption pill (salad_back u024, u145). Exported for the test:
@@ -312,7 +331,7 @@ export const engravedLayout = (size: number, sub: boolean, bottom: number): {cy:
 
 /** A hero number engraved like a banknote: hatched numerals over a guilloche, a frame with corner rosettes, the
  * date as an inked stamp. Takes hero_number props. */
-export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
+export const EngravedNumber: React.FC<CP> = ({props, duration, spec}) => {
   const {u, width, height, bottom} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();
@@ -321,7 +340,8 @@ export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
   const land = useSync().frameOf('land') ?? 14;
   const text = figure(props);
   const size = fitSize(text, st.display, 1180, 440);
-  const sub = heroSubStands(props.sub) ? str(props.sub) : '';
+  const subEcho = useCaptionEcho(str(props.sub), duration);
+  const sub = heroSubStands(props.sub) && !subEcho ? str(props.sub) : '';
   const {cy, srcY} = engravedLayout(size, !!sub, bottom);
   const engrave = ramp(frame, Math.max(0, land - 10), 16);
   const rule = ramp(frame, land + 4, 12);
@@ -346,6 +366,10 @@ export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
             <circle cx={x * u} cy={y * u} r={20 * u} fill="none" stroke={ink} strokeOpacity={0.5} strokeWidth={0.9 * u} strokeDasharray={`${2 * u} ${2 * u}`} />
           </g>
         ))}
+        {/* the figure's outline is on the cut frame (ENGRAVED_CUT_FLOOR), the engraving wipes in over it on the land.
+            Was: an empty certificate until the figure was said (salad_back u145: 84 frames of blank note) */}
+        <text x={width / 2} y={(cy + size * 0.36) * u} textAnchor="middle" fontFamily={st.display} fontSize={size * u} fill="none" stroke={ink}
+          strokeOpacity={ENGRAVED_CUT_FLOOR} strokeWidth={2.2 * u}>{text}</text>
         <g clipPath={`url(#${id}c)`}>
           <text x={width / 2} y={(cy + size * 0.36) * u} textAnchor="middle" fontFamily={st.display} fontSize={size * u} fill={`url(#${id})`} stroke={ink} strokeWidth={2.2 * u}>{text}</text>
         </g>
@@ -394,7 +418,8 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   // the digits. Its baseline now sits on the caption band's top edge (SPOT_BLEED_BASELINE). And it was fitted
   // to 1980px and hung 5% past one edge, drifting further out: the "$" of "$40M" / "$8M" was cut by the left edge
   // (x=-86). It now fills the frame between SPOT_BLEED_MARGIN gutters and drifts inward, away from its edge.
-  const sub = heroSubStands(props.sub) ? str(props.sub) : '';
+  const subEcho = useCaptionEcho(str(props.sub), duration);
+  const sub = heroSubStands(props.sub) && !subEcho ? str(props.sub) : '';
   const base = SPOT_BLEED_BASELINE - (sub ? SPOT_SUB_ROOM : 0);
   // with a sub the figure's baseline rises: its '$' (0.85 of the size above the baseline) keeps 150px of headroom
   const size = Math.min(SPOT_BLEED_MAX, sub ? (base - 150) / 0.85 : SPOT_BLEED_MAX,
@@ -468,6 +493,34 @@ export const SpotSplit: React.FC<CP> = ({props, spec}) => {
   );
 };
 
+/** SpotWords' bleed type: left margin, line advance, the tone toward the ink (0 = the ground), the drift (px). */
+export const SPOT_WORDS = {margin: 96, lead: 0.88, tone: 0.2, drift: 40, max: 3, top: 96, minSize: 200, gap: 24};  // top: under the chapter tag
+/** The bleed words' layout (1080p): at most SPOT_WORDS.max whole words, one per line, sized so the widest word
+ *  (plus the drift) and the stack fit inside the frame: nothing is cut by an edge. `width100` measures a word at
+ *  100px. Exported for the test. */
+export const spotWordsLayout = (phrase: string, width100: (w: string) => number, maxBottom = 1040): {words: string[]; size: number; top: number} => {
+  const all = phrase.toUpperCase().replace(/[^A-Z0-9$%&' -]+/g, ' ').split(/\s+/).filter(Boolean).slice(0, SPOT_WORDS.max);
+  const room = 1920 - 2 * SPOT_WORDS.margin - SPOT_WORDS.drift - 40;
+  const fit = (words: string[]) => {
+    const byW = Math.min(...words.map((w) => (room / Math.max(1, width100(w))) * 100));
+    const byH = (maxBottom - SPOT_WORDS.top) / (words.length * SPOT_WORDS.lead + (1 - SPOT_WORDS.lead));
+    return Math.floor(Math.min(560, byW, byH));
+  };
+  // fewer, larger words rather than a stack of small ones: a word is dropped while the stack would set under 200px
+  let words = all;
+  while (words.length > 1 && fit(words) < SPOT_WORDS.minSize) words = words.slice(0, -1);
+  if (!words.length) return {words, size: 0, top: 0};
+  const size = fit(words);
+  const h = size * (words.length * SPOT_WORDS.lead + (1 - SPOT_WORDS.lead));
+  return {words, size, top: Math.max(SPOT_WORDS.top, (SPOT_WORDS.top + maxBottom - h) / 2)};
+};
+/** 1080p top of SpotWords' quote box (its bottom sits on the caption-safe foot): estimated from the quote's length
+ *  (40px italic, ~62 characters a line in the 1148px measure) and the source line. Exported for the test. */
+export const spotQuoteTop = (text: string, source: boolean, foot: number): number => {
+  const lines = Math.max(1, Math.ceil(text.length / 62));
+  return foot - 10 - (36 + lines * 50 + (source ? 30 : 0));
+};
+
 /** The quoted words as the picture: the highlight set enormous and cropped, the whole line small under it as the
  * record. Takes doc_quote props. */
 export const SpotWords: React.FC<CP> = ({props, duration, spec}) => {
@@ -476,19 +529,24 @@ export const SpotWords: React.FC<CP> = ({props, duration, spec}) => {
   const frame = useCurrentFrame();
   const p = worldPalette(spec);
   const hl = useSync().frameOf('highlight') ?? 16;
-  const words = (str(props.highlight) || str(props.text).split(' ').slice(0, 2).join(' ')).toUpperCase().split(' ');
-  const drift = interpolate(frame, [0, Math.max(1, duration)], [0, -60]);
+  const quote = stripOuterQuotes(props.text);
+  // the words stand ABOVE the quote box, never behind it: a word half under the box read as a cut word ('...AGE', u019)
+  const lay = spotWordsLayout(str(props.highlight) || quote, (w) => measure(w, st.display, 100, 400),
+    spotQuoteTop(quote, Boolean(props.source), bottom) - SPOT_WORDS.gap);
+  const drift = interpolate(frame, [0, Math.max(1, duration)], [0, -SPOT_WORDS.drift]);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      {/* the bleed words are the picture (set dressing): cropped by design, so the geometry probe skips them */}
-      {words.map((w, i) => (
-        <div key={i} data-qc="dressing" style={{position: 'absolute', left: (-30 + i * 260) * u, top: (-120 + i * 470) * u, whiteSpace: 'nowrap', fontFamily: st.display, fontSize: 560 * u,
-          lineHeight: 1, letterSpacing: '-0.03em', color: i === words.length - 1 ? p.ink : alpha(p.ink, 0.9),
-          transform: `translateX(${(drift * (i % 2 ? -1 : 1) + (1 - ramp(frame, 2 + i * 5, 18)) * (i % 2 ? 300 : -300)) * u}px)`}}>{w}</div>
+      {/* the words are texture behind the quote (set dressing, for the probe): whole words, stacked inside the frame,
+          one tone off the ground. Was: cream at full strength at 560px, cut by the frame on both sides ('HAU', 'INDIC',
+          salad_back u006, u017), which read as a broken word competing with the quote box */}
+      {lay.words.map((w, i) => (
+        <div key={i} data-qc="dressing" style={{position: 'absolute', left: SPOT_WORDS.margin * u, top: (lay.top + i * lay.size * SPOT_WORDS.lead) * u, whiteSpace: 'nowrap',
+          fontFamily: st.display, fontSize: lay.size * u, lineHeight: 1, letterSpacing: '-0.02em', color: mix(p.ground, p.ink, SPOT_WORDS.tone),
+          opacity: 0.5 + 0.5 * ramp(frame, i * 4, 16), transform: `translateX(${(drift + (1 - ramp(frame, i * 4, 16)) * 40) * u}px)`}}>{w}</div>
       ))}
       <div style={{position: 'absolute', left: 96 * u, bottom: (1080 - bottom + 10) * u, maxWidth: 1200 * u, padding: `${18 * u}px ${26 * u}px`, background: alpha(mix(p.ground, '#000000', 0.45), 0.85),
         opacity: ramp(frame, hl, 12)}}>
-        <div style={{fontFamily: st.serif, fontStyle: 'italic', fontSize: 40 * u, lineHeight: 1.25, color: p.ink}}>&ldquo;{stripOuterQuotes(props.text)}&rdquo;</div>
+        <div style={{fontFamily: st.serif, fontStyle: 'italic', fontSize: 40 * u, lineHeight: 1.25, color: p.ink}}>&ldquo;{quote}&rdquo;</div>
         {props.source ? <div style={{marginTop: 10 * u, fontFamily: st.label, fontWeight: 700, fontSize: 16 * u, letterSpacing: '0.2em', textTransform: 'uppercase',
           color: alpha(p.ink, 0.7)}}>{str(props.source)}</div> : null}
       </div>

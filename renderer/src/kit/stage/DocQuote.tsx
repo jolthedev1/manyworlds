@@ -135,9 +135,14 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
             const a = hs >= 0 ? Math.max(hs, ln.start) : -1;
             const b = hs >= 0 ? Math.min(he, ln.end) : -1;
             const has = hs >= 0 && b > a;
-            const pre = has ? text.slice(ln.start, a) : ln.text;
-            const mid = has ? text.slice(a, b) : '';
-            const post = has ? text.slice(b, ln.end) : '';
+            const close = i === lines.length - 1 ? '\u201D' : '';
+            const pre = has ? text.slice(ln.start, a) : ln.text + close;
+            // trailing punctuation after the highlight rides on its plate ('forged.' + mark), never a 2-glyph run
+            // hanging off the plate's edge (u109, u115 text_overhang)
+            const tail = has ? text.slice(b, ln.end) : '';
+            const punctOnly = has && /^[\s.,;:!?\u2026)'"\u2019\u201D]*$/.test(tail);
+            const mid = has ? text.slice(a, b) + (punctOnly ? tail + close : '') : '';
+            const post = punctOnly ? '' : tail + (has ? close : '');
             return (
               <div key={i} style={{fontFamily: st.serif, fontWeight: 500, fontSize: size * u, lineHeight: lead, color: st.secondary, whiteSpace: 'nowrap',
                 opacity: li, transform: `translateY(${(1 - li) * 16 * u}px)`}}>
@@ -156,10 +161,10 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
                     {mid}
                   </span>
                 ) : null}
-                {/* the closing mark, in the same text run as the line's tail: the card draws both marks (the text's own
-                    are stripped), so a quote that ends on an elision reads as quoted ('...was 3.69 cents...' + mark),
-                    never as a label cut with an ellipsis */}
-                {post + (i === lines.length - 1 ? '\u201D' : '')}
+                {/* the closing mark rides in the same text run as the line's last words: the card draws both marks (the
+                    text's own are stripped), so a quote ending on an elision reads as quoted ('...was 3.69 cents...' +
+                    mark), never as a label cut with an ellipsis */}
+                {post}
               </div>
             );
           })}

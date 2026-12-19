@@ -11,8 +11,11 @@ export const LEANING = new Set([
   'and', 'or', 'but', 'nor', 'its', "it's", 'his', 'her', 'their', 'our', 'your', 'my', 'this', 'that', 'these',
   'those', 'no', 'every', 'each', 'one\'s', 'about', 'over', 'under', 'after', 'before', 'between', 'against',
 ]);
-/** Verbs that read weakly at a line end ("THE OIL IS / IN BAYONNE"): a small mark-up, never a forced split. */
-const SOFT = new Set(['is', 'was', 'are', 'were', 'be', 'been', 'has', 'had', 'have', 'will', 'would', 'can', 'could']);
+/** A copula leans on its complement like a preposition on its object: "THE FIRST / JOB IS / TO PAY" (salad_back
+ *  u123) reads as a broken sentence. Marked up as LEANING. */
+export const COPULA = new Set(['is', 'was', 'are', 'were', "isn't", "wasn't", "aren't", "weren't"]);
+/** Verbs that read weakly at a line end ("IT HAS / BEEN PAID"): a small mark-up, never a forced split. */
+const SOFT = new Set(['be', 'been', 'has', 'had', 'have', 'will', 'would', 'can', 'could']);
 
 export const LEAN_PENALTY = 0.7;
 export const SOFT_PENALTY = 0.12;
@@ -23,7 +26,7 @@ const bare = (w: string) => w.toLowerCase().replace(/^[^a-z0-9$']+|[^a-z0-9%']+$
 export const tailPenalty = (w: string): number => {
   if (/[,.;:!?]$/.test(w)) return 0;
   const b = bare(w);
-  return LEANING.has(b) ? LEAN_PENALTY : SOFT.has(b) ? SOFT_PENALTY : 0;
+  return LEANING.has(b) || COPULA.has(b) ? LEAN_PENALTY : SOFT.has(b) ? SOFT_PENALTY : 0;
 };
 
 /** All ways to cut `n` words into `k` non-empty runs (k <= n), as the run lengths. Phrases are short (<= ~12). */

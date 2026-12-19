@@ -5,6 +5,7 @@ import {countWindow, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {Label, Pill, SourceSlug, SubLine, fitSize, measure, useLand} from './parts';
 import {breakInto} from './linebreak';
+import {useCaptionEcho} from '../../beats/captionTrack';
 import {StageBackdrop, StageTone, seedOf} from './Stage';
 import {slot, useCarryArrival, useMicro, arrive, useArrival} from '../../motion/context';
 import {Sheen} from '../../motion/micro';
@@ -140,7 +141,10 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   // tall on a near-empty stage (QC: graphic_fill, empty_graphic); two lines double it
   const lines = isWord ? balanceLines(finalText, st.display) : [finalText];
   // a short figure is not capped at maxFigure: it fills the card up to the height it has
-  const sub = heroSubStands(props.sub) ? str(props.sub) : '';
+  // a sub (or label) that the caption is saying at the same moment is dropped: it is the caption again (u079)
+  const subEcho = useCaptionEcho(props.sub, duration);
+  const labelEcho = useCaptionEcho(props.label, duration);
+  const sub = heroSubStands(props.sub) && !subEcho ? str(props.sub) : '';
   const figMax = Math.max(HERO_FILL.maxFigure, heroFigureMax({pill: !!props.pill, sub: !!sub, captionSafe: !!captionSafe}));
   const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1920 * (lines.length > 1 ? HERO_FILL.wordTwoLine : fill), isWord ? HERO_FILL.maxWord : figMax, 400)));
   const figW = Math.max(...lines.map((l) => measure(l, st.display, size, 400)));
@@ -193,7 +197,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
               {sub}
             </SubLine>
           ) : null}
-          {props.label && !props.bar ? (
+          {props.label && !props.bar && !labelEcho ? (
             <Label size={22} color={alpha(st.secondary, 0.85)} style={{marginTop: 26 * u, opacity: subIn}}>
               {props.label}
             </Label>
