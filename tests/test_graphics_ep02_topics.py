@@ -179,6 +179,7 @@ def test_one_in_twenty_one_years_is_no_proportion(ep02):
     from studio.planner.units import make_units
     from studio.planner.intent import extract
     from studio.planner.plan import plan_shots
+    from studio.planner.search import FALLBACK_SENTENCE_MAX
     units = make_units(ep02)
     extract(ep02, units)
     sp, _ = plan_shots(ep02, beam=4, embed=False, worlds=False, repair_rounds=0, say=lambda *a: None)
@@ -186,7 +187,7 @@ def test_one_in_twenty_one_years_is_no_proportion(ep02):
         p = s.props or {}
         assert not (s.component == "unit_grid" and "twenty one" in (s.text or "")), p
         if s.component == "title_card" and s.move != "end_card":
-            assert len(p.get("title", "")) <= 56
+            assert len(p.get("title", "")) <= FALLBACK_SENTENCE_MAX     # a whole sentence on two or three lines
         if s.component == "timeline":
             assert all(not e["label"].startswith("Man named") for e in p.get("events", []))
         if s.component == "route_map":

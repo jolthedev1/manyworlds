@@ -3,7 +3,7 @@
 | role         | the line                                                     | treatment                                   |
 |--------------|--------------------------------------------------------------|---------------------------------------------|
 | question     | the card's sentence asks ("Why would an airline sell that?") | turn: the question in large serif italic    |
-| consequence  | a short card that says an outcome ("HE STOPPED", "SUSPENDED") | stamp: stamped on a dimmed sheet of paper   |
+| consequence  | a status word or participle ("SUSPENDED", "VOID", "NOT GUILTY") | stamp: stamped on a dimmed sheet of paper |
 | statement    | a clause, the narration's own words ("It couldn't price ...") | typed: typed on the story's paper           |
 | name / topic | a noun phrase ("THE HOLE", "HAUPT'S CUSTOMERS")              | slab: display caps on the ground (the card) |
 
@@ -17,7 +17,8 @@ import re
 
 TREATMENTS = ("slab", "typed", "turn", "stamp")
 TYPE_RUN = 3                 # never this many of one treatment in a row
-STAMP_MAX_CHARS, STAMP_MAX_WORDS = 18, 3
+STAMP_MAX_CHARS, STAMP_MAX_WORDS = 18, 2
+_NEGATION = {"NOT", "NEVER", "NO", "UN"}
 LINE_MAX = 90
 
 # an outcome word: a stamp says what became of something
@@ -38,11 +39,20 @@ def _words(t: str) -> list[str]:
     return re.findall(r"[A-Za-z][A-Za-z'\u2019-]*", t or "")
 
 
+def _status(x: str) -> bool:
+    return x in _OUTCOME or (len(x) > 4 and x.endswith("ED") and x not in _NOT_PAST)
+
+
 def is_outcome(text: str) -> bool:
+    """Whether the card reads like a stamp: a status word or a participle on its own ("SUSPENDED", "DENIED", "PAID",
+    "VOID"), or one negated ("NOT GUILTY"). Never a sentence with a subject ("HE STOPPED" is typed or slab) nor a
+    noun phrase that holds a participle ("A SUSPENDED FIRM")."""
     w = [x.upper().replace("\u2019", "'") for x in _words(text)]
     if not w or len(w) > STAMP_MAX_WORDS or len(text.strip()) > STAMP_MAX_CHARS:
         return False
-    return any(x in _OUTCOME or (len(x) > 4 and x.endswith("ED") and x not in _NOT_PAST) for x in w)
+    if len(w) == 1:
+        return _status(w[0])
+    return w[0] in _NEGATION and _status(w[1])
 
 
 _DET = {"a", "an", "the", "its", "his", "her", "their", "our", "my", "your", "this", "that", "these", "those", "one",

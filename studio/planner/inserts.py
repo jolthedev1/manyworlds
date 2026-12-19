@@ -311,6 +311,18 @@ def _word_time(inp: Inputs, u: Unit, pattern: str) -> float | None:
     return None
 
 
+def signature_lines(text: str, head: str) -> list[str]:
+    """A signature insert's typed lines: its head, and the clause naming the contract. A clause whose subject the cut
+    left behind ("lets a contract hand one side that kind of power", ep02 u095: the law of Texas lets ...) types no
+    line: the pen signs under the head alone."""
+    from .moves import _clip
+    typed = _sentence_with(text, SIGN)
+    k = text.lower().find(typed.lower())
+    raw = text[k:k + len(typed)] if k >= 0 else typed
+    orphan = bool(raw.split()) and raw[:1].islower() and not _opens_phrase(raw.split()[0])
+    return [head] if orphan else [head, _clip(typed, 64)]
+
+
 def _sentence_with(text: str, rx: re.Pattern, limit: int = 44) -> str:
     """The words around a trigger that a close-up can carry: the shortest sentence naming it, cut to the clause
     naming it when the sentence is longer than ``limit`` (a stamp over a paragraph is a slide, not an insert)."""
@@ -398,7 +410,7 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
         t = _word_time(inp, u, re.escape(norm(m.group(0).split()[0]))) or u.t0
         head = {"contract": "CONTRACT", "settlement": "SETTLEMENT", "agreement": "AGREEMENT"}.get(m.group(0).lower(),
                                                                                                   "AGREEMENT")
-        props = {"kind": "signature", "lines": [head, _clip(_sentence_with(text, SIGN), 64)]}
+        props = {"kind": "signature", "lines": signature_lines(text, head)}
         if kicker:
             props["kicker"] = kicker
         # the same pen on the same CONTRACT is one picture whatever line it types (ep02 set it four times, two of
@@ -556,6 +568,39 @@ _POSSESSIVE = {"its", "his", "her", "their", "our", "my", "your"}
 _FIRST_PERSON = re.compile(r"^i(?:'(?:ve|m|d|ll))?$", re.I)
 
 
+# a card never leads with a possessive or an object pronoun: its antecedent is in the narration, not on the card, so
+# "ITS NEW PRESIDENT" (ep02 u014) and "ITS OWN BORROWING" (salad_back u026) read as fragments. A card cannot name the
+# antecedent before its first word, so the rule has no exception; the line's clause or another shot stands in
+_PRONOUN_LEAD = {"its", "his", "her", "their", "them", "him", "theirs", "hers"}
+# verbs that take two objects: a card cut just after one starts on the indirect object ("hand | one side that kind of
+# power", ep02 u095)
+_DITRANS = {"give", "gives", "gave", "given", "giving", "hand", "hands", "handed", "sell", "sells", "sold", "send",
+            "sends", "sent", "offer", "offers", "offered", "show", "shows", "showed", "tell", "tells", "told", "owe",
+            "owes", "owed", "lend", "lends", "lent", "grant", "grants", "granted", "pay", "pays", "paid", "promise",
+            "promised", "promises", "cost", "costs", "buy", "buys", "bought", "get", "gets", "got", "leave", "leaves",
+            "left", "bring", "brings", "brought", "teach", "taught", "deny", "denied", "allow", "allowed", "award",
+            "awarded"}
+_DEMONSTRATIVE = {"that", "this", "these", "those"}
+
+
+def pronoun_led(card: str) -> bool:
+    """Whether a card's first word is a possessive or object pronoun whose antecedent is off the card."""
+    ws = card.split()
+    return bool(ws) and norm(ws[0]) in _PRONOUN_LEAD
+
+
+def _indirect_object(prev: str, sub: list[str]) -> bool:
+    """After a verb of two objects, whether the words open on the indirect object and run straight into the direct one
+    ('one side that kind of power' of 'hand one side that kind of power'): the first object is no phrase of its own.
+    A relative clause ('the bank that lent the money') has a verb after its 'that'."""
+    if norm(prev) not in _DITRANS or len(sub) < 4 or any(w[-1:] in ",;:" for w in sub[:2]):
+        return False
+    a, b, c, d = (norm(x) for x in sub[:4])
+    return (a in _NP_HEAD or a in _DETERMINERS) and b.isalpha() and b not in _VERBS | _CUT_PREPS | _CLAUSE_CONJ and \
+        c in _DEMONSTRATIVE | _POSSESSIVE | {"the", "a", "an"} and d.isalpha() and d not in _VERBS and \
+        not d.endswith(("ed", "ing")) and d not in _PRONOUN_SUBJ | _CUT_PREPS
+
+
 def _double_object(sub: list[str]) -> bool:
     """Whether the words hold two noun phrases back to back, the indirect object and the object of a verb the cut
     left behind ('the airline its argument' of 'give the airline its argument', 'it the expensive way' of 'learn
@@ -670,6 +715,10 @@ def card_phrases(text: str, limit: int = 28, context: str = "", open_np: bool = 
                 if i > 0 and norm(ws[i - 1]) in _WH_EVER:
                     continue    # "whatever | the way out allows" (ep02 u115): the clause is the wh-word's, not a statement
                 sub = ws[i:]
+                if norm(sub[0]) in _PRONOUN_LEAD:
+                    continue    # "ITS NEW PRESIDENT": the antecedent is off the card
+                if i > 0 and _indirect_object(ws[i - 1], sub):
+                    continue    # "hand | one side that kind of power": two objects with their verb cut off
                 if any(w[-1:] in ":;" for w in sub[:-1]) or _double_object(sub):
                     continue    # across a colon ('THIS: ADVERSE SELECTION'), or two objects with their verb cut off
                 span = " ".join(sub)
@@ -790,4 +839,4 @@ def quote_candidates(inp: Inputs, units: list[Unit], u: Unit) -> list:
                  f"quotes {who or 'someone'}: the words themselves, set as a pull quote", texts=[q])]
 
 
-__all__ = ["Places", "gazetteer", "place_candidates", "macro_candidates", "quote_candidates", "card_text", "card_phrases", "MOVE_VERBS"]
+__all__ = ["Places", "gazetteer", "place_candidates", "macro_candidates", "quote_candidates", "card_text", "card_phrases", "pronoun_led", "MOVE_VERBS"]

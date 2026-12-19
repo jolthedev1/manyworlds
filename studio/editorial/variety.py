@@ -93,6 +93,23 @@ class Shot:
     def dur(self) -> float:
         return self.end - self.start
 
+    @property
+    def treatment(self) -> str:
+        """A type card's house treatment (TypeCard.tsx: typed, turn, stamp); '' for the plain slab and every other
+        shot. A typed card after a slab card is a different picture, not a repeat."""
+        t = (self.props or {}).get("treatment") if self.move == "text_card" else None
+        return t if t in ("typed", "turn", "stamp") else ""
+
+    @property
+    def variant(self) -> str:
+        """The move as the repeat checks (variety_window, back_to_back) count it: text_card:<treatment>."""
+        return f"{self.move}:{self.treatment}" if self.treatment else self.move
+
+    @property
+    def look(self) -> str:
+        """The component as back_to_back counts it: hero_number:<treatment> for a treated type card."""
+        return f"{self.component}:{self.treatment}" if self.treatment else self.component
+
 
 TEXT_KEYS = ("text", "title", "quote", "headline")
 
@@ -279,7 +296,7 @@ def window_variety(S: list[Shot], total: float, R: dict) -> list[Finding]:
     flags = []
     for a, b in _windows(total, B["window_s"], B["window_step_s"]):
         on = [s for s in S if _overlap(s, a, b) >= 0.5]
-        moves, fams = {s.move for s in on}, {s.family for s in on}
+        moves, fams = {s.variant for s in on}, {s.family for s in on}
         bad = []
         if len(moves) < B["min_distinct_moves"]:
             bad.append(f"{len(moves)} moves ({', '.join(sorted(moves))})")
@@ -371,7 +388,7 @@ def back_to_back(S: list[Shot], R: dict) -> list[Finding]:
     allowed = set(R["budgets"]["back_to_back_allowed_families"])
     out = []
     for a, b in zip(S, S[1:]):
-        if a.component != b.component or b.family in allowed:
+        if a.look != b.look or b.family in allowed:
             continue
         if b.carry or (a.sequence and a.sequence == b.sequence) or b.callback:
             continue

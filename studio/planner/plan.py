@@ -242,6 +242,8 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
         from .typecards import assign_treatments
         assign_treatments(shots, units)      # each type card's house treatment, by its line's role
         follow_spine(inp, shots)
+        name_spine_lands(inp, shots)         # each part lands on its word (diagram_layout.named_lands)
+        name_pipe_lands(inp, shots)          # ... and each Money Pipe part
         _media_files(inp, shots)
         sp = _shotplan(inp, units, shots, final, R)
         found, stats = lint_shotplan(sp, inp, R, public_dir=public_dir)
@@ -296,6 +298,146 @@ def follow_spine(inp: Inputs, shots) -> int:
                 b.props = nb
                 n += 1
     return n
+
+
+def _spoils(spec: dict, y: dict, at: float, start: float, end: float, said, R: dict) -> bool:
+    """Whether a land named_lands would add reads, to the plan lint's term_sync, as a spoiler (the part's words said
+    more than lead_max_s later) or a major lag: a part nothing in the shot names that ripples in on the state's word
+    while the narration names it seconds on (ep02 u022 EMPTY ANYWAY 10 s early) keeps its own staggered timing."""
+    from ..editorial.sync_lint import _element_text, _figures, mentions
+    text = _element_text(spec, y.get("target"))
+    if not text or not said:
+        return False
+    hits = mentions({"text": text, "figures": _figures(text)}, said, start - R["search_before_s"], end + R["search_after_s"])
+    if not hits:
+        return False
+    d = at - min(hits, key=lambda h: abs(h - at))
+    return d < -R["lead_max_s"] or d > 2 * R["lag_max_s"] + 0.4
+
+
+def name_spine_lands(inp: Inputs, shots, fps: int = 30) -> int:
+    """Each spine shot lands its parts on their words (spine-comp 48ee62a: the renderer lands a word-timed change
+    SYNC_LAG_F after its word): diagram_layout.named_lands adds a land targeted at each part the line names, one the
+    3 s before named plays on the cut (ep02 u057 SPENT), the big unnamed changes ripple from the state's word. A
+    state change with no land of its own takes the cut as its word (ep02 u103 S8 > S9). The words are the captions'
+    (what `python -m studio.diagrams sync` reads). Returns how many syncs it added."""
+    from ..schemas import diagram_layout as L
+    from ..schemas.diagram import DiagramSpec
+    words = [(str(w[0]), round(float(w[1]) * fps)) for c in build_captions(inp) for w in c.get("words") or []]
+    said = list(getattr(inp, "words", None) or [])
+    R = load_rules()["sync"]
+    cache: dict[int, object] = {}
+    added = 0
+    for s in shots:
+        p = s.props if isinstance(s.props, dict) else None
+        if s.component != "spine_diagram" or p is None or not isinstance(p.get("spec"), dict):
+            continue
+        key = id(p["spec"])
+        if key not in cache:
+            try:
+                cache[key] = L.compile_spec(DiagramSpec.model_validate(p["spec"]))
+            except Exception:
+                cache[key] = None
+        spec = cache[key]
+        if spec is None:
+            continue
+        f0 = round(s.start * fps)
+        n = round(s.end * fps) - f0
+        if p.get("from_state") and p.get("from_state") != p.get("state") and \
+                not any(y["event"] == "land" and not y.get("target") for y in s.syncs):
+            s.syncs.append({"event": "land", "target": None, "t": round(s.start, 3)})   # the change plays on the cut
+            added += 1
+        old = [{"frame": max(0, round((float(y["t"]) - s.start) * fps)), "event": y["event"], "target": y.get("target")}
+               for y in s.syncs]
+        ws = [(t, f - f0) for t, f in words if f0 - 3 * fps <= f < f0 + n]
+        try:
+            new = L.named_lands(spec, p, old, ws, n, fps)[len(old):]
+        except Exception:
+            continue
+        new = [y for y in new if not _spoils(p["spec"], y, s.start + y["frame"] / fps, s.start, s.end, said, R)]
+        for y in new:
+            s.syncs.append({"event": "land", "target": y["target"], "t": round(s.start + y["frame"] / fps, 3)})
+        added += len(new)
+    return added
+
+
+# the Money Pipe's parts as MoneyPipe.tsx's state table draws them (tools/pipe_parity.py shape_of), by element id (the
+# ids the pipe already keys its accent and data-part on): each part's value in state k (1..9); a part whose value
+# changes between from_state and state enters or moves in the shot
+PIPE_PARTS = {"outlet": lambda k, x: -1 if 2 <= k <= 7 else 1, "exits": lambda k, x: int(k >= 3 or x),
+              "box": lambda k, x: int(k >= 3), "valve": lambda k, x: int(k >= 4), "ledger": lambda k, x: int(4 <= k < 8),
+              "ownership": lambda k, x: int(k >= 4), "thread": lambda k, x: int(5 <= k <= 7),
+              "door": lambda k, x: int(k >= 5), "dial": lambda k, x: int(k >= 6), "card": lambda k, x: int(k >= 6),
+              "counter": lambda k, x: int(k == 7), "gauge": lambda k, x: int(k >= 9)}
+
+
+def pipe_part_names() -> dict[str, list[tuple[str, ...]]]:
+    """What the narration calls each pipe part (MONEY_PIPE_ELEMENTS aliases; the exits by any exit's words)."""
+    from .inputs import MONEY_PIPE_ELEMENTS
+    out = {e: sorted({tuple(a.lower().split()) for a in el.aliases}) for e, el in MONEY_PIPE_ELEMENTS.items()}
+    out["exits"] = sorted({q for k in out if k.startswith("exit:") for q in out[k]} | {("exits",), ("fears",)})
+    return out
+
+
+def pipe_changes(props: dict) -> list[str]:
+    """The pipe parts that enter or move in a shot (not a build, not a part leaving): from_state's table to state's,
+    props.hide held back, props.reveal played."""
+    names = [f"S{i}" for i in range(1, 10)]
+    st, fr = props.get("state"), props.get("from_state")
+    if st not in names or fr not in names:
+        return []
+    k1, k0 = names.index(st) + 1, names.index(fr) + 1
+    x1, x0 = bool(props.get("exits")), bool(props.get("exits")) and fr != st
+    hide, rev = set(props.get("hide") or ()), set(props.get("reveal") or ())
+    out = []
+    for e, f in PIPE_PARTS.items():
+        a, b = f(k0, x0), f(k1, x1)
+        if e in hide:
+            continue
+        if e in rev or (a != b and (b != 0 or e == "outlet")):
+            out.append(e)
+    return out
+
+
+def name_pipe_lands(inp: Inputs, shots, fps: int = 30) -> int:
+    """Each Money Pipe part lands on its word, as name_spine_lands does for the spine (spine-comp's pipe audit,
+    tools/pipe_parity.py: ep01 u046's exits landed 0.4 s before "worth less", timed to the state's word): a land
+    targeted at the part (its element id, the key MoneyPipe.tsx's sync.targetFrame('land', part) reads) on the first
+    time the shot says its name; named in the 3 s before, on the cut; named nowhere near, RIPPLE_F apart from the
+    state's own land. Returns how many it added."""
+    from ..schemas import diagram_layout as L
+    words = [(str(w[0]), round(float(w[1]) * fps)) for c in build_captions(inp) for w in c.get("words") or []]
+    names = pipe_part_names()
+    added = 0
+    for s in shots:
+        p = s.props if isinstance(s.props, dict) else None
+        if s.component != "money_pipe" or p is None:
+            continue
+        parts = pipe_changes(p)
+        if not parts:
+            continue
+        f0 = round(s.start * fps)
+        n = round(s.end * fps) - f0
+        ws = [(t, f - f0) for t, f in words if f0 - 3 * fps <= f < f0 + n]
+        have = {y.get("target") for y in s.syncs if y["event"] == "land" and y.get("target")}
+        state = next((y for y in s.syncs if y["event"] == "land" and not y.get("target")), None)
+        ripple = 0
+        for e in parts:
+            if e in have:
+                continue
+            hits = L.said_at(ws, names.get(e, []))
+            inside = [h for h in hits if -L.CUT_GRACE_S * fps <= h < n]
+            if inside:
+                t = s.start + max(0, inside[0]) / fps
+            elif any(-3 * fps <= h < 0 for h in hits):
+                t = s.start
+            elif state is not None:
+                t, ripple = float(state["t"]) + ripple / fps, ripple + L.RIPPLE_F
+            else:
+                continue
+            s.syncs.append({"event": "land", "target": e, "t": round(t, 3)})
+            added += 1
+    return added
 
 
 def _count(found) -> dict:

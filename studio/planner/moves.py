@@ -433,8 +433,14 @@ def _object_cut(line: str, phrase: str) -> bool:
     """Whether `phrase` starts right after a verb of `line` with a demonstrative or pronoun head: an object whose
     verb and subject the card drops ("sold | this man forever")."""
     from .inserts import _VERBS
+    from .inserts import _NP_HEAD
     i = line.lower().find(phrase.lower())
-    if i <= 0 or norm(phrase.split()[0]) not in ("this", "that", "these", "those", "him", "them", "it"):
+    if i <= 0:
+        return False
+    head = phrase.split()[0]
+    # a demonstrative or pronoun object, or a bare noun one ("lost | money the year before", ep02 u014)
+    bare = head[:1].islower() and norm(head) not in _NP_HEAD | {"a", "an", "the"} and head.isalpha()
+    if norm(head) not in ("this", "that", "these", "those", "him", "them", "it") and not bare:
         return False
     prev = line[:i].split()
     w = norm(prev[-1]) if prev else ""
@@ -549,6 +555,13 @@ _TAIL_LEAN = {"a", "an", "the", "of", "in", "at", "on", "from", "with", "for", "
 
 def _norm_card(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
+def card_pill(u) -> str:
+    """A type card's kicker: the chapter's title, unless the title is a figure ("Eight Million", salad_back) -- over a
+    line of words a number reads as the card's own value, a non-sequitur ("EIGHT MILLION" / "ITS OWN BORROWING")."""
+    t = _clip(u.chapter_title or "", 30)
+    return "" if _NUMBER_WORD.search(t) else t
 
 
 def _clip(s: str, n: int) -> str:
@@ -1340,7 +1353,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                             provenance="generated", credit=a.credit, media={"type": "plate", "asset": a.id},
                             metaphor=meta))
     # --- the Map Room and macro inserts (studio/planner/inserts.py): what a line with no picture can still SHOW
-    from .inserts import Places, macro_candidates, place_candidates, quote_candidates
+    from .inserts import Places, macro_candidates, place_candidates, pronoun_led, quote_candidates
     P = inp.__dict__.get("_places")
     if P is None or P[0] is not units:
         P = (units, Places(inp, units))
@@ -1349,9 +1362,9 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     out += macro_candidates(inp, units, u, P[1])
     out += quote_candidates(inp, units, u)
     # --- the question
-    if it.question and u.intent.labels.get("card"):
+    if it.question and u.intent.labels.get("card") and not pronoun_led(u.intent.labels["card"]):
         txt = _clip(u.intent.labels["card"], 28)
-        out.append(Cand("", "", "graphic", "hero_number", {"text": txt, "tone": "ink", "pill": _clip(u.chapter_title, 30)},
+        out.append(Cand("", "", "graphic", "hero_number", {"text": txt, "tone": "ink", "pill": card_pill(u)},
                         None, [], 0.5, "asks the film's question: one text card for the act", texts=[txt]))
     # the last resort: the line's own words as a type card (one per act; a relaxation past that), only a phrase that
     # stands on its own (inserts.card_phrases: a sentence, a clause, or the noun phrase that closes one). A line with
@@ -1379,9 +1392,9 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if whole and whole.lower().endswith(phrases[0].lower()) and len(whole) > len(phrases[0]):
             phrases = [whole] + phrases
     txt = phrases[0] if phrases else ""
-    if u.intent.labels.get("type"):   # the model's pick of the line's own words that stand alone (llm.type_card_ok)
-        txt = u.intent.labels["type"]
-    if u.intent.labels.get("card"):
+    if u.intent.labels.get("type") and not pronoun_led(u.intent.labels["type"]):
+        txt = u.intent.labels["type"]     # the model's pick of the line's own words that stand alone (llm.type_card_ok)
+    if u.intent.labels.get("card") and not pronoun_led(u.intent.labels["card"]):
         txt = u.intent.labels["card"]
     # a second wording: when the first repeats a card already shown (the narration echoes its own phrases: "as good
     # as cash" at 2:37 and 7:53, salad_back), the search takes this one instead of relaxing text_repeat
@@ -1399,7 +1412,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if len(t) < 6:
             continue
         out.append(Cand("", "", "graphic", "hero_number", {"text": t.upper().rstrip(","), "tone": "ink",
-                                                           "pill": _clip(u.chapter_title, 30)},
+                                                           "pill": card_pill(u)},
                         # the words are the card's asset: once per film ("HAUPT'S CUSTOMERS" at 5:07 and again at
                         # 9:30, salad_back u065/u123 -- 4 minutes apart, outside the text_repeat window)
                         f"card:{_norm_card(t)}", [], -1.5 - 0.05 * k - (WEAK_CARD_COST if weak_card(t, line) else 0.0)
@@ -1523,6 +1536,39 @@ def spine_cams_jump(dm, a: dict, b: dict) -> bool:
             not b.get("reveal") and all(abs(x - y) < 1e-6 for x, y in zip(last_a, first_b)):
         return True
     return bool(cams_jump(last_a, first_b))
+
+
+HIDE_EMPTIES = (1.6, 160.0)    # a held-back part that grows its side's margin this much (x, and px) carried the side
+
+
+def spine_hide_leans(dm, props: dict) -> bool:
+    """Whether holding back props.hide empties a side of the shot's settled frame (diagram_layout.shot_lean, the kit's
+    `lopsided`) where the shot with every part shown would not: ep02 u090, S8's resting camera framed to hold UPHELD,
+    held back on a lit wide hold -- the right third empty, its margin 240 px to 480 px. Such a hold is not planned;
+    the line takes another shot (the part's own word still lands it)."""
+    if not props.get("hide"):
+        return False
+    got = _spine_compiled(dm)
+    if got is None:
+        return False
+    spec, norm = got
+    try:
+        from studio.schemas.diagram_layout import shot_lean
+        p = norm(props)
+        (lean, st), (lean0, st0) = shot_lean(spec, p), shot_lean(spec, {**p, "hide": []})
+    except Exception:
+        return False
+    if lean0:
+        return False     # leans with every part shown: the hold-back is not what tips it
+    if lean:
+        return True
+    if not st or not st0:
+        return False
+    # under the kit's verdict yet: the part was the weight of its side (u090: 240 px -> 480 px, the kit's dx -0.19
+    # where the layout model reads -0.11)
+    m, m0 = st["margins"], st0["margins"]
+    grow, px = HIDE_EMPTIES
+    return any(m[k] >= grow * max(m0[k], 1.0) and m[k] - m0[k] >= px for k in ("left", "right"))
 
 
 def _preview(inp: Inputs, units: list[Unit], u: Unit, d: "DiagramState", R: dict) -> list[Cand]:
@@ -1822,6 +1868,8 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
                 pr["hide"] = list(d.hidden)
             if dm.spec is not None:
                 pr["spec"] = dm.spec
+            if spine_hide_leans(dm, pr):
+                continue    # the held-back part carries the frame's weight (ep02 u090): another actor, or no relight
             # the line does not name it: it lights on the cut, not 1.2 s in waiting for a word (ep02 u083)
             c = Cand("", "", "graphic", comp, pr, f"relight:{story}:{a}", [("reveal", "0", u.start)],
                      RELIGHT_REL - 0.02 * k,
@@ -1850,6 +1898,8 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         # a part held back for a later word stays hidden in every shot of its state until that word (ep02 S8:
         # UPHELD / JUNE 30, 2011 waits for "in June twenty eleven she sided with American")
         props["hide"] = list(d.hidden)
+        if spine_hide_leans(dm, props):
+            return []   # a hold with the weight-bearing part held back leans (ep02 u090): the line takes another shot
     props = {k: v for k, v in props.items() if v not in (None, [], "")}
     if comp == "spine_diagram" and dm.spec is not None:
         # the renderer draws the diagram from its DiagramSpec: every spine shot carries it (validate_props needs it)

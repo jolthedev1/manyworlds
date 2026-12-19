@@ -33,6 +33,11 @@ from .repair import FILM_WIDE_PICTURE_CHECKS
 BEAM = 16
 
 
+def same_figure(a, b) -> bool:
+    """Whether two figures are one amount as the card shows it: value, scale, unit and suffix."""
+    return a.key() == b.key() and a.scale == b.scale
+
+
 @dataclass(frozen=True)
 class Pick:
     unit: int
@@ -88,6 +93,7 @@ def _texts(c: Cand) -> list[str]:
 
 
 FALLBACK_TITLE_MAX = 56
+FALLBACK_SENTENCE_MAX = 80   # a whole sentence, the fallback's last tier before a cut (up to three lines of the title)
 
 
 def fallback_title(line: str) -> str:
@@ -103,7 +109,16 @@ def fallback_title(line: str) -> str:
         if sent[:1].isupper() and re.search(r"[.!?][\"')]*$", sent) and len(sent) <= FALLBACK_TITLE_MAX and \
                 len(sent.split()) >= 3:
             return sent.rstrip(".")
-    return clause_card(flat) or card_text(flat) or _clip(flat.strip(" ,;:"), FALLBACK_TITLE_MAX)
+    got = clause_card(flat) or card_text(flat)
+    if got:
+        return got
+    # a whole sentence before any cut: _clip ends where a phrase may, not where the sentence does
+    # ("Vroom says the money people paid him was mostly", ep02 u090)
+    for sent in re.split(r"(?<=[.!?])\s+", flat):
+        sent = sent.strip()
+        if sent[:1].isupper() and re.search(r"[.!?][\"')]*$", sent) and len(sent) <= FALLBACK_SENTENCE_MAX:
+            return sent.rstrip(".")
+    return _clip(flat.strip(" ,;:"), FALLBACK_TITLE_MAX)
 
 
 class Planner:
@@ -307,7 +322,10 @@ class Planner:
 
     def _joinable(self, a: Cand, b: Cand) -> str:
         if a.component == b.component == "hero_number" and a.figure is not None and b.figure is not None:
-            return "carry"
+            # only the same figure carries (its value, scale and unit): the renderer hard-cuts a figure carried into
+            # a different one (kit-fix3 e1c106d), so such a pair is no join at all -- two cards back to back. (Not a
+            # camera sequence either: look.sequence_locks would hold both in the Vault, ep01 Vault 47% > 45%)
+            return "carry" if same_figure(a.figure, b.figure) else ""
         if a.component == b.component and a.component in STAGE_WORLDABLE and a.component != "doc_quote" \
                 and a.move != "text_card" and b.move != "text_card":
             return "sequence"   # never two type cards: back to back they are the boilerplate look

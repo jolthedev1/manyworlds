@@ -24,8 +24,9 @@ needs_node = pytest.mark.skipif(not shutil.which("node") or not ESBUILD.exists()
 
 def test_a_card_takes_its_treatment_from_what_its_line_does():
     assert role_of("WHY SELL FOREVER", "So why would an airline sell forever?") == "question"
-    assert role_of("HE STOPPED", "And then, one day, he stopped.") == "consequence"
-    assert role_of("A SUSPENDED FIRM", "Haupt's customers were holding accounts at a suspended firm.") == "consequence"
+    assert role_of("SUSPENDED", "The exchange suspended the firm.") == "consequence"
+    assert role_of("HE STOPPED", "And then, one day, he stopped.") != "consequence"      # a sentence (round 11)
+    assert role_of("A SUSPENDED FIRM", "Haupt's customers were holding accounts at a suspended firm.") == "name"
     assert role_of("IT THREATENS AN ORDERLY MARKET", "It threatens an orderly market.") == "statement"
     assert role_of("AN AMERICAN EMPLOYEE HANDED HIM A LETTER", "x") == "statement"
     assert role_of("THE HOLE", "That was the hole.") == "name"
