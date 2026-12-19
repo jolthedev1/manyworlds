@@ -861,7 +861,7 @@
           "type": "number"
         },
         "pan_frames": {
-          "default": 22,
+          "default": 14,
           "description": "length of the pan between two scenes",
           "maximum": 45,
           "minimum": 8,

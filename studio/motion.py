@@ -76,7 +76,7 @@ def _component(b) -> tuple[str, dict]:
 
 
 def sequence(plan: RenderPlan, beat_ids: list[str], *, direction: str = "right", drift: float = 12.0,
-             pan_frames: int = 22, seq_id: str | None = None) -> RenderPlan:
+             pan_frames: int = 14, seq_id: str | None = None) -> RenderPlan:
     """Shoot `beat_ids` (consecutive, contiguous Stage scenes) as one continuous camera move. Sets their
     transition_in to "push" (the first keeps its own way in) and records the sequence. Returns a new plan."""
     sq = RenderSequence(id=seq_id or f"seq-{beat_ids[0]}", beats=list(beat_ids), direction=direction, drift=drift,

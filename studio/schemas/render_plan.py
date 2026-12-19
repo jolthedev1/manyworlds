@@ -89,7 +89,7 @@ class RenderSequence(BaseModel):
     beats: list[str] = Field(min_length=2, description="beat ids, consecutive and contiguous in time")
     direction: Literal["right", "left", "down", "up"] = "right"
     drift: float = Field(12.0, ge=0, le=60, description="camera drift during a scene, px/s at 1080p")
-    pan_frames: int = Field(22, ge=8, le=45, description="length of the pan between two scenes")
+    pan_frames: int = Field(14, ge=8, le=45, description="length of the pan between two scenes")
 
 
 class RenderMotion(BaseModel):
