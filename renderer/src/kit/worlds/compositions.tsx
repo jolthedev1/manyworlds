@@ -436,14 +436,30 @@ export const EngravedNumber: React.FC<CP> = ({props, duration, spec}) => {
 
 /** Type as image: the number so big it runs off the frame. Takes hero_number props. */
 export const SPOT_BLEED_MAX = 900;
-/** 1080p y of the figure's baseline: the top of the caption band, so captions never cross the digits. */
+/** 1080p y the figure's baseline never goes below: the top of the caption band, so captions never cross the digits. */
 export const SPOT_BLEED_BASELINE = 832;  // was 860, then 846: under the push the "$" descender of a 276px "$233,509.93" still ended 3px into the caption pill (ep02 u038)
-/** 1080p px between the figure and the frame edge it hugs: it fills the width, but no glyph is cut. */
+/** 1080p px at least between the figure and the frame edge on its side: no glyph is cut. */
 export const SPOT_BLEED_MARGIN = 60;
-/** The bleed figure's entrance scale for spring progress k: from 0.9 to 1, never past 1 (an overshoot would push
- *  the figure past its gutter). Exported for the test. */
 /** 1080p room a sub takes under the bleed figure (46px italic line + air): the figure's baseline rises by it. */
 export const SPOT_SUB_ROOM = 100;
+/** 1080p y the bleed figure's ink (with its qualifier over it and its sub under it) is centred on: the frame's optical
+ *  centre, a little above the middle, where the beat's push-in focuses (focus_y 0.46). */
+export const SPOT_BLEED_CENTRE = 497;
+/** The display face's ink around the baseline, share of the size: the '$' rises 0.81 and drops 0.14 (measured). */
+export const SPOT_INK = {up: 0.81, down: 0.14};
+/** The bleed figure's gutter on its side (1080p px; `figureWidth` as drawn): centred across the frame, never closer
+ *  to its edge than SPOT_BLEED_MARGIN. Was: always SPOT_BLEED_MARGIN, so a max-size "$8M" hugged its side with the
+ *  far third empty (salad u079). Exported for the test. */
+export const spotBleedGutter = (figureWidth: number): number => Math.max(SPOT_BLEED_MARGIN, (1920 - figureWidth) / 2);
+/** The bleed figure's baseline: its group centred on SPOT_BLEED_CENTRE, never below `floor` (the caption band's top,
+ *  less the sub's room). Was: always ON the floor, so a long figure fitted by width (a 264px "$233,509.93", ep02
+ *  u038) sat on the caption band with the top 57% of the frame empty green, a fallen picture. A group too tall to
+ *  centre (a qualifier over a figure whose floor a sub raised) stands on its floor. `above` / `below`: the group's
+ *  ink over / under the baseline. Exported for the test. */
+export const spotBleedBase = (floor: number, above: number, below: number): number =>
+  Math.min(floor, SPOT_BLEED_CENTRE + (above - below) / 2);
+/** The bleed figure's entrance scale for spring progress k: from 0.9 to 1, never past 1 (an overshoot would push
+ *  the figure past its gutter). Exported for the test. */
 export const spotBleedScale = (k: number): number => 0.9 + 0.1 * Math.min(1, Math.max(0, k));
 export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   const {u} = useTheme();
@@ -462,21 +478,27 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   // (x=-86). It now fills the frame between SPOT_BLEED_MARGIN gutters and drifts inward, away from its edge.
   const subEcho = useCaptionEcho(str(props.sub), duration);
   const sub = heroSubStands(props.sub) && !subEcho ? str(props.sub) : '';
-  const base = SPOT_BLEED_BASELINE - (sub ? SPOT_SUB_ROOM : 0);
+  const floor = SPOT_BLEED_BASELINE - (sub ? SPOT_SUB_ROOM : 0);
   // with a sub the figure's baseline rises: its '$' (0.85 of the size above the baseline) keeps 150px of headroom
   // a qualifier pill ('More than') stands right over the figure on its side, so the figure leaves it room under the tag
   const qual = pillQualifies(props.pill);
-  const size = Math.min(SPOT_BLEED_MAX, sub ? (base - 150) / 0.85 : SPOT_BLEED_MAX, qual ? (base - 8 - 84 * 1.15 - 110) / 0.86 : SPOT_BLEED_MAX,
+  const size = Math.min(SPOT_BLEED_MAX, sub ? (floor - 150) / 0.85 : SPOT_BLEED_MAX, qual ? (floor - 8 - 84 * 1.15 - 110) / 0.86 : SPOT_BLEED_MAX,
     fitSize(text, st.display, 1920 - 2 * SPOT_BLEED_MARGIN - 40, SPOT_BLEED_MAX));
+  // the figure (with its qualifier over it and its sub under it) on the optical centre; the floor only stops it
+  const base = spotBleedBase(floor, qual ? 0.86 * size + 8 + qualifierSize(size) * 1.15 : SPOT_INK.up * size,
+    sub ? 0.05 * size + 10 + 46 * 1.15 : SPOT_INK.down * size);
   const right = hash01(s) > 0.5;
   const drift = interpolate(frame, [0, Math.max(1, duration)], [0, right ? -30 : 30]);
+  // its side gutter: SPOT_BLEED_MARGIN when it fills the width, else the figure is centred across the frame (a
+  // max-size "$8M" hugged its side with the far third empty, salad u079; it no longer runs off its edge)
+  const gutter = spotBleedGutter(measure(text, st.display, size, 400) * 0.97);
   const shadow = mix(p.ground, '#000000', 0.38);
   // The sub sits UNDER the figure, on its side, or is dropped (heroSubStands). Was: it hung in the opposite top
   // corner, 700-900px from the figure: '90%' with no label and 'of them' floating top-right (salad_back u068),
   // the lone hedge 'about' (u023, u061), half a clause 'of capital is short' (u079).
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <div style={{position: 'absolute', [right ? 'right' : 'left']: SPOT_BLEED_MARGIN * u, top: (base - 0.98 * size) * u, whiteSpace: 'nowrap', fontFamily: st.display,
+      <div style={{position: 'absolute', [right ? 'right' : 'left']: gutter * u, top: (base - 0.98 * size) * u, whiteSpace: 'nowrap', fontFamily: st.display,
         fontSize: size * u, lineHeight: 1.2, color: p.ink, letterSpacing: '-0.03em',
         textShadow: `${0.018 * size * u}px ${0.018 * size * u}px 0 ${shadow}`,
         // the entrance grows from its baseline corner: it never rises from below (was: 120px low on the cut, the
@@ -489,12 +511,12 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
       {qual ? (
         // the qualifier is the start of the figure's phrase: at the figure's left edge, right over its '$' (0.86 of the size
         // above the baseline), scaled with it. Was: 22px caps in the opposite top corner, far from the figure (u024)
-        <div style={{position: 'absolute', left: (right ? 1920 - SPOT_BLEED_MARGIN - measure(text, st.display, size, 400) * 0.97 + 12 : SPOT_BLEED_MARGIN + 12) * u,
+        <div style={{position: 'absolute', left: (right ? 1920 - gutter - measure(text, st.display, size, 400) * 0.97 + 12 : gutter + 12) * u,
           top: (base - 0.86 * size - 8 - qualifierSize(size) * 1.15) * u,
           fontFamily: st.serif, fontStyle: 'italic', fontSize: qualifierSize(size) * u, lineHeight: 1.15, color: p.ink, whiteSpace: 'nowrap',
           transform: `translateX(${drift * u}px)`, opacity: 0.45 + 0.55 * Math.min(1, Math.max(0, k))}}>{str(props.pill)}</div>
       ) : null}
-      {sub ? <div style={{position: 'absolute', [right ? 'right' : 'left']: (SPOT_BLEED_MARGIN + 12) * u, top: (base + 0.05 * size + 10) * u, maxWidth: 1500 * u,  // under the '$' descender
+      {sub ? <div style={{position: 'absolute', [right ? 'right' : 'left']: (gutter + 12) * u, top: (base + 0.05 * size + 10) * u, maxWidth: 1500 * u,  // under the '$' descender
         fontFamily: st.serif, fontStyle: 'italic', fontSize: 46 * u, lineHeight: 1.15, color: p.ink, whiteSpace: 'nowrap', textAlign: right ? 'right' : 'left',
         opacity: ramp(frame, land, 12)}}>{sub}</div> : null}
     </AbsoluteFill>
@@ -660,6 +682,8 @@ export const SpotWords: React.FC<CP> = ({props, duration, spec}) => {
       {/* the words are texture behind the quote (set dressing, for the probe): whole words, stacked inside the frame,
           one tone off the ground. Was: cream at full strength at 560px, cut by the frame on both sides ('HAU', 'INDIC',
           salad_back u006, u017), which read as a broken word competing with the quote box */}
+      {/* a flush-left poster: the stacked words and the quote card hold the left third, the rest is its air (balance) */}
+      <div data-balance="thirds" style={{display: 'none'}} />
       {lay.words.map((w, i) => (
         <div key={i} data-qc="dressing" style={{position: 'absolute', left: SPOT_WORDS.margin * u, top: (lay.top + i * lay.size * SPOT_WORDS.lead) * u, whiteSpace: 'nowrap',
           fontFamily: st.display, fontSize: lay.size * u, lineHeight: 1, letterSpacing: '-0.02em', color: mix(p.ground, p.ink, SPOT_WORDS.tone),
@@ -833,9 +857,11 @@ export const MacroFigure: React.FC<CP> = ({props, duration, spec}) => {
 
 /** world.compose -> the composition, and whether the world's set dressing stays off (`bare`: the composition IS
  * the set; the ground keeps its material and light, not its props). */
-export const WORLD_KIT: Record<string, {C: React.FC<CP>; bare: boolean}> = {
-  desk_page: {C: DeskPage, bare: true},
-  desk_print: {C: DeskPrint, bare: true},
+export const WORLD_KIT: Record<string, {C: React.FC<CP>; bare: boolean; balance?: string}> = {
+  // `balance`: the composition's declared placement for the geometry probe's balance check (data-balance): a sheet
+  // or a print laid on the desk where the hand left it is placed by its desk, not on the frame's centre
+  desk_page: {C: DeskPage, bare: true, balance: 'paper'},
+  desk_print: {C: DeskPrint, bare: true, balance: 'paper'},
   spot_type: {C: SpotType, bare: false},
   ledger_entries: {C: LedgerEntries, bare: true},
   engraved_number: {C: EngravedNumber, bare: true},

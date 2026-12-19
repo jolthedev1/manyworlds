@@ -71,6 +71,8 @@ const PropInner: React.FC<{props: PhotoPropProps; duration: number}> = ({props, 
   const pillIn = useLand(12, 10);
   return (
     <StageBackdrop duration={duration} ghost={props.ghost} seed={seedOf(props.src)} light={{x: (cx / 1920) * 100, y: 44}}>
+      {/* a print on one side is set on a third, the other side for its words (geometry balance) */}
+      {side !== 'center' ? <div data-balance="thirds" style={{display: 'none'}} /> : null}
       <AbsoluteFill>
         <div
           style={{

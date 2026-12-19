@@ -394,6 +394,8 @@ const TicketInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
   const hole = w.grounded ? mix(w.palette.ground, '#000000', 0.25) : w.palette.ground;
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
+      {/* a close-up of a ticket the frame crops: its printing sits where the ticket puts it (geometry balance) */}
+      <div data-balance="bleed" style={{display: 'none'}} />
       <Bed w={w} />
       <AbsoluteFill style={{transform: `scale(${creep})`, transformOrigin: '40% 55%'}}>
         <DOF band={[16, 88]} angle={160} blur={9}>
@@ -520,6 +522,9 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
   const gap = 250;
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
+      {/* a labelled line is the ledger's own layout (description column, then the amount): a close-up of a page the
+          frame crops. An unlabelled amount is centred and judged (geometry balance) */}
+      {label ? <div data-balance="bleed" style={{display: 'none'}} /> : null}
       <Bed w={w} />
       <AbsoluteFill style={{transform: `scale(${creep}) rotate(-3deg)`, transformOrigin: '62% 52%'}}>
         <DOF band={[30, 74]} angle={177} blur={8}>
@@ -565,6 +570,14 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
 
 // ------------------------------------------------------------------------------------------------ the receipt
 
+/** Where the receipt's amount is printed (slip units; the slip is RECEIPT_W wide): under a label, in the amount column
+ *  (right-aligned, 140 in); with NO label, centred on the slip. Was: always in the amount column, so a lone "93¢"
+ *  sat at the slip's right with its left half bare paper (ep02 u039), as the unlabelled ledger amount did before it
+ *  was centred (LEDGER_CENTRE). `width`: the amount's printed width. Exported for the test. */
+export const RECEIPT_W = 1560;
+export const receiptAmount = (label: string, width: number): {left: number; right: number} =>
+  label.trim() ? {left: RECEIPT_W - 140 - width, right: RECEIPT_W - 140} : {left: (RECEIPT_W - width) / 2, right: (RECEIPT_W + width) / 2};
+
 const ReceiptInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -582,7 +595,9 @@ const ReceiptInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldOb
   const clip = `polygon(${zig}, 100% 100%, 0 100%)`;
   const paper = mix(w.light ? '#FBFAF6' : '#F3F1EA', w.paper, 0.25);
   const fsz = Math.min(280, fitSize(text, st.display, 1150, 280));
-  const tw = fsz * 0.62 * text.length;   // the printed amount's width, for the pen circle
+  const tw = measure(text, st.display, fsz);   // the printed amount's width (was 0.62 of the size per glyph)
+  const at = receiptAmount(label, tw);
+  const cx = (at.left + at.right) / 2;        // the pen circle rings the amount where it is printed
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <Bed w={w} />
@@ -593,12 +608,12 @@ const ReceiptInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldOb
             <div style={{position: 'absolute', left: 120 * u, top: 290 * u, fontFamily: st.label, fontWeight: 700, fontSize: 52 * u, letterSpacing: '0.14em', color: alpha(w.ink, 0.82), opacity: printed}}>
               {label}
             </div>
-            <div style={{position: 'absolute', right: 140 * u, top: 410 * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: w.ink, whiteSpace: 'nowrap',
+            <div style={{position: 'absolute', left: at.left * u, top: 410 * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: w.ink, whiteSpace: 'nowrap',
               clipPath: `inset(0 0 ${(1 - printed) * 100}% 0)`}}>{text}</div>
             <svg width={1560 * u} height={1300 * u} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-              <ellipse cx={(1560 - 140 - tw / 2) * u} cy={(410 + fsz * 0.52) * u} rx={(tw / 2 + 60) * u} ry={(fsz * 0.66) * u}
+              <ellipse cx={cx * u} cy={(410 + fsz * 0.52) * u} rx={(tw / 2 + 60) * u} ry={(fsz * 0.66) * u}
                 fill="none" stroke={w.accent} strokeWidth={9 * u} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - circle}
-                transform={`rotate(-3 ${(1560 - 140 - tw / 2) * u} ${(410 + fsz * 0.52) * u})`} />
+                transform={`rotate(-3 ${cx * u} ${(410 + fsz * 0.52) * u})`} />
             </svg>
             <div style={{position: 'absolute', left: 120 * u, right: 120 * u, top: (470 + fsz + 40) * u, borderTop: `${4 * u}px dashed ${alpha(w.ink, 0.4)}`}} />
           </Sheet>

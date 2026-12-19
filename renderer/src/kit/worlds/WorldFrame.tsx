@@ -49,6 +49,7 @@ const WorldBody: React.FC<{spec: WorldSpec; duration: number; component?: string
           <WorldGround spec={spec} p={p} duration={duration} bare={comp.bare} />
           <WorldSceneProvider>
             <C props={props ?? {}} duration={duration} spec={spec} />
+            {comp.balance ? <div data-balance={comp.balance} style={{display: 'none'}} /> : null}
           </WorldSceneProvider>
           <WorldOver spec={spec} p={p} duration={duration} component={component} bare={comp.bare} />
         </WorldTheme>
