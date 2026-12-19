@@ -16,7 +16,7 @@ import {alpha} from '../common';
 import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {StageBackdrop, seedOf} from './Stage';
-import {mix} from './tokens';
+import {contrast, mix} from './tokens';
 import {arrive, slot, useArrival, useBeatStart} from '../../motion/context';
 
 type Ref = string | [number, number];
@@ -113,6 +113,55 @@ const rad = (d: number) => (d * Math.PI) / 180;
 /** A swing excited at t = 0 (s), dying away. */
 const wobble = (t: number, amp: number, w = 7, decay = 2.6) => (t <= 0 ? 0 : amp * Math.exp(-decay * t) * Math.sin(w * t));
 const GREY = '#626a75';
+// a spotlight dims what it does not light by mixing its colours toward the ground (not by opacity: a dimmed dial
+// still hides the stand behind it); its art goes to SPOT_DIM, its words never below WORD_CONTRAST against the ground
+// (mirrored by diagram_layout.dim_word_factor)
+const WORD_CONTRAST = 4.5;
+// the secondary words' ink (a sub line, the source): cream this far over the ground, which reads 5:1 (0.5 read 4.4:1)
+const DIM_INK = 0.55;
+const hex2 = (n: number) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, '0');
+const rgbOf = (h: string) => [0, 1, 2].map((i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16));
+/** a colour as drawn over the ground `bg` (an rgba() or #rrggbbaa flattened), as #rrggbb */
+const flat = (col: string, bg: string): string => {
+  const m = /^rgba?\(([^)]+)\)$/.exec(col.trim());
+  if (m) {
+    const [r, g, b, a = 1] = m[1].split(',').map((x) => parseFloat(x));
+    return mix(bg, `#${hex2(r)}${hex2(g)}${hex2(b)}`, a);
+  }
+  if (/^#[0-9a-f]{8}$/i.test(col)) return mix(bg, col.slice(0, 7), parseInt(col.slice(7, 9), 16) / 255);
+  return /^#[0-9a-f]{6}$/i.test(col) ? col : bg;
+};
+/** the least mix of `orig` over `bg` (from k up) that reads at WORD_CONTRAST against `against` */
+const liftTo = (bg: string, orig: string, k: number, against: string): string => {
+  if (contrast(mix(bg, orig, k), against) >= WORD_CONTRAST) return mix(bg, orig, k);
+  let lo = k;
+  let hi = 1;
+  for (let i = 0; i < 12; i++) {
+    const m = (lo + hi) / 2;
+    if (contrast(mix(bg, orig, m), against) >= WORD_CONTRAST) hi = m;
+    else lo = m;
+  }
+  return mix(bg, orig, hi);
+};
+type Shade = {dim: number; shade: (col: string) => string; word: (col: string) => string; under: (col: string, text: string) => string};
+const NO_SHADE: Shade = {dim: 0, shade: (x) => x, word: (x) => x, under: (x) => x};
+/** a dimmed part's colours: art at k of its ink over the ground; words lifted to WORD_CONTRAST; a filled glyph with
+ *  dark words on it lifted until they read */
+const shadeOf = (bg: string, d: number): Shade => {
+  if (d <= 0) return NO_SHADE;
+  const k = 1 - (1 - SPOT_DIM) * d;
+  const B = rgbOf(bg);
+  const unshade = (col: string) => {
+    const c = rgbOf(flat(col, bg));
+    return `#${c.map((v, i) => hex2(B[i] + (v - B[i]) / k)).join('')}`;
+  };
+  return {
+    dim: d,
+    shade: (col) => mix(bg, flat(col, bg), k),
+    word: (col) => liftTo(bg, unshade(col), k, bg),
+    under: (col, text) => liftTo(bg, unshade(col), k, flat(text, bg)),
+  };
+};
 const INK_BG = '#0E1520';
 
 /** Nominal text sizes (px at 1080p, before an element's size, its groups' scale and the camera zoom). Mirrored by
@@ -194,7 +243,11 @@ type Ctx = {
   muted?: boolean;
   /** a spotlight cut-in's lit name: its size factor (1 = as drawn; SPOT_NAME once lit) */
   grow: (id: string) => number;
-};
+  /** the palette before a spotlight dims it (inkOf mixes from it, then shades) */
+  C0: Ctx['C'];
+  /** a stated value's two ends in this scene (from, to): a gauge's figure snaps between them */
+  ends: (id: string, key: string) => [number, number, number];
+} & Shade;
 type BeamGeom = {pivot: Pt; th: number; thv: number; tipL: Pt; tipR: Pt; sway: number; dropL: number; dropR: number};
 
 const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({props, duration}) => {
@@ -405,7 +458,7 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
     const d = frame - at;
     return d < -2 || d > 22 ? 0 : d < 2 ? (d + 2) / 4 : 1 - (d - 2) / 20;
   };
-  const C = {cream: st.secondary, dim: alpha(st.secondary, 0.5), accent: st.accent, deep: st.accentDeep, base: st.base, font: st.label,
+  const C = {cream: st.secondary, dim: alpha(st.secondary, DIM_INK), accent: st.accent, deep: st.accentDeep, base: st.base, font: st.label,
     serif: st.serif, display: st.display};
   // a spotlight names a bare actor in its label slot; never a pan's load (its slot is the pan's rim; mirrored by
   // diagram_layout.tag_slot, which measures every slot before a shot asks for it)
@@ -458,11 +511,17 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const onLit = (e: El, depth = 0): boolean => lights.includes(e.id) || (e.covers ?? []).some((c) => lights.includes(c))
     || (depth < 12 && !!e.on && !!byId[e.on.split(':')[0]] && onLit(byId[e.on.split(':')[0]], depth + 1));
   // a cut-in is a new shot: dimmed from its first frame (its cropped parts are never seen at full ink)
-  const dimOf = (e: El) => (lights.length && !onLit(e) ? 1 - (1 - SPOT_DIM) * (cutIn ? 1 : litAll) : 1);
+  const dimOf = (e: El) => (lights.length && !onLit(e) ? (cutIn ? 1 : litAll) : 0);
   const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit, flash, tag, C,
     abs: (t0 + frame) / fps, t0, frame, fps, beams, pos, dirIntegral,
     needle: (id) => sim.nd[id] ?? val(id, 'value'),
-    grow: (id) => (spotGrow && lights.includes(id) ? 1 + (SPOT_NAME - 1) * lit(id) : 1)};
+    grow: (id) => (spotGrow && lights.includes(id) ? 1 + (SPOT_NAME - 1) * lit(id) : 1),
+    C0: C, ends: (id, key) => [Number(from[id]?.[key] ?? 0), Number(to[id]?.[key] ?? 0), Number(from[id]?.show ?? 0)], ...NO_SHADE};
+  const shaded = (e: El): Ctx => {
+    const sh = shadeOf(C.base, dimOf(e));
+    return sh === NO_SHADE ? ctx : {...ctx, ...sh,
+      C: {...C, cream: sh.shade(C.cream), dim: sh.shade(C.dim), accent: sh.shade(C.accent), deep: sh.shade(C.deep)}};
+  };
   const camera = `translate(960 540) scale(${cz}) translate(${-ccx} ${-ccy})`;
 
   // groups: an element in a group is drawn in the group's frame (x, y, scale animate)
@@ -496,9 +555,9 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
             // ... and a spotlight's name tag: a lit actor under a stamp still says who it is (salad_back S6: BANKS)
             const hushTag = (id: string) => (named ? tag(id) : '');
             return (
-              <g key={e.id} transform={groupT(e.parent)} opacity={(e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1) * dimOf(e)}>
-                <Element c={hushed.has(e.id) ? {...ctx, txt: () => '', tag: () => '', muted: true}
-                  : muted ? {...ctx, txt: hush, tag: hushTag, muted: true} : ctx} e={e} />
+              <g key={e.id} transform={groupT(e.parent)} opacity={e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1}>
+                <Element c={hushed.has(e.id) ? {...shaded(e), txt: () => '', tag: () => '', muted: true}
+                  : muted ? {...shaded(e), txt: hush, tag: hushTag, muted: true} : shaded(e)} e={e} />
               </g>
             );
           })}
@@ -523,20 +582,22 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
 /** An element's ink: the accent when it is the subject, toward the accent when lit, toward grey when closed. */
 const inkOf = (c: Ctx, id: string): string => {
   const g = c.val(id, 'grey');
-  if (c.accent === id && g < 0.5) return c.C.accent;
-  const base = mix(c.C.cream, GREY, 0.7 * g);
+  if (c.accent === id && g < 0.5) return c.shade(c.C0.accent);
+  const base = mix(c.C0.cream, GREY, 0.7 * g);
   const l = Math.max(c.lit(id), c.val(id, 'lit'));
-  return l > 0 ? mix(base, c.C.accent, l) : base;
+  return c.shade(l > 0 ? mix(base, c.C0.accent, l) : base);
 };
 
-const Text: React.FC<{c: Ctx; x: number; y: number; t: string; font?: string; size: number; col: string; anchor?: string; o?: number}> = ({
-  c, x, y, t, font = 'caps', size, col, anchor = 'middle', o = 1,
+const Text: React.FC<{c: Ctx; x: number; y: number; t: string; font?: string; size: number; col: string; anchor?: string; o?: number;
+  halo?: string}> = ({
+  c, x, y, t, font = 'caps', size, col, anchor = 'middle', o = 1, halo,
 }) => {
   if (!t || o <= 0.01) return null;
   const fam = font === 'serif' ? c.C.serif : font === 'display' ? c.C.display : c.C.font;
   return (
     <text x={x} y={y} textAnchor={anchor as 'middle'} fontFamily={fam} fontWeight={font === 'caps' ? 700 : 400} fontStyle={font === 'serif' ? 'italic' : undefined}
-      fontSize={size} letterSpacing={font === 'caps' ? '0.12em' : undefined} fill={col} opacity={o} style={{fontVariantNumeric: 'tabular-nums'}}>
+      fontSize={size} letterSpacing={font === 'caps' ? '0.12em' : undefined} fill={c.word(col)} opacity={o} style={{fontVariantNumeric: 'tabular-nums'}}
+      stroke={halo} strokeWidth={halo ? size * 0.22 : undefined} strokeLinejoin="round" paintOrder="stroke">
       {font === 'caps' ? t.toUpperCase() : t}
     </text>
   );
@@ -743,13 +804,30 @@ const cutFade = (c: Ctx, e: El, depth = 0): number => {
 const anchorOf = (c: Ctx, e: El): Pt => {
   const [ref, anchor] = (e.on as string).split(':');
   if (anchor) {
+    // loads hung one under another on the same anchor hang from the one above, so a string never runs over the words
+    // of another load (forever_scale S3: VROOM's string crossed ROTHSTEIN's plate; diagram_layout.hang_from)
+    const above = hangFrom(c, e);
+    if (above) return c.pos(above.id);
     const dx = e.dx ?? 0;
     const dy = e.dy ?? 0;
     const p = c.pos(e.id);
     return {x: p.x - dx, y: p.y - dy};
   }
+  // from a dial, the string leaves its rim toward the load (from its centre it ran over the dial's figure)
+  const host = c.byId[ref];
+  if (host?.kind === 'gauge') {
+    const q = c.pos(ref);
+    const p = c.pos(e.id);
+    const end = {x: p.x, y: p.y - glyphH(e.glyph) * (e.size ?? 1) * c.val(e.id, 'scale')};
+    const r = 100 * (host.size ?? 1);
+    const d = Math.hypot(end.x - q.x, end.y - q.y) || 1;
+    return {x: q.x + ((end.x - q.x) * r) / d, y: q.y + ((end.y - q.y) * r) / d};
+  }
   return c.pos(ref);
 };
+const hangFrom = (c: Ctx, e: El): El | undefined => c.spec.elements
+  .filter((o) => o.id !== e.id && o.on === e.on && o.kind === 'token' && (o.dy ?? 0) < (e.dy ?? 0) && c.val(o.id, 'show') > 0.5)
+  .sort((a, b) => (b.dy ?? 0) - (a.dy ?? 0))[0];
 
 const TAG_PX = 36;
 // a spotlight's cut-in (mirrored by diagram_layout SPOT_NAME_SCALE, SPOT_FROM, spot_key): the lit name's size, how far
@@ -763,11 +841,14 @@ const SELF_EVIDENT = new Set(['plane', 'coin', 'banknote', 'lock', 'key', 'chip'
 const tagSlot = (e?: El) => !!e && e.kind === 'token' && !SELF_EVIDENT.has(e.glyph ?? '') && !(e.on ?? '').includes(':');
 
 const FILLED = new Set(['brick', 'card', 'tag', 'lock', 'plate']);
+const DARK_PRINTED = new Set(['brick', 'card', 'tag']);
 const glyphH = (g?: string) => ({brick: 128, seat: 72, card: 124, coin: 32, chip: 52, seal: 100, lock: 46, tag: 116, box: 142, banknote: 104,
   plane: 60, latch: 50, dial: 104, gate: 92, plate: 54, key: 60, doc: 140} as Record<string, number>)[g ?? ''] ?? 60;
 
-const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e, ink}) => {
+const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e, ink: ink0}) => {
   const C = c.C;
+  // a filled glyph printed with dark words keeps them readable when dimmed: its fill is lifted until they read
+  const ink = DARK_PRINTED.has(e.glyph ?? '') && !e.dotted ? c.under(ink0, C.base) : ink0;
   const text = c.txt(e.id, 'text');
   const sub = c.txt(e.id, 'sub');
   const dark = C.base;
@@ -826,7 +907,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
       return (
         <g>
           <circle cx={0} cy={-26} r={26} fill={dark} stroke={ink} strokeWidth={7} />
-          <text x={0} y={-18} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('chip', text, TXT.chip, 0, 'caps', 0)} fill={ink}>{text}</text>
+          <text x={0} y={-18} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('chip', text, TXT.chip, 0, 'caps', 0)} fill={c.word(ink)}>{text}</text>
         </g>
       );
     case 'seal': {
@@ -869,7 +950,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
       return (
         <g>
           <rect x={-pw / 2} y={-54} width={pw} height={54} rx={6} fill={dark} stroke={ink} strokeWidth={5} />
-          <text x={0} y={-17} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={TXT.plate} letterSpacing="0.08em" fill={ink}>
+          <text x={0} y={-17} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={TXT.plate} letterSpacing="0.08em" fill={c.word(ink)}>
             {text.toUpperCase()}
           </text>
         </g>
@@ -880,7 +961,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
         <g>
           <rect x={-150} y={-142} width={300} height={142} rx={8} fill={alpha(dark, 0.94)} stroke={ink} strokeWidth={6} />
           <path d="M120 -142 L120 -186 L156 -178 L120 -168" fill={alpha(ink, 0.35)} stroke={ink} strokeWidth={4} />
-          <text x={0} y={-106} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('box', sub, TXT.box_sub, 0, 'caps', 0.14)} letterSpacing="0.14em" fill={ink}>
+          <text x={0} y={-106} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('box', sub, TXT.box_sub, 0, 'caps', 0.14)} letterSpacing="0.14em" fill={c.word(ink)}>
             {sub.toUpperCase()}
           </text>
           <text x={0} y={-36} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('box', text, text.length > 6 ? TXT.box_long : TXT.box, 0, 'display', 0)} fill={ink}>{text}</text>
@@ -892,7 +973,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           <rect x={-96} y={-52} width={192} height={104} rx={6} fill={dark} stroke={ink} strokeWidth={4} />
           <rect x={-84} y={-40} width={168} height={80} rx={3} fill="none" stroke={alpha(ink, 0.5)} strokeWidth={2} />
           <ellipse cx={0} cy={0} rx={26} ry={30} fill="none" stroke={ink} strokeWidth={3} />
-          {text ? <text x={0} y={10} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('banknote', text, TXT.banknote, 0, 'display', 0)} fill={ink}>{text}</text> : null}
+          {text ? <text x={0} y={10} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('banknote', text, TXT.banknote, 0, 'display', 0)} fill={c.word(ink)}>{text}</text> : null}
         </g>
       );
     case 'plane':
@@ -908,7 +989,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           <rect x={-15} y={2} width={30} height={22} rx={6} fill={dark} stroke={ink} strokeWidth={6} />
           <g transform="translate(-26 0)">
             <rect x={-66} y={-24} width={66} height={48} rx={6} fill={dark} stroke={ink} strokeWidth={4} />
-            <text x={-33} y={12} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontWeight={700} fontSize={glyphFitPx('latch', text, TXT.latch, -59, 'serif', 0)} fill={ink}>{text}</text>
+            <text x={-33} y={12} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontWeight={700} fontSize={glyphFitPx('latch', text, TXT.latch, -59, 'serif', 0)} fill={c.word(ink)}>{text}</text>
           </g>
         </g>
       );
@@ -939,7 +1020,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           {stamp > 0.01 && text ? (
             <g transform={`translate(0 -46) rotate(-3) scale(${lerp(1.5, 1, easeOut(stamp))})`} opacity={stamp}>
               <rect x={-gw / 2} y={-36} width={gw} height={72} rx={6} fill={dark} stroke={ink} strokeWidth={7} />
-              <text x={0} y={14} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('gate', text.toUpperCase(), TXT.gate, 0, 'display', 0.04, gw)} letterSpacing="0.04em" fill={ink}>{text.toUpperCase()}</text>
+              <text x={0} y={14} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('gate', text.toUpperCase(), TXT.gate, 0, 'display', 0.04, gw)} letterSpacing="0.04em" fill={c.word(ink)}>{text.toUpperCase()}</text>
             </g>
           ) : null}
         </g>
@@ -958,8 +1039,8 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           <path d="M-50 -140 L30 -140 L50 -120 L50 0 L-50 0 Z" fill={dark} stroke={ink} strokeWidth={5} />
           {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-34 ${-110 + i * 22} L34 ${-110 + i * 22}`} stroke={alpha(ink, 0.6)} strokeWidth={4} />)}
           {/* a doc's name is a label: the house label face (caps), not a serif aside (salad_back: 'RESCUE FUND' read small) */}
-          {text ? <text x={0} y={DOC_Y} textAnchor="middle" fontFamily={C.font} fontWeight={700} letterSpacing="0.12em" fontSize={TXT.doc} fill={ink}>{text.toUpperCase()}</text> : null}
-          {sub ? <text x={0} y={DOC_Y + DOC_SUB_DY} textAnchor="middle" fontFamily={C.font} fontWeight={700} letterSpacing="0.12em" fontSize={TXT.doc} fill={ink}>{sub.toUpperCase()}</text> : null}
+          {text ? <text x={0} y={DOC_Y} textAnchor="middle" fontFamily={C.font} fontWeight={700} letterSpacing="0.12em" fontSize={TXT.doc} fill={c.word(ink)}>{text.toUpperCase()}</text> : null}
+          {sub ? <text x={0} y={DOC_Y + DOC_SUB_DY} textAnchor="middle" fontFamily={C.font} fontWeight={700} letterSpacing="0.12em" fontSize={TXT.doc} fill={c.word(ink)}>{sub.toUpperCase()}</text> : null}
         </g>
       );
     default:
@@ -1250,19 +1331,27 @@ const Gauge: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const angOf = (v: number) => -115 + (230 * (Math.max(lo, Math.min(hi, v)) - lo)) / (hi - lo);
   // the needle springs (integrated with the beams in the scene's sim)
   const needle = c.needle(e.id);
+  // its figure never counts through values the story does not state (forever_scale u054: 19% -> 6% read 15% on the
+  // way, the very figure the narration was about to give for something else): it holds the stated value it leaves
+  // until the needle has settled on the new one, then snaps
+  const [v0, v1, shown0] = c.ends(e.id, 'value');
+  const settled = Math.abs(c.val(e.id, 'value') - v1) < 1e-6 && Math.abs(needle - v1) <= 0.02 * (hi - lo);
+  const figure = Math.max(lo, Math.min(hi, settled || shown0 < 0.5 ? v1 : v0));
   const s = 0.5 + 0.5 * easeOut(clamp01(show));
   const ticks = Array.from({length: 5}, (_, i) => lo + ((hi - lo) * i) / 4);
   return (
     <g opacity={clamp01(show * 1.5)} transform={`translate(${p.x} ${p.y}) scale(${s})`}>
       <circle r={r} fill={c.C.base} stroke={ink} strokeWidth={8} />
       {ticks.map((t) => <path key={t} transform={`rotate(${angOf(t)})`} d={`M0 ${-r + 8} L0 ${-r + 30}`} stroke={ink} strokeWidth={6} strokeLinecap="round" />)}
-      <Text c={c} x={0} y={-r * 0.36} t={c.txt(e.id, 'label')} size={TXT.gauge_label * (e.size ?? 1)} col={ink} />
+      {/* the needle passes under the dial's words, which keep a ring of the face around them (forever_scale S6: at
+          6% the needle ran through PRIME) */}
       <g transform={`rotate(${angOf(needle)})`}>
         <path d={`M0 12 L0 ${-r + 22}`} stroke={ink} strokeWidth={9} strokeLinecap="round" />
       </g>
       <circle r={12} fill={ink} />
-      <Text c={c} x={0} y={r * 0.72} t={c.muted ? '' : fmt(e, Math.round(Math.max(lo, Math.min(hi, needle))))} font="display" size={TXT.gauge_value * (e.size ?? 1)}
-        col={c.accent === e.id ? c.C.accent : c.C.cream} />
+      <Text c={c} x={0} y={-r * 0.36} t={c.txt(e.id, 'label')} size={TXT.gauge_label * (e.size ?? 1)} col={ink} halo={c.C.base} />
+      <Text c={c} x={0} y={r * 0.72} t={c.muted ? '' : fmt(e, figure)} font="display" size={TXT.gauge_value * (e.size ?? 1)}
+        col={c.accent === e.id ? c.C.accent : c.C.cream} halo={c.C.base} />
     </g>
   );
 };
@@ -1280,7 +1369,7 @@ const Stamp: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
       <g opacity={clamp01(t * 3)}>
         <g transform={`translate(${p.x} ${p.y}) rotate(-9) scale(${land * s})`}>
           <rect x={-w / 2} y={-36} width={w} height={72} rx={6} fill={alpha(INK_BG, 0.9)} stroke={ink} strokeWidth={6} />
-          <text x={0} y={17} textAnchor="middle" fontFamily={c.C.display} fontSize={TXT.stamp_rect} letterSpacing="0.06em" fill={ink}>{text.toUpperCase()}</text>
+          <text x={0} y={17} textAnchor="middle" fontFamily={c.C.display} fontSize={TXT.stamp_rect} letterSpacing="0.06em" fill={c.word(ink)}>{text.toUpperCase()}</text>
         </g>
       </g>
     );
@@ -1297,7 +1386,7 @@ const Stamp: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
       <g transform={`translate(${p.x} ${p.y}) rotate(-10) scale(${land * s})`}>
         <path d={`${d}Z`} fill={alpha(INK_BG, 0.9)} stroke={ink} strokeWidth={6} />
         <circle r={r - 18} fill="none" stroke={ink} strokeWidth={4} />
-        <text x={0} y={13} textAnchor="middle" fontFamily={c.C.display} fontSize={stampRoundPx(text)} letterSpacing="0.04em" fill={ink}>
+        <text x={0} y={13} textAnchor="middle" fontFamily={c.C.display} fontSize={stampRoundPx(text)} letterSpacing="0.04em" fill={c.word(ink)}>
           {text.toUpperCase()}
         </text>
       </g>

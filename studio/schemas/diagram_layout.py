@@ -132,6 +132,7 @@ class Placed:
     covered: bool = False     # an overlay that `covers` it is on stage: its words are hidden
     hushed: bool = False      # covered, but its name below it stays (only its on-glyph words are hidden)
     at: tuple[float, float] | None = None  # a token's origin (bottom centre), world
+    host: str | None = None   # a hung token: the part its string starts from (its words may sit by the string's top)
 
 
 def tilt_for(left: float, right: float, mx: float = 20) -> float:
@@ -275,6 +276,14 @@ def _quad(a, v, b, n: int = 24) -> list[tuple[float, float]]:
             for u in (i / n for i in range(n + 1))]
 
 
+def hang_from(spec, e, shown) -> object | None:
+    """The load a hung token's string starts from (SpineDiagram.tsx hangFrom): the lowest token above it on the same
+    beam anchor (a smaller dy) that is on screen, so a string never runs over another load's words (forever_scale S3:
+    VROOM's string crossed ROTHSTEIN's plate); None: from the anchor itself."""
+    up = [o for o in spec.elements if o.id != e.id and o.on == e.on and o.kind == "token" and o.dy < e.dy and shown(o.id)]
+    return max(up, key=lambda o: o.dy) if up else None
+
+
 def layout(spec, state: str, vals: dict | None = None, probe_tags: bool | dict = False, spot=()) -> dict[str, Placed]:
     """Every element on stage in `state`, at rest: its words (with boxes), solid shapes and lines, in world coordinates
     (the renderer's pos() and drawing, at rest). `vals` replaces the state's resolved table (a moment inside a change:
@@ -385,6 +394,7 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool | dict =
         v = vals[e.id]
         text, sub, label = str(v["text"]), str(v["sub"]), str(v["label"])
         words: list[Word] = []
+        host: str | None = None
         shapes: list[Box] = []
         lines: list[tuple[list[tuple[float, float]], float]] = []
         extent: list[Box] = []
@@ -431,6 +441,22 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool | dict =
                 g = GLYPH_BOX.get(e.glyph or "", (-20, -40, 20, 0))
             shapes.append((x + g[0] * s, y + g[1] * s, x + g[2] * s, y + g[3] * s))
             extent += shapes
+            if e.swing and e.on:  # its string (SpineDiagram.tsx anchorOf): from the load above it, else its anchor
+                ref, _, anchor = e.on.partition(":")
+                if anchor:
+                    above = hang_from(spec, e, lambda i: num(i, "show") > 0.5)
+                    a = pos(above.id) if above else (x - e.dx, y - e.dy)
+                else:
+                    a = pos(ref) if ref in by else None
+                    if a is not None and by[ref].kind == "gauge":  # from a dial's rim, toward the load (TSX anchorOf)
+                        end = (x, y - GLYPH_H.get(e.glyph or "", 60) * s)
+                        d = math.hypot(end[0] - a[0], end[1] - a[1]) or 1.0
+                        r = 100 * by[ref].size
+                        a = (a[0] + (end[0] - a[0]) * r / d, a[1] + (end[1] - a[1]) * r / d)
+                if a is not None:
+                    lines.append(([a, (x, y - GLYPH_H.get(e.glyph or "", 60) * s)], 2.0))
+                    # a token's origin is its bottom edge: a string from it starts clear of its words
+                    host = above.id if anchor and above else (ref if not anchor and ref in by and by[ref].kind == "token" else None)
             for role, t, px, ox, oy, font, backed, tr in _glyph_words(e.glyph, text, sub):
                 px = glyph_fit_px(e.glyph, t, px, ox, font, tr, e.w)
                 word(role, t, px * s, x + ox * s, y + oy * s, font, key=role == "text" and bool(KEY.search(t)), backed=backed, track=tr)
@@ -544,7 +570,7 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool | dict =
         out[e.id] = Placed(e.id, e.kind, wb(local), gs, words, muted=gs < GROUP_TEXT_MIN,
                            faint=float(v["strength"]) < 0.4, content=content, crop_ok=e.crop_ok, order=order,
                            shapes=[wb(b) for b in shapes], lines=[([wp(p) for p in ln], h * gs) for ln, h in lines],
-                           covers=list(e.covers), at=wp(pos(e.id)) if e.kind == "token" else None)
+                           covers=list(e.covers), at=wp(pos(e.id)) if e.kind == "token" else None, host=host)
     if probe_tags:  # a part inside a tank has no name slot: its name would cross the tank's walls (SpineDiagram `inTank`)
         tanks = [p.shapes[0] for p in out.values() if p.kind == "container" and p.shapes]
         for p in out.values():
@@ -761,6 +787,35 @@ SPOT_PUSH = (1.25, 1.2, 1.15, 1.12, 1.1)  # a spotlight's cut-in past the restin
 SPOT_NAME_SCALE = 1.3  # the lit actor's name on a cut-in (SpineDiagram.tsx SPOT_NAME)
 SPOT_EDGE_PX = 24  # on a cut-in, the lit actors (and what sits on them) keep this far inside the frame's edges
 SPOT_FROM = 0.8  # the cut-in opens this far into its push and drifts the rest of the way over the beat (TSX SPOT_FROM)
+SPOT_DIM = 0.35  # a dimmed part's art is mixed this far from the ground toward its ink (TSX SPOT_DIM)
+WORD_CONTRAST = 4.5  # ... but its words never read below this against the ground (TSX WORD_CONTRAST)
+DIM_INK = 0.55  # the secondary words' ink: cream this far over the ground (TSX DIM_INK; 0.5 read 4.4:1)
+
+
+def _mix(a: str, b: str, t: float) -> str:
+    """tokens.ts mix: `a` toward `b` by t, rounded per channel."""
+    pa = [int(a[1 + i * 2:3 + i * 2], 16) for i in range(3)]
+    pb = [int(b[1 + i * 2:3 + i * 2], 16) for i in range(3)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(pa, pb))
+
+
+def dim_word_factor(ink: str, ground: str, d: float = 1.0) -> float:
+    """How far a dimmed word's colour sits from the ground toward its ink (SpineDiagram.tsx liftTo): the art's
+    1 - (1 - SPOT_DIM) * d, lifted to the least mix that still reads at WORD_CONTRAST against the ground."""
+    from .stage import contrast
+    k = 1 - (1 - SPOT_DIM) * d
+    if contrast(_mix(ground, ink, k), ground) >= WORD_CONTRAST:
+        return k
+    lo, hi = k, 1.0
+    for _ in range(12):
+        m = (lo + hi) / 2
+        lo, hi = (lo, m) if contrast(_mix(ground, ink, m), ground) >= WORD_CONTRAST else (m, hi)
+    return hi
+
+
+def dim_word(ink: str, ground: str, d: float = 1.0) -> str:
+    """A dimmed word's colour as drawn (#rrggbb)."""
+    return _mix(ground, ink, dim_word_factor(ink, ground, d))
 
 
 def spot_key(ids, state: str, grow: bool = True) -> str:
@@ -1110,7 +1165,7 @@ def collision_issues(spec) -> list[Issue]:
                                 hit = ("its shape", scr(sh), need)
                                 break
                     if hit is None:
-                        for pts, half in b.lines:
+                        for pts, half in (b.lines if b.host != a.id else []):  # a string starts at its host's edge
                             spts = [scr((x, y, x, y))[:2] for x, y in pts]
                             if _gap_line(wbox, spts, half * z) < MIN_GAP_PX:
                                 hit = ("its line", _near_line(wbox, spts, half * z), MIN_GAP_PX)

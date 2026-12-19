@@ -93,7 +93,7 @@
     "tol": 0
    },
    "fill_min": {
-    "value": 0.661,
+    "value": 0.7082,
     "better": "higher",
     "tol": 0.02
    },
@@ -265,7 +265,7 @@
     "tol": 0
    },
    "fill_gap_to_hand": {
-    "value": 0.0509,
+    "value": 0.0981,
     "better": "lower",
     "tol": 0.03
    }
@@ -362,7 +362,7 @@
     "tol": 0
    },
    "fill_min": {
-    "value": 0.7331,
+    "value": 0.7382,
     "better": "higher",
     "tol": 0.02
    },
@@ -377,7 +377,7 @@
     "tol": 0.03
    },
    "quad_min": {
-    "value": 0.2083,
+    "value": 0.2257,
     "better": "higher",
     "tol": 0.03
    },
