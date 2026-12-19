@@ -91,3 +91,13 @@ def test_a_figure_card_pill_is_never_the_chapter_name():
     from studio.planner import moves
     src = inspect.getsource(moves.unit_candidates)
     assert '"pill": _clip(u.intent.labels.get("pill:" + f.key()) or "", 30)' in src
+
+
+def test_a_lower_case_label_keeps_the_narrations_names():
+    """salad_back's ledger insert read "number beside haupt's name" (the label prompt asks for lower case)."""
+    from studio.planner.llm import proper_case
+    src = "Haupt lent. In the exchange's records, the number beside Haupt's name was 8,043."
+    assert proper_case("number beside haupt's name", src) == "number beside Haupt's name"
+    assert proper_case("the exchange's records", "The records. In the exchange's records, the Exchange kept it.") \
+        == "the exchange's records"            # said in lower case too: not a name
+    assert proper_case("in the records", "In the records it was.") == "in the records"   # sentence-initial only

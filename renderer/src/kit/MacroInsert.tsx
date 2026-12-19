@@ -199,7 +199,8 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
   const land = sy.frameOf('hit') ?? sy.frameOf('land') ?? 12;
   const ph = stampPhase(frame, land);
   const shake = frame >= land && frame < land + 3 ? (frame - land === 1 ? -4 : 2) : 0;
-  const creep = useCreep(duration, 1.0, 1.05);
+  // a gentle creep: with the beat's own 4.5% push-in a 5-6% creep carried the typed line off the left edge by the end
+  const creep = useCreep(duration, 1.0, 1.025);
   const ink = mix(w.accent, '#5A140C', 0.4);
   const line = str(p.line);
   const word = str(p.word, 'FILED').toUpperCase();
@@ -209,8 +210,9 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
   // already: it is on the sheet on the cut frame (the insert never opens on a bare ruled sheet).
   const stampX = hasValue ? 1040 : 920;
   const size = hasValue ? 760 : 780;
-  const lineW = stampX - 250 - 60;
-  const lineSize = line.length > 60 ? 56 : line.length > 36 ? 66 : 84;
+  const lineX = 340;   // >= 180 px inside the frame at the shot's end (push-in and creep included)
+  const lineW = stampX - lineX - 50;
+  const lineSize = line.length > 60 ? 54 : line.length > 36 ? 62 : 80;
   // the stamp's centre on the sheet; the slam and the hover scale about it, so the ring stays whole in frame
   const cx = stampX + size / 2;
   const cy = (hasValue ? 300 : 280) + size / 2;
@@ -223,12 +225,12 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
             {Array.from({length: 8}).map((_, i) => (
               <div key={i} style={{position: 'absolute', left: 250 * u, right: 160 * u, top: (300 + i * 130) * u, height: 2 * u, background: alpha(w.ink, 0.12)}} />
             ))}
-            <div style={{position: 'absolute', left: 250 * u, top: (hasValue ? 330 : 520) * u, width: lineW * u, fontFamily: st.serif, fontSize: lineSize * u, lineHeight: 1.22,
+            <div style={{position: 'absolute', left: lineX * u, top: (hasValue ? 330 : 500) * u, width: lineW * u, fontFamily: st.serif, fontSize: lineSize * u, lineHeight: 1.22,
               color: alpha(w.ink, 0.88)}}>
               {line}
             </div>
             {hasValue ? (
-              <div style={{position: 'absolute', left: 250 * u, top: 620 * u, fontFamily: st.display, fontSize: 250 * u, lineHeight: 1, color: alpha(w.ink, 0.9), letterSpacing: '-0.01em'}}>
+              <div style={{position: 'absolute', left: lineX * u, top: 620 * u, fontFamily: st.display, fontSize: 250 * u, lineHeight: 1, color: alpha(w.ink, 0.9), letterSpacing: '-0.01em'}}>
                 {formatNumber(num(p.value), p.decimals ?? 0, '', '')}
               </div>
             ) : null}
@@ -403,19 +405,33 @@ const TicketInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
 
 // ------------------------------------------------------------------------------------------------ the ledger line
 
+const MONEY_R = 1830;
+
+/** How much of the ledger amount is inked: written from the cut (a stroke already on the line) and complete on the
+ * land (the spoken figure), at least 14 frames. Exported for the test. */
+export const ledgerInk = (frame: number, land: number) =>
+  interpolate(frame, [0, Math.max(14, land)], [0.12, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
+
+/** One glyph's opacity while the amount is written: glyph i appears whole over its own slice of the ink. */
+export const glyphInk = (ink: number, i: number, n: number) => Math.max(0, Math.min(1, ink * n - i));
+
 const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();
   const sy = useSync();
   const land = sy.frameOf('land') ?? 14;
-  const ink = ramp(frame, land - 10, 14);
-  const creep = useCreep(duration, 1.0, 1.06);
+  // the amount is being written from the cut and is complete on the spoken figure: inking only in the 10 frames
+  // before a late land left the line empty for 2 s after the cut (salad_back u105)
+  const ink = ledgerInk(frame, land);
+  const creep = useCreep(duration, 1.0, 1.03);
   const text = figureOf(p);
-  // the amount owns the money columns (x 1140..1990 on the sheet); the label owns the description column
-  const fsz = Math.min(250, fitSize(text, st.display, 840, 250));
+  // the amount owns the money columns (x 1060..MONEY_R on the sheet); the label owns the description column. The
+  // right edge stays ~180 px inside the frame at the shot's end: at 1990 the beat's push-in and the creep carried
+  // 8,043 off the right edge (salad_back u011, u041, u085, u146)
+  const fsz = Math.min(250, fitSize(text, st.display, MONEY_R - 1060, 250));
   const label = str(p.label);
-  const lsz = Math.min(92, fitSize(label, st.serif, 700, 92));
+  const lsz = Math.min(92, fitSize(label, st.serif, 580, 92));
   const blue = mix('#5F86A8', w.paper, 0.15);
   const red = mix(w.accent, '#A8321A', 0.5);
   const base = 760;   // the ruled line the entry is written on (sheet units)
@@ -436,13 +452,19 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
                 <line key={x} x1={x * u} x2={x * u} y1={0} y2={1420 * u} stroke={blue} strokeOpacity={0.4} strokeWidth={2.5 * u} />
               ))}
             </svg>
-            <div style={{position: 'absolute', left: 440 * u, top: (base - lsz * 1.08) * u, width: 700 * u, fontFamily: st.serif, fontStyle: 'italic', fontSize: lsz * u, lineHeight: 1,
+            <div style={{position: 'absolute', left: 440 * u, top: (base - lsz * 1.08) * u, width: 600 * u, fontFamily: st.serif, fontStyle: 'italic', fontSize: lsz * u, lineHeight: 1,
               whiteSpace: 'nowrap', color: alpha(w.ink, 0.9)}}>{label}</div>
-            <div style={{position: 'absolute', right: (2260 - 1990) * u, top: (base - fsz * 0.86) * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: red,
-              clipPath: `inset(-10% ${(1 - ink) * 100}% -10% 0)`, whiteSpace: 'nowrap', letterSpacing: '-0.01em'}}>{text}</div>
+            <div style={{position: 'absolute', right: (2260 - MONEY_R) * u, top: (base - fsz * 0.86) * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: red,
+              whiteSpace: 'nowrap', letterSpacing: '-0.01em'}}>
+              {/* written glyph by glyph, each one whole as it lands: a wipe through the figure showed half-glyphs
+                  ("4,00(" mid-shot, salad_back u105) */}
+              {Array.from(text).map((ch, i) => (
+                <span key={i} style={{opacity: glyphInk(ink, i, text.length)}}>{ch}</span>
+              ))}
+            </div>
             {/* the double rule under the amount: a ledger's "this is the line" */}
             {[18, 34].map((dy) => (
-              <div key={dy} style={{position: 'absolute', left: 1140 * u, width: 850 * u * ink, top: (base + dy) * u, height: 4.5 * u, background: alpha(w.ink, 0.82)}} />
+              <div key={dy} style={{position: 'absolute', left: 1080 * u, width: (MONEY_R - 1080) * u * ink, top: (base + dy) * u, height: 4.5 * u, background: alpha(w.ink, 0.82)}} />
             ))}
           </Sheet>
         </DOF>
@@ -459,7 +481,8 @@ const ReceiptInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldOb
   const frame = useCurrentFrame();
   const sy = useSync();
   const land = sy.frameOf('land') ?? 14;
-  const printed = ramp(frame, land - 6, 8);
+  // printing from the cut, done on the spoken figure (a late land no longer leaves a blank slip)
+  const printed = interpolate(frame, [0, Math.max(8, land)], [0.15, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
   const circle = ramp(frame, land + 6, 14);
   const creep = useCreep(duration, 1.02, 1.08);
   const text = figureOf(p);

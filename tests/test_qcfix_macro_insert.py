@@ -75,3 +75,31 @@ def test_stamp_line_is_typed_on_the_cut_frame():
     src = SRC.read_text()
     stamp = src[src.index("const StampInsert"):src.index("the signature")]
     assert "opacity: typed" not in stamp and "const typed" not in stamp
+
+
+@needs_node
+def test_ledger_amount_is_written_from_the_cut_in_whole_glyphs(tmp_path):
+    # u105: land at frame 63 (the line was empty for 2 s, then wiped through "4,00(")
+    r = _run(tmp_path, "{a: M.ledgerInk(0, 63), b: M.ledgerInk(63, 63), c: M.ledgerInk(13, 2), "
+                       "g: [0.1, 0.33, 0.5, 0.77].map((k) => Array.from({length: 9}, (_, i) => M.glyphInk(k, i, 9)))}")
+    assert r["a"] > 0 and r["b"] == 1 and r["c"] > 0.95
+    for row in r["g"]:
+        assert sum(1 for x in row if 0 < x < 1) <= 1      # at most one glyph mid-stroke, never a cut glyph
+        assert row == sorted(row, reverse=True)            # written left to right
+
+
+def test_macro_insert_content_stays_inside_the_frame_at_the_shots_end():
+    """With the beat's 4.5% push-in, a 6% creep carried the stamp line off the left edge and 8,043 off the right
+    edge by the end frame (u083, u124, u131; u011, u041, u085, u146). Sheet x -> screen x at the end frame."""
+    src = SRC.read_text()
+    import re
+    money_r = int(re.search(r"const MONEY_R = (\d+);", src).group(1))
+    line_x = int(re.search(r"const lineX = (\d+);", src).group(1))
+    push = 1.045
+
+    def end_x(sheet_x, sheet_left, creep, origin):
+        x = sheet_x + sheet_left
+        x = origin + (x - origin) * creep          # the insert's creep
+        return 960 + (x - 960) * push              # the beat's push-in
+    assert end_x(money_r, -140, 1.03, 0.62 * 1920) <= 1920 - 120
+    assert end_x(line_x, -160, 1.025, 0.50 * 1920) >= 120

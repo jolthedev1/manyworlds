@@ -113,6 +113,8 @@ def label_units(inp: Inputs, units: list[Unit], llm, *, say=print, budget_usd: f
             src = (u.display or "") + " " + " ".join(f.display for f in u.intent.figures)
             it = u.intent
             fl = _ok(lab.figure_label, 34, src)
+            if fl:
+                fl = proper_case(fl, src)
             if fl and it.figures:
                 it.labels[it.figures[0].key()] = fl
             t = _ok(lab.chart_title, 40, src)
@@ -153,3 +155,24 @@ def type_card_ok(card: str, said: str) -> bool:
 
 
 __all__ = ["label_units", "ChapterLabels", "UnitLabel", "type_card_ok"]
+
+
+def proper_case(label: str, src: str) -> str:
+    """A lower-case label with the narration's names put back in capitals: the label prompt asks for lower case,
+    and salad_back's ledger read "number beside haupt's name". A word the narration only ever writes capitalised
+    (never in lower case) is a name; it takes the narration's casing."""
+    cased: dict[str, str] = {}
+    lower: set[str] = set()
+    for m in re.finditer(r"[A-Za-z][\w'’&.-]*", src):
+        w = m.group(0)
+        if re.search(r"(^|[.!?:\"“]\s*)$", src[:m.start()]):
+            continue   # a sentence's first word is capitalised whatever it is
+        if w[0].isupper():
+            cased.setdefault(w.lower(), w)
+        else:
+            lower.add(w.lower())
+    def fix(m: re.Match) -> str:
+        w = m.group(0)
+        k = w.lower()
+        return cased[k] if k in cased and k not in lower and w.islower() else w
+    return re.sub(r"[A-Za-z][\w'’&.-]*", fix, label)
