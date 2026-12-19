@@ -298,6 +298,13 @@ def test_every_static_dir_the_renderer_loads_is_copied_into_a_runs_public_dir(tm
     assert (tmp_path / "geo" / "world.json").exists() and (tmp_path / "fonts").is_dir()
 
 
+def test_a_run_made_before_an_asset_was_added_gets_it(tmp_path):
+    from studio.planner.stage import shared_static
+    (tmp_path / "geo").mkdir()          # an old run: geo/ there, the 1:10m tiles not
+    shared_static(tmp_path)
+    assert (tmp_path / "geo" / "world.json").exists() and (tmp_path / "geo" / "d10").is_dir()
+
+
 def test_photo_prop_is_never_an_empty_stage_on_its_cut_frame():
     """The salad-oil render's seam check found a black frame at two joins: the prop faded up from opacity 0."""
     assert "opacity: Math.min(1, 0.4 + p * 1.6)" in _s("PhotoProp.tsx")

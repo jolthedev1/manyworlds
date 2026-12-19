@@ -186,8 +186,10 @@ SHARED_STATIC = ("fonts", "geo")
 def shared_static(pub: Path) -> None:
     root = Path(__file__).resolve().parents[2] / "renderer" / "public"
     for d in SHARED_STATIC:
-        if (root / d).is_dir() and not (pub / d).exists():
-            shutil.copytree(root / d, pub / d)
+        if (root / d).is_dir():
+            # merged, not skipped when present: a run made before an asset was added (geo/d10, the 1:10m map tiles)
+            # gets it on its next plan
+            shutil.copytree(root / d, pub / d, dirs_exist_ok=True)
 
 
 def run_plan(ctx) -> PlanOut:
