@@ -42,7 +42,7 @@ export const NumberCallout: React.FC<{props: NumberCalloutProps; duration: numbe
   const pop = landPop(frame, c1) + sync.hit();
   const glow = progress(frame, c1 - 2, 10);
 
-  const text = formatNumber(from + (value - from) * t, decimals, str(props.prefix), str(props.suffix));
+  const text = formatNumber(from + (value - from) * t, decimals, str(props.prefix), str(props.suffix), value);
   const finalText = formatNumber(value, decimals, str(props.prefix), str(props.suffix));
   // v2.4: fitted to its 840-px column (was 150/190 px): 200-260 px figures
   const size = Math.max(150, Math.min(260, 780 / Math.max(1, estWidth(finalText, 1) * 0.97))) * u;

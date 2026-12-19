@@ -901,6 +901,8 @@ class MacroInsertProps(_Props):
     suffix: str | None = Field(None, max_length=4)
     decimals: int | None = Field(None, ge=0, le=3)
     kicker: str | None = Field(None, max_length=30)
+    pill: str | None = Field(None, max_length=24,
+                             description="ledger: the figure's qualifier as said ('about', 'more than'), written over it")
 
     @model_validator(mode="after")
     def _kind(self) -> "MacroInsertProps":

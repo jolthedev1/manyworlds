@@ -119,7 +119,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
     boxSizing: 'border-box',
   });
   const valueOpacity = (p: number) => (pop ? Math.max(0, p * 2.5 - 1.5) : Math.min(1, p * 1.6));
-  const shown = (b: Bar, p: number) => fmt(b.value * (pop ? 1 : p));
+  const shown = (b: Bar, p: number) => formatNumber(b.value * (pop ? 1 : p), decimals, prefix, suffix, b.value);
 
   const top = headerBottom(props) + (props.title || props.kicker ? 64 : 100);
   const plotBottom = bottom - 6;
@@ -170,7 +170,9 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
             const c = colorFor(b);
             const strong = isStrong(b);
             const barLeft = neg ? baseX - w * p : baseX;
-            const tipX = neg ? baseX - w * p : baseX + w * p;
+            // the value waits at the bar's final tip (the ghost's end) and counts there: riding the growing tip, it
+            // crossed the ghost while the bar grew into it
+            const tipX = neg ? baseX - w : baseX + w;
             const value = isCarried(i) ? fmt(b.value) : shown(b, p);
             const valueEl = b.highlight ? (
               <PenMark kind="circle" delay={startOf(i) + growDur + 2} seed={i + 11} note={props.pen_note}
@@ -301,6 +303,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
           const c = colorFor(b);
           const strong = isStrong(b);
           const tipY = neg ? base + h * p : base - h * p;
+          const endY = neg ? base + h : base - h; // the value waits at the final tip (see the horizontal case)
           return (
             <React.Fragment key={i}>
               <div
@@ -335,7 +338,7 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
                   position: 'absolute',
                   left: (cx - colW / 2) * u,
                   width: colW * u,
-                  top: (neg ? tipY + 12 : tipY - V * 1.15 - 8) * u,
+                  top: (neg ? endY + 12 : endY - V * 1.15 - 8) * u,
                   lineHeight: 1.15,
                   textAlign: 'center',
                   fontFamily: type.numeric,

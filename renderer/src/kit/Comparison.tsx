@@ -79,7 +79,7 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
     const popAt = sync.frameOf('land', which) !== undefined ? c1 - 6 : delay + 4;
     const popIn = progress(frame, popAt, 6, easeOut);
     const shown = numeric(s)
-      ? formatNumber(v * (pop ? 1 : t), dec, str(s.prefix), str(s.suffix))
+      ? formatNumber(v * (pop ? 1 : t), dec, str(s.prefix), str(s.suffix), v)
       : str(s.display ?? s.value);
     const finalShown = numeric(s) ? formatNumber(v, dec, str(s.prefix), str(s.suffix)) : shown;
     const fontSize = (finalShown.length > 8 ? 160 : 220) * u;
@@ -303,7 +303,7 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
           const v = num(s.value);
           const dec = s.decimals ?? decimalsOf(v);
           const fin = formatNumber(v, dec, str(s.prefix), str(s.suffix));
-          const shown = formatNumber(v * (pop ? 1 : t), dec, str(s.prefix), str(s.suffix));
+          const shown = formatNumber(v * (pop ? 1 : t), dec, str(s.prefix), str(s.suffix), v);
           const W = ((R - L) * Math.abs(v)) / maxV;
           const valueW = estWidth(fin, V) + 70;
           const inside = W >= valueW;
@@ -314,7 +314,10 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
           const onBar = onStage && /^#[0-9a-fA-F]{6}$/.test(c)
             ? (contrast(palette.background, c) >= contrast(palette.text, c) ? palette.background : palette.text)
             : c.startsWith('#') && luminance(c) <= 0.45 ? palette.background : palette.text;
-          const figOpacity = pop ? popIn : Math.min(1, t * 3);
+          // an inside figure shows once the growing bar is under it: before, the bar's edge sliced through it (half
+          // on-bar ink on the bare track, "$4.6|2")
+          const under = inside ? Math.max(0, Math.min(1, (W * grow - (W - 34 - (valueW - 70))) / 40)) : 1;
+          const figOpacity = (pop ? popIn : Math.min(1, t * 3)) * under;
           return (
             <React.Fragment key={which}>
               <div
@@ -374,7 +377,7 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
                   fontWeight: 700,
                   letterSpacing: '-0.03em',
                   lineHeight: 1,
-                  color: inside && W * grow >= W - 34 - valueW * 0.5 ? onBar : palette.text,
+                  color: inside ? onBar : palette.text,
                   opacity: figOpacity,
                   transform: pop ? `scale(${0.92 + 0.08 * popIn})` : undefined,
                   transformOrigin: inside ? 'right center' : 'left center',

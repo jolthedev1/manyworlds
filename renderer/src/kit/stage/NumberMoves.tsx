@@ -26,6 +26,22 @@ import {slot} from '../../motion/context';
 type Fig = {value: number; prefix?: string; suffix?: string; decimals?: number};
 const fmt = (f: Fig) => formatNumber(num(f.value), f.decimals ?? decimalsOf(num(f.value)), str(f.prefix), str(f.suffix));
 
+/** Where a ledger's total counts up from on the land beat. An explicit `from` wins; otherwise, when the rows add up to
+ *  the total, it is the total before the new row (the total sat at its final figure through the whole write-in, so
+ *  it said "$39.5M" before the $1.5M row had landed); otherwise it does not move. */
+export const ledgerTotalFrom = (rows: LedgerRow[], ni: number, total: Fig & {from?: number}): number => {
+  const to = num(total.value);
+  if (total.from !== undefined && total.from !== null) return num(total.from, to);
+  const sum = rows.reduce((a, r) => a + num(r.value), 0);
+  const row = rows[ni];
+  return row && Math.abs(sum - to) <= Math.max(1e-6, Math.abs(to) * 0.005) ? to - num(row.value) : to;
+};
+
+/** A counting figure keeps the final figure's decimals and unit (decimalsOf on an in-between value flickered
+ *  "$38.7M" / "$39M" / "$39.12M" while it counted). */
+export const fmtCount = (f: Fig, v: number) =>
+  formatNumber(v, f.decimals ?? decimalsOf(num(f.value)), str(f.prefix), str(f.suffix), num(f.value));
+
 // ---------------------------------------------------------------- running ledger
 
 export type LedgerRow = Fig & {label: string; note?: string};
@@ -66,6 +82,7 @@ const LedgerInner: React.FC<{props: RunningLedgerProps; duration: number}> = ({p
   const writeP = (i: number) => (i < ni ? 1 : i > ni ? 0 : interpolate(frame, [land - 2, land + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const totalP = interpolate(frame, [land + 4, land + 22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const kick = spring({frame: frame - land, fps, config: {damping: 12, stiffness: 180, mass: 0.7}});
+  const totalFrom = props.total ? ledgerTotalFrom(rows, ni, props.total) : 0;
   return (
     <StageBackdrop duration={duration} tone={props.tone ?? 'ink'} seed={seedOf(props.title ?? 'ledger')} light={{x: 50, y: 44}}>
       <AbsoluteFill style={{alignItems: 'center', paddingTop: 110 * u, paddingBottom: bottom * u}}>
@@ -98,7 +115,7 @@ const LedgerInner: React.FC<{props: RunningLedgerProps; duration: number}> = ({p
             <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: rowH * u, borderTop: `${5 * u}px double ${alpha(st.secondary, 0.7)}`}}>
               <Label size={36} color={st.secondary}>{props.total.label ?? 'Total'}</Label>
               <div style={{fontFamily: st.display, fontSize: Math.max(72, figSize * 1.1) * u, color: st.accent, fontVariantNumeric: 'tabular-nums', lineHeight: 1}}>
-                {fmt({...props.total, value: num(props.total.from, num(props.total.value)) + (num(props.total.value) - num(props.total.from, num(props.total.value))) * totalP})}
+                {fmtCount(props.total, totalFrom + (num(props.total.value) - totalFrom) * totalP)}
               </div>
             </div>
           ) : null}
@@ -133,6 +150,11 @@ export const ScaleChart: React.FC<{props: ScaleChartProps; duration: number}> = 
 /** ScaleChart's clearance under the shapes when captions are on (1080p px from the bottom edge). */
 export const SCALE_CAPTION_FOOT = 250;
 
+/** A square's side while it reveals. The big (reference) square is drawn at its full side from the cut: it grew from
+ *  0.6, and its top edge swept down through its own figure and label, which sit at their final place inside it.
+ *  The smaller squares still grow from 0.6 into the corner they share with it. */
+export const scaleSquareSide = (k: number, full: number, p: number) => (k === 0 ? full : full * (0.6 + 0.4 * p));
+
 const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props, duration}) => {
   const st = useStage();
   const {u, fps, captionSafe} = useTheme();
@@ -156,7 +178,7 @@ const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props
             const idx = order.indexOf(it);
             const rf = sync.frameOf('reveal', idx) ?? Math.round((0.3 + 0.9 * k) * fps);
             const p = interpolate(frame, [rf - 2, rf + 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-            const s = Math.max(6, side * Math.sqrt(magOf(it) / max)) * (0.6 + 0.4 * p);
+            const s = scaleSquareSide(k, Math.max(6, side * Math.sqrt(magOf(it) / max)), p);
             const small = k > 0;
             const col = small ? st.accent : st.secondary;
             return (

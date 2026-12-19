@@ -75,7 +75,7 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
     extrapolateRight: 'clamp',
   });
 
-  const text = formatNumber(current, decimals, str(props.prefix), str(props.suffix));
+  const text = formatNumber(current, decimals, str(props.prefix), str(props.suffix), value);
   const finalText = formatNumber(value, decimals, str(props.prefix), str(props.suffix));
   // v2.4: the figure is fitted to the frame (cap height >= ~300 px at 1080p), not picked from a
   // 3-step table, and the stack shrinks only if it would not fit above the caption zone.

@@ -5,6 +5,7 @@ import {countWindow, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {Label, Pill, SourceSlug, SubLine, fitSize, measure, useLand} from './parts';
 import {breakInto} from './linebreak';
+import {useGroundBox} from '../worlds/active';
 import {useCaptionEcho} from '../../beats/captionTrack';
 import {StageBackdrop, StageTone, seedOf} from './Stage';
 import {slot, useCarryArrival, useMicro, arrive, useArrival} from '../../motion/context';
@@ -33,11 +34,18 @@ export const HERO_FILL = {figure: 0.52, word: 0.62, wordTwoLine: 0.66, maxFigure
 
 /** The tallest a figure can be set (1080p px) between the top safe edge and the caption band, with its pill and
  *  sub-line: was a flat 400 cap, so "$4" (salad_back u024) stood no bigger than "$60M" on a half-empty card. */
-export const heroFigureMax = (o: {pill: boolean; sub: boolean; captionSafe: boolean}): number => {
+export const heroFigureMax = (o: {pill: boolean; sub: boolean; captionSafe: boolean; onPaper?: boolean}): number => {
   const bottom = o.captionSafe ? 220 : 60;
   const room = 1080 - bottom - 2 * 64 - (o.pill ? 46 : 0) - (o.sub ? 64 : 0);
-  return Math.floor(room / (1 + (o.pill ? 0.16 : 0) + (o.sub ? 0.12 : 0)));
+  // on a ground's paper the figure's whole text box (the face's ascent + descent, HERO_TEXT_BOX em) stays on the
+  // sheet: a lone "5" set to the 1.0 em line ran 7 px past the Desk's page (ep01 u091, content_off_paper)
+  return Math.floor(room / ((o.onPaper ? HERO_TEXT_BOX : 1) + (o.pill ? 0.16 : 0) + (o.sub ? 0.12 : 0)));
 };
+/** The display face's text box per em (ascent + descent): what the geometry probe measures a figure by. */
+export const HERO_TEXT_BOX = 1.1;
+/** The land's slam scale (the figure comes down from this onto its size). On a ground's paper there is none: the
+ *  slam carried the figure past the sheet's edge (the ink presses on, it does not fly at the lens). */
+export const heroPopScale = (kick: number, onPaper: boolean): number => (onPaper ? 1 : 1.16 - 0.16 * kick);
 
 /** Words that cannot carry a hero sub on their own: function words and hedges. */
 const SUB_EMPTY = new Set(('a an the of to in on at by for from with and or but as than that this these those it its them they ' +
@@ -144,7 +152,8 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
     ? Math.max(wait, interpolate(frame, [land - 3, land], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}))
     : interpolate(frame, [arrive(0, arr), arrive(0, arr) + 4], [HERO_CUT_FLOOR, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const kick = spring({frame: frame - (pop ? land - 3 : land), fps, config: {damping: 11, stiffness: 190, mass: 0.7}});
-  let scale = pop ? (frame < land - 3 ? 1 : 1.16 - 0.16 * kick) : frame >= land ? 1 + 0.05 * Math.max(0, 1 - (frame - land) / 8) : 1;
+  const onPaper = useGroundBox() !== null;
+  let scale = pop ? (frame < land - 3 ? 1 : heroPopScale(kick, onPaper)) : frame >= land && !onPaper ? 1 + 0.05 * Math.max(0, 1 - (frame - land) / 8) : 1;
   let flash = Math.max(0, 1 - Math.abs(frame - land) / 9) * (frame >= land - 1 ? 1 : 0);
   const shownAppear = carried !== undefined ? 1 : appear;
   if (carried !== undefined) {
@@ -163,7 +172,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   const labelEcho = useCaptionEcho(props.label, duration);
   const sub = heroSubStands(props.sub) && !subEcho ? str(props.sub) : '';
   const qualifies = !isWord && pillQualifies(props.pill);
-  const figMax = Math.max(HERO_FILL.maxFigure, heroFigureMax({pill: !!props.pill, sub: !!sub, captionSafe: !!captionSafe}));
+  const figMax = Math.max(HERO_FILL.maxFigure, heroFigureMax({pill: !!props.pill, sub: !!sub, captionSafe: !!captionSafe, onPaper}));
   const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1920 * (lines.length > 1 ? HERO_FILL.wordTwoLine : fill), isWord ? HERO_FILL.maxWord : figMax, 400)));
   const figW = Math.max(...lines.map((l) => measure(l, st.display, size, 400)));
 

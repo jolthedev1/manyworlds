@@ -10,7 +10,8 @@ that the renderer takes as an explicit camera (`cam: [cx, cy, zoom]`, `from_cam`
 
 The fit, for a set of target elements:
   1. the targets' union box plus a margin must sit inside the screen's safe area (captions and chrome kept clear);
-  2. every other visible element must be either wholly in frame or wholly out of it - never cut;
+  2. every other visible element must be either wholly in the clear frame (above the caption band, off the chrome)
+     or wholly out of frame - never cut, never under the caption or the chrome (`clash`);
   3. among the frames that satisfy (1) and (2), the tightest zoom wins (ties: the most centred).
 The camera model is MoneyPipe's own: screen = (p - c) * z + (960, 470), with the same clamp that keeps the frame on
 the drawing.
@@ -78,7 +79,13 @@ FOCUS_ON = {
 }
 # the screen area a diagram may use: title-safe sides, the chapter chrome above, the caption band below
 SAFE: Box = (96.0, 96.0, 1824.0, 880.0)
-SAFE_WIDE: Box = (60.0, 64.0, 1860.0, 900.0)   # a wide shot may use more of the frame (its words are big)
+SAFE_WIDE: Box = (60.0, 64.0, 1860.0, 880.0)   # a wide shot may use more of the frame's sides (its words are big)
+# what no element may touch on screen unless it is wholly out of frame: the caption band (a one-line pill's top is ~902;
+# 880 leaves its padding) and the chrome, the chapter tag top-left and the "by Line Item" mark bottom-right. Was: only
+# the frame's edge was checked, so ep01 set "Premier" and CAYMAN CO. under the caption (u062, u063), NEW PROGRAM under
+# "by Line Item" (u062) and DEVALUE against the chapter tag (u063, u098, u101)
+CAPTION_TOP = 880.0
+CHROME: tuple[Box, ...] = ((36.0, 26.0, 300.0, 82.0), (1750.0, 1016.0, 1900.0, 1062.0))
 ZOOM = (1.0, 2.2)
 MARGIN = 48.0
 
@@ -127,6 +134,26 @@ def cut(cam: tuple[float, float, float], elements: list[str], frame: Box = (0, 0
     return out
 
 
+def _hits(b: Box, a: Box) -> bool:
+    return not _outside(b, a)
+
+
+def clash(cam: tuple[float, float, float], elements: list[str]) -> list[str]:
+    """Elements on screen (after the beat push) that the frame edge cuts, that reach into the caption band, or that
+    touch the chrome. An element wholly out of frame is fine."""
+    frame = (0.0, 0.0, 1920.0, 1080.0)
+    clear = (0.0, 0.0, 1920.0, CAPTION_TOP)
+    out = []
+    for e in elements:
+        r = to_screen(PIPE_BOXES[e], cam)
+        s = pushed(r)
+        if _outside(r, frame) and _outside(s, frame):
+            continue
+        if not _inside(s, clear) or any(_hits(s, c) for c in CHROME):
+            out.append(e)
+    return out
+
+
 def union(ids) -> Box:
     bs = [PIPE_BOXES[i] for i in ids if i in PIPE_BOXES]
     return (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs))
@@ -156,7 +183,7 @@ def fit(targets: tuple[str, ...], on_screen: tuple[str, ...], zmax: float = ZOOM
             cam = (round(cx, 1), round(cy, 1), round(z, 3))
             if not _inside(to_screen(tb, cam), (SAFE[0] - MARGIN, SAFE[1] - MARGIN, SAFE[2] + MARGIN, SAFE[3] + MARGIN)):
                 continue
-            if cut(cam, others):
+            if clash(cam, others):
                 continue
             best = cam
             break
@@ -186,7 +213,8 @@ BEAT_PUSH = (1.045, 960.0, 0.46 * 1080)
 def accent_element(props: dict, state: str) -> str | None:
     a = props.get("accent") or DEFAULT_ACCENT.get(state)
     e = ACCENT_ON.get(a, a) if a else None
-    return e if e in PIPE_BOXES else None
+    # a connector (the ownership wire runs to the seal at the drawing's edge) may run on past the frame like any pipe
+    return e if e in PIPE_BOXES and e not in CROP_OK else None
 
 
 def pushed(b: Box, push: tuple[float, float, float] = BEAT_PUSH) -> Box:
@@ -212,7 +240,7 @@ def _keep_accent(cam: tuple[float, float, float], acc: str | None, core: tuple[s
         z = ZOOM[1]
         while z >= ZOOM[0] - 1e-9:
             c = fit(targets, vis, zmax=round(z, 3), wide=w)
-            if accent_safe(c, acc) and not cut(c, others):
+            if accent_safe(c, acc) and not clash(c, others):
                 return c
             z = min(round(z - 0.02, 3), c[2] - 0.02) if c[2] < z else round(z - 0.02, 3)
     # the whole drawing, shifted (inside the clamp) to bring the accent in
@@ -251,4 +279,4 @@ def pipe_cam(props: dict, *, focus_key: str = "focus") -> tuple[float, float, fl
     return _keep_accent(fit(targets, tuple(vis)), acc, targets, tuple(vis), False)
 
 
-__all__ = ["PIPE_BOXES", "visible", "fit", "cut", "pipe_cam", "to_screen", "union"]
+__all__ = ["PIPE_BOXES", "visible", "fit", "cut", "clash", "pipe_cam", "to_screen", "union"]

@@ -3,6 +3,9 @@
 Was: S1 "machine" with the card accented framed the card wholly off the left edge (cam 1079, 335, 1.322), so the
 sentence's subject was not on screen. Every pipe_cam now keeps its accent wholly inside the title-safe area after the
 beat camera's push, and still cuts no node.
+
+No node may sit under the caption band or the chrome either (`clash`): ep01 set "Premier" and CAYMAN CO. under the
+caption (u062, u063), NEW PROGRAM under "by Line Item" (u062) and DEVALUE against the chapter tag (u063, u098, u101).
 """
 from __future__ import annotations
 
@@ -10,12 +13,13 @@ import re
 from pathlib import Path
 
 from studio.planner.framing import (BEAT_PUSH, CROP_OK, DEFAULT_ACCENT, FOCUS_ON, PIPE_BOXES, PIPE_STATE_ADDS, SAFE,
-                                    accent_element, accent_safe, cut, pipe_cam, pushed, to_screen, visible)
+                                    CAPTION_TOP, CHROME, accent_element, accent_safe, clash, cut, pipe_cam, pushed, to_screen,
+                                    visible)
 
 ROOT = Path(__file__).resolve().parent.parent
 PIPE_TSX = ROOT / "renderer/src/kit/stage/MoneyPipe.tsx"
 ACCENTS = [None, "card", "partner", "flights", "reservoir", "seal", "outlet", "box", "valve", "ledger", "thread", "door",
-           "dial", "gauge", "exit:0", "exit:3"]
+           "dial", "gauge", "exit:0", "exit:3", "ownership"]
 
 
 def test_every_state_and_accent_keeps_the_accent_title_safe_and_cuts_nothing():
@@ -32,7 +36,9 @@ def test_every_state_and_accent_keeps_the_accent_title_safe_and_cuts_nothing():
                     for key in ("focus", "from_focus"):
                         cam = pipe_cam(props, focus_key=key)
                         vis = visible(state, exits=exits)
-                        assert not cut(cam, [e for e in vis if e not in CROP_OK]), (props, key, cam)
+                        nodes = [e for e in vis if e not in CROP_OK]
+                        assert not cut(cam, nodes), (props, key, cam)
+                        assert not clash(cam, nodes), (props, key, cam, clash(cam, nodes))
                         acc = accent_element(props, state)
                         if acc and acc in vis:
                             box = pushed(to_screen(PIPE_BOXES[acc], cam))
@@ -60,3 +66,23 @@ def test_bounds_and_defaults_mirror_the_renderer():
     js = dict(re.findall(r"(S\d): '(\w+)'", src[src.index("DEFAULT_ACCENT"):src.index("export const PIPE_LABELS")]))
     assert js == DEFAULT_ACCENT
     assert BEAT_PUSH[0] >= 1.045
+
+
+def test_no_node_under_the_caption_or_the_chrome():
+    # ep01's pipe scenes (focus, accent) that set words under the caption pill or the chrome
+    shots = [{"state": "S6", "from_state": "S5", "focus": "dial", "accent": "dial"},
+             {"state": "S6", "focus": "reservoir", "accent": "reservoir"},
+             {"state": "S6", "focus": "reservoir", "accent": "outlet"},
+             {"state": "S9", "from_state": "S8", "focus": "gauge", "accent": "gauge"},
+             {"state": "S4", "focus": "valve", "accent": "valve"}]
+    for props in shots:
+        cam = pipe_cam(props)
+        for e in visible(props["state"]):
+            if e in CROP_OK:
+                continue
+            b = pushed(to_screen(PIPE_BOXES[e], cam))
+            if b[2] <= 0 or b[0] >= 1920 or b[3] <= 0 or b[1] >= 1080:
+                continue        # wholly out of frame
+            assert b[3] <= CAPTION_TOP + 0.5, (props, e, cam, [round(v) for v in b])
+            for c in CHROME:
+                assert b[2] <= c[0] or b[0] >= c[2] or b[3] <= c[1] or b[1] >= c[3], (props, e, cam, c)

@@ -37,6 +37,8 @@ export type MacroInsertProps = {
   suffix?: string;
   decimals?: number;
   kicker?: string;
+  /** ledger: the figure's qualifier as said ('about', 'more than'), written over the amount */
+  pill?: string;
 };
 
 const ramp = (f: number, a: number, len: number) =>
@@ -112,11 +114,19 @@ export const stampGeometry = (word: string) => {
   // the word stays inside the outer ring's inner edge at the band's edges (the inner circle is knocked out there)
   const half = band[1] - 100;
   const chord = 2 * Math.sqrt(Math.max(0, 88 * 88 - half * half)) - 8;  // inside the outer ring's inner edge
-  const wordLen = Math.min(chord, word.length * (long ? 19 : 23));
+  // A word too long for the band is set smaller, never cut ("DISCONTINUED" was sliced to "DISCONTINUE") and never
+  // squeezed narrower than its own face. STAMP_ADVANCE: the display face's caps advance, per unit of size.
+  const base = long ? 26 : 32;
+  const wordSize = Math.min(base, chord / Math.max(1, word.length * STAMP_ADVANCE));
+  const wordLen = Math.min(chord, word.length * wordSize * STAMP_ADVANCE);
   // ring arcs: keep clear of the band (its half-height plus the ring glyph height, as an angle at the ring radius)
   const clear = (Math.asin(Math.min(1, (half + 14) / 74)) * 180) / Math.PI;
-  return {band, wordLen, clear, wordSize: long ? 26 : 32};
+  // the ring words shrink the same way to fit their arc (the shorter, inner one), at most 15
+  const arc = ((180 - 2 * clear) * Math.PI * 72) / 180 * 0.9;
+  const ringSize = Math.min(15, arc / Math.max(1, word.length * 0.97));
+  return {band, wordLen, clear, wordSize, ringSize};
 };
+export const STAMP_ADVANCE = 0.73;
 
 const arcPath = (r: number, a0: number, a1: number, sweep: 0 | 1) => {
   const pt = (a: number) => [100 + r * Math.cos((a * Math.PI) / 180), 100 + r * Math.sin((a * Math.PI) / 180)];
@@ -137,7 +147,7 @@ const InkStamp: React.FC<{x: number; y: number; rot: number; color: string; word
   const top = arcPath(72, 180 + g.clear, 360 - g.clear, 1);
   const bottom = arcPath(84, 180 - g.clear, g.clear, 0);
   const arcLen = (r: number) => ((180 - 2 * g.clear) * Math.PI * r) / 180;
-  const ringText = (r: number) => Math.min(arcLen(r) * 0.9, word.length * 14.5);
+  const ringText = (r: number) => Math.min(arcLen(r) * 0.9, word.length * g.ringSize * 0.97);
   return (
     <svg width={size * u} height={size * u} viewBox="0 0 200 200"
       style={{position: 'absolute', left: x * u, top: y * u, transform: `rotate(${rot}deg)`, opacity, mixBlendMode: 'multiply', overflow: 'visible'}}>
@@ -159,10 +169,10 @@ const InkStamp: React.FC<{x: number; y: number; rot: number; color: string; word
       <g filter={`url(#${id}f)`} fill="none" stroke={color}>
         <circle cx="100" cy="100" r="93" strokeWidth="6" />
         <circle cx="100" cy="100" r="58" strokeWidth="2.5" mask={`url(#${id}m)`} />
-        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize="15" letterSpacing="3">
+        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize={g.ringSize} letterSpacing={3 * g.ringSize / 15}>
           <textPath href={`#${id}t`} startOffset="50%" textAnchor="middle" textLength={ringText(72)} lengthAdjust="spacingAndGlyphs">{word}</textPath>
         </text>
-        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize="15" letterSpacing="3">
+        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize={g.ringSize} letterSpacing={3 * g.ringSize / 15}>
           <textPath href={`#${id}b`} startOffset="50%" textAnchor="middle" textLength={ringText(84)} lengthAdjust="spacingAndGlyphs">{word}</textPath>
         </text>
         <line x1="12" x2="188" y1={b0} y2={b0} strokeWidth="3" />
@@ -244,7 +254,7 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
             ) : null}
             <div style={{position: 'absolute', inset: 0, transform: `scale(${ph.scale})`, transformOrigin: `${cx * u}px ${cy * u}px`,
               filter: ph.blur > 0 ? `blur(${ph.blur * u}px)` : undefined}}>
-              <InkStamp x={stampX} y={stampY} rot={-12 + hash01(s + 3) * 7} color={ink} word={word.length > 11 ? word.slice(0, 11) : word}
+              <InkStamp x={stampX} y={stampY} rot={-12 + hash01(s + 3) * 7} color={ink} word={word}
                 size={size} opacity={ph.opacity} seed={s % 9973} />
             </div>
           </Sheet>
@@ -447,6 +457,11 @@ export const ledgerGlyphStyle = (g: number, red: string, u: number): React.CSSPr
   WebkitTextStroke: g < 1 ? `${2 * u}px ${alpha(red, LEDGER_OUTLINE + (1 - LEDGER_OUTLINE) * g)}` : undefined,
 });
 
+/** The ledger qualifier's size for an amount set at `size` (scaled with it, 44..92) and its top: right over the
+ *  amount's cap height (0.86 of the size above the ruled line), clear of it by 12. Exported for the test. */
+export const ledgerPillSize = (size: number) => Math.round(Math.max(44, Math.min(92, size * 0.34)));
+export const ledgerPillTop = (base: number, size: number, pillSize: number) => base - size * 0.86 - 12 - pillSize * 1.15;
+
 const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -465,6 +480,8 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
   const lay = ledgerLayout(label, (maxW, max) => fitSize(text, st.display, maxW, max), (size) => measure(text, st.display, size));
   const fsz = lay.size;
   const lsz = Math.min(92, fitSize(label, st.serif, 580, 92));
+  const pill = str(p.pill).trim();
+  const psz = ledgerPillSize(fsz);
   const blue = mix('#5F86A8', w.paper, 0.15);
   const red = mix(w.accent, '#A8321A', 0.5);
   const base = 760;   // the ruled line the entry is written on (sheet units)
@@ -495,6 +512,12 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
                 <span key={i} style={ledgerGlyphStyle(glyphInk(ink, i, text.length), red, u)}>{ch}</span>
               ))}
             </div>
+            {pill ? (
+              // the qualifier is the start of the figure's phrase ('about $15,000'): in the clerk's italic, over the
+              // amount's first glyph. It was not drawn, and the line read as an exact figure (ep02 u056).
+              <div data-qc="ledger-pill" style={{position: 'absolute', left: lay.left * u, top: ledgerPillTop(base, fsz, psz) * u, fontFamily: st.serif,
+                fontStyle: 'italic', fontSize: psz * u, lineHeight: 1.15, whiteSpace: 'nowrap', color: alpha(w.ink, 0.9)}}>{pill}</div>
+            ) : null}
             {/* the double rule under the amount: a ledger's "this is the line" */}
             {[18, 34].map((dy) => (
               <div key={dy} style={{position: 'absolute', left: (label ? 1080 : lay.left - 40) * u, width: (lay.right - (label ? 1080 : lay.left - 40)) * u * ink, top: (base + dy) * u, height: 4.5 * u, background: alpha(w.ink, 0.82)}} />

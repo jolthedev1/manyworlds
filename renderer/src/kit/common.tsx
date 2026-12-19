@@ -57,10 +57,16 @@ export const formatNumber = (
   decimals = 0,
   prefix = '',
   suffix = '',
+  /** a count running up to this final value: while the final value keeps its unit, so does every step of the count
+   *  ("$0.2B .. $2.4B", never "$228M" wider than the frame on its way to "$2.4B") */
+  countTo?: number,
 ): string => {
   // v2.1: never "0.09M" or "0M": a fraction of a unit steps down (0.09M -> 90K), zero drops the unit
   const DOWN: Record<string, string> = {T: 'B', B: 'M', M: 'K'};
-  if (value === 0 && DOWN[suffix]) suffix = '';
+  const keepUnit = countTo !== undefined && Math.abs(countTo) >= 1;
+  if (keepUnit) {
+    // the count keeps the final value's unit
+  } else if (value === 0 && DOWN[suffix]) suffix = '';
   else if (DOWN[suffix] && Math.abs(value) < 1) {
     value *= 1000;
     suffix = DOWN[suffix];

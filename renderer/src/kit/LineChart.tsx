@@ -118,7 +118,10 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     });
-    return {i, x: head[0], y: head[1], value, p};
+    // the end label waits at the line's final point (the ghost's end) and counts there: riding the head, it ran over
+    // the x-axis labels and the ghost line on its way
+    const last = pts[pts.length - 1];
+    return {i, x: last[0], y: last[1], value, p};
   });
   const sorted = [...ends].sort((a, b) => a.y - b.y);
   const labelY = new Map<number, number>();

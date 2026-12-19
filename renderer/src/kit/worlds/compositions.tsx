@@ -552,16 +552,64 @@ const SPOT_SKIP = new Set(('a an the and or but nor so yet of to in on at by for
   'not no very also just then there here when where while if all some any each both such own same only up out about ' +
   'against after before between through during without within around across along')
   .split(' '));
-/** The bleed's words, in order: the phrase's content words (nouns, names, figures), at most SPOT_WORDS.max. A figure
- *  is one word with its commas ('$20,000,000', was '$20 / 000 / 000', u109). Falls back to the first words when the
- *  phrase has no content word. Exported for the test. */
+/** Determiners: a noun after one reads alone ('the oil', 'these brokerage houses'). */
+const SPOT_MONTH = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*$/i;
+const SPOT_DET = new Set('the a an this that these those its their his her our your my each every'.split(' '));
+/** The bleed's words: ONE noun phrase from the highlight that reads alone, at most SPOT_WORDS.max words: a figure
+ *  ('$20,000,000', one word with its commas, u109), else a name ('IRA HAUPT'), else a noun with its modifier or its
+ *  determiner ('FULL DISCRETION', 'BROKERAGE HOUSES', 'OIL' after 'the'). None reads alone: no bleed ([]). Was: the
+ *  phrase's content words wherever they stood, which read as junk ('FULL DISCRETION USE', 'FUTURE UAL MPH', ep01/ep02)
+ *  or as a sentence fragment ('IT HAD BORROWED', u023). Exported for the test. */
 export const spotWordsPick = (phrase: string): string[] => {
-  const toks = str(phrase).toUpperCase().replace(/[\u2018\u2019]/g, "'").split(/\s+/)
-    .map((w) => w.replace(/^[^A-Z0-9$]+/, '').replace(/[^A-Z0-9%]+$/, ''))
-    .map((w) => /\d/.test(w) ? w.replace(/[^0-9$%.,]/g, '') : w.replace(/[^A-Z0-9$%&'-]/g, ''))
-    .filter(Boolean);
-  const content = toks.filter((w) => /\d/.test(w) || !SPOT_SKIP.has(w.toLowerCase()));
-  return (content.length ? content : toks).slice(0, SPOT_WORDS.max);
+  const raw = str(phrase).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d"]/g, ' ').split(/\s+/)
+    .map((w) => w.replace(/^[^A-Za-z0-9$&]+/, '').replace(/[^A-Za-z0-9%&]+$/, '')).filter(Boolean);
+  const isFig = (w: string) => /\d/.test(w);
+  const skip = (w: string) => !isFig(w) && SPOT_SKIP.has(w.toLowerCase());
+  const acronym = (w: string) => !isFig(w) && w.length >= 2 && /^[A-Z&]+$/.test(w) && w !== '&';
+  const title = (w: string) => /^[A-Z][a-z]/.test(w) || w === '&';
+  const verbish = (w: string) => /(ed|ing)$/i.test(w);
+  const up = (ws: string[]) => ws.map((w) => (isFig(w) ? w.replace(/[^0-9$%.,]/g, '') : w.toUpperCase()));
+  // a figure reads alone: an amount, a share, a year, or a day with its month ('NOV 20'); a bare '20' does not
+  for (let i = 0; i < raw.length; i++) {
+    const w = raw[i];
+    if (!isFig(w)) continue;
+    if (i > 0 && SPOT_MONTH.test(raw[i - 1])) return up([raw[i - 1], w]);
+    if (/[$%,]/.test(w) || /^\d{4}$/.test(w)) return up([w]);
+  }
+  // runs of content words: a function word or an acronym ends a run ('UAL' reads as noise on its own)
+  const runs: {ws: string[]; at: number; det: boolean}[] = [];
+  let cur: string[] = [];
+  let at = 0;
+  const close = (i: number) => {
+    if (cur.length) runs.push({ws: cur, at, det: at > 0 && SPOT_DET.has(raw[at - 1].toLowerCase())});
+    cur = [];
+    at = i + 1;
+  };
+  raw.forEach((w, i) => {
+    if (skip(w) || acronym(w) || (w === '&' && !cur.length)) close(i);
+    else {
+      if (!cur.length) at = i;
+      cur.push(w);
+    }
+  });
+  close(raw.length);
+  // a name: Title-case words ('Ira Haupt', 'Williston & Beane'); a lone one only mid-phrase (not a sentence's first word)
+  for (const r of runs) {
+    const name: string[] = [];
+    for (const w of r.ws) {
+      if (title(w)) name.push(w);
+      else break;
+    }
+    while (name.length && name[name.length - 1] === '&') name.pop();
+    if (name.length >= 2 || (name.length === 1 && r.at > 0 && r.ws.length === 1)) return up(name.slice(0, SPOT_WORDS.max));
+  }
+  // a noun with its modifier, or after a determiner; a trailing verb form is not part of it ('the money moved')
+  for (const r of runs) {
+    const ws = [...r.ws];
+    while (ws.length && verbish(ws[ws.length - 1])) ws.pop();
+    if (ws.length >= 2 || (ws.length === 1 && r.det)) return up(ws.slice(-SPOT_WORDS.max));
+  }
+  return [];
 };
 
 /** SpotWords' bleed type: left margin, line advance, the tone toward the ink (0 = the ground), the drift (px). */

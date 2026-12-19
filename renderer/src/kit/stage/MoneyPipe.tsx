@@ -269,7 +269,7 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   const copies = props.copies?.length === 3 ? props.copies : ['UNITED', 'DELTA', 'AMERICAN'];
   const counterAt = landAt ?? m0 + mDur;
   const counterT = interpolate(frame, [counterAt - Math.round(0.9 * fps), counterAt], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const counterVal = props.counter !== undefined ? formatNumber(props.counter * (1 - Math.pow(1 - counterT, 2)), 0, '≈ $', 'B') : '';
+  const counterVal = props.counter !== undefined ? formatNumber(props.counter * (1 - Math.pow(1 - counterT, 2)), 0, '≈ $', 'B', props.counter) : '';
 
   return (
     <StageBackdrop duration={duration} tone="ink" seed={seedOf('money_pipe')} light={{x: 50, y: 44}} still>

@@ -273,7 +273,7 @@ def test_bleed_words_are_whole_inside_the_frame_and_quiet(tmp_path):
             width = size * sum(0.3 if c == " " else 0.35 if c in "IJ,.'" else 1.0 if c in "MW" else 0.72 for c in w)
             assert sw["margin"] + width + sw["drift"] <= 1920, (w, size)
         assert top >= sw["top"] and top + size * (len(lay["words"]) * sw["lead"] + 1 - sw["lead"]) <= 1080
-    assert lays[0]["words"] == ["IRA", "HAUPT", "WILLISTON"]   # content words (spotWordsPick)
+    assert lays[0]["words"] == ["IRA", "HAUPT"]   # one phrase that reads alone (spotWordsPick)
     assert sw["tone"] <= 0.3  # one tone off the ground: texture, not a headline
     c = _src("worlds/compositions.tsx")
     words = c[c.index("export const SpotWords"):c.index("// ---", c.index("export const SpotWords"))]
@@ -415,17 +415,30 @@ def test_a_print_with_no_title_is_not_captioned_with_a_bare_comma(tmp_path):
 
 
 @needs_node
-def test_bleed_words_are_the_content_words_and_figures_stay_whole(tmp_path):
-    """u109: '$20,000,000' was set as '$20 / 000 / 000'; u023: the background read 'IT HAD BORROWED'."""
+def test_bleed_words_are_one_phrase_that_reads_alone(tmp_path):
+    """The bleed is ONE noun phrase from the highlight that reads alone: a figure (whole: u109 set '$20,000,000' as
+    '$20 / 000 / 000'), a name, or a noun with its modifier or determiner. None: no bleed. Was: the content words
+    wherever they stood ('IT HAD BORROWED' u023; 'FULL DISCRETION USE', 'FUTURE UAL MPH' in ep01/ep02)."""
     xs = ["the neighborhood of $20,000,000.", "it had borrowed against the oil", "Both Ira Haupt and Williston",
-          "It was in the tanks", "it is", "\u201cafter these brokerage houses\u201d"]
+          "It was in the tanks", "it is", "\u201cafter these brokerage houses\u201d", "full discretion to use",
+          "future UAL MPH", "United has full discretion to use the future UAL MPH proceeds",
+          "Both firms were suspended by the exchange on Nov. 20", "and that is how the money moved",
+          "the oil was in Bayonne"]
     r = _run(tmp_path, "worlds/compositions.tsx", f"{json.dumps(xs)}.map((x) => M.spotWordsPick(x))")
-    assert r[0] == ["NEIGHBORHOOD", "$20,000,000"]
-    assert r[1] == ["BORROWED", "OIL"]
-    assert r[2] == ["IRA", "HAUPT", "WILLISTON"]
+    assert r[0] == ["$20,000,000"]
+    assert r[1] == ["OIL"]
+    assert r[2] == ["IRA", "HAUPT"]
     assert r[3] == ["TANKS"]
-    assert r[4] == ["IT", "IS"]                      # nothing but function words: the first words, not an empty field
+    assert r[4] == []                                # nothing reads alone: no bleed
     assert r[5] == ["BROKERAGE", "HOUSES"]
+    assert r[6] == ["FULL", "DISCRETION"]
+    assert r[7] == []                                # acronyms and a lone modifier
+    assert r[8] == ["FULL", "DISCRETION"]
+    assert r[9] == ["NOV", "20"]                     # a day keeps its month; a bare '20' does not read alone
+    assert r[10] == ["MONEY"]                        # not 'MONEY MOVED'
+    assert r[11] == ["BAYONNE"]
+    lay = _run(tmp_path, "worlds/compositions.tsx", "M.spotWordsLayout('future UAL MPH', (s: string) => 72 * s.length)")
+    assert lay["words"] == [] and lay["size"] == 0
     c = _src("worlds/compositions.tsx")
     assert "const all = spotWordsPick(phrase);" in c
 
