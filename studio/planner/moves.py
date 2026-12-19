@@ -1461,29 +1461,61 @@ def relight_reads(dm, story: str, actor: str) -> bool:
 _COMPILED: dict[int, object] = {}
 
 
-def spine_cams_jump(dm, a: dict, b: dict) -> bool:
-    """Whether two adjacent spine shots (props a then b) would cut badly: between near-identical cameras, a small
-    zoom or shift of the same drawing (diagram_layout.cams_jump on shot_cams: A's last camera, B's first; cut_qc
-    join_jump; ep02 u033 > u034, two neighbouring actors pushed in about the same), or from a light on the drawing to
-    the same state unlit on the same camera (ep02 u030 > u031: the grown "+$150K" snapped back across the cut)."""
+def _spine_compiled(dm):
+    """The spine spec as the renderer gets it (validate_props compiles it), and a props normaliser: the planner's
+    focus "all" is the state's rest (fit_sX) there. None when the spec does not compile."""
     if dm is None or dm.spec is None or dm.component != "spine_diagram":
-        return False
-    try:
-        from studio.schemas.diagram import DiagramSpec
-        from studio.schemas.diagram_layout import cams_jump, compile_spec, shot_cams
-        key = id(dm.spec)
-        if key not in _COMPILED:
+        return None
+    key = id(dm.spec)
+    if key not in _COMPILED:
+        try:
+            from studio.schemas.diagram import DiagramSpec
+            from studio.schemas.diagram_layout import compile_spec
             _COMPILED[key] = compile_spec(DiagramSpec.model_validate(dm.spec))
-        spec = _COMPILED[key]
-        rest = {st.name: st.focus for st in spec.states}
+        except Exception:
+            _COMPILED[key] = None
+    spec = _COMPILED[key]
+    if spec is None:
+        return None
+    rest = {st.name: st.focus for st in spec.states}
 
-        def norm(p: dict) -> dict:  # as validate_props hands them to the renderer: "all" is the state's rest (fit_sX)
-            p = dict(p)
-            if p.get("focus") == "all":
-                p["focus"] = rest.get(p.get("state"))
-            if p.get("from_focus") == "all" and p.get("from_state"):
-                p["from_focus"] = rest.get(p["from_state"])
-            return p
+    def norm(p: dict) -> dict:
+        p = dict(p)
+        if p.get("focus") == "all":
+            p["focus"] = rest.get(p.get("state"))
+        if p.get("from_focus") == "all" and p.get("from_state"):
+            p["from_focus"] = rest.get(p["from_state"])
+        return p
+    return spec, norm
+
+
+def spine_follow(dm, a: dict, b: dict) -> dict:
+    """B's props chained after A on the drawing (diagram_layout.spot_follow): a spotlight in the state A ended on with
+    a cut-in continues from A's camera (from_focus = A's spot focus) instead of opening from the rest, so two
+    neighbouring pushes are one move, not a jump cut (salad u063 > u064, u116 > u117). Else B unchanged."""
+    got = _spine_compiled(dm)
+    if got is None or not b.get("light"):
+        return b
+    spec, norm = got
+    try:
+        from studio.schemas.diagram_layout import spot_follow
+        fb = spot_follow(spec, norm(a), norm(b))
+    except Exception:
+        return b
+    return {**b, "from_focus": fb["from_focus"]} if fb.get("from_focus") != norm(b).get("from_focus") else b
+
+
+def spine_cams_jump(dm, a: dict, b: dict) -> bool:
+    """Whether two adjacent spine shots (props a then b, b as spine_follow leaves it) would cut badly: between
+    near-identical cameras, a small zoom or shift of the same drawing (diagram_layout.cams_jump on shot_cams: A's last
+    camera, B's first; cut_qc join_jump), or from a light on the drawing to the same state unlit on the same camera
+    (ep02 u030 > u031: the grown "+$150K" snapped back across the cut)."""
+    got = _spine_compiled(dm)
+    if got is None:
+        return False
+    spec, norm = got
+    try:
+        from studio.schemas.diagram_layout import cams_jump, shot_cams
         last_a, first_b = shot_cams(spec, norm(a))[1], shot_cams(spec, norm(b))[0]
     except Exception:
         return False
