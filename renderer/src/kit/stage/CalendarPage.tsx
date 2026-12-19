@@ -15,6 +15,9 @@ import {slot} from '../../motion/context';
  *    in the third row, and the viewer sees it.
  *  - week: the seven days of a week, the said weekday ringed on `land` ("counted once a week, usually on a Friday");
  *    `tag` is written under the ring (a word the line says: COUNT), the other days stay plain.
+ *  - year: a line that says only a year (the film's first date: one dot on a timeline is no chart). The twelve
+ *    months as a 6 x 2 page, the year written in on `land` and never before it: the page is there from the cut,
+ *    the figure only when it is said.
  *
  * Only what the line or the story's facts say goes on the page: the month, the year, the day or weekday. No
  * events are written into other days. World-agnostic: it draws in the stage tokens (the world sets the ground).
@@ -22,7 +25,7 @@ import {slot} from '../../motion/context';
  */
 
 export type CalendarProps = {
-  mode?: 'month' | 'week';
+  mode?: 'month' | 'week' | 'year';
   year?: number;
   month?: number; // 1-12
   day?: number; // month mode: the ringed day
@@ -78,7 +81,43 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
   const marked = dayIndex(props.weekday);
 
   let body: React.ReactNode;
-  if (week) {
+  if (props.mode === 'year') {
+    const year = String(Math.round(num(props.year, 1963)));
+    const headSize = Math.min(150, fitSize(year, st.display, W, 150));
+    const yearIn = interpolate(frame, [land - 2, land + 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const gridTop = areaTop + headSize * 1.15 + 40;
+    const cols = 6;
+    const cellW = W / cols;
+    const cellH = Math.min(150, (areaBottom - gridTop - 10) / 2);
+    const mSize = Math.min(56, fitSize('MAY', st.display, cellW - 40, 56));
+    body = (
+      <>
+        <div {...slot('title')} style={{position: 'absolute', top: areaTop * u, width: '100%', textAlign: 'center', fontFamily: st.display,
+          fontSize: headSize * u, lineHeight: 1.1, color: ink, opacity: yearIn,
+          transform: frame >= land ? `scale(${1.06 - 0.06 * kick})` : undefined}}>
+          {year}
+        </div>
+        <svg width={1920 * u} height={1080 * u} viewBox="0 0 1920 1080" style={{position: 'absolute', left: 0, top: 0}}>
+          <line x1={x0} x2={x0 + W} y1={gridTop} y2={gridTop} stroke={alpha(ink, 0.55)} strokeWidth={3} opacity={pageIn} />
+          {MONTHS.map((m, k) => {
+            const c = k % cols;
+            const r = Math.floor(k / cols);
+            const appear = interpolate(frame, [2 + k, 10 + k], [0, 1], {extrapolateRight: 'clamp'});
+            return (
+              <g key={m} opacity={appear}>
+                {c > 0 ? <line x1={x0 + cellW * c} x2={x0 + cellW * c} y1={gridTop + cellH * r + 18} y2={gridTop + cellH * (r + 1) - 18} stroke={alpha(ink, 0.22)} strokeWidth={1.25} /> : null}
+                <line x1={x0} x2={x0 + W} y1={gridTop + cellH * (r + 1)} y2={gridTop + cellH * (r + 1)} stroke={alpha(ink, 0.18)} strokeWidth={1.25} />
+                <text x={x0 + cellW * (c + 0.5)} y={gridTop + cellH * (r + 0.5) + mSize * 0.36} textAnchor="middle" fontFamily={st.display}
+                  fontSize={mSize} fill={alpha(ink, 0.6)}>
+                  {m.slice(0, 3).toUpperCase()}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </>
+    );
+  } else if (week) {
     const colW = W / 7;
     const h = Math.min(300, areaBottom - areaTop - (props.tag ? 110 : 40)); // a band, not a box: the ring stays round
     const y0 = areaTop + (areaBottom - areaTop - h - (props.tag ? 70 : 0)) / 2;

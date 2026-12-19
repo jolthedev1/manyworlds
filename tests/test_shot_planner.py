@@ -125,10 +125,20 @@ def test_decision_table(tmp_path):
     hero = next(c for c in cs if c.component == "hero_number")
     f = next(f for f in u.intent.figures if f.unit == "$")
     assert hero.props["count"] == "roll" and abs(hero.syncs[0][2] - f.t0) < 0.05
-    # a dated event -> a timeline whose node reveals on its word
+    # the film's first dated event -> never a one-dot timeline (was: a timeline of one event). The date itself
+    # instead: a calendar page (the day or the month; a year alone gets the year's page, the year written in on its
+    # word), landing on the date's word
     u, cs = cands(lambda u: u.intent.dates)
-    tl = next(c for c in cs if c.component == "timeline")
-    assert tl.move == "timeline_scrub" and tl.syncs[0][0] == "reveal"
+    assert not any(c.component == "timeline" for c in cs)
+    e = u.intent.dates[0]
+    cal = next(c for c in cs if c.component == "calendar")
+    assert cal.move == "timeline_scrub" and cal.syncs[0][0] == "land" and abs(cal.syncs[0][2] - e.t) < 0.05
+    assert e.date == "2019" and cal.props["mode"] == "year" and cal.props["year"] == 2019
+    # a later dated event, once the story has an earlier date -> a timeline whose node reveals on its word
+    tls = [c for v in units if v.intent.dates
+           for c in unit_candidates(inp, units, v, M, R, chapter_max=cmax, read_before={}) if c.component == "timeline"]
+    assert tls and all(len(c.props["events"]) >= 2 for c in tls)
+    assert all(c.move == "timeline_scrub" and c.syncs[0][0] == "reveal" for c in tls)
     # a named person with a licensed portrait -> portrait_frame (people)
     u, cs = cands(lambda u: any(e.kind == "person" and e.name == "Scott Kirby" for e in u.intent.entities))
     assert any(c.move == "portrait_frame" for c in cs)

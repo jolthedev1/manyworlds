@@ -918,9 +918,10 @@ WEEKDAYS = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
 class CalendarProps(_Props):
     """v3.3: the date a line says, as a calendar (renderer/src/kit/stage/CalendarPage.tsx). month: the month's page in
     its real weekday layout (computed by the renderer from year and month), `day` ringed on the `land` sync. week: the
-    seven days, `weekday` ringed on `land`, `tag` written under the ring. Only the line's (or its fact's) date: no
-    events are written into other days."""
-    mode: Literal["month", "week"] = "month"
+    seven days, `weekday` ringed on `land`, `tag` written under the ring. year (additive): a line that says only a
+    year; the twelve months laid out, the year written in on `land` (never before it is said). Only the line's (or
+    its fact's) date: no events are written into other days."""
+    mode: Literal["month", "week", "year"] = "month"
     year: int | None = Field(None, ge=1600, le=2200)
     month: int | None = Field(None, ge=1, le=12)
     day: int | None = Field(None, ge=1, le=31)
@@ -940,6 +941,9 @@ class CalendarProps(_Props):
                 import calendar as _cal
                 if self.day > _cal.monthrange(self.year, self.month)[1]:
                     raise ValueError(f"calendar: {self.year}-{self.month:02d} has no day {self.day}")
+        elif self.mode == "year":
+            if self.year is None or self.month is not None or self.day is not None:
+                raise ValueError("calendar year page takes the year alone (a month or a day is the month page)")
         elif self.weekday is None:
             raise ValueError("calendar week strip needs the weekday it rings")
         return self

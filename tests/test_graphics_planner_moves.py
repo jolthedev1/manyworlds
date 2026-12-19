@@ -450,3 +450,89 @@ def test_the_oil_left_is_labelled_by_value():
     u = SimpleNamespace(idx=0, facts=["F"])
     f = Figure(value=6, unit="$", scale=1e6, prefix="$", suffix="M", decimals=0, display="$6M", spoken="", t0=0, t1=0)
     assert fact_figure_label(inp, [u], u, f) == "oil that remained, by value"
+
+
+# ------------------------------------------------------------------------- label gate (studio/planner/labels.py)
+from studio.planner.labels import gated_label, noun_phrase_ok, subject_phrase  # noqa: E402
+
+
+@pytest.mark.parametrize("label", ["on oil valued at",          # $4M, salad_back u105: a preposition both ends
+                                   "One part",                  # $750,000, u154: a vague noun only
+                                   "contracts in a",            # 8,043, u146: ends on an article
+                                   "of cash a day", "in valid", "That's about four cents", "short, carrying",
+                                   "fewer miles, cash", "about", "and the",
+                                   # salad_back r30 hero subs and ledger lines the gate now drops
+                                   "It looks like", "is still sitting", "of financing for one", "of them",
+                                   "of those receipts had", "of capital is short"])
+def test_narration_fragments_are_not_labels(label):
+    assert not noun_phrase_ok(label)
+
+
+@pytest.mark.parametrize("label", ["Haupt's capital", "warehouse receipts", "potential total losses",
+                                   "months of runway", "against SkyMiles"])
+def test_noun_phrases_are_labels(label):
+    assert noun_phrase_ok(label)
+
+
+def test_the_subject_noun_phrase_stands_in():
+    assert subject_phrase("American Express's warehousing subsidiaries were charged in the suit.") == \
+        "American Express's warehousing subsidiaries"
+    assert subject_phrase("A 1972 settlement paid the claimants.") == "A 1972 settlement"
+    assert subject_phrase("It was worth four million dollars.") == ""
+    assert subject_phrase("But the tanks held seawater.") == ""
+    assert gated_label("on oil valued at", "The tanks held oil valued at four million.") == ""
+    # the subject stands in only when the figure is what its verb says it is, paid, owed or held
+    assert gated_label("One part", "A 1972 settlement paid about seven hundred fifty thousand dollars.",
+                       "seven hundred fifty thousand dollars") == "A 1972 settlement"
+    assert gated_label("on oil valued at", "The tanks held oil valued at four million.", "four million") == ""
+    assert gated_label("One part", "A 1972 settlement paid one part of it.", "seven hundred") == ""
+    assert gated_label("against SkyMiles, its", "") == "against SkyMiles"
+    assert gated_label("warehouse receipts", "anything") == "warehouse receipts"
+    assert gated_label("of Allied's futures", "") == "Allied's futures"
+    assert gated_label("of them", "") == "" and gated_label("of capital is short", "") == ""
+
+
+def test_a_figure_label_from_the_narration_is_gated():
+    from studio.planner.moves import fig_label_ok
+    f = Figure(value=4, unit="$", scale=1e6, prefix="$", suffix="M", decimals=0, display="$4M",
+               spoken="four million dollars", t0=1.0, t1=1.6)
+    u = SimpleNamespace(intent=SimpleNamespace(labels={}), text="four million dollars on oil valued at")
+    import studio.planner.moves as M
+    orig = M.fig_label
+    try:
+        M.fig_label = lambda *_a, **_k: "on oil valued at"
+        assert fig_label_ok(u, f) == ""
+        u.intent.labels[f.key()] = "Salad oil"
+        assert fig_label_ok(u, f) == "Salad oil"       # a label the model wrote is not the narration's fragment
+    finally:
+        M.fig_label = orig
+
+
+# ------------------------------------------------------------------ a single date: never a one-dot timeline
+def test_a_single_month_is_the_months_page():
+    from studio.planner.moves import single_date_card
+    u = SimpleNamespace(start=10.0)
+    e = SimpleNamespace(date="Nov 1963", label="The exchange suspended Haupt", t=10.4)
+    c, = single_date_card(u, e, e.t)
+    assert c.component == "calendar" and c.props == {"mode": "month", "year": 1963, "month": 11,
+                                                     "label": "The exchange suspended Haupt"}
+    CalendarProps(**c.props)
+    assert c.syncs == [("land", None, 10.4)]
+
+
+def test_a_single_day_is_left_to_the_calendar_move_and_a_year_gets_the_years_page():
+    from studio.planner.moves import single_date_card
+    u = SimpleNamespace(start=10.0)
+    assert single_date_card(u, SimpleNamespace(date="Nov 20, 1963", label="x", t=10.4), 10.4) == []
+    c, = single_date_card(u, SimpleNamespace(date="1963", label="Haupt failed", t=12.4), 12.4)
+    assert c.component == "calendar" and c.props == {"mode": "year", "year": 1963, "label": "Haupt failed"}
+    assert c.syncs == [("land", None, 12.4)]      # the year is written in on its word, not shown from the cut
+    CalendarProps(**c.props)
+
+
+def test_calendar_year_page_takes_the_year_alone():
+    CalendarProps(mode="year", year=1963)
+    with pytest.raises(ValidationError):
+        CalendarProps(mode="year", year=1963, month=11)
+    with pytest.raises(ValidationError):
+        CalendarProps(mode="year")

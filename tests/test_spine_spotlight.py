@@ -63,10 +63,18 @@ def _unlabelled_actor(dm, state):
                 not any(x.get(k) for x in dm.spec["elements"] if x["id"] == e.id for k in ("label", "text")))
 
 
+def _taggable_actor(dm, state, words="LENDERS"):
+    """An unlabelled actor whose name tag has room on the state's resting camera (spotlight_tag_fits)."""
+    from studio.schemas.diagram_layout import spotlight_tag_fits
+    return next(e.id for e in dm.elements.values() if e.spot and state in e.shown_in and
+                not any(x.get(k) for x in dm.spec["elements"] if x["id"] == e.id for k in ("label", "text")) and
+                spotlight_tag_fits(dm.spec, state, e.id, words))
+
+
 def test_a_named_actor_with_no_room_for_a_closeup_is_spotlit_and_tagged(tmp_path):
     inp, units, u, dm = _setup(tmp_path, PIPE)
     state = dm.states[-1].id
-    eid = _unlabelled_actor(dm, state)
+    eid = _taggable_actor(dm, state)
     u.intent.mentions = [(eid, u.t0 + 0.4, "lenders")]
     d = DiagramState(shown=state, story=state, focus="all", last_t=u.t0 - 30)
     [c] = diagram_candidates(inp, units, u, d, R)
@@ -128,4 +136,20 @@ def test_a_state_whose_change_went_to_a_picture_plays_it_on_the_next_diagram_sho
     u.intent.mentions = [(eid, u.t0 + 0.4, "lenders")]
     [c] = diagram_candidates(inp, units, u, DiagramState(shown=s1, story=s2, focus="all", last_t=u.t0 - 30), R)
     assert (c.props["from_state"], c.props["state"]) == (s1, s2)      # not a cut to the new drawing cold
+    validate_props("spine_diagram", c.props)
+
+
+def test_a_spotlight_asks_for_a_name_tag_only_where_it_has_room(tmp_path):
+    """The planner checks studio.schemas.diagram_layout.spotlight_tag_fits before it writes props.tags: a tag with no
+    room on the state's resting camera is dropped and the actor lights untagged (PIPE S4: the plane's tag would
+    collide; the valuables' fits)."""
+    from studio.schemas.diagram_layout import spotlight_tag_fits
+    inp, units, u, dm = _setup(tmp_path, PIPE)
+    state = dm.states[-1].id
+    cramped = _unlabelled_actor(dm, state)
+    assert not spotlight_tag_fits(dm.spec, state, cramped, "LENDERS")
+    u.intent.mentions = [(cramped, u.t0 + 0.4, "lenders")]
+    d = DiagramState(shown=state, story=state, focus="all", last_t=u.t0 - 30)
+    [c] = diagram_candidates(inp, units, u, d, R)
+    assert "tags" not in c.props and c.props["light"] == [cramped]     # still lit, just not named
     validate_props("spine_diagram", c.props)

@@ -244,7 +244,7 @@ def _figure_props(f: Figure) -> dict:
 def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None = None) -> list:
     """Extreme close-ups of one physical detail the line names (see the module table)."""
     from .intent import is_key_figure
-    from .moves import Cand, _clip, fig_label
+    from .moves import Cand, _clip, fig_label_ok
     text = u.display or u.text
     low = u.text.lower()
     out = []
@@ -283,18 +283,21 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
     # the ledger line: a money figure that moved (paid, owed, cost ...), or a big counted thing
     fig = money[0] if money and LEDGER.search(text) else (counts[0] if counts and counts[0].value >= 100 else None)
     if fig is not None and fig.t0 - u.start <= 2.4:
-        lab = fig_label(u, fig, 4) if fig.unit else (re.sub(r"[^\w\s'-]", "", fig_label(u, fig, 3)) or "count")
-        props = {"kind": "ledger", "label": _clip(lab, 34), **_figure_props(fig)}
+        lab = fig_label_ok(u, fig, 4)
+        lab = lab if fig.unit else re.sub(r"[^\w\s'-]", "", lab).strip()
+        # a label that fails the noun-phrase gate is not shown: the line carries the figure alone
+        props = {"kind": "ledger", **({"label": _clip(lab, 34)} if lab else {}), **_figure_props(fig)}
         if kicker:
             props["kicker"] = kicker
         out.append(Cand("", "", "graphic", "macro_insert", props, None, [("land", None, fig.t0)],
                         0.72 if fig.unit else 0.64,
                         f"{fig.display} on one ledger line, the pen inking it on the word: the figure as a record, "
-                        "not a chart", texts=[], figure=fig if fig.unit else None))
+                        "not a chart", texts=[], figure=fig))
     # the receipt: cents, a fee, a refund, with the figure
     rf = cents[0] if cents else (money[0] if money and RECEIPT.search(text) else None)
     if rf is not None and rf.t0 - u.start <= 2.4 and rf is not fig:
-        props = {"kind": "receipt", "label": _clip(fig_label(u, rf, 3), 28), **_figure_props(rf)}
+        rlab = fig_label_ok(u, rf, 3)
+        props = {"kind": "receipt", **({"label": _clip(rlab, 28)} if rlab else {}), **_figure_props(rf)}
         if kicker:
             props["kicker"] = kicker
         out.append(Cand("", "", "graphic", "macro_insert", props, None, [("land", None, rf.t0)], 0.7,
