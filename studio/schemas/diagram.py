@@ -30,6 +30,7 @@ TIMING_KEYS = ("at", "dur")
 ANCHORS = ("left", "right", "left_chain", "right_chain", "pivot")
 ID = r"^[a-z][a-z0-9_]{0,31}$"
 FRAME = (-400.0, 2320.0, -400.0, 1480.0)  # where an element may be placed (off frame is allowed, a little)
+SELF_EVIDENT = frozenset({"plane", "coin", "banknote", "lock", "key", "chip", "dial"})  # pictograms that need no name
 MAX_CHANGES_UNTIMED = 12  # a state that changes more than this without `at` times is a slideshow, not a beat
 
 Ref = str | list[float]
@@ -271,6 +272,14 @@ def check_spec(spec: DiagramSpec) -> list[str]:
             notes.append(f"{s.name}: {len(untimed)} untimed changes; time them (`at`) or split the state")
         if not s.accent:
             notes.append(f"{s.name}: no accent (what is the sentence about?)")
+    # an actor drawn as a bare shape: a token at either end of a flow, not on a scale, with no words of its own
+    ends = {r.split(":")[0] for e in spec.elements if e.kind in ("flow", "arrow") for r in (e.from_, e.to) if isinstance(r, str)}
+    beams = {e.id for e in spec.elements if e.kind == "beam"}
+    named = {k for s in spec.states for k, ch in s.set.items() if ch.get("label") or ch.get("text")}
+    for e in spec.elements:
+        if (e.kind == "token" and e.id in ends and e.glyph not in SELF_EVIDENT and not (e.label or e.text) and e.id not in named
+                and (e.on or "").split(":")[0] not in beams):
+            notes.append(f"{e.id}: a bare {e.glyph} at the end of a flow says nobody; give it a label (its name)")
     return notes + density_notes(spec) + blank_notes(spec)
 
 

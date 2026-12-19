@@ -23,16 +23,16 @@ from pathlib import Path
 from .core import FIXTURES, Case, Metric
 
 DIR = FIXTURES / "diagram"
-KINDS = ("small", "cut", "fill", "collide", "spill", "own_path", "covers", "accent")
+KINDS = ("small", "cut", "fill", "collide", "spill", "own_path", "covers", "accent", "overlap", "through", "lost", "band")
 
 
 def measure(spec) -> dict:
     """Continuous numbers behind the hard rules: the smallest wide-view fill and the smallest type margin."""
-    from ..schemas.diagram_layout import (MIN_KEY_PX, MIN_TEXT_PX, SAFE, _compiled, _expand, camera_of, content_box,
+    from ..schemas.diagram_layout import (DRAW, MIN_KEY_PX, MIN_TEXT_PX, _compiled, _expand, camera_of, content_box,
                                           layout, to_screen)
     cs = _compiled(spec)
     fills, margins = [], []
-    safe = (SAFE[2] - SAFE[0]) * (SAFE[3] - SAFE[1])
+    safe = (DRAW[2] - DRAW[0]) * (DRAW[3] - DRAW[1])  # the drawing area (above the captions), as the fill rule measures
     for s in cs.states:
         name, f = camera_of(cs, s)
         placed = layout(cs, s.name)

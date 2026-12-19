@@ -28,11 +28,11 @@ BROWSER = os.environ.get("REMOTION_BROWSER",
 
 
 def mini(**over) -> dict:
-    spec = {"id": "mini", "foci": {"pan": [600, 600, 1.5]},
+    spec = {"id": "mini", "foci": {"pan": [600, 720, 1.5]},
             "elements": [{"id": "scale", "kind": "beam", "x": 960, "y": 330},
                          {"id": "cash", "kind": "token", "glyph": "brick", "on": "scale:left", "weight": 1, "drop": True},
                          {"id": "owed", "kind": "token", "glyph": "seat", "on": "scale:right", "weight": 1, "enter": "S2"},
-                         {"id": "tag", "kind": "token", "glyph": "tag", "on": "cash", "dy": 60, "text": "$1", "change": "flip", "enter": "S2"}],
+                         {"id": "tag", "kind": "token", "glyph": "tag", "on": "cash", "dy": 160, "size": 1.25, "text": "$1", "change": "flip", "enter": "S2"}],
             "states": [{"name": "S1", "accent": "cash"},
                        {"name": "S2", "accent": "owed", "set": {"tag": {"text": "$2 | $3"}}},
                        {"name": "S3", "accent": "scale", "focus": "pan", "set": {"scale": {"cut_right": 1}, "*": {"grey": 1}}}]}
@@ -88,19 +88,22 @@ def test_words_must_render_large_enough_on_a_phone():
     with pytest.raises(ValidationError, match="layout"):
         validate_props("spine_diagram", {"spec": mini(elements=mini()["elements"] + extra), "state": "S1"})
     # rendered size counts the camera: the same 34px label passes zoomed in and fails zoomed out
-    ok = mini(elements=mini()["elements"] + [{"id": "w", "kind": "label", "x": 960, "y": 120, "text": "word", "font_size": 30}])
-    assert not [e for e in L.layout_errors(DiagramSpec.model_validate(ok)) if " w:" in e]  # fit zooms ~1.25
-    assert [e for e in L.layout_errors(DiagramSpec.model_validate({**ok, "fit": False})) if " w:" in e]
+    ok = mini(fit=False, elements=mini()["elements"] + [{"id": "w", "kind": "label", "x": 960, "y": 120, "text": "word", "font_size": 30}])
+    near, far = ({**ok, "foci": {**ok["foci"], "all": [960, 540, z]}} for z in (1.2, 0.9))
+    assert not [e for e in L.layout_errors(DiagramSpec.model_validate(near)) if " w:" in e]  # 30 x 1.2 = 36px
+    assert [e for e in L.layout_errors(DiagramSpec.model_validate(far)) if " w:" in e]  # 30 x 0.9 = 27px
 
 
-def test_fit_fills_the_safe_area_and_flags_an_empty_frame():
+def test_fit_fills_the_drawing_area_and_flags_an_empty_frame():
     spec = DiagramSpec.model_validate(mini())
     c = L.compile_spec(spec)
     assert not c.fit and all(isinstance(f, list) for f in c.foci.values())  # the renderer only gets numbers
     name, f = L.camera_of(c, c.states[0])
-    assert name.startswith("fit_") and f[2] > 1.1  # the drawing is zoomed to the safe area
+    assert name.startswith("fit_") and f[2] > 1.0  # the drawing is zoomed to the drawing area
     box = L.to_screen(L.content_box(L.layout(c, "S1")), f)
-    sx0, sy0, sx1, sy1 = L.SAFE
+    # the drawing area: title-safe sides, below the chapter tag, above the burned-in caption
+    sx0, sy0, sx1, sy1 = L.DRAW
+    assert sy0 > L.SAFE[1] and sy1 <= 1080 - 96 - 82 + 2
     assert box[0] >= sx0 - 2 and box[2] <= sx1 + 2 and box[1] >= sy0 - 2 and box[3] <= sy1 + 2
     assert (box[2] - box[0]) > 0.95 * (sx1 - sx0) or (box[3] - box[1]) > 0.95 * (sy1 - sy0)
     # a small drawing with fit off leaves the frame empty: a hard error naming the fix

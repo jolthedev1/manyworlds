@@ -90,6 +90,21 @@ export const tableOf = (spec: DiagramSpec, k: number): Table => {
   return out;
 };
 
+/** Where a scene with no `from_state` starts: never an empty frame on the cut. A later state opens on the state
+ * before it (minus what leaves now, so nothing fades out on the cut) and plays its own changes; the first state shows
+ * its untimed parts at once and builds only the parts its sentence times (`at`). */
+export const openingTable = (spec: DiagramSpec, k1: number, to: Table): Table => {
+  if (k1 > 0) {
+    const prev = tableOf(spec, k1 - 1);
+    for (const id of Object.keys(prev)) if (prev[id].show === 1 && to[id]?.show === 0) prev[id] = {...to[id]};
+    return prev;
+  }
+  const empty = tableOf(spec, -1);
+  const set = spec.states[k1]?.set ?? {};
+  for (const id of Object.keys(empty)) if (to[id]?.show === 1 && typeof set[id]?.at !== 'number') empty[id] = {...to[id]};
+  return empty;
+};
+
 const easeIO = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
@@ -109,6 +124,48 @@ export const TXT = {
   brick: 56, brick_sub: 24, tag: 54, tag_long: 30, tag_sub: 24, card: 28, card_sub: 32,
   box: 62, box_long: 40, box_sub: 26, banknote: 28, chip: 22, latch: 32, gate: 38, plate: 28, doc: 30,
 } as const;
+/** Advance widths (1/1000 em) of printable ASCII in the vendored fonts: caps = DM Sans 700, display = Archivo Black,
+ * serif = Playfair Display italic. Mirrored by studio/schemas/diagram_layout.py ADV (tests check both against the fonts):
+ * what sizes a plate to its word must measure the word as drawn. */
+export const ADV: Record<'caps' | 'display' | 'serif', number[]> = {
+  caps: [235,309,367,857,604,902,781,197,405,405,513,579,246,576,252,427,704,364,577,603,650,622,634,537,633,635,254,278,579,579,579,538,1046,709,638,738,707,583,556,778,714,272,541,653,558,886,729,784,614,784,631,604,597,685,706,1018,670,635,577,377,427,377,677,725,235,586,655,607,655,602,371,596,618,274,274,578,267,941,617,610,655,655,409,532,433,616,565,820,571,604,490,470,272,470,579],
+  display: [333,333,500,660,667,1000,889,278,389,389,556,660,333,333,333,278,667,667,667,667,667,667,667,667,667,667,333,333,660,660,660,611,740,778,778,778,778,722,667,833,833,389,667,833,667,944,833,833,722,833,778,722,722,833,778,1000,778,778,722,389,278,389,660,500,333,667,667,667,667,667,389,667,667,333,333,667,333,1000,667,667,667,667,444,611,444,667,611,944,667,611,556,389,278,389,660],
+  serif: [253,263,296,639,551,766,817,187,361,361,495,585,252,504,244,468,565,342,503,485,515,459,527,487,544,513,278,287,602,663,602,438,848,629,632,670,725,610,566,705,755,341,636,675,586,868,770,729,589,781,664,554,659,682,632,902,699,670,652,300,492,300,535,744,320,523,504,432,542,429,321,449,536,302,276,515,277,809,580,488,551,507,426,381,336,567,533,685,526,481,445,306,318,306,649],
+};
+/** A word's drawn width: advances plus letter-spacing (em); caps are upper-cased. */
+export const textW = (text: string, px: number, font: 'caps' | 'display' | 'serif', track: number): number => {
+  const t = font === 'caps' ? text.toUpperCase() : text;
+  let w = 0;
+  for (const ch of t) {
+    const k = ch.charCodeAt(0);
+    w += (k >= 32 && k < 127 ? ADV[font][k - 32] : 800) / 1000 + track;
+  }
+  return w * px;
+};
+export const STAMP_PAD = 28;
+/** A rect stamp's plate: wide enough for its word and a margin (never narrower than e.w). */
+export const stampWidth = (text: string, w?: number) => Math.max(w ?? 0, 200, textW(text.toUpperCase(), TXT.stamp_rect, 'display', 0.06) + 2 * STAMP_PAD);
+/** A round stamp's word size: shrunk until it fits inside the inner ring. */
+export const stampRoundPx = (text: string) => {
+  const px = text.length > 7 ? TXT.stamp_round_long : TXT.stamp_round;
+  const w = textW(text.toUpperCase(), px, 'display', 0.04);
+  return w <= 2 * 68 - 24 ? px : (px * (2 * 68 - 24)) / w;
+};
+/** The span (glyph-local x) and margin a word printed on a glyph must stay inside (mirrors diagram_layout GLYPH_SPAN). */
+export const GLYPH_SPAN: Record<string, [number, number, number]> = {
+  brick: [-122, 122, 10], tag: [-74, 104, 10], card: [-84, 100, 8], box: [-150, 150, 24], banknote: [-84, 84, 8], chip: [-26, 26, 4],
+  latch: [-92, -26, 6],
+};
+/** A word's size on a glyph: nominal, shrunk until it fits the glyph's span (a gate: its width). */
+export const glyphFitPx = (glyph: string, text: string, px: number, x: number, font: 'caps' | 'display' | 'serif', track: number, w?: number): number => {
+  const [lo, hi, m] = glyph === 'gate' ? [-(w || 600) / 2, (w || 600) / 2, 20] : GLYPH_SPAN[glyph] ?? [0, 0, -1];
+  if (m < 0 || !text) return px;
+  const avail = 2 * Math.min(x - lo, hi - x) - 2 * m;
+  const tw = textW(text, px, font, track);
+  return tw <= avail || tw <= 0 ? px : (px * avail) / tw;
+};
+/** A doc's second line (its sub) sits this far below its first. */
+export const DOC_SUB_DY = 38;
 /** A group drawn smaller than this drops its members' words (shapes stay): a miniature is compared by shape. */
 export const GROUP_TEXT_MIN = 0.75;
 
@@ -150,7 +207,7 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const build = !props.from_state || names.indexOf(props.from_state) < 0;
   const k0 = build ? -1 : names.indexOf(props.from_state as string);
   const to = tableOf(spec, k1);
-  const from = tableOf(spec, k0);
+  const from = build ? openingTable(spec, k1, to) : tableOf(spec, k0);
   const byId: Record<string, El> = Object.fromEntries(spec.elements.map((e) => [e.id, e]));
   // hide: an element's change held back for a later scene; reveal: an element's last change played again here
   for (const id of props.hide ?? []) if (to[id]) to[id] = {...from[id]};
@@ -181,7 +238,8 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
     if (changed(id) && typeof ch.at !== 'number' && !revealed.has(id) && !leaving) n++;
     start[id] = own ?? m0 + Math.round(at * fps);
     const e = byId[id];
-    dur[id] = Math.round((typeof ch.dur === 'number' ? ch.dur : e.drop && from[id].show === 0 ? 0.5 : 0.9) * fps);
+    // an untimed exit is quick (0.45 s): a half-faded figure left over from the last sentence reads as clutter
+    dur[id] = Math.round((typeof ch.dur === 'number' ? ch.dur : (e.drop && from[id].show === 0) || leaving ? (leaving ? 0.45 : 0.5) : 0.9) * fps);
   }
   const ownKeys = (id: string) => spec.states[k1].set?.[id] ?? {};
   const startOf = (id: string, key: string) => (key in star && !(key in ownKeys(id)) ? starStart : start[id]);
@@ -358,7 +416,11 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const focus0 = props.from_focus && foci[props.from_focus] ? props.from_focus : build ? focus1 : restOf(k0);
   const [fx0, fy0, fz0] = foci[focus0] ?? foci.all;
   const [fx1, fy1, fz1] = foci[focus1] ?? foci.all;
-  const camT = props.from_focus || focus0 === focus1 ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01((frame - m0 - Math.round((target.focus_at ?? 0) * fps)) / (1.4 * fps)));
+  // a pull-out to a wider view lands by the change (what enters is in frame as it enters: an entering part drawn
+  // half off the frame while the camera catches up read as cut); other moves drift across the shot or play on the land
+  const pullOut = !build && fz1 < fz0 * 0.97 && m0 >= 0.5 * fps;
+  const camT = pullOut ? easeIO(clamp01(frame / Math.max(1, m0)))
+    : props.from_focus || focus0 === focus1 ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01((frame - m0 - Math.round((target.focus_at ?? 0) * fps)) / (1.4 * fps)));
   const cz = lerp(fz0, fz1, camT);
   const ccx = lerp(fx0, fx1, camT);
   const ccy = lerp(fy0, fy1, camT);
@@ -655,8 +717,8 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           <rect x={-122} y={-128} width={244} height={128} rx={7} fill={fill} />
           <path d="M-112 -112 L112 -112 M-112 -100 L112 -100" stroke={alpha(dark, 0.16)} strokeWidth={3} />
           <rect x={-96} y={-128} width={30} height={128} fill={alpha(dark, 0.35)} />
-          <text x={22} y={-50} textAnchor="middle" fontFamily={C.display} fontSize={TXT.brick} fill={dark}>{text}</text>
-          <text x={22} y={-18} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={TXT.brick_sub} letterSpacing="0.14em" fill={alpha(dark, 0.8)}>
+          <text x={22} y={-50} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('brick', text, TXT.brick, 22, 'display', 0)} fill={dark}>{text}</text>
+          <text x={22} y={-18} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('brick', sub, TXT.brick_sub, 22, 'caps', 0.14)} letterSpacing="0.14em" fill={alpha(dark, 0.8)}>
             {sub.toUpperCase()}
           </text>
         </g>
@@ -677,7 +739,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           <rect x={-100} y={-124} width={200} height={124} rx={12} fill={dotted ? 'none' : ink} stroke={ink} strokeWidth={6} />
           <rect x={-100} y={-124} width={16} height={124} fill={dotted ? 'none' : C.accent} />
           {text ? (
-            <text x={8} y={-70} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={TXT.card} letterSpacing="0.14em" fill={dotted ? ink : dark}>
+            <text x={8} y={-70} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('card', text, TXT.card, 8, 'caps', 0.14)} letterSpacing="0.14em" fill={dotted ? ink : dark}>
               {text.toUpperCase()}
             </text>
           ) : (
@@ -686,7 +748,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
               <path d="M-64 -30 L-40 -30 M-28 -30 L-4 -30 M8 -30 L32 -30 M44 -30 L68 -30" stroke={dotted ? ink : dark} strokeWidth={6} strokeLinecap="round" />
             </g>
           )}
-          {sub ? <text x={8} y={-28} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontSize={TXT.card_sub} fill={dotted ? ink : dark}>{sub}</text> : null}
+          {sub ? <text x={8} y={-28} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontSize={glyphFitPx('card', sub, TXT.card_sub, 8, 'serif', 0)} fill={dotted ? ink : dark}>{sub}</text> : null}
         </g>
       );
     case 'coin':
@@ -700,7 +762,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
       return (
         <g>
           <circle cx={0} cy={-26} r={26} fill={dark} stroke={ink} strokeWidth={7} />
-          <text x={0} y={-18} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={TXT.chip} fill={ink}>{text}</text>
+          <text x={0} y={-18} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('chip', text, TXT.chip, 0, 'caps', 0)} fill={ink}>{text}</text>
         </g>
       );
     case 'seal': {
@@ -732,14 +794,14 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
         <g>
           <path d="M-108 -58 L-74 -116 L104 -116 L104 0 L-74 0 Z" fill={ink} />
           <circle cx={-86} cy={-58} r={9} fill={dark} />
-          <text x={14} y={-46} textAnchor="middle" fontFamily={C.display} fontSize={text.length > 9 ? TXT.tag_long : TXT.tag} fill={dark}>{text}</text>
-          <text x={14} y={-14} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={TXT.tag_sub} letterSpacing="0.14em" fill={alpha(dark, 0.75)}>
+          <text x={14} y={-46} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('tag', text, text.length > 9 ? TXT.tag_long : TXT.tag, 14, 'display', 0)} fill={dark}>{text}</text>
+          <text x={14} y={-14} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('tag', sub, TXT.tag_sub, 14, 'caps', 0.14)} letterSpacing="0.14em" fill={alpha(dark, 0.75)}>
             {sub.toUpperCase()}
           </text>
         </g>
       );
     case 'plate': {
-      const pw = w || Math.max(240, text.length * TXT.plate * 0.72 + 56);
+      const pw = w || Math.max(240, textW(text, TXT.plate, 'caps', 0.08) + 56);
       return (
         <g>
           <rect x={-pw / 2} y={-54} width={pw} height={54} rx={6} fill={dark} stroke={ink} strokeWidth={5} />
@@ -754,10 +816,10 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
         <g>
           <rect x={-150} y={-142} width={300} height={142} rx={8} fill={alpha(dark, 0.94)} stroke={ink} strokeWidth={6} />
           <path d="M120 -142 L120 -186 L156 -178 L120 -168" fill={alpha(ink, 0.35)} stroke={ink} strokeWidth={4} />
-          <text x={0} y={-106} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={TXT.box_sub} letterSpacing="0.14em" fill={ink}>
+          <text x={0} y={-106} textAnchor="middle" fontFamily={C.font} fontWeight={700} fontSize={glyphFitPx('box', sub, TXT.box_sub, 0, 'caps', 0.14)} letterSpacing="0.14em" fill={ink}>
             {sub.toUpperCase()}
           </text>
-          <text x={0} y={-36} textAnchor="middle" fontFamily={C.display} fontSize={text.length > 6 ? TXT.box_long : TXT.box} fill={ink}>{text}</text>
+          <text x={0} y={-36} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('box', text, text.length > 6 ? TXT.box_long : TXT.box, 0, 'display', 0)} fill={ink}>{text}</text>
         </g>
       );
     case 'banknote':
@@ -766,7 +828,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           <rect x={-96} y={-52} width={192} height={104} rx={6} fill={dark} stroke={ink} strokeWidth={4} />
           <rect x={-84} y={-40} width={168} height={80} rx={3} fill="none" stroke={alpha(ink, 0.5)} strokeWidth={2} />
           <ellipse cx={0} cy={0} rx={26} ry={30} fill="none" stroke={ink} strokeWidth={3} />
-          {text ? <text x={0} y={10} textAnchor="middle" fontFamily={C.display} fontSize={TXT.banknote} fill={ink}>{text}</text> : null}
+          {text ? <text x={0} y={10} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('banknote', text, TXT.banknote, 0, 'display', 0)} fill={ink}>{text}</text> : null}
         </g>
       );
     case 'plane':
@@ -782,7 +844,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           <rect x={-15} y={2} width={30} height={22} rx={6} fill={dark} stroke={ink} strokeWidth={6} />
           <g transform="translate(-26 0)">
             <rect x={-66} y={-24} width={66} height={48} rx={6} fill={dark} stroke={ink} strokeWidth={4} />
-            <text x={-33} y={12} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontWeight={700} fontSize={TXT.latch} fill={ink}>{text}</text>
+            <text x={-33} y={12} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontWeight={700} fontSize={glyphFitPx('latch', text, TXT.latch, -59, 'serif', 0)} fill={ink}>{text}</text>
           </g>
         </g>
       );
@@ -813,7 +875,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           {stamp > 0.01 && text ? (
             <g transform={`translate(0 -46) rotate(-3) scale(${lerp(1.5, 1, easeOut(stamp))})`} opacity={stamp}>
               <rect x={-gw / 2} y={-36} width={gw} height={72} rx={6} fill={dark} stroke={ink} strokeWidth={7} />
-              <text x={0} y={14} textAnchor="middle" fontFamily={C.display} fontSize={TXT.gate} letterSpacing="0.04em" fill={ink}>{text.toUpperCase()}</text>
+              <text x={0} y={14} textAnchor="middle" fontFamily={C.display} fontSize={glyphFitPx('gate', text.toUpperCase(), TXT.gate, 0, 'display', 0.04, gw)} letterSpacing="0.04em" fill={ink}>{text.toUpperCase()}</text>
             </g>
           ) : null}
         </g>
@@ -832,6 +894,7 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
           <path d="M-50 -140 L30 -140 L50 -120 L50 0 L-50 0 Z" fill={dark} stroke={ink} strokeWidth={5} />
           {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-34 ${-110 + i * 22} L34 ${-110 + i * 22}`} stroke={alpha(ink, 0.6)} strokeWidth={4} />)}
           {text ? <text x={0} y={24} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontSize={TXT.doc} fill={ink}>{text}</text> : null}
+          {sub ? <text x={0} y={24 + DOC_SUB_DY} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontSize={TXT.doc} fill={ink}>{sub}</text> : null}
         </g>
       );
     default:
@@ -1018,7 +1081,9 @@ const Counter: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const show = c.val(e.id, 'show');
   const size = (e.font_size ?? TXT.counter) * c.val(e.id, 'scale');
   const anchor = e.anchor ?? 'middle';
-  const font = e.font ?? 'display';
+  // a counter's figure is set in the display face unless the spec names serif or display (the schema's default 'caps'
+  // means "not chosen"; the layout model measures it as display)
+  const font = e.font && e.font !== 'caps' ? e.font : 'display';
   const tc = c.textChange(e.id, 'text');
   const pop = lerp(0.7, 1, easeOut(clamp01(show)));
   const main = (t: string, col: string, o = 1) => <Text c={c} x={0} y={0} t={t} font={font} size={size} col={col} anchor={anchor} o={o} />;
@@ -1026,7 +1091,7 @@ const Counter: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   if (tc && e.change === 'strike') {
     // the old figure moves up, shrinks and is struck through; the new one takes its place in the accent
     const t = easeIO(tc.t);
-    const wEst = tc.from.length * size * 0.62;
+    const wEst = textW(tc.from, size, font === 'serif' ? 'serif' : 'display', 0);
     const x0 = anchor === 'end' ? -wEst : anchor === 'middle' ? -wEst / 2 : 0;
     body = (
       <g>
@@ -1097,7 +1162,7 @@ const Stamp: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const s = e.size ?? 1;
   const text = c.txt(e.id, 'text');
   if (e.style === 'rect') {
-    const w = e.w ?? Math.max(200, text.length * 34);
+    const w = stampWidth(text, e.w);
     return (
       <g opacity={clamp01(t * 3)}>
         <g transform={`translate(${p.x} ${p.y}) rotate(-9) scale(${land * s})`}>
@@ -1119,7 +1184,7 @@ const Stamp: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
       <g transform={`translate(${p.x} ${p.y}) rotate(-10) scale(${land * s})`}>
         <path d={`${d}Z`} fill={alpha(INK_BG, 0.9)} stroke={ink} strokeWidth={6} />
         <circle r={r - 18} fill="none" stroke={ink} strokeWidth={4} />
-        <text x={0} y={13} textAnchor="middle" fontFamily={c.C.display} fontSize={text.length > 7 ? TXT.stamp_round_long : TXT.stamp_round} letterSpacing="0.04em" fill={ink}>
+        <text x={0} y={13} textAnchor="middle" fontFamily={c.C.display} fontSize={stampRoundPx(text)} letterSpacing="0.04em" fill={ink}>
           {text.toUpperCase()}
         </text>
       </g>

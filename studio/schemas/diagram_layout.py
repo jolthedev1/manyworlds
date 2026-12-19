@@ -30,6 +30,7 @@ TXT = {
     "box": 62, "box_long": 40, "box_sub": 26, "banknote": 28, "chip": 22, "latch": 32, "gate": 38, "plate": 28, "doc": 30,
 }
 GROUP_TEXT_MIN = 0.75
+DOC_SUB_DY = 38       # a doc's second line (its sub) sits this far below its first (mirrors SpineDiagram.tsx)
 MIN_TEXT_PX = 32       # any word, as rendered at 1080p
 MIN_KEY_PX = 64        # a key number: a money figure or a percentage
 FILL_MIN = 0.60        # the wide view: the subject's box over the safe area
@@ -37,6 +38,9 @@ MAX_NEW_TEXT = 4       # worded elements that appear (or change words) in one st
 MAX_VISIBLE_TEXT = 7   # worded elements on screen at once
 MIN_GAP_PX = 12        # between a word and any other word, solid shape or line (screen px)
 SAFE = (96.0, 54.0, 1824.0, 1026.0)  # 90% title-safe area of the 1920x1080 frame
+# where a wide view puts the drawing: title-safe at the sides, below the chapter tag (top-left, to ~70px) and
+# above a one-line burned-in caption (its plate's top is at 1080 - 96 - 82 = 902), so a caption never covers it
+DRAW = (96.0, 104.0, 1824.0, 900.0)
 FIT_ZOOM = (0.5, 3.0)
 KEY = re.compile(r"[$€£¥]\s?~?\d|\d\s?%")
 
@@ -47,7 +51,28 @@ GLYPH_BOX = {
     "box": (-150, -186, 156, 0), "banknote": (-96, -104, 96, 0), "plane": (-40, -64, 40, 4), "latch": (-96, -52, 15, 0),
     "dial": (-56, -108, 56, 4), "key": (-15, -61, 15, 0), "doc": (-50, -140, 50, 30),
 }
-CHAR_W = {"caps": 0.74, "serif": 0.5, "display": 0.62}
+# Advance widths (1/1000 em) of printable ASCII (32-126) in the vendored fonts the renderer draws with
+# (renderer/public/fonts): caps = DM Sans 700, display = Archivo Black, serif = Playfair Display italic. Mirrored by
+# ADV in SpineDiagram.tsx; tests/test_diagram_metrics.py checks both against the font files. (A flat 0.62 em per
+# character drew "SUSPENDED" 25% narrower than it is: the stamp's plate was sized to it and the word ran off it.)
+ADV = {
+    "caps": [235, 309, 367, 857, 604, 902, 781, 197, 405, 405, 513, 579, 246, 576, 252, 427, 704, 364, 577, 603, 650, 622, 634, 537,
+             633, 635, 254, 278, 579, 579, 579, 538, 1046, 709, 638, 738, 707, 583, 556, 778, 714, 272, 541, 653, 558, 886, 729, 784,
+             614, 784, 631, 604, 597, 685, 706, 1018, 670, 635, 577, 377, 427, 377, 677, 725, 235, 586, 655, 607, 655, 602, 371, 596,
+             618, 274, 274, 578, 267, 941, 617, 610, 655, 655, 409, 532, 433, 616, 565, 820, 571, 604, 490, 470, 272, 470, 579],
+    "display": [333, 333, 500, 660, 667, 1000, 889, 278, 389, 389, 556, 660, 333, 333, 333, 278, 667, 667, 667, 667, 667, 667, 667, 667,
+                667, 667, 333, 333, 660, 660, 660, 611, 740, 778, 778, 778, 778, 722, 667, 833, 833, 389, 667, 833, 667, 944, 833, 833,
+                722, 833, 778, 722, 722, 833, 778, 1000, 778, 778, 722, 389, 278, 389, 660, 500, 333, 667, 667, 667, 667, 667, 389, 667,
+                667, 333, 333, 667, 333, 1000, 667, 667, 667, 667, 444, 611, 444, 667, 611, 944, 667, 611, 556, 389, 278, 389, 660],
+    "serif": [253, 263, 296, 639, 551, 766, 817, 187, 361, 361, 495, 585, 252, 504, 244, 468, 565, 342, 503, 485, 515, 459, 527, 487,
+              544, 513, 278, 287, 602, 663, 602, 438, 848, 629, 632, 670, 725, 610, 566, 705, 755, 341, 636, 675, 586, 868, 770, 729,
+              589, 781, 664, 554, 659, 682, 632, 902, 699, 670, 652, 300, 492, 300, 535, 744, 320, 523, 504, 432, 542, 429, 321, 449,
+              536, 302, 276, 515, 277, 809, 580, 488, 551, 507, 426, 381, 336, 567, 533, 685, 526, 481, 445, 306, 318, 306, 649],
+}
+TRACK = {"caps": 0.12, "display": 0.0, "serif": 0.0}   # letter-spacing (em) of the renderer's Text for each font
+STAMP_TRACK = {"rect": 0.06, "round": 0.04}
+STAMP_PAD = 28         # a rect stamp's plate reaches this far past its word on each side (at size 1)
+STAMP_TILT = {"rect": -9.0, "round": -10.0}  # degrees; the drawn plate is the rotated rectangle
 Box = tuple[float, float, float, float]
 
 
@@ -91,13 +116,17 @@ def _union(boxes: list[Box]) -> Box | None:
     return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
-def text_w(text: str, px: float, font: str = "caps") -> float:
-    return len(text) * px * CHAR_W.get(font, 0.7)
+def text_w(text: str, px: float, font: str = "caps", track: float | None = None) -> float:
+    """A word's drawn width: the font's advances plus its letter-spacing (caps are drawn upper-cased)."""
+    adv = ADV.get(font, ADV["caps"])
+    t = text.upper() if font == "caps" else text
+    tr = TRACK.get(font, 0.0) if track is None else track
+    return px * sum((adv[ord(c) - 32] if 32 <= ord(c) < 127 else 800) / 1000 + tr for c in t)
 
 
-def text_box(x: float, y: float, text: str, px: float, font: str = "caps", anchor: str = "middle") -> Box:
+def text_box(x: float, y: float, text: str, px: float, font: str = "caps", anchor: str = "middle", track: float | None = None) -> Box:
     """A word's box from its baseline: caps have no descenders; serif and display may."""
-    w = text_w(text, px, font)
+    w = text_w(text, px, font, track)
     x0 = x - w / 2 if anchor == "middle" else x - w if anchor == "end" else x
     return (x0, y - 0.74 * px, x0 + w, y + (0.06 if font == "caps" else 0.2) * px)
 
@@ -106,20 +135,67 @@ GLYPH_H = {"brick": 128, "seat": 72, "card": 124, "coin": 32, "chip": 52, "seal"
            "banknote": 104, "plane": 60, "latch": 50, "dial": 104, "gate": 92, "plate": 54, "key": 60, "doc": 140}
 
 
-def _glyph_words(glyph: str | None, text: str, sub: str) -> list[tuple[str, str, float, float, float, str, bool]]:
-    """(role, text, px, x, y, font, backed) at size 1, origin at the glyph's bottom centre (as drawn)."""
+def _glyph_words(glyph: str | None, text: str, sub: str) -> list[tuple[str, str, float, float, float, str, bool, float | None]]:
+    """(role, text, px, x, y, font, backed, tracking) at size 1, origin at the glyph's bottom centre (as drawn)."""
     T = TXT
     table = {
-        "brick": [("text", text, T["brick"], 22, -50, "display", True), ("sub", sub, T["brick_sub"], 22, -18, "caps", True)],
-        "tag": [("text", text, T["tag_long"] if len(text) > 9 else T["tag"], 14, -46, "display", True),
-                ("sub", sub, T["tag_sub"], 14, -14, "caps", True)],
-        "card": [("text", text, T["card"], 8, -70, "caps", True), ("sub", sub, T["card_sub"], 8, -28, "serif", True)],
-        "box": [("sub", sub, T["box_sub"], 0, -106, "caps", True), ("text", text, T["box_long"] if len(text) > 6 else T["box"], 0, -36, "display", True)],
-        "banknote": [("text", text, T["banknote"], 0, -42, "display", True)], "chip": [("text", text, T["chip"], 0, -18, "caps", True)],
-        "latch": [("text", text, T["latch"], -59, -14, "serif", True)], "gate": [("text", text, T["gate"], 0, -32, "display", True)],
-        "plate": [("text", text, T["plate"], 0, -17, "caps", True)], "doc": [("text", text, T["doc"], 0, 24, "serif", False)],
+        "brick": [("text", text, T["brick"], 22, -50, "display", True, None), ("sub", sub, T["brick_sub"], 22, -18, "caps", True, 0.14)],
+        "tag": [("text", text, T["tag_long"] if len(text) > 9 else T["tag"], 14, -46, "display", True, None),
+                ("sub", sub, T["tag_sub"], 14, -14, "caps", True, 0.14)],
+        "card": [("text", text, T["card"], 8, -70, "caps", True, 0.14), ("sub", sub, T["card_sub"], 8, -28, "serif", True, None)],
+        "box": [("sub", sub, T["box_sub"], 0, -106, "caps", True, 0.14),
+                ("text", text, T["box_long"] if len(text) > 6 else T["box"], 0, -36, "display", True, None)],
+        "banknote": [("text", text, T["banknote"], 0, -42, "display", True, None)],
+        "chip": [("text", text, T["chip"], 0, -18, "caps", True, 0.0)],
+        "latch": [("text", text, T["latch"], -59, -14, "serif", True, None)],
+        "gate": [("text", text.upper(), T["gate"], 0, -32, "display", True, 0.04)],
+        "plate": [("text", text, T["plate"], 0, -17, "caps", True, 0.08)],
+        "doc": [("text", text, T["doc"], 0, 24, "serif", False, None), ("sub", sub, T["doc"], 0, 24 + DOC_SUB_DY, "serif", False, None)],
     }
     return [w for w in table.get(glyph or "", []) if w[1]]
+
+
+# the span (glyph-local x) a word printed on a glyph must stay inside, and its margin: a longer word is set smaller
+# until it fits (mirrors GLYPH_SPAN in SpineDiagram.tsx); "CAYMAN CO." on a box ran over the box's border
+GLYPH_SPAN = {"brick": (-122, 122, 10), "tag": (-74, 104, 10), "card": (-84, 100, 8), "box": (-150, 150, 24),
+              "banknote": (-84, 84, 8), "chip": (-26, 26, 4), "latch": (-92, -26, 6)}
+
+
+def glyph_fit_px(glyph: str | None, text: str, px: float, x: float, font: str, track: float | None, w: float | None = None) -> float:
+    """The size a word printed at glyph-local x is drawn at: its nominal `px`, shrunk to fit the glyph's span."""
+    if glyph == "gate":
+        lo, hi, m = -(w or 600) / 2, (w or 600) / 2, 20
+    elif glyph in GLYPH_SPAN:
+        lo, hi, m = GLYPH_SPAN[glyph]
+    else:
+        return px
+    avail = 2 * min(x - lo, hi - x) - 2 * m
+    tw = text_w(text, px, font, track)
+    return px if tw <= avail or tw <= 0 else px * avail / tw
+
+
+def stamp_width(text: str, w: float | None = None) -> float:
+    """A rect stamp's plate width at size 1: wide enough for its word and a margin, never narrower than `w` (mirrors
+    stampWidth in SpineDiagram.tsx)."""
+    return max(w or 0.0, 200.0, text_w(text.upper(), TXT["stamp_rect"], "display", STAMP_TRACK["rect"]) + 2 * STAMP_PAD)
+
+
+def stamp_round_px(text: str) -> float:
+    """A round stamp's word size at size 1: its nominal size, shrunk until the word fits inside the inner ring (mirrors
+    stampRoundPx in SpineDiagram.tsx)."""
+    px = TXT["stamp_round_long"] if len(text) > 7 else TXT["stamp_round"]
+    fit = 2 * 68 - 24  # the inner ring's diameter, less a margin
+    w = text_w(text.upper(), px, "display", STAMP_TRACK["round"])
+    return px if w <= fit else px * fit / w
+
+
+def _rot_box(b: Box, deg: float, cx: float, cy: float) -> Box:
+    """The bounds of box `b` turned `deg` degrees about (cx, cy)."""
+    a = math.radians(deg)
+    c, s_ = math.cos(a), math.sin(a)
+    pts = [(x, y) for x in (b[0], b[2]) for y in (b[1], b[3])]
+    rp = [(cx + (x - cx) * c - (y - cy) * s_, cy + (x - cx) * s_ + (y - cy) * c) for x, y in pts]
+    return (min(p[0] for p in rp), min(p[1] for p in rp), max(p[0] for p in rp), max(p[1] for p in rp))
 
 
 def _quad(a, v, b, n: int = 24) -> list[tuple[float, float]]:
@@ -132,6 +208,9 @@ def layout(spec, state: str) -> dict[str, Placed]:
     (the renderer's pos() and drawing, at rest)."""
     from .diagram import resolve
     vals = resolve(spec, state)
+    names = spec.state_names()
+    k = names.index(state) if state in names else -1
+    before = resolve(spec, names[k - 1]) if k > 0 else None  # a strike leaves the old figure on screen
     by = {e.id: e for e in spec.elements}
     num = lambda i, k: float(vals[i][k])  # noqa: E731
     # beams at rest: tilt toward the weights on their pans
@@ -224,10 +303,13 @@ def layout(spec, state: str) -> dict[str, Placed]:
         lines: list[tuple[list[tuple[float, float]], float]] = []
         extent: list[Box] = []
         content = True
+        own_plate = None  # a stamp: (its plate, tilt, cx, cy, its word's unturned box)
 
-        def word(role, t, px, x, y, font="caps", anchor="middle", key=None, backed=False):
+        def word(role, t, px, x, y, font="caps", anchor="middle", key=None, backed=False, track=None, rot=None):
             if t and t.strip():
-                b = text_box(x, y, t, px, font, anchor)
+                b = text_box(x, y, t, px, font, anchor, track)
+                if rot is not None:  # drawn turned about (rot[1], rot[2]): its box is the turned box's bounds
+                    b = _rot_box(b, *rot)
                 words.append(Word(role, t, px, bool(KEY.search(t)) if key is None else key, b, backed))
                 extent.append(b)
 
@@ -257,14 +339,15 @@ def layout(spec, state: str) -> dict[str, Placed]:
                 gw = e.w or 600
                 g = (-gw / 2, -96, gw / 2, 4)
             elif e.glyph == "plate":
-                pw = e.w or max(240, len(text) * TXT["plate"] * 0.72 + 56)
+                pw = e.w or max(240, text_w(text, TXT["plate"], "caps", 0.08) + 56)
                 g = (-pw / 2, -56, pw / 2, 2)
             else:
                 g = GLYPH_BOX.get(e.glyph or "", (-20, -40, 20, 0))
             shapes.append((x + g[0] * s, y + g[1] * s, x + g[2] * s, y + g[3] * s))
             extent += shapes
-            for role, t, px, ox, oy, font, backed in _glyph_words(e.glyph, text, sub):
-                word(role, t, px * s, x + ox * s, y + oy * s, font, key=role == "text" and bool(KEY.search(t)), backed=backed)
+            for role, t, px, ox, oy, font, backed, tr in _glyph_words(e.glyph, text, sub):
+                px = glyph_fit_px(e.glyph, t, px, ox, font, tr, e.w)
+                word(role, t, px * s, x + ox * s, y + oy * s, font, key=role == "text" and bool(KEY.search(t)), backed=backed, track=tr)
             f = e.font_size or TXT["token_label"]
             word("label", label, f * s, x, y + (44 + 0.4 * f) * s, key=False)
             if num(e.id, "fall") > 0.02:
@@ -297,6 +380,10 @@ def layout(spec, state: str) -> dict[str, Placed]:
             size = (e.font_size or TXT["counter"]) * float(v["scale"])
             main = text or f"{e.prefix}{float(v['value']):,.{e.decimals}f}{e.suffix}"
             word("text", main, size, x, y, e.font if e.font != "caps" else "display", e.anchor)
+            if e.change == "strike" and before is not None and before[e.id]["text"] != v["text"]:
+                chain = [str(before[e.id]["text"]).split(" | ")[-1]] + str(v["text"]).split(" | ")
+                if chain[-2] and float(before[e.id]["show"]) >= 0.5:  # struck: lifted by its size, at 0.6
+                    word("old", chain[-2], size * 0.6, x, y - size, e.font if e.font != "caps" else "display", e.anchor, key=False)
             lp = max(TXT["counter_label"], size * 0.3)
             word("label", label, lp, x, y + size * 0.42 + 14, "caps", e.anchor, key=False)
             word("sub", sub, TXT["counter_sub"], x, y + size * 0.42 + 22 + lp, "caps", e.anchor, key=False)
@@ -314,15 +401,25 @@ def layout(spec, state: str) -> dict[str, Placed]:
         elif e.kind == "stamp":
             x, y = pos(e.id)
             s = e.size
+            up = text.upper()
             if e.style == "rect":
-                w = (e.w or max(200, len(text) * 34)) * s
-                shapes.append((x - w / 2 - 12, y - 52 * s, x + w / 2 + 12, y + 52 * s))
-                word("text", text, TXT["stamp_rect"] * s, x, y + 17 * s, "display", key=False, backed=True)
+                w = stamp_width(up, e.w) * s
+                th = STAMP_TILT["rect"]
+                # the plate (stroke included), turned as drawn
+                shapes.append(_rot_box((x - w / 2 - 3 * s, y - 39 * s, x + w / 2 + 3 * s, y + 39 * s), th, x, y))
+                plate = (x - w / 2 + 8 * s, y - 30 * s, x + w / 2 - 8 * s, y + 30 * s)  # inside its border
+                word("text", up, TXT["stamp_rect"] * s, x, y + 17 * s, "display", key=False, backed=True,
+                     track=STAMP_TRACK["rect"], rot=(th, x, y))
+                own_plate = (plate, th, x, y, text_box(x, y + 17 * s, up, TXT["stamp_rect"] * s, "display", "middle", STAMP_TRACK["rect"]))
             else:
                 r = 90 * s
                 shapes.append((x - r, y - r, x + r, y + r))
-                word("text", text, (TXT["stamp_round_long"] if len(text) > 7 else TXT["stamp_round"]) * s, x, y + 13 * s, "display",
-                     key=False, backed=True)
+                px = stamp_round_px(up)
+                word("text", up, px * s, x, y + 13 * s, "display", key=False, backed=True, track=STAMP_TRACK["round"],
+                     rot=(STAMP_TILT["round"], x, y))
+                ring = 68 * s  # the inner ring's radius
+                own_plate = ((x - ring, y - ring, x + ring, y + ring), 0.0, x, y,
+                             text_box(x, y + 13 * s, up, px * s, "display", "middle", STAMP_TRACK["round"]))
                 word("sub", sub, TXT["stamp_sub"] * s, x, y + 126 * s, key=False)
             extent += shapes
         chain = group_chain(e.parent)
@@ -343,8 +440,13 @@ def layout(spec, state: str) -> dict[str, Placed]:
             for w in words:
                 if w.backed and (w.box[0] < own[0] - tol or w.box[2] > own[2] + tol):
                     w.backed, w.spill = False, True
+        if own_plate is not None:  # a stamp's word must lie inside its plate (else it runs onto what is under it)
+            pl, _, _, _, tb = own_plate
+            for w in words:
+                if w.role == "text" and (tb[0] < pl[0] - 1 or tb[2] > pl[2] + 1 or tb[1] < pl[1] - 1 or tb[3] > pl[3] + 1):
+                    w.backed, w.spill = False, True
         local = _union(extent) or (0, 0, 0, 0)
-        if local[1] > 1480 or local[3] < -400:  # fallen: gone from the picture
+        if num(e.id, "fall") > 0.02 and (local[1] > 1480 or local[3] < -400):  # fallen: gone from the picture
             content = False
         for w in words:
             w.box = wb(w.box)
@@ -400,7 +502,7 @@ def auto_focus(placed: dict[str, Placed], on: list[str], margin: float = 80, zoo
         if box is None:
             return [960, 540, 1]
         box = (box[0] - margin, box[1] - margin, box[2] + margin, box[3] + margin)
-        f = fit_box(box, (0, 0, 1920, 1080), (1.0, zoom_max))
+        f = fit_box(box, (0, DRAW[1], 1920, DRAW[3]), (1.0, zoom_max))
         cut = {p.id for p in placed.values() if p.id not in ids and _worded(p) and not p.crop_ok and _cut(to_screen(p.box, f))}
         if not cut:
             return f
@@ -441,8 +543,10 @@ def compile_spec(spec):
         if spec.fit and (s.focus is None or s.focus == "all") and "all" not in raw.get("foci", {}):
             placed = placed or layout(spec, s.name)
             box = content_box(placed)
-            f = fit_box(box) if box else [960, 540, 1]
-            if last and abs(f[2] / last[2] - 1) < 0.06 and abs(f[0] - last[0]) * f[2] < 40 and abs(f[1] - last[1]) * f[2] < 40:
+            f = fit_box(box, DRAW) if box else [960, 540, 1]
+            sb = to_screen(box, last) if box and last else None  # reused only while the last camera still holds it
+            held = sb is not None and sb[0] >= DRAW[0] - 4 and sb[1] >= DRAW[1] - 4 and sb[2] <= DRAW[2] + 4 and sb[3] <= DRAW[3] + 4
+            if held and abs(f[2] / last[2] - 1) < 0.06 and abs(f[0] - last[0]) * f[2] < 40 and abs(f[1] - last[1]) * f[2] < 40:
                 name = last_name
             else:
                 name, last = f"fit_{s.name.lower()}", f
@@ -484,7 +588,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole
     state: str
     a: str = ""
     b: str = ""
@@ -558,12 +662,12 @@ def layout_issues(spec) -> list[Issue]:
             box = content_box(placed, subj)
             if box:
                 scr = to_screen(box, f)
-                fill = ((scr[2] - scr[0]) * (scr[3] - scr[1])) / ((SAFE[2] - SAFE[0]) * (SAFE[3] - SAFE[1]))
+                fill = ((scr[2] - scr[0]) * (scr[3] - scr[1])) / ((DRAW[2] - DRAW[0]) * (DRAW[3] - DRAW[1]))
                 if fill < FILL_MIN:
                     errs.append(Issue("fill", s.name, ratio=fill, zoom=z, msg=(
-                        f"{s.name}: the drawing fills {fill:.0%} of the safe area (min {FILL_MIN:.0%}); "
+                        f"{s.name}: the drawing fills {fill:.0%} of the drawing area (min {FILL_MIN:.0%}); "
                         f"{'turn fit on' if not spec.fit and name == 'all' else 'lay it out wider/taller (16:9), or bring the side parts in'}")))
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -786,4 +890,196 @@ def density_notes(spec) -> list[str]:
             notes.append(f"{s.name}: {len(on_screen)} worded elements on screen (max {MAX_VISIBLE_TEXT}): {sorted(on_screen)}; "
                          "let old words exit")
         prev, prev_words = placed, on_screen
+    return notes
+
+
+# ---------------------------------------------------------------- shapes: what words-only rules never saw
+
+SOLID = ("token", "container", "gauge")
+OVERLAP_PX = 6        # two solid shapes may touch, not overlap by more than this (screen px)
+THROUGH_PX = 4         # a line may graze a shape it does not connect, not cross into it by more than this
+CUT_SHAPE_PX = 8       # a shape may graze the frame edge by this much
+GRAZE_PX = 64          # a close-up that crops a part by less than this (and shows most of it) looks like an accident
+# where the film draws over the picture: a one-line caption plate (bottom 96 + 82 px, up to 1500 px wide, centred)
+# and the chapter tag (top left). A word there is hidden or crowded.
+BANDS = {"caption": (210.0, 902.0, 1710.0, 1080.0), "tag": (0.0, 0.0, 400.0, 90.0)}
+HOLE_MAX = 0.24       # (soft) the wide view: the largest empty rectangle, as a share of the picture area (the lone corner)
+PICTURE = (SAFE[0], 0.08 * 1080, SAFE[2], (1 - 0.22) * 1080)  # what the eye reads: below the chapter tag, above captions
+HOLE_GRID = (48, 27)
+
+
+def end_part(pt: tuple[float, float], parts: list[tuple[str, list[Box]]], reach: float) -> str | None:
+    """The part a line's end belongs to: the one whose edge it stops just outside of (within `reach`), else one it lies
+    inside, else none."""
+    near, inside = None, None
+    for pid, shapes in parts:
+        for b in shapes:
+            gap = max(b[0] - pt[0], pt[0] - b[2], b[1] - pt[1], pt[1] - b[3])
+            if 0 < gap <= reach and (near is None or gap < near[0]):
+                near = (gap, pid)
+            elif gap <= 0 and inside is None:
+                inside = pid
+    return near[1] if near else inside
+
+
+def _inlaid(a: Box, b: Box) -> bool:
+    """One box lies (almost) wholly inside the other, clearly the smaller: an inlay (a doc in its tank), not a clash.
+    Only a container holds an inlay; a part inside another token (a seal on a box) is a clash."""
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    areas = sorted(((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])))
+    # the inlay is clearly the smaller (a part stacked on its twin is a clash, not an inlay)
+    return areas[0] > 0 and ix >= 0.9 * areas[0] and areas[0] <= 0.5 * areas[1]
+
+
+def _solid(p: Placed) -> bool:
+    return p.kind in SOLID and bool(p.shapes) and p.content and not p.faint
+
+
+def _ends(pts: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    return [pts[0], pts[-1]]
+
+
+def _inside(pt: tuple[float, float], b: Box, pad: float) -> bool:
+    return b[0] - pad <= pt[0] <= b[2] + pad and b[1] - pad <= pt[1] <= b[3] + pad
+
+
+def _largest_empty(grid: list[list[bool]]) -> int:
+    """Cells in the largest all-empty rectangle of a boolean grid (rows of columns; True = occupied)."""
+    h = [0] * len(grid[0])
+    best = 0
+    for row in grid:
+        h = [0 if occ else hh + 1 for occ, hh in zip(row, h, strict=True)]
+        stack: list[int] = []  # column indices with increasing heights
+        for i, hh in enumerate(h + [0]):
+            while stack and h[stack[-1]] >= hh:
+                top = h[stack.pop()]
+                left = stack[-1] + 1 if stack else 0
+                best = max(best, top * (i - left))
+            stack.append(i)
+    return best
+
+
+def hole_share(placed: dict[str, Placed], f: list[float]) -> float:
+    """The largest empty rectangle inside the picture area (chapter tag and caption band excluded) at camera `f`, as a
+    share of it: what a viewer sees as an empty quarter of the frame (salad_back S1: Haupt bottom left, one seal top
+    right, the rest dark)."""
+    gw, gh = HOLE_GRID
+    x0, y0, x1, y1 = PICTURE
+    cw, ch = (x1 - x0) / gw, (y1 - y0) / gh
+    grid = [[False] * gw for _ in range(gh)]
+
+    def mark(b: Box) -> None:
+        i0, i1 = max(0, int((b[0] - x0) // cw)), min(gw - 1, int((b[2] - x0) // cw))
+        j0, j1 = max(0, int((b[1] - y0) // ch)), min(gh - 1, int((b[3] - y0) // ch))
+        for j in range(j0, j1 + 1):
+            for i in range(i0, i1 + 1):
+                grid[j][i] = True
+    for p in placed.values():
+        if p.faint:
+            continue
+        boxes = [to_screen(b, f) for b in p.shapes] + [to_screen(w.box, f) for w in p.words if not p.muted and not p.covered]
+        for pts, half in p.lines:
+            for x, y in pts[:: max(1, len(pts) // 12)] + pts[-1:]:
+                boxes.append(to_screen((x - half, y - half, x + half, y + half), f))
+        for b in boxes:
+            if b[2] >= x0 and b[0] <= x1 and b[3] >= y0 and b[1] <= y1:
+                mark(b)
+    return _largest_empty(grid) / (gw * gh)
+
+
+def shape_issues(spec) -> list[Issue]:
+    """Hard rules on shapes (the word rules never looked at them):
+    - `overlap`: two solid parts (tokens, tanks, gauges) overlap, and neither is meant to cover the other (a doc
+      drawn on top of a box, a seat pushed onto a brick);
+    - `through`: a flow or arrow runs through a solid part that is not one of its ends (a pipe drawn under a brick it
+      has nothing to do with, or over a doc parked on it);
+    - `lost`: a part on stage that the wide view does not show at all (pushed out of the picture);
+    Overlays (stamps), faint parts and parts that fall are exempt."""
+    spec = _compiled(spec)
+    found: dict[tuple, Issue] = {}
+    for st in spec.states:
+        name, f = camera_of(spec, st)
+        z = f[2]
+        placed = layout(spec, st.name)
+        solids = [p for p in placed.values() if _solid(p)]
+        scr = lambda b: to_screen(b, f)  # noqa: E731
+        glyph = {e.id: e.glyph for e in spec.elements}
+        for i, a in enumerate(solids):
+            for b in solids[i + 1:]:
+                if a.id in b.covers or b.id in a.covers or "lock" in (glyph.get(a.id), glyph.get(b.id)):
+                    continue  # an overlay (a stamp that covers, a lock fixed to what it locks)
+                for sa in a.shapes:
+                    hit = next((sb for sb in b.shapes if _gap_box(scr(sa), scr(sb)) < -OVERLAP_PX
+                                and not ("container" in (a.kind, b.kind) and _inlaid(sa, sb))), None)
+                    if hit is not None:
+                        key = ("overlap",) + tuple(sorted((a.id, b.id)))
+                        mover, other = (a, b) if a.order < b.order else (b, a)
+                        found.setdefault(key, Issue("overlap", st.name, mover.id, other.id, zoom=z,
+                                                    push=_push(scr(_union(mover.shapes)), scr(_union(other.shapes))), msg=(
+                            f"{st.name} {a.id}: its shape overlaps {b.id}'s; move one apart (or, if one is meant to lie "
+                            f"on the other, make it a stamp or give it covers)")))
+                        break
+        for fl in (p for p in placed.values() if p.kind in ("flow", "arrow") and not p.faint):
+            for pts, half in fl.lines[:1]:
+                spts = [scr((x, y, x, y))[:2] for x, y in pts]
+                ends = _ends(spts)
+                for s in solids:
+                    for sh in s.shapes:
+                        b = scr(sh)
+                        if any(_inside(e, b, 2) for e in ends):
+                            continue  # it ends in this part: it connects to it
+                        inner = (b[0] + THROUGH_PX, b[1] + THROUGH_PX, b[2] - THROUGH_PX, b[3] - THROUGH_PX)
+                        if inner[2] > inner[0] and inner[3] > inner[1] and _gap_line(inner, spts, 0) <= 0:
+                            found.setdefault(("through", fl.id, s.id), Issue(
+                                "through", st.name, s.id, fl.id, zoom=z, push=_push(b, _near_line(b, spts, half * z)), msg=(
+                                    f"{st.name} {fl.id}: the line runs through {s.id}, which it does not connect; move "
+                                    f"{s.id} off its path or route the flow around it")))
+                            break
+        for p in placed.values():  # words under the burned-in caption, or on the chapter tag
+            if p.faint or p.covered or p.crop_ok:
+                continue
+            for w in p.words:
+                b = scr(w.box)
+                zone = next((zn for zn in BANDS if _gap_box(b, BANDS[zn]) < 0), None)
+                if zone and not (b[2] < 0 or b[0] > 1920 or b[3] < 0 or b[1] > 1080):
+                    push = (0.0, BANDS[zone][1] - b[3] - 6) if zone == "caption" else (0.0, BANDS[zone][3] - b[1] + 6)
+                    found.setdefault(("band", p.id, zone), Issue("band", st.name, p.id, zoom=z, push=push, msg=(
+                        f"{st.name} {p.id}: '{w.text}' sits {'under the captions' if zone == 'caption' else 'on the chapter tag'}"
+                        f"; keep words between y {DRAW[1]:.0f} and {DRAW[3]:.0f} on screen (move it, or the focus)")))
+                    break
+        for p in placed.values():  # a shape the frame cuts (a plane with its nose off the top): the word rule never saw it
+            if not p.shapes or not p.content or p.faint or p.crop_ok:
+                continue
+            b = scr(_union(p.shapes))
+            over = max(-b[0], -b[1], b[2] - 1920, b[3] - 1080)
+            seen_share = (max(0, min(b[2], 1920) - max(b[0], 0)) * max(0, min(b[3], 1080) - max(b[1], 0))
+                          / max(1.0, (b[2] - b[0]) * (b[3] - b[1])))
+            wide = name.startswith("fit_") or name == "all"  # a close-up may crop what it is not about, but not graze it
+            if CUT_SHAPE_PX < over and seen_share > 0 and (wide or (over <= GRAZE_PX and seen_share > 0.5)):
+                found.setdefault(("cut", p.id), Issue("cut", st.name, p.id, zoom=z, push=_into(b), msg=(
+                    f"{st.name} {p.id}: the frame cuts its shape ({round(over)}px off); bring it into the picture")))
+        if name.startswith("fit_") or name == "all":
+            for p in placed.values():
+                if p.kind in ("flow", "arrow", "beam") or not (p.content or p.words) or p.crop_ok:
+                    continue
+                b = scr(p.box)
+                if b[2] < 0 or b[0] > 1920 or b[3] < 0 or b[1] > 1080:
+                    found.setdefault(("lost", p.id), Issue("lost", st.name, p.id, zoom=z, push=_into(b), msg=(
+                        f"{st.name} {p.id}: it is on stage but outside the picture; bring it back near what it belongs to")))
+    return list(found.values())
+
+
+def hole_notes(spec) -> list[str]:
+    """Soft, and advisory only (not part of check_spec): a wide view that leaves one empty rectangle over HOLE_MAX of
+    the picture (see `hole_share`). Measured, it does not separate an awkward drawing (a lone seal in a corner, 34%)
+    from a plain row of stations (32%), so it is not fed back to the writer."""
+    cspec = _compiled(spec)
+    notes = []
+    for st in cspec.states:
+        name, f = camera_of(cspec, st)
+        if name.startswith("fit_") or name == "all":
+            hole = hole_share(layout(cspec, st.name), f)
+            if hole > HOLE_MAX:
+                notes.append(f"{st.name}: {hole:.0%} of the picture is one empty rectangle (max {HOLE_MAX:.0%}); place the "
+                             "side parts nearer the drawing, or give that side something to hold")
     return notes

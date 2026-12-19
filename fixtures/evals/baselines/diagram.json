@@ -47,6 +47,26 @@
     "better": "lower",
     "tol": 0
    },
+   "hard.overlap": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.through": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.lost": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.band": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
    "spec_errors": {
     "value": 0.0,
     "better": "lower",
@@ -58,12 +78,12 @@
     "tol": 0
    },
    "fill_min": {
-    "value": 0.6284,
+    "value": 0.661,
     "better": "higher",
     "tol": 0.02
    },
    "type_margin_min": {
-    "value": 1.0209,
+    "value": 1.001,
     "better": "higher",
     "tol": 0.03
    },
@@ -134,6 +154,26 @@
     "better": "lower",
     "tol": 0
    },
+   "hard.overlap": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.through": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.lost": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.band": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
    "spec_errors": {
     "value": 0.0,
     "better": "lower",
@@ -145,12 +185,12 @@
     "tol": 0
    },
    "fill_min": {
-    "value": 0.6493,
+    "value": 0.6574,
     "better": "higher",
     "tol": 0.02
    },
    "type_margin_min": {
-    "value": 1.01,
+    "value": 0.9851,
     "better": "higher",
     "tol": 0.03
    },
@@ -175,7 +215,7 @@
     "tol": 0
    },
    "fill_gap_to_hand": {
-    "value": 0.0209,
+    "value": 0.0036,
     "better": "lower",
     "tol": 0.03
    }
@@ -226,6 +266,26 @@
     "better": "lower",
     "tol": 0
    },
+   "hard.overlap": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.through": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.lost": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "hard.band": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
    "spec_errors": {
     "value": 0.0,
     "better": "lower",
@@ -237,12 +297,12 @@
     "tol": 0
    },
    "fill_min": {
-    "value": 0.613,
+    "value": 0.7331,
     "better": "higher",
     "tol": 0.02
    },
    "type_margin_min": {
-    "value": 1.042,
+    "value": 1.0234,
     "better": "higher",
     "tol": 0.03
    },

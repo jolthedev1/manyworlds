@@ -24,8 +24,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .schemas.diagram import ID, NUM_KEYS, TEXT_KEYS, TIMING_KEYS, DiagramSpec, Font, Glyph, check_spec
-from .schemas.diagram_layout import Box, Issue, _compiled, _union, layout, layout_issues
+from .schemas.diagram import ID, NUM_KEYS, SELF_EVIDENT, TEXT_KEYS, TIMING_KEYS, DiagramSpec, Font, Glyph, check_spec
+from .schemas.diagram_layout import Box, Issue, _compiled, _union, end_part, layout, layout_issues
 
 ScalePlace = Literal["left_pan", "right_pan", "pivot", "chain", "chain_left", "pillar", "base"]
 NearPlace = Literal["below", "above", "left_of", "right_of", "on"]
@@ -254,7 +254,12 @@ def _measure(el: dict, shape: bool = False) -> Box:
     p = layout(spec, "S1").get(e["id"])
     if p is None:
         return (-20, -20, 20, 20)
-    return (_union(p.shapes) or p.box) if shape else p.box
+    b = (_union(p.shapes) or p.box) if shape else p.box
+    if e["kind"] == "counter" and e.get("change") == "strike":  # the struck old figure rises above it (by its size)
+        from .schemas.diagram_layout import TXT
+        size = e.get("font_size") or TXT["counter"]
+        b = (b[0], min(b[1], -size * 1.35), b[2], b[3])
+    return b
 
 
 def _longest_texts(story: DiagramStory, p: StoryPart) -> dict:
@@ -333,9 +338,29 @@ def story_notes(story: DiagramStory) -> list[str]:
         if _overlap(_window(story, m.enter, m.exit), _window(story, twin.enter, twin.exit)):
             out.append(f"{m.id}: the mini scale is still on stage when the twin {twin.id} enters (two scales fill the frame); "
                        f"give it exit: \"{twin.enter or story.states[0].name}\"")
+    out += [f"{pid}: {why}; give it a label (its name, e.g. \"BANKS\") so the viewer knows who it is" for pid, why in unnamed_actors(story)]
     for p in story.parts:  # a counter with no text and no value shows a big "0"
         if p.kind == "counter" and not p.text and not p.value and not any("text" in st.changes.get(p.id, {}) or "value" in st.changes.get(p.id, {}) for st in story.states):
             out.append(f"{p.id}: a counter with no text and no value shows a big 0; give it its figure as text")
+    return out
+
+
+def unnamed_actors(story: DiagramStory) -> list[tuple[str, str]]:
+    """Tokens that stand for a party (a station in a row, a part in a frame corner, an end of a flow) yet carry no
+    words: a bare brick, seal or seat reads as nobody (salad_back: the banks, the exchange and the customers)."""
+    ends = {r.split(":")[0] for p in story.parts if p.kind in ("flow", "arrow") for r in (p.from_, p.to) if r}
+    scale_places = set(ScalePlace.__args__)
+    out = []
+    for p in story.parts:
+        if p.kind != "token" or p.glyph in SELF_EVIDENT or p.label or p.text or p.place in scale_places:
+            continue
+        named_later = any(st.changes.get(p.id, {}).get(k) for st in story.states for k in ("label", "text"))
+        if named_later:
+            continue
+        why = ("a station in the row" if p.place == "row" else "a part in a frame corner" if p.place in CORNERS
+               else "an end of a flow" if p.id in ends else "")
+        if why:
+            out.append((p.id, f"a bare {p.glyph} that is {why}"))
     return out
 
 
@@ -491,6 +516,14 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
     # 3. frame corners (in the main scale's frame while it stands alone; in the world once a twin is on stage)
     twin_win = win[twin.id] if twin else (99, 99)
     stacks: dict[str, list[str]] = {}
+
+    def body_at(k: int) -> Box | None:
+        """A pipeline's row as it stands in state k (the stations on stage then; all of them if none is)."""
+        if not row or scales:
+            return None
+        on = [q for q in row if win[q.id][0] <= k < win[q.id][1]] or row
+        return _union([(els[q.id]["x"] + meta[q.id]["box"][0], els[q.id]["y"] + meta[q.id]["box"][1],
+                        els[q.id]["x"] + meta[q.id]["box"][2], els[q.id]["y"] + meta[q.id]["box"][3]) for q in on])
     for p in story.parts:
         if p.place not in CORNERS:
             continue
@@ -499,6 +532,12 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
             d["parent"] = group_of[main.id]
         b = _measure({**d, **_longest_texts(story, p)})
         cx, cy = CORNERS[p.place]
+        body = body_at(win[p.id][0])
+        if body is not None and p.place.startswith("top"):
+            # a pipeline's side figure stands just above the end of the row as it stands when the figure enters, not in
+            # the frame's far corner: a fixed corner left one seal floating top right of an empty frame (salad_back S1)
+            cx = body[2] + 2 * GAP + (b[2] - b[0]) / 2 if p.place == "top_right" else body[0] - 2 * GAP - (b[2] - b[0]) / 2
+            cy = body[1] - (b[3] - b[1]) / 2
         y = cy - (b[1] + b[3]) / 2
         for q in stacks.get(p.place, []):  # stack under whatever shares the corner at the same time
             if _overlap(win[q], win[p.id]) and els[q].get("parent") == d.get("parent"):
@@ -710,10 +749,13 @@ def _place_near(story, p: StoryPart, d: dict, els, meta, win, scales, group_of, 
         dx, dy = tcx - ocx, tb[3] + gap - ob[1]
     elif p.place == "above":
         dx, dy = tcx - ocx, tb[1] - gap - ob[3]
-    elif p.place == "right_of":
-        dx, dy = tb[2] + gap - ob[0], tcy - ocy
-    elif p.place == "left_of":
-        dx, dy = tb[0] - gap - ob[2], tcy - ocy
+    elif p.place in ("right_of", "left_of"):
+        dx = tb[2] + gap - ob[0] if p.place == "right_of" else tb[0] - gap - ob[2]
+        dy = tcy - ocy
+        # a pipe that enters the part on this side runs where the newcomer would stand (salad_back: the receipts
+        # parked on the Haupt -> Allied pipe): stand above it instead, clear of the pipe
+        if gap == GAP and _pipe_on_side(story, rid, p.place, els, win[p.id], win):
+            dy = tcy - PIPE_CLEAR - ob[3]
     else:  # on
         if p.glyph == "lock":  # a lock is fixed to the side of what it locks
             dx, dy = tb[0] - ob[2] + 6, tcy - ocy
@@ -729,6 +771,26 @@ def _place_near(story, p: StoryPart, d: dict, els, meta, win, scales, group_of, 
     els[p.id] = d
     meta[p.id] = {"rigid": rig, "box": ob}
     near_stack.setdefault(key, []).append(p.id)
+
+
+PIPE_CLEAR = 34.0  # a part beside a pipe's mouth stands this far above the pipe's line
+
+
+def _pipe_on_side(story, rid: str, side: str, els: dict, w: tuple[int, int], win: dict) -> bool:
+    """A flow (on stage with `w`) that joins `rid` from the side `side` (right_of: from a part to its right)."""
+    if rid not in els or "x" not in els[rid]:
+        return False
+    x0 = _origin(rid, els)[0]
+    for f in story.parts:
+        if f.kind not in ("flow", "arrow") or not _overlap(win.get(f.id, (0, 99)), w):
+            continue
+        other = f.to if f.from_ == rid else f.from_ if f.to == rid else None
+        if not other or other.startswith("off_") or ":" in other or other not in els:
+            continue
+        ox = _origin(other, els)[0]
+        if (ox > x0) == (side == "right_of"):
+            return True
+    return False
 
 
 def _longest_texts_any(story, pid: str) -> dict:
@@ -790,9 +852,11 @@ def _route(p: StoryPart, d: dict, els, meta, win, scales, group_of, lane: tuple[
         ends = [centre(q)[2] for q in (p.from_, p.to) if q and not q.startswith("off_")]
         span = min(min(b[3] - b[1] for b in ends), min(b[2] - b[0] for b in ends))
         off = (lane[0] - (lane[1] - 1) / 2) * min(140.0, 0.7 * span)  # side-by-side lanes, within both ends
+        # a stream of glyphs stops a glyph's width short of the part, so the last coin does not sit on its words
+        m = 14 + (40 * d.get("size", 0.6) if d.get("style") == "glyphs" else 0)
         if abs(dx) * (box[3] - box[1]) >= abs(dy) * (box[2] - box[0]):
-            return [round(box[2] + 14 if dx > 0 else box[0] - 14, 1), round(y + off, 1)]
-        return [round(x + off, 1), round(box[3] + 14 if dy > 0 else box[1] - 14, 1)]
+            return [round(box[2] + m if dx > 0 else box[0] - m, 1), round(y + off, 1)]
+        return [round(x + off, 1), round(box[3] + m if dy > 0 else box[1] - m, 1)]
 
     to_c = centre(p.to) if not p.to.startswith("off_") else None
     if p.loop:
@@ -812,6 +876,17 @@ def _route(p: StoryPart, d: dict, els, meta, win, scales, group_of, lane: tuple[
             frm = [round(sx, 1), round(sb[3] + 14 if ty > sy else sb[1] - 14, 1)]
             to = [round(tb[0] - 14 if tx > sx else tb[2] + 14, 1), round(ty, 1)]
             d.update({"from": frm, "to": to, "via": [frm[0], to[1]]})
+            if _crosses(d, els, meta, win, p, {p.from_, p.to}):
+                # down-then-across runs through a part in between (salad_back: the rescue fund's pipe through the
+                # Haupt brick): try across-then-down, then the route round the far side
+                alts = [([round(sb[2] + 14 if tx > sx else sb[0] - 14, 1), round(sy, 1)],
+                         [round(tx, 1), round(tb[1] - 14 if ty > sy else tb[3] + 14, 1)], None)]
+                alts[0] = (alts[0][0], alts[0][1], [alts[0][1][0], alts[0][0][1]])
+                for af, at, av in alts:
+                    trial = {**d, "from": af, "to": at, "via": av}
+                    if not _crosses(trial, els, meta, win, p, {p.from_, p.to}):
+                        d.update(trial)
+                        break
         elif a_pt is None:
             a_pt = _off(p.from_, b_pt)
             frm = [round(a_pt[0], 1), round(a_pt[1], 1)]
@@ -827,12 +902,45 @@ def _route(p: StoryPart, d: dict, els, meta, win, scales, group_of, lane: tuple[
             ta = to if isinstance(to, list) else list(b_pt)
             if isinstance(frm, str) and isinstance(to, list) and abs(fa[1] - ta[1]) > 80:
                 d["via"] = [round((fa[0] + ta[0]) / 2 + (40 if ta[0] > fa[0] else -40), 1), round(max(fa[1], ta[1]) - 10, 1)]
+    if not p.loop and isinstance(d.get("from"), list) and isinstance(d.get("to"), list) and _crosses(d, els, meta, win, p, {p.from_, p.to}):
+        # still through a part in between: bow the pipe round it (the nearest bend that clears every part)
+        fa, ta = d["from"], d["to"]
+        mx, my = (fa[0] + ta[0]) / 2, (fa[1] + ta[1]) / 2
+        nx, ny = -(ta[1] - fa[1]), ta[0] - fa[0]
+        n = math.hypot(nx, ny) or 1.0
+        for k in (160, -160, 260, -260, 380, -380):
+            via = [round(mx + nx / n * k * 2, 1), round(my + ny / n * k * 2, 1)]
+            if not (0 <= via[0] <= 1920 and 0 <= via[1] <= 1080):
+                continue  # a bow out of the picture is no route
+            trial = {**d, "via": via}
+            if not _crosses(trial, els, meta, win, p, {p.from_, p.to}):
+                d.update(trial)
+                break
     if p.label and p.loop:
         d["dy"] = 150.0  # under the loop, where nothing else is
     if p.glyph and p.kind == "arrow":
         d["glyph"] = p.glyph
     els[p.id] = d
     meta[p.id] = {"rigid": RIGID["flow"]}
+
+
+def _crosses(d: dict, els: dict, meta: dict, win: dict, p: StoryPart, ends: set) -> bool:
+    """Does a routed flow run through a solid part (on stage with it) that is neither of its ends?"""
+    from .schemas.diagram_layout import _gap_line
+    pts = _flow_pts(d, els)
+    for k, e in els.items():
+        if k in ends or e.get("kind") not in ("token", "container", "gauge") or e.get("parent") != d.get("parent"):
+            continue
+        if not _overlap(win.get(k, (0, 99)), win.get(p.id, (0, 99))) or (e.get("on") or "").split(":")[0] in ends:
+            continue
+        try:
+            b = _world_box(k, els, meta, shape=True)
+        except (KeyError, ValueError):
+            continue
+        inner = (b[0] + 6, b[1] + 6, b[2] - 6, b[3] - 6)
+        if inner[2] > inner[0] and inner[3] > inner[1] and _gap_line(inner, pts, 0) <= 0:
+            return True
+    return False
 
 
 def _off(r: str, toward: tuple[float, float] | None) -> tuple[float, float]:
@@ -881,6 +989,7 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
     a sparse frame pulls its side parts in. Returns the best spec and what could not be fixed."""
     rigid = dict(rigid or {})
     raw = spec.model_dump(by_alias=True, exclude_none=True)
+    tethers = _tethers(spec, raw)
     best = (spec, layout_issues(spec))
     issues = best[1]
     seen: dict[tuple[str, str, str], int] = {}  # a pair that keeps colliding is pushed harder each round
@@ -907,7 +1016,23 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                     from .schemas.diagram_layout import TXT
                     dflt = {"label": TXT["label"], "counter": TXT["counter"], "container": TXT["container_label"]}.get(e["kind"], TXT["flow_label"])
                     e["font_size"] = round(min(240, (e.get("font_size") or dflt) * grow), 1)
-            elif i.kind in ("collide", "own_path"):
+            elif i.kind == "through":  # a line through a part it does not connect: the part steps off it, or the line bends
+                a, b = by.get(i.a), by.get(i.b)
+                if a is None or b is None:
+                    continue
+                n = seen[("through", i.a, i.b)] = seen.get(("through", i.a, i.b), 0) + 1
+                bendable = b.get("via") or (isinstance(b.get("from"), list) and isinstance(b.get("to"), list))
+                if rigid.get(i.a, 10) < RIGID["row"] and a["id"] not in moved and (n <= 3 or not bendable):
+                    k = 1.1 / (i.zoom * gscale(i.state, a["id"]))
+                    _move(a, i.push[0] * k, i.push[1] * k)
+                    moved.add(a["id"])
+                elif b["id"] not in moved and bendable:  # the part keeps coming back onto it: the line bows round
+                    fa, ta = b.get("from"), b.get("to")
+                    via = b.get("via") or [(fa[0] + ta[0]) / 2, max(fa[1], ta[1]) + 30]
+                    k = 1.6 * (1 + 0.5 * max(0, n - 4)) / i.zoom
+                    b["via"] = [round(via[0] - i.push[0] * k, 1), round(via[1] - i.push[1] * k, 1)]
+                    moved.add(b["id"])
+            elif i.kind in ("collide", "own_path", "overlap"):
                 a, b = by.get(i.a), by.get(i.b)
                 if a is None or b is None:
                     continue
@@ -942,6 +1067,10 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                 if n >= 3 and rigid.get(mover["id"], 10) < RIGID["pan"]:
                     stuck.setdefault(mover["id"], i)
                     moved.add(mover["id"])
+                    other = b if mover is a else a
+                    if n >= 5 and other["kind"] not in ("flow", "arrow") and rigid.get(other["id"], 10) < RIGID["pan"]:
+                        stuck.setdefault(other["id"], i)  # the lighter one found no place: the other looks too
+                        moved.add(other["id"])
                     continue
                 k *= esc
                 dx, dy = push[0] * k * 1.1 + math.copysign(3, push[0]) * (push[0] != 0), push[1] * k * 1.1 + math.copysign(3, push[1]) * (push[1] != 0)
@@ -950,7 +1079,7 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                     dx = max(-pw - mover.get("dx", 0), min(pw - mover.get("dx", 0), dx))
                 _move(mover, dx, dy)
                 moved.add(mover["id"])
-            elif i.kind in ("cut", "accent"):
+            elif i.kind in ("cut", "accent", "lost", "band"):
                 e = by.get(i.a)
                 if e is None or e["id"] in moved or rigid.get(e["id"], 10) >= RIGID["pan"]:
                     continue
@@ -962,6 +1091,7 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
         for mid, i in list(stuck.items())[:3]:
             _search(raw, by[mid], i.zoom * gscale(i.state, mid))
             seen = {k: v for k, v in seen.items() if mid not in k[:2]}
+        _follow(raw, tethers)
         try:
             cand = DiagramSpec.model_validate(raw)
         except Exception:  # noqa: BLE001 - a move broke a bound: stop with the best so far
@@ -970,6 +1100,51 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
         if len(issues) < len(best[1]):
             best = (cand, issues)
     return best
+
+
+def _tethers(spec: DiagramSpec, raw: dict) -> dict[str, list]:
+    """Which part each end of a flow is fastened to: a flow's ends are numbers (the placer routes them edge to edge),
+    so when the solver moves a part its flows must move with it, or they dangle (salad_back S6: the rescue fund was
+    pushed away and its pipe kept running out of the Haupt brick). Per flow: [end key, part id, the part's origin]."""
+    by = {e["id"]: e for e in raw["elements"]}
+    out: dict[str, list] = {}
+    for e in spec.elements:
+        if e.kind not in ("flow", "arrow"):
+            continue
+        st = e.enter or spec.states[0].name
+        placed = layout(spec, st)
+        for key, ref in (("from", e.from_), ("to", e.to)):
+            if not isinstance(ref, list):
+                continue
+            parts = [(p.id, p.shapes or [p.box]) for p in placed.values()
+                     if p.kind in ("token", "container", "gauge", "counter", "label") and p.gscale == 1]
+            bid = end_part((ref[0], ref[1]), parts, 34.0)
+            if bid is not None:
+                out.setdefault(e.id, []).append([key, bid, _origin(bid, by)])
+    return out
+
+
+def _follow(raw: dict, tethers: dict[str, list]) -> None:
+    """Move each flow's fastened ends (and its bend) by as much as the parts they are fastened to moved."""
+    by = {e["id"]: e for e in raw["elements"]}
+    for fid, ends in tethers.items():
+        f = by.get(fid)
+        if f is None:
+            continue
+        shift = [0.0, 0.0]
+        for t in ends:
+            key, pid, o0 = t
+            if pid not in by or not isinstance(f.get(key), list):
+                continue
+            o = _origin(pid, by)
+            d = (o[0] - o0[0], o[1] - o0[1])
+            if d == (0, 0):
+                continue
+            f[key] = [round(f[key][0] + d[0], 1), round(f[key][1] + d[1], 1)]
+            t[2] = o
+            shift = [shift[0] + d[0] / 2, shift[1] + d[1] / 2]
+        if f.get("via") and shift != [0.0, 0.0]:
+            f["via"] = [round(f["via"][0] + shift[0], 1), round(f["via"][1] + shift[1], 1)]
 
 
 def _search(raw: dict, e: dict, zoom: float) -> None:

@@ -59,14 +59,15 @@ def state_seconds(spec: DiagramSpec, state: str, build: bool) -> float:
         if not moved:
             continue
         steps = max((len(str(v).split(" | ")) for kk, v in ch.items() if kk in TEXT_KEYS), default=1)
+        leaving = a is not None and a[e.id]["show"] == 1 and b[e.id]["show"] == 0
         if "at" in ch:
             t = float(ch["at"])
-        elif a is not None and a[e.id]["show"] == 1 and b[e.id]["show"] == 0:
-            t = 0.0  # untimed exits leave first
+        elif leaving:
+            t = 0.0  # untimed exits leave first (and quickly: SpineDiagram.tsx)
         else:
             t = n * (min(0.12, st.stagger) if build else st.stagger)
             n += 1
-        end = max(end, t + float(ch.get("dur", 0.9)) + (steps - 1) * 1.0)
+        end = max(end, t + float(ch.get("dur", 0.45 if leaving else 0.9)) + (steps - 1) * 1.0)
     if st.focus and st.focus_at:
         end = max(end, st.focus_at + 1.4)
     if "*" in st.set:
@@ -338,6 +339,9 @@ STORY RULES (a validator checks the compiled drawing and sends problems back):
    solved; if the validator says two parts cannot be placed apart, give one another place or let one exit.
 4. The beam's tilt IS the argument: set weights so the scale is level when the deal is fair and tips as it goes wrong.
 5. Every state changes something visible; every state's `about` is the part the sentence is about.
+6. NAME EVERY ACTOR: a token that stands for a party (a station in a row, a part in a frame corner, either end of a flow)
+   carries its name as "label" (or its words as "text"), e.g. "BANKS", "NYSE", "CUSTOMERS": a bare brick, seal or seat
+   says nothing. (Self-evident pictograms need none: plane, coin, banknote, lock, key, chip, dial.)
 
 Worked examples follow; each compiles to a drawing that passes every rule. Study how little they say about geometry and
 how much about meaning. Do not copy their parts: design for YOUR beat sheet.

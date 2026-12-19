@@ -152,7 +152,7 @@ def test_story_prompt_names_every_place_and_glyph():
 
 def test_story_mistakes_come_back_as_story_problems():
     s = tiny()
-    s["parts"][0]["text"] = "$250K PAID ONCE IN CASH"  # wider than the brick: it runs off the glyph
+    s["parts"][0]["text"] = "$250K PAID ONCE IN CASH"  # wider than the brick: set too small to read
     s["parts"] += [{"id": "gauge", "kind": "gauge", "place": "pillar", "label": "PRIME", "max": 20, "suffix": "%"},
                    {"id": "price", "kind": "token", "glyph": "tag", "place": "pillar", "text": "$1M"},  # the pillar is taken
                    {"id": "bill", "kind": "counter", "place": "top_right", "label": "A YEAR"},          # shows a big 0
@@ -163,7 +163,8 @@ def test_story_mistakes_come_back_as_story_problems():
     assert spec is not None
     assert "changes[scale].x: not a story key; dropped" in text
     assert "a scale has no weight of its own" in text
-    assert "runs off it; shorten it" in text and "shows a big 0" in text
+    # words wider than the brick are set smaller to stay on it (never run off it), until they are too small to read
+    assert "S1 brick: its words cannot be drawn large enough" in text and "shorten them" in text and "shows a big 0" in text
     el = {e.id: e for e in spec.elements}
     assert el["price"].on == "gauge"  # the pillar was taken: the newcomer stands beside what is there
     assert el["seat2"].label is None and el["seat2_lbl"].text == "EMPTY" and el["seat2_lbl"].on == "scale:right"

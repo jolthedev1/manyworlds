@@ -25,7 +25,7 @@
     {"id": "name_rothstein", "kind": "token", "glyph": "plate", "place": "below", "of": "scale:right", "text": "ROTHSTEIN · 30M+ MI", "swing": true, "enter": "S3", "exit": "S4"},
     {"id": "name_vroom", "kind": "token", "glyph": "plate", "place": "below", "of": "scale:right", "text": "VROOM · 38M MI", "swing": true, "enter": "S3", "exit": "S4"},
     {"id": "loop", "kind": "arrow", "glyph": "chip", "loop": true, "to": "seat1", "label": "MILES → SEATS", "enter": "S4", "exit": "S8"},
-    {"id": "tag", "kind": "token", "glyph": "tag", "place": "left_of", "of": "prime", "text": "$250K", "sub": "1987", "swing": true, "change": "flip", "enter": "S5", "exit": "S8"},
+    {"id": "tag", "kind": "token", "glyph": "tag", "place": "right_of", "of": "prime", "text": "$250K", "sub": "1987", "swing": true, "change": "flip", "enter": "S5", "exit": "S8"},
     {"id": "gate", "kind": "token", "glyph": "gate", "place": "base", "text": "NO NEW PASSES · 1994", "enter": "S5", "exit": "S9"},
     {"id": "spent", "kind": "stamp", "style": "rect", "place": "on", "of": "brick", "text": "SPENT", "enter": "S6"},
     {"id": "bill", "kind": "counter", "place": "top_right", "text": "$1M+", "label": "A YEAR · EACH", "emphasis": "big", "enter": "S7", "exit": "S8"},
