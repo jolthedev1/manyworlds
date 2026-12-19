@@ -1,0 +1,337 @@
+// Geometry QC (renderer side). After Remotion has painted a frame and taken its screenshot, and before it closes
+// the page, `pageGeometry` runs inside that page and reads what the browser actually drew:
+//
+// - every visible text element (SVG <text> and HTML text nodes), one box per glyph in frame pixels (SVG glyphs via
+//   getExtentOfChar mapped through getScreenCTM, so rotation, camera zoom and group scale are included);
+// - for sample points inside each glyph's ink band, `document.elementsFromPoint` gives the real paint stack (top
+//   first): whatever painted element sits ABOVE the glyph's own element is drawn over the glyph (a dotted flow line
+//   through a stamp's "S"; another label). The browser's own hit test resolves z-order, clip-paths and overflow, so a
+//   line under a stamp's opaque plate is not reported and a glyph a parent clips away is (it is missing from the stack);
+// - what each glyph is painted ON (the first painting element below it): a line running under glyphs that have no
+//   plate between them and the line, and glyphs that hang off the plate the rest of the word sits on (the
+//   "$USPENDED" stamp: the word is wider than its plate, so its S sits on the dotted flow line);
+// - glyphs that leave the frame, and HTML boxes whose text overflows a hidden-overflow box (cut or ellipsized).
+//
+// No component needs to know about it. studio/editorial/geometry_qc.py turns the json into QC findings.
+
+/** Runs IN THE PAGE (serialized by page.evaluate): must be self-contained. */
+export function pageGeometry(W, H) {
+  const style = document.createElement('style');
+  style.textContent = '*{pointer-events:auto !important}';
+  document.head.appendChild(style);
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const opCache = new Map();
+  const opacityOf = (el) => {
+    if (!el || el.nodeType !== 1) return 1;
+    if (opCache.has(el)) return opCache.get(el);
+    const cs = getComputedStyle(el);
+    const o = cs.visibility === 'hidden' || cs.display === 'none' ? 0 : Number(cs.opacity || '1');
+    const v = o * opacityOf(el.parentElement);
+    opCache.set(el, v);
+    return v;
+  };
+  const alphaOf = (c) => {
+    if (!c || c === 'none' || c === 'transparent') return 0;
+    if (c.startsWith('url(')) return 1;
+    const m = c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return 1;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean);
+    return p.length >= 4 ? Number(p[3]) : 1;
+  };
+  const roleOf = (el) => el.closest('[data-qc]')?.getAttribute('data-qc') ?? 'graphic';
+  const nameOf = (el) => {
+    const tag = el.tagName.toLowerCase();
+    const carry = el.closest('[data-carry]')?.getAttribute('data-carry');
+    const idEl = el.closest('[id]');
+    return `${tag}${carry ? `@${carry}` : ''}${idEl && idEl.id ? `#${idEl.id}` : ''}`;
+  };
+  const scaleOf = (el) => {
+    if (el instanceof SVGGraphicsElement) {
+      const m = el.getScreenCTM();
+      return m ? Math.hypot(m.a, m.b) : 1;
+    }
+    if (el instanceof HTMLElement && el.offsetHeight > 0) {
+      const r = el.getBoundingClientRect();
+      const sx = el.offsetWidth > 0 ? r.width / el.offsetWidth : Infinity;
+      const s = Math.min(sx, r.height / el.offsetHeight);
+      return Number.isFinite(s) && s > 0 ? s : 1;
+    }
+    return 1;
+  };
+  // a mask hides paint the hit test still finds: a masked occluder is not judged (no false "crossed")
+  const maskCache = new Map();
+  const maskedOf = (el) => {
+    if (!el || el.nodeType !== 1 || el === document.body) return false;
+    if (maskCache.has(el)) return maskCache.get(el);
+    const cs = getComputedStyle(el);
+    const own = (cs.maskImage && cs.maskImage !== 'none') || (cs.webkitMaskImage && cs.webkitMaskImage !== 'none') ||
+      (el.getAttribute && el.getAttribute('mask'));
+    const v = Boolean(own) || maskedOf(el.parentElement);
+    maskCache.set(el, v);
+    return v;
+  };
+  const SVG_SHAPES = new Set(['path', 'line', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'image', 'use']);
+  const MEDIA = new Set(['img', 'video', 'canvas', 'iframe']);
+  // paint alpha of a possible occluder at a point; 0 = paints nothing there
+  // what an element paints, independent of the point (cached: the same layers come back at every sample)
+  const staticCache = new Map();
+  const staticOf = (el) => {
+    if (staticCache.has(el)) return staticCache.get(el);
+    const tag = el.tagName.toLowerCase();
+    const op = opacityOf(el);
+    let v = {a: 0};
+    if (op > 0.01 && !maskedOf(el)) {
+      if (el instanceof SVGElement) {
+        const cs = getComputedStyle(el);
+        if (tag === 'text' || tag === 'tspan' || tag === 'textpath') {
+          v = {a: op * alphaOf(cs.fill) * Number(cs.fillOpacity || '1'), kind: 'text'};
+        } else if (tag === 'image' || tag === 'use') {
+          v = {a: op, kind: 'shape'};
+        } else if (SVG_SHAPES.has(tag)) {
+          const sw = parseFloat(cs.strokeWidth || '0');
+          v = {svgShape: true, op, fa: alphaOf(cs.fill) * Number(cs.fillOpacity || '1'),
+            sa: sw > 0 ? alphaOf(cs.stroke) * Number(cs.strokeOpacity || '1') : 0,
+            dash: cs.strokeDasharray !== 'none' ? cs.strokeDasharray : undefined, sw: r1(sw * scaleOf(el)),
+            inv: el.getScreenCTM()?.inverse()};
+        }
+      } else if (el instanceof HTMLElement && tag !== 'html' && tag !== 'body') {
+        if (MEDIA.has(tag)) v = {a: op, kind: 'media'};
+        else {
+          const cs = getComputedStyle(el);
+          const rects = [];
+          for (const n of el.childNodes) {
+            if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+            const rg = document.createRange();
+            rg.selectNodeContents(n);
+            for (const q of rg.getClientRects()) rects.push([q.left, q.top, q.right, q.bottom]);
+          }
+          v = {html: true, op, rects, ta: op * alphaOf(cs.color),
+            a: op * Math.max(alphaOf(cs.backgroundColor), cs.backgroundImage && cs.backgroundImage !== 'none' ? 0.6 : 0)};
+        }
+      }
+    }
+    staticCache.set(el, v);
+    return v;
+  };
+  // paint alpha of a possible occluder at a point; 0 = paints nothing there
+  const paintOf = (el, x, y) => {
+    const v = staticOf(el);
+    if (v.svgShape) {
+      // which part of the shape is under the point: its fill, its stroke (a line), or both
+      let {fa, sa} = v;
+      if (v.inv && typeof el.isPointInFill === 'function') {
+        const q = new DOMPoint(x, y).matrixTransform(v.inv);
+        try {
+          if (fa > 0 && !el.isPointInFill(q)) fa = 0;
+          if (sa > 0 && !el.isPointInStroke(q)) sa = 0;
+        } catch (e) { /* keep both */ }
+      }
+      return {a: v.op * Math.max(fa, sa), kind: sa > fa ? 'stroke' : 'fill', dash: sa > fa ? v.dash : undefined,
+        sw: sa > fa ? v.sw : undefined};
+    }
+    if (v.html) {
+      for (const q of v.rects) if (x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]) return {a: v.ta, kind: 'text'};
+      return {a: v.a, kind: 'box'};
+    }
+    return v;
+  };
+
+  // ---- the text owners: SVG <text> elements and HTML text nodes (outside svg)
+  const owners = [];
+  for (const el of document.querySelectorAll('svg text')) {
+    if (el.parentElement && el.parentElement.closest('text')) continue; // nested
+    const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const cs = getComputedStyle(el);
+    const op = opacityOf(el) * Number(cs.fillOpacity || '1') * alphaOf(cs.fill);
+    if (op < 0.15) continue;
+    owners.push({el, svg: true, text, op, cs});
+  }
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    if (!el || el.closest('svg') || /^(script|style|title)$/i.test(el.tagName)) continue;
+    const text = (n.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const cs = getComputedStyle(el);
+    const op = opacityOf(el) * alphaOf(cs.color);
+    if (op < 0.15) continue;
+    owners.push({el, node: n, svg: false, text, op, cs});
+  }
+
+  const texts = [];
+  const hits = [];
+  const backs = [];
+  const occIds = new Map();
+  const occluders = [];
+  const elIds = new Map();
+  const occOf = (el, p) => {
+    // one entry per (element, what of it paints here): a plate's fill and its border are different things
+    if (!elIds.has(el)) elIds.set(el, elIds.size);
+    const key = `${elIds.get(el)}:${p.kind}`;
+    if (!occIds.has(key)) {
+      const b = el.getBoundingClientRect();
+      occIds.set(key, occluders.length);
+      occluders.push({el: elIds.get(el), name: nameOf(el), kind: p.kind, dash: p.dash, sw: p.sw,
+        text: p.kind === 'text' ? (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) : undefined,
+        role: roleOf(el), box: [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)],
+        area: r1((Math.max(0, Math.min(W, b.right) - Math.max(0, b.left)) * Math.max(0, Math.min(H, b.bottom) - Math.max(0, b.top))) / (W * H) * 100) / 100});
+    }
+    return occIds.get(key);
+  };
+  const XS = [0.25, 0.45, 0.65];
+  const YS = [0.36, 0.56, 0.74];
+
+  owners.forEach((o, ti) => {
+    const {el} = o;
+    const glyphs = []; // [x0,y0,x1,y1,char, samples[[x,y]]]
+    if (o.svg) {
+      let n = 0;
+      try { n = el.getNumberOfChars(); } catch (e) { n = 0; }
+      const m = el.getScreenCTM();
+      if (!m || !n) return;
+      let raw = el.textContent || '';
+      if (raw.length !== n) raw = raw.replace(/\s+/g, ' ');
+      if (raw.length !== n) raw = raw.trim();
+      const map = (x, y) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f];
+      for (let i = 0; i < Math.min(n, 300); i++) {
+        let b;
+        try { b = el.getExtentOfChar(i); } catch (e) { continue; }
+        const ch = n === raw.length ? raw[i] : '?';
+        if (b.width < 0.5 || /\s/.test(ch)) continue;
+        const cs = [map(b.x, b.y), map(b.x + b.width, b.y), map(b.x, b.y + b.height), map(b.x + b.width, b.y + b.height)];
+        const xs = cs.map((c) => c[0]);
+        const ys = cs.map((c) => c[1]);
+        const samples = [];
+        for (const fy of YS) for (const fx of XS) samples.push(map(b.x + fx * b.width, b.y + fy * b.height));
+        glyphs.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), ch, samples]);
+      }
+    } else {
+      const raw = o.node.textContent || '';
+      const rg = document.createRange();
+      for (let i = 0; i < Math.min(raw.length, 300); i++) {
+        const ch = raw[i];
+        if (/\s/.test(ch)) continue;
+        rg.setStart(o.node, i);
+        rg.setEnd(o.node, i + 1);
+        const b = rg.getBoundingClientRect();
+        if (b.width < 0.5 || b.height < 0.5) continue;
+        const samples = [];
+        for (const fy of YS) for (const fx of XS) samples.push([b.left + fx * b.width, b.top + fy * b.height]);
+        glyphs.push([b.left, b.top, b.right, b.bottom, ch, samples]);
+      }
+    }
+    if (!glyphs.length) return;
+    const box = [Math.min(...glyphs.map((g) => g[0])), Math.min(...glyphs.map((g) => g[1])),
+      Math.max(...glyphs.map((g) => g[2])), Math.max(...glyphs.map((g) => g[3]))];
+    if (box[2] < 0 || box[3] < 0 || box[0] > W || box[1] > H) return; // wholly off the frame: not on screen at all
+    const own = o.svg ? el : el;
+    const id = texts.length;
+    const offframe = [];
+    const clipped = [];
+    const over = new Map(); // occluder idx -> glyph indices (painted over the glyph)
+    const back = new Map(); // backing idx (-1: nothing) -> glyph indices (what the glyph sits on)
+    glyphs.forEach((g, gi) => {
+      if (g[0] < -2 || g[1] < -2 || g[2] > W + 2 || g[3] > H + 2) offframe.push(gi);
+      let missing = 0;
+      let inside = 0;
+      for (const [sx, sy] of g[5]) {
+        if (sx < 0 || sy < 0 || sx >= W || sy >= H) continue;
+        inside++;
+        const stack = document.elementsFromPoint(sx, sy);
+        const k = stack.findIndex((e) => e === own || own.contains(e));
+        if (k < 0) { missing++; continue; }
+        for (let j = 0; j < k; j++) {
+          const e = stack[j];
+          if (e.contains(own)) continue;
+          const p = paintOf(e, sx, sy);
+          if (p.a < 0.3) continue;
+          const oi = occOf(e, p);
+          if (!over.has(oi)) over.set(oi, new Set());
+          over.get(oi).add(gi);
+        }
+        // what the glyph is painted on: the first thing below it that paints (its own HTML box counts)
+        let bk = -1;
+        if (!o.svg) {
+          const p = paintOf(stack[k], sx, sy);
+          if (p.kind === 'box' && p.a >= 0.3) bk = occOf(stack[k], p);
+        }
+        for (let j = k + 1; bk < 0 && j < stack.length; j++) {
+          const e = stack[j];
+          if (own.contains(e)) continue;
+          const p = paintOf(e, sx, sy);
+          if (p.a < 0.3) continue;
+          bk = occOf(e, p);
+        }
+        if (!back.has(bk)) back.set(bk, new Map());
+        back.get(bk).set(gi, (back.get(bk).get(gi) ?? 0) + 1);
+      }
+      if (inside && missing >= Math.max(2, Math.ceil(inside / 3))) clipped.push(gi);
+    });
+    const chars = (ix) => ix.map((i) => glyphs[i][4]).join('');
+    let overflow;
+    if (!o.svg) {
+      // an ancestor (up to 3 levels) with hidden overflow whose content is wider/taller than its box
+      let a = el;
+      for (let d = 0; a && d < 4; d++, a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY) &&
+          (a.scrollWidth > a.clientWidth + 2 || a.scrollHeight > a.clientHeight + 2)) {
+          overflow = {ellipsis: cs.textOverflow === 'ellipsis', sw: a.scrollWidth, cw: a.clientWidth, sh: a.scrollHeight, ch: a.clientHeight};
+          break;
+        }
+      }
+    }
+    texts.push({id, text: o.text.slice(0, 160), role: roleOf(el), name: nameOf(el), svg: o.svg,
+      px: r1(parseFloat(o.cs.fontSize) * scaleOf(el)), opacity: Math.round(o.op * 100) / 100,
+      box: box.map(r1), n: glyphs.length, g: glyphs.map((q) => q[4]).join(''),
+      offframe: offframe.length ? chars(offframe) : undefined,
+      offframe_n: offframe.length || undefined,
+      clipped: clipped.length ? chars(clipped) : undefined,
+      clipped_n: clipped.length || undefined,
+      overflow});
+    for (const [oi, gs] of over) {
+      const ix = [...gs].sort((a, b) => a - b);
+      hits.push({text: id, by: oi, glyphs: ix.length, chars: chars(ix), first: ix[0], idx: ix});
+    }
+    for (const [bi, gs] of back) {
+      const ix = [...gs.keys()].sort((a, b) => a - b);
+      // strong: glyphs with >= 2 of their samples on it (one sample can graze a plate's edge)
+      const strong = ix.filter((i) => gs.get(i) >= 2);
+      backs.push({text: id, on: bi, glyphs: ix.length, chars: chars(ix), first: ix[0], idx: ix, strong});
+    }
+  });
+  style.remove();
+  return {texts, occluders, hits, backs};
+}
+
+/**
+ * Wrap a Remotion browser (openBrowser) so every page renderStill opens runs `pageGeometry` just before it closes.
+ * Returns a handle: set `want = true` before a renderStill, read `take()` after it.
+ */
+export function hookGeometry(browser, width, height) {
+  const state = {want: false, last: null, error: null};
+  const orig = browser.newPage.bind(browser);
+  browser.newPage = async (...args) => {
+    const page = await orig(...args);
+    const close = page.close.bind(page);
+    page.close = async (...cargs) => {
+      if (state.want) {
+        try {
+          state.last = await page.evaluate(pageGeometry, width, height);
+        } catch (e) {
+          state.error = String(e?.message ?? e).slice(0, 300);
+        }
+      }
+      return close(...cargs);
+    };
+    return page;
+  };
+  state.take = () => {
+    const out = {geometry: state.last, error: state.error};
+    state.last = null;
+    state.error = null;
+    return out;
+  };
+  return state;
+}

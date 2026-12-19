@@ -1,0 +1,277 @@
+"""Text geometry QC: what the renderer actually drew, read from the browser that drew it (free, deterministic).
+
+Pixel QC works on downscaled frames and cannot see a dotted flow line running through the first letter of a
+"SUSPENDED" stamp (it read "$USPENDED" on screen and no check fired). This check reads the renderer's own geometry
+instead: renderer/geometry_qc.mjs runs inside the Remotion page after each sampled frame is painted (driven by
+renderer/layout.mjs --geometry or renderer/stills.mjs --geometry) and records, for every visible text element, one
+box per glyph in frame pixels and the browser's own paint stack (document.elementsFromPoint) at sample points
+inside each glyph: what is painted OVER the glyph, what the glyph is painted ON, whether the glyph is hit at all
+(a parent clip-path / overflow hides it), and whether it leaves the frame. Z-order is the browser's, so a line
+under a stamp's opaque plate is fine and a line over its glyphs is not.
+
+Checks (one Finding per beat x check x text; `data["send_back_to"]` names the owning stage):
+
+- `text_off_frame` (major): glyphs past the frame edge (a hero figure zoomed until its "$" is cut);
+- `text_unsafe` (minor): text inside the frame but closer than SAFE_X / SAFE_Y px to an edge;
+- `text_clipped` (major): glyphs the browser does not hit at their own position: a parent clip or overflow cuts them;
+- `text_crossed` (major): a stroke or shape painted over glyphs, or a line running directly under glyphs with no
+  plate between (the "$USPENDED" line);
+- `text_overlap` (major): another text (a different string) painted over or under the glyphs;
+- `text_overhang` (major): the word sits on a plate (a stamp, a pill, a card) but some glyphs hang off it;
+- `text_truncated` (major) / `text_overflow` (minor): ellipsized text whose full string is in the beat's props, a
+  short title or label ending in an ellipsis ("Floor of the New York Stock…"), or an HTML box whose text overflows
+  its hidden-overflow box.
+
+The type-size floor is NOT repeated here: studio.editorial.layout_qc (T1) already measures every text's rendered
+px from the same render (renderer/layout.mjs), and run_geometry returns both sidecars from one pass.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import time
+from pathlib import Path
+
+from .cut_qc import Finding
+
+RENDERER = Path(__file__).resolve().parents[2] / "renderer"
+SAFE_X, SAFE_Y = 36, 20      # px at 1080p: brand chrome sits at 40+ px; nothing should sit nearer the edge
+VEIL_AREA = 0.25             # an occluder this big (share of frame) is a veil, a vignette or a backdrop, not a mark
+PLATE_AREA = 0.25            # a plate is smaller than this; a card filling the frame is the ground
+MIN_OPACITY = 0.3            # text fading in or out is not judged
+OWNER = {"text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
+         "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots"}
+# components whose state changes after the settled frame (builds, camera moves): sampled twice
+BUSY = {"spine_diagram", "macro_insert", "route_map", "comparison", "scale_chart", "unit_grid", "doc_quote",
+        "money_pipe", "timeline", "bar_chart", "line_chart", "map_pins", "portrait_roster", "name_wall", "running_ledger"}
+
+
+# ----------------------------------------------------------------------------------------------- sampling
+
+def sample_frames(plan: dict, *, early: float = 0.4) -> dict[int, str]:
+    """{frame: beat id}: every graphic beat's settled frame (layout_qc.settled_frame); busy components also at
+    `early` of the beat, when a build or a camera move is half done."""
+    from .layout_qc import probe_beats, settled_frame
+    out: dict[int, str] = {}
+    for b in probe_beats(plan):
+        out[settled_frame(b, plan["fps"])] = b["id"]
+        comp = (b.get("graphic") or {}).get("component")
+        if comp in BUSY and b["duration_frames"] >= 30:
+            out[b["start_frame"] + int(early * b["duration_frames"])] = b["id"]
+    return dict(sorted(out.items()))
+
+
+def run_geometry(plan_path: Path, out_dir: Path, *, public: Path | None = None, frames: list[int] | None = None,
+                 timeout: float = 1800) -> tuple[dict, dict, float]:
+    """One render pass (renderer/layout.mjs --geometry) over the sampled frames: returns the layout sidecar (for
+    layout_qc), the geometry sidecar (for geometry_findings) and the wall seconds it took."""
+    plan = json.loads(Path(plan_path).read_text())
+    frames = frames or list(sample_frames(plan))
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    lay, geo = out_dir / "layout_probe.json", out_dir / "geometry.json"
+    cmd = ["node", str(RENDERER / "layout.mjs"), str(Path(plan_path).resolve()), str(lay.resolve()),
+           "--frames", ",".join(map(str, frames)), "--geometry", str(geo.resolve())]
+    if public:
+        cmd += ["--public", str(Path(public).resolve())]
+    t0 = time.time()
+    subprocess.run(cmd, check=True, cwd=RENDERER, timeout=timeout, capture_output=True)
+    return json.loads(lay.read_text()), json.loads(geo.read_text()), time.time() - t0
+
+
+# ----------------------------------------------------------------------------------------------- findings
+
+def _strings(x) -> list[str]:
+    if isinstance(x, str):
+        return [x]
+    if isinstance(x, dict):
+        return [s for v in x.values() for s in _strings(v)]
+    if isinstance(x, list):
+        return [s for v in x for s in _strings(v)]
+    return []
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def _truncated(text: str, props: list[str]) -> str | None:
+    """The full string, if `text` is an ellipsized cut of a longer prop string."""
+    t = text.rstrip()
+    if not (t.endswith("…") or t.endswith("...")):
+        return None
+    stem = _norm(t.rstrip(".…").rstrip())
+    if len(stem) < 4:
+        return None
+    for p in props:
+        n = _norm(p)
+        if n.startswith(stem) and len(n) > len(stem) + 1 and not n.rstrip().endswith(("…", "...")):
+            return p
+    return None
+
+
+def _cut_label(text: str) -> bool:
+    """A short title or label (<= 6 words, not a quotation) ending in an ellipsis: a cut, not an authored pause."""
+    t = text.strip()
+    if not (t.endswith("…") or t.endswith("...")) or re.search(r"[\"“”‘’]", t[:2]):
+        return False
+    return len(t.rstrip(".…").split()) <= 6
+
+
+def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 1920, height: int = 1080,
+                   settled: bool = True) -> list[Finding]:
+    """Findings for one sampled frame of one beat. `geo` is one frame of the geometry sidecar. An unsettled frame
+    (mid-build) is not judged for edges and clips (an entrance slides in, a wipe reveals) and what it shows of
+    crossings and overlaps is minor."""
+    k = 1080 / float(height or 1080)
+    sx, sy = SAFE_X / k, SAFE_Y / k
+    t = round(frame / fps, 2)
+    bid = beat["id"]
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    where = f"{bid} ({comp})"
+    props = _strings((beat.get("graphic") or {}).get("props") or {})
+    occ = geo.get("occluders") or []
+    out: list[Finding] = []
+
+    def add(check, sev, text, detail, fix, **data):
+        if not settled:
+            if check in ("text_off_frame", "text_unsafe", "text_clipped", "text_overflow"):
+                return
+            sev, detail = "minor", detail + " (mid-build)"
+        out.append(Finding(check, t, f'{where}: "{text[:40]}" {detail}', fix, sev, bid,
+                           {"text": text[:80], "frame": frame, "send_back_to": OWNER[check], **data}))
+
+    for x in geo.get("texts") or []:
+        if x.get("opacity", 1) < MIN_OPACITY:
+            continue
+        cap = x["role"] == "caption"
+        text = x["text"]
+        x0, y0, x1, y1 = x["box"]
+        if x.get("offframe_n"):
+            add("text_off_frame", "major" if not cap else "minor", text,
+                f'runs off the frame edge ({x["offframe"][:12]} cut; box {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f})',
+                "fit the element inside the frame: lower the zoom / scale or the push-in end, shorten the text, or "
+                "let the component fit its text to the width", glyphs=x["offframe"])
+        elif not cap and (x0 < sx or y0 < sy or x1 > width - sx or y1 > height - sy):
+            add("text_unsafe", "minor", text, f"sits within {SAFE_X}px/{SAFE_Y}px of the frame edge "
+                f"(box {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f})", "keep text inside the safe area")
+        if x.get("clipped_n") and not cap and x["clipped_n"] < x.get("n", 0):  # all hidden: not yet revealed
+            add("text_clipped", "major", text, f'is cut by a clip or mask ({x["clipped"][:12]} not drawn)',
+                "the parent clips the text: widen the box / clip, or fit the text to it", glyphs=x["clipped"])
+        ov = x.get("overflow")
+        if ov and ov.get("cw", 0) < 0.95 * width and not cap:
+            add("text_truncated" if ov.get("ellipsis") else "text_overflow", "major" if ov.get("ellipsis") else "minor",
+                text, f'overflows its box ({ov["sw"]}x{ov["sh"]} in {ov["cw"]}x{ov["ch"]})',
+                "fit the text to its box (smaller size or shorter text) rather than letting the box cut it")
+        full = _truncated(text, props)
+        if full and not cap:
+            add("text_truncated", "major", text, f'is an ellipsized cut of "{full[:60]}"',
+                "show the whole line (fit it, or shorten the source text), never a cut-off sentence", full=full[:200])
+        elif not cap and _cut_label(text):
+            add("text_truncated", "major", text, "is a title or label cut off with an ellipsis",
+                "shorten it to a whole phrase upstream (never 'Floor of the New York Stock…')")
+        if cap:
+            continue  # caption collisions are layout_qc's T2
+        n = max(1, x.get("n", 1))
+        # painted OVER the glyphs
+        for h in geo.get("hits") or []:
+            if h["text"] != x["id"]:
+                continue
+            o = occ[h["by"]]
+            if o.get("area", 0) >= VEIL_AREA or o.get("role") == "caption":
+                continue
+            if o["kind"] == "text":
+                if _norm(o.get("text") or "") == _norm(text):
+                    continue  # an echo of itself: a shadow, a misregistered stamp print, a blur copy
+                add("text_overlap", "major", text, f'has "{(o.get("text") or "")[:30]}" drawn over {h["chars"][:12]}',
+                    "move the labels apart (or drop one): two texts must never overlap", by=o["name"], glyphs=h["chars"])
+            else:
+                what = f'a line ({o["name"]}, {o.get("sw") or "?"}px{" dotted" if o.get("dash") else ""})' \
+                    if o["kind"] == "stroke" else f'a shape ({o["name"]})'
+                add("text_crossed", "major", text, f'is crossed by {what} drawn over {h["chars"][:12]}',
+                    "draw the text above the line (z-order), route the line around the text, or give the text an "
+                    "opaque plate", by=o["name"], glyphs=h["chars"])
+        # painted ON: a plate, a line, another text
+        backs = [b for b in geo.get("backs") or [] if b["text"] == x["id"]]
+        plates = [b for b in backs if b["on"] >= 0 and occ[b["on"]]["kind"] in ("fill", "box", "media")
+                  and occ[b["on"]].get("area", 1) < PLATE_AREA]
+        plate = max(plates, key=lambda b: len(b.get("strong", b["idx"])), default=None)
+        if plate and len(plate.get("strong", plate["idx"])) >= 0.5 * n:
+            pel = occ[plate["on"]].get("el")
+            off = sorted({i for b in backs if b["on"] < 0 or occ[b["on"]].get("el") != pel
+                          for i in b.get("strong", b["idx"])})
+            if off:
+                g = x.get("g") or text.replace(" ", "")
+                chars = "".join(g[i] if i < len(g) else "?" for i in off)
+                add("text_overhang", "major", text, f'is not wholly on its plate ({occ[plate["on"]]["name"]}): '
+                    f'{chars[:12]} hang off its edge ({len(off)}/{n} glyphs)',
+                    "size the plate to the measured text (or fit the text to the plate); the plate must hold every "
+                    "glyph", plate=occ[plate["on"]]["name"], glyphs=chars)
+        else:
+            pel = None
+        for b in backs:
+            if b["on"] < 0:
+                continue
+            o = occ[b["on"]]
+            if o.get("area", 0) >= VEIL_AREA or o.get("el") == pel:
+                continue
+            if o["kind"] == "stroke" and b.get("strong"):
+                add("text_crossed", "major", text, f'has a line ({o["name"]}, {o.get("sw") or "?"}px'
+                    f'{" dotted" if o.get("dash") else ""}) running under {b["chars"][:12]} with no plate between',
+                    "route the line around the text or give the text an opaque plate", by=o["name"], glyphs=b["chars"])
+            elif o["kind"] == "text" and _norm(o.get("text") or "") != _norm(text) and b.get("strong"):
+                add("text_overlap", "major", text, f'is drawn over "{(o.get("text") or "")[:30]}" ({b["chars"][:12]})',
+                    "move the labels apart (or drop one): two texts must never overlap", by=o["name"], glyphs=b["chars"])
+    return out
+
+
+def geometry_findings(plan: dict, sidecar: dict) -> list[Finding]:
+    """Findings from a geometry sidecar ({"frames": {frame: geometry}}) against the plan's beats, one per beat x
+    check x text (the first frame it shows on)."""
+    from .layout_qc import settled_frame
+    fps = plan["fps"]
+    frames = {int(f): v for f, v in (sidecar.get("frames") or {}).items()}
+    beats = sorted(plan["beats"], key=lambda b: b["start_frame"])
+    settled = {settled_frame(b, fps) for b in beats}
+    seen: dict[tuple, Finding] = {}
+    for f in sorted(frames):
+        b = next((b for b in beats if b["start_frame"] <= f < b["start_frame"] + b["duration_frames"]), None)
+        if b is None:
+            continue
+        for x in frame_findings(b, frames[f], f, fps=fps, width=sidecar.get("width") or plan.get("width", 1920),
+                                height=sidecar.get("height") or plan.get("height", 1080), settled=f in settled):
+            key = (x.beat, x.check, x.data.get("text"), x.data.get("by"))
+            if key not in seen or (seen[key].severity == "minor" and x.severity == "major"):
+                seen[key] = x
+    out = list(seen.values())
+    if sidecar.get("errors"):
+        bad = sorted(int(f) for f in sidecar["errors"])
+        out.append(Finding("geometry_probe", round(bad[0] / fps, 2), f"the geometry probe failed on {len(bad)} "
+                           "frame(s)", "check renderer/geometry_qc.mjs on those frames", "minor",
+                           data={"frames": bad[:20], "send_back_to": None}))
+    return sorted(out, key=lambda x: (x.severity != "major", x.at))
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="text geometry QC on a render plan (renders sampled frames)")
+    ap.add_argument("plan", type=Path)
+    ap.add_argument("--public", type=Path)
+    ap.add_argument("--out", type=Path, default=Path("geometry_qc"))
+    ap.add_argument("--geometry-json", type=Path, help="an existing geometry sidecar (skip rendering)")
+    a = ap.parse_args(argv)
+    plan = json.loads(a.plan.read_text())
+    if a.geometry_json:
+        geo, secs = json.loads(a.geometry_json.read_text()), 0.0
+    else:
+        _, geo, secs = run_geometry(a.plan, a.out, public=a.public)
+    found = geometry_findings(plan, geo)
+    for f in found:
+        print(f"{f.severity:6} {f.at:8.2f}s {f.check:15} {f.detail}")
+    print(f"{len(found)} findings over {len(geo.get('frames') or {})} frames" + (f" in {secs:.0f}s" if secs else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
