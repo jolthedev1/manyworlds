@@ -132,7 +132,8 @@ def run(plan_path: Path, video: Path, *, words: Path | None = None, script: Path
         findings += sequence_findings(windows)
         meta["sequence_vision"] = {"model": model, "windows": len(windows),
                                    "spend_usd": round(llm_spent() - before, 5)}
-    findings = rank(findings)
+    from .plan_lint import fold_root_causes
+    findings = rank(fold_root_causes(findings))   # one finding per root cause; data['items'] keeps every beat
     report = {"meta": meta, "counts": dict(Counter(f.severity for f in findings)),
               "findings": [f.as_dict() for f in findings], "vision": reviews}
     (out / "qc_report.json").write_text(json.dumps(report, indent=1, default=str))

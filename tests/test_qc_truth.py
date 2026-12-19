@@ -2,7 +2,7 @@
 screen that no check flagged (tests/fixtures/qc_truth_salad_back.json; numbers, ids and labels only).
 
 The pixel verdicts (empty_graphic, blank_entry, blank_cut, graphic_fill, skinny_bars, darkspace) are re-run offline
-from the measurements the QC took on that film, so a threshold or rule change is scored against what the eye saw:
+from the measurements the QC took on that film (and chapter_tag_twice from the plan's stage and label props), so a threshold or rule change is scored against what the eye saw:
 precision (flagged beats that are real) and recall (real beats flagged). A check that cries wolf trains everyone to
 ignore it and spends the planner's repair rounds on nothing; this keeps both honest.
 
@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 FIX = Path(__file__).parent / "fixtures" / "qc_truth_salad_back.json"
-CHECKS = ("empty_graphic", "blank_entry", "blank_cut", "graphic_fill", "skinny_bars", "darkspace")
+CHECKS = ("empty_graphic", "blank_entry", "blank_cut", "graphic_fill", "skinny_bars", "darkspace", "chapter_tag_twice")
 # floors the pixel checks must hold on this film (the first recorded QC scored precision 0.00-0.57 on most of these)
 MIN_PRECISION = 0.9
 MIN_RECALL = 0.85
@@ -38,7 +38,7 @@ def offline_verdicts(fx: dict) -> dict[str, set[str]]:
     cuts: list = []
     for bid, e in M["entry"].items():
         for f in entry_findings(bid, [tuple(x) for x in e["series"]], e["settled"], e["t0"], hit=e["hit"],
-                                lead=e.get("lead", 0.0), cuts=cuts):
+                                lead=e.get("lead", 0.0), cuts=cuts, vs=e.get("vs")):
             found[f.check].add(bid)
     for f in cuts:
         found["blank_cut"].add(f.beat)
@@ -51,6 +51,9 @@ def offline_verdicts(fx: dict) -> dict[str, set[str]]:
             for f in darkspace_beat(bid, d["component"], d["move"], d["dur"], d["ink"], d["box"], d["t"], P)]
     for f in clear_big_figures(dark, M["layout"]):
         found[f.check].add(f.beat)
+    from studio.editorial.plan_lint import chapter_tag_twice
+    for f in chapter_tag_twice(fx["plan"]):
+        found[f.check].update(f.data["beats"])
     return found
 
 
@@ -143,3 +146,24 @@ if __name__ == "__main__":
     print(f"{'check':14} {'first QC: tp fp fn  prec  rec':32} {'now: tp fp fn  prec  rec'}")
     for c, (a, b, cc, p, r), (a2, b2, c2, p2, r2) in table(fx):
         print(f"{c:14} {a:9d} {b:2d} {cc:2d}  {p:4.2f} {r:4.2f}          {a2:3d} {b2:2d} {c2:2d}  {p2:4.2f} {r2:4.2f}")
+
+
+def test_cards_cut_in_before_they_are_drawn_are_caught_against_their_settled_frame():
+    """The ink-share ratio passed a small card on ruled paper (the paper's own lines read a quarter of the card) and
+    a route map whose frame and compass are up before the land draws; the cut-vs-settled measure catches them and
+    still passes a number fading up on its card (u068) and a bleed figure rising from the bottom edge (u061/u079)."""
+    fx = load()
+    now = offline_verdicts(fx)
+    paper_and_maps = {"u021", "u035", "u052", "u057", "u064", "u075", "u091", "u104", "u109", "u110", "u132",
+                      "u135", "u142"}
+    assert paper_and_maps <= now["blank_cut"]
+    assert {"u068", "u061", "u079", "u011", "u060", "u113"}.isdisjoint(now["blank_cut"])
+
+
+def test_two_chapter_labels_on_one_card_are_found_on_the_plan():
+    fx = load()
+    now = offline_verdicts(fx)["chapter_tag_twice"]
+    assert {"u015", "u057", "u075", "u132", "u106", "u068", "u098", "u135"} <= now
+    macro = {b for b, x in fx["beats"].items() if x["component"] == "macro_insert"}
+    assert macro and not (now & macro)   # macro_insert takes a kicker and draws none: the tag alone
+    assert "u155" not in now             # the closing run hides the tag

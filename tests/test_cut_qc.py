@@ -431,3 +431,72 @@ def test_empty_frame_needs_few_edges_and_little_strong_ink():
     blank = np.full((270, 480, 3), (200, 210, 215), np.uint8)
     blank[30:34, 40:200] = (150, 160, 165)                          # a faint rule, nothing else
     assert not is_empty_frame(*empty_measures(card)) and is_empty_frame(*empty_measures(blank))
+
+
+def _vs_frames(text_level=None, figure=False):
+    """A ruled paper card at 640x360: grey ground, ruled lines, and (settled) a block of type; the cut frame shows
+    the type at text_level grey (None: not yet drawn) and optionally a bleed figure rising from the bottom edge."""
+    import cv2
+
+    from studio.editorial.cut_qc import ink_mask
+
+    def card(level, fig):
+        g = np.full((360, 640), 205, np.uint8)
+        g[::120, :] = 170
+        g[1::120, :] = 170
+        if level is not None:
+            for k in range(6):
+                g[100:180, 110 + 72 * k:160 + 72 * k] = level
+        if fig:
+            g[230:360, 10:120] = 245
+        img = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
+        return ink_mask(img).astype(bool), g
+    return card(text_level, figure), card(40, False)
+
+
+def test_a_card_cut_in_on_its_ruled_ground_alone_is_blank_against_its_settled_frame():
+    from studio.editorial.cut_qc import blank_by_vs, blank_cut, cut_vs_settled
+    (m0, g0), (mS, gS) = _vs_frames(None)
+    vs = cut_vs_settled(m0, g0, mS, gS)
+    assert vs["missing"] >= 0.6 and vs["drawn"] < 0.2 and blank_by_vs(vs)
+    # the ink-share ratio alone passes it (the ruled lines are a large share of a small card's ink) ...
+    series = [(0.0, 0.3), (0.1, 0.9)]
+    assert blank_cut("u1", series, 1.0, 5.0) == []
+    # ... the comparison with the settled frame does not
+    (f,) = blank_cut("u1", series, 1.0, 5.0, vs)
+    assert f.check == "blank_cut" and f.data["vs"] == vs and not f.data["one_frame"]
+
+
+def test_a_card_whose_type_is_fading_up_or_a_figure_rising_is_not_a_blank_cut():
+    from studio.editorial.cut_qc import blank_by_vs, cut_vs_settled
+    (m0, g0), (mS, gS) = _vs_frames(120)            # the type at half its contrast on the cut frame
+    assert not blank_by_vs(cut_vs_settled(m0, g0, mS, gS))
+    (m0, g0), (mS, gS) = _vs_frames(None, figure=True)  # a bleed figure's top already up
+    vs = cut_vs_settled(m0, g0, mS, gS)
+    assert vs["cut_ink"] >= 0.033 and not blank_by_vs(vs)
+    (m0, g0), _ = _vs_frames(None)
+    assert cut_vs_settled(m0, g0, m0, g0)["missing"] == 0.0
+
+
+def test_a_sequence_pan_is_judged_at_the_length_the_renderer_draws():
+    from studio.editorial.cut_qc import transition_length
+    b = {"id": "b2", "transition_in": "hard_cut"}
+    plan = {"fps": 30, "sequences": [{"beats": ["b1", "b2"]}]}
+    assert transition_length(b, plan) == 14                       # the default pan
+    plan["sequences"][0]["pan_frames"] = 30
+    assert transition_length(b, plan) == 16                       # capped like the renderer
+    plan["sequences"][0]["pan_frames"] = 10
+    assert transition_length(b, plan) == 10
+
+
+def test_spoken_numbers_never_join_across_punctuation():
+    """salad_back u153: "nineteen seventy-two, one ..." read as 19 + 72 + 1 = 92, a figure nobody said."""
+    from studio.editorial.cut_qc import spoken_numbers
+
+    def said(text):
+        return [(n.value, n.year) for n in spoken_numbers([(w, i, i + 1) for i, w in enumerate(text.split())])]
+    assert said("in nineteen seventy-two, one bank failed") == [(1972.0, True), (1.0, False)]
+    assert said("forty, two of them") == [(40.0, False), (2.0, False)]
+    assert said("eight thousand and forty-three contracts") == [(8043.0, False)]
+    assert said("nineteen seventy-two") == [(1972.0, True)]
+    assert said("three million. Two buyers") == [(3e6, False), (2.0, False)]

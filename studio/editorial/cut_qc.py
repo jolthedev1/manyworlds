@@ -564,13 +564,19 @@ def spoken_numbers(words: list[tuple[str, float, float]]) -> list[SpokenNumber]:
     """Numbers in spelled-out narration: "twenty two billion dollars" -> 22e9 $, "eleven and a half
     billion" -> 11.5e9, "ninety seven percent" -> 97 %, "nineteen eighty one" -> 1981 (year),
     "two thousand eight" -> 2008 (year), "five point three billion" -> 5.3e9."""
-    toks = [(_norm(p), s, e) for w, s, e in words for p in w.split("-") if _norm(p)]
+    toks, stop = [], []   # stop[k]: punctuation follows token k ("nineteen seventy-two, one" is 1972 then 1, not 92)
+    for w, s, e in words:
+        parts = [p for p in w.split("-") if _norm(p)]
+        for q, p in enumerate(parts):
+            toks.append((_norm(p), s, e))
+            stop.append(bool(_PUNCT_END.search(p)) or (q == len(parts) - 1 and bool(_PUNCT_END.search(w))))
     num = lambda t: t in _UNITS or t in _TENS
-    out, i, n = [], 0, len(toks)
-    while i < n:
+    out, i, N = [], 0, len(toks)
+    while i < N:
         if not num(toks[i][0]):
             i += 1
             continue
+        n = next((q + 1 for q in range(i, N) if stop[q]), N)   # a number never runs across punctuation
         j = i
         total, cur, scale_seen, k = 0.0, 0.0, 1.0, i
         while j < n:
@@ -587,7 +593,7 @@ def spoken_numbers(words: list[tuple[str, float, float]]) -> list[SpokenNumber]:
                 cur += 0.5
                 j += 2
             elif t == "and" and j > i and toks[j - 1][0] in ("hundred", "thousand") and j + 1 < n and num(toks[j + 1][0]) \
-                    and not _bigger_ahead(toks, j + 1, _SCALES[toks[j - 1][0]]):
+                    and not _bigger_ahead(toks[:n], j + 1, _SCALES[toks[j - 1][0]]):
                 # "eight thousand and forty-three", "two hundred and seventy-three": one number, not 8,000 then 43
                 # ("three thousand and two thousand" stays two numbers)
                 pass
@@ -596,7 +602,7 @@ def spoken_numbers(words: list[tuple[str, float, float]]) -> list[SpokenNumber]:
             elif t in _SCALES:
                 total += (cur or 1) * _SCALES[t]
                 cur, scale_seen = 0.0, max(scale_seen, _SCALES[t])
-                ahead = [x for x, _, _ in toks[j + 1:j + 5]]
+                ahead = [x for x, _, _ in toks[j + 1:min(j + 5, n)]]
                 # "two thousand eight" continues; "eleven and a half billion. One piece" does not
                 if t != "thousand" and not any(x in _SCALES and _SCALES[x] < _SCALES[t] for x in ahead):
                     j += 1
@@ -627,6 +633,9 @@ def spoken_numbers(words: list[tuple[str, float, float]]) -> list[SpokenNumber]:
                                 " ".join(t for t, _, _ in toks[i:k])))
         i = max(k, i + 1)
     return out
+
+
+_PUNCT_END = re.compile(r"[,.;:!?\u2026\u2014\u2013)\]\"']$")
 
 
 # a digit run glued to a letter ("S4" a diagram state, "Q3" a chapter pill, "fit_s1" a focus) is a name, not a figure
@@ -1166,7 +1175,59 @@ BLANK_CUT_NEXT = 0.60    # filled to this share 0.1 s later: a one-frame blank (
 BLANK_CUT_MANY = 5       # this many in one film is a habit of a component, not one slow card
 
 
-def blank_cut(beat_id: str, series: list[tuple[float, float]], settled: float, t0: float) -> list[Finding]:
+# What the cut frame is missing against the settled card, pixel by pixel (caption box excluded). The ink-share ratio
+# above misses a card on a ground that is itself ink (ruled paper: its lines read 0.027 of the picture, a quarter of a
+# small settled card) and a route map whose frame and compass are up before the map draws (0.018 against 0.03):
+# salad_back u021/u035/u052/u057/u064/u075/u091/u104/u109/u110/u132/u135/u142. Measured instead: the settled card's
+# ink that is absent on the cut frame (missing), the new elements already drawn there (drawn), and the cut frame's own
+# picture ink (cut_ink: a bleed figure rising from the bottom edge, salad_back u061/u079, reads 0.06-0.13).
+VS_MISSING = 0.60   # this share of the settled card's ink is absent on the cut frame (true blank cuts 0.69-0.98;
+                    # a card whose first element is up, 0.03-0.54)
+VS_DRAWN = 0.20     # under this share of the new elements is drawn at >= 1/5 of its contrast (blank cuts <= 0.17)
+VS_CUT_INK = 0.033  # and the cut frame's picture ink is under this (paper ground and map frame alone, <= 0.028; a
+                    # number fading up on its paper card, salad_back u068, 0.037)
+VS_DIFF = 20        # grey levels: a settled pixel this far from the cut frame's is not drawn yet
+VS_DRAWN_AT = 0.2   # a new element showing this share of its settled contrast on the cut frame is "drawn"
+VS_BLOB_MIN = 150   # px (at 640 wide): smaller new elements are noise (grain, a glint)
+
+
+def cut_vs_settled(m0: np.ndarray, g0: np.ndarray, mS: np.ndarray, gS: np.ndarray) -> dict | None:
+    """Compare the cut frame (ink mask m0, grey g0) with the settled frame (mS, gS), both at 640 wide, over
+    picture_mask. Returns {missing, drawn, cut_ink} (shares) or None for a settled frame with no picture ink."""
+    import cv2
+    pm = picture_mask(*g0.shape[:2])
+    m0, mS = m0.astype(bool), mS.astype(bool)
+    S = mS & pm
+    if S.sum() < 0.004 * pm.sum():
+        return None
+    g0f, gSf = g0.astype(np.float32), gS.astype(np.float32)
+    bgS = float(np.median(gSf[pm & ~mS])) if (pm & ~mS).any() else float(np.median(gSf))
+    bg0 = float(np.median(g0f[pm & ~m0])) if (pm & ~m0).any() else float(np.median(g0f))
+    dS, d0 = gSf - bgS, g0f - bg0
+    new = S & (np.abs(gSf - g0f) > VS_DIFF)
+    missing = float((new & ~m0).sum() / S.sum())
+    shown = np.clip(d0 / np.where(np.abs(dS) < 1, 1, dS), 0, 1)
+    w = np.abs(dS)
+    n, lab = cv2.connectedComponents(cv2.dilate(new.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=4))
+    drawn = tot = 0
+    for i in range(1, n):
+        c = (lab == i) & S
+        a = int(c.sum())
+        if a < VS_BLOB_MIN:
+            continue
+        tot += a
+        if float((shown[c] * w[c]).sum() / max(1e-6, w[c].sum())) >= VS_DRAWN_AT:
+            drawn += a
+    return {"missing": round(missing, 3), "drawn": round(drawn / max(1, tot), 3),
+            "cut_ink": round(float((m0 & pm).sum() / pm.sum()), 4)}
+
+
+def blank_by_vs(vs: dict | None) -> bool:
+    return bool(vs) and vs["missing"] >= VS_MISSING and vs["drawn"] < VS_DRAWN and vs["cut_ink"] < VS_CUT_INK
+
+
+def blank_cut(beat_id: str, series: list[tuple[float, float]], settled: float, t0: float,
+              vs: dict | None = None) -> list[Finding]:
     """The cut lands on an empty frame: the card fills in within blank_entry's 0.5 s, so blank_entry passes it, but
     the cut shows bare ground before the content. Was: the Spotlight type cards of the salad-oil film each opened on
     an empty colour field (text faded up from opacity 0), and every photo prop on an empty stage (the photo faded
@@ -1178,7 +1239,13 @@ def blank_cut(beat_id: str, series: list[tuple[float, float]], settled: float, t
     first = series[0][1]
     nxt = next((v for dt, v in series[1:] if dt <= 0.12), None)
     if first >= BLANK_CUT_FIRST * settled:
-        return []
+        if not blank_by_vs(vs):
+            return []
+        return [Finding("blank_cut", round(t0, 2), f"{beat_id} cuts in before its card is drawn ({vs['missing']:.0%} "
+                        "of the settled picture is missing on the cut frame; only its ground or frame is up)",
+                        "draw the card's main element on the cut frame (arrive from >= 40% opacity, never from 0)",
+                        "minor", beat_id, {"first": round(first / settled, 3), "next": round((nxt or 0) / settled, 3),
+                                           "one_frame": False, "vs": vs})]
     flash = nxt is not None and nxt >= BLANK_CUT_NEXT * settled
     return [Finding("blank_cut", round(t0, 2), f"{beat_id} cuts in on a near-empty frame ({first / settled:.0%} of its "
                     f"settled content on the cut frame, {(nxt or 0) / settled:.0%} 0.1s later)",
@@ -1188,7 +1255,7 @@ def blank_cut(beat_id: str, series: list[tuple[float, float]], settled: float, t
 
 
 def entry_findings(beat_id: str, series, settled: float, t0: float, *, hit: bool = False, lead: float = 0.0,
-                   cuts: list | None = None) -> list[Finding]:
+                   cuts: list | None = None, vs: dict | None = None) -> list[Finding]:
     """blank_entry, or else blank_cut (appended to `cuts`, which blank_cut_summary folds): one finding per beat.
     lead: seconds of a designed dip or dissolve at the head of the beat (its first frames are black, or the shot
     before; salad_back u015/u090/u121/u140 open on a dip's black): the card's own entry starts after it."""
@@ -1197,7 +1264,7 @@ def entry_findings(beat_id: str, series, settled: float, t0: float, *, hit: bool
         t0 += lead
     slow = [] if hit else blank_entry(beat_id, series, settled, t0)
     if not slow and cuts is not None:
-        cuts += blank_cut(beat_id, series, settled, t0)
+        cuts += blank_cut(beat_id, series, settled, t0, vs)
     return slow
 
 
@@ -1296,6 +1363,10 @@ def flow_stats(a: np.ndarray, b: np.ndarray) -> tuple[float, float]:
 TRANSITION_FRAMES = {"hard_cut": 0, "crossfade": 12, "dip_to_black": 9, "whip": 10, "push": 22, "slide": 16, "iris": 18}
 
 
+PAN_FRAMES = 14      # a sequence pan's default length (renderer and planner, fe866af) ...
+MAX_PAN_FRAMES = 16  # ... and the renderer's cap on it (renderer/src/motion/world.ts MAX_PAN_FRAMES)
+
+
 def transition_length(beat: dict, plan: dict) -> int:
     """Frames at the head of `beat` taken by its way in (transition, carry flight or camera pan): designed
     motion that the jump checks must not read as a pop."""
@@ -1305,7 +1376,7 @@ def transition_length(beat: dict, plan: dict) -> int:
         n = max(n, ((plan.get("motion") or {}).get("carry_frames") or 20))
     for sq in plan.get("sequences") or []:
         if beat["id"] in (sq.get("beats") or [])[1:]:
-            n = max(n, sq.get("pan_frames") or 22)
+            n = max(n, min(sq.get("pan_frames") or PAN_FRAMES, MAX_PAN_FRAMES))  # the pan actually drawn
     n = carry.get("frames") or beat.get("transition_frames") or n
     return int(round(n * plan.get("fps", 30) / 30))
 
@@ -1478,6 +1549,10 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         for q in (0.5, 0.7, 0.9):
             want.setdefault(s + int(n * q), []).append(("settled", b["id"], q))
         want.setdefault(s + int(n * 0.8), []).append(("layout", b["id"], 0.8))
+        lead_f = transition_length(b, plan) if b.get("transition_in") in FADE_INS else 0
+        if lead_f < n:
+            want.setdefault(s + lead_f, []).append(("vs", b["id"], 0))
+            want.setdefault(s + int(n * 0.7), []).append(("vs", b["id"], 0.7))
 
     # captions: sample lower thirds inside caption windows
     caps = plan.get("captions") or []
@@ -1507,6 +1582,9 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         for job in want[idx]:
             if job[0] in ("entry", "settled"):
                 res.setdefault("ink", picture_ink(cv2.resize(img, (640, int(640 * H / W)))))
+            elif job[0] == "vs" and "vs" not in res:
+                sm = cv2.resize(img, (640, int(640 * H / W)), interpolation=cv2.INTER_AREA)
+                res["vs"] = (ink_mask(sm).astype(bool), cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY))
             elif job[0] == "layout":
                 lines = ocr_lines(img) if ocr else []
                 res["layout"] = (lines, layout_metrics(img, lines,
@@ -1534,9 +1612,14 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         lead = transition_length(b, plan) / fps if b.get("transition_in") in FADE_INS else 0.0
         if series and settled and b["graphic"].get("component") != "title_card":  # an end card may fade in
             med = float(np.median(settled))
+            lead_f = transition_length(b, plan) if b.get("transition_in") in FADE_INS else 0
+            a, z = (got.get(s + lead_f) or {}).get("vs"), (got.get(s + int(n * 0.7)) or {}).get("vs")
+            vs = cut_vs_settled(a[0], a[1], z[0], z[1]) if a is not None and z is not None else None
             measure["entry"][b["id"]] = {"t0": round(s / fps, 3), "series": [(round(dt, 3), round(v, 4)) for dt, v in series],
-                                         "settled": round(med, 4), "hit": is_hit_insert(b["graphic"]), "lead": round(lead, 3)}
-            out += entry_findings(b["id"], series, med, s / fps, hit=is_hit_insert(b["graphic"]), lead=lead, cuts=cuts)
+                                         "settled": round(med, 4), "hit": is_hit_insert(b["graphic"]), "lead": round(lead, 3),
+                                         "vs": vs}
+            out += entry_findings(b["id"], series, med, s / fps, hit=is_hit_insert(b["graphic"]), lead=lead, cuts=cuts,
+                                  vs=vs)
         lay = (got.get(s + int(n * 0.8)) or {}).get("layout")
         if lay:
             measure["layout"][b["id"]] = {"t": round((s + n * 0.8) / fps, 2),
@@ -1578,9 +1661,9 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         out += number_sync(npairs, fps, seen)
 
     if plan_lint:
-        from .plan_lint import lint
+        from .plan_lint import chapter_tag_twice, lint
         found, vstats = lint(plan, words, sidecars)
-        out += found
+        out += found + chapter_tag_twice(plan)   # a label fault, reported here only (the planner's lint loop re-plans)
         if stats is not None:
             stats["variety"] = vstats
     if pixels:
