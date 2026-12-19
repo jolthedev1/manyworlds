@@ -41,7 +41,7 @@ TWIN_MAIN = (-52.0, 165.0, 0.45)  # when a twin enters, the main scale moves lef
 TWIN = (482.0, 90.0, 0.8)       # ...and the twin stands beside it
 CORNERS = {"top_left": (380.0, 150.0), "top_right": (1480.0, 150.0), "bottom_left": (380.0, 840.0),
            "bottom_right": (1540.0, 840.0)}
-ROW_SPANS = (1800.0, 2100.0, 2400.0)  # wider rows `build` tries when the default leaves problems
+ROW_SPANS = (1800.0, 1950.0, 2100.0, 2250.0, 2400.0)  # wider rows `build` tries when the default leaves problems
 ROW_Y = 400.0                   # a pipeline's stations sit on this line, spread across the frame
 SIZE = {"brick": 1.35, "tag": 1.35, "card": 1.2, "plate": 1.1, "box": 1.4, "seat": 1.3, "chip": 1.3, "lock": 1.3,
         "latch": 1.25, "dial": 1.3, "key": 1.2, "seal": 1.0, "banknote": 1.0, "coin": 1.0, "doc": 1.0, "plane": 1.0,
@@ -326,6 +326,12 @@ def normalize(story: DiagramStory) -> DiagramStory:
                             st.changes[lid].setdefault(k, ch[k])
             continue
         parts.append(p)
+    # a stamp stays on what it is stamped on: that is what it says. A move that lifts it off its host is dropped
+    # (salad_back S7: SUSPENDED was moved off the Haupt brick to float beside the fund); a move onto another host is kept
+    stamped = {p.id: p.of for p in parts if p.kind == "stamp" and p.place == "on" and p.of}
+    for st in states:
+        for k in [k for k, mv in st.moves.items() if k in stamped and not (mv.place == "on" and mv.of)]:
+            del st.moves[k]
     out = story.model_copy(update={"parts": parts, "states": states})
     object.__setattr__(out, "_normal", True)
     return out
@@ -903,6 +909,8 @@ def _route(p: StoryPart, d: dict, els, meta, win, scales, group_of, lane: tuple[
         off = (lane[0] - (lane[1] - 1) / 2) * min(140.0, 0.7 * span)  # side-by-side lanes, within both ends
         # a stream of glyphs stops a glyph's width short of the part, so the last coin does not sit on its words
         m = 14 + (40 * d.get("size", 0.6) if d.get("style") == "glyphs" else 0)
+        if d.get("style", "pipe") == "pipe":  # the pipe's own half width: its side stays off a line-drawn icon (a seat)
+            m += (22 * d.get("width", 1.0) + 14) / 2
         if abs(dx) * (box[3] - box[1]) >= abs(dy) * (box[2] - box[0]):
             return [round(box[2] + m if dx > 0 else box[0] - m, 1), round(y + off, 1)]
         return [round(x + off, 1), round(under(r, box) + m if dy > 0 else box[1] - m, 1)]
@@ -1010,7 +1018,9 @@ def _world_box(rid: str, els: dict, meta: dict, shape: bool = False) -> Box:
     return (x + b[0], y + b[1], x + b[2], y + b[3])
 
 
-def _origin(rid: str, els: dict, depth: int = 0) -> tuple[float, float]:
+def _origin(rid: str, els: dict, depth: int = 0, states: list | None = None, upto: str | None = None) -> tuple[float, float]:
+    """A part's origin; with `states` and `upto`, where it stands in that state (a part a state moves by number:
+    salad_back's exchange went to the corner in S2, and the rescue fund riding on it went along)."""
     d = els[rid]
     on = d.get("on")
     if on and depth < 10:
@@ -1025,9 +1035,16 @@ def _origin(rid: str, els: dict, depth: int = 0) -> tuple[float, float]:
             else:
                 y = be["y"] + d.get("dy", 0)
             return tipx + d.get("dx", 0), y
-        x, y = _origin(ref, els, depth + 1)
+        x, y = _origin(ref, els, depth + 1, states, upto)
         return x + d.get("dx", 0), y + d.get("dy", 0)
-    return d.get("x", 960), d.get("y", 540)
+    x, y = d.get("x", 960), d.get("y", 540)
+    if states and upto:
+        names = [st["name"] for st in states]
+        for st in reversed(states[: names.index(upto) + 1] if upto in names else []):
+            ch = (st.get("set") or {}).get(rid)
+            if ch and ("x" in ch or "y" in ch):
+                return float(ch.get("x", x)), float(ch.get("y", y))
+    return x, y
 
 
 # ---------------------------------------------------------------- solving the layout
@@ -1070,6 +1087,9 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                 if a is None or b is None:
                     continue
                 n = seen[("through", i.a, i.b)] = seen.get(("through", i.a, i.b), 0) + 1
+                if _snap(b, a, i.state, tethers, cs, by, raw):
+                    moved.add(b["id"])  # it ran into an icon it connects to: its end is back at the icon's edge
+                    continue
                 bendable = b.get("via") or (isinstance(b.get("from"), list) and isinstance(b.get("to"), list))
                 if rigid.get(i.a, 10) < RIGID["row"] and a["id"] not in moved and (n <= 3 or not bendable):
                     k = 1.1 / (i.zoom * gscale(i.state, a["id"]))
@@ -1081,9 +1101,22 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                     k = 1.6 * (1 + 0.5 * max(0, n - 4)) / i.zoom
                     b["via"] = [round(via[0] - i.push[0] * k, 1), round(via[1] - i.push[1] * k, 1)]
                     moved.add(b["id"])
-            elif i.kind in ("collide", "own_path", "overlap", "tag"):
+            elif i.kind == "host":  # a stamp lifted off its host goes back onto it (what crowds it moves next round)
+                e = by.get(i.a)
+                if e is None or e["id"] in moved:
+                    continue
+                k = 1.0 / (i.zoom * gscale(i.state, e["id"]))
+                _move(e, i.push[0] * k, i.push[1] * k, raw, i.state)
+                moved.add(e["id"])
+            elif i.kind in ("collide", "own_path", "overlap", "tag", "line"):
                 a, b = by.get(i.a), by.get(i.b)
                 if a is None or b is None:
+                    continue
+                if i.kind == "collide" and b["kind"] in ("flow", "arrow") and b["id"] not in moved \
+                        and seen.get(("snap", i.a, i.b), 0) < 2 and _snap(b, a, i.state, tethers, cs, by, raw):
+                    # a line over the words of the part it leaves from (the doc's name grew): back to its edge port
+                    seen[("snap", i.a, i.b)] = seen.get(("snap", i.a, i.b), 0) + 1
+                    moved.add(b["id"])
                     continue
                 if i.kind == "own_path" or (a["kind"] in ("flow", "arrow") and rigid.get(i.b, 10) > RIGID["flow"]):
                     mover, sign = a, 1  # a flow's label slides off what it hits
@@ -1151,6 +1184,7 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
             _search(raw, by[mid], i.zoom * gscale(i.state, mid))
             seen = {k: v for k, v in seen.items() if mid not in k[:2]}
         _follow(raw, tethers)
+        _reattach(raw, tethers)
         try:
             cand = DiagramSpec.model_validate(raw)
         except Exception:  # noqa: BLE001 - a move broke a bound: stop with the best so far
@@ -1172,6 +1206,61 @@ def _rides(by: dict, a: str, b: str) -> bool:
     return False
 
 
+def _snap(fl: dict, part: dict, state: str, tethers: dict, cs: DiagramSpec, by: dict, raw: dict) -> bool:
+    """Put a flow's ends fastened to `part` back on the part's edge port (diagram_layout.port_pt): on the outline,
+    on the side facing the line's bend, below a doc's name. Salad_back S6: the solver grew the customers' seat and
+    the rescue fund's doc, and the pipe's ends, kept at their old offsets, ran into the seat and over 'RESCUE FUND'."""
+    from .schemas.diagram_layout import line_half, port_pt
+    fast = [t for t in tethers.get(fl["id"], []) if t[1] == part["id"]]
+    if not fast or fl.get("parent"):
+        return False
+    placed = layout(cs, state)
+    at = placed[part["id"]].at if part["id"] in placed else None
+    done = False
+    for t in fast:
+        other = fl.get("to") if t[0] == "from" else fl.get("from")
+        toward = fl.get("via") or (other if isinstance(other, list) else None)
+        if at is None or toward is None or not isinstance(fl.get(t[0]), list):
+            continue
+        lines = bool(str(part.get("text") or "").strip()) + bool(str(part.get("sub") or "").strip())
+        pad = line_half(cs.element(fl["id"])) if cs.element(fl["id"]) else 0.0
+        new = [round(v, 1) for v in port_pt(part.get("glyph"), part.get("size", 1.0), at, tuple(toward), lines, pad)]
+        if new != fl[t[0]]:
+            fl[t[0]] = new
+            t[2] = _origin(part["id"], by, 0, raw["states"], t[3])
+            done = True
+    return done
+
+
+def _reattach(raw: dict, tethers: dict) -> None:
+    """A flow's end that has drifted off the part it is fastened to (the part grew, rode away with what it is on, or
+    the end was pushed) goes back to the part's edge port. Salad_back S6: the rescue fund's pipe began inside the banks'
+    brick, under DEFERRED, while the fund sat above it; nothing measured it, as a line may start in a part."""
+    try:
+        cs = _compiled(DiagramSpec.model_validate(raw))
+    except Exception:  # noqa: BLE001
+        return
+    by = {e["id"]: e for e in raw["elements"]}
+    cache: dict[str, dict] = {}
+    for fid, ends in tethers.items():
+        fl = by.get(fid)
+        if fl is None or fl.get("parent"):
+            continue
+        for key, pid, _o, st in ends:
+            if pid not in by or not isinstance(fl.get(key), list) or by[pid]["kind"] != "token":
+                continue
+            if st not in cache:
+                cache[st] = layout(cs, st)
+            p = cache[st].get(pid)
+            if p is None or not p.shapes:
+                continue
+            b = p.shapes[0]
+            x, y = fl[key]
+            reach = 60.0 * by[pid].get("size", 1.0) + 30.0
+            if not (b[0] - reach <= x <= b[2] + reach and b[1] - reach <= y <= b[3] + reach):
+                _snap(fl, by[pid], st, {fid: [t for t in ends if t[0] == key]}, cs, by, raw)
+
+
 def _tethers(spec: DiagramSpec, raw: dict) -> dict[str, list]:
     """Which part each end of a flow is fastened to: a flow's ends are numbers (the placer routes them edge to edge),
     so when the solver moves a part its flows must move with it, or they dangle (salad_back S6: the rescue fund was
@@ -1186,11 +1275,15 @@ def _tethers(spec: DiagramSpec, raw: dict) -> dict[str, list]:
         for key, ref in (("from", e.from_), ("to", e.to)):
             if not isinstance(ref, list):
                 continue
-            parts = [(p.id, p.shapes + [p.box]) for p in placed.values()
-                     if p.kind in ("token", "container", "gauge", "counter", "label") and p.gscale == 1]
-            bid = end_part((ref[0], ref[1]), parts, 34.0)
+            # a part the line leaves from first (a pipe stops a margin and its half width off the icon), a word only
+            # when no part is there: a label above a pipe is not where the pipe goes (salad_back S2: '$37M LENT'
+            # pushed up, the pipe followed it off the row)
+            solid = [(p.id, p.shapes + [p.box]) for p in placed.values()
+                     if p.kind in ("token", "container", "gauge") and p.gscale == 1]
+            words = [(p.id, [p.box]) for p in placed.values() if p.kind in ("counter", "label") and p.gscale == 1]
+            bid = end_part((ref[0], ref[1]), solid, 60.0) or end_part((ref[0], ref[1]), words, 34.0)
             if bid is not None:
-                out.setdefault(e.id, []).append([key, bid, _origin(bid, by)])
+                out.setdefault(e.id, []).append([key, bid, _origin(bid, by, 0, raw["states"], st), st])
     return out
 
 
@@ -1203,10 +1296,10 @@ def _follow(raw: dict, tethers: dict[str, list]) -> None:
             continue
         shift = [0.0, 0.0]
         for t in ends:
-            key, pid, o0 = t
+            key, pid, o0, st = t
             if pid not in by or not isinstance(f.get(key), list):
                 continue
-            o = _origin(pid, by)
+            o = _origin(pid, by, 0, raw["states"], st)
             d = (o[0] - o0[0], o[1] - o0[1])
             if d == (0, 0):
                 continue

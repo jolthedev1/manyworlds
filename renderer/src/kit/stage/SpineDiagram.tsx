@@ -122,7 +122,7 @@ export const TXT = {
   counter: 96, counter_label: 32, counter_sub: 28, gauge_label: 30, gauge_value: 64,
   stamp_rect: 46, stamp_round: 34, stamp_round_long: 26, stamp_sub: 32,
   brick: 56, brick_sub: 24, tag: 54, tag_long: 30, tag_sub: 24, card: 28, card_sub: 32,
-  box: 62, box_long: 40, box_sub: 26, banknote: 28, chip: 22, latch: 32, gate: 38, plate: 28, doc: 30,
+  box: 62, box_long: 40, box_sub: 26, banknote: 28, chip: 22, latch: 32, gate: 38, plate: 28, doc: 32,
 } as const;
 /** Advance widths (1/1000 em) of printable ASCII in the vendored fonts: caps = DM Sans 700, display = Archivo Black,
  * serif = Playfair Display italic. Mirrored by studio/schemas/diagram_layout.py ADV (tests check both against the fonts):
@@ -165,6 +165,7 @@ export const glyphFitPx = (glyph: string, text: string, px: number, x: number, f
   return tw <= avail || tw <= 0 ? px : (px * avail) / tw;
 };
 /** A doc's second line (its sub) sits this far below its first. */
+export const DOC_Y = 40;
 export const DOC_SUB_DY = 38;
 /** A group drawn smaller than this drops its members' words (shapes stay): a miniature is compared by shape. */
 export const GROUP_TEXT_MIN = 0.75;
@@ -456,12 +457,16 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
           {spec.elements.filter((e) => e.kind !== 'group').map((e) => {
             const show = val(e.id, 'show');
             if (show <= 0.004 && !(e.kind === 'beam')) return null;
-            // a miniature drops its words; so does what an overlay on stage `covers` (a stamp on a brick)
-            const muted = groupS(e.parent) < GROUP_TEXT_MIN || spec.elements.some((o) => o.covers?.includes(e.id) && val(o.id, 'show') > 0.5);
+            // a miniature drops its words; so does what an overlay on stage `covers` (a stamp on a brick), except the
+            // name printed below a part: the stamp lies on the glyph, the actor keeps its name (salad_back: HAUPT)
+            const mini = groupS(e.parent) < GROUP_TEXT_MIN;
+            const muted = mini || spec.elements.some((o) => o.covers?.includes(e.id) && val(o.id, 'show') > 0.5);
             if (muted && (e.kind === 'label' || e.kind === 'counter' || e.kind === 'stamp')) return null;
+            const named = !mini && (e.kind === 'token' || e.kind === 'container');
+            const hush = (id: string, k: string) => (named && k === 'label' ? txt(id, k) : '');
             return (
               <g key={e.id} transform={groupT(e.parent)} opacity={e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1}>
-                <Element c={muted ? {...ctx, txt: () => '', muted: true} : ctx} e={e} />
+                <Element c={muted ? {...ctx, txt: hush, muted: true} : ctx} e={e} />
               </g>
             );
           })}
@@ -911,8 +916,9 @@ const GlyphShape: React.FC<{c: Ctx; e: El; ink: string; fill: string}> = ({c, e,
         <g>
           <path d="M-50 -140 L30 -140 L50 -120 L50 0 L-50 0 Z" fill={dark} stroke={ink} strokeWidth={5} />
           {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-34 ${-110 + i * 22} L34 ${-110 + i * 22}`} stroke={alpha(ink, 0.6)} strokeWidth={4} />)}
-          {text ? <text x={0} y={24} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontSize={TXT.doc} fill={ink}>{text}</text> : null}
-          {sub ? <text x={0} y={24 + DOC_SUB_DY} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontSize={TXT.doc} fill={ink}>{sub}</text> : null}
+          {/* a doc's name is a label: the house label face (caps), not a serif aside (salad_back: 'RESCUE FUND' read small) */}
+          {text ? <text x={0} y={DOC_Y} textAnchor="middle" fontFamily={C.font} fontWeight={700} letterSpacing="0.12em" fontSize={TXT.doc} fill={ink}>{text.toUpperCase()}</text> : null}
+          {sub ? <text x={0} y={DOC_Y + DOC_SUB_DY} textAnchor="middle" fontFamily={C.font} fontWeight={700} letterSpacing="0.12em" fontSize={TXT.doc} fill={ink}>{sub.toUpperCase()}</text> : null}
         </g>
       );
     default:
@@ -971,7 +977,53 @@ const refPt = (c: Ctx, r: Ref | undefined, e: El): Pt => {
   }
   const q = c.pos(ref);
   const t = c.byId[ref];
-  return t && (t.kind === 'token' || t.kind === 'container') ? {x: q.x, y: q.y - glyphH(t.glyph) * (t.size ?? 1) * (t.kind === 'container' ? 0 : 0.5)} : q;
+  if (!t || t.kind !== 'token') return q;
+  // a line meets an icon at its outline, on the side facing its bend (or its other end): never its middle
+  const other = e.from === r ? e.to : e.from;
+  let toward: Pt;
+  if (e.via) toward = {x: e.via[0], y: e.via[1]};
+  else if (Array.isArray(other)) toward = {x: other[0], y: other[1]};
+  else {
+    const oref = (other ?? '').split(':')[0];
+    toward = c.byId[oref] && !c.beams[oref] ? c.pos(oref) : {x: q.x, y: q.y + 1000};
+  }
+  return portPt(t.glyph, t.size ?? 1, q, toward, (c.txt(ref, 'text').trim() ? 1 : 0) + (c.txt(ref, 'sub').trim() ? 1 : 0), lineHalf(e));
+};
+
+/** An icon's own outline at size 1, origin at its bottom centre (mirrors studio/schemas/diagram_layout.py PORT_BOX). */
+export const PORT_BOX: Record<string, [number, number, number, number]> = {
+  brick: [-122, -128, 122, 0], seat: [-28, -76, 30, 0], card: [-100, -124, 100, 0], coin: [-21, -37, 21, 0],
+  chip: [-30, -56, 30, 0], seal: [-50, -100, 50, 0], lock: [-24, -56, 24, 0], tag: [-108, -116, 104, 0],
+  box: [-150, -186, 156, 0], banknote: [-96, -104, 96, 0], plane: [-40, -64, 40, 4], latch: [-96, -52, 15, 0],
+  dial: [-56, -108, 56, 4], key: [-15, -61, 15, 0], doc: [-50, -140, 50, 0],
+};
+export const PORT_M = 24;
+/** Half a flow's drawn width at rest (mirrors diagram_layout.line_half): its side stays off the icon too. */
+export const lineHalf = (e: El): number => {
+  const style = e.style ?? (e.kind === 'arrow' ? 'arrow' : 'pipe');
+  const w = e.width ?? 1;
+  if (style === 'pipe') return (22 * w + 14) / 2;
+  if (style === 'dots') return 4;
+  if (style === 'arrow') return Math.max(4 * w, e.glyph ? 13 : 0);
+  return 40 * (e.size ?? 0.56);
+};
+export const portPt = (glyph: string | undefined, size: number, o: Pt, toward: Pt, lines = 0, pad = 0): Pt => {
+  const g0 = PORT_BOX[glyph ?? ''] ?? [-20, -40, 20, 0];
+  // a doc's name is printed under it: a line leaves below its words, not through them
+  const g = glyph === 'doc' && lines ? [g0[0], g0[1], g0[2], DOC_Y + 8 + (lines - 1) * DOC_SUB_DY] : g0;
+  const cx = o.x + ((g[0] + g[2]) / 2) * size;
+  const cy = o.y + ((g[1] + g[3]) / 2) * size;
+  const hw = ((g[2] - g[0]) / 2) * size;
+  const hh = ((g[3] - g[1]) / 2) * size;
+  const dx = toward.x - cx;
+  const dy = toward.y - cy;
+  const n = Math.hypot(dx, dy);
+  if (n < 1e-6) return {x: cx, y: cy};
+  // below a doc's name: straight down from under it (its words are wider than the doc: a slant would graze them)
+  const m = PORT_M * size + pad;
+  if (glyph === 'doc' && lines && toward.y > cy + hh) return {x: cx, y: cy + hh + m};
+  const t = Math.min(dx ? hw / Math.abs(dx) : 1e18, dy ? hh / Math.abs(dy) : 1e18);
+  return {x: cx + dx * t + (m * dx) / n, y: cy + dy * t + (m * dy) / n};
 };
 
 const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {

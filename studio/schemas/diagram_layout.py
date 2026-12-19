@@ -27,11 +27,15 @@ TXT = {
     "counter": 96, "counter_label": 32, "counter_sub": 28, "gauge_label": 30, "gauge_value": 64,
     "stamp_rect": 46, "stamp_round": 34, "stamp_round_long": 26, "stamp_sub": 32,
     "brick": 56, "brick_sub": 24, "tag": 54, "tag_long": 30, "tag_sub": 24, "card": 28, "card_sub": 32,
-    "box": 62, "box_long": 40, "box_sub": 26, "banknote": 28, "chip": 22, "latch": 32, "gate": 38, "plate": 28, "doc": 30,
+    "box": 62, "box_long": 40, "box_sub": 26, "banknote": 28, "chip": 22, "latch": 32, "gate": 38, "plate": 28, "doc": 32,
 }
 GROUP_TEXT_MIN = 0.75
+DOC_Y = 40            # a doc's name: its baseline this far below the doc, in the house label face (caps)
 DOC_SUB_DY = 38       # a doc's second line (its sub) sits this far below its first (mirrors SpineDiagram.tsx)
 MIN_TEXT_PX = 32       # any word, as rendered at 1080p
+MIN_TEXT_H = 22.0      # and its letters at least this tall on screen (cap height; x-height for lower case)
+CAP_H = {"caps": 0.70, "display": 0.72, "serif": 0.708}   # cap height (em) of the vendored faces
+X_H = {"caps": 0.70, "display": 0.54, "serif": 0.514}     # x-height (em); caps are drawn upper-cased
 MIN_KEY_PX = 64        # a key number: a money figure or a percentage
 FILL_MIN = 0.60        # the wide view: the subject's box over the safe area
 MAX_NEW_TEXT = 4       # worded elements that appear (or change words) in one state
@@ -102,6 +106,7 @@ class Word:
     box: Box | None = None   # world (after groups)
     backed: bool = False     # drawn on its own opaque shape (only what is drawn above it can hide it)
     spill: bool = False      # meant to sit on its own shape but wider than it: it runs off the glyph
+    font: str = "caps"
 
 
 @dataclass
@@ -120,6 +125,7 @@ class Placed:
     lines: list[tuple[list[tuple[float, float]], float]] = field(default_factory=list)  # (points, half width), world
     covers: list[str] = field(default_factory=list)
     covered: bool = False     # an overlay that `covers` it is on stage: its words are hidden
+    hushed: bool = False      # covered, but its name below it stays (only its on-glyph words are hidden)
     at: tuple[float, float] | None = None  # a token's origin (bottom centre), world
 
 
@@ -142,6 +148,17 @@ def text_w(text: str, px: float, font: str = "caps", track: float | None = None)
     return px * sum((adv[ord(c) - 32] if 32 <= ord(c) < 127 else 800) / 1000 + tr for c in t)
 
 
+def text_height(text: str, px: float, font: str = "caps") -> float:
+    """How tall a word's letters stand: cap height when it is all capitals (or set in caps), else x-height."""
+    lower = font != "caps" and text != text.upper()
+    return px * (X_H if lower else CAP_H).get(font, 0.7)
+
+
+def min_text_px(text: str, font: str = "caps") -> float:
+    """The smallest size a (non-key) word may render at, 1080p: MIN_TEXT_PX, and letters MIN_TEXT_H tall."""
+    return max(float(MIN_TEXT_PX), MIN_TEXT_H / max(text_height(text, 1.0, font), 0.3))
+
+
 def text_box(x: float, y: float, text: str, px: float, font: str = "caps", anchor: str = "middle", track: float | None = None) -> Box:
     """A word's box from its baseline: caps have no descenders; serif and display may."""
     w = text_w(text, px, font, track)
@@ -151,6 +168,38 @@ def text_box(x: float, y: float, text: str, px: float, font: str = "caps", ancho
 
 GLYPH_H = {"brick": 128, "seat": 72, "card": 124, "coin": 32, "chip": 52, "seal": 100, "lock": 46, "tag": 116, "box": 142,
            "banknote": 104, "plane": 60, "latch": 50, "dial": 104, "gate": 92, "plate": 54, "key": 60, "doc": 140}
+
+
+PORT_BOX = {**GLYPH_BOX, "doc": (-50, -140, 50, 0)}   # an icon's own outline (a doc's name below it is not)
+PORT_M = 24.0          # a line ends this far outside an icon's outline (mirrors SpineDiagram.tsx)
+
+
+def line_half(e) -> float:
+    """Half a flow's drawn width at rest (world): what must clear an icon besides the line's middle."""
+    style = e.style or ("arrow" if e.kind == "arrow" else "pipe")
+    w = e.width if e.width is not None else 1.0
+    return {"pipe": (22 * w + 14) / 2, "dots": 4.0, "arrow": max(4 * w, 13.0 if e.glyph else 0.0)}.get(style, 40 * (e.size or 0.56))
+
+
+def port_pt(glyph: str | None, size: float, origin: tuple[float, float], toward: tuple[float, float],
+            lines: int = 0, pad: float = 0.0) -> tuple[float, float]:
+    """Where a line meets an icon it connects to: on the icon's outline, on the side that faces `toward` (its bend,
+    or its other end), PORT_M outside it, never at the glyph's middle (salad_back S6, ep02 S4: lines ran into the seat
+    and across it). Mirrors portPt in SpineDiagram.tsx."""
+    g = PORT_BOX.get(glyph or "", (-20, -40, 20, 0))
+    if glyph == "doc" and lines:  # a doc's name is printed under it: a line leaves below its words, not through them
+        g = (g[0], g[1], g[2], DOC_Y + 8 + (lines - 1) * DOC_SUB_DY)
+    cx, cy = origin[0] + (g[0] + g[2]) / 2 * size, origin[1] + (g[1] + g[3]) / 2 * size
+    hw, hh = (g[2] - g[0]) / 2 * size, (g[3] - g[1]) / 2 * size
+    dx, dy = toward[0] - cx, toward[1] - cy
+    n = math.hypot(dx, dy)
+    if n < 1e-6:
+        return (cx, cy)
+    m = PORT_M * size + pad  # the margin, and the line's own half width: its side stays off the icon
+    if glyph == "doc" and lines and toward[1] > cy + hh:  # below a doc's name: straight down from under it (its words
+        return (cx, cy + hh + m)                             # are wider than the doc: a slant would graze them)
+    t = min(hw / abs(dx) if dx else 1e18, hh / abs(dy) if dy else 1e18)
+    return (cx + dx * t + m * dx / n, cy + dy * t + m * dy / n)
 
 
 def _glyph_words(glyph: str | None, text: str, sub: str) -> list[tuple[str, str, float, float, float, str, bool, float | None]]:
@@ -168,7 +217,7 @@ def _glyph_words(glyph: str | None, text: str, sub: str) -> list[tuple[str, str,
         "latch": [("text", text, T["latch"], -59, -14, "serif", True, None)],
         "gate": [("text", text.upper(), T["gate"], 0, -32, "display", True, 0.04)],
         "plate": [("text", text, T["plate"], 0, -17, "caps", True, 0.08)],
-        "doc": [("text", text, T["doc"], 0, 24, "serif", False, None), ("sub", sub, T["doc"], 0, 24 + DOC_SUB_DY, "serif", False, None)],
+        "doc": [("text", text, T["doc"], 0, DOC_Y, "caps", False, None), ("sub", sub, T["doc"], 0, DOC_Y + DOC_SUB_DY, "caps", False, None)],
     }
     return [w for w in table.get(glyph or "", []) if w[1]]
 
@@ -221,7 +270,7 @@ def _quad(a, v, b, n: int = 24) -> list[tuple[float, float]]:
             for u in (i / n for i in range(n + 1))]
 
 
-def layout(spec, state: str, vals: dict | None = None, probe_tags: bool = False) -> dict[str, Placed]:
+def layout(spec, state: str, vals: dict | None = None, probe_tags: bool | dict = False) -> dict[str, Placed]:
     """Every element on stage in `state`, at rest: its words (with boxes), solid shapes and lines, in world coordinates
     (the renderer's pos() and drawing, at rest). `vals` replaces the state's resolved table (a moment inside a change:
     `moment_table`). `probe_tags`: a bare actor (a token with no label and no text) gets the name a spotlight would
@@ -295,7 +344,18 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool = False)
                 return (b["tipR"][0] + be.pan_width + 8, b["tipR"][1] + be.hang - 14 + b["dropR"])
             return b["tipL"] if anchor == "left_chain" else b["tipR"] if anchor == "right_chain" else b["pivot"]
         q, t = pos(ref), by[ref]
-        return (q[0], q[1] - GLYPH_H.get(t.glyph or "", 60) * t.size * 0.5) if t.kind == "token" else q
+        if t.kind != "token":
+            return q
+        other = e.to if e.from_ == r else e.from_
+        if e.via:
+            toward = (e.via[0], e.via[1])
+        elif isinstance(other, list):
+            toward = (other[0], other[1])
+        else:
+            oref = (other or "").partition(":")[0]
+            toward = pos(oref) if oref in by and oref not in beams else (q[0], q[1] + 1000)
+        vt = vals[ref]
+        return port_pt(t.glyph, t.size, q, toward, bool(str(vt["text"]).strip()) + bool(str(vt["sub"]).strip()), line_half(e))
 
     def group_chain(gid: str | None, depth: int = 0) -> list[tuple[float, float, float]]:
         if not gid or depth > 6:
@@ -330,7 +390,7 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool = False)
                 b = text_box(x, y, t, px, font, anchor, track)
                 if rot is not None:  # drawn turned about (rot[1], rot[2]): its box is the turned box's bounds
                     b = _rot_box(b, *rot)
-                words.append(Word(role, t, px, bool(KEY.search(t)) if key is None else key, b, backed))
+                words.append(Word(role, t, px, bool(KEY.search(t)) if key is None else key, b, backed, font=font))
                 extent.append(b)
 
         if e.kind == "beam":
@@ -371,7 +431,7 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool = False)
             f = e.font_size or TXT["token_label"]
             word("label", label, f * s, x, y + (44 + 0.4 * f) * s, key=False)
             if probe_tags and tag_slot(e) and not label.strip() and not text.strip():
-                word("tag", tag_name(e.id), max(f * s, TAG_PX), x, y + (44 + 0.4 * f) * s + max(0.0, TAG_PX - f * s) * 0.74, key=False)
+                word("tag", probe_tags.get(e.id, tag_name(e.id)) if isinstance(probe_tags, dict) else tag_name(e.id), max(f * s, TAG_PX), x, y + (44 + 0.4 * f) * s + max(0.0, TAG_PX - f * s) * 0.74, key=False)
             if num(e.id, "fall") > 0.02:
                 content = False
         elif e.kind == "container":
@@ -483,11 +543,56 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool = False)
                 o = p.at
                 if any(t[0] <= o[0] <= t[2] and t[1] <= o[1] <= t[3] for t in tanks):
                     p.words = [w for w in p.words if w.role != "tag"]
-    for p in out.values():  # an overlay on stage hides the words of what it covers
-        for c in p.covers:
-            if c in out:
-                out[c].covered = True
+    for p in out.values():  # an overlay on stage hides the words of what it covers, but a part keeps its name below
+        for c in p.covers:  # it (the stamp lies on the glyph: salad_back's HAUPT lost its name under SUSPENDED)
+            if c in out and not out[c].covered:
+                q = out[c]
+                q.covered = True
+                if q.kind in ("token", "container") and not q.muted:
+                    names = [w for w in q.words if w.role == "label"]
+                    if names:
+                        q.words, q.covered = names, False
+                        q.hushed = True
     return out
+
+
+def spotlight_tag_fits(spec, state: str, eid: str, text: str | None = None) -> bool:
+    """Whether a spotlight may print a name tag for `eid` in `state` (the planner's spine spotlight, props.tags): the
+    renderer prints it only for a bare token with a label slot (tag_slot: not a self-evident glyph, not a pan load,
+    not inside a tank), at >= TAG_PX, in the slot under the glyph; here it must also clear every other part's words,
+    shapes and lines by MIN_GAP_PX on the state's resting camera. `spec` is a DiagramSpec or its dict; `text` the
+    tag's words (default: the id, upper-cased). When it does not fit, light the actor without a tag."""
+    from .diagram import DiagramSpec
+    if isinstance(spec, dict):
+        spec = DiagramSpec.model_validate(spec)
+    spec = _compiled(spec)
+    st = next((x for x in spec.states if x.name == state), None)
+    e = spec.element(eid)
+    if st is None or e is None or not tag_slot(e):
+        return False
+    words = (text or tag_name(eid)).upper()[:18]
+    placed = layout(spec, state, probe_tags={eid: words})
+    me = placed.get(eid)
+    tag = next((w for w in (me.words if me else []) if w.role == "tag"), None)
+    if tag is None:
+        return False  # it has its own name already, or sits in a tank: nothing is printed
+    _, f = camera_of(spec, st)
+    z = f[2]
+    wbox = to_screen(tag.box, f)
+    if wbox[0] < DRAW[0] or wbox[2] > DRAW[2] or wbox[1] < DRAW[1] or wbox[3] > DRAW[3]:
+        return False
+    for b in placed.values():
+        if b.id == eid or b.faint or eid in b.covers:
+            continue
+        if any(_gap_box(wbox, to_screen(ow.box, f)) < MIN_GAP_PX for ow in (b.words if not b.covered and not b.muted else [])
+               if ow.role != "tag"):
+            return False
+        if any(_gap_box(wbox, to_screen(sh, f)) < MIN_GAP_PX for sh in b.shapes):
+            return False
+        for pts, half in b.lines:
+            if _gap_line(wbox, [to_screen((x, y, x, y), f)[:2] for x, y in pts], half * z) < MIN_GAP_PX:
+                return False
+    return True
 
 
 # ---------------------------------------------------------------- the camera
@@ -670,12 +775,12 @@ def layout_issues(spec) -> list[Issue]:
                 continue  # not in the picture
             for w in p.words:
                 px = w.px * p.gscale * z
-                need = MIN_KEY_PX if w.key else MIN_TEXT_PX
+                need = MIN_KEY_PX if w.key else min_text_px(w.text, w.font)
                 if px < need - 0.5:
                     ratio = need / max(px, 1)
                     if p.id not in small or ratio > small[p.id].ratio:
                         small[p.id] = Issue("small", s.name, p.id, ratio=ratio, zoom=z, msg=(
-                            f"{s.name} {p.id}: '{w.text}' renders {px:.0f}px (min {need}{' for a key number' if w.key else ''}); "
+                            f"{s.name} {p.id}: '{w.text}' renders {px:.0f}px (min {need:.0f}{' for a key number' if w.key else f', letters {MIN_TEXT_H:.0f}px tall'}); "
                             f"{_fix(spec.element(p.id), ratio)}"))
             for w in p.words:
                 if w.spill and (p.id, w.text) not in spilled:
@@ -700,7 +805,7 @@ def layout_issues(spec) -> list[Issue]:
                     ci = composition_issue(s.name, composition(placed, f), z)
                     if ci is not None:
                         errs.append(ci)
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + entrance_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + entrance_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -769,8 +874,8 @@ def collision_issues(spec) -> list[Issue]:
                                         msg=f"{s.name} {a.id}: '{w.text}' sits on its own path; "
                                             "move the label off it (dx, dy on a flow move its label)"))
                         continue
-                    if a.id in b.covers or b.id in a.covers:
-                        continue
+                    if (a.id in b.covers or b.id in a.covers) and not (a.hushed and a.id in b.covers):
+                        continue  # an overlay and what it lies on (but a covered part's name must clear the stamp)
                     if w.backed and b.order < a.order:
                         continue  # behind the opaque shape the word is drawn on
                     hit: tuple[str, Box] | None = None
@@ -987,6 +1092,26 @@ def _ends(pts: list[tuple[float, float]]) -> list[tuple[float, float]]:
     return [pts[0], pts[-1]]
 
 
+OPEN_GLYPHS = {"seat", "plane", "key"}   # drawn in strokes only: a line under them shows through
+PORT_PX = 18.0         # a line that connects to an icon may lie on it for this far (screen) from its end
+
+
+def _trim(pts: list[tuple[float, float]], head: bool, length: float) -> list[tuple[float, float]]:
+    """A polyline with `length` (along it) cut off its first point's end (head) or its last."""
+    seq = list(pts if head else reversed(pts))
+    left = length
+    while len(seq) >= 2:
+        (x0, y0), (x1, y1) = seq[0], seq[1]
+        d = math.hypot(x1 - x0, y1 - y0)
+        if d > left:
+            t = left / d
+            seq[0] = (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)
+            break
+        left -= d
+        seq.pop(0)
+    return seq if head else list(reversed(seq))
+
+
 def _inside(pt: tuple[float, float], b: Box, pad: float) -> bool:
     return b[0] - pad <= pt[0] <= b[2] + pad and b[1] - pad <= pt[1] <= b[3] + pad
 
@@ -1074,14 +1199,28 @@ def shape_issues(spec) -> list[Issue]:
                 for s in solids:
                     for sh in s.shapes:
                         b = scr(sh)
-                        if any(_inside(e, b, 2) for e in ends):
-                            continue  # it ends in this part: it connects to it
                         inner = (b[0] + THROUGH_PX, b[1] + THROUGH_PX, b[2] - THROUGH_PX, b[3] - THROUGH_PX)
-                        if inner[2] > inner[0] and inner[3] > inner[1] and _gap_line(inner, spts, 0) <= 0:
+                        if not (inner[2] > inner[0] and inner[3] > inner[1]):
+                            continue
+                        at = [k for k, e in enumerate(ends) if _inside(e, b, 2)]
+                        if at and s.kind != "token":
+                            continue  # it ends in this part (a pipe into a tank's mouth): it connects to it
+                        # a line that connects to an icon leaves from (or arrives at) its edge port: only its last
+                        # PORT_PX may lie on the glyph (salad_back S6: the fund's pipe ran into the seat and across it)
+                        path = spts
+                        for k in at:  # tucked under a filled icon's edge is hidden: it may run to that edge, PORT_PX on;
+                            # an open (line-drawn) icon hides nothing: the line must stop at its outline
+                            depth = min(ends[k][0] - b[0], b[2] - ends[k][0], ends[k][1] - b[1], b[3] - ends[k][1])
+                            path = _trim(path, k == 0, 0.0 if glyph.get(s.id) in OPEN_GLYPHS else max(0.0, depth) + PORT_PX)
+                        open_hit = bool(at) and glyph.get(s.id) in OPEN_GLYPHS and _gap_line(b, spts, half * z) < 0
+                        if open_hit or (len(path) >= 2 and _gap_line(inner, path, 0) <= 0):
+                            msg = (f"{st.name} {fl.id}: the line runs through {s.id}, which it does not connect; move "
+                                   f"{s.id} off its path or route the flow around it") if not at else (
+                                f"{st.name} {fl.id}: the line runs into {s.id}'s icon and across it; a line leaves from "
+                                f"(and arrives at) the edge of the part that faces the other end, not its glyph")
                             found.setdefault(("through", fl.id, s.id), Issue(
-                                "through", st.name, s.id, fl.id, zoom=z, push=_push(b, _near_line(b, spts, half * z)), msg=(
-                                    f"{st.name} {fl.id}: the line runs through {s.id}, which it does not connect; move "
-                                    f"{s.id} off its path or route the flow around it")))
+                                "through", st.name, s.id, fl.id, zoom=z, push=_push(b, _near_line(b, path, half * z)),
+                                msg=msg))
                             break
         for p in placed.values():  # words under the burned-in caption, or on the chapter tag
             if p.faint or p.covered or p.crop_ok:
@@ -1203,6 +1342,87 @@ def _frame_of(spec, eid: str) -> str | None:
         e = spec.element(e.parent)
         seen += 1
     return e.id if e is not None and e.kind == "group" else None
+
+
+LINE_GAP = 3.0          # two actors' names on one baseline need this many cap heights between them (salad_back S1:
+#                         HAUPT and EXCHANGE, 2.0 cap heights apart, still read as one name)
+
+
+def _centre(b: Box) -> tuple[float, float]:
+    return (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+
+
+def _name_words(p: Placed, glyph: str | None) -> list[Word]:
+    """The words that name an actor: a part's label, or a doc's own name printed under it."""
+    if p.kind not in SOLID or p.faint or p.muted or p.covered:
+        return []
+    return [w for w in p.words if w.role == "label" or (glyph == "doc" and w.role in ("text", "sub"))]
+
+
+def attachment_issues(spec) -> list[Issue]:
+    """Hard rules on what belongs together:
+    - `host`: a stamp stays on what it is stamped on (its `on`, else the part under its middle when it lands): its
+      middle must lie inside that part's shape in every state they share. A stamp lifted off its host says nothing
+      (salad_back S7: SUSPENDED floated between HAUPT and DEFERRED). Move the host, or the parts around it, or make
+      the stamp smaller; never the stamp alone.
+    - `line`: the names of two different actors must not read as one line of text: on one baseline they keep
+      LINE_GAP cap heights apart (salad_back S1: 'HAUPT EXCHANGE')."""
+    spec = _compiled(spec)
+    found: dict[tuple, Issue] = {}
+    glyph = {e.id: e.glyph for e in spec.elements}
+    hosts: dict[str, str] = {}
+    for e in spec.elements:
+        if e.kind == "stamp" and e.on and ":" not in e.on:
+            hosts[e.id] = e.on
+    for st in spec.states:
+        name, f = camera_of(spec, st)
+        z = f[2]
+        scr = lambda b: to_screen(b, f)  # noqa: E731
+        placed = layout(spec, st.name)
+        for p in placed.values():
+            if p.kind != "stamp" or p.faint or not p.shapes:
+                continue
+            c = _centre(_union(p.shapes))
+            if p.id not in hosts:  # the part under its middle where it first lands is its host
+                under = [q for q in placed.values() if q.id != p.id and _solid(q) and q.kind != "stamp"
+                         and any(_inside(c, sh, 0) for sh in q.shapes)]
+                area = lambda q: (_union(q.shapes)[2] - _union(q.shapes)[0]) * (_union(q.shapes)[3] - _union(q.shapes)[1])  # noqa: E731
+                hosts[p.id] = min(under, key=area).id if under else ""  # the smallest: the brick, not the tank behind it
+                continue
+            host = placed.get(hosts[p.id])
+            if not hosts[p.id] or host is None or not host.shapes or host.faint:
+                continue
+            hb = _union(host.shapes)
+            if not _inside(c, hb, 0):
+                tgt = _centre(hb)
+                sc, st_ = scr((c[0], c[1], c[0], c[1])), scr((tgt[0], tgt[1], tgt[0], tgt[1]))
+                found.setdefault(("host", p.id), Issue(
+                    "host", st.name, p.id, host.id, zoom=z, push=(st_[0] - sc[0], st_[1] - sc[1]), msg=(
+                        f"{st.name} {p.id}: the stamp has left {host.id}, the part it is stamped on (its middle is off "
+                        f"{host.id}'s shape); a stamp stays on its host: move {host.id} or the parts around it, or make "
+                        f"the stamp smaller, never the stamp alone")))
+        names = [(p, w, scr(w.box), w.px * p.gscale * z * CAP_H.get(w.font, 0.7)) for p in placed.values() for w in _name_words(p, glyph.get(p.id))]
+        for i, (pa, wa, ba, ca) in enumerate(names):
+            for pb, wb_, bb, cb in names[i + 1:]:
+                if pa.id == pb.id:
+                    continue
+                cap = max(ca, cb)
+                if abs(ba[3] - bb[3]) > 0.35 * cap:
+                    continue  # not one baseline
+                gap = max(bb[0] - ba[2], ba[0] - bb[2])
+                if gap >= LINE_GAP * cap:
+                    continue
+                left = ba[0] <= bb[0]
+                need_x = LINE_GAP * cap - gap + 2
+                need_y = (min(ba[3], bb[3]) - max(ba[1], bb[1])) + 0.4 * cap
+                push = (-need_x if left else need_x, 0.0) if need_x <= need_y else \
+                    (0.0, -need_y if _centre(ba)[1] <= _centre(bb)[1] else need_y)
+                found.setdefault(("line",) + tuple(sorted((pa.id, pb.id))), Issue(
+                    "line", st.name, pa.id, pb.id, zoom=z, push=push, msg=(
+                        f"{st.name} {pa.id}: '{wa.text}' and {pb.id}'s '{wb_.text}' sit on one baseline {max(gap, 0):.0f}px "
+                        f"apart and read as one line ('{wa.text if left else wb_.text} {wb_.text if left else wa.text}'); "
+                        f"keep different parts' names {LINE_GAP:g} cap heights apart, or on different lines")))
+    return list(found.values())
 
 
 def entrance_issues(spec) -> list[Issue]:

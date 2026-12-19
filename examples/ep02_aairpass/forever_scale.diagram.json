@@ -15,7 +15,7 @@
     {"id": "companion", "kind": "token", "glyph": "seat", "parent": "main", "on": "scale:right", "dx": 128, "size": 1.3, "dotted": true, "weight": 0.08, "enter": "S2"},
     {"id": "stream", "kind": "flow", "style": "glyphs", "glyph": "seat", "parent": "main", "from": "scale:right", "to": [2100, 640], "size": 0.62, "rate": 1, "exit": "S9"},
     {"id": "infinity", "kind": "label", "parent": "main", "x": 1700, "y": 300, "text": "∞", "font": "serif", "font_size": 170, "exit": "S8"},
-    {"id": "card", "kind": "token", "glyph": "card", "parent": "main", "on": "scale:pivot", "dy": 200, "size": 1.35, "text": "AAIRPASS", "sub": "for life", "swing": true},
+    {"id": "card", "kind": "token", "glyph": "card", "parent": "main", "on": "scale:pivot", "dy": 200, "size": 1.45, "text": "AAIRPASS", "sub": "for life", "swing": true},
     {"id": "key", "kind": "token", "glyph": "key", "parent": "main", "on": "card", "dx": 96, "dy": 76, "size": 1.2, "swing": true, "enter": "S2", "exit": "S9"},
     {"id": "prime", "kind": "gauge", "parent": "main", "x": 960, "y": 720, "size": 1.1, "min": 0, "max": 20, "suffix": "%", "label": "PRIME", "value": 0, "enter": "S2", "exit": "S7"},
     {"id": "coins", "kind": "flow", "style": "glyphs", "glyph": "coin", "parent": "main", "from": "scale:left", "to": [620, 730], "via": [700, 720], "size": 0.6, "rate": 1, "enter": "S2", "exit": "S7"},

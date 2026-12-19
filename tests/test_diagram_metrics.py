@@ -44,6 +44,7 @@ def test_the_renderer_and_the_model_share_one_table():
     for g, (lo, hi, m) in L.GLYPH_SPAN.items():
         assert re.search(rf"\b{g}: \[{lo}, {hi}, {m}\]", spans), g
     assert f"export const DOC_SUB_DY = {L.DOC_SUB_DY};" in TSX
+    assert f"export const DOC_Y = {L.DOC_Y};" in TSX
     assert f"export const STAMP_PAD = {L.STAMP_PAD};" in TSX
 
 
@@ -92,7 +93,7 @@ def test_a_doc_draws_its_second_line_below_the_first():
         "states": [{"name": "S1"}]})
     words = {w.text: w.box for w in L.layout(spec, "S1")["doc"].words}
     assert words["OF 10,273"][1] >= words["8,043"][3] - 2  # the sub is drawn (it was dropped) and does not overlap
-    assert "DOC_SUB_DY" in TSX and "24 + DOC_SUB_DY" in TSX
+    assert "DOC_SUB_DY" in TSX and "DOC_Y + DOC_SUB_DY" in TSX
 
 
 def test_a_counter_is_drawn_in_the_face_the_model_measures():

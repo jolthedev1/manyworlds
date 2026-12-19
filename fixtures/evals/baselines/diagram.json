@@ -225,12 +225,12 @@
     "tol": 0
    },
    "fill_min": {
-    "value": 0.6574,
+    "value": 0.6101,
     "better": "higher",
     "tol": 0.02
    },
    "type_margin_min": {
-    "value": 0.9851,
+    "value": 1.0297,
     "better": "higher",
     "tol": 0.03
    },
@@ -240,7 +240,7 @@
     "tol": 0.03
    },
    "quad_min": {
-    "value": 0.25,
+    "value": 0.2569,
     "better": "higher",
     "tol": 0.03
    },
@@ -265,7 +265,7 @@
     "tol": 0
    },
    "fill_gap_to_hand": {
-    "value": 0.0036,
+    "value": 0.0509,
     "better": "lower",
     "tol": 0.03
    }
