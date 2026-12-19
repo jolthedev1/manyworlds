@@ -244,7 +244,7 @@ def test_band_edges_sit_in_the_gaps():
 def test_cut_qc_skips_the_designed_way_in():
     from studio.editorial.cut_qc import motion_artifacts, transition_length
     plan = {"fps": 30, "beats": [], "sequences": [{"id": "s", "beats": ["a", "b"], "pan_frames": 26}], "motion": {"carry_frames": 24}}
-    assert transition_length({"id": "b", "transition_in": "push"}, plan) == 26
+    assert transition_length({"id": "b", "transition_in": "push"}, plan) == 22   # the push itself; the pan is capped at 16
     assert transition_length({"id": "c", "transition_in": "iris"}, plan) == 18
     assert transition_length({"id": "c", "transition_in": "hard_cut", "carry": {"source": "figure", "target": "figure"}}, plan) == 24
     assert transition_length({"id": "c", "transition_in": "slide", "transition_frames": 30}, plan) == 30

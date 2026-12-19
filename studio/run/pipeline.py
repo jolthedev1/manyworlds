@@ -639,6 +639,13 @@ CHECK_OWNER.update(_GEO_OWNER)   # text_* (geometry_qc): the shot's graphic is r
 # grade (undated, saturated colour) is a hint, not evidence: reported, never routed.
 CHECK_OWNER["era_mismatch"] = "shots"
 UNROUTED_MINOR = {"era_mismatch"}
+
+
+def _owner(f, route: bool) -> str | None:
+    """The stage a finding is sent back to (None: reported only)."""
+    if not route or (f.check in UNROUTED_MINOR and f.severity == "minor"):
+        return None
+    return CHECK_OWNER.get(f.check)
 SEVERITY = {"critical": "blocker", "major": "major", "minor": "minor"}
 
 
@@ -682,13 +689,18 @@ class QC(Stage):
                           ocr=bool(ctx.overrides.get("ocr", False)), layout_json=lay_json) + geo_found
         route = ctx.overrides.get("route", True)
         issues = [SendBack(check=f.check, severity=SEVERITY.get(f.severity, "minor"), message=f.detail[:400],
-                           send_back_to=CHECK_OWNER.get(f.check) if route and not (
-                               f.check in UNROUTED_MINOR and f.severity == "minor") else None, beat_id=f.beat or None,
+                           send_back_to=_owner(f, route), beat_id=f.beat or None,
                            at_seconds=f.at, repair=f.fix) for f in found]
         ignore = set(ctx.overrides.get("ignore", []))
         issues = [i for i in issues if i.check not in ignore]
         rep = ctx.work / "qc_report.json"
-        rep.write_text(json.dumps([i.model_dump() for i in issues], indent=1))
+        # the report folds a root cause said many times (back_to_back, hero_spacing) into one summary; `issues`
+        # stay one per beat, since the shot planner's repair reads one beat id per send-back
+        from ..editorial.plan_lint import fold_root_causes
+        folded = [f for f in fold_root_causes(found) if f.check not in ignore]
+        rep.write_text(json.dumps([SendBack(check=f.check, severity=SEVERITY.get(f.severity, "minor"),
+                                            message=f.detail[:400], send_back_to=None if f.data.get("folded") else _owner(f, route), beat_id=f.beat or None,
+                                            at_seconds=f.at, repair=f.fix).model_dump() for f in folded], indent=1))
         counts: dict[str, int] = {}
         for i in issues:
             counts[i.severity] = counts.get(i.severity, 0) + 1
