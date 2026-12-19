@@ -707,11 +707,16 @@ def actor_closeups(spec: dict) -> tuple[dict, dict[str, dict[str, str]], dict[st
     actor's box widened until no word is cut (diagram_layout.auto_focus); in a dense drawing that widening often gives
     back the whole frame, so one is kept only where it zooms CLOSEUP_GAIN past the state's resting camera (else the
     actor is spotlit instead: moves.diagram_candidates). Actors move between states, so each close-up belongs to a
-    state; equal ones share a name. Returns the spec with the close-ups added to its foci (numbers, which compile_spec
-    passes through), {element: {state: focus name}} and {element: the states whose drawing holds it}."""
+    state; equal ones share a name. A spotlight's cut-in on one actor, or on two lit together, rides along as a
+    spot_/spotn_ focus (diagram_layout.spot_foci; the renderer takes it when it lights them on the resting camera).
+    Returns the spec with the close-ups and cut-ins added to its foci (numbers, which compile_spec passes through),
+    {element: {state: focus name}} and {element: the states whose drawing holds it}."""
     try:
+        from itertools import combinations
+
         from studio.schemas.diagram import DiagramSpec
-        from studio.schemas.diagram_layout import auto_focus, camera_intruders, camera_of, compile_spec, layout
+        from studio.schemas.diagram_layout import (auto_focus, camera_intruders, camera_of, compile_spec, layout,
+                                                   spot_foci)
         model = DiagramSpec.model_validate(spec)
         compiled = compile_spec(model)
     except Exception:  # noqa: BLE001 - a spec the renderer rejects gets no close-ups; validate_props says why
@@ -736,7 +741,11 @@ def actor_closeups(spec: dict) -> tuple[dict, dict[str, dict[str, str]], dict[st
                 name = f"el_{e.id}_{st.name.lower()}"
                 foci[name] = f
             out.setdefault(e.id, {})[st.name] = name
-    return ({**spec, "foci": foci} if out else spec), out, {k: tuple(v) for k, v in shown.items()}
+        actors = [e.id for e in model.elements if e.kind in ACTOR_KINDS and e.id in placed]
+        spots = spot_foci(compiled, st.name, [(a,) for a in actors] + list(combinations(actors, 2)))
+        foci.update({k: v for k, v in spots.items() if k not in foci})
+    changed = foci != dict(spec.get("foci") or {})
+    return ({**spec, "foci": foci} if changed else spec), out, {k: tuple(v) for k, v in shown.items()}
 
 
 def spine_model(spec: dict, placement: dict[str, list[str]] | None = None) -> DiagramModel:

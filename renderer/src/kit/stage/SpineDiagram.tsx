@@ -192,6 +192,8 @@ type Ctx = {
   dirIntegral: (id: string) => number;
   needle: (id: string) => number;
   muted?: boolean;
+  /** a spotlight cut-in's lit name: its size factor (1 = as drawn; SPOT_NAME once lit) */
+  grow: (id: string) => number;
 };
 type BeamGeom = {pivot: Pt; th: number; thv: number; tipL: Pt; tipR: Pt; sway: number; dropL: number; dropR: number};
 
@@ -417,25 +419,39 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
     })());
   };
   const tag = (id: string) => (txt(id, 'label') || !tagSlot(byId[id]) || inTank(id) ? '' : props.tags?.[id] ?? '');
-  const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit, flash, tag, C,
-    abs: (t0 + frame) / fps, t0, frame, fps, beams, pos, dirIntegral,
-    needle: (id) => sim.nd[id] ?? val(id, 'value')};
 
   // the camera: from_focus (default: where the previous state rested) -> focus
   const foci: Record<string, [number, number, number]> = {all: [960, 540, 1], ...(spec.foci ?? {})};
   const restOf = (k: number) => (k >= 0 ? spec.states[k].focus ?? 'all' : 'all');
   const focus1 = props.focus && foci[props.focus] ? props.focus : restOf(k1);
+  // a spotlight on the resting camera cuts in: the beat opens pushed toward the lit actors (diagram_layout.spot_foci,
+  // the largest push that cuts nothing) and drifts the rest of the way in; their names grow, the rest dims
+  const lights = (props.light ?? []).filter((id) => byId[id]);
+  const spotOf = (grow: boolean) => (lights.length && !build && k0 === k1 && focus1 === restOf(k1)
+    ? foci[spotKey(lights, names[k1], grow)] : undefined);
+  const spotGrow = spotOf(true);
+  const spot = spotGrow ?? spotOf(false);
+  const rest1 = foci[focus1] ?? foci.all;
   const focus0 = props.from_focus && foci[props.from_focus] ? props.from_focus : build ? focus1 : restOf(k0);
-  const [fx0, fy0, fz0] = foci[focus0] ?? foci.all;
-  const [fx1, fy1, fz1] = foci[focus1] ?? foci.all;
+  const [fx0, fy0, fz0] = spot ? rest1.map((r, i) => lerp(r, spot[i], SPOT_FROM)) : foci[focus0] ?? foci.all;
+  const [fx1, fy1, fz1] = spot ?? rest1;
   // a pull-out to a wider view lands by the change (what enters is in frame as it enters: an entering part drawn
   // half off the frame while the camera catches up read as cut); other moves drift across the shot or play on the land
-  const pullOut = !build && fz1 < fz0 * 0.97 && m0 >= 0.5 * fps;
+  const pullOut = !spot && !build && fz1 < fz0 * 0.97 && m0 >= 0.5 * fps;
   const camT = pullOut ? easeIO(clamp01(frame / Math.max(1, m0)))
-    : props.from_focus || focus0 === focus1 ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01((frame - m0 - Math.round((target.focus_at ?? 0) * fps)) / (1.4 * fps)));
+    : spot || props.from_focus || focus0 === focus1 ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01((frame - m0 - Math.round((target.focus_at ?? 0) * fps)) / (1.4 * fps)));
   const cz = lerp(fz0, fz1, camT);
   const ccx = lerp(fx0, fx1, camT);
   const ccy = lerp(fy0, fy1, camT);
+  const litAll = lights.reduce((m, id) => Math.max(m, lit(id)), 0);
+  // what stays in the light: the lit actors, what sits on them (a stamp, a figure) and what covers them
+  const onLit = (e: El, depth = 0): boolean => lights.includes(e.id) || (e.covers ?? []).some((c) => lights.includes(c))
+    || (depth < 12 && !!e.on && !!byId[e.on.split(':')[0]] && onLit(byId[e.on.split(':')[0]], depth + 1));
+  const dimOf = (e: El) => (lights.length && !onLit(e) ? 1 - (1 - SPOT_DIM) * litAll : 1);
+  const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit, flash, tag, C,
+    abs: (t0 + frame) / fps, t0, frame, fps, beams, pos, dirIntegral,
+    needle: (id) => sim.nd[id] ?? val(id, 'value'),
+    grow: (id) => (spotGrow && lights.includes(id) ? 1 + (SPOT_NAME - 1) * lit(id) : 1)};
   const camera = `translate(960 540) scale(${cz}) translate(${-ccx} ${-ccy})`;
 
   // groups: an element in a group is drawn in the group's frame (x, y, scale animate)
@@ -467,7 +483,7 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
             // ... and a spotlight's name tag: a lit actor under a stamp still says who it is (salad_back S6: BANKS)
             const hushTag = (id: string) => (named ? tag(id) : '');
             return (
-              <g key={e.id} transform={groupT(e.parent)} opacity={e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1}>
+              <g key={e.id} transform={groupT(e.parent)} opacity={(e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1) * dimOf(e)}>
                 <Element c={muted ? {...ctx, txt: hush, tag: hushTag, muted: true} : ctx} e={e} />
               </g>
             );
@@ -687,11 +703,13 @@ const Token: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
           <GlyphShape c={c} e={e} ink={ink} fill={fill} />
         </g>
       </g>
-      <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s} t={c.txt(e.id, 'label')} size={(e.font_size ?? TXT.token_label) * s} col={ink} />
+      <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s + (c.grow(e.id) - 1) * (e.font_size ?? TXT.token_label) * s * 0.74}
+        t={c.txt(e.id, 'label')} size={(e.font_size ?? TXT.token_label) * s * c.grow(e.id)} col={ink} />
       {/* a spotlight's name: never smaller than TAG_PX (a small doc's own label size would be unreadable); its
           top stays where the label's would be (mirrored by diagram_layout) */}
-      <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s + Math.max(0, TAG_PX - (e.font_size ?? TXT.token_label) * s) * 0.74}
-        t={c.tag(e.id)} size={Math.max((e.font_size ?? TXT.token_label) * s, TAG_PX)} col={ink} o={c.lit(e.id)} />
+      <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s + Math.max(0, TAG_PX - (e.font_size ?? TXT.token_label) * s) * 0.74
+        + (c.grow(e.id) - 1) * Math.max((e.font_size ?? TXT.token_label) * s, TAG_PX) * 0.74}
+        t={c.tag(e.id)} size={Math.max((e.font_size ?? TXT.token_label) * s, TAG_PX) * c.grow(e.id)} col={ink} o={c.lit(e.id)} />
     </g>
   );
 };
@@ -720,6 +738,13 @@ const anchorOf = (c: Ctx, e: El): Pt => {
 };
 
 const TAG_PX = 36;
+// a spotlight's cut-in (mirrored by diagram_layout SPOT_NAME_SCALE, SPOT_FROM, spot_key): the lit name's size, how far
+// into the push the beat opens, how far the rest dims once the actor lights
+const SPOT_NAME = 1.3;
+const SPOT_FROM = 0.8;
+const SPOT_DIM = 0.35;
+const spotKey = (ids: string[], state: string, grow: boolean) =>
+  `${grow ? 'spot_' : 'spotn_'}${[...ids].sort().join('+')}_${state.toLowerCase()}`;
 const SELF_EVIDENT = new Set(['plane', 'coin', 'banknote', 'lock', 'key', 'chip', 'dial']);
 const tagSlot = (e?: El) => !!e && e.kind === 'token' && !SELF_EVIDENT.has(e.glyph ?? '') && !(e.on ?? '').includes(':');
 
