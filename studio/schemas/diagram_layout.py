@@ -172,6 +172,7 @@ def text_box(x: float, y: float, text: str, px: float, font: str = "caps", ancho
     return (x0, y - 0.74 * px, x0 + w, y + (0.06 if font == "caps" else 0.2) * px)
 
 
+GAUGE_PLATE = (1.3, 0.9)  # the dial's name plate on its rim: height and side padding, in label px (TSX GAUGE_PLATE)
 GLYPH_H = {"brick": 128, "seat": 72, "card": 124, "coin": 32, "chip": 52, "seal": 100, "lock": 46, "tag": 116, "box": 142,
            "banknote": 104, "plane": 60, "latch": 50, "dial": 104, "gate": 92, "plate": 54, "key": 60, "doc": 140}
 
@@ -512,7 +513,11 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool | dict =
             r = 100 * e.size
             shapes.append((x - r - 4, y - r - 4, x + r + 4, y + r + 4))
             extent += shapes
-            word("label", label, TXT["gauge_label"] * e.size, x, y - r * 0.36, key=False, backed=True)
+            if label and label.strip():  # its name on a plate on the rim, out of the needle's sweep (TSX GAUGE_PLATE)
+                lpx = TXT["gauge_label"] * e.size
+                pw, ph = text_w(label, lpx, "caps", None) + lpx * GAUGE_PLATE[1], lpx * GAUGE_PLATE[0]
+                shapes.append((x - pw / 2, y - r - ph / 2, x + pw / 2, y - r + ph / 2))  # its name (below) is in the extent
+                word("label", label, lpx, x, y - r + 0.37 * lpx, key=False, backed=True)
             word("text", f"{e.prefix}{int(round(float(v['value'])))}{e.suffix}", TXT["gauge_value"] * e.size, x, y + r * 0.72,
                  "display", key=True, backed=True)
         elif e.kind == "stamp":
@@ -786,6 +791,7 @@ def compile_spec(spec):
 SPOT_PUSH = (1.25, 1.2, 1.15, 1.12, 1.1)  # a spotlight's cut-in past the resting camera: the largest that holds
 SPOT_NAME_SCALE = 1.3  # the lit actor's name on a cut-in (SpineDiagram.tsx SPOT_NAME)
 SPOT_EDGE_PX = 24  # on a cut-in, the lit actors (and what sits on them) keep this far inside the frame's edges
+SPOT_WORD_EDGE_PX = 16  # a dimmed word left on a cut-in keeps this far inside the frame, else it fades (u072: "$1M+")
 SPOT_FROM = 0.8  # the cut-in opens this far into its push and drifts the rest of the way over the beat (TSX SPOT_FROM)
 SPOT_DIM = 0.35  # a dimmed part's art is mixed this far from the ground toward its ink (TSX SPOT_DIM)
 WORD_CONTRAST = 4.5  # ... but its words never read below this against the ground (TSX WORD_CONTRAST)
@@ -863,6 +869,52 @@ def spot_kept(spec, ids) -> set[str]:
     return {e.id for e in spec.elements if on_lit(e)}
 
 
+SPOT_TIE_PX = 30.0  # world px: a line whose end lies this near a faded part's shape is tied to it
+
+
+def spot_orphans(spec, placed: dict[str, Placed], out, kept=()) -> set[str]:
+    """What a cut-in must fade with the parts it fades whole (`out`), never a kept one: what sits on them (`on`, any
+    chain), what covers them, and a line with an end tied to one. Left on screen they float on nothing (salad u058: the
+    FRIDAYS stamp stayed where the Bayonne tank had faded, the cash line ran to a faded Allied)."""
+    gone, kept = set(out), set(kept)
+    grew = True
+    while grew:
+        grew = False
+        for e in spec.elements:
+            if e.id in gone or e.id in kept or e.id not in placed:
+                continue
+            p = placed[e.id]
+            tied = (e.on or "").split(":")[0] in gone or bool(gone & set(e.covers))
+            if not tied and p.kind in ("flow", "arrow") and p.lines:
+                pts, t = p.lines[0][0], SPOT_TIE_PX
+                tied = any(sh[0] - t <= x <= sh[2] + t and sh[1] - t <= y <= sh[3] + t
+                           for g in gone if g in placed for sh in placed[g].shapes for x, y in (pts[0], pts[-1]))
+            if tied:
+                gone.add(e.id)
+                grew = True
+    return gone - set(out)
+
+
+def spot_orphan_issues(spec) -> list["Issue"]:
+    """Each cut-in focus (`|out=` on its name) that fades a part but leaves what hangs on it (spot_orphans)."""
+    errs = []
+    names = {x.name.lower(): x.name for x in spec.states}
+    for name in spec.foci or {}:
+        key, out, _ = spot_parse(name)
+        if not out or not key.startswith("spot"):
+            continue
+        state = names.get(key.rsplit("_", 1)[-1])
+        if state is None:
+            continue
+        ids = key.split("_", 1)[1].rsplit("_", 1)[0].split("+")
+        placed = layout(spec, state)
+        for o in sorted(spot_orphans(spec, placed, out, spot_kept(spec, ids))):
+            errs.append(Issue("orphan", state, o, name, msg=(
+                f"{state} {o}: the cut-in '{name.split('|')[0]}' fades what it hangs on ({', '.join(out)}) but leaves "
+                f"it floating; fade it too (recompute the spotlight foci)")))
+    return errs
+
+
 CAPTION_SHADOW_PX = 22.0  # the caption plate's shadow (Captions.tsx: 0 6px 28px) darkens ~22px above its box
 
 
@@ -895,7 +947,7 @@ def _spot_fades(placed: dict[str, Placed], kept: set[str], cams) -> tuple[set[st
                 continue
             seen = [b for b in sw if _seen(b)]
             icon_cut = any(_cut(b) or (_seen(b) and _band_of(b)) for b in ss)
-            if any(_cut(b) or _band_of(b) for b in seen) or (seen and any(not _inside_frame(b) for b in ss)):
+            if any(_cut(b) or _band_of(b) or not _inside_frame(b, -SPOT_WORD_EDGE_PX) for b in seen) or (seen and any(not _inside_frame(b) for b in ss)):
                 (out if icon_cut or not (p.shapes or p.lines) else hush).add(p.id)  # a line keeps its stroke
     hush -= out
     return out, hush
@@ -953,6 +1005,8 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
                 break
         if found is not None:
             _, f, (gone, hushed) = found
+            gone = gone | spot_orphans(spec, placed, gone, kept)
+            hushed = hushed - gone
             name = spot_key(ids, state, grow) + (f"|out={','.join(sorted(gone))}" if gone else "") + (
                 f"|hush={','.join(sorted(hushed))}" if hushed else "")
             out[name] = [round(f[0], 1), round(f[1], 1), round(f[2], 3)]
@@ -990,7 +1044,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan
     state: str
     a: str = ""
     b: str = ""
@@ -1073,7 +1127,7 @@ def layout_issues(spec) -> list[Issue]:
                     ci = composition_issue(s.name, composition(placed, f), z)
                     if ci is not None:
                         errs.append(ci)
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -1575,6 +1629,9 @@ def shape_issues(spec) -> list[Issue]:
 
 # ---------------------------------------------------------------- moments inside a change
 
+LEAVE_S = 0.45  # an untimed exit's length; the state's other untimed changes start once it is done (TSX LEAVE_S)
+
+
 def timeline(spec, state: str) -> dict[str, tuple[float, float]]:
     """When each element's change plays in `state` (seconds after the land, and its length), as SpineDiagram.tsx times
     it: timed changes at their `at`, untimed exits first (0.45 s), the other untimed changes one `stagger` apart in
@@ -1589,6 +1646,9 @@ def timeline(spec, state: str) -> dict[str, tuple[float, float]]:
     by = {e.id: e for e in spec.elements}
     out: dict[str, tuple[float, float]] = {}
     n = 0
+    # the untimed changes wait for the untimed exits (salad u044: RECEIPTS came in over the fading "$37M LENT")
+    clear = LEAVE_S if a is not None and any(i in b and a[i]["show"] == 1 and b[i]["show"] == 0 and "at" not in st.set.get(i, {})
+                                             for i in order) else 0.0
     for i in order:
         if i not in b:
             continue
@@ -1602,10 +1662,10 @@ def timeline(spec, state: str) -> dict[str, tuple[float, float]]:
         elif leaving:
             at = 0.0
         else:
-            at = n * (min(0.12, st.stagger) if a is None else st.stagger)
+            at = clear + n * (min(0.12, st.stagger) if a is None else st.stagger)
             n += 1
         e = by[i]
-        dur = float(ch["dur"]) if "dur" in ch else 0.45 if leaving else 0.5 if (e.drop and a is not None and a[i]["show"] == 0) else 0.9
+        dur = float(ch["dur"]) if "dur" in ch else LEAVE_S if leaving else 0.5 if (e.drop and a is not None and a[i]["show"] == 0) else 0.9
         out[i] = (at, dur)
     return out
 

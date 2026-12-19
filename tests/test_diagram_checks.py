@@ -134,6 +134,6 @@ def test_a_scene_with_no_from_state_never_opens_on_an_empty_frame():
 
 def test_an_untimed_exit_is_quick():
     # a half-faded figure left from the last sentence read as clutter (the ghost exits)
-    assert "(leaving ? 0.45 : 0.5)" in TSX
+    assert "(leaving ? LEAVE_S : 0.5)" in TSX and "const LEAVE_S = 0.45;" in TSX and L.LEAVE_S == 0.45
     from studio import diagrams
     assert "0.45" in Path(diagrams.__file__).read_text()

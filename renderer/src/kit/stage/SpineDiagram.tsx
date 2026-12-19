@@ -266,7 +266,15 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const from = build ? openingTable(spec, k1, to) : tableOf(spec, k0);
   const byId: Record<string, El> = Object.fromEntries(spec.elements.map((e) => [e.id, e]));
   // hide: an element's change held back for a later scene; reveal: an element's last change played again here
-  for (const id of props.hide ?? []) if (to[id]) to[id] = {...from[id]};
+  // a hidden part stays as the state before this one left it, at both ends of the shot: on a shot within its state
+  // (from_state == state) resetting only `to` to `from` still drew it (ep02 u083: UPHELD before the ruling is told)
+  const prior = k1 > 0 ? tableOf(spec, k1 - 1) : null;
+  for (const id of props.hide ?? []) {
+    if (!to[id]) continue;
+    const was = prior?.[id] ? {...prior[id]} : {...to[id], show: 0};
+    from[id] = {...was};
+    to[id] = {...was};
+  }
   const revealed = new Set(props.reveal ?? []);
   for (const id of revealed) if (from[id]) from[id] = {...tableOf(spec, k0 - 1)[id]};
   const changed = (id: string) => [...NUM_KEYS, ...TEXT_KEYS].some((k) => from[id][k] !== to[id][k]);
@@ -284,18 +292,23 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const starStart = m0 + Math.round((typeof star.at === 'number' ? star.at : 0) * fps);
   const starDur = Math.round((typeof star.dur === 'number' ? star.dur : 0.9) * fps);
   let n = 0;
+  // untimed exits leave first, at the land, and the untimed changes wait for them: the stage is cleared before the new
+  // parts arrive (salad u044: RECEIPTS came in over the fading "$37M LENT"; mirrored by diagram_layout.timeline)
+  const isLeaving = (id: string) => !!to[id] && from[id].show === 1 && to[id].show === 0;
+  const clear = build ? 0 : order.some((id) => isLeaving(id) && typeof (spec.states[k1].set?.[id] ?? {}).at !== 'number') ? LEAVE_S : 0;
   for (const id of order) {
     if (!to[id]) continue;
     const ch = spec.states[k1].set?.[id] ?? {};
     const own = sync.targetFrame('land', id);
-    // untimed exits leave first, at the land: the stage is cleared before the new parts arrive
-    const leaving = from[id].show === 1 && to[id].show === 0;
-    const at = typeof ch.at === 'number' ? ch.at : revealed.has(id) || leaving ? 0 : n * stagger;
+    const leaving = isLeaving(id);
+    // a revealed part plays its change on this shot's land, whatever its `at` in the state (ep02 u094: UPHELD's at 6.0 s
+    // put it past the end of the 5 s reveal shot, so the reveal never showed it)
+    const at = revealed.has(id) ? 0 : typeof ch.at === 'number' ? ch.at : leaving ? 0 : clear + n * stagger;
     if (changed(id) && typeof ch.at !== 'number' && !revealed.has(id) && !leaving) n++;
     start[id] = own ?? m0 + Math.round(at * fps);
     const e = byId[id];
     // an untimed exit is quick (0.45 s): a half-faded figure left over from the last sentence reads as clutter
-    dur[id] = Math.round((typeof ch.dur === 'number' ? ch.dur : (e.drop && from[id].show === 0) || leaving ? (leaving ? 0.45 : 0.5) : 0.9) * fps);
+    dur[id] = Math.round((typeof ch.dur === 'number' ? ch.dur : (e.drop && from[id].show === 0) || leaving ? (leaving ? LEAVE_S : 0.5) : 0.9) * fps);
   }
   const ownKeys = (id: string) => spec.states[k1].set?.[id] ?? {};
   const startOf = (id: string, key: string) => (key in star && !(key in ownKeys(id)) ? starStart : start[id]);
@@ -479,7 +492,20 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const focus1 = props.focus && foci[props.focus] ? props.focus : restOf(k1);
   // a spotlight on the resting camera cuts in: the beat opens pushed toward the lit actors (diagram_layout.spot_foci,
   // the largest push that cuts nothing) and drifts the rest of the way in; their names grow, the rest dims
-  const lights = (props.light ?? []).filter((id) => byId[id]);
+  // only an actor on stage at the end of the state can be lit: one that fell with a cut pan (forever_scale u079: the
+  // bag) left the whole drawing dimmed around nothing (mirrors diagram_layout.layout, which drops it)
+  const severed = (id: string, depth = 0): boolean => {
+    const e = byId[id];
+    if (!e?.on || depth > 8) return false;
+    const [ref, anchor] = e.on.split(':');
+    const be = byId[ref];
+    if (anchor && be?.kind === 'beam') {
+      const below = anchor === 'left' || anchor === 'right' || (e.dy ?? 0) > (be.cut_at ?? 112);
+      if (below && Number(to[ref]?.[anchor.startsWith('left') ? 'cut_left' : 'cut_right'] ?? 0) > 0.6) return true;
+    }
+    return !!be && severed(ref, depth + 1);
+  };
+  const lights = (props.light ?? []).filter((id) => byId[id] && Number(to[id]?.show ?? 0) > 0.5 && !severed(id));
   // its focus name is the spot key, then the parts it fades: `|out=a,b` (gone whole), `|hush=c` (its words gone)
   const spotName = (grow: boolean) => {
     if (!lights.length || build || k0 !== k1 || focus1 !== restOf(k1)) return undefined;
@@ -499,9 +525,12 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const [fx0, fy0, fz0] = spot ? rest1.map((r, i) => lerp(r, spot[i], SPOT_FROM)) : foci[focus0] ?? foci.all;
   const [fx1, fy1, fz1] = spot ?? rest1;
   // a pull-out to a wider view lands by the change (what enters is in frame as it enters: an entering part drawn
-  // half off the frame while the camera catches up read as cut); other moves drift across the shot or play on the land
-  const pullOut = !spot && !build && fz1 < fz0 * 0.97 && m0 >= 0.5 * fps;
-  const camT = pullOut ? easeIO(clamp01(frame / Math.max(1, m0)))
+  // half off the frame while the camera catches up read as cut); other moves drift across the shot or play on the land.
+  // With the change on the cut (no land sync), it still lands in PULL_MIN: drifting out over the whole shot left the
+  // entering parts cut at the edges and under the caption for seconds (salad u025: "$8M" under the caption, "ALLIED")
+  const pullOut = !spot && !build && fz1 < fz0 * 0.97;
+  const pullEnd = Math.max(m0, Math.round(PULL_MIN * fps));
+  const camT = pullOut ? easeIO(clamp01(frame / Math.max(1, pullEnd)))
     : spot || props.from_focus || focus0 === focus1 ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01((frame - m0 - Math.round((target.focus_at ?? 0) * fps)) / (1.4 * fps)));
   const cz = lerp(fz0, fz1, camT);
   const ccx = lerp(fx0, fx1, camT);
@@ -607,7 +636,8 @@ const Element: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const props = {c, e};
   const fl = c.flash(e.id);
   const p = e.kind === 'beam' ? null : c.pos(e.id);
-  const glow = fl > 0 && p ? <ellipse cx={p.x} cy={p.y - 40} rx={150 * (e.size ?? 1)} ry={100 * (e.size ?? 1)} fill={alpha(c.C.accent, 0.5 * fl)} filter="url(#sd-glow)" /> : null;
+  const glow = fl > 0 && p ? <ellipse cx={p.x} cy={p.y - 40} rx={150 * (e.size ?? 1)} ry={100 * (e.size ?? 1)} fill={alpha(c.C.accent, 0.5 * fl)} filter="url(#sd-glow)"
+    data-qc="terrain" /> : null; // a spotlight's glow is light on the ground, not a plate its name must fit (geometry_qc)
   const body = (() => {
     switch (e.kind) {
       case 'beam': return <Beam {...props} />;
@@ -773,7 +803,7 @@ const Token: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   return (
     <g opacity={clamp01(show * (e.drop ? 4 : 1.6)) * strength * cutFade(c, e)}>
       <g transform={anchor ? `rotate(${swing} ${anchor.x} ${anchor.y})` : ''}>
-        {anchor ? <path d={`M${anchor.x} ${anchor.y} L${p.x} ${p.y - glyphH(e.glyph) * s}`} stroke={ink} strokeWidth={4} /> : null}
+        {anchor ? <path d={`M${anchor.x} ${anchor.y} L${p.x} ${p.y + dy - glyphH(e.glyph) * s * sy}`} stroke={ink} strokeWidth={4} /> : null}
         <g transform={`translate(${p.x} ${p.y + dy}) rotate(${rot}) scale(${s * sx} ${s * sy})`}>
           <GlyphShape c={c} e={e} ink={ink} fill={fill} />
         </g>
@@ -825,8 +855,10 @@ const anchorOf = (c: Ctx, e: El): Pt => {
   }
   return c.pos(ref);
 };
+// ... for as long as the load above is on stage: on their way out together (forever_scale S4) the lower one went back to
+// the pan at the upper one's half-fade and its string swept across the upper one's words
 const hangFrom = (c: Ctx, e: El): El | undefined => c.spec.elements
-  .filter((o) => o.id !== e.id && o.on === e.on && o.kind === 'token' && (o.dy ?? 0) < (e.dy ?? 0) && c.val(o.id, 'show') > 0.5)
+  .filter((o) => o.id !== e.id && o.on === e.on && o.kind === 'token' && (o.dy ?? 0) < (e.dy ?? 0) && c.val(o.id, 'show') > 0.004)
   .sort((a, b) => (b.dy ?? 0) - (a.dy ?? 0))[0];
 
 const TAG_PX = 36;
@@ -835,6 +867,9 @@ const TAG_PX = 36;
 const SPOT_NAME = 1.3;
 const SPOT_FROM = 0.8;
 const SPOT_DIM = 0.35;
+const GAUGE_PLATE = {h: 1.3, pad: 0.9}; // the dial's name plate: height and side padding, in label px
+const LEAVE_S = 0.45; // s: an untimed exit's length; the untimed changes of its state start once it is done
+const PULL_MIN = 0.6; // s: a pull-out to a wider state lands no later than this when the change starts on the cut
 const spotKey = (ids: string[], state: string, grow: boolean) =>
   `${grow ? 'spot_' : 'spotn_'}${[...ids].sort().join('+')}_${state.toLowerCase()}`;
 const SELF_EVIDENT = new Set(['plane', 'coin', 'banknote', 'lock', 'key', 'chip', 'dial']);
@@ -1163,6 +1198,9 @@ const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const rate = c.val(e.id, 'rate');
   const w = 22 * c.val(e.id, 'width');
   const draw = easeIO(clamp01(show * 1.2));
+  // undrawn, nothing: a zero-length dash with a round cap still paints a blob the stroke's width (forever_scale u076:
+  // the MILES -> SEATS line, gone, left a dash floating under the pan)
+  if (draw < 0.01) return null;
   const label = c.txt(e.id, 'label');
   const mid = at(0.5);
   const lbl = label ? <Text c={c} x={mid.x + (e.dx ?? 0)} y={mid.y - w - 26 + (e.dy ?? 0)} t={label} size={e.font_size ?? TXT.flow_label} col={ink} o={draw} /> : null;
@@ -1170,7 +1208,7 @@ const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
     const off = c.dirIntegral(e.id);
     const dir = c.val(e.id, 'dir');
     return (
-      <g>
+      <g opacity={clamp01(draw * 2.5)}>
         <path d={d} fill="none" stroke={alpha(ink, 0.18)} strokeWidth={w + 14} strokeLinecap="round" pathLength={1} strokeDasharray={`${draw} 2`} />
         <path d={d} fill="none" stroke={alpha(ink, 0.55)} strokeWidth={Math.max(2, w * 0.34)} strokeLinecap="round" pathLength={1} strokeDasharray={`${draw} 2`} />
         {draw > 0.98 && w > 1 ? (
@@ -1207,8 +1245,9 @@ const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
         beads.push(<circle key={i} cx={q.x} cy={q.y} r={11} fill={c.C.base} stroke={ink} strokeWidth={5} opacity={clamp01(u / 0.1) * clamp01((1 - u) / 0.1)} />);
       }
     }
+    // fading as it draws in and out: a short stub of a line on its way out read as a stray dash (forever_scale u076)
     return (
-      <g>
+      <g opacity={clamp01(draw * 2.5)}>
         <path d={d} fill="none" stroke={ink} strokeWidth={8 * c.val(e.id, 'width')} strokeLinecap="round" pathLength={1} strokeDasharray={`${draw} 2`} />
         {draw > 0.95 ? (
           <path transform={`translate(${end.x} ${end.y}) rotate(${ang})`} d="M-22 -16 L0 0 L-22 16" fill="none" stroke={ink} strokeWidth={8}
@@ -1339,17 +1378,28 @@ const Gauge: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const figure = Math.max(lo, Math.min(hi, settled || shown0 < 0.5 ? v1 : v0));
   const s = 0.5 + 0.5 * easeOut(clamp01(show));
   const ticks = Array.from({length: 5}, (_, i) => lo + ((hi - lo) * i) / 4);
+  // the dial's name rides a plate on its rim, out of the needle's sweep (on the face the needle ran through PRIME at
+  // 6% and the word crowded the ticks: forever_scale u054-u062); the needle stops short of the plate (diagram_layout
+  // GAUGE_PLATE mirrors it)
+  const label = c.txt(e.id, 'label');
+  const lpx = TXT.gauge_label * (e.size ?? 1);
+  const ph = lpx * GAUGE_PLATE.h;
+  const pw = textW(label, lpx, 'caps', 0.12) + lpx * GAUGE_PLATE.pad;
+  const tip = label.trim() ? -r + ph / 2 + 14 : -r + 22;
   return (
     <g opacity={clamp01(show * 1.5)} transform={`translate(${p.x} ${p.y}) scale(${s})`}>
       <circle r={r} fill={c.C.base} stroke={ink} strokeWidth={8} />
       {ticks.map((t) => <path key={t} transform={`rotate(${angOf(t)})`} d={`M0 ${-r + 8} L0 ${-r + 30}`} stroke={ink} strokeWidth={6} strokeLinecap="round" />)}
-      {/* the needle passes under the dial's words, which keep a ring of the face around them (forever_scale S6: at
-          6% the needle ran through PRIME) */}
       <g transform={`rotate(${angOf(needle)})`}>
-        <path d={`M0 12 L0 ${-r + 22}`} stroke={ink} strokeWidth={9} strokeLinecap="round" />
+        <path d={`M0 12 L0 ${tip}`} stroke={ink} strokeWidth={9} strokeLinecap="round" />
       </g>
       <circle r={12} fill={ink} />
-      <Text c={c} x={0} y={-r * 0.36} t={c.txt(e.id, 'label')} size={TXT.gauge_label * (e.size ?? 1)} col={ink} halo={c.C.base} />
+      {label.trim() ? (
+        <g>
+          <rect x={-pw / 2} y={-r - ph / 2} width={pw} height={ph} rx={ph * 0.22} fill={c.C.base} stroke={ink} strokeWidth={5} />
+          <Text c={c} x={0} y={-r + 0.37 * lpx} t={label} size={lpx} col={ink} />
+        </g>
+      ) : null}
       <Text c={c} x={0} y={r * 0.72} t={c.muted ? '' : fmt(e, figure)} font="display" size={TXT.gauge_value * (e.size ?? 1)}
         col={c.accent === e.id ? c.C.accent : c.C.cream} halo={c.C.base} />
     </g>
