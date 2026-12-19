@@ -12,7 +12,8 @@ Second round (the owner's v6 review: "tons of white space, tiny skinny bars, reu
 - captions: burned-in captions present (OCR in the lower third) and in step with the words spoken;
 - graphic_fill / legibility / skinny_bars: how much of the frame a chart's body uses, the smallest
   essential text in px at 1080p, and bar thickness against bar pitch;
-- blank_entry: a graphic that sits near-empty for its first frames after the cut;
+- blank_entry / blank_cut: a graphic still near-empty 0.5 s after the cut, or one whose cut frame is bare ground
+  (one finding per beat; precision and recall are scored against eye labels in tests/test_qc_truth.py);
 - number_sync: a number in the narration that is not on screen when it is spoken;
 - document_hold: a document that never holds still long enough to read;
 - motion_artifacts: morphing / melting in generated clips (sudden changes that motion can't explain,
@@ -125,7 +126,27 @@ def content_score(im: np.ndarray) -> float:
     return float((cv2.Canny(g, 60, 160) > 0).mean())
 
 
-def empty_graphics(beats: list[dict], fps: int, video: Path, min_content: float = 0.018) -> list[Finding]:
+EMPTY_INK_MAX = 0.02     # ... and under this share of the picture is strong ink (residual > EMPTY_INK_STRONG)
+EMPTY_INK_STRONG = 48
+EMPTY_PICTURE = 0.74     # both are measured above the caption band (a burned-in caption box is neither edges nor content)
+
+
+def empty_measures(im: np.ndarray) -> tuple[float, float]:
+    """(edge share, strong-ink share) of the picture above the caption band."""
+    top = im[: int(im.shape[0] * EMPTY_PICTURE)]
+    return content_score(top), float((bg_residual(top) > EMPTY_INK_STRONG).mean())
+
+
+def is_empty_frame(edge: float, ink: float, min_content: float = 0.018) -> bool:
+    """Few edges AND little strong ink. Edges alone call a big-type card empty: a 330 px "$4" or "DEANGELIS
+    INDICTED" has long smooth strokes and scores 0.016 (salad_back u024, u137: false blockers); their strong ink
+    is 0.065-0.07. A page of defocused lines over a bare signature rule (u071, a real near-empty insert) is 0.006."""
+    return edge < min_content and ink < EMPTY_INK_MAX
+
+
+def empty_graphics(beats: list[dict], fps: int, video: Path, min_content: float = 0.018,
+                   measured: dict | None = None) -> list[Finding]:
+    """measured, when given, is filled with {beat id: (t, edge share, ink share)}."""
     out = []
     for b in beats:
         if b.get("kind") != "graphic":
@@ -134,10 +155,13 @@ def empty_graphics(beats: list[dict], fps: int, video: Path, min_content: float 
         im = frame_at(video, t)
         if im is None:
             continue
-        c = content_score(im)
-        if c < min_content:
+        c, ink = empty_measures(im)
+        if measured is not None:
+            measured[b["id"]] = (round(t, 2), round(c, 4), round(ink, 4))
+        if is_empty_frame(c, ink, min_content):
             comp = (b.get("graphic") or {}).get("component", "?")
-            out.append(Finding("empty_graphic", round(t, 2), f"{b['id']} ({comp}) is near-empty mid-shot (edge share {c:.3f})",
+            out.append(Finding("empty_graphic", round(t, 2), f"{b['id']} ({comp}) is near-empty mid-shot (edge share "
+                               f"{c:.3f}, strong ink {ink:.3f})",
                                "check the component's required inputs (a mechanism needs its rendered clip)",
                                "critical", b["id"]))
     return out
@@ -605,7 +629,8 @@ def spoken_numbers(words: list[tuple[str, float, float]]) -> list[SpokenNumber]:
     return out
 
 
-_SCREEN_NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(billion|million|bn|[BMK](?![a-z])|%|¢)?")
+# a digit run glued to a letter ("S4" a diagram state, "Q3" a chapter pill, "fit_s1" a focus) is a name, not a figure
+_SCREEN_NUM = re.compile(r"(?<![A-Za-z_\d.,])(\d[\d,]*(?:\.\d+)?)\s*(billion|million|bn|[BMK](?![a-z])|%|¢)?")
 _SCALE_SUFFIX = {"B": 1e9, "billion": 1e9, "bn": 1e9, "M": 1e6, "million": 1e6, "K": 1e3}
 # "June 26, 2020", "Jun 15": a day of the month is not a figure the narration could be saying
 _DATE = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s*\d{1,2}\b", re.I)
@@ -630,10 +655,16 @@ def _suffix_scale(suffix) -> float:
     return _SCALE_SUFFIX.get(s, _SCALE_SUFFIX.get(s[:1], 1.0) if s[:1] in "BMK" else 1.0)
 
 
+# prop keys whose strings never reach the screen: names, references, states, narration notes, style switches
+UNSHOWN_KEYS = {"id", "name", "what", "state", "from_state", "focus", "from_focus", "accent", "enter", "exit", "on",
+                "foci", "kind", "glyph", "font", "anchor", "change", "style", "tone", "count", "subject", "set", "order",
+                "hide", "reveal", "light", "src", "clip", "image", "asset", "href", "path", "layout", "look", "world"}
+
+
 def props_numbers(props) -> list[tuple[float, float]]:
     """Numbers a graphic is meant to show: "value" fields scaled by their suffix (or the chart's
     value_suffix), and numbers written in its strings (titles, labels). Layout numbers (delays, zoom,
-    coordinates, dates) are ignored."""
+    coordinates, dates), names and references (UNSHOWN_KEYS) are ignored."""
     out = []
 
     def walk(x, suffix=None):
@@ -644,7 +675,7 @@ def props_numbers(props) -> list[tuple[float, float]]:
                 scale = _suffix_scale(x.get("suffix", suffix))
                 out.append((float(v) * scale, float(v)))
             for k, y in x.items():
-                if k != "value":
+                if k != "value" and k not in UNSHOWN_KEYS:
                     walk(y, suffix)
         elif isinstance(x, list):
             for y in x:
@@ -653,6 +684,39 @@ def props_numbers(props) -> list[tuple[float, float]]:
             out.extend(screen_numbers(x))
     walk(props or {})
     return out
+
+
+def _spine_numbers(props: dict) -> list[tuple[float, float]]:
+    """A spine diagram shows only the elements alive in the beat's state (entered at or before it, not yet exited);
+    its spec holds every state's numbers and each state's narration ("what"), most of which this shot never shows
+    (salad_back u097, state S6, was matched to "four cents" through an element that enters at "S4")."""
+    spec = props.get("spec") or {}
+    order = [st.get("name") for st in spec.get("states") or []]
+    pos = {n: i for i, n in enumerate(order)}
+    states = [x for x in (props.get("state"), props.get("from_state")) if x in pos]
+    if not states:
+        return props_numbers({"title": spec.get("title")})
+    out = []
+    for e in spec.get("elements") or []:
+        a = pos.get(e.get("enter"), 0)
+        z = pos.get(e.get("exit"), len(order))
+        if not any(a <= pos[s] < z for s in states):
+            continue
+        for k in ("label", "text", "sub", "note"):
+            if isinstance(e.get(k), str):
+                out += screen_numbers(e[k])
+        if e.get("kind") == "counter" and e.get("value"):
+            sc = _suffix_scale(e.get("suffix"))
+            out.append((float(e["value"]) * sc, float(e["value"])))
+    return out
+
+
+def shown_numbers(graphic: dict) -> list[tuple[float, float]]:
+    """Numbers a graphic beat puts on screen, by component."""
+    props = graphic.get("props") or {}
+    if graphic.get("component") == "spine_diagram" and isinstance(props.get("spec"), dict):
+        return _spine_numbers(props)
+    return props_numbers(props)
 
 
 def number_matches(sp: SpokenNumber, cands: list[tuple[float, float]], rel: float = 0.06) -> bool:
@@ -685,7 +749,7 @@ def number_plan(numbers: list[SpokenNumber], beats: list[dict], fps: int) -> lis
     its props hold the number, else the nearest graphic whose props hold it (within 12 s). Years and bare
     small numbers ("one mile in seven") are only checked against the graphic on screen."""
     graphics = [b for b in beats if b.get("graphic")]
-    pn = {b["id"]: props_numbers(b["graphic"].get("props")) for b in graphics}
+    pn = {b["id"]: shown_numbers(b["graphic"]) for b in graphics}
     out = []
     for sp in numbers:
         t = sp.start + 0.15
@@ -746,7 +810,17 @@ def bg_residual(img: np.ndarray) -> np.ndarray:
     yy, xx = np.mgrid[0:90, 0:160]
     x, y = (xx / 160 - .5).ravel(), (yy / 90 - .5).ravel()
     A = np.stack([np.ones_like(x), x, y, x * x, y * y, x * y], 1)
-    keep = np.ones(len(x), bool)
+    # Start from the ground, not from every pixel: the commonest colour (coarse bins) and what is near it. A figure that
+    # covers a third of the frame (a spot_bleed "$40M" on an orange field) otherwise pulls the first fit halfway to
+    # its own colour, and the robust loop then keeps the glyphs and drops half the field (salad_back u061: the whole
+    # lower half read as one ink blob, the figure as 48 px).
+    q = (s // 24).astype(np.int32)
+    code = q[:, 0] * 4096 + q[:, 1] * 64 + q[:, 2]
+    vals, counts = np.unique(code, return_counts=True)
+    mode = s[code == vals[counts.argmax()]].mean(0)
+    keep = np.abs(s - mode).max(1) < 40
+    if keep.mean() < 0.15:  # no dominant ground (a photo): fit everything, as before
+        keep = np.ones(len(x), bool)
     for _ in range(4):
         coef, *_ = np.linalg.lstsq(A[keep], s[keep], rcond=None)
         res = np.abs(s - A @ coef).max(1)
@@ -764,14 +838,40 @@ def bg_residual(img: np.ndarray) -> np.ndarray:
 INK_THRESHOLD = 24  # residual (0-255) above which a pixel is content, not paper
 
 
-def ink_mask(img: np.ndarray) -> np.ndarray:
+HERO_INK_STRONG = 48  # residual above which a pixel is a glyph's body, not its soft shadow
+
+
+def _open2(m: np.ndarray) -> np.ndarray:
     import cv2
-    m = (bg_residual(img) > INK_THRESHOLD).astype(np.uint8)
     return cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+
+
+def ink_mask(img: np.ndarray) -> np.ndarray:
+    return _open2((bg_residual(img) > INK_THRESHOLD).astype(np.uint8))
 
 
 def ink_share(img: np.ndarray) -> float:
     return float(ink_mask(img).mean())
+
+
+CAPTION_TOP = 0.74     # burned-in captions sit below this share of the height ...
+CAPTION_SIDE = 0.20    # ... and inside the middle (1 - 2 x this) of the width
+
+
+def picture_mask(h: int, w: int) -> np.ndarray:
+    """The frame minus the caption box's zone: everything above CAPTION_TOP, and the bottom band's outer fifths (a
+    bleed figure rising from the bottom edge shows there; a caption, centred, does not)."""
+    m = np.ones((h, w), bool)
+    m[int(h * CAPTION_TOP):, int(w * CAPTION_SIDE):int(w * (1 - CAPTION_SIDE))] = False
+    return m
+
+
+def picture_ink(img: np.ndarray) -> float:
+    """Ink share over picture_mask: what a card shows, without the caption that happens to be up. A caption box on a
+    cut frame made an empty card read 20-50% of its settled ink (salad_back u017, u052), and its word-by-word
+    arrival moved the entry series."""
+    m = picture_mask(*img.shape[:2])
+    return float(ink_mask(img)[m].mean())
 
 
 CARD_COMPONENTS = {"big_number", "title_card", "quote", "number_callout", "lower_third", "ticker", "hero_number"}
@@ -783,7 +883,8 @@ STAGE_OBJECT_SCENES = {"portrait_frame", "portrait_roster", "photo_prop", "doc_q
                        "money_pipe", "spine_diagram"}
 BODY_MIN = 0.25         # chart body (title, kicker and source line removed) must cover >= 25% of the frame
 HERO_MIN_PX = 160       # a big-number card's number must stand >= 160 px (box height at 1080p)
-HERO_WORD_MIN_PX = 96   # a phrase card's glyphs (two lines of four words at the stage's fill)
+HERO_WORD_MIN_PX = 84   # a phrase card's glyphs: the one-line cards that were wrong stood ~75 px, two-line ones 94-122 px
+                        # (salad_back u091 "RECEIPTS AGAINST THE TANKS" reads 94 px and is a full card)
 TEXT_MAJOR_PX = 30      # essential text: OCR box height at 1080p (glyph cap height is ~0.7 of it)
 TEXT_MINOR_PX = 34
 CHROME_MIN_PX = 24      # kicker and source lines
@@ -813,13 +914,19 @@ def layout_metrics(img: np.ndarray, lines, *, component: str = "") -> dict:
     H, W = img.shape[:2]
     scale = 1080 / H
     small = cv2.resize(img, (960, int(960 * H / W)))
-    m = cv2.resize(ink_mask(small), (W, H), interpolation=cv2.INTER_NEAREST)
+    res = bg_residual(small)
+    m = cv2.resize(_open2((res > INK_THRESHOLD).astype(np.uint8)), (W, H), interpolation=cv2.INTER_NEAREST)
+    # glyph heights are read on strong ink only: a soft drop shadow (residual ~24-48) welds a line of dark capitals
+    # into one solid run, which the glyph test then skips as a panel (salad_back u107 read 44 px for 90 px capitals)
+    strong = cv2.resize(_open2((res > HERO_INK_STRONG).astype(np.uint8)), (W, H), interpolation=cv2.INTER_NEAREST)
     chrome = chrome_lines(lines, H)
     body_lines = [(t, bb) for t, bb in lines if (t, bb) not in chrome]
     pad = int(6 / scale)
     for _, (x, y, w, h) in chrome:
         m[max(0, int(y) - pad):int(y + h) + pad, max(0, int(x) - pad):int(x + w) + pad] = 0
+        strong[max(0, int(y) - pad):int(y + h) + pad, max(0, int(x) - pad):int(x + w) + pad] = 0
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    strong = cv2.morphologyEx(strong, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     ys, xs = np.nonzero(m)
     if len(xs) > 50:
         x0, x1 = np.percentile(xs, [1, 99])
@@ -830,7 +937,7 @@ def layout_metrics(img: np.ndarray, lines, *, component: str = "") -> dict:
     heights = [bb[3] * scale for _, bb in body_lines if re.search(r"[A-Za-z0-9]", _)]
     chrome_h = [bb[3] * scale for _, bb in chrome if re.search(r"[A-Za-z0-9]", _)]
     return {"body_share": round(body, 3), "hero_px": round(max(heights + chrome_h, default=0), 1),
-            "hero_ink_px": round(hero_ink_px(m, scale), 1),
+            "hero_ink_px": round(hero_ink_px(strong, scale), 1),
             "min_text_px": round(min(heights, default=0), 1), "min_chrome_px": round(min(chrome_h, default=0), 1),
             "small_text": [t for t, bb in body_lines if bb[3] * scale < TEXT_MINOR_PX][:4],
             "bars": find_bars(img, m, scale), "scale": scale}
@@ -930,6 +1037,27 @@ def bar_geometry(bars: list[tuple[int, int, int, int]]) -> dict | None:
             "ratio": float(thick / pitch) if pitch > 0 else 1.0}
 
 
+BAR_THICK_SPREAD = 0.6  # a chart's bars share one thickness: a blob thinner than 0.6x (or thicker than 1/0.6x) the main bar's
+                        # is not one of them
+
+
+def chart_bars(bars: list[tuple[int, int, int, int]]) -> list[tuple[int, int, int, int]]:
+    """The bars of one chart among the solid blobs find_bars returns: those as thick as the biggest bar, across its
+    length. A heavy title glyph is solid enough to pass find_bars (salad_back u106: the "M" of "$39M of receipts
+    were forged", 72x58 px, read as a 72 px bar against 1726 px, a false sliver); a real sliver is short along the
+    bar but exactly as thick as its neighbours."""
+    if len(bars) < 2:
+        return list(bars)
+    big = max(bars, key=lambda b: b[2] * b[3])
+
+    def same(k):  # k = 3: rows (thickness is the height); k = 2: columns
+        return [b for b in bars if BAR_THICK_SPREAD * big[k] <= b[k] <= big[k] / BAR_THICK_SPREAD]
+    rows, cols = same(3), same(2)
+    if len(rows) != len(cols):  # the bars of a chart vary along their length, never across it
+        return rows if len(rows) > len(cols) else cols
+    return rows if big[2] >= big[3] else cols
+
+
 def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding]:
     g = beat.get("graphic") or {}
     comp = g.get("component", "?")
@@ -959,21 +1087,21 @@ def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding
                            {"min_text_px": metrics["min_text_px"]}))
     if comp == "bar_chart":
         want = len(props.get("bars") or [])
-        geo = bar_geometry(metrics["bars"])
+        geo = bar_geometry(chart_bars(metrics["bars"]))
         if want and len(metrics["bars"]) < want:
             out.append(Finding("graphic_fill", t, f"{bid}: {len(metrics['bars'])} of {want} bars are visible late in "
                                "the shot", "check small values still draw a visible bar (min length) and that every "
                                "bar has finished animating by mid-shot", "major", bid))
     elif comp == "comparison":
         # the kit draws a comparison as two stacked horizontal bars on a track (the "display" form has none)
-        geo = bar_geometry(metrics["bars"])
+        geo = bar_geometry(chart_bars(metrics["bars"]))
         if geo and geo["orientation"] != "horizontal":
             geo = None
     else:
         geo = None
     if comp in ("bar_chart", "comparison") and metrics.get("bars"):
         # D2 (Stage charts included): bars that fill too little of the frame, and slivers
-        bars = metrics["bars"]
+        bars = chart_bars(metrics["bars"])
         H, W = 1080 / metrics["scale"], 1920 / metrics["scale"]
         x0, y0 = min(b[0] for b in bars), min(b[1] for b in bars)
         x1, y1 = max(b[0] + b[2] for b in bars), max(b[1] + b[3] for b in bars)
@@ -1003,8 +1131,9 @@ def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding
 
 def blank_entry(beat_id: str, series: list[tuple[float, float]], settled: float, t0: float, *,
                 frac: float = 0.35, check_at: float = 0.5) -> list[Finding]:
-    """series: (seconds after the cut, ink share). Frames 3-15 (to check_at s) near-empty against the
-    settled content means the viewer sees a blank card after the cut."""
+    """series: (seconds after the cut, picture ink share), from the cut frame. Still under `frac` of the settled
+    content at check_at s: a slow card the viewer watches build from nothing. (An empty cut frame that fills within
+    check_at is blank_cut's; one finding per beat, never both.)"""
     if settled <= 0.004:
         return []
     by = [(dt, v) for dt, v in series if dt <= check_at + 1e-6]
@@ -1019,27 +1148,80 @@ def blank_entry(beat_id: str, series: list[tuple[float, float]], settled: float,
                     "bar on frame 0), or cut to it later", sev, beat_id, {"t_half": half})]
 
 
-BLANK_CUT_FIRST = 0.10   # ink on the cut frame itself under this share of the settled card: an empty field
-BLANK_CUT_NEXT = 0.60    # ... and still under this share 0.1 s later (a 1-frame blank before a full card is fine)
+# A macro insert's stamp, signature or ledger figure is a HIT: the line is set first and the hit lands on its word
+# (~1 s in). Measured against the settled frame (the stamp is most of its ink) the set-up reads "near-empty", but the
+# viewer is reading the line: salad_back u083/u124/u131 were three false blank_entry findings. The cut frame itself
+# must still not be empty (blank_cut), and a hit that never comes is empty_graphic's.
+HIT_INSERTS = {"stamp", "signature", "ledger"}
+
+
+def is_hit_insert(graphic: dict) -> bool:
+    return graphic.get("component") == "macro_insert" and (graphic.get("props") or {}).get("kind") in HIT_INSERTS
+
+
+BLANK_CUT_FIRST = 0.25   # picture ink on the cut frame under this share of the settled card: an empty field (a ruled
+                         # paper ground alone reads 0.15-0.20 of a settled type card; a card's set-up line or a bleed
+                         # figure's top already on the cut frame read 0.28+)
+BLANK_CUT_NEXT = 0.60    # filled to this share 0.1 s later: a one-frame blank (a flash), not a slow fade
 BLANK_CUT_MANY = 5       # this many in one film is a habit of a component, not one slow card
 
 
 def blank_cut(beat_id: str, series: list[tuple[float, float]], settled: float, t0: float) -> list[Finding]:
     """The cut lands on an empty frame: the card fills in within blank_entry's 0.5 s, so blank_entry passes it, but
-    every cut shows a few frames of bare colour field before the words. Was: the Spotlight type cards of the
-    salad-oil film (57 of them) each opened on an empty bottle-green or amber field (text faded up from opacity 0
-    on frame 2); measured on that film this flags 45 of the 57 and 9 other genuinely empty cut frames.
-    series: (seconds after the cut, ink share), starting at the cut frame (0.0)."""
+    the cut shows bare ground before the content. Was: the Spotlight type cards of the salad-oil film each opened on
+    an empty colour field (text faded up from opacity 0), and every photo prop on an empty stage (the photo faded
+    up from 0: on the navy stage that frame also read as a "black frame" at the segment join). One blank frame
+    before a full card is a visible flash, so it counts too (its data says so: one_frame).
+    series: (seconds after the cut, picture ink share), starting at the cut frame (0.0)."""
     if settled <= 0.004 or not series or series[0][0] > 1e-6:
         return []
     first = series[0][1]
     nxt = next((v for dt, v in series[1:] if dt <= 0.12), None)
-    if first >= BLANK_CUT_FIRST * settled or (nxt is not None and nxt >= BLANK_CUT_NEXT * settled):
+    if first >= BLANK_CUT_FIRST * settled:
         return []
+    flash = nxt is not None and nxt >= BLANK_CUT_NEXT * settled
     return [Finding("blank_cut", round(t0, 2), f"{beat_id} cuts in on a near-empty frame ({first / settled:.0%} of its "
                     f"settled content on the cut frame, {(nxt or 0) / settled:.0%} 0.1s later)",
                     "draw the card's main element on the cut frame (arrive from >= 40% opacity, never from 0)",
-                    "minor", beat_id, {"first": round(first / settled, 3), "next": round((nxt or 0) / settled, 3)})]
+                    "minor", beat_id, {"first": round(first / settled, 3), "next": round((nxt or 0) / settled, 3),
+                                       "one_frame": flash})]
+
+
+def entry_findings(beat_id: str, series, settled: float, t0: float, *, hit: bool = False, lead: float = 0.0,
+                   cuts: list | None = None) -> list[Finding]:
+    """blank_entry, or else blank_cut (appended to `cuts`, which blank_cut_summary folds): one finding per beat.
+    lead: seconds of a designed dip or dissolve at the head of the beat (its first frames are black, or the shot
+    before; salad_back u015/u090/u121/u140 open on a dip's black): the card's own entry starts after it."""
+    if lead > 0:
+        series = [(round(dt - lead, 3), v) for dt, v in series if dt >= lead - 1e-6]
+        t0 += lead
+    slow = [] if hit else blank_entry(beat_id, series, settled, t0)
+    if not slow and cuts is not None:
+        cuts += blank_cut(beat_id, series, settled, t0)
+    return slow
+
+
+def drop_seam_blacks_at_blank_cuts(found: list[Finding], cuts: list[Finding], beats: list[dict],
+                                   fps: int) -> list[Finding]:
+    """A photo that fades up from 0 on the navy stage reads as a 'black frame' at the segment join on its cut frame:
+    that is the beat's blank cut, reported once (as blank_cut)."""
+    starts = {b["id"]: b["start_frame"] for b in beats}
+    blank = {starts[f.beat] for f in cuts if f.beat in starts}
+    return [f for f in found if not (f.check == "seam_join" and f.data.get("kind") == "black"
+                                     and f.data.get("frame") in blank)]
+
+
+HERO_CLEAR_PX = 2 * HERO_MIN_PX  # a card figure standing this tall is not "a small figure in an empty frame"
+
+
+def clear_big_figures(found: list[Finding], layout: dict[str, dict]) -> list[Finding]:
+    """darkspace judges a hero card by its content box only; a lone figure 300+ px tall with a one-line sub spans
+    19% of the picture and is a full card (salad_back u024: a 344 px "$4"), while the ep01 v8 sparse phrase cards
+    (box 0.11-0.19) stood well under it. The glyph height graphic_layout_findings measured settles it."""
+    def big(f: Finding) -> bool:
+        m = layout.get(f.beat) or {}
+        return max(m.get("hero_ink_px", 0), m.get("hero_px", 0)) >= HERO_CLEAR_PX
+    return [f for f in found if not (f.check == "darkspace" and f.data.get("hero") and big(f))]
 
 
 def blank_cut_summary(found: list[Finding], comps: dict[str, str]) -> list[Finding]:
@@ -1205,6 +1387,7 @@ def editorial_kind(b: dict, sidecars: dict, kinds: dict | None) -> str:
 
 
 GENERATED_KINDS = {"wan", "ai_video", "generated", "kling", "veo"}
+FADE_INS = {"dip_to_black", "crossfade"}  # ways in whose first frames are designed to be black or the shot before
 
 
 def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: dict[str, str] | None = None, *,
@@ -1236,7 +1419,8 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
     k = {b["id"]: editorial_kind(b, sidecars, kinds) for b in beats}
     starts = {b["id"]: round(b["start_frame"] / fps, 2) for b in beats}
 
-    out = black_open(video) + empty_graphics(beats, fps, video)
+    measure: dict = {"empty": {}, "entry": {}, "layout": {}}  # what the pixel verdicts below were made from
+    out = black_open(video) + empty_graphics(beats, fps, video, measured=measure["empty"])
     out += short_shots([(b["id"], k[b["id"]], b["duration_frames"] / fps) for b in beats], starts)
     if audio is not None:
         from ..providers.local import read_wav
@@ -1322,7 +1506,7 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         H, W = img.shape[:2]
         for job in want[idx]:
             if job[0] in ("entry", "settled"):
-                res.setdefault("ink", ink_share(cv2.resize(img, (640, int(640 * H / W)))))
+                res.setdefault("ink", picture_ink(cv2.resize(img, (640, int(640 * H / W)))))
             elif job[0] == "layout":
                 lines = ocr_lines(img) if ocr else []
                 res["layout"] = (lines, layout_metrics(img, lines,
@@ -1347,16 +1531,21 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         s, n = b["start_frame"], b["duration_frames"]
         series = [(o / fps, got[s + o]["ink"]) for o in entry_offsets if o < n and s + o in got and "ink" in got[s + o]]
         settled = [got[s + int(n * q)].get("ink", 0) for q in (0.5, 0.7, 0.9) if s + int(n * q) in got]
+        lead = transition_length(b, plan) / fps if b.get("transition_in") in FADE_INS else 0.0
         if series and settled and b["graphic"].get("component") != "title_card":  # an end card may fade in
-            out += blank_entry(b["id"], series, float(np.median(settled)), s / fps)
-            if not any(f.check == "blank_entry" and f.beat == b["id"] for f in out):
-                cuts += blank_cut(b["id"], series, float(np.median(settled)), s / fps)
+            med = float(np.median(settled))
+            measure["entry"][b["id"]] = {"t0": round(s / fps, 3), "series": [(round(dt, 3), round(v, 4)) for dt, v in series],
+                                         "settled": round(med, 4), "hit": is_hit_insert(b["graphic"]), "lead": round(lead, 3)}
+            out += entry_findings(b["id"], series, med, s / fps, hit=is_hit_insert(b["graphic"]), lead=lead, cuts=cuts)
         lay = (got.get(s + int(n * 0.8)) or {}).get("layout")
         if lay:
+            measure["layout"][b["id"]] = {"t": round((s + n * 0.8) / fps, 2),
+                                          **{k: v for k, v in lay[1].items() if k != "small_text"}}
             out += graphic_layout_findings(b, lay[1], round((s + n * 0.8) / fps, 2))
             if 0 < lay[1]["min_chrome_px"] < CHROME_MIN_PX:
                 tiny.append((b["id"], lay[1]["min_chrome_px"], round(s / fps, 2)))
     out += blank_cut_summary(cuts, {b["id"]: b["graphic"].get("component", "?") for b in gbeats})
+    out = drop_seam_blacks_at_blank_cuts(out, cuts, beats, fps)
     if tiny:
         out.append(Finding("legibility", tiny[0][2], f"kicker/source lines are {min(x[1] for x in tiny):.0f}-"
                            f"{max(x[1] for x in tiny):.0f}px high on {len(tiny)} graphics ({', '.join(x[0] for x in tiny[:6])}"
@@ -1370,6 +1559,11 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         out += caption_burn(bool(plan.get("burn_in_captions")), sorted(samples))
     if words:
         out += caption_timing(caps, words, fps)
+    measure["numbers"] = {"spoken": [(sp.text, sp.value, sp.unit, sp.scale, sp.year, round(sp.start, 2))
+                                      for sp in numbers],
+                          "pairs": [(round(sp.start, 2), b["id"]) for sp, b in npairs]}
+    if stats is not None:
+        stats["measure"] = measure
     if npairs:
         seen: dict = {}
         if ocr:
@@ -1396,6 +1590,7 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         out += found
         if stats is not None:
             stats["pixels"] = pstats
+    out = clear_big_figures(out, measure["layout"])
     if layout_json is not None:
         from .layout_qc import layout_findings
         out += layout_findings(plan, json.loads(Path(layout_json).read_text()), words)

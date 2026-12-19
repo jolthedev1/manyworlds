@@ -215,8 +215,10 @@ def test_blank_cut_flags_a_card_that_cuts_in_on_an_empty_field():
     # a card drawn on the cut frame (the fixed type card / a popped number) passes
     drawn = [(0.0, 0.11), (0.1, 0.12), (0.2, 0.13), (0.5, 0.1386)]
     assert blank_cut("fixed", drawn, 0.1386, 60.6) == []
-    # one empty frame before a card that is nearly full 0.1 s later (a hard cut's first decoded frame) passes
-    assert blank_cut("photo", [(0.0, 0.0001), (0.1, 0.276), (0.5, 0.30)], 0.30, 181.7) == []
+    # one empty frame before a photo that is full 0.1 s later is still a blank cut (a flash): salad_back u037's cut
+    # frame, decoded exactly, is the bare navy stage (the photo faded up from 0), not a decoder artefact
+    flash = blank_cut("photo", [(0.0, 0.0001), (0.1, 0.276), (0.5, 0.30)], 0.30, 181.7)
+    assert flash and flash[0].data["one_frame"] is True
     # a slow card is blank_entry's, a plain empty field has nothing to compare against
     assert blank_cut("empty", [(0.0, 0.0), (0.1, 0.0)], 0.002, 1.0) == []
     # five or more from one component fold into one major finding that names it
@@ -392,3 +394,40 @@ def test_two_texture_photos_with_one_generic_caption_are_not_a_reuse():
               "props": {"title": "Newspapers", "src": src}}} for i, src in ((1, "a.jpg"), (2, "b.jpg"), (3, "a.jpg"))]
     f = asset_reuse(beats, {}, 30)
     assert [x.beat for x in f] == ["u3"]   # the same picture again is still a reuse
+
+
+def test_a_bleed_figure_on_a_gradient_field_is_measured_at_its_height():
+    """salad_back u061: a spot_bleed '$40M' covers ~35% of an orange gradient field. The background fit used to start
+    from every pixel, drift to the figure's cream, and call the whole lower half one ink blob (read as 48 px)."""
+    import cv2
+
+    from studio.editorial.cut_qc import layout_metrics
+    h, w = 1080, 1920
+    yy = np.mgrid[0:h, 0:w][0] / h
+    img = np.empty((h, w, 3), np.uint8)
+    for c, (a, b) in enumerate(((40, 25), (120, 90), (215, 190))):   # BGR orange, darker towards the bottom
+        img[..., c] = (a + (b - a) * yy).astype(np.uint8)
+    for k in range(4):                                  # four heavy 'O' glyphs bleeding off the bottom: 37% of the frame
+        cv2.ellipse(img, (240 + 480 * k, 880), (240, 360), 0, 0, 360, (235, 245, 250), 200)
+    m = layout_metrics(img, [], component="hero_number")
+    assert m["hero_ink_px"] > 600                       # the old fit read 0 here (one solid blob, skipped as a panel)
+
+
+def test_chart_bars_drop_a_title_glyph_and_keep_a_true_sliver():
+    from studio.editorial.cut_qc import chart_bars
+    title_m, big, half = (276, 116, 72, 58), (104, 330, 1728, 180), (106, 638, 822, 180)
+    assert chart_bars([title_m, big, half]) == [big, half]           # salad_back u106: the M of '$39M' is not a bar
+    sliver = (106, 900, 60, 180)
+    assert sliver in chart_bars([big, sliver])                      # a short bar of the same thickness stays
+    cols = [(100, 800, 120, 40), (300, 300, 120, 540), (500, 600, 120, 240)]
+    assert chart_bars(cols) == cols                                  # columns vary in height, not width
+
+
+def test_empty_frame_needs_few_edges_and_little_strong_ink():
+    from studio.editorial.cut_qc import empty_measures, is_empty_frame
+    card = np.full((270, 480, 3), (32, 21, 14), np.uint8)            # navy stage
+    card[60:170, 150:330] = (228, 239, 244)                         # a big '$4': long smooth strokes, few edges
+    card[70:160, 175:305] = (32, 21, 14)
+    blank = np.full((270, 480, 3), (200, 210, 215), np.uint8)
+    blank[30:34, 40:200] = (150, 160, 165)                          # a faint rule, nothing else
+    assert not is_empty_frame(*empty_measures(card)) and is_empty_frame(*empty_measures(blank))

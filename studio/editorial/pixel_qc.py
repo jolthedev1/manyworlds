@@ -103,7 +103,12 @@ HERO_BOX_MIN = 0.20   # a hero card's content box (2-98% ink extent) over the pi
                       # phrase cards measure 0.11-0.19; salad_back $60M and $82M 0.26)
 
 
-def darkspace(plan: dict, smp: Samples, ink: np.ndarray, box: np.ndarray, S: list[Shot], R: dict) -> list[Finding]:
+LINE_DIAGRAMS = {"spine_diagram", "money_pipe"}  # line art across the frame: thin strokes, outlines and labels
+
+
+def darkspace(plan: dict, smp: Samples, ink: np.ndarray, box: np.ndarray, S: list[Shot], R: dict,
+              measured: dict | None = None) -> list[Finding]:
+    """measured, when given, is filled with {beat id: {t, component, move, dur, ink, box}} (the truth-set fixture)."""
     P = R["pixels"]
     fps = plan["fps"]
     beats = {b["id"]: b for b in plan["beats"]}
@@ -114,37 +119,57 @@ def darkspace(plan: dict, smp: Samples, ink: np.ndarray, box: np.ndarray, S: lis
             continue
         t = settled_time(b, fps)
         i = smp.index(t)
-        if s.move == "chapter_stamp" and s.dur <= P["stamp_max_s"]:
-            continue
-        if s.component in HERO_CARDS:
-            # A hero card is one figure (or phrase) set big in the centre: its negative space is the design, and its
-            # glyphs cover 8-15% of the picture however big they stand ($4, $60M on the Vault). Its failure is a
-            # SMALL figure, which the content box measures: the pill, the figure and its line must span
-            # `hero_box_min` of the picture area. (The same card on a non-navy ground scored ~100% ink, because the
-            # ink rule measures the ground: one card, two verdicts, salad_back u024/u134/u151.)
-            hb = P.get("hero_box_min", HERO_BOX_MIN)
-            if box[i] < hb:
-                out.append(Finding("darkspace", round(t, 2), f"{s.id} ({s.component}): the figure and its line span "
-                                   f"{box[i]:.0%} of the picture area (floor {hb:.0%}): a small figure in an empty frame",
-                                   "set the figure to fill the card (a bigger number, the accent field, a bleed), or "
-                                   "give it an object", "major", s.id, {"bbox": round(float(box[i]), 3)}))
-            continue
-        if ink[i] < P["beat_occupancy_min"]:
-            out.append(Finding("darkspace", round(t, 2), f"{s.id} ({s.component}): {ink[i]:.0%} of the picture area "
-                               f"holds anything but the stage ground (floor {P['beat_occupancy_min']:.0%})",
-                               "fill the safe area: a larger object, a second element, a real picture behind it, or "
-                               "cut to a declared chapter stamp of 2 s or less", "major", s.id,
-                               {"occupancy": round(float(ink[i]), 3)}))
-        elif box[i] < P["bbox_min"]:
-            out.append(Finding("darkspace", round(t, 2), f"{s.id} ({s.component}): the content sits in "
-                               f"{box[i]:.0%} of the picture area", "scale the drawing to the safe area above the "
-                               "caption band", "minor", s.id, {"bbox": round(float(box[i]), 3)}))
+        if measured is not None:
+            measured[s.id] = {"t": round(t, 2), "component": s.component, "move": s.move, "dur": round(s.dur, 2),
+                              "ink": round(float(ink[i]), 3), "box": round(float(box[i]), 3)}
+        out += darkspace_beat(s.id, s.component, s.move, s.dur, float(ink[i]), float(box[i]), t, P)
     low = float((ink < P["cut_low_occupancy"]).mean()) if len(ink) else 0.0
     if low > P["cut_low_share_max"]:
         out.append(Finding("darkspace", 0.0, f"{low:.0%} of all frames show under {P['cut_low_occupancy']:.0%} of the "
                            f"picture area (cap {P['cut_low_share_max']:.0%}): the stage ground is the new whitespace",
                            "more full-bleed pictures, a second ground (paper desk), diagrams fitted to the safe area",
                            "major", data={"share_low": round(low, 3), "median": round(float(np.median(ink)), 3)}))
+    return out
+
+
+def darkspace_beat(sid: str, component: str, move: str, dur: float, ink: float, box: float, t: float,
+                   P: dict) -> list[Finding]:
+    """The D1 verdict on one graphic beat's settled frame (ink share and content box over the picture area)."""
+    out = []
+    if move == "chapter_stamp" and dur <= P["stamp_max_s"]:
+        return []
+    if component in LINE_DIAGRAMS:
+        # A diagram is line art: outlines, flows and labels on the ground ink 14-18% of the picture even when it
+        # spans the frame edge to edge (salad_back u001/u067/u076/u097: content boxes 0.6+). Its failure is a
+        # small drawing in an empty frame, which the content box measures.
+        if box < P["bbox_min"]:
+            out.append(Finding("darkspace", round(t, 2), f"{sid} ({component}): the diagram spans {box:.0%} of the "
+                               f"picture area (floor {P['bbox_min']:.0%})", "fit the diagram to the safe area "
+                               "above the caption band", "major", sid, {"bbox": round(box, 3)}))
+        return out
+    if component in HERO_CARDS:
+        # A hero card is one figure (or phrase) set big in the centre: its negative space is the design, and its
+        # glyphs cover 8-15% of the picture however big they stand ($4, $60M on the Vault). Its failure is a
+        # SMALL figure, which the content box measures: the pill, the figure and its line must span
+        # `hero_box_min` of the picture area. (The same card on a non-navy ground scored ~100% ink, because the
+        # ink rule measures the ground: one card, two verdicts, salad_back u024/u134/u151.)
+        hb = P.get("hero_box_min", HERO_BOX_MIN)
+        if box < hb:
+            out.append(Finding("darkspace", round(t, 2), f"{sid} ({component}): the figure and its line span "
+                               f"{box:.0%} of the picture area (floor {hb:.0%}): a small figure in an empty frame",
+                               "set the figure to fill the card (a bigger number, the accent field, a bleed), or "
+                               "give it an object", "major", sid, {"bbox": round(box, 3), "hero": True}))
+        return out
+    if ink < P["beat_occupancy_min"]:
+        out.append(Finding("darkspace", round(t, 2), f"{sid} ({component}): {ink:.0%} of the picture area "
+                           f"holds anything but the stage ground (floor {P['beat_occupancy_min']:.0%})",
+                           "fill the safe area: a larger object, a second element, a real picture behind it, or "
+                           "cut to a declared chapter stamp of 2 s or less", "major", sid,
+                           {"occupancy": round(ink, 3)}))
+    elif box < P["bbox_min"]:
+        out.append(Finding("darkspace", round(t, 2), f"{sid} ({component}): the content sits in "
+                           f"{box:.0%} of the picture area", "scale the drawing to the safe area above the "
+                           "caption band", "minor", sid, {"bbox": round(box, 3)}))
     return out
 
 
@@ -343,12 +368,14 @@ def check_pixels(plan: dict, video: Path | None = None, *, samples: Samples | No
     ink, box = occupancy(smp.frames, ground_colour(plan), P)
     ev = change_events(smp.frames, P)
     from ..tokens import palette_set
-    out = (darkspace(plan, smp, ink, box, S, R) + static_holds(plan, smp, ev, S, R) + monotony(plan, smp, S, R)
+    dark: dict = {}
+    out = (darkspace(plan, smp, ink, box, S, R, dark) + static_holds(plan, smp, ev, S, R) + monotony(plan, smp, S, R)
            + diagram_repeat(plan, smp, S, R)
            + palette_pixels(plan, smp, S, list(palette_set(plan.get("stage")).values())))
     stats = {"samples": int(len(smp.frames)), "occupancy_median": round(float(np.median(ink)), 3),
              "share_frames_occupancy_lt_15": round(float((ink < 0.15).mean()), 3),
              "share_frames_occupancy_lt_25": round(float((ink < 0.25).mean()), 3),
              "bbox_median": round(float(np.median(box)), 3),
-             "change_events_per_min": round(float(ev.sum()) / max(1e-6, len(smp.frames) / smp.fps / 60), 1)}
+             "change_events_per_min": round(float(ev.sum()) / max(1e-6, len(smp.frames) / smp.fps / 60), 1),
+             "darkspace": dark}
     return sorted(out, key=lambda f: f.at), stats
