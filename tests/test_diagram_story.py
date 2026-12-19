@@ -35,9 +35,24 @@ def test_both_worked_examples_compile_to_drawings_that_pass_every_rule():
     assert layout_errors(spec) == [] and check_spec(spec) == [] and figure_notes(spec, beat_figures(BEATS)) == []
     spec, problems = build(PIPE)
     assert problems == [], problems
-    # no geometry came from the story: every position, size and camera is the code's
+    # no geometry came from the story: every position, size and camera is the code's (an author's anchor, a part
+    # hung 'on' something at a fixed offset, is the one exception: the $250K tag on scale:left)
     for part in FOREVER["parts"] + PIPE["parts"]:
-        assert not {"x", "y", "dx", "dy", "size", "font_size", "via"} & set(part)
+        assert not {"x", "y", "size", "font_size", "via"} & set(part)
+        assert not {"dx", "dy"} & set(part) or part.get("place") == "on"
+
+
+def test_an_anchored_tag_compiles_to_the_hand_written_placement():
+    hand = json.loads((ROOT / "examples/ep02_aairpass/forever_scale.diagram.json").read_text())
+    want = next(e for e in hand["elements"] if e["id"] == "tag")
+    spec, problems = build(FOREVER, beat_figures(BEATS))
+    got = next(e for e in spec.elements if e.id == "tag")
+    assert (got.on, got.dx, got.dy) == (want["on"], want["dx"], want["dy"]) == ("scale:left", -260, 215)
+    # an old story (no dx/dy) still places by words; dx/dy without place 'on' is refused
+    DiagramStory.model_validate(tiny())
+    with pytest.raises(ValidationError, match="dx/dy anchor"):
+        DiagramStory.model_validate(tiny(parts=tiny()["parts"][:2] + [{"id": "n", "kind": "label", "place": "below",
+                                                                       "of": "scale:right", "text": "X", "dx": 4}]))
 
 
 def test_the_story_has_no_geometry_keys():

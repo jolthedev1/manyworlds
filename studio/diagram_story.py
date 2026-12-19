@@ -96,6 +96,9 @@ class StoryPart(BaseModel):
     strength: float = Field(1, ge=0, le=1)
     enter: str | None = None
     exit: str | None = None
+    dx: float | None = Field(None, ge=-1200, le=1200, description="place 'on' an anchor ('<scale>:left' or a part): "
+                             "an author's fixed offset from it, in drawing units (it hangs there, tipping with it)")
+    dy: float | None = Field(None, ge=-1200, le=1200)
 
     @model_validator(mode="after")
     def _ok(self) -> "StoryPart":
@@ -112,6 +115,8 @@ class StoryPart(BaseModel):
             raise ValueError(f"{self.id}: a {self.kind} needs text")
         if self.place in ("below", "above", "left_of", "right_of", "on", "title", "caption") and not self.of:
             raise ValueError(f"{self.id}: place '{self.place}' needs `of` (what it belongs to)")
+        if (self.dx is not None or self.dy is not None) and self.place != "on":
+            raise ValueError(f"{self.id}: dx/dy anchor a part placed 'on' something (place: on, of: '<scale>:left')")
         return self
 
 
@@ -810,6 +815,13 @@ def _place_near(story, p: StoryPart, d: dict, els, meta, win, scales, group_of, 
         if p.kind == "stamp" and not t_is_flow:
             d["covers"] = [rid]
             rig = RIGID["overlay"]  # an overlay stays on what it covers: what touches it moves
+    if p.place == "on" and (p.dx is not None or p.dy is not None):
+        # the author's anchor: hung at a fixed offset from it ("the $250K tag hangs from scale:left at -260/215"),
+        # held there by the solver (what touches it moves)
+        dx = p.dx if p.dx is not None else dx
+        dy = p.dy if p.dy is not None else dy
+        d.pop("covers", None)
+        rig = RIGID["overlay"]
     if t_is_flow:
         d.update(x=round(mx + dx, 1), y=round(my + dy, 1))
     else:
