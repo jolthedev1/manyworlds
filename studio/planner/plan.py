@@ -321,7 +321,6 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
     M = Media(public_dir, fps=fps, dry=dry)
     f = lambda t: int(round(t * fps))
     beats = []
-    off_spans = []
     chapter_starts = {round(c[0], 3) for c in sp.chapters[1:]}
     last_pipe_cam = None
     for i, s in enumerate(sp.shots):
@@ -332,8 +331,6 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
                            target=None if x.get("target") is None else str(x["target"])) for x in s.syncs]
         cam = RenderCamera()
         common = dict(id=s.id, start_frame=start, duration_frames=dur, credit=s.credit, sync=sync, callback=s.callback)
-        if s.captions_off:
-            off_spans.append(tuple(s.captions_off))
         if s.kind == "video":
             src = M.clip(Path(m["file"]), m["asset"], float(m.get("offset", 0.0)), s.end - s.start,
                          archive=bool(m.get("archive")))
@@ -406,8 +403,11 @@ def realize(sp: ShotPlan, public_dir: Path, *, audio: str | None = None, dry: bo
     for c in lines:
         ws = c["words"]
         a, b = ws[0][1], ws[-1][2]
-        if "caption_all" not in repairs and any(min(b, y) - max(a, x) >= 0.5 * (b - a) for x, y in off_spans):
-            continue   # the words are on screen, highlighted, as they are read
+        # Every spoken line is captioned, also while a document is read verbatim (shot.captions_off marks that
+        # span). Dropping those lines left 3.2-3.5 s of narration uncaptioned under salad_back's doc pulls (QC
+        # caption_gap, 529 s and 562.9 s): the burned-in track vanished mid-sentence, and a "verbatim" read only
+        # needs four shared content words ("...creditor banks make an arrangement" over "...entered into an
+        # agreement"). The `caption_all` repair is now the default.
         caps.append(RenderCaption(start_frame=f(a), end_frame=max(f(a) + 1, f(b + tail) + (1 if tail == 0 else 0)),
                                   text=c["text"],
                                   words=[RenderCaptionWord(text=w, start_frame=f(x), end_frame=max(f(x) + 1, f(y)))

@@ -238,6 +238,17 @@ export const Comparison: React.FC<{props: ComparisonProps; duration: number}> = 
  * verdict as a closing line. Labels and empty tracks are on screen from frame 0; the bars grow (and
  * a `pop` figure lands) on the default stagger or on the `land` syncs.
  */
+/** The bars' shared growth (0..1) at `frame`: ONE clock for both bars, so at every frame their lengths keep the true
+ * ratio, and both are already a third drawn on the cut frame. Each side used to grow on its own count window: in
+ * salad_back u106 the right bar ($39M, landed at frame 3) was full while the left ($82M, unsynced) was still
+ * growing, so for ~15 frames $82M drew SHORTER than $39M, and the accent bar was empty on the cut. The bars finish
+ * by the first spoken figure (at least 8 frames), else on the default count. Exported for the test. */
+export const barGrowth = (frame: number, lands: Array<number | undefined>, countDur: number) => {
+  const ls = lands.filter((x): x is number => x !== undefined && Number.isFinite(x));
+  const end = ls.length ? Math.max(8, Math.min(...ls)) : 2 + countDur;
+  return 0.35 + 0.65 * progress(frame, 0, end, easeOut);
+};
+
 const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({props, duration}) => {
   const {palette, type, u, fps, bottom, g, onStage} = useTheme();
   const frame = useCurrentFrame();
@@ -276,7 +287,8 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
   const blockH = 2 * rowH + rowGap + verdictH;
   const y0 = headerY + Math.max(0, (bottom - 10 - headerY - blockH) / 2);
   const V = Math.min(132, T * 0.8);
-  const labelIn = progress(frame, 0, 6, easeOut);
+  const labelIn = 0.4 + 0.6 * progress(frame, 0, 6, easeOut);
+  const grow = barGrowth(frame, sides.map(([, w]) => sync.frameOf('land', w)), countDur);
 
   return (
     <Backdrop duration={duration}>
@@ -328,7 +340,7 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
                   position: 'absolute',
                   left: L * u,
                   top: barTop * u,
-                  width: (R - L) * u * progress(frame, 0, 10, easeOut),
+                  width: (R - L) * u,
                   height: T * u,
                   background: alpha(palette.text, 0.06),
                   borderRadius: 4 * u * g.radius,
@@ -339,7 +351,7 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
                   position: 'absolute',
                   left: L * u,
                   top: barTop * u,
-                  width: W * t * u,
+                  width: W * grow * u,
                   height: T * u,
                   background: c,
                   borderRadius: 4 * u * g.radius,
@@ -349,7 +361,9 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
               <div
                 style={{
                   position: 'absolute',
-                  ...(inside ? {right: (1920 - (L + W * t) + 34) * u} : {left: (L + W * t + 26) * u}),
+                  // the figure sits where the bar ENDS (it does not ride the growing edge); it takes the on-bar
+                  // colour once the bar has grown under it
+                  ...(inside ? {right: (1920 - (L + W) + 34) * u} : {left: (L + W * grow + 26) * u}),
                   top: barTop * u,
                   height: T * u,
                   display: 'flex',
@@ -360,7 +374,7 @@ const RatioComparison: React.FC<{props: ComparisonProps; duration: number}> = ({
                   fontWeight: 700,
                   letterSpacing: '-0.03em',
                   lineHeight: 1,
-                  color: inside ? onBar : palette.text,
+                  color: inside && W * grow >= W - 34 - valueW * 0.5 ? onBar : palette.text,
                   opacity: figOpacity,
                   transform: pop ? `scale(${0.92 + 0.08 * popIn})` : undefined,
                   transformOrigin: inside ? 'right center' : 'left center',

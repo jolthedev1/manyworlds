@@ -17,7 +17,7 @@ from pathlib import Path
 
 from ..run.contracts import PlanOut, ShotPlan, ShotPlanOut
 from .inputs import (build_evidence, load_lab_episode, load_manifest, load_directed_episode, parse_facts,
-                     spine_model)
+                     sequence_titles, spine_model)
 from .plan import plan_shots, realize, shotlist_md
 
 
@@ -54,14 +54,17 @@ def inputs_from_run(ctx):
     cache_dir = ctx.work / "cache"
     if story.directed is not None and not ov.get("lab_format"):
         from .inputs import load_words, money_pipe_model
-        directed = json.loads(ctx.path(story.directed).read_text())
+        dpath = ctx.path(story.directed)
+        directed = json.loads(dpath.read_text())
+        apath = dpath.parent / "architecture.json"
+        titles = sequence_titles(json.loads(apath.read_text())) if apath.exists() else {}
         facts, keys = parse_facts(ctx.path(story.facts).read_text()) if story.facts else ([], {})
         sources = json.loads(Path(ov["sources"]).read_text()) if ov.get("sources") else {}
         evidence = build_evidence(facts, keys, Path(ov["captures"]) if ov.get("captures") else None, sources)
         assets = [a for m in manifests for a in load_manifest(m, cache_dir=cache_dir)]
         dm = money_pipe_model() if diagram == "money_pipe" else (spine_model(diagram) if isinstance(diagram, dict) else None)
         return load_directed_episode(directed, load_words(words_json), video_id=video_id, assets=assets,
-                                     evidence=evidence, facts=facts, diagram=dm)
+                                     evidence=evidence, facts=facts, diagram=dm, titles=titles)
     lab = ctx.work / "lab"
     lab.mkdir(parents=True, exist_ok=True)
     for name, a in (("final.txt", story.script), ("final_display.txt", story.display), ("beats.md", story.beats),

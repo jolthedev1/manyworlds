@@ -292,9 +292,33 @@ def _overlap(a: str, b: str) -> float:
 
 # ---------------------------------------------------------------- directed script (v4)
 
-def directed_sentences(directed: dict, words: Words) -> tuple[list[Sentence], list[tuple[str, str]]]:
+_SEQ_ID = re.compile(r"^[A-Z]{1,3}\d{1,3}$")
+
+
+def chapter_name(seq: str, titles: dict[str, str] | None = None) -> str:
+    """The on-screen name of a directed script's sequence: its architecture title ('Fridays in Bayonne'), else the
+    sequence key itself only when it reads as a name. A bare internal id ('Q3') is never a chapter name: it reached
+    every card's kicker, pill and the chapter chip as "Q3" (salad_back), which tells a viewer nothing."""
+    t = ((titles or {}).get(seq) or "").strip()
+    if t:
+        return t
+    return "" if _SEQ_ID.match(seq.strip()) else seq.strip()
+
+
+def sequence_titles(architecture: dict | None) -> dict[str, str]:
+    """{sequence id: title} from a v4 architecture.json (the file beside directed_script.json)."""
+    out = {}
+    for q in (architecture or {}).get("sequences") or []:
+        if isinstance(q, dict) and q.get("id") and q.get("title"):
+            out[str(q["id"])] = str(q["title"])
+    return out
+
+
+def directed_sentences(directed: dict, words: Words,
+                       titles: dict[str, str] | None = None) -> tuple[list[Sentence], list[tuple[str, str]]]:
     """Sentences of a DirectedScriptV4 (dict), re-timed to the voice's words (the script's t_start/t_end are
-    estimates; words.json is the truth). Chapters are the script's sequences."""
+    estimates; words.json is the truth). Chapters are the script's sequences, named by `titles` (the
+    architecture's sequence titles); an untitled sequence id is not shown (chapter_name)."""
     ss = directed["sentences"]
     toks, owner = [], []
     for k, s in enumerate(ss):
@@ -310,13 +334,14 @@ def directed_sentences(directed: dict, words: Words) -> tuple[list[Sentence], li
     out, chapters, seen = [], [], {}
     for k, s in enumerate(ss):
         seq = s.get("sequence") or "Q1"
+        name = chapter_name(seq, titles)
         if seq not in seen:
             seen[seq] = len(seen) + 1
-            chapters.append((s.get("beat") or seq, seq))
+            chapters.append((s.get("beat") or seq, name))
         i0 = first_tok.get(k, 0)
         i1 = max(i0 + 1, last_tok.get(k, i0) + 1)
         vis = s.get("visual") or {}
-        out.append(Sentence(id=s.get("id") or f"x{k}", para=s.get("beat") or seq, chapter=seen[seq], chapter_title=seq,
+        out.append(Sentence(id=s.get("id") or f"x{k}", para=s.get("beat") or seq, chapter=seen[seq], chapter_title=name,
                             text=s["vo"], display=s.get("display") or s["vo"], i0=i0, i1=i1, t0=words[i0][1],
                             t1=words[i1 - 1][2], role=s.get("role") or "explain", facts=list(s.get("facts") or []),
                             spine_cue=s.get("spine_cue") or ((vis.get("spine") or {}).get("to") or ""),
@@ -758,8 +783,8 @@ def load_lab_episode(lab: Path, work: Path, *, video_id: str, title: str, manife
 
 def load_directed_episode(directed: dict, words: Words, *, video_id: str, assets: list[Asset],
                           evidence: list[Evidence] | None = None, facts: list[Fact] | None = None,
-                          diagram: DiagramModel | None = None) -> Inputs:
-    sents, chapters = directed_sentences(directed, words)
+                          diagram: DiagramModel | None = None, titles: dict[str, str] | None = None) -> Inputs:
+    sents, chapters = directed_sentences(directed, words, titles)
     if diagram is not None:
         for st in diagram.states:
             st.paras = sorted({s.para for s in sents if s.spine_cue == st.id}) or st.paras

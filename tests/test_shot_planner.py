@@ -221,12 +221,12 @@ def test_realize_builds_a_valid_render_plan(planned, tmp_path):
             assert b.camera.move == "static"
         if s.component == "money_pipe":
             assert b.camera.move == "static"
-    # captions are dropped while a document is read verbatim
+    # captions run on while a document is read verbatim (QC caption_gap: every spoken line has a caption)
     off = [s.captions_off for s in sp.shots if s.captions_off]
     if off:
         a, b = off[0]
         f = lambda t: int(round(t * rp.fps))
-        assert not any(c.start_frame >= f(a) and c.end_frame <= f(b) for c in rp.captions)
+        assert any(c.start_frame < f(b) and c.end_frame > f(a) for c in rp.captions)
     md = shotlist_md(sp)
     assert "why:" in md and "not:" in md
 
