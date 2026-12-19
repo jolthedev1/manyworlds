@@ -675,8 +675,7 @@ PIPE_FOCI = {"all": [960, 470, 1], "machine": [941, 352, 1.02], "inlets": [600, 
              "ledger": [1420, 660, 1.6], "dial": [1340, 470, 1.35], "seal": [1500, 420, 1.55], "gauge": [960, 400, 1.75]}
 PIPE_STATE_FOCUS = {"S1": "machine", "S2": "machine"}
 PIPE_CLEAR = {"bottom": 880.0, "tag": (0.0, 0.0, 660.0, 82.0), "brand": (1640.0, 1016.0, 1920.0, 1080.0)}
-PIPE_BEAT_PUSH = 1.045
-PIPE_EDGE_FADE = (0.02, 0.05)
+PIPE_EDGE_FADE_PX = 12   # MoneyPipe.tsx EDGE_FADE_PX: a part fades over its last this-many px to the clear frame
 MOTION_FRAMES = {"hard_cut": 0, "crossfade": 12, "dip_to_black": 9, "whip": 10, "push": 22, "slide": 16}
 PIPE_EXITS = [(530, 214), (750, 214), (1130, 214), (1455, 214)]
 
@@ -859,26 +858,20 @@ def pipe_camera(t: PipeTiming, frame: int, dur: int) -> tuple[float, float, floa
     return min(1920 - hw, max(hw, cx)), min(1080 - hh, max(hh - 40, cy)), cz
 
 
-def pipe_shown(box: Box, cam: tuple[float, float, float]) -> float:
-    """MoneyPipe.tsx partShown: a part's opacity under the camera (0 off the frame or past an edge, the tag, the brand
-    or the caption band by more than PIPE_EDGE_FADE[1] of its box), judged after the beat camera's push."""
+def pipe_shown(box: Box, cam: tuple[float, float, float], beat_scale: float = 1.0) -> float:
+    """MoneyPipe.tsx partShown: a part's opacity under the camera by its margin to the clear frame (the frame above
+    the caption band, off the chapter tag's corner and the brand mark): 1 at PIPE_EDGE_FADE_PX inside it, 0 touching
+    it; under the beat camera's own scale (about (960, 0.46 * 1080), as pipe_focus)."""
     cx, cy, z = cam
-
-    def sx(x):
-        return ((x - cx) * z + 960 - 960) * PIPE_BEAT_PUSH + 960
-
-    def sy(y):
-        return ((y - cy) * z + 470 - 0.46 * 1080) * PIPE_BEAT_PUSH + 0.46 * 1080
-    b = (sx(box[0]), sy(box[1]), sx(box[2]), sy(box[3]))
-    area = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
-
-    def over(z0):
-        return max(0.0, min(b[2], z0[2]) - max(b[0], z0[0])) * max(0.0, min(b[3], z0[3]) - max(b[1], z0[1]))
-    in_frame = over((0, 0, 1920, PIPE_CLEAR["bottom"]))
-    if in_frame <= 0:
+    oy = 0.46 * 1080
+    b = (((box[0] - cx) * z) * beat_scale + 960, ((box[1] - cy) * z + 470 - oy) * beat_scale + oy,
+         ((box[2] - cx) * z) * beat_scale + 960, ((box[3] - cy) * z + 470 - oy) * beat_scale + oy)
+    if b[2] <= 0 or b[0] >= 1920 or b[3] <= 0 or b[1] >= 1080:
         return 0.0
-    gone = 1 - (in_frame - over(PIPE_CLEAR["tag"]) - over(PIPE_CLEAR["brand"])) / area
-    return 1 - _clamp01((gone - PIPE_EDGE_FADE[0]) / (PIPE_EDGE_FADE[1] - PIPE_EDGE_FADE[0]))
+    m = min(b[0], 1920 - b[2], b[1], PIPE_CLEAR["bottom"] - b[3])
+    for q in (PIPE_CLEAR["tag"], PIPE_CLEAR["brand"]):
+        m = min(m, max(b[0] - q[2], q[0] - b[2], b[1] - q[3], q[1] - b[3]))
+    return _clamp01(m / PIPE_EDGE_FADE_PX)
 
 
 def pipe_focus(cam: tuple[float, float, float], beat_scale: float = 1.0) -> list[float]:
@@ -918,7 +911,7 @@ def pipe_scene(props: dict, sync: list[dict], dur: int, frame: int, arr: int = 0
            "valve": min(1.0, 2 * sh["valve"]), "ledger": sh["ledger"] * (1 - 0.8 * sh["ledgerGone"]), "door": sh["door"],
            "dial": sh["dial"], "gauge": sh["gauge"], **{f"exit:{i}": sh["exits"] for i in range(4)}}
     shown = {i: (1.0 if cop > 0.01 or not fade or i not in PIPE_BOXES or i in ("cash_label", "outlet_label")
-                 else pipe_shown(PIPE_BOXES[i], cam)) for i in vis}
+                 else pipe_shown(PIPE_BOXES[i], cam, beat_scale)) for i in vis}
     lit = set(props.get("light") or [])
     accent = props.get("accent")
     if accent:

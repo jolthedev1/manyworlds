@@ -23,13 +23,13 @@ def test_the_spine_keeps_its_names():
 def test_the_pipe_mirror_matches_the_tsx():
     # diagram_geometry mirrors MoneyPipe.tsx's state table, morph, camera and fade; if the pipe changes, so must it
     for name, v in (("ORDER_SPAN", G.ORDER_SPAN), ("MORPH_W", G.MORPH_W), ("MORPH_LAND", G.MORPH_LAND),
-                    ("SYNC_LAG", G.PIPE_SYNC_LAG), ("BEAT_PUSH", G.PIPE_BEAT_PUSH)):
+                    ("SYNC_LAG", G.PIPE_SYNC_LAG), ("EDGE_FADE_PX", G.PIPE_EDGE_FADE_PX)):
         assert f"const {name} = {v};" in TSX, name
     assert "const mDur = build ? Math.round(2.4 * fps) : Math.round(1.3 * fps);" in TSX
     assert "const lead = Math.round(mDur * (firstOff + MORPH_W * MORPH_LAND));" in TSX
     assert "Math.max(Math.round(0.8 * fps), m0))" in TSX  # camEnd: a from_focus drift arrives by the change
     assert "const ccy = Math.min(1080 - halfH, Math.max(halfH - 40, cy));" in TSX
-    assert "export const EDGE_FADE = [0.02, 0.05] as const;" in TSX
+    assert "export const EDGE_FADE_PX = 12;" in TSX and "return clamp01(m / EDGE_FADE_PX);" in TSX
     assert "bottom: 880, tag: [0, 0, 660, 82], brand: [1640, 1016, 1920, 1080]" in TSX
     assert "valve: 0, divert: 0.25, ledger: 0.1" in TSX and "door: 0.45" in TSX and "ownership: 0.55" in TSX
     for k, (x, y, z) in G.PIPE_FOCI.items():

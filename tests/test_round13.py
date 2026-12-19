@@ -306,6 +306,14 @@ def test_pipe_drifts_leave_no_part_hanging_or_under_the_chrome(tmp_path):
         assert not [x for x in got if x.check in ("part_cut", "under_chrome")], [x.detail for x in got]
         if bid == "u049" and f >= 528:
             assert "box" in {p["part"] for p in g["parts"]}, f    # the subject is on screen on its word
+    # the probe names the pipes (data-qc="line": from, to, points) and the lit part (diagram_geometry.probe_scene)
+    from studio.schemas.diagram_geometry import probe_scene
+    g = geo["frames"]["614"]
+    assert {(x["from"], x["to"]) for x in g["lines"]} >= {("partner", "reservoir"), ("reservoir", "seal")}
+    assert all(len(x["pts"]) == 8 and x["half"] > 0 for x in g["lines"])
+    assert [p["part"] for p in g["parts"] if p.get("lit")] == ["box"]          # u049's accent
+    parts, _f, _gone, lit = probe_scene(g)
+    assert lit == {"box"} and any(p.kind == "flow" for p in parts.values())
 
 
 def test_a_diagram_that_drops_its_parts_at_the_cut_is_flagged():

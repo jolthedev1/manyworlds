@@ -13,7 +13,7 @@ import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {StageBackdrop, seedOf} from './Stage';
 import {mix} from './tokens';
-import {FramePinned} from '../../beats/Camera';
+import {FramePinned, useBeatCamera} from '../../beats/Camera';
 import {arrive, slot, useArrival, useBeatStart} from '../../motion/context';
 
 type PipeStateName = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6' | 'S7' | 'S8' | 'S9';
@@ -189,27 +189,34 @@ export const PART_BOX: Record<string, [number, number, number, number]> = {
   'exit:0': [440, 120, 620, 252], 'exit:1': [630, 120, 870, 252], 'exit:2': [1020, 120, 1410, 262], 'exit:3': [1330, 120, 1580, 252],
   coin2: [782, 290, 842, 350], coin1: [1120, 370, 1180, 430],
 };
-/** The frame a part may use (1080p px, after the beat camera's push): above the caption band, off the chapter tag's
- *  corner and the brand mark (diagram_layout BANDS / BRAND; framing.py CAPTION_TOP / CHROME). */
+/** The frame a part may use (1080p px, under the beat camera): above the caption band, off the chapter tag's corner
+ *  and the brand mark (diagram_layout BANDS / BRAND; framing.py CAPTION_TOP / CHROME). */
 export const PIPE_CLEAR = {bottom: 880, tag: [0, 0, 660, 82], brand: [1640, 1016, 1920, 1080]} as const;
-const BEAT_PUSH = 1.045; // the beat camera's push_in (Camera.tsx), about (960, 0.46 * 1080): judged at its end
-/** A part's opacity under the camera: whole in the clear frame, 1; past an edge, under the tag, the brand or the
- *  caption band by more than EDGE_FADE[0] of its box, faded out by EDGE_FADE[1]. A part never hangs off an edge
- *  (ep01: the UNITED seal 9-32% off in u029..u045, CHASE 40% off in u040, YOUR CARD in u042, u049; FLIGHTS under the
- *  tag in u037..u046) while a whole-beat drift carries it across one: it fades as it goes. */
-export const EDGE_FADE = [0.02, 0.05] as const;
-export const partShown = (box: readonly number[], cam: [number, number, number]): number => {
+/** A part's opacity under the camera, by its margin to the clear frame: whole and EDGE_FADE_PX or more inside it, 1;
+ *  touching an edge, the tag's corner, the brand mark or the caption band, 0; between, it fades. So a part is never
+ *  drawn cut or under the chrome (ep01: the UNITED seal 9-32% off in u029..u045, CHASE 40% off in u040, YOUR CARD in
+ *  u042, u049; FLIGHTS under the tag in u037..u046) while a drift carries it across an edge: it fades as it nears it.
+ *  Was: faded by the share past the edge (2-5%), judged under a 4.5% push the pipe never gets (plan.py keeps the
+ *  beat camera off money_pipe), so a part could hang 2-5% off or sit under the tag (spine-comp r18). The beat's own
+ *  camera (useBeatCamera) is applied: its scale about its origin and its shift. */
+export const EDGE_FADE_PX = 12;
+export type BeatCam = {scale: number; tx: number; ox: number; oy: number};
+export const partShown = (box: readonly number[], cam: [number, number, number], beat: BeatCam = {scale: 1, tx: 0, ox: 0.5, oy: 0.5}): number => {
   const [cx, cy, z] = cam;
-  const sx = (x: number) => ((x - cx) * z + 960 - 960) * BEAT_PUSH + 960;
-  const sy = (y: number) => ((y - cy) * z + 470 - 0.46 * 1080) * BEAT_PUSH + 0.46 * 1080;
+  const ox = beat.ox * 1920;
+  const oy = beat.oy * 1080;
+  const sx = (x: number) => ((x - cx) * z + 960 - ox) * beat.scale + ox + beat.tx;
+  const sy = (y: number) => ((y - cy) * z + 470 - oy) * beat.scale + oy;
   const b = [sx(box[0]), sy(box[1]), sx(box[2]), sy(box[3])];
-  const area = Math.max(1, (b[2] - b[0]) * (b[3] - b[1]));
-  const over = (z0: readonly number[]) => Math.max(0, Math.min(b[2], z0[2]) - Math.max(b[0], z0[0])) * Math.max(0, Math.min(b[3], z0[3]) - Math.max(b[1], z0[1]));
-  const inFrame = over([0, 0, 1920, PIPE_CLEAR.bottom]);
-  if (inFrame <= 0) return 0;
-  const gone = 1 - (inFrame - over(PIPE_CLEAR.tag) - over(PIPE_CLEAR.brand)) / area;
-  return 1 - clamp01((gone - EDGE_FADE[0]) / (EDGE_FADE[1] - EDGE_FADE[0]));
+  if (b[2] <= 0 || b[0] >= 1920 || b[3] <= 0 || b[1] >= 1080) return 0;
+  let m = Math.min(b[0], 1920 - b[2], b[1], PIPE_CLEAR.bottom - b[3]);
+  for (const q of [PIPE_CLEAR.tag, PIPE_CLEAR.brand]) m = Math.min(m, Math.max(b[0] - q[2], q[0] - b[2], b[1] - q[3], q[1] - b[3]));
+  return clamp01(m / EDGE_FADE_PX);
 };
+
+/** The ledger leaving (S8) is gone by this share of its slide off the frame: sliding through at 0.2 alpha it crossed
+ *  the door's NEW PROGRAM (LENDERS over it 10 frames after the u089 cut). */
+const LEDGER_FADE = 0.15;
 
 // the ownership return wire: x 1772 (was 1800, which ran in the frame's margin, outside title safe)
 const OWN_PATH = `M${G.box.x + G.box.w - 40} ${G.box.y} L${G.box.x + G.box.w - 40} 640 L1772 640 L1772 ${G.seal.y} L${G.seal.x + G.seal.r + 4} ${G.seal.y}`;
@@ -324,7 +331,9 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   const cop = sh.copies;
   const camera = `translate(${960} ${470}) scale(${lerp(cz, 1, cop)}) translate(${-lerp(ccx, 960, cop)} ${-lerp(ccy, 470, cop)})`;
   // the parts the camera carries past an edge fade (S7's pull-back shows every copy whole: no fade there)
-  const shown = (id: string): number => (cop > 0.01 || !PART_BOX[id] ? 1 : partShown(PART_BOX[id], [ccx, ccy, cz]));
+  const beatCam = useBeatCamera();
+  const bcam: BeatCam = {...beatCam, tx: beatCam.tx * (1920 / Math.max(1, width))};
+  const shown = (id: string): number => (cop > 0.01 || !PART_BOX[id] ? 1 : partShown(PART_BOX[id], [ccx, ccy, cz], bcam));
 
   const C = {
     cream: st.secondary,
@@ -666,7 +675,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       {/* ---- S4: the DAILY valve and the ledger */}
       {sh.valve > 0.01 && sv('valve') > 0.01 ? <g opacity={sv('valve')}><Valve c={c} o={sh.valve} grey={sh.grey} /></g> : null}
       {sh.ledger > 0.01 ? (
-        <g opacity={sh.ledger * (1 - 0.8 * sh.ledgerGone) * (sh.ledgerGone > 0.01 ? 1 : sv('ledger'))} transform={`translate(${ledgerX} 0)`} data-accent={c.accent === 'ledger' ? '1' : undefined}>
+        <g opacity={sh.ledger * (1 - clamp01(easeIO(sh.ledgerGone) / LEDGER_FADE)) * (sh.ledgerGone > 0.01 ? 1 : sv('ledger'))} transform={`translate(${ledgerX} 0)`} data-accent={c.accent === 'ledger' ? '1' : undefined}>
           <Ledger c={c} />
         </g>
       ) : null}
@@ -687,9 +696,14 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
           <rect x={G.door.x - 28} y={G.door.y - 44} width={56} height={88} rx={4} fill={alpha(C.base, 0.8)} stroke={inkOf(c, 'door')} strokeWidth={4} />
           <circle cx={G.door.x + 14} cy={G.door.y + 4} r={4} fill={inkOf(c, 'door')} />
           <Lbl c={c} x={G.door.x} y={G.door.y + 84} t={c.L('door')} size={24} />
-          {/* the chain to the ledger (gone with the ledger) */}
+        </g>
+      ) : null}
+      {/* the chain to the ledger (gone with the ledger). Not in the door's part: drawn at 0 after S8, it still sat in
+          the door's box, 900 units right with the ledger, and the door read 53% off the frame (ep01 u089..u108) */}
+      {sh.door > 0.01 && sh.ledgerGone < 0.99 ? (
+        <g opacity={sh.door * sv('door')}>
           <path d={`M${G.ledger.x + G.ledger.w + 10 + ledgerX} ${G.door.y} L${G.door.x - 34} ${G.door.y}`} stroke={C.cream} strokeWidth={5}
-            strokeDasharray="12 8" opacity={(1 - sh.ledgerGone) * sh.door} />
+            strokeDasharray="12 8" opacity={1 - sh.ledgerGone} />
         </g>
       ) : null}
 

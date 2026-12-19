@@ -384,7 +384,7 @@
     "tol": 0
    },
    "frozen.zone": {
-    "value": 3.0,
+    "value": 0.0,
     "better": "lower",
     "tol": 0
    },

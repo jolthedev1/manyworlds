@@ -70,6 +70,15 @@ export const originOf = (camera: Partial<RenderCamera> | null | undefined): stri
 /** The beat camera's transform at this frame, for content that must stay pinned to the frame (a credit line). */
 const CameraNow = React.createContext<{scale: number; tx: number; origin: string} | null>(null);
 
+/** The enclosing beat camera now: its scale, its x shift (output px) and its origin as shares of the frame ({scale:
+ *  1} outside a CameraMove). MoneyPipe's camera fade judges its parts under the camera the beat really has. */
+export const useBeatCamera = (): {scale: number; tx: number; ox: number; oy: number} => {
+  const cam = React.useContext(CameraNow);
+  if (!cam) return {scale: 1, tx: 0, ox: 0.5, oy: 0.5};
+  const [ox, oy] = cam.origin.split(' ').map((v) => parseFloat(v) / 100);
+  return {scale: cam.scale, tx: cam.tx, ox: Number.isFinite(ox) ? ox : 0.5, oy: Number.isFinite(oy) ? oy : 0.5};
+};
+
 /** Undoes the enclosing beat camera: its children sit on the frame, not on the moving picture (a map-data credit at
  *  the frame's bottom-left rode a 4.5% push toward the edge and the sheet's border, salad_back u015). A no-op outside
  *  a CameraMove. */

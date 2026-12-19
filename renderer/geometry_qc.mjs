@@ -546,7 +546,10 @@ export function pageGeometry(W, H) {
     // a sliver: a mark mostly past a frame edge with a scrap of it showing (a punch-in cropping a beam, a panel's
     // corner): the eye reads a fragment, not a crop (ep02 u062, u084, u108). geometry_qc's edge_sliver judges these.
     // a map's routes and coasts run off the frame by design, and so does a mark declared data-qc="bleed"
-    if (past && onScreen < SLIVER_ON && w >= SLIVER_W && cw * ch >= SLIVER_PX && !e.closest('[data-map]') && roleOf(e) !== 'bleed') {
+    // drawn marks only: an HTML box parked past the edge (a photo prop's panel, 7px of the ground's own tone at the
+    // right edge of ep01 u017) is layout, not a fragment the eye reads
+    // ... and not a hairline (a map's graticule or a compass tick at 1.2px running off the frame: ep02 u002, u040)
+    if (past && v.svgShape && (v.fa > 0 || v.sw > 2) && onScreen < SLIVER_ON && w >= SLIVER_W && cw * ch >= SLIVER_PX && !e.closest('[data-map]') && roleOf(e) !== 'bleed') {
       slivers.push({name: nameOf(e), box: [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)], on: r1(onScreen * 100) / 100,
         w: Math.round(w)});
     }
@@ -623,9 +626,34 @@ export function pageGeometry(W, H) {
       if (!worst || cov > worst.cov) worst = {cov: Math.round(cov * 1000) / 1000, by: c.getAttribute('data-callout') || nameOf(c),
         cbox: [r1(q.left), r1(q.top), r1(q.right), r1(q.bottom)]};
     }
-    parts.push({part: p.getAttribute('data-part'), box: [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)], ...(worst ? {covered: worst} : {})});
+    // lit: the part is the scene's accent (data-accent="1" on it, inside it or around it): diagram_geometry's lit_cut
+    const lit = Boolean(p.closest('[data-accent="1"]') || p.querySelector('[data-accent="1"]'));
+    parts.push({part: p.getAttribute('data-part'), box: [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)], ...(lit ? {lit} : {}),
+      ...(worst ? {covered: worst} : {})});
   }
-  return {texts, occluders, hits, backs, paper, spill, maps, parts, balance};
+  // lines: each [data-qc="line"] (a pipe, a wire) drawn, from its data-from part to its data-to part, as LINE_N screen
+  // points along its first path and its half width (diagram_geometry.probe_scene: line_from_off, orphaned ends)
+  const LINE_N = 8;
+  const lines = [];
+  for (const e of document.querySelectorAll('[data-qc="line"]')) {
+    if (opacityOf(e) < 0.3) continue;
+    const path = e.querySelector('path, line, polyline');
+    if (!path || typeof path.getTotalLength !== 'function') continue;
+    let len;
+    let m;
+    try { len = path.getTotalLength(); m = path.getScreenCTM(); } catch (err) { continue; }
+    if (!(len > 0) || !m) continue;
+    const pts = [];
+    for (let i = 0; i < LINE_N; i++) {
+      const q = path.getPointAtLength((i * len) / (LINE_N - 1));
+      const s2 = new DOMPoint(q.x, q.y).matrixTransform(m);
+      pts.push([r1(s2.x), r1(s2.y)]);
+    }
+    const sw = parseFloat(getComputedStyle(path).strokeWidth) || 0;
+    lines.push({from: e.getAttribute('data-from') ?? '', to: e.getAttribute('data-to') ?? '', pts,
+      half: r1((sw * Math.hypot(m.a, m.b)) / 2)});
+  }
+  return {texts, occluders, hits, backs, paper, spill, maps, parts, lines, balance};
 }
 
 /**
