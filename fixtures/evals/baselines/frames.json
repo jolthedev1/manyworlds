@@ -3,7 +3,7 @@
  "cases": {
   "ep01": {
    "findings": {
-    "value": 1.0,
+    "value": 0.0,
     "better": "lower",
     "tol": 0
    },
@@ -12,13 +12,8 @@
     "better": "lower",
     "tol": 0
    },
-   "check.text_unsafe": {
-    "value": 1.0,
-    "better": "lower",
-    "tol": 0
-   },
    "frames_probed": {
-    "value": 46.0,
+    "value": 47.0,
     "better": "equal",
     "tol": 0
    },
@@ -121,6 +116,11 @@
     "value": 0.0,
     "better": "lower",
     "tol": 0
+   },
+   "check.text_unsafe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
    }
   },
   "ep02": {
@@ -140,7 +140,7 @@
     "tol": 0
    },
    "frames_probed": {
-    "value": 74.0,
+    "value": 75.0,
     "better": "equal",
     "tol": 0
    },
@@ -257,7 +257,7 @@
     "tol": 0
    },
    "frames_probed": {
-    "value": 62.0,
+    "value": 63.0,
     "better": "equal",
     "tol": 0
    },
@@ -378,6 +378,16 @@
     "salad"
    ],
    "reason": "First freeze of the frames suite (round 12): 33 drawn shots; 2 minor findings left, ep01 u033 text_unsafe (UNITED near the right edge) and ep02 u074 text_crossed (spine, mid-build)."
+  },
+  {
+   "t": "2026-12-19",
+   "rev": "926cbc6+dirty",
+   "cases": [
+    "ep01",
+    "ep02",
+    "salad"
+   ],
+   "reason": "Round 13: ep01 u033 text_unsafe 1 -> 0 (the pipe camera pulls back across the whole beat, so its 60%-in frame was mid-move; geometry_qc now judges such a beat where the camera lands: settled_at). Every beat's last frame is now probed: frames_probed +1 per film. ep02 u074 text_crossed stays 1: the lock_chain spotlight glow (SpineDiagram) is painted over the latch's paragraph tag at cut+1, routed to spine-comp."
   }
  ]
 }

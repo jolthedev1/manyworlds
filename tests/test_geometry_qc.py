@@ -207,8 +207,9 @@ def test_sample_frames_entrances_and_busy_components_twice():
     assert sorted(set(fr.values())) == ["u001", "u002"]
     # every graphic beat: its entrance (cut +1, +6) and its settled frame; a busy one also mid-build
     # ... and a beat after another its join: the outgoing frame before its cut and its cut (cut_qc.join_findings)
-    assert list(fr.values()).count("u001") == 4 and list(fr.values()).count("u002") == 5
-    assert {1, 6, 199, 200, 201, 206} <= set(fr) and all(0 <= f < 300 for f in fr)
+    # ... and its last frame (an exit; a camera still travelling at the next cut)
+    assert list(fr.values()).count("u001") == 4 and list(fr.values()).count("u002") == 6
+    assert {1, 6, 199, 200, 201, 206, 299} <= set(fr) and all(0 <= f < 300 for f in fr)
 
 
 # ---- a caption on a figure, on any frame (salad_back u061: "$40M" rose through the caption on its entrance)

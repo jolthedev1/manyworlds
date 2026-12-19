@@ -93,26 +93,48 @@ BUSY = {"spine_diagram", "macro_insert", "route_map", "comparison", "scale_chart
 
 # ----------------------------------------------------------------------------------------------- sampling
 
+def camera_lands_last(beat: dict) -> bool:
+    """A Money Pipe beat whose camera travels from one framing to another across the whole beat (a named
+    from_focus: MoneyPipe eases cam over every frame), so it rests only at the end. Its 60%-in "settled" frame is
+    mid-move: a word the pull-back is bringing in still sits at the frame edge (ep01 u033: UNITED 20px from the
+    right edge at 60%, 184px in when the camera lands)."""
+    g = beat.get("graphic") or {}
+    p = g.get("props") or {}
+    return (g.get("component") == "money_pipe" and bool(p.get("from_focus")) and bool(p.get("cam"))
+            and p.get("from_cam") != p.get("cam"))
+
+
+def settled_at(beat: dict, fps: int) -> int:
+    """The frame a beat is judged settled at: layout_qc.settled_frame, or the last frame but one for a beat whose
+    camera lands only at its end (camera_lands_last)."""
+    from .layout_qc import settled_frame
+    if camera_lands_last(beat):
+        return beat["start_frame"] + max(0, beat["duration_frames"] - 2)
+    return settled_frame(beat, fps)
+
+
 def sample_frames(plan: dict, *, early: float = 0.4) -> dict[int, str]:
-    """{frame: beat id}: every graphic beat's settled frame (layout_qc.settled_frame) and its ENTRANCE frames (cut +1
-    and +6: an entrance that rises through the caption band is over before the settled frame), its cut frame and the
-    frame before it (the join, cut_qc.join_findings); busy components also
+    """{frame: beat id}: every graphic beat's settled frame (settled_at) and its ENTRANCE frames (cut +1 and +6: an
+    entrance that rises through the caption band is over before the settled frame), its last frame, its cut frame and
+    the frame before it (the join, cut_qc.join_findings); busy components also
     at `early` of the beat, when a build or a camera move is half done."""
-    from .layout_qc import probe_beats, settled_frame
+    from .layout_qc import probe_beats
     out: dict[int, str] = {}
     for b in probe_beats(plan):
         for e in ENTRANCE:
             if e < b["duration_frames"]:
                 out.setdefault(b["start_frame"] + e, b["id"])
-        out[settled_frame(b, plan["fps"])] = b["id"]
+        out[settled_at(b, plan["fps"])] = b["id"]
         # a transition's middle (a crossfade, a carry): dissolve_findings; +6 is ENTRANCE's, +10 the later half
         if (b.get("transition_in") or "hard_cut") != "hard_cut" or b.get("carry"):
             for e in (3, 10):
                 if e < b["duration_frames"]:
                     out.setdefault(b["start_frame"] + e, b["id"])
+        # the last frame: an exit, or a camera still travelling when the next shot cuts in
+        out.setdefault(b["start_frame"] + b["duration_frames"] - 1, b["id"])
         # the join: the cut frame and the outgoing frame before it (cut_qc.join_findings: jumps and pops)
         if b["start_frame"] > 0:
-            out.setdefault(b["start_frame"] - 1, b["id"])
+            out[b["start_frame"] - 1] = b["id"]   # the join is the incoming beat's (not the last frame of the one before)
             out.setdefault(b["start_frame"], b["id"])
         comp = (b.get("graphic") or {}).get("component")
         if comp in BUSY and b["duration_frames"] >= 30:
@@ -668,11 +690,10 @@ def map_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 19
 def geometry_findings(plan: dict, sidecar: dict) -> list[Finding]:
     """Findings from a geometry sidecar ({"frames": {frame: geometry}}) against the plan's beats, one per beat x
     check x text (the first frame it shows on)."""
-    from .layout_qc import settled_frame
     fps = plan["fps"]
     frames = {int(f): v for f, v in (sidecar.get("frames") or {}).items()}
     beats = sorted(plan["beats"], key=lambda b: b["start_frame"])
-    settled = {settled_frame(b, fps) for b in beats}
+    settled = {settled_at(b, fps) for b in beats}
     seen: dict[tuple, Finding] = {}
     for f in sorted(frames):
         b = next((b for b in beats if b["start_frame"] <= f < b["start_frame"] + b["duration_frames"]), None)
