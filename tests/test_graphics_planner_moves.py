@@ -394,3 +394,59 @@ def test_amount_labels_from_facts():
         "valid and forged warehouse receipts"
     assert lab("The New Yorker reported that Haupt's capital in early November 1963 was about $8 million.", 8e6) \
         == "Haupt's capital"
+
+
+# ------------------------------------------------------------------------------------------------ events, not states
+
+from studio.planner.intent import event_phrase  # noqa: E402
+from studio.planner.moves import label_fits_unit, month_only_dropped  # noqa: E402
+
+
+@pytest.mark.parametrize("label,want", [
+    ("Ira Haupt & Co. was suspended", "Ira Haupt & Co. suspended"),
+    ("A settlement ended part of the American Express litigation",
+     "Settlement ended part of the American Express litigation"),
+    ("Anthony DeAngelis was indicted by a federal grand jury in Newark",
+     "Anthony DeAngelis indicted by a federal grand jury"),
+    ("The brokerage firm filed for bankruptcy", "Brokerage firm filed for bankruptcy"),
+])
+def test_an_event_is_a_past_action_in_a_short_headline(label, want):
+    assert event_phrase(label) == want
+    assert len(event_phrase(label).split()) <= 8
+
+
+@pytest.mark.parametrize("state", [
+    "Haupt's capital was about $8 million",
+    "Allied was the buyer in approximately 90% of the futures",
+    "The tanks were interconnected",
+    "Allied had borrowed heavily",
+    "Allied held 10,273 futures contracts",
+])
+def test_a_standing_fact_is_never_an_event(state):
+    assert event_phrase(state) == ""
+
+
+def test_a_month_without_a_day_does_not_sort_before_that_months_days():
+    ev = [SimpleNamespace(date="November 1963"), SimpleNamespace(date="Nov 14, 1963"),
+          SimpleNamespace(date="Nov 20, 1963"), SimpleNamespace(date="1972")]
+    assert [e.date for e in month_only_dropped(ev)] == ["Nov 14, 1963", "Nov 20, 1963", "1972"]
+    lone = [SimpleNamespace(date="October 1963"), SimpleNamespace(date="Nov 20, 1963")]
+    assert len(month_only_dropped(lone)) == 2
+
+
+def test_a_sum_of_money_is_not_labelled_as_a_quantity():
+    assert not label_fits_unit("quantity of oil", "$")
+    assert not label_fits_unit("futures contracts", "$")
+    assert label_fits_unit("oil that remained, by value", "$")
+    assert label_fits_unit("Haupt's capital", "$")
+    assert label_fits_unit("warehouse receipts", "$")
+    assert not label_fits_unit("Haupt's capital", "")        # a count is not labelled as money
+
+
+def test_the_oil_left_is_labelled_by_value():
+    inp = SimpleNamespace(facts=[Fact(id="F", para="", claim='When the fraud was discovered, "the relatively small '
+                                      'quantity of oil that remained in the warehouse tanks" sold for "$6,000,000".',
+                                      status="", source="")])
+    u = SimpleNamespace(idx=0, facts=["F"])
+    f = Figure(value=6, unit="$", scale=1e6, prefix="$", suffix="M", decimals=0, display="$6M", spoken="", t0=0, t1=0)
+    assert fact_figure_label(inp, [u], u, f) == "oil that remained, by value"

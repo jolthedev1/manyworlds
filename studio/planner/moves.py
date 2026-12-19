@@ -458,7 +458,7 @@ def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int
                 continue
             # "$136,000,000 in valid and forged warehouse receipts": what the amount is in, when the fact says it
             after = _AMOUNT_IN.match(fact.claim[m.end():])
-            if after and 2 <= len(after.group(1).split()) <= 5:
+            if after and 2 <= len(after.group(1).split()) <= 5 and label_fits_unit(after.group(1), f.unit):
                 return after.group(1).strip(" ,")
             head = fact.claim[:m.start()]
             lead = _AMOUNT_LEAD.search(head)
@@ -466,14 +466,39 @@ def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int
                 continue
             x = re.split(r",\s*", head[:lead.start()])[-1].strip(" \"\u201c")        # its own clause
             x = re.sub(r"^.*?\b(?:reported|reports|said|says|noted|found|wrote)\s+(?:that\s+)?", "", x)   # its source
+            q = _QUANTITY_OF.search(x)
+            if q and f.unit == "$":
+                # a sum of money labelled as a quantity ("quantity of oil" over $6M): what the quantity is OF, by
+                # value ("oil that remained, by value"), or no label when that is not short
+                thing = re.split(r"\s+(?:in|at|on|during|by|from|for)\s+", x[q.end():])[0].strip(" ,")
+                return f"{thing}, by value" if 1 <= len(thing.split()) <= 4 else ""
             x = re.split(r"\s+(?:that|which|who)\s+", x)[0]
             x = re.split(r"\s+(?:in|at|on|during|by|from|for)\s+", x)[0]     # "Haupt's capital in early November"
             ws = [w for w in x.split() if w][-n:]
             while ws and norm(ws[0]) in _TAIL_LEAN | {"described", "said", "reported", "found"}:
                 ws.pop(0)
             if len(ws) >= 2:
-                return " ".join(ws).strip(" ,;:.")
+                lab = " ".join(ws).strip(" ,;:.")
+                return "" if not label_fits_unit(lab, f.unit) else lab
     return ""
+
+
+_QUANTITY_OF = re.compile(r"\b(?:quantity|quantities|amount|volume|number|tons?|pounds?|gallons?|barrels?|bushels?)"
+                          r"\s+of\s+", re.I)
+_COUNT_NOUNS = re.compile(r"\b(?:quantity|quantities|volume|number|tons?|pounds?|gallons?|barrels?|bushels?|"
+                          r"contracts|tanks|shares|units|people|customers|firms|institutions)\b", re.I)
+_MONEY_NOUNS = re.compile(r"\b(?:capital|debt|loans?|losses?|value|cost|price|fund|payment|settlement|claims?|"
+                          r"assets|deficiency|cash|sum|bill|fine|receipts|collateral|worth|revenue|profit)\b", re.I)
+
+
+def label_fits_unit(label: str, unit: str) -> bool:
+    """Whether a label can stand under a figure of this unit: a dollar sum is not labelled as a quantity or a count
+    ("quantity of oil", "contracts") unless the label also names a value ("value of the oil", "by value")."""
+    if unit == "$":
+        return not _COUNT_NOUNS.search(label) or bool(_MONEY_NOUNS.search(label)) or "by value" in label
+    if unit == "%":
+        return True
+    return not _MONEY_NOUNS.search(label) or bool(_COUNT_NOUNS.search(label))
 
 
 def ends_on_figure(inp: Inputs, u: Unit, f: Figure, tail_words: int = 3, hold_s: float = 1.0) -> bool:
@@ -534,6 +559,18 @@ def _events(inp: Inputs):
         ev = dated_events(inp)
         inp._dated = ev
     return ev
+
+
+def month_only_dropped(events: list) -> list:
+    """A month-only date ("November 1963") among day dates of that month ("Nov 14, 1963") would sort before them as
+    if it came first, which nothing says: it is left off (a line whose own event it is gets no timeline)."""
+    days = {(y, m) for y, m, d in (_date_key(x.date) for x in events) if m and d}
+    out = []
+    for x in events:
+        y, m, d = _date_key(x.date)
+        if not (m and not d and (y, m) in days):
+            out.append(x)
+    return out
 
 
 def _date_key(d: str) -> tuple[int, int, int]:
@@ -843,16 +880,17 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             if x.order <= e.order and x.date not in seen:
                 seen[x.date] = x
         known = sorted(seen.values(), key=lambda x: (_date_key(x.date), x.order))
+        known = month_only_dropped(known)
         t_land = e.t
         e = seen.get(e.date, e)
-        k = known.index(e)
+        k = known.index(e) if e in known else -1
         lo = max(0, min(k - 2, len(known) - 4))
         shown = known[lo:lo + 4]
         # a label printing a figure the narration has not said yet gives the next line away: not this timeline
-        spoiler = any(spoils_figure(inp, u, x.label) for x in shown)
-        props = {"events": [{"date": x.date, "label": _clip(x.label, 60)} for x in shown],
-                 "highlight_index": shown.index(e), "kicker": "The dates so far"}
+        spoiler = k < 0 or any(spoils_figure(inp, u, x.label) for x in shown)
         if not spoiler:
+            props = {"events": [{"date": x.date, "label": _clip(x.label, 60)} for x in shown],
+                     "highlight_index": shown.index(e), "kicker": "The dates so far"}
             out.append(Cand("", "", "graphic", "timeline", props, None, [("reveal", str(shown.index(e)), t_land)],
                             0.6 if len(shown) > 1 else 0.5,
                             f"dates the line ({e.date}): the timeline so far, this event lit on its word",

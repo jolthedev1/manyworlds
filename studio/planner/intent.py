@@ -472,8 +472,8 @@ def _fact_label(inp: Inputs, s, year: int, mon: str | None, day: int | None) -> 
         for text in [f.claim] + list(f.quotes):
             for p in pats:
                 m = re.search(p, text, re.I)
-                if not m:
-                    continue
+                if not m or re.match(r"\s*by\b", m.group(0), re.I):
+                    continue      # "by November 14": what had piled up by then, not what happened that day
                 cut = (text[:m.start()] + " " + text[m.end():]).replace(" ,", ",")
                 cut = re.sub(r"\s+", " ", cut).strip(" ,\"“”")
                 # the subject's own clause: up to ", but ..." / "; ...", without "X reported that"
@@ -492,6 +492,61 @@ def _fact_label(inp: Inputs, s, year: int, mon: str | None, day: int | None) -> 
                         best, best_s = lab, sc
                 break
     return best
+
+
+# what happened on a date: an action in the past tense. A standing fact ("Haupt's capital was about $8 million",
+# "Allied was the buyer in approximately 90% of the futures") is true over a span, so a date pinned to it reads as
+# if it happened that day: it never goes on a timeline or a calendar.
+_ACTION_IRREG = {"sold", "paid", "went", "fell", "broke", "began", "took", "lost", "won", "bought", "struck", "shut",
+                 "sent", "led", "ran", "left", "came", "gave", "froze", "rose", "sank", "quit", "hid", "stole", "spent",
+                 "lent", "split", "wrote", "brought", "caught", "fled", "found"}
+_STATE_PARTICIPLE = {"based", "located", "valued", "estimated", "owned", "connected", "interconnected", "described",
+                     "considered", "known", "worth", "listed", "used", "supposed", "believed", "reported", "said",
+                     "expected", "related", "involved", "concerned", "implicated", "exposed", "limited", "required",
+                     "needed", "allowed", "entitled", "allied"}
+_BE = {"was", "were", "is", "are", "had", "has", "have", "been", "be"}
+
+
+def _is_action(w: str) -> bool:
+    w = norm(w)
+    if w in _STATE_PARTICIPLE:
+        return False
+    return w in _ACTION_IRREG or (len(w) > 4 and w.endswith("ed") and not w.endswith("eed"))
+
+
+def event_phrase(label: str, max_words: int = 8) -> str:
+    """The label as an event, headline style, or '' when it states a standing fact. The verb must be an action in
+    the past tense ("A settlement ended part of the ...", "Ira Haupt & Co. was suspended"); a passive drops its
+    "was" ("Ira Haupt & Co. suspended"); at most `max_words` words, cut at a phrase end, never mid-name."""
+    ws = label.replace("\u2019", "'").split()
+    k = next((i for i, w in enumerate(ws) if i > 0 and _is_action(w) and not w[:1].isupper()), None)
+    if k is None:
+        return ""
+    if norm(ws[k - 1]) in ("was", "were") and k >= 2:
+        ws = ws[:k - 1] + ws[k:]
+        k -= 1
+    elif norm(ws[k - 1]) in _BE:
+        return ""          # "had borrowed", "has been": a perfect tense is a span, not a day
+    if ws and norm(ws[0]) in ("a", "an", "the") and len(ws) > 3:
+        ws = ws[1:]
+        k -= 1
+    if k >= max_words - 1:
+        return ""          # the subject alone is the label's length: not a headline
+    # the longest prefix that ends at a phrase boundary (before a preposition, or the label's end), verb included
+    preps = {"by", "in", "of", "on", "at", "for", "with", "after", "before", "from", "to", "during", "over", "under"}
+    ends = [i for i in range(k + 1, len(ws)) if norm(ws[i]) in preps] + [len(ws)]
+    out = []
+    for e in ends:
+        cand = ws[:e]
+        if len(cand) > max_words:
+            break
+        if norm(cand[-1]) in ("part", "some", "most", "much", "all") and e < len(ws):
+            continue          # "Settlement ended part": the object is still to come
+        out = cand
+    if not out:
+        return ""
+    phrase = " ".join(out).strip(" ,.;:")
+    return phrase[0].upper() + phrase[1:] if phrase else ""
 
 
 def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
@@ -569,6 +624,14 @@ def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
         if not label:
             continue
         out.append((s.id, DatedEvent(date=date_text(mon, day, yr), label=label, t=t)))
+    # events only: a standing fact is not dated by the day it was true on
+    kept = []
+    for sid, e in out:
+        ph = event_phrase(e.label)
+        if ph:
+            e.label = ph
+            kept.append((sid, e))
+    out = kept
     for k, (_, e) in enumerate(out):
         e.order = k
     return out
