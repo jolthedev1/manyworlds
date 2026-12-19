@@ -121,6 +121,7 @@ def test_an_anachronistic_picture_is_replaced_there(base):
     pic = next(s for s in sp.shots if s.asset and s.asset.startswith("photo:") and s.start > 30)
     sp2, _ = _again(tmp, sp, [_issue("era_mismatch", pic.id)])
     assert _shot(sp2, pic.id).asset != pic.asset
+    assert pic.asset not in {s.asset for s in sp2.shots}      # nowhere else in the film either
 
 
 def test_era_mismatch_routes_to_shots_but_its_minor_grade_does_not():

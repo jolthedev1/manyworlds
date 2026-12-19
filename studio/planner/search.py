@@ -26,6 +26,7 @@ from dataclasses import dataclass, field, replace
 from ..editorial.variety import TEXT_KEYS, _windows
 from .model import Inputs, Unit
 from .moves import STAGE_WORLDABLE, Cand, DiagramState, Matcher, diagram_candidates, holds_ok, unit_candidates
+from .repair import FILM_WIDE_PICTURE_CHECKS
 
 BEAM = 16
 
@@ -201,8 +202,13 @@ class Planner:
         bad = []
         if (u.idx, c.move) in self.banned or (u.idx, c.asset) in self.banned:
             bad.append("banned")
-        if self.repairs and self.repairs.broken(u, c):
-            bad.append("repair")
+        if self.repairs:
+            broke = self.repairs.broken(u, c)
+            if broke:
+                bad.append("repair")
+            if any(b.startswith(tuple(f"{k}: picture" for k in FILM_WIDE_PICTURE_CHECKS)) for b in broke):
+                # a picture from another era is never relaxed back in: a card is always better than an anachronism
+                bad.append("era_banned")
         if c.asset and c.asset in st.used:
             bad.append("reuse")
         if c.asset and "@" in c.asset:

@@ -62,6 +62,7 @@ def inputs_from_run(ctx):
         sources = json.loads(Path(ov["sources"]).read_text()) if ov.get("sources") else {}
         evidence = build_evidence(facts, keys, Path(ov["captures"]) if ov.get("captures") else None, sources)
         assets = [a for m in manifests for a in load_manifest(m, cache_dir=cache_dir)]
+        assets = in_era(assets, manifests, getattr(ctx, "run_dir", None), say=getattr(ctx, "say", None))
         dm = money_pipe_model() if diagram == "money_pipe" else (spine_model(diagram) if isinstance(diagram, dict) else None)
         return load_directed_episode(directed, load_words(words_json), video_id=video_id, assets=assets,
                                      evidence=evidence, facts=facts, diagram=dm, titles=titles)
@@ -85,6 +86,34 @@ def inputs_from_run(ctx):
                             captures=Path(ov["captures"]) if ov.get("captures") else None,
                             sources=Path(ov["sources"]) if ov.get("sources") else None,
                             diagram=diagram, cache_dir=cache_dir)
+
+
+def in_era(assets: list, manifests: list[Path], run_dir: Path | None, say=None) -> list:
+    """Pictures whose own era evidence contradicts the film's (studio/editorial/era_qc.py assess: digital,
+    colourised, replica, or a year outside the window) never reach the planner. QC checks the cut for the same
+    thing (era_mismatch); refusing them here saves a send-back round per anachronism. Undated pictures stay."""
+    from ..editorial.era_qc import assess, film_era_of_run
+    rows: list[dict] = []
+    for m in manifests:
+        try:
+            rows += [r for r in json.loads(Path(m).read_text()) if isinstance(r, dict)]
+        except (OSError, ValueError):
+            continue
+    if not rows:
+        return assets
+    era = film_era_of_run(Path(run_dir), rows) if run_dir is not None else None
+    if not era and not any(r.get("era") for r in rows):
+        return assets
+    bad = {}
+    for r in rows:
+        got = assess(r, era) if r.get("file") else None
+        if got and got[0] in ("critical", "major"):
+            bad[Path(r["file"]).name] = got[1]
+    keep = [a for a in assets if Path(a.file).name not in bad]
+    if say and len(keep) < len(assets):
+        say(f"shots: {len(assets) - len(keep)} picture(s) from another era left out: "
+            + "; ".join(list(bad.values())[:3]))
+    return keep
 
 
 def run_shots(ctx) -> ShotPlanOut:
