@@ -92,7 +92,9 @@ def test_bleed_figure_keeps_every_glyph_in_frame():
     margin = int(re.search(r"SPOT_BLEED_MARGIN = (\d+)", s).group(1))
     assert margin >= 40
     assert "-0.05 * size" not in body and "st.display, 1980" not in body
-    assert "1920 - 2 * SPOT_BLEED_MARGIN" in body and "SPOT_BLEED_MARGIN * u" in body
+    assert "1920 - 2 * SPOT_BLEED_MARGIN" in body and "gutter * u" in body
+    # the gutter is never under the margin (round 10: a narrower figure is centred, spotBleedGutter)
+    assert "Math.max(SPOT_BLEED_MARGIN, (1920 - figureWidth) / 2)" in s
     # the drift runs inward, away from the edge the figure hugs
     assert "[0, right ? -30 : 30]" in body
 

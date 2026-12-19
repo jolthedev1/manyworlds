@@ -18,7 +18,7 @@ from studio.editorial.geometry_qc import (BALANCE_EDGE, BALANCE_INTENTS, balance
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "renderer" / "src" / "kit"
-FIX = json.loads((ROOT / "tests" / "fixtures" / "balance_ep02.json").read_text())
+FIX = json.loads((ROOT / "tests" / "fixtures" / "lopsided_ep02.json").read_text())
 ESBUILD = ROOT / "renderer" / "node_modules" / ".bin" / "esbuild"
 BROWSER = os.environ.get("REMOTION_BROWSER",
                          "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell")

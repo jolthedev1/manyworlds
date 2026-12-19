@@ -531,7 +531,7 @@ def test_a_qualifier_pill_stands_over_its_figure_and_other_pills_stay_chips(tmp_
     eng = c[c.index("export const EngravedNumber"):c.index("\n};\n", c.index("export const EngravedNumber"))]
     assert "pillQualifies(props.pill) ?" in eng and "top: 168 * u" in eng   # the non-qualifier rule-flanked label stays
     bl = c[c.index("export const SpotBleed"):c.index("\n};\n", c.index("export const SpotBleed"))]
-    assert "props.pill && !qual" in bl and "qual ? (base - 8 - 84 * 1.15 - 110) / 0.86" in bl
+    assert "props.pill && !qual" in bl and "qual ? (floor - 8 - 84 * 1.15 - 110) / 0.86" in bl
 
 
 @needs_node
