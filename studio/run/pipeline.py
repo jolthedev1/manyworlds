@@ -632,6 +632,9 @@ CHECK_OWNER = {
     # blank_cut (a card whose cut frame is near-empty) is not routed: the component draws the cut frame, so a
     # re-plan cannot fix it; it is reported for the renderer's owner, worst first (qc_report.rank)
 }
+from ..editorial.geometry_qc import OWNER as _GEO_OWNER  # noqa: E402
+
+CHECK_OWNER.update(_GEO_OWNER)   # text_* (geometry_qc): the shot's graphic is re-planned
 SEVERITY = {"critical": "blocker", "major": "major", "minor": "minor"}
 
 
@@ -643,14 +646,30 @@ class QC(Stage):
     contract = "video + plan -> findings, each routed to the stage that owns the fix"
 
     def run(self, ctx):
-        from ..editorial.cut_qc import check_cut
+        from ..editorial.cut_qc import Finding, check_cut
         plan: PlanOut = ctx.inputs["plan"]
         video: RenderOut = ctx.inputs["render"]
         voice: VoiceOut | None = ctx.input("tts")
+        # the renderer's own geometry (studio/editorial/geometry_qc.py): every drawn word's glyph boxes and what the
+        # browser paints over and under them, at each graphic beat's settled frame. Pixel checks on a downscaled
+        # cut cannot see a line through a stamp's first letter ("$USPENDED"); this can. Never sinks QC.
+        lay_json, geo_found = None, []
+        if ctx.overrides.get("geometry", True):
+            try:
+                from ..editorial.geometry_qc import geometry_findings, run_geometry
+                _, geo, secs = run_geometry(ctx.path(plan.render_plan), ctx.work / "geometry",
+                                            public=Path(plan.public_dir))
+                lay = ctx.work / "geometry" / "layout_probe.json"
+                lay_json = lay if lay.exists() else None
+                geo_found = geometry_findings(json.loads(ctx.path(plan.render_plan).read_text()), geo)
+                ctx.say(f"geometry probe: {len(geo_found)} finding(s) in {secs:.0f}s")
+            except Exception as e:  # noqa: BLE001
+                geo_found = [Finding("geometry_probe", 0.0, f"geometry probe did not run: {e}"[:300],
+                                     "check renderer/layout.mjs --geometry", "minor")]
         found = check_cut(ctx.path(plan.render_plan), ctx.path(video.video),
                           ctx.path(plan.audio) if plan.audio else None,
                           words_json=ctx.path(voice.words) if voice else None, public_dir=Path(plan.public_dir),
-                          ocr=bool(ctx.overrides.get("ocr", False)))
+                          ocr=bool(ctx.overrides.get("ocr", False)), layout_json=lay_json) + geo_found
         route = ctx.overrides.get("route", True)
         issues = [SendBack(check=f.check, severity=SEVERITY.get(f.severity, "minor"), message=f.detail[:400],
                            send_back_to=CHECK_OWNER.get(f.check) if route else None, beat_id=f.beat or None,
