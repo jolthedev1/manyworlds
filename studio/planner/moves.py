@@ -902,6 +902,10 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         return []   # the diagram is first BUILT on a mechanism event, never opened cold
     pre_s3 = order.index(story) < order.index("S3") if comp == "money_pipe" and "S3" in order else False
 
+    # a state whose own change shot went to a picture is still owed its change: the next diagram shot plays it from
+    # the drawing last on screen, rather than cutting to the new drawing cold
+    behind = d.shown if (d.shown in order and order.index(d.shown) < order.index(story)) else story
+
     def el_focus(eid: str, state: str | None = None) -> str | None:
         el = dm.elements.get(eid)
         return (el.foci.get(state or story) or el.focus) if el else None
@@ -951,7 +955,7 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         spot = [m for m in it.mentions if dm.elements.get(m[0]) and dm.elements[m[0]].spot and not el_focus(m[0])
                 and (story in dm.elements[m[0]].shown_in if dm.elements[m[0]].shown_in else m[0] in on_screen)]
         grp = [m for m in it.mentions if dm.elements.get(m[0]) and dm.elements[m[0]].group]
-        props["from_state"] = story
+        props["from_state"] = behind
         props["state"] = story
         if len(grp) >= 2 and comp == "money_pipe":
             props["light"] = [m[0] for m in grp][:6]
@@ -1004,12 +1008,14 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         # still inside the diagram's stretch: re-frame (whole <-> the story's rest focus) as a low-relevance option
         to = "all" if (d.focus or "all") != "all" else (rest if rest != "all" else None)
         if to:
-            props = {"state": story, "from_state": story, "from_focus": d.focus or "all", "focus": to}
+            props = {"state": story, "from_state": behind, "from_focus": d.focus or "all", "focus": to}
             why = ("back to the whole machine" if to == "all" else f"a punch-in to the {to}") + \
                 _since(u, d)
             rel = 0.22
     if not why:
         return []
+    if props.get("from_state") == behind != story and props.get("state") == story:
+        why += f"; plays {story}, owed since its own change went to another shot"
     if comp == "money_pipe":
         if pre_s3 and any(m[0].startswith("exit:") for m in it.mentions):
             props["exits"] = True

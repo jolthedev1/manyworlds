@@ -226,7 +226,8 @@ def _state_element(st) -> str:
 
 
 def assign_mechanisms(inp: Inputs, units: list[Unit]) -> None:
-    """Place each diagram state on ONE unit, in order: the author's cue when the script has one, else the FIRST unit
+    """Place each diagram state on ONE unit, in order: the author's cue when the script has one (the first after the
+    previous state's), else the FIRST unit
     in the state's paragraphs (>= 10 s after the previous state) that says one of the state's verbs or names one of
     its new (non-deferred) elements. A deferrable part (the outlet's reversal, the ownership line) lands later, on
     the word that names it, if that comes >= 6 s after the change."""
@@ -237,7 +238,11 @@ def assign_mechanisms(inp: Inputs, units: list[Unit]) -> None:
     prev_t = -1e9
     for st in dm.states:
         deferred_el = {e for e, d in dm.elements.items() if d.part in st.deferrable}
-        cued = [u for u in units if any(cue.get(sid) and cue[sid].spine_cue == st.id for sid in u.sentences)]
+        # an author's cue counts in story order only: a state cued twice (a cold open's flash-forward, then its place
+        # in the body) lands on the cue after the previous state's, or the diagram is built from a later state and
+        # its earlier ones can never play (the planner never steps a diagram backward)
+        cued = [u for u in units if any(cue.get(sid) and cue[sid].spine_cue == st.id for sid in u.sentences)
+                and u.t0 > prev_t and u.intent.mechanism is None]
         pool = cued or [u for u in units if (not st.paras or u.para in st.paras) and u.t0 >= prev_t + 10.0
                         and u.intent.mechanism is None]
         pick = None

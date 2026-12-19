@@ -176,7 +176,9 @@ def test_diagram_changes_state_only_on_mechanism_events(planned):
     mech = {u.id for u in make_units(inp)}  # ids exist
     changes = [s for s in sp.shots if s.component == "money_pipe" and s.props.get("from_state")
                and s.props["from_state"] != s.props.get("state")]
-    assert changes and all("fires S" in s.reason for s in changes) and mech
+    # a state's change lands on its mechanism event, or (when that line went to another shot) is owed to the next
+    # diagram shot, so the new drawing is never cut to cold
+    assert changes and all("fires S" in s.reason or "owed since" in s.reason for s in changes) and mech
 
 
 def test_syncs_land_on_their_words(planned):

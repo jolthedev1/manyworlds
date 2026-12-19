@@ -115,3 +115,13 @@ def test_the_renderer_draws_the_tag_only_when_lit_and_only_for_a_bare_shape():
     assert "tags?: Record<string, string>" in src
     assert "txt(id, 'label') ? '' : props.tags?.[id]" in src        # an element's own name always wins
     assert "o={c.lit(e.id)}" in src                                 # appears as the actor lights, not before
+
+
+def test_a_state_whose_change_went_to_a_picture_plays_it_on_the_next_diagram_shot(tmp_path):
+    inp, units, u, dm = _setup(tmp_path, PIPE)
+    s1, s2 = dm.states[-2].id, dm.states[-1].id
+    eid = _unlabelled_actor(dm, s2)
+    u.intent.mentions = [(eid, u.t0 + 0.4, "lenders")]
+    [c] = diagram_candidates(inp, units, u, DiagramState(shown=s1, story=s2, focus="all", last_t=u.t0 - 30), R)
+    assert (c.props["from_state"], c.props["state"]) == (s1, s2)      # not a cut to the new drawing cold
+    validate_props("spine_diagram", c.props)

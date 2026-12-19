@@ -217,3 +217,26 @@ def test_a_picture_naming_another_company_is_ruled_out(tmp_path):
     assert P.M.entity_conflict(lend, next(a for a in inp.assets if a.id == "p_hq")) == ""
     assert P.M.entity_conflict(bankrupt, next(a for a in inp.assets if a.id == "p_parked")) == ""   # United's own
     assert P.M.entity_conflict(bankrupt, next(a for a in inp.assets if a.id == "p_cabin")) == ""    # names nobody
+
+
+def test_an_authors_cue_counts_in_story_order_so_a_flash_forward_does_not_build_the_diagram_backwards(tmp_path):
+    """The salad-oil back half cued S3 twice, on the cold open's first line and again in the body. The first cue
+    fired S3 before S1 and S2, so the diagram was built from S3 and its earlier states could never play."""
+    inp = episode(tmp_path)
+    inp.diagram = DiagramModel(component="spine_diagram", name="t", spec={},
+                               elements={"bank": ElementDef("bank", ["bank"], "bank", "bank")},
+                               states=[StateDef("S1", "a", ["bank"], []), StateDef("S2", "b", [], []),
+                                       StateDef("S3", "c", [], [])])
+    units = make_units(inp)
+    for u in units:
+        u.intent.mechanism = None
+    first = lambda u: next(s for s in inp.sentences if s.id in u.sentences)  # noqa: E731
+    cued = {}
+    for k, st in ((0, "S3"), (10, "S1"), (20, "S2"), (30, "S3")):
+        first(units[k]).spine_cue = st
+        cued.setdefault(st, []).append(first(units[k]).id)
+    assign_mechanisms(inp, units)
+    fired = {u.intent.mechanism.state: u for u in units if u.intent.mechanism}
+    assert sorted(fired) == ["S1", "S2", "S3"]
+    assert fired["S1"].idx < fired["S2"].idx < fired["S3"].idx
+    assert cued["S3"][1] in fired["S3"].sentences                 # the body's cue, not the cold open's
