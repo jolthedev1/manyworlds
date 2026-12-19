@@ -9,6 +9,8 @@ Cases (inputs under fixtures/evals/diagram/):
   path a drafted story takes). Problems left after compiling, the hard rules and the beat sheet's figures, and how
   close the compiled drawing's fill comes to the hand-built one.
 - `money_pipe_subset`: ep01's money-pipe subset spec, a second, smaller drawing.
+- `ep02_spine_sync`: ep02's 51 spine shots (spec, props, syncs and the narration's words): does the drawing move on
+  its words (studio.diagrams sync), as the planner timed it and with named_lands' land syncs.
 
 Metrics per case: hard layout issues (all kinds, and per kind), soft notes (density, blank shapes), figures the beat
 sheet says that the drawing never shows, the smallest wide-view fill, the smallest type margin (rendered px over the
@@ -112,9 +114,40 @@ def case_money_pipe() -> Case:
     return Case("money_pipe_subset", spec_metrics(spec))
 
 
+def sync_metrics(rows: list, prefix: str, fps: int = 30) -> list[Metric]:
+    """The sync audit's numbers (diagram_layout.sync_rows): how far after its word a named change lands (p90), and
+    how many changes land before their word (spoilers), past it, with no word seconds after the cut, on another
+    part's word, or past their shot / too fast to follow."""
+    named = sorted(r.gap_land for r in rows if r.word is not None and r.word >= 0 and r.gap_land is not None)
+    p90 = named[min(len(named) - 1, int(0.9 * len(named)))] if named else 0.0
+    n = Counter(r.verdict for r in rows)
+    return [Metric(f"{prefix}.named_land_p90_s", p90, "lower", 0.05, "seconds from a named change's word to its landing"),
+            Metric(f"{prefix}.spoilers", n["early"], "lower", 0, "changes landing before their word"),
+            Metric(f"{prefix}.late", n["late"], "lower", 0, "changes landing over 0.4 s after their word"),
+            Metric(f"{prefix}.unnamed_late", n["unnamed"], "lower", 0, "changes no word names, seconds after the cut"),
+            Metric(f"{prefix}.wrong_word", n["wrong_word"] + n["together"], "lower", 0),
+            Metric(f"{prefix}.pacing", n["slow"] + n["fast"], "lower", 0, "changes past their shot or too fast"),
+            Metric(f"{prefix}.named", len(named), "higher", 2, "changes the words name")]
+
+
+def case_spine_sync() -> Case:
+    """ep02's 51 spine shots as the planner timed them (`planned`), and with the land syncs named_lands adds (`named`),
+    through the sync audit: SpineDiagram.tsx's timing (mirrored by shot_events) against the narration's words."""
+    from ..diagrams import plan_name_lands, plan_sync
+    d = json.loads((DIR / "ep02_spine_shots.json").read_text())
+    fps = int(d["meta"]["fps"])
+    plan = {"fps": fps, "captions": [{"words": [{"text": t, "start_frame": f} for t, f in d["words"]]}],
+            "beats": [{"id": s["id"], "start_frame": s["start_frame"], "duration_frames": s["duration_frames"],
+                       "graphic": {"component": "spine_diagram", "props": {**s["props"], "spec": d["spec"]}},
+                       "sync": s["sync"]} for s in d["shots"]]}
+    out = sync_metrics(plan_sync(plan), "planned", fps)
+    plan_name_lands(plan)
+    return Case("ep02_spine_sync", out + sync_metrics(plan_sync(plan), "named", fps))
+
+
 def run(*, spec: Path | None = None, story: Path | None = None, cases: set[str] | None = None) -> list[Case]:
     """`spec` / `story`: score another Forever Scale spec or story in place of the frozen ones."""
-    want = cases or {"forever_scale_hand", "forever_scale_story", "money_pipe_subset"}
+    want = cases or {"forever_scale_hand", "forever_scale_story", "money_pipe_subset", "ep02_spine_sync"}
     out = []
     if "forever_scale_hand" in want:
         out.append(case_hand(spec))
@@ -122,4 +155,6 @@ def run(*, spec: Path | None = None, story: Path | None = None, cases: set[str] 
         out.append(case_story(story))
     if "money_pipe_subset" in want:
         out.append(case_money_pipe())
+    if "ep02_spine_sync" in want:
+        out.append(case_spine_sync())
     return out

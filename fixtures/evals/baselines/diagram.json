@@ -1,6 +1,78 @@
 {
  "suite": "diagram",
  "cases": {
+  "ep02_spine_sync": {
+   "planned.named_land_p90_s": {
+    "value": 0.1333,
+    "better": "lower",
+    "tol": 0.05
+   },
+   "planned.spoilers": {
+    "value": 5.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "planned.late": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "planned.unnamed_late": {
+    "value": 36.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "planned.wrong_word": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "planned.pacing": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "planned.named": {
+    "value": 64.0,
+    "better": "higher",
+    "tol": 2
+   },
+   "named.named_land_p90_s": {
+    "value": 0.1333,
+    "better": "lower",
+    "tol": 0.05
+   },
+   "named.spoilers": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "named.late": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "named.unnamed_late": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "named.wrong_word": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "named.pacing": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "named.named": {
+    "value": 65.0,
+    "better": "higher",
+    "tol": 2
+   }
+  },
   "forever_scale_hand": {
    "hard_issues": {
     "value": 0.0,

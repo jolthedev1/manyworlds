@@ -578,8 +578,14 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   // entering parts cut at the edges and under the caption for seconds (salad u025: "$8M" under the caption, "ALLIED")
   const pullOut = !spot && !build && fz1 < fz0 * 0.97;
   const pullEnd = Math.max(m0, Math.round(PULL_MIN * fps));
+  // a move to the state's camera arrives with the state's word (read as landed at CAM_LAND of its CAM_S, SYNC_LAG after
+  // the word; it started 1.4 s after the change starts, 0.8 s after the word: ep02 u031); with no word it is setup and
+  // finishes in the first CAM_FREE second (mirrored by diagram_layout.shot_events)
+  const focusAtF = Math.round((target.focus_at ?? 0) * fps);
+  const camLen = landAt !== undefined ? Math.round(CAM_S * fps) : Math.round(CAM_FREE * fps);
+  const camStart = landAt !== undefined ? Math.max(0, landAt + SYNC_LAG + focusAtF - Math.round(CAM_LAND * camLen)) : focusAtF;
   const camT = pullOut ? easeIO(clamp01(frame / Math.max(1, pullEnd)))
-    : spot || props.from_focus || focus0 === focus1 ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01((frame - m0 - Math.round((target.focus_at ?? 0) * fps)) / (1.4 * fps)));
+    : spot || props.from_focus || focus0 === focus1 ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01((frame - camStart) / Math.max(1, camLen)));
   const cz = lerp(fz0, fz1, camT);
   const ccx = lerp(fx0, fx1, camT);
   const ccy = lerp(fy0, fy1, camT);
@@ -1026,6 +1032,9 @@ const landFrac = (e: El, a: Record<string, unknown>, b: Record<string, unknown>)
   if (Number(b.show) > Number(a.show)) return e.drop ? 1 : 0.54;
   return NUM_KEYS.some((k) => k !== 'show' && a[k] !== b[k]) ? 0.78 : 0.5;
 };
+const CAM_S = 1.4; // s: a camera move on a word (diagram_layout.CAM_S) ...
+const CAM_LAND = 0.78; // ... reads as arrived this far through its easeIO
+const CAM_FREE = 1.0; // s: a camera move on no word is setup, done within this of the cut (diagram_layout.CAM_FREE_S)
 const PULL_MIN = 0.6; // s: a pull-out to a wider state lands no later than this when the change starts on the cut
 const spotKey = (ids: string[], state: string, grow: boolean) =>
   `${grow ? 'spot_' : 'spotn_'}${[...ids].sort().join('+')}_${state.toLowerCase()}`;
