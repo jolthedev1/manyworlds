@@ -1,0 +1,46 @@
+"""Round 17: the spine's rules measured on the Money Pipe (tools/pipe_parity.py, read only for the pipe): its
+morph timed as MoneyPipe.tsx times it, against the words; its probed frames against the spine's geometry rules."""
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location("pipe_parity", ROOT / "tools" / "pipe_parity.py")
+P = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(P)
+TSX = (ROOT / "renderer/src/kit/stage/MoneyPipe.tsx").read_text()
+
+
+def test_the_mirror_matches_the_pipe():
+    # the audit mirrors MoneyPipe.tsx's morph; if the pipe's timing changes, so must the mirror
+    assert "const mDur = build ? Math.round(2.4 * fps) : Math.round(1.3 * fps);" in TSX
+    assert "const o = revealed.has(key) ? 0 : ORDER[key] * 0.55;" in TSX
+    assert "valve: 0, divert: 0.25, ledger: 0.1" in TSX and "door: 0.45" in TSX
+
+
+def test_a_pipe_change_lands_after_its_word():
+    # S3 -> S4 on "rent" at frame 52: the valve starts on the word and reads as landed 0.46 s later
+    evs = {e.id: e for e in P.pipe_events({"state": "S4", "from_state": "S3"}, [{"frame": 52, "event": "land"}], 150)}
+    assert evs["valve"].start == 52 and evs["valve"].land == 52 + round(39 * 0.45 * 0.78)
+    rows = {r.ev.id: r for r in P.pipe_rows({"state": "S4", "from_state": "S3"}, [{"frame": 52, "event": "land"}],
+                                             [("rent", 52), ("lenders", 70)], 150, 0, "u1")}
+    assert rows["valve"].verdict == "late" and rows["ledger"].verdict == "ok"
+
+
+def test_a_build_is_setup():
+    rows = P.pipe_rows({"state": "S1"}, [{"frame": 32, "event": "land"}], [("swipe", 32)], 120, 12, "u0")
+    assert all(r.verdict == "ok" for r in rows)
+
+
+def test_geometry_rules_on_a_probed_frame():
+    plan = {"beats": [{"id": "u1", "start_frame": 100, "duration_frames": 60,
+                       "graphic": {"component": "money_pipe", "props": {"state": "S1", "light": ["seal"]}}}]}
+    frame = {"texts": [{"text": "FLIGHTS", "role": "graphic", "name": "text#c", "px": 32, "opacity": 1,
+                        "ink": [520, 50, 680, 75]},
+                       {"text": "UNITED", "role": "graphic", "name": "text#c", "px": 37, "opacity": 1,
+                        "ink": [1850, 640, 2010, 668]}],
+             "parts": [{"part": "seal", "box": [1800, 380, 2030, 610]}], "balance": {"cell": 40, "w": 48, "m": []}}
+    rows = P.geo_rows(plan, {"frames": {"130": frame}})
+    kinds = {(r[0], r[3].split()[0]) for r in rows}
+    assert ("lit_cut", "seal") in kinds and ("entry_path", "flights") in kinds
