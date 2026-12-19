@@ -15,7 +15,7 @@ import {useStage, useTheme} from '../theme';
 import {mix} from '../stage/tokens';
 import {fitSize, measure} from '../stage/parts';
 import {bindPhrase, breakPhrase} from '../stage/linebreak';
-import {heroSubStands} from '../stage/HeroNumber';
+import {heroSubStands, pillQualifies, qualifierSize} from '../stage/HeroNumber';
 import {useCaptionEcho} from '../../beats/captionTrack';
 import {stripOuterQuotes} from '../stage/DocQuote';
 import {hash01, seedOf} from '../stage/Stage';
@@ -406,7 +406,12 @@ export const EngravedNumber: React.FC<CP> = ({props, duration, spec}) => {
         {/* the accent: one red double rule under the figure, the ledger's mark for a total */}
         {[0, 12].map((d) => <line key={d} x1={(960 - 420 * rule) * u} x2={(960 + 420 * rule) * u} y1={(cy + size * 0.5 + d) * u} y2={(cy + size * 0.5 + d) * u} stroke={p.accent} strokeWidth={3 * u} />)}
       </svg>
-      {props.pill ? (
+      {props.pill && pillQualifies(props.pill) ? (
+        // a qualifier is the start of the figure's phrase: right over the figure's cap height, centred on it, scaled
+        // with it (u024: 'MORE THAN' in 22px caps at the certificate's head, far over '$4')
+        <div style={{position: 'absolute', left: 0, right: 0, top: (cy - size * 0.46 - 14 - qualifierSize(size) * 1.15) * u, textAlign: 'center',
+          fontFamily: st.serif, fontStyle: 'italic', fontSize: qualifierSize(size) * u, lineHeight: 1.15, color: ink}}>{str(props.pill)}</div>
+      ) : props.pill ? (
         <div style={{position: 'absolute', left: 0, right: 0, top: 168 * u, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22 * u,
           fontFamily: st.label, fontWeight: 700, fontSize: 22 * u, letterSpacing: '0.34em', textTransform: 'uppercase', color: ink}}>
           <div style={{width: 120 * u, height: 1.5 * u, background: ink}} />{str(props.pill)}<div style={{width: 120 * u, height: 1.5 * u, background: ink}} />
@@ -452,7 +457,9 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   const sub = heroSubStands(props.sub) && !subEcho ? str(props.sub) : '';
   const base = SPOT_BLEED_BASELINE - (sub ? SPOT_SUB_ROOM : 0);
   // with a sub the figure's baseline rises: its '$' (0.85 of the size above the baseline) keeps 150px of headroom
-  const size = Math.min(SPOT_BLEED_MAX, sub ? (base - 150) / 0.85 : SPOT_BLEED_MAX,
+  // a qualifier pill ('More than') stands right over the figure on its side, so the figure leaves it room under the tag
+  const qual = pillQualifies(props.pill);
+  const size = Math.min(SPOT_BLEED_MAX, sub ? (base - 150) / 0.85 : SPOT_BLEED_MAX, qual ? (base - 8 - 84 * 1.15 - 110) / 0.86 : SPOT_BLEED_MAX,
     fitSize(text, st.display, 1920 - 2 * SPOT_BLEED_MARGIN - 40, SPOT_BLEED_MAX));
   const right = hash01(s) > 0.5;
   const drift = interpolate(frame, [0, Math.max(1, duration)], [0, right ? -30 : 30]);
@@ -470,8 +477,16 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
         transformOrigin: `${right ? '100%' : '0%'} ${0.98 * size * u}px`,  // its baseline: every glyph moves toward it
         transform: `translateX(${drift * u}px) scale(${spotBleedScale(k)})`, opacity: 0.45 + 0.55 * Math.min(1, Math.max(0, k))}}>{text}</div>
       <div style={{position: 'absolute', [right ? 'left' : 'right']: 96 * u, top: 96 * u, maxWidth: 1300 * u, textAlign: right ? 'left' : 'right', opacity: ramp(frame, land, 12)}}>
-        {props.pill ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 22 * u, letterSpacing: '0.28em', textTransform: 'uppercase', color: p.ink, marginBottom: 14 * u}}>{str(props.pill)}</div> : null}
+        {props.pill && !qual ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 22 * u, letterSpacing: '0.28em', textTransform: 'uppercase', color: p.ink, marginBottom: 14 * u}}>{str(props.pill)}</div> : null}
       </div>
+      {qual ? (
+        // the qualifier is the start of the figure's phrase: at the figure's left edge, right over its '$' (0.86 of the size
+        // above the baseline), scaled with it. Was: 22px caps in the opposite top corner, far from the figure (u024)
+        <div style={{position: 'absolute', left: (right ? 1920 - SPOT_BLEED_MARGIN - measure(text, st.display, size, 400) * 0.97 + 12 : SPOT_BLEED_MARGIN + 12) * u,
+          top: (base - 0.86 * size - 8 - qualifierSize(size) * 1.15) * u,
+          fontFamily: st.serif, fontStyle: 'italic', fontSize: qualifierSize(size) * u, lineHeight: 1.15, color: p.ink, whiteSpace: 'nowrap',
+          transform: `translateX(${drift * u}px)`, opacity: 0.45 + 0.55 * Math.min(1, Math.max(0, k))}}>{str(props.pill)}</div>
+      ) : null}
       {sub ? <div style={{position: 'absolute', [right ? 'right' : 'left']: (SPOT_BLEED_MARGIN + 12) * u, top: (base + 0.05 * size + 10) * u, maxWidth: 1500 * u,  // under the '$' descender
         fontFamily: st.serif, fontStyle: 'italic', fontSize: 46 * u, lineHeight: 1.15, color: p.ink, whiteSpace: 'nowrap', textAlign: right ? 'right' : 'left',
         opacity: ramp(frame, land, 12)}}>{sub}</div> : null}

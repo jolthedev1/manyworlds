@@ -502,3 +502,20 @@ def test_layouts_spaced_around_the_tag_clear_the_22px_tag(tmp_path):
     assert "hash01(s + 3) * 260, 664)" in g          # the top clip starts right of the widest tag
     sw = _run(tmp_path, "worlds/compositions.tsx", "[M.SPOT_WORDS.top, M.SPOT_TYPE.top]")
     assert min(sw) >= 70 + 20
+
+
+@needs_node
+def test_a_qualifier_pill_stands_over_its_figure_and_other_pills_stay_chips(tmp_path):
+    """u024: 'More than' was a small chip (or 22px caps in the opposite top corner) far from '$4'."""
+    xs = ["More than", "about", "Up to", "nearly", "Who Pays", "Eight Thousand and Forty-Three", "1963", "", None]
+    r = _run(tmp_path, "stage/HeroNumber.tsx", f"[{json.dumps(xs)}.map((x) => M.pillQualifies(x)), [100, 300, 700].map(M.qualifierSize)]")
+    assert r[0] == [True, True, True, True, False, False, False, False, False]
+    assert r[1][0] >= 40 and r[1][1] == 60 and r[1][2] <= 84             # scaled with the figure, never under 40px
+    h = _src("stage/HeroNumber.tsx")
+    assert "props.pill && qualifies ?" in h and "width: figW * u, textAlign: 'left'" in h
+    assert "<Pill text={props.pill} tone=\"ink\" size={34}" in h            # any other pill: the chip, as before
+    c = _src("worlds/compositions.tsx")
+    eng = c[c.index("export const EngravedNumber"):c.index("\n};\n", c.index("export const EngravedNumber"))]
+    assert "pillQualifies(props.pill) ?" in eng and "top: 168 * u" in eng   # the non-qualifier rule-flanked label stays
+    bl = c[c.index("export const SpotBleed"):c.index("\n};\n", c.index("export const SpotBleed"))]
+    assert "props.pill && !qual" in bl and "qual ? (base - 8 - 84 * 1.15 - 110) / 0.86" in bl

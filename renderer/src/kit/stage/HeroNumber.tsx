@@ -51,6 +51,18 @@ export const heroSubStands = (sub?: string): boolean => {
   return w.join('').length >= 4 && w.some((x) => !SUB_EMPTY.has(x.replace(/['\u2019]s$/, '')));
 };
 
+/** A pill that qualifies the figure ('More than', 'about', 'up to', 'nearly'): it is part of the figure's phrase, so it is
+ *  set as words right above the figure, aligned with it and scaled with it, not as a chip high above (salad_back
+ *  u024: 'More than' as a 34px chip far over '$4'). Any other pill (a topic, 'Who Pays') stays a chip. Exported for
+ *  the test. */
+const QUALIFIERS = new Set(['more than', 'less than', 'fewer than', 'over', 'under', 'about', 'around', 'nearly', 'almost',
+  'up to', 'at least', 'at most', 'roughly', 'only', 'just', 'some', 'approximately', 'close to', 'as much as', 'as many as',
+  'as little as', 'well over', 'just over', 'just under', 'more than double', 'barely', 'an estimated', 'a total of']);
+export const pillQualifies = (pill?: unknown): boolean =>
+  QUALIFIERS.has(str(pill).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim());
+/** A qualifier's size (1080p px) for a figure set at `size`: scaled with it, never under the 40px floor. */
+export const qualifierSize = (size: number): number => Math.round(Math.max(40, Math.min(84, size * 0.2)));
+
 /** A roll needs room before the spoken figure: a count squeezed into the first frames (land 3 in the salad-oil
  *  film) showed false figures on the cut ($73M for $82M, $53M for $60M, $67M for $100M). Under this many frames
  *  the card pops the true figure instead. */
@@ -148,6 +160,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   const subEcho = useCaptionEcho(props.sub, duration);
   const labelEcho = useCaptionEcho(props.label, duration);
   const sub = heroSubStands(props.sub) && !subEcho ? str(props.sub) : '';
+  const qualifies = !isWord && pillQualifies(props.pill);
   const figMax = Math.max(HERO_FILL.maxFigure, heroFigureMax({pill: !!props.pill, sub: !!sub, captionSafe: !!captionSafe}));
   const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1920 * (lines.length > 1 ? HERO_FILL.wordTwoLine : fill), isWord ? HERO_FILL.maxWord : figMax, 400)));
   const figW = Math.max(...lines.map((l) => measure(l, st.display, size, 400)));
@@ -164,7 +177,11 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
       <AbsoluteFill style={{background: `radial-gradient(ellipse 50% 45% at 50% 47%, ${alpha('#FFFFFF', 0.1 * flash)} 0%, ${alpha('#FFFFFF', 0)} 70%)`}} />
       <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: bottomSafe * u}}>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-          {props.pill ? <div {...slot('pill')} style={{marginBottom: size * 0.16 * u}}><Pill text={props.pill} tone="ink" size={34} enter={pillIn} /></div> : null}
+          {props.pill && qualifies ? (
+            // a qualifier reads as the start of the figure's phrase: left-aligned with the figure, directly over it
+            <div {...slot('pill')} style={{width: figW * u, textAlign: 'left', marginBottom: 0, fontFamily: st.serif, fontStyle: 'italic',
+              fontSize: qualifierSize(size) * u, lineHeight: 1.15, color: tone === 'accent' ? '#FFFCF5' : st.secondary, opacity: pillIn}}>{str(props.pill)}</div>
+          ) : props.pill ? <div {...slot('pill')} style={{marginBottom: size * 0.16 * u}}><Pill text={props.pill} tone="ink" size={34} enter={pillIn} /></div> : null}
           <div
             {...slot('figure')}
             style={{
