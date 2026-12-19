@@ -50,6 +50,24 @@ def _slug(s: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", s).strip("-").upper()[:24] or "X"
 
 
+# words of a set piece that name no thing a photograph could show
+SCENE_STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "by", "and", "or", "with", "from", "after", "before",
+              "during", "its", "their", "his", "her", "this", "that", "these", "those", "first", "last", "primary",
+              "line", "weekly", "daily", "monthly", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
+              "sunday", "collapse", "bankruptcy", "arrangement", "valid", "forged", "moment", "day", "night", "week",
+              "year", "month", "time", "sheet", "page", "record", "records", "scene", "place", "where", "when", "about", "into", "over", "under"}
+
+
+def scene_terms(where: str, obj: str, ents: list[str], people: set[str]) -> list[str]:
+    """Content words of a set piece beyond its place and its people ("tank", "farm", "receipt"): what a picture of
+    THIS scene must say it shows."""
+    drop = {w.lower() for e in list(ents) + list(people) for w in re.findall(r"[A-Za-z]+", e)}
+    words = re.findall(r"[A-Za-z][a-z]+", f"{where} {obj}")
+    out = [w.lower() for w in words if len(w) > 3 and w.lower() not in SCENE_STOP and w.lower() not in drop
+           and not w[0].isupper()]
+    return list(dict.fromkeys(out))
+
+
 def _entities(text: str, drop: set[str]) -> list[str]:
     out = []
     for e in entities_of(text):
@@ -120,6 +138,7 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
         needs.append(Need(id=f"SP-{_slug(sp.get('id', ''))}", brief=f"{where}, {when}: {obj}".strip(", :"),
                           use="prop", beats=beats_for(list(sp.get("facts") or []), directed), entities=ents[:4],
                           era=e, max_items=2, optional=True, era_slack=3 if e else 5, loc_dates=True,
+                          scene_terms=scene_terms(where, obj, ents, people | {a.title() for a in aliases}),
                           # the scene's own words, not only its place: "Bayonne" alone found a country club for
                           # "Bayonne tank farm"
                           loc_queries=[q for q in dict.fromkeys([qualify_text(re.sub(r"[^\w' -]", " ", where).strip()),

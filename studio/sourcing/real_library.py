@@ -90,6 +90,9 @@ class Need:
     # years BEFORE `era` still accepted, when wider than era_slack: an older picture is honest period texture when its
     # real year is shown (a 1949 trading pit under a 1963 story); a later one risks what did not exist yet
     era_back: int | None = None
+    # a set piece's own words beyond its place ("tank farm", "warehouse receipts"): a picture must carry one, so a
+    # 1965 "Bicycle craze, New York" never stands for "New York, after Haupt's collapse: the fund arrangement"
+    scene_terms: list[str] = field(default_factory=list)
     loc_dates: bool = False  # ask LoC for the accepted years only (always for texture; story-derived needs set it)
     # texture needs (use "texture", see texture.py): the generic caption the picture is shown under, and the subject
     # words a candidate must carry (title, categories or description) when the need names no entity
@@ -287,16 +290,47 @@ def _singular(w: str) -> str:
     return w[:-1] if w.endswith("s") and not w.endswith("ss") and len(w) > 3 else w
 
 
+UNTITLED = re.compile(r"^\[?\s*untitled photo,? possibly related to:?\s*", re.I)
+
+
+# the clause after these words is what the picture also shows, not what it is of
+SUBORDINATE = re.compile(r"\s(?:with|behind|showing|beside|near|in front of|across from|opposite)\s", re.I)
+WIDE_VIEW = re.compile(r"\b(streets?|crowds?|skylines?|aerial views?|cityscapes?|street scenes?)\b", re.I)
+
+
+def title_key(c: SourceCandidate) -> str:
+    """A shoot's frames share a title (LoC files the alternates as "Untitled photo, possibly related to: <title>")."""
+    t = UNTITLED.sub("", c.title.removeprefix("File:").lower())
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()[:40]
+
+
 def relevance(c: SourceCandidate, need: Need) -> float:
-    """Share of the need's entity tokens found in the title, categories or the category it came from."""
+    """Share of the need's entity tokens found in the title, categories or the category it came from (a LoC keyword
+    search is our own words, not the record's; its description counts at 0.6). A texture need with subject terms
+    scores 1.0 when the title names the subject, 0.6 when only a heading does ("Microfilm Reading Room" filed under
+    newspapers), 0.3 otherwise: ties between a newsstand and a shop window are broken by what the picture is OF."""
+    if need.use == "texture" and need.terms and not need.entities:
+        head = " ".join([c.title, c.provider_id.removeprefix("File:")])
+        filed = " ".join(c.tags + ([c.query] if c.query.startswith("Category:") else []))
+        if any(_has_term(head, t) for t in need.terms):
+            main = SUBORDINATE.split(UNTITLED.sub("", head), maxsplit=1)[0]
+            r = 1.0 if any(_has_term(main, t) for t in need.terms) else 0.7  # "window display ... with man reading
+            if UNTITLED.match(c.title):                                     #  newspaper behind glass": not OF it
+                r -= 0.1  # the alternate frames after the one LoC captioned
+            if WIDE_VIEW.search(" | ".join(c.tags)) and not any(WIDE_VIEW.search(t) for t in need.terms):
+                r -= 0.15  # a street, crowd or skyline with the subject somewhere in it
+            return r
+        return 0.6 if any(_has_term(filed, t) for t in need.terms) else 0.3
     want = set().union(*(_tokens(e) for e in need.entities)) if need.entities else _tokens(need.brief)
     want |= set().union(*(_tokens(w) for w in SUBJECTS + ("interior", "exterior") if w in need.brief.lower()))
     want -= {"the", "of", "and", "or", "in", "us", "u.s"}
     if not want:
         return 0.5
-    have = {_singular(w) for w in _tokens(" ".join([c.title, c.provider_id, c.query, " ".join(c.tags)]))}
+    query = c.query if c.provider != "loc" else ""
+    have = {_singular(w) for w in _tokens(" ".join([c.title, c.provider_id, query, " ".join(c.tags)]))}
+    told = {_singular(w) for w in _tokens(c.description[:400])} - have if c.provider == "loc" else set()
     want = {_singular(w) for w in want}
-    return min(1.0, len(want & have) / max(1, min(len(want), 4)))
+    return min(1.0, (len(want & have) + 0.6 * len(want & told)) / max(1, min(len(want), 4)))
 
 
 def reject_reason(c: SourceCandidate, need: Need) -> str | None:
@@ -326,6 +360,10 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     if need.use != "texture" and c.provider == "loc" and NOT_A_PHOTO.search(" ".join(c.tags)) \
             and not re.search(r"poster|advertis|brochure|drawing|illustration|painting|cartoon", need.brief, re.I):
         return "not a photograph"  # LoC's own heading ("travel posters", "lithographs"): a 1960 airline poster
+    if need.scene_terms:
+        said = {_singular(w) for w in _all_tokens(" ".join([c.title, " ".join(c.tags), c.description[:400]]))}
+        if not any({_singular(w) for w in _all_tokens(t)} <= said for t in need.scene_terms):
+            return "not the scene (only its place)"
     if need.use == "texture":
         why = texture_reason(c, need, y)
         if why or not need.entities:
@@ -646,6 +684,7 @@ class RealLibraryStage:
         self._batch_confirm([c for _, c in shortlist], report)
         picks: list[Pick] = []
         authors: set[str] = set()
+        titles: set[str] = set()
         hashes = self._hashes = getattr(self, "_hashes", [])  # across needs: one photo, one place in the film
         for s, c in shortlist:
             if len(picks) >= need.max_items:
@@ -653,6 +692,9 @@ class RealLibraryStage:
             who = (c.creator or "").lower()
             if who and who in authors and c.provider == "wikimedia" and not pinned:
                 continue  # one picture per photographer per need: variety
+            if title_key(c) in titles and not pinned:
+                continue  # one frame per shoot: six "Irwin Union Bank ... Interior" frames are one picture six times
+            titles.add(title_key(c))
             confirmed = self._confirm(c, report)
             if confirmed is None:
                 continue

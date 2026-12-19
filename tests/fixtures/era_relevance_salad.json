@@ -1,0 +1,2514 @@
+{
+ "about": "Relevance truth set for the 1963 salad-oil needs: the top candidates per need that passed the gate in the replayed sourcing (ranked by the scorer before this change), labelled by eye relevant / weak / wrong for the need. Metadata only.",
+ "items": [
+  {
+   "id": "r000",
+   "need": "SP-SP4",
+   "rank_before": 0,
+   "label": "wrong",
+   "note": "Automat",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020734323",
+    "title": "Automat [New York]",
+    "date": "1960",
+    "tags": [
+     "automat",
+     "new york",
+     "color",
+     "new york (state)",
+     "slides",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 696,
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r001",
+   "need": "SP-SP4",
+   "rank_before": 1,
+   "label": "wrong",
+   "note": "bicycles in a park",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020737292",
+    "title": "[Bicycle craze, New York]",
+    "date": "1965",
+    "tags": [
+     "new york",
+     "color",
+     "new york (state)",
+     "slides",
+     "bicycles",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 695,
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r002",
+   "need": "SP-SP4",
+   "rank_before": 2,
+   "label": "wrong",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020737293",
+    "title": "[Bicycle craze, New York]",
+    "date": "1965",
+    "tags": [
+     "new york",
+     "color",
+     "new york (state)",
+     "slides",
+     "bicycles",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 697,
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r003",
+   "need": "SP-SP4",
+   "rank_before": 3,
+   "label": "wrong",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020737294",
+    "title": "[Bicycle craze, New York]",
+    "date": "1965",
+    "tags": [
+     "new york",
+     "color",
+     "new york (state)",
+     "slides",
+     "bicycles",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 697,
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r004",
+   "need": "SP-SP4",
+   "rank_before": 4,
+   "label": "wrong",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020737296",
+    "title": "[Bicycle craze, New York]",
+    "date": "1965",
+    "tags": [
+     "new york",
+     "color",
+     "new york (state)",
+     "slides",
+     "bicycles",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 696,
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r005",
+   "need": "SP-SP4",
+   "rank_before": 5,
+   "label": "wrong",
+   "note": "UN assembly",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020735431",
+    "title": "[United Nations, New York]",
+    "date": "1961",
+    "tags": [
+     "new york",
+     "color",
+     "new york (state)",
+     "slides",
+     "united states",
+     "united nations"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 701,
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r006",
+   "need": "SP-SP4",
+   "rank_before": 6,
+   "label": "weak",
+   "note": "City Hall dome",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020731893",
+    "title": "New York City Hall",
+    "date": "1960",
+    "tags": [
+     "new york",
+     "color",
+     "city & town halls",
+     "new york (state)",
+     "slides",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 705,
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r007",
+   "need": "SP-SP4",
+   "rank_before": 7,
+   "label": "wrong",
+   "note": "Statue of Liberty",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636864",
+    "title": "[Statue of Liberty, Liberty Island, New York City, New York]",
+    "date": "1964-01-01",
+    "tags": [
+     "manhattan (new york, n.y.)",
+     "new york",
+     "statue of liberty national monument (n.y. and n.j.)",
+     "statue of liberty (new york, n.y.)",
+     "sculpture",
+     "bodies of water",
+     "gelatin silver prints",
+     "new york (state)",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 827,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.7988
+  },
+  {
+   "id": "r008",
+   "need": "SP-SP4",
+   "rank_before": 8,
+   "label": "weak",
+   "note": "downtown skyline",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018732640",
+    "title": "New York City views. New York downtown skyline, from Al Smith houses",
+    "date": "1962-01-01",
+    "tags": [
+     "new york",
+     "cityscape photographs",
+     "new york (state)",
+     "acetate negatives",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 1024,
+    "height": 805,
+    "description": "1 negative : safety ; 4x5 in.",
+    "date_is_upload": false
+   },
+   "score_before": 0.7988
+  },
+  {
+   "id": "r009",
+   "need": "SP-SP4",
+   "rank_before": 9,
+   "label": "wrong",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636868",
+    "title": "[Statue of Liberty, Liberty Island, New York City, New York]",
+    "date": "1964-01-01",
+    "tags": [
+     "manhattan (new york, n.y.)",
+     "new york",
+     "statue of liberty national monument (n.y. and n.j.)",
+     "statue of liberty (new york, n.y.)",
+     "sculpture",
+     "gelatin silver prints",
+     "new york (state)",
+     "united states"
+    ],
+    "query": "New York",
+    "width": 822,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.7538
+  },
+  {
+   "id": "r010",
+   "need": "X-STOCK-EXCHANGE",
+   "rank_before": 10,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2003673967",
+    "title": "Floor of the New York Stock Exchange",
+    "date": "1963-01-01",
+    "tags": [
+     "new york",
+     "stockbrokers",
+     "new york (state)",
+     "stock exchanges",
+     "people",
+     "film negatives",
+     "new york stock exchange"
+    ],
+    "query": "Stock Exchange",
+    "width": 1024,
+    "height": 682,
+    "description": "1 negative : film. | Photograph shows stock brokers working at the Stock Exchange.",
+    "date_is_upload": false
+   },
+   "score_before": 1.0238
+  },
+  {
+   "id": "r011",
+   "need": "X-STOCK-EXCHANGE",
+   "rank_before": 11,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2026163548",
+    "title": "[View of floor of the New York Stock exchange]",
+    "date": "1961",
+    "tags": [
+     "new york",
+     "trading rooms (finances)",
+     "new york (state)",
+     "stock exchanges",
+     "film negatives",
+     "new york stock exchange"
+    ],
+    "query": "Stock Exchange",
+    "width": 1024,
+    "height": 691,
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r012",
+   "need": "X-STOCK-EXCHANGE",
+   "rank_before": 12,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2016647282",
+    "title": "Views of New York Stock Exchange",
+    "date": "1965-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "query": "Stock Exchange",
+    "width": 1024,
+    "height": 706,
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r013",
+   "need": "X-STOCK-EXCHANGE",
+   "rank_before": 13,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2022887107",
+    "title": "[Traders on the floor of the New York Stock Exchange, New York City]",
+    "date": "1957-01-01",
+    "tags": [
+     "new york",
+     "trading rooms (finances)",
+     "new york (state)",
+     "stock exchanges",
+     "aerial views",
+     "film negatives",
+     "new york stock exchange"
+    ],
+    "query": "Stock Exchange",
+    "width": 1024,
+    "height": 685,
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r014",
+   "need": "X-STOCK-EXCHANGE",
+   "rank_before": 14,
+   "label": "weak",
+   "note": "broker's office, not the exchange",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2025170311",
+    "title": "[People working at Bache & Co. stock broker's office, Connecticut Avenue, Washington, D.C.]",
+    "date": "1968",
+    "tags": [
+     "washington (d.c.)",
+     "stock exchanges",
+     "office workers",
+     "film negatives",
+     "bache halsey stuart shields incorporated"
+    ],
+    "query": "Stock Exchange",
+    "width": 1024,
+    "height": 702,
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r015",
+   "need": "X-STOCK-EXCHANGE",
+   "rank_before": 15,
+   "label": "weak",
+   "note": "broker's office",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "92519202",
+    "title": "Merrill Lynch account executive chalks up current stock prices on quotation board in firm's new mobile office",
+    "date": "1954-01-01",
+    "tags": [
+     "merrill lynch, pierce, fenner & smith, inc",
+     "stock exchanges",
+     "photographic prints",
+     "people",
+     "employees"
+    ],
+    "query": "Stock Exchange",
+    "width": 1024,
+    "height": 820,
+    "description": "1 photograph : black and white, gelatin silver print ; 22 x 27 cm. | Photograph shows man writing on quotation chalk board the current stock prices as Merrill Lynch staffers look on.",
+    "date_is_upload": false
+   },
+   "score_before": 0.7988
+  },
+  {
+   "id": "r016",
+   "need": "TX-BAYONNE",
+   "rank_before": 16,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Bayonne Naval Supply Depot with USS Enterprise (CV-6) in July 1953.jpg",
+    "title": "Bayonne Naval Supply Depot with USS Enterprise (CV-6) in July 1953",
+    "date": "1953-07-24",
+    "tags": [
+     "USS Enterprise (CV-6)",
+     "Bayonne, New Jersey",
+     "National Defense Reserve Fleet",
+     "PD US Navy",
+     "CC-PD-Mark"
+    ],
+    "query": "Category:Bayonne, New Jersey",
+    "width": 4363,
+    "height": 4097,
+    "description": "Aerial view of the U.S. Navy Bayonne Naval Supply Depot, New Jersey (USA), on 24 July 1953. The aircraft carrier USS Enterprise (CV-6) is in the drydock in the foreground.",
+    "date_is_upload": false
+   },
+   "score_before": 0.8225
+  },
+  {
+   "id": "r017",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 17,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:NY stock exchange traders floor LC-U9-10548-6.jpg",
+    "title": "NY stock exchange traders floor LC-U9-10548-6",
+    "date": "1963-09-26",
+    "tags": [
+     "Images from the Library of Congress",
+     "Brokers",
+     "PD U.S. News & World Report",
+     "Black and white photographs in the 1960s",
+     "Photographs taken on 1963-09-26",
+     "Library of Congress-no known copyright restrictions",
+     "U.S. News & World Report Magazine Photograph Collection",
+     "Black and white photographs of people in the United States",
+     "Manhattan, New York City in 1963",
+     "Photographs by Thomas J. O'Halloran",
+     "New York Stock Exchange trading floor"
+    ],
+    "query": "Category:New York Stock Exchange trading floor",
+    "width": 4537,
+    "height": 3004,
+    "description": "Photograph shows stock brokers working at the New York Stock Exchange",
+    "date_is_upload": false
+   },
+   "score_before": 1.01
+  },
+  {
+   "id": "r018",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 18,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2003673967",
+    "title": "Floor of the New York Stock Exchange",
+    "date": "1963-01-01",
+    "tags": [
+     "stockbrokers",
+     "film negatives",
+     "new york (state)",
+     "people",
+     "new york",
+     "stock exchanges",
+     "new york stock exchange"
+    ],
+    "query": "stock exchange",
+    "width": 1024,
+    "height": 682,
+    "description": "1 negative : film. | Photograph shows stock brokers working at the Stock Exchange.",
+    "date_is_upload": false
+   },
+   "score_before": 0.9363
+  },
+  {
+   "id": "r019",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 19,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2026163548",
+    "title": "[View of floor of the New York Stock exchange]",
+    "date": "1961",
+    "tags": [
+     "new york stock exchange",
+     "film negatives",
+     "new york (state)",
+     "new york",
+     "trading rooms (finances)",
+     "stock exchanges"
+    ],
+    "query": "stock exchange trading floor",
+    "width": 1024,
+    "height": 691,
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r020",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 20,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2022887107",
+    "title": "[Traders on the floor of the New York Stock Exchange, New York City]",
+    "date": "1957-01-01",
+    "tags": [
+     "aerial views",
+     "new york stock exchange",
+     "film negatives",
+     "new york (state)",
+     "new york",
+     "trading rooms (finances)",
+     "stock exchanges"
+    ],
+    "query": "stock exchange trading floor",
+    "width": 1024,
+    "height": 685,
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.8363
+  },
+  {
+   "id": "r021",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 21,
+   "label": "weak",
+   "note": "exchange facade, not the floor",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635778",
+    "title": "[New York Stock Exchange].",
+    "date": "1952-01-01",
+    "tags": [
+     "pediments",
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "new york",
+     "business districts",
+     "stock exchanges",
+     "new york stock exchange"
+    ],
+    "query": "stock exchange",
+    "width": 842,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows the facade of the New York Stock Exchange facing Broad Street.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r022",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 22,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635792",
+    "title": "[Interior of the New York Stock Exchange]",
+    "date": "1952-01-01",
+    "tags": [
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "new york",
+     "business districts",
+     "stock exchanges",
+     "new york stock exchange"
+    ],
+    "query": "stock exchange",
+    "width": 1024,
+    "height": 833,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r023",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 23,
+   "label": "weak",
+   "note": "street outside",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635791",
+    "title": "[New York Stock Exchange, looking down Broad Street from Wall Street]",
+    "date": "1952-01-01",
+    "tags": [
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "wall street (new york, n.y.)",
+     "new york",
+     "business districts",
+     "stock exchanges"
+    ],
+    "query": "stock exchange",
+    "width": 832,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows view down Broad Street in front of the New York Stock Exchange.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r024",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 24,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2016647282",
+    "title": "Views of New York Stock Exchange",
+    "date": "1965-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "query": "stock exchange",
+    "width": 1024,
+    "height": 706,
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r025",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 25,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2019636733",
+    "title": "New York City Stock Exchange & Wall Street",
+    "date": "1969-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "query": "stock exchange",
+    "width": 704,
+    "height": 1024,
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r026",
+   "need": "TX-STOCK-EXCHANGE-FLOOR",
+   "rank_before": 26,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2019636734",
+    "title": "New York City Stock Exchange & Wall Street",
+    "date": "1969-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "query": "stock exchange",
+    "width": 1024,
+    "height": 694,
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r027",
+   "need": "TX-BANK",
+   "rank_before": 27,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018673053",
+    "title": "Irwin Union Bank & Trust Company, Columbus, Indiana, 1950-57. Interior",
+    "date": "1950-01-01",
+    "tags": [
+     "united states",
+     "color",
+     "banks",
+     "columbus",
+     "indiana",
+     "transparencies"
+    ],
+    "query": "bank interior",
+    "width": 1024,
+    "height": 821,
+    "description": "1 transparency : color ; 4 x 5 in.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r028",
+   "need": "TX-BANK",
+   "rank_before": 28,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018673054",
+    "title": "Irwin Union Bank & Trust Company, Columbus, Indiana, 1950-57. Interior",
+    "date": "1950-01-01",
+    "tags": [
+     "united states",
+     "color",
+     "banks",
+     "columbus",
+     "indiana",
+     "transparencies"
+    ],
+    "query": "bank interior",
+    "width": 1024,
+    "height": 823,
+    "description": "1 transparency : color ; 4 x 5 in.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r029",
+   "need": "TX-BANK",
+   "rank_before": 29,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018673055",
+    "title": "Irwin Union Bank & Trust Company, Columbus, Indiana, 1950-57. Interior",
+    "date": "1950-01-01",
+    "tags": [
+     "united states",
+     "color",
+     "banks",
+     "columbus",
+     "indiana",
+     "transparencies"
+    ],
+    "query": "bank interior",
+    "width": 1024,
+    "height": 819,
+    "description": "1 transparency : color ; 4 x 5 in.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r030",
+   "need": "TX-BANK",
+   "rank_before": 30,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018673056",
+    "title": "Irwin Union Bank & Trust Company, Columbus, Indiana, 1950-57. Interior",
+    "date": "1950-01-01",
+    "tags": [
+     "slides",
+     "united states",
+     "color",
+     "banks",
+     "columbus",
+     "indiana"
+    ],
+    "query": "bank interior",
+    "width": 1024,
+    "height": 712,
+    "description": "1 slide : color.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r031",
+   "need": "TX-BANK",
+   "rank_before": 31,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018673057",
+    "title": "Irwin Union Bank & Trust Company, Columbus, Indiana, 1950-57. Interior",
+    "date": "1950-01-01",
+    "tags": [
+     "slides",
+     "united states",
+     "color",
+     "banks",
+     "columbus",
+     "indiana"
+    ],
+    "query": "bank interior",
+    "width": 701,
+    "height": 1024,
+    "description": "1 slide : color.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r032",
+   "need": "TX-BANK",
+   "rank_before": 32,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018673058",
+    "title": "Irwin Union Bank & Trust Company, Columbus, Indiana, 1950-57. Interior",
+    "date": "1950-01-01",
+    "tags": [
+     "slides",
+     "united states",
+     "color",
+     "banks",
+     "columbus",
+     "indiana"
+    ],
+    "query": "bank interior",
+    "width": 1024,
+    "height": 699,
+    "description": "1 slide : color.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r033",
+   "need": "TX-BANK",
+   "rank_before": 33,
+   "label": "weak",
+   "note": "Broadway street, bank barely seen",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635716",
+    "title": "[View of Broadway and the Central Savings Bank building]",
+    "date": "1952-01-01",
+    "tags": [
+     "new york",
+     "broadway (new york, n.y.)",
+     "new york (state)",
+     "streets",
+     "gelatin silver prints",
+     "buildings",
+     "cityscapes",
+     "united states"
+    ],
+    "query": "bank building",
+    "width": 844,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows an intersection on Broadway, right in front of the Central Savings Bank building. To the right of the intersection is a sign reading \"Cafeteria\".",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r034",
+   "need": "TX-BANK",
+   "rank_before": 34,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636681",
+    "title": "[Street view showing the Bank of New York]",
+    "date": "1959-01-01",
+    "tags": [
+     "new york (state)",
+     "streets",
+     "gelatin silver prints",
+     "buildings",
+     "new york",
+     "united states"
+    ],
+    "query": "bank building",
+    "width": 835,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r035",
+   "need": "TX-BANK",
+   "rank_before": 35,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2021637341",
+    "title": "[Manufacturers & Traders Trust Co. and Bank, Buffalo, New York]. [Exterior]. [Entrance plaza with fountain]",
+    "date": "1967-01-01",
+    "tags": [
+     "sculpture",
+     "banks",
+     "transparencies",
+     "fountains",
+     "new york (state)",
+     "color",
+     "buffalo",
+     "plazas",
+     "buildings",
+     "manufacturers and traders trust company",
+     "office buildings",
+     "architectural photographs"
+    ],
+    "query": "bank building",
+    "width": 816,
+    "height": 1024,
+    "description": "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r036",
+   "need": "TX-BANK",
+   "rank_before": 36,
+   "label": "weak",
+   "note": "trees, bank barely seen",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018673039",
+    "title": "Irwin Union Bank & Trust Company, Columbus, Indiana, 1950-54. Exterior",
+    "date": "1950-01-01",
+    "tags": [
+     "banks",
+     "columbus",
+     "negatives",
+     "indiana",
+     "united states"
+    ],
+    "query": "bank building",
+    "width": 1024,
+    "height": 847,
+    "description": "1 negative : b&w ; 4 x 5 in.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r037",
+   "need": "TX-OIL-TANKS",
+   "rank_before": 37,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Oil Tanks, Gladstone QUT-7384.jpg",
+    "title": "Oil Tanks, Gladstone",
+    "date": "1963date QS:P571,+1963-00-00T00:00:00Z/9",
+    "tags": [
+     "Gladstone, Queensland",
+     "Uploaded with pattypan",
+     "1963 in Queensland",
+     "Files with coordinates missing SDC location of creation",
+     "Oil tanks",
+     "Bain-O'Gorman Collection (QUT)"
+    ],
+    "query": "Category:Oil tanks",
+    "width": 5000,
+    "height": 3312,
+    "description": "Gladstone Harbour is a locality in the Gladstone Region, Queensland, Australia. In the 2016 census, Gladstone Harbour had a population of 29 people.There are three towns in Gladstone Harbour, all on Facing Island: Northcliffe, Farmers Point and Gatcombe (Wikipedia)",
+    "date_is_upload": false
+   },
+   "score_before": 0.815
+  },
+  {
+   "id": "r038",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 38,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2004679040",
+    "title": "[Men working the floor at the Chicago Board of Trade]",
+    "date": "1949-01-01",
+    "tags": [
+     "chicago board of trade",
+     "men",
+     "illinois",
+     "employment",
+     "contact sheets",
+     "photographic prints",
+     "chicago",
+     "mercantile facilities",
+     "commodity exchanges"
+    ],
+    "query": "board of trade trading floor",
+    "width": 1024,
+    "height": 822,
+    "description": "1 contact sheet.",
+    "date_is_upload": false
+   },
+   "score_before": 0.7488
+  },
+  {
+   "id": "r039",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 39,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2004679046",
+    "title": "[Men working the floor at the Chicago Board of Trade]",
+    "date": "1949-01-01",
+    "tags": [
+     "chicago board of trade",
+     "men",
+     "illinois",
+     "employment",
+     "contact sheets",
+     "photographic prints",
+     "chicago",
+     "mercantile facilities",
+     "commodity exchanges"
+    ],
+    "query": "board of trade trading floor",
+    "width": 1024,
+    "height": 827,
+    "description": "1 contact sheet.",
+    "date_is_upload": false
+   },
+   "score_before": 0.7488
+  },
+  {
+   "id": "r040",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 40,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2004679045",
+    "title": "[Unidentified man making notes while working the floor at the Chicago Board of Trade]",
+    "date": "1949-01-01",
+    "tags": [
+     "chicago board of trade",
+     "men",
+     "illinois",
+     "employment",
+     "contact sheets",
+     "photographic prints",
+     "chicago",
+     "mercantile facilities",
+     "commodity exchanges"
+    ],
+    "query": "board of trade trading floor",
+    "width": 833,
+    "height": 1024,
+    "description": "1 photographic print.",
+    "date_is_upload": false
+   },
+   "score_before": 0.7488
+  },
+  {
+   "id": "r041",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 41,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2004679047",
+    "title": "[Three unidentified men making notes while working the floor at the Chicago Board of Trade]",
+    "date": "1949-01-01",
+    "tags": [
+     "chicago board of trade",
+     "men",
+     "illinois",
+     "employment",
+     "contact sheets",
+     "photographic prints",
+     "chicago",
+     "mercantile facilities",
+     "commodity exchanges"
+    ],
+    "query": "board of trade trading floor",
+    "width": 1024,
+    "height": 819,
+    "description": "1 photographic print.",
+    "date_is_upload": false
+   },
+   "score_before": 0.7488
+  },
+  {
+   "id": "r042",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 42,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2005683173",
+    "title": "[Commodities traders on the floor of Chicago Board of Trade]",
+    "date": "1949-01-01",
+    "tags": [
+     "chicago board of trade",
+     "contact sheets",
+     "photographic prints",
+     "people associated with commercial activities"
+    ],
+    "query": "board of trade trading floor",
+    "width": 828,
+    "height": 1024,
+    "description": "1 photographic print (contact sheet frame)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r043",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 43,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2005683180",
+    "title": "[Commodities traders on the floor of the Chicago Board of Trade]",
+    "date": "1949-01-01",
+    "tags": [
+     "chicago board of trade",
+     "contact sheets",
+     "photographic prints",
+     "people associated with commercial activities"
+    ],
+    "query": "board of trade trading floor",
+    "width": 1024,
+    "height": 835,
+    "description": "1 photographic print (contact sheet frame)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r044",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 44,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2004679044",
+    "title": "[Unidentified man standing in front of a \"Trade\" board on which he records a \"Market Score\" at the Chicago Board of Trade]",
+    "date": "1949-01-01",
+    "tags": [
+     "commodity exchanges",
+     "men",
+     "chicago",
+     "employment",
+     "mercantile facilities",
+     "contact sheets",
+     "illinois",
+     "photographic prints",
+     "chicago board of trade"
+    ],
+    "query": "commodity exchange",
+    "width": 1024,
+    "height": 814,
+    "description": "1 photographic print.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r045",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 45,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2004679048",
+    "title": "[Unidentified man standing among a group of men following the developments on the trade board at the Chicago Board of Trade]",
+    "date": "1949-01-01",
+    "tags": [
+     "commodity exchanges",
+     "men",
+     "chicago",
+     "employment",
+     "mercantile facilities",
+     "contact sheets",
+     "illinois",
+     "photographic prints",
+     "chicago board of trade"
+    ],
+    "query": "commodity exchange",
+    "width": 1024,
+    "height": 822,
+    "description": "1 photographic print.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r046",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 46,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Chicago Board of Trade traders cph.3d02368.jpg",
+    "title": "Chicago Board of Trade traders cph.3d02368",
+    "date": "1949",
+    "tags": [
+     "Images from the Library of Congress",
+     "PD-copyright holder",
+     "1949 in Chicago",
+     "Black and white group photographs of men",
+     "People of the United States in 1949",
+     "1949 photographs of the United States",
+     "Look, 1949",
+     "Black and white photographs of men at work",
+     "Black and white photographs of Chicago in the 1940s",
+     "Standing men in Chicago",
+     "Men at work in Chicago",
+     "Black and white photographs of standing men in the United States",
+     "Group photographs of standing people",
+     "Men at work in the 1940s",
+     "Exchange floors of the Chicago Board of Trade",
+     "PD-Look",
+     "Photographs by Stanley Kubrick"
+    ],
+    "query": "Category:Exchange floors of the Chicago Board of Trade",
+    "width": 4726,
+    "height": 3027,
+    "description": "Men working the floor at the Chicago Board of Trade.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6475
+  },
+  {
+   "id": "r047",
+   "need": "TX-COMMODITY-FLOOR",
+   "rank_before": 47,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Chicago Board of Trade cph.3d02372.jpg",
+    "title": "Chicago Board of Trade cph.3d02372",
+    "date": "1949",
+    "tags": [
+     "Images from the Library of Congress",
+     "PD-copyright holder",
+     "1949 in Chicago",
+     "People of the United States in 1949",
+     "1949 photographs of the United States",
+     "Look, 1949",
+     "Black and white photographs of men at work",
+     "Black and white photographs of Chicago in the 1940s",
+     "Men at work in Chicago",
+     "Men at work in the 1940s",
+     "Exchange floors of the Chicago Board of Trade",
+     "PD-Look",
+     "Photographs by Stanley Kubrick"
+    ],
+    "query": "Category:Exchange floors of the Chicago Board of Trade",
+    "width": 4611,
+    "height": 3096,
+    "description": "Men working the floor at the Chicago Board of Trade.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6475
+  },
+  {
+   "id": "r048",
+   "need": "TX-OFFICE",
+   "rank_before": 48,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018728428",
+    "title": "Ledkote, Vernon Blvd., Astoria, Long Island. Office accounting department",
+    "date": "1956-01-01",
+    "tags": [
+     "new york",
+     "new york (state)",
+     "airplane industry",
+     "acetate negatives",
+     "united states"
+    ],
+    "query": "accounting office",
+    "width": 1024,
+    "height": 802,
+    "description": "1 negative : safety ; 4x5 in.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r049",
+   "need": "TX-OFFICE",
+   "rank_before": 49,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018723898",
+    "title": "Cellulose Sales Co., 250 Park Ave., New York City. Accounting office",
+    "date": "1950-01-01",
+    "tags": [
+     "offices",
+     "new york",
+     "new york (state)",
+     "acetate negatives",
+     "united states"
+    ],
+    "query": "accounting office",
+    "width": 1024,
+    "height": 812,
+    "description": "1 negative : safety ; 4x5 in.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r050",
+   "need": "TX-OFFICE",
+   "rank_before": 50,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "92519202",
+    "title": "Merrill Lynch account executive chalks up current stock prices on quotation board in firm's new mobile office",
+    "date": "1954-01-01",
+    "tags": [
+     "people",
+     "merrill lynch, pierce, fenner & smith, inc",
+     "stock exchanges",
+     "photographic prints",
+     "employees"
+    ],
+    "query": "accounting office",
+    "width": 1024,
+    "height": 820,
+    "description": "1 photograph : black and white, gelatin silver print ; 22 x 27 cm. | Photograph shows man writing on quotation chalk board the current stock prices as Merrill Lynch staffers look on.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r051",
+   "need": "TX-OFFICE",
+   "rank_before": 51,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2023630697",
+    "title": "[Women, including African Americans, working at punching and coding actuarial cards for Social Security applications, in the Division of Accounting Operations, Social Security Administration, Baltimore, Maryland]",
+    "date": "1960",
+    "tags": [
+     "punched card systems",
+     "people",
+     "social security administration",
+     "baltimore",
+     "office workers",
+     "maryland",
+     "women",
+     "film negatives",
+     "united states",
+     "social security"
+    ],
+    "query": "accounting office",
+    "width": 1024,
+    "height": 694,
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r052",
+   "need": "TX-COURTHOUSE",
+   "rank_before": 52,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636114",
+    "title": "[New York County Courthouse and Foley Square Courthouse]",
+    "date": "1954-01-01",
+    "tags": [
+     "courthouses",
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "new york",
+     "aerial views"
+    ],
+    "query": "courthouse",
+    "width": 1024,
+    "height": 838,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows an aerial view of the New York County Court House and Foley Square Courthouse on the right, now known as the Thurgood Marshall United States Courthouse .",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r053",
+   "need": "TX-COURTHOUSE",
+   "rank_before": 53,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2026162359",
+    "title": "[Interior of courthouse in Mount Pulaski, Illinois, where Lincoln once sat as circuit judge]",
+    "date": "1961",
+    "tags": [
+     "illinois",
+     "film negatives",
+     "courtrooms",
+     "mount pulaski"
+    ],
+    "query": "courthouse",
+    "width": 1024,
+    "height": 689,
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r054",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 54,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636031",
+    "title": "[Woman reading inside newsstand]",
+    "date": "1953-01-01",
+    "tags": [
+     "new york (state)",
+     "gelatin silver prints",
+     "newspaper vendors",
+     "new york",
+     "united states"
+    ],
+    "query": "newsstand",
+    "width": 1024,
+    "height": 822,
+    "description": "Title devised by Library staff. On verso: \"Nov. 1953-6\". On verso: \"140-S\". Stamped on verso: \"Angelo A. Rizzuto - Box 325, General P.O. New York City\". Stamped on verso: \"Copyright by Anthony Angel\". Corresponding contact sheet: RZ-1953-11-6. Forms part of: Anthony Angel Collection (Library of Congress).",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r055",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 55,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636246",
+    "title": "[Young man reading newspaper]",
+    "date": "1956-01-01",
+    "tags": [
+     "reading",
+     "new york (state)",
+     "united states",
+     "men",
+     "gelatin silver prints",
+     "new york"
+    ],
+    "query": "newspaper reading",
+    "width": 810,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 28 x 22 cm (8 x 10 in. format) | Photograph shows a young man in eye glasses leaned over reading a newspaper.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r056",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 56,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636138",
+    "title": "[Man reading a newspaper]",
+    "date": "1954-01-01",
+    "tags": [
+     "reading",
+     "new york (state)",
+     "men",
+     "united states",
+     "african americans",
+     "gelatin silver prints",
+     "new york"
+    ],
+    "query": "newspaper reading",
+    "width": 1024,
+    "height": 822,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows a man, from the side, sitting against a wall and reading a newspaper.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r057",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 57,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636483",
+    "title": "[Woman sitting and reading newspaper]",
+    "date": "1957-01-01",
+    "tags": [
+     "reading",
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "new york",
+     "women"
+    ],
+    "query": "newspaper reading",
+    "width": 830,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r058",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 58,
+   "label": "wrong",
+   "note": "wall ad, tiny figure",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636164",
+    "title": "[Woman on the street reading a newspaper]",
+    "date": "1954-01-01",
+    "tags": [
+     "streets",
+     "reading",
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "new york",
+     "women"
+    ],
+    "query": "newspaper reading",
+    "width": 844,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows a woman sitting on the ledge of a wall, reading a newspaper. She sits under a \"Private Property, No Trespassing\" sign, and part of a painted advertisement on the building is visible.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r059",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 59,
+   "label": "weak",
+   "note": "tiny figure among columns",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635584",
+    "title": "[Woman reading newspaper while seated beside building columns]",
+    "date": "1950-01-01",
+    "tags": [
+     "reading",
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "new york",
+     "women",
+     "columns",
+     "newspapers"
+    ],
+    "query": "newspaper reading",
+    "width": 814,
+    "height": 1024,
+    "description": "Title devised by Library staff. On verso: \"32\". Stamped on verso: \"A.A. Rizzuto - Box 325, General P.O. New York City\". Forms part of: Anthony Angel Collection (Library of Congress).",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r060",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 60,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636447",
+    "title": "[Man sitting on park bench reading newspaper]",
+    "date": "1957-01-01",
+    "tags": [
+     "city & town life",
+     "new york (state)",
+     "men",
+     "united states",
+     "gelatin silver prints",
+     "new york"
+    ],
+    "query": "newspaper reading",
+    "width": 814,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r061",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 61,
+   "label": "wrong",
+   "note": "microfilm reading room",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2026169047",
+    "title": "[Microfilm Reading Room, Library of Congress]",
+    "date": "1950",
+    "tags": [
+     "libraries",
+     "film negatives",
+     "microfilm readers",
+     "newspapers",
+     "reading rooms"
+    ],
+    "query": "newspaper reading",
+    "width": 1024,
+    "height": 819,
+    "description": "1 photograph : film negative ; sheet 21 x 26 cm (8 x 10 format) | Photograph shows man viewing Washington Post newspaper on a microfilm reader machine; shelves with boxes of microfilm in background.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r062",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 62,
+   "label": "wrong",
+   "note": "shop window of ceramics",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636474",
+    "title": "[View of window display showing ceramic dishes, plates, and figurines with man reading newspaper behind glass on opposite side of window]",
+    "date": "1957-01-01",
+    "tags": [
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "new york",
+     "window displays",
+     "figurines"
+    ],
+    "query": "newspaper reading",
+    "width": 812,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 29 x 22 cm (8 x 10 in. format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r063",
+   "need": "TX-NEWSPAPERS",
+   "rank_before": 63,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635622",
+    "title": "Keeping up with the Times at the Battery",
+    "date": "1952-01-01",
+    "tags": [
+     "signs (notices)",
+     "new york (state)",
+     "men",
+     "united states",
+     "gelatin silver prints",
+     "new york",
+     "newspapers"
+    ],
+    "query": "newspaper reading",
+    "width": 830,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format) | Photograph shows a man reading a newspaper, sign next to him reads \"U.S. property, no trespassing\".",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r064",
+   "need": "TX-SOYBEANS",
+   "rank_before": 64,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017778632",
+    "title": "Threshing soybeans. Weld County, Colorado",
+    "date": "1939-01-01",
+    "tags": [
+     "colorado",
+     "united states",
+     "weld county",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 746,
+    "description": "1 negative : nitrate ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r065",
+   "need": "TX-SOYBEANS",
+   "rank_before": 65,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737613",
+    "title": "Soybean hay, Lake Dick Project, Arkansas",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 721,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r066",
+   "need": "TX-SOYBEANS",
+   "rank_before": 66,
+   "label": "weak",
+   "note": "mule rake",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737577",
+    "title": "Raking soybean hay, Lake Dick Project, Arkansas",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 721,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r067",
+   "need": "TX-SOYBEANS",
+   "rank_before": 67,
+   "label": "weak",
+   "note": "mule wagon",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737571",
+    "title": "Moving soybean hay to barn, Lake Dick Project, Arkansas",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 742,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r068",
+   "need": "TX-SOYBEANS",
+   "rank_before": 68,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017778643",
+    "title": "[Untitled photo, possibly related to: Threshing soybeans. Weld County, Colorado]",
+    "date": "1939-01-01",
+    "tags": [
+     "colorado",
+     "united states",
+     "weld county",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 750,
+    "description": "1 negative : nitrate ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r069",
+   "need": "TX-SOYBEANS",
+   "rank_before": 69,
+   "label": "weak",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737585",
+    "title": "Handling soybean hay from loader onto wagon, Lake Dick Project, Arkansas",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 732,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r070",
+   "need": "TX-SOYBEANS",
+   "rank_before": 70,
+   "label": "weak",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737578",
+    "title": "[Untitled photo, possibly related to: Raking soybean hay, Lake Dick Project, Arkansas]",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 724,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r071",
+   "need": "TX-SOYBEANS",
+   "rank_before": 71,
+   "label": "weak",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737579",
+    "title": "[Untitled photo, possibly related to: Raking soybean hay, Lake Dick Project, Arkansas]",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 728,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r072",
+   "need": "TX-SOYBEANS",
+   "rank_before": 72,
+   "label": "weak",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737580",
+    "title": "[Untitled photo, possibly related to: Raking soybean hay, Lake Dick Project, Arkansas]",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "query": "soybeans",
+    "width": 729,
+    "height": 1024,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r073",
+   "need": "TX-SOYBEANS",
+   "rank_before": 73,
+   "label": "weak",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017847980",
+    "title": "Emporia, Kansas. Passing the Kansas soybean mill inc. on an Atchison, Topeka and Santa Fe train. There are fifty storage bins, each holding 2800 bushels. The plant processes soybeans for oil and feed",
+    "date": "1943-01-01",
+    "tags": [
+     "safety film negatives",
+     "emporia",
+     "lyon county",
+     "kansas",
+     "united states"
+    ],
+    "query": "soybeans",
+    "width": 1024,
+    "height": 759,
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r074",
+   "need": "TX-WALL-STREET",
+   "rank_before": 74,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635799",
+    "title": "[Cars parked along Wall Street, looking northwest from South Street]",
+    "date": "1952-01-01",
+    "tags": [
+     "streets",
+     "new york (state)",
+     "united states",
+     "automobiles",
+     "gelatin silver prints",
+     "wall street (new york, n.y.)",
+     "new york"
+    ],
+    "query": "wall street",
+    "width": 1024,
+    "height": 789,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows cars parked along the street.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r075",
+   "need": "TX-WALL-STREET",
+   "rank_before": 75,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635737",
+    "title": "[Federal Hall, Wall Street, Manhattan]",
+    "date": "1952-01-01",
+    "tags": [
+     "historic buildings",
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "wall street (new york, n.y.)",
+     "new york",
+     "federal hall national memorial (new york, n.y.)"
+    ],
+    "query": "wall street",
+    "width": 1024,
+    "height": 837,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows steps and statue of Federal Hall with people walking on the sidewalk in front.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r076",
+   "need": "TX-WALL-STREET",
+   "rank_before": 76,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020635791",
+    "title": "[New York Stock Exchange, looking down Broad Street from Wall Street]",
+    "date": "1952-01-01",
+    "tags": [
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "wall street (new york, n.y.)",
+     "new york",
+     "business districts",
+     "stock exchanges"
+    ],
+    "query": "wall street",
+    "width": 832,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows view down Broad Street in front of the New York Stock Exchange.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r077",
+   "need": "TX-WALL-STREET",
+   "rank_before": 77,
+   "label": "weak",
+   "note": "exchange floor booth, not the street",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2019636733",
+    "title": "New York City Stock Exchange & Wall Street",
+    "date": "1969-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "query": "wall street",
+    "width": 704,
+    "height": 1024,
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r078",
+   "need": "TX-WALL-STREET",
+   "rank_before": 78,
+   "label": "weak",
+   "note": "exchange floor",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2019636734",
+    "title": "New York City Stock Exchange & Wall Street",
+    "date": "1969-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "query": "wall street",
+    "width": 1024,
+    "height": 694,
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r079",
+   "need": "TX-WALL-STREET",
+   "rank_before": 79,
+   "label": "weak",
+   "note": "statue",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636152",
+    "title": "[George Washington sculpture on the steps of Federal Hall on Wall Street]",
+    "date": "1954-01-01",
+    "tags": [
+     "sculpture",
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "wall street (new york, n.y.)",
+     "new york",
+     "presidents"
+    ],
+    "query": "wall street",
+    "width": 844,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows a side view of the sculpture of George Washington. He is represented standing on a pedestal on the steps of Federal Hall.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r080",
+   "need": "TX-WALL-STREET",
+   "rank_before": 80,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636928",
+    "title": "[Street scene of Broad Street looking north towards Wall Street, Financial District of Lower Manhattan, New York City, New York]",
+    "date": "1949-01-01",
+    "tags": [
+     "streets",
+     "new york (state)",
+     "united states",
+     "manhattan (new york, n.y.)",
+     "sidewalks",
+     "gelatin silver prints",
+     "new york",
+     "skyscrapers",
+     "buildings"
+    ],
+    "query": "wall street",
+    "width": 822,
+    "height": 1024,
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format) | Photograph shows New York Stock Exchange on the left and Federal Hall in the background.",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r081",
+   "need": "TX-WALL-STREET",
+   "rank_before": 81,
+   "label": "wrong",
+   "note": "plaque",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636165",
+    "title": "[Plaque marking the former location of a bastion which once stood along a wall fortifying New York City]",
+    "date": "1954-01-01",
+    "tags": [
+     "new york (state)",
+     "united states",
+     "gelatin silver prints",
+     "wall street (new york, n.y.)",
+     "new york",
+     "plaques"
+    ],
+    "query": "wall street",
+    "width": 1024,
+    "height": 841,
+    "description": "1 photograph : gelatin silver print ; sheet 21 x 26 cm (8 x 10 in. format) | Photograph shows a plaque which reads, \"Here stood a bastion of the wall which between 1653 and 1699 extended from the East River along the line of the present Wall Street and thence westerly to the north or Hudson's River. This tablet was erected by the Society of Colonial Wars in the State of New York on the occasion of",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r082",
+   "need": "TX-WALL-STREET",
+   "rank_before": 82,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017646255",
+    "title": "N.Y. BANKS make move to suburbian business- Garden City, L.I. and N.Y. financial district- also file pix on Wall Street area",
+    "date": "1971-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "query": "wall street",
+    "width": 1024,
+    "height": 690,
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false
+   },
+   "score_before": 0.6613
+  },
+  {
+   "id": "r083",
+   "need": "TX-COTTON",
+   "rank_before": 83,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2011633039",
+    "title": "North Carolina cotton field",
+    "date": "1980-01-01",
+    "tags": [
+     "america",
+     "cotton",
+     "united states",
+     "color",
+     "north carolina",
+     "transparencies"
+    ],
+    "query": "cotton field",
+    "width": 1640,
+    "height": 1266,
+    "description": "1 transparency : color ; 4 x 5 in. or smaller",
+    "date_is_upload": false
+   },
+   "score_before": 0.6422
+  },
+  {
+   "id": "r084",
+   "need": "TX-COTTON",
+   "rank_before": 84,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017877930",
+    "title": "[Field of cotton]",
+    "date": "1939-01-01",
+    "tags": [
+     "slides",
+     "cotton plantations",
+     "color",
+     "united states"
+    ],
+    "query": "cotton field",
+    "width": 1024,
+    "height": 728,
+    "description": "1 slide : color.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r085",
+   "need": "TX-COTTON",
+   "rank_before": 85,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017801787",
+    "title": "International cotton pickers in cotton field. Hopson Plantation, near Clarksdale, Mississippi Delta",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton",
+     "united states",
+     "safety film negatives",
+     "hopson plantation",
+     "coahoma county",
+     "mississippi"
+    ],
+    "query": "cotton field",
+    "width": 1024,
+    "height": 752,
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r086",
+   "need": "TX-COTTON",
+   "rank_before": 86,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017770780",
+    "title": "Pickers leaving the cotton field at noontime. Small cotton farm, Kern County, California",
+    "date": "1938-01-01",
+    "tags": [
+     "nitrate negatives",
+     "cotton",
+     "united states",
+     "california",
+     "kern county"
+    ],
+    "query": "cotton field",
+    "width": 976,
+    "height": 1024,
+    "description": "1 negative : nitrate ; 2 1/4 x 2 1/4 inches or smaller.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r087",
+   "need": "TX-COTTON",
+   "rank_before": 87,
+   "label": "wrong",
+   "note": "truck and crowd, no cotton",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737692",
+    "title": "Cotton pickers boarding truck to take them to cotton fields, Pine Bluff, Arkansas",
+    "date": "1938-01-01",
+    "tags": [
+     "nitrate negatives",
+     "cotton",
+     "united states",
+     "arkansas",
+     "pine bluff"
+    ],
+    "query": "cotton field",
+    "width": 1024,
+    "height": 723,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r088",
+   "need": "TX-COTTON",
+   "rank_before": 88,
+   "label": "weak",
+   "note": "Egyptian field with palms",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2019705744",
+    "title": "Egypt. Agriculture. An Egyptian cotton field",
+    "date": "1950-01-01",
+    "tags": [
+     "egypt",
+     "slides"
+    ],
+    "query": "cotton field",
+    "width": 1024,
+    "height": 708,
+    "description": "1 slide : color ; 2 x 2 in.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r089",
+   "need": "TX-COTTON",
+   "rank_before": 89,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017755009",
+    "title": "Rust cotton picker in cotton field, Cloverdale Plantation, Clarksdale, Mississippi Delta, Mississippi",
+    "date": "1939-01-01",
+    "tags": [
+     "mississippi delta",
+     "nitrate negatives",
+     "united states",
+     "clarksdale",
+     "mississippi"
+    ],
+    "query": "cotton field",
+    "width": 1024,
+    "height": 715,
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r090",
+   "need": "TX-COTTON",
+   "rank_before": 90,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017781287",
+    "title": "Cotton in the fields. Southeast Missouri Farms",
+    "date": "1938-01-01",
+    "tags": [
+     "united states",
+     "missouri",
+     "crops",
+     "southeast missouri farms",
+     "safety film negatives",
+     "new madrid county"
+    ],
+    "query": "cotton field",
+    "width": 1024,
+    "height": 775,
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r091",
+   "need": "TX-COTTON",
+   "rank_before": 91,
+   "label": "relevant",
+   "note": "",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017781288",
+    "title": "Cotton in the fields. Southeast Missouri Farms",
+    "date": "1938-01-01",
+    "tags": [
+     "united states",
+     "missouri",
+     "crops",
+     "southeast missouri farms",
+     "safety film negatives",
+     "new madrid county"
+    ],
+    "query": "cotton field",
+    "width": 784,
+    "height": 1024,
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  },
+  {
+   "id": "r092",
+   "need": "TX-COTTON",
+   "rank_before": 92,
+   "label": "weak",
+   "note": "bare ploughed field, church",
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017794754",
+    "title": "Church and cotton field near Greensboro, Alabama",
+    "date": "1941-01-01",
+    "tags": [
+     "greensboro",
+     "united states",
+     "hale county",
+     "alabama",
+     "safety film negatives"
+    ],
+    "query": "cotton field",
+    "width": 1024,
+    "height": 796,
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false
+   },
+   "score_before": 0.5738
+  }
+ ]
+}
