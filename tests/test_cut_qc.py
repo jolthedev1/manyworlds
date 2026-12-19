@@ -500,3 +500,17 @@ def test_spoken_numbers_never_join_across_punctuation():
     assert said("eight thousand and forty-three contracts") == [(8043.0, False)]
     assert said("nineteen seventy-two") == [(1972.0, True)]
     assert said("three million. Two buyers") == [(3e6, False), (2.0, False)]
+
+
+def test_a_hit_insert_is_judged_on_its_set_up_not_the_hit():
+    # salad_back u041: the ledger line and outlined figure are on the cut; the hit (the inked figure) is most of the
+    # settled ink. Against the settled card the cut read 'blank'; against its set-up it is drawn.
+    from studio.editorial.cut_qc import entry_findings
+    series = [(0.0, 0.020), (0.1, 0.022), (0.3, 0.024), (0.5, 0.025), (0.9, 0.08)]
+    cuts: list = []
+    assert entry_findings("u041", series, 0.10, 30.0, hit=True, cuts=cuts) == [] and cuts == []
+    # an empty cut frame is still empty, hit or not
+    empty = [(0.0, 0.0005), (0.1, 0.001), (0.3, 0.024), (0.5, 0.025), (0.9, 0.08)]
+    cuts = []
+    entry_findings("u071", empty, 0.10, 40.0, hit=True, cuts=cuts)
+    assert [f.check for f in cuts] == ["blank_cut"]

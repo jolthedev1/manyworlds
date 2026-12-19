@@ -1163,6 +1163,7 @@ def blank_entry(beat_id: str, series: list[tuple[float, float]], settled: float,
 # viewer is reading the line: salad_back u083/u124/u131 were three false blank_entry findings. The cut frame itself
 # must still not be empty (blank_cut), and a hit that never comes is empty_graphic's.
 HIT_INSERTS = {"stamp", "signature", "ledger"}
+HIT_SETUP_S = 0.6   # a hit insert's set-up is drawn by now; its hit lands on its word (~1 s in)
 
 
 def is_hit_insert(graphic: dict) -> bool:
@@ -1265,7 +1266,13 @@ def entry_findings(beat_id: str, series, settled: float, t0: float, *, hit: bool
         t0 += lead
     slow = [] if hit else blank_entry(beat_id, series, settled, t0)
     if not slow and cuts is not None:
-        cuts += blank_cut(beat_id, series, settled, t0, vs)
+        if hit:
+            # a hit insert's cut frame is judged against its set-up (the line before the hit lands), not the settled
+            # card the hit dominates: salad_back u041/u060/u085 show their ledger line and outlined figure on the cut
+            setup = max((v for dt, v in series if dt <= HIT_SETUP_S), default=0.0)
+            cuts += blank_cut(beat_id, series, setup or settled, t0, None)
+        else:
+            cuts += blank_cut(beat_id, series, settled, t0, vs)
     return slow
 
 
