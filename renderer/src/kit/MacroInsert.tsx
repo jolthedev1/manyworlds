@@ -302,6 +302,9 @@ export const signatureProgress = (frame: number, hit: number | null | undefined,
   return interpolate(frame, [0, len], [0.06, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
 };
 
+/** The pen's length (sheet units, nib included). Exported for the test. */
+export const SIGN_PEN_LEN = 190;
+
 const SignatureInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -334,9 +337,11 @@ const SignatureInsert: React.FC<{p: MacroInsertProps; duration: number; w: World
               <svg width={1920 * u} height={1080 * u} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
                 <path d={d} fill="none" stroke={pen} strokeWidth={6.5 * u} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - write} />
                 {write > 0 && write < 1 ? (
+                  // the pen's body ends under the text block: at 300 units it reached up through the lines above the
+                  // signature ("Lets a contra|ct hand one side", ep02 u095). SIGN_PEN_LEN keeps its top below them.
                   <g transform={`translate(${head[0] * u}, ${head[1] * u}) rotate(-34)`}>
                     <path d={`M0 0 L${-15 * u} ${-74 * u} L${15 * u} ${-74 * u} Z`} fill={mix(w.ink, '#000000', 0.3)} />
-                    <rect x={-17 * u} y={-300 * u} width={34 * u} height={228 * u} fill={mix('#2A2A2E', w.accent, 0.12)} />
+                    <rect x={-17 * u} y={-SIGN_PEN_LEN * u} width={34 * u} height={(SIGN_PEN_LEN - 72) * u} fill={mix('#2A2A2E', w.accent, 0.12)} />
                   </g>
                 ) : null}
               </svg>

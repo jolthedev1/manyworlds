@@ -140,3 +140,30 @@ def test_staggered_caps_labels_side_by_side_run_together():
     assert label_run_findings(beat, {"texts": quote}, 80, fps=30) == []
     high = [{**x, "box": [715, 120, 885, 156], "ink": [715, 125, 885, 151]} if x["text"] == "FLIGHTS" else x for x in row]
     assert label_run_findings(beat, {"texts": high}, 80, fps=30) == []
+
+
+def test_a_lens_still_drawing_in_is_not_a_wide_map():
+    """salad u057: on the cut frame the lens that parts Bayonne and New York is declared but not drawn yet."""
+    from studio.editorial.geometry_qc import map_findings
+    beat = {"id": "u057", "kind": "graphic", "start_frame": 0, "duration_frames": 100,
+            "graphic": {"component": "route_map", "props": {}}}
+    m = {"span_km": 556, "lens": True, "places": [{"kind": "map", "c": [945.9, 515.6]}, {"kind": "map", "c": [974.1, 500.4]}]}
+    assert map_findings(beat, {"maps": [m]}, 0, fps=30, settled=False) == []
+    assert [f.severity for f in map_findings(beat, {"maps": [m]}, 60, fps=30, settled=True)] == ["major"]
+    m2 = {**m, "places": m["places"] + [{"kind": "lens", "c": [300, 700]}, {"kind": "lens", "c": [200, 790]}]}
+    assert map_findings(beat, {"maps": [m2]}, 60, fps=30, settled=True) == []
+
+
+@pytest.mark.render
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_the_signing_pen_stays_under_the_contract_text(tmp_path):
+    """ep02 u095: the pen writing on the signature line reached up through "Lets a contract hand one side ..."."""
+    from studio.editorial.geometry_qc import frame_findings, run_geometry
+    from studio.evals.frames import _public
+    plan = json.loads(PIPE_PLAN.read_text())
+    b = next(x for x in plan["beats"] if x["id"] == "u095")
+    frames = [b["start_frame"] + k for k in (0, 1, 6, 20, 40)]
+    _, geo, _ = run_geometry(PIPE_PLAN, tmp_path, public=_public(tmp_path), frames=frames)
+    for f in frames:
+        got = frame_findings(b, geo["frames"][str(f)], f, fps=30, settled=True)
+        assert not [x for x in got if x.check == "text_crossed"], [x.detail for x in got]

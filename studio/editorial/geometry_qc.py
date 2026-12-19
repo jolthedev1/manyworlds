@@ -707,7 +707,9 @@ def map_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 19
         if len(main) >= 2:
             xs, ys = [c[0] for c in main], [c[1] for c in main]
             spread = max((max(xs) - min(xs)) / width, (max(ys) - min(ys)) / height)
-            if spread < MAP_MIN_SPREAD and len(lens) < 2:
+            # a map that draws a lens builds it after the cut: its places are in it by the settled frame (salad u057:
+            # the cut frame showed Bayonne and New York 1% apart, the lens parting them not yet drawn)
+            if spread < MAP_MIN_SPREAD and len(lens) < 2 and not (m.get("lens") and not settled):
                 out.append(Finding("map_scale", round(frame / fps, 2), f"{bid} ({comp}): its {len(main)} marked places "
                                    f"span {spread:.0%} of the frame (under {MAP_MIN_SPREAD:.0%}) and no lens parts them",
                                    fix, sev, bid, {"text": "", "frame": frame, "send_back_to": OWNER["map_scale"],
