@@ -17,6 +17,7 @@ import {
   num,
   str,
   toneColor,
+  cutFloor,
 } from './common';
 import {countEase, countWindow, useSync} from './sync';
 import {useTheme} from './theme';
@@ -89,7 +90,8 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
   const sizeRef = Math.max(220, Math.min(470, fit, (avail - otherH) / 1.02));
   const fontSize = sizeRef * u;
   const quick = useQuick(0, 7);
-  const numIn = pop ? popIn : progress(frame, start, 6, easeOut);
+  // the cut floor: the figure and its label are on the cut frame; the pop (or the count) is the emphasis
+  const numIn = cutFloor(pop ? popIn : progress(frame, start, 6, easeOut));
 
   return (
     <Backdrop duration={duration} lift={{x: 50, y: 46}}>
@@ -142,7 +144,7 @@ export const BigNumber: React.FC<{props: BigNumberProps; duration: number}> = ({
             color: palette.text,
             maxWidth: 1500 * u,
             textWrap: 'balance',
-            opacity: quick,
+            opacity: cutFloor(quick),
             transform: `translateY(${(1 - quick) * 12 * u}px)`,
           }}
         >

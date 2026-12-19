@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {alpha, easeOut, progress, str} from '../common';
+import {alpha, cutFloor, easeOut, progress, str} from '../common';
 import {revealFrames, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {FramedPhoto, Label, Pill, PillTone, Treatment, useLand} from './parts';
@@ -61,9 +61,13 @@ const PortraitInner: React.FC<{props: PortraitFrameProps; duration: number}> = (
   const floor = captionSafe ? 860 : 1000;
   const top = Math.max(70, (Math.min(1080, floor + 80) - total) / 2 - (wall ? 10 : 0));
   // v2.6: a portrait carried in (a roster face flying up into the frame) is already in place when it lands
-  const photoIn = useCarryArrival('portrait') !== undefined ? 1 : progress(frame, arrive(0, arr), 14, easeOut);
-  const nameIn = useLand(5, 12);
-  const roleIn = useLand(8, 12);
+  // the cut floor: the photo, the name and the role are on the cut frame (ep01 s02 cut on a fading print with no
+  // name); they settle from there. The pills are the emphasis and still land one by one.
+  const photoIn = useCarryArrival('portrait') !== undefined ? 1 : cutFloor(progress(frame, arrive(0, arr), 14, easeOut));
+  const landName = useLand(2, 12);
+  const landRole = useLand(4, 12);
+  const nameIn = cutFloor(landName);
+  const roleIn = cutFloor(landRole);
   const pillAt = revealFrames(pills.map((_, i) => arrive(16 + i * 7, arr)), pills.map((_, i) => sync.targetFrame('reveal', i)));
   const focus = {x: props.focus_x ?? 50, y: props.focus_y ?? 30};
   const brass = `linear-gradient(135deg, ${mix(st.accent, '#FFFFFF', 0.25)} 0%, ${st.accent} 30%, ${st.accentDeep} 62%, ${mix(st.accent, '#FFFFFF', 0.15)} 100%)`;
@@ -136,7 +140,7 @@ const PortraitInner: React.FC<{props: PortraitFrameProps; duration: number}> = (
               gap: 18 * u,
             }}
           >
-            {props.badge ? <Pill text={props.badge} tone="paper" size={30} enter={roleIn} /> : null}
+            {props.badge ? <Pill text={props.badge} tone="paper" size={30} enter={landRole} /> : null}
             {pills.map((p, i) => (
               <Pill key={i} text={p.text} tone={p.tone ?? (i === pills.length - 1 ? 'accent' : 'paper')} size={30} enter={progress(frame, pillAt[i], 9, easeOut)} />
             ))}

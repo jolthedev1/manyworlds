@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
-import {alpha, str, toneColor} from './common';
+import {alpha, cutFloor, str, toneColor} from './common';
 import {overFootage, useTheme} from './theme';
 
 export type LowerThirdProps = {title: string; subtitle?: string; tone?: string};
@@ -15,9 +15,10 @@ export const LowerThird: React.FC<{props: LowerThirdProps; duration: number}> = 
   const frame = useCurrentFrame();
   const tone = toneColor(palette, props.tone, palette.accent);
   const bar = spring({frame: frame - 2, fps, config: {damping: 200, stiffness: 160}});
-  const plate = spring({frame: frame - 5, fps, config: {damping: 200, stiffness: 90}});
-  const t1 = spring({frame: frame - 8, fps, config: {damping: 200, stiffness: 120}});
-  const t2 = spring({frame: frame - 13, fps, config: {damping: 200, stiffness: 120}});
+  // the cut floor: the plate, the name and the role are on the cut frame; the bar and the slide are the emphasis
+  const plate = cutFloor(spring({frame: frame - 2, fps, config: {damping: 200, stiffness: 90}}));
+  const t1 = cutFloor(spring({frame: frame - 3, fps, config: {damping: 200, stiffness: 120}}));
+  const t2 = cutFloor(spring({frame: frame - 6, fps, config: {damping: 200, stiffness: 120}}));
   const out = interpolate(frame, [duration - 10, duration], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const exitX = -out * 60 * u;
   const bottom = (captionSafe ? 250 : 140) * u;

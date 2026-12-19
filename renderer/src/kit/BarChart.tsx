@@ -14,6 +14,8 @@ import {
   progress,
   str,
   toneColor,
+  GHOST_ALPHA,
+  cutFloor,
 } from './common';
 import {ChartHeader, HEADER, headerBottom} from './Header';
 import {useTheme} from './theme';
@@ -48,7 +50,8 @@ export type BarChartProps = {
  *  - vertical: columns 180-360 px wide, values 56-110 px;
  *  - negative values hang from the baseline (left in horizontal, below in vertical). A legacy
  *    `value_prefix: "-"` with non-negative values is read as negative values;
- *  - labels and the baseline are on screen from frame 0, bars start growing at frame 2.
+ *  - labels and the baseline are on the cut frame (cutFloor), each bar's final length shows as a ghost from frame 0
+ *    and the solid bar grows into it from frame 2.
  */
 export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({props, duration}) => {
   const {palette, type, u, fps, bottom, g} = useTheme();
@@ -90,9 +93,10 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
   // v2.3: a `reveal` sync targeted at a bar's index starts that bar on the spoken word
   const sync = useSync();
   const startOf = (i: number) => sync.targetFrame('reveal', i) ?? first + i * stagger;
-  // labels and the baseline: readable by frame 3
-  const labelIn = progress(frame, 0, 6, easeOut);
-  const axisIn = progress(frame, 0, 10, easeOut);
+  // labels and the baseline are on the cut frame (the cut floor); each bar's final length is there as a ghost, and
+  // only the solid bar grows into it (ep01 s29 cut on a header and an empty plot)
+  const labelIn = cutFloor(progress(frame, 0, 6, easeOut));
+  const axisIn = cutFloor(progress(frame, 0, 10, easeOut));
 
   const colorFor = (b: Bar) =>
     b.color
@@ -105,6 +109,15 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
           ? palette.negative
           : palette.accent;
   const isStrong = (b: Bar) => !anyHighlight || Boolean(b.highlight);
+  // the ghost of a bar's final length: a tinted box with a firm edge (an outline reads at phone size where a 30% fill
+  // of an already-dimmed bar did not)
+  const ghostBase = (b: Bar) =>
+    b.color ? toneColor(palette, b.color, palette.accent) : anyHighlight ? (b.highlight ? palette.accent : palette.text) : b.value < 0 ? palette.negative : palette.accent;
+  const ghostStyle = (b: Bar): React.CSSProperties => ({
+    background: alpha(ghostBase(b), isStrong(b) ? GHOST_ALPHA : GHOST_ALPHA * 0.6),
+    border: `${3 * u}px solid ${alpha(ghostBase(b), isStrong(b) ? 0.8 : 0.5)}`,
+    boxSizing: 'border-box',
+  });
   const valueOpacity = (p: number) => (pop ? Math.max(0, p * 2.5 - 1.5) : Math.min(1, p * 1.6));
   const shown = (b: Bar, p: number) => fmt(b.value * (pop ? 1 : p));
 
@@ -169,6 +182,19 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
             );
             return (
               <React.Fragment key={i}>
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: (neg ? baseX - w : baseX) * u,
+                    top: barTop * u,
+                    height: T * u,
+                    width: w * u,
+                    ...ghostStyle(b),
+                    borderRadius: neg
+                      ? `${4 * u * g.radius}px 0 0 ${4 * u * g.radius}px`
+                      : `0 ${4 * u * g.radius}px ${4 * u * g.radius}px 0`,
+                  }}
+                />
                 <div
                   style={{
                     position: 'absolute',
@@ -277,6 +303,19 @@ export const BarChart: React.FC<{props: BarChartProps; duration: number}> = ({pr
           const tipY = neg ? base + h * p : base - h * p;
           return (
             <React.Fragment key={i}>
+              <div
+                style={{
+                  position: 'absolute',
+                  left: (cx - barW / 2) * u,
+                  top: (neg ? base : base - h) * u,
+                  width: barW * u,
+                  height: h * u,
+                  ...ghostStyle(b),
+                  borderRadius: neg
+                    ? `0 0 ${4 * u * g.radius}px ${4 * u * g.radius}px`
+                    : `${4 * u * g.radius}px ${4 * u * g.radius}px 0 0`,
+                }}
+              />
               <div
                 style={{
                   position: 'absolute',

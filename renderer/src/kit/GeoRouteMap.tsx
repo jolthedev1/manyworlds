@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame} from 'remotion';
-import {Grain, Vignette, alpha, num, partialPolyline, str, toneColor} from './common';
+import {CUT_FLOOR, Grain, Vignette, alpha, cutFloor, num, partialPolyline, str, toneColor} from './common';
 import {ChartHeader} from './Header';
 import {useGeoData, GeoBundle} from './geo/data';
 import {MapCanvas, MapLayer} from './geo/MapCanvas';
@@ -39,8 +39,9 @@ import {FramePinned} from '../beats/Camera';
 import {fitSize} from './stage/parts';
 
 /** The map is drawn on the cut frame at this opacity and settles to full: a map faded up from 0 left the cut an
- *  empty sheet (salad_back u015). */
-export const MAP_CUT_FLOOR = 0.45;
+ *  empty sheet (salad_back u015). 0.8 (was 0.45): the land is the map's main content, and at 0.45 the cut frame still
+ *  read as a blank cut (12% of the settled ink on the flat map). */
+export const MAP_CUT_FLOOR = 0.8;
 
 // ---------------------------------------------------------------- props
 
@@ -894,20 +895,22 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
         {/* markers: minor first, hubs on top */}
         {[...nodes].sort((a, b) => Number(a.isHub) - Number(b.isHub)).map((n) => {
           const t0 = appear.get(n);
-          if (t0 === undefined || frame < t0) return null;
-          const pop = spring({frame: frame - t0, fps, config: {damping: 14, stiffness: 180, mass: 0.6}});
+          if (t0 === undefined) return null;
+          // the cut floor: every place is marked on the cut frame (dimmed, full size); its route arriving pops it
+          const early = frame < t0;
+          const pop = early ? 1 : spring({frame: frame - t0, fps, config: {damping: 14, stiffness: 180, mass: 0.6}});
           const [x, y] = T.apply(nodePlane.get(n)!);
           const r = markerR(n) * pop;
           if (n.isHub)
             return (
-              <g key={n.key} data-place="map">
+              <g key={n.key} data-place="map" opacity={early ? CUT_FLOOR : 1}>
                 <circle cx={x} cy={y} r={r + 2.6 * u} fill={halo} />
                 <circle cx={x} cy={y} r={r} fill={ink} />
                 <circle cx={x} cy={y} r={r * 0.42} fill={palette.accent} />
               </g>
             );
           return (
-            <g key={n.key} data-place="map">
+            <g key={n.key} data-place="map" opacity={early ? CUT_FLOOR : 1}>
               <circle cx={x} cy={y} r={r + 1.8 * u} fill={halo} />
               <circle cx={x} cy={y} r={r} fill={landFill} stroke={ink} strokeWidth={1.8 * u} />
             </g>
@@ -919,8 +922,8 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
           const t0 = appear.get(s.node);
           // a place the lens draws apart is named there (on the map its name would sit on its neighbour)
           if (t0 === undefined || lens?.nodes.includes(s.node)) return null;
-          const fin = interpolate(frame, [t0 + 3, t0 + 15], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: drawEase});
-          if (fin <= 0) return null;
+          // the cut floor: the place names are on the cut frame, dimmed; each comes up as its place is reached
+          const fin = cutFloor(interpolate(frame, [t0 + 3, t0 + 15], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: drawEase}));
           const pa = placements.a.get(s.node) ?? null;
           const pb = placements.b ? placements.b.get(s.node) ?? null : pa;
           const same = pa && pb && pa.side === pb.side && pa.compact === pb.compact;

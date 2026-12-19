@@ -8,11 +8,12 @@
 // and plays the change on its `land` sync, so the diagram is never redrawn and its symbols are learned once.
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {alpha, formatNumber} from '../common';
+import {alpha, cutFloor, formatNumber} from '../common';
 import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {StageBackdrop, seedOf} from './Stage';
 import {mix} from './tokens';
+import {FramePinned} from '../../beats/Camera';
 import {arrive, slot, useArrival, useBeatStart} from '../../motion/context';
 
 type PipeStateName = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6' | 'S7' | 'S8' | 'S9';
@@ -127,9 +128,11 @@ export const PIPE_LABELS: Record<string, string> = {
   'exit:0': 'DEVALUE', 'exit:1': 'MOVE MONEY', 'exit:2': 'SHUT DOWN', 'exit:3': 'BANKRUPTCY',
 };
 
-/** Camera targets (1920x1080 diagram units): centre and zoom. */
+/** Camera targets (1920x1080 diagram units): centre and zoom. `machine` holds the base machine with its card and its
+ *  YOUR CARD label inside the title-safe sides under the beat camera's 4.5% push (x 135..1748 at 1.02 x 1.045 lands
+ *  on 98..1818); at 1.12 the label sat 31px from the left edge. */
 export const FOCI: Record<Focus, [number, number, number]> = {
-  all: [960, 470, 1], machine: [930, 352, 1.12], inlets: [600, 420, 1.4], card: [330, 420, 1.9], reservoir: [960, 410, 1.6], exits: [960, 340, 1.55],
+  all: [960, 470, 1], machine: [941, 352, 1.02], inlets: [600, 420, 1.4], card: [330, 420, 1.9], reservoir: [960, 410, 1.6], exits: [960, 340, 1.55],
   box: [980, 650, 1.55], valve: [760, 520, 1.55], ledger: [1420, 660, 1.6], dial: [1340, 470, 1.35], seal: [1500, 420, 1.55],
   gauge: [960, 400, 1.75],
 };
@@ -137,7 +140,7 @@ export const FOCI: Record<Focus, [number, number, number]> = {
 // ---------------------------------------------------------------- geometry (1920x1080 units)
 
 const G = {
-  card: {x: 200, y: 380},
+  card: {x: 250, y: 380}, // 250: YOUR CARD (x 135..312) stays title-safe at zoom 1 under the beat's 4.5% push (was 200)
   note: {x: 520, y: 380},
   tank: {x: 845, y: 255, w: 230, h: 270},
   seal: {x: 1640, y: 400, r: 92},
@@ -316,12 +319,17 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
             </g>
           ) : null}
         </g>
-        {props.note ? (
-          <text x={1860} y={118} textAnchor="end" fontFamily={C.font} fontWeight={700} fontSize={24} letterSpacing="0.2em" fill={C.dim}>
-            {props.note.toUpperCase()}
-          </text>
-        ) : null}
       </svg>
+      {props.note ? (
+        // pinned to the frame: the beat camera's push carried the note to 36px from the right edge
+        <FramePinned>
+          <svg viewBox="0 0 1920 1080" width={width} height={height} style={{position: 'absolute', inset: 0}}>
+            <text x={1920 - PIPE_SAFE} y={PIPE_SAFE + 22} textAnchor="end" fontFamily={C.font} fontWeight={700} fontSize={LBL_MIN} letterSpacing="0.2em" fill={C.dim}>
+              {props.note.toUpperCase()}
+            </text>
+          </svg>
+        </FramePinned>
+      ) : null}
     </StageBackdrop>
   );
 };
@@ -388,10 +396,16 @@ const Chevron: React.FC<{c: DrawCtx; x: number; y: number; angle: number; dir: n
   </g>
 );
 
+/** The smallest label (1080p units, before the camera's zoom, which is >= 1 on every focus): a phone reads 24px tracked
+ *  caps; the 20-22px sub-labels (BUYS MILES, CASH, AWARD SEATS) did not. */
+export const LBL_MIN = 24;
+/** Title-safe side for the scene's own words (the note), 1080p px. */
+export const PIPE_SAFE = 96;
+
 const Lbl: React.FC<{c: DrawCtx; x: number; y: number; t: string; size?: number; anchor?: 'start' | 'middle' | 'end'; col?: string; o?: number}> = ({
   c, x, y, t, size = 26, anchor = 'middle', col, o = 1,
 }) => (
-  <text x={x} y={y} textAnchor={anchor} fontFamily={c.C.font} fontWeight={700} fontSize={size} letterSpacing="0.16em" fill={col ?? c.C.dim} opacity={o}>
+  <text x={x} y={y} textAnchor={anchor} fontFamily={c.C.font} fontWeight={700} fontSize={Math.max(LBL_MIN, size)} letterSpacing="0.16em" fill={col ?? c.C.dim} opacity={o}>
     {t.toUpperCase()}
   </text>
 );
@@ -415,6 +429,9 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
   const {sh, C, frame, fps} = c;
   const b = sh.built;
   const step = (o: number) => clamp01((b - o) / 0.3); // staggered build-in, left to right
+  // the cut floor: the nodes and their labels are on the cut frame (dimmed) and come up to full as the build passes
+  // them; the pipes drawing on and the flow along them are the build's emphasis (ep01 s23 cut on an empty stage)
+  const node = (o: number) => cutFloor(step(o));
   const swipeX = main ? -60 * (1 - easeIO(step(0))) : 0;
   const tank = G.tank;
   const accentCard = c.accent === 'card';
@@ -427,7 +444,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
   return (
     <g>
       {/* ---- pipes (under the tokens) */}
-      <Pipe c={c} id="card" d={`M${G.card.x + 92} ${G.card.y} L${G.note.x - 100} ${G.card.y}`} len={140} w={20} draw={step(0.1)} />
+      <Pipe c={c} id="card" d={`M${G.card.x + 92} ${G.card.y} L${G.note.x - 100} ${G.card.y}`} len={G.note.x - 100 - G.card.x - 92} w={20} draw={step(0.1)} />
       <Pipe c={c} id="partner" d={`M${G.note.x + 100} ${G.note.y} L${G.valve.x} ${G.note.y}`} len={100} w={26 * Math.max(0.05, sh.partnerW)} draw={step(0.25)} />
       <Pipe c={c} id="partner" d={`M${G.valve.x} ${G.note.y} L${tank.x} ${G.note.y}`} len={140}
         w={26 * Math.max(0.05, sh.partnerW) * (1 - 0.75 * divert)} draw={step(0.3)} />
@@ -440,19 +457,19 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
         w={22 * divert * (1 - sh.ledgerGone)} draw={sh.ledger} />
 
       {/* chevrons: the direction of each flow */}
-      <Chevron c={c} x={G.note.x - 160} y={G.card.y} angle={0} dir={1} o={step(0.15)} id="card" />
+      <Chevron c={c} x={(G.card.x + 92 + G.note.x - 100) / 2} y={G.card.y} angle={0} dir={1} o={step(0.15)} id="card" />
       <Chevron c={c} x={tank.x - 22} y={G.note.y} angle={0} dir={1} o={step(0.3) * (sh.partnerW > 0.1 ? 1 : 0)} id="partner" />
       <Chevron c={c} x={1310} y={330} angle={0} dir={1} o={step(0.55)} id="seal" />
       <Chevron c={c} x={1300} y={470} angle={0} dir={c.dirAt(frame)} o={step(0.6)} id="outlet" size={24} />
 
       {/* ---- the member card (the swipe) */}
-      <g transform={`translate(${swipeX} 0)`} opacity={step(0)} {...(main ? slot('card') : {})}>
+      <g transform={`translate(${swipeX} 0)`} opacity={node(0)} {...(main ? slot('card') : {})}>
         <Card c={c} x={G.card.x} y={G.card.y} accent={accentCard} />
         <Lbl c={c} x={G.card.x} y={G.card.y + 98} t={c.L('card')} col={accentCard ? C.accent : C.dim} />
       </g>
 
       {/* ---- the card partner: a banknote */}
-      <g opacity={step(0.15)}>
+      <g opacity={node(0.15)}>
         <g data-accent={c.accent === 'partner' ? '1' : undefined}>
           <rect x={G.note.x - 96} y={G.note.y - 52} width={192} height={104} rx={6} fill={alpha(C.base, 0.9)} stroke={inkOf(c, 'partner')} strokeWidth={4} />
           <rect x={G.note.x - 84} y={G.note.y - 40} width={168} height={80} rx={3} fill="none" stroke={inkOf(c, 'partner', C.dim)} strokeWidth={2} />
@@ -465,15 +482,15 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
           ))}
         </g>
         <Lbl c={c} x={G.note.x} y={G.note.y + 96} t={c.L('partner')} size={30} col={c.accent === 'partner' ? C.accent : C.cream} />
-        <Lbl c={c} x={G.note.x} y={G.note.y + 130} t={c.L('partner_sub')} size={22} />
+        <Lbl c={c} x={G.note.x} y={G.note.y + 130} t={c.L('partner_sub')} size={24} />
       </g>
 
       {/* price coins on the segments */}
-      <Coin c={c} x={G.coin2.x} y={G.coin2.y - 58} t="2¢" o={step(0.35) * (1 - 0.6 * divert)} />
-      <Coin c={c} x={G.coin1.x} y={G.coin1.y} t="1¢" o={step(0.65)} />
+      <Coin c={c} x={G.coin2.x} y={G.coin2.y - 58} t="2¢" o={node(0.35) * (1 - 0.6 * divert)} />
+      <Coin c={c} x={G.coin1.x} y={G.coin1.y} t="1¢" o={node(0.65)} />
 
       {/* ---- flights inlet: a plane glyph */}
-      <g opacity={step(0.4)} data-accent={c.accent === 'flights' ? '1' : undefined}>
+      <g opacity={node(0.4)} data-accent={c.accent === 'flights' ? '1' : undefined}>
         <path transform={`translate(${G.plane.x} ${G.plane.y}) rotate(90) scale(1.3)`}
           d="M0 -26 C4 -26 5 -20 5 -12 L5 -4 L26 8 L26 14 L5 8 L4 20 L11 26 L11 30 L0 27 L-11 30 L-11 26 L-4 20 L-5 8 L-26 14 L-26 8 L-5 -4 L-5 -12 C-5 -20 -4 -26 0 -26 Z"
           fill="none" stroke={inkOf(c, 'flights')} strokeWidth={3} strokeLinejoin="round" />
@@ -481,7 +498,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       </g>
 
       {/* ---- the program: a reservoir */}
-      <g opacity={step(0.35)} data-accent={c.accent === 'reservoir' ? '1' : undefined}>
+      <g opacity={node(0.35)} data-accent={c.accent === 'reservoir' ? '1' : undefined}>
         <g clipPath="url(#mp-tank)">
           {(() => {
             const top = tank.y + tank.h * (1 - sh.level);
@@ -507,12 +524,12 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       </g>
 
       {/* ---- the airline: an engraved seal */}
-      <g opacity={step(0.5)} data-accent={c.accent === 'seal' ? '1' : undefined}>
+      <g opacity={node(0.5)} data-accent={c.accent === 'seal' ? '1' : undefined}>
         <Seal c={c} />
         <Lbl c={c} x={G.seal.x} y={G.seal.y + G.seal.r + 46} t={c.L('airline')} size={30} col={c.accent === 'seal' ? C.accent : C.cream} />
       </g>
-      <Lbl c={c} x={1290} y={312} t={c.L('cash')} size={22} o={step(0.6)} />
-      <Lbl c={c} x={1180} y={520} t={c.L('outlet')} size={22} o={step(0.65)} col={c.accent === 'outlet' ? C.accent : C.dim} />
+      <Lbl c={c} x={1290} y={302} t={c.L('cash')} size={24} o={node(0.6)} />
+      <Lbl c={c} x={tank.x + tank.w + 26} y={520} anchor="start" t={c.L('outlet')} size={24} o={node(0.65)} col={c.accent === 'outlet' ? C.accent : C.dim} />
 
       {/* ---- the four exits (fears), locked from S5 */}
       {G.exits.map((e, i) => (
@@ -546,7 +563,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
 
       {/* the valuables: name tag, data rows, the word PREMIER (in the tank, then lifted into the box). Drawn over the
           box: they sit IN it, on its plate (under the box's fill, "Premier" was a ghost crossed by the plate) */}
-      <Valuables c={c} o={step(0.5)} t={easeIO(sh.contents)} grey={sh.grey} />
+      <Valuables c={c} o={node(0.5)} t={easeIO(sh.contents)} grey={sh.grey} />
 
       {/* ---- S4: the DAILY valve and the ledger */}
       {sh.valve > 0.01 ? <Valve c={c} o={sh.valve} grey={sh.grey} /> : null}
@@ -571,7 +588,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
         <g opacity={sh.door} data-accent={c.accent === 'door' ? '1' : undefined}>
           <rect x={G.door.x - 28} y={G.door.y - 44} width={56} height={88} rx={4} fill={alpha(C.base, 0.8)} stroke={inkOf(c, 'door')} strokeWidth={4} />
           <circle cx={G.door.x + 14} cy={G.door.y + 4} r={4} fill={inkOf(c, 'door')} />
-          <Lbl c={c} x={G.door.x} y={G.door.y + 84} t={c.L('door')} size={22} />
+          <Lbl c={c} x={G.door.x} y={G.door.y + 84} t={c.L('door')} size={24} />
           {/* the chain to the ledger (gone with the ledger) */}
           <path d={`M${G.ledger.x + G.ledger.w + 10 + ledgerX} ${G.door.y} L${G.door.x - 34} ${G.door.y}`} stroke={C.cream} strokeWidth={5}
             strokeDasharray="12 8" opacity={(1 - sh.ledgerGone) * sh.door} />
@@ -590,7 +607,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
             <path d={`M0 10 L0 ${-G.dial.r + 14}`} stroke={c.accent === 'dial' ? C.accent : C.cream} strokeWidth={6} strokeLinecap="round" />
           </g>
           <circle r={8} fill={c.accent === 'dial' ? C.accent : C.cream} />
-          <Lbl c={c} x={0} y={G.dial.r + 44} t={c.L('dial')} size={22} col={C.cream} />
+          <Lbl c={c} x={0} y={G.dial.r + 44} t={c.L('dial')} size={24} col={C.cream} />
           <text x={0} y={G.dial.r + 88} textAnchor="middle" fontFamily={C.serif} fontStyle="italic" fontSize={34}
             fill={c.accent === 'dial' ? C.accent : C.cream}>
             {c.L('dial_sub').toLowerCase()}
@@ -608,9 +625,9 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       {/* ---- S9: what's left: the gauge on the reservoir */}
       {sh.gauge > 0.01 ? (
         <g opacity={sh.gauge} data-accent={c.accent === 'gauge' ? '1' : undefined}>
-          <rect x={tank.x - 24} y={tank.y + 70} width={tank.w + 48} height={118} rx={8} fill={alpha(C.base, 0.92)}
+          <rect x={tank.x - 44} y={tank.y + 70} width={tank.w + 88} height={118} rx={8} fill={alpha(C.base, 0.92)}
             stroke={c.accent === 'gauge' ? C.accent : C.cream} strokeWidth={4} />
-          <Lbl c={c} x={tank.x + tank.w / 2} y={tank.y + 106} t={c.L('gauge')} size={20} col={C.cream} />
+          <Lbl c={c} x={tank.x + tank.w / 2} y={tank.y + 106} t={c.L('gauge')} size={24} col={C.cream} />
           <text x={tank.x + tank.w / 2} y={tank.y + 170} textAnchor="middle" fontFamily={C.display} fontSize={58}
             fill={c.accent === 'gauge' ? C.accent : C.cream}>
             {c.L('gauge_value')}
@@ -704,7 +721,7 @@ const Exit: React.FC<{c: DrawCtx; x: number; y: number; id: string; t: string; o
           <path d={`M${x - 40} ${y + 10} L${x - 40 + 80 * thread} ${y + 10}`} stroke={tA ? c.C.accent : c.C.cream} strokeWidth={5} strokeLinecap="round" />
           <circle cx={x - 40} cy={y + 10} r={5} fill={tA ? c.C.accent : c.C.cream} />
           <circle cx={x + 40} cy={y + 10} r={5} fill={tA ? c.C.accent : c.C.cream} opacity={thread} />
-          <Lbl c={c} x={x + 52} y={y + 18} t={c.L('thread')} size={22} anchor="start" col={tA ? c.C.accent : c.C.cream} o={thread} />
+          <Lbl c={c} x={x + 52} y={y + 18} t={c.L('thread')} size={24} anchor="start" col={tA ? c.C.accent : c.C.cream} o={thread} />
         </g>
       ) : null}
       <Lbl c={c} x={x} y={y - 50} t={t} size={25} col={fl > 0.2 ? c.C.accent : ink} />
@@ -764,8 +781,8 @@ const Breakage: React.FC<{c: DrawCtx}> = ({c}) => {
         const o = stay ? interpolate(frame, [start, start + fps], [1, 0.38], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1 - clamp01((t - 0.8) / 0.2);
         return (
           <g key={i} opacity={o}>
-            <circle cx={tx} cy={ty} r={26} fill={c.C.base} stroke={c.C.cream} strokeWidth={3} />
-            <text x={tx} y={ty + 8} textAnchor="middle" fontFamily={c.C.font} fontWeight={700} fontSize={20} fill={c.C.cream}>
+            <circle cx={tx} cy={ty} r={34} fill={c.C.base} stroke={c.C.cream} strokeWidth={3} />
+            <text x={tx} y={ty + 8} textAnchor="middle" fontFamily={c.C.font} fontWeight={700} fontSize={LBL_MIN} fill={c.C.cream}>
               1 MI
             </text>
           </g>

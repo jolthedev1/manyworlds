@@ -13,6 +13,8 @@ import {
   str,
   toneColor,
   useSafeId,
+  CUT_FLOOR,
+  cutFloor,
 } from './common';
 import {ChartHeader} from './Header';
 import {useTransparent} from './sync';
@@ -109,7 +111,7 @@ export const MapPins: React.FC<{props: MapPinsProps; duration: number}> = ({prop
   const arcDur = Math.min(1 * fps, Math.max(12, duration * 0.25));
 
   const zoom = interpolate(frame, [0, Math.max(1, duration)], [1, 1.035]);
-  const gridP = progress(frame, 0, 24, easeInOut);
+  const gridP = cutFloor(progress(frame, 0, 24, easeInOut));
 
   return (
     <AbsoluteFill style={{backgroundColor: transparent ? undefined : palette.background, overflow: 'hidden'}}>
@@ -195,10 +197,12 @@ export const MapPins: React.FC<{props: MapPinsProps; duration: number}> = ({prop
               const t0 = pinStart(i);
               const pop = spring({frame: frame - t0, fps, config: {damping: 12, stiffness: 170, mass: 0.6}});
               const fade = spring({frame: frame - t0 - 4, fps, config: {damping: 200}});
-              if (frame < t0) return null;
               const strong = !anyEmph || pin.emphasis;
               const c = strong ? palette.accent : palette.text;
               const r = strong ? 11 : 8;
+              // the cut floor: every pin is on the cut frame (dimmed); its turn pops it and starts its pulse
+              if (frame < t0)
+                return <circle key={i} cx={x} cy={y} r={r} fill={c} stroke={palette.background} strokeWidth={3} opacity={CUT_FLOOR} />;
               // pulse ring repeats every 1.6 s
               const period = Math.round(1.6 * fps);
               const ph = ((frame - t0) % period) / period;
@@ -216,8 +220,9 @@ export const MapPins: React.FC<{props: MapPinsProps; duration: number}> = ({prop
         <AbsoluteFill>
           {pins.map((pin, i) => {
             const t0 = pinStart(i);
-            if (frame < t0) return null;
-            const fade = spring({frame: frame - t0 - 4, fps, config: {damping: 200}});
+            // the cut floor: the place names are on the cut frame, dimmed, and come up on their pin's turn
+            const fade = frame < t0 ? 1 : spring({frame: frame - t0 - 4, fps, config: {damping: 200}});
+            const shown = frame < t0 ? CUT_FLOOR : cutFloor(fade);
             const strong = !anyEmph || pin.emphasis;
             const side = pin.side ?? (pin.x > 0.72 ? 'left' : 'right');
             const off = 28 * u;
@@ -236,7 +241,7 @@ export const MapPins: React.FC<{props: MapPinsProps; duration: number}> = ({prop
                   left: `${pin.x * 100}%`,
                   top: `${pin.y * 100}%`,
                   transform,
-                  opacity: fade,
+                  opacity: shown,
                   padding: `${8 * u}px ${14 * u}px ${9 * u}px`,
                   borderRadius: 4 * u,
                   background: alpha(palette.background, 0.74),

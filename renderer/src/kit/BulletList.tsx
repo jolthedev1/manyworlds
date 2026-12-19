@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
-import {Backdrop, alpha, str} from './common';
+import {Backdrop, alpha, cutFloor, str} from './common';
 import {ChartHeader} from './Header';
 import {revealFrames, useSync} from './sync';
 import {useTheme} from './theme';
@@ -71,7 +71,8 @@ export const BulletList: React.FC<{props: BulletListProps; duration: number}> = 
                 style={{
                   display: 'flex',
                   alignItems: 'baseline',
-                  opacity: p * dim,
+                  // the cut floor: every item is on the cut frame, dimmed; each comes up as it is reached
+                  opacity: cutFloor(p) * dim,
                   transform: `translateX(${(1 - p) * -36 * u}px)`,
                 }}
               >

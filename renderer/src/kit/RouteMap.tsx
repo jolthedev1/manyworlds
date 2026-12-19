@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, spring, useCurrentFrame} from 'remotion';
 import {Graticule} from './MapPins';
-import {Grain, SourceNote, Vignette, alpha, easeInOut, num, partialPolyline, pathFrom, progress, resolveSrc, str, toneColor, useSafeId} from './common';
+import {CUT_FLOOR, Grain, SourceNote, Vignette, alpha, cutFloor, easeInOut, num, partialPolyline, pathFrom, progress, resolveSrc, str, toneColor, useSafeId} from './common';
 import {ChartHeader} from './Header';
 import {revealFrames, useSync, useTransparent} from './sync';
 import {useTheme} from './theme';
@@ -145,7 +145,14 @@ const PlateRouteMap: React.FC<{props: RouteMapProps; duration: number}> = ({prop
             })}
             {points.map((pt, i) => {
               const t0 = pointStart[i];
-              if (frame < t0) return null;
+              // the cut floor: every place is marked on the cut frame (dimmed); its route reaching it pops it
+              if (frame < t0)
+                return (
+                  <g key={i} opacity={CUT_FLOOR}>
+                    <circle cx={pt.x * W} cy={pt.y * H} r={11} fill={palette.background} stroke={palette.accent} strokeWidth={4} />
+                    <circle cx={pt.x * W} cy={pt.y * H} r={4.5} fill={palette.text} />
+                  </g>
+                );
               const pop = spring({frame: frame - t0, fps, config: {damping: 12, stiffness: 170, mass: 0.6}});
               const x = pt.x * W;
               const y = pt.y * H;
@@ -164,8 +171,10 @@ const PlateRouteMap: React.FC<{props: RouteMapProps; duration: number}> = ({prop
         <AbsoluteFill>
           {points.map((pt, i) => {
             const t0 = pointStart[i] + 4;
-            if (!pt.label || frame < t0) return null;
-            const fade = spring({frame: frame - t0, fps, config: {damping: 200}});
+            if (!pt.label) return null;
+            // the cut floor: the place names are on the cut frame, dimmed, and come up as their routes arrive
+            const fade = frame < t0 ? 1 : spring({frame: frame - t0, fps, config: {damping: 200}});
+            const shown = frame < t0 ? CUT_FLOOR : cutFloor(fade);
             // Put the chip on the side away from this point's routes.
             let dx = 0;
             for (const r of routes) {
@@ -183,7 +192,7 @@ const PlateRouteMap: React.FC<{props: RouteMapProps; duration: number}> = ({prop
                   left: `${pt.x * 100}%`,
                   top: `${pt.y * 100}%`,
                   transform: left ? `translate(calc(-100% - ${off - slide}px), -50%)` : `translate(${off - slide}px, -50%)`,
-                  opacity: fade,
+                  opacity: shown,
                   padding: `${8 * u}px ${16 * u}px ${9 * u}px`,
                   background: alpha(palette.background, 0.86),
                   border: `${1 * u}px solid ${alpha(palette.text, 0.14)}`,

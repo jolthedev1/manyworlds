@@ -1,7 +1,7 @@
 import React from 'react';
 import {arrive, useArrival} from '../../motion/context';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {alpha, easeOut, progress} from '../common';
+import {alpha, cutFloor, easeOut, progress} from '../common';
 import {revealFrames, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {FramedPhoto, Label, Pill, Treatment} from './parts';
@@ -59,16 +59,17 @@ const RosterInner: React.FC<{props: PortraitRosterProps; duration: number}> = ({
       <AbsoluteFill>
         {props.title ? (
           <Label size={24} color={alpha(st.secondary, 0.82)} tracking={0.26}
-            style={{position: 'absolute', left: 0, right: 0, top: (top - 76) * u, textAlign: 'center', opacity: progress(frame, arrive(0, arr), 10, easeOut)}}>
+            style={{position: 'absolute', left: 0, right: 0, top: (top - 76) * u, textAlign: 'center', opacity: cutFloor(progress(frame, arrive(0, arr), 10, easeOut))}}>
             {props.title}
           </Label>
         ) : null}
         {people.map((p, i) => {
+          // the cut floor: every portrait and name is on the cut frame; each pins into place on its reveal
           const pin = progress(frame, at[i], 12, easeOut);
           const dim = p.highlight || !anyHi ? 1 : 1 - 0.3 * settle;
           const x = left + i * (w + 24 + gap);
           return (
-            <div key={i} style={{position: 'absolute', left: x * u, top: top * u, width: (w + 24) * u, opacity: pin * dim,
+            <div key={i} style={{position: 'absolute', left: x * u, top: top * u, width: (w + 24) * u, opacity: cutFloor(pin) * dim,
               transform: `translateY(${(1 - pin) * -30 * u}px) rotate(${(1 - pin) * (i % 2 ? 2 : -2)}deg)`, filter: dim < 1 ? `saturate(${dim})` : undefined}}>
               <FramedPhoto slotName={`person:${i}${p.highlight ? ' highlight' : ''}`} src={p.src} w={w} h={h} mat={12} treatment={props.treatment ?? 'bw'} focus={{x: p.focus_x ?? 50, y: p.focus_y ?? 30}} duration={duration} push={[1.0, 1.03]} />
               <div style={{marginTop: 22 * u, textAlign: 'center'}}>

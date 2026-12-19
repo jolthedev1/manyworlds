@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {landPop} from './BigNumber';
-import {Backdrop, SourceNote, alpha, decimalsOf, formatNumber, num, partialPolyline, pathFrom, progress, str, useEnter, useSafeId} from './common';
+import {Backdrop, SourceNote, alpha, cutFloor, decimalsOf, formatNumber, num, partialPolyline, pathFrom, progress, str, useEnter, useSafeId} from './common';
 import {countEase, countWindow, useSync, useTransparent} from './sync';
 import {useTheme} from './theme';
 
@@ -46,8 +46,9 @@ export const Ticker: React.FC<{props: TickerProps; duration: number}> = ({props,
   const landed = progress(frame, c1 - 2, 10);
   const pop = landPop(frame, c1) + 0.6 * sync.hit();
 
-  const cardIn = useEnter(0);
-  const headIn = useEnter(4);
+  // the cut floor: the card and its head are on the cut frame (the line and the count are the emphasis)
+  const cardIn = cutFloor(useEnter(0));
+  const headIn = cutFloor(useEnter(4));
 
   // Sparkline geometry (card-local units).
   const SW = 1080;

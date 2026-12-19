@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
 import {landPop} from './BigNumber';
-import {alpha, decimalsOf, estWidth, formatNumber, num, progress, str, toneColor} from './common';
+import {alpha, cutFloor, decimalsOf, estWidth, formatNumber, num, progress, str, toneColor} from './common';
 import {countEase, countWindow, useSync} from './sync';
 import {overFootage, useTheme} from './theme';
 
@@ -34,7 +34,8 @@ export const NumberCallout: React.FC<{props: NumberCalloutProps; duration: numbe
 
   const [c0, c1] = countWindow(6, Math.min(1.4 * fps, Math.max(0.6 * fps, duration * 0.4)), sync.frameOf('land'));
   const t = countEase(sync.frameOf('land') !== undefined)(progress(frame, c0, c1 - c0, (x) => x));
-  const enter = spring({frame, fps, config: {damping: 200, stiffness: 110}});
+  // the cut floor: the figure is on the cut frame and counts from there
+  const enter = cutFloor(spring({frame, fps, config: {damping: 200, stiffness: 110}}));
   const ruleP = progress(frame, c1 - 4, 14);
   const labelP = spring({frame: frame - (c1 - 6), fps, config: {damping: 200}});
   const out = interpolate(frame, [duration - 10, duration], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});

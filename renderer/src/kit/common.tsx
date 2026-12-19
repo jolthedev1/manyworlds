@@ -182,6 +182,15 @@ export const Rise: React.FC<{
   );
 };
 
+/** The cut floor. A component's main content (labels, nodes, bars, names) is readable on the cut frame. Only emphasis
+ *  animates in from nothing: rings, highlights, the growing part of a bar, the flow along a pipe. Charts that opened on
+ *  an empty frame (ep01 bar chart, timeline, money pipe, portrait) read as a blank cut on a phone. */
+export const CUT_FLOOR = 0.55;
+/** An entrance progress (0..1) lifted onto the cut floor: CUT_FLOOR on the cut frame, 1 once settled. */
+export const cutFloor = (p: number, floor = CUT_FLOOR): number => floor + (1 - floor) * Math.max(0, Math.min(1, p));
+/** Opacity of a ghost: a final shape (a bar's full length) drawn faintly from the cut while the solid one grows in. */
+export const GHOST_ALPHA = 0.3;
+
 /** Text revealed word by word from behind a mask (editorial title feel). */
 /** Opacity of a quick-revealed word on its first frame. */
 export const WORD_CUT_FLOOR = 0.45;
@@ -252,7 +261,7 @@ export const Kicker: React.FC<{
         letterSpacing: `${0.18 * p}em`,
         textTransform: 'uppercase',
         color: color ?? palette.accent,
-        opacity: p,
+        opacity: cutFloor(p), // the cut floor: a kicker is on the cut frame
         whiteSpace: 'nowrap',
         ...style,
       }}

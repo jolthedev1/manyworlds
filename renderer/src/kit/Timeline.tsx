@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
-import {Backdrop, alpha, easeInOut, easeOut, estLines, estWidth, glueName, progress, str} from './common';
+import {Backdrop, alpha, cutFloor, easeInOut, easeOut, estLines, estWidth, glueName, progress, str} from './common';
 import {ChartHeader, headerBottom} from './Header';
 import {revealFrames, useSync} from './sync';
 import {useTheme} from './theme';
@@ -107,7 +107,7 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
             position: 'absolute',
             left: X0 * u,
             top: (axisY - 2) * u,
-            width: (X1 - X0) * u * progress(frame, 0, 8, easeOut),
+            width: (X1 - X0) * u * cutFloor(progress(frame, 0, 8, easeOut)),
             height: 4 * u,
             background: alpha(palette.text, 0.16),
           }}
@@ -151,7 +151,7 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
               borderRadius: '50%',
               border: `${4 * u}px solid ${alpha(palette.text, 0.28)}`,
               background: palette.background,
-              opacity: progress(frame, i, 6, easeOut),
+              opacity: cutFloor(progress(frame, i, 6, easeOut)),
             }}
           />
         ))}
@@ -160,6 +160,9 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
           const t0 = reachFrame(x);
           const pop = spring({frame: frame - t0, fps, config: {damping: 14, stiffness: 160, mass: 0.6}});
           const fade = spring({frame: frame - t0 - 3, fps, config: {damping: 200}});
+          // the cut floor: every event's date and label are on the cut frame (dimmed); the line reaching it brings it
+          // to full strength (ep01 s67 cut on a bare line and dots)
+          const shown = cutFloor(fade);
           const above = alternate ? i % 2 === 0 : false;
           const isFocus = hl !== undefined && hl !== null ? i === hl : i === latest;
           const nodeColor = isFocus ? palette.accent : palette.text;
@@ -218,7 +221,7 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
             left: bl * u,
             width: labelW * u,
             textAlign: bl > x - labelW / 2 + 0.5 ? 'left' : bl < x - labelW / 2 - 0.5 ? 'right' : 'center',
-            opacity: fade,
+            opacity: shown,
           };
 
           return (
@@ -229,9 +232,10 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
                   position: 'absolute',
                   left: (x - 1.5) * u,
                   width: 3 * u,
-                  top: (above ? axisY - stem * fade : axisY) * u,
-                  height: stem * fade * u,
+                  top: (above ? axisY - stem : axisY) * u,
+                  height: stem * u,
                   background: alpha(palette.text, 0.35),
+                  opacity: shown,
                 }}
               />
               {/* node */}

@@ -19,6 +19,8 @@ import {
   str,
   toneColor,
   useSafeId,
+  GHOST_ALPHA,
+  cutFloor,
 } from './common';
 import {ChartHeader, headerBottom} from './Header';
 import {useTheme} from './theme';
@@ -93,7 +95,9 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
   const yAt = (v: number) => Y1 - ((Y1 - Y0) * (v - yMin)) / (yMax - yMin || 1);
 
   // Timing.
-  const axisIn = progress(frame, 0, 10, easeInOut);
+  // the cut floor: axes, ticks and labels are on the cut frame, and each series' whole line is there as a ghost;
+  // only the solid line drawing along it animates in
+  const axisIn = cutFloor(progress(frame, 0, 10, easeInOut));
   const drawStart = 3;
   const drawDur = Math.min(3.2 * fps, Math.max(20, duration * 0.58));
 
@@ -153,7 +157,7 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
           {/* Gridlines + y labels */}
           {ticks.map((t, i) => {
             const y = yAt(t);
-            const p = progress(frame, i, 10, easeInOut);
+            const p = cutFloor(progress(frame, i, 10, easeInOut));
             return (
               <g key={i} opacity={p}>
                 <line
@@ -231,6 +235,13 @@ export const LineChart: React.FC<{props: LineChartProps; duration: number}> = ({
           })}
 
           {/* Series: area, line, head */}
+          {series.map((s, i) =>
+            ends[i].p >= 1 ? null : (
+              <path key={`ghost${i}`} d={pathFrom(s.points.map((v, k) => [xAt(k), yAt(v)] as [number, number]))} fill="none"
+                stroke={colorFor(i, s.color)} strokeOpacity={GHOST_ALPHA * 1.5} strokeWidth={(i === 0 ? 6 : 4) * g.line}
+                strokeLinejoin="round" strokeLinecap="round" />
+            ),
+          )}
           {series.map((s, i) => {
             const p = ends[i].p;
             if (p <= 0) return null;

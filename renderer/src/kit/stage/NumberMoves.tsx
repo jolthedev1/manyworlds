@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
-import {alpha, decimalsOf, formatNumber, num, str} from '../common';
+import {alpha, cutFloor, decimalsOf, formatNumber, num, str} from '../common';
 import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {Label, Pill, SourceSlug, SubLine, fitSize} from './parts';
@@ -54,7 +54,8 @@ const LedgerInner: React.FC<{props: RunningLedgerProps; duration: number}> = ({p
   const rows = (props.rows ?? []).slice(-5);
   const ni = Math.min(rows.length - 1, Math.max(0, props.new_index ?? rows.length - 1));
   const land = sync.frameOf('land') ?? Math.round(Math.min(duration * 0.3, 0.8 * fps));
-  const pageIn = interpolate(frame, [0, 10], [0, 1], {extrapolateRight: 'clamp'});
+  // the cut floor: the page and the rows already written are on the cut frame; the new row is written on the land
+  const pageIn = cutFloor(interpolate(frame, [0, 10], [0, 1], {extrapolateRight: 'clamp'}));
   const bottom = captionSafe ? 200 : 80;
   const avail = 1080 - 150 - bottom;
   const n = rows.length + (props.total ? 1 : 0);
@@ -258,7 +259,7 @@ const GridInner: React.FC<{props: UnitGridProps; duration: number}> = ({props, d
       <AbsoluteFill>
         <div style={{position: 'absolute', top: 120 * u, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
           {props.kicker ? <Pill text={props.kicker} tone="ink" size={32} /> : null}
-          <div {...slot('figure')} style={{fontFamily: st.display, fontSize: 150 * u, lineHeight: 1, color: st.secondary, opacity: Math.max(0.14, headIn),
+          <div {...slot('figure')} style={{fontFamily: st.display, fontSize: 150 * u, lineHeight: 1, color: st.secondary, opacity: cutFloor(headIn),
             transform: `scale(${frame < land ? 1 : 1.06 - 0.06 * kick})`, marginTop: 10 * u}}>{str(props.headline).toUpperCase()}</div>
         </div>
         <svg width={1920 * u} height={1080 * u} viewBox="0 0 1920 1080" style={{position: 'absolute', left: 0, top: 0}}>
@@ -268,7 +269,8 @@ const GridInner: React.FC<{props: UnitGridProps; duration: number}> = ({props, d
             const lit = i < count;
             const at = land + (lit ? Math.round((i / Math.max(1, count)) * Math.min(18, 0.6 * fps)) : 0);
             const on = lit ? interpolate(frame, [at, at + 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
-            const appear = interpolate(frame, [i * 0.6, i * 0.6 + 8], [0, 1], {extrapolateRight: 'clamp'});
+            // the cut floor: every cell is on the cut frame (and the statement over it); the lit cells filling is the emphasis
+            const appear = cutFloor(interpolate(frame, [i * 0.6, i * 0.6 + 8], [0, 1], {extrapolateRight: 'clamp'}));
             const fill = lit ? alpha(st.accent, on) : 'none';
             const stroke = lit && on > 0.5 ? st.accent : alpha(st.secondary, 0.5);
             return props.icon === 'square' ? (
@@ -279,7 +281,7 @@ const GridInner: React.FC<{props: UnitGridProps; duration: number}> = ({props, d
           })}
         </svg>
         {props.label ? (
-          <div style={{position: 'absolute', bottom: (bottom + 10) * u, width: '100%', textAlign: 'center', opacity: headIn}}>
+          <div style={{position: 'absolute', bottom: (bottom + 10) * u, width: '100%', textAlign: 'center', opacity: cutFloor(headIn)}}>
             <SubLine size={48} color={st.secondary}>{props.label}</SubLine>
           </div>
         ) : null}

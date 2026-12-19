@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
-import {alpha, easeInOut, progress, useEnter, useSafeId} from './common';
+import {alpha, cutFloor, easeInOut, progress, useEnter, useSafeId} from './common';
 import {useTransparent} from './sync';
 import {useTheme} from './theme';
 
@@ -185,7 +185,9 @@ export const useCardEntrance = (tilt: number, delay = 0): {transform: string; op
   const p = spring({frame: frame - delay, fps, config: {damping: 18, stiffness: 70, mass: 1}});
   const y = interpolate(p, [0, 1], [140, 0]) * u;
   const r = interpolate(p, [0, 1], [tilt * 2.6, tilt]);
-  return {transform: `translateY(${y}px) rotate(${r}deg)`, opacity: interpolate(p, [0, 0.25], [0, 1], {extrapolateRight: 'clamp'}), p};
+  // the cut floor: the card is on the cut frame (it rises and settles from there); from opacity 0 the headline,
+  // document and transcript cards cut in on an empty desk for a frame
+  return {transform: `translateY(${y}px) rotate(${r}deg)`, opacity: cutFloor(interpolate(p, [0, 0.25], [0, 1], {extrapolateRight: 'clamp'})), p};
 };
 
 /** A layer that softly darkens the desk around a card when there is no footage behind. */

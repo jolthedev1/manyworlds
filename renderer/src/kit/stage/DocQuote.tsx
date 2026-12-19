@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, useCurrentFrame} from 'remotion';
-import {alpha, easeOut, progress, resolveSrc, str} from '../common';
+import {alpha, cutFloor, easeOut, progress, resolveSrc, str} from '../common';
 import {useWorld} from '../worlds/active';
 import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
@@ -114,10 +114,12 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
   // v2.6 micro-motion: once the sweep has landed, a band of light passes over the highlight every few seconds
   const micro = useMicro();
   const sheen = micro && q >= 1 ? sheenLayer(frame - hlAt - sweepLen, fps) : null;
-  const labelIn = useLand(0, 9);
-  const srcIn = useLand(8, 12);
-  const markIn = progress(frame, arrive(2, arr), 14, easeOut);
-  const thumbIn = progress(frame, arrive(3, arr), 14, easeOut);
+  // the cut floor: the quote's lines, its marks, its source and the page are on the cut frame; they settle from
+  // there, and the highlight's sweep is the emphasis
+  const labelIn = cutFloor(useLand(0, 9));
+  const srcIn = cutFloor(useLand(4, 12));
+  const markIn = cutFloor(progress(frame, arrive(2, arr), 14, easeOut));
+  const thumbIn = cutFloor(progress(frame, arrive(3, arr), 14, easeOut));
   return (
     <StageBackdrop duration={duration} ghost={props.ghost} seed={seedOf(text)} light={{x: thumb ? 40 : 50, y: 44}}>
       <AbsoluteFill>
@@ -133,7 +135,7 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
         ) : null}
         <div {...slot('quote')} style={{position: 'absolute', left: colL * u, top: top * u, width: (colW + 40) * u}}>
           {lines.map((ln, i) => {
-            const li = progress(frame, arrive(i * 3, arr), 10, easeOut);
+            const li = cutFloor(progress(frame, arrive(i * 3, arr), 10, easeOut));
             const a = hs >= 0 ? Math.max(hs, ln.start) : -1;
             const b = hs >= 0 ? Math.min(he, ln.end) : -1;
             const has = hs >= 0 && b > a;
