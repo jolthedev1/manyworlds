@@ -237,10 +237,15 @@ export function pageGeometry(W, H) {
   const mass = new Float64Array(GW * GH);
   const BAL_SKIP = new Set(['chrome', 'caption', 'dressing', 'terrain', 'paper']);
   const balSkip = (el) => BAL_SKIP.has(roleOf(el));
+  // only the paint ON SCREEN weighs: a box partly off the frame adds its mass times the share of it that is in frame.
+  // Was: the whole mass spread over the in-frame part, so a long beam path mostly above the frame (ep02 u062, the
+  // S6 prime cut-in) piled its full weight into the top rows and the picture read 28% top-heavy
   const addMass = (x0, y0, x1, y1, w) => {
+    const full = (x1 - x0) * (y1 - y0);
     x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1);
     const area = (x1 - x0) * (y1 - y0);
     if (!(w > 0) || !(area > 0)) return;
+    if (full > area) w *= area / full;
     for (let j = Math.floor(y0 / CELL); j < Math.min(GH, Math.ceil(y1 / CELL)); j++) {
       const oy = Math.min(y1, (j + 1) * CELL) - Math.max(y0, j * CELL);
       for (let i = Math.floor(x0 / CELL); i < Math.min(GW, Math.ceil(x1 / CELL)); i++) {
@@ -250,6 +255,10 @@ export function pageGeometry(W, H) {
     }
   };
   const TEXT_FILL = 0.45; // share of a glyph's ink box its strokes cover
+  // a line (a stroked path, a rule: at most LINE_PX thick) weighs LINE_WEIGHT of its ink against filled shapes and
+  // words: a beam, a chain or a hairline rule draws the eye less than a block of type or a panel of the same ink
+  const LINE_PX = 8;
+  const LINE_WEIGHT = 0.5;
   // paint weighs by its contrast with the ground (a dark panel on the vault's dark ground is barely there; white type
   // on it is all there): relative luminance of a CSS colour (the first colour of a gradient), undefined if none
   const lumOf = (c) => {
@@ -439,13 +448,65 @@ export function pageGeometry(W, H) {
       backs.push({text: id, on: bi, glyphs: ix.length, chars: chars(ix), first: ix[0], idx: ix, strong});
     }
   });
+  // one point's mass, in its cell, if it is on screen (returns what it added)
+  const addPoint = (x, y, w) => {
+    if (!(w > 0) || x < 0 || y < 0 || x >= W || y >= H) return 0;
+    mass[Math.floor(y / CELL) * GW + Math.floor(x / CELL)] += w;
+    return w;
+  };
+  const FILL_N = 16;      // a shape's fill is sampled at FILL_N x FILL_N points of its box
+  const STROKE_N = 48;    // its stroke at STROKE_N points along its path
+  // an SVG shape's on-screen mass from samples; null when it can't be sampled (no geometry API: weighed by its box)
+  const shapeMass = (e, v, cs) => {
+    if (typeof e.getBBox !== 'function' || typeof e.getScreenCTM !== 'function') return null;
+    let bb; let m;
+    try { bb = e.getBBox(); m = e.getScreenCTM(); } catch (err) { return null; }
+    if (!m || !bb) return null;
+    const at = (x, y) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f];
+    const pts = [];   // collected first: a shape that fails part way is weighed by its box, never twice
+    const fw = v.op * v.fa * contrast(cs.fill);
+    if (fw > 0 && bb.width > 0 && bb.height > 0) {
+      if (typeof e.isPointInFill !== 'function') return null;
+      const cellA = Math.abs(m.a * m.d - m.b * m.c) * (bb.width / FILL_N) * (bb.height / FILL_N);
+      for (let j = 0; j < FILL_N; j++) {
+        for (let i = 0; i < FILL_N; i++) {
+          const x = bb.x + ((i + 0.5) * bb.width) / FILL_N;
+          const y = bb.y + ((j + 0.5) * bb.height) / FILL_N;
+          let inside = false;
+          try { inside = e.isPointInFill(new DOMPoint(x, y)); } catch (err) { return null; }
+          if (inside) {
+            const [sx, sy] = at(x, y);
+            pts.push([sx, sy, fw * cellA]);
+          }
+        }
+      }
+    }
+    if (v.sa > 0 && v.sw > 0) {
+      if (typeof e.getTotalLength !== 'function' || typeof e.getPointAtLength !== 'function') return null;
+      let len;
+      try { len = e.getTotalLength(); } catch (err) { return null; }
+      const each = (v.op * v.sa * contrast(cs.stroke) * v.sw * (v.sw <= LINE_PX ? LINE_WEIGHT : 1) * len * scaleOf(e)) / STROKE_N;
+      for (let i = 0; i < STROKE_N; i++) {
+        let q;
+        try { q = e.getPointAtLength(((i + 0.5) * len) / STROKE_N); } catch (err) { return null; }
+        const [sx, sy] = at(q.x, q.y);
+        pts.push([sx, sy, each]);
+      }
+    }
+    return pts.reduce((t, [x, y, pw]) => t + addPoint(x, y, pw), 0);
+  };
   // the rest of the paint: SVG shapes (a fill by its box, a stroke by its length x width), media, HTML boxes with a
   // background. Text is counted glyph by glyph above.
   for (const e of document.body.querySelectorAll('*')) {
     if (balSkip(e)) continue;
     const v = staticOf(e);
     if (v.kind === 'text' || !(v.a > 0 || v.svgShape)) continue;
-    const b = e.getBoundingClientRect();
+    // a stroked shape's box with its stroke: a straight horizontal or vertical line has a zero-height (or -width)
+    // geometry box, and was skipped as empty (a rule, a track, a beam at rest weighed nothing)
+    const r0 = e.getBoundingClientRect();
+    const pad = v.svgShape && v.sa > 0 ? v.sw / 2 : 0;
+    const b = pad ? {left: r0.left - pad, top: r0.top - pad, right: r0.right + pad, bottom: r0.bottom + pad,
+      width: r0.width + 2 * pad, height: r0.height + 2 * pad} : r0;
     const cw = Math.min(W, b.right) - Math.max(0, b.left);
     const ch = Math.min(H, b.bottom) - Math.max(0, b.top);
     if (cw <= 0 || ch <= 0 || cw * ch > 0.6 * W * H) continue;
@@ -455,20 +516,28 @@ export function pageGeometry(W, H) {
     if (past >= 2 && cw * ch > 0.25 * W * H) continue;
     let w = 0;
     const cs = getComputedStyle(e);
-    if (v.svgShape) {
-      w = v.op * v.fa * contrast(cs.fill) * b.width * b.height;
-      if (v.sa > 0 && v.sw > 0) {
-        let len = 2 * (b.width + b.height);
-        try { if (typeof e.getTotalLength === 'function') len = e.getTotalLength() * scaleOf(e); } catch (err) { /* box perimeter */ }
-        w += v.op * v.sa * contrast(cs.stroke) * v.sw * len;
-      }
-      w = Math.min(w, b.width * b.height * v.op);
-    } else if (v.html) {
-      w = v.a * contrast(alphaOf(cs.backgroundColor) > 0 ? cs.backgroundColor : cs.backgroundImage) * b.width * b.height;
+    const onScreen = b.width * b.height > 0 ? (cw * ch) / (b.width * b.height) : 1;
+    const sampled = v.svgShape ? shapeMass(e, v, cs) : null;
+    if (sampled !== null) {
+      // a shape is weighed where its paint is: its fill sampled inside the shape, its stroke along its path, each
+      // sample counted only on screen. Was: the fill as the bounding box's area and the stroke spread over that box,
+      // so the scale's beam and pans (one path, its box from pan to pan and 140px above the frame) weighed like a
+      // filled slab across the top rows (ep02 u062)
+      w = sampled;
     } else {
-      w = v.a * 0.5 * b.width * b.height;   // a picture: its contrast is unknown
+      if (v.svgShape) {
+        w = v.op * v.fa * contrast(cs.fill) * b.width * b.height;
+        if (v.sa > 0 && v.sw > 0) w += v.op * v.sa * contrast(cs.stroke) * v.sw * 2 * (b.width + b.height) * (v.sw <= LINE_PX ? LINE_WEIGHT : 1);
+        w = Math.min(w, b.width * b.height * v.op);
+      } else if (v.html) {
+        w = v.a * contrast(alphaOf(cs.backgroundColor) > 0 ? cs.backgroundColor : cs.backgroundImage) * b.width * b.height
+          * (Math.min(b.width, b.height) <= LINE_PX ? LINE_WEIGHT : 1);
+      } else {
+        w = v.a * 0.5 * b.width * b.height;   // a picture: its contrast is unknown
+      }
+      addMass(b.left, b.top, b.right, b.bottom, w);
+      w *= onScreen;   // as addMass weighs it
     }
-    addMass(b.left, b.top, b.right, b.bottom, w);
     if (w >= 1) note(e, b.left, b.top, b.right, b.bottom, w);
   }
   const balance = {cell: CELL, w: GW, h: GH, m: [], intent: [...new Set([...document.querySelectorAll('[data-balance]')]
