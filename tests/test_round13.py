@@ -358,3 +358,5 @@ def test_a_scrap_of_a_mark_at_the_frame_edge_is_a_sliver():
     assert not sliver_findings(b, {"balance": {}}, 100, fps=30)
     src = (ROOT / "renderer" / "geometry_qc.mjs").read_text()
     assert "!e.closest('[data-map]') && roleOf(e) !== 'bleed'" in src
+    # drawn marks only: no HTML panel parked past the edge (ep01 u017), no <line> hairline (a map's compass, ep02 u002)
+    assert "past && v.svgShape && ((v.fa > 0 && e.tagName.toLowerCase() !== 'line') || v.sw > 2)" in src

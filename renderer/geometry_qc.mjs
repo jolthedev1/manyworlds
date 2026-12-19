@@ -549,7 +549,7 @@ export function pageGeometry(W, H) {
     // drawn marks only: an HTML box parked past the edge (a photo prop's panel, 7px of the ground's own tone at the
     // right edge of ep01 u017) is layout, not a fragment the eye reads
     // ... and not a hairline (a map's graticule or a compass tick at 1.2px running off the frame: ep02 u002, u040)
-    if (past && v.svgShape && (v.fa > 0 || v.sw > 2) && onScreen < SLIVER_ON && w >= SLIVER_W && cw * ch >= SLIVER_PX && !e.closest('[data-map]') && roleOf(e) !== 'bleed') {
+    if (past && v.svgShape && ((v.fa > 0 && e.tagName.toLowerCase() !== 'line') || v.sw > 2) && onScreen < SLIVER_ON && w >= SLIVER_W && cw * ch >= SLIVER_PX && !e.closest('[data-map]') && roleOf(e) !== 'bleed') {
       slivers.push({name: nameOf(e), box: [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)], on: r1(onScreen * 100) / 100,
         w: Math.round(w)});
     }
