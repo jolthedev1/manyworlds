@@ -533,6 +533,98 @@ def stale_specs(paths: list[Path]) -> list[tuple[str, list[str]]]:
     return out
 
 
+def as_render_plan(plan: dict, fps: int = 30) -> dict:
+    """A planner shotplan (seconds; shots with props and `syncs` at absolute times; captions of [word, t0, t1]) in
+    the render plan's terms the sync audit reads (frames; beats with graphic props and `sync` from the beat's start).
+    A render plan is returned as it is."""
+    if "beats" in plan:
+        return plan
+    beats = []
+    for s in plan.get("shots") or []:
+        f0, f1 = round(float(s["start"]) * fps), round(float(s["end"]) * fps)
+        beats.append({"id": s.get("id", ""), "start_frame": f0, "duration_frames": f1 - f0,
+                      "graphic": {"component": s.get("component"), "props": s.get("props") or {}},
+                      "sync": [{"frame": max(0, round((float(y["t"]) - float(s["start"])) * fps)), "event": y["event"],
+                                "target": y.get("target")} for y in s.get("syncs") or []]})
+    caps = [{"words": [{"text": w[0], "start_frame": round(float(w[1]) * fps)} for w in c.get("words") or []]}
+            for c in plan.get("captions") or []]
+    return {"fps": fps, "beats": beats, "captions": caps}
+
+
+def plan_sync(plan: dict) -> list:
+    """Every spine shot of a render plan (or a planner shotplan: as_render_plan), its events against the narration's
+    words (diagram_layout.sync_rows): the plan's captions give each word's onset; each shot's props and sync give the
+    timing. [SyncRow], frames from each shot's start."""
+    from .schemas import diagram_layout as L
+    plan = as_render_plan(plan)
+    fps = int(plan.get("fps") or 30)
+    words = [(w["text"], int(w["start_frame"])) for c in plan.get("captions") or [] for w in c.get("words") or []]
+    cache: dict[str, DiagramSpec] = {}
+    rows = []
+    for b in plan.get("beats") or []:
+        g = b.get("graphic") or {}
+        if g.get("component") != "spine_diagram":
+            continue
+        props = g.get("props") or {}
+        key = json.dumps(props.get("spec"), sort_keys=True)
+        if key not in cache:
+            cache[key] = L.compile_spec(DiagramSpec.model_validate(props["spec"]))
+        t0, n = int(b["start_frame"]), int(b["duration_frames"])
+        ws = [(t, f - t0) for t, f in words if t0 - 3 * fps <= f < t0 + n]
+        rows += L.sync_rows(cache[key], props, b.get("sync") or [], ws, n, fps, b.get("id", ""))
+    return rows
+
+
+def plan_name_lands(plan: dict) -> int:
+    """Add to each spine shot of a render plan the land syncs that land its parts on their words
+    (diagram_layout.named_lands), in place. Returns how many were added."""
+    from .schemas import diagram_layout as L
+    fps = int(plan.get("fps") or 30)
+    words = [(w["text"], int(w["start_frame"])) for c in plan.get("captions") or [] for w in c.get("words") or []]
+    cache: dict[str, DiagramSpec] = {}
+    added = 0
+    for b in plan.get("beats") or []:
+        g = b.get("graphic") or {}
+        if g.get("component") != "spine_diagram":
+            continue
+        props = g.get("props") or {}
+        key = json.dumps(props.get("spec"), sort_keys=True)
+        if key not in cache:
+            cache[key] = L.compile_spec(DiagramSpec.model_validate(props["spec"]))
+        t0, n = int(b["start_frame"]), int(b["duration_frames"])
+        ws = [(t, f - t0) for t, f in words if t0 - 3 * fps <= f < t0 + n]
+        old = b.get("sync") or []
+        b["sync"] = L.named_lands(cache[key], props, old, ws, n, fps)
+        added += len(b["sync"]) - len(old)
+    return added
+
+
+def sync_report(rows: list, fps: int = 30) -> str:
+    """The audit as text: the gap distribution (start and landing from the word) and every outlier."""
+    import statistics
+    named = [r for r in rows if r.word is not None and r.word >= 0]
+    out = [f"{len(rows)} events in {len({r.shot for r in rows})} spine shots; {len(named)} named in their shot"]
+    for k in ("gap_start", "gap_land"):
+        v = sorted(getattr(r, k) for r in named)
+        if v:
+            q = statistics.quantiles(v, n=10) if len(v) > 1 else v * 9
+            out.append(f"  {k:9s}: median {statistics.median(v):+.2f}s  p10 {q[0]:+.2f}  p90 {q[-1]:+.2f}  "
+                       f"min {v[0]:+.2f}  max {v[-1]:+.2f}")
+    cnt: dict[str, int] = {}
+    for r in rows:
+        cnt[r.verdict] = cnt.get(r.verdict, 0) + 1
+    out.append("  verdicts: " + ", ".join(f"{k} {v}" for k, v in sorted(cnt.items())))
+    for r in rows:
+        if r.verdict in ("ok", "loose"):
+            continue
+        e = r.ev
+        w = f"word \"{r.said}\" @{r.word / fps:+.2f}s" if r.word is not None else "no word"
+        g = f" land {r.gap_land:+.2f}s" if r.gap_land is not None else ""
+        out.append(f"{r.verdict:10s} {r.shot} {e.id:16s} {e.what:14s} start {e.start / fps:5.2f}s land {e.land / fps:5.2f}s "
+                   f"settle {e.settle / fps:5.2f}s  {w}{g}")
+    return "\n".join(out)
+
+
 def _main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="studio.diagrams")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -559,7 +651,21 @@ def _main(argv: list[str]) -> int:
     st = sub.add_parser("stale", help="report saved diagram specs (a run's, a plan's) the current layout rules fail; "
                         "read only")
     st.add_argument("paths", nargs="+")
+    sy = sub.add_parser("sync", help="audit a render plan's spine shots: does the drawing move on its words; read only")
+    sy.add_argument("plan")
+    sy.add_argument("--fix", help="write the plan with the land syncs its spine shots need (named_lands) here, and "
+                    "audit that")
     a = ap.parse_args(argv)
+    if a.cmd == "sync":
+        plan = json.loads(Path(a.plan).read_text())
+        if a.fix:
+            plan = as_render_plan(plan)  # a shotplan is written in the audit's frame terms (not a render plan)
+            n = plan_name_lands(plan)
+            Path(a.fix).write_text(json.dumps(plan, ensure_ascii=False))
+            print(f"{n} land syncs added")
+        rows = plan_sync(plan)
+        print(sync_report(rows, int(plan.get("fps") or 30)))
+        return 1 if any(r.verdict not in ("ok", "loose") for r in rows) else 0
     if a.cmd == "stale":
         found = stale_specs([Path(p) for p in a.paths])
         for where, why in found:

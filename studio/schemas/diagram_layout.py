@@ -1652,7 +1652,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided | adrift | dim_dominates | empty_plate | line_from_off | entry_path
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided | adrift | dim_dominates | empty_plate | line_from_off | entry_path | sync | pacing
     state: str
     a: str = ""
     b: str = ""
@@ -3281,3 +3281,372 @@ def hole_notes(spec) -> list[str]:
                 notes.append(f"{st.name}: {hole:.0%} of the picture is one empty rectangle (max {HOLE_MAX:.0%}); place the "
                              "side parts nearer the drawing, or give that side something to hold")
     return notes
+
+
+# ---------------------------------------------------------------- sync and pacing: the drawing moves on its words
+
+SYNC_LAG_F = 4        # frames: a change timed to a word reads as landed this long after the word's onset (TSX SYNC_LAG)
+SYNC_TOL_S = 0.25     # a named change lands within this of its word ...
+SYNC_LATE_S = 0.4     # ... and is late past this (a part landing 1.5 s after its word makes the film feel off)
+SYNC_EARLY_F = 2      # frames: landing more than this before its word spoils it
+CUT_GRACE_S = 0.5     # unnamed movement plays in the half second after the cut, or is small
+TOGETHER_F = 3        # frames: two changes on different words landing this close land at once
+SHOT_TAIL_S = 0.3     # a state's untimed changes settle this long before the shot ends (TSX SHOT_TAIL) ...
+MIN_STAGGER_S = 0.25  # ... their stagger squeezed to no less than this (TSX MIN_STAGGER)
+FAST_PX, FAST_F = 300.0, 8  # a part travelling further than this (screen px) in fewer frames is too fast to follow
+SMALL_WHATS = ("light", "grey", "strength", "rate", "dir", "width", "lit", "weight")  # changes that move nothing far
+
+SYNC_STOP = {"each", "year", "once", "with", "from", "that", "this", "have", "would", "still", "only", "time", "than",
+             "into", "over", "case", "were", "what", "when", "they", "them", "their", "will", "anyway", "same", "always",
+             "closed", "left", "right", "new"}
+
+
+@dataclass
+class ShotEvent:
+    """One visible change in a spine shot (frames from the shot's start): what moves, when it starts, when it reads as
+    landed (land_frac), when it settles, and the word the planner timed it to (a land or reveal sync), if any."""
+    id: str
+    kind: str
+    what: str             # enter | drop | stamp | draw | exit | light | <keys changed, '+'-joined>
+    start: int
+    land: int
+    settle: int
+    synced: int | None = None   # the sync frame it was timed to (its own land, the state's land, its reveal)
+    travel: float = 0.0         # screen px it moves (a part moved, a pan cut away)
+    first: bool = False         # the first change the state's land plays (the one the state's word names)
+
+
+def land_frac(e, a: dict, b: dict) -> float:
+    """Where in its length a change reads as landed (its ease ~90% of the way; SpineDiagram.tsx landFrac): a drop at
+    its impact, a fade-in or a stamp's slam (easeOut) early, a move or a needle (easeIO) late, a word swap half way."""
+    from .diagram import NUM_KEYS
+    if float(b["show"]) > float(a["show"]):
+        return 1.0 if e.drop else 0.54
+    return 0.78 if any(a[k] != b[k] for k in NUM_KEYS if k != "show") else 0.5
+
+
+def _base_table(spec) -> dict:
+    return {e.id: {"show": 0.0, "x": e.x, "y": e.y, "value": e.value, "weight": e.weight, "grey": 0.0, "fall": 0.0,
+                   "rate": e.rate, "dir": 1.0, "width": e.width, "level": e.level, "scale": e.scale, "rot": 0.0,
+                   "cut_left": 0.0, "cut_right": 0.0, "strength": e.strength, "lit": 0.0, "text": e.text or "",
+                   "sub": e.sub or "", "label": e.label or ""} for e in spec.elements}
+
+
+def shot_events(spec, props: dict, sync: list[dict], dur: int, fps: int = 30) -> list[ShotEvent]:
+    """Every visible change of a spine shot, timed as SpineDiagram.tsx times it: the change from `from_state` (or the
+    opening table of a build) to `state`, with props.hide held back and props.reveal played on the land, each change
+    landing on its word (its own targeted land, else the state's land for the first change, the rest `stagger` after,
+    squeezed to settle SHOT_TAIL_S before the end), and props.light lit on its reveal syncs."""
+    from .diagram import NUM_KEYS, TEXT_KEYS, resolve
+    spec = _compiled(spec)
+    names = spec.state_names()
+    k1 = names.index(props["state"]) if props.get("state") in names else 0
+    build = props.get("from_state") not in names
+    to = resolve(spec, names[k1])
+    if not build:
+        fr = resolve(spec, props["from_state"])
+    elif k1 > 0:
+        fr = resolve(spec, names[k1 - 1])
+        for i in fr:
+            if fr[i]["show"] == 1 and to[i]["show"] == 0:
+                fr[i] = dict(to[i])
+    else:
+        fr = _base_table(spec)
+        for i in fr:
+            if to[i]["show"] == 1 and "at" not in spec.states[k1].set.get(i, {}):
+                fr[i] = dict(to[i])
+    prior = resolve(spec, names[k1 - 1]) if k1 > 0 else None
+    for i in props.get("hide") or []:
+        if i in to:
+            was = dict(prior[i]) if prior else {**to[i], "show": 0.0}
+            fr[i], to[i] = dict(was), dict(was)
+    rev = set(props.get("reveal") or [])
+    before = prior if prior is not None else _base_table(spec)
+    for i in rev:
+        if i in fr:
+            fr[i] = dict(before[i])
+    st = spec.states[k1]
+    by = {e.id: e for e in spec.elements}
+    order = list(st.order) + [e.id for e in spec.elements if e.id not in st.order]
+    keys = NUM_KEYS + TEXT_KEYS
+    changed = {i: [k for k in keys if fr[i][k] != to[i][k]] for i in order if i in to}
+    land_at = next((int(s["frame"]) for s in sync if s.get("event") == "land" and s.get("target") in (None, "")), None)
+    own = {str(s["target"]): int(s["frame"]) for s in sync if s.get("event") == "land" and s.get("target") not in (None, "")}
+
+    def leaving(i):
+        return fr[i]["show"] == 1 and to[i]["show"] == 0
+    clear = 0.0 if build else LEAVE_S if any(i in to and leaving(i) and "at" not in st.set.get(i, {}) for i in order) else 0.0
+    d: dict[str, int] = {}
+    for i in changed:
+        ch, e = st.set.get(i, {}), by[i]
+        d[i] = round((float(ch["dur"]) if "dur" in ch else (LEAVE_S if leaving(i) else 0.5)
+                      if (e.drop and fr[i]["show"] == 0) or leaving(i) else 0.9) * fps)
+
+    def untimed(i):
+        return bool(changed.get(i)) and "at" not in st.set.get(i, {}) and i not in rev and not leaving(i)
+    n_un = sum(1 for i in order if untimed(i))
+    first = next((i for i in order if i in rev and changed.get(i)), None) or next((i for i in order if untimed(i)), None)
+
+    def lead0(i):
+        return round(land_frac(by[i], fr[i], to[i]) * d[i]) if i is not None else 0
+    # a word on the cut leaves no time to clear the stage first: the exits and the new parts cross (salad u044)
+    if land_at is not None and first is not None and first not in rev and land_at + SYNC_LAG_F - lead0(first) < round(clear * fps):
+        clear = 0.0
+
+    def lead(i):
+        return lead0(i) + (0 if i is None or i in rev else round(clear * fps))
+    if build:
+        m0 = 4
+    elif land_at is not None:
+        m0 = max(0, land_at + SYNC_LAG_F - lead(first))
+    else:
+        m0 = max(round(0.45 * fps), 6)
+    tail = dur - round(SHOT_TAIL_S * fps) - m0 - round(clear * fps) - round(0.9 * fps)
+    s0 = min(0.12, st.stagger) if build else st.stagger
+    stagger = s0 if build or n_un < 2 else max(min(s0, MIN_STAGGER_S), min(s0, tail / fps / (n_un - 1)))
+    _, f = camera_of(spec, st)
+    out, n = [], 0
+    for i in order:
+        if i not in changed:
+            continue
+        ch, e = st.set.get(i, {}), by[i]
+        at = 0.0 if i in rev else float(ch["at"]) if "at" in ch else 0.0 if leaving(i) else clear + n * stagger
+        if untimed(i):
+            n += 1
+        if not changed[i]:
+            continue
+        lf = round(land_frac(e, fr[i], to[i]) * d[i])
+        if i in own:
+            s, synced = max(0, own[i] + SYNC_LAG_F - lf), own[i]
+        else:  # settled SHOT_TAIL_S before the cut, not cut off half way (TSX)
+            s = max(0, min(m0 + round(at * fps), dur - round(SHOT_TAIL_S * fps) - d[i]))
+            synced = land_at if i == first and land_at is not None else None
+        a, b = fr[i], to[i]
+        what = (("drop" if e.drop else "stamp" if e.kind == "stamp" else "draw" if e.kind in ("flow", "arrow") else "enter")
+                if b["show"] > a["show"] else "exit" if leaving(i) else "+".join(changed[i]))
+        travel = math.hypot(float(b["x"]) - float(a["x"]), float(b["y"]) - float(a["y"])) * f[2] if b["show"] and a["show"] else 0.0
+        if any(k in changed[i] for k in ("cut_left", "cut_right")):
+            travel = max(travel, 1300.0 * f[2])
+        out.append(ShotEvent(i, e.kind, what, s, s + lf, s + d[i], synced, travel, i == first))
+    rs = {str(s.get("target")): int(s["frame"]) for s in sync if s.get("event") == "reveal"}
+    for j, i in enumerate(props.get("light") or []):
+        if i in to and float(to[i]["show"]) > 0.5 and i in by:
+            r = rs.get(str(j), m0 + round((1.2 + 0.7 * j) * fps))
+            out.append(ShotEvent(i, by[i].kind, "light", r - 2, r + SYNC_LAG_F, r + 4, rs.get(str(j))))
+    return out
+
+
+def _num(tok: str) -> float | None:
+    m = re.fullmatch(r"[~$]*(\d[\d,]*(?:\.\d+)?)([kmb%]?)\+?", tok.lower().strip(".,;:!?\"'()"))
+    if not m:
+        return None
+    v = float(m.group(1).replace(",", ""))
+    return v * {"k": 1e3, "m": 1e6, "b": 1e9}.get(m.group(2), 1.0)
+
+
+def _toks(text: str) -> list[str]:
+    return [t for t in re.split(r"[^\w$~.,%+]+|(?<=[a-z])[.,]|/", text.lower()) if t.strip(".,")]
+
+
+def part_names(spec) -> dict[str, list[tuple[str, ...]]]:
+    """What narration calls each part, as word sequences to find in the words: its label's, text's and sub's content
+    words (a figure by its value: "$250K" is "$250,000"), a verdict's said forms ("UPHELD": "sided with"), and a bare
+    token's glyph ("seat")."""
+    try:
+        from ..planner.inputs import said_aliases
+    except Exception:  # pragma: no cover - the planner is optional here
+        def said_aliases(_t):
+            return set()
+    out = {}
+    for e in spec.elements:
+        words = " ".join(str(getattr(e, k)) for k in ("label", "text", "sub") if getattr(e, k))
+        seqs: set[tuple[str, ...]] = set()
+        for t in _toks(words):
+            t = t.strip(".,")
+            if _num(t) is not None and re.search(r"\d", t):
+                seqs.add((t,))
+            elif len(t) >= 4 and t.isalpha() and t not in SYNC_STOP:
+                seqs.add((t,))
+        for a in said_aliases(words):
+            seqs.add(tuple(a.split()))
+        if not words.strip() and e.kind == "token" and e.glyph:
+            seqs.add((e.glyph,))
+        out[e.id] = seqs
+    for e in spec.elements:  # a title names the group it is `of`; a group's name names its members
+        if e.of and e.of in out:
+            out[e.of] |= out[e.id]
+    for e in spec.elements:
+        g, n = e.parent, 0
+        while g and g in out and n < 6:
+            out[e.id] |= out[g]
+            g, n = spec.element(g).parent if spec.element(g) else None, n + 1
+    return {i: sorted(v) for i, v in out.items()}
+
+
+def _says(word: str, key: str) -> bool:
+    w = word.lower().strip(".,;:!?\"'()—-")
+    if not w:
+        return False
+    nk = _num(key) if re.search(r"\d", key) else None
+    if nk is not None:
+        nw = _num(w)
+        return nw is not None and abs(nw - nk) <= 1e-6 * max(1.0, abs(nk))
+    if w == key:
+        return True
+    return len(w) >= 5 and len(key) >= 5 and w[:5] == key[:5] or w.rstrip("s") == key.rstrip("s") and len(key) >= 4
+
+
+def said_at(words: list[tuple[str, int]], seqs: list[tuple[str, ...]]) -> list[int]:
+    """The frames (word onsets) at which any of `seqs` is said in `words` [(text, onset frame)]."""
+    hits = []
+    spoken = None
+    for q in seqs:
+        for k in range(len(words) - len(q) + 1):
+            if all(_says(words[k + j][0], q[j]) for j in range(len(q))):
+                hits.append(words[k][1])
+        nk = _num(q[0]) if len(q) == 1 and re.search(r"\d", q[0]) else None
+        if nk is not None:  # a figure said in words: "thirty-seven million" is "$37M"
+            if spoken is None:
+                try:
+                    from ..editorial.cut_qc import spoken_numbers
+                    spoken = spoken_numbers([(t, float(f), float(f)) for t, f in words])
+                except Exception:  # pragma: no cover
+                    spoken = []
+            hits += [int(n.start) for n in spoken if abs(n.value - nk) <= 1e-6 * max(1.0, abs(nk))]
+    return sorted(set(hits))
+
+
+@dataclass
+class SyncRow:
+    """A shot event against the word that names it (frames from the shot's start): `word` is None when nothing in the
+    shot (or the 3 s before it) names it; gaps in seconds, from its start and from its landing."""
+    shot: str
+    ev: ShotEvent
+    word: int | None
+    said: str = ""
+    gap_start: float | None = None
+    gap_land: float | None = None
+    verdict: str = "ok"   # ok | loose | early | late | unnamed | wrong_word | together | slow | fast
+
+
+def sync_rows(spec, props: dict, sync: list[dict], words: list[tuple[str, int]], dur: int, fps: int = 30,
+              shot: str = "") -> list[SyncRow]:
+    """Each event of a spine shot against its word: the first time the shot says its part's name (part_names), else
+    the last time the 3 s before it did; a change with no name of its own that the state's land plays first takes
+    the land's word; a light, its reveal's. `words`: [(text, onset frame from the shot's start)]."""
+    spec = _compiled(spec)
+    names = part_names(spec)
+    evs = shot_events(spec, props, sync, dur, fps)
+    rows = []
+    for ev in evs:
+        small = all(k in SMALL_WHATS for k in ev.what.split("+"))
+        r = SyncRow(shot, ev, None)
+        rows.append(r)
+        if ev.what == "exit" or small and ev.what != "light":
+            continue  # the stage clearing at the land, a part greying or tilting: nothing a word names; pacing only
+        hits = said_at(words, names.get(ev.id, []))
+        inside = [h for h in hits if -CUT_GRACE_S * fps <= h < dur]
+        prev = [h for h in hits if -3 * fps <= h < -CUT_GRACE_S * fps]
+        named = inside[0] if inside else prev[-1] if prev else None
+        w = named
+        if ev.synced is not None:
+            w = ev.synced  # the word the planner timed it to
+            if named is not None and (ev.what == "light" or not ev.first) and abs(named - ev.synced) > SYNC_LATE_S * fps:
+                r.verdict = "wrong_word"
+                r.said = f"its name is said at {named / fps:.2f}s, it was timed to {ev.synced / fps:.2f}s"
+        r.word = w
+        if w is None:
+            r.verdict = "unnamed" if ev.start > CUT_GRACE_S * fps else "ok"
+            continue
+        r.said = r.said or next((t for t, fr in sorted(words, key=lambda x: abs(x[1] - w)) if abs(fr - w) <= 3), "")
+        r.gap_start, r.gap_land = (ev.start - w) / fps, (ev.land - w) / fps
+        if r.verdict != "ok":
+            continue
+        on_cut = ev.start <= 2 and ev.land <= CUT_GRACE_S * fps
+        if w < -CUT_GRACE_S * fps:
+            r.verdict = "ok" if ev.start <= CUT_GRACE_S * fps else "late"  # named in the shot before: on the cut, or late
+        elif ev.land < w - SYNC_EARLY_F:
+            r.verdict = "early"
+        elif ev.land > w + SYNC_LATE_S * fps and not on_cut:
+            r.verdict = "late"
+        elif ev.land > w + SYNC_TOL_S * fps and not on_cut:
+            r.verdict = "loose"
+    # two changes on different words landing at once
+    named = [r for r in rows if r.word is not None and r.word >= 0 and r.verdict in ("ok", "loose")]
+    for a in named:
+        for b in named:
+            if a is not b and a.ev.id < b.ev.id and abs(a.ev.land - b.ev.land) <= TOGETHER_F and \
+                    abs(a.word - b.word) >= SYNC_LATE_S * fps:
+                b.verdict = "together"
+    # pacing: a change that runs past its shot, or too fast to follow
+    for r in rows:
+        if r.verdict in ("ok", "loose", "unnamed", "late") and r.ev.settle > dur and r.ev.what != "light":
+            r.verdict = "slow"
+        elif r.ev.travel > FAST_PX and r.ev.settle - r.ev.start < FAST_F:
+            r.verdict = "fast"
+    return rows
+
+
+def sync_issues(spec, props: dict, sync: list[dict], words: list[tuple[str, int]], dur: int, fps: int = 30,
+                shot: str = "") -> list["Issue"]:
+    """`sync` / `pacing`: a spine shot whose drawing does not move on its words (sync_rows): a named change landing
+    before its word (a spoiler) or past SYNC_LATE_S after it, a big change nothing names playing after the cut's
+    first CUT_GRACE_S, two changes on different words landing at once, a light on a word that does not name it; or
+    a change running past its shot, or a part travelling FAST_PX in under FAST_F frames."""
+    errs = []
+    state = props.get("state") or ""
+    for r in sync_rows(spec, props, sync, words, dur, fps, shot):
+        v, ev = r.verdict, r.ev
+        if v in ("ok", "loose"):
+            continue
+        at = f"{shot} {ev.id} ({ev.what})"
+        if v == "early":
+            msg = f"{at}: lands {-r.gap_land:.2f}s before \"{r.said}\" names it; land it on its word (a land sync on it)"
+        elif v == "late":
+            msg = (f"{at}: lands {r.gap_land:+.2f}s after \"{r.said}\"; land it on its word (a land sync on it)"
+                   if r.word is not None and r.word >= -CUT_GRACE_S * fps else
+                   f"{at}: named in the shot before (\"{r.said}\"), it plays {ev.start / fps:.2f}s into this one; play it on the cut")
+        elif v == "unnamed":
+            msg = f"{at}: a change nothing names plays {ev.start / fps:.2f}s into the shot; play it on the cut, or on a word"
+        elif v == "wrong_word":
+            msg = f"{at}: lit on a word that does not name it; {r.said}"
+        elif v == "together":
+            msg = f"{at}: lands with another change named on a different word; land each on its own"
+        elif v == "slow":
+            msg = f"{at}: settles {ev.settle / fps:.2f}s, past its {dur / fps:.2f}s shot"
+        else:
+            msg = f"{at}: travels {ev.travel:.0f}px in {ev.settle - ev.start} frames; too fast to follow"
+        errs.append(Issue("pacing" if v in ("slow", "fast") else "sync", state, ev.id, shot, msg=msg))
+    return errs
+
+
+RIPPLE_F = 3  # frames between the unnamed parts a state's word lands together (one word, read as one change)
+
+
+def named_lands(spec, props: dict, sync: list[dict], words: list[tuple[str, int]], dur: int, fps: int = 30) -> list[dict]:
+    """The land syncs a spine shot needs so its drawing moves on its words (what the planner should pass; sync_rows
+    measures it): each part said in the shot lands on its name; one named in the 3 s before plays on the cut; the
+    big changes nothing names land with the state's word (RIPPLE_F apart), not seconds after it. Returns the shot's
+    sync with those added (frames from the shot's start); a part the planner already timed keeps its own."""
+    spec = _compiled(spec)
+    names = part_names(spec)
+    have = {str(s.get("target")) for s in sync if s.get("event") == "land" and s.get("target") not in (None, "")}
+    state_word = next((int(s["frame"]) for s in sync if s.get("event") == "land" and s.get("target") in (None, "")), None)
+    add, ripple = [], 0
+    for ev in shot_events(spec, props, sync, dur, fps):
+        if ev.id in have or ev.what in ("exit", "light") or all(k in SMALL_WHATS for k in ev.what.split("+")):
+            continue
+        hits = said_at(words, names.get(ev.id, []))
+        inside = [h for h in hits if -CUT_GRACE_S * fps <= h < dur]
+        if inside:
+            w = max(0, inside[0])
+        elif any(-3 * fps <= h < 0 for h in hits):
+            w = 0
+        elif state_word is not None and not ev.first and ev.start > CUT_GRACE_S * fps:
+            w, ripple = state_word + ripple, ripple + RIPPLE_F
+        else:
+            continue
+        if abs(ev.land - (w + SYNC_LAG_F)) > SYNC_EARLY_F:
+            add.append({"frame": w, "event": "land", "target": ev.id})
+            have.add(ev.id)
+    return list(sync) + add

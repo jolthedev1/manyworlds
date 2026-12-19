@@ -287,23 +287,47 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   for (const id of revealed) if (from[id]) from[id] = {...tableOf(spec, k0 - 1)[id]};
   const changed = (id: string) => [...NUM_KEYS, ...TEXT_KEYS].some((k) => from[id][k] !== to[id][k]);
 
-  // timing: the change starts on the `land` sync (a build: when the scene opens); untimed changes play in order
+  // timing: a change timed to a word (the `land` sync: the state's word; a land targeted at an element: its own) LANDS
+  // on it: it reads as landed (landFrac of its length) SYNC_LAG frames after the word's onset, so it starts a little
+  // before (ep02 u054: the prime gauge started on "prime" and settled 0.9 s after it). A build opens on the cut.
+  // Untimed changes play in order, `stagger` apart, squeezed (to MIN_STAGGER) so the last settles SHOT_TAIL before
+  // the shot ends (ep02 u022: eight parts 0.7 s apart ran 4 s past the line). Mirrored by diagram_layout.shot_events.
   const target = spec.states[k1];
   const landAt = sync.frameOf('land');
-  const m0 = build ? arrive(4, arr) : landAt ?? Math.max(Math.round(0.45 * fps), arr + 6);
   const order = [...(target.order ?? []), ...spec.elements.map((e) => e.id).filter((id) => !(target.order ?? []).includes(id))];
-  const stagger = build ? Math.min(0.12, target.stagger ?? 0.6) : target.stagger ?? 0.6;
   const start: Record<string, number> = {};
   const dur: Record<string, number> = {};
+  // untimed exits leave first, at the land, and the untimed changes wait for them: the stage is cleared before the new
+  // parts arrive (salad u044: RECEIPTS came in over the fading "$37M LENT"; mirrored by diagram_layout.timeline)
+  const isLeaving = (id: string) => !!to[id] && from[id].show === 1 && to[id].show === 0;
+  const clear0 = build ? 0 : order.some((id) => isLeaving(id) && typeof (spec.states[k1].set?.[id] ?? {}).at !== 'number') ? LEAVE_S : 0;
+  for (const id of order) {
+    if (!to[id]) continue;
+    const ch = spec.states[k1].set?.[id] ?? {};
+    const e = byId[id];
+    const leaving = isLeaving(id);
+    // an untimed exit is quick (0.45 s): a half-faded figure left over from the last sentence reads as clutter
+    dur[id] = Math.round((typeof ch.dur === 'number' ? ch.dur : (e.drop && from[id].show === 0) || leaving ? (leaving ? LEAVE_S : 0.5) : 0.9) * fps);
+  }
+  const untimed = (id: string) => !!to[id] && changed(id) && typeof (spec.states[k1].set?.[id] ?? {}).at !== 'number' && !revealed.has(id) && !isLeaving(id);
+  const nUntimed = order.filter(untimed).length;
+  // the first change the land plays: a revealed part (at 0), else the first untimed one (after the exits)
+  const firstId = order.find((id) => !!to[id] && revealed.has(id) && changed(id)) ?? order.find(untimed);
+  const leadOf = (id: string | undefined) => (id ? Math.round(landFrac(byId[id], from[id], to[id]) * dur[id]) : 0);
+  // a word on the cut has no time to clear the stage first: the exits and the new parts cross (salad u044: AMEX's
+  // receipt, said on the cut, landed 1.1 s late behind the old state's exits)
+  const clear = landAt !== undefined && !!firstId && !revealed.has(firstId) && landAt + SYNC_LAG - leadOf(firstId) < Math.round(clear0 * fps) ? 0 : clear0;
+  const lead = (id: string | undefined) => leadOf(id) + (id && !revealed.has(id) ? Math.round(clear * fps) : 0);
+  const m0 = build ? arrive(4, arr) : landAt !== undefined ? Math.max(0, landAt + SYNC_LAG - lead(firstId))
+    : Math.max(Math.round(0.45 * fps), arr + 6);
+  const tail = duration - Math.round(SHOT_TAIL * fps) - m0 - Math.round(clear * fps) - Math.round(0.9 * fps);
+  const stagger0 = build ? Math.min(0.12, target.stagger ?? 0.6) : target.stagger ?? 0.6;
+  const stagger = build || nUntimed < 2 ? stagger0 : Math.max(Math.min(stagger0, MIN_STAGGER), Math.min(stagger0, tail / fps / (nUntimed - 1)));
   // '*' sets (e.g. the whole diagram greys) keep their own timing for the keys they name
   const star = spec.states[k1].set?.['*'] ?? {};
   const starStart = m0 + Math.round((typeof star.at === 'number' ? star.at : 0) * fps);
   const starDur = Math.round((typeof star.dur === 'number' ? star.dur : 0.9) * fps);
   let n = 0;
-  // untimed exits leave first, at the land, and the untimed changes wait for them: the stage is cleared before the new
-  // parts arrive (salad u044: RECEIPTS came in over the fading "$37M LENT"; mirrored by diagram_layout.timeline)
-  const isLeaving = (id: string) => !!to[id] && from[id].show === 1 && to[id].show === 0;
-  const clear = build ? 0 : order.some((id) => isLeaving(id) && typeof (spec.states[k1].set?.[id] ?? {}).at !== 'number') ? LEAVE_S : 0;
   for (const id of order) {
     if (!to[id]) continue;
     const ch = spec.states[k1].set?.[id] ?? {};
@@ -312,11 +336,12 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
     // a revealed part plays its change on this shot's land, whatever its `at` in the state (ep02 u094: UPHELD's at 6.0 s
     // put it past the end of the 5 s reveal shot, so the reveal never showed it)
     const at = revealed.has(id) ? 0 : typeof ch.at === 'number' ? ch.at : leaving ? 0 : clear + n * stagger;
-    if (changed(id) && typeof ch.at !== 'number' && !revealed.has(id) && !leaving) n++;
-    start[id] = own ?? m0 + Math.round(at * fps);
-    const e = byId[id];
-    // an untimed exit is quick (0.45 s): a half-faded figure left over from the last sentence reads as clutter
-    dur[id] = Math.round((typeof ch.dur === 'number' ? ch.dur : (e.drop && from[id].show === 0) || leaving ? (leaving ? LEAVE_S : 0.5) : 0.9) * fps);
+    if (untimed(id)) n++;
+    // a part landed on its own word lands on it (as the state's land does)
+    // a change not on a word of its own settles SHOT_TAIL before the cut: one cut off half way snaps to its end on the
+    // next shot (ep02 u067: the latch's `at` 5.8 s in a 2.7 s shot)
+    start[id] = own !== undefined ? Math.max(0, own + SYNC_LAG - Math.round(landFrac(byId[id], from[id], to[id]) * dur[id]))
+      : Math.max(0, Math.min(m0 + Math.round(at * fps), duration - Math.round(SHOT_TAIL * fps) - dur[id]));
   }
   const ownKeys = (id: string) => spec.states[k1].set?.[id] ?? {};
   const startOf = (id: string, key: string) => (key in star && !(key in ownKeys(id)) ? starStart : start[id]);
@@ -992,6 +1017,15 @@ const GAUGE_PLATE = {h: 1.3, pad: 0.9}; // the dial's name plate: height and sid
 const LEAVE_S = 0.45; // s: an untimed exit's length; the untimed changes of its state start once it is done
 const STUB = 0.18; // a line drawn less than this fraction of its length is not shown: a stub reads as a stray dash
 const lineFade = (draw: number) => clamp01((draw - STUB) / 0.3);
+const SYNC_LAG = 4; // frames: a change timed to a word reads as landed this long after the word's onset (diagram_layout.SYNC_LAG_F)
+const SHOT_TAIL = 0.3; // s: a state's untimed changes settle this long before the shot ends (diagram_layout.SHOT_TAIL_S) ...
+const MIN_STAGGER = 0.25; // s: ... their stagger squeezed to no less than this (diagram_layout.MIN_STAGGER_S)
+/** Where in its length a change reads as landed (its ease ~90% of the way; diagram_layout.land_frac): a drop at its
+ *  impact, a fade-in or a stamp's slam (easeOut) early, a move or a needle (easeIO) late, a word swap at its middle. */
+const landFrac = (e: El, a: Record<string, unknown>, b: Record<string, unknown>) => {
+  if (Number(b.show) > Number(a.show)) return e.drop ? 1 : 0.54;
+  return NUM_KEYS.some((k) => k !== 'show' && a[k] !== b[k]) ? 0.78 : 0.5;
+};
 const PULL_MIN = 0.6; // s: a pull-out to a wider state lands no later than this when the change starts on the cut
 const spotKey = (ids: string[], state: string, grow: boolean) =>
   `${grow ? 'spot_' : 'spotn_'}${[...ids].sort().join('+')}_${state.toLowerCase()}`;
