@@ -76,6 +76,12 @@ def test_no_orphaned_last_word_and_names_kept_whole(tmp_path):
         assert ls[0].split()[-1].lower() not in {"a", "an", "the", "of", "in", "on", "to", "at", "with", "than"}, (t, ls)
 
 
+def test_a_coordinated_pair_is_not_cut_after_its_first_word(tmp_path):
+    # was "VALID / AND FORGED RECEIPTS": the lone adjective reads as a fragment
+    got = _split(["VALID AND FORGED RECEIPTS", "BANKS OR BROKERS"], 2, tmp_path)
+    assert got[0][0] != "VALID" and got[1][0] != "BANKS", got
+
+
 def _src(rel: str) -> str:
     return (KIT / rel).read_text()
 

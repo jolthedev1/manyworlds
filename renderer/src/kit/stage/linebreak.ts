@@ -53,6 +53,8 @@ export const splitCost = (lines: string[], widthOf: (s: string) => number): numb
     const tail = l.split(/\s+/).pop() ?? '';
     pen += tailPenalty(tail);
     if (/[,;:]$/.test(tail)) pen -= CLAUSE_BONUS;
+    // "VALID / AND FORGED RECEIPTS": a lone word cut from the "and"/"or" that pairs it reads as a fragment
+    if (!/\s/.test(l) && /^(and|or|nor)\b/i.test(lines[i + 1])) pen += LEAN_PENALTY;
   });
   const last = lines[lines.length - 1];
   if (lines.length > 1 && !/\s/.test(last)) {
