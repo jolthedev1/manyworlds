@@ -353,6 +353,8 @@ export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
 export const SPOT_BLEED_MAX = 900;
 /** 1080p y of the figure's baseline: the top of the caption band, so captions never cross the digits. */
 export const SPOT_BLEED_BASELINE = 860;
+/** 1080p px between the figure and the frame edge it hugs: it fills the width, but no glyph is cut. */
+export const SPOT_BLEED_MARGIN = 60;
 export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -363,16 +365,18 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   const land = useSync().frameOf('land') ?? 14;
   const text = figure(props);
   const k = spring({frame: frame - (land - 6), fps, config: {damping: 11, stiffness: 190}});
-  const drift = interpolate(frame, [0, Math.max(1, duration)], [0, -40]);
   // the figure overruns the frame at ONE SIDE (type as image) but every glyph stays readable. Was: it also ran 22%
   // off the bottom, through the caption band: "$40M" / "$8M" with their feet cut and the caption painted across
-  // the digits. Its baseline now sits on the caption band's top edge (SPOT_BLEED_BASELINE).
-  const size = Math.min(SPOT_BLEED_MAX, fitSize(text, st.display, 1980, SPOT_BLEED_MAX));
+  // the digits. Its baseline now sits on the caption band's top edge (SPOT_BLEED_BASELINE). And it was fitted
+  // to 1980px and hung 5% past one edge, drifting further out: the "$" of "$40M" / "$8M" was cut by the left edge
+  // (x=-86). It now fills the frame between SPOT_BLEED_MARGIN gutters and drifts inward, away from its edge.
+  const size = Math.min(SPOT_BLEED_MAX, fitSize(text, st.display, 1920 - 2 * SPOT_BLEED_MARGIN - 40, SPOT_BLEED_MAX));
   const right = hash01(s) > 0.5;
+  const drift = interpolate(frame, [0, Math.max(1, duration)], [0, right ? -30 : 30]);
   const shadow = mix(p.ground, '#000000', 0.38);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <div style={{position: 'absolute', [right ? 'right' : 'left']: -0.05 * size * u, top: (SPOT_BLEED_BASELINE - 0.98 * size) * u, whiteSpace: 'nowrap', fontFamily: st.display,
+      <div style={{position: 'absolute', [right ? 'right' : 'left']: SPOT_BLEED_MARGIN * u, top: (SPOT_BLEED_BASELINE - 0.98 * size) * u, whiteSpace: 'nowrap', fontFamily: st.display,
         fontSize: size * u, lineHeight: 1.2, color: p.ink, letterSpacing: '-0.03em',
         textShadow: `${0.018 * size * u}px ${0.018 * size * u}px 0 ${shadow}`,
         transform: `translate(${drift * u}px, ${(1 - k) * 120 * u}px)`, opacity: 0.45 + 0.55 * Math.min(1, Math.max(0, k))}}>{text}</div>

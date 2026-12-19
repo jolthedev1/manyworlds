@@ -114,6 +114,10 @@ const LedgerInner: React.FC<{props: RunningLedgerProps; duration: number}> = ({p
 
 export type ScaleItem = Fig & {label: string; magnitude?: number};
 const magOf = (i: ScaleItem) => Math.abs(num(i.magnitude ?? i.value));
+/** The squares (and the figures said at the cut) are on the cut frame at this opacity: was an empty field for the
+ *  first 4-8 frames (salad_back u098, u154 near-empty on the cut). */
+export const SCALE_CUT_FLOOR = 0.45;
+
 export type ScaleChartProps = {title?: string; kicker?: string; items: ScaleItem[]; source?: string; tone?: StageTone};
 
 export const ScaleChart: React.FC<{props: ScaleChartProps; duration: number}> = ({props, duration}) => (
@@ -147,7 +151,7 @@ const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props
             const small = k > 0;
             const col = small ? st.accent : st.secondary;
             return (
-              <g key={k} opacity={Math.min(1, p * 1.6)} {...(small ? slot('figure') : {})}>
+              <g key={k} opacity={SCALE_CUT_FLOOR + (1 - SCALE_CUT_FLOOR) * Math.min(1, p * 1.6)} {...(small ? slot('figure') : {})}>
                 <rect x={x0} y={y1 - s} width={s} height={s} fill={small ? alpha(st.accent, 0.9) : alpha(st.secondary, 0.08)}
                   stroke={col} strokeWidth={small ? 0 : 4} />
                 {small && s < 90 ? (
@@ -161,12 +165,14 @@ const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props
           const idx = order.indexOf(it);
           const rf = sync.frameOf('reveal', idx) ?? Math.round((0.3 + 0.9 * k) * fps);
           const p = interpolate(frame, [rf, rf + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+          // a figure said at the cut is on the cut (faint until its word); one said later waits off screen
+          const floor = rf <= 12 ? SCALE_CUT_FLOOR : 0;
           const small = k > 0;
           const top = small ? y1 - 120 * k - 110 : 120 + 30;
           const left = small ? x0 + side + 110 : x0 + 40;
           const size = fitSize(fmt(it), st.display, small ? 700 : side - 80, small ? 120 : 150, 400, 64);
           return (
-            <div key={k} style={{position: 'absolute', left: left * u, top: top * u, opacity: p, transform: `translateY(${(1 - p) * 14 * u}px)`}}>
+            <div key={k} style={{position: 'absolute', left: left * u, top: top * u, opacity: floor + (1 - floor) * p, transform: `translateY(${(1 - p) * 14 * u}px)`}}>
               <div style={{fontFamily: st.display, fontSize: size * u, color: small ? st.accent : st.secondary, lineHeight: 1}}>{fmt(it)}</div>
               <SubLine size={40} color={st.secondary} style={{maxWidth: (small ? 760 : side - 80) * u}}>{it.label}</SubLine>
             </div>

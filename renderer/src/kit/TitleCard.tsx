@@ -70,7 +70,8 @@ export const TitleCard: React.FC<{props: TitleCardProps; duration: number}> = ({
             textWrap: 'balance',
           }}
         >
-          <WordReveal text={title} delay={8} stagger={3} />
+          {/* the title is on the cut frame (faint) and settles by word: the end card's cut was an empty field */}
+          <WordReveal text={title} delay={0} stagger={2} quick />
         </div>
         {props.subtitle ? (
           <Rise delay={22} style={{marginTop: 40 * u}}>

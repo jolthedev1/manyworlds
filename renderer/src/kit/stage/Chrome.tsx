@@ -24,6 +24,17 @@ export const chapterAt = <C extends {start_frame: number}>(chapters: C[], frame:
   return cur;
 };
 
+/** Ids of the film's end: the last beat, and when that is an outro title card, the closing beat before it. */
+export const endRun = (beats: RenderBeat[]): Set<string> => {
+  const sorted = [...beats].sort((x, y) => x.start_frame - y.start_frame);
+  const out = new Set<string>();
+  if (sorted.length < 2) return out;
+  const last = sorted[sorted.length - 1];
+  out.add(last.id);
+  if (last.graphic?.component === 'title_card') out.add(sorted[sorted.length - 2].id);
+  return out;
+};
+
 const STAGE_SCENES = new Set(['hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate', 'money_pipe', 'spine_diagram', 'running_ledger', 'scale_chart', 'unit_grid', 'macro_insert']);
 
 export const StageChrome: React.FC<{beats: RenderBeat[]}> = ({beats}) => {
@@ -35,7 +46,10 @@ export const StageChrome: React.FC<{beats: RenderBeat[]}> = ({beats}) => {
   const graphic = beat?.kind === 'graphic' && !beat.backdrop?.src ? beat.graphic?.component ?? '' : '';
   const onStage = Boolean(graphic) && (STAGE_SCENES.has(graphic) || st.charts);
   const ch = chapterAt(st.chapters, frame);
-  const showTag = ch && (st.chapterTag === 'always' || (st.chapterTag === 'stage' && onStage));
+  // the chapter tag does not follow the story onto its end: the outro card (a trailing title_card) and the closing
+  // card before it ("A FRIDAY IN BAYONNE", salad_back u155) carry no chapter tag
+  const endCard = Boolean(beat && endRun(beats).has(beat.id));
+  const showTag = ch && !endCard && (st.chapterTag === 'always' || (st.chapterTag === 'stage' && onStage));
   const props = (beat?.graphic?.props ?? {}) as Record<string, unknown>;
   // Was: a world's colour field never reached the tag, so on the Spotlight's amber field (salad-oil film, 30 cards)
   // the orange number block sat orange-on-orange. A ground that close to the accent takes the accent-field tag.

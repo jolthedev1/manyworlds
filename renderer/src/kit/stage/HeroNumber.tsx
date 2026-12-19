@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
 import {alpha, decimalsOf, formatNumber, num, str} from '../common';
-import {countEase, countWindow, useSync} from '../sync';
+import {countWindow, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {Label, Pill, SourceSlug, SubLine, fitSize, measure, useLand} from './parts';
 import {breakInto} from './linebreak';
@@ -26,8 +26,42 @@ export type HeroNumberProps = {
   source?: string;
 };
 
-/** Share of the frame width the figure fills (the rule is 45-60%). */
+/** Share of the frame width the figure fills (the rule is 45-60%). maxFigure caps a long figure; a short one
+ *  ("$4") is not capped there but by the height the card has (heroFigureMax). */
 export const HERO_FILL = {figure: 0.52, word: 0.62, wordTwoLine: 0.66, maxFigure: 400, maxWord: 190};
+
+/** The tallest a figure can be set (1080p px) between the top safe edge and the caption band, with its pill and
+ *  sub-line: was a flat 400 cap, so "$4" (salad_back u024) stood no bigger than "$60M" on a half-empty card. */
+export const heroFigureMax = (o: {pill: boolean; sub: boolean; captionSafe: boolean}): number => {
+  const bottom = o.captionSafe ? 220 : 60;
+  const room = 1080 - bottom - 2 * 64 - (o.pill ? 46 : 0) - (o.sub ? 64 : 0);
+  return Math.floor(room / (1 + (o.pill ? 0.16 : 0) + (o.sub ? 0.12 : 0)));
+};
+
+/** A roll needs room before the spoken figure: a count squeezed into the first frames (land 3 in the salad-oil
+ *  film) showed false figures on the cut ($73M for $82M, $53M for $60M, $67M for $100M). Under this many frames
+ *  the card pops the true figure instead. */
+export const ROLL_MIN_FRAMES = 15;
+/** The figure is on the cut frame at this opacity (SpotType's floor): a hero card's cut is never an empty field. */
+export const HERO_CUT_FLOOR = 0.45;
+
+/** A rolling figure as a counter's wheels, never as a passing value: every digit of the TRUE figure has its
+ *  wheel; an unlocked wheel spins under a vertical motion blur heavy enough that no digit reads; the wheels lock on
+ *  their true digits left to right, the last on `b` (the spoken figure). The prefix, suffix and separators are
+ *  sharp throughout and the width never changes. Was: a value counted 0 -> v, so every frame before the land
+ *  showed a false figure ($73M for $82M). Exported for the test: one entry per character of `text`. */
+export const ROLL_BLUR = 0.24;      // vertical blur, as a share of the type size, on a spinning wheel
+export const ROLL_LOCK_STEP = 4;    // frames between one wheel locking and the next
+export const rollWheels = (text: string, frame: number, b: number): Array<{ch: string; spinning: boolean}> => {
+  const digits = [...text].map((c, i) => (/[0-9]/.test(c) ? i : -1)).filter((i) => i >= 0);
+  return [...text].map((c, i) => {
+    const k = digits.indexOf(i);
+    if (k < 0) return {ch: c, spinning: false};
+    const lock = b - (digits.length - 1 - k) * ROLL_LOCK_STEP;
+    if (frame >= lock) return {ch: c, spinning: false};
+    return {ch: String((Number(c) + 3 + Math.floor(frame * 1.7) + k * 7) % 10), spinning: true};
+  });
+};
 
 /** A word card's lines: one line for one word or a short pair, else the two-line split whose widest line is
  *  narrowest ("DEANGELIS / INDICTED": one line of two long words stood small on an empty page), marked up when a
@@ -67,22 +101,18 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   // v2.6: a figure carried in from the previous scene lands where the flight ends (it is already said)
   const carried = useCarryArrival('figure');
   const land = carried ?? sync.frameOf('land') ?? Math.round(Math.min(duration * 0.3, 0.75 * fps));
-  const pop = (props.count ?? 'pop') === 'pop' || isWord || carried !== undefined;
+  const pop = (props.count ?? 'pop') === 'pop' || isWord || carried !== undefined || land < ROLL_MIN_FRAMES;
 
-  // the figure
-  let shown = finalText;
-  if (!pop) {
-    const [a, b] = countWindow(2, Math.round(0.9 * fps), land);
-    const t = interpolate(frame, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: countEase(sync.frameOf('land') !== undefined)});
-    const from = num(props.from, 0);
-    shown = formatNumber(from + (value - from) * t, decimals, prefix, suffix);
-  }
-  // pop: until the word lands the TRUE figure waits faintly in place (never an empty field, never a false
-  // number), then hits full strength on the land frame
-  const wait = interpolate(frame, [arrive(0, arr), arrive(0, arr) + 5], [0, 0.16], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // the figure. roll: the digits tumble blurred (no passing value reads as a figure) and land sharp on the true one
+  const wheels = pop ? null : rollWheels(finalText, frame, countWindow(2, Math.round(0.9 * fps), land)[1]);
+  const rolling = !!wheels && wheels.some((w) => w.spinning);
+  // pop: until the word lands the TRUE figure waits in place (never an empty field, never a false number), then
+  // hits full strength on the land frame. Was: it faded up from 0 from frame 0 (and a roll from 0 over 4 frames), so
+  // every hero card's cut frame was an empty field (salad_back u024, u134, u151). It is on the cut at HERO_CUT_FLOOR.
+  const wait = HERO_CUT_FLOOR;
   const appear = pop
     ? Math.max(wait, interpolate(frame, [land - 3, land], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}))
-    : interpolate(frame, [0, 4], [0, 1], {extrapolateRight: 'clamp'});
+    : interpolate(frame, [arrive(0, arr), arrive(0, arr) + 4], [HERO_CUT_FLOOR, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const kick = spring({frame: frame - (pop ? land - 3 : land), fps, config: {damping: 11, stiffness: 190, mass: 0.7}});
   let scale = pop ? (frame < land - 3 ? 1 : 1.16 - 0.16 * kick) : frame >= land ? 1 + 0.05 * Math.max(0, 1 - (frame - land) / 8) : 1;
   let flash = Math.max(0, 1 - Math.abs(frame - land) / 9) * (frame >= land - 1 ? 1 : 0);
@@ -97,10 +127,12 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   // a phrase of 3+ words sets on two balanced lines: one nowrap line of "VALID AND FORGED RECEIPTS" stood ~75px
   // tall on a near-empty stage (QC: graphic_fill, empty_graphic); two lines double it
   const lines = isWord ? balanceLines(finalText, st.display) : [finalText];
-  const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1920 * (lines.length > 1 ? HERO_FILL.wordTwoLine : fill), isWord ? HERO_FILL.maxWord : HERO_FILL.maxFigure, 400)));
+  // a short figure is not capped at maxFigure: it fills the card up to the height it has
+  const figMax = Math.max(HERO_FILL.maxFigure, heroFigureMax({pill: !!props.pill, sub: !!props.sub, captionSafe: !!captionSafe}));
+  const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1920 * (lines.length > 1 ? HERO_FILL.wordTwoLine : fill), isWord ? HERO_FILL.maxWord : figMax, 400)));
   const figW = Math.max(...lines.map((l) => measure(l, st.display, size, 400)));
 
-  const pillIn = useLand(0, 10);
+  const pillIn = Math.max(HERO_CUT_FLOOR, useLand(0, 10));
   const subIn = useLand(pop ? land + 3 : Math.max(4, land - 6), 14);
   const barIn = useLand(land + 6, 22);
   const sizeSub = Math.min(60, Math.max(40, size * 0.24));
@@ -130,7 +162,18 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
               fontVariantNumeric: 'tabular-nums',
             }}
           >
-            {lines.length > 1 && shown === finalText ? lines.map((l, i) => <div key={i}>{l}</div>) : shown}
+            {lines.length > 1 ? lines.map((l, i) => <div key={i}>{l}</div>) : !rolling || !wheels ? finalText : (
+              <>
+                {wheels.map((w, i) => (w.spinning
+                  ? <span key={i} style={{filter: 'url(#herorollblur)', opacity: 0.8}}>{w.ch}</span>
+                  : <span key={i}>{w.ch}</span>))}
+                <svg width={0} height={0} style={{position: 'absolute'}}>
+                  <filter id="herorollblur" x="-10%" y="-60%" width="120%" height="220%">
+                    <feGaussianBlur stdDeviation={`${0.8 * u} ${ROLL_BLUR * size * u}`} />
+                  </filter>
+                </svg>
+              </>
+            )}
           </div>
           {props.sub ? (
             <SubLine slotName="sub" size={sizeSub} color={st.secondary} style={{marginTop: size * 0.12 * u, opacity: subIn, transform: `translateY(${(1 - subIn) * 16 * u}px)`, maxWidth: 1400 * u, textAlign: 'center'}}>

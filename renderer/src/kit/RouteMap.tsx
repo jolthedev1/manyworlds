@@ -5,7 +5,7 @@ import {Grain, SourceNote, Vignette, alpha, easeInOut, num, partialPolyline, pat
 import {ChartHeader} from './Header';
 import {revealFrames, useSync, useTransparent} from './sync';
 import {useTheme} from './theme';
-import {GeoRouteMap, GeoRouteMapProps} from './GeoRouteMap';
+import {GeoRouteMap, GeoRouteMapProps, MAP_CUT_FLOOR} from './GeoRouteMap';
 
 export type RoutePoint = {x: number; y: number; label?: string};
 export type Route = {from: number; to: number; tone?: string; dashed?: boolean};
@@ -86,7 +86,7 @@ const PlateRouteMap: React.FC<{props: RouteMapProps; duration: number}> = ({prop
   });
 
   const zoom = interpolate(frame, [0, Math.max(1, duration)], [1, 1.06]);
-  const mapIn = progress(frame, 0, 20, easeInOut);
+  const mapIn = MAP_CUT_FLOOR + (1 - MAP_CUT_FLOOR) * progress(frame, 0, 20, easeInOut);
 
   return (
     <AbsoluteFill style={{backgroundColor: transparent ? undefined : palette.background, overflow: 'hidden'}}>

@@ -274,6 +274,9 @@ export const ChapterTag: React.FC<{number?: number | string | null; label: strin
   const st = useStage();
   const {u} = useTheme();
   const n = number === undefined || number === null || number === '' ? null : String(number).padStart(2, '0');
+  // an empty label draws no empty box (and no label and no number draws nothing)
+  const text = String(label ?? '').trim();
+  if (!n && !text) return null;
   return (
     <div
       style={{
@@ -297,10 +300,12 @@ export const ChapterTag: React.FC<{number?: number | string | null; label: strin
           {n}
         </div>
       ) : null}
-      <div style={{background: alpha(tone === 'accent' ? st.base : '#000000', tone === 'accent' ? 0.3 : 0.42), color: st.secondary,
-        padding: `${7 * u}px ${12 * u}px ${7 * u}px ${12 * u}px`, border: `${1 * u}px solid ${alpha(st.secondary, 0.14)}`}}>
-        {label}
-      </div>
+      {text ? (
+        <div style={{background: alpha(tone === 'accent' ? st.base : '#000000', tone === 'accent' ? 0.3 : 0.42), color: st.secondary,
+          padding: `${7 * u}px ${12 * u}px ${7 * u}px ${12 * u}px`, border: `${1 * u}px solid ${alpha(st.secondary, 0.14)}`}}>
+          {text}
+        </div>
+      ) : null}
     </div>
   );
 };

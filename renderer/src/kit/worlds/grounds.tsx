@@ -42,13 +42,53 @@ export const PaperClip: React.FC<{x: number; y: number; rot: number; scale?: num
   );
 };
 
-/** A rubber stamp impression: double ring, text on the ring, a word in the middle, patchy ink. */
+/** Geometry of a rubber stamp in its 200-unit box: the band the word sits in, the word's fitted length (inside the
+ * outer ring at the band's edges), and the angle the ring arcs keep clear of the band. Exported for the test. */
+export const stampLayout = (word: string) => {
+  const long = word.length > 6;
+  const band: [number, number] = long ? [84, 116] : [80, 120];
+  const half = band[1] - 100;
+  const chord = 2 * Math.sqrt(Math.max(0, 88 * 88 - half * half)) - 8;
+  const wordLen = Math.min(chord, word.length * (long ? 19 : 23));
+  const clear = (Math.asin(Math.min(1, (half + 14) / 74)) * 180) / Math.PI;
+  return {band, wordLen, clear, wordSize: long ? 26 : 32};
+};
+
+/** The ring legend split over the two arcs, the band word dropped from it (the band already says it):
+ * "LINE ITEM · RECEIVED · FROM THE RECORD · " on a RECEIVED stamp -> ["LINE ITEM", "FROM THE RECORD"]. */
+export const ringHalves = (ring: string, word: string): [string, string] => {
+  const parts = ring.split('·').map((x) => x.trim()).filter((x) => x && x.toUpperCase() !== word.trim().toUpperCase());
+  if (parts.length === 0) return [word, word];
+  if (parts.length === 1) return [parts[0], parts[0]];
+  const k = Math.ceil(parts.length / 2);
+  return [parts.slice(0, k).join(' · '), parts.slice(k).join(' · ')];
+};
+
+const stampArc = (r: number, a0: number, a1: number, sweep: 0 | 1) => {
+  const pt = (a: number) => [100 + r * Math.cos((a * Math.PI) / 180), 100 + r * Math.sin((a * Math.PI) / 180)];
+  const [x0, y0] = pt(a0);
+  const [x1, y1] = pt(a1);
+  return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+};
+
+/** A rubber stamp impression: double ring, the legend on two arcs (over the top, under the bottom), the word in a
+ *  band across the middle, patchy ink. Was: the legend ran a full circle THROUGH the band and the inner circle crossed
+ *  the word, so on the desk's RECEIVED stamp "LINE ITEM" sat under the band and the D ran into the ring (salad_back
+ *  u113). The band is now knocked out of the inner circle and the arcs stop short of it (MacroInsert's InkStamp). */
 export const Stamp: React.FC<{x: number; y: number; rot: number; color: string; word: string; ring: string; size?: number; opacity?: number}> = ({
   x, y, rot, color, word, ring, size = 230, opacity = 0.78,
 }) => {
   const {u} = useTheme();
   const st = useStage();
   const id = `stamp${Math.round(x)}${Math.round(y)}`;
+  const g = stampLayout(word);
+  const [b0, b1] = g.band;
+  const [topText, bottomText] = ringHalves(ring, word);
+  const top = stampArc(72, 180 + g.clear, 360 - g.clear, 1);
+  const bottom = stampArc(84, 180 - g.clear, g.clear, 0);
+  const arcLen = (r: number) => ((180 - 2 * g.clear) * Math.PI * r) / 180;
+  // the legend is fitted to its arc: squeezed when long, never stretched past its natural tracking
+  const fit = (t: string, r: number) => Math.min(arcLen(r) * 0.92, t.length * 11.5);
   return (
     <svg width={size * u} height={size * u} viewBox="0 0 200 200"
       style={{position: 'absolute', left: x * u, top: y * u, transform: `rotate(${rot}deg)`, opacity, mixBlendMode: 'multiply', overflow: 'visible'}}>
@@ -60,19 +100,26 @@ export const Stamp: React.FC<{x: number; y: number; rot: number; color: string; 
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed={7} result="w" />
           <feDisplacementMap in="ink" in2="w" scale="3" />
         </filter>
-        <path id={`${id}p`} d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
+        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+          <rect x="0" y="0" width="200" height="200" fill="white" />
+          <rect x="0" y={b0 - 2} width="200" height={b1 - b0 + 4} fill="black" />
+        </mask>
+        <path id={`${id}t`} d={top} />
+        <path id={`${id}b`} d={bottom} />
       </defs>
       <g filter={`url(#${id}f)`} fill="none" stroke={color}>
         <circle cx="100" cy="100" r="93" strokeWidth="6" />
-        <circle cx="100" cy="100" r="60" strokeWidth="2.5" />
-        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize="17" letterSpacing="4.2">
-          <textPath href={`#${id}p`} textLength={452} lengthAdjust="spacingAndGlyphs">{ring}</textPath>
+        <circle cx="100" cy="100" r="58" strokeWidth="2.5" mask={`url(#${id}m)`} />
+        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize="14" letterSpacing="2.5">
+          <textPath href={`#${id}t`} startOffset="50%" textAnchor="middle" textLength={fit(topText, 72)} lengthAdjust="spacingAndGlyphs">{topText}</textPath>
         </text>
-        {/* the word sits in a band across the ring, fitted to it (a long word is squeezed, never spilt over the ring) */}
-        <line x1="12" x2="188" y1={word.length > 6 ? 84 : 80} y2={word.length > 6 ? 84 : 80} strokeWidth="3" />
-        <line x1="12" x2="188" y1={word.length > 6 ? 116 : 120} y2={word.length > 6 ? 116 : 120} strokeWidth="3" />
-        <text x="100" y={word.length > 6 ? 109 : 111} textAnchor="middle" fill={color} stroke="none" fontFamily={st.display} fontSize={word.length > 6 ? 26 : 32} letterSpacing="1"
-          textLength={Math.min(168, word.length * (word.length > 6 ? 19 : 23))} lengthAdjust="spacingAndGlyphs">
+        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize="14" letterSpacing="2.5">
+          <textPath href={`#${id}b`} startOffset="50%" textAnchor="middle" textLength={fit(bottomText, 84)} lengthAdjust="spacingAndGlyphs">{bottomText}</textPath>
+        </text>
+        <line x1="12" x2="188" y1={b0} y2={b0} strokeWidth="3" />
+        <line x1="12" x2="188" y1={b1} y2={b1} strokeWidth="3" />
+        <text x="100" y={(b0 + b1) / 2 + g.wordSize * 0.36} textAnchor="middle" fill={color} stroke="none" fontFamily={st.display} fontSize={g.wordSize}
+          letterSpacing="1" textLength={g.wordLen} lengthAdjust="spacingAndGlyphs">
           {word}
         </text>
       </g>

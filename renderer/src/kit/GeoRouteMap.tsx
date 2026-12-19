@@ -34,6 +34,10 @@ import {
 import {revealFrames, useSync, useTransparent} from './sync';
 import {luma, useTheme} from './theme';
 
+/** The map is drawn on the cut frame at this opacity and settles to full: a map faded up from 0 left the cut an
+ *  empty sheet (salad_back u015). */
+export const MAP_CUT_FLOOR = 0.45;
+
 // ---------------------------------------------------------------- props
 
 export type GeoView = string | {bbox?: [number, number, number, number]; center?: [number, number]; zoom?: number};
@@ -478,7 +482,8 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
   const coastW = 1.15 * u * L;
   const routeW = 2.6 * u * L;
 
-  const mapIn = interpolate(frame, [0, 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // the map is on the cut frame (was faded up from 0: the cut showed an empty sheet, salad_back u015)
+  const mapIn = interpolate(frame, [0, 14], [MAP_CUT_FLOOR, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const tintAt = sync.frameOf('highlight') ?? 8;
   const tintIn = interpolate(frame, [tintAt, tintAt + 16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: drawEase});
 

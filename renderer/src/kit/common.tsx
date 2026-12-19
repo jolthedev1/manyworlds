@@ -178,6 +178,9 @@ export const Rise: React.FC<{
 };
 
 /** Text revealed word by word from behind a mask (editorial title feel). */
+/** Opacity of a quick-revealed word on its first frame. */
+export const WORD_CUT_FLOOR = 0.45;
+
 export const WordReveal: React.FC<{
   text: string;
   delay?: number;
@@ -199,27 +202,22 @@ export const WordReveal: React.FC<{
               fps,
               config: {damping: 200, stiffness: 120},
             });
+        // whole words: each word fades and settles a short way, never rising out of a clipping mask (a word
+        // half-risen read as clipped letters on the cut: "$39M of rec..." salad_back u106, "New York" u015). A quick
+        // reveal (chart titles) is on the cut frame at WORD_CUT_FLOOR, so a hard cut never lands on an empty card.
+        const floor = quick ? WORD_CUT_FLOOR : 0;
         return (
           <span
             key={i}
             style={{
               display: 'inline-block',
-              overflow: 'hidden',
-              verticalAlign: 'top',
-              paddingBottom: '0.12em',
-              marginBottom: '-0.12em',
+              transform: `translateY(${(1 - p) * 0.18}em)`,
+              opacity: floor + (1 - floor) * interpolate(p, [0, 0.5, 1], [0, 1, 1]),
+              whiteSpace: 'pre',
             }}
           >
-            <span
-              style={{
-                display: 'inline-block',
-                transform: `translateY(${(1 - p) * 105}%)`,
-                opacity: interpolate(p, [0, 0.4, 1], [0, 1, 1]),
-              }}
-            >
-              {w}
-              {i < words.length - 1 ? ' ' : ''}
-            </span>
+            {w}
+            {i < words.length - 1 ? ' ' : ''}
           </span>
         );
       })}
