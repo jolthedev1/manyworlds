@@ -14,7 +14,9 @@ import {useSync} from '../sync';
 import {useStage, useTheme} from '../theme';
 import {mix} from '../stage/tokens';
 import {fitSize, measure} from '../stage/parts';
-import {breakInto} from '../stage/linebreak';
+import {breakPhrase} from '../stage/linebreak';
+import {heroSubStands} from '../stage/HeroNumber';
+import {stripOuterQuotes} from '../stage/DocQuote';
 import {hash01, seedOf} from '../stage/Stage';
 import {Guilloche, Highlighter, PaperClip, STREET_FILTER, Stamp, StreetGrade} from './grounds';
 import {WorldPalette, WorldSpec, worldPalette} from './looks';
@@ -23,6 +25,10 @@ import {paperTexture} from './textures';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type CP = {props: any; duration: number; spec: WorldSpec};
 
+/** 1080p y where a composition's text must end when captions are on: useTheme's `bottom` (840 caption-safe, 970
+ *  without), less a tape's height. Was: a source slip at y=950, a certificate's source at 952 and a spotlight quote
+ *  box down to 990 sat in the caption band, the pill painted over 'Nov. 20' (salad_back u006, u019, u024, u112,
+ *  u145). */
 const ramp = (f: number, a: number, len: number) => interpolate(f, [a, a + Math.max(1, len)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
 const seedNum = (spec: WorldSpec) => seedOf(spec.seed ?? spec.name) % 997;
 const figure = (p: Record<string, unknown>) =>
@@ -72,7 +78,8 @@ const Paper: React.FC<{p: WorldPalette; s: number; opacity?: number}> = ({p, s, 
 /** The real page, top-down, filling the frame at an angle; the highlighter physically sweeps the line. Without a
  * page scan the quote is typeset on the sheet and swept the same way. Takes doc_quote props. */
 export const DeskPage: React.FC<CP> = ({props, duration, spec}) => {
-  const {u} = useTheme();
+  const {u, bottom} = useTheme();
+  const tapeY = Math.min(950, bottom - 60);
   const st = useStage();
   const frame = useCurrentFrame();
   const p = worldPalette(spec);
@@ -110,12 +117,12 @@ export const DeskPage: React.FC<CP> = ({props, duration, spec}) => {
           <PaperClip x={1500 + hash01(s) * 160} y={-40} rot={-12 + hash01(s + 1) * 10} scale={1.25} />
           <Stamp x={120 + hash01(s + 5) * 80} y={720} rot={-14 + hash01(s + 6) * 10} color={ink} word="EXHIBIT" ring="LINE ITEM · FROM THE RECORD · " size={260} opacity={0.6} />
         </AbsoluteFill>
-        {props.source ? <Tape x={1100} y={960} rot={-1.6} text={str(props.source)} ink={p.ink} /> : null}
+        {props.source ? <Tape x={1100} y={tapeY} rot={-1.6} text={str(props.source)} ink={p.ink} /> : null}
       </AbsoluteFill>
     );
   }
   // no scan: the words typeset on the sheet, swept the same way
-  const text = str(props.text);
+  const text = stripOuterQuotes(props.text);
   const h = str(props.highlight);
   const at = h ? text.toLowerCase().indexOf(h.toLowerCase()) : -1;
   const parts = at >= 0 ? [text.slice(0, at), text.slice(at, at + h.length), text.slice(at + h.length)] : [text, '', ''];
@@ -139,7 +146,7 @@ export const DeskPage: React.FC<CP> = ({props, duration, spec}) => {
         </div>
         <Highlighter x={1180} y={940} rot={-10} color={st.accent} />
       </AbsoluteFill>
-      {props.source ? <Tape x={110} y={950} rot={1.2} text={str(props.source)} ink={p.ink} /> : null}
+      {props.source ? <Tape x={110} y={tapeY} rot={1.2} text={str(props.source)} ink={p.ink} /> : null}
     </AbsoluteFill>
   );
 };
@@ -198,8 +205,9 @@ export const SpotType: React.FC<CP> = ({props, spec}) => {
   const p = worldPalette(spec);
   const text = str(props.text).toUpperCase().split(/\s+/).filter(Boolean).join(' ');
   const count = text ? text.split(' ').length : 0;
-  const n = count <= 2 ? 1 : count <= 5 ? 2 : 3;
-  const lines = breakInto(text, n, (l) => measure(l, st.display, 100, 400));
+  // three lines only when no word is left alone on one (breakPhrase): 'AND THE OIL / IS / IN BAYONNE' (u040)
+  const lines = breakPhrase(text, count <= 2 ? 1 : count <= 5 ? 2 : 3, (l) => measure(l, st.display, 100, 400));
+  const n = lines.length;
   const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1680, n === 1 ? 420 : n === 2 ? 300 : 220)));
   return (
     <AbsoluteFill style={{justifyContent: 'center', paddingLeft: 110 * u}}>
@@ -293,10 +301,19 @@ export const LedgerEntries: React.FC<CP> = ({props, spec}) => {
   );
 };
 
+/** The certificate's vertical layout (1080p): the figure's centre `cy` (560, lifted so the sub (46px) and the source
+ *  slug (16px) end above `bottom`, the theme's caption-safe foot) and the source's baseline `srcY`. Was: the source
+ *  at y~950 and a 440px figure's sub at ~880, under the caption pill (salad_back u024, u145). Exported for the test:
+ *  the sub ends at cy + size/2 + 50 + 58, the source spans srcY - 18 .. srcY. */
+export const engravedLayout = (size: number, sub: boolean, bottom: number): {cy: number; srcY: number} => {
+  const srcY = bottom - 22;
+  return {cy: Math.min(560, srcY - 34 - (sub ? 50 + 58 : 30) - size * 0.5), srcY};
+};
+
 /** A hero number engraved like a banknote: hatched numerals over a guilloche, a frame with corner rosettes, the
  * date as an inked stamp. Takes hero_number props. */
 export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
-  const {u, width, height} = useTheme();
+  const {u, width, height, bottom} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();
   const p = worldPalette(spec);
@@ -304,13 +321,15 @@ export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
   const land = useSync().frameOf('land') ?? 14;
   const text = figure(props);
   const size = fitSize(text, st.display, 1180, 440);
+  const sub = heroSubStands(props.sub) ? str(props.sub) : '';
+  const {cy, srcY} = engravedLayout(size, !!sub, bottom);
   const engrave = ramp(frame, Math.max(0, land - 10), 16);
   const rule = ramp(frame, land + 4, 12);
   const id = `eng${s}`;
   const ink = p.ink;
   return (
     <AbsoluteFill>
-      <Guilloche cx={960} cy={520} r={470} color={ink} opacity={0.13} seed={s} />
+      <Guilloche cx={960} cy={cy - 40} r={470} color={ink} opacity={0.13} seed={s} />
       <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
         <defs>
           <pattern id={id} width={6 * u} height={6 * u} patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
@@ -328,10 +347,10 @@ export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
           </g>
         ))}
         <g clipPath={`url(#${id}c)`}>
-          <text x={width / 2} y={(560 + size * 0.36) * u} textAnchor="middle" fontFamily={st.display} fontSize={size * u} fill={`url(#${id})`} stroke={ink} strokeWidth={2.2 * u}>{text}</text>
+          <text x={width / 2} y={(cy + size * 0.36) * u} textAnchor="middle" fontFamily={st.display} fontSize={size * u} fill={`url(#${id})`} stroke={ink} strokeWidth={2.2 * u}>{text}</text>
         </g>
         {/* the accent: one red double rule under the figure, the ledger's mark for a total */}
-        {[0, 12].map((d) => <line key={d} x1={(960 - 420 * rule) * u} x2={(960 + 420 * rule) * u} y1={(560 + size * 0.5 + d) * u} y2={(560 + size * 0.5 + d) * u} stroke={p.accent} strokeWidth={3 * u} />)}
+        {[0, 12].map((d) => <line key={d} x1={(960 - 420 * rule) * u} x2={(960 + 420 * rule) * u} y1={(cy + size * 0.5 + d) * u} y2={(cy + size * 0.5 + d) * u} stroke={p.accent} strokeWidth={3 * u} />)}
       </svg>
       {props.pill ? (
         <div style={{position: 'absolute', left: 0, right: 0, top: 168 * u, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22 * u,
@@ -339,9 +358,9 @@ export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
           <div style={{width: 120 * u, height: 1.5 * u, background: ink}} />{str(props.pill)}<div style={{width: 120 * u, height: 1.5 * u, background: ink}} />
         </div>
       ) : null}
-      {props.sub ? <div style={{position: 'absolute', left: 0, right: 0, top: (560 + size * 0.5 + 50) * u, textAlign: 'center', fontFamily: st.serif, fontStyle: 'italic',
-        fontSize: 46 * u, color: ink, opacity: rule}}>{str(props.sub)}</div> : null}
-      {props.source ? <div style={{position: 'absolute', left: 0, right: 0, bottom: 128 * u, textAlign: 'center', fontFamily: st.label, fontWeight: 700, fontSize: 16 * u,
+      {sub ? <div style={{position: 'absolute', left: 0, right: 0, top: (cy + size * 0.5 + 50) * u, textAlign: 'center', fontFamily: st.serif, fontStyle: 'italic',
+        fontSize: 46 * u, color: ink, opacity: rule}}>{sub}</div> : null}
+      {props.source ? <div style={{position: 'absolute', left: 0, right: 0, top: (srcY - 18) * u, textAlign: 'center', fontFamily: st.label, fontWeight: 700, fontSize: 16 * u,
         letterSpacing: '0.3em', textTransform: 'uppercase', color: alpha(ink, 0.55)}}>{str(props.source)}</div> : null}
     </AbsoluteFill>
   );
@@ -357,6 +376,8 @@ export const SPOT_BLEED_BASELINE = 846;  // was 860: the "$" descender ended 4px
 export const SPOT_BLEED_MARGIN = 60;
 /** The bleed figure's entrance scale for spring progress k: from 0.9 to 1, never past 1 (an overshoot would push
  *  the figure past its gutter). Exported for the test. */
+/** 1080p room a sub takes under the bleed figure (46px italic line + air): the figure's baseline rises by it. */
+export const SPOT_SUB_ROOM = 100;
 export const spotBleedScale = (k: number): number => 0.9 + 0.1 * Math.min(1, Math.max(0, k));
 export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   const {u} = useTheme();
@@ -373,13 +394,20 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   // the digits. Its baseline now sits on the caption band's top edge (SPOT_BLEED_BASELINE). And it was fitted
   // to 1980px and hung 5% past one edge, drifting further out: the "$" of "$40M" / "$8M" was cut by the left edge
   // (x=-86). It now fills the frame between SPOT_BLEED_MARGIN gutters and drifts inward, away from its edge.
-  const size = Math.min(SPOT_BLEED_MAX, fitSize(text, st.display, 1920 - 2 * SPOT_BLEED_MARGIN - 40, SPOT_BLEED_MAX));
+  const sub = heroSubStands(props.sub) ? str(props.sub) : '';
+  const base = SPOT_BLEED_BASELINE - (sub ? SPOT_SUB_ROOM : 0);
+  // with a sub the figure's baseline rises: its '$' (0.85 of the size above the baseline) keeps 150px of headroom
+  const size = Math.min(SPOT_BLEED_MAX, sub ? (base - 150) / 0.85 : SPOT_BLEED_MAX,
+    fitSize(text, st.display, 1920 - 2 * SPOT_BLEED_MARGIN - 40, SPOT_BLEED_MAX));
   const right = hash01(s) > 0.5;
   const drift = interpolate(frame, [0, Math.max(1, duration)], [0, right ? -30 : 30]);
   const shadow = mix(p.ground, '#000000', 0.38);
+  // The sub sits UNDER the figure, on its side, or is dropped (heroSubStands). Was: it hung in the opposite top
+  // corner, 700-900px from the figure: '90%' with no label and 'of them' floating top-right (salad_back u068),
+  // the lone hedge 'about' (u023, u061), half a clause 'of capital is short' (u079).
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <div style={{position: 'absolute', [right ? 'right' : 'left']: SPOT_BLEED_MARGIN * u, top: (SPOT_BLEED_BASELINE - 0.98 * size) * u, whiteSpace: 'nowrap', fontFamily: st.display,
+      <div style={{position: 'absolute', [right ? 'right' : 'left']: SPOT_BLEED_MARGIN * u, top: (base - 0.98 * size) * u, whiteSpace: 'nowrap', fontFamily: st.display,
         fontSize: size * u, lineHeight: 1.2, color: p.ink, letterSpacing: '-0.03em',
         textShadow: `${0.018 * size * u}px ${0.018 * size * u}px 0 ${shadow}`,
         // the entrance grows from its baseline corner: it never rises from below (was: 120px low on the cut, the
@@ -388,8 +416,10 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
         transform: `translateX(${drift * u}px) scale(${spotBleedScale(k)})`, opacity: 0.45 + 0.55 * Math.min(1, Math.max(0, k))}}>{text}</div>
       <div style={{position: 'absolute', [right ? 'left' : 'right']: 96 * u, top: 96 * u, maxWidth: 1300 * u, textAlign: right ? 'left' : 'right', opacity: ramp(frame, land, 12)}}>
         {props.pill ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 22 * u, letterSpacing: '0.28em', textTransform: 'uppercase', color: p.ink, marginBottom: 14 * u}}>{str(props.pill)}</div> : null}
-        {props.sub ? <div style={{fontFamily: st.serif, fontStyle: 'italic', fontSize: 46 * u, lineHeight: 1.15, color: p.ink, whiteSpace: 'nowrap'}}>{str(props.sub)}</div> : null}
       </div>
+      {sub ? <div style={{position: 'absolute', [right ? 'right' : 'left']: (SPOT_BLEED_MARGIN + 12) * u, top: (base + 0.05 * size + 10) * u, maxWidth: 1500 * u,  // under the '$' descender
+        fontFamily: st.serif, fontStyle: 'italic', fontSize: 46 * u, lineHeight: 1.15, color: p.ink, whiteSpace: 'nowrap', textAlign: right ? 'right' : 'left',
+        opacity: ramp(frame, land, 12)}}>{sub}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -441,7 +471,7 @@ export const SpotSplit: React.FC<CP> = ({props, spec}) => {
 /** The quoted words as the picture: the highlight set enormous and cropped, the whole line small under it as the
  * record. Takes doc_quote props. */
 export const SpotWords: React.FC<CP> = ({props, duration, spec}) => {
-  const {u} = useTheme();
+  const {u, bottom} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();
   const p = worldPalette(spec);
@@ -450,14 +480,15 @@ export const SpotWords: React.FC<CP> = ({props, duration, spec}) => {
   const drift = interpolate(frame, [0, Math.max(1, duration)], [0, -60]);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
+      {/* the bleed words are the picture (set dressing): cropped by design, so the geometry probe skips them */}
       {words.map((w, i) => (
-        <div key={i} style={{position: 'absolute', left: (-30 + i * 260) * u, top: (-120 + i * 470) * u, whiteSpace: 'nowrap', fontFamily: st.display, fontSize: 560 * u,
+        <div key={i} data-qc="dressing" style={{position: 'absolute', left: (-30 + i * 260) * u, top: (-120 + i * 470) * u, whiteSpace: 'nowrap', fontFamily: st.display, fontSize: 560 * u,
           lineHeight: 1, letterSpacing: '-0.03em', color: i === words.length - 1 ? p.ink : alpha(p.ink, 0.9),
           transform: `translateX(${(drift * (i % 2 ? -1 : 1) + (1 - ramp(frame, 2 + i * 5, 18)) * (i % 2 ? 300 : -300)) * u}px)`}}>{w}</div>
       ))}
-      <div style={{position: 'absolute', left: 96 * u, bottom: 90 * u, maxWidth: 1200 * u, padding: `${18 * u}px ${26 * u}px`, background: alpha(mix(p.ground, '#000000', 0.45), 0.85),
+      <div style={{position: 'absolute', left: 96 * u, bottom: (1080 - bottom + 10) * u, maxWidth: 1200 * u, padding: `${18 * u}px ${26 * u}px`, background: alpha(mix(p.ground, '#000000', 0.45), 0.85),
         opacity: ramp(frame, hl, 12)}}>
-        <div style={{fontFamily: st.serif, fontStyle: 'italic', fontSize: 40 * u, lineHeight: 1.25, color: p.ink}}>&ldquo;{str(props.text)}&rdquo;</div>
+        <div style={{fontFamily: st.serif, fontStyle: 'italic', fontSize: 40 * u, lineHeight: 1.25, color: p.ink}}>&ldquo;{stripOuterQuotes(props.text)}&rdquo;</div>
         {props.source ? <div style={{marginTop: 10 * u, fontFamily: st.label, fontWeight: 700, fontSize: 16 * u, letterSpacing: '0.2em', textTransform: 'uppercase',
           color: alpha(p.ink, 0.7)}}>{str(props.source)}</div> : null}
       </div>

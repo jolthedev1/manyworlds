@@ -118,6 +118,9 @@ const magOf = (i: ScaleItem) => Math.abs(num(i.magnitude ?? i.value));
  *  first 4-8 frames (salad_back u098, u154 near-empty on the cut). */
 export const SCALE_CUT_FLOOR = 0.45;
 
+/** 1080p top of the scale chart's title block (top-right corner, beside the big square's figure). */
+export const SCALE_TITLE_TOP = 150;
+
 export type ScaleChartProps = {title?: string; kicker?: string; items: ScaleItem[]; source?: string; tone?: StageTone};
 
 export const ScaleChart: React.FC<{props: ScaleChartProps; duration: number}> = ({props, duration}) => (
@@ -179,7 +182,12 @@ const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props
           );
         })}
         {props.title || props.kicker ? (
-          <div style={{position: 'absolute', right: 110 * u, bottom: (bottom + 10) * u, textAlign: 'right'}}>
+          // The title block owns the top-right corner, right of the big square and clear of the small figures'
+          // labels. Was: it sat bottom-right on the caption line, where the small item's label landed on it
+          // (salad_back u104 'quantity of oil' over 'Quantity of oil vs. warehouse receipts', u113) or shared its
+          // baseline and read as one line (u098, u154).
+          <div data-qc="scale-title" style={{position: 'absolute', right: 110 * u, top: SCALE_TITLE_TOP * u, textAlign: 'right',
+            maxWidth: (1920 - 110 - (x0 + side + 90)) * u}}>
             {props.kicker ? <Label size={32} color={alpha(st.secondary, 0.8)}>{props.kicker}</Label> : null}
             {props.title ? <SubLine size={44} color={st.secondary}>{props.title}</SubLine> : null}
             <Label size={32} color={st.accent}>{`${Math.round(ratio).toLocaleString('en-US')}× apart, by area`}</Label>

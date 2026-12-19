@@ -18,6 +18,7 @@ import {alpha, easeOut, formatNumber, num, str} from './common';
 import {useSync} from './sync';
 import {useStage, useTheme} from './theme';
 import {fitSize} from './stage/parts';
+import {bindPhrase} from './stage/linebreak';
 import {hash01, seedOf} from './stage/Stage';
 import {mix} from './stage/tokens';
 import {paperTexture} from './worlds/textures';
@@ -227,7 +228,7 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
             ))}
             <div style={{position: 'absolute', left: lineX * u, top: (hasValue ? 330 : 500) * u, width: lineW * u, fontFamily: st.serif, fontSize: lineSize * u, lineHeight: 1.22,
               color: alpha(w.ink, 0.88)}}>
-              {line}
+              {bindPhrase(line)}
             </div>
             {hasValue ? (
               <div style={{position: 'absolute', left: lineX * u, top: 620 * u, fontFamily: st.display, fontSize: 250 * u, lineHeight: 1, color: alpha(w.ink, 0.9), letterSpacing: '-0.01em'}}>

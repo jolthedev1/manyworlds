@@ -23,6 +23,10 @@ export type DocQuoteProps = {
 
 export const DOCQUOTE_MAX_LINES = 4;
 
+/** The quoted words without their own outer quote marks: the card draws the marks. Was: a source text that kept
+ *  its marks printed doubled ('\u201C\u201CBoth', salad_back u006, u019, u042) or a lone closing mark (u143). */
+export const stripOuterQuotes = (t: string): string => str(t).trim().replace(/^["\u201C\u201D\u201E]+\s*/, '').replace(/\s*["\u201C\u201D]+$/, '').trim();
+
 type Line = {text: string; start: number; end: number};
 
 /** Greedy wrap by measured width; returns lines with their char offsets into `text`. */
@@ -68,7 +72,7 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
   const frame = useCurrentFrame();
   const arr = useArrival();
   const sync = useSync();
-  const text = str(props.text).trim();
+  const text = stripOuterQuotes(props.text);
   const thumb = Boolean(props.thumb_src);
   const colW = thumb ? 1080 : 1420;
   let size = 68;

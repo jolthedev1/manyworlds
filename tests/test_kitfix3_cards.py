@@ -1,0 +1,206 @@
+"""Renderer card fixes from the current-code critic pass on salad_back (tests/fixtures/qc_truth_salad_back.json,
+"current").
+
+- ScaleChart: the title block owns the top-right corner; it was set bottom-right on the caption line, where the small
+  item's label was printed on it ('quantity of oil' over 'Quantity of oil vs. warehouse receipts', u104, u113) or
+  shared its baseline (u098, u154).
+- Caption band: the spotlight quote box, the desk page's source tape and the certificate's sub and source end above
+  the theme's caption-safe foot (the pill was painted over 'Nov. 20', u006, u019, u024, u112, u145).
+- DocQuote / SpotWords: the giant bleed words are set dressing for the geometry probe; the quoted text loses its own
+  outer quote marks (was '\u201c\u201cBoth').
+- Hero subs: a sub that is a hedge or function words ('about', 'of them') is dropped; a real one sits under the
+  bleed figure, never in the opposite corner (u023, u061, u068, u079).
+- Chrome: only labels a component draws stand the chapter tag down (macro_insert's kicker is never drawn: 9 cards
+  had no chapter mark).
+- CaseFile: the drawer is on the cut frame (was blank paper, u018, u035, u070, u146).
+- linebreak: no lone word on a type-card line ('AND THE OIL / IS / IN BAYONNE', u040) and 'New / York' (u057).
+"""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+KIT = ROOT / "renderer/src/kit"
+ESBUILD = ROOT / "renderer/node_modules/.bin/esbuild"
+
+needs_node = pytest.mark.skipif(not shutil.which("node") or not ESBUILD.exists(),
+                                reason="needs node and the renderer's node_modules")
+
+
+def _run(tmp_path, rel: str, expr: str):
+    entry = tmp_path / "entry.ts"
+    entry.write_text(f"import * as M from {json.dumps(str((KIT / rel).with_suffix('')))};\n"
+                     f"console.log(JSON.stringify({expr}));\n")
+    out = tmp_path / "e.cjs"
+    subprocess.run([str(ESBUILD), str(entry), "--bundle", "--platform=node", "--format=cjs", "--log-level=error",
+                    f"--outfile={out}"], check=True, cwd=ROOT / "renderer")
+    return json.loads(subprocess.run(["node", str(out)], check=True, capture_output=True, text=True).stdout)
+
+
+def _src(rel: str) -> str:
+    return (KIT / rel).read_text()
+
+
+CAPTION_TOP = 902  # 1080p top of a one-line caption pill: bottom 96 + 52px x 1.12 line + 24px padding
+
+
+# ------------------------------------------------------------------ ScaleChart: title block off the small labels
+
+@needs_node
+def test_scale_chart_title_clear_of_small_item_labels(tmp_path):
+    top = _run(tmp_path, "stage/NumberMoves.tsx", "M.SCALE_TITLE_TOP")
+    s = _src("stage/NumberMoves.tsx")
+    assert "bottom: (bottom + 10) * u, textAlign: 'right'" not in s, "the title block is back on the caption line"
+    assert "top: SCALE_TITLE_TOP * u" in s
+    # the small items' figure tops (y1 - 120k - 110, y1 = 120 + side, side <= 750 with captions) for k = 1, 2;
+    # the title block (kicker 32 + title 44 x2 lines + ratio 32, ~200px) ends above the highest of them
+    side = min(1080 - 130 - 200, 760)
+    small_tops = [120 + side - 120 * k - 110 for k in (1, 2)]
+    assert top + 200 < min(small_tops)
+    # and right of the big square (x0 220 + side): its width is capped there
+    assert "maxWidth: (1920 - 110 - (x0 + side + 90)) * u" in s
+
+
+# ------------------------------------------------------------------ hero subs
+
+@needs_node
+def test_hero_sub_drops_hedges_and_function_words(tmp_path):
+    subs = ["about", "of them", "Of them.", "roughly", "", "of capital is short", "Haupt\u2019s capital deficiency",
+            "of financing for one", "financial institutions left", "receipts"]
+    r = _run(tmp_path, "stage/HeroNumber.tsx", f"{json.dumps(subs)}.map((x) => M.heroSubStands(x))")
+    assert r == [False, False, False, False, False, True, True, True, True, True]
+
+
+def test_hero_subs_drawn_only_when_they_stand_and_under_the_bleed_figure():
+    h = _src("stage/HeroNumber.tsx")
+    assert "const sub = heroSubStands(props.sub) ? str(props.sub) : '';" in h
+    assert "{props.sub}" not in h
+    c = _src("worlds/compositions.tsx")
+    bleed = c[c.index("export const SpotBleed"):c.index("export const SpotSplit")]
+    assert "heroSubStands(props.sub)" in bleed
+    assert "{str(props.sub)}" not in bleed, "the sub is back in the corner block"
+    assert "top: (base + 0.05 * size + 10) * u" in bleed  # under the figure, below the '$' descender
+    eng = c[c.index("export const EngravedNumber"):c.index("export const SPOT_BLEED_MAX")]
+    assert "heroSubStands(props.sub)" in eng
+
+
+@needs_node
+def test_spot_bleed_sub_room_keeps_figure_and_sub_off_the_caption(tmp_path):
+    r = _run(tmp_path, "worlds/compositions.tsx", "[M.SPOT_BLEED_BASELINE, M.SPOT_SUB_ROOM, M.SPOT_BLEED_MAX]")
+    base0, room, mx = r
+    base = base0 - room
+    size = min(mx, (base - 150) / 0.85)
+    sub_bottom = base + 0.05 * size + 10 + 46 * 1.15
+    assert sub_bottom < CAPTION_TOP - 20
+    assert base - 0.85 * size >= 140  # the '$' keeps headroom under the chapter tag
+
+
+# ------------------------------------------------------------------ caption band
+
+@needs_node
+def test_certificate_sub_and_source_end_above_the_caption_band(tmp_path):
+    r = _run(tmp_path, "worlds/compositions.tsx",
+             "[[440, true, 840], [440, false, 840], [200, true, 840], [440, true, 970]].map(([s, b, f]) => "
+             "M.engravedLayout(s as number, b as boolean, f as number))")
+    for (size, sub, foot), lay in zip([[440, True, 840], [440, False, 840], [200, True, 840], [440, True, 970]], r):
+        src_bottom = lay["srcY"]
+        assert src_bottom <= foot
+        if sub:
+            assert lay["cy"] + size * 0.5 + 50 + 58 < lay["srcY"] - 18
+        assert lay["cy"] - size * 0.36 > 150  # the figure's top stays inside the note's frame
+    assert r[3]["cy"] == 560  # no captions: the certificate keeps its layout
+
+
+def test_compositions_keep_text_above_the_theme_foot():
+    c = _src("worlds/compositions.tsx")
+    words = c[c.index("export const SpotWords"):c.index("// ---", c.index("export const SpotWords"))]
+    assert "bottom: (1080 - bottom + 10) * u" in words and "bottom: 90 * u" not in words
+    desk = c[c.index("export const DeskPage"):c.index("export const DeskPrint")]
+    assert "const tapeY = Math.min(950, bottom - 60);" in desk
+    assert "y={950}" not in desk and "y={960}" not in desk
+    eng = c[c.index("export const EngravedNumber"):c.index("export const SPOT_BLEED_MAX")]
+    assert "bottom: 128 * u" not in eng and "engravedLayout(size, !!sub, bottom)" in eng
+
+
+# ------------------------------------------------------------------ DocQuote: dressing and quote marks
+
+@needs_node
+def test_doc_quote_strips_its_own_outer_quote_marks(tmp_path):
+    xs = ["\u201cBoth Ira Haupt and Williston & Beane were suspended on Nov. 20\u201d", "\u201c\u201cafter these\u201d",
+          "\"plain\"", "a closing mark only\u201d", "no marks", "\u2026also that these receipts"]
+    r = _run(tmp_path, "stage/DocQuote.tsx", f"{json.dumps(xs)}.map((x) => M.stripOuterQuotes(x))")
+    assert r == ["Both Ira Haupt and Williston & Beane were suspended on Nov. 20", "after these", "plain",
+                 "a closing mark only", "no marks", "\u2026also that these receipts"]
+
+
+def test_bleed_words_are_dressing_and_every_doc_quote_strips_marks():
+    c = _src("worlds/compositions.tsx")
+    words = c[c.index("export const SpotWords"):c.index("// ---", c.index("export const SpotWords"))]
+    assert 'data-qc="dressing"' in words
+    assert "&ldquo;{stripOuterQuotes(props.text)}&rdquo;" in words
+    assert "stripOuterQuotes(props.text)" in c[c.index("export const DeskPage"):c.index("export const DeskPrint")]
+    assert "const text = stripOuterQuotes(props.text);" in _src("stage/DocQuote.tsx")
+
+
+# ------------------------------------------------------------------ Chrome: drawn labels only
+
+@needs_node
+def test_chapter_tag_stands_down_only_for_drawn_labels(tmp_path):
+    cases = [({"kicker": "Fridays in Bayonne"}, "macro_insert"), ({"kicker": "Fridays in Bayonne"}, "hero_number"),
+             ({"pill": "Fridays in Bayonne"}, "hero_number"), ({"kicker": "Fridays in Bayonne"}, "route_map"),
+             ({"kicker": "FRIDAYS IN BAYONNE"}, ""), ({"kicker": "Other"}, "route_map")]
+    r = _run(tmp_path, "stage/Chrome.tsx",
+             f"{json.dumps(cases)}.map(([p, c]) => M.cardNamesChapter(p as any, 'Fridays in Bayonne', c as string))")
+    assert r == [False, False, True, True, True, False]
+    assert "cardNamesChapter(props0, ch.label, beat?.graphic?.component ?? '')" in _src("stage/Chrome.tsx")
+
+
+# ------------------------------------------------------------------ CaseFile: no blank cut
+
+@needs_node
+def test_case_file_is_on_the_cut_frame(tmp_path):
+    floor = _run(tmp_path, "stage/CaseFile.tsx", "M.CASE_CUT_FLOOR")
+    assert floor >= 0.5
+    s = _src("stage/CaseFile.tsx")
+    assert "[0, 8], [CASE_CUT_FLOOR, 1]" in s
+    assert "[i * 2, i * 2 + 8], [CASE_CUT_FLOOR, 1], {extrapolateLeft: 'clamp'" in s
+    assert "[2, 10], [CASE_CUT_FLOOR, 1]" in s
+    assert "[0, 10], [0, 1]" not in s
+
+
+# ------------------------------------------------------------------ linebreak
+
+CARDS = ["AND THE OIL IS IN BAYONNE", "LINE GETS LEFT WITH THE HOLE", "THE FIRST JOB IS TO PAY",
+         "HAS THE SHAPE OF AN ENDING", "COUNT HAD ANOTHER NAME ON IT", "GIVES THE GAP IN TWO LINES",
+         "THE DAY THE MEMBER CAN'T PAY", "AS GOOD AS CASH", "AMERICAN EXPRESS"]
+WIDTH = ("(s: string) => [...s].reduce((a, c) => a + (c === ' ' ? 0.3 : 'IJ,.\\''.includes(c) ? 0.35 : "
+         "'MW'.includes(c) ? 1.0 : 0.72), 0)")
+
+
+@needs_node
+def test_type_cards_leave_no_word_alone(tmp_path):
+    r = _run(tmp_path, "stage/linebreak.ts",
+             f"{json.dumps(CARDS)}.map((t) => {{ const n = t.split(' ').length; "
+             f"return M.breakPhrase(t, n <= 2 ? 1 : n <= 5 ? 2 : 3, {WIDTH}); }})")
+    for text, lines in zip(CARDS, r):
+        assert " ".join(lines) == text
+        if len(lines) > 1:
+            assert all(" " in l or len(lines) < 3 and len(l) > 3 for l in lines), (text, lines)
+    assert r[0] == ["AND THE OIL", "IS IN BAYONNE"]
+    assert r[1] == ["LINE GETS LEFT", "WITH THE HOLE"]
+    assert "breakPhrase(text" in _src("worlds/compositions.tsx")
+
+
+@needs_node
+def test_bind_phrase_keeps_names_and_short_tails_together(tmp_path):
+    xs = ["Forged receipts were taken from Bayonne to New York", "paid to Ira Haupt and the banks", "one word",
+          "Down to the single contract."]
+    r = _run(tmp_path, "stage/linebreak.ts", f"{json.dumps(xs)}.map((x) => M.bindPhrase(x))")
+    assert "New\u00a0York" in r[0] and "to\u00a0New" not in r[0]
+    assert "Ira\u00a0Haupt" in r[1] and "to\u00a0Ira" not in r[1]
+    assert r[2] == "one\u00a0word" or r[2] == "one word"
+    assert r[3].replace("\u00a0", " ") == xs[3]
+    assert "{bindPhrase(line)}" in _src("MacroInsert.tsx")

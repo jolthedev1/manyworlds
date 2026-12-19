@@ -38,6 +38,18 @@ export const heroFigureMax = (o: {pill: boolean; sub: boolean; captionSafe: bool
   return Math.floor(room / (1 + (o.pill ? 0.16 : 0) + (o.sub ? 0.12 : 0)));
 };
 
+/** Words that cannot carry a hero sub on their own: function words and hedges. */
+const SUB_EMPTY = new Set(('a an the of to in on at by for from with and or but as than that this these those it its them they ' +
+  'their he she his her we our you is are was were be been about around roughly nearly almost some approximately over ' +
+  'under more less just only least most up down out per each every all one').split(' '));
+/** A hero sub is drawn only when it says something: at least one content word and 4+ letters. Was: the lone hedge
+ *  'about' (salad_back u023, u061) and 'of them' (u068) were set as corner kickers far from their figure, reading
+ *  as stray words. A sub that fails this is dropped, never moved to a corner. Exported for the test. */
+export const heroSubStands = (sub?: string): boolean => {
+  const w = str(sub).toLowerCase().replace(/[^a-z0-9'\u2019\s-]/g, ' ').split(/\s+/).filter(Boolean);
+  return w.join('').length >= 4 && w.some((x) => !SUB_EMPTY.has(x.replace(/['\u2019]s$/, '')));
+};
+
 /** A roll needs room before the spoken figure: a count squeezed into the first frames (land 3 in the salad-oil
  *  film) showed false figures on the cut ($73M for $82M, $53M for $60M, $67M for $100M). Under this many frames
  *  the card pops the true figure instead. */
@@ -128,7 +140,8 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
   // tall on a near-empty stage (QC: graphic_fill, empty_graphic); two lines double it
   const lines = isWord ? balanceLines(finalText, st.display) : [finalText];
   // a short figure is not capped at maxFigure: it fills the card up to the height it has
-  const figMax = Math.max(HERO_FILL.maxFigure, heroFigureMax({pill: !!props.pill, sub: !!props.sub, captionSafe: !!captionSafe}));
+  const sub = heroSubStands(props.sub) ? str(props.sub) : '';
+  const figMax = Math.max(HERO_FILL.maxFigure, heroFigureMax({pill: !!props.pill, sub: !!sub, captionSafe: !!captionSafe}));
   const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1920 * (lines.length > 1 ? HERO_FILL.wordTwoLine : fill), isWord ? HERO_FILL.maxWord : figMax, 400)));
   const figW = Math.max(...lines.map((l) => measure(l, st.display, size, 400)));
 
@@ -175,9 +188,9 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
               </>
             )}
           </div>
-          {props.sub ? (
+          {sub ? (
             <SubLine slotName="sub" size={sizeSub} color={st.secondary} style={{marginTop: size * 0.12 * u, opacity: subIn, transform: `translateY(${(1 - subIn) * 16 * u}px)`, maxWidth: 1400 * u, textAlign: 'center'}}>
-              {props.sub}
+              {sub}
             </SubLine>
           ) : null}
           {props.label && !props.bar ? (

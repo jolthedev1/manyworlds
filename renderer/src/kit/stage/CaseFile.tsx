@@ -120,6 +120,9 @@ const wrap = (words: ClaimWord[], family: string, size: number, maxW: number): C
   return out;
 };
 
+/** The tabs and the card are on the cut frame at this opacity (times the drawer's own fade from it). */
+export const CASE_CUT_FLOOR = 0.6;
+
 const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, duration}) => {
   const st = useStage();
   const {u, fps, captionSafe} = useTheme();
@@ -130,7 +133,9 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
   const paper = st.paper ?? st.secondary;
   const ink = contrast(paper, st.secondary) >= 4.5 ? st.secondary : st.base;
   const lift = spring({frame: frame - 4, fps, config: {damping: 11, stiffness: 190, mass: 0.7}});
-  const fade = interpolate(frame, [0, 10], [0, 1], {extrapolateRight: 'clamp'});
+  // the drawer is on the cut frame (CASE_CUT_FLOOR), never a cut onto blank paper (salad_back u018, u035, u070, u146
+  // opened on an empty sheet for 4-8 frames while the tabs and the card faded up from 0)
+  const fade = interpolate(frame, [0, 8], [CASE_CUT_FLOOR, 1], {extrapolateRight: 'clamp'});
 
   // tabs: equal widths across the drawer, the active one raised. A tab's name is fitted, never clipped and never cut
   // with an ellipsis ("FOOD-OIL CHECKING…", "IN RE IRA HAUPT &…"): with its year when that fits, else without, on one
@@ -181,7 +186,7 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
       <AbsoluteFill style={{opacity: fade}}>
         {files.map((f, i) => {
           const on = i === active;
-          const appear = interpolate(frame, [i * 2, i * 2 + 8], [0, 1], {extrapolateRight: 'clamp'});
+          const appear = interpolate(frame, [i * 2, i * 2 + 8], [CASE_CUT_FLOOR, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
           const x = X0 + i * (tabW + gap);
           const fit = fitTab(f);
           return (
@@ -196,7 +201,7 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
         })}
         <div {...slot('card')} style={{position: 'absolute', left: cardX * u, top: (cardTop + slide) * u, width: cardW * u, height: cardH * u, background: paper,
           boxShadow: `0 ${4 * u}px ${6 * u}px ${alpha('#000000', 0.22)}, 0 ${22 * u}px ${44 * u}px ${alpha('#000000', 0.28)}`,
-          opacity: interpolate(frame, [2, 10], [0, 1], {extrapolateRight: 'clamp'})}}>
+          opacity: interpolate(frame, [2, 10], [CASE_CUT_FLOOR, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
           {/* index-card rules */}
           <div style={{position: 'absolute', left: 0, right: 0, top: 112 * u, height: 3 * u, background: alpha(st.accent, 0.55)}} />
           <div style={{position: 'absolute', left: 70 * u, top: 40 * u, right: 70 * u, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>

@@ -25,11 +25,21 @@ export const chapterAt = <C extends {start_frame: number}>(chapters: C[], frame:
 };
 
 const norm = (x: unknown) => String(x ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, '');
-/** True when a card's own kicker, pill or chapter label already says the chapter's label. Exported for the test. */
-export const cardNamesChapter = (props: Record<string, unknown>, label: string): boolean => {
+/** The label props a component actually draws, where that is not all of kicker / pill / chapter. Was: every card
+ *  counted its kicker, so macro_insert (which never draws one) stood the chapter tag down and 9 salad_back cards
+ *  (u011, u041, u057, u060, u071, u083, u085, u127, u131) had no chapter mark at all. */
+export const DRAWN_LABELS: Record<string, string[]> = {
+  macro_insert: [],
+  hero_number: ['pill'],
+  portrait_frame: [],
+  photo_prop: ['pill'],
+};
+/** True when a card's own kicker, pill or chapter label, one it DRAWS, already says the chapter's label. Exported
+ *  for the test. */
+export const cardNamesChapter = (props: Record<string, unknown>, label: string, component = ''): boolean => {
   const l = norm(label);
   if (!l) return false;
-  return ['kicker', 'pill', 'chapter'].some((k) => norm(props[k]) === l);
+  return (DRAWN_LABELS[component] ?? ['kicker', 'pill', 'chapter']).some((k) => norm(props[k]) === l);
 };
 
 /** Ids of the film's end: the last beat, and when that is an outro title card, the closing beat before it. */
@@ -61,7 +71,7 @@ export const StageChrome: React.FC<{beats: RenderBeat[]}> = ({beats}) => {
   // one chapter mark per card: a card whose own kicker or pill already names the chapter ("Q2" on the route map,
   // the comparison, a type card) keeps it and the chrome tag stands down (was "02 Q2" over the card's "Q2": u015,
   // u057, u075, u106, u132)
-  const namesChapter = Boolean(ch && cardNamesChapter(props0, ch.label));
+  const namesChapter = Boolean(ch && cardNamesChapter(props0, ch.label, beat?.graphic?.component ?? ''));
   const showTag = ch && !endCard && !namesChapter && (st.chapterTag === 'always' || (st.chapterTag === 'stage' && onStage));
   const props = (beat?.graphic?.props ?? {}) as Record<string, unknown>;
   // Was: a world's colour field never reached the tag, so on the Spotlight's amber field (salad-oil film, 30 cards)

@@ -91,7 +91,7 @@ def test_type_cards_are_drawn_on_the_cut_frame_and_break_like_the_phrase():
     body = s[s.index("export const SpotType"):s.index("export const LedgerEntries")]
     floor = float(re.search(r"SPOT_TYPE_FLOOR = ([0-9.]+)", s).group(1))
     assert floor >= 0.4 and "SPOT_TYPE_FLOOR + (1 - SPOT_TYPE_FLOOR)" in body
-    assert "breakInto(" in body and "words.slice(i * per" not in body
+    assert "breakPhrase(" in body and "words.slice(i * per" not in body  # breakPhrase: breakInto, one line fewer when a word would stand alone
     h = _src("stage/HeroNumber.tsx")
     assert "breakInto(text, 2" in h
 

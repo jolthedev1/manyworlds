@@ -39,6 +39,10 @@ export const CLAUSE_BONUS = 0.25;
 /** A last line of one word under a line of three or more ("HELD BY IRA / HAUPT", "LENDING ON ALLIED'S /
  *  RECEIPTS") is an orphan: marked up so a phrase-true split that balances the lines wins. */
 export const ORPHAN_PENALTY = 0.3;
+/** A line that is one word: in a split of 3+ lines, or a word of 3 letters or fewer ("IS", "JOB", "HAS"). */
+export const LONE_PENALTY = 0.6;
+export const loneLine = (l: string, n: number): boolean =>
+  n > 1 && !/\s/.test(l.trim()) && (n >= 3 || bare(l).replace(/'/g, '').length <= 3);
 /** Raggedness: the gap between the widest and narrowest line, as a share of the cost. */
 export const RAGGED = 0.15;
 
@@ -56,6 +60,9 @@ export const splitCost = (lines: string[], widthOf: (s: string) => number): numb
     // "VALID / AND FORGED RECEIPTS": a lone word cut from the "and"/"or" that pairs it reads as a fragment
     if (!/\s/.test(l) && /^(and|or|nor)\b/i.test(lines[i + 1])) pen += LEAN_PENALTY;
   });
+  // a lone word on its own line: in a split of 3+ lines (any line: "LINE GETS / LEFT / WITH THE HOLE"), or a short
+  // one anywhere ("AND THE OIL / IS / IN BAYONNE", salad_back u040, u118, u123, u149)
+  if (lines.length > 1) lines.forEach((l) => { if (loneLine(l, lines.length)) pen += LONE_PENALTY; });
   const last = lines[lines.length - 1];
   if (lines.length > 1 && !/\s/.test(last)) {
     if (last.replace(/[^A-Za-z0-9]/g, '').length <= 3) pen += 0.2;
@@ -89,3 +96,33 @@ export const breakInto = (text: string, k: number, widthOf: (s: string) => numbe
 /** Every line of a split that ends on a leaning word (what QC and the tests call a broken line). */
 export const leaningEnds = (lines: string[]): string[] =>
   lines.slice(0, -1).filter((l) => tailPenalty(l.split(/\s+/).pop() ?? '') >= LEAN_PENALTY);
+
+/** True when a split has a line ending on a leaning word or a lone word line (loneLine). */
+export const flawedSplit = (lines: string[]): boolean =>
+  leaningEnds(lines).length > 0 || lines.some((l) => loneLine(l, lines.length));
+
+/** The best split into `k` lines, or into k-1 when every k-line split is flawed and a k-1 split is not: a six-word
+ *  card in three lines left a word alone ("THE FIRST / JOB / IS TO PAY"); in two it reads "THE FIRST JOB / IS TO
+ *  PAY". The caller sizes the type by the returned line count. */
+export const breakPhrase = (text: string, k: number, widthOf: (s: string) => number): string[] => {
+  const best = breakInto(text, k, widthOf);
+  if (k < 2 || best.length < k || !flawedSplit(best)) return best;
+  const fewer = breakInto(text, k - 1, widthOf);
+  return flawedSplit(fewer) && fewer.length > 1 ? best : fewer;
+};
+
+/** For text the browser wraps (a macro insert's typed line): no-break spaces inside a run of capitalised words (a
+ *  name: "New York", "Ira Haupt") and before a short last word, so a wrap never leaves 'New / York' (salad_back
+ *  u057) or one short word alone on the last line. */
+export const bindPhrase = (text: string): string => {
+  const w = text.split(/\s+/).filter(Boolean);
+  if (w.length < 2) return w.join(' ');
+  const cap = (x: string) => /^[A-Z][a-z'\u2019.&-]*[a-z.]?$/.test(x.replace(/[,;:!?]+$/, '')) && !/[,;:!?]$/.test(x);
+  let out = w[0];
+  for (let i = 1; i < w.length; i++) {
+    const name = i > 1 && cap(w[i - 1]) && /^[A-Z]/.test(w[i]);
+    const tail = i === w.length - 1 && bare(w[i]).length <= 4;
+    out += (name || tail ? '\u00A0' : ' ') + w[i];
+  }
+  return out;
+};
