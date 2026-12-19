@@ -20,7 +20,6 @@ import {useStage, useTheme} from './theme';
 import {fitSize} from './stage/parts';
 import {hash01, seedOf} from './stage/Stage';
 import {mix} from './stage/tokens';
-import {Stamp} from './worlds/grounds';
 import {paperTexture} from './worlds/textures';
 import {WorldObject, useWorld} from './worlds/active';
 
@@ -101,6 +100,96 @@ const useCreep = (duration: number, from = 1.0, to = 1.07) => {
 
 // ------------------------------------------------------------------------------------------------ the stamp
 
+/** The insert's rubber stamp, drawn as a real one is cut: the word on a band across the middle, the ring text on two
+ * arcs (top and bottom) that stop short of the band, and the inner circle knocked out where the band crosses it.
+ * The shared worlds Stamp runs the ring text and the inner circle straight through the band word, so in a close-up
+ * the band's first and last letters read as other glyphs ("$USPENDED": the ring's S and the inner circle over the
+ * word, salad_back u083/u124). Geometry in a 200-unit box; exported for the geometry test (stampGeometry). */
+export const stampGeometry = (word: string) => {
+  const long = word.length > 6;
+  const band: [number, number] = long ? [84, 116] : [80, 120];
+  // the word stays inside the outer ring's inner edge at the band's edges (the inner circle is knocked out there)
+  const half = band[1] - 100;
+  const chord = 2 * Math.sqrt(Math.max(0, 88 * 88 - half * half)) - 8;  // inside the outer ring's inner edge
+  const wordLen = Math.min(chord, word.length * (long ? 19 : 23));
+  // ring arcs: keep clear of the band (its half-height plus the ring glyph height, as an angle at the ring radius)
+  const clear = (Math.asin(Math.min(1, (half + 14) / 74)) * 180) / Math.PI;
+  return {band, wordLen, clear, wordSize: long ? 26 : 32};
+};
+
+const arcPath = (r: number, a0: number, a1: number, sweep: 0 | 1) => {
+  const pt = (a: number) => [100 + r * Math.cos((a * Math.PI) / 180), 100 + r * Math.sin((a * Math.PI) / 180)];
+  const [x0, y0] = pt(a0);
+  const [x1, y1] = pt(a1);
+  return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+};
+
+const InkStamp: React.FC<{x: number; y: number; rot: number; color: string; word: string; size: number; opacity: number; seed: number}> = ({
+  x, y, rot, color, word, size, opacity, seed,
+}) => {
+  const {u} = useTheme();
+  const st = useStage();
+  const id = `mstamp${seed}`;
+  const g = stampGeometry(word);
+  const [b0, b1] = g.band;
+  // top arc reads left to right over the top; bottom arc reads left to right under the bottom (glyphs upright)
+  const top = arcPath(72, 180 + g.clear, 360 - g.clear, 1);
+  const bottom = arcPath(84, 180 - g.clear, g.clear, 0);
+  const arcLen = (r: number) => ((180 - 2 * g.clear) * Math.PI * r) / 180;
+  const ringText = (r: number) => Math.min(arcLen(r) * 0.9, word.length * 14.5);
+  return (
+    <svg width={size * u} height={size * u} viewBox="0 0 200 200"
+      style={{position: 'absolute', left: x * u, top: y * u, transform: `rotate(${rot}deg)`, opacity, mixBlendMode: 'multiply', overflow: 'visible'}}>
+      <defs>
+        <filter id={`${id}f`} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={seed % 97} result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="ink" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed={7} result="w" />
+          <feDisplacementMap in="ink" in2="w" scale="3" />
+        </filter>
+        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+          <rect x="0" y="0" width="200" height="200" fill="white" />
+          <rect x="0" y={b0 - 2} width="200" height={b1 - b0 + 4} fill="black" />
+        </mask>
+        <path id={`${id}t`} d={top} />
+        <path id={`${id}b`} d={bottom} />
+      </defs>
+      <g filter={`url(#${id}f)`} fill="none" stroke={color}>
+        <circle cx="100" cy="100" r="93" strokeWidth="6" />
+        <circle cx="100" cy="100" r="58" strokeWidth="2.5" mask={`url(#${id}m)`} />
+        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize="15" letterSpacing="3">
+          <textPath href={`#${id}t`} startOffset="50%" textAnchor="middle" textLength={ringText(72)} lengthAdjust="spacingAndGlyphs">{word}</textPath>
+        </text>
+        <text fill={color} stroke="none" fontFamily={st.label} fontWeight={700} fontSize="15" letterSpacing="3">
+          <textPath href={`#${id}b`} startOffset="50%" textAnchor="middle" textLength={ringText(84)} lengthAdjust="spacingAndGlyphs">{word}</textPath>
+        </text>
+        <line x1="12" x2="188" y1={b0} y2={b0} strokeWidth="3" />
+        <line x1="12" x2="188" y1={b1} y2={b1} strokeWidth="3" />
+        <text x="100" y={(b0 + b1) / 2 + g.wordSize * 0.36} textAnchor="middle" fill={color} stroke="none" fontFamily={st.display} fontSize={g.wordSize}
+          letterSpacing="1" textLength={g.wordLen} lengthAdjust="spacingAndGlyphs">
+          {word}
+        </text>
+      </g>
+    </svg>
+  );
+};
+
+/** The stamp's place in time. Before the hit the stamp is already in shot, coming down at the lens (large, soft,
+ * faint); it slams onto the paper on the hit. A stamp that only appears on a late hit left the insert an empty
+ * ruled sheet for 0.8-1.7 s after the cut (salad_back u083, u124, u131: blank_entry). Exported for the test. */
+export const stampPhase = (frame: number, land: number) => {
+  const pre = Math.max(0, land - 6);   // the hover ends, the slam begins
+  if (frame >= land) return {scale: 1, opacity: 0.9, blur: 0};
+  if (frame >= pre) {
+    const k = (frame - pre) / Math.max(1, land - pre);
+    return {scale: 1.06 - 0.06 * k, opacity: 0.4 + 0.5 * k, blur: 3 * (1 - k)};
+  }
+  // the hover stays small enough that the soft ring never reaches the typed line on the left
+  const k = pre > 0 ? frame / pre : 1;
+  return {scale: 1.08 - 0.02 * k, opacity: 0.34 + 0.06 * k, blur: 3};
+};
+
 const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -108,30 +197,34 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
   const sy = useSync();
   const s = seedOf(w.seed);
   const land = sy.frameOf('hit') ?? sy.frameOf('land') ?? 12;
-  const slam = interpolate(frame, [land - 5, land], [1.5, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const ph = stampPhase(frame, land);
   const shake = frame >= land && frame < land + 3 ? (frame - land === 1 ? -4 : 2) : 0;
-  const creep = useCreep(duration, 1.0, 1.06);
+  const creep = useCreep(duration, 1.0, 1.05);
   const ink = mix(w.accent, '#5A140C', 0.4);
   const line = str(p.line);
   const word = str(p.word, 'FILED').toUpperCase();
-  const typed = ramp(frame, 0, 8);
   const hasValue = p.value !== undefined && p.value !== null;
   // the typed line sits left of the stamp and wraps there: a stamp that clips the line's last word reads as a
-  // layout collision, not a stamp (seen in the v3.2 frames: 'revoked.' half under the ring)
-  const stampX = hasValue ? 1040 : 900;
+  // layout collision, not a stamp (seen in the v3.2 frames: 'revoked.' half under the ring). The line is typed
+  // already: it is on the sheet on the cut frame (the insert never opens on a bare ruled sheet).
+  const stampX = hasValue ? 1040 : 920;
+  const size = hasValue ? 760 : 780;
   const lineW = stampX - 250 - 60;
   const lineSize = line.length > 60 ? 56 : line.length > 36 ? 66 : 84;
+  // the stamp's centre on the sheet; the slam and the hover scale about it, so the ring stays whole in frame
+  const cx = stampX + size / 2;
+  const cy = (hasValue ? 300 : 280) + size / 2;
   return (
     <AbsoluteFill style={{overflow: 'hidden', transform: `translateY(${shake * u}px)`}}>
       <Bed w={w} />
-      <AbsoluteFill style={{transform: `scale(${creep})`, transformOrigin: '58% 52%'}}>
-        <DOF band={[22, 84]} angle={172} blur={8}>
+      <AbsoluteFill style={{transform: `scale(${creep})`, transformOrigin: '50% 52%'}}>
+        <DOF band={[18, 88]} angle={172} blur={8}>
           <Sheet w={w} x={-160} y={-140} width={2300} height={1420} rot={-4 + hash01(s) * 2}>
             {Array.from({length: 8}).map((_, i) => (
               <div key={i} style={{position: 'absolute', left: 250 * u, right: 160 * u, top: (300 + i * 130) * u, height: 2 * u, background: alpha(w.ink, 0.12)}} />
             ))}
             <div style={{position: 'absolute', left: 250 * u, top: (hasValue ? 330 : 520) * u, width: lineW * u, fontFamily: st.serif, fontSize: lineSize * u, lineHeight: 1.22,
-              color: alpha(w.ink, 0.88), opacity: typed}}>
+              color: alpha(w.ink, 0.88)}}>
               {line}
             </div>
             {hasValue ? (
@@ -139,9 +232,10 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
                 {formatNumber(num(p.value), p.decimals ?? 0, '', '')}
               </div>
             ) : null}
-            <div style={{position: 'absolute', inset: 0, opacity: frame >= land ? 1 : 0, transform: `scale(${slam})`, transformOrigin: '58% 52%'}}>
-              <Stamp x={stampX} y={hasValue ? 300 : 260} rot={-12 + hash01(s + 3) * 7} color={ink} word={word.length > 11 ? word.slice(0, 11) : word}
-                ring={`${word} · ${word} · `} size={hasValue ? 820 : 880} opacity={0.9} />
+            <div style={{position: 'absolute', inset: 0, transform: `scale(${ph.scale})`, transformOrigin: `${cx * u}px ${cy * u}px`,
+              filter: ph.blur > 0 ? `blur(${ph.blur * u}px)` : undefined}}>
+              <InkStamp x={stampX} y={hasValue ? 300 : 280} rot={-12 + hash01(s + 3) * 7} color={ink} word={word.length > 11 ? word.slice(0, 11) : word}
+                size={size} opacity={ph.opacity} seed={s % 9973} />
             </div>
           </Sheet>
         </DOF>
@@ -180,14 +274,23 @@ const penLine = (s: number): [number, number][] => {
   return pts;
 };
 
+/** How much of the pen line is written at `frame`: from the cut, done by the hit (the spoken word) or after 44
+ * frames, whichever comes first (never under 24), so the insert opens with the pen already on paper. Exported for
+ * the test. */
+export const signatureProgress = (frame: number, hit: number | null | undefined, duration: number) => {
+  const len = Math.max(24, Math.min(44, hit && hit > 0 ? hit : duration * 0.5));
+  return interpolate(frame, [0, len], [0.06, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
+};
+
 const SignatureInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();
   const sy = useSync();
   const s = seedOf(w.seed) % 997;
-  const start = sy.frameOf('hit') ?? 8;
-  const write = ramp(frame, start, Math.max(24, Math.min(44, duration * 0.5)));
+  // the pen is on the line on the cut frame and the name finishes on the hit (the word the narration lands on).
+  // Writing only FROM a late hit left the insert a blank line under two blurred lines for 3.2 s (salad_back u071).
+  const write = signatureProgress(frame, sy.frameOf('hit'), duration);
   const creep = useCreep(duration, 1.0, 1.05);
   const lines = (p.lines ?? []).slice(0, 4);
   const pts = penLine(s);
@@ -198,11 +301,11 @@ const SignatureInsert: React.FC<{p: MacroInsertProps; duration: number; w: World
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <Bed w={w} />
       <AbsoluteFill style={{transform: `scale(${creep})`, transformOrigin: '52% 64%'}}>
-        <DOF band={[40, 86]} angle={180} blur={7}>
+        <DOF band={[22, 86]} angle={180} blur={7}>
           <Sheet w={w} x={-120} y={-160} width={2200} height={1420} rot={-2}>
             <div style={{position: 'absolute', left: 120 * u, top: 160 * u, width: 1920 * u, height: 1080 * u}}>
               {lines.map((l, i) => (
-                <div key={i} style={{position: 'absolute', left: 220 * u, top: (110 + i * 100) * u, width: 1460 * u, fontFamily: i === 0 ? st.label : st.serif,
+                <div key={i} style={{position: 'absolute', left: 220 * u, top: (230 + i * 90) * u, width: 1460 * u, fontFamily: i === 0 ? st.label : st.serif,
                   fontSize: (i === 0 ? 34 : 56) * u, lineHeight: 1.15, letterSpacing: i === 0 ? '0.3em' : '0.005em', fontWeight: i === 0 ? 700 : 400,
                   color: alpha(w.ink, i === 0 ? 0.7 : 0.86)}}>{l}</div>
               ))}
@@ -213,7 +316,7 @@ const SignatureInsert: React.FC<{p: MacroInsertProps; duration: number; w: World
                 {write > 0 && write < 1 ? (
                   <g transform={`translate(${head[0] * u}, ${head[1] * u}) rotate(-34)`}>
                     <path d={`M0 0 L${-15 * u} ${-74 * u} L${15 * u} ${-74 * u} Z`} fill={mix(w.ink, '#000000', 0.3)} />
-                    <rect x={-17 * u} y={-440 * u} width={34 * u} height={368 * u} fill={mix('#2A2A2E', w.accent, 0.12)} />
+                    <rect x={-17 * u} y={-300 * u} width={34 * u} height={228 * u} fill={mix('#2A2A2E', w.accent, 0.12)} />
                   </g>
                 ) : null}
               </svg>
