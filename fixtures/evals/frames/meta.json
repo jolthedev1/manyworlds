@@ -1,0 +1,99 @@
+{
+ "films": {
+  "salad": {
+   "shots": {
+    "u006": "doc quote on the desk page: caption cover on the cut frame",
+    "u011": "ledger without a label: centred amount",
+    "u018": "case file: clipped tab text",
+    "u023": "spine to spine: join_jump",
+    "u024": "engraved hero after a spine: join",
+    "u071": "signature insert: hit insert blank cut",
+    "u079": "bleed hero $8M: echo subs, bleed",
+    "u098": "scale chart: lopsided",
+    "u110": "comparison: label collisions",
+    "u113": "scale chart: declared lean (data-balance=scale)",
+    "u135": "figure carry into a hero (text_dissolve)"
+   },
+   "clip_firsts": [
+    "u005",
+    "u011",
+    "u017",
+    "u022",
+    "u070",
+    "u078",
+    "u097",
+    "u109",
+    "u112",
+    "u134"
+   ],
+   "beats": 20,
+   "frames": 3098
+  },
+  "ep01": {
+   "shots": {
+    "u006": "signature insert: covered part",
+    "u029": "money pipe: label runs (label_run), covered parts, framing balance",
+    "u030": "ticket after the pipe: bleed, join",
+    "u032": "unit grid: lopsided",
+    "u033": "money pipe after the grid: join pop",
+    "u041": "bar chart: label collisions, balance",
+    "u067": "quote: column flush left (lopsided)",
+    "u078": "quote: centring",
+    "u088": "running ledger: clipped rows"
+   },
+   "clip_firsts": [
+    "u006",
+    "u029",
+    "u040",
+    "u066",
+    "u077",
+    "u088"
+   ],
+   "beats": 13,
+   "frames": 1852
+  },
+  "ep02": {
+   "shots": {
+    "u001": "calendar: clipped glyphs at the frame edge",
+    "u006": "timeline: label collisions",
+    "u007": "hero on the desk: caption cover on the entrance",
+    "u024": "ticket insert: echo sub, caption cover",
+    "u028": "quote: column flush left of its block (lopsided)",
+    "u038": "bleed hero: bottom-heavy (lopsided), bleed figure",
+    "u039": "receipt: the amount reads whole on the cut",
+    "u046": "figure carry: $356,000 dissolving into 38,000,000 (text_dissolve)",
+    "u049": "spine: $USPENDED stamp over its host, infinity glyph ink",
+    "u062": "spine: balance counts only the ink on screen",
+    "u066": "figure carry: 3 dissolving into 19% (text_dissolve)",
+    "u074": "spine: lopsided cut-in",
+    "u118": "ledger: row order, money column"
+   },
+   "clip_firsts": [
+    "u001",
+    "u005",
+    "u023",
+    "u027",
+    "u037",
+    "u045",
+    "u048",
+    "u061",
+    "u065",
+    "u073",
+    "u117"
+   ],
+   "beats": 23,
+   "frames": 3175
+  }
+ },
+ "log": [
+  {
+   "t": "2026-12-19",
+   "films": [
+    "ep01",
+    "ep02",
+    "salad"
+   ],
+   "reason": "First freeze: 33 drawn shots from the salad pilot, ep01 and ep02 that each once showed a render defect the QC now catches (round 12)."
+  }
+ ]
+}

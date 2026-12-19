@@ -383,7 +383,7 @@ def balance_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int 
         return []
     bid = beat["id"]
     comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
-    W, H = box[2] - box[0], min(box[3], foot) - box[1]
+    W = box[2] - box[0]
     why = []
     if abs(st["dx"]) > BALANCE_OFF:
         why.append(f"its centre of ink is {abs(st['dx']):.0%} {'right' if st['dx'] > 0 else 'left'} of centre")

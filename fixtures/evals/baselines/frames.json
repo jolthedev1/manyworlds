@@ -1,0 +1,383 @@
+{
+ "suite": "frames",
+ "cases": {
+  "ep01": {
+   "findings": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "major": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_unsafe": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "frames_probed": {
+    "value": 46.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "shots": {
+    "value": 9.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "check.content_off_paper": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.covered_part": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.geometry_probe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.join_jump": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.join_pop": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.label_run": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.lopsided": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.map_scale": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_caption": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_clipped": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_crossed": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_dissolve": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_dressing": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_off_frame": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overflow": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overhang": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overlap": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_repeat": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_truncated": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   }
+  },
+  "ep02": {
+   "findings": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "major": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_crossed": {
+    "value": 1.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "frames_probed": {
+    "value": 74.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "shots": {
+    "value": 13.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "check.content_off_paper": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.covered_part": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.geometry_probe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.join_jump": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.join_pop": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.label_run": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.lopsided": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.map_scale": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_caption": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_clipped": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_dissolve": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_dressing": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_off_frame": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overflow": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overhang": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overlap": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_repeat": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_truncated": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_unsafe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   }
+  },
+  "salad": {
+   "findings": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "major": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "frames_probed": {
+    "value": 62.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "shots": {
+    "value": 11.0,
+    "better": "equal",
+    "tol": 0
+   },
+   "check.content_off_paper": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.covered_part": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.geometry_probe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.join_jump": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.join_pop": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.label_run": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.lopsided": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.map_scale": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_caption": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_clipped": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_crossed": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_dissolve": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_dressing": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_off_frame": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overflow": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overhang": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_overlap": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_repeat": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_truncated": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.text_unsafe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   }
+  }
+ },
+ "log": [
+  {
+   "t": "2026-12-19",
+   "rev": "0bbc304+dirty",
+   "cases": [
+    "ep01",
+    "ep02",
+    "salad"
+   ],
+   "reason": "First freeze of the frames suite (round 12): 33 drawn shots; 2 minor findings left, ep01 u033 text_unsafe (UNITED near the right edge) and ep02 u074 text_crossed (spine, mid-build)."
+  }
+ ]
+}

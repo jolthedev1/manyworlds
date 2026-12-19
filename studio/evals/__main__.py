@@ -7,9 +7,9 @@ import sys
 import time
 from pathlib import Path
 
-from . import SUITES
-from .core import (BASELINES, HISTORY, Case, append_history, baseline_diff, baseline_doc, compare, load_baseline,
-                   read_history, render_rows, to_json, write_baseline)
+from . import ALL_SUITES, NEEDS_REASON, SLOW_SUITES, SUITES
+from .core import (BASELINES, HISTORY, Case, append_history, baseline_diff, baseline_doc, compare, git_rev,
+                   load_baseline, read_history, render_rows, to_json, write_baseline)
 
 
 def run_suite(name: str, a) -> list[Case]:
@@ -27,7 +27,10 @@ def run_suite(name: str, a) -> list[Case]:
         from .sourcing import run
         return run(recording=a.recording, cases=cases)
     if name == "ideation": return __import__("studio.evals.ideation", fromlist=["run"]).run(cases=cases)  # noqa: E701
-    raise SystemExit(f"unknown suite {name!r} (have {', '.join(SUITES)})")
+    if name == "frames":
+        from .frames import run
+        return run(cases=cases, keep=getattr(a, "keep_frames", None))
+    raise SystemExit(f"unknown suite {name!r} (have {', '.join(ALL_SUITES)})")
 
 
 def run_tier1(a):
@@ -97,6 +100,9 @@ def cmd_run(a) -> int:
             print(f"  FAIL (absolute rule) {x}")
         if a.update_baseline:
             new = baseline_doc(name, cases, old, only=set(a.case) if a.case else None)
+            if name in NEEDS_REASON:
+                new["log"] = [*(old or {}).get("log", []), {"t": time.strftime("%Y-%m-%d"), "rev": git_rev(),
+                                                             "cases": sorted(c.id for c in cases), "reason": a.reason}]
             diff = baseline_diff(old, new)
             print(f"  baseline {root / (name + '.json')}: " + (f"{len(diff)} change(s)" if diff else "unchanged"))
             for line in diff:
@@ -156,6 +162,12 @@ def cmd_freeze(a) -> int:
         paths = F.freeze_diagram()
     elif a.what == "sourcing":
         paths = F.freeze_sourcing(a.hand_manifest, a.http_cache)
+    elif a.what == "frames":
+        from .frames import freeze_frames
+        src = dict(x.split("=", 1) for x in a.source or [])
+        if not src:
+            raise SystemExit("freeze frames needs --source FILM=PLAN.json (salad, ep01, ep02; any subset)")
+        paths = freeze_frames({k: Path(v) for k, v in src.items()}, a.reason or "")
     else:
         raise SystemExit(f"unknown fixture set {a.what!r}")
     for p in paths:
@@ -171,12 +183,14 @@ def main(argv=None) -> int:
     ap.add_argument("--history", help=f"trend file (default {HISTORY}, or STUDIO_EVALS_HISTORY)")
     ap.add_argument("--baselines", help=f"baseline dir (default {BASELINES})")
     if cmd == "report":
-        ap.add_argument("--suite", action="append", choices=[*SUITES, "judges"])
+        ap.add_argument("--suite", action="append", choices=[*ALL_SUITES, "judges"])
         ap.add_argument("--last", type=int, default=5)
         ap.add_argument("--changed", action="store_true", help="only metrics that moved off the baseline")
         return cmd_report(ap.parse_args(argv))
     if cmd == "freeze":
-        ap.add_argument("what", choices=SUITES)
+        ap.add_argument("what", choices=ALL_SUITES)
+        ap.add_argument("--source", action="append", help="frames: FILM=render_plan.json to cut the shots from")
+        ap.add_argument("--reason", help="frames: why the frozen shots change (required; kept in meta.json)")
         ap.add_argument("--slice-video", type=Path, help="plan: the v9.1 render of 3:20-4:50")
         ap.add_argument("--slice-plan", type=Path, help="plan: its render plan (full or already sliced)")
         ap.add_argument("--slice-public", type=Path, help="plan: its public dir (clip sidecars)")
@@ -184,7 +198,8 @@ def main(argv=None) -> int:
         ap.add_argument("--hand-manifest", type=Path, help="sourcing: the hand-picked manifest.json")
         ap.add_argument("--http-cache", type=Path, help="sourcing: the HTTP cache to record from")
         return cmd_freeze(ap.parse_args(argv))
-    ap.add_argument("--suite", action="append", choices=SUITES, help="repeatable; default: all tier-0 suites")
+    ap.add_argument("--suite", action="append", choices=ALL_SUITES, help="repeatable; default: all tier-0 suites "
+                    f"(the slow ones, {', '.join(SLOW_SUITES)}, only when named)")
     ap.add_argument("--case", action="append", help="only this case id (repeatable)")
     ap.add_argument("--tier", type=int, choices=(0, 1), default=0)
     ap.add_argument("--update-baseline", action="store_true", help="write the current numbers as the baseline "
@@ -192,6 +207,8 @@ def main(argv=None) -> int:
     ap.add_argument("--verbose", "-v", action="store_true", help="every metric, not only the ones that moved")
     ap.add_argument("--json", type=Path, help="write the full result here")
     ap.add_argument("--no-history", action="store_true")
+    ap.add_argument("--reason", help="--update-baseline of a suite that keeps a log (frames): why the numbers move")
+    ap.add_argument("--keep-frames", type=Path, help="frames: keep the geometry sidecars in this dir")
     # candidates: score something new against the frozen baseline
     ap.add_argument("--candidate", type=Path, help="script: a directed script json or plain text (tier 1: the "
                     "script to judge against the champion)")
@@ -208,6 +225,9 @@ def main(argv=None) -> int:
                     "that family are excluded)")
     ap.add_argument("--ledger", help="tier 1 live: the story client's spend ledger")
     a = ap.parse_args(argv)
+    if a.update_baseline and not (a.reason or "").strip() and set(a.suite or []) & NEEDS_REASON:
+        ap.error(f"--update-baseline of {', '.join(sorted(set(a.suite) & NEEDS_REASON))} needs --reason: say why "
+                 "the frozen counts may move (it is kept in the baseline's log)")
     if a.tier == 1 and a.update_baseline is False and a.max_usd is None:
         ap.error("--tier 1 needs --max-usd")
     return cmd_run(a)

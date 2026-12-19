@@ -43,6 +43,54 @@ A metric that moves past its tolerance in the good direction shows as `improved`
 Most counts have tolerance 0. Soft numbers get a small band: shares ±0.03, the pixel change rate ±15 events a minute,
 minor lint findings +1 or +2.
 
+## Render QC: the frames suite (slow, on demand)
+
+```
+PYTHONPATH=. python -m studio.evals --suite frames            # ~2 min, $0, offline: renders 182 probe frames
+PYTHONPATH=. python -m studio.evals --suite frames --case ep02 -v --keep-frames /tmp/fr   # one film, sidecars kept
+PYTHONPATH=. pytest -m render tests/test_evals_frames.py      # the same gate as a test
+```
+
+Tier 0 guards the script, the plan, the diagrams, sourcing and ideation, but not rendered frames. `frames`
+(studio/evals/frames.py) guards them. It holds 33 shots from three films (salad 11, ep01 9, ep02 13). Each shot
+once showed a render defect that the QC now catches: clipped glyphs and `$USPENDED` stamps, bleed heroes, pipe
+labels (`label_run`, `covered_part`), joins, quotes, the receipt, lopsided pictures, spine ink, and figure carries
+that dissolved one number into another (`text_dissolve`). `frames.SHOTS` names the defect class for each shot.
+
+- Inputs: fixtures/evals/frames/<film>.plan.json, cut from the films' render plans. Each shot keeps the beat
+  before it when the two were contiguous in the film, so its join, carry or transition renders as it did. The clips
+  are re-timed end to end, and their captions and chapter tags move with them. Only drawn graphic beats are allowed:
+  the cut refuses a photo, clip or print, so the fixtures hold no third-party picture. The renderer needs only its
+  fonts and map shapes.
+- Run: three `renderer/layout.mjs --geometry` processes in parallel. Each one probes its shots at
+  `geometry_qc.sample_frames`: the cut and the frame before it, the entrance, the middle of a transition and the
+  settled frame. A clip's first beat is not probed at its join, because the frame before it belongs to another
+  shot. Then `geometry_findings` runs, which includes cut_qc's join checks.
+- Metrics, one case per film: `findings`, `major`, and `check.<name>` for every check geometry_qc and cut_qc can
+  report from a sidecar. Checks that find nothing today are pinned at 0. All of these are `lower` with tolerance
+  0, so any count going up fails. `frames_probed` and `shots` are `equal`. At the first freeze the counts were
+  salad 0, ep01 1 (`text_unsafe`, u033) and ep02 1 (`text_crossed`, u074, mid-build), all minor.
+- It is not in tier 0. `python -m studio.evals`, `test_tier0_matches_the_committed_baselines` and the default
+  pytest run skip it. `tests/test_evals_frames.py::test_frames_suite_matches_its_baseline` is marked `render`.
+
+### Re-freezing the frames suite (a reason is required)
+
+The counts and the shots both move only with a written reason. Each reason is appended to a log that is committed
+with the change:
+
+```
+# new counts (a check got stricter, a defect is fixed and its count drops, a new check lands):
+PYTHONPATH=. python -m studio.evals --suite frames --update-baseline --reason "text_dissolve added: ..."
+# new shots or a re-planned film (sources: full render plans, as `studio.planner.plan.realize` writes them):
+PYTHONPATH=. python -m studio.evals freeze frames --source ep02=out/ep02/plan.json --reason "u090 added: ..."
+PYTHONPATH=. python -m studio.evals --suite frames --update-baseline --reason "same: ep02 re-cut"
+```
+
+Without `--reason`, both commands refuse. The baseline keeps its log in fixtures/evals/baselines/frames.json under
+`log`, and the fixtures keep theirs in fixtures/evals/frames/meta.json. Read the printed diff before you commit. A
+count that goes up because a renderer change made a shot worse is a regression to fix, not one to freeze. Freeze it
+only if the new finding is a false positive you have confirmed on the frame, and say so in the reason.
+
 ## Scoring a candidate instead of the frozen input
 
 ```
@@ -86,7 +134,7 @@ baseline next to its last N values.
 ## Fixtures: what is frozen, and how to refreeze
 
 `python -m studio.evals freeze script|plan|diagram|sourcing` rebuilds a fixture set
-(studio/evals/freeze.py). Refreeze on purpose, then run `--update-baseline`, and commit both with the reason.
+(studio/evals/freeze.py; `freeze frames` is in studio/evals/frames.py and needs `--reason`, see above). Refreeze on purpose, then run `--update-baseline`, and commit both with the reason.
 
 - The planner's inputs are frozen, not the planner. The planner, look.py and variety.yaml are what the plan suite
   tests.
