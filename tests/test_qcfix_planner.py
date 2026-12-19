@@ -101,3 +101,21 @@ def test_a_lower_case_label_keeps_the_narrations_names():
     assert proper_case("the exchange's records", "The records. In the exchange's records, the Exchange kept it.") \
         == "the exchange's records"            # said in lower case too: not a name
     assert proper_case("in the records", "In the records it was.") == "in the records"   # sentence-initial only
+
+
+def test_caption_lines_never_end_on_a_leaning_word_split_a_name_or_stand_alone():
+    """film-eye on salad_back: "it suspends one of its", "a brokerage called Ira", "So the Exchange suspends a",
+    "calls, the cash a futures", and one-word captions ("tanks.", "banks,")."""
+    from studio.planner.plan import _LEANS, _bare, caption_lines
+    lines = ["So the Exchange suspends a brokerage called Ira Haupt and Company.",
+             "It suspends one of its own member firms for a rule about capital.",
+             "Haupt cannot meet its margin calls, the cash a futures position demands.",
+             "The oil was in the tanks.", "Then the banks.",
+             "Forty million dollars of soybean oil sat in Bayonne, New Jersey, on paper."]
+    for t in lines:
+        out = [[w for w, *_ in x] for x in caption_lines([(w, 0.0, 0.1) for w in t.split()])]
+        assert sum(out, []) == t.split()
+        assert all(1 < len(x) <= 5 for x in out), out
+        for x, nxt in zip(out, out[1:]):
+            assert _bare(x[-1]) not in _LEANS, out
+            assert not (x[-1][:1].isupper() and nxt[0][:1].isupper() and not x[-1].endswith(".")), out

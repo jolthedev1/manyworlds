@@ -32,6 +32,63 @@ END_CARD_S = 6.0
 
 # ---------------------------------------------------------------- captions (port of the v8 recipe, generic)
 
+# a caption line never ends on a word that leans on the next one ("one of its", "suspends a", "the cash a")
+_LEANS = {"a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "from", "with", "into", "onto", "and", "or",
+          "but", "nor", "as", "than", "that", "its", "his", "her", "their", "our", "my", "your", "this", "these",
+          "those", "which", "who", "whose", "is", "was", "were", "are", "be", "been", "had", "has", "have", "not",
+          "no", "every", "each", "some", "about", "over", "under", "between", "per", "if", "so", "called", "named",
+          "mr.", "mrs.", "dr.", "st."}
+
+
+def _bare(w: str) -> str:
+    return w.lower().strip("\"“”‘’()[]")
+
+
+def caption_lines(timed: list, max_words: int = 5, max_chars: int = 34) -> list[list]:
+    """One sentence's timed words grouped into caption lines (<= max_words): the cheapest set of breaks, where a
+    break after punctuation is good, a break after a leaning word ("of", "a", "its") or inside a name ("Ira |
+    Haupt") is bad, and a one-word line is worst ("tanks."). The greedy grouping it replaces cut "it suspends one of
+    its", "a brokerage called Ira", and left one-word lines (salad_back)."""
+    words = [w[0] for w in timed]
+    n = len(words)
+    if n == 0:
+        return []
+
+    def brk(i: int) -> float:          # the cost of ending a line after word i (not the sentence's last)
+        w, nxt = words[i], words[i + 1]
+        if w[-1] in ",;:\u2014" or w.endswith("--"):
+            return 2.0 if w[:1].isupper() and nxt[:1].isupper() else -1.0   # "Bayonne, | New Jersey" is one name
+        if _bare(w) in _LEANS:
+            return 6.0
+        if w[:1].isupper() and nxt[:1].isupper() and i > 0:
+            return 6.0                  # inside a name
+        if nxt[:1] in "(\u2014" or _bare(nxt) in {"percent", "million", "billion", "dollars", "cents"}:
+            return 4.0
+        return 1.0
+
+    def line(a: int, b: int) -> float:  # words a..b-1 on one line
+        k = b - a
+        chars = sum(len(w) for w in words[a:b]) + k - 1
+        c = {1: 9.0, 2: 1.5}.get(k, 0.0) if n > 1 else 0.0
+        # a clause boundary inside a line ("its margin calls, the cash"): two thoughts on one line
+        c += 2.0 * sum(1 for w, nx in zip(words[a:b - 1], words[a + 1:b])
+                       if w[-1] in ",;:" and not (w[:1].isupper() and nx[:1].isupper()))
+        return c + (3.0 if chars > max_chars else 0.0)
+
+    best = [0.0] + [float("inf")] * n
+    back = [0] * (n + 1)
+    for b in range(1, n + 1):
+        for a in range(max(0, b - max_words), b):
+            c = best[a] + line(a, b) + (brk(b - 1) if b < n else 0.0)
+            if c < best[b]:
+                best[b], back[b] = c, a
+    cuts, b = [], n
+    while b > 0:
+        cuts.append((back[b], b))
+        b = back[b]
+    return [timed[a:b] for a, b in reversed(cuts)]
+
+
 def build_captions(inp: Inputs) -> list[dict]:
     """Word-highlight caption lines from the display script (numerals, as a viewer reads), timed by the spoken
     words: <= 5 words a line, broken at punctuation."""
@@ -43,18 +100,7 @@ def build_captions(inp: Inputs) -> list[dict]:
             continue
         shown = s.display.split() or s.text.split()
         timed = time_display_words(shown, said)
-        lines, cur = [], []
-        for w in timed:
-            cur.append(w)
-            if len(cur) >= 5 or (w[0][-1] in ",.?!;:" and len(cur) >= 2):
-                lines.append(cur)
-                cur = []
-        if cur:
-            if lines and len(cur) == 1 and len(lines[-1]) < 6:
-                lines[-1] += cur
-            else:
-                lines.append(cur)
-        for x in lines:
+        for x in caption_lines(timed):
             out.append({"text": " ".join(w for w, *_ in x), "words": [[w, round(a, 3), round(b, 3)] for w, a, b in x]})
     return out
 
