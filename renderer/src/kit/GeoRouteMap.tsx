@@ -36,6 +36,7 @@ import {
 import {revealFrames, useSync, useTransparent} from './sync';
 import {luma, useTheme} from './theme';
 import {FramePinned} from '../beats/Camera';
+import {fitSize} from './stage/parts';
 
 /** The map is drawn on the cut frame at this opacity and settles to full: a map faded up from 0 left the cut an
  *  empty sheet (salad_back u015). */
@@ -92,8 +93,12 @@ export const MAP_TOL_PX = 0.5;
 /** Natural Earth and OurAirports are both public domain: the credit is courtesy, not a licence term. */
 /** The map-data credit on the frame (1080p): left and bottom inside the 5% title-safe area, under the caption pill
  *  (whose bottom is ~960). Exported for the test. */
-export const MAP_CREDIT = {left: 96, bottom: 56, size: 22};
-export const DEFAULT_MAP_SOURCE = 'Map data: Natural Earth (public domain) · Airports: OurAirports';
+export const MAP_CREDIT = {left: 96, bottom: 56, size: 22, maxRight: 1500};
+export const DEFAULT_MAP_SOURCE = 'Map: Natural Earth · Airports: OurAirports';
+/** The credit line: Natural Earth (public domain) for the land, OurAirports only when an airport from its table is
+ *  drawn (was the full 'Map data: Natural Earth (public domain) · Airports: OurAirports' on every map, ~1000px of
+ *  22px caps, on a map with no airport, salad_back u015). Exported for the test. */
+export const mapCredit = (usedAirports: boolean): string => (usedAirports ? DEFAULT_MAP_SOURCE : 'Map: Natural Earth');
 
 // ---------------------------------------------------------------- small helpers
 
@@ -213,7 +218,8 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
   const tints: RegionTint[] = Array.isArray(props.highlight_regions) ? props.highlight_regions : [];
 
   // ------------------------------------------------ resolve nodes and routes
-  const {nodes, routes} = useMemo(() => {
+  const {nodes, routes, usedAirports} = useMemo(() => {
+    let usedAirports = false;
     const hubs = (Array.isArray(props.hubs) ? props.hubs : []).slice(0, 40);
     const nodes: Node[] = [];
     const byKey = new Map<string, Node>();
@@ -230,6 +236,7 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
       const lat = h?.lat !== undefined ? num(h.lat) : ap?.[0];
       const lon = h?.lon !== undefined ? num(h.lon) : ap?.[1];
       if (lat === undefined || lon === undefined) return;
+      if (h?.lat === undefined || h?.lon === undefined || (ap && !h?.label)) usedAirports = true;
       add({
         key: h.id ? str(h.id) : code ?? `#${i}`,
         code,
@@ -251,13 +258,14 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
       if (hit) return hit;
       const ap = airport(k);
       if (!ap) return undefined;
+      usedAirports = true;
       return add({key: k, code: k, ll: [ap[1], ap[0]], name: ap[3] || k, isHub: false, size: 1, order: nodes.length});
     };
     const routes = (Array.isArray(props.routes) ? props.routes : [])
       .slice(0, 80)
       .map((r, i) => ({r, i, a: find(r?.from), b: find(r?.to)}))
       .filter((x): x is {r: GeoRoute; i: number; a: Node; b: Node} => Boolean(x.a && x.b && x.a !== x.b));
-    return {nodes, routes};
+    return {nodes, routes, usedAirports};
   }, [props.hubs, props.routes, geo]);
 
   // ------------------------------------------------ projection
@@ -581,6 +589,9 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
 
   // ------------------------------------------------ labels
   const labelFont = type.label ?? type.body;
+  // the credit fits on one line inside the safe area, left of the channel bug (x <= MAP_CREDIT.maxRight)
+  const credit = str(props.source ?? mapCredit(usedAirports));
+  const creditSize = Math.min(MAP_CREDIT.size, fitSize(credit.toUpperCase(), labelFont, MAP_CREDIT.maxRight - MAP_CREDIT.left - 0.06 * MAP_CREDIT.size * credit.length, MAP_CREDIT.size, 400, 16));
   const creditIn = interpolate(frame, [30, 42], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const monoFont = "'DM Mono', ui-monospace, monospace";
   const mode = props.label_mode ?? 'hubs';
@@ -1052,8 +1063,8 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
           caption band. Was: SourceNote at bottom 40 inside the camera, carried onto the sheet's border by the push */}
       <FramePinned>
         <div data-qc="chrome" style={{position: 'absolute', left: MAP_CREDIT.left * u, bottom: MAP_CREDIT.bottom * u, fontFamily: labelFont,
-          fontSize: MAP_CREDIT.size * u, letterSpacing: '0.06em', textTransform: 'uppercase', color: palette.muted, opacity: 0.9 * creditIn}}>
-          {props.source ?? DEFAULT_MAP_SOURCE}
+          fontSize: creditSize * u, whiteSpace: 'nowrap', letterSpacing: '0.06em', textTransform: 'uppercase', color: palette.muted, opacity: 0.9 * creditIn}}>
+          {credit}
         </div>
       </FramePinned>
       {texture ? null : (

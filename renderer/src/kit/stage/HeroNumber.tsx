@@ -110,8 +110,10 @@ export const HeroNumber: React.FC<{props: HeroNumberProps; duration: number}> = 
   </StageTheme>
 );
 
-/** The stroke opacity of the true figure's outline while a roll tumbles (the certificate's cut floor). */
-export const HERO_ROLL_OUTLINE = 0.35;
+/** The stroke opacity of the true figure's outline, drawn over the wheels while a roll tumbles. */
+export const HERO_ROLL_OUTLINE = 0.8;
+/** A spinning wheel's opacity: the blur is motion behind the outline, not the figure. */
+export const HERO_ROLL_WHEEL = 0.35;
 
 const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props, duration}) => {
   const st = useStage();
@@ -202,13 +204,13 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
           >
             {lines.length > 1 ? lines.map((l, i) => <div key={i}>{l}</div>) : !rolling || !wheels ? finalText : (
               <>
-                {/* the true figure's outline under the tumbling wheels, as on the certificate (ENGRAVED_CUT_FLOOR): the
-                    cut frame reads as this figure arriving, never as a blur (salad_back u135) */}
-                <span data-qc="dressing" style={{position: 'absolute', left: 0, right: 0, top: 0, textAlign: 'center', color: 'transparent',
-                  WebkitTextStroke: `${2.2 * u}px ${alpha(tone === 'accent' ? '#FFFCF5' : st.secondary, HERO_ROLL_OUTLINE)}`, textShadow: 'none'}}>{finalText}</span>
                 {wheels.map((w, i) => (w.spinning
-                  ? <span key={i} style={{filter: 'url(#herorollblur)', opacity: 0.8}}>{w.ch}</span>
+                  ? <span key={i} style={{filter: 'url(#herorollblur)', opacity: HERO_ROLL_WHEEL}}>{w.ch}</span>
                   : <span key={i}>{w.ch}</span>))}
+                {/* the true figure's outline OVER the tumbling wheels, at a contrast that reads at phone size: the cut
+                    frame reads as this figure arriving. Under the wheels at 0.35 it was lost in the blur (u135) */}
+                <span data-qc="dressing" style={{position: 'absolute', left: 0, right: 0, top: 0, textAlign: 'center', color: 'transparent',
+                  WebkitTextStroke: `${Math.max(3, size * 0.012) * u}px ${alpha(tone === 'accent' ? '#FFFCF5' : st.secondary, HERO_ROLL_OUTLINE)}`, textShadow: 'none'}}>{finalText}</span>
                 <svg width={0} height={0} style={{position: 'absolute'}}>
                   <filter id="herorollblur" x="-10%" y="-60%" width="120%" height="220%">
                     <feGaussianBlur stdDeviation={`${0.8 * u} ${ROLL_BLUR * size * u}`} />

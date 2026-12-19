@@ -519,3 +519,33 @@ def test_a_qualifier_pill_stands_over_its_figure_and_other_pills_stay_chips(tmp_
     assert "pillQualifies(props.pill) ?" in eng and "top: 168 * u" in eng   # the non-qualifier rule-flanked label stays
     bl = c[c.index("export const SpotBleed"):c.index("\n};\n", c.index("export const SpotBleed"))]
     assert "props.pill && !qual" in bl and "qual ? (base - 8 - 84 * 1.15 - 110) / 0.86" in bl
+
+
+@needs_node
+def test_map_credit_is_short_and_names_airports_only_when_drawn(tmp_path):
+    r = _run(tmp_path, "GeoRouteMap.tsx", "[M.mapCredit(false), M.mapCredit(true), M.MAP_CREDIT]")
+    assert r[0] == "Map: Natural Earth" and "OurAirports" in r[1] and "OurAirports" not in r[0]
+    M = r[2]
+    assert M["left"] + len(r[1]) * M["size"] * 0.8 <= M["maxRight"] <= 1920 - 96 - 300   # one line, left of the bug
+    g = _src("GeoRouteMap.tsx")
+    assert "usedAirports = true" in g and "fitSize(credit.toUpperCase()" in g and "whiteSpace: 'nowrap'" in g
+
+
+@needs_node
+def test_roll_outline_is_over_the_wheels_and_reads(tmp_path):
+    """u135 at phone size: the 0.35 outline under 0.8 blurred wheels was lost."""
+    o, w = _run(tmp_path, "stage/HeroNumber.tsx", "[M.HERO_ROLL_OUTLINE, M.HERO_ROLL_WHEEL]")
+    assert o >= 0.7 and w <= 0.4
+    h = _src("stage/HeroNumber.tsx")
+    assert h.index("opacity: HERO_ROLL_WHEEL") < h.index("{finalText}</span>")      # the outline is drawn after (over)
+
+
+@needs_node
+def test_ghost_word_is_whole_inside_the_frame(tmp_path):
+    """ep01 s08: 'GOLDMAN SACHS' was set ~2040px wide and cut by both edges."""
+    w = "(t, max) => Math.min(max, 1660 / (t.length * 0.9) * 1)"
+    r = _run(tmp_path, "stage/Stage.tsx", f"[['GOLDMAN SACHS', 'UNITED', 'A'].map((t) => M.ghostSize(t, {w})), M.GHOST]")
+    sizes, G = r
+    assert G["room"] <= 1920 - 2 * 96 - 2 * 40 and all(s <= G["max"] for s in sizes)
+    assert sizes[0] * 13 * 0.9 <= G["room"]
+    assert 'data-qc="dressing"' in _src("stage/Stage.tsx")

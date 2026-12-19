@@ -8,6 +8,7 @@ import {alpha, FastGrain} from '../common';
 import {useTransparent} from '../sync';
 import {useStage, useTheme} from '../theme';
 import {StageTokens, mix} from './tokens';
+import {fitSize} from './parts';
 import {useInWorld, useMicro} from '../../motion/context';
 
 // ---------------------------------------------------------------- deterministic helpers
@@ -198,16 +199,24 @@ export const StageBackdrop: React.FC<{
   );
 };
 
+/** The ghost word's room (1080p px): the frame less 96px margins and its 40px drift each side. */
+export const GHOST = {room: 1920 - 2 * 96 - 2 * 40, max: 420};
+/** The ghost word's size: fitted whole into GHOST.room (fit(text, max) measures). Exported for the test. */
+export const ghostSize = (word: string, fit: (w: string, max: number) => number): number => Math.min(GHOST.max, fit(word, GHOST.max) * 0.97);
+
 const GhostWord: React.FC<{text: string; color: string; duration: number; seed: number}> = ({text, color, duration, seed}) => {
   const st = useStage();
   const {u} = useTheme();
   const frame = useCurrentFrame();
   const x = interpolate(frame, [0, Math.max(1, duration)], [0, (hash01(seed + 2) > 0.5 ? 1 : -1) * 40]);
   const word = text.toUpperCase();
-  const size = Math.min(420, 2100 / Math.max(4, word.length * 0.78));
+  // whole inside the frame, drift included: the estimate (2100 / 0.78 per char) set 'GOLDMAN SACHS' 2040px wide, cut
+  // by both edges ('GOLDMAN SACH', ep01 s08), the '$USPENDED' cut-word class
+  const size = ghostSize(word, (w, max) => fitSize(w, st.display, GHOST.room, max, 400));
   return (
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', pointerEvents: 'none'}}>
       <div
+        data-qc="dressing"
         style={{
           fontFamily: st.display,
           fontSize: size * u,
