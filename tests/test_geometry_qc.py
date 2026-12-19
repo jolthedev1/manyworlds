@@ -253,6 +253,8 @@ def test_renderer_side_is_wired():
     assert "actualBoundingBoxDescent" in js and "ink: ink ?" in js   # the ink box the caption check reads
     for f in ("layout.mjs", "stills.mjs"):
         assert "--geometry" in (ROOT / "renderer" / f).read_text()
+    # salad u009/u049: a highlight span that wraps was read as drawn over its own paragraph's text
+    assert "if (p.kind === 'text' && e.contains(own)) continue;" in js
 
 
 # ---- set dressing over text, and content off its ground's paper (the Desk's page)

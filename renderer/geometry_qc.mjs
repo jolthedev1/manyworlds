@@ -289,6 +289,9 @@ export function pageGeometry(W, H) {
           if (own.contains(e)) continue;
           const p = paintOf(e, sx, sy);
           if (p.a < 0.3) continue;
+          // the text's own paragraph: a highlight span that wraps sits in its parent's line boxes (whose tall rects,
+          // line-height included, reach the next line), so the parent's text is not something it is drawn over
+          if (p.kind === 'text' && e.contains(own)) continue;
           bk = occOf(e, p);
         }
         if (!back.has(bk)) back.set(bk, new Map());
