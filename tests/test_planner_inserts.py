@@ -192,3 +192,20 @@ def test_macro_insert_is_a_registered_world_aware_component():
     for k in ("w.paper", "w.ink", "w.accent"):
         assert k in src
     assert "ActiveWorld" in (KIT / "worlds" / "WorldFrame.tsx").read_text()
+
+
+@pytest.mark.parametrize("line, bad", [
+    # the line ends mid-sentence: its tail is a cut, not a sentence ("HAUPT'S OWN CAPITAL WAS" was set as a card)
+    ("and Haupt advances huge sums against them. Haupt's own capital was", "Haupt's own capital was"),
+    ("Most of one company's enormous bet, carried", "enormous bet, carried"),
+    # a bare adverbial says nothing on its own
+    ("In New York, meanwhile, a court took the measure of the damage at the Stock Exchange's own member firm.",
+     "In New York"),
+    ("the same oil moved from tank to tank and counted again. The government, for its part,", "for its part"),
+])
+def test_a_type_card_is_not_a_lines_cut_edge_nor_a_bare_adverbial(line, bad):
+    assert card_text(line) and card_text(line) != bad
+
+
+def test_a_date_clause_is_still_a_good_card():
+    assert card_text("On November twentieth, nineteen sixty-three, it suspends") == "On November twentieth"

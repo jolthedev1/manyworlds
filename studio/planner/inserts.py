@@ -335,6 +335,13 @@ _BAD_HEAD = {"to", "of", "in", "on", "at", "for", "by", "with", "from", "was", "
              "could", "and", "or", "but", "into", "than", "as"}
 
 
+_PREP = {"in", "on", "at", "for", "by", "with", "from", "until", "after", "before", "during", "since", "under", "over",
+         "into", "across", "through", "behind", "between", "among", "like", "of"}
+
+
+_MONTH = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b")
+
+
 def card_text(text: str, limit: int = 28) -> str:
     """The words of a line that work as a type card on their own: a short complete sentence, else a short clause,
     else the densest phrase that ends on a content word. Never a dangling fragment ("CADE'S TEAM PULLED")."""
@@ -342,11 +349,18 @@ def card_text(text: str, limit: int = 28) -> str:
     text = re.sub(r"\s+", " ", text.replace("“", '"').replace("”", '"')).strip()
     best, best_s = "", -1e9
     sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
-    for sent in sentences:
+    for k, sent in enumerate(sentences):
+        # a line is often cut from a longer sentence: its last sentence may run on into the next line ("Haupt's own
+        # capital was") and its first may be the tail of the last ("and the Exchange said Haupt's had"); such an
+        # edge is a cut, not a sentence's own end or head
+        open_end = k == len(sentences) - 1 and not re.search(r"[.!?][\"')\]]*$", sent)
+        open_head = k == 0 and (sent[:1].islower() or norm(sent.split()[0]) in _LEAD)
         clauses = [c.strip(" ,;:-—\"'") for c in re.split(r"[,;:—]|\s-\s|\"", sent)]
         whole = sent.strip(" .!?\"'")
-        cands = [(whole, 2.4)] + [(c.strip(" .!?"), 1.4) for c in clauses if c]
-        for phrase, bonus in cands:
+        cands = [(whole, 0.0 if open_end or open_head else 2.4, True)] + \
+            [(c.strip(" .!?"), 1.4, c is clauses[-1]) for c in clauses if c]
+        for phrase, bonus, at_end in cands:
+            cut_end = open_end and at_end
             ws = phrase.split()
             # every word-aligned window of the phrase that fits
             for i in range(len(ws)):
@@ -363,7 +377,9 @@ def card_text(text: str, limit: int = 28) -> str:
                     sc -= 1.2 if last in _WEAK_END or last in VAGUE else 0.0
                     sc -= 0.8 if first in _LEAD else 0.0
                     sc -= 1.0 if i > 0 and first in _BAD_HEAD else 0.0
-                    sc -= 1.6 if j < len(ws) else 0.0    # cut before its end, a phrase dangles ("TEAM PULLED")
+                    sc -= 1.6 if j < len(ws) or cut_end else 0.0    # cut before its end, a phrase dangles ("TEAM PULLED")
+                    if first in _PREP and len(sub) <= 4 and not any(ch.isdigit() for ch in span) and not _MONTH.search(span):
+                        sc -= 1.2   # a bare adverbial says nothing on its own ("IN NEW YORK", "FOR ITS PART")
                     sc -= 0.6 if i > 0 else 0.0           # cut at its head it still reads
                     sc -= 0.4 if len(sub) < 3 else 0.0
                     if sc > best_s:
