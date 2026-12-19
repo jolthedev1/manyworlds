@@ -68,8 +68,9 @@ def test_a_spotlight_that_cannot_read_is_not_offered():
     spec.foci.update(L.spot_foci(spec, "S2", [("card",)]))
     assert L.weak_lights(spec, "S2", ("key",)) and not L.weak_lights(spec, "S2", ("card",))
     assert not L.spot_reads(FOREVER, "S7", "key")
-    # the ~20px latch on the shrunk main scale of S9 (graphics-designer's bottom-right tile): refused
-    assert not L.spot_reads(FOREVER, "S9", "latch")
+    # the ~20px latch on the shrunk main scale of S9 (graphics-designer's bottom-right tile): refused on a short
+    # push; since round 11 a cut-in pushes 1.4x or more, and there, grown, it reads
+    assert L.spot_reads(FOREVER, "S9", "latch")
     assert L.spot_reads(FOREVER, "S8", "latch") and L.spot_reads(FOREVER, "S3", "card")
 
 

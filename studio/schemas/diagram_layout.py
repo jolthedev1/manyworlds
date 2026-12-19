@@ -790,7 +790,9 @@ def compile_spec(spec):
     return DiagramSpec.model_validate(raw)
 
 
-SPOT_PUSH = (1.25, 1.2, 1.15, 1.12, 1.1)  # a spotlight's cut-in past the resting camera: the largest that holds
+SPOT_PUSH = (1.5, 1.45, 1.4)  # a spotlight's cut-in past the resting camera: the largest that holds. Never less: it
+#   opens SPOT_FROM into its push, and a cut from the resting camera to under ~1.3x (or back out) is a jump cut
+#   (cut_qc join_jump; ep02 u047 > u048 at 1.12x, u075 > u076 at 0.80x). With none, the light plays on the rest.
 SPOT_NAME_SCALE = 1.3  # the lit actor's name on a cut-in (SpineDiagram.tsx SPOT_NAME)
 SPOT_EDGE_PX = 24  # on a cut-in, the lit actors (and what sits on them) keep this far inside the frame's edges
 SPOT_WORD_EDGE_PX = 16  # a dimmed word left on a cut-in keeps this far inside the frame, else it fades (u072: "$1M+")
@@ -1257,6 +1259,8 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
                     fades = _spot_fades(placed, framed, cams)
                     if fades is None or any(plate_straddlers(placed, c, fades[0]) for c in cams):
                         continue
+                    if cams_jump(rest, f0) or cams_jump(f, rest):
+                        continue  # the cut in (or back out to the rest) would read as a jump, not a cut
                     b = to_screen(tgt, f)
                     off = math.hypot((b[0] + b[2]) / 2 - 960, (b[1] + b[3]) / 2 - mid_y)
                     if off > off0 + 1:  # a cut-in moves toward its actor, never away (ep02 u083: held clear of the
@@ -1284,6 +1288,66 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
             f"|grow={up[0]:g},{up[1]:.1f},{up[2]:.1f}" if up else "")
         out[name] = [round(f[0], 1), round(f[1], 1), round(f[2], 3)]
     return out
+
+
+def _jump_limits() -> tuple[tuple[float, float], float, float, float]:
+    from studio.editorial import cut_qc as Q  # one set of numbers: what cut_qc's join_jump flags, a camera avoids
+    return Q.JUMP_ZOOM, Q.JUMP_MIN_ZOOM, Q.JUMP_MIN_MOVE, Q.JUMP_MOVE_MAX
+
+
+def cams_jump(cam_a: list[float], cam_b: list[float], points=None) -> bool:
+    """Two cameras on the same drawing, cut one to the other, that read as a jump cut (cut_qc join_jump): the zoom
+    inside JUMP_ZOOM and the picture moved no more than JUMP_MOVE_MAX px, yet changed (JUMP_MIN_ZOOM, or
+    JUMP_MIN_MOVE px). The move is the median screen shift of `points` (world; default a grid over A's drawing area)
+    seen by both cameras, as join_jump takes it from the shared labels. Identical cameras (a lean, a hold) and a
+    decisive reframe (a zoom past JUMP_ZOOM, or a shift past JUMP_MOVE_MAX) are not jumps. For the planner: two spine
+    shots back to back must not jump (ep02 u047 > u048: the scale 1.12x, 108 px over)."""
+    zr, zmin, mmin, mmax = _jump_limits()
+    (ax, ay, az), (bx, by, bz) = cam_a, cam_b
+    zoom = bz / az
+    if points is None:
+        points = [(ax + (DRAW[0] + (DRAW[2] - DRAW[0]) * u - 960) / az, ay + (DRAW[1] + (DRAW[3] - DRAW[1]) * v - 540) / az)
+                  for u in (0.15, 0.32, 0.5, 0.68, 0.85) for v in (0.2, 0.5, 0.8)]
+    moves = []
+    for x, y in points:
+        sa = ((x - ax) * az + 960, (y - ay) * az + 540)
+        sb = ((x - bx) * bz + 960, (y - by) * bz + 540)
+        if all(0 <= s[0] <= 1920 and 0 <= s[1] <= 1080 for s in (sa, sb)):
+            moves.append(math.hypot(sb[0] - sa[0], sb[1] - sa[1]))
+    if len(moves) < 2:
+        return False  # they share too little of the picture: a new framing
+    move = sorted(moves)[len(moves) // 2] if len(moves) % 2 else sum(sorted(moves)[len(moves) // 2 - 1:len(moves) // 2 + 1]) / 2
+    return zr[0] <= zoom <= zr[1] and move <= mmax and (abs(zoom - 1) >= zmin or move >= mmin)
+
+
+def shot_cams(spec, props: dict) -> tuple[list[float], list[float]]:
+    """A spine shot's first and last camera (a compiled spec and the shot's props), as SpineDiagram.tsx runs it: from
+    from_focus (or where the previous state rested) to its focus; a spotlight on the resting camera opens SPOT_FROM
+    into its cut-in and drifts the rest of the way. For cams_jump across a cut: (A's last, B's first)."""
+    names = [x.name for x in spec.states]
+    foci = {"all": [960.0, 540.0, 1.0], **{k: v for k, v in (spec.foci or {}).items() if isinstance(v, list)}}
+    k1 = names.index(props["state"]) if props.get("state") in names else len(names) - 1
+    rest_of = lambda k: (spec.states[k].focus or "all") if k >= 0 else "all"  # noqa: E731
+    build = props.get("from_state") not in names
+    k0 = -1 if build else names.index(props["from_state"])
+    focus1 = props["focus"] if props.get("focus") in foci else rest_of(k1)
+    rest1 = foci.get(focus1, foci["all"])
+    spot = None
+    lights = list(props.get("light") or [])
+    if lights and not build and k0 == k1 and focus1 == rest_of(k1):
+        from .diagram import resolve
+        show = resolve(spec, names[k1])
+        lights = [i for i in lights if float(show.get(i, {}).get("show", 0) or 0) > 0.5]
+        for grow in (True, False):
+            base = spot_key(lights, names[k1], grow) if lights else None
+            key = next((k for k in foci if base and k.split("|")[0] == base), None)
+            if key:
+                spot = foci[key]
+                break
+    if spot is not None:
+        return [r + SPOT_FROM * (v - r) for r, v in zip(rest1, spot, strict=True)], list(spot)
+    focus0 = props["from_focus"] if props.get("from_focus") in foci else (focus1 if build else rest_of(k0))
+    return list(foci.get(focus0, foci["all"])), list(rest1)
 
 
 SPOT_GROW = (1.6, 1.45, 1.3)  # a weak lit actor grows on its anchor by the largest of these that keeps clear
