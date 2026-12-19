@@ -17,7 +17,7 @@ import {AbsoluteFill, Img, interpolate, spring, useCurrentFrame} from 'remotion'
 import {alpha, easeOut, formatNumber, num, str} from './common';
 import {useSync} from './sync';
 import {useStage, useTheme} from './theme';
-import {fitSize} from './stage/parts';
+import {fitSize, measure} from './stage/parts';
 import {bindPhrase} from './stage/linebreak';
 import {hash01, seedOf} from './stage/Stage';
 import {mix} from './stage/tokens';
@@ -191,6 +191,10 @@ export const stampPhase = (frame: number, land: number) => {
   return {scale: 1.08 - 0.02 * k, opacity: 0.34 + 0.06 * k, blur: 3};
 };
 
+/** The stamp's ring on the sheet (sheet units; the sheet sits at y -140): its lower rim ends ~840 on screen at the
+ *  shot's end. Exported for the test. */
+export const STAMP_LAYOUT = {size: 720, y: 240, sizeValue: 700, yValue: 260, sheetY: -140};
+
 const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -210,13 +214,16 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
   // layout collision, not a stamp (seen in the v3.2 frames: 'revoked.' half under the ring). The line is typed
   // already: it is on the sheet on the cut frame (the insert never opens on a bare ruled sheet).
   const stampX = hasValue ? 1040 : 920;
-  const size = hasValue ? 760 : 780;
+  // the ring ends >= ~60 px above the caption pill after the push-in and the creep: at 780 from sheet y 280 its
+  // lower rim met the pill (salad_back u057 'FORGED', u131 'RECEIVED')
+  const size = hasValue ? STAMP_LAYOUT.sizeValue : STAMP_LAYOUT.size;
+  const stampY = hasValue ? STAMP_LAYOUT.yValue : STAMP_LAYOUT.y;
   const lineX = 340;   // >= 180 px inside the frame at the shot's end (push-in and creep included)
   const lineW = stampX - lineX - 50;
   const lineSize = line.length > 60 ? 54 : line.length > 36 ? 62 : 80;
   // the stamp's centre on the sheet; the slam and the hover scale about it, so the ring stays whole in frame
   const cx = stampX + size / 2;
-  const cy = (hasValue ? 300 : 280) + size / 2;
+  const cy = stampY + size / 2;
   return (
     <AbsoluteFill style={{overflow: 'hidden', transform: `translateY(${shake * u}px)`}}>
       <Bed w={w} />
@@ -237,7 +244,7 @@ const StampInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObje
             ) : null}
             <div style={{position: 'absolute', inset: 0, transform: `scale(${ph.scale})`, transformOrigin: `${cx * u}px ${cy * u}px`,
               filter: ph.blur > 0 ? `blur(${ph.blur * u}px)` : undefined}}>
-              <InkStamp x={stampX} y={hasValue ? 300 : 280} rot={-12 + hash01(s + 3) * 7} color={ink} word={word.length > 11 ? word.slice(0, 11) : word}
+              <InkStamp x={stampX} y={stampY} rot={-12 + hash01(s + 3) * 7} color={ink} word={word.length > 11 ? word.slice(0, 11) : word}
                 size={size} opacity={ph.opacity} seed={s % 9973} />
             </div>
           </Sheet>
@@ -416,6 +423,22 @@ export const ledgerInk = (frame: number, land: number) =>
 /** One glyph's opacity while the amount is written: glyph i appears whole over its own slice of the ink. */
 export const glyphInk = (ink: number, i: number, n: number) => Math.max(0, Math.min(1, ink * n - i));
 
+/** Where the ledger amount sits (sheet units): with a label it owns the money columns (x 1060..MONEY_R, right-aligned)
+ *  and the label the description column; with NO label it is centred on the frame (sheet x 1100 is the frame's
+ *  centre) and set larger, so the line doesn't read as a missing description (salad_back u011: "8,043" alone at the
+ *  right of an empty line). `width` measures the amount at a size. Exported for the test. */
+export const LEDGER_CENTRE = 1100;
+export const ledgerLayout = (label: string, fit: (maxW: number, max: number) => number, width: (size: number) => number):
+  {size: number; left: number; right: number} => {
+  if (label.trim()) {
+    const size = Math.min(250, fit(MONEY_R - 1060, 250));
+    return {size, left: MONEY_R - width(size), right: MONEY_R};
+  }
+  const size = Math.min(300, fit(1240, 300));
+  const w = width(size);
+  return {size, left: LEDGER_CENTRE - w / 2, right: LEDGER_CENTRE + w / 2};
+};
+
 const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -430,8 +453,9 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
   // the amount owns the money columns (x 1060..MONEY_R on the sheet); the label owns the description column. The
   // right edge stays ~180 px inside the frame at the shot's end: at 1990 the beat's push-in and the creep carried
   // 8,043 off the right edge (salad_back u011, u041, u085, u146)
-  const fsz = Math.min(250, fitSize(text, st.display, MONEY_R - 1060, 250));
   const label = str(p.label);
+  const lay = ledgerLayout(label, (maxW, max) => fitSize(text, st.display, maxW, max), (size) => measure(text, st.display, size));
+  const fsz = lay.size;
   const lsz = Math.min(92, fitSize(label, st.serif, 580, 92));
   const blue = mix('#5F86A8', w.paper, 0.15);
   const red = mix(w.accent, '#A8321A', 0.5);
@@ -455,7 +479,7 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
             </svg>
             <div style={{position: 'absolute', left: 440 * u, top: (base - lsz * 1.08) * u, width: 600 * u, fontFamily: st.serif, fontStyle: 'italic', fontSize: lsz * u, lineHeight: 1,
               whiteSpace: 'nowrap', color: alpha(w.ink, 0.9)}}>{label}</div>
-            <div style={{position: 'absolute', right: (2260 - MONEY_R) * u, top: (base - fsz * 0.86) * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: red,
+            <div style={{position: 'absolute', right: (2260 - lay.right) * u, top: (base - fsz * 0.86) * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: red,
               whiteSpace: 'nowrap', letterSpacing: '-0.01em'}}>
               {/* written glyph by glyph, each one whole as it lands: a wipe through the figure showed half-glyphs
                   ("4,00(" mid-shot, salad_back u105) */}
@@ -465,7 +489,7 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
             </div>
             {/* the double rule under the amount: a ledger's "this is the line" */}
             {[18, 34].map((dy) => (
-              <div key={dy} style={{position: 'absolute', left: 1080 * u, width: (MONEY_R - 1080) * u * ink, top: (base + dy) * u, height: 4.5 * u, background: alpha(w.ink, 0.82)}} />
+              <div key={dy} style={{position: 'absolute', left: (label ? 1080 : lay.left - 40) * u, width: (lay.right - (label ? 1080 : lay.left - 40)) * u * ink, top: (base + dy) * u, height: 4.5 * u, background: alpha(w.ink, 0.82)}} />
             ))}
           </Sheet>
         </DOF>

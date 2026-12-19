@@ -129,6 +129,9 @@ export const ScaleChart: React.FC<{props: ScaleChartProps; duration: number}> = 
   </StageTheme>
 );
 
+/** ScaleChart's clearance under the shapes when captions are on (1080p px from the bottom edge). */
+export const SCALE_CAPTION_FOOT = 250;
+
 const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props, duration}) => {
   const st = useStage();
   const {u, fps, captionSafe} = useTheme();
@@ -137,7 +140,9 @@ const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props
   const items = [...(props.items ?? [])].slice(0, 3).sort((a, b) => magOf(b) - magOf(a));
   const order = (props.items ?? []).slice(0, 3);
   const max = Math.max(1e-9, ...items.map(magOf));
-  const bottom = captionSafe ? 200 : 80;
+  // the big square ends >= 40 px above the caption pill (top ~902) after the beat's push-in: at 200 it ended at 870,
+  // its edge touching the pill (salad_back u098)
+  const bottom = captionSafe ? SCALE_CAPTION_FOOT : 80;
   const side = Math.min(1080 - 130 - bottom, 760);
   const x0 = 220;
   const y1 = 120 + side; // the shared bottom-left corner

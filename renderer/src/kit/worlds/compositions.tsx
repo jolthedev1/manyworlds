@@ -63,6 +63,10 @@ export const tapeText = (text: string): string => {
   return m ? bindPhrase(m[1].trim()) + ' ' + m[2].trim().replace(/ /g, '\u00A0') : bindPhrase(t);
 };
 
+/** The smallest type these compositions set (1080p px): a source line or the tape's label is read on a phone. Was
+ *  15-17px letter-spaced caps (the certificate's source, the bleed quote's source, the tape), unreadable at phone size. */
+export const SMALL_TYPE = {tape: 22, source: 24};
+
 /** A strip of masking tape with a typed label (the source, stuck to the evidence). */
 const Tape: React.FC<{x: number; y: number; rot: number; text: string; ink: string; w?: number}> = ({x, y, rot, text, ink, w = 760}) => {
   const {u} = useTheme();
@@ -70,13 +74,13 @@ const Tape: React.FC<{x: number; y: number; rot: number; text: string; ink: stri
   // the tape takes the width its line needs (up to the frame's right margin) and never strands a word: was
   // 'FOOD-OIL CHECKING DESCRIBED AS WEAK - THE NEW YORK / TIMES' on a 760px strip (salad_back u009, u049)
   const line = tapeText(text);
-  const need = measure(line.toUpperCase(), st.label, 17, 700) + 0.18 * 17 * line.length + 2 * 26 + 8;
+  const need = measure(line.toUpperCase(), st.label, SMALL_TYPE.tape, 700) + 0.18 * SMALL_TYPE.tape * line.length + 2 * 26 + 8;
   const width = Math.max(w, Math.min(need, 1920 - x - 60));
   return (
     <div style={{position: 'absolute', left: x * u, top: y * u, width: width * u, padding: `${12 * u}px ${26 * u}px`, transform: `rotate(${rot}deg)`,
       background: 'linear-gradient(180deg, rgba(236,226,196,0.9), rgba(224,212,178,0.88))', boxShadow: `0 ${2 * u}px ${5 * u}px rgba(40,25,10,0.25)`,
       clipPath: 'polygon(0 6%, 2% 0, 98% 3%, 100% 0, 99% 96%, 97% 100%, 3% 97%, 0 100%)',
-      fontFamily: st.label, fontWeight: 700, fontSize: 17 * u, letterSpacing: '0.18em', textTransform: 'uppercase', color: alpha(ink, 0.82)}}>
+      fontFamily: st.label, fontWeight: 700, fontSize: SMALL_TYPE.tape * u, letterSpacing: '0.18em', textTransform: 'uppercase', color: alpha(ink, 0.82)}}>
       {line}
     </div>
   );
@@ -213,8 +217,27 @@ export const DeskPrint: React.FC<CP> = ({props, duration, spec}) => {
  * faded up from opacity 0 starting on frame 2, so each cut showed ~8 frames of an empty colour field. Lines now
  * break where the phrase does (linebreak.ts) and arrive from SPOT_TYPE_FLOOR: the words are on the cut frame. */
 export const SPOT_TYPE_FLOOR = 0.45;
+/** SpotType's block (1080p): under the chapter tag (top) and at least `gap` px above the caption pill, whose top is
+ *  ~62 px under the theme's caption-safe foot (`bottom`), allowing for the beat's push-in. A three-line card centred
+ *  in the whole frame ended ~25 px over the pill (caption crowding). */
+export const SPOT_TYPE = {top: 110, pill: 30, pillGap: 22, lead: 0.98, gap: 40, pillTop: 62, push: 1.045, focus: 0.46};
+/** The card's size and top: `fit` is the width-fitted size; the block (pill + n lines) is shrunk to fit between the
+ *  top and the foot and centred there. Exported for the test. */
+export const spotTypeLayout = (fit: number, n: number, pill: boolean, foot: number): {size: number; top: number; end: number} => {
+  // the lowest the block may end, before the push-in carries it down toward the pill
+  const pillTop = foot + SPOT_TYPE.pillTop;
+  const fy = 1080 * SPOT_TYPE.focus;
+  const floor = fy + (pillTop - SPOT_TYPE.gap - fy) / SPOT_TYPE.push;
+  const ph = pill ? SPOT_TYPE.pill * 1.2 + SPOT_TYPE.pillGap : 0;
+  const room = floor - SPOT_TYPE.top;
+  const size = Math.floor(Math.min(fit, (room - ph) / (Math.max(1, n) * SPOT_TYPE.lead)));
+  const h = ph + n * size * SPOT_TYPE.lead;
+  const top = SPOT_TYPE.top + (room - h) / 2;
+  return {size, top, end: top + h};
+};
+
 export const SpotType: React.FC<CP> = ({props, spec}) => {
-  const {u} = useTheme();
+  const {u, bottom} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();
   const p = worldPalette(spec);
@@ -223,15 +246,15 @@ export const SpotType: React.FC<CP> = ({props, spec}) => {
   // three lines only when no word is left alone on one (breakPhrase): 'AND THE OIL / IS / IN BAYONNE' (u040)
   const lines = breakPhrase(text, count <= 2 ? 1 : count <= 5 ? 2 : 3, (l) => measure(l, st.display, 100, 400));
   const n = lines.length;
-  const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1680, n === 1 ? 420 : n === 2 ? 300 : 220)));
+  const {size, top} = spotTypeLayout(Math.min(...lines.map((l) => fitSize(l, st.display, 1680, n === 1 ? 420 : n === 2 ? 300 : 220))), n, Boolean(props.pill), bottom);
   return (
-    <AbsoluteFill style={{justifyContent: 'center', paddingLeft: 110 * u}}>
-      {props.pill ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 30 * u, letterSpacing: '0.24em', textTransform: 'uppercase', color: p.ink, marginBottom: 22 * u, opacity: 0.85}}>{str(props.pill)}</div> : null}
+    <AbsoluteFill style={{paddingLeft: 110 * u, paddingTop: top * u}}>
+      {props.pill ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: SPOT_TYPE.pill * u, lineHeight: 1.2, letterSpacing: '0.24em', textTransform: 'uppercase', color: p.ink, marginBottom: SPOT_TYPE.pillGap * u, opacity: 0.85}}>{str(props.pill)}</div> : null}
       {lines.map((l, i) => {
         const r = ramp(frame, i * 4, 12);
         return (
           <div key={i} style={{fontFamily: st.display, fontSize: size * u, lineHeight: 0.98, color: p.ink, letterSpacing: '-0.015em', whiteSpace: 'nowrap',
-            opacity: SPOT_TYPE_FLOOR + (1 - SPOT_TYPE_FLOOR) * r, transform: `translateY(${(1 - r) * 18 * u}px)`}}>{l}</div>
+            opacity: SPOT_TYPE_FLOOR + (1 - SPOT_TYPE_FLOOR) * r, transform: `translateY(${-(1 - r) * 18 * u}px)`}}>{l}</div>
         );
       })}
     </AbsoluteFill>
@@ -321,12 +344,12 @@ export const LedgerEntries: React.FC<CP> = ({props, spec}) => {
 export const ENGRAVED_CUT_FLOOR = 0.35;
 
 /** The certificate's vertical layout (1080p): the figure's centre `cy` (560, lifted so the sub (46px) and the source
- *  slug (16px) end above `bottom`, the theme's caption-safe foot) and the source's baseline `srcY`. Was: the source
+ *  slug (SMALL_TYPE.source) end above `bottom`, the theme's caption-safe foot) and the source's baseline `srcY`. Was: the source
  *  at y~950 and a 440px figure's sub at ~880, under the caption pill (salad_back u024, u145). Exported for the test:
- *  the sub ends at cy + size/2 + 50 + 58, the source spans srcY - 18 .. srcY. */
+ *  the sub ends at cy + size/2 + 50 + 58, the source spans srcY - 24 .. srcY. */
 export const engravedLayout = (size: number, sub: boolean, bottom: number): {cy: number; srcY: number} => {
   const srcY = bottom - 22;
-  return {cy: Math.min(560, srcY - 34 - (sub ? 50 + 58 : 30) - size * 0.5), srcY};
+  return {cy: Math.min(560, srcY - 40 - (sub ? 50 + 58 : 30) - size * 0.5), srcY};
 };
 
 /** A hero number engraved like a banknote: hatched numerals over a guilloche, a frame with corner rosettes, the
@@ -384,8 +407,8 @@ export const EngravedNumber: React.FC<CP> = ({props, duration, spec}) => {
       ) : null}
       {sub ? <div style={{position: 'absolute', left: 0, right: 0, top: (cy + size * 0.5 + 50) * u, textAlign: 'center', fontFamily: st.serif, fontStyle: 'italic',
         fontSize: 46 * u, color: ink, opacity: rule}}>{sub}</div> : null}
-      {props.source ? <div style={{position: 'absolute', left: 0, right: 0, top: (srcY - 18) * u, textAlign: 'center', fontFamily: st.label, fontWeight: 700, fontSize: 16 * u,
-        letterSpacing: '0.3em', textTransform: 'uppercase', color: alpha(ink, 0.55)}}>{str(props.source)}</div> : null}
+      {props.source ? <div style={{position: 'absolute', left: 0, right: 0, top: (srcY - SMALL_TYPE.source) * u, textAlign: 'center', fontFamily: st.label, fontWeight: 700,
+        fontSize: SMALL_TYPE.source * u, letterSpacing: '0.24em', textTransform: 'uppercase', color: alpha(ink, 0.75)}}>{str(props.source)}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -514,11 +537,14 @@ export const spotWordsLayout = (phrase: string, width100: (w: string) => number,
   const h = size * (words.length * SPOT_WORDS.lead + (1 - SPOT_WORDS.lead));
   return {words, size, top: Math.max(SPOT_WORDS.top, (SPOT_WORDS.top + maxBottom - h) / 2)};
 };
+/** The quote box's opacity on the cut frame: the box is readable from the cut (it faded in on the highlight sync, so
+ *  the first ~1 s of salad_back u006 showed only the bleed words and the caption). Exported for the test. */
+export const SPOT_QUOTE_CUT_FLOOR = 0.85;
 /** 1080p top of SpotWords' quote box (its bottom sits on the caption-safe foot): estimated from the quote's length
  *  (40px italic, ~62 characters a line in the 1148px measure) and the source line. Exported for the test. */
 export const spotQuoteTop = (text: string, source: boolean, foot: number): number => {
   const lines = Math.max(1, Math.ceil(text.length / 62));
-  return foot - 10 - (36 + lines * 50 + (source ? 30 : 0));
+  return foot - 10 - (36 + lines * 50 + (source ? 40 : 0));
 };
 
 /** The quoted words as the picture: the highlight set enormous and cropped, the whole line small under it as the
@@ -528,7 +554,6 @@ export const SpotWords: React.FC<CP> = ({props, duration, spec}) => {
   const st = useStage();
   const frame = useCurrentFrame();
   const p = worldPalette(spec);
-  const hl = useSync().frameOf('highlight') ?? 16;
   const quote = stripOuterQuotes(props.text);
   // the words stand ABOVE the quote box, never behind it: a word half under the box read as a cut word ('...AGE', u019)
   const lay = spotWordsLayout(str(props.highlight) || quote, (w) => measure(w, st.display, 100, 400),
@@ -545,10 +570,10 @@ export const SpotWords: React.FC<CP> = ({props, duration, spec}) => {
           opacity: 0.5 + 0.5 * ramp(frame, i * 4, 16), transform: `translateX(${(drift + (1 - ramp(frame, i * 4, 16)) * 40) * u}px)`}}>{w}</div>
       ))}
       <div style={{position: 'absolute', left: 96 * u, bottom: (1080 - bottom + 10) * u, maxWidth: 1200 * u, padding: `${18 * u}px ${26 * u}px`, background: alpha(mix(p.ground, '#000000', 0.45), 0.85),
-        opacity: ramp(frame, hl, 12)}}>
+        opacity: SPOT_QUOTE_CUT_FLOOR + (1 - SPOT_QUOTE_CUT_FLOOR) * ramp(frame, 0, 8)}}>
         <div style={{fontFamily: st.serif, fontStyle: 'italic', fontSize: 40 * u, lineHeight: 1.25, color: p.ink}}>&ldquo;{quote}&rdquo;</div>
-        {props.source ? <div style={{marginTop: 10 * u, fontFamily: st.label, fontWeight: 700, fontSize: 16 * u, letterSpacing: '0.2em', textTransform: 'uppercase',
-          color: alpha(p.ink, 0.7)}}>{str(props.source)}</div> : null}
+        {props.source ? <div style={{marginTop: 10 * u, fontFamily: st.label, fontWeight: 700, fontSize: SMALL_TYPE.source * u, letterSpacing: '0.16em', textTransform: 'uppercase',
+          color: alpha(p.ink, 0.78)}}>{str(props.source)}</div> : null}
       </div>
     </AbsoluteFill>
   );

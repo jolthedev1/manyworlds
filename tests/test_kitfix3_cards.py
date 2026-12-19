@@ -329,3 +329,71 @@ def test_source_tape_keeps_the_outlet_whole_and_strands_no_word(tmp_path):
     c = _src("worlds/compositions.tsx")
     tape = c[c.index("const Tape: React.FC"):c.index("const Paper: React.FC")]
     assert "const line = tapeText(text);" in tape and "Math.min(need, 1920 - x - 60)" in tape
+
+
+def test_spot_words_quote_box_is_readable_on_the_cut():
+    """u006 cut+2 showed only the bleed words and the caption: the quote box faded in on the highlight sync."""
+    c = _src("worlds/compositions.tsx")
+    sw = c[c.index("export const SpotWords"):c.index("// ---", c.index("export const SpotWords"))]
+    assert "opacity: SPOT_QUOTE_CUT_FLOOR + (1 - SPOT_QUOTE_CUT_FLOOR) * ramp(frame, 0, 8)" in sw
+    assert "ramp(frame, hl" not in sw
+    floor = float(c.split("export const SPOT_QUOTE_CUT_FLOOR = ")[1].split(";")[0])
+    assert floor >= 0.8
+
+
+@needs_node
+def test_a_ledger_amount_without_a_label_is_centred(tmp_path):
+    """u011: '8,043' alone at the right of an empty ledger line read as a missing description."""
+    expr = ("[['Eight thousand', ''].map((l) => M.ledgerLayout(l, (maxW, max) => Math.min(max, maxW / 3), (s) => s * 3)),"
+            " M.LEDGER_CENTRE]")
+    (with_label, bare), centre = _run(tmp_path, "MacroInsert.tsx", expr)
+    assert with_label["right"] == 1830 and with_label["size"] <= 250          # labelled: the money columns, as before
+    assert abs((bare["left"] + bare["right"]) / 2 - centre) < 1e-6           # unlabelled: centred on the frame
+    assert bare["size"] >= with_label["size"]
+    # the frame spans sheet x 140..2060 (the sheet sits at x -140): the bare amount stays well inside it
+    assert bare["left"] > 300 and bare["right"] < 1900
+
+
+@needs_node
+def test_a_three_line_type_card_keeps_40px_above_the_caption_pill(tmp_path):
+    """caption crowding: a three-line spot_type card centred in the whole frame ended ~25px over the pill."""
+    expr = ("[[220, 3, true, 840], [220, 3, false, 840], [300, 2, true, 840], [420, 1, true, 840], [220, 3, true, 970]]"
+            ".map(([f, n, p, foot]) => [M.spotTypeLayout(f, n, p, foot), foot, M.SPOT_TYPE])")
+    for lay, foot, T in _run(tmp_path, "worlds/compositions.tsx", expr):
+        pill_top = foot + T["pillTop"]
+        fy = 1080 * T["focus"]
+        end_on_screen = fy + (lay["end"] - fy) * T["push"]       # after the beat's push-in
+        assert pill_top - end_on_screen >= T["gap"] - 0.5, (lay, foot)
+        assert lay["top"] >= T["top"] and lay["size"] > 100
+    c = _src("worlds/compositions.tsx")
+    st = c[c.index("export const SpotType: React.FC"):c.index("// ---", c.index("export const SpotType: React.FC"))]
+    assert "spotTypeLayout(" in st and "paddingTop: top * u" in st
+    assert "translateY(${-(1 - r) * 18 * u}px)" in st     # the entrance drops in from above, never toward the pill
+    assert T["gap"] >= 40
+
+
+@needs_node
+def test_stamp_ring_and_scale_square_end_clear_of_the_caption_pill(tmp_path):
+    """Viewer pass: the stamp's lower rim met the caption pill (u057, u131); the scale chart's big square ended at
+    y 870, its edge on the pill (u098). Both now end >= 40px above the pill (top ~902) after a 4.5% push-in."""
+    S = _run(tmp_path, "MacroInsert.tsx", "M.STAMP_LAYOUT")
+    push = lambda y, k=1.045, f=0.46 * 1080: f + (y - f) * k
+    for size, y in ((S["size"], S["y"]), (S["sizeValue"], S["yValue"])):
+        rim = S["sheetY"] + y + size
+        assert push(push(rim), 1.025, 0.52 * 1080) <= 902 - 40, (size, y)
+        assert S["sheetY"] + y >= 60                                  # and the ring's top stays in frame
+    foot = _run(tmp_path, "stage/NumberMoves.tsx", "M.SCALE_CAPTION_FOOT")
+    side = min(1080 - 130 - foot, 760)
+    assert push(120 + side) <= 902 - 40
+
+
+@needs_node
+def test_source_lines_and_the_tape_are_phone_readable(tmp_path):
+    """Viewer pass: the certificate's and the bleed quote's source were 16px caps, the tape 17px."""
+    T = _run(tmp_path, "worlds/compositions.tsx", "M.SMALL_TYPE")
+    assert T["source"] >= 24 and T["tape"] >= 22
+    c = _src("worlds/compositions.tsx")
+    for comp in ("export const EngravedNumber", "export const SpotWords", "const Tape: React.FC"):
+        body = c[c.index(comp):c.index("\n};\n", c.index(comp))]
+        assert "fontSize: 16 * u" not in body and "fontSize: 17 * u" not in body, comp
+        assert "SMALL_TYPE." in body, comp
