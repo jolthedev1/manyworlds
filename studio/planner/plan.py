@@ -327,6 +327,7 @@ def name_spine_lands(inp: Inputs, shots, fps: int = 30) -> int:
     said = list(getattr(inp, "words", None) or [])
     R = load_rules()["sync"]
     cache: dict[int, object] = {}
+    names_of: dict[int, dict] = {}
     added = 0
     for s in shots:
         p = s.props if isinstance(s.props, dict) else None
@@ -354,7 +355,11 @@ def name_spine_lands(inp: Inputs, shots, fps: int = 30) -> int:
             new = L.named_lands(spec, p, old, ws, n, fps)[len(old):]
         except Exception:
             continue
-        new = [y for y in new if not _spoils(p["spec"], y, s.start + y["frame"] / fps, s.start, s.end, said, R)]
+        names = names_of.setdefault(key, L.part_names(spec))
+        # a land on a word the shot says is the part's own (u022 interest on "bank"); only a rippled one, or one on
+        # the cut, is kept off a spoiler
+        new = [y for y in new if y["frame"] in L.said_at(ws, names.get(y["target"], []))
+               or not _spoils(p["spec"], y, s.start + y["frame"] / fps, s.start, s.end, said, R)]
         for y in new:
             s.syncs.append({"event": "land", "target": y["target"], "t": round(s.start + y["frame"] / fps, 3)})
         added += len(new)
