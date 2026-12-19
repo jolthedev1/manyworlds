@@ -1,5 +1,5 @@
-"""Round 17: the spine's rules measured on the Money Pipe (tools/pipe_parity.py, read only for the pipe): its
-morph timed as MoneyPipe.tsx times it, against the words; its probed frames against the spine's geometry rules."""
+"""Round 17: the spine's rules measured on the Money Pipe (tools/pipe_parity.py, over diagram_geometry since round
+18): its morph timed as MoneyPipe.tsx times it, against the words; its probed frames against the shared rules."""
 from __future__ import annotations
 
 import importlib.util
@@ -54,4 +54,5 @@ def test_geometry_rules_on_a_probed_frame():
              "parts": [{"part": "seal", "box": [1800, 380, 2030, 610]}], "balance": {"cell": 40, "w": 48, "m": []}}
     rows = P.geo_rows(plan, {"frames": {"130": frame}})
     kinds = {(r[0], r[3].split()[0]) for r in rows}
-    assert ("lit_cut", "seal") in kinds and ("entry_path", "flights") in kinds
+    # the probe adapter: the seal (its UNITED inside) cut while lit, FLIGHTS under the chapter tag
+    assert ("lit_cut", "seal") in kinds and ("zone", "text:FLIGHTS") in kinds

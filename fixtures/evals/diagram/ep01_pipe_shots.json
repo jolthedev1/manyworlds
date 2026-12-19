@@ -1,0 +1,3511 @@
+{
+"meta": {
+"fps": 30,
+"film": "ep01",
+"source": "ep01's render plan (planner round 13), its 32 money_pipe shots and the narration's words around them",
+"frozen": "2026-12-19"
+},
+"shots": [
+{
+"id": "u027",
+"start_frame": 3514,
+"duration_frames": 120,
+"transition_in": "dip_to_black",
+"transition_frames": 12,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 32,
+"event": "land"
+},
+{
+"frame": 52,
+"event": "reveal",
+"target": "0"
+}
+],
+"props": {
+"state": "S1",
+"accent": "card",
+"focus": "machine",
+"cam": [
+911.6,
+416.9,
+1.07
+],
+"light": [
+"card"
+],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u029",
+"start_frame": 3822,
+"duration_frames": 130,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S1",
+"from_state": "S1",
+"accent": "card",
+"focus": "card",
+"from_focus": "machine",
+"cam": [
+722.2,
+396.5,
+1.44
+],
+"from_cam": [
+911.6,
+416.9,
+1.07
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u033",
+"start_frame": 4338,
+"duration_frames": 158,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S1",
+"from_state": "S1",
+"focus": "all",
+"from_focus": "card",
+"cam": [
+911.6,
+416.9,
+1.07
+],
+"from_cam": [
+722.2,
+396.5,
+1.44
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u034",
+"start_frame": 4496,
+"duration_frames": 139,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 51,
+"event": "land"
+}
+],
+"props": {
+"state": "S2",
+"from_state": "S1",
+"accent": "flights",
+"focus": "inlets",
+"from_focus": "all",
+"cam": [
+751.0,
+360.4,
+1.342
+],
+"from_cam": [
+911.6,
+416.9,
+1.07
+],
+"light": [],
+"hide": [
+"outlet"
+],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u037",
+"start_frame": 4843,
+"duration_frames": 90,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 32,
+"event": "land"
+}
+],
+"props": {
+"state": "S2",
+"from_state": "S2",
+"accent": "outlet",
+"focus": "reservoir",
+"from_focus": "inlets",
+"cam": [
+1234.0,
+377.9,
+1.606
+],
+"from_cam": [
+751.0,
+360.4,
+1.342
+],
+"light": [],
+"hide": [],
+"reveal": [
+"outlet"
+],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u040",
+"start_frame": 5249,
+"duration_frames": 159,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S2",
+"from_state": "S2",
+"focus": "all",
+"from_focus": "reservoir",
+"cam": [
+1079.0,
+403.0,
+1.322
+],
+"from_cam": [
+1234.0,
+377.9,
+1.606
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u042",
+"start_frame": 5558,
+"duration_frames": 119,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S2",
+"from_state": "S2",
+"accent": "partner",
+"focus": "inlets",
+"from_focus": "all",
+"cam": [
+751.0,
+360.4,
+1.342
+],
+"from_cam": [
+1079.0,
+403.0,
+1.322
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u045",
+"start_frame": 6044,
+"duration_frames": 120,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S2",
+"from_state": "S2",
+"accent": "reservoir",
+"focus": "reservoir",
+"from_focus": "inlets",
+"cam": [
+1234.0,
+377.9,
+1.606
+],
+"from_cam": [
+751.0,
+360.4,
+1.342
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u046",
+"start_frame": 6164,
+"duration_frames": 98,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 42,
+"event": "reveal",
+"target": "0"
+},
+{
+"frame": 71,
+"event": "reveal",
+"target": "1"
+}
+],
+"props": {
+"state": "S2",
+"from_state": "S2",
+"focus": "exits",
+"from_focus": "reservoir",
+"cam": [
+1103.9,
+327.8,
+1.278
+],
+"from_cam": [
+1234.0,
+377.9,
+1.606
+],
+"exits": true,
+"light": [
+"exit:0",
+"exit:1"
+],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u047",
+"start_frame": 6262,
+"duration_frames": 110,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S2",
+"from_state": "S2",
+"focus": "all",
+"from_focus": "exits",
+"cam": [
+1079.0,
+342.5,
+1.322
+],
+"from_cam": [
+1103.9,
+327.8,
+1.278
+],
+"exits": true,
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u049",
+"start_frame": 6539,
+"duration_frames": 159,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 72,
+"event": "land"
+}
+],
+"props": {
+"state": "S3",
+"from_state": "S2",
+"accent": "box",
+"focus": "box",
+"from_focus": "all",
+"cam": [
+961.0,
+481.1,
+1.08
+],
+"from_cam": [
+1079.0,
+342.5,
+1.322
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u053",
+"start_frame": 7153,
+"duration_frames": 179,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 52,
+"event": "land"
+}
+],
+"props": {
+"state": "S4",
+"from_state": "S3",
+"accent": "valve",
+"focus": "valve",
+"from_focus": "box",
+"cam": [
+968.0,
+493.8,
+1.12
+],
+"from_cam": [
+961.0,
+481.1,
+1.08
+],
+"light": [],
+"hide": [
+"ownership"
+],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u056",
+"start_frame": 7660,
+"duration_frames": 120,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 92,
+"event": "land"
+}
+],
+"props": {
+"state": "S4",
+"from_state": "S4",
+"accent": "ownership",
+"focus": "all",
+"from_focus": "valve",
+"cam": [
+983.4,
+469.0,
+1.025
+],
+"from_cam": [
+968.0,
+493.8,
+1.12
+],
+"light": [],
+"hide": [],
+"reveal": [
+"ownership"
+],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u058",
+"start_frame": 7889,
+"duration_frames": 98,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S4",
+"from_state": "S4",
+"accent": "ledger",
+"focus": "ledger",
+"from_focus": "all",
+"cam": [
+996.9,
+496.9,
+1.04
+],
+"from_cam": [
+983.4,
+469.0,
+1.025
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u059",
+"start_frame": 7987,
+"duration_frames": 120,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 22,
+"event": "land"
+}
+],
+"props": {
+"state": "S5",
+"from_state": "S4",
+"accent": "thread",
+"focus": "exits",
+"from_focus": "ledger",
+"cam": [
+960.0,
+470.0,
+1.0
+],
+"from_cam": [
+996.9,
+496.9,
+1.04
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u062",
+"start_frame": 8453,
+"duration_frames": 189,
+"transition_in": "dip_to_black",
+"transition_frames": 12,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 2,
+"event": "land"
+}
+],
+"props": {
+"state": "S6",
+"from_state": "S5",
+"accent": "dial",
+"focus": "dial",
+"from_focus": "exits",
+"cam": [
+996.9,
+494.7,
+1.04
+],
+"from_cam": [
+960.0,
+470.0,
+1.0
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u063",
+"start_frame": 8642,
+"duration_frames": 160,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S6",
+"from_state": "S6",
+"accent": "reservoir",
+"focus": "reservoir",
+"from_focus": "dial",
+"cam": [
+1002.2,
+473.3,
+1.046
+],
+"from_cam": [
+996.9,
+494.7,
+1.04
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u069",
+"start_frame": 9692,
+"duration_frames": 178,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S6",
+"from_state": "S6",
+"focus": "all",
+"from_focus": "reservoir",
+"cam": [
+983.4,
+469.0,
+1.025
+],
+"from_cam": [
+1002.2,
+473.3,
+1.046
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u070",
+"start_frame": 9870,
+"duration_frames": 149,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S6",
+"from_state": "S6",
+"accent": "outlet",
+"focus": "reservoir",
+"from_focus": "all",
+"cam": [
+1002.2,
+473.3,
+1.046
+],
+"from_cam": [
+983.4,
+469.0,
+1.025
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u080",
+"start_frame": 11198,
+"duration_frames": 118,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S6",
+"from_state": "S6",
+"focus": "all",
+"from_focus": "reservoir",
+"cam": [
+983.4,
+469.0,
+1.025
+],
+"from_cam": [
+1002.2,
+473.3,
+1.046
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u082",
+"start_frame": 11425,
+"duration_frames": 100,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 22,
+"event": "land"
+}
+],
+"props": {
+"state": "S7",
+"from_state": "S6",
+"accent": "counter",
+"focus": "all",
+"from_focus": "all",
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [
+"United",
+"Delta",
+"American"
+],
+"copy_notes": []
+}
+},
+{
+"id": "u089",
+"start_frame": 12288,
+"duration_frames": 70,
+"transition_in": "dip_to_black",
+"transition_frames": 12,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 13,
+"event": "land"
+}
+],
+"props": {
+"state": "S8",
+"from_state": "S7",
+"accent": "ledger",
+"focus": "ledger",
+"from_focus": "all",
+"cam": [
+960.0,
+453.0,
+1.0
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u093",
+"start_frame": 12765,
+"duration_frames": 207,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S8",
+"from_state": "S8",
+"accent": "box",
+"focus": "box",
+"from_focus": "ledger",
+"cam": [
+996.9,
+471.9,
+1.04
+],
+"from_cam": [
+960.0,
+453.0,
+1.0
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u094",
+"start_frame": 12972,
+"duration_frames": 159,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S8",
+"from_state": "S8",
+"accent": "ledger",
+"focus": "ledger",
+"from_focus": "box",
+"cam": [
+960.0,
+453.0,
+1.0
+],
+"from_cam": [
+996.9,
+471.9,
+1.04
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u097",
+"start_frame": 13536,
+"duration_frames": 120,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S8",
+"from_state": "S8",
+"focus": "all",
+"from_focus": "ledger",
+"cam": [
+964.8,
+469.0,
+1.005
+],
+"from_cam": [
+960.0,
+453.0,
+1.0
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u098",
+"start_frame": 13656,
+"duration_frames": 188,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [
+{
+"frame": 161,
+"event": "land"
+}
+],
+"props": {
+"state": "S9",
+"from_state": "S8",
+"accent": "gauge",
+"focus": "gauge",
+"from_focus": "all",
+"cam": [
+996.9,
+483.1,
+1.04
+],
+"from_cam": [
+964.8,
+469.0,
+1.005
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u100",
+"start_frame": 13934,
+"duration_frames": 128,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S9",
+"from_state": "S9",
+"accent": "ledger",
+"focus": "ledger",
+"from_focus": "gauge",
+"cam": [
+996.9,
+496.9,
+1.04
+],
+"from_cam": [
+996.9,
+483.1,
+1.04
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u101",
+"start_frame": 14062,
+"duration_frames": 129,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S9",
+"from_state": "S9",
+"accent": "gauge",
+"focus": "gauge",
+"from_focus": "ledger",
+"cam": [
+996.9,
+483.1,
+1.04
+],
+"from_cam": [
+996.9,
+496.9,
+1.04
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u103",
+"start_frame": 14380,
+"duration_frames": 149,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S9",
+"from_state": "S9",
+"accent": "ledger",
+"focus": "ledger",
+"from_focus": "gauge",
+"cam": [
+996.9,
+496.9,
+1.04
+],
+"from_cam": [
+996.9,
+483.1,
+1.04
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u106",
+"start_frame": 14824,
+"duration_frames": 140,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S9",
+"from_state": "S9",
+"focus": "all",
+"from_focus": "ledger",
+"cam": [
+964.8,
+469.0,
+1.005
+],
+"from_cam": [
+996.9,
+496.9,
+1.04
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u107",
+"start_frame": 14964,
+"duration_frames": 110,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S9",
+"from_state": "S9",
+"accent": "ledger",
+"focus": "ledger",
+"from_focus": "all",
+"cam": [
+996.9,
+496.9,
+1.04
+],
+"from_cam": [
+964.8,
+469.0,
+1.005
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+},
+{
+"id": "u108",
+"start_frame": 15074,
+"duration_frames": 177,
+"transition_in": "hard_cut",
+"transition_frames": null,
+"camera": {
+"move": "static",
+"start_scale": 1.0,
+"end_scale": 1.0,
+"ease": "easeInOut",
+"delay_frames": 0,
+"focus_x": 0.5,
+"focus_y": 0.5
+},
+"sync": [],
+"props": {
+"state": "S9",
+"from_state": "S9",
+"focus": "all",
+"from_focus": "ledger",
+"cam": [
+964.8,
+469.0,
+1.005
+],
+"from_cam": [
+996.9,
+496.9,
+1.04
+],
+"light": [],
+"hide": [],
+"reveal": [],
+"labels": {},
+"copies": [],
+"copy_notes": []
+}
+}
+],
+"words": [
+[
+"up.",
+3428
+],
+[
+"By",
+3448
+],
+[
+"about",
+3458
+],
+[
+"80%.",
+3468
+],
+[
+"To",
+3517
+],
+[
+"see",
+3526
+],
+[
+"how,",
+3536
+],
+[
+"follow",
+3546
+],
+[
+"one",
+3556
+],
+[
+"swipe",
+3566
+],
+[
+"of",
+3576
+],
+[
+"a",
+3586
+],
+[
+"United",
+3596
+],
+[
+"credit",
+3606
+],
+[
+"card.",
+3616
+],
+[
+"buys",
+3735
+],
+[
+"miles",
+3745
+],
+[
+"from",
+3755
+],
+[
+"the",
+3765
+],
+[
+"program",
+3775
+],
+[
+"with",
+3784
+],
+[
+"real",
+3794
+],
+[
+"money.",
+3804
+],
+[
+"In",
+3825
+],
+[
+"United's",
+3835
+],
+[
+"own",
+3844
+],
+[
+"illustration,",
+3854
+],
+[
+"a",
+3864
+],
+[
+"card",
+3874
+],
+[
+"partner",
+3884
+],
+[
+"pays",
+3894
+],
+[
+"2\u00a2",
+3904
+],
+[
+"a",
+3924
+],
+[
+"mile.",
+3934
+],
+[
+"mile",
+4252
+],
+[
+"in",
+4262
+],
+[
+"seven",
+4271
+],
+[
+"never",
+4281
+],
+[
+"to",
+4291
+],
+[
+"be",
+4301
+],
+[
+"spent",
+4311
+],
+[
+"at",
+4321
+],
+[
+"all,",
+4331
+],
+[
+"which",
+4341
+],
+[
+"is",
+4351
+],
+[
+"the",
+4360
+],
+[
+"best",
+4370
+],
+[
+"kind",
+4380
+],
+[
+"of",
+4390
+],
+[
+"profit:",
+4400
+],
+[
+"the",
+4410
+],
+[
+"kind",
+4420
+],
+[
+"nobody",
+4430
+],
+[
+"comes",
+4440
+],
+[
+"to",
+4450
+],
+[
+"collect.",
+4460
+],
+[
+"In",
+4498
+],
+[
+"the",
+4508
+],
+[
+"pandemic,",
+4518
+],
+[
+"that",
+4528
+],
+[
+"machine",
+4538
+],
+[
+"slowed",
+4547
+],
+[
+"down,",
+4557
+],
+[
+"but",
+4567
+],
+[
+"its",
+4577
+],
+[
+"bills",
+4587
+],
+[
+"slowed",
+4597
+],
+[
+"down",
+4607
+],
+[
+"faster.",
+4617
+],
+[
+"cash",
+4756
+],
+[
+"coming",
+4766
+],
+[
+"in",
+4776
+],
+[
+"still",
+4786
+],
+[
+"fell",
+4796
+],
+[
+"by",
+4805
+],
+[
+"about",
+4815
+],
+[
+"half.",
+4825
+],
+[
+"Almost",
+4846
+],
+[
+"nobody",
+4856
+],
+[
+"was",
+4865
+],
+[
+"cashing",
+4875
+],
+[
+"miles",
+4885
+],
+[
+"in",
+4895
+],
+[
+"for",
+4905
+],
+[
+"trips.",
+4915
+],
+[
+"seats",
+5164
+],
+[
+"started",
+5174
+],
+[
+"flowing",
+5183
+],
+[
+"the",
+5193
+],
+[
+"other",
+5203
+],
+[
+"way.",
+5213
+],
+[
+"And",
+5252
+],
+[
+"it",
+5261
+],
+[
+"had",
+5271
+],
+[
+"held",
+5281
+],
+[
+"up",
+5291
+],
+[
+"before.",
+5301
+],
+[
+"In",
+5321
+],
+[
+"the",
+5331
+],
+[
+"2008",
+5341
+],
+[
+"recession,",
+5371
+],
+[
+"United's",
+5381
+],
+[
+"revenue",
+5391
+],
+[
+"fell",
+5401
+],
+[
+"2%.",
+5470
+],
+[
+"United",
+5490
+],
+[
+"had",
+5500
+],
+[
+"built",
+5510
+],
+[
+"itself",
+5520
+],
+[
+"a",
+5530
+],
+[
+"currency.",
+5540
+],
+[
+"It",
+5560
+],
+[
+"printed",
+5570
+],
+[
+"the",
+5580
+],
+[
+"miles,",
+5590
+],
+[
+"sold",
+5600
+],
+[
+"most",
+5610
+],
+[
+"of",
+5620
+],
+[
+"them",
+5630
+],
+[
+"to",
+5639
+],
+[
+"partners",
+5649
+],
+[
+"like",
+5659
+],
+[
+"Chase,",
+5669
+],
+[
+"cash.",
+5956
+],
+[
+"What",
+5977
+],
+[
+"scares",
+5986
+],
+[
+"you",
+5996
+],
+[
+"is",
+6006
+],
+[
+"the",
+6016
+],
+[
+"borrower.",
+6026
+],
+[
+"United",
+6046
+],
+[
+"owns",
+6056
+],
+[
+"MileagePlus,",
+6066
+],
+[
+"and",
+6076
+],
+[
+"it",
+6086
+],
+[
+"can",
+6096
+],
+[
+"do",
+6106
+],
+[
+"almost",
+6116
+],
+[
+"anything",
+6126
+],
+[
+"to",
+6136
+],
+[
+"it.",
+6146
+],
+[
+"It",
+6166
+],
+[
+"can",
+6176
+],
+[
+"make",
+6186
+],
+[
+"miles",
+6196
+],
+[
+"worth",
+6206
+],
+[
+"less",
+6215
+],
+[
+"overnight,",
+6225
+],
+[
+"move",
+6235
+],
+[
+"the",
+6245
+],
+[
+"money,",
+6255
+],
+[
+"or",
+6265
+],
+[
+"shut",
+6275
+],
+[
+"the",
+6285
+],
+[
+"program",
+6295
+],
+[
+"down",
+6304
+],
+[
+"and",
+6314
+],
+[
+"start",
+6324
+],
+[
+"a",
+6334
+],
+[
+"new",
+6344
+],
+[
+"one.",
+6354
+],
+[
+"your",
+6454
+],
+[
+"collateral",
+6464
+],
+[
+"stuck",
+6473
+],
+[
+"inside",
+6483
+],
+[
+"the",
+6493
+],
+[
+"wreckage.",
+6503
+],
+[
+"So",
+6542
+],
+[
+"the",
+6551
+],
+[
+"deal",
+6561
+],
+[
+"was",
+6571
+],
+[
+"built",
+6581
+],
+[
+"like",
+6591
+],
+[
+"a",
+6601
+],
+[
+"vault,",
+6611
+],
+[
+"and",
+6621
+],
+[
+"it",
+6631
+],
+[
+"started",
+6640
+],
+[
+"by",
+6650
+],
+[
+"moving",
+6660
+],
+[
+"the",
+6670
+],
+[
+"valuables.",
+6680
+],
+[
+"United",
+7067
+],
+[
+"bankruptcy",
+7077
+],
+[
+"couldn't",
+7087
+],
+[
+"easily",
+7097
+],
+[
+"reach",
+7107
+],
+[
+"it.",
+7117
+],
+[
+"The",
+7155
+],
+[
+"program",
+7165
+],
+[
+"then",
+7175
+],
+[
+"had",
+7185
+],
+[
+"to",
+7195
+],
+[
+"rent",
+7205
+],
+[
+"all",
+7215
+],
+[
+"of",
+7225
+],
+[
+"it",
+7234
+],
+[
+"back.",
+7244
+],
+[
+"The",
+7265
+],
+[
+"rent",
+7275
+],
+[
+"was",
+7285
+],
+[
+"every",
+7294
+],
+[
+"dollar",
+7304
+],
+[
+"it",
+7314
+],
+[
+"earned,",
+7324
+],
+[
+"run",
+7573
+],
+[
+"itself",
+7583
+],
+[
+"and",
+7593
+],
+[
+"pay",
+7603
+],
+[
+"for",
+7612
+],
+[
+"your",
+7622
+],
+[
+"award",
+7632
+],
+[
+"seats.",
+7642
+],
+[
+"And",
+7663
+],
+[
+"who",
+7672
+],
+[
+"owned",
+7682
+],
+[
+"the",
+7692
+],
+[
+"company",
+7702
+],
+[
+"in",
+7712
+],
+[
+"the",
+7722
+],
+[
+"Caymans?",
+7732
+],
+[
+"United",
+7752
+],
+[
+"did.",
+7762
+],
+[
+"was",
+7802
+],
+[
+"renting",
+7812
+],
+[
+"its",
+7822
+],
+[
+"own",
+7832
+],
+[
+"frequent",
+7842
+],
+[
+"flyer",
+7852
+],
+[
+"program",
+7862
+],
+[
+"from",
+7872
+],
+[
+"itself,",
+7882
+],
+[
+"with",
+7892
+],
+[
+"the",
+7901
+],
+[
+"lenders",
+7911
+],
+[
+"standing",
+7921
+],
+[
+"at",
+7931
+],
+[
+"the",
+7941
+],
+[
+"till.",
+7951
+],
+[
+"Last,",
+7989
+],
+[
+"the",
+7999
+],
+[
+"tripwire.",
+8009
+],
+[
+"Shutting",
+8029
+],
+[
+"MileagePlus",
+8039
+],
+[
+"down",
+8049
+],
+[
+"counted",
+8059
+],
+[
+"as",
+8069
+],
+[
+"a",
+8079
+],
+[
+"default.",
+8089
+],
+[
+"the",
+8367
+],
+[
+"pawnshop",
+8377
+],
+[
+"had",
+8387
+],
+[
+"thought",
+8397
+],
+[
+"of",
+8407
+],
+[
+"everything.",
+8417
+],
+[
+"Almost",
+8455
+],
+[
+"everything.",
+8465
+],
+[
+"In",
+8486
+],
+[
+"the",
+8495
+],
+[
+"pitch",
+8505
+],
+[
+"to",
+8515
+],
+[
+"the",
+8525
+],
+[
+"lenders,",
+8535
+],
+[
+"one",
+8545
+],
+[
+"power",
+8555
+],
+[
+"wasn't",
+8565
+],
+[
+"treated",
+8575
+],
+[
+"as",
+8584
+],
+[
+"a",
+8594
+],
+[
+"risk",
+8604
+],
+[
+"at",
+8614
+],
+[
+"all.",
+8624
+],
+[
+"It",
+8644
+],
+[
+"was",
+8654
+],
+[
+"a",
+8664
+],
+[
+"selling",
+8674
+],
+[
+"point.",
+8684
+],
+[
+"This",
+8704
+],
+[
+"is",
+8714
+],
+[
+"the",
+8724
+],
+[
+"line.",
+8734
+],
+[
+"The",
+8755
+],
+[
+"program,",
+8764
+],
+[
+"says",
+8774
+],
+[
+"the",
+8784
+],
+[
+"deck,",
+8794
+],
+[
+"lot",
+9606
+],
+[
+"of",
+9616
+],
+[
+"work",
+9626
+],
+[
+"in",
+9636
+],
+[
+"that",
+9646
+],
+[
+"sentence.",
+9656
+],
+[
+"So",
+9694
+],
+[
+"members",
+9704
+],
+[
+"show",
+9714
+],
+[
+"up",
+9724
+],
+[
+"in",
+9734
+],
+[
+"this",
+9743
+],
+[
+"deal",
+9753
+],
+[
+"twice.",
+9763
+],
+[
+"Your",
+9784
+],
+[
+"name",
+9794
+],
+[
+"and",
+9803
+],
+[
+"history",
+9813
+],
+[
+"are",
+9823
+],
+[
+"part",
+9833
+],
+[
+"of",
+9843
+],
+[
+"the",
+9853
+],
+[
+"collateral,",
+9863
+],
+[
+"and",
+9873
+],
+[
+"your",
+9883
+],
+[
+"award",
+9892
+],
+[
+"seats",
+9902
+],
+[
+"are",
+9912
+],
+[
+"a",
+9922
+],
+[
+"cost",
+9932
+],
+[
+"United",
+9942
+],
+[
+"told",
+9952
+],
+[
+"its",
+9962
+],
+[
+"lenders",
+9972
+],
+[
+"it",
+9982
+],
+[
+"could",
+9992
+],
+[
+"control.",
+10001
+],
+[
+"history.\"",
+11111
+],
+[
+"He",
+11121
+],
+[
+"doesn't",
+11131
+],
+[
+"say",
+11140
+],
+[
+"which",
+11150
+],
+[
+"deal",
+11160
+],
+[
+"he",
+11170
+],
+[
+"means.",
+11180
+],
+[
+"The",
+11200
+],
+[
+"first",
+11210
+],
+[
+"one",
+11220
+],
+[
+"his",
+11230
+],
+[
+"report",
+11240
+],
+[
+"lists",
+11250
+],
+[
+"is",
+11260
+],
+[
+"the",
+11270
+],
+[
+"miles.",
+11280
+],
+[
+"it",
+11338
+],
+[
+"as",
+11348
+],
+[
+"the",
+11358
+],
+[
+"first",
+11368
+],
+[
+"deal",
+11378
+],
+[
+"of",
+11387
+],
+[
+"its",
+11397
+],
+[
+"kind.",
+11407
+],
+[
+"Its",
+11428
+],
+[
+"rivals",
+11438
+],
+[
+"took",
+11447
+],
+[
+"the",
+11457
+],
+[
+"hint.",
+11467
+],
+[
+"That",
+11488
+],
+[
+"September,",
+11498
+],
+[
+"Delta",
+11507
+],
+[
+"borrowed",
+11517
+],
+[
+"Caymans,",
+12203
+],
+[
+"about",
+12213
+],
+[
+"$26",
+12223
+],
+[
+"billion.",
+12242
+],
+[
+"United",
+12291
+],
+[
+"paid",
+12301
+],
+[
+"it",
+12310
+],
+[
+"all",
+12320
+],
+[
+"back",
+12330
+],
+[
+"early.",
+12340
+],
+[
+"debt",
+12678
+],
+[
+"secured",
+12688
+],
+[
+"by",
+12698
+],
+[
+"MileagePlus",
+12708
+],
+[
+"has",
+12718
+],
+[
+"been",
+12728
+],
+[
+"fully",
+12737
+],
+[
+"repaid.",
+12747
+],
+[
+"What",
+12768
+],
+[
+"became",
+12778
+],
+[
+"of",
+12788
+],
+[
+"the",
+12797
+],
+[
+"company",
+12807
+],
+[
+"in",
+12817
+],
+[
+"the",
+12827
+],
+[
+"Caymans,",
+12837
+],
+[
+"the",
+12847
+],
+[
+"filings",
+12857
+],
+[
+"I've",
+12867
+],
+[
+"read",
+12877
+],
+[
+"don't",
+12886
+],
+[
+"say,",
+12896
+],
+[
+"so",
+12906
+],
+[
+"I",
+12916
+],
+[
+"won't",
+12926
+],
+[
+"guess.",
+12936
+],
+[
+"The",
+12974
+],
+[
+"lenders",
+12984
+],
+[
+"were",
+12994
+],
+[
+"paid",
+13004
+],
+[
+"first,",
+13014
+],
+[
+"every",
+13024
+],
+[
+"day,",
+13034
+],
+[
+"for",
+13044
+],
+[
+"five",
+13054
+],
+[
+"years,",
+13064
+],
+[
+"and",
+13073
+],
+[
+"then",
+13083
+],
+[
+"they",
+13093
+],
+[
+"went",
+13103
+],
+[
+"home.",
+13113
+],
+[
+"account",
+13450
+],
+[
+"is",
+13460
+],
+[
+"something",
+13469
+],
+[
+"United",
+13479
+],
+[
+"has",
+13489
+],
+[
+"already",
+13499
+],
+[
+"been",
+13509
+],
+[
+"paid",
+13519
+],
+[
+"for,",
+13529
+],
+[
+"when",
+13539
+],
+[
+"you",
+13549
+],
+[
+"flew",
+13558
+],
+[
+"or",
+13568
+],
+[
+"when",
+13578
+],
+[
+"you",
+13588
+],
+[
+"swiped,",
+13598
+],
+[
+"and",
+13608
+],
+[
+"hasn't",
+13618
+],
+[
+"delivered",
+13628
+],
+[
+"yet.",
+13638
+],
+[
+"On",
+13658
+],
+[
+"the",
+13668
+],
+[
+"balance",
+13678
+],
+[
+"sheet,",
+13688
+],
+[
+"that's",
+13698
+],
+[
+"a",
+13708
+],
+[
+"debt.",
+13718
+],
+[
+"At",
+13738
+],
+[
+"the",
+13748
+],
+[
+"end",
+13758
+],
+[
+"of",
+13768
+],
+[
+"2025,",
+13778
+],
+[
+"United",
+13807
+],
+[
+"owed",
+13817
+],
+[
+"its",
+13827
+],
+[
+"members",
+13837
+],
+[
+"about",
+13847
+],
+[
+"$7.8",
+13857
+],
+[
+"billion",
+13886
+],
+[
+"in",
+13906
+],
+[
+"miles.",
+13916
+],
+[
+"That's",
+13936
+],
+[
+"more",
+13946
+],
+[
+"than",
+13956
+],
+[
+"the",
+13966
+],
+[
+"lenders",
+13976
+],
+[
+"ever",
+13986
+],
+[
+"lent",
+13996
+],
+[
+"against",
+14006
+],
+[
+"the",
+14016
+],
+[
+"program.",
+14026
+],
+[
+"So",
+14064
+],
+[
+"here's",
+14074
+],
+[
+"what",
+14084
+],
+[
+"your",
+14094
+],
+[
+"miles",
+14104
+],
+[
+"actually",
+14114
+],
+[
+"are.",
+14123
+],
+[
+"An",
+14144
+],
+[
+"IOU",
+14154
+],
+[
+"from",
+14164
+],
+[
+"an",
+14174
+],
+[
+"airline,",
+14183
+],
+[
+"it",
+14292
+],
+[
+"sets",
+14302
+],
+[
+"on",
+14312
+],
+[
+"the",
+14322
+],
+[
+"day",
+14332
+],
+[
+"you",
+14342
+],
+[
+"spend",
+14352
+],
+[
+"them.",
+14362
+],
+[
+"The",
+14382
+],
+[
+"lenders",
+14392
+],
+[
+"got",
+14402
+],
+[
+"a",
+14412
+],
+[
+"company",
+14422
+],
+[
+"in",
+14432
+],
+[
+"the",
+14441
+],
+[
+"Caymans,",
+14451
+],
+[
+"a",
+14461
+],
+[
+"daily",
+14471
+],
+[
+"sweep",
+14481
+],
+[
+"and",
+14491
+],
+[
+"a",
+14501
+],
+[
+"tripwire.",
+14511
+],
+[
+"something",
+14738
+],
+[
+"at",
+14748
+],
+[
+"United",
+14758
+],
+[
+"the",
+14768
+],
+[
+"banks",
+14777
+],
+[
+"would",
+14787
+],
+[
+"lend",
+14797
+],
+[
+"billions",
+14807
+],
+[
+"against,",
+14817
+],
+[
+"and",
+14827
+],
+[
+"it",
+14837
+],
+[
+"had",
+14847
+],
+[
+"never",
+14857
+],
+[
+"flown",
+14866
+],
+[
+"anyone",
+14876
+],
+[
+"anywhere.",
+14886
+],
+[
+"It",
+14907
+],
+[
+"sells",
+14917
+],
+[
+"promises:",
+14926
+],
+[
+"a",
+14936
+],
+[
+"seat",
+14946
+],
+[
+"later,",
+14956
+],
+[
+"for",
+14966
+],
+[
+"cash",
+14976
+],
+[
+"now.",
+14986
+],
+[
+"The",
+15006
+],
+[
+"lenders",
+15016
+],
+[
+"have",
+15026
+],
+[
+"been",
+15036
+],
+[
+"paid",
+15046
+],
+[
+"back.",
+15056
+],
+[
+"The",
+15076
+],
+[
+"promises",
+15086
+],
+[
+"are",
+15096
+],
+[
+"still",
+15106
+],
+[
+"on",
+15116
+],
+[
+"the",
+15126
+],
+[
+"books,",
+15136
+],
+[
+"and",
+15146
+],
+[
+"United",
+15155
+],
+[
+"still",
+15165
+],
+[
+"decides",
+15175
+],
+[
+"what",
+15185
+],
+[
+"each",
+15195
+],
+[
+"one",
+15205
+],
+[
+"is",
+15215
+],
+[
+"worth.",
+15225
+]
+]
+}

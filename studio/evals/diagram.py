@@ -11,6 +11,10 @@ Cases (inputs under fixtures/evals/diagram/):
 - `money_pipe_subset`: ep01's money-pipe subset spec, a second, smaller drawing.
 - `ep02_spine_sync`: ep02's 51 spine shots (spec, props, syncs and the narration's words): does the drawing move on
   its words (studio.diagrams sync), as the planner timed it and with named_lands' land syncs.
+- `money_pipe`: ep01's 32 Money Pipe shots (props, syncs and the narration's words around them) through the same
+  rules (studio/schemas/diagram_geometry.py: its analytic MoneyPipe.tsx mirror): the parts the frame cuts or puts
+  under the film's chrome, the parts the kit's camera fade has to hide, lines from nowhere, and the sync audit; as
+  the plan froze its cameras (`frozen`) and with the cameras today's planner gives them (`replanned`).
 
 Metrics per case: hard layout issues (all kinds, and per kind), soft notes (density, blank shapes), figures the beat
 sheet says that the drawing never shows, the smallest wide-view fill, the smallest type margin (rendered px over the
@@ -145,9 +149,55 @@ def case_spine_sync() -> Case:
     return Case("ep02_spine_sync", out + sync_metrics(plan_sync(plan), "named", fps))
 
 
+def pipe_metrics(shots: list[dict], prefix: str, fps: int = 30) -> list[Metric]:
+    """The shared rules on Money Pipe shots (diagram_geometry.pipe_audit), each counted once per (shot, part): what
+    the viewer sees cut by the frame or under the caption band, the chapter tag or the brand mark (with the kit's
+    camera fade); what the cameras alone would cut or put there (without it); the parts the fade hides (a camera
+    that carries a part past an edge: the part vanishes); lines from nowhere; and the sync audit."""
+    from ..schemas.diagram_geometry import pipe_audit
+    seen = pipe_audit(shots, fps, True)
+    cams = pipe_audit(shots, fps, False)
+
+    def n(audit, *rules):
+        return len({(s, i) for r, s, _f, i, _w in audit["geo"] if r in rules})
+
+    def which(audit, *rules):
+        return ", ".join(sorted({f"{s} {i}" for r, s, _f, i, _w in audit["geo"] if r in rules}))[:160]
+    faded = sorted({(s, i) for s, _f, i in seen["faded"]})
+    return [Metric(f"{prefix}.cut", n(seen, "cut", "lit_cut"), "lower", 0, which(seen, "cut", "lit_cut")),
+            Metric(f"{prefix}.zone", n(seen, "zone"), "lower", 0, which(seen, "zone")),
+            Metric(f"{prefix}.cam_cut", n(cams, "cut", "lit_cut"), "lower", 0, "the cameras alone, without the kit's fade"),
+            Metric(f"{prefix}.cam_zone", n(cams, "zone"), "lower", 0, "the cameras alone, without the kit's fade"),
+            Metric(f"{prefix}.faded", len(faded), "lower", 0, ", ".join(f"{s} {i}" for s, i in faded)[:160]),
+            Metric(f"{prefix}.line_from_off", n(seen, "line_from_off"), "lower", 0, which(seen, "line_from_off"))]
+
+
+def case_pipe(path: Path | None = None) -> Case:
+    """ep01's Money Pipe shots through the shared rules (pipe_metrics) and the sync audit, on the plan's own cameras
+    (`frozen`) and on today's planner's (`replanned`). Frozen red (2026-12-19): these are current failures to drive
+    down, not a target. With MoneyPipe.tsx before kit round 13 (no camera fade, the morph starting on its word) the
+    same shots read cut 15, zone 34, line_from_off 11, late 8, p90 0.47 s; after it, zone 3, faded 50, late 1."""
+    from ..schemas.diagram_geometry import MOTION_FRAMES, pipe_audit, replan_pipe_cams
+    d = json.loads(Path(path or DIR / "ep01_pipe_shots.json").read_text())
+    fps = int(d["meta"]["fps"])
+    words = [(t, int(f)) for t, f in d["words"]]
+    shots = []
+    for s in d["shots"]:
+        t0, n = int(s["start_frame"]), int(s["duration_frames"])
+        kind = s.get("transition_in") or "hard_cut"
+        arr = 0 if kind == "hard_cut" else int(s.get("transition_frames") or MOTION_FRAMES.get(kind, 0))
+        cam = s.get("camera") or {}
+        scale = float(cam.get("end_scale") or 1.0) if cam.get("move") in ("push_in", "pull_out") else float(cam.get("start_scale") or 1.0)
+        shots.append({"id": s["id"], "props": s["props"], "sync": s["sync"], "dur": n, "arr": arr, "beat_scale": scale,
+                      "words": [(t, f - t0) for t, f in words if t0 - 3 * fps <= f < t0 + n]})
+    out = sync_metrics(pipe_audit(shots, fps)["rows"], "sync", fps)
+    out += pipe_metrics(shots, "frozen", fps) + pipe_metrics(replan_pipe_cams(shots), "replanned", fps)
+    return Case("money_pipe", out)
+
+
 def run(*, spec: Path | None = None, story: Path | None = None, cases: set[str] | None = None) -> list[Case]:
     """`spec` / `story`: score another Forever Scale spec or story in place of the frozen ones."""
-    want = cases or {"forever_scale_hand", "forever_scale_story", "money_pipe_subset", "ep02_spine_sync"}
+    want = cases or {"forever_scale_hand", "forever_scale_story", "money_pipe_subset", "ep02_spine_sync", "money_pipe"}
     out = []
     if "forever_scale_hand" in want:
         out.append(case_hand(spec))
@@ -157,4 +207,6 @@ def run(*, spec: Path | None = None, story: Path | None = None, cases: set[str] 
         out.append(case_money_pipe())
     if "ep02_spine_sync" in want:
         out.append(case_spine_sync())
+    if "money_pipe" in want:
+        out.append(case_pipe())
     return out

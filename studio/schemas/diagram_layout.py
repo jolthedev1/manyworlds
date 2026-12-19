@@ -23,6 +23,31 @@ import math
 import re
 from dataclasses import dataclass, field
 
+# the component-agnostic rules (cut, zones, entry paths, lines from off, weak spots, dim crops, empty plates, adrift,
+# balance, sync and pacing) live in diagram_geometry; the spine's checks below are its adapter. Their names stay
+# importable from here.
+from .diagram_geometry import (ADRIFT_SHARE, BAND_GAP_PX, BANDS, BRAND, CAM_FREE_S, CAM_MIN_PX, CUT_GRACE_S, DIM_CROP_LIT,  # noqa: F401
+                               DIM_CROP_SHARE, END_NEAR_PX, FAST_F, FAST_PX, LIT_WEIGHT, LOPSIDED_MARGIN, LOPSIDED_OFF,
+                               OFF_SHARE, RIPPLE_F, SMALL_WHATS, SYNC_EARLY_F, SYNC_LAG_F, SYNC_LATE_S, SYNC_STOP,
+                               SYNC_TOL_S, THIRDS_PX, TOGETHER_F, WEAK_SHARE, WEAK_SIDE_PX, Issue, ShotEvent, SyncRow,
+                               _num, _says, _toks, balance, dim_crop, dim_dominates, event_rows, flows_from_off,
+                               hang_gap, land_syncs, row_issues, said_at, spot_weak, to_screen)
+from .diagram_geometry import band_of as _band_of  # noqa: F401
+from .diagram_geometry import cut as _cut  # noqa: F401
+from .diagram_geometry import end_drawn as _end_drawn  # noqa: F401
+from .diagram_geometry import entry_breach as _entry_breach  # noqa: F401
+from .diagram_geometry import framed_cut as _framed_cut  # noqa: F401
+from .diagram_geometry import gap_box as _gap_box  # noqa: F401
+from .diagram_geometry import inked as _inked  # noqa: F401
+from .diagram_geometry import inside_frame as _inside_frame  # noqa: F401
+from .diagram_geometry import lit_screen as _lit_screen  # noqa: F401
+from .diagram_geometry import lopsided as _lopsided  # noqa: F401
+from .diagram_geometry import orphaned as _orphaned  # noqa: F401
+from .diagram_geometry import seen as _seen  # noqa: F401
+from .diagram_geometry import thirds as _thirds  # noqa: F401
+from .diagram_geometry import union as _union  # noqa: F401
+from .diagram_geometry import worded as _worded  # noqa: F401
+
 # mirrors TXT in SpineDiagram.tsx (test_spine_diagram checks they agree)
 TXT = {
     "label": 36, "token_label": 32, "beam_label": 34, "container_label": 34, "flow_label": 32,
@@ -51,7 +76,6 @@ SAFE = (96.0, 54.0, 1824.0, 1026.0)  # 90% title-safe area of the 1920x1080 fram
 # is at 1080 - 96 - 82 = 902) by BAND_GAP_PX, so a caption never covers it nor sits flush under it (salad_back S3/S4:
 # 'BAYONNE' on the band's top edge). The top moved up by the same 24px so a fitted drawing keeps its height (and its
 # words their size); the chapter tag (top-left, BANDS["tag"]) is kept clear by the band check, not by the area
-BAND_GAP_PX = 24
 CONTAINER_LABEL_DY = 60  # a tank's name baseline below its floor (SpineDiagram.tsx; salad_back S5: at 46 it ran into it)
 DRAW = (96.0, 82.0, 1824.0, 902.0 - BAND_GAP_PX)
 FIT_ZOOM = (0.5, 3.0)
@@ -141,13 +165,6 @@ class Placed:
 
 def tilt_for(left: float, right: float, mx: float = 20) -> float:
     return 0.0 if left + right < 1e-3 else mx * math.tanh((right - left) / (0.55 * (left + right) + 0.05))
-
-
-def _union(boxes: list[Box]) -> Box | None:
-    boxes = [b for b in boxes if b]
-    if not boxes:
-        return None
-    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
 def text_w(text: str, px: float, font: str = "caps", track: float | None = None) -> float:
@@ -642,11 +659,6 @@ def spotlight_tag_fits(spec, state: str, eid: str, text: str | None = None) -> b
 
 # ---------------------------------------------------------------- the camera
 
-def to_screen(box: Box, focus: list[float]) -> Box:
-    fx, fy, z = focus
-    return ((box[0] - fx) * z + 960, (box[1] - fy) * z + 540, (box[2] - fx) * z + 960, (box[3] - fy) * z + 540)
-
-
 def fit_box(box: Box, area: Box = SAFE, zoom: tuple[float, float] = FIT_ZOOM) -> list[float]:
     """The camera [x, y, zoom] that fits `box` (world) into `area` (screen)."""
     w, h = max(1.0, box[2] - box[0]), max(1.0, box[3] - box[1])
@@ -660,17 +672,6 @@ def fit_box(box: Box, area: Box = SAFE, zoom: tuple[float, float] = FIT_ZOOM) ->
 
 def content_box(placed: dict[str, Placed], ids: set[str] | None = None) -> Box | None:
     return _union([p.box for p in placed.values() if p.content and (ids is None or p.id in ids)])
-
-
-def _cut(b: Box, pad: float = 2) -> bool:
-    """Partly outside the frame (wholly outside is simply not in the picture)."""
-    inside = b[0] >= -pad and b[1] >= -pad and b[2] <= 1920 + pad and b[3] <= 1080 + pad
-    outside = b[2] < 0 or b[0] > 1920 or b[3] < 0 or b[1] > 1080
-    return not inside and not outside
-
-
-def _worded(p: Placed) -> bool:
-    return bool(p.words) and not p.muted and not p.faint and not p.covered
 
 
 def _intrudes(p: Placed, f: list[float]) -> bool:
@@ -689,31 +690,6 @@ def _intrudes(p: Placed, f: list[float]) -> bool:
         if _cut(b) or _band_of(b):
             return True
     return _orphaned(p, f)
-
-
-def _seen(b: Box, pad: float = 0) -> bool:
-    return not (b[2] < -pad or b[0] > 1920 + pad or b[3] < -pad or b[1] > 1080 + pad)
-
-
-def _orphaned(p: Placed, f: list[float]) -> bool:
-    """At camera `f`, a part's name is in frame but its icon is not wholly in it (salad_back el_customers_s3: Haupt's
-    brick out of the top, 'HAUPT' left over the customers' seat, which then read 'HAUPT / CUSTOMERS'); or a line shows a
-    stretch with neither end in frame (a fragment from nowhere to nowhere)."""
-    if p.faint:
-        return False
-    if _worded(p) and p.shapes and any(_seen(to_screen(w.box, f)) for w in p.words):
-        if any(not _inside_frame(to_screen(sh, f)) for sh in p.shapes):
-            return True
-    for pts, _half in p.lines:
-        sp = [to_screen((x, y, x, y), f)[:2] for x, y in pts]
-        ends_in = [0 <= x <= 1920 and 0 <= y <= 1080 for x, y in (sp[0], sp[-1])] if sp else []
-        if sp and not any(ends_in) and any(0 <= x <= 1920 and 0 <= y <= 1080 for x, y in sp):
-            return True
-    return False
-
-
-def _inside_frame(b: Box, pad: float = 2) -> bool:
-    return b[0] >= -pad and b[1] >= -pad and b[2] <= 1920 + pad and b[3] <= 1080 + pad
 
 
 def camera_intruders(placed: dict[str, Placed], f: list[float], skip: set[str] | frozenset = frozenset()) -> list[str]:
@@ -1013,11 +989,6 @@ def weak_spot_issues(spec) -> list["Issue"]:
     return errs
 
 
-def _framed_cut(placed: dict[str, Placed], ids, f) -> list[str]:
-    return [i for i in ids if i in placed and not placed[i].faint
-            and any(not _inside_frame(to_screen(b, f), 2) for b in placed[i].shapes + [w.box for w in placed[i].words])]
-
-
 def lit_cut_issues(spec) -> list["Issue"]:
     """A lit part is never cropped by the frame, nor what hangs with it (only the dimmed rest may crop): on each
     spotlight focus, and on each state's resting camera for its accent and the parts it lights (ep02 u094: the lit
@@ -1218,50 +1189,6 @@ def _spot_fades(placed: dict[str, Placed], kept: set[str], cams) -> tuple[set[st
 
 
 SPOT_OUT_MAX = 0.4      # a cut-in fades whole at most this share of the drawing's other parts
-DIM_CROP_SHARE = 0.10   # on a cut-in, the dimmed shapes the frame crops cover at most this share of the frame ...
-DIM_CROP_LIT = 4.0      # ... or this many times the lit actors' own area; past both, the crop is the picture (ep02 u075:
-#                         the post, beam and base in giant grey slabs, the lit seats small in the middle)
-
-
-def dim_crop(placed: dict[str, Placed], f: list[float], lit, kept=(), gone=()) -> tuple[float, float]:
-    """On camera `f`: the on-screen area of the dimmed parts the frame's edge crops (each counted whole as the frame
-    shows it: shapes and thick lines), as a share of the frame, and the lit actors' area (icons and words) as one."""
-    frame = 1920.0 * 1080.0
-
-    def clip(b: Box) -> float:
-        return max(0.0, min(b[2], 1920) - max(b[0], 0)) * max(0.0, min(b[3], 1080) - max(b[1], 0))
-
-    def cropped(b: Box) -> bool:
-        return b[0] < 0 or b[1] < 0 or b[2] > 1920 or b[3] > 1080
-    dim = 0.0
-    for i, p in placed.items():
-        if i in lit or i in kept or i in gone or p.faint or not p.content:
-            continue
-        area, cut = 0.0, False  # a part the edge crops counts whole as the frame shows it (a cut scale: its post,
-        for sh in p.shapes:     # beam and base together are the slab)
-            b = to_screen(sh, f)
-            cut = cut or (cropped(b) and clip(b) > 0)
-            area += clip(b)
-        for pts, half in p.lines:
-            if half * 2 * f[2] < 12:
-                continue
-            for (x0, y0), (x1, y1) in zip(pts, pts[1:], strict=False):
-                a, b = to_screen((x0, y0, x0, y0), f), to_screen((x1, y1, x1, y1), f)
-                inside = [0 <= a[0] + (b[0] - a[0]) * t / 32 <= 1920 and 0 <= a[1] + (b[1] - a[1]) * t / 32 <= 1080
-                          for t in range(33)]
-                cut = cut or (any(inside) and not all(inside))
-                area += math.hypot(b[0] - a[0], b[1] - a[1]) * sum(inside) / 33 * 2 * half * f[2]
-        if cut:
-            dim += area
-    u = _lit_screen(placed, lit, f)
-    return dim / frame, (clip(u) / frame if u else 0.0)
-
-
-def dim_dominates(placed: dict[str, Placed], f: list[float], lit, kept=(), gone=()) -> bool:
-    """A cut-in whose cropped dimmed shapes dominate the frame (DIM_CROP_SHARE of it, and DIM_CROP_LIT times the lit
-    actors' area): dimmed parts may crop, but a crop must not be what the picture is of."""
-    d, lt = dim_crop(placed, f, lit, kept, gone)
-    return d > DIM_CROP_SHARE and d > DIM_CROP_LIT * lt
 
 
 def cutin_lean(spec, state: str, ids, grow: bool, f: list[float], gone=()) -> tuple[bool, dict | None]:
@@ -1493,24 +1420,6 @@ def spot_follow(spec, a: dict, b: dict) -> dict:
 
 
 SPOT_GROW = (1.6, 1.45, 1.3)  # a weak lit actor grows on its anchor by the largest of these that keeps clear
-WEAK_SHARE = 0.0045           # a spotlight's lit actor (its icon and words) covers this share of the frame on screen...
-WEAK_SIDE_PX = 160.0          # ... or runs this long on its longer side; else it is a weak spot (ep02 u083: the latch,
-#                               132px in a wide hold, read as nothing at all)
-
-
-def _lit_screen(placed: dict[str, Placed], ids, f) -> Box | None:
-    # its icon and its own words; a spotlight's name tag only shows when the planner gives one (props.tags), so it
-    # is not counted
-    return _union([to_screen(b, f) for i in ids if i in placed
-                   for b in placed[i].shapes + [w.box for w in placed[i].words if w.role != "tag"]])
-
-
-def spot_weak(placed: dict[str, Placed], ids, f) -> bool:
-    """The lit actors too small on screen to be the shot's subject (WEAK_SHARE of the frame, or WEAK_SIDE_PX long)."""
-    u = _lit_screen(placed, ids, f)
-    if u is None:
-        return False
-    return (u[2] - u[0]) * (u[3] - u[1]) / (1920 * 1080) < WEAK_SHARE and max(u[2] - u[0], u[3] - u[1]) < WEAK_SIDE_PX
 
 
 def grow_anchor(spec, placed: dict[str, Placed], eid: str) -> tuple[float, float] | None:
@@ -1647,21 +1556,6 @@ def _expand(spec, ids: list[str]) -> set[str]:
     return out
 
 
-@dataclass
-class Issue:
-    """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
-    person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
-    how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided | adrift | dim_dominates | empty_plate | line_from_off | entry_path | sync | pacing
-    state: str
-    a: str = ""
-    b: str = ""
-    ratio: float = 0.0
-    push: tuple[float, float] = (0.0, 0.0)
-    zoom: float = 1.0
-    msg: str = ""
-
-
 def _push(a: Box, b: Box, gap: float = MIN_GAP_PX) -> tuple[float, float]:
     """The smallest axis move of box `a` that leaves `gap` between it and box `b`."""
     opts = [(b[2] + gap - a[0], 0.0), (b[0] - gap - a[2], 0.0), (0.0, b[3] + gap - a[1]), (0.0, b[1] - gap - a[3])]
@@ -1749,11 +1643,6 @@ def layout_errors(spec) -> list[str]:
     """Hard: words too small as rendered, words cut by the frame, a wide view that leaves the frame empty, collisions.
     `spec` is compiled first (fit, auto foci)."""
     return [i.msg for i in layout_issues(spec)]
-
-
-def _gap_box(a: Box, b: Box) -> float:
-    """The gap between two boxes (negative: they overlap)."""
-    return max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3])
 
 
 def _gap_line(box: Box, pts: list[tuple[float, float]], half: float) -> float:
@@ -1992,24 +1881,10 @@ SOLID = ("token", "container", "gauge")
 OVERLAP_PX = 6        # two solid shapes may touch, not overlap by more than this (screen px)
 LOCK_BITE_PX = 12     # a lock fixed to what it locks may reach this far into its box (a tag's eyelet tip), no further:
 #                       past it the icon bites into the plate (ep02 S7: the price lock 46px into the $1M+ tag)
-ADRIFT_SHARE = 0.35   # an icon hung on a word keeps within this share of its own height of the word's ink (ep02 S7:
-#                       the lock under the infinity sign, 64px below its ink, floated on nothing)
 THROUGH_PX = 4         # a line may graze a shape it does not connect, not cross into it by more than this
 CUT_SHAPE_PX = 8       # a shape may graze the frame edge by this much
 GRAZE_PX = 64          # a close-up that crops a part by less than this (and shows most of it) looks like an accident
-# where the film draws over the picture: a one-line caption plate (bottom 96 + 82 px, up to 1500 px wide, centred)
-# and the chapter tag (top left). A word there is hidden or crowded.
-# the chapter tag's keep-out: the kit sets it at 22 px; the longest (salad "04 EIGHT THOUSAND AND FORTY-THREE") reaches
-# about x 634, y 70, so the box covers that with a little air (down to DRAW's top, so a full-height drawing still fits)
-BANDS = {"caption": (210.0, 902.0, 1710.0, 1080.0), "tag": (0.0, 0.0, 660.0, 82.0)}
-BRAND = (1640.0, 1016.0, 1920.0, 1080.0)  # the channel bug, bottom right (Stage.tsx StageBug)
-
-
-def _band_of(b: Box) -> str | None:
-    """The band a screen box intrudes on: the captions (or the BAND_GAP_PX above them), or the chapter tag."""
-    if _gap_box(b, BANDS["caption"]) < BAND_GAP_PX - 1 and b[2] > BANDS["caption"][0] and b[0] < BANDS["caption"][2]:
-        return "caption"
-    return "tag" if _gap_box(b, BANDS["tag"]) < -1 else None  # (float slack: a drawing resting on DRAW's top)
+# the caption band, the chapter tag and the brand mark (BANDS, BRAND, band_of): diagram_geometry
 HOLE_MAX = 0.24       # (soft) the wide view: the largest empty rectangle, as a share of the picture area (the lone corner)
 PICTURE = (SAFE[0], 0.08 * 1080, SAFE[2], (1 - 0.22) * 1080)  # what the eye reads: below the chapter tag, above captions
 HOLE_GRID = (48, 27)
@@ -2142,12 +2017,9 @@ def adrift_issues(spec) -> list[Issue]:
                 continue  # an icon hung on a word, or a lock on what it locks (a doc parked by a bank is not hung)
             a = to_screen(_union(p.shapes), f)
             b = to_screen(_union(h.shapes) if h.shapes else _union([word_ink(w) for w in h.words]), f)
-            dx, dy = max(b[0] - a[2], a[0] - b[2], 0.0), max(b[1] - a[3], a[1] - b[3], 0.0)
-            reach = ADRIFT_SHARE * (a[3] - a[1])
             # hung under (or over) a word, it hangs from the word's letters: its middle within their span, not off to
             # one side under the next part (the story's lock_forever, slid 100px left of the infinity sign)
-            cx = (a[0] + a[2]) / 2
-            side = 0.0 if h.shapes else (b[0] - cx + 2 if cx < b[0] else b[2] - cx - 2 if cx > b[2] else 0.0)
+            dx, dy, side, reach = hang_gap(a, b, not h.shapes)
             if (max(dx, dy) <= reach and not side) or e.id in found:
                 continue
             mx = side if side else 0.0 if dx <= reach else (dx - reach + 2) * (1 if a[2] < b[0] else -1)
@@ -2822,37 +2694,7 @@ def balance_camera(placed: dict[str, Placed], box: Box, f: list[float], area: Bo
     return [round(f[0] - dx / z, 1), round(f[1] - dy / z, 1), f[2]]
 
 
-LOPSIDED_OFF = 0.12      # the drawing's ink centroid this far (share of the frame's width) off centre is lopsided...
-LOPSIDED_MARGIN = 2.5    # ... and so is one side's empty margin this many times the other's
-LIT_WEIGHT = 2.0         # a lit part (the state's accent, a part lit toward it, a spotlit actor) weighs this much more
-THIRDS_PX = 0.08 * 1920  # a lit subject this near a third line, the drawing leaning its way, is a thirds placement
 REST_PULL = (1.0,)  # zooms a resting camera may try to balance the drawing; it never pulls out (that shrinks words into `small`)
-
-
-def balance(placed: dict[str, Placed], f: list[float], lit=()) -> tuple[float, float, float]:
-    """How the drawing sits sideways in the frame: (its ink centroid's offset from centre, share of the frame's width;
-    the left and right empty margins, px). Ink is each drawn icon and word's area on screen (clipped to the frame),
-    lit parts LIT_WEIGHT times; faint and fallen parts are not counted."""
-    w = cx = 0.0
-    bs = []
-    lit = set(lit)
-    for p in placed.values():
-        if p.faint or not (p.content or p.words):
-            continue
-        k = LIT_WEIGHT if p.id in lit else 1.0
-        for b in p.shapes + [x.box for x in p.words if not (p.covered or p.muted)]:
-            sb = to_screen(b, f)
-            sb = (max(0.0, sb[0]), max(0.0, sb[1]), min(1920.0, sb[2]), min(1080.0, sb[3]))
-            if sb[2] <= sb[0] or sb[3] <= sb[1]:
-                continue
-            a = (sb[2] - sb[0]) * (sb[3] - sb[1]) * k
-            w += a
-            cx += a * (sb[0] + sb[2]) / 2
-            bs.append(sb)
-    u = _union(bs)
-    if u is None or w <= 0:
-        return 0.0, 0.0, 0.0
-    return (cx / w - 960) / 1920, u[0], 1920 - u[2]
 
 
 INK_SHAPE, INK_WORD, INK_LINE = 0.35, 0.6, 1.0  # the share of a shape's box, a word's box, a line's run that is ink
@@ -2912,24 +2754,6 @@ def ink_lean(placed: dict[str, Placed], f: list[float], lit=(), dim=(), k: float
         if m[b] >= G.BALANCE_EDGE and m[a] >= G.BALANCE_MARGIN_MIN * W and m[a] >= G.BALANCE_MARGIN * m[b]:
             return True, st
     return False, st
-
-
-def _lopsided(off: float, left: float, right: float) -> bool:
-    return abs(off) > LOPSIDED_OFF or max(left, right) > LOPSIDED_MARGIN * max(min(left, right), 1.0)
-
-
-def _thirds(placed: dict[str, Placed], f: list[float], lit, off: float, left: float | None = None,
-            right: float | None = None) -> bool:
-    """A lit subject set on a third line, the drawing leaning its way: a deliberate placement, not a mis-framing.
-    A drawing lopsided by its empty margins alone, crowding the edge away from the subject, is no thirds framing
-    (salad S3: Friday at x 640, the weight 3% left, the margins 475px left and 172px right; geometry_qc agrees)."""
-    u = _union([to_screen(b, f) for i in lit if i in placed for b in placed[i].shapes])
-    if u is None:
-        return False
-    x = (u[0] + u[2]) / 2
-    if left is not None and right is not None and abs(off) <= LOPSIDED_OFF and (x - 960) * (left - right) < 0:
-        return False  # lopsided by its margins alone, and they lean away from the subject
-    return any(abs(x - t) <= THIRDS_PX and (x - 960) * off > 0 for t in (640.0, 1280.0))
 
 
 def state_lit(spec, state: str) -> set[str]:
@@ -3092,12 +2916,7 @@ def entry_path_issues(spec) -> list["Issue"]:
                     g = grow0 + (1 - grow0) * _ease_out(show)
                     cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
                     b = (cx + (b[0] - cx) * g, cy + (b[1] - cy) * g, cx + (b[2] - cx) * g, cy + (b[3] - cy) * g)
-                why = None
-                for zn, z in (("the chapter tag", BANDS["tag"]), ("the brand mark", BRAND)):
-                    if _gap_box(b, z) < 0 and not _gap_box(rb, z) < 0:
-                        why = f"crosses {zn}"
-                if why is None and (eid in lit or p.words) and _cut(b) and not _cut(rb):
-                    why = "leaves the frame"
+                why = _entry_breach(b, rb, not (eid in lit or p.words))
                 if why and (eid, st.name) not in seen:
                     seen.add((eid, st.name))
                     kind = "drop" if e.drop else "stamp" if e.kind == "stamp" else "entrance"
@@ -3107,54 +2926,6 @@ def entry_path_issues(spec) -> list["Issue"]:
     return errs
 
 
-OFF_SHARE = 0.4      # a flow whose source is not on screen may show at most this share of its length
-END_NEAR_PX = 64.0   # a flow's end is drawn when a part on screen lies this close to it
-
-
-def _end_drawn(placed: dict[str, Placed], fid: str, pt, f, gone) -> bool:
-    """A flow's end is seen: on screen, and not at a part the camera fades (what it came from is gone with it)."""
-    x, y = to_screen((pt[0], pt[1], pt[0], pt[1]), f)[:2]
-    if not (0 <= x <= 1920 and 0 <= y <= 1080):
-        return False
-
-    def near(q: Placed) -> bool:
-        for b in q.shapes + [w.box for w in q.words if w.role != "tag"]:
-            sb = to_screen(b, f)
-            if sb[0] - END_NEAR_PX <= x <= sb[2] + END_NEAR_PX and sb[1] - END_NEAR_PX <= y <= sb[3] + END_NEAR_PX:
-                return True
-        return False
-    at = [q for q in placed.values() if q.id != fid and not q.faint and q.kind not in ("flow", "arrow", "group") and near(q)]
-    return not at or any(q.id not in gone for q in at)
-
-
-def flows_from_off(placed: dict[str, Placed], f: list[float], gone=()) -> list[tuple[str, float]]:
-    """Flows on camera `f` that come from nowhere: both ends off the frame (or at faded parts) with some of the line
-    on screen, or the source so with over OFF_SHARE of their length on screen (salad S6: the rescue fund's pipe, its
-    doc above the frame, a dashed scratch down to CUSTOMERS). [(id, on-screen share)]."""
-    out = []
-    for p in placed.values():
-        if p.kind not in ("flow", "arrow") or p.id in gone or p.faint or not p.lines:
-            continue
-        pts = max(p.lines, key=lambda ln: len(ln[0]))[0]
-        if len(pts) < 2:
-            continue
-        segs = list(zip(pts, pts[1:], strict=False))
-        total = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in segs) or 1.0
-        on = 0.0
-        for a, b in segs:
-            n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) // 20))
-            for k in range(n):
-                x, y = a[0] + (b[0] - a[0]) * (k + 0.5) / n, a[1] + (b[1] - a[1]) * (k + 0.5) / n
-                sx, sy = to_screen((x, y, x, y), f)[:2]
-                if 0 <= sx <= 1920 and 0 <= sy <= 1080:
-                    on += math.hypot(b[0] - a[0], b[1] - a[1]) / n
-        share = on / total
-        if share <= 0.02:
-            continue
-        src, dst = _end_drawn(placed, p.id, pts[0], f, gone), _end_drawn(placed, p.id, pts[-1], f, gone)
-        if (not src and not dst) or (not src and share > OFF_SHARE):
-            out.append((p.id, share))
-    return out
 
 
 def line_from_off_issues(spec) -> list["Issue"]:
@@ -3190,18 +2961,6 @@ HOLLOW_GLYPHS = ("box", "plate")  # outlined faces drawn empty: their words are 
 EMPTY_LEVEL = 0.1                             # a tank filled less than this reads as empty (a 0.05 sliver is no ink)
 DRAINED = 0.25                                # ... unless it stood this much higher before: it shows its high-water
 #                                               mark (SpineDiagram.tsx), the drain is the news (salad S5: BAYONNE)
-
-
-def _inked(placed: dict[str, Placed], pid: str, inner: Box) -> bool:
-    # another part drawn inside it (its icon's or its words' middle within the face)
-    for q in placed.values():
-        if q.id == pid or q.faint or q.kind in ("beam", "group"):
-            continue
-        for b in q.shapes + [w.box for w in q.words if not (q.muted or q.covered) and w.role != "tag"]:
-            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-            if inner[0] <= cx <= inner[2] and inner[1] <= cy <= inner[3]:
-                return True
-    return False
 
 
 def empty_plate_issues(spec) -> list["Issue"]:
@@ -3285,38 +3044,11 @@ def hole_notes(spec) -> list[str]:
 
 # ---------------------------------------------------------------- sync and pacing: the drawing moves on its words
 
-SYNC_LAG_F = 4        # frames: a change timed to a word reads as landed this long after the word's onset (TSX SYNC_LAG)
-SYNC_TOL_S = 0.25     # a named change lands within this of its word ...
-SYNC_LATE_S = 0.4     # ... and is late past this (a part landing 1.5 s after its word makes the film feel off)
-SYNC_EARLY_F = 2      # frames: landing more than this before its word spoils it
-CUT_GRACE_S = 0.5     # unnamed movement plays in the half second after the cut, or is small
-TOGETHER_F = 3        # frames: two changes on different words landing this close land at once
 SHOT_TAIL_S = 0.3     # a state's untimed changes settle this long before the shot ends (TSX SHOT_TAIL) ...
 MIN_STAGGER_S = 0.25  # ... their stagger squeezed to no less than this (TSX MIN_STAGGER)
-FAST_PX, FAST_F = 300.0, 8  # a part travelling further than this (screen px) in fewer frames is too fast to follow
-CAM_S, CAM_LAND, CAM_FREE_S = 1.4, 0.78, 1.0  # a camera move on a word, where it reads as arrived; one on none ends by 1 s (TSX)
+CAM_S, CAM_LAND = 1.4, 0.78  # a camera move on a word, and where it reads as arrived (TSX); one on none ends by CAM_FREE_S
 PULL_MIN_S = 0.6     # a pull-out to a wider state lands no later than this when the change starts on the cut (TSX PULL_MIN)
-CAM_MIN_PX = 30.0     # a camera that moves less than this (screen px) does not move
-SMALL_WHATS = ("light", "grey", "strength", "rate", "dir", "width", "lit", "weight")  # changes that move nothing far
-
-SYNC_STOP = {"each", "year", "once", "with", "from", "that", "this", "have", "would", "still", "only", "time", "than",
-             "into", "over", "case", "were", "what", "when", "they", "them", "their", "will", "anyway", "same", "always",
-             "closed", "left", "right", "new", "name", "main", "title", "terms"}
-
-
-@dataclass
-class ShotEvent:
-    """One visible change in a spine shot (frames from the shot's start): what moves, when it starts, when it reads as
-    landed (land_frac), when it settles, and the word the planner timed it to (a land or reveal sync), if any."""
-    id: str
-    kind: str
-    what: str             # enter | drop | stamp | draw | exit | light | <keys changed, '+'-joined>
-    start: int
-    land: int
-    settle: int
-    synced: int | None = None   # the sync frame it was timed to (its own land, the state's land, its reveal)
-    travel: float = 0.0         # screen px it moves (a part moved, a pan cut away)
-    first: bool = False         # the first change the state's land plays (the one the state's word names)
+# the thresholds, ShotEvent / SyncRow and the verdicts (event_rows, row_issues, land_syncs): diagram_geometry
 
 
 def land_frac(e, a: dict, b: dict) -> float:
@@ -3465,18 +3197,6 @@ def _camera_event(spec, props: dict, land_at: int | None, m0: int, dur: int, fps
     return ShotEvent("camera", "camera", "camera", s0, s0 + round(CAM_LAND * n), s0 + n, land_at, travel)
 
 
-def _num(tok: str) -> float | None:
-    m = re.fullmatch(r"[~$]*(\d[\d,]*(?:\.\d+)?)([kmb%]?)\+?", tok.lower().strip(".,;:!?\"'()"))
-    if not m:
-        return None
-    v = float(m.group(1).replace(",", ""))
-    return v * {"k": 1e3, "m": 1e6, "b": 1e9}.get(m.group(2), 1.0)
-
-
-def _toks(text: str) -> list[str]:
-    return [t for t in re.split(r"[^\w$~.,%+]+|(?<=[a-z])[.,]|/", text.lower()) if t.strip(".,")]
-
-
 def part_names(spec, aliases: dict[str, list[str]] | None = None) -> dict[str, list[tuple[str, ...]]]:
     """What narration calls each part, as word sequences to find in the words: its label's, text's and sub's content
     words (a figure by its value: "$250K" is "$250,000"), a verdict's said forms ("UPHELD": "sided with"), its id's
@@ -3518,130 +3238,14 @@ def part_names(spec, aliases: dict[str, list[str]] | None = None) -> dict[str, l
     return {i: sorted(v) for i, v in out.items()}
 
 
-def _says(word: str, key: str) -> bool:
-    w = word.lower().strip(".,;:!?\"'()—-")
-    if not w:
-        return False
-    nk = _num(key) if re.search(r"\d", key) else None
-    if nk is not None:
-        nw = _num(w)
-        return nw is not None and abs(nw - nk) <= 1e-6 * max(1.0, abs(nk))
-    if w == key:
-        return True
-    return len(w) >= 5 and len(key) >= 5 and w[:5] == key[:5] or w.rstrip("s") == key.rstrip("s") and len(key) >= 4
-
-
-def said_at(words: list[tuple[str, int]], seqs: list[tuple[str, ...]]) -> list[int]:
-    """The frames (word onsets) at which any of `seqs` is said in `words` [(text, onset frame)]."""
-    hits = []
-    spoken = None
-    for q in seqs:
-        for k in range(len(words) - len(q) + 1):
-            if all(_says(words[k + j][0], q[j]) for j in range(len(q))):
-                hits.append(words[k][1])
-        nk = _num(q[0]) if len(q) == 1 and re.search(r"\d", q[0]) else None
-        if nk is not None:  # a figure said in words: "thirty-seven million" is "$37M"
-            if spoken is None:
-                try:
-                    from ..editorial.cut_qc import spoken_numbers
-                    spoken = spoken_numbers([(t, float(f), float(f)) for t, f in words])
-                except Exception:  # pragma: no cover
-                    spoken = []
-            hits += [int(n.start) for n in spoken if abs(n.value - nk) <= 1e-6 * max(1.0, abs(nk))]
-    return sorted(set(hits))
-
-
-@dataclass
-class SyncRow:
-    """A shot event against the word that names it (frames from the shot's start): `word` is None when nothing in the
-    shot (or the 3 s before it) names it; gaps in seconds, from its start and from its landing."""
-    shot: str
-    ev: ShotEvent
-    word: int | None
-    said: str = ""
-    gap_start: float | None = None
-    gap_land: float | None = None
-    verdict: str = "ok"   # ok | loose | early | late | unnamed | wrong_word | together | slow | fast
-
-
 def sync_rows(spec, props: dict, sync: list[dict], words: list[tuple[str, int]], dur: int, fps: int = 30,
               shot: str = "", aliases: dict[str, list[str]] | None = None) -> list[SyncRow]:
-    """Each event of a spine shot against its word: the first time the shot says its part's name (part_names), else
-    the last time the 3 s before it did; a change with no name of its own that the state's land plays first takes
-    the land's word; a light, its reveal's. `words`: [(text, onset frame from the shot's start)]."""
+    """Each event of a spine shot against its word (diagram_geometry.event_rows): the first time the shot says its
+    part's name (part_names), else the last time the 3 s before it did; a change with no name of its own that the
+    state's land plays first takes the land's word; a light, its reveal's. `words`: [(text, onset frame from the
+    shot's start)]."""
     spec = _compiled(spec)
-    names = part_names(spec, aliases)
-    evs = shot_events(spec, props, sync, dur, fps)
-    rows = []
-    for ev in evs:
-        small = all(k in SMALL_WHATS for k in ev.what.split("+"))
-        r = SyncRow(shot, ev, None)
-        rows.append(r)
-        if ev.kind == "camera":  # a drift is no event; a pull-out lands by its word; a move arrives with it or by 1 s
-            if ev.what == "drift":
-                continue
-            if ev.synced is None:
-                r.verdict = "unnamed" if ev.settle > CAM_FREE_S * fps else "ok"
-                continue
-            r.word = ev.synced
-            r.said = next((t for t, fr in sorted(words, key=lambda x: abs(x[1] - ev.synced)) if abs(fr - ev.synced) <= 3), "")
-            r.gap_start, r.gap_land = (ev.start - r.word) / fps, (ev.land - r.word) / fps
-            on_cut = ev.start <= 2 and ev.land <= CUT_GRACE_S * fps
-            if ev.what != "pull" and ev.land < r.word - SYNC_EARLY_F:
-                r.verdict = "early"
-            elif ev.land > r.word + SYNC_LATE_S * fps and not on_cut:
-                r.verdict = "late"
-            elif ev.land > r.word + SYNC_TOL_S * fps and not on_cut:
-                r.verdict = "loose"
-            continue
-        if ev.what == "exit" or small and ev.what != "light":
-            continue  # the stage clearing at the land, a part greying or tilting: nothing a word names; pacing only
-        hits = said_at(words, names.get(ev.id, []))
-        inside = [h for h in hits if -CUT_GRACE_S * fps <= h < dur]
-        prev = [h for h in hits if -3 * fps <= h < -CUT_GRACE_S * fps]
-        named = inside[0] if inside else prev[-1] if prev else None
-        w = named
-        if named is None and ev.synced is not None and ev.what != "light" and not ev.first:
-            # timed, but nothing names it: setup (named_lands builds it on the cut), on the cut or not
-            r.verdict = "unnamed" if ev.start > CUT_GRACE_S * fps else "ok"
-            continue
-        if ev.synced is not None:
-            w = ev.synced  # the word the planner timed it to
-            if inside and (ev.what == "light" or not ev.first) and abs(named - ev.synced) > SYNC_LATE_S * fps:
-                r.verdict = "wrong_word"
-                r.said = f"its name is said at {named / fps:.2f}s, it was timed to {ev.synced / fps:.2f}s"
-        r.word = w
-        if w is None:
-            r.verdict = "unnamed" if ev.start > CUT_GRACE_S * fps else "ok"
-            continue
-        r.said = r.said or next((t for t, fr in sorted(words, key=lambda x: abs(x[1] - w)) if abs(fr - w) <= 3), "")
-        r.gap_start, r.gap_land = (ev.start - w) / fps, (ev.land - w) / fps
-        if r.verdict != "ok":
-            continue
-        on_cut = ev.start <= 2 and (ev.land <= CUT_GRACE_S * fps or w <= 2)  # as early as the cut allows
-        if w < -CUT_GRACE_S * fps:
-            r.verdict = "ok" if ev.start <= CUT_GRACE_S * fps else "late"  # named in the shot before: on the cut, or late
-        elif ev.land < w - SYNC_EARLY_F:
-            r.verdict = "early"
-        elif ev.land > w + SYNC_LATE_S * fps and not on_cut:
-            r.verdict = "late"
-        elif ev.land > w + SYNC_TOL_S * fps and not on_cut:
-            r.verdict = "loose"
-    # two changes on different words landing at once
-    named = [r for r in rows if r.word is not None and r.word >= 0 and r.verdict in ("ok", "loose")]
-    for a in named:
-        for b in named:
-            if a is not b and a.ev.id < b.ev.id and abs(a.ev.land - b.ev.land) <= TOGETHER_F and \
-                    abs(a.word - b.word) >= SYNC_LATE_S * fps:
-                b.verdict = "together"
-    # pacing: a change that runs past its shot, or too fast to follow
-    for r in rows:
-        if r.verdict in ("ok", "loose", "unnamed", "late") and r.ev.settle > dur and r.ev.what != "light":
-            r.verdict = "slow"
-        elif r.ev.travel > FAST_PX and r.ev.settle - r.ev.start < FAST_F:
-            r.verdict = "fast"
-    return rows
-
+    return event_rows(shot_events(spec, props, sync, dur, fps), part_names(spec, aliases), words, dur, fps, shot)
 
 def sync_issues(spec, props: dict, sync: list[dict], words: list[tuple[str, int]], dur: int, fps: int = 30,
                 shot: str = "", aliases: dict[str, list[str]] | None = None) -> list["Issue"]:
@@ -3649,34 +3253,8 @@ def sync_issues(spec, props: dict, sync: list[dict], words: list[tuple[str, int]
     before its word (a spoiler) or past SYNC_LATE_S after it, a big change nothing names playing after the cut's
     first CUT_GRACE_S, two changes on different words landing at once, a light on a word that does not name it; or
     a change running past its shot, or a part travelling FAST_PX in under FAST_F frames."""
-    errs = []
-    state = props.get("state") or ""
-    for r in sync_rows(spec, props, sync, words, dur, fps, shot, aliases):
-        v, ev = r.verdict, r.ev
-        if v in ("ok", "loose"):
-            continue
-        at = f"{shot} {ev.id} ({ev.what})"
-        if v == "early":
-            msg = f"{at}: lands {-r.gap_land:.2f}s before \"{r.said}\" names it; land it on its word (a land sync on it)"
-        elif v == "late":
-            msg = (f"{at}: lands {r.gap_land:+.2f}s after \"{r.said}\"; land it on its word (a land sync on it)"
-                   if r.word is not None and r.word >= -CUT_GRACE_S * fps else
-                   f"{at}: named in the shot before (\"{r.said}\"), it plays {ev.start / fps:.2f}s into this one; play it on the cut")
-        elif v == "unnamed":
-            msg = f"{at}: a change nothing names plays {ev.start / fps:.2f}s into the shot; play it on the cut, or on a word"
-        elif v == "wrong_word":
-            msg = f"{at}: lit on a word that does not name it; {r.said}"
-        elif v == "together":
-            msg = f"{at}: lands with another change named on a different word; land each on its own"
-        elif v == "slow":
-            msg = f"{at}: settles {ev.settle / fps:.2f}s, past its {dur / fps:.2f}s shot"
-        else:
-            msg = f"{at}: travels {ev.travel:.0f}px in {ev.settle - ev.start} frames; too fast to follow"
-        errs.append(Issue("pacing" if v in ("slow", "fast") else "sync", state, ev.id, shot, msg=msg))
-    return errs
-
-
-RIPPLE_F = 3  # frames between the setup parts built one after another on the cut
+    return row_issues(sync_rows(spec, props, sync, words, dur, fps, shot, aliases), props.get("state") or "", shot,
+                      dur, fps)
 
 
 def named_lands(spec, props: dict, sync: list[dict], words: list[tuple[str, int]], dur: int, fps: int = 30,
@@ -3687,28 +3265,4 @@ def named_lands(spec, props: dict, sync: list[dict], words: list[tuple[str, int]
     apart within CUT_GRACE_S, not seconds after it. Returns the shot's sync with those added (frames from the shot's
     start); a part the planner already timed keeps its own. `aliases`: the story's names for parts (part_names)."""
     spec = _compiled(spec)
-    names = part_names(spec, aliases)
-    have = {str(s.get("target")) for s in sync if s.get("event") == "land" and s.get("target") not in (None, "")}
-    add, setup = [], []
-    for ev in shot_events(spec, props, sync, dur, fps):
-        if ev.kind == "camera" or ev.id in have or ev.what in ("exit", "light") or \
-                all(k in SMALL_WHATS for k in ev.what.split("+")):
-            continue
-        hits = said_at(words, names.get(ev.id, []))
-        inside = [h for h in hits if -CUT_GRACE_S * fps <= h < dur]
-        if inside:
-            w = max(0, inside[0])
-        elif any(-3 * fps <= h < 0 for h in hits):
-            w = 0
-        elif not (ev.first and ev.synced is not None) and ev.start > CUT_GRACE_S * fps:
-            setup.append(ev)
-            continue
-        else:
-            continue
-        if abs(ev.land - (w + SYNC_LAG_F)) > SYNC_EARLY_F:
-            add.append({"frame": w, "event": "land", "target": ev.id})
-            have.add(ev.id)
-    step = min(RIPPLE_F, CUT_GRACE_S * fps / max(1, len(setup)))
-    for k, ev in enumerate(setup):
-        add.append({"frame": round(k * step), "event": "land", "target": ev.id})
-    return list(sync) + add
+    return land_syncs(shot_events(spec, props, sync, dur, fps), part_names(spec, aliases), sync, words, dur, fps)
