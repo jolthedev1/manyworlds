@@ -303,8 +303,9 @@ def chapter_name(seq: str, titles: dict[str, str] | None = None) -> str:
     t = ((titles or {}).get(seq) or "").strip()
     if not t:
         t = "" if _SEQ_ID.match(seq.strip()) else seq.strip()
-    if len(t) > CHAPTER_NAME_MAX:   # the chapter chip holds 32 characters (StageChapter.label)
-        t = t[:CHAPTER_NAME_MAX - 1].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+    if len(t) > CHAPTER_NAME_MAX:   # the chapter chip holds 32 characters (StageChapter.label); never an ellipsis
+        head = re.split(r"\s*[,;:\u2014]\s*", t)[0]
+        t = head if len(head) <= CHAPTER_NAME_MAX else t[:CHAPTER_NAME_MAX + 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
     return t
 
 

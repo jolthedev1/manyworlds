@@ -34,7 +34,7 @@ def test_architecture_titles_name_the_chapters():
     assert [s.chapter_title for s in sents] == ["The Notice", "Eight Million", "Act Three"]
     assert [c[1] for c in chapters] == ["The Notice", "Eight Million", "Act Three"]
     assert chapter_name("Q7") == "" and chapter_name("SEQ12") == "" and chapter_name("Q7", {"Q7": "The Last Hand"}) == "The Last Hand"
-    assert chapter_name("Q2", {"Q2": "Eight Million, Thirty-Seven Million"}) == "Eight Million, Thirty-Seven…"
+    assert chapter_name("Q2", {"Q2": "Eight Million, Thirty-Seven Million"}) == "Eight Million"
     assert sequence_titles(None) == {} and sequence_titles({"sequences": [{"id": "Q1"}]}) == {}
 
 
@@ -119,3 +119,15 @@ def test_caption_lines_never_end_on_a_leaning_word_split_a_name_or_stand_alone()
         for x, nxt in zip(out, out[1:]):
             assert _bare(x[-1]) not in _LEANS, out
             assert not (x[-1][:1].isupper() and nxt[0][:1].isupper() and not x[-1].endswith(".")), out
+
+
+def test_a_clipped_title_is_a_whole_phrase_never_an_ellipsis():
+    """film-eye: "Floor of the New York Stock…" on a photo print (u002)."""
+    from studio.planner.moves import _clip
+    assert _clip("Floor of the New York Stock Exchange", 30) == "New York Stock Exchange"
+    assert _clip("Eight Million, Thirty-Seven Million", 30) == "Eight Million"
+    assert _clip("stated value of the oil in the tanks at Bayonne", 26) == "stated value of the oil"
+    for t in ("A very long description of a photograph of a warehouse in New Jersey", "Supercalifragilistic words",
+              "one two three four five six seven eight nine ten eleven"):
+        c = _clip(t, 20)
+        assert len(c) <= 20 and "…" not in c and c.split()[-1].lower() not in ("of", "the", "a", "in")

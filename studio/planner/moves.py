@@ -376,9 +376,44 @@ def fig_label(u: Unit, f: Figure, n: int = 4) -> str:
     return " ".join(head[-1].split()[:n]).strip(" ,;:.")[:30]
 
 
+_PREP = r"of|in|at|on|from|with|for|near|by|to|during|after|before|under|over"
+_TAIL_LEAN = {"a", "an", "the", "of", "in", "at", "on", "from", "with", "for", "near", "by", "to", "and", "or", "its",
+              "his", "her", "their", "during", "after", "before", "under", "over", "as", "that"}
+
+
 def _clip(s: str, n: int) -> str:
-    s = s.strip()
-    return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
+    """`s` cut to at most n characters as a whole phrase, never with an ellipsis: a title on screen reads
+    "Floor of the New York Stock…" as broken (salad_back u002). Candidates are the clause before a comma or colon,
+    the phrase before a preposition and the phrase after one ("New York Stock Exchange"); the longest that fits
+    wins, else the words that fit with no dangling "of", "the" or "and" at the end."""
+    s = re.sub(r"\s+", " ", s).strip()
+    if len(s) <= n:
+        return s
+    cands = []
+    for part in re.split(r"\s*[,;:\u2014]\s*|\s+-\s+", s):
+        cands.append(part)
+    for m in re.finditer(rf"\s+(?:{_PREP})\s+", s):
+        cands.append(s[:m.start()])
+        tail = s[m.end():]
+        cands.append(re.sub(r"^(?:the|a|an)\s+", "", tail, flags=re.I))
+    def tidy(c: str) -> str:
+        ws = c.strip(" ,;:-").split()
+        while ws and ws[-1].lower().strip(",;:") in _TAIL_LEAN:
+            ws.pop()
+        return " ".join(ws)
+    ok = [tidy(c) for c in cands]
+    ok = [c for c in ok if c and len(c) <= n and len(c.split()) >= 2]
+    head = tidy(cands[0]) if cands else ""
+    if head in ok and cands[0] != s:
+        return head     # the first clause ("Eight Million, Thirty-Seven Million" -> "Eight Million")
+    if ok:
+        return max(ok, key=len)
+    out = ""
+    for w in s.split():
+        if len(out) + len(w) + (1 if out else 0) > n:
+            break
+        out = f"{out} {w}".strip()
+    return tidy(out) or s[:n].rstrip()
 
 
 def doc_text(ev: Evidence, highlight: str, limit: int = 220) -> str:
