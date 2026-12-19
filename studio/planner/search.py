@@ -85,6 +85,25 @@ def _texts(c: Cand) -> list[str]:
     return [str(p[k]).strip() for k in TEXT_KEYS if isinstance(p.get(k), str) and p.get(k).strip()]
 
 
+FALLBACK_TITLE_MAX = 56
+
+
+def fallback_title(line: str) -> str:
+    """The words of a line no move fits, for its plain card: a whole short sentence of it ("Some of that is just
+    what free does to people."), its leading conjunction dropped; else its strongest clause or phrase; else its words
+    up to a comma or a phrase end. Never the line cut at 80 characters mid-word ("... in nineteen eig", ep02)."""
+    from .inserts import card_text, clause_card
+    from .moves import _clip, said_years
+    flat = said_years(re.sub(r"\s+", " ", line).strip())
+    for sent in re.split(r"(?<=[.!?])\s+", flat):
+        bare = re.sub(r"^(?:and|but|so|or|yet|then)\s+", "", sent.strip(), flags=re.I)
+        sent = bare[:1].upper() + bare[1:] if bare != sent.strip() else bare
+        if sent[:1].isupper() and re.search(r"[.!?][\"')]*$", sent) and len(sent) <= FALLBACK_TITLE_MAX and \
+                len(sent.split()) >= 3:
+            return sent.rstrip(".")
+    return clause_card(flat) or card_text(flat) or _clip(flat.strip(" ,;:"), FALLBACK_TITLE_MAX)
+
+
 class Planner:
     def __init__(self, inp: Inputs, units: list[Unit], R: dict, *, beam: int = BEAM, end_card: tuple[float, float] | None = None,
                  banned: set[tuple[int, str]] | None = None, bias: dict | None = None, relevance=None,
@@ -642,7 +661,10 @@ class Planner:
                 if best is None or s > best[1]:
                     best = (c, s, join)
             if best is None:
-                c = finish(Cand("", "", "graphic", "title_card", {"title": (u.display or u.text)[:80]}, None, [], 0.0,
+                # the line's strongest clause or phrase, else its words cut at a phrase end: never the sentence cut
+                # at 80 characters mid-word ("... in nineteen eig", ep02 u036: ten such title cards)
+                title = fallback_title(u.display or u.text)
+                c = finish(Cand("", "", "graphic", "title_card", {"title": title}, None, [], 0.0,
                                 "fallback: no candidate fits this line; a plain card of it", designed=False,
                                 camera="none"), u, self.R)
                 best = (c, 0.0, "")

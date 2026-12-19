@@ -91,9 +91,10 @@ def test_a_figure_card_pill_is_never_the_chapter_name():
     import inspect
     from studio.planner import moves
     src = inspect.getsource(moves.unit_candidates)
-    # the figure's own pill label, else "More than" when the narration says the figure as a floor (u024)
+    # the figure's own pill label, else the narration's qualifier: "More than" for a floor (u024), "About" for an
+    # estimate (moves.figure_pill)
     assert '"pill": _clip(u.intent.labels.get("pill:" + f.key()) or\n' \
-           '                                   ("More than" if more_than(units, u, f) else ""), 30)' in src
+           '                                   figure_pill(units, u, f), 30)' in src
 
 
 def test_a_lower_case_label_keeps_the_narrations_names():

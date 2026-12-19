@@ -147,7 +147,38 @@ def _places_in(display: str, lower_said: frozenset, people: frozenset) -> tuple[
                 continue
             out.append((k, code, lat, lon, name if len(name) <= 24 else label, m.start()))
             taken.update(range(m.start(), m.end()))
-    return tuple(sorted(out, key=lambda x: x[-1]))
+    out = sorted(out, key=lambda x: x[-1])
+    # a city and its airport said together ("Chicago O'Hare", ep02) are one place: the airport, named as said
+    merged: list = []
+    for p in out:
+        if merged:
+            q = merged[-1]
+            between = display[q[-1] + len(q[4]):p[-1]]
+            if not between.strip() and _same_place(q, p):
+                label = f"{q[4]} {p[4]}"
+                merged[-1] = (p[0], p[1], p[2], p[3], label if len(label) <= 24 else p[4], q[-1])
+                continue
+        merged.append(p)
+    return tuple(merged)
+
+
+SAME_PLACE_KM = 60.0   # an airport this close to a named city is that city's airport: one stop on a map
+
+
+def _same_place(a: tuple, b: tuple) -> bool:
+    """Whether two named places are one stop: the same hub, or a city and its airport ("Chicago" and "O'Hare", ep02).
+    Two towns, however close, stay two (Bayonne to New York is salad_back's route)."""
+    if a[1] == b[1]:
+        return True
+    G = gazetteer()
+    airport = any((G.get(x[0]) or ("", 0, 0, "", -1))[4] == 0 for x in (a, b))
+    return airport and _km(a[2], a[3], b[2], b[3]) < SAME_PLACE_KM
+
+
+def _km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    from math import asin, cos, radians, sin, sqrt
+    a = sin(radians(lat2 - lat1) / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371.0 * asin(sqrt(min(1.0, a)))
 
 
 class Places:
@@ -183,7 +214,8 @@ def place_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places) -> list
     # dedupe consecutive codes
     path = []
     for p in seq:
-        if not path or path[-1][1] != p[1]:
+        # the same place again, or the same city by its airport ("Chicago" then "O'Hare"): not a leg of a route
+        if not path or not _same_place(path[-1], p):
             path.append(p)
     path = path[-4:]
     hubs = [{"id": p[1], "lat": round(p[2], 4), "lon": round(p[3], 4), "label": _clip(p[4], 24),
@@ -204,7 +236,7 @@ def place_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places) -> list
                         + (f" (\"{moving.group(0)}\")" if moving else "") + ": the route on the map", texts=[]))
     else:
         p = path[-1]
-        if here is not None and here[1] == p[1]:
+        if here is not None and _same_place(here, p):
             # the story is already there: a locator for the place it never left is the same map again (salad_back
             # put "New York" on screen three times, at 1:13, 4:34 and 5:55, for "a New York firm", "Bayonne to New
             # York" and "the New York Stock Exchange")
@@ -227,8 +259,11 @@ STAMPS = [
     (r"void(?:ed)?", "VOID"), (r"indict(?:s|ed|ment)", "INDICTED"), (r"forged", "FORGED"), (r"deferred", "DEFERRED"),
     (r"pledged", "PLEDGED"), (r"liquidat(?:ed|ion)", "LIQUIDATION"), (r"bankruptcy", "BANKRUPTCY"),
     (r"banned", "BANNED"), (r"no refund", "NO REFUND"), (r"filed", "FILED"), (r"received", "RECEIVED"),
-    (r"overdue", "OVERDUE"), (r"paid in full", "PAID"), (r"stopped selling", "DISCONTINUED"),
+    (r"overdue", "OVERDUE"), (r"paid in full", "PAID"), (r"stopped selling", "STOPPED"),
 ]
+# the insert's stamp sets at most this many letters on its band (renderer/src/kit/MacroInsert.tsx cuts a longer word:
+# "DISCONTINUED" printed as "DISCONTINUE", ep02 u051)
+STAMP_WORD_MAX = 11
 SIGN = re.compile(r"\b(signed|signs|signing|signature|agreed to|agreement|contract|settlement|put (?:his|her|their) "
                   r"name)\b", re.I)
 TICKET = re.compile(r"\b(tickets?|boarding pass(?:es)?|reservations?|bookings?|booked|seats?|first[- ]class|"
@@ -259,10 +294,19 @@ def _sentence_with(text: str, rx: re.Pattern, limit: int = 44) -> str:
         return text.strip()
     best = min(hits, key=len)
     if len(best) <= limit:
-        return best
-    clauses = [c.strip() for c in re.split(r"[,;:\u2014]\s*|\s+-\s+", best) if rx.search(c)]
+        return best.rstrip(" ,;:")     # a line cut mid-sentence ends on its comma ("the banks signed,", ep01 u015)
+    parts = [c.strip() for c in re.split(r"[,;:\u2014]\s*|\s+-\s+", best)]
+    # a list of names is one subject: "Goldman Sachs, Morgan Stanley and Barclays agreed to lend United" (ep01 u006)
+    # lost Goldman Sachs when cut at its first comma
+    merged: list[str] = []
+    for c in parts:
+        if merged and re.fullmatch(r"(?:[A-Z][\w&.'-]*\s*)+", merged[-1]) and c[:1].isupper():
+            merged[-1] = f"{merged[-1]}, {c}"
+        else:
+            merged.append(c)
+    clauses = [c for c in merged if c and rx.search(c)]
     clause = min(clauses, key=len) if clauses else best
-    return clause[0].upper() + clause[1:] if clause else best
+    return (clause[0].upper() + clause[1:]).rstrip(" ,;:") if clause else best
 
 
 def _figure_props(f: Figure) -> dict:
@@ -359,8 +403,13 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
             fields.append(["TO", ps[0][4].upper()[:14]])
         if "companion" in low:
             fields.append(["SEAT", "COMPANION"])
-        if counts:
-            fields.append(["COUNT", f"{counts[0].value:,.0f}"])
+        # a count of the tickets themselves ("three thousand and nine reservations"), never another count the line
+        # says ("He hadn't bought one in twenty one years" printed COUNT 21 on a ticket, ep02 u003)
+        tc = next((c for c in counts if c.spoken and re.search(
+            re.escape(c.spoken) + r"\s+(?:[a-z]+\s+)?(?:tickets?|reservations?|bookings?|seats?|boarding passes|"
+                                  r"passes|flights?)\b", u.text, re.I)), None)
+        if tc is not None:
+            fields.append(["COUNT", f"{tc.value:,.0f}"])
         word = m.group(0).lower()
         noun = ("RESERVATION" if word.startswith(("reserv", "book")) else "PASS" if word.startswith("pass")
                 else "BOARDING PASS" if "boarding" in word else "TICKET")
@@ -368,7 +417,10 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
         if kicker:
             props["kicker"] = kicker
         if t - u.start <= max(2.5, 0.6 * u.dur):
-            out.append(Cand("", "", "graphic", "macro_insert", props, None, [("hit", None, t)],
+            # a ticket with nothing on it but its name is one picture however often it is set (ep02 set the blank
+            # TICKET seven times): keyed so the film shows it once; a ticket the line fills in is its own
+            key = None if fields else f"ticket:{noun}"
+            out.append(Cand("", "", "graphic", "macro_insert", props, key, [("hit", None, t)],
                             0.5 + 0.06 * min(3, len(fields)),
                             f"says \"{m.group(0)}\": the perforated edge of the {noun.lower()}, very close", texts=[]))
     return out
@@ -416,6 +468,39 @@ _CUT_PREPS = _PREP | {"as", "against", "to", "about", "toward", "towards", "with
 _DETERMINERS = {"the", "a", "an", "that", "this", "these", "those", "its", "his", "her", "their", "our", "my", "your",
                 "every", "each", "no", "any", "some", "whose"}
 _PARTICLES = {"out", "up", "off", "down", "away", "back"}
+# a clause after these is not a fact the line states: it had not happened ("before he could fly"), it may not
+# ("if American determines", "unless ...") or it is an open question ("whether ...")
+_IRREALIS = {"before", "if", "unless", "whether"}
+# verbs that take a wh-clause as their object: "saw where this was going and raised the price" is no clause of its
+# own after "where" (ep02 u049)
+_WH = {"where", "what", "how", "why", "whether", "if", "who"}
+_WH_VERBS = {"saw", "see", "sees", "seen", "know", "knew", "knows", "known", "ask", "asked", "asks", "wonder",
+             "wondered", "understood", "understand", "learned", "learnt", "realised", "realized", "decide", "decided",
+             "showed", "show", "told", "tell", "explain", "explained", "found", "find", "figure", "figured", "matter"}
+_OBJ_PRONOUN = {"it", "him", "them", "us", "me"}
+# a figure's qualifier: the card never starts just after one ("more than | a million dollars a year" is not "A
+# MILLION DOLLARS A YEAR", ep02 u061)
+_QUALIFIERS = {"than", "about", "nearly", "almost", "roughly", "around", "over", "under", "approximately", "some"}
+# a reporting clause set off by commas ("Paragraph twelve, she found, was ...", ep02 u094) is no card
+_REPORTING = re.compile(r"^(?:he|she|they|it|we|i|you|[A-Z][a-z]+)\s+(?:said|says|found|finds|wrote|writes|added|adds|"
+                        r"argued|argues|noted|notes|thinks|thought|believed|believes|claimed|claims|admitted|recalled|"
+                        r"told \w+|explained|insisted)$")
+_POSSESSIVE = {"its", "his", "her", "their", "our", "my", "your"}
+_FIRST_PERSON = re.compile(r"^i(?:'(?:ve|m|d|ll))?$", re.I)
+
+
+def _double_object(sub: list[str]) -> bool:
+    """Whether the words hold two noun phrases back to back, the indirect object and the object of a verb the cut
+    left behind ('the airline its argument' of 'give the airline its argument', 'it the expensive way' of 'learn
+    it the expensive way', ep02)."""
+    if len(sub) < 3 or sub[0][-1:] in ",;:" or sub[1][-1:] in ",;:":
+        return False
+    a, b, c = norm(sub[0]), norm(sub[1]), norm(sub[2])
+    # the head itself is the first object: a verb inside the span ("handed him a letter") is fine
+    if a in _OBJ_PRONOUN and b in {"the", "a", "an"} | _POSSESSIVE:
+        return True
+    return a in _DETERMINERS and c in _POSSESSIVE and b.isalpha() and \
+        b not in _CUT_PREPS | _VERBS | _CLAUSE_CONJ | _LEAD | _DETERMINERS and not b.endswith(("ed", "ing", "ly"))
 
 
 def _may_cut_before(prev: str, first_raw: str) -> bool:
@@ -424,6 +509,8 @@ def _may_cut_before(prev: str, first_raw: str) -> bool:
     p, f = norm(prev), norm(first_raw)
     if p in _DETERMINERS or f in _PARTICLES or prev.endswith("'s"):
         return False
+    if p in _IRREALIS:
+        return False     # "Before he could fly": the clause after it did not happen ('HE COULD FLY', ep02)
     opens_np = f in _NP_HEAD or first_raw[:1].isupper() or first_raw[:1].isdigit()
     if p in _CLAUSE_CONJ or p == "then":
         # after "and"/"because" (or "and then"): a clause (its subject first), not a verb whose subject the card drops
@@ -447,6 +534,15 @@ def _opens_phrase(first_raw: str) -> bool:
             first_raw[:1].isupper() or first_raw[:1].isdigit())
 
 
+def _after_colon(sent: str, part: str) -> bool:
+    """Whether `part` is what a colon introduces ("a name for this: adverse selection"): a phrase of its own."""
+    i = sent.find(part)
+    return i > 0 and sent[:i].rstrip().endswith(":")
+
+
+_NAMES_TERM = re.compile(r"(?:\b(?:called|named|known as|termed|dubbed)|:)\s*[\"']?$", re.I)
+
+
 def card_phrases(text: str, limit: int = 28, context: str = "", open_np: bool = False) -> list[str]:
     """The line's self-standing phrases that fit a type card, best first (see card_text). `context`: the narration
     around the line (the lines before), so a modifier the narration also says inside a longer noun phrase is seen
@@ -465,7 +561,7 @@ def card_phrases(text: str, limit: int = 28, context: str = "", open_np: bool = 
         whole = sent.strip(" .!?\"'")
         units = [(whole, 2.4, not open_end, not open_head)] + \
             [(c.strip(" .!?"), 1.4, not (open_end and n == len(parts) - 1),
-              not (open_head and n == 0) and (n == 0 or _opens_phrase(c.split()[0])))
+              not (open_head and n == 0) and (n == 0 or _opens_phrase(c.split()[0]) or _after_colon(sent, c)))
              for n, c in enumerate(parts) if len(parts) > 1]
         for phrase, bonus, end_ok, head_ok in units:
             ws = phrase.split()
@@ -480,6 +576,11 @@ def card_phrases(text: str, limit: int = 28, context: str = "", open_np: bool = 
                 weak_head = False
                 if i > 0 and ws[i - 1][:1].isupper() and ws[i][:1].isupper():
                     continue    # inside a name ("Stock | Exchange's own member firm")
+                if i > 0 and norm(ws[i - 1]) in _QUALIFIERS and (norm(ws[i]) in ("a", "an", "one") or
+                                                                    ws[i][:1].isdigit() or norm(ws[i]) in _NP_HEAD):
+                    continue    # "more than | a million dollars": the amount without its qualifier misstates it
+                if i == 0 and _REPORTING.match(phrase):
+                    continue    # "she found": a reporting aside, not a statement
                 if i > 0 and not _may_cut_before(ws[i - 1], ws[i]):
                     # the last tier: a head cut the narration's punctuation allows (not off a determiner, a
                     # possessive or a particle's verb), used only when the line has no better phrase
@@ -495,7 +596,13 @@ def card_phrases(text: str, limit: int = 28, context: str = "", open_np: bool = 
                 if i > 0 and norm(ws[i]) not in _NP_HEAD and not ws[i][:1].isupper() and \
                         any(norm(w) in _PRONOUN_SUBJ for w in ws[i + 1:i + 3]):
                     continue    # "made sure it was on the list": a clause opens inside, the card would split it
+                if weak_head and (norm(ws[i]) in _PRONOUN_SUBJ | _OBJ_PRONOUN or _FIRST_PERSON.match(ws[i])):
+                    continue    # "IT THE EXPENSIVE WAY", "I'VE SEEN DOESN'T SAY" (ep02): a pronoun the cut orphaned
+                if i >= 2 and norm(ws[i - 1]) in _WH and norm(ws[i - 2]) in _WH_VERBS:
+                    continue    # "saw where | this was going": the clause is the verb's object, not a statement
                 sub = ws[i:]
+                if any(w[-1:] in ":;" for w in sub[:-1]) or _double_object(sub):
+                    continue    # across a colon ('THIS: ADVERSE SELECTION'), or two objects with their verb cut off
                 span = " ".join(sub)
                 if len(span) > limit:
                     continue
@@ -560,6 +667,8 @@ def weak_card(phrase: str, text: str = "") -> bool:
     if len(ws) > WEAK_CARD_WORDS or re.search(r"\d", phrase):
         return False
     i = text.lower().find(phrase.lower()) if text else -1
+    if i > 0 and _NAMES_TERM.search(text[:i]):
+        return False     # the term the line names ("a name for this: adverse selection", "a department called ...")
     for k, w in enumerate(phrase.split()):
         if w[:1].isupper() and not (k == 0 and (i < 0 or _at_sentence_start(text, i))):
             return False

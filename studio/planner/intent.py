@@ -80,18 +80,99 @@ def display_money(display: str) -> list[float]:
     return out
 
 
+def _joined_amounts(seg, sps: list, money: list[float]) -> list:
+    """An amount said in parts with commas the speech parser stops at: "two hundred and thirty three thousand, five
+    hundred and nine dollars, and ninety three cents" is $233,509.93 when the display script writes that amount
+    (ep02 u038: it read 233,000, $509 and 93 cents, three wrong figures)."""
+    from ..editorial.cut_qc import SpokenNumber
+    sps = sorted(sps, key=lambda x: x.start)
+    out, k = [], 0
+    while k < len(sps):
+        a = sps[k]
+        run, total = [a], a.value
+        j = k + 1
+        while j < len(sps) and not run[-1].year:
+            b = sps[j]
+            gap = [w for w, s0, _ in seg if run[-1].end - 1e-6 < s0 < b.start - 1e-6]
+            if any(norm(w) not in ("and",) for w in gap) or b.year:
+                break
+            if b.unit == "\u00a2" and b.value < 100:
+                nxt = total + b.value / 100
+            elif not run[-1].unit and total >= 1000 and total % 1000 == 0 and b.value < 1000 and b.unit in ("", "$"):
+                nxt = total + b.value
+            else:
+                break
+            run.append(b)
+            total = nxt
+            j += 1
+        # the display's amount (a line may stop before the cents: "... nine dollars, and | ninety three cents")
+        m = next((m for m in money if -0.005 < m - total < (1.0 if run[-1].unit != "\u00a2" else 0.005)), None)
+        if len(run) > 1 and m is not None:
+            out.append(SpokenNumber(value=m, unit="$", scale=1.0, year=False, start=a.start, end=run[-1].end,
+                                    text=" ".join(x.text for x in run)))
+            k = j
+            continue
+        out.append(a)
+        k += 1
+    return out
+
+
+_FRACTION = {"quarter": 0.25, "half": 0.5, "third": 1 / 3}
+
+
+def _fractions(seg, money: list[float]) -> list:
+    """"a quarter of a million dollars", "half a billion": a fraction of a scale word, which the speech parser does not
+    read as a number (ep02 u007: the line had no figure, and the film's price fell to a sentence-long title card)."""
+    from ..editorial.cut_qc import SpokenNumber
+    toks = [(norm(w), s0, e0) for w, s0, e0 in seg]
+    out = []
+    for i, (t, s0, _) in enumerate(toks):
+        if t == "a" and i + 1 < len(toks) and toks[i + 1][0] in ("million", "billion") and \
+                not (i > 0 and toks[i - 1][0] in set(_FRACTION) | {"of"}):
+            # "more than a million dollars a year" (ep02 u061): one million, said with an article
+            n_end, scale_w = i + 1, toks[i + 1][0]
+            value = 1e6 if scale_w == "million" else 1e9
+            dollars = n_end + 1 < len(toks) and toks[n_end + 1][0] in ("dollars", "dollar")
+            end = toks[n_end + 1][2] if dollars else toks[n_end][2]
+            unit = "$" if dollars or any(abs(m - value) <= 0.02 * value for m in money) else ""
+            said = " ".join(w for w, _, _ in seg[i:(n_end + 2 if dollars else n_end + 1)])
+            out.append(SpokenNumber(value=value, unit=unit, scale=value, year=False, start=s0, end=end,
+                                    text=re.sub(r"[^\w]+$", "", said)))
+            continue
+        if t not in _FRACTION:
+            continue
+        rest = [x[0] for x in toks[i + 1:i + 4]]
+        if rest[:2] == ["of", "a"] and len(rest) > 2 and rest[2] in ("million", "billion"):
+            n_end, scale_w = i + 3, rest[2]
+        elif t == "half" and rest[:2] == ["a", "million"] or t == "half" and rest[:2] == ["a", "billion"]:
+            n_end, scale_w = i + 2, rest[1]
+        else:
+            continue
+        start = toks[i - 1][1] if i > 0 and toks[i - 1][0] in ("a", "one") else s0
+        value = _FRACTION[t] * (1e6 if scale_w == "million" else 1e9)
+        dollars = n_end + 1 < len(toks) and toks[n_end + 1][0] in ("dollars", "dollar")
+        end = toks[n_end + 1][2] if dollars else toks[n_end][2]
+        unit = "$" if dollars or any(abs(m - value) <= 0.02 * value for m in money) else ""
+        said = " ".join(w for w, _, _ in seg[i - (1 if start != s0 else 0):(n_end + 2 if dollars else n_end + 1)])
+        # scale 1: the card writes the amount out ("$250,000"), not "$0.25M"
+        out.append(SpokenNumber(value=value, unit=unit, scale=1.0, year=False, start=start, end=end,
+                                text=re.sub(r"[^\w]+$", "", said)))
+    return out
+
+
 def figures_of(words, i0: int, i1: int, display: str = "") -> list[Figure]:
     """Spoken figures in words[i0:i1]. A figure said without its unit ("eleven and a half billion") takes the
     unit the display script writes for it ("$11.5 billion")."""
     seg = words[i0:i1]
     money = display_money(display)
     out = []
-    for sp in spoken_numbers(seg):
+    for sp in sorted(_joined_amounts(seg, spoken_numbers(seg), money) + _fractions(seg, money), key=lambda x: x.start):
         if sp.year:
             continue
         unit = sp.unit
-        if not unit and sp.scale >= 1e6 and any(abs(m - abs(sp.value)) <= 0.02 * abs(sp.value) for m in money):
-            unit = "$"
+        if not unit and (sp.scale >= 1e3 or abs(sp.value) >= 1e3) and \
+                any(abs(m - abs(sp.value)) <= 0.02 * abs(sp.value) for m in money):
+            unit = "$"   # "about fifteen thousand a year" the display writes "$15,000" (ep02 u056)
         pre, suf, dec, x, disp = _display(sp.value, unit, sp.scale)
         k = next((j for j, (w, a, _) in enumerate(seg) if abs(a - sp.start) < 1e-3), 0)
         before = {norm(w) for w, _, _ in seg[max(0, k - 4):k]}
@@ -281,9 +362,32 @@ def story_bindings(inp: Inputs) -> dict[str, list[str]]:
                 if first is not None:
                     out.setdefault(first[1], []).append(word)
                     break
-    out = {k: list(dict.fromkeys(v)) for k, v in out.items()}
+        # a token drawn as a stock glyph stands for what that glyph pictures: the seat glyphs are the seats owed,
+        # the card the pass, the chips the miles (ep02's Forever Scale names none of them in a label, so "the
+        # passes", "every seat", "thirty million miles" lit nothing and fell to type cards)
+        words = GLYPH_WORDS.get(str(e.get("glyph") or ""), ())
+        if e.get("kind") in ("token", "flow") and words:
+            taken = {a for x, el in dm.elements.items() if x != eid for a in el.aliases}
+            out.setdefault(eid, []).extend(w for w in words if w not in taken)
+    out = {k: list(dict.fromkeys(v)) for k, v in out.items() if v}
     _BINDINGS[key] = out
     return out
+
+
+# what a stock glyph of the spine kit pictures, as the narration says it (studio/planner/intent.story_bindings)
+GLYPH_WORDS: dict[str, tuple[str, ...]] = {
+    "seat": ("seat", "seats", "ticket", "tickets"),
+    "card": ("pass", "passes", "card", "cards"),
+    "chip": ("miles", "mile", "points"),
+    "brick": ("cash",),
+    "coin": ("interest",),
+    "key": ("lounge", "lounges"),
+    "latch": ("paragraph", "clause"),
+    "tag": ("price",),
+    "lock": (),
+    "tank": ("tank", "tanks"),
+    "receipt": ("receipt", "receipts"),
+}
 
 
 def bound_mentions(inp: Inputs, u: Unit) -> list[tuple[str, float, str]]:
@@ -373,7 +477,8 @@ def assign_mechanisms(inp: Inputs, units: list[Unit]) -> None:
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
-_DATE = re.compile(r"\b(?:(?:the )?(?:\d{1,2}(?:st|nd|rd|th)? of )?(?P<m>" + "|".join(MONTHS) + r")(?: \d{1,2})?,? ?"
+_DATE = re.compile(r"\b(?:(?:the )?(?:(?P<d2>\d{1,2})(?:st|nd|rd|th)? of )?(?P<m>" + "|".join(MONTHS) +
+                   r")(?: (?P<d>\d{1,2})(?!\d))?,? ?"
                    r"(?P<y1>(?:19|20)\d{2})?|(?:in |of )(?P<y2>(?:19|20)\d{2}))\b")
 _DATE_LEAD = re.compile(r"^(?:on|in|at|by|that|the|next|end|of|and|,|\s)+", re.I)
 
@@ -504,6 +609,11 @@ def _label_from(text: str, limit: int = 44) -> str:
     if len(ws) < 3 or norm(ws[0]) in _PRONOUN_HEAD:
         return ""
     lab = " ".join(ws)
+    if limit < 56 and _is_action(ws[-1]) and len(text) > len(lab) + 1:
+        # cut right after its verb ("American's parent company filed | for bankruptcy", ep02): a little longer
+        longer = _label_from(text, 56)
+        if longer and not _is_action(longer.split()[-1]):
+            return longer
     # a share cut off before what it is a share of ('the buyer in approximately 90%' + ' of the futures'): longer
     if re.search(r"\d%?$", lab) and re.match(r"\s*of\s", text[len(lab):]):
         more = []
@@ -581,6 +691,8 @@ def event_phrase(label: str, max_words: int = 8) -> str:
     """The label as an event, headline style, or '' when it states a standing fact. The verb must be an action in
     the past tense ("A settlement ended part of the ...", "Ira Haupt & Co. was suspended"); a passive drops its
     "was" ("Ira Haupt & Co. suspended"); at most `max_words` words, cut at a phrase end, never mid-name."""
+    # "a man named Steve Rothstein walked up": the name is the subject ('Man named Steve Rothstein walked up', ep02)
+    label = re.sub(r"^(?:[Aa]n?|[Tt]he|[Oo]ne)\s+(?:[a-z]+\s+){0,2}?(?:named|called)\s+(?=[A-Z])", "", label.strip())
     ws = label.replace("\u2019", "'").split()
     k = next((i for i, w in enumerate(ws) if i > 0 and _is_action(w) and not w[:1].isupper()), None)
     if k is None:
@@ -601,7 +713,8 @@ def event_phrase(label: str, max_words: int = 8) -> str:
     out = []
     for e in ends:
         cand = ws[:e]
-        if len(cand) > max_words:
+        # a phrasal verb's particle is not its end ("walked up | to the counter"): two words more for its object
+        if len(cand) > max_words + (2 if out and norm(out[-1]) in ("up", "out", "off", "down", "back", "in") else 0):
             break
         if norm(cand[-1]) in ("part", "some", "most", "much", "all") and e < len(ws):
             continue          # "Settlement ended part": the object is still to come
@@ -622,7 +735,17 @@ def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
     year = None
     cut = re.compile(r"[,;:]|\.(?:\s|$)|\band\b|\bbut\b|\bpart\b|\bwhich\b")
     tail_stop = {"of", "the", "a", "an", "to", "in", "on", "at", "by", "for", "and", "its", "his", "her", "their"}
+    said_year: tuple[str, int] | None = None   # (paragraph, the last year it said, bare or not)
+    prev = None
     for s in inp.sentences:
+        if prev is not None:
+            ys = [int(y) for y in re.findall(r"\b(1[6-9]\d{2}|20\d{2})\b", prev.display)] or \
+                [y.value for y in _spoken_years(inp.words[prev.i0:prev.i1])]
+            if ys:
+                said_year = (prev.para, ys[-1])
+        prev = s
+        if said_year is not None and said_year[0] != s.para:
+            said_year = None
         d = s.display
         found = False
         for m in _DATE.finditer(d):
@@ -635,14 +758,22 @@ def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
                 year = int(y)
                 yy = year
             elif mon:
-                if year is None:
-                    continue
-                if re.search(r"next\s+$", d[:m.start()][-10:], re.I):
-                    year += 1
-                yy = year
+                if said_year is not None and said_year[0] == s.para:
+                    # "Now go back to 1981 ... On May 1, it launched AAdvantage" (ep02): the paragraph's own year,
+                    # not the story's clock (2011 put AAdvantage's launch thirty years late)
+                    yy = said_year[1]
+                else:
+                    if year is None:
+                        continue
+                    if re.search(r"next\s+$", d[:m.start()][-10:], re.I):
+                        year += 1
+                    yy = year
             else:
                 yy = int(y)
-            date = f"{mon} {yy}" if mon else str(yy)
+            day = m.group("d") or m.group("d2")
+            # the day too: "On December 13, 2008" is a calendar page, not a month (ep02)
+            date = date_text(mon, int(day), yy) if mon and day and 1 <= int(day) <= 31 else \
+                (f"{mon} {yy}" if mon else str(yy))
             rest = cut.split(d[m.end():].strip(" ,"))[0].strip()
             head = cut.split(_DATE_LEAD.sub("", d[:m.start()]).strip(" ,"))[-1].strip()
             head = _DATE_LEAD.sub("", head)
@@ -669,9 +800,12 @@ def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
         if mon and yr:
             year = yr
         elif mon:
-            if year is None:
+            if said_year is not None:
+                yr = said_year[1]    # the paragraph's own year (see above)
+            elif year is None:
                 continue
-            yr = year
+            else:
+                yr = year
         if yr is None:
             continue
         # the narration's clause around the date, else the fact's

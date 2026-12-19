@@ -377,7 +377,10 @@ def fig_label(u: Unit, f: Figure, n: int = 4) -> str:
     tw = [w for w in tail.split() if w.lower() not in ("that's", "that", "and", "the")][:n]
     if tw:
         return " ".join(tw).strip(" ,;:.")[:30]
-    head = re.split(r"(?<=[.!?;:])\s+", u.text[:max(0, u.text.find(f.spoken.split()[0]) if f.spoken else 0)] or u.text)
+    k = u.text.find(f.spoken.split()[0]) if f.spoken else -1
+    if k == 0:
+        return ""    # the figure opens the line: nothing before it, and the next sentence is not its label (ep02 u039)
+    head = re.split(r"(?<=[.!?;:])\s+", u.text[:k] if k > 0 else u.text)
     return " ".join(head[-1].split()[:n]).strip(" ,;:.")[:30]
 
 
@@ -385,6 +388,7 @@ REPRISE_GAP_S = 120.0  # a picture's reprise comes at least this long after its 
 
 
 WEAK_CARD_COST = 1.5   # a weak type card (inserts.weak_card) scores this far under a type card that says something
+CLAUSE_ONLY_COST = 1.0  # a clause card on a line with no card phrase: for the line nothing else fits
 
 
 def fig_tail(u: Unit, f: Figure, n: int = 7) -> str:
@@ -416,6 +420,110 @@ def more_than(units: list[Unit], u: Unit, f: Figure) -> bool:
     if not before.strip() and u.idx > 0 and units[u.idx - 1].para == u.para:
         before = units[u.idx - 1].text
     return bool(re.search(r"\b(?:more than|over|upwards of)\s*$", before.strip(), re.I))
+
+
+def _object_cut(line: str, phrase: str) -> bool:
+    """Whether `phrase` starts right after a verb of `line` with a demonstrative or pronoun head: an object whose
+    verb and subject the card drops ("sold | this man forever")."""
+    from .inserts import _VERBS
+    i = line.lower().find(phrase.lower())
+    if i <= 0 or norm(phrase.split()[0]) not in ("this", "that", "these", "those", "him", "them", "it"):
+        return False
+    prev = line[:i].split()
+    w = norm(prev[-1]) if prev else ""
+    return bool(w) and prev[-1][-1:].isalpha() and (w in _VERBS or w.endswith("ed"))
+
+
+def said_years(text: str) -> str:
+    """A year a card holds as the voice says it ("THE CASE CLOSED IN TWENTY TWELVE", a line cut mid-sentence keeps
+    the spoken form, ep02 u099), in digits."""
+    from .intent import _spoken_years
+    ws = text.split()
+    if not ws or not re.search(r"\b(?:nineteen|eighteen|twenty|two thousand)\b", text, re.I):
+        return text
+    years = _spoken_years([(w, float(k), float(k)) for k, w in enumerate(ws)])
+    for y in sorted(years, key=lambda y: -y.start):
+        k = int(y.start)
+        # the year's words: from k on, as many as spell it
+        for n in (4, 3, 2):
+            got = _spoken_years([(w, float(j), float(j)) for j, w in enumerate(ws[k:k + n])])
+            if got and got[0].value == y.value and (n == 2 or not _spoken_years(
+                    [(w, float(j), float(j)) for j, w in enumerate(ws[k:k + n - 1])]) or
+                    _spoken_years([(w, float(j), float(j)) for j, w in enumerate(ws[k:k + n - 1])])[0].value != y.value):
+                tail = re.sub(r"^[\w'-]+", "", ws[k + n - 1])
+                ws[k:k + n] = [str(y.value) + tail]
+                break
+    return " ".join(ws)
+
+
+_NUMBER_WORD = re.compile(r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|"
+                          r"thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|percent)\b|\d",
+                          re.I)
+_PCT_VERB = re.compile(r"\s+(?:fell|rose|grew|dropped|declined|increased|climbed|jumped|slid|shrank|was|were|is|are|"
+                       r"went up|went down|came to|stood at)(?:\s+(?:by|to|about|nearly|almost|only|just))?\s*$", re.I)
+
+
+def pct_subjects(units: list[Unit], pct: list) -> list[str]:
+    """What each percentage of a bar chart is the share of: the subject the narration puts before its verb ("In the
+    2008 recession, United's revenue fell | nineteen percent, and the program's fell two" -> "United's revenue",
+    "the program's revenue"). ep01 u041 labelled the bars with the words AFTER each figure, so 19% read "program's
+    fell" and 2% read "nineteen percent". '' for a share whose subject cannot be read: then no chart."""
+    out = []
+    for v, g in pct:
+        first = g.spoken.split()[0] if g.spoken else ""
+        at = re.search(r"(?<![\w'])" + re.escape(g.spoken) + r"(?![\w'])", v.text, re.I) if g.spoken else None
+        before = v.text[:at.start()] if at else ""
+        if not before.strip() and v.idx > 0 and units[v.idx - 1].para == v.para:
+            before = units[v.idx - 1].text
+        clause = re.split(r"[,;:.]\s*|\s+and\s+|\s+but\s+", before.strip())[-1]
+        clause = re.sub(r"^(?:and|but|while|whereas|so)\s+", "", clause.strip(), flags=re.I)
+        m = _PCT_VERB.search(" " + clause)
+        subj = clause[:m.start() - 1].strip() if m and first else ""
+        ws = subj.split()
+        if not (1 <= len(ws) <= 4) or _NUMBER_WORD.search(subj) or norm(ws[0]) in ("it", "they", "he", "she", "that"):
+            out.append("")
+            continue
+        out.append(subj)
+    # an elided noun ("the program's [revenue]") takes the noun of the share it is set against
+    nouns = [re.search(r"'s\s+(\w+)$", x) for x in out]
+    noun = next((n.group(1) for n in nouns if n), "")
+    return [f"{x} {noun}" if x.endswith("'s") and noun else x for x in out]
+
+
+_APPROX = {"about": "About", "roughly": "Roughly", "around": "About", "nearly": "Nearly", "almost": "Almost",
+           "approximately": "About", "close to": "Nearly", "just under": "Nearly", "just over": "Just over"}
+
+
+def figure_pill(units: list[Unit], u: Unit, f: Figure) -> str:
+    """The word the narration puts before a figure that the bare number would drop: a floor ("More than") or a
+    round figure ("About $47,000", "Nearly 3 times", ep02: the derived $47,000 and $15,000 are estimates and the
+    script says so; the card must not print them as exact)."""
+    if more_than(units, u, f):
+        return "More than"
+    first = f.spoken.split()[0] if f.spoken else ""
+    if not first:
+        return ""
+    # the figure's own words, whole ("a million dollars" is not the "a" of "and", ep02 u061)
+    at = re.search(r"(?<![\w'])" + re.escape(f.spoken) + r"(?![\w'])", u.text, re.I) or \
+        re.search(r"(?<![\w'])" + re.escape(first) + r"(?![\w'])", u.text, re.I)
+    before = u.text[:at.start()] if at else ""
+    if not before.strip() and u.idx > 0 and units[u.idx - 1].para == u.para:
+        before = units[u.idx - 1].text
+    if re.search(r"\b(?:more than|over|upwards of)\s*$", before.strip(), re.I):
+        return "More than"
+    m = re.search(r"\b(about|roughly|around|nearly|almost|approximately|close to|just under|just over)\s*$",
+                  before.strip(), re.I)
+    if not m:
+        return ""
+    w = m.group(1).lower()
+    # "a story about ..." / "worried about ...": a preposition, not an estimate
+    prev = re.findall(r"[A-Za-z']+", before.strip()[:m.start()])
+    if w in ("about", "around") and prev and prev[-1].lower() not in ("is", "was", "were", "are", "be", "been", "of",
+                                                                       "cost", "costs", "paid", "pays", "for", "at",
+                                                                       "to", "by", "charged", "owed", "earned", "logged",
+                                                                       "and", "or", "than", "spent", "worth", "flew"):
+        return ""
+    return _APPROX[w]
 
 
 def single_date_card(u: Unit, e, t: float) -> list:
@@ -868,7 +976,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                      # the figure's own pill label only: the chapter name is on the chapter chip already, and over a
                      # figure it reads as a second figure ("Eight Million, Thirty-Seven..." over "$4", salad_back)
                      "pill": _clip(u.intent.labels.get("pill:" + f.key()) or
-                                   ("More than" if more_than(units, u, f) else ""), 30)}
+                                   figure_pill(units, u, f), 30)}
             # the card's source line: the document behind this unit's fact, as the evidence stage names it
             ev_src = next((e for e in inp.evidence if fact and fact.id in e.facts and not tertiary_evidence(e)), None)
             if ev_src is not None:
@@ -989,8 +1097,9 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         nxt = units[u.idx + 1] if u.idx + 1 < len(units) and units[u.idx + 1].para == u.para else None
         if nxt is not None:
             pct += [(nxt, g) for g in nxt.intent.figures if g.unit == "%" and g.t0 - u.t0 < 9]
-        bars = [{"label": _clip(fig_label_ok(v, g, 3), 24), "value": round(g.value, 1),
-                 "highlight": k == len(pct) - 1} for k, (v, g) in enumerate(pct[:3])]
+        labels = pct_subjects(units, pct[:3])
+        bars = [{"label": _clip(lab, 24), "value": round(g.value, 1),
+                 "highlight": k == len(pct) - 1} for k, ((v, g), lab) in enumerate(zip(pct[:3], labels))]
         if len(pct) >= 2 and pct[0][1].t0 - u.start <= 1.2 and pct[-1][1].t0 < u.end and all(b["label"] for b in bars):
             props = {"title": chart_title(u.intent.title, [b["label"] for b in bars], 40, "Shares compared"),
                      "bars": bars, "orientation": "horizontal",
@@ -1002,31 +1111,51 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     # counts: "twenty-three days", "twenty-two Boeing jets", "five years" (a count with its noun, not a price)
     if not figs:
         for f in it.figures:
-            if f.unit or f.year or abs(f.value) < 2 or f.t0 - u.start > 1.4:
+            if f.unit or f.year or abs(f.value) < 2:
                 continue
-            tail = re.split(r"\b" + re.escape(f.spoken.split()[-1]) + r"\b", u.text.lower(), maxsplit=1)
-            noun = re.match(r"\s*((?:[a-z]+ )?(?:days?|weeks?|months?|years?|jets?|planes?|airlines?|companies|banks?|"
+            # a count said late counts only when the line ends on it ("he flew close to thirty eight million
+            # miles.", ep02 u046: the card was "HIS OWN COUNT"): the wheels roll until the word
+            if f.t0 - u.start > 1.4 and not re.search(re.escape(f.spoken.split()[-1]) + r"\s+[A-Za-z]+[.!?]?\s*$",
+                                                      u.text.rstrip(), re.I):
+                continue
+            # the line as said, case kept ("22 Boeing jets", not "boeing jets", ep01 u020)
+            tail = re.split(r"\b" + re.escape(f.spoken.split()[-1]) + r"\b", u.text, maxsplit=1, flags=re.I)
+            k0 = u.text.lower().find(f.spoken.split()[0].lower())
+            head = u.text[:k0] if k0 > 0 else ""
+            if re.search(r"\b(?:the|these|those|both)\s*$", head, re.I):
+                continue    # "the two contracts side by side" (ep02 u105): a count the viewer already has
+            noun = re.match(r"\s*((?:[A-Za-z]+ )?(?:days?|weeks?|months?|years?|jets?|planes?|airlines?|companies|banks?|"
                             r"times|members|miles|seats|deals?|institutions|firms|customers|contracts|tanks|receipts|claimants|accounts|"
-                            r"brokers|lenders))\b", tail[1] if len(tail) > 1 else "")
+                            r"brokers|lenders))\b", tail[1] if len(tail) > 1 else "", re.I)
             if not noun:
                 continue
+            if re.match(r"\s*(?:later|earlier|ago|before|after|on)\b", tail[1][noun.end():], re.I) and \
+                    re.search(r"(?:days?|weeks?|months?|years?)$", noun.group(1), re.I):
+                continue    # "Five months later" (ep02 u091) says when, not how many: no number card
             follow = []
-            for w in tail[1][noun.end():].split()[:4]:
-                if norm(w) in ("it", "that", "which", "who", "and", "but", "his", "her", "its", "their") or "'" in w:
-                    break
-                follow.append(w)
+            if not re.match(r"\s*[,.;:!?]", tail[1][noun.end():]):
+                for w in tail[1][noun.end():].split()[:4]:
+                    if norm(w) in ("it", "that", "which", "who", "and", "but", "his", "her", "its", "their") or "'" in w \
+                            or not norm(w):
+                        break
+                    follow.append(w.rstrip(",.;:!?"))
+                    if w[-1:] in ",.;:!?":
+                        break    # the clause ends here ("years ahead of schedule.", ep01 u091)
             from .labels import gated_label as _gate
             raw = " ".join([noun.group(1)] + follow)
             # clipped first, then gated: the clip may stop on "left" ("financial institutions left [with bad loans]")
-            label = (_gate(_clip(raw, 40).strip()) or noun.group(1)).strip()
+            label = (_gate(_clip(raw, 40).strip()) or noun.group(1)).strip(" ,.;:")
             props = {"value": f.value, "decimals": 0, "count": "roll", "tone": "ink", "sub": label,
-                     "pill": _clip(u.chapter_title, 30)}
+                     "pill": figure_pill(units, u, f) or _clip(u.chapter_title, 30)}
             out.append(Cand("", "", "graphic", "hero_number", props, None, [("land", None, f.t0)], 0.52,
                             f"a count with its noun (\"{f.spoken} {noun.group(1)}\"): the number lands on its word",
                             texts=[], figure=f))
             break
     # --- proportions: "one mile in seven", "86% of members": a grid of tokens, the counted ones lighting on the word
     m = ONE_IN_N.search(u.text)
+    if m and re.match(r"[\s-]+(?:one|two|three|four|five|six|seven|eight|nine|years?|months?|weeks?|days?|hours?|"
+                      r"minutes?|decades?)\b", u.text[m.end():], re.I):
+        m = None     # "bought one in twenty one years" (ep02 u003) is a span of time, not one in twenty
     if m:
         k, n = _count_word(m.group(1)), _count_word(m.group(4))
         if k and n and 2 <= n <= 100 and k < n:
@@ -1231,10 +1360,22 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     # a card of two words or fewer with no figure and no name ("THE RECEIPTS", "A BANK", "THE HOLE") tells the viewer
     # nothing new: the line's strongest whole clause up to 36 characters stands in when it has one, and a card that
     # stays weak scores under every other visual, so it is set only when nothing else fits the line
-    if phrases and weak_card(phrases[0], line):
+    clause_only = not phrases
+    if not phrases or weak_card(phrases[0], line):
+        # a line with no phrase of its own still may hold a whole clause ("IT COULDN'T PRICE ITS WAY OUT", ep02 u067):
+        # with neither, the search's fallback set the whole sentence as a title (ten of them in ep02). Such a card
+        # scores a little under the others: it is there for the line nothing else fits (salad_back took two more
+        # cards in place of pictures at an even score)
         whole = clause_card(line, prev_text)
         if whole:
             phrases = [whole] + [c for c in phrases if not weak_card(c, line)]
+    if phrases and not weak_card(phrases[0], line) and _object_cut(line, phrases[0]):
+        # a verb's object cut off its clause ("THIS MAN FOREVER" of "American had sold this man forever", ep02 u010):
+        # the whole clause when it fits says who did what
+        whole = clause_card(line, prev_text)
+        if whole and whole.lower().endswith(phrases[0].lower()) and len(whole) > len(phrases[0]):
+            phrases = [whole] + phrases
+    phrases = [said_years(p) for p in phrases]
     txt = phrases[0] if phrases else ""
     if u.intent.labels.get("type"):   # the model's pick of the line's own words that stand alone (llm.type_card_ok)
         txt = u.intent.labels["type"]
@@ -1243,6 +1384,15 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     # a second wording: when the first repeats a card already shown (the narration echoes its own phrases: "as good
     # as cash" at 2:37 and 7:53, salad_back), the search takes this one instead of relaxing text_repeat
     alts = [c for c in phrases if c and _norm_card(c) != _norm_card(txt)]
+    # a card holding a number or year the voice has not said yet gives it away ("THE PASS WAS BORN IN 1981" on the
+    # cut, 1.7 s before "nineteen eighty one", ep02 u013: plan_lint figure_spoiler): a wording without it goes first
+    said_at = next((a for w, a, _ in inp.words[u.i0:u.i1] if _NUMBER_WORD.search(w)), None)
+    if said_at is not None and said_at - u.start > 1.2 and re.search(r"\d", txt) and \
+            not u.intent.labels.get("type") and not u.intent.labels.get("card"):
+        clean = [c for c in phrases if not re.search(r"\d", c) and not weak_card(c, line)]
+        if clean:
+            txt = clean[0]
+            alts = [c for c in phrases if c and _norm_card(c) != _norm_card(txt)]
     for k, t in enumerate([txt] + alts[:1]):
         if len(t) < 6:
             continue
@@ -1250,7 +1400,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                                                            "pill": _clip(u.chapter_title, 30)},
                         # the words are the card's asset: once per film ("HAUPT'S CUSTOMERS" at 5:07 and again at
                         # 9:30, salad_back u065/u123 -- 4 minutes apart, outside the text_repeat window)
-                        f"card:{_norm_card(t)}", [], -1.5 - 0.05 * k - (WEAK_CARD_COST if weak_card(t, line) else 0.0),
+                        f"card:{_norm_card(t)}", [], -1.5 - 0.05 * k - (WEAK_CARD_COST if weak_card(t, line) else 0.0)
+                        - (CLAUSE_ONLY_COST if clause_only else 0.0),
                         "nothing in the library fits this line: its own words, set as a type card"
                         + (" (a second wording)" if k else "") + (" (a weak card: two words, no figure, no name)"
                                                                  if weak_card(t, line) else ""), texts=[t.upper()]))
