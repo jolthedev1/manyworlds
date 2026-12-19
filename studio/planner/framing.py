@@ -23,7 +23,7 @@ Box = tuple[float, float, float, float]
 
 # element boxes at rest, diagram units (labels included); see MoneyPipe.tsx G and the draw code
 PIPE_BOXES: dict[str, Box] = {
-    "card": (100, 318, 300, 500),
+    "card": (150, 318, 350, 500),     # MoneyPipe G.card.x 250 (was 200): YOUR CARD title-safe under the beat push
     "partner": (410, 318, 632, 528),
     "flights": (890, 100, 1030, 216),
     "reservoir": (828, 240, 1092, 588),
@@ -45,7 +45,7 @@ PIPE_BOXES: dict[str, Box] = {
     "ownership": (1076, 400, 1812, 664),
     "door": (1528, 680, 1752, 832),
     "dial": (1228, 400, 1572, 624),
-    "gauge": (818, 318, 1102, 452),
+    "gauge": (801, 318, 1119, 452),   # the gauge box widened for its 24px label
 }
 EXITS = ("exit:0", "exit:1", "exit:2", "exit:3")
 # connectors: pipes and wires run between nodes; a frame may cut them (a cut line reads as "continues"), never a node
@@ -174,8 +174,60 @@ def _shifts() -> list[tuple[float, float]]:
     return sorted(pts, key=lambda p: (abs(p[0]) + abs(p[1]), p))
 
 
+# the accent (MoneyPipe DEFAULT_ACCENT / props.accent) -> the element it lights; names that are elements map to themselves
+DEFAULT_ACCENT = {"S1": "card", "S2": "reservoir", "S3": "box", "S4": "valve", "S5": "thread", "S6": "dial", "S7": "counter",
+                  "S8": "card", "S9": "card"}
+ACCENT_ON = {"thread": "exit:2", "flights": "flights", "partner": "partner", "outlet": "outlet_label"}
+# the beat camera's push (renderer beats/Camera.tsx push_in: 1.045 about (0.5, 0.46) of the frame) scales the picture
+# after the diagram's own camera: the accent must still be title-safe at its end
+BEAT_PUSH = (1.045, 960.0, 0.46 * 1080)
+
+
+def accent_element(props: dict, state: str) -> str | None:
+    a = props.get("accent") or DEFAULT_ACCENT.get(state)
+    e = ACCENT_ON.get(a, a) if a else None
+    return e if e in PIPE_BOXES else None
+
+
+def pushed(b: Box, push: tuple[float, float, float] = BEAT_PUSH) -> Box:
+    k, ox, oy = push
+    return ((b[0] - ox) * k + ox, (b[1] - oy) * k + oy, (b[2] - ox) * k + ox, (b[3] - oy) * k + oy)
+
+
+def accent_safe(cam: tuple[float, float, float], element: str) -> bool:
+    """The accented element wholly inside the title-safe area, after the beat camera's push."""
+    return _inside(pushed(to_screen(PIPE_BOXES[element], cam)), SAFE)
+
+
+def _keep_accent(cam: tuple[float, float, float], acc: str | None, core: tuple[str, ...], vis: tuple[str, ...],
+                 wide: bool) -> tuple[float, float, float]:
+    """A camera that frames the accent out (S1 "machine" with the card accented put the card wholly off the left
+    edge) is refitted with the accent among its targets, pulled back step by step until the accent is title-safe
+    after the beat push; every step is still a fit (no neighbour cut)."""
+    if acc is None or acc not in vis or accent_safe(cam, acc):
+        return cam
+    targets = tuple(dict.fromkeys(core + (acc,)))
+    others = [e for e in vis if e not in CROP_OK]
+    for w in ((wide, False) if wide else (False,)):
+        z = ZOOM[1]
+        while z >= ZOOM[0] - 1e-9:
+            c = fit(targets, vis, zmax=round(z, 3), wide=w)
+            if accent_safe(c, acc) and not cut(c, others):
+                return c
+            z = min(round(z - 0.02, 3), c[2] - 0.02) if c[2] < z else round(z - 0.02, 3)
+    # the whole drawing, shifted (inside the clamp) to bring the accent in
+    for dy in range(0, 81, 10):
+        for sgn in (1, -1):
+            cx, cy = _clamp(960, 470 + sgn * dy, 1.0)
+            c = (cx, round(cy, 1), 1.0)
+            if accent_safe(c, acc):
+                return c
+    return cam
+
+
 def pipe_cam(props: dict, *, focus_key: str = "focus") -> tuple[float, float, float] | None:
-    """The camera for a Money Pipe beat's focus (or from_focus) from the bounds model; None for S7 (copies)."""
+    """The camera for a Money Pipe beat's focus (or from_focus) from the bounds model; None for S7 (copies). The
+    accented element is never framed out: it is kept wholly inside the title-safe area (accent_safe)."""
     state = props.get("from_state" if focus_key == "from_focus" else "state") or props.get("state") or "S1"
     if state == "S7":
         return None
@@ -184,16 +236,19 @@ def pipe_cam(props: dict, *, focus_key: str = "focus") -> tuple[float, float, fl
     if focus_key == "focus" and props.get("reveal"):
         vis = list(dict.fromkeys(vis + [r for r in props["reveal"] if r in PIPE_BOXES]))
     name = props.get(focus_key) or ("all" if state not in ("S1", "S2") else "machine")
+    acc = accent_element(props, state)
     if name == "all":
-        # the wide shot: the machine, filled; the small card sidecar may fall wholly out of frame (never cut)
+        # the wide shot: the machine, filled; the small card sidecar may fall wholly out of frame (never cut) unless
+        # it is the accent
         core = tuple(e for e in vis if e != "card") if len(vis) > 6 else tuple(vis)
-        return fit(core, tuple(vis), wide=True)
+        return _keep_accent(fit(core, tuple(vis), wide=True), acc, core, tuple(vis), True)
     if name == "machine":
         # the base machine is wider than the safe area with its card: frame the rest, wide, and let the card go whole
-        core = tuple(t for t in FOCUS_ON["machine"] if t in vis and t != "card")
-        return fit(core or tuple(vis), tuple(vis), wide=True)
-    targets = FOCUS_ON.get(name, ())
-    return fit(tuple(t for t in targets if t in vis) or tuple(vis), tuple(vis))
+        # unless it is the accent
+        core = tuple(t for t in FOCUS_ON["machine"] if t in vis and t != "card") or tuple(vis)
+        return _keep_accent(fit(core, tuple(vis), wide=True), acc, core, tuple(vis), True)
+    targets = tuple(t for t in FOCUS_ON.get(name, ()) if t in vis) or tuple(vis)
+    return _keep_accent(fit(targets, tuple(vis)), acc, targets, tuple(vis), False)
 
 
 __all__ = ["PIPE_BOXES", "visible", "fit", "cut", "pipe_cam", "to_screen", "union"]
