@@ -134,6 +134,8 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
       <svg width={1920 * u} height={1080 * u} viewBox="0 0 1920 1080" style={{position: 'absolute', left: 0, top: 0}}>
         <line x1={x0} x2={x0 + W} y1={y0} y2={y0} stroke={alpha(ink, 0.55)} strokeWidth={3} />
         <line x1={x0} x2={x0 + W} y1={y0 + h} y2={y0 + h} stroke={alpha(ink, 0.55)} strokeWidth={3} />
+        {/* the week strip: seven ruled columns, one row (one label to geometry QC's label_run) */}
+        <g data-label="week">
         {DAYS.map((d, i) => {
           const cx = x0 + colW * (i + 0.5);
           const on = i === ring;
@@ -148,6 +150,7 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
             </g>
           );
         })}
+        </g>
         <Ring cx={x0 + colW * (ring + 0.5)} cy={y0 + h * 0.5} rx={colW * 0.46} ry={Math.min(h * 0.4, nameSize * 0.95)} p={ringP} color={st.accent} w={7} />
         {props.tag ? (
           <text x={x0 + colW * (ring + 0.5)} y={y0 + h + 62} textAnchor="middle" fontFamily={st.label} fontWeight={700}
@@ -177,12 +180,15 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
           {head}
         </div>
         <svg width={1920 * u} height={1080 * u} viewBox="0 0 1920 1080" style={{position: 'absolute', left: 0, top: 0}}>
+          {/* the weekday heads: one row of column heads over the grid (one label to geometry QC's label_run) */}
+          <g data-label="weekdays">
           {DAYS.map((d, i) => (
             <text key={d} x={x0 + cellW * (i + 0.5)} y={gridTop - 16} textAnchor="middle" fontFamily={st.label} fontWeight={700} fontSize={32}
               letterSpacing="0.16em" fill={i === marked ? ink : alpha(ink, 0.6)} opacity={pageIn}>
               {d}
             </text>
           ))}
+          </g>
           <line x1={x0} x2={x0 + W} y1={gridTop} y2={gridTop} stroke={alpha(ink, 0.55)} strokeWidth={3} opacity={pageIn} />
           {Array.from({length: days}).map((_, k) => {
             const pos = first + k;

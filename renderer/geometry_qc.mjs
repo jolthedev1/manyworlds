@@ -45,6 +45,26 @@ export function pageGeometry(W, H) {
     const idEl = el.closest('[id]');
     return `${tag}${carry ? `@${carry}` : ''}${idEl && idEl.id ? `#${idEl.id}` : ''}`;
   };
+  // the label a text belongs to: an explicit [data-label] group (a designed row: weekday heads, an odometer's
+  // digits), else for HTML the block that sets its line (a paragraph's word spans), for SVG its own <text>
+  const grpIds = new Map();
+  const grpOf = (el) => {
+    let g = el.closest('[data-label]');
+    if (!g && el.closest('svg')) g = el.closest('text') ?? el;
+    if (!g) {
+      g = el;
+      // up through inline boxes and the items of a row flex (words or digits laid out as one line)
+      const rowFlex = (e) => {
+        const cs = e && getComputedStyle(e);
+        return cs && /flex/.test(cs.display) && !/column/.test(cs.flexDirection);
+      };
+      while (g.parentElement && (/^(inline|inline-block|contents)$/.test(getComputedStyle(g).display) || rowFlex(g.parentElement))) {
+        g = g.parentElement;
+      }
+    }
+    if (!grpIds.has(g)) grpIds.set(g, grpIds.size);
+    return grpIds.get(g);
+  };
   const scaleOf = (el) => {
     if (el instanceof SVGGraphicsElement) {
       const m = el.getScreenCTM();
@@ -313,7 +333,7 @@ export function pageGeometry(W, H) {
         }
       }
     }
-    texts.push({id, text: o.text.slice(0, 160), role: roleOf(el), name: nameOf(el), svg: o.svg,
+    texts.push({id, text: o.text.slice(0, 160), role: roleOf(el), name: nameOf(el), svg: o.svg, grp: grpOf(el),
       ground: el.closest('[data-ground]') ? true : undefined,
       marquee: el.closest('[data-marquee]') ? true : undefined,
       hidden: glyphs.every((_, gi) => clipped.includes(gi) || offframe.includes(gi)) ? true : undefined,
@@ -383,7 +403,33 @@ export function pageGeometry(W, H) {
     return {...m, places};
   });
   style.remove();
-  return {texts, occluders, hits, backs, paper, spill, maps};
+  // labelled parts ([data-part]) and the callouts / cards drawn over them ([data-callout]): how much of each part's box a
+  // callout painted after it covers (a callout of the part itself, data-callout = its id, is the part's own: the
+  // gauge on the reservoir). A part covered partly reads as cut ("2¢" under the $7.8B callout); wholly is hidden.
+  const parts = [];
+  const callouts = [...document.querySelectorAll('[data-callout]')].filter((e) => opacityOf(e) >= 0.3);
+  const all = [...document.querySelectorAll('*')];
+  const order = new Map(all.map((e, i) => [e, i]));
+  for (const p of document.querySelectorAll('[data-part]')) {
+    if (opacityOf(p) < 0.3) continue;
+    const b = p.getBoundingClientRect();
+    const area = Math.max(1, b.width * b.height);
+    if (b.right <= 0 || b.bottom <= 0 || b.left >= W || b.top >= H || area < 4) continue;
+    let worst = null;
+    for (const c of callouts) {
+      if (c === p || c.contains(p) || p.contains(c) || order.get(c) < order.get(p)) continue;
+      if (c.getAttribute('data-callout') === p.getAttribute('data-part')) continue;
+      const q = c.getBoundingClientRect();
+      const w = Math.min(b.right, q.right) - Math.max(b.left, q.left);
+      const h = Math.min(b.bottom, q.bottom) - Math.max(b.top, q.top);
+      if (w <= 0 || h <= 0) continue;
+      const cov = (w * h) / area;
+      if (!worst || cov > worst.cov) worst = {cov: Math.round(cov * 1000) / 1000, by: c.getAttribute('data-callout') || nameOf(c),
+        cbox: [r1(q.left), r1(q.top), r1(q.right), r1(q.bottom)]};
+    }
+    parts.push({part: p.getAttribute('data-part'), box: [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)], ...(worst ? {covered: worst} : {})});
+  }
+  return {texts, occluders, hits, backs, paper, spill, maps, parts};
 }
 
 /**

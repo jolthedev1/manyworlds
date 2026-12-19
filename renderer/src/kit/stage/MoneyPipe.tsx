@@ -146,17 +146,20 @@ const G = {
   seal: {x: 1640, y: 400, r: 92},
   plane: {x: 960, y: 178},
   valve: {x: 712, y: 380},
-  coin2: {x: 800, y: 380},
+  coin2: {x: 812, y: 380}, // 812 (was 800): the 2c reads apart from the DAILY stamp (1.5 em)
   coin1: {x: 1150, y: 400},
   dial: {x: 1400, y: 470, r: 52},
   box: {x: 810, y: 660, w: 300, h: 130},
   ledger: {x: 1330, y: 680, w: 130, h: 104},
   door: {x: 1640, y: 732},
-  // the four exits (fears): a row of doors over the reservoir, each wired to it
-  exits: [{x: 610, y: 214}, {x: 790, y: 214}, {x: 1120, y: 214}, {x: 1320, y: 214}],
+  // the four exits (fears): a row of doors over the reservoir, each wired to it. Spaced so their words stand 1.5 em
+  // apart (were 610/790/1120/1320: "DEVALUE MOVE MONEY", "SHUT DOWN BANKRUPTCY" read as one phrase) and exit 2's
+  // DEFAULT runs clear of exit 3's door
+  exits: [{x: 530, y: 214}, {x: 750, y: 214}, {x: 1130, y: 214}, {x: 1455, y: 214}],
 };
 
-const OWN_PATH = `M${G.box.x + G.box.w - 40} ${G.box.y} L${G.box.x + G.box.w - 40} 640 L1800 640 L1800 ${G.seal.y} L${G.seal.x + G.seal.r + 4} ${G.seal.y}`;
+// the ownership return wire: x 1772 (was 1800, which ran in the frame's margin, outside title safe)
+const OWN_PATH = `M${G.box.x + G.box.w - 40} ${G.box.y} L${G.box.x + G.box.w - 40} 640 L1772 640 L1772 ${G.seal.y} L${G.seal.x + G.seal.r + 4} ${G.seal.y}`;
 
 const easeIO = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
@@ -486,8 +489,9 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       </g>
 
       {/* price coins on the segments */}
-      <Coin c={c} x={G.coin2.x} y={G.coin2.y - 58} t="2¢" o={node(0.35) * (1 - 0.6 * divert)} />
-      <Coin c={c} x={G.coin1.x} y={G.coin1.y} t="1¢" o={node(0.65)} />
+      {/* the coins hide cleanly under the S9 gauge (its card covered a fifth of the 2c coin) */}
+      <Coin c={c} x={G.coin2.x} y={G.coin2.y - 58} t="2¢" o={node(0.35) * (1 - 0.6 * divert) * (1 - sh.gauge)} id="coin2" />
+      <Coin c={c} x={G.coin1.x} y={G.coin1.y} t="1¢" o={node(0.65) * (1 - sh.gauge)} id="coin1" />
 
       {/* ---- flights inlet: a plane glyph */}
       <g opacity={node(0.4)} data-accent={c.accent === 'flights' ? '1' : undefined}>
@@ -624,7 +628,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
 
       {/* ---- S9: what's left: the gauge on the reservoir */}
       {sh.gauge > 0.01 ? (
-        <g opacity={sh.gauge} data-accent={c.accent === 'gauge' ? '1' : undefined}>
+        <g opacity={sh.gauge} data-accent={c.accent === 'gauge' ? '1' : undefined} data-callout="reservoir">
           <rect x={tank.x - 44} y={tank.y + 70} width={tank.w + 88} height={118} rx={8} fill={alpha(C.base, 0.92)}
             stroke={c.accent === 'gauge' ? C.accent : C.cream} strokeWidth={4} />
           <Lbl c={c} x={tank.x + tank.w / 2} y={tank.y + 106} t={c.L('gauge')} size={24} col={C.cream} />
@@ -641,9 +645,9 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
   );
 };
 
-const Coin: React.FC<{c: DrawCtx; x: number; y: number; t: string; o: number}> = ({c, x, y, t, o}) =>
+const Coin: React.FC<{c: DrawCtx; x: number; y: number; t: string; o: number; id: string}> = ({c, x, y, t, o, id}) =>
   o <= 0.01 ? null : (
-    <g opacity={o}>
+    <g opacity={o} data-part={id}>
       <circle cx={x} cy={y} r={30} fill={c.C.base} stroke={c.C.cream} strokeWidth={3} />
       <circle cx={x} cy={y} r={24} fill="none" stroke={c.C.dim} strokeWidth={1.5} strokeDasharray="2 3" />
       <text x={x} y={y + 10} textAnchor="middle" fontFamily={c.C.display} fontSize={28} fill={c.C.cream}>
@@ -663,7 +667,7 @@ const Seal: React.FC<{c: DrawCtx}> = ({c}) => {
   }
   const ink = inkOf(c, 'seal');
   return (
-    <g>
+    <g data-part="seal">
       <path d={`${d}Z`} fill={c.C.base} stroke={ink} strokeWidth={3} />
       <circle cx={x} cy={y} r={r - 18} fill="none" stroke={ink} strokeWidth={3} />
       <circle cx={x} cy={y} r={r - 26} fill="none" stroke={c.C.dim} strokeWidth={1.5} />
@@ -707,21 +711,24 @@ const Exit: React.FC<{c: DrawCtx; x: number; y: number; id: string; t: string; o
     <g opacity={o} data-accent={c.accent === id ? '1' : undefined}>
       <path d={wire} fill="none" stroke={alpha(c.C.cream, 0.35)} strokeWidth={3} strokeDasharray="2 9" strokeLinecap="round" />
       {fl > 0 ? <circle cx={x} cy={y} r={46} fill={alpha(c.C.accent, 0.55 * fl)} filter="url(#mp-glow)" /> : null}
-      <rect x={x - 22} y={y - 34} width={44} height={68} rx={3} fill={alpha(c.C.base, 0.85)} stroke={fl > 0.2 ? c.C.accent : ink} strokeWidth={4} />
-      <circle cx={x + 10} cy={y + 2} r={3.5} fill={ink} />
-      {lock > 0.01 ? (
-        <g opacity={lock} transform={`translate(${x} ${y + 4}) scale(${0.6 + 0.4 * lock})`}>
-          <path d="M-9 -6 L-9 -14 A9 9 0 0 1 9 -14 L9 -6" fill="none" stroke={c.C.cream} strokeWidth={3.5} />
-          <rect x={-13} y={-7} width={26} height={21} rx={3} fill={c.C.cream} />
-        </g>
-      ) : null}
+      <g data-part={id}>
+        <rect x={x - 22} y={y - 34} width={44} height={68} rx={3} fill={alpha(c.C.base, 0.85)} stroke={fl > 0.2 ? c.C.accent : ink} strokeWidth={4} />
+        <circle cx={x + 10} cy={y + 2} r={3.5} fill={ink} />
+        {lock > 0.01 ? (
+          <g opacity={lock} transform={`translate(${x} ${y + 4}) scale(${0.6 + 0.4 * lock})`}>
+            <path d="M-9 -6 L-9 -14 A9 9 0 0 1 9 -14 L9 -6" fill="none" stroke={c.C.cream} strokeWidth={3.5} />
+            <rect x={-13} y={-7} width={26} height={21} rx={3} fill={c.C.cream} />
+          </g>
+        ) : null}
+      </g>
       {thread > 0.01 ? (
         <g data-accent={tA ? '1' : undefined}>
           {/* the tripwire: a thread stretched across the doorway, posts either side */}
           <path d={`M${x - 40} ${y + 10} L${x - 40 + 80 * thread} ${y + 10}`} stroke={tA ? c.C.accent : c.C.cream} strokeWidth={5} strokeLinecap="round" />
           <circle cx={x - 40} cy={y + 10} r={5} fill={tA ? c.C.accent : c.C.cream} />
           <circle cx={x + 40} cy={y + 10} r={5} fill={tA ? c.C.accent : c.C.cream} opacity={thread} />
-          <Lbl c={c} x={x + 52} y={y + 18} t={c.L('thread')} size={24} anchor="start" col={tA ? c.C.accent : c.C.cream} o={thread} />
+          {/* x + 62: clear of the post's dot (x + 40) by 0.6 em */}
+          <Lbl c={c} x={x + 62} y={y + 18} t={c.L('thread')} size={24} anchor="start" col={tA ? c.C.accent : c.C.cream} o={thread} />
         </g>
       ) : null}
       <Lbl c={c} x={x} y={y - 50} t={t} size={25} col={fl > 0.2 ? c.C.accent : ink} />
@@ -736,10 +743,12 @@ const Valve: React.FC<{c: DrawCtx; o: number; grey: number}> = ({c, o, grey}) =>
   const stamp = clamp01(o * 1.6 - 0.4);
   return (
     <g opacity={Math.min(1, o * 2)} data-accent={isA ? '1' : undefined}>
-      <circle cx={x} cy={y} r={30} fill={c.C.base} stroke={ink} strokeWidth={5} />
-      <path d={`M${x - 20} ${y} L${x + 20} ${y} M${x} ${y - 20} L${x} ${y + 20}`} stroke={ink} strokeWidth={4} transform={`rotate(${45 * o} ${x} ${y})`} />
+      <g data-part="valve">
+        <circle cx={x} cy={y} r={30} fill={c.C.base} stroke={ink} strokeWidth={5} />
+        <path d={`M${x - 20} ${y} L${x + 20} ${y} M${x} ${y - 20} L${x} ${y + 20}`} stroke={ink} strokeWidth={4} transform={`rotate(${45 * o} ${x} ${y})`} />
+      </g>
       {/* the stamp: lands with a small overshoot */}
-      <g transform={`translate(${x - 14} ${y - 70}) scale(${stamp < 1 ? 1.6 - 0.6 * stamp : 1}) rotate(-6)`} opacity={stamp}>
+      <g transform={`translate(${x - 24} ${y - 70}) scale(${stamp < 1 ? 1.6 - 0.6 * stamp : 1}) rotate(-6)`} opacity={stamp} data-callout="valve">
         <rect x={-62} y={-24} width={124} height={46} rx={4} fill="none" stroke={ink} strokeWidth={4} />
         <text x={0} y={11} textAnchor="middle" fontFamily={c.C.display} fontSize={30} letterSpacing="0.08em" fill={ink}>
           {c.L('valve').toUpperCase()}
@@ -753,7 +762,7 @@ const Ledger: React.FC<{c: DrawCtx}> = ({c}) => {
   const {x, y, w, h} = G.ledger;
   const ink = inkOf(c, 'ledger');
   return (
-    <g>
+    <g data-part="ledger">
       <rect x={x} y={y} width={w} height={h} rx={5} fill={c.C.base} stroke={ink} strokeWidth={4} />
       <path d={`M${x + w / 2} ${y + 4} L${x + w / 2} ${y + h - 4}`} stroke={ink} strokeWidth={3} />
       {[0, 1, 2, 3, 4].map((i) => (

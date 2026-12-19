@@ -31,25 +31,27 @@ PIPE_BOXES: dict[str, Box] = {
     "seal": (1532, 296, 1748, 560),
     "outlet": (1076, 300, 1572, 532),
     # the exits: a door each, its tracked-caps word above it (BANKRUPTCY is ~250 units wide)
-    "exit:0": (480, 120, 740, 252),
-    "exit:1": (660, 120, 920, 252),
-    "exit:2": (990, 120, 1250, 262),
-    "exit:3": (1190, 120, 1450, 252),
+    # (MoneyPipe G.exits x 530/750/1130/1455: the words 1.5 em apart; DEFAULT, exit:2's tripwire word, runs right)
+    "exit:0": (440, 120, 620, 252),
+    "exit:1": (630, 120, 870, 252),
+    "exit:2": (1020, 120, 1410, 262),
+    "exit:3": (1330, 120, 1580, 252),
     # small parts that read as words: the coins and the pipe labels
-    "coin2": (770, 290, 830, 350),
+    "coin2": (782, 290, 842, 350),
     "coin1": (1120, 370, 1180, 430),
     "cash_label": (1236, 290, 1344, 322),
     "outlet_label": (1096, 500, 1264, 534),
     "box": (798, 598, 1124, 842),
-    "valve": (634, 284, 822, 450),
+    "valve": (614, 284, 822, 450),   # the DAILY stamp sits left of the valve, clear of the 2¢ coin
     "ledger": (1296, 648, 1484, 842),
-    "ownership": (1076, 400, 1812, 664),
+    "ownership": (1076, 400, 1784, 664),   # the return wire runs at x 1772 (was 1800: in the margin)
     "door": (1528, 680, 1752, 832),
     "dial": (1228, 400, 1572, 624),
     "gauge": (801, 318, 1119, 452),   # the gauge box widened for its 24px label
 }
 EXITS = ("exit:0", "exit:1", "exit:2", "exit:3")
-# connectors: pipes and wires run between nodes; a frame may cut them (a cut line reads as "continues"), never a node
+# connectors: pipes and wires run between nodes; a frame may cut them (a cut line reads as "continues"), never a node.
+# A connector that stays in frame must not end in the margin outside title safe (a line run along the frame's edge)
 CROP_OK = {"outlet", "ownership"}
 # which elements each state puts on screen (cumulative), as the state table in MoneyPipe.tsx draws them
 PIPE_STATE_ADDS = {
@@ -149,9 +151,20 @@ def clash(cam: tuple[float, float, float], elements: list[str]) -> list[str]:
         s = pushed(r)
         if _outside(r, frame) and _outside(s, frame):
             continue
+        if e in CROP_OK:
+            # with and without the push (a pipe beat may hold still): a line cut by the frame either way, or inside
+            if in_margin(r) or in_margin(s):
+                out.append(e)
+            continue
         if not _inside(s, clear) or any(_hits(s, c) for c in CHROME):
             out.append(e)
     return out
+
+
+def in_margin(s: Box) -> bool:
+    """A connector's side edge inside the frame but outside title safe: the line runs along the frame's edge (cut
+    by the frame, it reads as "continues", which is fine)."""
+    return SAFE[2] < s[2] <= 1920.0 or 0.0 <= s[0] < SAFE[0]
 
 
 def union(ids) -> Box:
@@ -172,7 +185,7 @@ def fit(targets: tuple[str, ...], on_screen: tuple[str, ...], zmax: float = ZOOM
     scx, scy = (SAFE[0] + SAFE[2]) / 2, (SAFE[1] + SAFE[3]) / 2
     z_hi = min(zmax, sw / (tb[2] - tb[0]), sh / (tb[3] - tb[1]))
     z = max(ZOOM[0], z_hi)
-    others = [e for e in on_screen if e in PIPE_BOXES and e not in CROP_OK]
+    others = [e for e in on_screen if e in PIPE_BOXES]
     best = None
     while z >= ZOOM[0] - 1e-9:
         # centre the targets in the safe area, then try small shifts that push a cut neighbour wholly out or in
@@ -235,7 +248,7 @@ def _keep_accent(cam: tuple[float, float, float], acc: str | None, core: tuple[s
     if acc is None or acc not in vis or accent_safe(cam, acc):
         return cam
     targets = tuple(dict.fromkeys(core + (acc,)))
-    others = [e for e in vis if e not in CROP_OK]
+    others = [e for e in vis if e in PIPE_BOXES]
     for w in ((wide, False) if wide else (False,)):
         z = ZOOM[1]
         while z >= ZOOM[0] - 1e-9:

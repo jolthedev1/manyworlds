@@ -22,6 +22,14 @@ Checks (one Finding per beat x check x text; `data["send_back_to"]` names the ow
   CAPTION_BIG_PX) whose inked rows meet a live caption's pill, or that the caption is painted over. Was: the
   Spotlight's "$40M" rose from 120px low through its first frames with the caption pill over the "4" and "0"
   (salad_back u061 +1..+8), and only settled frames were judged;
+- `label_run` (major): two separate labels on one baseline (|dy| < LABEL_RUN_DY em) with a gap under LABEL_RUN_GAP em
+  read as one phrase: the Money Pipe's gate labels read "DEVALUE MOVE MONEY" and "SHUT DOWN BANKRUPTCY". Two runs of
+  one label are one label: one slot, or one line set (the probe's `grp`: an HTML block's word or glyph spans, an SVG
+  <text>'s tspans, a [data-label] row such as a calendar's weekday heads); a lone mark (a hanging quote) is not a label;
+- `covered_part` (major): a labelled part or token ([data-part]) that a callout or card ([data-callout], painted after
+  it) covers partly: more than COVER_MIN and less than all of its box ("2¢" cut by the "$7.8B" callout, the DAILY tag
+  on the coin). Wholly covered is hidden, which is clean; a callout of the part itself (data-callout = the part's id)
+  is the part's own;
 - `text_truncated` (major) / `text_overflow` (minor): ellipsized text whose full string is in the beat's props, a
   short title or label ending in an ellipsis ("Floor of the New York Stock…"), or an HTML box whose text overflows
   its hidden-overflow box.
@@ -44,7 +52,10 @@ SAFE_X, SAFE_Y = 36, 20      # px at 1080p: brand chrome sits at 40+ px; nothing
 VEIL_AREA = 0.25             # an occluder this big (share of frame) is a veil, a vignette or a backdrop, not a mark
 PLATE_AREA = 0.25            # a plate is smaller than this; a card filling the frame is the ground
 MIN_OPACITY = 0.3            # text fading in or out is not judged
-OWNER = {"text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
+LABEL_RUN_GAP = 1.0          # em: two labels on one baseline closer than this read as one phrase
+LABEL_RUN_DY = 0.4           # em: baselines this close are one line
+COVER_MIN = 0.10             # share of a part's box a callout may cover before the part reads as cut
+OWNER = {"label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
          "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots"}
 MAP_MIN_SPREAD = 0.15        # a map's marked places span at least this share of the frame (or a lens parts them)
@@ -174,6 +185,9 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
         out.append(Finding(check, t, f'{where}: "{text[:40]}" {detail}', fix, sev, bid,
                            {"text": text[:80], "frame": frame, "send_back_to": OWNER[check], **data}))
 
+    if settled:
+        out += label_run_findings(beat, geo, frame, fps=fps)
+        out += covered_part_findings(beat, geo, frame, fps=fps)
     out += caption_findings(beat, geo, frame, fps=fps, height=height)
     out += paper_findings(beat, geo, frame, fps=fps, height=height)
     out += map_findings(beat, geo, frame, fps=fps, width=width, height=height, settled=settled)
@@ -269,6 +283,67 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
             elif o["kind"] == "text" and _norm(o.get("text") or "") != _norm(text) and b.get("strong"):
                 add("text_overlap", "major", text, f'is drawn over "{(o.get("text") or "")[:30]}" ({b["chars"][:12]})',
                     "move the labels apart (or drop one): two texts must never overlap", by=o["name"], glyphs=b["chars"])
+    return out
+
+
+def _slot(x: dict) -> str | None:
+    """The data-slot a text belongs to ('text@dial#...' -> 'dial'): runs of one slot are one label."""
+    m = re.match(r"[^@#]*@([^#]+)", x.get("name") or "")
+    return m.group(1) if m else None
+
+
+def label_run_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[Finding]:
+    """`label_run`: two separate graphic labels on one baseline with less than LABEL_RUN_GAP em between them, which a
+    viewer reads as one phrase ("DEVALUE MOVE MONEY"). Settled frames only (an entrance may pass a neighbour)."""
+    bid = beat["id"]
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    t = round(frame / fps, 2)
+    xs = [x for x in geo.get("texts") or [] if x["role"] == "graphic" and x.get("opacity", 1) >= MIN_OPACITY
+          and not x.get("marquee") and not x.get("hidden") and (x.get("text") or "").strip()]
+    # one copy of a word drawn twice in place (a layer under a mask, a shadow) is one text
+    xs = list({(x["text"], tuple(round(v) for v in x["box"])): x for x in xs}.values())
+    xs.sort(key=lambda x: x["box"][0])
+    out = []
+    for i, a in enumerate(xs):
+        for b in xs[i + 1:]:
+            em = max(1.0, min(a.get("px") or 0, b.get("px") or 0) or min(a["box"][3] - a["box"][1], b["box"][3] - b["box"][1]))
+            gap = b["box"][0] - a["box"][2]
+            if gap >= LABEL_RUN_GAP * em:
+                continue
+            if gap < 0 or abs(a["box"][3] - b["box"][3]) >= LABEL_RUN_DY * em:
+                continue
+            if _slot(a) and _slot(a) == _slot(b):
+                continue
+            # one label: the words of one line set (a paragraph, a row of digits, a [data-label] group)
+            if a.get("grp") is not None and a.get("grp") == b.get("grp"):
+                continue
+            # a lone mark (a hanging quote, a comma) reads with the word beside it
+            if not any(ch.isalnum() for ch in a["text"]) or not any(ch.isalnum() for ch in b["text"]):
+                continue
+            out.append(Finding("label_run", t, f'{bid} ({comp}): "{a["text"][:30]}" and "{b["text"][:30]}" sit on one '
+                               f"line {gap:.0f}px apart ({gap / em:.2f} em): they read as one phrase",
+                               "give neighbouring labels a clear gap of at least 1.5 em, or stagger, wrap or drop one",
+                               "major", bid, {"text": f'{a["text"][:40]} | {b["text"][:40]}', "frame": frame,
+                                              "send_back_to": OWNER["label_run"], "gap_em": round(gap / em, 2)}))
+    return out
+
+
+def covered_part_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[Finding]:
+    """`covered_part`: a labelled part or token partly covered by a callout or card painted over it (COVER_MIN ..
+    under 1 of its box). Settled frames only."""
+    bid = beat["id"]
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    t = round(frame / fps, 2)
+    out = []
+    for p in geo.get("parts") or []:
+        c = p.get("covered")
+        if not c or not (COVER_MIN < c["cov"] < 0.999):
+            continue
+        out.append(Finding("covered_part", t, f'{bid} ({comp}): the part "{p["part"]}" is {c["cov"] * 100:.0f}% covered '
+                           f'by the callout "{c["by"]}": it reads as cut',
+                           "move the callout off the part, or hide the part cleanly while the callout is up",
+                           "major", bid, {"text": p["part"], "by": c["by"], "frame": frame,
+                                          "send_back_to": OWNER["covered_part"], "cover": c["cov"]}))
     return out
 
 
