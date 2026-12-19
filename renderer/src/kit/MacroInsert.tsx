@@ -575,6 +575,9 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
  *  sat at the slip's right with its left half bare paper (ep02 u039), as the unlabelled ledger amount did before it
  *  was centred (LEDGER_CENTRE). `width`: the amount's printed width. Exported for the test. */
 export const RECEIPT_W = 1560;
+/** The receipt amount's ink on the cut frame, before it prints (faded thermal ink): the whole figure reads from
+ *  frame 0 and fades out under the print as it lands. Exported for the test. */
+export const RECEIPT_LATENT = 0.3;
 export const receiptAmount = (label: string, width: number): {left: number; right: number} =>
   label.trim() ? {left: RECEIPT_W - 140 - width, right: RECEIPT_W - 140} : {left: (RECEIPT_W - width) / 2, right: (RECEIPT_W + width) / 2};
 
@@ -608,6 +611,10 @@ const ReceiptInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldOb
             <div style={{position: 'absolute', left: 120 * u, top: 290 * u, fontFamily: st.label, fontWeight: 700, fontSize: 52 * u, letterSpacing: '0.14em', color: alpha(w.ink, 0.82), opacity: printed}}>
               {label}
             </div>
+            {/* the whole amount is on the slip from the cut, faint, and the print darkens it top-down. Was: only the
+                printed top of the glyphs, so the cut frame showed three dashes for "93¢" (ep02 u039) */}
+            <div style={{position: 'absolute', left: at.left * u, top: 410 * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1,
+              color: alpha(w.ink, RECEIPT_LATENT * (1 - printed)), whiteSpace: 'nowrap'}}>{text}</div>
             <div style={{position: 'absolute', left: at.left * u, top: 410 * u, fontFamily: st.display, fontSize: fsz * u, lineHeight: 1, color: w.ink, whiteSpace: 'nowrap',
               clipPath: `inset(0 0 ${(1 - printed) * 100}% 0)`}}>{text}</div>
             <svg width={1560 * u} height={1300 * u} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>

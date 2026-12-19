@@ -5,6 +5,7 @@ lean is its data (salad u113: the reference square is the big one) and is declar
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -124,3 +125,70 @@ def test_scale_chart_lean_is_declared():
     src = (KIT / "stage" / "NumberMoves.tsx").read_text()
     assert '<div data-balance="scale" style={{display: \'none\'}} />' in src
     assert "scale" in BALANCE_INTENTS
+
+
+# ----------------------------------------------------------------------------------- 4. ink on screen
+
+INK = json.loads((ROOT / "tests" / "fixtures" / "onscreen_ink_r11.json").read_text())
+BROWSER = os.environ.get("REMOTION_BROWSER",
+                         "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell")
+needs_chrome = pytest.mark.skipif(not shutil.which("node") or not Path(BROWSER).exists()
+                                  or not (ROOT / "renderer/node_modules").exists(),
+                                  reason="needs node, the renderer's node_modules and a headless Chrome")
+
+
+def spine_beat(bid):
+    return {"id": bid, "kind": "graphic", "start_frame": 0, "duration_frames": 200,
+            "graphic": {"component": "spine_diagram", "props": {}}}
+
+
+def test_u062_cut_in_weighs_only_the_ink_on_screen():
+    """ep02 u062 (the S6 prime cut-in): the scale's beam, one path whose box ran 140px above the frame, was weighed as
+    a filled slab over the top rows (28% top-heavy, flagged); weighed where its paint is, on screen, and as a line, the
+    picture passes. The r10 latch cut-in framed high (u074) stays flagged."""
+    old, new = INK["u062_r10_probe"], INK["u062_onscreen"]
+    assert [f.check for f in balance_findings(spine_beat("u062"), old, 100, fps=30)] == ["lopsided"]
+    assert balance_findings(spine_beat("u062"), new, 100, fps=30) == []
+    assert balance_stats(old["balance"], *balance_box(old, 1920, 1080))["dy"] < -0.25
+    assert abs(balance_stats(new["balance"], *balance_box(new, 1920, 1080))["dy"]) < 0.15
+    assert [f.check for f in balance_findings(spine_beat("u074"), INK["u074_r10plan_onscreen"], 100, fps=30)] == ["lopsided"]
+
+
+SHAPES = """<html><body style="margin:0;width:1920px;height:1080px;background:#123;overflow:hidden">
+<svg width="1920" height="1080" style="position:absolute;left:0;top:0">
+  <rect id="box" x="100" y="100" width="400" height="400" fill="#fff"/>
+  <path id="tri" d="M 1000 100 L 1400 100 L 1000 500 Z" fill="#fff"/>
+  <path id="beam" d="M 0 -900 L 1900 300" fill="none" stroke="#fff" stroke-width="4"/>
+  <path id="bar" d="M 200 800 L 1000 800" fill="none" stroke="#fff" stroke-width="40"/>
+</svg>
+<div id="rule" style="position:absolute;left:600px;top:700px;width:1000px;height:4px;background:#fff"></div>
+</body></html>"""
+
+
+@needs_chrome
+def test_probe_weighs_shapes_where_their_paint_is(tmp_path):
+    page = tmp_path / "page.html"
+    page.write_text(SHAPES)
+    out = subprocess.run(["node", "scripts/probe_html.mjs", str(page)], cwd=ROOT / "renderer", capture_output=True,
+                         text=True, timeout=180, check=True).stdout
+    heavy = {h["name"].split("#")[-1]: h["w"] for h in json.loads(out)["balance"]["heavy"]}
+    # a filled shape by its fill, not its box: the triangle is half its box
+    assert heavy["tri"] == pytest.approx(heavy["box"] / 2, rel=0.12)
+    # a thin stroke by its length on screen, as a line (half weight): the beam is 2250px long, 1/2.25 of it in frame
+    on = 2250 * (300 / 1200)
+    assert heavy["beam"] == pytest.approx(on * 4 * 0.5, rel=0.2)
+    # a thick stroke (a bar) weighs all of its ink; a 4px HTML rule weighs half
+    assert heavy["bar"] == pytest.approx(800 * 40, rel=0.05)
+    assert heavy["rule"] == pytest.approx(1000 * 4 * 0.5, rel=0.05)
+
+
+# ----------------------------------------------------------------------------------- 5. the motion pass
+
+@needs_node
+def test_receipt_amount_reads_whole_on_the_cut(tmp_path):
+    """ep02 u039: the receipt printed its amount top-down from the cut, so the cut frame showed three dashes for
+    '93¢'. The whole amount is on the slip from frame 0 in faded ink; the print darkens it."""
+    r = _run(tmp_path, "MacroInsert.tsx", "{latent: M.RECEIPT_LATENT}")
+    assert 0.2 <= r["latent"] <= 0.5
+    src = (KIT / "MacroInsert.tsx").read_text()
+    assert "color: alpha(w.ink, RECEIPT_LATENT * (1 - printed))" in src
