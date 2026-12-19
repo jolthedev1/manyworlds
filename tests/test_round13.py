@@ -115,8 +115,10 @@ def test_pipe_valuables_sit_on_a_plate_and_copies_name_their_airline(tmp_path):
     found = geometry_findings(plan, geo)
     assert not [f for f in found if f.check in ("text_crossed", "text_overlap")], [f.detail for f in found]
     words = [t["text"] for t in geo["frames"][str(frames[1])]["texts"]]
-    assert words.count("UNITED") == 2 and words.count("MILEAGEPLUS") == 1
-    assert "SKYMILES" in words and "AADVANTAGE" in words and words.count("DELTA") == 2
+    # each copy is headed by its airline (once: the seal's own name goes with the copies) over its own program
+    assert words.count("UNITED") == 1 and words.count("MILEAGEPLUS") == 1
+    assert "SKYMILES" in words and "AADVANTAGE" in words and words.count("DELTA") == 1
+    assert not [f for f in found if f.check == "text_repeat"], [f.detail for f in found]
     # u047: with the exits' row up, the plane goes unnamed (FLIGHTS ran into "MOVE MONEY ... SHUT DOWN")
     assert not [f for f in found if f.check == "label_run"], [f.detail for f in found]
     assert "FLIGHTS" not in [t["text"] for t in geo["frames"][str(frames[3])]["texts"] if t.get("opacity", 1) > 0.3]

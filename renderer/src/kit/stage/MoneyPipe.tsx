@@ -549,7 +549,9 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       {/* ---- the airline: an engraved seal */}
       <g opacity={node(0.5)} data-accent={c.accent === 'seal' ? '1' : undefined}>
         <Seal c={c} />
-        <Lbl c={c} x={G.seal.x} y={G.seal.y + G.seal.r + 46} t={c.L('airline')} size={30} col={c.accent === 'seal' ? C.accent : C.cream} />
+        {/* S7 heads each copy with its airline: the seal's own 10px name under it said it twice (ep01 u082) */}
+        <Lbl c={c} x={G.seal.x} y={G.seal.y + G.seal.r + 46} t={c.L('airline')} size={30} col={c.accent === 'seal' ? C.accent : C.cream}
+          o={1 - sh.copies} />
       </g>
       <Lbl c={c} x={1290} y={302} t={c.L('cash')} size={24} o={node(0.6)} />
       <Lbl c={c} x={tank.x + tank.w + 26} y={520} anchor="start" t={c.L('outlet')} size={24} o={node(0.65)} col={c.accent === 'outlet' ? C.accent : C.dim} />
