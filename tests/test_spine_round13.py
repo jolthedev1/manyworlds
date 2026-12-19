@@ -89,8 +89,9 @@ def test_stale_reports_every_hard_rule_a_saved_spec_breaks():
 def test_a_drop_never_falls_from_above_the_frame():
     tsx = (ROOT / "renderer/src/kit/stage/SpineDiagram.tsx").read_text()
     assert f"const DROP_PX = {L.DROP_PX:g};" in tsx and f"const DROP_EDGE = {L.DROP_EDGE:g};" in tsx
-    assert "Math.min(DROP_PX, c.headroom(e.id, p.y - glyphH(e.glyph) * s))" in tsx
-    assert "headroom: (id, y) =>" in tsx
+    # round 14: the headroom also knows where the part lies across, to pass under the chapter tag
+    assert "Math.min(DROP_PX, c.headroom(e.id, p.x + gb[0] * s, p.x + gb[2] * s, p.y - glyphH(e.glyph) * s))" in tsx
+    assert "headroom: (id, x0, x1, y) =>" in tsx
 
 
 def test_a_cut_in_is_judged_inside_the_kits_lean():

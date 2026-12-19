@@ -1370,6 +1370,7 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
         if found is not None:
             _, f, (gone, hushed) = found
             gone = gone | spot_orphans(spec, placed, gone, kept)
+            gone |= {i for i, _ in flows_from_off(placed, f, gone)}  # a line from nowhere fades with its source
             hushed = hushed - gone
             if len(gone) > SPOT_OUT_MAX * n_rest or cutin_lean(spec, state, ids, grow, f, gone)[0]:
                 found = None  # as drawn (its orphans gone too), it fades most of the drawing or leans: the wide view
@@ -1651,7 +1652,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided | adrift | dim_dominates | empty_plate
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided | adrift | dim_dominates | empty_plate | line_from_off | entry_path
     state: str
     a: str = ""
     b: str = ""
@@ -1734,7 +1735,7 @@ def layout_issues(spec) -> list[Issue]:
                     ci = composition_issue(s.name, composition(placed, f), z)
                     if ci is not None:
                         errs.append(ci)
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec) + lopsided_issues(spec) + adrift_issues(spec) + dim_dominates_issues(spec) + empty_plate_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec) + lopsided_issues(spec) + adrift_issues(spec) + dim_dominates_issues(spec) + empty_plate_issues(spec) + line_from_off_issues(spec) + entry_path_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -2001,6 +2002,7 @@ GRAZE_PX = 64          # a close-up that crops a part by less than this (and sho
 # the chapter tag's keep-out: the kit sets it at 22 px; the longest (salad "04 EIGHT THOUSAND AND FORTY-THREE") reaches
 # about x 634, y 70, so the box covers that with a little air (down to DRAW's top, so a full-height drawing still fits)
 BANDS = {"caption": (210.0, 902.0, 1710.0, 1080.0), "tag": (0.0, 0.0, 660.0, 82.0)}
+BRAND = (1640.0, 1016.0, 1920.0, 1080.0)  # the channel bug, bottom right (Stage.tsx StageBug)
 
 
 def _band_of(b: Box) -> str | None:
@@ -3010,8 +3012,184 @@ def lopsided_issues(spec) -> list["Issue"]:
     return errs
 
 
+STAMP_FROM = 1.8   # a stamp slams in from this size (SpineDiagram.tsx STAMP_FROM), or less (stamp_from)
+SAFE_PX = 8.0      # ... staying this far inside the frame
+ENTRY_STEP_S = 2 / 30  # entrances are checked every 2 frames
+
+
+def stamp_from(b: Box) -> float:
+    """The size a stamp (screen box `b` at rest) slams in from: STAMP_FROM, or the largest that keeps it SAFE_PX in the
+    frame and off the chapter tag and the brand mark (SpineDiagram.tsx stampFrom)."""
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    hw, hh = max((b[2] - b[0]) / 2, 1.0), max((b[3] - b[1]) / 2, 1.0)
+    m = min(STAMP_FROM, (cx - SAFE_PX) / hw, (1920 - SAFE_PX - cx) / hw, (cy - SAFE_PX) / hh, (1080 - SAFE_PX - cy) / hh)
+    for z in (BANDS["tag"], BRAND):
+        lim = max((cx - z[2]) / hw if z[2] <= cx - hw else 0.0, (z[0] - cx) / hw if z[0] >= cx + hw else 0.0,
+                  (cy - z[3]) / hh if z[3] <= cy - hh else 0.0, (z[1] - cy) / hh if z[1] >= cy + hh else 0.0)
+        if lim > 0:
+            m = min(m, lim)
+    return max(1.0, m)
+
+
+def drop_fall(b: Box, k: float) -> float:
+    """How far (screen px) a dropped part (screen box `b` at rest; `k` local px -> screen px) falls from: DROP_PX, or
+    its headroom: DROP_EDGE inside the frame's top, below the chapter tag where it passes under it (TSX headroom)."""
+    edge = BANDS["tag"][3] + DROP_EDGE if b[0] < BANDS["tag"][2] else DROP_EDGE
+    return max(0.0, min(DROP_PX * k, b[1] - edge))
+
+
+def _ease_out(u: float) -> float:
+    return 1 - (1 - u) ** 3
+
+
+def entry_path_issues(spec) -> list["Issue"]:
+    """`entry_path`: an entering part's path, as SpineDiagram.tsx draws it every ENTRY_STEP_S (a drop falling, a stamp
+    slamming in from stamp_from, a part growing in, a group sliding in on its x/y), crosses the chapter tag or the
+    brand mark, or (when it is lit or carries words) leaves the frame, while it is visible (ep02 u019: the $250K
+    brick fell through the chapter tag). Measured on the state's resting camera."""
+    from .diagram import resolve
+    spec = _compiled(spec)
+    names = spec.state_names()
+    errs, seen = [], set()
+    for k, st in enumerate(spec.states):
+        _, f = camera_of(spec, st)
+        tl = timeline(spec, st.name)
+        before = resolve_show(spec, names[k - 1]) if k else {}
+        after = resolve(spec, st.name)
+        rest = layout(spec, st.name)
+        lit = state_lit(spec, st.name)
+        enter = [i for i, (at, dur) in tl.items() if not before.get(i) and float(after[i]["show"]) > 0.5 and i in rest]
+        cache: dict[float, dict[str, Placed]] = {}
+        for eid in enter:
+            e = spec.element(eid)
+            if e.kind not in ("token", "stamp", "label", "counter", "container", "gauge"):
+                continue
+            at, dur = tl[eid]
+            dur = max(dur, 1e-3)
+            r = rest[eid]
+            rb = _union([to_screen(b, f) for b in r.shapes + [w.box for w in r.words]])
+            if rb is None:
+                continue
+            fall = drop_fall(_union([to_screen(b, f) for b in r.shapes]) or rb, r.gscale * f[2]) if e.drop else 0.0
+            grow0 = stamp_from(_union([to_screen(b, f) for b in r.shapes]) or rb) if e.kind == "stamp" else 1.0
+            n = max(1, int(dur / ENTRY_STEP_S))
+            for q in range(n + 1):
+                u = q / n
+                show = u * u if e.drop else _ease_out(u)
+                opacity = min(1.0, show * (4 if e.drop else 3 if e.kind == "stamp" else 1.6))
+                if opacity < 0.15:
+                    continue
+                t = round(at + u * dur, 3)
+                if t not in cache:
+                    cache[t] = layout(spec, st.name, vals=moment_table(spec, st.name, t))
+                p = cache[t].get(eid) or r  # not yet laid out (half shown): it enters at its place
+                b = _union([to_screen(x, f) for x in p.shapes + [w.box for w in p.words]])
+                if b is None:
+                    continue
+                if e.drop:
+                    b = (b[0], b[1] - fall * (1 - show), b[2], b[3] - fall * (1 - show))
+                elif e.kind == "stamp":
+                    g = grow0 + (1 - grow0) * _ease_out(show)
+                    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+                    b = (cx + (b[0] - cx) * g, cy + (b[1] - cy) * g, cx + (b[2] - cx) * g, cy + (b[3] - cy) * g)
+                why = None
+                for zn, z in (("the chapter tag", BANDS["tag"]), ("the brand mark", BRAND)):
+                    if _gap_box(b, z) < 0 and not _gap_box(rb, z) < 0:
+                        why = f"crosses {zn}"
+                if why is None and (eid in lit or p.words) and _cut(b) and not _cut(rb):
+                    why = "leaves the frame"
+                if why and (eid, st.name) not in seen:
+                    seen.add((eid, st.name))
+                    kind = "drop" if e.drop else "stamp" if e.kind == "stamp" else "entrance"
+                    errs.append(Issue("entry_path", st.name, eid, zoom=f[2], msg=(
+                        f"{st.name} {eid}: its {kind} {why} {t - at:.2f}s into its entrance; bring it in from "
+                        f"nearer its place, or place it clear")))
+    return errs
+
+
+OFF_SHARE = 0.4      # a flow whose source is not on screen may show at most this share of its length
+END_NEAR_PX = 64.0   # a flow's end is drawn when a part on screen lies this close to it
+
+
+def _end_drawn(placed: dict[str, Placed], fid: str, pt, f, gone) -> bool:
+    """A flow's end is seen: on screen, and not at a part the camera fades (what it came from is gone with it)."""
+    x, y = to_screen((pt[0], pt[1], pt[0], pt[1]), f)[:2]
+    if not (0 <= x <= 1920 and 0 <= y <= 1080):
+        return False
+
+    def near(q: Placed) -> bool:
+        for b in q.shapes + [w.box for w in q.words if w.role != "tag"]:
+            sb = to_screen(b, f)
+            if sb[0] - END_NEAR_PX <= x <= sb[2] + END_NEAR_PX and sb[1] - END_NEAR_PX <= y <= sb[3] + END_NEAR_PX:
+                return True
+        return False
+    at = [q for q in placed.values() if q.id != fid and not q.faint and q.kind not in ("flow", "arrow", "group") and near(q)]
+    return not at or any(q.id not in gone for q in at)
+
+
+def flows_from_off(placed: dict[str, Placed], f: list[float], gone=()) -> list[tuple[str, float]]:
+    """Flows on camera `f` that come from nowhere: both ends off the frame (or at faded parts) with some of the line
+    on screen, or the source so with over OFF_SHARE of their length on screen (salad S6: the rescue fund's pipe, its
+    doc above the frame, a dashed scratch down to CUSTOMERS). [(id, on-screen share)]."""
+    out = []
+    for p in placed.values():
+        if p.kind not in ("flow", "arrow") or p.id in gone or p.faint or not p.lines:
+            continue
+        pts = max(p.lines, key=lambda ln: len(ln[0]))[0]
+        if len(pts) < 2:
+            continue
+        segs = list(zip(pts, pts[1:], strict=False))
+        total = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in segs) or 1.0
+        on = 0.0
+        for a, b in segs:
+            n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) // 20))
+            for k in range(n):
+                x, y = a[0] + (b[0] - a[0]) * (k + 0.5) / n, a[1] + (b[1] - a[1]) * (k + 0.5) / n
+                sx, sy = to_screen((x, y, x, y), f)[:2]
+                if 0 <= sx <= 1920 and 0 <= sy <= 1080:
+                    on += math.hypot(b[0] - a[0], b[1] - a[1]) / n
+        share = on / total
+        if share <= 0.02:
+            continue
+        src, dst = _end_drawn(placed, p.id, pts[0], f, gone), _end_drawn(placed, p.id, pts[-1], f, gone)
+        if (not src and not dst) or (not src and share > OFF_SHARE):
+            out.append((p.id, share))
+    return out
+
+
+def line_from_off_issues(spec) -> list["Issue"]:
+    """`line_from_off`: on each resting camera and each spotlight focus, a flow that comes from nowhere (flows_from_off).
+    A cut-in fades such a flow (spot_foci); on a resting camera, frame its source or route it shorter."""
+    errs, seen = [], set()
+    names = {x.name.lower(): x.name for x in spec.states}
+    for st in spec.states:
+        _, f = camera_of(spec, st)
+        for fid, share in flows_from_off(layout(spec, st.name), f):
+            if (fid, st.name) not in seen:
+                seen.add((fid, st.name))
+                errs.append(Issue("line_from_off", st.name, fid, zoom=f[2], msg=(
+                    f"{st.name} {fid}: the line comes from nowhere on the resting camera ({share:.0%} of it on screen, "
+                    f"nothing drawn where it starts); frame its source, or route it shorter")))
+    for name, f in (spec.foci or {}).items():
+        key, gone, _ = spot_parse(name)
+        state = names.get(key.rsplit("_", 1)[-1]) if key.startswith("spot") else None
+        if state is None or not isinstance(f, list):
+            continue
+        ids = tuple(key.split("_", 1)[1].rsplit("_", 1)[0].split("+"))
+        placed = grown_layout(spec, layout(spec, state, spot=ids if key.startswith("spot_") else ()), ids, spot_grow(name))
+        for fid, share in flows_from_off(placed, f, set(gone)):
+            if (fid, name) not in seen:
+                seen.add((fid, name))
+                errs.append(Issue("line_from_off", state, fid, name, zoom=f[2], msg=(
+                    f"{state} {fid}: the line comes from nowhere on the spotlight '{key}' ({share:.0%} of it on screen, "
+                    f"its source cropped or faded); fade it on the cut-in (recompute the spotlight foci)")))
+    return errs
+
+
 HOLLOW_GLYPHS = ("box", "plate")  # outlined faces drawn empty: their words are what fills them (a banknote has its inner frame)
-EMPTY_LEVEL = 0.02                            # a tank filled less than this holds no ink
+EMPTY_LEVEL = 0.1                             # a tank filled less than this reads as empty (a 0.05 sliver is no ink)
+DRAINED = 0.25                                # ... unless it stood this much higher before: it shows its high-water
+#                                               mark (SpineDiagram.tsx), the drain is the news (salad S5: BAYONNE)
 
 
 def _inked(placed: dict[str, Placed], pid: str, inner: Box) -> bool:
@@ -3030,22 +3208,27 @@ def empty_plate_issues(spec) -> list["Issue"]:
     """`empty_plate`: a hollow face (a box, a plate: HOLLOW_GLYPHS) or a tank drawn with nothing inside
     in a state: no words on its face, no fill, no part within. An empty frame reads as a broken render (salad S6:
     ALLIED, a 300px outlined box named only below it). A slot about to fill is no defect: a later state gives it its
-    words, raises its level or puts a part in it."""
+    words, raises its level or puts a part in it. A tank drained DRAINED below its high-water mark is no empty glass: it
+    shows the mark (salad S5-S6: BAYONNE, 0.8 down to 0.05); a sliver under EMPTY_LEVEL that never stood higher is."""
     from .diagram import resolve
     spec = _compiled(spec)
     names = [x.name for x in spec.states]
-    errs, seen, empty, filled = [], set(), {}, {}
+    errs, seen, empty, filled, peak = [], set(), {}, {}, {}
     for st in spec.states:
         placed = layout(spec, st.name)
         vals = resolve(spec, st.name)
         empty[st.name], filled[st.name] = set(), set()
+        for i, v in vals.items():  # the highest level each tank has held on stage so far
+            if float(v.get("show", 0) or 0) > 0.5:
+                peak[i] = max(peak.get(i, 0.0), float(v.get("level", 0) or 0))
         for p in placed.values():
             e = spec.element(p.id)
             hollow = e.kind == "token" and e.glyph in HOLLOW_GLYPHS
             if not (hollow or e.kind == "container") or p.faint or p.covered or not p.shapes:
                 continue
+            level = float(vals.get(p.id, {}).get("level", 0) or 0)
             if (hollow and any(w.role in ("text", "sub") and w.text.strip() for w in p.words)) or (
-                    e.kind == "container" and float(vals.get(p.id, {}).get("level", 0) or 0) > EMPTY_LEVEL) or \
+                    e.kind == "container" and (level > EMPTY_LEVEL or peak.get(p.id, 0.0) - level >= DRAINED)) or \
                     _inked(placed, p.id, p.shapes[0]):
                 filled[st.name].add(p.id)
             else:

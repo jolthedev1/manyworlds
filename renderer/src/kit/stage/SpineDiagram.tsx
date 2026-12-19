@@ -243,8 +243,14 @@ type Ctx = {
   muted?: boolean;
   /** a spotlight cut-in's lit name: its size factor (1 = as drawn; SPOT_NAME once lit) */
   grow: (id: string) => number;
-  /** how far (world px, in its own frame) a part at local height y may rise and stay DROP_EDGE inside the frame's top */
-  headroom: (id: string, y: number) => number;
+  /** the highest level a tank held in this state or any before it (a drained tank keeps its high-water mark) */
+  peak: (id: string) => number;
+  /** how far (local px) a part whose top spans local x0..x1 at height y may rise: DROP_EDGE inside the frame's top,
+   * and clear of the chapter tag where it passes under it (diagram_layout.drop_fall) */
+  headroom: (id: string, x0: number, x1: number, y: number) => number;
+  /** the largest scale (<= 1.8) a stamp's box (local, about its centre) may grow to and stay in the frame, off the
+   * chapter tag and the brand mark (diagram_layout.stamp_from) */
+  growRoom: (id: string, b: [number, number, number, number]) => number;
   /** the palette before a spotlight dims it (inkOf mixes from it, then shades) */
   C0: Ctx['C'];
   /** a stated value's two ends in this scene (from, to): a gauge's figure snaps between them */
@@ -572,20 +578,41 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   // a lit actor of the last shot stays lit as it opens (fully, when this shot lights it too)
   const litC = (id: string) => (!prevIds.includes(id) ? lit(id) : lights.includes(id) ? 1 : Math.max(lit(id), carry));
   const prevGrow = prevN?.startsWith('spot_') ?? false;
+  // a part's local point on screen at this frame (up its groups, then through the camera) and local px -> screen px
+  const toScreen = (id: string, x: number, y: number): [number, number, number] => {
+    let wx = x;
+    let wy = y;
+    let k = 1;
+    for (let g = byId[id]?.parent, d = 0; g && d < 6; g = byId[g]?.parent, d++) {
+      wx = val(g, 'x') + val(g, 'scale') * wx;
+      wy = val(g, 'y') + val(g, 'scale') * wy;
+      k *= val(g, 'scale');
+    }
+    return [(wx - ccx) * cz + 960, (wy - ccy) * cz + 540, Math.max(k * cz, 1e-3)];
+  };
   const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit: litC, flash, tag, C,
     abs: (t0 + frame) / fps, t0, frame, fps, beams, pos, dirIntegral,
     needle: (id) => sim.nd[id] ?? val(id, 'value'),
     grow: (id) => 1 + (SPOT_NAME - 1) * Math.max(spotGrow && lights.includes(id) ? litC(id) * release : 0,
       prevGrow && prevIds.includes(id) ? carry : 0),
-    headroom: (id, y) => {
-      // up its groups to the world, then through the camera at this frame
-      let wy = y;
-      let k = 1;
-      for (let g = byId[id]?.parent, d = 0; g && d < 6; g = byId[g]?.parent, d++) {
-        wy = val(g, 'y') + val(g, 'scale') * wy;
-        k *= val(g, 'scale');
+    peak: (id) => {
+      let m = 0;
+      for (let k = 0; k <= k1; k++) {
+        const r = tableOf(spec, k)[id];
+        if (r && Number(r.show) > 0.5) m = Math.max(m, Number(r.level ?? 0));
       }
-      return Math.max(0, ((wy - ccy) * cz + 540 - DROP_EDGE) / (cz * Math.max(k, 1e-3)));
+      return m;
+    },
+    headroom: (id, x0, x1, y) => {
+      const [ax, ay, k] = toScreen(id, x0, y);
+      const [bx] = toScreen(id, x1, y);
+      const edge = Math.min(ax, bx) < TAG_ZONE[2] ? TAG_ZONE[3] + DROP_EDGE : DROP_EDGE;
+      return Math.max(0, (ay - edge) / k);
+    },
+    growRoom: (id, b) => {
+      const [x0, y0, k] = toScreen(id, b[0], b[1]);
+      const [x1, y1] = toScreen(id, b[2], b[3]);
+      return stampFrom([x0, y0, x1, y1], k);
     },
     C0: C, ends: (id, key) => [Number(from[id]?.[key] ?? 0), Number(to[id]?.[key] ?? 0), Number(from[id]?.show ?? 0)], ...NO_SHADE};
   const shaded = (e: El): Ctx => {
@@ -852,7 +879,8 @@ const Token: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   if (e.drop) {
     // it falls from at most DROP_PX above, never from above the frame: from its first visible frame its top stays
     // DROP_EDGE inside the frame (ep02 u019: the $250K brick entered cut off at the top)
-    const fall = Math.min(DROP_PX, c.headroom(e.id, p.y - glyphH(e.glyph) * s));
+    const gb = PORT_BOX[e.glyph ?? ''] ?? [-60, -glyphH(e.glyph), 60, 0];
+    const fall = Math.min(DROP_PX, c.headroom(e.id, p.x + gb[0] * s, p.x + gb[2] * s, p.y - glyphH(e.glyph) * s));
     dy = show < 1 ? -fall * (1 - show) : 0;
     if (show >= 0.999) {
       const sq = wobble(since - 0.5, 0.12, 22, 7);
@@ -936,6 +964,26 @@ const TAG_PX = 36;
 const SPOT_NAME = 1.3;
 const RELEASE_S = 0.3; // a wide-hold spotlight's grown names ease back to size over its last 0.3s (diagram_layout.RELEASE_S)
 const SPOT_FROM = 0.8;
+const DRAINED = 0.25; // a tank this far below its high-water mark shows the mark (diagram_layout.DRAINED)
+const STAMP_FROM = 1.8; // a stamp slams in from this size (diagram_layout.STAMP_FROM) ...
+// ... no larger than keeps it in the frame (SAFE_PX inside) and off the chapter tag and the brand mark (BANDS)
+const SAFE_PX = 8;
+const TAG_ZONE = [0, 0, 660, 82];
+const BRAND_ZONE = [1640, 1016, 1920, 1080];
+const stampFrom = (b: [number, number, number, number], _k: number): number => {
+  const cx = (b[0] + b[2]) / 2;
+  const cy = (b[1] + b[3]) / 2;
+  const hw = Math.max((b[2] - b[0]) / 2, 1);
+  const hh = Math.max((b[3] - b[1]) / 2, 1);
+  let m = Math.min(STAMP_FROM, (cx - SAFE_PX) / hw, (1920 - SAFE_PX - cx) / hw, (cy - SAFE_PX) / hh, (1080 - SAFE_PX - cy) / hh);
+  for (const z of [TAG_ZONE, BRAND_ZONE]) {
+    // apart on any axis keeps it off the zone: the farthest it may grow on the best one
+    const lim = Math.max(z[2] <= cx - hw ? (cx - z[2]) / hw : 0, z[0] >= cx + hw ? (z[0] - cx) / hw : 0,
+      z[3] <= cy - hh ? (cy - z[3]) / hh : 0, z[1] >= cy + hh ? (z[1] - cy) / hh : 0);
+    if (lim > 0) m = Math.min(m, lim);
+  }
+  return Math.max(1, m);
+};
 const DROP_PX = 380; // a dropped part falls from this far above its place (diagram_layout.DROP_PX) ...
 const DROP_EDGE = 24; // ... or less: its top never above this inside the frame
 const CARRY_S = 0.5; // a spotlight continuing the last cut-in: the last shot's light, names and faded parts hand over (diagram_layout.CARRY_S)
@@ -1169,6 +1217,8 @@ const Container: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const ink = inkOf(c, e.id);
   const level = c.val(e.id, 'level');
   const top = y + h * (1 - level);
+  const peak = c.peak(e.id);
+  const hw = y + h * (1 - peak);
   const wave = 5 * Math.sin(c.abs * 2.1);
   const r = 34;
   const d = `M${x} ${y} L${x + w} ${y} L${x + w} ${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} L${x + r} ${y + h} Q${x} ${y + h} ${x} ${y + h - r} Z`;
@@ -1182,6 +1232,13 @@ const Container: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
         <path d={`M${x} ${top + wave} Q${x + w / 2} ${top - wave} ${x + w} ${top + wave} L${x + w} ${y + h} L${x} ${y + h} Z`} fill={alpha(ink, 0.14)} />
         {rows.map((yy) => <path key={yy} d={`M${x} ${yy} L${x + w} ${yy}`} stroke={alpha(ink, 0.3)} strokeWidth={2} />)}
         <path d={`M${x} ${top + wave} Q${x + w / 2} ${top - wave} ${x + w} ${top + wave}`} stroke={ink} strokeWidth={4} fill="none" />
+        {/* drained: the stain where it stood (salad S6: BAYONNE, emptied in S5, read as an empty glass) */}
+        {peak - level >= DRAINED ? (
+          <g>
+            <path d={`M${x} ${hw} L${x + w} ${hw}`} stroke={alpha(ink, 0.7)} strokeWidth={4} strokeDasharray="14 10" />
+            <path d={`M${x} ${hw} L${x + w} ${hw} L${x + w} ${hw + 26} L${x} ${hw + 26} Z`} fill={alpha(ink, 0.1)} />
+          </g>
+        ) : null}
       </g>
       <path d={d} fill="none" stroke={ink} strokeWidth={6} />
       <path d={`M${x - 10} ${y} L${x + w + 10} ${y}`} stroke={ink} strokeWidth={8} strokeLinecap="round" />
@@ -1486,9 +1543,15 @@ const Stamp: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   const p = c.pos(e.id);
   const t = clamp01(c.val(e.id, 'show'));
   const ink = inkOf(c, e.id);
-  const land = lerp(1.8, 1, easeOut(t)) * (1 - wobble(c.since(e.id) - 0.9, 0.05, 20, 8));
   const s = e.size ?? 1;
   const text = c.txt(e.id, 'text');
+  // it slams in from STAMP_FROM its size, or less: grown, it stays in the frame and off the chapter tag and the brand
+  // mark (diagram_layout.stamp_from)
+  const half = e.style === 'rect' ? [stampWidth(text, e.w) / 2 + 3, 39] : [89, 89];
+  const rx = half[0] * s;
+  const ry = half[1] * s;
+  const from = c.growRoom(e.id, [p.x - rx, p.y - ry, p.x + rx, p.y + ry]);
+  const land = lerp(from, 1, easeOut(t)) * (1 - wobble(c.since(e.id) - 0.9, 0.05, 20, 8));
   if (e.style === 'rect') {
     const w = stampWidth(text, e.w);
     return (
