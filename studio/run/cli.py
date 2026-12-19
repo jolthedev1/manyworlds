@@ -28,7 +28,11 @@ def parse(argv: list[str]) -> argparse.Namespace:
     ap.add_argument("--overrides", type=Path, help="JSON: stages.<name>.{provide|config}, budget, max_iterations")
     ap.add_argument("--run-id", help="name of the run directory for a new topic (default: the topic's slug)")
     ap.add_argument("--max-iterations", type=int, help="send-back rounds before NEEDS_REPAIR (default 2)")
-    ap.add_argument("--budget", type=float, help="the run's spend cap in USD (default 6)")
+    ap.add_argument("--budget", type=float, help="the run's spend cap in USD (default 6); it narrows an approval, "
+                                                 "it never grants one")
+    ap.add_argument("--approve-spend", type=float, metavar="USD",
+                    help="approve paid calls (models, voice, images, GPUs) for this run, up to USD. Without it (or "
+                         "STUDIO_SPEND_APPROVED_USD) every paid call is refused and the run stops before spending")
     ap.add_argument("--status", action="store_true", help="print the run's last status and exit")
     ap.add_argument("--skip-factcheck", metavar="REASON",
                     help="DEV RUNS ONLY: do not run the fact gate; the status and the package are marked UNCHECKED "
@@ -42,6 +46,11 @@ def main(argv: list[str] | None = None) -> int:
     from .pipeline import target_dag
     from .store import RunLocked, RunStore
     a = parse(list(sys.argv[1:] if argv is None else argv))
+    if a.approve_spend is not None:
+        import os
+
+        from ..spend import ENV
+        os.environ[ENV] = str(a.approve_spend)
     ov = json.loads(a.overrides.read_text()) if a.overrides else None
     p = Path(a.target)
     if (p / "run.json").exists():
@@ -69,6 +78,10 @@ def main(argv: list[str] | None = None) -> int:
             if a.skip_factcheck:
                 ov.setdefault("stages", {}).setdefault("factcheck", {})["skip"] = a.skip_factcheck
             print(f"[run] {store.dir}")
+            from ..spend import approved_usd
+            ok = approved_usd()
+            print(f"[run] spend approved: ${ok:.2f}" if ok > 0 else
+                  "[run] spend approved: none (paid calls are refused; cached and free work still runs)")
             orch = Orchestrator(target_dag(), store, ov)
             res: RunResult = orch.run(targets=[a.to_stage] if a.to_stage else None, from_stage=a.from_stage)
     except RunLocked as e:

@@ -183,6 +183,9 @@ class AceStepRunPod(MusicGenerator):
         self._transport = transport or self._http
 
     def _http(self, path: str, body: dict | None = None) -> dict:
+        if body is not None:   # a job is the paid call; its status is free
+            from ..spend import authorize
+            authorize(f"runpod ({self.endpoint})")
         req = urllib.request.Request(
             f"https://api.runpod.ai/v2/{self.endpoint}/{path}",
             data=json.dumps(body).encode() if body is not None else None,

@@ -23,6 +23,9 @@ from .local import wav_duration
 
 
 def _http(method: str, url: str, headers: dict, body: dict | None = None, timeout: int = 120) -> dict:
+    if method == "POST":   # a submission is the paid call; polling its status is free
+        from ..spend import authorize
+        authorize(f"fal.ai ({url.rsplit('/', 1)[-1]})")
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={"Content-Type": "application/json", **headers})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -217,6 +220,11 @@ class FishTTS(TTSProvider):
         from fishaudio.types import Prosody
         body = self.tagged(text, direction)
         speed = round(min(2.0, max(0.5, self.speed * (pace or 1.0))), 3)
+        cost = 0.0 if self.model.endswith("-free") else len(body.encode()) / 1e6 * self.rate
+        if type(self.client).__module__.startswith("fishaudio"):   # an injected test client never spends
+            from ..spend import authorize, record
+            authorize(f"fish audio ({self.model})", cost)
+            record(cost)
         res = self.client.tts.convert_with_timestamps(
             text=body, reference_id=self.voice(voice_id),
             format="wav", language="en", model=self.model,
@@ -228,7 +236,6 @@ class FishTTS(TTSProvider):
         raw.write_bytes(res.audio)
         _to_48k_mono(raw, out)
         words = [(sg.text, float(sg.start), float(sg.end)) for sg in res.segments]
-        cost = 0.0 if self.model.endswith("-free") else len(body.encode()) / 1e6 * self.rate
         return SpeechResult(out, wav_duration(out), cost, self.name, self.model,
                             words=words or None)
 

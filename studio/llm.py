@@ -46,6 +46,13 @@ class LLMBudgetExceeded(RuntimeError):
     """STUDIO_LLM_BUDGET_USD is spent: no further model calls in this process."""
 
 
+from .spend import SpendNotApproved  # noqa: E402
+
+
+class SpendRefused(LLMBudgetExceeded, SpendNotApproved):
+    """studio.spend refused a paid call: no spend approved for this process, or the approved amount is used up."""
+
+
 class ProviderCreditExhausted(LLMBudgetExceeded):
     """The provider refuses for lack of credit (HTTP 402 through the retry schedule, or Anthropic's credit-balance
     error). A run ends BUDGET_EXHAUSTED and resumes once the account is topped up."""
@@ -378,6 +385,9 @@ class ClaudeLLM:
         import time as _time
 
         import anthropic
+        if isinstance(self.client, anthropic.Anthropic):   # an injected test client never spends
+            from .spend import authorize
+            authorize(f"anthropic ({kwargs.get('model', '?')})")
         for attempt, pause in enumerate((*self.RETRY_PAUSES, None), 1):
             try:
                 with self.client.beta.messages.stream(**kwargs) as stream:
@@ -410,6 +420,8 @@ class ClaudeLLM:
             + (getattr(u, "cache_read_input_tokens", 0) or 0) * 0.1
         usd = (tin * pin + (u.output_tokens or 0) * pout) / 1e6
         _SPENT["usd"] += usd
+        from .spend import record
+        record(usd)
         if not self.costs:
             return
         self.costs.log(video_id=video_id, agent=agent, provider="anthropic", model=resp.model, unit="tokens",
@@ -490,6 +502,9 @@ class OpenRouterLLM:
 
     def _post(self, body: dict) -> dict:
         import urllib.request
+
+        from .spend import authorize
+        authorize(f"openrouter ({body.get('model', '?')})")
         req = urllib.request.Request(self.URL, data=json.dumps(body).encode(), method="POST", headers={
             "Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', 'proxy-injected')}",
             "Content-Type": "application/json", "X-Title": "studio"})
@@ -609,6 +624,8 @@ class OpenRouterLLM:
             pin, pout = PRICES.get(model.split("/")[-1].replace(".", "-"), PRICES["claude-opus-5-5"])
             usd = ((u.get("prompt_tokens") or 0) * pin + (u.get("completion_tokens") or 0) * pout) / 1e6
         _SPENT["usd"] += float(usd)
+        from .spend import record
+        record(float(usd))
         if not self.costs:
             return
         self.costs.log(video_id=video_id, agent=agent, provider="openrouter", model=resp.get("model", model),

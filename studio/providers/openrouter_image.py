@@ -76,6 +76,8 @@ def aspect(width: int, height: int) -> str:
 
 
 def _post(body: dict) -> dict:
+    from ..spend import authorize
+    authorize(f"openrouter image ({body.get('model', '?')})")
     req = urllib.request.Request(URL, data=json.dumps(body).encode(), method="POST", headers={
         "Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', 'proxy-injected')}",
         "Content-Type": "application/json", "X-Title": "studio"})
@@ -112,6 +114,8 @@ class OpenRouterImageProvider(ImageProvider):
         resp = self.transport(body)
         cost = float((resp.get("usage") or {}).get("cost") or self.est)
         Budget.charge(cost)
+        from ..spend import record
+        record(cost)
         data = (resp.get("data") or [{}])[0]
         if not data.get("b64_json"):
             raise RuntimeError(f"openrouter image: no image in response ({str(resp)[:200]})")

@@ -324,6 +324,19 @@ Where the remaining ad-hoc caches should move (each is a small change: build the
 
 `script_engine`'s `RecordingLLM`/`ReplayLLM` cassettes are record/replay for tests, not a cache, and stay.
 
+## Spend approval (`studio/spend.py`)
+
+No paid call leaves the process unless an amount is approved for it. Paid calls are OpenRouter text and images,
+Anthropic, Fish Audio, fal.ai and RunPod jobs.
+
+    studio run <topic> --approve-spend 2.50      # this run may spend up to $2.50, across every paid service
+    STUDIO_SPEND_APPROVED_USD=2.50 <command>     # the same, for any other command
+
+With nothing approved, every paid call is refused before it is sent. The refusal is a budget stop, so free
+fallbacks apply (sourcing without vision, plates passed through). Cached work still runs at $0 and a run stops
+BUDGET_EXHAUSTED, naming the service. `--budget` and the stages' caps only narrow an approval; a default budget is
+never one. Free calls are not guarded: archive APIs, page fetches, status polls and the balance check.
+
 ## LLM layer
 
 - **Prompt caching.** System prompts of at least `CACHE_MIN_CHARS` (4,000 chars, about 1k tokens) carry an

@@ -142,6 +142,9 @@ class RunPodComfy:
         self.poll = poll or self._status
 
     def _req(self, url: str, body: dict | None = None) -> dict:
+        if body is not None:   # a job is the paid call; its status is free
+            from ..spend import authorize
+            authorize(f"runpod ({self.endpoint})")
         req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
                                      method="POST" if body is not None else "GET",
                                      headers={"Content-Type": "application/json", "Authorization":
