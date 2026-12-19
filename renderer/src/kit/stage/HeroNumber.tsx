@@ -98,6 +98,9 @@ export const HeroNumber: React.FC<{props: HeroNumberProps; duration: number}> = 
   </StageTheme>
 );
 
+/** The stroke opacity of the true figure's outline while a roll tumbles (the certificate's cut floor). */
+export const HERO_ROLL_OUTLINE = 0.35;
+
 const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props, duration}) => {
   const st = useStage();
   const {u, fps, captionSafe} = useTheme();
@@ -176,11 +179,16 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
               textShadow: `0 ${6 * u}px ${22 * u}px rgba(0,0,0,${tone === 'accent' ? 0.28 : 0.45})`,
               minWidth: pop ? undefined : figW * u,
               textAlign: 'center',
+              position: 'relative',
               fontVariantNumeric: 'tabular-nums',
             }}
           >
             {lines.length > 1 ? lines.map((l, i) => <div key={i}>{l}</div>) : !rolling || !wheels ? finalText : (
               <>
+                {/* the true figure's outline under the tumbling wheels, as on the certificate (ENGRAVED_CUT_FLOOR): the
+                    cut frame reads as this figure arriving, never as a blur (salad_back u135) */}
+                <span data-qc="dressing" style={{position: 'absolute', left: 0, right: 0, top: 0, textAlign: 'center', color: 'transparent',
+                  WebkitTextStroke: `${2.2 * u}px ${alpha(tone === 'accent' ? '#FFFCF5' : st.secondary, HERO_ROLL_OUTLINE)}`, textShadow: 'none'}}>{finalText}</span>
                 {wheels.map((w, i) => (w.spinning
                   ? <span key={i} style={{filter: 'url(#herorollblur)', opacity: 0.8}}>{w.ch}</span>
                   : <span key={i}>{w.ch}</span>))}

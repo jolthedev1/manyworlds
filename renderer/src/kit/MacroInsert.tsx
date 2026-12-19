@@ -439,6 +439,14 @@ export const ledgerLayout = (label: string, fit: (maxW: number, max: number) => 
   return {size, left: LEDGER_CENTRE - w / 2, right: LEDGER_CENTRE + w / 2};
 };
 
+/** The whole amount is on the cut frame as a faint outline and each glyph inks over its own outline: a cut frame
+ *  never shows a part of the figure that reads as another number ('8,04' for 8,043, salad_back u011, u041). */
+export const LEDGER_OUTLINE = 0.35;
+export const ledgerGlyphStyle = (g: number, red: string, u: number): React.CSSProperties => ({
+  color: g > 0 ? alpha(red, g) : 'transparent',
+  WebkitTextStroke: g < 1 ? `${2 * u}px ${alpha(red, LEDGER_OUTLINE + (1 - LEDGER_OUTLINE) * g)}` : undefined,
+});
+
 const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -484,7 +492,7 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
               {/* written glyph by glyph, each one whole as it lands: a wipe through the figure showed half-glyphs
                   ("4,00(" mid-shot, salad_back u105) */}
               {Array.from(text).map((ch, i) => (
-                <span key={i} style={{opacity: glyphInk(ink, i, text.length)}}>{ch}</span>
+                <span key={i} style={ledgerGlyphStyle(glyphInk(ink, i, text.length), red, u)}>{ch}</span>
               ))}
             </div>
             {/* the double rule under the amount: a ledger's "this is the line" */}

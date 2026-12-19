@@ -54,6 +54,12 @@ const Ring: React.FC<{cx: number; cy: number; rx: number; ry: number; p: number;
   return p > 0 ? <polyline points={pts.join(' ')} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" /> : null;
 };
 
+/** The calendar on the cut frame: the page and its grid at CAL_CUT_FLOOR (the month reads from the first frame; only
+ *  the ring, its tag and the note animate in). Was: the page faded up from 0 and the days one by one, so the cut
+ *  frame was an almost empty sheet (salad_back u005). The note (`label`) ends >= 40px above the caption pill after
+ *  the push-in: at 210px from the bottom it sat ~24px over the pill. Exported for the test. */
+export const CAL = {cutFloor: 0.85, noteFoot: 245, noteBand: 125};
+
 export const CalendarPage: React.FC<{props: CalendarProps; duration: number}> = ({props, duration}) => (
   <StageTheme force>
     <CalendarInner props={props} duration={duration} />
@@ -68,12 +74,13 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
   const week = props.mode === 'week';
   const land = sync.frameOf('land') ?? Math.round(Math.min(duration * 0.35, 0.9 * fps));
   const bottom = captionSafe ? 200 : 80;
-  const pageIn = interpolate(frame, [0, 12], [0, 1], {extrapolateRight: 'clamp'});
+  const pageIn = interpolate(frame, [0, 8], [CAL.cutFloor, 1], {extrapolateRight: 'clamp'});
+  const noteIn = interpolate(frame, [4, 16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const ringP = interpolate(frame, [land - 2, land + 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const kick = spring({frame: frame - land, fps, config: {damping: 11, stiffness: 190, mass: 0.6}});
   const ink = st.secondary;
   const top = 130;
-  const labelBand = props.label ? 90 : 0;
+  const labelBand = props.label ? (captionSafe ? CAL.noteBand : 90) : 0;
   const areaTop = top + (props.kicker ? 70 : 20);
   const areaBottom = 1080 - bottom - labelBand;
   const W = 1560;
@@ -84,7 +91,7 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
   if (props.mode === 'year') {
     const year = String(Math.round(num(props.year, 1963)));
     const headSize = Math.min(150, fitSize(year, st.display, W, 150));
-    const yearIn = interpolate(frame, [land - 2, land + 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const yearIn = interpolate(frame, [land - 2, land + 4], [CAL.cutFloor, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     const gridTop = areaTop + headSize * 1.15 + 40;
     const cols = 6;
     const cellW = W / cols;
@@ -102,7 +109,7 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
           {MONTHS.map((m, k) => {
             const c = k % cols;
             const r = Math.floor(k / cols);
-            const appear = interpolate(frame, [2 + k, 10 + k], [0, 1], {extrapolateRight: 'clamp'});
+            const appear = interpolate(frame, [2 + k, 10 + k], [CAL.cutFloor, 1], {extrapolateRight: 'clamp'});
             return (
               <g key={m} opacity={appear}>
                 {c > 0 ? <line x1={x0 + cellW * c} x2={x0 + cellW * c} y1={gridTop + cellH * r + 18} y2={gridTop + cellH * (r + 1) - 18} stroke={alpha(ink, 0.22)} strokeWidth={1.25} /> : null}
@@ -130,7 +137,7 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
         {DAYS.map((d, i) => {
           const cx = x0 + colW * (i + 0.5);
           const on = i === ring;
-          const appear = interpolate(frame, [i * 1.5, i * 1.5 + 8], [0, 1], {extrapolateRight: 'clamp'});
+          const appear = interpolate(frame, [i * 1.5, i * 1.5 + 8], [CAL.cutFloor, 1], {extrapolateRight: 'clamp'});
           return (
             <g key={d} opacity={appear}>
               {i > 0 ? <line x1={x0 + colW * i} x2={x0 + colW * i} y1={y0 + 18} y2={y0 + h - 18} stroke={alpha(ink, 0.22)} strokeWidth={1.25} /> : null}
@@ -184,7 +191,7 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
             const cx = x0 + cellW * (c + 0.5);
             const cy = gridTop + cellH * (r + 0.5);
             const on = k + 1 === target;
-            const appear = interpolate(frame, [2 + k * 0.35, 10 + k * 0.35], [0, 1], {extrapolateRight: 'clamp'});
+            const appear = interpolate(frame, [2 + k * 0.35, 10 + k * 0.35], [CAL.cutFloor, 1], {extrapolateRight: 'clamp'});
             return (
               <g key={k} opacity={appear}>
                 <line x1={x0 + cellW * c + 10} x2={x0 + cellW * (c + 1) - 10} y1={gridTop + cellH * (r + 1)} y2={gridTop + cellH * (r + 1)}
@@ -215,7 +222,8 @@ const CalendarInner: React.FC<{props: CalendarProps; duration: number}> = ({prop
         ) : null}
         {body}
         {props.label ? (
-          <div style={{position: 'absolute', bottom: (bottom + 10) * u, width: '100%', textAlign: 'center', opacity: pageIn}}>
+          <div style={{position: 'absolute', bottom: (captionSafe ? CAL.noteFoot : bottom + 10) * u, width: '100%', textAlign: 'center', opacity: noteIn,
+            transform: `translateY(${(1 - noteIn) * -12 * u}px)`}}>
             <SubLine size={48} color={ink}>{props.label}</SubLine>
           </div>
         ) : null}

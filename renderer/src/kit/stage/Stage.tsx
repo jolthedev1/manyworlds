@@ -264,6 +264,9 @@ const Dust: React.FC<{seed: number; tone: StageTone}> = ({seed, tone}) => {
 
 // ---------------------------------------------------------------- chrome: chapter tag + channel bug
 
+/** The chapter tag's type (1080p px): read on a phone (was 17). */
+export const CHAPTER_TAG_PX = 22;
+
 /** Small chapter tag, top-left: an accent number box and the chapter name in tracked caps. */
 export const ChapterTag: React.FC<{number?: number | string | null; label: string; tone?: StageTone; opacity?: number}> = ({
   number,
@@ -288,8 +291,8 @@ export const ChapterTag: React.FC<{number?: number | string | null; label: strin
         opacity,
         fontFamily: st.label,
         fontWeight: 700,
-        fontSize: 17 * u,
-        letterSpacing: '0.2em',
+        fontSize: CHAPTER_TAG_PX * u,
+        letterSpacing: '0.18em',
         textTransform: 'uppercase',
         lineHeight: 1,
         boxShadow: `0 ${3 * u}px ${10 * u}px rgba(0,0,0,0.35)`,

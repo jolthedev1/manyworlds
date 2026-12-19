@@ -67,6 +67,22 @@ export const originOf = (camera: Partial<RenderCamera> | null | undefined): stri
   return `${(c(camera?.focus_x ?? 0.5) * 100).toFixed(1)}% ${(c(camera?.focus_y ?? 0.5) * 100).toFixed(1)}%`;
 };
 
+/** The beat camera's transform at this frame, for content that must stay pinned to the frame (a credit line). */
+const CameraNow = React.createContext<{scale: number; tx: number; origin: string} | null>(null);
+
+/** Undoes the enclosing beat camera: its children sit on the frame, not on the moving picture (a map-data credit at
+ *  the frame's bottom-left rode a 4.5% push toward the edge and the sheet's border, salad_back u015). A no-op outside
+ *  a CameraMove. */
+export const FramePinned: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const cam = React.useContext(CameraNow);
+  if (!cam || (cam.scale === 1 && cam.tx === 0)) return <AbsoluteFill style={{pointerEvents: 'none'}}>{children}</AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', transform: `scale(${1 / cam.scale}) translateX(${-cam.tx}px)`, transformOrigin: cam.origin}}>
+      {children}
+    </AbsoluteFill>
+  );
+};
+
 /** Velocity (px/frame) above which camera motion blur starts, and the blur per extra px. */
 const BLUR_THRESHOLD = 5;
 const BLUR_PER_PX = 0.35;
@@ -123,7 +139,7 @@ export const CameraMove: React.FC<{
           filter: blurred ? `url(#${blurId})` : undefined,
         }}
       >
-        {children}
+        <CameraNow.Provider value={{scale, tx, origin: originOf(camera)}}>{children}</CameraNow.Provider>
       </AbsoluteFill>
     </AbsoluteFill>
   );

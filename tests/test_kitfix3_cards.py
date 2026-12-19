@@ -428,3 +428,77 @@ def test_bleed_words_are_the_content_words_and_figures_stay_whole(tmp_path):
     assert r[5] == ["BROKERAGE", "HOUSES"]
     c = _src("worlds/compositions.tsx")
     assert "const all = spotWordsPick(phrase);" in c
+
+
+@needs_node
+def test_calendar_grid_reads_on_the_cut_and_the_note_clears_the_pill(tmp_path):
+    """u005: the cut frame was an almost empty page; the note sat ~24px over the caption pill."""
+    C = _run(tmp_path, "stage/CalendarPage.tsx", "M.CAL")
+    assert C["cutFloor"] >= 0.8
+    c = _src("stage/CalendarPage.tsx")
+    assert "interpolate(frame, [0, 12], [0, 1]" not in c
+    assert c.count("[CAL.cutFloor, 1]") >= 5          # the page, the title and every grid (month, week, year)
+    assert "opacity: noteIn" in c and "ringP" in c     # only the ring and the note animate in
+    # the note's box (48px SubLine, ~62px tall) ends >= 40px above the pill (top ~902) after a 4.5% push-in
+    end = 1080 - C["noteFoot"]
+    assert 496.8 + (end - 496.8) * 1.045 <= 902 - 40
+    assert C["noteBand"] >= C["noteFoot"] - 200 + 62 - 10   # the grid stays above the note
+
+
+@needs_node
+def test_map_credit_is_pinned_to_the_frame_inside_the_safe_area(tmp_path):
+    """u015: the map-data credit rode the push toward the frame edge and the sheet's border."""
+    M = _run(tmp_path, "GeoRouteMap.tsx", "M.MAP_CREDIT")
+    assert M["left"] >= 96 and M["bottom"] >= 54 and M["size"] >= 22
+    assert 1080 - M["bottom"] - M["size"] * 1.2 > 960        # under the caption pill, never on it
+    g = _src("GeoRouteMap.tsx")
+    assert "<FramePinned>" in g and "<SourceNote" not in g
+    cam = (KIT.parent / "beats/Camera.tsx").read_text()
+    assert "export const FramePinned" in cam and "scale(${1 / cam.scale}) translateX(${-cam.tx}px)" in cam
+    assert "<CameraNow.Provider value={{scale, tx, origin: originOf(camera)}}>" in cam
+
+
+@needs_node
+def test_chapter_tag_source_slug_and_case_tabs_are_at_least_22px(tmp_path):
+    assert _run(tmp_path, "stage/Stage.tsx", "M.CHAPTER_TAG_PX") >= 22
+    assert _run(tmp_path, "stage/parts.tsx", "M.SOURCE_SLUG")["size"] >= 22
+    assert "fontSize: CHAPTER_TAG_PX * u" in _src("stage/Stage.tsx")
+    w = "(t, s) => t.length * s * 0.72 + 0.1 * s * t.length"
+    names = ["New York Times", "Food-Oil Checking Described as Weak", "The New Yorker", "In Re Ira Haupt & Company",
+             "The Vanishing Salad Oil: A $100 Million Mystery", "Seligson case"]
+    expr = (f"(() => {{ const N = {json.dumps(names)}; const w = {w};"
+            " const tabW = (k) => (1560 - 14 * (k - 1)) / k;"
+            " const fit = (i, wd) => M.fitTabName({tab: N[i], year: ''}, wd - 32, 70, w);"
+            " const win = M.caseTabWindow(N.length, 5, tabW, (i, wd) => fit(i, wd).fits);"
+            " return [win, N.slice(win.from, win.from + win.k).map((_, j) => fit(win.from + j, tabW(win.k)))]; })()")
+    win, fits = _run(tmp_path, "stage/CaseFile.tsx", expr)
+    assert win["from"] <= 5 < win["from"] + win["k"]           # the active file is always shown
+    assert all(f["fits"] and f["size"] >= 22 for f in fits), fits
+    assert win["k"] >= 2
+    c = _src("stage/CaseFile.tsx")
+    assert "file ${activeAll + 1} of ${total}" in c              # the count is of all the files, not the shown tabs
+
+
+@needs_node
+def test_a_roll_and_a_ledger_show_the_true_figure_outline_on_the_cut(tmp_path):
+    """u135: the roll's cut frame was a blur; u011/u041: the ledger's cut read '8,04'."""
+    h = _src("stage/HeroNumber.tsx")
+    assert "WebkitTextStroke" in h and "HERO_ROLL_OUTLINE" in h and "{finalText}</span>" in h
+    r = _run(tmp_path, "MacroInsert.tsx", "[0, 0.5, 1].map((g) => M.ledgerGlyphStyle(g, '#A8321A', 1)).concat([M.LEDGER_OUTLINE])")
+    *styles, floor = r
+    assert 0.2 <= floor <= 0.6
+    assert styles[0]["color"] == "transparent" and styles[0]["WebkitTextStroke"]   # not inked yet: its outline
+    assert "WebkitTextStroke" not in styles[2] or styles[2]["WebkitTextStroke"] is None
+    assert "ledgerGlyphStyle(glyphInk(ink, i, text.length), red, u)" in _src("MacroInsert.tsx")
+
+
+@needs_node
+def test_layouts_spaced_around_the_tag_clear_the_22px_tag(tmp_path):
+    """At 22px the tag spans y 34..~70 and, for '04 EIGHT THOUSAND AND FORTY-THREE', x 40..~634: the certificate's
+    corner medallion (u024) and the desk's top clip (u070) sat under it."""
+    top = _run(tmp_path, "worlds/compositions.tsx", "M.ENGRAVED_TOP")
+    assert top - 30 >= 70 + 10                       # the medallion (r 30) is clear of the tag's foot
+    g = (KIT / "worlds/grounds.tsx").read_text()
+    assert "hash01(s + 3) * 260, 664)" in g          # the top clip starts right of the widest tag
+    sw = _run(tmp_path, "worlds/compositions.tsx", "[M.SPOT_WORDS.top, M.SPOT_TYPE.top]")
+    assert min(sw) >= 70 + 20

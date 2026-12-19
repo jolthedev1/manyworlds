@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame} from 'remotion';
-import {Grain, SourceNote, Vignette, alpha, num, partialPolyline, str, toneColor} from './common';
+import {Grain, Vignette, alpha, num, partialPolyline, str, toneColor} from './common';
 import {ChartHeader} from './Header';
 import {useGeoData, GeoBundle} from './geo/data';
 import {MapCanvas, MapLayer} from './geo/MapCanvas';
@@ -35,6 +35,7 @@ import {
 } from './geo/projection';
 import {revealFrames, useSync, useTransparent} from './sync';
 import {luma, useTheme} from './theme';
+import {FramePinned} from '../beats/Camera';
 
 /** The map is drawn on the cut frame at this opacity and settles to full: a map faded up from 0 left the cut an
  *  empty sheet (salad_back u015). */
@@ -89,6 +90,9 @@ const LOD_TOL = [0, 0.05, 0.12, 0.3];
 export const MAP_TOL_PX = 0.5;
 
 /** Natural Earth and OurAirports are both public domain: the credit is courtesy, not a licence term. */
+/** The map-data credit on the frame (1080p): left and bottom inside the 5% title-safe area, under the caption pill
+ *  (whose bottom is ~960). Exported for the test. */
+export const MAP_CREDIT = {left: 96, bottom: 56, size: 22};
 export const DEFAULT_MAP_SOURCE = 'Map data: Natural Earth (public domain) · Airports: OurAirports';
 
 // ---------------------------------------------------------------- small helpers
@@ -577,6 +581,7 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
 
   // ------------------------------------------------ labels
   const labelFont = type.label ?? type.body;
+  const creditIn = interpolate(frame, [30, 42], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const monoFont = "'DM Mono', ui-monospace, monospace";
   const mode = props.label_mode ?? 'hubs';
   const hubSize = 25 * u, codeSize = 16 * u, minorSize = 17 * u, altSize = 20 * u;
@@ -1043,7 +1048,14 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
         </div>
       ) : null}
       <AbsoluteFill style={{background: `linear-gradient(0deg, ${alpha(ground, transparent ? 0.5 : 0.85)} 0%, ${alpha(ground, 0)} ${(110 / H) * 100}%)`}} />
-      <SourceNote text={props.source ?? DEFAULT_MAP_SOURCE} />
+      {/* the credit is pinned to the frame (out of the beat camera's reach), inside the title-safe area and under the
+          caption band. Was: SourceNote at bottom 40 inside the camera, carried onto the sheet's border by the push */}
+      <FramePinned>
+        <div data-qc="chrome" style={{position: 'absolute', left: MAP_CREDIT.left * u, bottom: MAP_CREDIT.bottom * u, fontFamily: labelFont,
+          fontSize: MAP_CREDIT.size * u, letterSpacing: '0.06em', textTransform: 'uppercase', color: palette.muted, opacity: 0.9 * creditIn}}>
+          {props.source ?? DEFAULT_MAP_SOURCE}
+        </div>
+      </FramePinned>
       {texture ? null : (
         <>
           <Vignette strength={light ? 0.14 : 0.5} />

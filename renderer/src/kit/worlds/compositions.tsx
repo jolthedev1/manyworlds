@@ -346,6 +346,8 @@ export const LedgerEntries: React.FC<CP> = ({props, spec}) => {
 /** The certificate's figure is on the cut frame as an outline at this stroke opacity (a quiet fill), engraved on the
  *  land. */
 export const ENGRAVED_CUT_FLOOR = 0.35;
+/** The certificate border's top (1080p): its corner medallion (r 30) clears the chapter tag's foot (y 70). */
+export const ENGRAVED_TOP = 120;
 
 /** The certificate's vertical layout (1080p): the figure's centre `cy` (560, lifted so the sub (46px) and the source
  *  slug (SMALL_TYPE.source) end above `bottom`, the theme's caption-safe foot) and the source's baseline `srcY`. Was: the source
@@ -385,9 +387,10 @@ export const EngravedNumber: React.FC<CP> = ({props, duration, spec}) => {
           <clipPath id={`${id}c`}><rect x={0} y={0} width={width * engrave} height={height} /></clipPath>
         </defs>
         {/* the note's frame: double rule, corner rosettes */}
-        <rect x={110 * u} y={90 * u} width={width - 220 * u} height={height - 180 * u} fill="none" stroke={ink} strokeOpacity={0.6} strokeWidth={2 * u} />
-        <rect x={124 * u} y={104 * u} width={width - 248 * u} height={height - 208 * u} fill="none" stroke={ink} strokeOpacity={0.45} strokeWidth={1 * u} />
-        {[[110, 90], [1810, 90], [110, 990], [1810, 990]].map(([x, y], i) => (
+        {/* the border's top sits under the chapter tag (22px, y 34..70): at y 90 the top-left medallion was under it (u024) */}
+        <rect x={110 * u} y={ENGRAVED_TOP * u} width={width - 220 * u} height={(990 - ENGRAVED_TOP) * u} fill="none" stroke={ink} strokeOpacity={0.6} strokeWidth={2 * u} />
+        <rect x={124 * u} y={(ENGRAVED_TOP + 14) * u} width={width - 248 * u} height={(990 - ENGRAVED_TOP - 28) * u} fill="none" stroke={ink} strokeOpacity={0.45} strokeWidth={1 * u} />
+        {[[110, ENGRAVED_TOP], [1810, ENGRAVED_TOP], [110, 990], [1810, 990]].map(([x, y], i) => (
           <g key={i}>
             <circle cx={x * u} cy={y * u} r={30 * u} fill={p.paper} stroke={ink} strokeOpacity={0.6} strokeWidth={1.4 * u} />
             <circle cx={x * u} cy={y * u} r={20 * u} fill="none" stroke={ink} strokeOpacity={0.5} strokeWidth={0.9 * u} strokeDasharray={`${2 * u} ${2 * u}`} />

@@ -30,12 +30,17 @@ export type CaseFileProps = {
 };
 
 /** A drawer tab's name fitted to its room (px at 1080): one line from 26px down to 18px, else two or three balanced
- * lines from 22px down to 15px, else at the size its widest line fits; never an ellipsis. `width(text, size)` measures
+ * lines at 22px (`fits`); else the fallback (two or three lines down to 15px, else the size its widest line fits,
+ * `fits: false`); never an ellipsis. `width(text, size)` measures
  * a line. Returns the text with newlines where it breaks. Exported for the test. */
+export const TAB_MIN_PX = 22;
 export const fitTabName = (f: {tab: string; year: string}, room: number, roomH: number,
-  width: (t: string, size: number) => number): {text: string; size: number} => {
+  width: (t: string, size: number) => number, min = TAB_MIN_PX): {text: string; size: number; fits: boolean} => {
   const tries = f.year && !f.tab.includes(f.year) ? [`${f.tab} · ${f.year}`, f.tab] : [f.tab];
-  for (const t of tries) for (let size = 26; size >= 18; size -= 1) if (width(t, size) <= room) return {text: t, size};
+  // fits: on one line (26px down to `min`), else on two or three balanced lines at >= `min` (a tab is read on a phone:
+  // the 18-21px tabs of salad_back u018 were too small). Otherwise the old fallback, flagged `fits: false`, and the
+  // drawer shows fewer tabs (caseTabWindow).
+  for (const t of tries) for (let size = 26; size >= min; size -= 1) if (width(t, size) <= room) return {text: t, size, fits: true};
   const words = f.tab.split(/\s+/).filter(Boolean);
   // the split into n lines whose widest line is narrowest
   const split = (n: number): string[] | null => {
@@ -63,6 +68,17 @@ export const fitTabName = (f: {tab: string; year: string}, room: number, roomH: 
   for (const n of [2, 3]) {
     const lines = split(n);
     if (!lines) continue;
+    for (let size = 22; size >= min; size -= 1)
+      if (Math.max(...lines.map((l) => width(l, size))) <= room && n * size * 1.05 <= roomH) {
+        if (!pick || size >= pick.size + 3) pick = {text: lines.join('\n'), size};
+        break;
+      }
+  }
+  if (pick) return {...pick, fits: true};
+  for (const t of tries) for (let size = Math.min(min, 21); size >= 18; size -= 1) if (width(t, size) <= room) return {text: t, size, fits: false};
+  for (const n of [2, 3]) {
+    const lines = split(n);
+    if (!lines) continue;
     last = lines;
     for (let size = 22; size >= 15; size -= 1)
       if (Math.max(...lines.map((l) => width(l, size))) <= room && n * size * 1.05 <= roomH) {
@@ -70,9 +86,9 @@ export const fitTabName = (f: {tab: string; year: string}, room: number, roomH: 
         break;
       }
   }
-  if (pick) return pick;
+  if (pick) return {...pick, fits: false};
   const w100 = Math.max(...last.map((l) => width(l, 100)));
-  return {text: last.join('\n'), size: Math.max(11, Math.min(22, (room / Math.max(1, w100)) * 100))};
+  return {text: last.join('\n'), size: Math.max(11, Math.min(22, (room / Math.max(1, w100)) * 100)), fits: false};
 };
 
 export const CaseFile: React.FC<{props: CaseFileProps; duration: number}> = ({props, duration}) => (
@@ -133,13 +149,30 @@ export const darkenTo = (fg: string, bg: string, ratio: number): string => {
   return c;
 };
 
+/** The drawer's tab row (1080p). */
+export const CASE_TABS = {x0: 180, x1: 1740, gap: 14, h: 84};
+/** The run of tabs the drawer shows: the most (contiguous, holding the active file, ending as late as it can) whose
+ *  names all fit at >= TAB_MIN_PX in a tab `tabW(k)` wide. Exported for the test. */
+export const caseTabWindow = (count: number, active: number, tabW: (k: number) => number, fits: (i: number, w: number) => boolean):
+  {from: number; k: number} => {
+  for (let k = Math.max(1, count); k >= 1; k--) {
+    const w = tabW(k);
+    for (let from = Math.min(active, count - k); from >= Math.max(0, active - k + 1); from--) {
+      let ok = true;
+      for (let i = from; i < from + k && ok; i++) ok = fits(i, w);
+      if (ok) return {from, k};
+    }
+  }
+  return {from: active, k: 1};
+};
+
 const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, duration}) => {
   const st = useStage();
   const {u, fps, captionSafe} = useTheme();
   const frame = useCurrentFrame();
-  const files = (Array.isArray(props.files) ? props.files : []).slice(-6).map((f) => ({source: str(f?.source), tab: str(f?.tab ?? f?.source), year: f?.year ? str(f.year) : ''}));
-  const n = Math.max(1, files.length);
-  const active = Math.max(0, Math.min(n - 1, props.active ?? n - 1));
+  const all = (Array.isArray(props.files) ? props.files : []).slice(-6).map((f) => ({source: str(f?.source), tab: str(f?.tab ?? f?.source), year: f?.year ? str(f.year) : ''}));
+  const total = Math.max(1, all.length);
+  const activeAll = Math.max(0, Math.min(total - 1, props.active ?? total - 1));
   const paper = st.paper ?? st.secondary;
   // body text at 7:1 or better on the card, the small labels (REPORTED, the source line) at 4.5:1 or better. Was: the
   // claim drew in the stage's secondary at 4.5:1, washed further by the cut floor (u018, u070 read light grey)
@@ -154,13 +187,19 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
   // with an ellipsis ("FOOD-OIL CHECKING…", "IN RE IRA HAUPT &…"): with its year when that fits, else without, on one
   // line from 26px down to 18px, else on two balanced lines from 22px down to 15px, else at the size its longest word
   // fits. The active card carries the full source name.
-  const X0 = 180;
-  const X1 = 1740;
-  const gap = 14;
-  const tabW = (X1 - X0 - gap * (n - 1)) / n;
-  const tabH = 84;
   const TRACK = 0.1;
   const labelW = (t: string, size: number) => measure(t.toUpperCase(), st.label, size, 700) + TRACK * size * t.length;
+  // the drawer shows as many tabs as can name themselves at >= TAB_MIN_PX (always the active one)
+  const win = caseTabWindow(all.length, activeAll, (k) => (CASE_TABS.x1 - CASE_TABS.x0 - CASE_TABS.gap * (k - 1)) / k,
+    (i, w) => fitTabName(all[i], w - 32, CASE_TABS.h - 14, labelW).fits);
+  const files = all.slice(win.from, win.from + win.k);
+  const n = Math.max(1, files.length);
+  const active = activeAll - win.from;
+  const X0 = CASE_TABS.x0;
+  const X1 = CASE_TABS.x1;
+  const gap = CASE_TABS.gap;
+  const tabW = (X1 - X0 - gap * (n - 1)) / n;
+  const tabH = CASE_TABS.h;
   const fitTab = (f: {tab: string; year: string}): {text: string; size: number} =>
     fitTabName(f, tabW - 32, tabH - 14, labelW);
 
@@ -240,7 +279,7 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
             ))}
           </div>
           <div style={{position: 'absolute', left: 80 * u, bottom: 30 * u}}>
-            <Label size={22} color={sourceInk} tracking={0.18}>{`From the record · file ${active + 1} of ${n}`}</Label>
+            <Label size={22} color={sourceInk} tracking={0.18}>{`From the record · file ${activeAll + 1} of ${total}`}</Label>
           </div>
         </div>
       </AbsoluteFill>
