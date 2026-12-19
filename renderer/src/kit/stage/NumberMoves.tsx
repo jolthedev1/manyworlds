@@ -247,7 +247,10 @@ export type UnitGridProps = {
 };
 
 /** 1080p height kept free under a unit grid for its label (48px serif line + air). */
-export const GRID_LABEL_BAND = 84;
+export const GRID_LABEL_BAND = 114;
+/** The label's lift over the caption floor. Was 10: after the camera's push-in it sat 10px over the caption pill and
+ *  read as part of the subtitle (ep01 u032 "miles never to be spent"); 40 keeps it ~30px clear at the push's end. */
+export const GRID_LABEL_LIFT = 40;
 
 export const UnitGrid: React.FC<{props: UnitGridProps; duration: number}> = ({props, duration}) => (
   <StageTheme force>
@@ -306,7 +309,7 @@ const GridInner: React.FC<{props: UnitGridProps; duration: number}> = ({props, d
           })}
         </svg>
         {props.label ? (
-          <div style={{position: 'absolute', bottom: (bottom + 10) * u, width: '100%', textAlign: 'center', opacity: cutFloor(headIn)}}>
+          <div style={{position: 'absolute', bottom: (bottom + GRID_LABEL_LIFT) * u, width: '100%', textAlign: 'center', opacity: cutFloor(headIn)}}>
             <SubLine size={48} color={st.secondary}>{props.label}</SubLine>
           </div>
         ) : null}

@@ -1,0 +1,253 @@
+{
+ "schema_version": "1.3",
+ "video_id": "grid_r13",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "palette": {
+  "background": "#121418",
+  "surface": "#1C1F24",
+  "text": "#F4EFE4",
+  "muted": "#A49E92",
+  "accent": "#D9822B",
+  "accent_2": "#3F8F7C",
+  "negative": "#D9822B"
+ },
+ "typography": {
+  "heading": "'Fraunces', Georgia, serif",
+  "body": "'Libre Franklin', 'Helvetica Neue', Arial, sans-serif",
+  "numeric": "'Fraunces', Georgia, serif",
+  "heading_weight": 700,
+  "heading_tracking": "-0.02em",
+  "label": "'Archivo Narrow', 'Libre Franklin', Arial, sans-serif"
+ },
+ "burn_in_captions": true,
+ "caption_style": "word_highlight",
+ "caption_preset": "documentary",
+ "emphasis": [],
+ "graphics": {
+  "line_weight": 3.0,
+  "corner_radius": 6.0,
+  "motion": "",
+  "label_provenance": true
+ },
+ "texture": {
+  "grain": 0.06,
+  "vignette": 0.35,
+  "drift": true,
+  "motion_blur": true
+ },
+ "brand": {
+  "name": "Line Item",
+  "tagline": "The business behind the business, read from the filings.",
+  "concept": "The paper trail: every graphic is printed matter from the archive the story comes from - rag paper, engraved ink, a serif headline - and a vermilion editor's mark circles the one figure that matters. Archival engravings, filings and period photographs carry the story; they are finished into the same printed object.",
+  "card": "paper",
+  "paper": {
+   "paper": "#EDE3CE",
+   "surface": "#F4ECDB",
+   "ink": "#1B1A17",
+   "muted": "#6B604E",
+   "rule": "#CDBF9F",
+   "margin": "#B3362B"
+  },
+  "pen": "#B3362B",
+  "pen_marks": true,
+  "hand_font": "'Fraunces', Georgia, serif",
+  "note_style": "italic",
+  "page": "rag",
+  "finish": {
+   "mode": "engraving",
+   "ink": "#1B1A17",
+   "paper": "#EFE6D2",
+   "spot": "#B3362B",
+   "texture": 0.6,
+   "trim": true
+  },
+  "thumbnail": "ledger_plate",
+  "bug": true,
+  "bug_corner": "top_right",
+  "chapter_label": "Item",
+  "thumbnail_rules": [
+   "one real subject photo, cut out or full-bleed, on the left 55%",
+   "a torn paper strip carries at most 3 ink words; the key number circled in red pen",
+   "the Line Item tick mark in the top-left corner, always",
+   "palette: paper, ink and pen red only; no other text colours",
+   "no arrows, emoji or shocked faces"
+  ]
+ },
+ "stage": {
+  "base": "#0E1520",
+  "accent": "#D9822B",
+  "secondary": "#EDE3CF",
+  "texture": "ledger",
+  "grain": 0.07,
+  "drift": true,
+  "show_bug": true,
+  "chapter_tag": "stage",
+  "charts": true,
+  "chapters": []
+ },
+ "motion": {
+  "micro": true,
+  "carry_frames": 20
+ },
+ "beats": [
+  {
+   "id": "u032",
+   "start_frame": 0,
+   "duration_frames": 168,
+   "kind": "graphic",
+   "camera": {
+    "move": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.045,
+    "ease": "easeInOut",
+    "delay_frames": 101,
+    "focus_x": 0.5,
+    "focus_y": 0.46
+   },
+   "graphic": {
+    "component": "unit_grid",
+    "props": {
+     "total": 7,
+     "count": 1,
+     "headline": "1 in 7",
+     "label": "miles never to be spent",
+     "icon": "dot"
+    }
+   },
+   "transition_in": "hard_cut",
+   "graphic_overlays": [],
+   "sync": [
+    {
+     "frame": 101,
+     "event": "land"
+    }
+   ],
+   "reveal_frame": 0,
+   "callback": false,
+   "world": {
+    "name": "archive",
+    "temp": -0.01,
+    "seed": "u032"
+   }
+  }
+ ],
+ "captions": [
+  {
+   "start_frame": 0,
+   "end_frame": 32,
+   "text": "the difference \"a 50% profit.\"",
+   "words": [
+    {
+     "text": "\"a",
+     "start_frame": 0,
+     "end_frame": 1
+    },
+    {
+     "text": "50%",
+     "start_frame": 2,
+     "end_frame": 20
+    },
+    {
+     "text": "profit.\"",
+     "start_frame": 22,
+     "end_frame": 30
+    }
+   ]
+  },
+  {
+   "start_frame": 32,
+   "end_frame": 82,
+   "text": "And United expected about one",
+   "words": [
+    {
+     "text": "And",
+     "start_frame": 32,
+     "end_frame": 40
+    },
+    {
+     "text": "United",
+     "start_frame": 42,
+     "end_frame": 50
+    },
+    {
+     "text": "expected",
+     "start_frame": 52,
+     "end_frame": 60
+    },
+    {
+     "text": "about",
+     "start_frame": 62,
+     "end_frame": 70
+    },
+    {
+     "text": "one",
+     "start_frame": 72,
+     "end_frame": 80
+    }
+   ]
+  },
+  {
+   "start_frame": 82,
+   "end_frame": 121,
+   "text": "mile in seven never",
+   "words": [
+    {
+     "text": "mile",
+     "start_frame": 82,
+     "end_frame": 90
+    },
+    {
+     "text": "in",
+     "start_frame": 92,
+     "end_frame": 100
+    },
+    {
+     "text": "seven",
+     "start_frame": 101,
+     "end_frame": 110
+    },
+    {
+     "text": "never",
+     "start_frame": 111,
+     "end_frame": 119
+    }
+   ]
+  },
+  {
+   "start_frame": 121,
+   "end_frame": 168,
+   "text": "to be spent at all,",
+   "words": [
+    {
+     "text": "to",
+     "start_frame": 121,
+     "end_frame": 129
+    },
+    {
+     "text": "be",
+     "start_frame": 131,
+     "end_frame": 139
+    },
+    {
+     "text": "spent",
+     "start_frame": 141,
+     "end_frame": 149
+    },
+    {
+     "text": "at",
+     "start_frame": 151,
+     "end_frame": 159
+    },
+    {
+     "text": "all,",
+     "start_frame": 161,
+     "end_frame": 168
+    }
+   ]
+  }
+ ],
+ "sequences": [],
+ "duration_frames": 168
+}

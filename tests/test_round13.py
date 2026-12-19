@@ -182,3 +182,38 @@ def test_a_declared_strike_through_is_not_a_crossing():
     assert not [f for f in frame_findings(beat, geo, 60, fps=30) if f.check == "text_crossed"]
     geo["occluders"] = [{**line, "role": "graphic"}]
     assert [f.check for f in frame_findings(beat, geo, 60, fps=30) if f.check == "text_crossed"] == ["text_crossed"]
+
+
+def _crowd_geo(gap):
+    pill_top = 900
+    return {"texts": [
+        {"text": "mile in seven never", "role": "caption", "box": [700, pill_top + 8, 1220, pill_top + 60], "opacity": 1},
+        {"text": "miles never to be spent", "role": "graphic", "box": [640, 800, 1280, pill_top - gap + 6],
+         "ink": [650, 810, 1270, pill_top - gap], "opacity": 1}]}
+
+
+def test_graphic_text_hugging_the_caption_pill_is_flagged():
+    """ep01 u032: the unit grid's label sat 10px over the caption pill after the push-in and read as subtitle."""
+    from studio.editorial.geometry_qc import crowd_findings
+    b = {"id": "u032", "start_frame": 0, "duration_frames": 168, "graphic": {"component": "unit_grid"}}
+    assert [x.check for x in crowd_findings(b, _crowd_geo(10), 140, fps=30)] == ["caption_crowd"]
+    assert not crowd_findings(b, _crowd_geo(30), 140, fps=30)
+    assert not crowd_findings(b, _crowd_geo(10), 3, fps=30)       # still entering
+
+
+GRID_PLAN = Path(__file__).parent / "fixtures" / "grid_r13.plan.json"
+
+
+@pytest.mark.render
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_the_unit_grid_label_clears_the_caption_pill(tmp_path):
+    from studio.editorial.geometry_qc import crowd_findings, run_geometry
+    from studio.evals.frames import _public
+    plan = json.loads(GRID_PLAN.read_text())
+    b = plan["beats"][0]
+    frames = [b["duration_frames"] - 1, 120]
+    _, geo, _ = run_geometry(GRID_PLAN, tmp_path, public=_public(tmp_path), frames=frames)
+    for f in frames:
+        g = geo["frames"][str(f)]
+        assert [x for x in g["texts"] if x["role"] == "caption"], "fixture lost its caption"
+        assert not crowd_findings(b, g, f, fps=30), f

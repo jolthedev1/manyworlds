@@ -69,7 +69,7 @@ COVER_MIN = 0.10             # share of a part's box a callout may cover before 
 OWNER = {"text_repeat": "shots", "label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
          "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots", "lopsided": "shots",
-         "text_dissolve": "renderer"}
+         "text_dissolve": "renderer", "caption_crowd": "shots"}
 BALANCE_OPTICAL_Y = 0.46     # the frame's optical centre (share of its height): a picture balanced on it sits a little high
 BALANCE_OFF = 0.15           # the content's ink centroid this far from the frame's centre (share of the frame) is lopsided
 BALANCE_MARGIN = 3.0         # ... or one margin of its ink box this many times its opposite's
@@ -85,6 +85,7 @@ LOCATOR_MAX_KM = 1200        # a one-place locator frames at most this many km a
                              # Northeast at zoom 7 was ~4300 km: one dot in 90% irrelevant coast)
 PAPER_TOL = 4                # px at 1080: content this far past its ground's paper box has left the sheet
 CAPTION_BIG_PX = 60          # graphic text this large (1080p) is a figure or a title: a caption may never sit on it
+CAPTION_CROWD = 16           # px at 1080p: graphic text ending nearer than this above a caption pill reads as part of it
 CAPTION_PAD = (12, 8)        # the caption pill's padding around its words (px at 1080p): the pill is the occluder
 ENTRANCE = (1, 6)            # frames after the cut sampled for every graphic beat: the entrance, where a figure
                              # rising or sliding in can pass under the caption band before it settles
@@ -262,6 +263,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
         out += covered_part_findings(beat, geo, frame, fps=fps)
     out += dissolve_findings(beat, geo, frame, fps=fps)
     out += caption_findings(beat, geo, frame, fps=fps, height=height)
+    out += crowd_findings(beat, geo, frame, fps=fps, height=height)
     out += paper_findings(beat, geo, frame, fps=fps, height=height)
     out += map_findings(beat, geo, frame, fps=fps, width=width, height=height, settled=settled)
     for x in geo.get("texts") or []:
@@ -645,6 +647,37 @@ def caption_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int
                            "fade, never rise through the captions", "major", beat["id"],
                            {"text": x["text"][:80], "frame": frame, "send_back_to": OWNER["text_caption"],
                             "depth_px": round(depth, 1), "ink": ink}))
+    return out
+
+
+def crowd_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int = 1080) -> list[Finding]:
+    """`caption_crowd` (minor): graphic text whose ink ends less than CAPTION_CROWD px above a live caption's pill,
+    side by side with it, once the entrance is over: the line reads as part of the subtitle (ep01 u032: "miles
+    never to be spent" 10px over the pill after the push-in). The kit's own floors leave 20+ px."""
+    if frame - beat["start_frame"] < 10:
+        return []
+    k = 1080 / float(height or 1080)
+    texts = geo.get("texts") or []
+    caps = [x for x in texts if x["role"] == "caption" and x.get("opacity", 1) >= 0.9]
+    if not caps:
+        return []
+    px_, py_ = CAPTION_PAD[0] / k, CAPTION_PAD[1] / k
+    top = min(c["box"][1] for c in caps) - py_
+    x0, x1 = min(c["box"][0] for c in caps) - px_, max(c["box"][2] for c in caps) + px_
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    out = []
+    for x in texts:
+        if x["role"] != "graphic" or x.get("opacity", 1) < 0.5:
+            continue
+        ink = x.get("ink") or x["box"]
+        gap = (top - ink[3]) * k
+        if ink[2] > x0 and ink[0] < x1 and 0 <= gap < CAPTION_CROWD:
+            out.append(Finding("caption_crowd", round(frame / fps, 2),
+                               f'{beat["id"]} ({comp}): "{x["text"][:40]}" ends {gap:.0f}px above the caption pill: it '
+                               "reads as part of the subtitle", "keep graphic text at least 20px clear of the caption "
+                               "band after the camera's push", "minor", beat["id"],
+                               {"text": x["text"][:80], "frame": frame, "send_back_to": OWNER["caption_crowd"],
+                                "gap_px": round(gap, 1)}))
     return out
 
 
