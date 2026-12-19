@@ -392,6 +392,8 @@ def test_source_lines_and_the_tape_are_phone_readable(tmp_path):
     """Viewer pass: the certificate's and the bleed quote's source were 16px caps, the tape 17px."""
     T = _run(tmp_path, "worlds/compositions.tsx", "M.SMALL_TYPE")
     assert T["source"] >= 24 and T["tape"] >= 22
+    assert _run(tmp_path, "stage/DocQuote.tsx", "M.DOCQUOTE_SOURCE_PX") >= 24          # the archive quote's source (was 21)
+    assert "<Label size={DOCQUOTE_SOURCE_PX}" in _src("stage/DocQuote.tsx")
     c = _src("worlds/compositions.tsx")
     for comp in ("export const EngravedNumber", "export const SpotWords", "const Tape: React.FC"):
         body = c[c.index(comp):c.index("\n};\n", c.index(comp))]

@@ -22,6 +22,8 @@ export type DocQuoteProps = {
 };
 
 export const DOCQUOTE_MAX_LINES = 4;
+/** The source line under the quote (1080p px). */
+export const DOCQUOTE_SOURCE_PX = 24;
 
 /** The quoted words without their own outer quote marks: the card draws the marks. Was: a source text that kept
  *  its marks printed doubled ('\u201C\u201CBoth', salad_back u006, u019, u042) or a lone closing mark (u143). */
@@ -171,7 +173,8 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
         </div>
         <div style={{position: 'absolute', left: colL * u, top: (top + blockH + 34) * u, display: 'flex', alignItems: 'center', gap: 18 * u, opacity: srcIn}}>
           <div style={{width: 46 * u, height: 4 * u, background: st.accent}} />
-          <Label size={21} color={alpha(st.secondary, 0.75)} tracking={0.2}>
+          {/* 24px: the source is read on a phone (was 21) */}
+          <Label size={DOCQUOTE_SOURCE_PX} color={alpha(st.secondary, 0.8)} tracking={0.18}>
             {props.source}
           </Label>
         </div>
