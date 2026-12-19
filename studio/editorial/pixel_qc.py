@@ -99,7 +99,8 @@ def settled_time(beat: dict, fps: int) -> float:
 
 
 HERO_CARDS = {"hero_number"}
-HERO_BOX_MIN = 0.12   # a hero card's content box (2-98% ink extent) over the picture area
+HERO_BOX_MIN = 0.20   # a hero card's content box (2-98% ink extent) over the picture area (the ep01 v8 audit's sparse
+                      # phrase cards measure 0.11-0.19; salad_back $60M and $82M 0.26)
 
 
 def darkspace(plan: dict, smp: Samples, ink: np.ndarray, box: np.ndarray, S: list[Shot], R: dict) -> list[Finding]:

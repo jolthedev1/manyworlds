@@ -2,7 +2,9 @@
 
 salad_back u024 ($4), u134 ($60M), u151 ($82M) on the Vault: a big centred figure whose glyphs cover 8-14% of the
 picture was flagged "darkspace" major, while the same card on any non-navy ground scored ~100% (the ink rule
-measures the ground). A hero card fails when its figure is small; the content box measures that."""
+measures the ground). A hero card fails when its figure is small; the content box measures that. Its floor (20%)
+keeps the ep01 v8 audit's sparse phrase cards flagged (0.11-0.19) and passes $60M/$82M (0.26); the two-glyph $4
+card (0.19) stays flagged: the figure is set no bigger than a four-glyph one, which is the card's weakness."""
 import numpy as np
 
 from studio.editorial.pixel_qc import Samples, darkspace, occupancy
@@ -36,12 +38,13 @@ def test_a_big_centred_figure_passes_and_a_small_one_fails():
     # the weak card: the same figure at a third of the size, nothing else
     f[16:32, 36:44, 92:94] = cream; f[16:32, 36:38, 92:100] = cream
     # u151: four glyphs, pill and line
-    for x0 in (62, 80, 98, 116):
-        f[32:48, 22:48, x0:x0 + 4] = cream; f[32:48, 22:26, x0:x0 + 14] = cream
-    f[32:48, 14:17, 92:100] = cream
-    f[32:48, 52:55, 66:126] = cream
+    for x0 in (52, 74, 96, 118):            # as rendered: 4 glyphs ~32 rows tall, ~90 columns wide
+        f[32:48, 18:50, x0:x0 + 5] = cream; f[32:48, 18:22, x0:x0 + 18] = cream
+    f[32:48, 10:13, 92:100] = cream
+    f[32:48, 56:59, 66:126] = cream
     smp = Samples(f, 4.0)
     ink, box = occupancy(f, "#0E1520", P)
     assert ink[8] < P["beat_occupancy_min"] and ink[40] < P["beat_occupancy_min"]   # the old rule flagged both
     found = [x for x in darkspace(plan, smp, ink, box, shots(plan), R) if x.beat]
-    assert [x.beat for x in found] == ["small"], [(x.beat, x.message) for x in found]
+    assert box[8] < 0.2 <= box[40], (box[8], box[40])
+    assert [x.beat for x in found] == ["u024", "small"], [(x.beat, x.data) for x in found]
