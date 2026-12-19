@@ -8,10 +8,10 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {WorldSceneProvider} from '../../motion/context';
 import {useStage, WorldTheme} from '../theme';
-import {STREET_FILTER, StreetGrade, WorldGround, WorldOver} from './grounds';
+import {GroundContent, STREET_FILTER, StreetGrade, WorldGround, WorldOver, groundBox} from './grounds';
 import {WorldSpec, adaptProps, worldPalette, worldTokens} from './looks';
 import {WORLD_KIT} from './compositions';
-import {ActiveWorld} from './active';
+import {ActiveWorld, GroundBoxProvider} from './active';
 
 export const WorldFrame: React.FC<{spec: WorldSpec; duration: number; component?: string; props?: Record<string, unknown> | null; children: React.ReactNode}> = ({
   spec,
@@ -61,12 +61,18 @@ const WorldBody: React.FC<{spec: WorldSpec; duration: number; component?: string
   const p = worldPalette(spec);
   // a macro insert IS the set: the world keeps its material and light, not its props (no clip floating over a close-up)
   const bare = component === 'macro_insert';
+  // a ground with a sheet (the Desk's page) publishes the box its component is laid in: nothing leaves the paper
+  const box = groundBox(spec, {bare});
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <WorldTheme stage={tokens}>
         <WorldGround spec={spec} p={p} duration={duration} bare={bare} />
         <WorldSceneProvider>
-          <AbsoluteFill>{children}</AbsoluteFill>
+          <GroundBoxProvider box={box}>
+            <GroundContent box={box}>
+              <AbsoluteFill>{children}</AbsoluteFill>
+            </GroundContent>
+          </GroundBoxProvider>
         </WorldSceneProvider>
         <WorldOver spec={spec} p={p} duration={duration} component={component} bare={bare} />
       </WorldTheme>

@@ -160,16 +160,78 @@ export const Highlighter: React.FC<{x: number; y: number; rot: number; color: st
 
 // ------------------------------------------------------------------------------------------------ The Desk
 
-/** The page every Desk scene is set on: x0..x1 of the frame, running off the bottom, a hair rotated. */
-export const DESK_PAGE = {x0: 70, x1: 1712, y0: 40, rot: -0.45};
+/** The page every Desk scene is set on: x0..x1 of the frame, running off the bottom, a hair rotated. x1 1800 (was
+ * 1712): the page is as wide as the house layout, so a chart laid on it keeps its size. */
+export const DESK_PAGE = {x0: 70, x1: 1800, y0: 40, rot: -0.45};
+const PAGE_H = 1200;
 
 /** The page for this shot: the same page, never laid down the same way twice (seeded rotation and offset). */
-const deskPage = (s: number) => ({...DESK_PAGE, x0: DESK_PAGE.x0 + (hash01(s + 21) - 0.5) * 40, rot: DESK_PAGE.rot + (hash01(s + 22) - 0.5) * 1.5});
+export const deskPage = (s: number) => ({...DESK_PAGE, x0: DESK_PAGE.x0 + (hash01(s + 21) - 0.5) * 40, rot: DESK_PAGE.rot + (hash01(s + 22) - 0.5) * 1.5});
+
+type Box = {x0: number; y0: number; x1: number; y1: number};
+/** The content box's margins inside the paper (1080 units): the sides, and the top (the band the clip grips). */
+export const PAPER_MARGIN = {side: 40, top: 64};
+/** The part of a component's own 1920x1080 layout that holds its content: the header's left (140) to its right edge
+ * (140 + 1640) with 20 of slack, from the header's top (100) down. This is what the ground fits into its box. */
+export const LAYOUT_BOX = {x0: 120, x1: 1800, y0: 100};
+
+/** What a ground publishes: the paper (the axis-aligned box inside the rotated page, down to the frame's foot), the
+ * content box inside it (paper minus margins) and the fit that lays a component's layout into the content box
+ * (layout x,y -> tx + k*x, ty + k*y). */
+export type GroundBox = {paper: Box; content: Box; k: number; tx: number; ty: number};
+
+/** The inscribed box of a page (origin x0,y0, width w, rotated `rot` degrees about its top-left) above y = foot. */
+export const pageInner = (pg: {x0: number; x1: number; y0: number; rot: number}, foot = 1080): Box => {
+  const a = (pg.rot * Math.PI) / 180;
+  const c = Math.cos(a);
+  const sn = Math.sin(a);
+  const w = pg.x1 - pg.x0;
+  const tr = {x: pg.x0 + w * c, y: pg.y0 + w * sn};
+  const left = (y: number) => pg.x0 + (y - pg.y0) * (-sn / c);
+  const right = (y: number) => tr.x + (y - tr.y) * (-sn / c);
+  const y0 = Math.max(pg.y0, tr.y);
+  return {x0: Math.max(left(y0), left(foot)), y0, x1: Math.min(right(y0), right(foot)), y1: Math.min(foot, pg.y0 + PAGE_H * c)};
+};
+
+/** Fit a component's layout (LAYOUT_BOX) into a content box: never enlarged, centred across, top-aligned, and never
+ * lower on the frame than the layout's own foot (theme `bottom`: 840 over captions, 970 without), so the caption
+ * band the component keeps clear stays clear. */
+export const fitLayout = (content: Box): {k: number; tx: number; ty: number} => {
+  const lw = LAYOUT_BOX.x1 - LAYOUT_BOX.x0;
+  const cw = content.x1 - content.x0;
+  const foot = Math.min(...[840, 970].map((b) => (b - content.y0) / (b - LAYOUT_BOX.y0)));
+  const k = Math.min(1, cw / lw, foot);
+  return {k, tx: content.x0 + (cw - k * lw) / 2 - k * LAYOUT_BOX.x0, ty: content.y0 - k * LAYOUT_BOX.y0};
+};
+
+/** The box a world's ground lays its component in, or null when the ground is the whole frame (every world but the
+ * Desk, and a bare or composed desk shot, which draws its own sheet). */
+export const groundBox = (spec: WorldSpec | null | undefined, opts: {bare?: boolean} = {}): GroundBox | null => {
+  if (!spec || spec.name !== 'desk' || spec.compose || opts.bare) return null;
+  const paper = pageInner(deskPage(seedNum(spec)));
+  const content = {x0: paper.x0 + PAPER_MARGIN.side, y0: paper.y0 + PAPER_MARGIN.top, x1: paper.x1 - PAPER_MARGIN.side, y1: paper.y1};
+  return {paper, content, ...fitLayout(content)};
+};
+
+/** Lays the component inside its ground's content box (the ground publishes the box; nothing per component). The
+ * marker records the box for the geometry probe. */
+export const GroundContent: React.FC<{box: GroundBox | null; children: React.ReactNode}> = ({box, children}) => {
+  const {u} = useTheme();
+  if (!box) return <>{children}</>;
+  return (
+    <AbsoluteFill data-ground="content">
+      <AbsoluteFill style={{transform: `translate(${box.tx * u}px, ${box.ty * u}px) scale(${box.k})`, transformOrigin: '0 0'}}>
+        {children}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
 
 const DeskGround: React.FC<GP> = ({spec, p, bare}) => {
   const {u, width, height} = useTheme();
   const s = seedNum(spec);
   const pg = deskPage(s);
+  const box = groundBox(spec, {bare});
   if (bare) {
     return (
       <AbsoluteFill style={{background: p.ground, overflow: 'hidden'}}>
@@ -193,38 +255,73 @@ const DeskGround: React.FC<GP> = ({spec, p, bare}) => {
         boxShadow: `0 ${1 * u}px ${2 * u}px rgba(40,25,10,0.35), 0 ${18 * u}px ${44 * u}px rgba(40,25,10,0.35)`}}>
         <Tex src={paperTexture((s + 1) % 4)} blend="multiply" opacity={0.16} style={{width: width, height: height}} />
       </div>
+      {/* the paper box the ground publishes, for the geometry probe (paints nothing) */}
+      {box ? <div data-qc="paper" style={{position: 'absolute', left: box.paper.x0 * u, top: box.paper.y0 * u,
+        width: (box.paper.x1 - box.paper.x0) * u, height: (box.paper.y1 - box.paper.y0) * u}} /> : null}
     </AbsoluteFill>
   );
 };
 
 const STAMP_WORDS = ['FILED', 'RECEIVED', 'EXHIBIT', 'COPY'];
 
-const DeskOver: React.FC<GP & {component?: string}> = ({spec, p, component, bare}) => {
-  const st = useStage();
+/** Where the Desk's set dressing lies, placed from the published content box so it never lands on the
+ * component's text: the clip grips the page's top edge in the band above the box; the second clip grips the page's
+ * right edge pointing out onto the wood; the pen lies on the wood right of the page or across the page's foot under
+ * the content; the stamp is inked in the page's bottom-right corner under the content and right of the captions,
+ * or not at all when that corner has no room. `bottom` is the lowest y the component's layout uses (theme). */
+export const deskDressing = (spec: WorldSpec, bottom: number, opts: {doc?: boolean} = {}) => {
   const s = seedNum(spec);
-  const t = tempOf(spec);
   const pg = deskPage(s);
   const props = new Set(spec.props ?? ['clip', 'stamp', 'pen']);
+  const box = groundBox(spec)!;
+  const c = box.content;
+  const foot = box.ty + box.k * bottom; // the content's lowest y on the frame
+  const STAMP = 150;
+  const stampY = foot + 14;
+  // captions are centred and at most 1280 wide: their pill ends at x 1612
+  const stampX = Math.max(1622, c.x1 - STAMP + 6) + hash01(s + 1) * 8;
+  const stamp = props.has('stamp') && hash01(s + 7) > 0.3 && 1080 - stampY >= 110 && stampX + STAMP <= box.paper.x1 - 6
+    ? {x: stampX, y: stampY, size: STAMP, rot: -16 + hash01(s + 2) * 12, word: STAMP_WORDS[Math.floor(hash01(s + 8) * STAMP_WORDS.length)]}
+    : null;
+  // the pen: on the wood right of the page, or across the foot (left, or right when the stamp leaves it free)
+  const pens = [
+    {x: Math.max(1850, c.x1 + 90), y: 150, rot: 94},
+    {x: 110, y: Math.max(1022, foot + 30), rot: 5},
+    {x: 1240, y: Math.max(1010, foot + 40), rot: -3},
+  ].filter((q, i) => !(stamp && i === 2) && !(opts.doc && i === 0));
+  const pen = props.has('pen') ? pens[Math.floor(hash01(s + 5) * pens.length)] : null;
+  const CLIP_H = 170;
+  return {
+    // the top clip's foot sits 10 above the content box
+    clip: props.has('clip') ? {x: pg.x0 + 180 + hash01(s + 3) * 260, y: c.y0 - 10 - CLIP_H, rot: -3 + hash01(s) * 6} : null,
+    clip2: props.has('clip') && hash01(s + 4) > 0.4 ? {x: box.paper.x1 - 18, y: 700, rot: -64, scale: 0.85} : null,
+    stamp,
+    pen,
+  };
+};
+
+const DeskOver: React.FC<GP & {component?: string}> = ({spec, p, component, bare}) => {
+  const st = useStage();
+  const {bottom} = useTheme();
+  const t = tempOf(spec);
+  const s = seedNum(spec);
   const lamp = t >= 0 ? W.desk.lamp_warm : W.desk.lamp_cool;
   const doc = component === 'doc_quote';
-  // seeded set dressing: where the pen lies, whether a stamp is on the page and which, whether the blinds rake
-  const penAt = [{x: 1240, y: 1010, rot: -8}, {x: 110, y: 1022, rot: 5}, {x: 1850, y: 150, rot: 94}][Math.floor(hash01(s + 5) * (doc ? 2 : 3))];
-  const stamp = props.has('stamp') && hash01(s + 7) > 0.3;
-  const word = STAMP_WORDS[Math.floor(hash01(s + 8) * STAMP_WORDS.length)];
+  const dress = bare || spec.compose ? null : deskDressing(spec, bottom, {doc});
   // the stamp is ink, not the accent: the accent is the one thing that matters (the highlight, the figure)
   const stampInk = mix(p.ink, '#2B3A67', 0.65);
   const blinds = spec.set_piece || t < -0.3 || hash01(s + 11) > 0.6;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      {bare ? null : <>
-      {props.has('clip') ? <PaperClip x={pg.x0 + 180 + hash01(s + 3) * 260} y={pg.y0 - 46} rot={-3 + hash01(s) * 6} /> : null}
-      {props.has('clip') && hash01(s + 4) > 0.4 ? <PaperClip x={1790} y={760} rot={64} scale={0.85} /> : null}
-      {stamp ? (
-        <Stamp x={1470 + hash01(s + 1) * 30} y={52} rot={-16 + hash01(s + 2) * 12} color={stampInk} word={word}
-          ring="LINE ITEM · RECEIVED · FROM THE RECORD · " size={170} opacity={0.62} />
-      ) : null}
-      {props.has('pen') ? <Highlighter x={penAt.x} y={penAt.y} rot={penAt.rot} color={st.accent} /> : null}
-      </>}
+      {dress ? <AbsoluteFill data-qc="dressing">
+        {dress.clip ? <PaperClip {...dress.clip} /> : null}
+        {dress.clip2 ? <PaperClip {...dress.clip2} /> : null}
+        {dress.stamp ? (
+          <Stamp x={dress.stamp.x} y={dress.stamp.y} rot={dress.stamp.rot} color={stampInk} word={dress.stamp.word}
+            ring="LINE ITEM · RECEIVED · FROM THE RECORD · " size={dress.stamp.size} opacity={0.62} />
+        ) : null}
+        {dress.pen ? <Highlighter {...dress.pen} color={st.accent} /> : null}
+      </AbsoluteFill> : null}
       {/* the light: a warm (or daylight) key from the upper left, falloff to the lower right */}
       <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 85% at 24% 18%, ${alpha(lamp, 0.42)} 0%, ${alpha(lamp, 0.12)} 45%, rgba(0,0,0,0) 75%)`, mixBlendMode: 'soft-light'}} />
       <AbsoluteFill style={{background: `radial-gradient(ellipse 95% 95% at 30% 25%, rgba(0,0,0,0) 62%, rgba(45,28,12,0.24) 100%)`, mixBlendMode: 'multiply'}} />
@@ -401,12 +498,14 @@ const MapOver: React.FC<GP & {component?: string}> = ({spec, p, component}) => {
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {component === 'route_map' || component === 'map_pins' ? <Tex src={paperTexture((s + 2) % 4)} blend="multiply" opacity={0.3} /> : null}
+      <AbsoluteFill data-qc="dressing">
       <CompassRose x={1760} y={880} r={78} ink={p.ink} accent={p.accent} opacity={0.6} />
       {/* scale bar: set dressing only; over a real projected map it would be a false scale, so it goes */}
       {component === 'route_map' || component === 'map_pins' ? null : <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
         {[0, 1, 2, 3].map((k) => <rect key={k} x={(1610 + k * 60) * u} y={78 * u} width={60 * u} height={7 * u} fill={k % 2 ? 'none' : p.ink} stroke={p.ink} strokeWidth={1 * u} fillOpacity={0.7} />)}
         <text x={1610 * u} y={68 * u} fontFamily={st.label} fontWeight={700} fontSize={13 * u} letterSpacing={2 * u} fill={p.ink} fillOpacity={0.7}>0 · · · 100 MI</text>
       </svg>}
+      </AbsoluteFill>
       <Neatline ink={p.ink} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 90% 90% at 40% 35%, rgba(0,0,0,0) 60%, rgba(30,42,51,0.22) 100%)', mixBlendMode: 'multiply'}} />
     </AbsoluteFill>

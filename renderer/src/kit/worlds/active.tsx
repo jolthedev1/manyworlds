@@ -8,12 +8,22 @@ import {LOOK_TOKENS} from '../stage/brand.gen';
 import {mix} from '../stage/tokens';
 import {useStage} from '../theme';
 import {WorldName, WorldPalette, WorldSpec, worldPalette} from './looks';
+import type {GroundBox} from './grounds';
 
 const Ctx = createContext<WorldSpec | null>(null);
 
 export const ActiveWorld: React.FC<{spec: WorldSpec | null | undefined; children: React.ReactNode}> = ({spec, children}) => (
   <Ctx.Provider value={spec ?? null}>{children}</Ctx.Provider>
 );
+
+const BoxCtx = createContext<GroundBox | null>(null);
+
+/** The box the world's ground lays the component in (the Desk's page; null when the ground is the whole frame). The
+ * ground fits the component's layout into it already (GroundContent); a component reads it only to know its sheet. */
+export const GroundBoxProvider: React.FC<{box: GroundBox | null; children: React.ReactNode}> = ({box, children}) => (
+  <BoxCtx.Provider value={box}>{children}</BoxCtx.Provider>
+);
+export const useGroundBox = (): GroundBox | null => useContext(BoxCtx);
 
 export type WorldObject = {
   /** the world this beat is set in ('vault' when the plan gave none) */

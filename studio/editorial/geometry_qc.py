@@ -45,7 +45,9 @@ VEIL_AREA = 0.25             # an occluder this big (share of frame) is a veil, 
 PLATE_AREA = 0.25            # a plate is smaller than this; a card filling the frame is the ground
 MIN_OPACITY = 0.3            # text fading in or out is not judged
 OWNER = {"text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
-         "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots"}
+         "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
+         "text_dressing": "shots", "content_off_paper": "shots"}
+PAPER_TOL = 4                # px at 1080: content this far past its ground's paper box has left the sheet
 CAPTION_BIG_PX = 60          # graphic text this large (1080p) is a figure or a title: a caption may never sit on it
 CAPTION_PAD = (12, 8)        # the caption pill's padding around its words (px at 1080p): the pill is the occluder
 ENTRANCE = (1, 6)            # frames after the cut sampled for every graphic beat: the entrance, where a figure
@@ -146,8 +148,8 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
     occ = geo.get("occluders") or []
     out: list[Finding] = []
 
-    def add(check, sev, text, detail, fix, **data):
-        if not settled:
+    def add(check, sev, text, detail, fix, always=False, **data):
+        if not settled and not always:
             if check in ("text_off_frame", "text_unsafe", "text_clipped", "text_overflow"):
                 return
             sev, detail = "minor", detail + " (mid-build)"
@@ -155,9 +157,10 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
                            {"text": text[:80], "frame": frame, "send_back_to": OWNER[check], **data}))
 
     out += caption_findings(beat, geo, frame, fps=fps, height=height)
+    out += paper_findings(beat, geo, frame, fps=fps, height=height)
     for x in geo.get("texts") or []:
-        if x.get("opacity", 1) < MIN_OPACITY:
-            continue
+        if x.get("opacity", 1) < MIN_OPACITY or x["role"] == "dressing":
+            continue  # fading text is not judged; set dressing's own print (a stamp's ring) is a prop, not copy
         cap = x["role"] == "caption"
         text = x["text"]
         x0, y0, x1, y1 = x["box"]
@@ -194,6 +197,13 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
             o = occ[h["by"]]
             if o.get("area", 0) >= VEIL_AREA or o.get("role") == "caption":
                 continue
+            if o.get("role") == "dressing":
+                # the set's props (a clip, a stamp, a pen) lie over the page, never over its copy: major on any
+                # frame (the dressing does not move; the text it covers is on screen)
+                add("text_dressing", "major", text, f'is covered by the set dressing ({o["name"]}) over {h["chars"][:12]}',
+                    "place the dressing from the ground's published content box (or reserve the corner), never over "
+                    "the component's text", always=True, by=o["name"], glyphs=h["chars"])
+                continue
             if o["kind"] == "text":
                 if _norm(o.get("text") or "") == _norm(text):
                     continue  # an echo of itself: a shadow, a misregistered stamp print, a blur copy
@@ -227,7 +237,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
             if b["on"] < 0:
                 continue
             o = occ[b["on"]]
-            if o.get("area", 0) >= VEIL_AREA or o.get("el") == pel:
+            if o.get("area", 0) >= VEIL_AREA or o.get("el") == pel or o.get("role") == "dressing":
                 continue
             if o["kind"] == "stroke" and b.get("strong"):
                 add("text_crossed", "major", text, f'has a line ({o["name"]}, {o.get("sw") or "?"}px'
@@ -272,6 +282,47 @@ def caption_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int
                            "fade, never rise through the captions", "major", beat["id"],
                            {"text": x["text"][:80], "frame": frame, "send_back_to": OWNER["text_caption"],
                             "depth_px": round(depth, 1), "ink": ink}))
+    return out
+
+
+def paper_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int = 1080) -> list[Finding]:
+    """`content_off_paper`: graphic content laid on a ground's sheet (the Desk's page publishes its paper box) that
+    runs past the paper onto the folder or the wood, a text by its glyphs, a bar or a plate by its painted box. Major
+    on any frame: a chart is drawn ON the sheet, so nothing of it may leave the sheet."""
+    paper = geo.get("paper") or []
+    if not paper:
+        return []
+    k = 1080 / float(height or 1080)
+    tol = PAPER_TOL / k
+    px0, py0, px1, _ = paper[0]
+    bid = beat["id"]
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    t = round(frame / fps, 2)
+    fix = ("lay the component inside the paper's content box the ground publishes (GroundContent); never draw past "
+           "the sheet")
+    out = []
+
+    def past(b):
+        return max(px0 - b[0], b[2] - px1, py0 - b[1])
+
+    for x in geo.get("texts") or []:
+        if not x.get("ground") or x["role"] in ("caption", "chrome", "dressing") or x.get("opacity", 1) < MIN_OPACITY:
+            continue
+        d = past(x["box"])
+        if d > tol:
+            out.append(Finding("content_off_paper", t, f'{bid} ({comp}): "{x["text"][:40]}" runs {d * k:.0f}px past '
+                               f"its paper (box {x['box'][0]:.0f},{x['box'][1]:.0f}-{x['box'][2]:.0f},"
+                               f"{x['box'][3]:.0f}; paper {px0:.0f},{py0:.0f}-{px1:.0f})", fix, "major", bid,
+                               {"text": x["text"][:80], "frame": frame, "send_back_to": OWNER["content_off_paper"],
+                                "past_px": round(d * k, 1)}))
+    spill = [s for s in geo.get("spill") or [] if s.get("out", 0) > tol]
+    if spill:
+        w = max(spill, key=lambda s: s["out"])
+        out.append(Finding("content_off_paper", t, f"{bid} ({comp}): {len(spill)} painted element(s) leave the paper, "
+                           f"worst {w['name']} ({w['kind']}) {w['out'] * k:.0f}px past it (paper {px0:.0f},{py0:.0f}-"
+                           f"{px1:.0f})", fix, "major", bid,
+                           {"text": "", "by": w["name"], "frame": frame, "send_back_to": OWNER["content_off_paper"],
+                            "past_px": round(w["out"] * k, 1), "n": len(spill)}))
     return out
 
 

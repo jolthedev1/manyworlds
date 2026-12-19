@@ -245,3 +245,49 @@ def test_renderer_side_is_wired():
     assert "actualBoundingBoxDescent" in js and "ink: ink ?" in js   # the ink box the caption check reads
     for f in ("layout.mjs", "stills.mjs"):
         assert "--geometry" in (ROOT / "renderer" / f).read_text()
+
+
+# ---- set dressing over text, and content off its ground's paper (the Desk's page)
+
+def test_set_dressing_over_text_is_major_even_mid_build():
+    clip = {"el": 4, "name": "path", "kind": "stroke", "sw": 4.8, "role": "dressing", "box": [250, -6, 310, 164],
+            "area": 0.005}
+    geo = {"texts": [text(0, "Opening the Tanks", [140, 100, 900, 180])], "occluders": [CANVAS, clip],
+           "hits": [{"text": 0, "by": 1, "glyphs": 1, "chars": "n", "first": 4, "idx": [4]}], "backs": []}
+    for settled in (True, False):
+        f = run(geo, beat(comp="comparison"), settled=settled)
+        assert checks(f) == {("text_dressing", "major")}, settled
+        assert "set dressing" in f[0].detail and f[0].data["send_back_to"] == "shots"
+
+
+def test_dressing_own_print_is_not_judged_as_copy():
+    # a stamp's ring legend running off the frame is the prop's, not the component's
+    geo = {"texts": [text(0, "LINE ITEM", [1700, 1040, 1850, 1110], role="dressing", offframe="ITEM", offframe_n=4)],
+           "occluders": [CANVAS], "hits": [], "backs": []}
+    assert run(geo) == []
+
+
+def paper_geo(texts=(), spill=()):
+    return {"texts": list(texts), "occluders": [CANVAS], "hits": [], "backs": [], "paper": [[79, 40, 1712, 1080]],
+            "spill": list(spill)}
+
+
+def test_content_off_paper_is_major():
+    bar = {"name": "div", "kind": "box", "box": [140, 400, 1780, 480], "out": 68}
+    f = run(paper_geo(spill=[bar]), beat(comp="comparison"))
+    assert checks(f) == {("content_off_paper", "major")} and "1 painted element" in f[0].detail
+    t = text(0, "$20M", [1650, 420, 1830, 500], ground=True)
+    f = run(paper_geo(texts=[t]), beat(comp="comparison"), settled=False)  # any frame
+    assert checks(f) == {("content_off_paper", "major")} and "$20M" in f[0].detail
+
+
+def test_content_inside_paper_and_unlaid_text_are_clean():
+    inside = text(0, "Haupt's capital", [140, 300, 600, 340], ground=True)
+    caption = text(1, "the bank was short", [400, 950, 1700, 990], role="caption", ground=True)
+    chrome = text(2, "Line Item", [1760, 1040, 1890, 1060])  # not laid on the paper (no ground flag)
+    graze = {"name": "div", "kind": "box", "box": [140, 400, 1714, 480], "out": 2}  # within tolerance
+    assert [x for x in run(paper_geo(texts=[inside, caption, chrome], spill=[graze])) if x.check == "content_off_paper"] == []
+    # no paper published (every world but the Desk): nothing to judge
+    g = paper_geo(spill=[{"name": "div", "kind": "box", "box": [0, 0, 1900, 100], "out": 300}])
+    g["paper"] = []
+    assert run(g) == []

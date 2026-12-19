@@ -311,6 +311,7 @@ export function pageGeometry(W, H) {
       }
     }
     texts.push({id, text: o.text.slice(0, 160), role: roleOf(el), name: nameOf(el), svg: o.svg,
+      ground: el.closest('[data-ground]') ? true : undefined,
       px: r1(parseFloat(o.cs.fontSize) * scaleOf(el)), opacity: Math.round(o.op * 100) / 100,
       box: box.map(r1), ink: ink ? ink.map(r1) : undefined, n: glyphs.length, g: glyphs.map((q) => q[4]).join(''),
       offframe: offframe.length ? chars(offframe) : undefined,
@@ -329,8 +330,40 @@ export function pageGeometry(W, H) {
       backs.push({text: id, on: bi, glyphs: ix.length, chars: chars(ix), first: ix[0], idx: ix, strong});
     }
   });
+  // the paper a ground lays its component on (the Desk's page publishes it as a [data-qc="paper"] box) and what of
+  // the component's paint leaves it: graphic content off its paper, onto the folder or the wood
+  const paper = [...document.querySelectorAll('[data-qc="paper"]')].map((e) => {
+    const b = e.getBoundingClientRect();
+    return [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)];
+  });
+  const spill = [];
+  if (paper.length) {
+    const [px0, py0, px1] = paper[0];
+    for (const layer of document.querySelectorAll('[data-ground="content"]')) {
+      for (const e of layer.querySelectorAll('*')) {
+        const v = staticOf(e);
+        let a = 0;
+        if (v.svgShape) a = v.op * Math.max(v.fa, v.sa);
+        else if (v.html) a = v.a; // its text is judged glyph by glyph (texts[].ground)
+        else a = v.a || 0;
+        if (a < 0.3 || v.kind === 'text') continue;
+        const b = e.getBoundingClientRect();
+        // on the frame only (off the frame is text_off_frame's); a backdrop the size of the frame is not content
+        const x0 = Math.max(0, b.left);
+        const y0 = Math.max(0, b.top);
+        const x1 = Math.min(W, b.right);
+        const y1 = Math.min(H, b.bottom);
+        if (x1 - x0 < 1 || y1 - y0 < 1 || (x1 - x0) * (y1 - y0) > 0.6 * W * H) continue;
+        const out = Math.max(px0 - x0, x1 - px1, py0 - y0); // the paper runs off the frame's foot
+        if (out > 2) spill.push({name: nameOf(e), kind: v.svgShape ? 'shape' : v.html ? 'box' : 'media',
+          box: [r1(x0), r1(y0), r1(x1), r1(y1)], out: r1(out)});
+      }
+    }
+    spill.sort((p, q) => q.out - p.out);
+    spill.splice(20);
+  }
   style.remove();
-  return {texts, occluders, hits, backs};
+  return {texts, occluders, hits, backs, paper, spill};
 }
 
 /**

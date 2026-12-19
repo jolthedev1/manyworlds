@@ -126,9 +126,10 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
           <div
             style={{
               position: 'absolute',
-              left: (headX - 80) * u,
+              // the glow trails the head inside the axis: never ahead of its start (off the sheet on a desk)
+              left: Math.max(X0, headX - 80) * u,
               top: (axisY - 4) * u,
-              width: 80 * u,
+              width: Math.min(80, headX - X0) * u,
               height: 8 * u,
               borderRadius: 3 * u,
               background: `linear-gradient(90deg, ${alpha(palette.accent, 0)} 0%, ${palette.accent} 100%)`,
@@ -210,11 +211,13 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
             </div>
           ) : null;
 
+          // an end event's block keeps inside the axis's span (X0..X1), set flush to that edge, never past it
+          const bl = Math.min(X1 - labelW, Math.max(X0, x - labelW / 2));
           const blockStyle: React.CSSProperties = {
             position: 'absolute',
-            left: (x - labelW / 2) * u,
+            left: bl * u,
             width: labelW * u,
-            textAlign: 'center',
+            textAlign: bl > x - labelW / 2 + 0.5 ? 'left' : bl < x - labelW / 2 - 0.5 ? 'right' : 'center',
             opacity: fade,
           };
 
