@@ -794,6 +794,7 @@ SPOT_PUSH = (1.5, 1.45, 1.4)  # a spotlight's cut-in past the resting camera: th
 #   opens SPOT_FROM into its push, and a cut from the resting camera to under ~1.3x (or back out) is a jump cut
 #   (cut_qc join_jump; ep02 u047 > u048 at 1.12x, u075 > u076 at 0.80x). With none, the light plays on the rest.
 SPOT_NAME_SCALE = 1.3  # the lit actor's name on a cut-in (SpineDiagram.tsx SPOT_NAME)
+RELEASE_S = 0.3  # a spotlight on the wide view gives its grown names back over its shot's last 0.3s (TSX RELEASE_S)
 SPOT_EDGE_PX = 24  # on a cut-in, the lit actors (and what sits on them) keep this far inside the frame's edges
 SPOT_WORD_EDGE_PX = 16  # a dimmed word left on a cut-in keeps this far inside the frame, else it fades (u072: "$1M+")
 SPOT_FROM = 0.8  # the cut-in opens this far into its push and drifts the rest of the way over the beat (TSX SPOT_FROM)
@@ -806,7 +807,7 @@ def _mix(a: str, b: str, t: float) -> str:
     """tokens.ts mix: `a` toward `b` by t, rounded per channel."""
     pa = [int(a[1 + i * 2:3 + i * 2], 16) for i in range(3)]
     pb = [int(b[1 + i * 2:3 + i * 2], 16) for i in range(3)]
-    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(pa, pb))
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(pa, pb, strict=False))
 
 
 def dim_word_factor(ink: str, ground: str, d: float = 1.0) -> float:
@@ -1213,6 +1214,60 @@ def _spot_fades(placed: dict[str, Placed], kept: set[str], cams) -> tuple[set[st
     return out, hush
 
 
+SPOT_OUT_MAX = 0.4      # a cut-in fades whole at most this share of the drawing's other parts
+DIM_CROP_SHARE = 0.10   # on a cut-in, the dimmed shapes the frame crops cover at most this share of the frame ...
+DIM_CROP_LIT = 4.0      # ... or this many times the lit actors' own area; past both, the crop is the picture (ep02 u075:
+#                         the post, beam and base in giant grey slabs, the lit seats small in the middle)
+
+
+def dim_crop(placed: dict[str, Placed], f: list[float], lit, kept=(), gone=()) -> tuple[float, float]:
+    """On camera `f`: the on-screen area of the dimmed parts the frame's edge crops (each counted whole as the frame
+    shows it: shapes and thick lines), as a share of the frame, and the lit actors' area (icons and words) as one."""
+    frame = 1920.0 * 1080.0
+
+    def clip(b: Box) -> float:
+        return max(0.0, min(b[2], 1920) - max(b[0], 0)) * max(0.0, min(b[3], 1080) - max(b[1], 0))
+
+    def cropped(b: Box) -> bool:
+        return b[0] < 0 or b[1] < 0 or b[2] > 1920 or b[3] > 1080
+    dim = 0.0
+    for i, p in placed.items():
+        if i in lit or i in kept or i in gone or p.faint or not p.content:
+            continue
+        area, cut = 0.0, False  # a part the edge crops counts whole as the frame shows it (a cut scale: its post,
+        for sh in p.shapes:     # beam and base together are the slab)
+            b = to_screen(sh, f)
+            cut = cut or (cropped(b) and clip(b) > 0)
+            area += clip(b)
+        for pts, half in p.lines:
+            if half * 2 * f[2] < 12:
+                continue
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:], strict=False):
+                a, b = to_screen((x0, y0, x0, y0), f), to_screen((x1, y1, x1, y1), f)
+                inside = [0 <= a[0] + (b[0] - a[0]) * t / 32 <= 1920 and 0 <= a[1] + (b[1] - a[1]) * t / 32 <= 1080
+                          for t in range(33)]
+                cut = cut or (any(inside) and not all(inside))
+                area += math.hypot(b[0] - a[0], b[1] - a[1]) * sum(inside) / 33 * 2 * half * f[2]
+        if cut:
+            dim += area
+    u = _lit_screen(placed, lit, f)
+    return dim / frame, (clip(u) / frame if u else 0.0)
+
+
+def dim_dominates(placed: dict[str, Placed], f: list[float], lit, kept=(), gone=()) -> bool:
+    """A cut-in whose cropped dimmed shapes dominate the frame (DIM_CROP_SHARE of it, and DIM_CROP_LIT times the lit
+    actors' area): dimmed parts may crop, but a crop must not be what the picture is of."""
+    d, lt = dim_crop(placed, f, lit, kept, gone)
+    return d > DIM_CROP_SHARE and d > DIM_CROP_LIT * lt
+
+
+def cutin_lean(spec, state: str, ids, grow: bool, f: list[float], gone=()) -> tuple[bool, dict | None]:
+    """A spotlight cut-in on camera `f` as drawn (its faded parts gone, the rest dimmed), judged by ink_lean."""
+    placed = layout(spec, state, probe_tags={i: tag_name(i) for i in ids}, spot=tuple(ids) if grow else ())
+    kept = spot_kept(spec, ids)
+    return ink_lean({i: q for i, q in placed.items() if i not in gone}, f, set(ids), {i for i in placed if i not in kept})
+
+
 def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
     """Spotlight cut-ins in `state` (a compiled spec), {name: [x, y, zoom]}, for each tuple of actor ids in `id_sets`:
     the resting camera pushed SPOT_PUSH (the largest that holds) toward the lit actors. The lit actors, their names
@@ -1240,6 +1295,7 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
             continue
         tc = ((tgt[0] + tgt[2]) / 2, (tgt[1] + tgt[3]) / 2)
         mid_y = (DRAW[1] + DRAW[3]) / 2
+        n_rest = sum(1 for i, q in placed.items() if i not in kept and not q.faint and q.content)
         r0 = to_screen(tgt, rest)
         off0 = math.hypot((r0[0] + r0[2]) / 2 - 960, (r0[1] + r0[3]) / 2 - mid_y)
         found = None
@@ -1253,14 +1309,23 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
                     f[0] = min(max(f[0], rest[0] - 960 / rest[2] + 960 / z), rest[0] + 960 / rest[2] - 960 / z)
                     f[1] = min(max(f[1], rest[1] - 540 / rest[2] + 540 / z), rest[1] + 540 / rest[2] - 540 / z)
                     f = [round(f[0], 1), round(f[1], 1), round(f[2], 3)]  # checked as the renderer gets it
-                    f0 = [r + SPOT_FROM * (v - r) for r, v in zip(rest, f)]
+                    f0 = [r + SPOT_FROM * (v - r) for r, v in zip(rest, f, strict=True)]
                     # the opening frame, the cut-in and the drift between (the name grows on the word, mid-drift)
-                    cams = [[a + k * (b - a) for a, b in zip(f0, f)] for k in (0.0, 0.25, 0.5, 0.75, 1.0)]
+                    cams = [[a + k * (b - a) for a, b in zip(f0, f, strict=True)] for k in (0.0, 0.25, 0.5, 0.75, 1.0)]
                     fades = _spot_fades(placed, framed, cams)
                     if fades is None or any(plate_straddlers(placed, c, fades[0]) for c in cams):
                         continue
                     if cams_jump(rest, f0) or cams_jump(f, rest):
                         continue  # the cut in (or back out to the rest) would read as a jump, not a cut
+                    if dim_dominates(placed, f, set(ids), kept, fades[0]):
+                        continue  # the cropped dimmed rest would be the picture, the lit actors small in it
+                    if len(fades[0]) > SPOT_OUT_MAX * n_rest:
+                        continue  # it would fade most of the drawing: the subject alone on the ground (salad u029:
+                        #           "$8M CAPITAL" in an empty frame), an isolation, not a cut-in
+                    if ink_lean({i: q for i, q in placed.items() if i not in fades[0]}, f, set(ids),
+                                {i for i in placed if i not in kept})[0]:
+                        continue  # the picture would lean, as geometry_qc reads it (kit-fix3 r10: 22 cut-ins
+                        #           framed high, the top cropped)
                     b = to_screen(tgt, f)
                     off = math.hypot((b[0] + b[2]) / 2 - 960, (b[1] + b[3]) / 2 - mid_y)
                     if off > off0 + 1:  # a cut-in moves toward its actor, never away (ep02 u083: held clear of the
@@ -1275,7 +1340,9 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
             _, f, (gone, hushed) = found
             gone = gone | spot_orphans(spec, placed, gone, kept)
             hushed = hushed - gone
-        else:  # no push holds: the wide view, the names grown in place when they have room
+            if len(gone) > SPOT_OUT_MAX * n_rest or cutin_lean(spec, state, ids, grow, f, gone)[0]:
+                found = None  # as drawn (its orphans gone too), it fades most of the drawing or leans: the wide view
+        if found is None:  # no push holds: the wide view, the names grown in place when they have room
             f, gone, hushed = [round(rest[0], 1), round(rest[1], 1), round(rest[2], 3)], set(), set()
         cams = [[r + k * SPOT_FROM * (v - r) for r, v in zip(rest, f, strict=True)] for k in (1.0, 1.25)] if found else [f]
         up = spot_part_grow(spec, state, placed, ids, kept, gone, cams)
@@ -1320,10 +1387,47 @@ def cams_jump(cam_a: list[float], cam_b: list[float], points=None) -> bool:
     return zr[0] <= zoom <= zr[1] and move <= mmax and (abs(zoom - 1) >= zmin or move >= mmin)
 
 
+CARRY_S = 0.5  # a spotlight continuing the last cut-in hands its light, names and faded parts over (SpineDiagram.tsx)
+
+
+def shot_spot(spec, props: dict) -> str | None:
+    """The spot focus a spine shot's spotlight resolves to (SpineDiagram.tsx spotN), or None: lights on stage, on
+    the state's resting camera, with no change of state."""
+    names = [x.name for x in spec.states]
+    foci = {"all": [960.0, 540.0, 1.0], **{k: v for k, v in (spec.foci or {}).items() if isinstance(v, list)}}
+    k1 = names.index(props["state"]) if props.get("state") in names else len(names) - 1
+    rest_of = lambda k: (spec.states[k].focus or "all") if k >= 0 else "all"  # noqa: E731
+    build = props.get("from_state") not in names
+    k0 = -1 if build else names.index(props["from_state"])
+    focus1 = props["focus"] if props.get("focus") in foci else rest_of(k1)
+    lights = list(props.get("light") or [])
+    if not lights or build or k0 != k1 or focus1 != rest_of(k1):
+        return None
+    from .diagram import resolve
+    show = resolve(spec, names[k1])
+    lights = [i for i in lights if float(show.get(i, {}).get("show", 0) or 0) > 0.5]
+    for grow in (True, False):
+        base = spot_key(lights, names[k1], grow) if lights else None
+        key = next((k for k in foci if base and k.split("|")[0] == base), None)
+        if key:
+            return key
+    return None
+
+
+def _continues(spec, props: dict, spot: str | None, rest1: list[float]) -> list[float] | None:
+    # the cut-in a spotlight continues (from_focus names one on its state: spot_follow), as SpineDiagram.tsx prevN
+    k = props.get("from_focus")
+    f = (spec.foci or {}).get(k) if isinstance(k, str) else None
+    if spot is None or not isinstance(f, list) or not k.startswith("spot") or f[2] <= rest1[2] * 1.01:
+        return None
+    return list(f) if k.split("|")[0].endswith("_" + str(props.get("state", "")).lower()) else None
+
+
 def shot_cams(spec, props: dict) -> tuple[list[float], list[float]]:
     """A spine shot's first and last camera (a compiled spec and the shot's props), as SpineDiagram.tsx runs it: from
     from_focus (or where the previous state rested) to its focus; a spotlight on the resting camera opens SPOT_FROM
-    into its cut-in and drifts the rest of the way. For cams_jump across a cut: (A's last, B's first)."""
+    into its cut-in and drifts the rest of the way, or, continuing the last shot's cut-in (spot_follow), opens on
+    that camera. For cams_jump across a cut: (A's last, B's first)."""
     names = [x.name for x in spec.states]
     foci = {"all": [960.0, 540.0, 1.0], **{k: v for k, v in (spec.foci or {}).items() if isinstance(v, list)}}
     k1 = names.index(props["state"]) if props.get("state") in names else len(names) - 1
@@ -1332,22 +1436,28 @@ def shot_cams(spec, props: dict) -> tuple[list[float], list[float]]:
     k0 = -1 if build else names.index(props["from_state"])
     focus1 = props["focus"] if props.get("focus") in foci else rest_of(k1)
     rest1 = foci.get(focus1, foci["all"])
-    spot = None
-    lights = list(props.get("light") or [])
-    if lights and not build and k0 == k1 and focus1 == rest_of(k1):
-        from .diagram import resolve
-        show = resolve(spec, names[k1])
-        lights = [i for i in lights if float(show.get(i, {}).get("show", 0) or 0) > 0.5]
-        for grow in (True, False):
-            base = spot_key(lights, names[k1], grow) if lights else None
-            key = next((k for k in foci if base and k.split("|")[0] == base), None)
-            if key:
-                spot = foci[key]
-                break
-    if spot is not None:
-        return [r + SPOT_FROM * (v - r) for r, v in zip(rest1, spot, strict=True)], list(spot)
+    key = shot_spot(spec, props)
+    if key is not None:
+        spot = foci[key]
+        prev = _continues(spec, props, key, rest1)
+        return (prev if prev is not None else [r + SPOT_FROM * (v - r) for r, v in zip(rest1, spot, strict=True)]), list(spot)
     focus0 = props["from_focus"] if props.get("from_focus") in foci else (focus1 if build else rest_of(k0))
     return list(foci.get(focus0, foci["all"])), list(rest1)
+
+
+def spot_follow(spec, a: dict, b: dict) -> dict:
+    """Shot B's props, chained after shot A on the same drawing: when B is a spotlight on the state A ended on with a
+    cut-in, B continues that cut-in as a move (from_focus = A's spot focus: SpineDiagram.tsx opens on A's last camera
+    and pans or pushes to its own, A's light handing over in CARRY_S), instead of opening from the resting camera,
+    which reads as a jump cut between two neighbouring pushes (salad u063 > u064, u116 > u117). Else B unchanged."""
+    ka = shot_spot(spec, a)
+    if ka is None or shot_spot(spec, b) is None or a.get("state") != b.get("state"):
+        return b
+    last = shot_cams(spec, a)[1]
+    rest = shot_cams(spec, {**a, "light": []})[1]
+    if last[2] <= rest[2] * 1.01:
+        return b  # A held the wide view: B opens from it as usual
+    return {**b, "from_focus": ka}
 
 
 SPOT_GROW = (1.6, 1.45, 1.3)  # a weak lit actor grows on its anchor by the largest of these that keeps clear
@@ -1510,7 +1620,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided | adrift | dim_dominates
     state: str
     a: str = ""
     b: str = ""
@@ -1593,7 +1703,7 @@ def layout_issues(spec) -> list[Issue]:
                     ci = composition_issue(s.name, composition(placed, f), z)
                     if ci is not None:
                         errs.append(ci)
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec) + lopsided_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec) + lopsided_issues(spec) + adrift_issues(spec) + dim_dominates_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -1618,7 +1728,7 @@ def _gap_line(box: Box, pts: list[tuple[float, float]], half: float) -> float:
     """The gap between a box and a thick polyline (sampled densely enough at 24 steps per curve)."""
     best = 1e9
     dense = []
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:], strict=False):
         n = max(1, int(math.hypot(x1 - x0, y1 - y0) / 6))
         dense += [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in range(n)]
     dense += pts[-1:]
@@ -1681,7 +1791,10 @@ def collision_issues(spec) -> list[Issue]:
                             # (forever_scale S2: the companion's +$150K price under its seat)
                             pinned = (spec.element(a.id).on or "").split(":")[0] == b.id
                             need = ICON_GAP_PX if w.key and b.kind == "container" and not pinned else MIN_GAP_PX
-                            if _gap_box(wbox, scr(sh)) < need:
+                            # an icon hung on a word keeps clear of its ink, not its line box (adrift_issues: the lock
+                            # under the infinity sign, whose box runs 32px below the sign)
+                            hung = (spec.element(b.id).on or "").split(":")[0] == a.id
+                            if _gap_box(scr(word_ink(w)) if hung else wbox, scr(sh)) < need:
                                 hit = ("its shape", scr(sh), need)
                                 break
                     if hit is None:
@@ -1812,7 +1925,6 @@ def density_notes(spec) -> list[str]:
     on screen."""
     cspec = _compiled(spec)
     notes: list[str] = []
-    prev: dict[str, Placed] = {}
     prev_words: dict[str, tuple] = {}
     for s in cspec.states:
         _, f = camera_of(cspec, s)
@@ -1835,7 +1947,7 @@ def density_notes(spec) -> list[str]:
         if len(reading) > MAX_VISIBLE_TEXT:
             notes.append(f"{s.name}: {len(reading)} worded elements on screen (max {MAX_VISIBLE_TEXT}, names already read "
                          f"not counted): {sorted(reading)}; let old words exit")
-        prev, prev_words = placed, on_screen
+        prev_words = on_screen
     return notes
 
 
@@ -1843,6 +1955,10 @@ def density_notes(spec) -> list[str]:
 
 SOLID = ("token", "container", "gauge")
 OVERLAP_PX = 6        # two solid shapes may touch, not overlap by more than this (screen px)
+LOCK_BITE_PX = 12     # a lock fixed to what it locks may reach this far into its box (a tag's eyelet tip), no further:
+#                       past it the icon bites into the plate (ep02 S7: the price lock 46px into the $1M+ tag)
+ADRIFT_SHARE = 0.35   # an icon hung on a word keeps within this share of its own height of the word's ink (ep02 S7:
+#                       the lock under the infinity sign, 64px below its ink, floated on nothing)
 THROUGH_PX = 4         # a line may graze a shape it does not connect, not cross into it by more than this
 CUT_SHAPE_PX = 8       # a shape may graze the frame edge by this much
 GRAZE_PX = 64          # a close-up that crops a part by less than this (and shows most of it) looks like an accident
@@ -1962,6 +2078,46 @@ def hole_share(placed: dict[str, Placed], f: list[float]) -> float:
     return _largest_empty(grid) / (gw * gh)
 
 
+def word_ink(w: Word) -> Box:
+    """A word's ink (world): from its baseline up its letters' height (text_height), not its line box. A serif sign
+    ("\u221e") draws inside the box's middle: its box ran 32px past it."""
+    b = w.box
+    base = b[3] - (0.06 if w.font == "caps" else 0.2) * (b[3] - b[1]) / (0.80 if w.font == "caps" else 0.94)
+    px = (b[3] - b[1]) / (0.80 if w.font == "caps" else 0.94)
+    return (b[0], base - text_height(w.text, px, w.font), b[2], base)
+
+
+def adrift_issues(spec) -> list[Issue]:
+    """An icon hung on a word (`on` a label), or a lock on what it locks, floats when it sits farther from the word's
+    ink (the part's shape) than ADRIFT_SHARE of its own height: attached to nothing the eye can see (ep02 S7: the
+    lock under the infinity sign; the story's price lock, solved 230px off its tag)."""
+    spec = _compiled(spec)
+    found: dict[str, Issue] = {}
+    for st in spec.states:
+        _, f = camera_of(spec, st)
+        placed = layout(spec, st.name)
+        for e in spec.elements:
+            p = placed.get(e.id)
+            ref = (e.on or "").split(":")[0]
+            h = placed.get(ref)
+            if e.kind != "token" or p is None or p.faint or not p.shapes or h is None or h.faint or ":" in (e.on or ""):
+                continue
+            if h.shapes and e.glyph != "lock" or not h.shapes and not h.words:
+                continue  # an icon hung on a word, or a lock on what it locks (a doc parked by a bank is not hung)
+            a = to_screen(_union(p.shapes), f)
+            b = to_screen(_union(h.shapes) if h.shapes else _union([word_ink(w) for w in h.words]), f)
+            dx, dy = max(b[0] - a[2], a[0] - b[2], 0.0), max(b[1] - a[3], a[1] - b[3], 0.0)
+            reach = ADRIFT_SHARE * (a[3] - a[1])
+            if max(dx, dy) <= reach or e.id in found:
+                continue
+            mx = 0.0 if dx <= reach else (dx - reach + 2) * (1 if a[2] < b[0] else -1)
+            my = 0.0 if dy <= reach else (dy - reach + 2) * (1 if a[3] < b[1] else -1)
+            found[e.id] = Issue("adrift", st.name, e.id, ref, push=(mx, my), zoom=f[2], msg=(
+                f"{st.name} {e.id}: hung on {ref}, it sits {max(dx, dy):.0f}px from {'its shape' if h.shapes else 'the word'} (keep within "
+                f"{reach:.0f}px, {ADRIFT_SHARE:.0%} of its height); bring it up to the word, or it floats on nothing"))
+    return list(found.values())
+
+
 def shape_issues(spec) -> list[Issue]:
     """Hard rules on shapes (the word rules never looked at them):
     - `overlap`: two solid parts (tokens, tanks, gauges) overlap, and neither is meant to cover the other (a doc
@@ -1979,18 +2135,27 @@ def shape_issues(spec) -> list[Issue]:
         solids = [p for p in placed.values() if _solid(p)]
         scr = lambda b: to_screen(b, f)  # noqa: E731
         glyph = {e.id: e.glyph for e in spec.elements}
+        host_of = {e.id: (e.on or "").split(":")[0] for e in spec.elements}
+        anchor_of = {e.id: e.on or f"-{e.id}" for e in spec.elements}
         for i, a in enumerate(solids):
             for b in solids[i + 1:]:
-                if a.id in b.covers or b.id in a.covers or "lock" in (glyph.get(a.id), glyph.get(b.id)):
-                    continue  # an overlay (a stamp that covers, a lock fixed to what it locks)
+                if a.id in b.covers or b.id in a.covers:
+                    continue  # an overlay (a stamp that covers)
+                lock = next((x for x, y in ((a, b), (b, a)) if glyph.get(x.id) == "lock" and (
+                    host_of.get(x.id) == y.id or anchor_of.get(x.id) == anchor_of.get(y.id))), None)  # (or what hangs with it)
+                allow = LOCK_BITE_PX if lock is not None else OVERLAP_PX  # a lock touches what it locks, never bites it
                 for sa in a.shapes:
-                    hit = next((sb for sb in b.shapes if _gap_box(scr(sa), scr(sb)) < -OVERLAP_PX
+                    hit = next((sb for sb in b.shapes if _gap_box(scr(sa), scr(sb)) < -allow
                                 and not ("container" in (a.kind, b.kind) and _inlaid(sa, sb))), None)
                     if hit is not None:
                         key = ("overlap",) + tuple(sorted((a.id, b.id)))
                         mover, other = (a, b) if a.order < b.order else (b, a)
+                        if lock is not None:  # the lock moves off the plate it bit (its host holds still)
+                            mover, other = lock, (b if lock is a else a)
                         found.setdefault(key, Issue("overlap", st.name, mover.id, other.id, zoom=z,
                                                     push=_push(scr(_union(mover.shapes)), scr(_union(other.shapes))), msg=(
+                            f"{st.name} {mover.id}: the lock bites into {other.id} (past {LOCK_BITE_PX}px); hang it off "
+                            f"the edge of what it locks" if lock is not None else
                             f"{st.name} {a.id}: its shape overlaps {b.id}'s; move one apart (or, if one is meant to lie "
                             f"on the other, make it a stamp or give it covers)")))
                         break
@@ -2648,16 +2813,80 @@ def balance(placed: dict[str, Placed], f: list[float], lit=()) -> tuple[float, f
     return (cx / w - 960) / 1920, u[0], 1920 - u[2]
 
 
+INK_SHAPE, INK_WORD, INK_LINE = 0.35, 0.6, 1.0  # the share of a shape's box, a word's box, a line's run that is ink
+INK_LIT, INK_DIM = 1.3, 0.9  # a lit part's ink (its colour on the dark ground), a dimmed part's (still drawn, greyed)
+INK_KIND = {"token": 0.9, "beam": 0.06}  # a token's glyph is filled (a card, a brick); a scale's truss and post are lines
+
+
+def ink_grid(placed: dict[str, Placed], f: list[float], lit=(), dim=(), cell: int = 40) -> dict:
+    """The drawing's ink on camera `f` as geometry_qc reads a rendered frame's `balance` grid ({cell, w, m: [[i,
+    weight]]}, weights in ink px): icons, words and lines at their ink share (INK_*), lit parts INK_LIT times,
+    dimmed parts INK_DIM times; faint and fallen parts are not drawn. Calibrated on 22 rendered ep02 and salad frames
+    (geometry_qc's own grid) and 26 of their r10 versions: 34 of 48 verdicts agree (the renders lean higher)."""
+    gw, gh = 1920 // cell, 1080 // cell
+    m: dict[int, float] = {}
+    lit, dim = set(lit), set(dim)
+
+    def put(b: Box, k: float) -> None:
+        b = (max(0.0, b[0]), max(0.0, b[1]), min(1920.0, b[2]), min(1080.0, b[3]))
+        if b[2] <= b[0] or b[3] <= b[1]:
+            return
+        for j in range(int(b[1] // cell), min(gh - 1, int(b[3] // cell)) + 1):
+            for i in range(int(b[0] // cell), min(gw - 1, int(b[2] // cell)) + 1):
+                ov = (min(b[2], (i + 1) * cell) - max(b[0], i * cell)) * (min(b[3], (j + 1) * cell) - max(b[1], j * cell))
+                if ov > 0:
+                    m[j * gw + i] = m.get(j * gw + i, 0.0) + k * ov
+    for p in placed.values():
+        if p.faint or not (p.content or p.words):
+            continue
+        k = INK_LIT if p.id in lit else INK_DIM if p.id in dim else 1.0
+        for b in p.shapes:
+            put(to_screen(b, f), k * INK_KIND.get(p.kind, INK_SHAPE))
+        for w in p.words:
+            if not (p.covered or p.muted):
+                put(to_screen(w.box, f), k * INK_WORD)
+        for pts, half in p.lines:
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:], strict=False):
+                a, b = to_screen((x0, y0, x0, y0), f), to_screen((x1, y1, x1, y1), f)
+                n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) // (cell / 2)))
+                t = max(1.0, 2 * half * f[2])
+                for q in range(n):
+                    x, y = a[0] + (b[0] - a[0]) * (q + 0.5) / n, a[1] + (b[1] - a[1]) * (q + 0.5) / n
+                    put((x - t / 2, y - cell / 4, x + t / 2, y + cell / 4), k * INK_LINE * min(1.0, t / cell))
+    return {"cell": cell, "w": gw, "m": [[i, round(v, 4)] for i, v in sorted(m.items())]}
+
+
+def ink_lean(placed: dict[str, Placed], f: list[float], lit=(), dim=()) -> tuple[bool, dict | None]:
+    """geometry_qc's `lopsided` verdict (its balance_stats and thresholds, one set of numbers) on the drawing as the
+    layout model draws it on camera `f`: (lopsided, stats). The caption band's top is the foot, as on screen."""
+    from studio.editorial import geometry_qc as G
+    st = G.balance_stats(ink_grid(placed, f, lit, dim), (0.0, 0.0, 1920.0, 1080.0), DRAW[3] + BAND_GAP_PX)
+    if not st or st["mass"] < G.BALANCE_MIN_MASS:
+        return False, st
+    if abs(st["dx"]) > G.BALANCE_OFF or abs(st["dy"]) > G.BALANCE_OFF:
+        return True, st
+    m, W = st["margins"], 1920.0
+    for a, b in (("left", "right"), ("right", "left")):
+        if m[b] >= G.BALANCE_EDGE and m[a] >= G.BALANCE_MARGIN_MIN * W and m[a] >= G.BALANCE_MARGIN * m[b]:
+            return True, st
+    return False, st
+
+
 def _lopsided(off: float, left: float, right: float) -> bool:
     return abs(off) > LOPSIDED_OFF or max(left, right) > LOPSIDED_MARGIN * max(min(left, right), 1.0)
 
 
-def _thirds(placed: dict[str, Placed], f: list[float], lit, off: float) -> bool:
-    """A lit subject set on a third line, the drawing leaning its way: a deliberate placement, not a mis-framing."""
+def _thirds(placed: dict[str, Placed], f: list[float], lit, off: float, left: float | None = None,
+            right: float | None = None) -> bool:
+    """A lit subject set on a third line, the drawing leaning its way: a deliberate placement, not a mis-framing.
+    A drawing lopsided by its empty margins alone, crowding the edge away from the subject, is no thirds framing
+    (salad S3: Friday at x 640, the weight 3% left, the margins 475px left and 172px right; geometry_qc agrees)."""
     u = _union([to_screen(b, f) for i in lit if i in placed for b in placed[i].shapes])
     if u is None:
         return False
     x = (u[0] + u[2]) / 2
+    if left is not None and right is not None and abs(off) <= LOPSIDED_OFF and (x - 960) * (left - right) < 0:
+        return False  # lopsided by its margins alone, and they lean away from the subject
     return any(abs(x - t) <= THIRDS_PX and (x - 960) * off > 0 for t in (640.0, 1280.0))
 
 
@@ -2674,7 +2903,7 @@ def rest_camera(placed: dict[str, Placed], box: Box, lit=()) -> list[float]:
     edge, 291px empty on the left, 96px on the right)."""
     f = balance_camera(placed, box, fit_box(box, DRAW))
     off, l, r = balance(placed, f, lit)
-    if not _lopsided(off, l, r) or _thirds(placed, f, lit, off):
+    if not _lopsided(off, l, r) or _thirds(placed, f, lit, off, l, r):
         return f
     for pull in REST_PULL:
         z = round(f[2] * pull, 3)
@@ -2714,8 +2943,15 @@ def lopsided_issues(spec) -> list["Issue"]:
             key, gone, _ = spot_parse(k)
             if not key.startswith("spot") or not isinstance(sf, list) or names.get(key.rsplit("_", 1)[-1]) != st.name:
                 continue
-            if sf[2] > f[2] * 1.01:
-                continue  # a push toward its actor
+            if sf[2] > f[2] * 1.01:  # a push toward its actor: its crop is deliberate, but not a lean (ink_lean)
+                ids = tuple(key.split("_", 1)[1].rsplit("_", 1)[0].split("+"))
+                lean, stt = cutin_lean(spec, st.name, ids, key.startswith("spot_"), sf, set(gone))
+                if lean and (k, st.name) not in seen:
+                    seen.add((k, st.name))
+                    errs.append(Issue("lopsided", st.name, k.split("|")[0], zoom=sf[2], ratio=abs(stt["dy"]), push=(0.0, 0.0), msg=(
+                        f"{st.name} {k.split('|')[0]}: the cut-in leans (its ink {stt['dx']:+.0%} across, {stt['dy']:+.0%} "
+                        f"down from the optical centre, as geometry_qc reads it); push less, or hold the wide view")))
+                continue
             if all(abs(a - b) <= t for a, b, t in zip(sf, f, (2.0, 2.0, 0.005), strict=True)):
                 continue  # it holds the resting camera (checked above): the lean its lit actors add is the spotlight's
             ids = tuple(key.split("_", 1)[1].rsplit("_", 1)[0].split("+"))
@@ -2723,7 +2959,7 @@ def lopsided_issues(spec) -> list["Issue"]:
             cams.append((k, sf, set(ids), {i: p for i, p in pl.items() if i not in gone}))
         for cname, cf, clit, pl in cams:
             off, left, right = balance(pl, cf, clit)
-            if (cname, st.name) in seen or not _lopsided(off, left, right) or _thirds(pl, cf, clit, off):
+            if (cname, st.name) in seen or not _lopsided(off, left, right) or _thirds(pl, cf, clit, off, left, right):
                 continue
             seen.add((cname, st.name))
             toward = (-math.copysign((DRAW[2] - DRAW[0]) / 3, off if abs(off) > 1e-6 else right - left), 0.0)
@@ -2731,6 +2967,26 @@ def lopsided_issues(spec) -> list["Issue"]:
                 f"{st.name} {cname.split('|')[0]}: the drawing sits lopsided in the frame (its weight {off:+.0%} of the "
                 f"width off centre, empty margins {left:.0f}px left and {right:.0f}px right; keep within "
                 f"{LOPSIDED_OFF:.0%} and {LOPSIDED_MARGIN:g}x); centre the camera on it, or spread the parts")))
+    return errs
+
+
+def dim_dominates_issues(spec) -> list["Issue"]:
+    """`dim_dominates`: a spotlight's cut-in whose cropped dimmed parts dominate the frame (dim_dominates). spot_foci
+    refuses such a push; a hand-set or stale cut-in is flagged."""
+    errs = []
+    names = {x.name.lower(): x for x in spec.states}
+    for k, f in (spec.foci or {}).items():
+        key, gone, _ = spot_parse(k)
+        st = names.get(key.rsplit("_", 1)[-1]) if key.startswith("spot") else None
+        if st is None or not isinstance(f, list) or f[2] <= camera_of(spec, st)[1][2] * 1.01:
+            continue
+        ids = tuple(key.split("_", 1)[1].rsplit("_", 1)[0].split("+"))
+        placed = layout(spec, st.name, spot=ids if key.startswith("spot_") else ())
+        d, lt = dim_crop(placed, f, set(ids), spot_kept(spec, ids) & set(placed), set(gone))
+        if d > DIM_CROP_SHARE and d > DIM_CROP_LIT * lt:
+            errs.append(Issue("dim_dominates", st.name, key, zoom=f[2], ratio=d, msg=(
+                f"{st.name} {key}: the dimmed parts the cut-in crops cover {d:.0%} of the frame, {d / max(lt, 1e-4):.0f}x "
+                f"the lit actors (keep under {DIM_CROP_SHARE:.0%} or {DIM_CROP_LIT:g}x); push less, or hold the wide view")))
     return errs
 
 

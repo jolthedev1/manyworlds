@@ -35,6 +35,7 @@ Place = Literal["left_pan", "right_pan", "pivot", "chain", "chain_left", "pillar
                 "title", "caption"]
 STORY_KEYS = tuple(k for k in NUM_KEYS if k not in ("x", "y", "scale")) + TEXT_KEYS + TIMING_KEYS
 GAP = 26.0                      # between a part and the part it belongs to (drawing units)
+HUNG_GAP = 18.0                 # between an icon hung on a word and the word's letters (adrift_issues)
 BEAM = {"x": 960.0, "y": 300.0, "length": 470.0, "hang": 300.0, "chain": 150.0, "pan_width": 175.0, "cut_at": 140.0}
 MINI = (-20.0, 60.0, 0.36)      # a miniature scale's group (top left, read by shape)
 TWIN_MAIN = (-52.0, 165.0, 0.45)  # when a twin enters, the main scale moves left and shrinks...
@@ -249,9 +250,10 @@ def _overlap(a: tuple[int, int], b: tuple[int, int]) -> bool:
     return a[0] < b[1] and b[0] < a[1]
 
 
-def _measure(el: dict, shape: bool = False) -> Box:
+def _measure(el: dict, shape: bool = False, ink: bool = False) -> Box:
     """An element's box relative to its own origin (the layout model, at rest, alone on stage); `shape`: its solid
-    shape only (what a pipe connects to, what an overlay is centred on), not its words."""
+    shape only (what a pipe connects to, what an overlay is centred on), not its words; `ink`: a bare word's letters,
+    not its line box (what an icon hung on it keeps near: adrift_issues)."""
     e = {k: v for k, v in el.items() if k not in ("on", "parent", "dx", "dy", "enter", "exit", "covers", "from", "to", "via")}
     if e["kind"] in ("flow", "arrow"):
         return (-20, -20, 20, 20)
@@ -261,6 +263,9 @@ def _measure(el: dict, shape: bool = False) -> Box:
     if p is None:
         return (-20, -20, 20, 20)
     b = (_union(p.shapes) or p.box) if shape else p.box
+    if ink and not p.shapes and p.words:
+        from .schemas.diagram_layout import word_ink
+        b = _union([word_ink(w) for w in p.words]) or b
     if e["kind"] == "counter" and e.get("change") == "strike":  # the struck old figure rises above it (by its size)
         from .schemas.diagram_layout import TXT
         size = e.get("font_size") or TXT["counter"]
@@ -790,13 +795,21 @@ def _place_near(story, p: StoryPart, d: dict, els, meta, win, scales, group_of, 
                 tb = (tb[0], tb[1], max(tb[2], els[q]["dx"] + qb[2]), tb[3])
             elif p.place == "left_of":
                 tb = (min(tb[0], els[q]["dx"] + qb[0]), tb[1], tb[2], tb[3])
+    if p.kind == "token" and p.place in ("below", "above") and ":" not in ref and els[rid]["kind"] == "label" \
+            and not near_stack.get(key):  # an icon hung on a word hangs from its letters (adrift_issues)
+        ib = _measure({**els[rid], **_longest_texts_any(story, rid)}, ink=True)
+        tb = (tb[0], ib[1], tb[2], ib[3])
+        hung = True
+    else:
+        hung = False
     tcx, tcy = (tb[0] + tb[2]) / 2, (tb[1] + tb[3]) / 2
     ocx, ocy = (ob[0] + ob[2]) / 2, (ob[1] + ob[3]) / 2
     if p.place == "on" and ":" not in ref and not t_is_flow:
         sb = _measure(els[rid], shape=True)
         tcx, tcy = (sb[0] + sb[2]) / 2, (sb[1] + sb[3]) / 2
     # a pipe between the two needs room to be seen
-    gap = 100.0 if any(f.kind in ("flow", "arrow") and {f.from_, f.to} == {p.id, rid} for f in story.parts) else GAP
+    gap = 100.0 if any(f.kind in ("flow", "arrow") and {f.from_, f.to} == {p.id, rid} for f in story.parts) else (
+        HUNG_GAP if hung else GAP)
     if p.place == "below":
         dx, dy = tcx - ocx, tb[3] + gap - ob[1]
     elif p.place == "above":
@@ -1128,7 +1141,8 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                     continue
                 _move(g, i.push[0] / i.zoom, i.push[1] / i.zoom, raw, i.state)
                 moved.add(g["id"])
-            elif i.kind == "host":  # a stamp lifted off its host goes back onto it (what crowds it moves next round)
+            elif i.kind in ("host", "adrift"):
+                # a stamp lifted off its host, an icon drifted off its word (once nothing clashes): back on it
                 e = by.get(i.a)
                 if e is None or e["id"] in moved:
                     continue
@@ -1157,6 +1171,10 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                         mover, sign = b, -1
                     elif _rides(by, a["id"], b["id"]):
                         mover, sign = a, 1
+                    ref = str(mover.get("on") or ":")
+                    host = by.get(ref) if mover["kind"] == "token" and ":" not in ref else None
+                    if host is not None and host["kind"] == "label" and host["id"] not in (a["id"], b["id"]):
+                        mover = host  # an icon hung on a word travels with it (pushed off alone, it was left adrift)
                 n = seen[(i.a, i.b, i.state)] = seen.get((i.a, i.b, i.state), 0) + 1
                 esc = 1 + 0.5 * (n - 1)
                 if mover is a and rigid.get(i.a, 10) >= RIGID["pan"] and b["kind"] in ("flow", "arrow") and b["id"] not in moved:

@@ -53,7 +53,7 @@ def dataclass_box(placed, box):
 
 def test_the_renderer_grows_the_lit_actor_as_it_lights_and_brings_it_forward():
     assert "x.startsWith('grow=')" in TSX
-    assert "const k = 1 + (growS - 1) * lit(growRoot.id);" in TSX
+    assert "const k = 1 + (growS - 1) * litC(growRoot.id)" in TSX
     assert "<g transform={growT(e)}>" in TSX
     assert ".sort((a, b) => Number(!!growT(a)) - Number(!!growT(b)))" in TSX  # drawn last: in front
     g = re.search(r"SPOT_GROW = \(([\d., ]+)\)", (ROOT / "studio/schemas/diagram_layout.py").read_text()).group(1)

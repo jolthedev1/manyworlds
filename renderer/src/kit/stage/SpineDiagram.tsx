@@ -522,7 +522,22 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const gone = fades('out');
   const hushed = fades('hush');
   const focus0 = props.from_focus && foci[props.from_focus] ? props.from_focus : build ? focus1 : restOf(k0);
-  const [fx0, fy0, fz0] = spot ? rest1.map((r, i) => lerp(r, spot[i], SPOT_FROM)) : foci[focus0] ?? foci.all;
+  // a spotlight straight after another spotlight's cut-in on the same state (from_focus names that cut-in:
+  // diagram_layout.spot_follow) continues it as a move: it opens on the last shot's camera and pans or pushes on to
+  // its own, the last shot's lit actors handing their light (and grown names) back and its faded parts coming back
+  // over CARRY_S; opened from the resting camera the two pushes read as a jump cut (salad u116 > u117)
+  const prevN = spot && props.from_focus && props.from_focus.startsWith('spot') && foci[props.from_focus]
+    && props.from_focus.split('|')[0].endsWith(`_${names[k1].toLowerCase()}`) && foci[props.from_focus][2] > rest1[2] * 1.01
+    ? props.from_focus : undefined;
+  const prev = prevN ? foci[prevN] : undefined;
+  const prevKey = (prevN ?? '').split('|')[0];
+  const prevIds = prevN ? prevKey.slice(prevKey.indexOf('_') + 1, prevKey.lastIndexOf('_')).split('+') : [];
+  const prevFades = (k: string) => new Set((prevN ?? '').split('|').filter((x) => x.startsWith(`${k}=`))
+    .flatMap((x) => x.slice(k.length + 1).split(',')));
+  const prevGone = prevFades('out');
+  const carryF = Math.max(1, Math.round(CARRY_S * fps));
+  const carry = prev ? 1 - clamp01(frame / carryF) : 0;
+  const [fx0, fy0, fz0] = prev ?? (spot ? rest1.map((r, i) => lerp(r, spot[i], SPOT_FROM)) : foci[focus0] ?? foci.all);
   const [fx1, fy1, fz1] = spot ?? rest1;
   // a pull-out to a wider view lands by the change (what enters is in frame as it enters: an entering part drawn
   // half off the frame while the camera catches up read as cut); other moves drift across the shot or play on the land.
@@ -536,15 +551,30 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const ccx = lerp(fx0, fx1, camT);
   const ccy = lerp(fy0, fy1, camT);
   const litAll = lights.reduce((m, id) => Math.max(m, lit(id)), 0);
+  // a spotlight that holds the wide view gives its grown names (and a grown actor) back over the shot's last
+  // RELEASE_S: the next shot on the same picture opens at their drawn size, not with a snap at the cut (ep02 u030 >
+  // u031: the +$150K price, grown 1.45x, popped back). A cut-in is a new framing: its cut is a cut.
+  const releaseF = Math.max(1, Math.round(RELEASE_S * fps));
+  const release = spot && !cutIn ? 1 - clamp01((frame - (duration - 1 - releaseF)) / releaseF) : 1;
   // what stays in the light: the lit actors, what sits on them (a stamp, a figure) and what covers them
-  const onLit = (e: El, depth = 0): boolean => lights.includes(e.id) || (e.covers ?? []).some((c) => lights.includes(c))
-    || (depth < 12 && !!e.on && !!byId[e.on.split(':')[0]] && onLit(byId[e.on.split(':')[0]], depth + 1));
-  // a cut-in is a new shot: dimmed from its first frame (its cropped parts are never seen at full ink)
-  const dimOf = (e: El) => (lights.length && !onLit(e) ? (cutIn ? 1 : litAll) : 0);
-  const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit, flash, tag, C,
+  const onLitOf = (ids: string[]) => {
+    const f = (e: El, depth = 0): boolean => ids.includes(e.id) || (e.covers ?? []).some((c) => ids.includes(c))
+      || (depth < 12 && !!e.on && !!byId[e.on.split(':')[0]] && f(byId[e.on.split(':')[0]], depth + 1));
+    return f;
+  };
+  const onLit = onLitOf(lights);
+  const onPrev = onLitOf(prevIds);
+  // a cut-in is a new shot: dimmed from its first frame (its cropped parts are never seen at full ink); one that
+  // continues the last cut-in keeps the rest dimmed and dims the last shot's actors as their light goes
+  const dimOf = (e: El) => (lights.length && !onLit(e) ? (cutIn ? 1 : Math.max(litAll, carry)) * (onPrev(e) ? 1 - carry : 1) : 0);
+  // a lit actor of the last shot stays lit as it opens (fully, when this shot lights it too)
+  const litC = (id: string) => (!prevIds.includes(id) ? lit(id) : lights.includes(id) ? 1 : Math.max(lit(id), carry));
+  const prevGrow = prevN?.startsWith('spot_') ?? false;
+  const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit: litC, flash, tag, C,
     abs: (t0 + frame) / fps, t0, frame, fps, beams, pos, dirIntegral,
     needle: (id) => sim.nd[id] ?? val(id, 'value'),
-    grow: (id) => (spotGrow && lights.includes(id) ? 1 + (SPOT_NAME - 1) * lit(id) : 1),
+    grow: (id) => 1 + (SPOT_NAME - 1) * Math.max(spotGrow && lights.includes(id) ? litC(id) * release : 0,
+      prevGrow && prevIds.includes(id) ? carry : 0),
     C0: C, ends: (id, key) => [Number(from[id]?.[key] ?? 0), Number(to[id]?.[key] ?? 0), Number(from[id]?.show ?? 0)], ...NO_SHADE};
   const shaded = (e: El): Ctx => {
     const sh = shadeOf(C.base, dimOf(e));
@@ -557,9 +587,17 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   const growSpec = (spotN ?? '').split('|').find((x) => x.startsWith('grow='));
   const [growS, growX, growY] = growSpec ? growSpec.slice(5).split(',').map(Number) : [1, 0, 0];
   const growRoot = lights.length === 1 && growS > 1 ? byId[lights[0]] : undefined;
+  // ... and the last cut-in's grown actor shrinks back as this shot opens
+  const pGrow = (prevN ?? '').split('|').find((x) => x.startsWith('grow='));
+  const [pS, pX, pY] = pGrow ? pGrow.slice(5).split(',').map(Number) : [1, 0, 0];
+  const pRoot = prevIds.length === 1 && pS > 1 && carry > 0 && !(growRoot && growRoot.id === prevIds[0]) ? byId[prevIds[0]] : undefined;
   const growT = (e: El): string | undefined => {
+    if (pRoot && e.parent === pRoot.parent && onPrev(e)) {
+      const k = 1 + (pS - 1) * carry;
+      return k === 1 ? undefined : `translate(${pX} ${pY}) scale(${k}) translate(${-pX} ${-pY})`;
+    }
     if (!growRoot || e.parent !== growRoot.parent || !onLit(e)) return undefined;
-    const k = 1 + (growS - 1) * lit(growRoot.id);
+    const k = 1 + (growS - 1) * litC(growRoot.id) * release;
     return k === 1 ? undefined : `translate(${growX} ${growY}) scale(${k}) translate(${-growX} ${-growY})`;
   };
   const camera = `translate(960 540) scale(${cz}) translate(${-ccx} ${-ccy})`;
@@ -590,13 +628,15 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
             const muted = mini || spec.elements.some((o) => o.covers?.includes(e.id) && val(o.id, 'show') > 0.5);
             if (muted && (e.kind === 'label' || e.kind === 'counter' || e.kind === 'stamp')) return null;
             // a cut-in never shows a cut word: what the frame would cut fades (diagram_layout._spot_fades)
-            if (gone.has(e.id) || (hushed.has(e.id) && (e.kind === 'label' || e.kind === 'counter' || e.kind === 'stamp'))) return null;
+            // (continuing the last cut-in: what it faded comes back, what this one fades goes, over CARRY_S)
+            const goneO = gone.has(e.id) ? (prev && !prevGone.has(e.id) ? carry : 0) : prevGone.has(e.id) ? 1 - carry : 1;
+            if (goneO <= 0.004 || (hushed.has(e.id) && (e.kind === 'label' || e.kind === 'counter' || e.kind === 'stamp'))) return null;
             const named = !mini && (e.kind === 'token' || e.kind === 'container');
             const hush = (id: string, k: string) => (named && k === 'label' ? txt(id, k) : '');
             // ... and a spotlight's name tag: a lit actor under a stamp still says who it is (salad_back S6: BANKS)
             const hushTag = (id: string) => (named ? tag(id) : '');
             return (
-              <g key={e.id} transform={groupT(e.parent)} opacity={e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1}>
+              <g key={e.id} transform={groupT(e.parent)} opacity={(e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1) * goneO}>
                 <g transform={growT(e)}>
                   <Element c={hushed.has(e.id) ? {...shaded(e), txt: () => '', tag: () => '', muted: true}
                     : muted ? {...shaded(e), txt: hush, tag: hushTag, muted: true} : shaded(e)} e={e} />
@@ -879,7 +919,9 @@ const TAG_PX = 36;
 // a spotlight's cut-in (mirrored by diagram_layout SPOT_NAME_SCALE, SPOT_FROM, spot_key): the lit name's size, how far
 // into the push the beat opens, how far the rest dims once the actor lights
 const SPOT_NAME = 1.3;
+const RELEASE_S = 0.3; // a wide-hold spotlight's grown names ease back to size over its last 0.3s (diagram_layout.RELEASE_S)
 const SPOT_FROM = 0.8;
+const CARRY_S = 0.5; // a spotlight continuing the last cut-in: the last shot's light, names and faded parts hand over (diagram_layout.CARRY_S)
 const SPOT_DIM = 0.35;
 const GAUGE_PLATE = {h: 1.3, pad: 0.9}; // the dial's name plate: height and side padding, in label px
 const LEAVE_S = 0.45; // s: an untimed exit's length; the untimed changes of its state start once it is done

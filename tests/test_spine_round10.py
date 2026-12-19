@@ -67,7 +67,8 @@ def test_deliberate_placements_pass():
     spec = L._compiled(DiagramSpec.model_validate(copy.deepcopy(FOREVER)))
     rest = L.camera_of(spec, spec.states[0])[1]
     spec.foci["spot_brick_s1"] = [rest[0] - 300, rest[1], rest[2] * 1.25]
-    assert not [i for i in L.lopsided_issues(spec) if i.a.startswith("spot_")]
+    # (round 12: a cut-in is judged as geometry_qc reads it, ink_lean, never by the wide view's margins)
+    assert all("cut-in leans" in i.msg for i in L.lopsided_issues(spec) if i.a.startswith("spot_"))
     # a wide hold on the resting camera is the rest's framing (judged there): its lit actors may lean it
     spec.foci["spot_brick_s1"] = list(rest)
     assert not [i for i in L.lopsided_issues(spec) if i.a.startswith("spot_")]

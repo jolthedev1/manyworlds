@@ -83,9 +83,9 @@ def test_the_ep02_joins_no_longer_jump():
 
 def test_shot_cams_mirrors_the_renderer():
     tsx = (ROOT / "renderer/src/kit/stage/SpineDiagram.tsx").read_text()
-    assert "spot ? rest1.map((r, i) => lerp(r, spot[i], SPOT_FROM))" in tsx and "const [fx1, fy1, fz1] = spot ?? rest1;" in tsx
+    assert "(spot ? rest1.map((r, i) => lerp(r, spot[i], SPOT_FROM))" in tsx and "const [fx1, fy1, fz1] = spot ?? rest1;" in tsx
     cs = L._compiled(DiagramSpec.model_validate(actor_closeups(copy.deepcopy(FOREVER))[0]))
-    key = next(k for k in cs.foci if k.split("|")[0] == "spot_interest_s3")
-    first, last = L.shot_cams(cs, {"state": "S3", "from_state": "S3", "focus": "fit_s3", "light": ["interest"]})
+    key = next(k for k in cs.foci if k.split("|")[0] == "spot_interest+seat1_s3")
+    first, last = L.shot_cams(cs, {"state": "S3", "from_state": "S3", "focus": "fit_s3", "light": ["interest", "seat1"]})
     assert last == cs.foci[key] and first[2] < last[2]
     assert L.shot_cams(cs, {"state": "S3", "from_state": "S2", "focus": "fit_s3"}) == (cs.foci["fit_s2"], cs.foci["fit_s3"])
