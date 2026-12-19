@@ -116,6 +116,18 @@ def test_a_picture_finding_bans_the_picture_there(base):
     assert _shot(sp2, pic.id).asset != pic.asset
 
 
+def test_an_anachronistic_picture_is_replaced_there(base):
+    tmp, sp = base
+    pic = next(s for s in sp.shots if s.asset and s.asset.startswith("photo:") and s.start > 30)
+    sp2, _ = _again(tmp, sp, [_issue("era_mismatch", pic.id)])
+    assert _shot(sp2, pic.id).asset != pic.asset
+
+
+def test_era_mismatch_routes_to_shots_but_its_minor_grade_does_not():
+    from studio.run.pipeline import CHECK_OWNER, UNROUTED_MINOR
+    assert CHECK_OWNER["era_mismatch"] == "shots" and "era_mismatch" in UNROUTED_MINOR
+
+
 def test_constraints_are_derived_once_against_the_plan_qc_saw(base, tmp_path):
     tmp, sp = base
     g = next(s for s in sp.shots if s.kind == "graphic" and s.id != "end" and s.start > 30)

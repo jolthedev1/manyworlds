@@ -20,6 +20,7 @@ attempt (a second finding in a later round does not re-derive the first one agai
 | legibility / skinny_bars / graphic_fill /        | ban the component (another drawing, or a picture)           |
 | empty_graphic / blank_entry                      |                                                             |
 | asset_reuse / visual_reuse / motion_artifacts    | ban the picture (or clip) at that unit                       |
+| era_mismatch (a picture from another era)        | ban the picture at that unit                                 |
 | template_repetition / back_to_back               | ban the component at that unit                               |
 | anything else with a beat or a time              | ban the move and the picture at that unit                    |
 
@@ -54,7 +55,7 @@ WINDOW_CHECKS = {"monotony_window": "monotony_window_s", "variety_gap": "window_
                  "sameness_cut": None, "sameness_designed": None, "ground_monopoly": None}
 COMPONENT_CHECKS = {"darkspace", "legibility", "skinny_bars", "graphic_fill", "empty_graphic", "blank_entry",
                     "template_repetition", "back_to_back", "type_floor", "layout_probe", "caption_collision"}
-PICTURE_CHECKS = {"asset_reuse", "visual_reuse", "motion_artifacts"}
+PICTURE_CHECKS = {"asset_reuse", "visual_reuse", "motion_artifacts", "era_mismatch"}
 STATIC_CHECKS = {"static_hold", "change_cadence", "diagram_no_change", "document_hold", "hold_cap"}
 SYNC_CHECKS = {"number_sync", "term_sync", "figure_spoiler"}
 

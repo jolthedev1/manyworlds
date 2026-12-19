@@ -635,6 +635,10 @@ CHECK_OWNER = {
 from ..editorial.geometry_qc import OWNER as _GEO_OWNER  # noqa: E402
 
 CHECK_OWNER.update(_GEO_OWNER)   # text_* (geometry_qc): the shot's graphic is re-planned
+# era_mismatch (era_qc): a placed picture from another era is banned at its unit and the shot re-planned. Its minor
+# grade (undated, saturated colour) is a hint, not evidence: reported, never routed.
+CHECK_OWNER["era_mismatch"] = "shots"
+UNROUTED_MINOR = {"era_mismatch"}
 SEVERITY = {"critical": "blocker", "major": "major", "minor": "minor"}
 
 
@@ -670,7 +674,7 @@ class QC(Stage):
             from ..editorial.era_qc import era_findings_for_run
             geo_found += era_findings_for_run(ctx.path(plan.render_plan), Path(plan.public_dir), ctx.run_dir)
         except Exception as e:  # noqa: BLE001 - never sinks QC
-            geo_found.append(Finding("era_mismatch", 0.0, f"era check did not run: {e}"[:300],
+            geo_found.append(Finding("era_probe", 0.0, f"era check did not run: {e}"[:300],
                                      "check studio/editorial/era_qc.py", "minor"))
         found = check_cut(ctx.path(plan.render_plan), ctx.path(video.video),
                           ctx.path(plan.audio) if plan.audio else None,
@@ -678,7 +682,8 @@ class QC(Stage):
                           ocr=bool(ctx.overrides.get("ocr", False)), layout_json=lay_json) + geo_found
         route = ctx.overrides.get("route", True)
         issues = [SendBack(check=f.check, severity=SEVERITY.get(f.severity, "minor"), message=f.detail[:400],
-                           send_back_to=CHECK_OWNER.get(f.check) if route else None, beat_id=f.beat or None,
+                           send_back_to=CHECK_OWNER.get(f.check) if route and not (
+                               f.check in UNROUTED_MINOR and f.severity == "minor") else None, beat_id=f.beat or None,
                            at_seconds=f.at, repair=f.fix) for f in found]
         ignore = set(ctx.overrides.get("ignore", []))
         issues = [i for i in issues if i.check not in ignore]
