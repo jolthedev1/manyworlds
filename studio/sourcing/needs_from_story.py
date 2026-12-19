@@ -119,7 +119,7 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
         e = era_of(when) or era  # "A Friday, before the collapse" has no year: the story's own span stands in
         needs.append(Need(id=f"SP-{_slug(sp.get('id', ''))}", brief=f"{where}, {when}: {obj}".strip(", :"),
                           use="prop", beats=beats_for(list(sp.get("facts") or []), directed), entities=ents[:4],
-                          era=e, max_items=2, optional=True, era_slack=3 if e else 5,
+                          era=e, max_items=2, optional=True, era_slack=3 if e else 5, loc_dates=True,
                           # the scene's own words, not only its place: "Bayonne" alone found a country club for
                           # "Bayonne tank farm"
                           loc_queries=[q for q in dict.fromkeys([qualify_text(re.sub(r"[^\w' -]", " ", where).strip()),
@@ -156,7 +156,7 @@ def needs_from_architecture(arch: dict, directed: dict | None = None, *, person_
                 if said_as.lower() in str(x.get("vo", "")).lower()]
         needs.append(Need(id=f"X-{_slug(ent)}", brief=f"{ent}" + (f", {era[0]}-{era[1]}" if era else ""), use="prop",
                           beats=list(dict.fromkeys(said)), entities=[ent], era=era, max_items=2, optional=True,
-                          era_slack=5))
+                          era_slack=5, era_back=10, loc_dates=True))  # the firm's older pictures still show it (era.window)
     needs = needs[:max_needs]
     if texture:
         have = {n.id for n in needs}

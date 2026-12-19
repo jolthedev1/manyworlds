@@ -16,8 +16,10 @@ Honesty: a texture picture is shown under a generic caption (the subject's `labe
 where the planner shows one), never as the story's own place or event. It must be dated when the subject has a
 period look; it must not be about a named person, nor be a document (another firm's receipt would read as the
 story's evidence); real_library.texture_reason applies those rules. Its era is the story's, widened by `TEXTURE_SLACK`
-years each side: generic period texture may come from a nearby decade, where the look matches. Timeless subjects
-(soybeans, cattle) have no era gate.
+years after and `TEXTURE_BACK` before (era.window): generic period texture may come from a nearby decade, and an
+older picture shown with its real year is honest where a later one risks what did not exist yet. Timeless subjects
+(soybeans, cattle) get `TIMELESS_SLACK` both ways; whatever the window, a digital photograph, a colourised print or a
+replica is refused for a past era (era.modern_marker).
 """
 from __future__ import annotations
 
@@ -31,6 +33,9 @@ TEXTURE_SLACK = 8   # years either side of the story's era for period texture
 TIMELESS_SLACK = 25  # a "timeless" subject (a soybean field) still carries its photograph's decade: a 2016 colour
                      # field under 1963 narration reads as stock, so it gets a wide window, not none
 PLACE_SLACK = 10    # a named place's own pictures: the place is right, the year is shown beside it
+TEXTURE_BACK = 15   # years BEFORE the era for period texture and places (Need.era_back): an older picture shown with
+                    # its real year is honest texture (a 1949 trading pit under a 1963 story); a later one is where
+                    # anachronisms live (screens on the floor, towers on the skyline), so the slack after stays narrow
 
 
 @dataclass(frozen=True)
@@ -219,7 +224,7 @@ def texture_needs(directed: dict | None, era: tuple[int, int] | None, *, arch: d
         full = places[short]
         beats = list(dict.fromkeys(_paragraph(s) for s in sents if re.search(rf"\b{re.escape(short)}\b", str(s.get("vo", "")))))
         needs.append(Need(id=f"TX-{_slug(short)}", brief=f"{full}" + (f", {era[0]}-{era[1]}" if era else ""),
-                          use="texture", beats=beats, entities=[full], era=era, era_slack=PLACE_SLACK,
+                          use="texture", beats=beats, entities=[full], era=era, era_slack=PLACE_SLACK, era_back=TEXTURE_BACK,
                           max_items=min(4, subject_uses(len(beats))), optional=True, label=full,
                           loc_queries=[full.replace(",", "")], region=region))
     for sub, paras, n in subject_hits(directed):
@@ -229,6 +234,7 @@ def texture_needs(directed: dict | None, era: tuple[int, int] | None, *, arch: d
         needs.append(Need(id=f"TX-{_slug(sub.id)}", brief=f"{sub.label}" + (f", {e[0]}-{e[1]} (period texture)" if e else ""),
                           use="texture", beats=paras, entities=[], era=e,
                           era_slack=TIMELESS_SLACK if sub.timeless else TEXTURE_SLACK,
+                          era_back=None if sub.timeless else TEXTURE_BACK,
                           categories=list(sub.categories), loc_queries=list(sub.loc),
                           max_items=min(max_items, subject_uses(len(paras))),
                           optional=True, label=sub.label, terms=list(sub.terms), region=region if sub.local else ""))

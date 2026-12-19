@@ -666,6 +666,12 @@ class QC(Stage):
             except Exception as e:  # noqa: BLE001
                 geo_found = [Finding("geometry_probe", 0.0, f"geometry probe did not run: {e}"[:300],
                                      "check renderer/layout.mjs --geometry", "minor")]
+        try:  # placed pictures whose own era evidence contradicts the film's era (studio/editorial/era_qc.py)
+            from ..editorial.era_qc import era_findings_for_run
+            geo_found += era_findings_for_run(ctx.path(plan.render_plan), Path(plan.public_dir), ctx.run_dir)
+        except Exception as e:  # noqa: BLE001 - never sinks QC
+            geo_found.append(Finding("era_mismatch", 0.0, f"era check did not run: {e}"[:300],
+                                     "check studio/editorial/era_qc.py", "minor"))
         found = check_cut(ctx.path(plan.render_plan), ctx.path(video.video),
                           ctx.path(plan.audio) if plan.audio else None,
                           words_json=ctx.path(voice.words) if voice else None, public_dir=Path(plan.public_dir),

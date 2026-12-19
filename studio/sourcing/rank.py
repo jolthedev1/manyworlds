@@ -20,6 +20,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from .era import DIGITAL_FROM, modern_marker
 from .library import dhash_img, hamming_hex
 from .models import CandidateScore, MediaKind, QuerySet, RankBatch, SourceCandidate
 from .queries import content_words, era_of
@@ -247,6 +248,9 @@ def editorial_gate(c: SourceCandidate, qs: QuerySet, *, vision: bool = False) ->
         cy = _year(c.date) or _year(c.title)
         if target and cy and abs(cy - target) > ANACHRONISM_YEARS:
             return f"anachronism ({cy} for a {qs.era or qs.story_era} beat)"
+        mark = modern_marker(c) if target else None  # a digital photo or a colourised print is never a past beat
+        if mark and (mark != "digital photograph" or target < DIGITAL_FROM):
+            return f"anachronism ({mark} for a {qs.era or qs.story_era} beat)"
     return None
 
 

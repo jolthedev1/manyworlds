@@ -1,0 +1,4405 @@
+{
+ "about": "Era truth set for the 1963 salad-oil test film (runs/salad_back, runs/salad_back2): every placed picture and a sample of the replayed sourcing candidates (rejected as wrong era, accepted, undated), labelled by eye as period / timeless / anachronistic (direction: earlier or later than the film's era). Metadata only, no images. need.slack/back are the windows the needs carry now; head_reason is what the gate said before era.py.",
+ "film_era": [
+  1963,
+  1963
+ ],
+ "items": [
+  {
+   "id": "s000",
+   "group": "rejected_sample",
+   "need": {
+    "id": "X-STOCK-EXCHANGE",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 5,
+    "back": 10
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020738148",
+    "title": "NY Stock Exchange",
+    "date": "1978",
+    "tags": [
+     "slides",
+     "color",
+     "united states",
+     "new york (state)",
+     "new york",
+     "new york stock exchange"
+    ],
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false,
+    "query": "Stock Exchange"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "1978 colour NYSE floor with screens",
+   "head_reason": "wrong era (1978 vs 1963-1963)"
+  },
+  {
+   "id": "s001",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017769408",
+    "title": "New York, New York",
+    "date": "1938-01-01",
+    "tags": [
+     "new york (state)",
+     "new york",
+     "united states",
+     "nitrate negatives"
+    ],
+    "description": "1 negative : nitrate ; 2 1/4 x 2 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "New York"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1938 street, Depression-era",
+   "head_reason": "wrong era (1938 vs 1963-1963)"
+  },
+  {
+   "id": "s002",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Collectie NMvWereldculturen, TM-10021674, Repronegatief 'Buisleiding naar de olietanks van de Curaçaose Petroleum Industrie Maatschappij (CPIM) aan het Schottegat (?)', fotograaf niet bekend, 1910-1943.jpg",
+    "title": "Collectie NMvWereldculturen, TM-10021674, Repronegatief 'Buisleiding naar de olietanks van de Curaçaose Petroleum Industrie Maatschappij (CPIM) aan het Schottegat (?)', fotograaf niet bekend, 1910-1943",
+    "date": "2020-04-24 15:14:52",
+    "tags": [
+     "Pipelines",
+     "Fotografisch materiaal voor Wiki goes Caribbean uit het Nationaal Museum van Wereldculturen",
+     "Isla Refinery",
+     "Files from the Nationaal Museum van Wereldculturen",
+     "Uploaded with pattypan",
+     "Images from the Tropenmuseum",
+     "Artworks without Wikidata item",
+     "Curaçao in the 1940s",
+     "Artworks with known accession number",
+     "PD-anon-70-EU",
+     "Template Unknown (author)",
+     "Oil tanks",
+     "Curaçaosche Petroleum Industrie Maatschappij"
+    ],
+    "description": "Repronegatief 'Buisleiding naar de olietanks van de Curaçaose Petroleum Industrie Maatschappij (CPIM) aan het Schottegat (?)' 1910-1943 Afmetingen van het werk: 9 x 12cm (3 9/16 x 4 3/4in.)",
+    "date_is_upload": true,
+    "query": "Category:Oil tanks"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1940s landscape with pipeline (Curacao)",
+   "head_reason": "wrong era (1945 vs 1963-1963)"
+  },
+  {
+   "id": "s003",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:BAYONNE, NEW JERSEY, ON UPPER NEW YORK BAY WITH THE MANHATTAN SKYLINE IN THE BACKGROUND. LANDS ADJACENT TO THE BIGHT... - NARA - 555724.jpg",
+    "title": "BAYONNE, NEW JERSEY, ON UPPER NEW YORK BAY WITH THE MANHATTAN SKYLINE IN THE BACKGROUND. LANDS ADJACENT TO THE BIGHT RIVERS FLOWING INTO IT, AND BAYS AND ESTUARIES EDGING IT HAVE DIRECT IMPACT UPON THE ENVIRONMENT OF THESE COASTAL WATERS. THE BIGHT INCLUDES 15,000 SQUARE MILES OF OCEAN WATERS AND THE CONTINENTAL SHELF OFF THE COASTS OF NEW YORK AND NEW JERSEY. NEAR JERSEY CITY NEW JERSEY",
+    "date": "May 1974date QS:P571,+1974-05-00T00:00:00Z/10",
+    "tags": [
+     "Images from the National Archives and Records Administration",
+     "Bayonne, New Jersey",
+     "Media contributed by the National Archives and Records Administration",
+     "PD US EPA",
+     "Kill Van Kull",
+     "Artworks without Wikidata item",
+     "Twin Towers (New York City) in 1974",
+     "US National Archives series: DOCUMERICA: The Environmental Protection Agency's Program to Photographically Document Subjects of Environmental Concern, compiled 1972 - 1977",
+     "Files with coordinates missing SDC location of creation",
+     "May 1974 in New Jersey",
+     "Oil terminals in the United States",
+     "DOCUMERICA photographs of New Jersey",
+     "DOCUMERICA photographs by Hope Alexander",
+     "Aerial photographs of Hudson County, New Jersey",
+     "NARA images of Manhattan"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "1974 colour aerial, Twin Towers on skyline",
+   "head_reason": "wrong era (1974 vs 1963-1963)"
+  },
+  {
+   "id": "s004",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:EXAMPLE OF LANDFILL AT BAYONNE, NEW JERSEY, ON NEW YORK BAY IN THE METROPOLITAN AREA. LANDFILL AND INCINERATION ARE... - NARA - 555814.jpg",
+    "title": "EXAMPLE OF LANDFILL AT BAYONNE, NEW JERSEY, ON NEW YORK BAY IN THE METROPOLITAN AREA. LANDFILL AND INCINERATION ARE ALTERNATIVES TO OCEAN DUMPING. BUT INCINERATION ADDS TO AIR POLLUTION AND LANDFILL NEEDS ADEQUATE OPEN LAND WHICH IS HARD TO FIND, AND IT ALSO MEANS A POTENTIAL DANGER OF POLLUTING GROUNDWATER NEAR THE DUMP SITE. OCEAN DUMPING HAS ALWAYS BEEN THE MOST FEASIBLE FOR WASTE DISPOSAL IN THE AREA",
+    "date": "June 1974date QS:P571,+1974-06-00T00:00:00Z/10",
+    "tags": [
+     "Landfills in the United States",
+     "Images from the National Archives and Records Administration",
+     "Bayonne, New Jersey",
+     "Media contributed by the National Archives and Records Administration",
+     "PD US EPA",
+     "New York Bight",
+     "Artworks without Wikidata item",
+     "Port Jersey",
+     "Aerial photographs of New Jersey",
+     "US National Archives series: DOCUMERICA: The Environmental Protection Agency's Program to Photographically Document Subjects of Environmental Concern, compiled 1972 - 1977",
+     "NARA images of New Jersey",
+     "Waste in New Jersey",
+     "June 1974 in New Jersey",
+     "DOCUMERICA photographs by Hope Alexander"
+    ],
+    "description": "General notes: Looking northwest towards the future Global Terminal Bayonne",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1974 colour aerial of landfill",
+   "head_reason": "wrong era (1974 vs 1963-1963)"
+  },
+  {
+   "id": "s005",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Workers reading the newsstand papers while waiting 8d27928v.jpg",
+    "title": "Workers reading the newsstand papers while waiting 8d27928v",
+    "date": "April 1943date QS:P571,+1943-04-00T00:00:00Z/10",
+    "tags": [
+     "Images from the Library of Congress",
+     "PD US FSA/OWI",
+     "Labor in Maryland",
+     "Newsstands in the United States",
+     "Nitrate negatives",
+     "Baltimore Transit Company photographs by Marjory Collins"
+    ],
+    "description": "Baltimore, Maryland. Workers reading the newsstand papers while waiting for a trolley after work",
+    "date_is_upload": false,
+    "query": "Category:Newsstands in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1943 wartime newsstand (same series as s018)",
+   "head_reason": "wrong era (1943 vs 1963-1963)"
+  },
+  {
+   "id": "s006",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2011632359",
+    "title": "New York Stock Exchange, New York, New York",
+    "date": "1980-01-01",
+    "tags": [
+     "nyse",
+     "america",
+     "united states",
+     "new york stock exchange",
+     "new york",
+     "new york city",
+     "new york (state)",
+     "transparencies",
+     "color"
+    ],
+    "description": "1 transparency : color ; 4 x 5 in. or smaller",
+    "date_is_upload": false,
+    "query": "New York"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "1980 colour NYSE with monitors",
+   "head_reason": "wrong era (1980 vs 1963-1963)"
+  },
+  {
+   "id": "s007",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-BAYONNE",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 10,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:EXAMPLE OF LANDFILL AT BAYONNE, NEW JERSEY, ON NEW YORK BAY IN THE METROPOLITAN AREA. LANDFILL AND INCINERATION ARE... - NARA - 555814.jpg",
+    "title": "EXAMPLE OF LANDFILL AT BAYONNE, NEW JERSEY, ON NEW YORK BAY IN THE METROPOLITAN AREA. LANDFILL AND INCINERATION ARE ALTERNATIVES TO OCEAN DUMPING. BUT INCINERATION ADDS TO AIR POLLUTION AND LANDFILL NEEDS ADEQUATE OPEN LAND WHICH IS HARD TO FIND, AND IT ALSO MEANS A POTENTIAL DANGER OF POLLUTING GROUNDWATER NEAR THE DUMP SITE. OCEAN DUMPING HAS ALWAYS BEEN THE MOST FEASIBLE FOR WASTE DISPOSAL IN THE AREA",
+    "date": "June 1974date QS:P571,+1974-06-00T00:00:00Z/10",
+    "tags": [
+     "Landfills in the United States",
+     "Images from the National Archives and Records Administration",
+     "Bayonne, New Jersey",
+     "Media contributed by the National Archives and Records Administration",
+     "PD US EPA",
+     "New York Bight",
+     "Artworks without Wikidata item",
+     "Port Jersey",
+     "Aerial photographs of New Jersey",
+     "US National Archives series: DOCUMERICA: The Environmental Protection Agency's Program to Photographically Document Subjects of Environmental Concern, compiled 1972 - 1977",
+     "NARA images of New Jersey",
+     "Waste in New Jersey",
+     "June 1974 in New Jersey",
+     "DOCUMERICA photographs by Hope Alexander"
+    ],
+    "description": "General notes: Looking northwest towards the future Global Terminal Bayonne",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1974 colour aerial of landfill",
+   "head_reason": "wrong era (1974 vs 1963-1963)"
+  },
+  {
+   "id": "s008",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Seattle - Newsstand at 5th & Pike, 1938 (52607235519).jpg",
+    "title": "Seattle - Newsstand at 5th & Pike, 1938 (52607235519)",
+    "date": "1938",
+    "tags": [
+     "Pike Street, Seattle",
+     "Images with annotations",
+     "Pedestrians in Washington (state)",
+     "Unidentified automobiles in the United States",
+     "Black and white photographs of Seattle",
+     "Fifth Avenue, Seattle",
+     "Time 11:25",
+     "Newsstands in the United States",
+     "1938 in Seattle",
+     "Automobiles in Seattle",
+     "Files with coordinates missing SDC location of creation",
+     "Flickr images reviewed by FlickreviewR 2",
+     "Seattle Municipal Archives via Flickr",
+     "Street clocks in Seattle",
+     "Northern Bank and Trust Building",
+     "People with crutches in the United States",
+     "Downtown, Seattle"
+    ],
+    "description": "Newsstand at Fifth & Pike, Seattle, Washington, 1938. Looking slightly north of west, down Pike in the direction of Pike Place Market (which is out of frame at left).",
+    "date_is_upload": false,
+    "query": "Category:Newsstands in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1938 street with 1930s cars",
+   "head_reason": "wrong era (1938 vs 1963-1963)"
+  },
+  {
+   "id": "s009",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:BAYONNE, NEW JERSEY. THE NEW YORK, NEW JERSEY METROPOLITAN REGION IS ONE OF THE MOST CONGESTED URBAN AND INDUSTRIAL... - NARA - 555761.jpg",
+    "title": "BAYONNE, NEW JERSEY. THE NEW YORK, NEW JERSEY METROPOLITAN REGION IS ONE OF THE MOST CONGESTED URBAN AND INDUSTRIAL AREAS IN THE WORLD. THE STRESS FACTORS AFFECTING THE BIGHT INCLUDE AIR AND WATER POLLUTION, DESTRUCTION OF WETLANDS WHICH ARE NURSERIES FOR MARINE LIFE, COASTAL OVERDEVELOPMENT, AND OCEAN DUMPING OF MUNICIPAL AND INDUSTRIAL WASTES Note: Original description is incorrect, the photo depicts Kearny, NJ- the power plant in the foreground is the Kearny Generating Station, the New Jersey Turnpike mainline is in the far background",
+    "date": "May 1974date QS:P571,+1974-05-00T00:00:00Z/10",
+    "tags": [
+     "Images from the National Archives and Records Administration",
+     "Bayonne, New Jersey",
+     "Media contributed by the National Archives and Records Administration",
+     "PD US EPA",
+     "Kearny Generating Station",
+     "Artworks without Wikidata item",
+     "US National Archives series: DOCUMERICA: The Environmental Protection Agency's Program to Photographically Document Subjects of Environmental Concern, compiled 1972 - 1977",
+     "May 1974 in New Jersey",
+     "DOCUMERICA photographs of New Jersey",
+     "DOCUMERICA photographs by Hope Alexander",
+     "Aerial photographs of Hudson County, New Jersey"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1974 colour aerial of industry",
+   "head_reason": "wrong era (1974 vs 1963-1963)"
+  },
+  {
+   "id": "s010",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OFFICE",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:MS. GAIL FALK SELTZER, A BLACK LUNG BENEFITS STAFF LAWYER FOR THE UNITED MINE WORKERS FIELD SERVICES OFFICE IN... - NARA - 556471.jpg",
+    "title": "MS. GAIL FALK SELTZER, A BLACK LUNG BENEFITS STAFF LAWYER FOR THE UNITED MINE WORKERS FIELD SERVICES OFFICE IN CHARLESTON, WEST VIRGINIA. SHE IS SHOWN CONDUCTING BUSINESS BY TELEPHONE WITH HER BABY ON HER LAP. JOHN NICHOLAS SPENDS MOST OF HIS DAY IN A BABY BED BESIDE HIS MOTHER'S DESK. MS. SELTZER HELPED AUTHOR THE EQUAL RIGHTS AMENDMENT WHICH IS UNDER CONSIDERATION BY THE STATES FOR RATIFICATION TO THE U.S. CONSTITUTION",
+    "date": "April 1974date QS:P571,+1974-04-00T00:00:00Z/10",
+    "tags": [
+     "1974 in West Virginia",
+     "Black lung disease",
+     "Images from the National Archives and Records Administration",
+     "Media contributed by the National Archives and Records Administration",
+     "PD US EPA",
+     "Artworks without Wikidata item",
+     "United Mine Workers of America people",
+     "Women of Virginia",
+     "US National Archives series: DOCUMERICA: The Environmental Protection Agency's Program to Photographically Document Subjects of Environmental Concern, compiled 1972 - 1977",
+     "Offices in the United States",
+     "Women at work in the United States",
+     "Children of Virginia",
+     "Offices in the 1970s",
+     "Women holding babies in the 20th-century",
+     "DOCUMERICA photographs by Jack Corn"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Offices in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "1974 colour office, 1970s look",
+   "head_reason": "wrong era (1974 vs 1963-1963)"
+  },
+  {
+   "id": "s011",
+   "group": "rejected_sample",
+   "need": {
+    "id": "X-STOCK-EXCHANGE",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 5,
+    "back": 10
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020738134",
+    "title": "NY Stock Exchange",
+    "date": "1978",
+    "tags": [
+     "slides",
+     "color",
+     "united states",
+     "new york (state)",
+     "new york",
+     "new york stock exchange"
+    ],
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false,
+    "query": "Stock Exchange"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "1978 colour NYSE with monitors",
+   "head_reason": "wrong era (1978 vs 1963-1963)"
+  },
+  {
+   "id": "s012",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP1",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Bayonne Naval Supply Depot with USS Enterprise (CV-6) in July 1953.jpg",
+    "title": "Bayonne Naval Supply Depot with USS Enterprise (CV-6) in July 1953",
+    "date": "1953-07-24",
+    "tags": [
+     "USS Enterprise (CV-6)",
+     "Bayonne, New Jersey",
+     "National Defense Reserve Fleet",
+     "PD US Navy",
+     "CC-PD-Mark"
+    ],
+    "description": "Aerial view of the U.S. Navy Bayonne Naval Supply Depot, New Jersey (USA), on 24 July 1953. The aircraft carrier USS Enterprise (CV-6) is in the drydock in the foreground.",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1953 B/W aerial of Bayonne depot",
+   "head_reason": "wrong era (1953 vs 1963-1963)"
+  },
+  {
+   "id": "s013",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:BAYONNE, NEW JERSEY AND NEW YORK HARBOR. THE RIVERS WHICH FLOW THROUGH THE NEW YORK METROPOLITAN REGION CARRY RAW AND... - NARA - 555773 edited.jpg",
+    "title": "BAYONNE, NEW JERSEY AND NEW YORK HARBOR. THE RIVERS WHICH FLOW THROUGH THE NEW YORK METROPOLITAN REGION CARRY RAW AND PARTIALLY DIGESTED SEWAGE, AND CHEMICAL AND INDUSTRIAL WASTES INTO THE WATERS OF THE BIGHT. ACCUMULATION OF THESE WASTES IN THE WATERS BORDERING THE BIGHT PRESENT ONE OF THE MOST CRITICAL STRESSES TO ITS ENVIRONMENT",
+    "date": "June 1974date QS:P571,+1974-06-00T00:00:00Z/10",
+    "tags": [
+     "Retouched pictures",
+     "Images from the National Archives and Records Administration",
+     "Bayonne, New Jersey",
+     "Media contributed by the National Archives and Records Administration",
+     "PD US EPA",
+     "New York Harbor",
+     "Artworks without Wikidata item",
+     "Twin Towers (New York City) in 1974",
+     "US National Archives series: DOCUMERICA: The Environmental Protection Agency's Program to Photographically Document Subjects of Environmental Concern, compiled 1972 - 1977",
+     "Water pollution in New Jersey",
+     "June 1974 in New Jersey",
+     "DOCUMERICA photographs of New Jersey",
+     "DOCUMERICA photographs by Hope Alexander",
+     "Smog in the United States"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "1974 colour, Twin Towers on skyline",
+   "head_reason": "wrong era (1974 vs 1963-1963)"
+  },
+  {
+   "id": "s014",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COMMODITY-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Chicago Trade Board - man recording market score cph.3d02375.jpg",
+    "title": "Chicago Trade Board - man recording market score cph.3d02375",
+    "date": "1949",
+    "tags": [
+     "Images from the Library of Congress",
+     "PD-copyright holder",
+     "People with blackboards",
+     "1949 in Chicago",
+     "People of the United States in 1949",
+     "1949 photographs of the United States",
+     "Look, 1949",
+     "Black and white photographs of men at work",
+     "Black and white photographs of Chicago in the 1940s",
+     "Blackboards in the United States",
+     "Standing men in Chicago",
+     "Men at work in Chicago",
+     "Black and white photographs of standing men in the United States",
+     "Men at work in the 1940s",
+     "Chicago Board of Trade Building interior",
+     "Exchange floors of the Chicago Board of Trade",
+     "Men facing right and looking left in the United States",
+     "PD-Look",
+     "Photographs by Stanley Kubrick"
+    ],
+    "description": "Unidentified man standing in front of a \"Trade\" board on which he records a \"Market Score\" at the Chicago Board of Trade.",
+    "date_is_upload": false,
+    "query": "Category:Exchange floors of the Chicago Board of Trade"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1949 B/W trading floor",
+   "head_reason": "wrong era (1949 vs 1963-1963)"
+  },
+  {
+   "id": "s015",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COMMODITY-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Chicago Board of Trade traders cph.3d02368.jpg",
+    "title": "Chicago Board of Trade traders cph.3d02368",
+    "date": "1949",
+    "tags": [
+     "Images from the Library of Congress",
+     "PD-copyright holder",
+     "1949 in Chicago",
+     "Black and white group photographs of men",
+     "People of the United States in 1949",
+     "1949 photographs of the United States",
+     "Look, 1949",
+     "Black and white photographs of men at work",
+     "Black and white photographs of Chicago in the 1940s",
+     "Standing men in Chicago",
+     "Men at work in Chicago",
+     "Black and white photographs of standing men in the United States",
+     "Group photographs of standing people",
+     "Men at work in the 1940s",
+     "Exchange floors of the Chicago Board of Trade",
+     "PD-Look",
+     "Photographs by Stanley Kubrick"
+    ],
+    "description": "Men working the floor at the Chicago Board of Trade.",
+    "date_is_upload": false,
+    "query": "Category:Exchange floors of the Chicago Board of Trade"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1949 B/W trading pit",
+   "head_reason": "wrong era (1949 vs 1963-1963)"
+  },
+  {
+   "id": "s016",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:BAYONNE, NEW JERSEY AND NEW YORK HARBOR. THE RIVERS WHICH FLOW THROUGH THE NEW YORK METROPOLITAN REGION CARRY RAW AND... - NARA - 555773.jpg",
+    "title": "BAYONNE, NEW JERSEY AND NEW YORK HARBOR. THE RIVERS WHICH FLOW THROUGH THE NEW YORK METROPOLITAN REGION CARRY RAW AND PARTIALLY DIGESTED SEWAGE, AND CHEMICAL AND INDUSTRIAL WASTES INTO THE WATERS OF THE BIGHT. ACCUMULATION OF THESE WASTES IN THE WATERS BORDERING THE BIGHT PRESENT ONE OF THE MOST CRITICAL STRESSES TO ITS ENVIRONMENT",
+    "date": "June 1974date QS:P571,+1974-06-00T00:00:00Z/10",
+    "tags": [
+     "Images from the National Archives and Records Administration",
+     "Bayonne, New Jersey",
+     "Media contributed by the National Archives and Records Administration",
+     "PD US EPA",
+     "New York Harbor",
+     "Artworks without Wikidata item",
+     "Air pollution in New York City",
+     "Twin Towers (New York City) in 1974",
+     "US National Archives series: DOCUMERICA: The Environmental Protection Agency's Program to Photographically Document Subjects of Environmental Concern, compiled 1972 - 1977",
+     "Air pollution in New Jersey",
+     "Water pollution in New Jersey",
+     "June 1974 in New Jersey",
+     "DOCUMERICA photographs of New Jersey",
+     "DOCUMERICA photographs by Hope Alexander",
+     "Smog in the United States"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "1974 colour, Twin Towers",
+   "head_reason": "wrong era (1974 vs 1963-1963)"
+  },
+  {
+   "id": "s017",
+   "group": "rejected_sample",
+   "need": {
+    "id": "X-STOCK-EXCHANGE",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 5,
+    "back": 10
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020738137",
+    "title": "NY Stock Exchange",
+    "date": "1978",
+    "tags": [
+     "slides",
+     "color",
+     "united states",
+     "new york (state)",
+     "new york",
+     "new york stock exchange"
+    ],
+    "description": "1 photograph : color transparency ; 35mm (slide format)",
+    "date_is_upload": false,
+    "query": "Stock Exchange"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "1978 colour NYSE with monitors",
+   "head_reason": "wrong era (1978 vs 1963-1963)"
+  },
+  {
+   "id": "s018",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Workers reading the newsstand papers while waiting 8d27929v.jpg",
+    "title": "Workers reading the newsstand papers while waiting 8d27929v",
+    "date": "April 1943date QS:P571,+1943-04-00T00:00:00Z/10",
+    "tags": [
+     "Images from the Library of Congress",
+     "PD US FSA/OWI",
+     "Labor in Maryland",
+     "Newsstands in the United States",
+     "Nitrate negatives",
+     "Baltimore Transit Company photographs by Marjory Collins"
+    ],
+    "description": "Baltimore, Maryland. Workers reading the newsstand papers while waiting for a trolley after work",
+    "date_is_upload": false,
+    "query": "Category:Newsstands in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1943 wartime newsstand",
+   "head_reason": "wrong era (1943 vs 1963-1963)"
+  },
+  {
+   "id": "s019",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COMMODITY-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Chicago Board of Trade cph.3d02372.jpg",
+    "title": "Chicago Board of Trade cph.3d02372",
+    "date": "1949",
+    "tags": [
+     "Images from the Library of Congress",
+     "PD-copyright holder",
+     "1949 in Chicago",
+     "People of the United States in 1949",
+     "1949 photographs of the United States",
+     "Look, 1949",
+     "Black and white photographs of men at work",
+     "Black and white photographs of Chicago in the 1940s",
+     "Men at work in Chicago",
+     "Men at work in the 1940s",
+     "Exchange floors of the Chicago Board of Trade",
+     "PD-Look",
+     "Photographs by Stanley Kubrick"
+    ],
+    "description": "Men working the floor at the Chicago Board of Trade.",
+    "date_is_upload": false,
+    "query": "Category:Exchange floors of the Chicago Board of Trade"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1949 B/W trading pit",
+   "head_reason": "wrong era (1949 vs 1963-1963)"
+  },
+  {
+   "id": "s020",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP1",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:EXAMPLE OF LANDFILL AT BAYONNE, NEW JERSEY, ON NEW YORK BAY IN THE METROPOLITAN AREA. LANDFILL AND INCINERATION ARE... - NARA - 555814.jpg",
+    "title": "EXAMPLE OF LANDFILL AT BAYONNE, NEW JERSEY, ON NEW YORK BAY IN THE METROPOLITAN AREA. LANDFILL AND INCINERATION ARE ALTERNATIVES TO OCEAN DUMPING. BUT INCINERATION ADDS TO AIR POLLUTION AND LANDFILL NEEDS ADEQUATE OPEN LAND WHICH IS HARD TO FIND, AND IT ALSO MEANS A POTENTIAL DANGER OF POLLUTING GROUNDWATER NEAR THE DUMP SITE. OCEAN DUMPING HAS ALWAYS BEEN THE MOST FEASIBLE FOR WASTE DISPOSAL IN THE AREA",
+    "date": "June 1974date QS:P571,+1974-06-00T00:00:00Z/10",
+    "tags": [
+     "Landfills in the United States",
+     "Images from the National Archives and Records Administration",
+     "Bayonne, New Jersey",
+     "Media contributed by the National Archives and Records Administration",
+     "PD US EPA",
+     "New York Bight",
+     "Artworks without Wikidata item",
+     "Port Jersey",
+     "Aerial photographs of New Jersey",
+     "US National Archives series: DOCUMERICA: The Environmental Protection Agency's Program to Photographically Document Subjects of Environmental Concern, compiled 1972 - 1977",
+     "NARA images of New Jersey",
+     "Waste in New Jersey",
+     "June 1974 in New Jersey",
+     "DOCUMERICA photographs by Hope Alexander"
+    ],
+    "description": "General notes: Looking northwest towards the future Global Terminal Bayonne",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1974 colour aerial of landfill",
+   "head_reason": "wrong era (1974 vs 1963-1963)"
+  },
+  {
+   "id": "s021",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:JvmKBDB14823 10 Värtan, oljedepå.jpg",
+    "title": "JvmKBDB14823 10 Värtan, oljedepå",
+    "date": "5 oktober 1976",
+    "tags": [
+     "Värtabanan",
+     "1976 in Sweden",
+     "License review needed",
+     "Tank railway wagons of Sweden",
+     "Images from Digitalt Museum, Sweden",
+     "BP tank wagons",
+     "Oil tanks"
+    ],
+    "description": "Värtan, oljedepå",
+    "date_is_upload": false,
+    "query": "Category:Oil tanks"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1976 B/W tank wagons at a depot (Sweden)",
+   "head_reason": "wrong era (1976 vs 1963-1963)"
+  },
+  {
+   "id": "s022",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Colleges and Universities - Massachusetts Institute of Technology - Evening parade - NARA - 26427097.jpg",
+    "title": "Colleges and Universities - Massachusetts Institute of Technology - Evening parade",
+    "date": "1917 – 1918",
+    "tags": [
+     "PD US Military",
+     "Images from the National Archives and Records Administration",
+     "Media contributed by the National Archives and Records Administration",
+     "Images with annotations",
+     "Artworks without Wikidata item",
+     "US National Archives series: American Unofficial Collection of World War I Photographs",
+     "Template Unknown (author)",
+     "Black and white photographs of World War I",
+     "US National Archives location: other",
+     "Oil tanks",
+     "MIT National Archives images"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Oil tanks"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1917 mounted print, army parade",
+   "head_reason": "wrong era (1917 vs 1963-1963)"
+  },
+  {
+   "id": "s023",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:New York City Marathon.jpg",
+    "title": "New York City Marathon",
+    "date": "2006-01-11 17:46:01",
+    "tags": [
+     "PD-user",
+     "2005 New York City Marathon",
+     "Files with no machine-readable author",
+     "Files with no machine-readable source",
+     "Media missing infobox template",
+     "Central Park in 2005",
+     "Running events in Central Park",
+     "Runners in Central Park"
+    ],
+    "description": "",
+    "date_is_upload": true,
+    "query": "Category:2005 New York City Marathon"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2006 marathon",
+   "head_reason": "wrong era (2006 vs 1963-1963)"
+  },
+  {
+   "id": "s024",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:New York- NEW YORK County, Enumeration District 861, Sheet No. 19A - DPLA - 09f3962577568197f0a6a8090458935d.jpg",
+    "title": "New York: NEW YORK County, Enumeration District 861, Sheet No. 19A",
+    "date": "1920-01-01/1920-12-31",
+    "tags": [
+     "PD US",
+     "Media contributed by the National Archives and Records Administration",
+     "Media contributed by the Digital Public Library of America",
+     "Artworks without Wikidata item",
+     "Media contributed by National Archives at Washington, DC - Textual Reference",
+     "1920 United States Census in New York County, New York"
+    ],
+    "description": "Surname, Given Name; Family Number; Age; Birth Year; Place of Birth Brushwood, Ella; 207; 35; 1885; New Jersey Carney, Margert; 207; 22; 1898; Ireland Hunt, Ella; 207; 39; 1881; Ireland Dixon, Iva; 207; 28; 1892; Maine ODannon, Patrick E; 207; 28; 1892; Ireland Kelliher, Helen M; 207; 29; 1891; Maine Smith, C Earle S; 207; 32; 1888; Texas Grant, Alfred J; 207; 39; 1881; Canada Kelley, Mary; 207; 6",
+    "date_is_upload": false,
+    "query": "Category:1920 United States Census in New York County, New York"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1920 census sheet",
+   "head_reason": "wrong era (1920 vs 1963-1963)"
+  },
+  {
+   "id": "s025",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Panama Canal Zone - Balboa - NARA - 68147879.jpg",
+    "title": "Panama Canal Zone - Balboa",
+    "date": "1917 – 1964",
+    "tags": [
+     "Gorgas Hospital",
+     "Panama Canal",
+     "1935 in Panama",
+     "Images from the National Archives and Records Administration",
+     "Censorship",
+     "Media contributed by the National Archives and Records Administration",
+     "Airports in Panama",
+     "Images with annotations",
+     "Quarry Heights",
+     "Artworks without Wikidata item",
+     "PD US Air Force",
+     "Images with extracted images",
+     "Airfields in Panama",
+     "Template Unknown (author)",
+     "US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "Photographs taken on 1935-08-16",
+     "Media needing category review as of 24 March 2024",
+     "US National Archives location: other",
+     "Oil tanks",
+     "Aerial photographs of the Panama Canal Zone from the US National Archives series: \"Airscapes\" of American and Foreign Areas"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Oil tanks"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1930s mounted aerial print",
+   "head_reason": "wrong era (1917 vs 1963-1963)"
+  },
+  {
+   "id": "s026",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-REFINERY",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Pennsylvania - Philadelphia - NARA - 68148374.jpg",
+    "title": "Pennsylvania - Philadelphia",
+    "date": "1917 – 1964",
+    "tags": [
+     "Oil refineries in the United States",
+     "Images from the National Archives and Records Administration",
+     "Media contributed by the National Archives and Records Administration",
+     "Artworks without Wikidata item",
+     "PD US Air Force",
+     "Industry in Pennsylvania",
+     "Template Unknown (author)",
+     "US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "US National Archives location: other",
+     "Aerial photographs of Philadelphia from the US National Archives series: \"Airscapes\" of American and Foreign Areas"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Oil refineries in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1931 mounted aerial print with caption",
+   "head_reason": "wrong era (1917 vs 1963-1963)"
+  },
+  {
+   "id": "s027",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Panama Canal Zone - Balboa - NARA - 68147538.jpg",
+    "title": "Panama Canal Zone - Balboa",
+    "date": "1917 – 1964",
+    "tags": [
+     "Images from the National Archives and Records Administration",
+     "Media contributed by the National Archives and Records Administration",
+     "Artworks without Wikidata item",
+     "1923-06-16",
+     "PD US Air Force",
+     "Docks in Panama",
+     "Template Unknown (author)",
+     "US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "US National Archives location: other",
+     "Oil tanks",
+     "Sosa Hill",
+     "Aerial photographs of the Panama Canal Zone from the US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "History of Balboa, Panama"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Oil tanks"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1936 mounted print",
+   "head_reason": "wrong era (1917 vs 1963-1963)"
+  },
+  {
+   "id": "s028",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:LA2-NSRW-1-0230.jpg",
+    "title": "The New Student's Reference Work",
+    "date": "2005-10-06 02:46:34",
+    "tags": [
+     "Files with no machine-readable author",
+     "François Achille Bazaine",
+     "Bayonne, New Jersey",
+     "Textbooks",
+     "Pages from The New Student's Reference Work",
+     "Images with extracted images",
+     "PD US expired",
+     "Works about the Bayeux Tapestry"
+    ],
+    "description": "",
+    "date_is_upload": true,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "early encyclopaedia page",
+   "head_reason": "wrong era (2005 vs 1963-1963)"
+  },
+  {
+   "id": "s029",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-REFINERY",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Oklahoma - Grandfield - NARA - 68147146 (cropped).jpg",
+    "title": "Oklahoma - Grandfield",
+    "date": "1917 – 1964",
+    "tags": [
+     "Oil refineries in the United States",
+     "Images from the National Archives and Records Administration",
+     "Media contributed by the National Archives and Records Administration",
+     "Grandfield, Oklahoma",
+     "Artworks without Wikidata item",
+     "PD US Air Force",
+     "Extracted images",
+     "Template Unknown (author)",
+     "US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "Aerial photographs of Oklahoma from the US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "US National Archives location: other"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Oil refineries in the United States"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1930s aerial of tanks",
+   "head_reason": "wrong era (1917 vs 1963-1963)"
+  },
+  {
+   "id": "s030",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-REFINERY",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:New Jersey - Bayonne - NARA - 68144607.jpg",
+    "title": "New Jersey - Bayonne",
+    "date": "1917 – 1964",
+    "tags": [
+     "Oil refineries in the United States",
+     "1930 in New Jersey",
+     "Images from the National Archives and Records Administration",
+     "Bayonne, New Jersey",
+     "Media contributed by the National Archives and Records Administration",
+     "Rail yards in New Jersey",
+     "Artworks without Wikidata item",
+     "PD US Air Force",
+     "Images with extracted images",
+     "Template Unknown (author)",
+     "US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "Aerial photographs of New Jersey from the US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "Aerial photographs of Hudson County, New Jersey",
+     "US National Archives location: other"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Oil refineries in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1932 mounted aerial print",
+   "head_reason": "wrong era (1917 vs 1963-1963)"
+  },
+  {
+   "id": "s031",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:New York- NEW YORK County, Enumeration District 338, Sheet No. 13B - DPLA - 6682c2982ef3029513f7aa686f14a287.jpg",
+    "title": "New York: NEW YORK County, Enumeration District 338, Sheet No. 13B",
+    "date": "1920-01-01/1920-12-31",
+    "tags": [
+     "PD US",
+     "Files with no machine-readable author",
+     "Media contributed by the National Archives and Records Administration",
+     "Media contributed by the Digital Public Library of America",
+     "Artworks without Wikidata item",
+     "Media contributed by National Archives at Washington, DC - Textual Reference",
+     "1920 United States Census in New York County, New York"
+    ],
+    "description": "Surname, Given Name; Family Number; Age; Birth Year; Place of Birth Hollander, Frank; 248; 21; 1899; New York Hollander, Manuel; 248; 18; 1902; New York Hollander, Murray; 248; 16; 1904; New York Hollander, Sydney; 248; 14; 1906; New York Hollander, Jennie; 248; 12; 1908; New York Hollander, Aaron; 248; 10; 1910; New York Hollander, Gustave; 248; 8; 1912; New York Hollander, Sylvia; 248; 1; 1919; ",
+    "date_is_upload": false,
+    "query": "Category:1920 United States Census in New York County, New York"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1920 census sheet",
+   "head_reason": "wrong era (1920 vs 1963-1963)"
+  },
+  {
+   "id": "s032",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-REFINERY",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Maryland - Berwyn through Brooklyn - NARA - 23940877.jpg",
+    "title": "Maryland - Berwyn through Brooklyn",
+    "date": "1917 – 1964",
+    "tags": [
+     "Oil refineries in the United States",
+     "Images from the National Archives and Records Administration",
+     "Media contributed by the National Archives and Records Administration",
+     "Artworks without Wikidata item",
+     "Brooklyn, Baltimore",
+     "PD US Air Force",
+     "Images with extracted images",
+     "Aerial photographs of Baltimore",
+     "Template Unknown (author)",
+     "US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "NARA images of Maryland",
+     "Aerial photographs of Maryland from the US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "US National Archives location: other"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Oil refineries in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1931 mounted aerial print",
+   "head_reason": "wrong era (1917 vs 1963-1963)"
+  },
+  {
+   "id": "s033",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-REFINERY",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Maryland - Berwyn through Brooklyn - NARA - 23940877 (cropped).jpg",
+    "title": "Maryland - Berwyn through Brooklyn",
+    "date": "1917 – 1964",
+    "tags": [
+     "Oil refineries in the United States",
+     "Images from the National Archives and Records Administration",
+     "Media contributed by the National Archives and Records Administration",
+     "Artworks without Wikidata item",
+     "Brooklyn, Baltimore",
+     "PD US Air Force",
+     "Extracted images",
+     "Aerial photographs of Baltimore",
+     "Template Unknown (author)",
+     "US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "NARA images of Maryland",
+     "Aerial photographs of Maryland from the US National Archives series: \"Airscapes\" of American and Foreign Areas",
+     "US National Archives location: other"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": "Category:Oil refineries in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1931 aerial with caption",
+   "head_reason": "wrong era (1917 vs 1963-1963)"
+  },
+  {
+   "id": "s034",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017882097",
+    "title": "Port Terminal in Bayonne, New Jersey",
+    "date": "2017-01-01",
+    "tags": [
+     "aerial views of new jersey",
+     "aerial views",
+     "bayonne",
+     "port terminals",
+     "america",
+     "digital photographs",
+     "united states",
+     "new jersey",
+     "color"
+    ],
+    "description": "1 photograph : digital, tiff file, color.",
+    "date_is_upload": false,
+    "query": "Bayonne New Jersey"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2017 colour port with containers",
+   "head_reason": "wrong era (2017 vs 1963-1963)"
+  },
+  {
+   "id": "s035",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Cotton field kv23.jpg",
+    "title": "Cotton field kv23",
+    "date": "Taken on 15 October 2011, 17:56",
+    "tags": [
+     "Taken with Nikon D90",
+     "Cotton fields",
+     "Flickr images uploaded by Flickr upload bot",
+     "Photographs taken on 2011-10-15",
+     "Photographs by Kimberly Vardeman"
+    ],
+    "description": "A cotton field (somewhere in the USA presumably)",
+    "date_is_upload": false,
+    "query": "Category:Cotton fields"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2011 digital close-up",
+   "head_reason": "wrong era (2011 vs 1963-1963)"
+  },
+  {
+   "id": "s036",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Mile Twenty-One in the Bronx2.jpg",
+    "title": "Mile Twenty-One in the Bronx2",
+    "date": "2008-11-02 14:14",
+    "tags": [
+     "Taken with Samsung GX10",
+     "2008 New York City Marathon",
+     "Park Avenue Railroad Tunnel and Viaduct",
+     "Mott Haven, Bronx",
+     "New York Central Railroad bridges",
+     "Flickr images reviewed by FlickreviewR",
+     "Railway bridges in New York City",
+     "Files with coordinates missing SDC location of creation"
+    ],
+    "description": "New-York Marathon 2008",
+    "date_is_upload": false,
+    "query": "Category:2008 New York City Marathon"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2008 marathon",
+   "head_reason": "wrong era (2008 vs 1963-1963)"
+  },
+  {
+   "id": "s037",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Damaged heavy oil tank in Haramachi Thermal Power Plant 2.jpg",
+    "title": "Damaged heavy oil tank in Haramachi Thermal Power Plant 2",
+    "date": "2011-06-12 18:38:55",
+    "tags": [
+     "Haramachi Thermal Power Plant",
+     "Flickr images uploaded by Flickr upload bot",
+     "Damaged objects",
+     "Files with coordinates missing SDC location of creation",
+     "Oil tanks"
+    ],
+    "description": "A damaged heavy oil tank in Haramachi Thermal Power Plant, June 2011.",
+    "date_is_upload": false,
+    "query": "Category:Oil tanks"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2011 digital, damaged tank",
+   "head_reason": "wrong era (2011 vs 1963-1963)"
+  },
+  {
+   "id": "s038",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Biodiesel & Animal Ag Infographic (11717386005).jpg",
+    "title": "Biodiesel & Animal Ag Infographic (11717386005)",
+    "date": "2014-01-02 14:20",
+    "tags": [
+     "Biodiesel",
+     "Information graphics",
+     "Soybeans",
+     "Flickr images reviewed by FlickreviewR"
+    ],
+    "description": "If used, credit must be given to the United Soybean Board or the Soybean Checkoff.",
+    "date_is_upload": false,
+    "query": "Category:Soybeans"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2014 infographic",
+   "head_reason": "wrong era (2014 vs 1963-1963)"
+  },
+  {
+   "id": "s039",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Passing the gatorade 2 (2996566420).jpg",
+    "title": "Passing the gatorade 2 (2996566420)",
+    "date": "2008-11-02 11:16",
+    "tags": [
+     "2008 New York City Marathon",
+     "Paper cups",
+     "Files with coordinates missing SDC location of creation",
+     "Flickr images reviewed by FlickreviewR 2",
+     "Gatorade cups at marathons"
+    ],
+    "description": "better animated in slideshow - 1 second interval",
+    "date_is_upload": false,
+    "query": "Category:2008 New York City Marathon"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2008 marathon",
+   "head_reason": "wrong era (2008 vs 1963-1963)"
+  },
+  {
+   "id": "s040",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Cotton field ferghana.JPG",
+    "title": "Cotton field ferghana",
+    "date": "2008-09-08",
+    "tags": [
+     "Agriculture in Uzbekistan",
+     "Fergana Region",
+     "Self-published work",
+     "Cotton fields",
+     "Images by Man77"
+    ],
+    "description": "Cotton field in the Uzbek part of the Ferghana Valley, in the west of Ferghana city",
+    "date_is_upload": false,
+    "query": "Category:Cotton fields"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2008 colour digital cotton field (Uzbekistan)",
+   "head_reason": "wrong era (2008 vs 1963-1963)"
+  },
+  {
+   "id": "s041",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:New York, USA - Tom Haberman - 8665252.jpg",
+    "title": "New York, USA - Tom Haberman - 8665252",
+    "date": "2015-08-30",
+    "tags": [
+     "New York",
+     "Self-published work",
+     "Creative Commons Attribution 4.0 missing SDC copyright license",
+     "Creative Commons Attribution missing SDC copyright status",
+     "Self-published work missing SDC copyright license",
+     "Photographs by Tom Haberman"
+    ],
+    "description": "New York, USA. Free to use under CC BY 4.0 with the credit \"Tom Haberman, InfinityContentLoop.com\".",
+    "date_is_upload": false,
+    "query": "Category:New York"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2015 digital close-up",
+   "head_reason": "wrong era (2015 vs 1963-1963)"
+  },
+  {
+   "id": "s042",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Cotton field kv37.jpg",
+    "title": "Cotton field kv37",
+    "date": "Taken on 15 October 2011, 18:00",
+    "tags": [
+     "Taken with Nikon D90",
+     "Cotton fields",
+     "Flickr images uploaded by Flickr upload bot",
+     "Photographs taken on 2011-10-15",
+     "Photographs by Kimberly Vardeman"
+    ],
+    "description": "A cotton field (somewhere in the USA presumably)",
+    "date_is_upload": false,
+    "query": "Category:Cotton fields"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2011 digital close-up",
+   "head_reason": "wrong era (2011 vs 1963-1963)"
+  },
+  {
+   "id": "s043",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Oil tank.jpg",
+    "title": "Oil tank",
+    "date": "2014-11-11 11:24:07",
+    "tags": [
+     "Self-published work",
+     "Photo challenge winners",
+     "Long shadows",
+     "Oil tanks"
+    ],
+    "description": "Stairs spiraling around an oil tank",
+    "date_is_upload": false,
+    "query": "Category:Oil tanks"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2014 digital close-up",
+   "head_reason": "wrong era (2014 vs 1963-1963)"
+  },
+  {
+   "id": "s044",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Cotton field kv26.jpg",
+    "title": "Cotton field kv26",
+    "date": "Taken on 15 October 2011, 17:58",
+    "tags": [
+     "Taken with Nikon D90",
+     "Cotton fields",
+     "Flickr images uploaded by Flickr upload bot",
+     "Photographs taken on 2011-10-15",
+     "Photographs by Kimberly Vardeman"
+    ],
+    "description": "A cotton field (somewhere in the USA presumably)",
+    "date_is_upload": false,
+    "query": "Category:Cotton fields"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2011 digital field",
+   "head_reason": "wrong era (2011 vs 1963-1963)"
+  },
+  {
+   "id": "s045",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:NYC 2113 Marathon thunder nearing Court Square IRT jeh.jpg",
+    "title": "NYC 2113 Marathon thunder nearing Court Square IRT jeh",
+    "date": "2013-11-03 12:45:22",
+    "tags": [
+     "Taken with Nikon Coolpix P330",
+     "CC-Zero",
+     "2013 New York City Marathon",
+     "Views from IRT Flushing Line stations",
+     "Self-published work",
+     "Files with coordinates missing SDC location of creation",
+     "2013 in Long Island City, Queens",
+     "November 2013 in Queens, New York City",
+     "Views of New York City from east",
+     "Views of Long Island City, Queens from above",
+     "Streetscapes of Queens",
+     "23rd Street and 44th Drive, Queens",
+     "2013 Queens photos by Jim.henderson",
+     "November 2013 photos by Jim.henderson",
+     "Views from Court Square (IRT Flushing Line)"
+    ],
+    "description": "Looking west from northern part of Court Square station as runners approach on a mostly cloudy Marathon afternoon.",
+    "date_is_upload": false,
+    "query": "Category:2013 New York City Marathon"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2013 marathon",
+   "head_reason": "wrong era (2013 vs 1963-1963)"
+  },
+  {
+   "id": "s046",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:St. Joseph Syriac Catholic Cathedral - Bayonne, New Jersey 03.jpg",
+    "title": "St. Joseph Syriac Catholic Cathedral - Bayonne, New Jersey 03",
+    "date": "Taken on 9 September 2016 11:31:04",
+    "tags": [
+     "Self-published work",
+     "Churches in the United States photographed in 2016",
+     "September 2016 in New Jersey",
+     "Files with coordinates missing SDC location of creation",
+     "United States photographs taken on 2016-09-09",
+     "St. Joseph Syriac Catholic Cathedral (1909, Bayonne, New Jersey)",
+     "Photographs of New Jersey by Farragutful"
+    ],
+    "description": "St. Joseph Syriac Catholic Cathedral in Bayonne, New Jersey; Eparchy of Our Lady of Deliverance of Newark.",
+    "date_is_upload": false,
+    "query": "Category:St. Joseph Syriac Catholic Cathedral (1909, Bayonne, New Jersey)"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2016 digital colour church",
+   "head_reason": "wrong era (2016 vs 1963-1963)"
+  },
+  {
+   "id": "s047",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Cotton field kv48.jpg",
+    "title": "Cotton field kv48",
+    "date": "Taken on 8 November 2009, 17:29",
+    "tags": [
+     "Taken with Canon PowerShot A550",
+     "Cotton fields",
+     "Flickr images uploaded by Flickr upload bot",
+     "Cotton harvesting",
+     "Photographs taken on 2009-11-08",
+     "Photographs by Kimberly Vardeman"
+    ],
+    "description": "A partly harvested cotton field (somewhere in the USA presumably); 8 rows in front of a cotton stripper (harvester)",
+    "date_is_upload": false,
+    "query": "Category:Cotton fields"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2009 digital field (kv series)",
+   "head_reason": "wrong era (2009 vs 1963-1963)"
+  },
+  {
+   "id": "s048",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP4",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Metropolitan Transportation Authority (New York)- image (10655107875).jpg",
+    "title": "Metropolitan Transportation Authority (New York)- image (10655107875)",
+    "date": "2013-11-03 15:56",
+    "tags": [
+     "Views from the Verrazzano-Narrows Bridge",
+     "2013 New York City Marathon",
+     "Flickr images reviewed by FlickreviewR",
+     "Files with coordinates missing SDC location of creation",
+     "Flickr images taken by the Metropolitan Transportation Authority (New York)",
+     "New York City Marathon on the Verrazzano-Narrows Bridge",
+     "Metropolitan Transportation Authority in 2013",
+     "Metropolitan Transportation Authority photographs by Patrick Cashin"
+    ],
+    "description": "On Sunday, November 3, 2013, the MTA's Verrazano-Narrows Bridge hosted the first mile of the New York City Marathon. Photo: Metropolitan Transportation Authority / Patrick Cashin.",
+    "date_is_upload": false,
+    "query": "Category:2013 New York City Marathon"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2013 marathon",
+   "head_reason": "wrong era (2013 vs 1963-1963)"
+  },
+  {
+   "id": "s049",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Seattle's last freestanding newsstand 01.jpg",
+    "title": "Seattle's last freestanding newsstand 01",
+    "date": "2008-10-24",
+    "tags": [
+     "GFDL",
+     "Taken with Nikon Coolpix P50",
+     "License migration completed",
+     "Self-published work",
+     "Night in Seattle",
+     "Shops in Seattle",
+     "Newsstands in the United States",
+     "Third Avenue, Seattle",
+     "Downtown, Seattle"
+    ],
+    "description": "Seattle, Washington's last freestanding newsstand, Third Avenue near Pike Street.",
+    "date_is_upload": false,
+    "query": "Category:Newsstands in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2008 digital night street",
+   "head_reason": "wrong era (2008 vs 1963-1963)"
+  },
+  {
+   "id": "s051",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Cotton field kv13.jpg",
+    "title": "Cotton field kv13",
+    "date": "Taken on 8 November 2009, 17:41",
+    "tags": [
+     "Taken with Canon PowerShot A550",
+     "Cotton fields",
+     "Flickr images uploaded by Flickr upload bot",
+     "Photographs taken on 2009-11-08",
+     "Photographs by Kimberly Vardeman"
+    ],
+    "description": "A cotton field (somewhere in the USA presumably)",
+    "date_is_upload": false,
+    "query": "Category:Cotton fields"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2009 digital field",
+   "head_reason": "wrong era (2009 vs 1963-1963)"
+  },
+  {
+   "id": "s052",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017882105",
+    "title": "Industrial area in Bayonne, New Jersey",
+    "date": "2017-01-01",
+    "tags": [
+     "digital photographs",
+     "aerial views",
+     "bayonne",
+     "port terminals",
+     "america",
+     "united states",
+     "new jersey",
+     "color",
+     "industrial facilities"
+    ],
+    "description": "1 photograph : digital, tiff file, color.",
+    "date_is_upload": false,
+    "query": "Bayonne New Jersey"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2017 colour aerial, modern port",
+   "head_reason": "wrong era (2017 vs 1963-1963)"
+  },
+  {
+   "id": "s053",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Cotton field kv30.jpg",
+    "title": "Cotton field kv30",
+    "date": "Taken on 15 October 2011, 17:59",
+    "tags": [
+     "Taken with Nikon D90",
+     "Cotton fields",
+     "Flickr images uploaded by Flickr upload bot",
+     "Photographs taken on 2011-10-15",
+     "Photographs by Kimberly Vardeman"
+    ],
+    "description": "A cotton field (somewhere in the USA presumably)",
+    "date_is_upload": false,
+    "query": "Category:Cotton fields"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2011 digital close-up",
+   "head_reason": "wrong era (2011 vs 1963-1963)"
+  },
+  {
+   "id": "s054",
+   "group": "rejected_sample",
+   "need": {
+    "id": "SP-SP3",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 3,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017882095",
+    "title": "Industrial area in Bayonne, New Jersey",
+    "date": "2017-01-01",
+    "tags": [
+     "digital photographs",
+     "aerial views",
+     "bayonne",
+     "america",
+     "united states",
+     "new jersey",
+     "color",
+     "industrial facilities"
+    ],
+    "description": "1 photograph : digital, tiff file, color.",
+    "date_is_upload": false,
+    "query": "Bayonne New Jersey"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2017 colour aerial, modern port",
+   "head_reason": "wrong era (2017 vs 1963-1963)"
+  },
+  {
+   "id": "s055",
+   "group": "rejected_sample",
+   "need": {
+    "id": "X-STOCK-EXCHANGE",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 5,
+    "back": 10
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "00650324",
+    "title": "New York Stock Exchange",
+    "date": "1930",
+    "tags": [
+     "telephone booths",
+     "stock exchanges",
+     "new york (state)",
+     "interiors",
+     "buildings",
+     "new york",
+     "new york stock exchange",
+     "photographic prints"
+    ],
+    "description": "1 photographic print. | Photo shows the New York Stock Exchange, 8 Broad Street (at Wall St.), NYC. (Built: 1903, George B. Post, archt.) Interior showing 4 stools and telephone work stations at left; two tables at right. Wall water fountain, center, with a dividend board above it.",
+    "date_is_upload": false,
+    "query": "Stock Exchange"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1930 B/W room",
+   "head_reason": "wrong era (1930 vs 1963-1963)"
+  },
+  {
+   "id": "s056",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-WALL-STREET",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:DSCN1656 (6290495712).jpg",
+    "title": "DSCN1656 (6290495712)",
+    "date": "2011-10-26 03:12",
+    "tags": [
+     "Taken with Nikon Coolpix P7000",
+     "Wall Street",
+     "Flickr images reviewed by File Upload Bot (Magnus Manske)",
+     "Spelling mistakes in English",
+     "Missing apostrophes in English",
+     "Files with coordinates missing SDC location of creation",
+     "Cardboard signs",
+     "Occupy Wall Street in Zuccotti Park"
+    ],
+    "description": "Zuccoti Park Protest",
+    "date_is_upload": false,
+    "query": "Category:Wall Street"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2011 protest",
+   "head_reason": "wrong era (2011 vs 1963-1963)"
+  },
+  {
+   "id": "s057",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-REFINERY",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Aerial view of Whiting Refinery, October 2024.JPG",
+    "title": "Aerial view of Whiting Refinery, October 2024",
+    "date": "Taken on 6 October 2024",
+    "tags": [
+     "Oil refineries in the United States",
+     "GFDL",
+     "U.S. Route 20 in Indiana",
+     "Whiting, Indiana",
+     "License migration redundant",
+     "Self-published work",
+     "Files with coordinates missing SDC location of creation",
+     "October 2024 in Indiana",
+     "Aerial photographs of Lake County, Indiana",
+     "Photographs taken on 2024-10-06",
+     "Aerial photographs by User:Pi.1415926535"
+    ],
+    "description": "Aerial view of Whiting Refinery in October 2024",
+    "date_is_upload": false,
+    "query": "Category:Oil refineries in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2024 colour aerial of a refinery",
+   "head_reason": "wrong era (2024 vs 1963-1963)"
+  },
+  {
+   "id": "s058",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Село Лесное Хабаровский район растет соя — копия.JPG",
+    "title": "Село Лесное Хабаровский район растет соя — копия",
+    "date": "2014-10-12 19:12:55",
+    "tags": [
+     "Self-published work",
+     "Soybean fields",
+     "Lesnoye, Khabarovsk Krai"
+    ],
+    "description": "Khabarovsk Krai",
+    "date_is_upload": false,
+    "query": "Category:Soybean fields"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2014 colour digital soy field",
+   "head_reason": "wrong era (2014 vs 1963-1963)"
+  },
+  {
+   "id": "s059",
+   "group": "rejected_sample",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Honda CB750K1, 1971 (4).jpg",
+    "title": "Honda CB750K1, 1971 (4)",
+    "date": "2019-08-25 12:25:47",
+    "tags": [
+     "Taken with Nikon Coolpix S7000",
+     "Self-published work",
+     "Exposition de véhicules, Montpon-Ménestérol 2019",
+     "Nouvelle-Aquitaine photographs taken on 2019-08-25",
+     "Honda motorcycle parts",
+     "Honda CB750-K1",
+     "Oil tanks",
+     "Exposition de véhicules, Montpon-Ménestérol 2019 by Cjp24"
+    ],
+    "description": "Honda CB 750K1 de 1971, modèle US : réservoir d'huile moteur.",
+    "date_is_upload": false,
+    "query": "Category:Oil tanks"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2019 digital motorbike",
+   "head_reason": "wrong era (2019 vs 1963-1963)"
+  },
+  {
+   "id": "s060",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017801786",
+    "title": "[Untitled photo, possibly related to: International cotton pickers in cotton field. Hopson Plantation, near Clarksdale, Mississippi Delta]",
+    "date": "1939-01-01",
+    "tags": [
+     "united states",
+     "safety film negatives",
+     "hopson plantation",
+     "coahoma county",
+     "mississippi"
+    ],
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 B/W cotton picker machine",
+   "head_reason": null
+  },
+  {
+   "id": "s061",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017877497",
+    "title": "Day laborers picking cotton near Clarksdale, Miss.",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton plantations",
+     "clarksdale",
+     "united states",
+     "mississippi",
+     "slides",
+     "harvesting",
+     "color"
+    ],
+    "description": "1 slide : color.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 colour field",
+   "head_reason": null
+  },
+  {
+   "id": "s062",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017801785",
+    "title": "Three international pickers in a cotton field on Hopson Plantation, Mississippi Delta",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton",
+     "united states",
+     "safety film negatives",
+     "hopson plantation",
+     "coahoma county",
+     "mississippi"
+    ],
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 B/W machine pickers",
+   "head_reason": null
+  },
+  {
+   "id": "s063",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017755009",
+    "title": "Rust cotton picker in cotton field, Cloverdale Plantation, Clarksdale, Mississippi Delta, Mississippi",
+    "date": "1939-01-01",
+    "tags": [
+     "mississippi delta",
+     "nitrate negatives",
+     "united states",
+     "clarksdale",
+     "mississippi"
+    ],
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 B/W machine",
+   "head_reason": null
+  },
+  {
+   "id": "s064",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-WALL-STREET",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2019636734",
+    "title": "New York City Stock Exchange & Wall Street",
+    "date": "1969-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "wall street"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1969 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "s065",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737580",
+    "title": "[Untitled photo, possibly related to: Raking soybean hay, Lake Dick Project, Arkansas]",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false,
+    "query": "soybeans"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1938 B/W farmer",
+   "head_reason": null
+  },
+  {
+   "id": "s066",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017778632",
+    "title": "Threshing soybeans. Weld County, Colorado",
+    "date": "1939-01-01",
+    "tags": [
+     "colorado",
+     "united states",
+     "weld county",
+     "nitrate negatives"
+    ],
+    "description": "1 negative : nitrate ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "soybeans"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 B/W threshing",
+   "head_reason": null
+  },
+  {
+   "id": "s067",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017784915",
+    "title": "[Untitled photo, possibly related to: Dead cotton plants after the harvest. McLennan County, Texas]",
+    "date": "1939-01-01",
+    "tags": [
+     "texas",
+     "mclennan county",
+     "safety film negatives",
+     "united states"
+    ],
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "B/W plant",
+   "head_reason": null
+  },
+  {
+   "id": "s068",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-BANK",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636681",
+    "title": "[Street view showing the Bank of New York]",
+    "date": "1959-01-01",
+    "tags": [
+     "new york (state)",
+     "streets",
+     "new york",
+     "buildings",
+     "united states",
+     "gelatin silver prints"
+    ],
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format)",
+    "date_is_upload": false,
+    "query": "bank building"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1959 B/W bank",
+   "head_reason": null
+  },
+  {
+   "id": "s069",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017877499",
+    "title": "Day laborers picking cotton near Clarksdale, Miss.",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton plantations",
+     "clarksdale",
+     "united states",
+     "mississippi",
+     "slides",
+     "harvesting",
+     "color"
+    ],
+    "description": "1 slide : color.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 colour field",
+   "head_reason": null
+  },
+  {
+   "id": "s070",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017784917",
+    "title": "[Untitled photo, possibly related to: Dead cotton plants after the harvest. McLennan County, Texas]",
+    "date": "1939-01-01",
+    "tags": [
+     "texas",
+     "mclennan county",
+     "safety film negatives",
+     "united states"
+    ],
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "B/W plant",
+   "head_reason": null
+  },
+  {
+   "id": "s071",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017877485",
+    "title": "Day laborers picking cotton, near Clarksdale, Miss.",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton plantations",
+     "clarksdale",
+     "united states",
+     "mississippi",
+     "slides",
+     "harvesting",
+     "color"
+    ],
+    "description": "1 slide : color.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 colour pickers",
+   "head_reason": null
+  },
+  {
+   "id": "s072",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737674",
+    "title": "Cotton pickers being loaded onto truck for transportation to fields, Pine Bluff, Arkansas",
+    "date": "1938-01-01",
+    "tags": [
+     "nitrate negatives",
+     "cotton",
+     "united states",
+     "arkansas",
+     "pine bluff"
+    ],
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1938 B/W pickers",
+   "head_reason": null
+  },
+  {
+   "id": "s073",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017770780",
+    "title": "Pickers leaving the cotton field at noontime. Small cotton farm, Kern County, California",
+    "date": "1938-01-01",
+    "tags": [
+     "nitrate negatives",
+     "cotton",
+     "united states",
+     "california",
+     "kern county"
+    ],
+    "description": "1 negative : nitrate ; 2 1/4 x 2 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1938 B/W pickers",
+   "head_reason": null
+  },
+  {
+   "id": "s074",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017788209",
+    "title": "Cotton field of Mineral King cooperative farm. Visalia, California",
+    "date": "1940-01-01",
+    "tags": [
+     "united states",
+     "visalia",
+     "california",
+     "safety film negatives",
+     "tulare county"
+    ],
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "B/W field",
+   "head_reason": null
+  },
+  {
+   "id": "s075",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737591",
+    "title": "[Untitled photo, possibly related to: Putting up soybean hay. Man driving mule is president of cooperative association. Lake Dick Project, Arkansas]",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false,
+    "query": "soybeans"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1938 mule-drawn hay wagon",
+   "head_reason": null
+  },
+  {
+   "id": "s076",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-STOCK-EXCHANGE-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:NY stock exchange traders floor LC-U9-10548-6.jpg",
+    "title": "NY stock exchange traders floor LC-U9-10548-6",
+    "date": "1963-09-26",
+    "tags": [
+     "Images from the Library of Congress",
+     "Brokers",
+     "PD U.S. News & World Report",
+     "Black and white photographs in the 1960s",
+     "Photographs taken on 1963-09-26",
+     "Library of Congress-no known copyright restrictions",
+     "U.S. News & World Report Magazine Photograph Collection",
+     "Black and white photographs of people in the United States",
+     "Manhattan, New York City in 1963",
+     "Photographs by Thomas J. O'Halloran",
+     "New York Stock Exchange trading floor"
+    ],
+    "description": "Photograph shows stock brokers working at the New York Stock Exchange",
+    "date_is_upload": false,
+    "query": "Category:New York Stock Exchange trading floor"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1963 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "s077",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-OFFICE",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2023630697",
+    "title": "[Women, including African Americans, working at punching and coding actuarial cards for Social Security applications, in the Division of Accounting Operations, Social Security Administration, Baltimore, Maryland]",
+    "date": "1960",
+    "tags": [
+     "punched card systems",
+     "film negatives",
+     "social security administration",
+     "people",
+     "maryland",
+     "baltimore",
+     "social security",
+     "women",
+     "united states",
+     "office workers"
+    ],
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "accounting office"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1960 B/W office",
+   "head_reason": null
+  },
+  {
+   "id": "s078",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017877483",
+    "title": "Day-laborers picking cotton near Clarksdale, Miss.",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton plantations",
+     "clarksdale",
+     "united states",
+     "mississippi",
+     "slides",
+     "harvesting",
+     "color"
+    ],
+    "description": "1 slide : color.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 colour pickers",
+   "head_reason": null
+  },
+  {
+   "id": "s079",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017794973",
+    "title": "Plowing a field of cotton. Greene County, Georgia",
+    "date": "1941-01-01",
+    "tags": [
+     "safety film negatives",
+     "united states",
+     "greene county",
+     "georgia"
+    ],
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1941 B/W field",
+   "head_reason": null
+  },
+  {
+   "id": "s080",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636555",
+    "title": "[Women and two children leaning against a large column]",
+    "date": "1958-01-01",
+    "tags": [
+     "new york",
+     "gelatin silver prints",
+     "women",
+     "new york (state)",
+     "newspapers",
+     "children",
+     "united states"
+    ],
+    "description": "1 photograph : gelatin silver print ; sheet 23 x 28 cm (8 x 10 in. format) | Photograph shows a woman with two children on either side of her leaning against a large column in front of a building. The woman has her arms crossed in front of her and looks to right. A young girl on her right is reading a paper, and a young boy on her left is sitting ans alos reading a paper. Another man is also in th",
+    "date_is_upload": false,
+    "query": "newspaper reading"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1958 B/W street",
+   "head_reason": null
+  },
+  {
+   "id": "s081",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017877490",
+    "title": "Day laborers picking cotton near Clarksdale, Miss.",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton plantations",
+     "clarksdale",
+     "united states",
+     "mississippi",
+     "slides",
+     "harvesting",
+     "color"
+    ],
+    "description": "1 slide : color.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 colour pickers",
+   "head_reason": null
+  },
+  {
+   "id": "s082",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017877486",
+    "title": "Day laborers picking cotton near Clarksdale, Miss.",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton plantations",
+     "clarksdale",
+     "united states",
+     "mississippi",
+     "slides",
+     "harvesting",
+     "color"
+    ],
+    "description": "1 slide : color.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 colour field",
+   "head_reason": null
+  },
+  {
+   "id": "s083",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017754968",
+    "title": "[Untitled photo, possibly related to: Planting oats on plantation after cotton harvest is over,  Mileston, Mississippi Delta, Mississippi]",
+    "date": "1939-01-01",
+    "tags": [
+     "nitrate negatives",
+     "mileston",
+     "united states",
+     "mississippi",
+     "mississippi delta"
+    ],
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 B/W tractor",
+   "head_reason": null
+  },
+  {
+   "id": "s084",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017754967",
+    "title": "Planting oats on plantation after cotton harvest is over,  Mileston, Mississippi Delta, Mississippi",
+    "date": "1939-01-01",
+    "tags": [
+     "nitrate negatives",
+     "mileston",
+     "united states",
+     "mississippi",
+     "mississippi delta"
+    ],
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false,
+    "query": "cotton harvest"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 B/W tractor",
+   "head_reason": null
+  },
+  {
+   "id": "s085",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017737571",
+    "title": "Moving soybean hay to barn, Lake Dick Project, Arkansas",
+    "date": "1938-01-01",
+    "tags": [
+     "arkansas",
+     "lake dick",
+     "united states",
+     "nitrate negatives"
+    ],
+    "description": "1 negative : nitrate ; 35 mm.",
+    "date_is_upload": false,
+    "query": "soybeans"
+   },
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "1938 mule-drawn hay wagon",
+   "head_reason": null
+  },
+  {
+   "id": "s086",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-STOCK-EXCHANGE-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2026163548",
+    "title": "[View of floor of the New York Stock exchange]",
+    "date": "1961",
+    "tags": [
+     "new york",
+     "new york (state)",
+     "new york stock exchange",
+     "trading rooms (finances)",
+     "film negatives",
+     "stock exchanges"
+    ],
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "stock exchange trading floor"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1961 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "s087",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017801787",
+    "title": "International cotton pickers in cotton field. Hopson Plantation, near Clarksdale, Mississippi Delta",
+    "date": "1939-01-01",
+    "tags": [
+     "cotton",
+     "united states",
+     "safety film negatives",
+     "hopson plantation",
+     "coahoma county",
+     "mississippi"
+    ],
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "1939 B/W picker",
+   "head_reason": null
+  },
+  {
+   "id": "s088",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-STOCK-EXCHANGE-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2003673967",
+    "title": "Floor of the New York Stock Exchange",
+    "date": "1963-01-01",
+    "tags": [
+     "people",
+     "new york (state)",
+     "stockbrokers",
+     "stock exchanges",
+     "new york stock exchange",
+     "new york",
+     "film negatives"
+    ],
+    "description": "1 negative : film. | Photograph shows stock brokers working at the Stock Exchange.",
+    "date_is_upload": false,
+    "query": "stock exchange"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1963 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "s089",
+   "group": "accepted_sample",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017781288",
+    "title": "Cotton in the fields. Southeast Missouri Farms",
+    "date": "1938-01-01",
+    "tags": [
+     "united states",
+     "missouri",
+     "crops",
+     "southeast missouri farms",
+     "safety film negatives",
+     "new madrid county"
+    ],
+    "description": "1 negative : safety ; 3 1/4 x 4 1/4 inches or smaller.",
+    "date_is_upload": false,
+    "query": "cotton field"
+   },
+   "label": "timeless",
+   "direction": null,
+   "note": "B/W plants",
+   "head_reason": null
+  },
+  {
+   "id": "s090",
+   "group": "undated_sample",
+   "need": {
+    "id": "TX-REFINERY",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Oilrefinery-evansville,wy.jpg",
+    "title": "Oilrefinery-evansville,wy",
+    "date": "0011",
+    "tags": [
+     "Oil refineries in the United States",
+     "Taken with Kodak EasyShare DX6490",
+     "Economy of Wyoming",
+     "Sinclair Oil",
+     "Self-published work",
+     "PD-self",
+     "Night in Wyoming",
+     "Evansville, Wyoming",
+     "Structures in the United States at night"
+    ],
+    "description": "This is one of Casper, WY's many active oil refinery. Located in Evansville.",
+    "date_is_upload": false,
+    "query": "Category:Oil refineries in the United States"
+   },
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "night colour digital refinery",
+   "head_reason": "undated (period texture)"
+  },
+  {
+   "id": "s092",
+   "group": "undated_sample",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Jeanette038 (3827465959).jpg",
+    "title": "Jeanette038 (3827465959)",
+    "date": "20th century",
+    "tags": [
+     "Chicago in the 20th century",
+     "Flickr images reviewed by FlickreviewR",
+     "Newsstands in the United States",
+     "Street photography in Chicago"
+    ],
+    "description": "[email] Chicago",
+    "date_is_upload": false,
+    "query": "Category:Newsstands in the United States"
+   },
+   "label": "period",
+   "direction": null,
+   "note": "1950s B/W newsstand, bus and car; dated only \"20th century\"",
+   "head_reason": "undated (period texture)"
+  },
+  {
+   "id": "p-loc:2003673967",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "01_x-stock-exchange_floor_of_the_new_york_stock_exchange_018b89.jpg",
+   "need": {
+    "id": "X-STOCK-EXCHANGE",
+    "use": "prop",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 5,
+    "back": 10
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2003673967",
+    "title": "Floor of the New York Stock Exchange",
+    "date": "1963-01-01",
+    "tags": [
+     "people",
+     "new york (state)",
+     "stockbrokers",
+     "stock exchanges",
+     "new york stock exchange",
+     "new york",
+     "film negatives"
+    ],
+    "description": "1 negative : film. | Photograph shows stock brokers working at the Stock Exchange.",
+    "date_is_upload": false,
+    "query": "stock exchange"
+   },
+   "year": 1963,
+   "pill": "1963",
+   "label": "period",
+   "direction": null,
+   "note": "1963 B/W NYSE floor",
+   "head_reason": null
+  },
+  {
+   "id": "p-wikimedia:File:Bayonne Naval Supply Depot with USS Enterprise (CV-6) in July 1953.jpg",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "02_tx-bayonne_bayonne_naval_supply_depot_with_uss_enterprise_c_a44263.jpg",
+   "need": {
+    "id": "TX-BAYONNE",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 10,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Bayonne Naval Supply Depot with USS Enterprise (CV-6) in July 1953.jpg",
+    "title": "Bayonne Naval Supply Depot with USS Enterprise (CV-6) in July 1953",
+    "date": "1953-07-24",
+    "tags": [
+     "USS Enterprise (CV-6)",
+     "Bayonne, New Jersey",
+     "National Defense Reserve Fleet",
+     "PD US Navy",
+     "CC-PD-Mark"
+    ],
+    "description": "Aerial view of the U.S. Navy Bayonne Naval Supply Depot, New Jersey (USA), on 24 July 1953. The aircraft carrier USS Enterprise (CV-6) is in the drydock in the foreground.",
+    "date_is_upload": false,
+    "query": "Category:Bayonne, New Jersey"
+   },
+   "year": 1953,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1953 B/W aerial",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2026163548",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "03_tx-stock-exchange-floor_view_of_floor_of_the_new_york_stock_exchange_7aa4d6.jpg",
+   "need": {
+    "id": "TX-STOCK-EXCHANGE-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2026163548",
+    "title": "[View of floor of the New York Stock exchange]",
+    "date": "1961",
+    "tags": [
+     "new york",
+     "new york (state)",
+     "new york stock exchange",
+     "trading rooms (finances)",
+     "film negatives",
+     "stock exchanges"
+    ],
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "stock exchange trading floor"
+   },
+   "year": 1961,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1961 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2022887107",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "04_tx-stock-exchange-floor_traders_on_the_floor_of_the_new_york_stock_excha_0feb25.jpg",
+   "need": {
+    "id": "TX-STOCK-EXCHANGE-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2022887107",
+    "title": "[Traders on the floor of the New York Stock Exchange, New York City]",
+    "date": "1957-01-01",
+    "tags": [
+     "new york",
+     "aerial views",
+     "new york (state)",
+     "new york stock exchange",
+     "trading rooms (finances)",
+     "film negatives",
+     "stock exchanges"
+    ],
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "stock exchange trading floor"
+   },
+   "year": 1957,
+   "pill": "1957",
+   "label": "period",
+   "direction": null,
+   "note": "1957 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2016647282",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "05_tx-stock-exchange-floor_views_of_new_york_stock_exchange_9dd1aa.jpg",
+   "need": {
+    "id": "TX-STOCK-EXCHANGE-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2016647282",
+    "title": "Views of New York Stock Exchange",
+    "date": "1965-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "stock exchange"
+   },
+   "year": 1965,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1965 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2020636681",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "06_tx-bank_street_view_showing_the_bank_of_new_york_a63dc7.jpg",
+   "need": {
+    "id": "TX-BANK",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636681",
+    "title": "[Street view showing the Bank of New York]",
+    "date": "1959-01-01",
+    "tags": [
+     "new york (state)",
+     "streets",
+     "new york",
+     "buildings",
+     "united states",
+     "gelatin silver prints"
+    ],
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format)",
+    "date_is_upload": false,
+    "query": "bank building"
+   },
+   "year": 1959,
+   "pill": "1959",
+   "label": "period",
+   "direction": null,
+   "note": "1959 B/W street",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2021637341",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "07_tx-bank_manufacturers_traders_trust_co_and_bank_buffalo__1403d6.jpg",
+   "need": {
+    "id": "TX-BANK",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2021637341",
+    "title": "[Manufacturers & Traders Trust Co. and Bank, Buffalo, New York]. [Exterior]. [Entrance plaza with fountain]",
+    "date": "1967-01-01",
+    "tags": [
+     "color",
+     "manufacturers and traders trust company",
+     "buffalo",
+     "new york (state)",
+     "sculpture",
+     "banks",
+     "plazas",
+     "architectural photographs",
+     "transparencies",
+     "buildings",
+     "office buildings",
+     "fountains"
+    ],
+    "description": "1 photograph : color transparency ; sheet 13 x 10 cm (4 x 5 format)",
+    "date_is_upload": false,
+    "query": "bank building"
+   },
+   "year": 1967,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1967 colour transparency, bank",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2016652069",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "08_tx-bank_chase_manhattan_bank_new_york_city_plaza_with_la_178fef.jpg",
+   "need": {
+    "id": "TX-BANK",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2016652069",
+    "title": "[Chase Manhattan Bank, New York City, plaza with large crowd]",
+    "date": "1964",
+    "tags": [
+     "new york (state)",
+     "photographic prints",
+     "new york",
+     "plazas",
+     "skyscrapers"
+    ],
+    "description": "1 photograph : gelatin silver print ; 21 x 26 cm (8 x 10 in. format) | Photograph shows the plaza of The Chase Manhattan Bank in New York City, with a large crowd.",
+    "date_is_upload": false,
+    "query": "bank building"
+   },
+   "year": 1964,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1964 B/W plaza",
+   "head_reason": null
+  },
+  {
+   "id": "p-wikimedia:File:Oil Tanks, Gladstone QUT-7384.jpg",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "09_tx-oil-tanks_oil_tanks_gladstone_98215f.jpg",
+   "need": {
+    "id": "TX-OIL-TANKS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Oil Tanks, Gladstone QUT-7384.jpg",
+    "title": "Oil Tanks, Gladstone",
+    "date": "1963date QS:P571,+1963-00-00T00:00:00Z/9",
+    "tags": [
+     "Gladstone, Queensland",
+     "Uploaded with pattypan",
+     "1963 in Queensland",
+     "Files with coordinates missing SDC location of creation",
+     "Oil tanks",
+     "Bain-O'Gorman Collection (QUT)"
+    ],
+    "description": "Gladstone Harbour is a locality in the Gladstone Region, Queensland, Australia. In the 2016 census, Gladstone Harbour had a population of 29 people.There are three towns in Gladstone Harbour, all on Facing Island: Northcliffe, Farmers Point and Gatcombe (Wikipedia)",
+    "date_is_upload": false,
+    "query": "Category:Oil tanks"
+   },
+   "year": 1963,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1963 colour slide, oil tanks",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2018728428",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "10_tx-office_ledkote_vernon_blvd_astoria_long_island_office_a_4a7938.jpg",
+   "need": {
+    "id": "TX-OFFICE",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2018728428",
+    "title": "Ledkote, Vernon Blvd., Astoria, Long Island. Office accounting department",
+    "date": "1956-01-01",
+    "tags": [
+     "acetate negatives",
+     "new york",
+     "airplane industry",
+     "new york (state)",
+     "united states"
+    ],
+    "description": "1 negative : safety ; 4x5 in.",
+    "date_is_upload": false,
+    "query": "accounting office"
+   },
+   "year": 1956,
+   "pill": "1956",
+   "label": "period",
+   "direction": null,
+   "note": "1956 B/W office",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2023630697",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "11_tx-office_women_including_african_americans_working_at_pun_2ffa26.jpg",
+   "need": {
+    "id": "TX-OFFICE",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2023630697",
+    "title": "[Women, including African Americans, working at punching and coding actuarial cards for Social Security applications, in the Division of Accounting Operations, Social Security Administration, Baltimore, Maryland]",
+    "date": "1960",
+    "tags": [
+     "punched card systems",
+     "film negatives",
+     "social security administration",
+     "people",
+     "maryland",
+     "baltimore",
+     "social security",
+     "women",
+     "united states",
+     "office workers"
+    ],
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "accounting office"
+   },
+   "year": 1960,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1960 B/W office",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2026162359",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "12_tx-courthouse_interior_of_courthouse_in_mount_pulaski_illinois_767e5f.jpg",
+   "need": {
+    "id": "TX-COURTHOUSE",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2026162359",
+    "title": "[Interior of courthouse in Mount Pulaski, Illinois, where Lincoln once sat as circuit judge]",
+    "date": "1961",
+    "tags": [
+     "illinois",
+     "mount pulaski",
+     "courtrooms",
+     "film negatives"
+    ],
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "courthouse"
+   },
+   "year": 1961,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1961 B/W courtroom",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2020636246",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "13_tx-newspapers_young_man_reading_newspaper_81f4f6.jpg",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636246",
+    "title": "[Young man reading newspaper]",
+    "date": "1956-01-01",
+    "tags": [
+     "men",
+     "new york",
+     "gelatin silver prints",
+     "new york (state)",
+     "reading",
+     "united states"
+    ],
+    "description": "1 photograph : gelatin silver print ; sheet 28 x 22 cm (8 x 10 in. format) | Photograph shows a young man in eye glasses leaned over reading a newspaper.",
+    "date_is_upload": false,
+    "query": "newspaper reading"
+   },
+   "year": 1956,
+   "pill": "1956",
+   "label": "period",
+   "direction": null,
+   "note": "1956 B/W man reading",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2020636483",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "14_tx-newspapers_woman_sitting_and_reading_newspaper_f3aab3.jpg",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636483",
+    "title": "[Woman sitting and reading newspaper]",
+    "date": "1957-01-01",
+    "tags": [
+     "new york",
+     "gelatin silver prints",
+     "women",
+     "new york (state)",
+     "reading",
+     "united states"
+    ],
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format)",
+    "date_is_upload": false,
+    "query": "newspaper reading"
+   },
+   "year": 1957,
+   "pill": "1957",
+   "label": "period",
+   "direction": null,
+   "note": "1957 B/W woman reading",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2020636447",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "15_tx-newspapers_man_sitting_on_park_bench_reading_newspaper_5241a3.jpg",
+   "need": {
+    "id": "TX-NEWSPAPERS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2020636447",
+    "title": "[Man sitting on park bench reading newspaper]",
+    "date": "1957-01-01",
+    "tags": [
+     "men",
+     "new york",
+     "gelatin silver prints",
+     "new york (state)",
+     "city & town life",
+     "united states"
+    ],
+    "description": "1 photograph : gelatin silver print ; sheet 26 x 21 cm (8 x 10 in. format)",
+    "date_is_upload": false,
+    "query": "newspaper reading"
+   },
+   "year": 1957,
+   "pill": "1957",
+   "label": "period",
+   "direction": null,
+   "note": "1957 B/W man on bench",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2016630694",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "16_tx-soybeans_vast_field_of_soybeans_in_hardin_county_iowa_761671.jpg",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2016630694",
+    "title": "Vast field of soybeans in Hardin County, Iowa",
+    "date": "2016-01-01",
+    "tags": [
+     "hardin county",
+     "iowa",
+     "color",
+     "soybeans",
+     "united states",
+     "digital photographs",
+     "america",
+     "rural scenes"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": ""
+   },
+   "year": 2016,
+   "pill": "",
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2016 colour digital field",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2016630590",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "17_tx-soybeans_dirt_road_amid_the_soybean_fields_of_franklin_co_3e2997.jpg",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2016630590",
+    "title": "Dirt road amid the soybean fields of Franklin County, Iowa",
+    "date": "2016-01-01",
+    "tags": [
+     "soybean fields",
+     "franklin county",
+     "iowa",
+     "color",
+     "country roads",
+     "united states",
+     "digital photographs",
+     "america"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": ""
+   },
+   "year": 2016,
+   "pill": "2016",
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2016 colour digital road",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2016632427",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "18_tx-soybeans_autumn_soybean_harvesting_time_in_crawford_count_2e9eec.jpg",
+   "need": {
+    "id": "TX-SOYBEANS",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2016632427",
+    "title": "Autumn soybean-harvesting time in Crawford County, Ohio, near Bucyrus",
+    "date": "2016-01-01",
+    "tags": [
+     "bucyrus",
+     "digital photographs",
+     "color",
+     "ohio",
+     "soybeans",
+     "united states",
+     "harvesting",
+     "america",
+     "crawford county",
+     "rural scenes"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": ""
+   },
+   "year": 2016,
+   "pill": "",
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2016 digital, modern combine",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2019636733",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "19_tx-wall-street_new_york_city_stock_exchange_wall_street_a07af4.jpg",
+   "need": {
+    "id": "TX-WALL-STREET",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2019636733",
+    "title": "New York City Stock Exchange & Wall Street",
+    "date": "1969-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "wall street"
+   },
+   "year": 1969,
+   "pill": "1969",
+   "label": "period",
+   "direction": null,
+   "note": "1969 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2019636734",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "20_tx-wall-street_new_york_city_stock_exchange_wall_street_86b2ba.jpg",
+   "need": {
+    "id": "TX-WALL-STREET",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2019636734",
+    "title": "New York City Stock Exchange & Wall Street",
+    "date": "1969-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "wall street"
+   },
+   "year": 1969,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1969 B/W NYSE",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2017646255",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "21_tx-wall-street_n_y_banks_make_move_to_suburbian_business_garden_74cd2a.jpg",
+   "need": {
+    "id": "TX-WALL-STREET",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017646255",
+    "title": "N.Y. BANKS make move to suburbian business- Garden City, L.I. and N.Y. financial district- also file pix on Wall Street area",
+    "date": "1971-01-01",
+    "tags": [
+     "film negatives"
+    ],
+    "description": "1 photograph : negative; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "wall street"
+   },
+   "year": 1971,
+   "pill": "1971",
+   "label": "period",
+   "direction": null,
+   "note": "1971 B/W fisheye Wall St",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2017880814",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "22_tx-cotton_cotton_field_near_friars_point_mississippi_5a3673.jpg",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017880814",
+    "title": "Cotton field near Friars Point, Mississippi",
+    "date": "2016-01-01",
+    "tags": [
+     "digital photographs",
+     "cotton fields",
+     "united states",
+     "america",
+     "coahoma county",
+     "friars point",
+     "mississippi",
+     "color"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": ""
+   },
+   "year": 2016,
+   "pill": "",
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2016 digital cotton field, centre pivot",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2017879441",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "23_tx-cotton_cotton_field_in_rural_coahoma_county_mississippi_a93ec5.jpg",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2017879441",
+    "title": "Cotton field in rural Coahoma County, Mississippi",
+    "date": "2016-01-01",
+    "tags": [
+     "digital photographs",
+     "cotton fields",
+     "united states",
+     "america",
+     "coahoma county",
+     "mississippi",
+     "color"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": ""
+   },
+   "year": 2016,
+   "pill": "2016",
+   "label": "anachronistic",
+   "direction": "later",
+   "note": "2016 digital cotton field",
+   "head_reason": null
+  },
+  {
+   "id": "p-wikimedia:File:Gorskii 21610u.jpg",
+   "group": "placed",
+   "runs": [
+    "salad_back"
+   ],
+   "file": "24_tx-cotton_gorskii_21610u_997ad6.jpg",
+   "need": {
+    "id": "TX-COTTON",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 25,
+    "back": null
+   },
+   "candidate": {
+    "provider": "wikimedia",
+    "provider_id": "File:Gorskii 21610u.jpg",
+    "title": "Gorskii 21610u",
+    "date": "2014-09-20 16:48:25",
+    "tags": [
+     "Images from the Library of Congress",
+     "Photos of the Caucasus by Sergey Prokudin-Gorsky",
+     "Cotton fields",
+     "PD-old-80-expired",
+     "CC-PD-Mark",
+     "PD-old missing SDC copyright status"
+    ],
+    "description": "",
+    "date_is_upload": false,
+    "query": ""
+   },
+   "year": 2014,
+   "pill": "2014",
+   "label": "anachronistic",
+   "direction": "earlier",
+   "note": "c.1910 Prokudin-Gorsky colour, Caucasus; dated by its 2014 upload",
+   "head_reason": null
+  },
+  {
+   "id": "p-loc:2025170311",
+   "group": "placed",
+   "runs": [
+    "salad_back2"
+   ],
+   "file": "08_tx-stock-exchange-floor_people_working_at_bache_co_stock_broker_s_office_f4f245.jpg",
+   "need": {
+    "id": "TX-STOCK-EXCHANGE-FLOOR",
+    "use": "texture",
+    "era": [
+     1963,
+     1963
+    ],
+    "slack": 8,
+    "back": 15
+   },
+   "candidate": {
+    "provider": "loc",
+    "provider_id": "2025170311",
+    "title": "[People working at Bache & Co. stock broker's office, Connecticut Avenue, Washington, D.C.]",
+    "date": "1968",
+    "tags": [
+     "bache halsey stuart shields incorporated",
+     "office workers",
+     "washington (d.c.)",
+     "stock exchanges",
+     "film negatives"
+    ],
+    "description": "1 photograph : safety negative ; film width 35mm (roll format)",
+    "date_is_upload": false,
+    "query": "stock exchange"
+   },
+   "year": 1968,
+   "pill": "",
+   "label": "period",
+   "direction": null,
+   "note": "1968 B/W broker's office",
+   "head_reason": null
+  }
+ ]
+}

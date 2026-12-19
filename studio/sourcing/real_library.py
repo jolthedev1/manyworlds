@@ -35,6 +35,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from ..schemas.ledger import LedgerEntry, LicenseType
+from . import era as ERA
 from .http import HttpError
 from .models import LicenseStatus, MediaKind, SourceCandidate
 
@@ -63,8 +64,6 @@ COPY_SUFFIX = re.compile(r"\s*\((\d{1,2})\)(?=\.\w+$)|\s*\(\d{1,2}\)\s*$")
 FLICKR_ID = re.compile(r"\((\d{8,11})\)")
 TYPE_TOKEN = re.compile(r"\b(?:[A-Z]{1,3}-\d{1,3}[A-Z]?|7[0-8]7(?:-\d{3})?|A3\d\d)\b")
 YEAR = re.compile(r"(?<!\d)(18[4-9]\d|19\d\d|20[0-3]\d)(?!\d)")
-DMY = re.compile(r"(?<!\d)\d{1,2}[.\-/]\d{1,2}[.\-/](\d{2}|\d{4})(?!\d)")
-MONTHY = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s?(\d{2})\b", re.I)
 DOC_WORDS = re.compile(r"\b(pdf|page|press release|terms|8-k|h\.15|fred|data|opinion|filing|table|document)\b", re.I)
 SKIP_CELL = re.compile(r"^\s*(—|–|-|none|n/a)(?!\w)", re.I)
 NOISE = re.compile(r"\b(commons|search|cc|by-sa|sa|pd|cc0|loc|gsa|public domain|licen[cs]ed?|optional|check|"
@@ -88,6 +87,10 @@ class Need:
     optional: bool = False
     pins: list[str] = field(default_factory=list)  # hand-picked provider keys (wikimedia:File:..., loc:id)
     era_slack: int = 5  # years either side of `era` still accepted (0 when a livery or redesign dates the look)
+    # years BEFORE `era` still accepted, when wider than era_slack: an older picture is honest period texture when its
+    # real year is shown (a 1949 trading pit under a 1963 story); a later one risks what did not exist yet
+    era_back: int | None = None
+    loc_dates: bool = False  # ask LoC for the accepted years only (always for texture; story-derived needs set it)
     # texture needs (use "texture", see texture.py): the generic caption the picture is shown under, and the subject
     # words a candidate must carry (title, categories or description) when the need names no entity
     label: str = ""
@@ -223,56 +226,14 @@ def load_needs(path: Path, base: list[Need] | None = None) -> list[Need]:
 
 # ------------------------------------------------------------------ scoring
 
-# Commons categories that date what a picture shows: "1963 in New York City", "Wall Street in the 1960s",
-# "1960s photographs of ...". Not "Built in 1910" or "Buildings completed in 1910" (the building, not the photo).
-CAT_YEAR = re.compile(r"(?:^|:)(1[89]\d\d|20[0-3]\d)(s?) (?:in|photographs)\b|\bin the (1[89]\d0|20[0-3]0)s\b", re.I)
-SCAN_DATE = re.compile(r"upload|digiti[sz]|scann", re.I)
-
-
-def category_year(c: SourceCandidate) -> int | None:
-    """The year (a decade's middle for "1960s") that a candidate's Commons categories say it shows, if they agree on
-    one decade; else None."""
-    years = []
-    for t in c.tags:
-        if re.search(r"\b(built|completed|established|founded|opened|births|deaths|disestablished)\b", t, re.I):
-            continue
-        m = CAT_YEAR.search(t)
-        if m and m.group(1):
-            years.append(int(m.group(1)) + (5 if m.group(2) else 0))  # "1960s in ...": the decade's middle
-        elif m:
-            years.append(int(m.group(3)) + 5)
-    if not years or max(years) - min(years) > 9:
-        return None
-    return round(sum(years) / len(years))
+# Dating lives in era.py (shared with the placed-asset QC check, editorial/era_qc.py).
+category_year = ERA.category_year
 
 
 def year_of(c: SourceCandidate) -> int | None:
-    """Capture year from the date field, else from the title (Aero Icarus style '24.01.1998', '3-31-09', 'Nov92'),
-    else from a dated category ("1963 in New York City"). A dated category also beats a date field that is only a
-    scan's or an upload's ("18 September 2014 (according to Exif data)") when it is earlier: a 1963 print scanned in
-    2014 shows 1963."""
-    y = _year_text(c)
-    cy = category_year(c)
-    upload_only = bool((c.extra or {}).get("date_is_upload")) or bool(SCAN_DATE.search(c.date or ""))
-    if cy is not None and (y is None or (cy < y and (upload_only or "exif" in (c.date or "").lower()))):
-        return cy  # a camera's Exif date on a copy of an old print is the copy's
-    if upload_only and y is not None:  # the title may still date the picture: "Wall Street, 1962" uploaded in 2012
-        t = _year_text(c.model_copy(update={"date": None}))
-        if t is not None and t < y:
-            return t
-    return y
-
-
-def _year_text(c: SourceCandidate) -> int | None:
-    for text in (c.date or "", c.title, c.provider_id):
-        m = YEAR.search(text)
-        if m:
-            return int(m.group(1))
-        m = DMY.search(text) or MONTHY.search(text)
-        if m:
-            y = int(m.group(1))
-            return y if y > 1900 else (1900 + y if y > 30 else 2000 + y)
-    return None
+    """Capture year (era.capture_year): the date field, else the title, else the description's dating words, else a
+    dated category; a dated category beats an upload's, a scan's or an Exif date on a copy when it is earlier."""
+    return ERA.capture_year(c)
 
 
 def stem(c: SourceCandidate) -> str:
@@ -359,13 +320,19 @@ def reject_reason(c: SourceCandidate, need: Need) -> str | None:
     if need.person and not all(t in _tokens(text + " " + c.query) for t in _tokens(need.person.split()[-1])):
         return "does not name the person"
     y = year_of(c)
-    if need.era and y and not (need.era[0] - need.era_slack <= y <= need.era[1] + need.era_slack):
-        return f"wrong era ({y} vs {need.era[0]}-{need.era[1]})"
+    why = ERA.era_reason(c, need.era, need.era_slack, need.era_back, year=y)
+    if why:
+        return why
+    if need.use != "texture" and c.provider == "loc" and NOT_A_PHOTO.search(" ".join(c.tags)) \
+            and not re.search(r"poster|advertis|brochure|drawing|illustration|painting|cartoon", need.brief, re.I):
+        return "not a photograph"  # LoC's own heading ("travel posters", "lithographs"): a 1960 airline poster
     if need.use == "texture":
         why = texture_reason(c, need, y)
         if why or not need.entities:
             return why  # a subject texture names nobody: the name rules below are for named needs
-    seen = " ".join([c.title, c.description[:400], " ".join(c.tags), c.query])
+    # a Commons category it was browsed from is a heading it is filed under; a LoC keyword search is only our words
+    # (the dated search for "Stock Exchange" returns a 1955 Wyoming dude ranch whose record never says it)
+    seen = " ".join([c.title, c.description[:400], " ".join(c.tags), c.query if c.provider != "loc" else ""])
     names = [e for e in need.entities if not TYPE_TOKEN.fullmatch(e) and e.lower() not in SUBJECTS]
     has_types = any(TYPE_TOKEN.fullmatch(e) for e in need.entities)  # then the type + organisation checks apply
     if names and not has_types and not any(re.search(rf"\b{re.escape(w)}", seen, re.I) for e in names
@@ -512,6 +479,8 @@ class Pick:
     size: tuple[int, int] | None = None
     label: str = ""  # texture: the generic caption
     terms: list[str] = field(default_factory=list)
+    era: tuple[int, int] | None = None  # the need's era and the years it accepted (era.window): QC re-checks them
+    era_window: tuple[int, int] | None = None
 
 
 @dataclass
@@ -608,9 +577,12 @@ class RealLibraryStage:
                 return False
             report.errors.append(f"{need.id}: {self.need_seconds:.0f}s budget spent before {what}")
             return True
-        # period texture asks LoC for its era only: an undated keyword search for "oil storage tanks" is all 1940
-        kw = {"dates": f"{need.era[0] - need.era_slack}/{need.era[1] + need.era_slack}"} \
-            if need.use == "texture" and need.era else {}
+        # a need with an era asks LoC for the years it accepts only (era.window): an undated keyword search for "oil
+        # storage tanks" is all 1940, and one for "New York Stock Exchange" gave 1 picture of 25 inside 1953-1968
+        # (1900s prints and 1978-1980 colour floors full of screens); with the dates, 19 of 19
+        # (needs derived from a story and texture set loc_dates; hand-written briefs keep their recorded searches)
+        kw = {"dates": "{}/{}".format(*ERA.window(need.era, need.era_slack, need.era_back))} \
+            if need.era and (need.use == "texture" or need.loc_dates) else {}
         for q in plan["loc"]:  # LoC first: one cheap call, and it is not the throttled host
             if loc:
                 try:
@@ -694,7 +666,8 @@ class RealLibraryStage:
             picks.append(Pick(need=need.id, beats=need.beats, use=need.use, score=s, candidate=confirmed,
                               why=f"rel {relevance(c, need):.2f}, year {year_of(c) or '?'}, "
                                   f"{max(c.width or 0, c.height or 0)}px, {c.license_name}",
-                              label=need.label, terms=list(need.terms)))
+                              label=need.label, terms=list(need.terms), era=need.era,
+                              era_window=ERA.window(need.era, need.era_slack, need.era_back) if need.era else None))
         return picks
 
     def _batch_confirm(self, cands: list[SourceCandidate], report: StageReport) -> None:
@@ -994,6 +967,8 @@ def manifest(report: StageReport) -> list[dict]:
                      "source_resolution": [c.width, c.height], "date": c.date, "year": year_of(c),
                      "tags": c.tags[:12], "score": p.score, "why": p.why, "provider": c.provider,
                      "provider_id": c.provider_id})
+        if p.era:  # the story's era and the years this need accepted: the placed-asset QC check (era_qc) reads them
+            rows[-1].update({"era": list(p.era), "era_window": list(p.era_window or p.era)})
         if p.use == "texture":
             # shown under its generic caption, never as the story's own place or event (planner inputs.load_manifest
             # reads only `shows` and `texture_terms` for it). Its paragraphs are a hint, not a claim on them: `beats`
