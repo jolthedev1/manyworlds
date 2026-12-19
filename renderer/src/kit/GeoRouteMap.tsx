@@ -158,6 +158,11 @@ type Placement = {side: 'right' | 'left' | 'top' | 'bottom' | 'tr' | 'br' | 'tl'
  * pixel needs and a place keeps its region around it. A locator never frames wider than its places need (a plan's `view` zoom 7 put New York as
  * one dot in the whole Northeast, salad_back u015/u057); places closer than the base map can part go in a lens. */
 export const MAP_MIN_SPAN_DEG = 5;
+/** A lone place with no route (a locator) frames at least this wide: at 5 degrees an inland city sat alone on an even
+ *  land fill ("Dallas", ep02 u044: no coast, no border in frame, an empty map). At 9 degrees the state lines around
+ *  it, drawn stronger in the detail view (ADMIN1_DETAIL), say where it is. */
+export const LONE_MIN_SPAN_DEG = 9;
+export const ADMIN1_DETAIL = {alpha: 0.38, width: 1.4};
 /** Marked places closer than this on the map (px at 1080) are drawn again, apart, in a lens. */
 export const LENS_SEP = 110;
 
@@ -497,7 +502,7 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const need = Math.max(Math.max(...xs) - Math.min(...xs), ((Math.max(...ys) - Math.min(...ys)) * rect.w) / rect.h);
     return {cx: (Math.max(...xs) + Math.min(...xs)) / 2, cy: (Math.max(...ys) + Math.min(...ys)) / 2,
-      s: Math.max(need * 1.2 + WORLD * 0.02, MAP_MIN_SPAN_DEG * local.perDeg)};
+      s: Math.max(need * 1.2 + WORLD * 0.02, (nodes.length === 1 && !arcs.length ? LONE_MIN_SPAN_DEG : MAP_MIN_SPAN_DEG) * local.perDeg)};
   })();
   const isZoomView = (v: GeoView | undefined) => typeof v === 'object' && v !== null && !Array.isArray(v) && Array.isArray(v.center);
   const viewA = camFor(props.view);
@@ -833,7 +838,7 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
     ...tintPaths.map((t) => ({d: visiblePath(t.d, vb), fill: alpha(toneColor(palette, t.tone, palette.accent_2), 0.38 * tintIn), fillRule: 'evenodd' as CanvasFillRule, clip: true})),
     {d: lakes, fill: transparent ? undefined : ocean, clip: true},
     {d: shores, stroke: alpha(ink, 0.55), width: 0.8 * u * L, clip: true},
-    {d: admin1, stroke: alpha(ink, 0.2), width: 0.8 * u, clip: true},
+    {d: admin1, stroke: alpha(ink, ten ? ADMIN1_DETAIL.alpha : 0.2), width: (ten ? ADMIN1_DETAIL.width : 0.8) * u, clip: true},
     {d: borders, stroke: alpha(ink, 0.42), width: 0.95 * u, dash: [5 * u, 3 * u], clip: true},
     {d: coast, stroke: alpha(ink, 0.82), width: coastW, clip: true},
     ...(base.outline ? [{d: base.outline, stroke: alpha(ink, 0.7), width: 1.4 * u}] : []),

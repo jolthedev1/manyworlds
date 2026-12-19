@@ -437,7 +437,7 @@ export const EngravedNumber: React.FC<CP> = ({props, duration, spec}) => {
 /** Type as image: the number so big it runs off the frame. Takes hero_number props. */
 export const SPOT_BLEED_MAX = 900;
 /** 1080p y of the figure's baseline: the top of the caption band, so captions never cross the digits. */
-export const SPOT_BLEED_BASELINE = 846;  // was 860: the "$" descender ended 4px over the caption pill
+export const SPOT_BLEED_BASELINE = 832;  // was 860, then 846: under the push the "$" descender of a 276px "$233,509.93" still ended 3px into the caption pill (ep02 u038)
 /** 1080p px between the figure and the frame edge it hugs: it fills the width, but no glyph is cut. */
 export const SPOT_BLEED_MARGIN = 60;
 /** The bleed figure's entrance scale for spring progress k: from 0.9 to 1, never past 1 (an overshoot would push

@@ -149,7 +149,7 @@ const InkStamp: React.FC<{x: number; y: number; rot: number; color: string; word
   const arcLen = (r: number) => ((180 - 2 * g.clear) * Math.PI * r) / 180;
   const ringText = (r: number) => Math.min(arcLen(r) * 0.9, word.length * g.ringSize * 0.97);
   return (
-    <svg width={size * u} height={size * u} viewBox="0 0 200 200"
+    <svg width={size * u} height={size * u} viewBox="0 0 200 200" data-label="stamp"
       style={{position: 'absolute', left: x * u, top: y * u, transform: `rotate(${rot}deg)`, opacity, mixBlendMode: 'multiply', overflow: 'visible'}}>
       <defs>
         <filter id={`${id}f`} x="-10%" y="-10%" width="120%" height="120%">
@@ -350,6 +350,22 @@ const SignatureInsert: React.FC<{p: MacroInsertProps; duration: number; w: World
 
 // ------------------------------------------------------------------------------------------------ the ticket
 
+/** The ticket's field block (sheet units): the value size `big` and the block's top. The sheet sits at y 130,
+ *  tilted up to -6deg (its left end ~90 lower) and creeps to 1.09x, so a value's foot at sheet y TICKET_FOOT lands
+ *  at frame y ~830, clear of the caption band (880). Was: centred in 170..880 of the sheet, the second row of a
+ *  two-row ticket ("COMPANION", ep02 u082) ended at frame y ~950, under the caption. Exported for the test. */
+export const TICKET_TOP = 200;
+export const TICKET_FOOT = 610;
+export const ticketBlock = (rows: number, fit: number): {big: number; top: number} => {
+  const n = Math.max(1, rows);
+  const room = TICKET_FOOT - TICKET_TOP;
+  // the block: n rows of (label 38 + value big) with 52 between rows
+  const cap = Math.floor((room - 38 * n - 52 * (n - 1)) / n);
+  const big = Math.max(0, Math.min(rows === 1 ? 260 : 190, fit, cap));
+  const h = n * (38 + big) + 52 * (n - 1);
+  return {big, top: TICKET_TOP + Math.max(0, (room - h) / 2)};
+};
+
 const TicketInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -367,10 +383,14 @@ const TicketInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
   const rows = Math.max(1, Math.ceil(fields.length / cols));
   const colW = cols === 1 ? 1250 : 640;
   const longest = fields.map((f) => f[1]).reduce((a, b) => (a.length > b.length ? a : b), '');
-  const big = fields.length ? Math.min(rows === 1 ? 260 : 190, fitSize(longest, st.display, colW, rows === 1 ? 260 : 190)) : 0;
-  const rowH = big + 90;
-  // the block sits in the middle of the area under the band (no empty half-ticket)
-  const top0 = 170 + (880 - 170 - rows * rowH) / 2 + 10;
+  const block = ticketBlock(rows, fields.length ? fitSize(longest, st.display, colW, rows === 1 ? 260 : 190) : 0);
+  const big = fields.length ? block.big : 0;
+  const rowH = big + 38 + 52;
+  // the block sits in the middle of the area under the band that stays clear of the caption (no empty half-ticket)
+  const top0 = block.top;
+  // a ticket with no fields is its title, set large on the ticket: the band and the stub stay blank rather than
+  // print the same word three times ("TICKET" / "Ticket" / "TICKET", ep02 u003, u043, u071)
+  const bare = !fields.length;
   const hole = w.grounded ? mix(w.palette.ground, '#000000', 0.25) : w.palette.ground;
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
@@ -379,7 +399,9 @@ const TicketInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
         <DOF band={[16, 88]} angle={160} blur={9}>
           <Sheet w={w} x={-80} y={130} width={2180} height={900} rot={-6 + hash01(s) * 3} tint={card}>
             <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 170 * u, background: w.ink}} />
-            <div style={{position: 'absolute', left: 230 * u, top: 42 * u, fontFamily: st.display, fontSize: 90 * u, lineHeight: 1, letterSpacing: '0.06em', color: card}}>{title}</div>
+            {bare ? null : (
+              <div style={{position: 'absolute', left: 230 * u, top: 42 * u, fontFamily: st.display, fontSize: 90 * u, lineHeight: 1, letterSpacing: '0.06em', color: card}}>{title}</div>
+            )}
             {fields.length ? (
               fields.map(([k, v], i) => {
                 const col = i % cols;
@@ -408,8 +430,10 @@ const TicketInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
             {Array.from({length: 9}).map((_, i) => (
               <div key={i} style={{position: 'absolute', right: (470 - 9) * u, top: (210 + i * 78) * u, width: 18 * u, height: 18 * u, borderRadius: '50%', background: hole}} />
             ))}
-            <div style={{position: 'absolute', right: 150 * u, top: 230 * u, fontFamily: st.label, fontWeight: 700, fontSize: 30 * u, letterSpacing: '0.3em', color: alpha(w.ink, 0.55),
-              writingMode: 'vertical-rl'}}>{title}</div>
+            {bare ? null : (
+              <div style={{position: 'absolute', right: 150 * u, top: 230 * u, fontFamily: st.label, fontWeight: 700, fontSize: 30 * u, letterSpacing: '0.3em', color: alpha(w.ink, 0.55),
+                writingMode: 'vertical-rl'}}>{title}</div>
+            )}
             {punched ? (
               <div style={{position: 'absolute', right: 250 * u, top: 560 * u, width: 120 * u, height: 120 * u, borderRadius: '50%', background: hole,
                 boxShadow: `inset ${4 * u}px ${6 * u}px ${10 * u}px rgba(0,0,0,0.45)`, transform: `scale(${Math.min(1, 0.2 + punchPop)})`}} />
@@ -462,6 +486,14 @@ export const ledgerGlyphStyle = (g: number, red: string, u: number): React.CSSPr
 export const ledgerPillSize = (size: number) => Math.round(Math.max(44, Math.min(92, size * 0.34)));
 export const ledgerPillTop = (base: number, size: number, pillSize: number) => base - size * 0.86 - 12 - pillSize * 1.15;
 
+/** The double rule under the amount (offsets below the written line, sheet units): under the figure's descenders.
+ *  Was 18 / 34 whatever the size: a 270px "2,523" had its comma's tail drawn over by the rule (ep02 u073). The
+ *  rule is the clerk's, drawn after the figure, so it goes under the ink. Exported for the test. */
+export const ledgerRules = (size: number): [number, number] => {
+  const d = Math.round(0.24 * size + 8);
+  return [d, d + 16];
+};
+
 const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObject}> = ({p, duration, w}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -492,7 +524,9 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
       <AbsoluteFill style={{transform: `scale(${creep}) rotate(-3deg)`, transformOrigin: '62% 52%'}}>
         <DOF band={[30, 74]} angle={177} blur={8}>
           <Sheet w={w} x={-140} y={-160} width={2260} height={1420} rot={0}>
-            <svg width={2260 * u} height={1420 * u} style={{position: 'absolute', inset: 0}}>
+            {/* the page's printed rules are its ground (data-qc="terrain"): the entry is written over them, as a map's
+                labels sit on its land, so a descender on a rule is not a line crossing the text */}
+            <svg width={2260 * u} height={1420 * u} style={{position: 'absolute', inset: 0}} data-qc="terrain">
               {[-3, -2, -1, 0, 1, 2].map((i) => (
                 <line key={i} x1={0} x2={2260 * u} y1={(base + i * gap) * u} y2={(base + i * gap) * u} stroke={blue} strokeOpacity={i === 0 ? 0.7 : 0.45} strokeWidth={3 * u} />
               ))}
@@ -519,7 +553,7 @@ const LedgerInsert: React.FC<{p: MacroInsertProps; duration: number; w: WorldObj
                 fontStyle: 'italic', fontSize: psz * u, lineHeight: 1.15, whiteSpace: 'nowrap', color: alpha(w.ink, 0.9)}}>{pill}</div>
             ) : null}
             {/* the double rule under the amount: a ledger's "this is the line" */}
-            {[18, 34].map((dy) => (
+            {ledgerRules(fsz).map((dy) => (
               <div key={dy} style={{position: 'absolute', left: (label ? 1080 : lay.left - 40) * u, width: (lay.right - (label ? 1080 : lay.left - 40)) * u * ink, top: (base + dy) * u, height: 4.5 * u, background: alpha(w.ink, 0.82)}} />
             ))}
           </Sheet>

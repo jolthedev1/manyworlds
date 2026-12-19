@@ -1,7 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {Backdrop, Plate, Rise, Rule, str, useEnter} from './common';
+import {Backdrop, CUT_FLOOR, Plate, Rise, Rule, cutFloor, str, useEnter} from './common';
 import {useTheme} from './theme';
+
+/** A quote's words on the cut frame, before each brightens in reading order: the cut floor, so the cut shows the quote. */
+export const QUOTE_WORD_FLOOR = CUT_FLOOR;
 
 export type QuoteProps = {
   text: string;
@@ -54,14 +57,16 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
               fontSize: 280 * u,
               lineHeight: 1,
               color: palette.accent,
-              opacity: 0.9 * mark,
+              opacity: 0.9 * cutFloor(mark), // the mark is on the cut frame (was 0: a bare ground frame at the cut)
               transform: `translateY(${(1 - mark) * 30 * u}px)`,
             }}
           >
             &ldquo;
           </div>
           {words.map((w, i) => {
-            const o = interpolate(frame, [readStart + i * per, readStart + i * per + 8], [0.12, 1], {
+            // the words brighten in reading order from the cut floor (was 0.12: the cut frame read as an empty ground,
+            // ep02 u028/u030/u109 flashed bare green at the join)
+            const o = interpolate(frame, [readStart + i * per, readStart + i * per + 8], [QUOTE_WORD_FLOOR, 1], {
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
             });

@@ -263,7 +263,7 @@ export const useLand = (delay: number, length = 12): number => progress(useCurre
 /** Where a stage scene's source line sits (1080p). Was left 40 / bottom 30 at 16px: the camera's 4.5% push-in
  *  carried it off the frame edge ("E NEW YORKER.", "IPEDIA SUMMARY" in the salad-oil film). 96px is title-safe
  *  under any push the planner makes. */
-export const SOURCE_SLUG = {left: 96, bottom: 44, size: 22};  // 22: read on a phone (was 18)
+export const SOURCE_SLUG = {left: 96, bottom: 44, size: 24};  // 24: read on a phone (was 18, then 22: on the Desk paper it drew at 21.2px, ep02 u007)
 
 export const SourceSlug: React.FC<{text: string; color: string}> = ({text, color}) => {
   const {u} = useTheme();
