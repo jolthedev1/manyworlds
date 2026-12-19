@@ -125,16 +125,24 @@ def test_a_card_never_starts_inside_a_whatever_clause():
 
 
 def test_the_plan_continues_a_spotlight_after_a_cut_in():
-    """d3f9650's spot_follow, set by the planner on every spine pair it chains: B opens on A's cut-in (ep02 S4 prime >
-    interest pushed in twice to neighbouring cameras, a jump cut); B keeps its light. Not across a gap in time."""
+    """d3f9650's spot_follow, set by the planner on every spine pair it chains: B opens on A's cut-in instead of
+    pushing in again to a neighbouring camera (a jump cut); B keeps its light. Not across a gap in time. The pair is
+    searched from the compiled spec (tests/test_graphics_round9b.spot_pairs), not pinned: spine-comp tunes the
+    cut-ins (ep02 S4 prime > interest stopped being one at fde5d5d: prime's cut-in, with its loop faded as a line
+    from nowhere, leans, so prime holds the wide view). It must be a pair that jumps unchained, and chaining it must
+    clear the jump."""
+    from tests.test_graphics_round9b import spot_pairs
+
     from studio.planner.inputs import spine_model
+    from studio.planner.moves import spine_cams_jump, spine_follow
     from studio.planner.plan import follow_spine
     dm = spine_model(json.loads((ROOT / "examples/ep02_aairpass/forever_scale.diagram.json").read_text()))
-    lit = lambda who: {"state": "S4", "from_state": "S4", "from_focus": "all", "focus": "all",  # noqa: E731
-                       "accent": who, "light": [who]}
-    shots = [NS(component="spine_diagram", start=0.0, end=3.0, props=lit("prime")),
-             NS(component="spine_diagram", start=3.0, end=6.0, props=lit("interest")),
-             NS(component="spine_diagram", start=9.0, end=12.0, props=lit("prime"))]
+    _, a, b = next((st, a, b) for st, a, b in spot_pairs(dm)
+                   if a.get("light") and spine_cams_jump(dm, a, b) and spine_follow(dm, a, b) is not b)
+    shots = [NS(component="spine_diagram", start=0.0, end=3.0, props=dict(a)),
+             NS(component="spine_diagram", start=3.0, end=6.0, props=dict(b)),
+             NS(component="spine_diagram", start=9.0, end=12.0, props=dict(a))]
     assert follow_spine(NS(diagram=dm), shots) == 1
-    assert shots[1].props["from_focus"].startswith("spot") and shots[1].props["light"] == ["interest"]
+    assert shots[1].props["from_focus"].startswith("spot") and shots[1].props["light"] == b["light"]
+    assert not spine_cams_jump(dm, a, shots[1].props)
     assert shots[2].props["from_focus"] == "all"

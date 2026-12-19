@@ -676,6 +676,7 @@ PIPE_FOCI = {"all": [960, 470, 1], "machine": [941, 352, 1.02], "inlets": [600, 
 PIPE_STATE_FOCUS = {"S1": "machine", "S2": "machine"}
 PIPE_CLEAR = {"bottom": 880.0, "tag": (0.0, 0.0, 660.0, 82.0), "brand": (1640.0, 1016.0, 1920.0, 1080.0)}
 PIPE_EDGE_FADE_PX = 12   # MoneyPipe.tsx EDGE_FADE_PX: a part fades over its last this-many px to the clear frame
+PIPE_LEDGER_FADE = 0.15  # MoneyPipe.tsx LEDGER_FADE: the ledger leaving (S8) is gone by this share of its slide
 MOTION_FRAMES = {"hard_cut": 0, "crossfade": 12, "dip_to_black": 9, "whip": 10, "push": 22, "slide": 16}
 PIPE_EXITS = [(530, 214), (750, 214), (1130, 214), (1455, 214)]
 
@@ -861,7 +862,8 @@ def pipe_camera(t: PipeTiming, frame: int, dur: int) -> tuple[float, float, floa
 def pipe_shown(box: Box, cam: tuple[float, float, float], beat_scale: float = 1.0) -> float:
     """MoneyPipe.tsx partShown: a part's opacity under the camera by its margin to the clear frame (the frame above
     the caption band, off the chapter tag's corner and the brand mark): 1 at PIPE_EDGE_FADE_PX inside it, 0 touching
-    it; under the beat camera's own scale (about (960, 0.46 * 1080), as pipe_focus)."""
+    it; under the beat camera's own scale (about (960, 0.46 * 1080), as pipe_focus; the TSX reads the beat camera's
+    origin and shift, which the money_pipe beats leave at scale 1, so the mirror takes the scale alone)."""
     cx, cy, z = cam
     oy = 0.46 * 1080
     b = (((box[0] - cx) * z) * beat_scale + 960, ((box[1] - cy) * z + 470 - oy) * beat_scale + oy,
@@ -908,9 +910,10 @@ def pipe_scene(props: dict, sync: list[dict], dur: int, frame: int, arr: int = 0
     vis = {"card": node(0), "partner": node(0.15), "flights": node(0.4), "reservoir": node(0.35), "seal": node(0.5),
            "coin2": node(0.35) * (1 - 0.6 * sh["divert"]) * (1 - sh["gauge"]), "coin1": node(0.65) * (1 - sh["gauge"]),
            "cash_label": node(0.6), "outlet_label": node(0.65), "box": sh["box"] * (1 - 0.45 * sh["grey"]),
-           "valve": min(1.0, 2 * sh["valve"]), "ledger": sh["ledger"] * (1 - 0.8 * sh["ledgerGone"]), "door": sh["door"],
+           "valve": min(1.0, 2 * sh["valve"]), "ledger": sh["ledger"] * (1 - _clamp01(_ease_io(sh["ledgerGone"]) / PIPE_LEDGER_FADE)), "door": sh["door"],
            "dial": sh["dial"], "gauge": sh["gauge"], **{f"exit:{i}": sh["exits"] for i in range(4)}}
     shown = {i: (1.0 if cop > 0.01 or not fade or i not in PIPE_BOXES or i in ("cash_label", "outlet_label")
+                 or i == "ledger" and sh["ledgerGone"] > 0.01  # the ledger sliding off: its own fade, not the camera's
                  else pipe_shown(PIPE_BOXES[i], cam, beat_scale)) for i in vis}
     lit = set(props.get("light") or [])
     accent = props.get("accent")

@@ -30,6 +30,7 @@ def test_the_pipe_mirror_matches_the_tsx():
     assert "Math.max(Math.round(0.8 * fps), m0))" in TSX  # camEnd: a from_focus drift arrives by the change
     assert "const ccy = Math.min(1080 - halfH, Math.max(halfH - 40, cy));" in TSX
     assert "export const EDGE_FADE_PX = 12;" in TSX and "return clamp01(m / EDGE_FADE_PX);" in TSX
+    assert f"const LEDGER_FADE = {G.PIPE_LEDGER_FADE};" in TSX and "easeIO(sh.ledgerGone) / LEDGER_FADE" in TSX
     assert "bottom: 880, tag: [0, 0, 660, 82], brand: [1640, 1016, 1920, 1080]" in TSX
     assert "valve: 0, divert: 0.25, ledger: 0.1" in TSX and "door: 0.45" in TSX and "ownership: 0.55" in TSX
     for k, (x, y, z) in G.PIPE_FOCI.items():
