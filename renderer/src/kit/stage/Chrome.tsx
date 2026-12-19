@@ -24,6 +24,14 @@ export const chapterAt = <C extends {start_frame: number}>(chapters: C[], frame:
   return cur;
 };
 
+const norm = (x: unknown) => String(x ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+/** True when a card's own kicker, pill or chapter label already says the chapter's label. Exported for the test. */
+export const cardNamesChapter = (props: Record<string, unknown>, label: string): boolean => {
+  const l = norm(label);
+  if (!l) return false;
+  return ['kicker', 'pill', 'chapter'].some((k) => norm(props[k]) === l);
+};
+
 /** Ids of the film's end: the last beat, and when that is an outro title card, the closing beat before it. */
 export const endRun = (beats: RenderBeat[]): Set<string> => {
   const sorted = [...beats].sort((x, y) => x.start_frame - y.start_frame);
@@ -49,7 +57,12 @@ export const StageChrome: React.FC<{beats: RenderBeat[]}> = ({beats}) => {
   // the chapter tag does not follow the story onto its end: the outro card (a trailing title_card) and the closing
   // card before it ("A FRIDAY IN BAYONNE", salad_back u155) carry no chapter tag
   const endCard = Boolean(beat && endRun(beats).has(beat.id));
-  const showTag = ch && !endCard && (st.chapterTag === 'always' || (st.chapterTag === 'stage' && onStage));
+  const props0 = (beat?.graphic?.props ?? {}) as Record<string, unknown>;
+  // one chapter mark per card: a card whose own kicker or pill already names the chapter ("Q2" on the route map,
+  // the comparison, a type card) keeps it and the chrome tag stands down (was "02 Q2" over the card's "Q2": u015,
+  // u057, u075, u106, u132)
+  const namesChapter = Boolean(ch && cardNamesChapter(props0, ch.label));
+  const showTag = ch && !endCard && !namesChapter && (st.chapterTag === 'always' || (st.chapterTag === 'stage' && onStage));
   const props = (beat?.graphic?.props ?? {}) as Record<string, unknown>;
   // Was: a world's colour field never reached the tag, so on the Spotlight's amber field (salad-oil film, 30 cards)
   // the orange number block sat orange-on-orange. A ground that close to the accent takes the accent-field tag.

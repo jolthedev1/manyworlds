@@ -14,7 +14,7 @@ export const LEANING = new Set([
 /** Verbs that read weakly at a line end ("THE OIL IS / IN BAYONNE"): a small mark-up, never a forced split. */
 const SOFT = new Set(['is', 'was', 'are', 'were', 'be', 'been', 'has', 'had', 'have', 'will', 'would', 'can', 'could']);
 
-export const LEAN_PENALTY = 0.45;
+export const LEAN_PENALTY = 0.7;
 export const SOFT_PENALTY = 0.12;
 
 const bare = (w: string) => w.toLowerCase().replace(/^[^a-z0-9$']+|[^a-z0-9%']+$/g, '');
@@ -34,16 +34,32 @@ const compositions = (n: number, k: number): number[][] => {
   return out;
 };
 
-/** Cost of a split: its widest line, marked up per leaning line end, plus a little for an orphan last word. */
+/** A line that closes on a comma or a colon ends a phrase: a small bonus ("ONE MEMBER FIRM, / IRA HAUPT"). */
+export const CLAUSE_BONUS = 0.25;
+/** A last line of one word under a line of three or more ("HELD BY IRA / HAUPT", "LENDING ON ALLIED'S /
+ *  RECEIPTS") is an orphan: marked up so a phrase-true split that balances the lines wins. */
+export const ORPHAN_PENALTY = 0.3;
+/** Raggedness: the gap between the widest and narrowest line, as a share of the cost. */
+export const RAGGED = 0.15;
+
+/** Cost of a split: its widest line, marked up per leaning line end and for an orphaned last word, eased for a line
+ *  that ends a clause, plus its raggedness (a two-line card reads as one shape when its lines are near equal). */
 export const splitCost = (lines: string[], widthOf: (s: string) => number): number => {
-  const widest = Math.max(...lines.map(widthOf));
+  const widths = lines.map(widthOf);
+  const widest = Math.max(...widths);
   let pen = 0;
   lines.forEach((l, i) => {
-    if (i < lines.length - 1) pen += tailPenalty(l.split(/\s+/).pop() ?? '');
+    if (i >= lines.length - 1) return;
+    const tail = l.split(/\s+/).pop() ?? '';
+    pen += tailPenalty(tail);
+    if (/[,;:]$/.test(tail)) pen -= CLAUSE_BONUS;
   });
   const last = lines[lines.length - 1];
-  if (lines.length > 1 && !/\s/.test(last) && last.replace(/[^A-Za-z0-9]/g, '').length <= 3) pen += 0.2;
-  return widest * (1 + pen);
+  if (lines.length > 1 && !/\s/.test(last)) {
+    if (last.replace(/[^A-Za-z0-9]/g, '').length <= 3) pen += 0.2;
+    if (lines[lines.length - 2].split(/\s+/).length >= 3) pen += ORPHAN_PENALTY;
+  }
+  return widest * (1 + Math.max(-0.2, pen)) + RAGGED * (widest - Math.min(...widths));
 };
 
 /** The best split of `text` into exactly `k` lines (fewer if it has fewer words). */

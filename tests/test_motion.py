@@ -301,7 +301,7 @@ def test_world_and_micro_motion_are_wired():
     mb = _r("motion/MotionBeat.tsx")
     assert "const Neighbours" in mb and 'data-neighbour' in mb and '!e.closest("[data-neighbour]")' in _r("motion/carry.tsx")
     world = _r("motion/world.ts")
-    assert "export const camAt" in world and "PAN_EASE = Easing.bezier(0.6, 0" in world
+    assert "export const camAt" in world and "PAN_EASE = Easing.bezier(0.2, 0.6" in world
     plate = _r("kit/stage/IllustrationPlate.tsx")
     for token in ("LivingPlate", "plateCamera", "flicker", "Motes", "PlateRouter"):
         assert token in plate

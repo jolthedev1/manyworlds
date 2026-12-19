@@ -59,6 +59,23 @@ def test_balanced_splits_without_leaning_words_stay_balanced(tmp_path):
     assert len(three) == 3 and not any(l.split()[-1] in ("THE", "IN", "AT") for l in three[:-1])
 
 
+def test_no_orphaned_last_word_and_names_kept_whole(tmp_path):
+    texts = ["HELD BY IRA HAUPT", "OWNED BY AMERICAN EXPRESS", "LENDING ON ALLIED'S RECEIPTS",
+             "AMERICAN EXPRESS HAD A BILL", "ONE MEMBER FIRM, IRA HAUPT", "SUBSIDIARIES HAD ISSUED SOME",
+             "ALLIED CRUDE, AN OIL REFINER", "MORE THAN THE TANKS HELD", "LEFT WITH THE HOLE"]
+    got = dict(zip(texts, _split(texts, 2, tmp_path)))
+    # was "HELD BY IRA / HAUPT", "OWNED BY AMERICAN / EXPRESS", "LENDING ON ALLIED'S / RECEIPTS": a lone last word
+    # under three, and a name cut in two
+    assert got["HELD BY IRA HAUPT"][-1].endswith("IRA HAUPT")
+    assert got["OWNED BY AMERICAN EXPRESS"][-1].endswith("AMERICAN EXPRESS")
+    assert got["LENDING ON ALLIED'S RECEIPTS"] == ["LENDING", "ON ALLIED'S RECEIPTS"]
+    assert got["AMERICAN EXPRESS HAD A BILL"] == ["AMERICAN EXPRESS", "HAD A BILL"]   # never ".. HAD / A BILL"
+    assert got["ONE MEMBER FIRM, IRA HAUPT"] == ["ONE MEMBER FIRM,", "IRA HAUPT"]     # the comma closes the phrase
+    for t, ls in got.items():
+        assert not (len(ls[-1].split()) == 1 and len(ls[0].split()) >= 3), (t, ls)
+        assert ls[0].split()[-1].lower() not in {"a", "an", "the", "of", "in", "on", "to", "at", "with", "than"}, (t, ls)
+
+
 def _src(rel: str) -> str:
     return (KIT / rel).read_text()
 

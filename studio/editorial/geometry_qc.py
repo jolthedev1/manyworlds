@@ -18,6 +18,10 @@ Checks (one Finding per beat x check x text; `data["send_back_to"]` names the ow
   plate between (the "$USPENDED" line);
 - `text_overlap` (major): another text (a different string) painted over or under the glyphs;
 - `text_overhang` (major): the word sits on a plate (a stamp, a pill, a card) but some glyphs hang off it;
+- `text_caption` (major, on EVERY sampled frame, entrances included): a large graphic text (a figure, a title: >=
+  CAPTION_BIG_PX) whose inked rows meet a live caption's pill, or that the caption is painted over. Was: the
+  Spotlight's "$40M" rose from 120px low through its first frames with the caption pill over the "4" and "0"
+  (salad_back u061 +1..+8), and only settled frames were judged;
 - `text_truncated` (major) / `text_overflow` (minor): ellipsized text whose full string is in the beat's props, a
   short title or label ending in an ellipsis ("Floor of the New York Stock…"), or an HTML box whose text overflows
   its hidden-overflow box.
@@ -40,8 +44,12 @@ SAFE_X, SAFE_Y = 36, 20      # px at 1080p: brand chrome sits at 40+ px; nothing
 VEIL_AREA = 0.25             # an occluder this big (share of frame) is a veil, a vignette or a backdrop, not a mark
 PLATE_AREA = 0.25            # a plate is smaller than this; a card filling the frame is the ground
 MIN_OPACITY = 0.3            # text fading in or out is not judged
-OWNER = {"text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
+OWNER = {"text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots"}
+CAPTION_BIG_PX = 60          # graphic text this large (1080p) is a figure or a title: a caption may never sit on it
+CAPTION_PAD = (12, 8)        # the caption pill's padding around its words (px at 1080p): the pill is the occluder
+ENTRANCE = (1, 6)            # frames after the cut sampled for every graphic beat: the entrance, where a figure
+                             # rising or sliding in can pass under the caption band before it settles
 # components whose state changes after the settled frame (builds, camera moves): sampled twice
 BUSY = {"spine_diagram", "macro_insert", "route_map", "comparison", "scale_chart", "unit_grid", "doc_quote",
         "money_pipe", "timeline", "bar_chart", "line_chart", "map_pins", "portrait_roster", "name_wall", "running_ledger"}
@@ -50,11 +58,15 @@ BUSY = {"spine_diagram", "macro_insert", "route_map", "comparison", "scale_chart
 # ----------------------------------------------------------------------------------------------- sampling
 
 def sample_frames(plan: dict, *, early: float = 0.4) -> dict[int, str]:
-    """{frame: beat id}: every graphic beat's settled frame (layout_qc.settled_frame); busy components also at
-    `early` of the beat, when a build or a camera move is half done."""
+    """{frame: beat id}: every graphic beat's settled frame (layout_qc.settled_frame) and its ENTRANCE frames (cut +1
+    and +6: an entrance that rises through the caption band is over before the settled frame); busy components also
+    at `early` of the beat, when a build or a camera move is half done."""
     from .layout_qc import probe_beats, settled_frame
     out: dict[int, str] = {}
     for b in probe_beats(plan):
+        for e in ENTRANCE:
+            if e < b["duration_frames"]:
+                out.setdefault(b["start_frame"] + e, b["id"])
         out[settled_frame(b, plan["fps"])] = b["id"]
         comp = (b.get("graphic") or {}).get("component")
         if comp in BUSY and b["duration_frames"] >= 30:
@@ -142,6 +154,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
         out.append(Finding(check, t, f'{where}: "{text[:40]}" {detail}', fix, sev, bid,
                            {"text": text[:80], "frame": frame, "send_back_to": OWNER[check], **data}))
 
+    out += caption_findings(beat, geo, frame, fps=fps, height=height)
     for x in geo.get("texts") or []:
         if x.get("opacity", 1) < MIN_OPACITY:
             continue
@@ -223,6 +236,42 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
             elif o["kind"] == "text" and _norm(o.get("text") or "") != _norm(text) and b.get("strong"):
                 add("text_overlap", "major", text, f'is drawn over "{(o.get("text") or "")[:30]}" ({b["chars"][:12]})',
                     "move the labels apart (or drop one): two texts must never overlap", by=o["name"], glyphs=b["chars"])
+    return out
+
+
+def caption_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int = 1080) -> list[Finding]:
+    """`text_caption`: large graphic text whose inked rows meet a live caption pill (or that a caption is painted
+    over), judged as major on any frame, settled or not: a figure under the caption is unreadable on screen for as
+    long as it lasts, entrance or not."""
+    k = 1080 / float(height or 1080)
+    texts = geo.get("texts") or []
+    occ = geo.get("occluders") or []
+    caps = [x for x in texts if x["role"] == "caption" and x.get("opacity", 1) >= MIN_OPACITY]
+    if not caps:
+        return []
+    px_, py_ = CAPTION_PAD[0] / k, CAPTION_PAD[1] / k
+    pills = [(c["box"][0] - px_, c["box"][1] - py_, c["box"][2] + px_, c["box"][3] + py_) for c in caps]
+    over = {}
+    for h in geo.get("hits") or []:
+        if occ[h["by"]].get("role") == "caption":
+            over.setdefault(h["text"], set()).update(h.get("chars") or "")
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    out = []
+    for x in texts:
+        if x["role"] == "caption" or x.get("opacity", 1) < MIN_OPACITY or x.get("px", 0) * k < CAPTION_BIG_PX:
+            continue
+        ink = x.get("ink") or x["box"]
+        meet = [p for p in pills if ink[0] < p[2] and ink[2] > p[0] and ink[1] < p[3] and ink[3] > p[1]]
+        if not meet and x["id"] not in over:
+            continue
+        depth = max([ink[3] - p[1] for p in meet] or [0.0]) * k
+        out.append(Finding("text_caption", round(frame / fps, 2),
+                           f'{beat["id"]} ({comp}): "{x["text"][:40]}" ({x["px"] * k:.0f}px) runs under the caption '
+                           f"(its ink {depth:.0f}px into the caption pill at frame +{frame - beat['start_frame']})",
+                           "keep the figure above the caption band on every frame: an entrance may slide, scale or "
+                           "fade, never rise through the captions", "major", beat["id"],
+                           {"text": x["text"][:80], "frame": frame, "send_back_to": OWNER["text_caption"],
+                            "depth_px": round(depth, 1), "ink": ink}))
     return out
 
 

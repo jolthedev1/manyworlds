@@ -352,9 +352,12 @@ export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
 /** Type as image: the number so big it runs off the frame. Takes hero_number props. */
 export const SPOT_BLEED_MAX = 900;
 /** 1080p y of the figure's baseline: the top of the caption band, so captions never cross the digits. */
-export const SPOT_BLEED_BASELINE = 860;
+export const SPOT_BLEED_BASELINE = 846;  // was 860: the "$" descender ended 4px over the caption pill
 /** 1080p px between the figure and the frame edge it hugs: it fills the width, but no glyph is cut. */
 export const SPOT_BLEED_MARGIN = 60;
+/** The bleed figure's entrance scale for spring progress k: from 0.9 to 1, never past 1 (an overshoot would push
+ *  the figure past its gutter). Exported for the test. */
+export const spotBleedScale = (k: number): number => 0.9 + 0.1 * Math.min(1, Math.max(0, k));
 export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -379,7 +382,10 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
       <div style={{position: 'absolute', [right ? 'right' : 'left']: SPOT_BLEED_MARGIN * u, top: (SPOT_BLEED_BASELINE - 0.98 * size) * u, whiteSpace: 'nowrap', fontFamily: st.display,
         fontSize: size * u, lineHeight: 1.2, color: p.ink, letterSpacing: '-0.03em',
         textShadow: `${0.018 * size * u}px ${0.018 * size * u}px 0 ${shadow}`,
-        transform: `translate(${drift * u}px, ${(1 - k) * 120 * u}px)`, opacity: 0.45 + 0.55 * Math.min(1, Math.max(0, k))}}>{text}</div>
+        // the entrance grows from its baseline corner: it never rises from below (was: 120px low on the cut, the
+        // caption pill over the "4" and "0" of $40M until the spring settled, u061)
+        transformOrigin: `${right ? '100%' : '0%'} ${0.98 * size * u}px`,  // its baseline: every glyph moves toward it
+        transform: `translateX(${drift * u}px) scale(${spotBleedScale(k)})`, opacity: 0.45 + 0.55 * Math.min(1, Math.max(0, k))}}>{text}</div>
       <div style={{position: 'absolute', [right ? 'left' : 'right']: 96 * u, top: 96 * u, maxWidth: 1300 * u, textAlign: right ? 'left' : 'right', opacity: ramp(frame, land, 12)}}>
         {props.pill ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 22 * u, letterSpacing: '0.28em', textTransform: 'uppercase', color: p.ink, marginBottom: 14 * u}}>{str(props.pill)}</div> : null}
         {props.sub ? <div style={{fontFamily: st.serif, fontStyle: 'italic', fontSize: 46 * u, lineHeight: 1.15, color: p.ink, whiteSpace: 'nowrap'}}>{str(props.sub)}</div> : null}

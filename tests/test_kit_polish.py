@@ -157,3 +157,38 @@ def test_maps_and_scale_charts_are_on_the_cut_frame():
     n = _src("stage/NumberMoves.tsx")
     assert float(re.search(r"SCALE_CUT_FLOOR = ([0-9.]+)", n).group(1)) >= 0.4
     assert "opacity={SCALE_CUT_FLOOR + (1 - SCALE_CUT_FLOOR)" in n
+
+
+@needs_node
+def test_bleed_entrance_never_drops_below_its_settled_line(tmp_path):
+    r = _run(tmp_path, "worlds/compositions.tsx", "[-0.5, 0, 0.3, 0.9, 1, 1.15, 1.4].map((k) => M.spotBleedScale(k))")
+    assert all(0.85 <= x <= 1 for x in r) and r[-1] == 1      # a spring overshoot never scales past 1
+    body = _src("worlds/compositions.tsx")
+    body = body[body.index("export const SpotBleed"):body.index("export const SpotSplit")]
+    # the entrance scales about the baseline corner; it never translates down (the old 120px rise through captions)
+    assert "(1 - k) * 120" not in body and "${0.98 * size * u}px`" in body and "scale(${spotBleedScale(k)})" in body
+
+
+@needs_node
+def test_world_pan_is_short_and_front_loaded(tmp_path):
+    plan = ("{width: 1920, height: 1080, fps: 30, sequences: [{id: 's', beats: ['a', 'b'], pan_frames: 22}], beats: ["
+            "{id: 'a', kind: 'graphic', start_frame: 0, duration_frames: 108, graphic: {component: 'photo_prop'}},"
+            "{id: 'b', kind: 'graphic', start_frame: 108, duration_frames: 149, graphic: {component: 'photo_prop'}}]}")
+    r = _run(tmp_path, "../motion/world.ts",
+             f"(() => {{ const p = {plan}; const w = M.resolveWorlds(p, p.beats).get('b').group;"
+             "return {pan: w.pan[1], e2: M.PAN_EASE(2 / 14), e4: M.PAN_EASE(4 / 14),"
+             " x: [0, 1, 2, 3, 4, 8].map((f) => M.camAt(w, 108 + f).x)}; })()")
+    assert r["pan"] <= 16                        # a plan's 22-frame pan is shortened
+    assert r["e2"] >= 0.4 and r["e4"] >= 0.7     # was 0.01 and 0.04: the old print held into the next line
+    # by the cut's third frame the camera is over a third of the way to the new scene (was 1%)
+    assert r["x"][2] - r["x"][0] >= 0.35 * 1920
+    assert all(b >= a for a, b in zip(r["x"], r["x"][1:]))
+
+
+@needs_node
+def test_a_card_that_names_its_chapter_shows_it_once(tmp_path):
+    r = _run(tmp_path, "stage/Chrome.tsx",
+             "[[{kicker: 'Q2'}, 'Q2'], [{pill: 'q 5'}, 'Q5'], [{kicker: 'The Fund'}, 'Q2'], [{}, 'Q2'], [{pill: 'Q2'}, '']]"
+             ".map(([p, l]) => M.cardNamesChapter(p, l))")
+    assert r == [True, True, False, False, False]
+    assert "!namesChapter" in _src("stage/Chrome.tsx")   # the chrome tag stands down (salad_back u015, u106, u132)

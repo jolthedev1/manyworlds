@@ -187,17 +187,61 @@ def test_geometry_findings_maps_frames_to_beats_and_dedupes():
     assert any(x.check == "geometry_probe" for x in f)
 
 
-def test_sample_frames_busy_components_twice():
+def test_sample_frames_entrances_and_busy_components_twice():
     plan = {"fps": 30, "beats": [beat("u001", "spine_diagram", 0, 200), beat("u002", "hero_number", 200, 100),
                                  {"id": "u003", "kind": "image", "start_frame": 300, "duration_frames": 90}]}
     fr = sample_frames(plan)
     assert sorted(set(fr.values())) == ["u001", "u002"]
-    assert list(fr.values()).count("u001") == 2 and list(fr.values()).count("u002") == 1
-    assert all(0 <= f < 300 for f in fr)
+    # every graphic beat: its entrance (cut +1, +6) and its settled frame; a busy one also mid-build
+    assert list(fr.values()).count("u001") == 4 and list(fr.values()).count("u002") == 3
+    assert {1, 6, 201, 206} <= set(fr) and all(0 <= f < 300 for f in fr)
+
+
+# ---- a caption on a figure, on any frame (salad_back u061: "$40M" rose through the caption on its entrance)
+
+CAP_OCC = {"el": 2, "name": "span", "kind": "box", "role": "caption", "box": [690, 890, 1230, 985], "area": 0.02}
+
+
+def _cap_geo(ink, hits=()):
+    big = text(0, "$40M", [60, 427, 1748, 1078], px=598, ink=ink, opacity=0.45)
+    cap = text(1, "valued at about forty", [705, 906, 1215, 975], role="caption", px=52)
+    return {"texts": [big, cap], "occluders": [CANVAS, CAP_OCC], "hits": list(hits), "backs": []}
+
+
+def test_figure_rising_through_the_caption_is_major_on_an_entrance_frame():
+    # u061 +1 on the old entrance: em box to 1078, ink to 999; the caption pill from ~898
+    f = frame_findings(beat("u061", "hero_number", 0, 142), _cap_geo([60, 495, 1748, 999]), 1, fps=30, settled=False)
+    tc = [x for x in f if x.check == "text_caption"]
+    assert len(tc) == 1 and tc[0].severity == "major" and tc[0].data["depth_px"] > 90
+    assert tc[0].data["send_back_to"] == "shots" and "+1" in tc[0].detail
+
+
+def test_caption_under_the_figure_feet_is_clean_by_its_ink():
+    # the fixed entrance: the em box still reaches 1078 but the ink ends at 863, above the pill
+    f = frame_findings(beat("u061", "hero_number", 0, 142), _cap_geo([60, 300, 1748, 863]), 1, fps=30, settled=False)
+    assert [x for x in f if x.check == "text_caption"] == []
+
+
+def test_caption_painted_over_a_figure_is_flagged_without_an_ink_box():
+    geo = _cap_geo(None, hits=[{"text": 0, "by": 1, "glyphs": 1, "chars": "0", "first": 2, "idx": [2]}])
+    geo["texts"][0].pop("ink")
+    geo["texts"][0]["box"] = [60, 300, 1748, 880]   # box clear of the pill, but the caption is painted on a glyph
+    f = frame_findings(beat("u061", "hero_number", 0, 142), geo, 1, fps=30, settled=False)
+    assert [x.check for x in f if x.check == "text_caption"] == ["text_caption"]
+
+
+def test_small_text_and_faded_figures_are_left_to_layout_qc():
+    geo = _cap_geo([60, 495, 1748, 999])
+    geo["texts"][0]["px"] = 50
+    assert [x for x in frame_findings(beat(), geo, 1, fps=30) if x.check == "text_caption"] == []
+    geo = _cap_geo([60, 495, 1748, 999])
+    geo["texts"][0]["opacity"] = 0.2
+    assert [x for x in frame_findings(beat(), geo, 1, fps=30) if x.check == "text_caption"] == []
 
 
 def test_renderer_side_is_wired():
     js = (ROOT / "renderer" / "geometry_qc.mjs").read_text()
     assert "export function pageGeometry" in js and "elementsFromPoint" in js and "export function hookGeometry" in js
+    assert "actualBoundingBoxDescent" in js and "ink: ink ?" in js   # the ink box the caption check reads
     for f in ("layout.mjs", "stills.mjs"):
         assert "--geometry" in (ROOT / "renderer" / f).read_text()

@@ -179,6 +179,33 @@ export function pageGeometry(W, H) {
     }
     return occIds.get(key);
   };
+  // The glyph boxes are em boxes (ascent + descent of the font), far taller than the ink of a display figure: a
+  // 600px "$40M" box runs ~110px below its baseline. inkBox narrows the text's box to its inked rows from the
+  // font's own metrics (canvas measureText), scaled by the em box the browser drew, so a caption under the
+  // figure's feet is told apart from one over its digits.
+  const inkCtx = document.createElement('canvas').getContext('2d');
+  const inkBox = (o, glyphs, box) => {
+    try {
+      const cs = o.cs;
+      inkCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const m = inkCtx.measureText(glyphs.map((g) => g[4]).join(''));
+      const fa = m.fontBoundingBoxAscent;
+      const fd = m.fontBoundingBoxDescent;
+      if (!(fa > 0) || !(m.actualBoundingBoxAscent >= 0)) return undefined;
+      // per line: glyphs share a top within 2px; ink rows are measured from each line's baseline
+      let top = Infinity;
+      let bottom = -Infinity;
+      for (const g of glyphs) {
+        const k = (g[3] - g[1]) / (fa + fd);
+        const base = g[1] + fa * k;
+        top = Math.min(top, base - m.actualBoundingBoxAscent * k);
+        bottom = Math.max(bottom, base + m.actualBoundingBoxDescent * k);
+      }
+      return [box[0], Math.max(box[1], top), box[2], Math.min(box[3], bottom)];
+    } catch (e) {
+      return undefined;
+    }
+  };
   const XS = [0.25, 0.45, 0.65];
   const YS = [0.36, 0.56, 0.74];
 
@@ -224,6 +251,7 @@ export function pageGeometry(W, H) {
     if (!glyphs.length) return;
     const box = [Math.min(...glyphs.map((g) => g[0])), Math.min(...glyphs.map((g) => g[1])),
       Math.max(...glyphs.map((g) => g[2])), Math.max(...glyphs.map((g) => g[3]))];
+    const ink = inkBox(o, glyphs, box);
     if (box[2] < 0 || box[3] < 0 || box[0] > W || box[1] > H) return; // wholly off the frame: not on screen at all
     const own = o.svg ? el : el;
     const id = texts.length;
@@ -284,7 +312,7 @@ export function pageGeometry(W, H) {
     }
     texts.push({id, text: o.text.slice(0, 160), role: roleOf(el), name: nameOf(el), svg: o.svg,
       px: r1(parseFloat(o.cs.fontSize) * scaleOf(el)), opacity: Math.round(o.op * 100) / 100,
-      box: box.map(r1), n: glyphs.length, g: glyphs.map((q) => q[4]).join(''),
+      box: box.map(r1), ink: ink ? ink.map(r1) : undefined, n: glyphs.length, g: glyphs.map((q) => q[4]).join(''),
       offframe: offframe.length ? chars(offframe) : undefined,
       offframe_n: offframe.length || undefined,
       clipped: clipped.length ? chars(clipped) : undefined,
