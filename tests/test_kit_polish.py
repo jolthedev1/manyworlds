@@ -192,3 +192,14 @@ def test_a_card_that_names_its_chapter_shows_it_once(tmp_path):
              ".map(([p, l]) => M.cardNamesChapter(p, l))")
     assert r == [True, True, False, False, False]
     assert "!namesChapter" in _src("stage/Chrome.tsx")   # the chrome tag stands down (salad_back u015, u106, u132)
+
+
+@needs_node
+def test_a_firm_name_is_never_split_around_its_ampersand(tmp_path):
+    # salad timeline: a balanced wrap set "Ira Haupt & / Co."
+    g, one, glued = _run(tmp_path, "common.tsx",
+                         "[M.glueName('Ira Haupt & Co. suspended'), M.estLines('Ira Haupt & Co.', 40, 2000), "
+                         "M.estLines(M.glueName('Ira Haupt & Co. and Williston & Beane'), 40, 330)]")
+    assert g == "Ira Haupt\u00a0&\u00a0Co. suspended"
+    assert one == 1 and glued >= 2
+    assert "{glueName(e.label)}" in _src("Timeline.tsx") and "linesOf(glueName(e.label)" in _src("Timeline.tsx")

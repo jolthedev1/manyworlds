@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
-import {Backdrop, alpha, easeInOut, easeOut, estLines, estWidth, progress, str} from './common';
+import {Backdrop, alpha, easeInOut, easeOut, estLines, estWidth, glueName, progress, str} from './common';
 import {ChartHeader, headerBottom} from './Header';
 import {revealFrames, useSync} from './sync';
 import {useTheme} from './theme';
@@ -41,7 +41,7 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
   const detailSize = alternate ? 34 : 36;
   const stem = alternate ? 44 : n <= 3 ? 84 : 64;
   const linesOf = (t: string, sz: number) => estLines(t, sz, labelW, 'sans');
-  const lblH = Math.max(0, ...events.map((e) => linesOf(e.label, labelSize) * labelSize * 1.25 +
+  const lblH = Math.max(0, ...events.map((e) => linesOf(glueName(e.label), labelSize) * labelSize * 1.25 +
     (e.detail ? 8 + linesOf(e.detail, detailSize) * detailSize * 1.3 : 0)));
   const dateH = dateSize * 1.1;
   const top = hasHeader ? headerBottom(props) + 40 : 80;
@@ -193,7 +193,7 @@ export const Timeline: React.FC<{props: TimelineProps; duration: number}> = ({pr
                 textWrap: 'balance',
               }}
             >
-              {e.label}
+              {glueName(e.label)}
             </div>
           );
           const detailEl = e.detail ? (

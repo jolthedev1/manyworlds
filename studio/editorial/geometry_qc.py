@@ -136,6 +136,17 @@ def _cut_label(text: str) -> bool:
     return len(t.rstrip(".…").split()) <= 6
 
 
+def _quote_run(beat: dict, comp: str, text: str) -> bool:
+    """A run of a doc quote's own passage: DocQuote sets the highlight and the words after it as separate runs, so a
+    short tail ending in the quote's authored '…' is the document's elision, not a label cut off (e2e golden:
+    'was 3.69 cents…')."""
+    if comp != "doc_quote":
+        return False
+    body = ((beat.get("graphic") or {}).get("props") or {}).get("text")
+    run = _norm(text.strip().rstrip(".…"))
+    return isinstance(body, str) and bool(run) and run in _norm(body)
+
+
 def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 1920, height: int = 1080,
                    settled: bool = True) -> list[Finding]:
     """Findings for one sampled frame of one beat. `geo` is one frame of the geometry sidecar. An unsettled frame
@@ -189,7 +200,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
         if full and not cap:
             add("text_truncated", "major", text, f'is an ellipsized cut of "{full[:60]}"',
                 "show the whole line (fit it, or shorten the source text), never a cut-off sentence", full=full[:200])
-        elif not cap and _cut_label(text):
+        elif not cap and _cut_label(text) and not _quote_run(beat, comp, text):
             add("text_truncated", "major", text, "is a title or label cut off with an ellipsis",
                 "shorten it to a whole phrase upstream (never 'Floor of the New York Stock…')")
         if cap:

@@ -167,6 +167,16 @@ def test_a_short_label_cut_with_an_ellipsis_is_truncated_a_quote_is_not():
     assert [(x.check, x.data["text"][:5]) for x in f] == [("text_truncated", "Floor")]
 
 
+def test_a_doc_quote_tail_ending_on_its_elision_is_not_a_cut_label():
+    # e2e golden: DocQuote sets the highlight and its short tail as separate runs; the tail ends on the quote's '…'
+    props = {"text": "The company said the oil was 3.69 cents\u2026", "source": "The Wall Street Journal"}
+    geo = {"texts": [text(0, "was 3.69 cents\u2026", [400, 500, 800, 560], svg=False),
+                     text(1, "Floor of the New York Stock\u2026", [63, 700, 610, 760], svg=False)],
+           "occluders": [], "hits": [], "backs": []}
+    f = run(geo, beat(comp="doc_quote", props=props))
+    assert [(x.check, x.data["text"][:5]) for x in f] == [("text_truncated", "Floor")]
+
+
 def test_faded_text_is_not_judged():
     geo = {"texts": [text(0, "ALLIED", [-90, 537, 100, 597], offframe="ALL", offframe_n=3, opacity=0.1)],
            "occluders": [], "hits": [], "backs": []}

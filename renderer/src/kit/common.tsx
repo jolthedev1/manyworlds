@@ -92,7 +92,7 @@ export const estWidth = (text: string, size: number, kind: 'serif' | 'sans' = 's
   for (const ch of text) {
     if (/[0-9]/.test(ch)) w += serif ? 0.6 : 0.66;
     else if (ch === '.' || ch === ',' || ch === "'" || ch === ':') w += 0.27;
-    else if (ch === ' ') w += 0.22;
+    else if (ch === ' ' || ch === '\u00a0') w += 0.22;
     else if (ch === '%') w += serif ? 0.8 : 0.93;
     else if (ch === '$' || ch === '~' || ch === '€' || ch === '£') w += 0.62;
     else if (ch === '-' || ch === '−' || ch === '(' || ch === ')') w += 0.4;
@@ -105,8 +105,13 @@ export const estWidth = (text: string, size: number, kind: 'serif' | 'sans' = 's
 };
 
 /** v2.4: words greedily wrapped to `maxW` at `size`: the number of lines a label will take. */
+/** A short name set as one unit: no break around '&' or before 'Co.'/'Inc.' (a balanced wrap split "Ira Haupt &
+ * / Co." on a timeline). The no-break spaces it puts in are kept whole by estLines, which splits on plain spaces. */
+export const glueName = (text: string): string =>
+  text.replace(/\s+&\s+/g, '\u00a0&\u00a0').replace(/\s+(Co\.|Inc\.|Corp\.|Ltd\.|Jr\.|Sr\.|Bros\.)/g, '\u00a0$1');
+
 export const estLines = (text: string, size: number, maxW: number, kind: 'serif' | 'sans' = 'sans'): number => {
-  const words = text.split(/\s+/).filter(Boolean);
+  const words = text.split(/[ \t\n\r]+/).filter(Boolean);
   if (!words.length) return 0;
   let lines = 1;
   let cur = 0;
