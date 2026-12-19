@@ -12,7 +12,8 @@ The fit, for a set of target elements:
   1. the targets' union box plus a margin must sit inside the screen's safe area (captions and chrome kept clear);
   2. every other visible element must be either wholly in the clear frame (above the caption band, off the chrome)
      or wholly out of frame - never cut, never under the caption or the chrome (`clash`);
-  3. among the frames that satisfy (1) and (2), the tightest zoom wins (ties: the most centred).
+  3. among the frames that satisfy (1) and (2), the tightest zoom wins, and at that zoom the best balanced frame
+     (`imbalance`: the on-screen nodes' centre on the picture's; the smaller shift breaks ties).
 The camera model is MoneyPipe's own: screen = (p - c) * z + (960, 470), with the same clamp that keeps the frame on
 the drawing.
 """
@@ -173,9 +174,11 @@ def union(ids) -> Box:
 
 
 @lru_cache(maxsize=512)
-def fit(targets: tuple[str, ...], on_screen: tuple[str, ...], zmax: float = ZOOM[1], wide: bool = False
-        ) -> tuple[float, float, float]:
-    """The tightest camera that holds `targets` in the safe area and cuts no element of `on_screen`."""
+def fit(targets: tuple[str, ...], on_screen: tuple[str, ...], zmax: float = ZOOM[1], wide: bool = False,
+        accent: str | None = None) -> tuple[float, float, float]:
+    """The best balanced of the tightest cameras that hold `targets` in the safe area and cut no element of
+    `on_screen`; of those, one that keeps `accent` title-safe after the beat push if any does (balance never frames
+    the accent out)."""
     targets = tuple(t for t in targets if t in PIPE_BOXES and t in on_screen) or tuple(on_screen)
     SAFE = SAFE_WIDE if wide else globals()["SAFE"]
     MARGIN = 12.0 if wide else globals()["MARGIN"]
@@ -191,21 +194,54 @@ def fit(targets: tuple[str, ...], on_screen: tuple[str, ...], zmax: float = ZOOM
         # centre the targets in the safe area, then try small shifts that push a cut neighbour wholly out or in
         cx0 = (tb[0] + tb[2]) / 2 - (scx - 960) / z
         cy0 = (tb[1] + tb[3]) / 2 - (scy - 470) / z
-        for k, (dx, dy) in enumerate(_shifts()):
+        # every shift that holds the targets and cuts nothing; the best balanced wins (the shift's size breaks ties).
+        # Was: the first (smallest) shift, so a card punch-in at the drawing's left edge kept the machine piled left
+        # with the right third empty (ep01 u029: right margin 3.7x the left)
+        seen = set()
+        for dx, dy in _shifts():
             cx, cy = _clamp(cx0 + dx / z, cy0 + dy / z, z)
             cam = (round(cx, 1), round(cy, 1), round(z, 3))
+            if cam in seen:
+                continue
+            seen.add(cam)
             if not _inside(to_screen(tb, cam), (SAFE[0] - MARGIN, SAFE[1] - MARGIN, SAFE[2] + MARGIN, SAFE[3] + MARGIN)):
                 continue
             if clash(cam, others):
                 continue
-            best = cam
-            break
+            score = imbalance(cam, others) + BALANCE_SHIFT * (abs(dx) + abs(dy)) / 1920
+            if accent and accent in PIPE_BOXES and not accent_safe(cam, accent):
+                score += 10.0
+            if best is None or score < best[0] - 1e-9:
+                best = (score, cam)
         if best:
-            return best
+            return best[1]
         z = round(z - 0.04, 3)
     # nothing at any zoom keeps every neighbour whole: the whole drawing
     cx, cy = _clamp(960, 470, 1.0)
     return (cx, cy, 1.0)
+
+
+BALANCE_SHIFT = 0.05   # a fit's shift (share of the frame) costs this much balance: the nearest of equally balanced frames
+
+
+def imbalance(cam: tuple[float, float, float], elements: list[str]) -> float:
+    """How far the drawn nodes on screen lean: the offset of their area-weighted centre (clipped to the frame above
+    the caption band) from the picture's centre, as a share of the frame across, plus half of it down. Connectors that
+    may run off (CROP_OK) and nodes wholly out of frame are not counted. 0 for a centred picture."""
+    tot = sx = sy = 0.0
+    for e in elements:
+        if e in CROP_OK or e not in PIPE_BOXES:
+            continue
+        b = to_screen(PIPE_BOXES[e], cam)
+        b = (max(0.0, b[0]), max(0.0, b[1]), min(1920.0, b[2]), min(CAPTION_TOP, b[3]))
+        a = (b[2] - b[0]) * (b[3] - b[1])
+        if b[2] > b[0] and b[3] > b[1]:
+            tot += a
+            sx += a * (b[0] + b[2]) / 2
+            sy += a * (b[1] + b[3]) / 2
+    if not tot:
+        return 0.0
+    return abs(sx / tot - 960.0) / 1920.0 + 0.5 * abs(sy / tot - CAPTION_TOP / 2) / CAPTION_TOP
 
 
 @lru_cache(maxsize=1)
@@ -252,7 +288,7 @@ def _keep_accent(cam: tuple[float, float, float], acc: str | None, core: tuple[s
     for w in ((wide, False) if wide else (False,)):
         z = ZOOM[1]
         while z >= ZOOM[0] - 1e-9:
-            c = fit(targets, vis, zmax=round(z, 3), wide=w)
+            c = fit(targets, vis, zmax=round(z, 3), wide=w, accent=acc)
             if accent_safe(c, acc) and not clash(c, others):
                 return c
             z = min(round(z - 0.02, 3), c[2] - 0.02) if c[2] < z else round(z - 0.02, 3)
@@ -282,14 +318,14 @@ def pipe_cam(props: dict, *, focus_key: str = "focus") -> tuple[float, float, fl
         # the wide shot: the machine, filled; the small card sidecar may fall wholly out of frame (never cut) unless
         # it is the accent
         core = tuple(e for e in vis if e != "card") if len(vis) > 6 else tuple(vis)
-        return _keep_accent(fit(core, tuple(vis), wide=True), acc, core, tuple(vis), True)
+        return _keep_accent(fit(core, tuple(vis), wide=True, accent=acc), acc, core, tuple(vis), True)
     if name == "machine":
         # the base machine is wider than the safe area with its card: frame the rest, wide, and let the card go whole
         # unless it is the accent
         core = tuple(t for t in FOCUS_ON["machine"] if t in vis and t != "card") or tuple(vis)
-        return _keep_accent(fit(core, tuple(vis), wide=True), acc, core, tuple(vis), True)
+        return _keep_accent(fit(core, tuple(vis), wide=True, accent=acc), acc, core, tuple(vis), True)
     targets = tuple(t for t in FOCUS_ON.get(name, ()) if t in vis) or tuple(vis)
-    return _keep_accent(fit(targets, tuple(vis)), acc, targets, tuple(vis), False)
+    return _keep_accent(fit(targets, tuple(vis), accent=acc), acc, targets, tuple(vis), False)
 
 
 __all__ = ["PIPE_BOXES", "visible", "fit", "cut", "clash", "pipe_cam", "to_screen", "union"]
