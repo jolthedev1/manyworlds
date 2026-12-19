@@ -36,6 +36,10 @@
     "u030": "ticket after the pipe: bleed, join",
     "u032": "unit grid: lopsided",
     "u033": "money pipe after the grid: join pop",
+    "u034": "money pipe: the seal hanging off the edge mid-drift (part_cut)",
+    "u037": "money pipe: FLIGHTS under the chapter tag (under_chrome)",
+    "u040": "money pipe: CHASE 40% off the edge (part_cut)",
+    "u049": "money pipe: the box rising under the caption on its word (under_chrome)",
     "u041": "bar chart: label collisions, balance",
     "u067": "quote: column flush left (lopsided)",
     "u078": "quote: centring",
@@ -44,13 +48,15 @@
    "clip_firsts": [
     "u006",
     "u029",
+    "u037",
     "u040",
+    "u049",
     "u066",
     "u077",
     "u088"
    ],
-   "beats": 13,
-   "frames": 1852
+   "beats": 16,
+   "frames": 2240
   },
   "ep02": {
    "shots": {
@@ -94,6 +100,13 @@
     "salad"
    ],
    "reason": "First freeze: 33 drawn shots from the salad pilot, ep01 and ep02 that each once showed a render defect the QC now catches (round 12)."
+  },
+  {
+   "t": "2026-12-19",
+   "films": [
+    "ep01"
+   ],
+   "reason": "ep01 gains the Money Pipe shots u034, u037, u040, u049 (parts off the edge, labels under the tag and the caption: spine-comp's pipe_parity audit); re-cut from the round-13 census realization of the same shotplan (pipe cams differ by the planner's current fit)"
   }
  ]
 }

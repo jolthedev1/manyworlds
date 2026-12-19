@@ -13,12 +13,12 @@
     "tol": 0
    },
    "frames_probed": {
-    "value": 47.0,
+    "value": 65.0,
     "better": "equal",
     "tol": 0
    },
    "shots": {
-    "value": 9.0,
+    "value": 13.0,
     "better": "equal",
     "tol": 0
    },
@@ -37,7 +37,17 @@
     "better": "lower",
     "tol": 0
    },
+   "check.edge_sliver": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
    "check.geometry_probe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.join_drop": {
     "value": 0.0,
     "better": "lower",
     "tol": 0
@@ -63,6 +73,11 @@
     "tol": 0
    },
    "check.map_scale": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.part_cut": {
     "value": 0.0,
     "better": "lower",
     "tol": 0
@@ -126,16 +141,26 @@
     "value": 0.0,
     "better": "lower",
     "tol": 0
+   },
+   "check.under_chrome": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
    }
   },
   "ep02": {
    "findings": {
-    "value": 1.0,
+    "value": 2.0,
     "better": "lower",
     "tol": 0
    },
    "major": {
     "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.edge_sliver": {
+    "value": 1.0,
     "better": "lower",
     "tol": 0
    },
@@ -174,6 +199,11 @@
     "better": "lower",
     "tol": 0
    },
+   "check.join_drop": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
    "check.join_jump": {
     "value": 0.0,
     "better": "lower",
@@ -195,6 +225,11 @@
     "tol": 0
    },
    "check.map_scale": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.part_cut": {
     "value": 0.0,
     "better": "lower",
     "tol": 0
@@ -250,6 +285,11 @@
     "tol": 0
    },
    "check.text_unsafe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.under_chrome": {
     "value": 0.0,
     "better": "lower",
     "tol": 0
@@ -291,7 +331,17 @@
     "better": "lower",
     "tol": 0
    },
+   "check.edge_sliver": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
    "check.geometry_probe": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.join_drop": {
     "value": 0.0,
     "better": "lower",
     "tol": 0
@@ -317,6 +367,11 @@
     "tol": 0
    },
    "check.map_scale": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
+   "check.part_cut": {
     "value": 0.0,
     "better": "lower",
     "tol": 0
@@ -380,6 +435,11 @@
     "value": 0.0,
     "better": "lower",
     "tol": 0
+   },
+   "check.under_chrome": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
    }
   }
  },
@@ -413,6 +473,16 @@
     "salad"
    ],
    "reason": "caption_crowd added (graphic text <16px over a caption pill, ep01 u032 unit grid label fixed in the kit): 0 on all three films"
+  },
+  {
+   "t": "2026-12-19",
+   "rev": "a184cb7+dirty",
+   "cases": [
+    "ep01",
+    "ep02",
+    "salad"
+   ],
+   "reason": "pipe parity round: ep01 gains the Money Pipe shots u034/u037/u040/u049 (13 shots, 65 frames), all clean after the kit's camera fade; new checks part_cut, under_chrome, join_drop at 0 on all three films; edge_sliver 1 on ep02 (the spine's scale beam scrap at the frame top in the u062 cut-in, routed to spine-comp)"
   }
  ]
 }

@@ -58,6 +58,10 @@ SHOTS: dict[str, dict[str, str]] = {
         "u030": "ticket after the pipe: bleed, join",
         "u032": "unit grid: lopsided",
         "u033": "money pipe after the grid: join pop",
+        "u034": "money pipe: the seal hanging off the edge mid-drift (part_cut)",
+        "u037": "money pipe: FLIGHTS under the chapter tag (under_chrome)",
+        "u040": "money pipe: CHASE 40% off the edge (part_cut)",
+        "u049": "money pipe: the box rising under the caption on its word (under_chrome)",
         "u041": "bar chart: label collisions, balance",
         "u067": "quote: column flush left (lopsided)",
         "u078": "quote: centring",
@@ -245,4 +249,4 @@ def known_checks() -> tuple[str, ...]:
     """Every check the frames can report (geometry_qc's own, cut_qc's sidecar joins and the probe's failures): each
     is pinned, at 0 where nothing finds it today."""
     from ..editorial.geometry_qc import OWNER
-    return tuple(sorted({*OWNER, "join_jump", "join_pop", "geometry_probe"}))
+    return tuple(sorted({*OWNER, "join_jump", "join_pop", "join_drop", "geometry_probe"}))
