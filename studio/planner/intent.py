@@ -586,6 +586,52 @@ def evidence_near(ev: Evidence, u: Unit, by_facts: bool) -> bool:
     return not by_facts
 
 
+_PCT = re.compile(r"(\d+(?:\.\d+)?)\s*(?:%|percent\b)", re.I)
+
+
+def fact_amounts(text: str) -> list[tuple[str, float]]:
+    """('$', amount) and ('%', points) written in a fact's claim ("about $8 million" -> ('$', 8e6))."""
+    return [("$", m) for m in display_money(text)] + [("%", float(m.group(1))) for m in _PCT.finditer(text or "")]
+
+
+def _closes_clause(words, f: Figure) -> bool:
+    last = [k for k, (w, a, b) in enumerate(words) if f.t0 - 1e-3 <= a and b <= f.t1 + 1e-3]
+    if not last:
+        return False
+    k = last[-1]
+    if re.search(r"[,.;:!?\u2014]$", words[k][0]):
+        return True
+    return k + 1 >= len(words) or norm(words[k + 1][0]) in ("and", "but", "or", "so", "then")
+
+
+def lift_bare_figures(figs: list[Figure], fact_texts: list[str], words=None) -> list[Figure]:
+    """A bare number the narration says ("a firm whose capital had been reported at about eight") takes its unit
+    from a fact the line rests on when that fact writes exactly one amount of that value ("about $8 million": $8M).
+    Conservative: the same value at a whole scale (1, thousand, million, billion), one amount only, never a year;
+    otherwise the figure stays bare. The unit is the fact's, never a guess. With `words`, only a number that closes
+    its clause (punctuation after it, or a conjunction) is lifted: "two papers" counts papers, it is no $2 million."""
+    amounts = [a for t in fact_texts for a in fact_amounts(t)]
+    out = []
+    for f in figs:
+        if f.unit or f.year or f.value <= 0 or (words is not None and not _closes_clause(words, f)):
+            out.append(f)
+            continue
+        hits = set()
+        for unit, m in amounts:
+            for sc in ((1.0,) if unit == "%" else (1.0, 1e3, 1e6, 1e9)):
+                if abs(m - f.value * sc) <= 1e-6 * max(1.0, m):
+                    hits.add((unit, m))
+        if len(hits) != 1:
+            out.append(f)
+            continue
+        unit, m = hits.pop()
+        pre, suf, dec, x, disp = _display(m, unit, 1e6 if unit == "$" and m >= 1e6 else 1.0)
+        scale = m / x if x else 1.0
+        out.append(Figure(value=x, unit=unit, scale=scale, prefix=pre, suffix=suf, decimals=dec, display=disp,
+                          spoken=f.spoken, t0=f.t0, t1=f.t1))
+    return out
+
+
 def extract(inp: Inputs, units: list[Unit]) -> None:
     W = inp.words
     names = inp.characters
@@ -603,6 +649,9 @@ def extract(inp: Inputs, units: list[Unit]) -> None:
         it.dates = [e for sid, e in events if u.t0 - 0.05 <= e.t < u.t1]
         disp = " ".join(sent[x].display for x in u.sentences if x in sent)
         it.figures = figures_of(W, u.i0, u.i1, disp)
+        if any(not f.unit for f in it.figures):
+            cited = set(u.facts) | (set(units[u.idx - 1].facts) if u.idx > 0 else set())
+            it.figures = lift_bare_figures(it.figures, [f.claim for f in inp.facts if f.id in cited], W[u.i0:u.i1])
         it.entities = entities_in(u.text if u.display == u.text else u.display, u.t0, names, people)
         said = {norm(w) for w in u.text.split()}
         it.names_list = [n for n in names_list(disp)] if all(norm(n.split()[0]) in said for n in names_list(disp)) else []

@@ -161,6 +161,53 @@ def claim_text(f: Fact, limit: int = 200) -> str:
     return c if c.endswith((".", "!", "?", "”", '"')) else c + "."
 
 
+WORDS_PER_S = 3.0     # what a viewer reads of a card while the narration runs on
+CLAIM_MAX_WORDS = 22
+
+
+def claim_budget(dur_s: float) -> int:
+    """The most claim words a card may carry for a beat this long (about 3 a second, never over 22)."""
+    return min(CLAIM_MAX_WORDS, int(WORDS_PER_S * max(0.0, dur_s)))
+
+
+_AUX = re.compile(r"\b(?:[Ww]as|[Ww]ere|[Ii]s|[Aa]re|[Hh]ad|[Hh]as|[Hh]ave|did|does|took|used|found|held|bought|sold|"
+                  r"lent|made|gave|said|says|became|went|ran|paid|owed|kept|left|met|[a-z]+ed)\b")
+_VERB_HEAD = re.compile(r"^\s*(?:was|were|is|are|had|has|have|did|does|became|went|\w+ed)\b", re.I)
+
+
+def fit_claim(claim: str, stems: set[str], dur_s: float) -> str:
+    """The claim as the card can show it in `dur_s`: whole when it fits the reading budget (claim_budget), else
+    its longest opening clause that fits (cut at a comma, semicolon, colon or dash; never inside a date, never
+    between a subject and its verb, and only a clause with a verb of its own that shares a word with the line),
+    else '' (no case file on this line). Never the middle of the claim: the subject stays on the card."""
+    cap = claim_budget(dur_s)
+    if len(claim.split()) <= cap:
+        return claim
+    best = ""
+    for m in re.finditer(r"\s*[,;:\u2014]\s*", claim):
+        head, rest = claim[:m.start()].strip(), claim[m.end():]
+        if re.match(r"\d{4}\b", rest) or _VERB_HEAD.match(rest) or \
+                re.search(r"^[^.;]*?,\s*(?:was|were|is|are|had|has)\b", rest):
+            continue                     # "November 20, | 1963"; "Anthony DeAngelis, ... New Jersey, | was indicted"
+        n = len(head.split())
+        if not 5 <= n <= cap or not _AUX.search(head):
+            continue
+        if not ({norm(w)[:5] for w in re.findall(r"[A-Za-z][\w'-]+", head)} & stems):
+            continue
+        best = head
+    if not best:
+        return ""
+    if best.count('"') % 2 or best.count("\u201c") != best.count("\u201d"):
+        best = best.replace('"', "").replace("\u201c", "").replace("\u201d", "")
+    return best.rstrip(" ,;:") + "."
+
+
+def claim_kicker(f: Fact, name: str) -> str:
+    """The small label before the claim: it is what the source says, in our words, not a quotation of it."""
+    st = (f.status or "").upper()
+    return "REPORTED" if st == "PRESS" else "THE RECORD SHOWS" if st == "PRIMARY" else ""
+
+
 CASE_GAP_S = 60.0    # variety.yaml world_compose_gap_s: two case files closer than this read as one composition twice
 
 
@@ -212,6 +259,9 @@ def _case_for(inp: Inputs, units: list[Unit], u: Unit) -> list:
         share = len({norm(w)[:5] for w in re.findall(r"[A-Za-z][\w'-]+", claim)} & said)
         if share < 2:          # one shared word ('Exchange') is a coincidence, not the line resting on the claim
             continue
+        claim = fit_claim(claim, said, u.end - u.start)
+        if not claim:
+            continue           # too long to read in this beat, and no clause of it the line says
         k = order.index(name)
         lo = max(0, min(k - 2, len(order) - 5))
         files = order[lo:lo + 5]      # the drawer in first-cited order, a window of five around this source
@@ -221,6 +271,9 @@ def _case_for(inp: Inputs, units: list[Unit], u: Unit) -> list:
         tag = standing(f, name)
         if tag:
             props["standing"] = tag
+        kick = claim_kicker(f, name)
+        if kick:
+            props["kicker"] = kick
         out.append(Cand("", "", "graphic", "case_file", props, f"case:{f.id}", [], 0.30 + 0.04 * min(4, share),
                         f"rests on {f.id} ({name}): the source pulled from the film's file drawer "
                         f"({len(files)} sources so far), the verified fact on its card", texts=[claim]))
@@ -228,4 +281,4 @@ def _case_for(inp: Inputs, units: list[Unit], u: Unit) -> list:
     return out[:1]
 
 
-__all__ = ["case_file_candidates", "claim_text", "record_source", "source_name", "tab_name"]
+__all__ = ["case_file_candidates", "claim_budget", "claim_kicker", "claim_text", "fit_claim", "record_source", "source_name", "tab_name"]

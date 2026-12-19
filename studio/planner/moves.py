@@ -435,6 +435,45 @@ def spoils_figure(inp: Inputs, u: Unit, text: str) -> bool:
     return any(not any(number_matches(sp, [c]) for sp in said) for c in shown)
 
 
+_AMOUNT_LEAD = re.compile(r"\s+(?:was|were|is|are|came to|totall?ed|stood at|reached|of|at|as|to)\s+"
+                          r"(?:about|some|approximately|roughly|nearly|almost|around|more than|over|only)?\s*$", re.I)
+
+
+def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int = 3) -> str:
+    """What a figure is, in the words of a fact the line (or the line before) rests on that writes that amount:
+    'The court described Haupt's capital deficiency at the time as about $20 million' -> "Haupt's capital
+    deficiency"; 'Haupt's capital in early November 1963 was about $8 million' -> "Haupt's capital". '' if none."""
+    from .intent import fact_amounts
+    cited = set(u.facts) | (set(units[u.idx - 1].facts) if u.idx > 0 else set())
+    for fact in inp.facts:
+        if fact.id not in cited:
+            continue
+        for m in re.finditer(r"\$\s?[\d,.]+\s*(?:billion|million|thousand|[BMK]\b)?|\d+(?:\.\d+)?\s*(?:%|percent\b)",
+                             fact.claim):
+            amt = fact_amounts(m.group(0))
+            if len(amt) != 1 or amt[0][0] != f.unit or abs(amt[0][1] - f.magnitude) > 1e-6 * max(1.0, f.magnitude):
+                continue
+            head = fact.claim[:m.start()]
+            lead = _AMOUNT_LEAD.search(head)
+            if not lead:
+                continue
+            x = head[:lead.start()]
+            x = re.split(r"\s+(?:in|at|on|during|by|from|for)\s+", x)[0]     # "Haupt's capital in early November"
+            ws = [w for w in x.split() if w][-n:]
+            while ws and norm(ws[0]) in _TAIL_LEAN | {"described", "said", "reported", "found"}:
+                ws.pop(0)
+            if len(ws) >= 2:
+                return " ".join(ws).strip(" ,;:.")
+    return ""
+
+
+def ends_on_figure(inp: Inputs, u: Unit, f: Figure, tail_words: int = 3, hold_s: float = 1.0) -> bool:
+    """Whether the line ends on this figure: at most `tail_words` words after it, and the shot holds at least
+    `hold_s` past the word (time for the number to land and be read)."""
+    after = [w for w, a, _ in inp.words[u.i0:u.i1] if a > f.t1 - 1e-3]
+    return len(after) <= tail_words and u.end - f.t1 >= hold_s
+
+
 def cited_highlight(quote: str, stems: set[str], limit: int = 70) -> str:
     """The clause of a source passage that shares the most words with the line citing it (a whole clause, cut at
     punctuation, at most `limit` characters as a whole phrase)."""
@@ -600,11 +639,20 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     if figs:
         f = figs[0]
         lead = f.t0 - u.start
-        if lead <= 1.2:
+        # a line that ENDS on its figure ("... about twenty million dollars short, carrying", salad_back u145): the
+        # figure is the line's point even when it comes late. The card rolls (blurred wheels, no digit readable)
+        # until the word and locks on it, so nothing on screen says the number before the narration does.
+        late = lead > 1.2 and ends_on_figure(inp, u, f)
+        if lead <= 1.2 or late:
             biggest = chapter_max.get((u.chapter, f.unit), 0) <= f.magnitude + 1e-9
             tone = "accent" if biggest and f.unit in ("$",) else "ink"
-            label = fig_label(u, f)
-            fact = next((x for x in inp.facts if x.id in u.facts), None)
+            label = (fact_figure_label(inp, units, u, f, 4) or fig_label(u, f)) if late else fig_label(u, f)
+            # the source line names the fact that writes this amount when one does (u145's $20M is F47's, the
+            # court's, not F39's, the first fact the line cites), else the line's first fact
+            from .intent import fact_amounts
+            mine = [x for x in inp.facts if x.id in u.facts]
+            fact = next((x for x in mine if any(a[0] == f.unit and abs(a[1] - f.magnitude) <= 1e-6 * max(1.0, f.magnitude)
+                                                for a in fact_amounts(x.claim))), mine[0] if mine else None)
             props = {"value": f.value, "prefix": f.prefix or None, "suffix": f.suffix or None, "decimals": f.decimals,
                      "count": "roll", "tone": tone, "sub": _clip(label, 58),
                      # the figure's own pill label only: the chapter name is on the chapter chip already, and over a
@@ -616,9 +664,10 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                 props["source"] = _clip(ev_src.label, 60)
             props = {k: v for k, v in props.items() if v not in (None, "")}
             out.append(Cand("", "", "graphic", "hero_number", props, None, [("land", None, f.t0)],
-                            0.78 if tone == "accent" else 0.66,
+                            (0.78 if tone == "accent" else 0.66) - (0.1 if late else 0.0),
                             f"speaks {f.display} {lead:.1f}s into the unit" + (" (the chapter's biggest figure: accent field)"
-                                                                               if tone == "accent" else ""),
+                                                                               if tone == "accent" else "")
+                            + (" and ends on it: the wheels roll until the word" if late else ""),
                             texts=[], figure=f))
         # comparison: this figure against a comparable one said in the previous 12 s of the same paragraph
         prev = [(v, g) for v in units[max(0, u.idx - 3):u.idx] if v.para == u.para for g in v.intent.figures
@@ -627,10 +676,12 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             v, g = prev[-1]
             ratio = g.magnitude / max(1e-9, f.magnitude)
             if 0.15 <= ratio <= 6.5:
-                left = {"label": _clip(v.intent.labels.get(g.key()) or fig_label(v, g, 3), 40), "value": g.value,
+                left = {"label": _clip(v.intent.labels.get(g.key()) or fact_figure_label(inp, units, v, g)
+                                       or fig_label(v, g, 3), 40), "value": g.value,
                         "prefix": g.prefix or None, "suffix": g.suffix or None, "decimals": g.decimals,
                         "tone": "accent" if g.magnitude >= f.magnitude else None}
-                right = {"label": _clip(u.intent.labels.get(f.key()) or fig_label(u, f, 3), 40), "value": f.value,
+                right = {"label": _clip(u.intent.labels.get(f.key()) or fact_figure_label(inp, units, u, f)
+                                        or fig_label(u, f, 3), 40), "value": f.value,
                          "prefix": f.prefix or None, "suffix": f.suffix or None, "decimals": f.decimals,
                          "tone": "accent" if f.magnitude > g.magnitude else None}
                 # with no title of its own the chart is titled by its chapter: then the chapter is not its kicker too

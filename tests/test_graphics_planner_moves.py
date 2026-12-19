@@ -252,3 +252,96 @@ def test_a_line_resting_on_the_press_gets_a_case_file_with_record_tabs_only():
     assert c.props["files"][c.props["active"]]["source"] == "The New York Times, Jan 6, 1964"
     assert c.props["standing"] == "PRESS"
     assert not any("wiki" in f["source"].lower() for f in c.props["files"])
+
+
+# ------------------------------------------------------------------------------------------------ reading load
+
+from studio.planner.casefile import claim_budget, claim_kicker, fit_claim  # noqa: E402
+
+
+def test_claim_budget_is_three_words_a_second_capped_at_22():
+    assert claim_budget(4.0) == 12 and claim_budget(6.5) == 19 and claim_budget(12.0) == 22
+
+
+def test_a_long_claim_keeps_its_opening_clause_or_is_dropped():
+    long = ("The warehouse custodian took weekly inventories of the oil tanks at Bayonne, usually on Fridays, which "
+            "could be used to match paper receipts rather than continuous physical monitoring.")
+    assert fit_claim(long, {"inven", "custo"}, 4.0) == \
+        "The warehouse custodian took weekly inventories of the oil tanks at Bayonne."
+    # never a subject cut from its verb, never a date cut from its year
+    indicted = ("Anthony DeAngelis, president of Allied Crude Oil Refining Corporation of Bayonne, New Jersey, was "
+                "indicted by a federal grand jury in Newark after the scandal broke.")
+    assert fit_claim(indicted, {"deang", "indic"}, 4.0) == ""
+    assert fit_claim("Ira Haupt & Co. was suspended by the New York Stock Exchange on November 20, 1963.",
+                     {"haupt", "suspe"}, 3.0) == ""
+
+
+def test_a_short_claim_is_whole():
+    c = "Many of the warehouse receipts were forged."
+    assert fit_claim(c, set(), 3.0) == c
+
+
+def test_the_claim_is_labelled_as_ours_not_a_quote():
+    assert claim_kicker(_fact("x", status="PRESS"), "The New York Times") == "REPORTED"
+    assert claim_kicker(_fact("x", status="PRIMARY"), "Seligson v. New York Produce Exchange") == "THE RECORD SHOWS"
+
+
+# ------------------------------------------------------------------------------------------------ figures from facts
+
+from studio.planner.intent import lift_bare_figures  # noqa: E402
+from studio.planner.model import Figure  # noqa: E402
+from studio.planner.moves import ends_on_figure, fact_figure_label  # noqa: E402
+
+
+def _bare(v: float, t0: float = 1.0) -> Figure:
+    return Figure(value=v, unit="", scale=1.0, prefix="", suffix="", decimals=0, display=f"{v:g}", spoken="eight",
+                  t0=t0, t1=t0 + 0.3)
+
+
+def test_a_bare_number_takes_its_unit_from_the_cited_fact():
+    (f,) = lift_bare_figures([_bare(8)], ["Haupt's capital in early November 1963 was about $8 million."])
+    assert (f.unit, f.display, f.magnitude) == ("$", "$8M", 8e6)
+    (p,) = lift_bare_figures([_bare(90)], ["Allied held about 90% of the futures."])
+    assert (p.unit, p.display) == ("%", "90%")
+
+
+def test_no_unit_is_invented():
+    assert lift_bare_figures([_bare(8)], ["The tanks were interconnected."])[0].unit == ""
+    # two amounts of that value: no telling which
+    assert lift_bare_figures([_bare(8)], ["$8 million in loans and $8,000 in fees."])[0].unit == ""
+    # a count ("two papers"), not a clause-closing number
+    words = [("two", 1.0, 1.3), ("papers", 1.3, 1.7)]
+    assert lift_bare_figures([_bare(2)], ["A $2 million loan."], words)[0].unit == ""
+    words = [("about", 0.7, 1.0), ("eight.", 1.0, 1.3)]
+    assert lift_bare_figures([_bare(8)], ["capital was about $8 million"], words)[0].unit == "$"
+
+
+def test_a_line_that_ends_on_its_figure():
+    words = _words("The point was its own member firm about twenty million dollars short carrying")
+    inp = SimpleNamespace(words=words)
+    f = Figure(value=20, unit="$", scale=1e6, prefix="$", suffix="M", decimals=0, display="$20M",
+               spoken="twenty million dollars", t0=words[7][1], t1=words[9][2])
+    u = _unit(i0=0, i1=len(words), end=words[-1][2] + 1.2, start=0.0)
+    assert ends_on_figure(inp, u, f)
+    u_short = _unit(i0=0, i1=len(words), end=words[-1][2] + 0.1, start=0.0)
+    assert not ends_on_figure(inp, u_short, f, hold_s=1.5)
+    mid = Figure(value=20, unit="$", scale=1e6, prefix="$", suffix="M", decimals=0, display="$20M",
+                 spoken="twenty", t0=words[2][1], t1=words[2][2])
+    assert not ends_on_figure(inp, u, mid)
+
+
+def test_a_figure_is_labelled_from_the_fact_that_writes_it():
+    facts = [Fact(id="F47", para="", claim="The court described Haupt's capital deficiency at the time as about "
+                  "$20 million.", status="PRIMARY", source=""),
+             Fact(id="F11", para="", claim="Haupt's capital in early November 1963 was about $8 million, but it had "
+                  "borrowed enough.", status="PRESS", source="")]
+    inp = SimpleNamespace(facts=facts)
+    u0 = SimpleNamespace(idx=0, facts=["F47"])
+    u1 = SimpleNamespace(idx=1, facts=["F11"])
+    twenty = Figure(value=20, unit="$", scale=1e6, prefix="$", suffix="M", decimals=0, display="$20M", spoken="",
+                    t0=0, t1=0)
+    eight = Figure(value=8, unit="$", scale=1e6, prefix="$", suffix="M", decimals=0, display="$8M", spoken="",
+                   t0=0, t1=0)
+    assert fact_figure_label(inp, [u0, u1], u0, twenty) == "Haupt's capital deficiency"
+    assert fact_figure_label(inp, [u0, u1], u1, eight) == "Haupt's capital"
+    assert fact_figure_label(inp, [u0, u1], u0, eight) == ""      # F11 is not cited by u0 or the line before

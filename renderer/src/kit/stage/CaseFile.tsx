@@ -25,7 +25,8 @@ export type CaseFileProps = {
   files: CaseFileEntry[];
   active?: number;
   claim: string;
-  standing?: string; // COURT RECORD | PRESS | LATER SUMMARY
+  standing?: string; // COURT RECORD | PRESS
+  kicker?: string; // a small label before the claim: REPORTED (press), THE RECORD SHOWS (a court or filing)
 };
 
 export const CaseFile: React.FC<{props: CaseFileProps; duration: number}> = ({props, duration}) => (
@@ -34,17 +35,42 @@ export const CaseFile: React.FC<{props: CaseFileProps; duration: number}> = ({pr
   </StageTheme>
 );
 
-const wrap = (text: string, family: string, size: number, maxW: number): string[] => {
-  const out: string[] = [];
-  let cur = '';
+/** The claim as words, each marked verbatim when it sits inside quotation marks in the fact ("$136,000,000 in
+ *  valid and forged warehouse receipts"): only those are set in italic. The rest is the fact sheet's paraphrase and
+ *  is set upright, so a paraphrase under a newspaper's name never reads as the paper's own words. */
+export type ClaimWord = {w: string; quoted: boolean};
+export const claimWords = (text: string): ClaimWord[] => {
+  const out: ClaimWord[] = [];
+  let inside = false;
   for (const w of text.split(/\s+/).filter(Boolean)) {
-    const nxt = cur ? `${cur} ${w}` : w;
-    if (cur && measure(nxt, family, size, 500, true) > maxW) {
-      out.push(cur);
-      cur = w;
-    } else cur = nxt;
+    const opens = /^[“"]/.test(w);
+    const closes = /[”"][.,;:!?)]*$/.test(w) && (inside || opens) && !(opens && w.length === 1);
+    if (opens) inside = true;
+    out.push({w, quoted: inside});
+    if (closes) inside = false;
   }
-  if (cur) out.push(cur);
+  return out;
+};
+
+const wordW = (c: ClaimWord, family: string, size: number) => measure(c.w, family, size, 500, c.quoted);
+
+const wrap = (words: ClaimWord[], family: string, size: number, maxW: number): ClaimWord[][] => {
+  const out: ClaimWord[][] = [];
+  const space = measure(' ', family, size, 500, false);
+  let cur: ClaimWord[] = [];
+  let curW = 0;
+  for (const c of words) {
+    const w = wordW(c, family, size);
+    if (cur.length && curW + space + w > maxW) {
+      out.push(cur);
+      cur = [c];
+      curW = w;
+    } else {
+      curW += (cur.length ? space : 0) + w;
+      cur.push(c);
+    }
+  }
+  if (cur.length) out.push(cur);
   return out;
 };
 
@@ -90,8 +116,10 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
   // the desk world's seeded stamp sits in the top right corner down to y~220: the tabs start below it
   const top = 236;
   const room = 1080 - (captionSafe ? 200 : 80) - 20 - (top + tabH + 30);
-  const claim = str(props.claim).trim();
-  const need = (sz: number, k: number) => 150 + k * sz * 1.3 + 100;
+  const claim = claimWords(str(props.claim).trim());
+  const kicker = str(props.kicker ?? '').trim();
+  const claimTop = kicker ? 190 : 150;
+  const need = (sz: number, k: number) => claimTop + k * sz * 1.3 + 100;
   // a short claim is set larger (up to 72px on at most two lines), so the card holds the frame instead of floating
   let size = 72;
   let lines = wrap(claim, st.serif, size, cardW - 160);
@@ -143,9 +171,18 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
               </div>
             ) : null}
           </div>
-          <div style={{position: 'absolute', left: 80 * u, right: 80 * u, top: 150 * u}}>
+          {kicker ? (
+            <div style={{position: 'absolute', left: 80 * u, top: 138 * u}}>
+              <Label size={22} color={alpha(st.accent, 0.95)} tracking={0.18}>{kicker}</Label>
+            </div>
+          ) : null}
+          <div style={{position: 'absolute', left: 80 * u, right: 80 * u, top: claimTop * u}}>
             {lines.map((l, k) => (
-              <div key={k} style={{fontFamily: st.serif, fontStyle: 'italic', fontWeight: 500, fontSize: size * u, lineHeight: 1.3, color: ink, whiteSpace: 'nowrap'}}>{l}</div>
+              <div key={k} style={{fontFamily: st.serif, fontWeight: 500, fontSize: size * u, lineHeight: 1.3, color: ink, whiteSpace: 'nowrap'}}>
+                {l.map((c, j) => (
+                  <span key={j} style={{fontStyle: c.quoted ? 'italic' : 'normal'}}>{(j ? ' ' : '') + c.w}</span>
+                ))}
+              </div>
             ))}
           </div>
           <div style={{position: 'absolute', left: 80 * u, bottom: 30 * u}}>

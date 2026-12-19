@@ -960,6 +960,7 @@ class CaseFileProps(_Props):
     active: int | None = Field(None, ge=0, le=5)
     claim: str = Field(min_length=12, max_length=200)
     standing: str | None = Field(None, max_length=24)
+    kicker: str | None = Field(None, max_length=24)   # REPORTED / THE RECORD SHOWS: the claim is our words, not a quote
 
     @model_validator(mode="after")
     def _active(self) -> "CaseFileProps":
