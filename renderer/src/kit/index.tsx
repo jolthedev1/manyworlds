@@ -28,6 +28,8 @@ import {MoneyPipe} from './stage/MoneyPipe';
 import {SpineDiagram} from './stage/SpineDiagram';
 import {RunningLedger, ScaleChart, UnitGrid} from './stage/NumberMoves';
 import {MacroInsert} from './MacroInsert';
+import {CalendarPage} from './stage/CalendarPage';
+import {CaseFile} from './stage/CaseFile';
 import {useTheme} from './theme';
 
 export {ThemeProvider, useTheme} from './theme';
@@ -77,12 +79,16 @@ export const KIT: Record<string, KitComponent> = {
   unit_grid: UnitGrid,
   // v3.2 Look: macro inserts (one physical detail, very close, in the active world's materials)
   macro_insert: MacroInsert,
+  // v3.3: the date a line says, as a calendar page or a week strip
+  calendar: CalendarPage,
+  // v3.3: the story's record as a file drawer that fills up through the film
+  case_file: CaseFile,
 };
 
 /** v2.5: Stage components draw their own stage (they never sit on the paper page). */
 export const STAGE_COMPONENTS = new Set([
   'hero_number', 'portrait_frame', 'portrait_roster', 'photo_prop', 'doc_quote', 'name_wall', 'illustration_plate', 'money_pipe', 'spine_diagram',
-  'running_ledger', 'scale_chart', 'unit_grid', 'macro_insert',
+  'running_ledger', 'scale_chart', 'unit_grid', 'macro_insert', 'calendar', 'case_file',
 ]);
 
 const Unknown: React.FC<{name: string}> = ({name}) => {

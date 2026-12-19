@@ -194,7 +194,9 @@ def place_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places) -> list
 STAMPS = [
     (r"cancell?(?:ed|ing|ation)", "CANCELLED"), (r"revok(?:ed|ing)", "REVOKED"), (r"terminat(?:ed|ing)", "TERMINATED"),
     (r"denied", "DENIED"), (r"rejected", "REJECTED"), (r"refused", "REFUSED"), (r"approved", "APPROVED"),
-    (r"settled", "SETTLED"), (r"dismissed", "DISMISSED"), (r"suspended", "SUSPENDED"), (r"void(?:ed)?", "VOID"),
+    (r"settled", "SETTLED"), (r"dismissed", "DISMISSED"), (r"suspend(?:s|ed|ing)?", "SUSPENDED"),
+    (r"void(?:ed)?", "VOID"), (r"indict(?:s|ed|ment)", "INDICTED"), (r"forged", "FORGED"), (r"deferred", "DEFERRED"),
+    (r"pledged", "PLEDGED"), (r"liquidat(?:ed|ion)", "LIQUIDATION"), (r"bankruptcy", "BANKRUPTCY"),
     (r"banned", "BANNED"), (r"no refund", "NO REFUND"), (r"filed", "FILED"), (r"received", "RECEIVED"),
     (r"overdue", "OVERDUE"), (r"paid in full", "PAID"), (r"stopped selling", "DISCONTINUED"),
 ]
@@ -263,7 +265,8 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
             props.update({"value": counts[0].value, "decimals": 0})
         if kicker:
             props["kicker"] = kicker
-        out.append(Cand("", "", "graphic", "macro_insert", props, None, [("hit", None, t)], 0.74,
+        # one stamp per word per film (keyed like a picture): FORGED twice in eight seconds reads as a loop
+        out.append(Cand("", "", "graphic", "macro_insert", props, f"stamp:{word}", [("hit", None, t)], 0.74,
                         f"says \"{m.group(0)}\": the stamp comes down on the word, very close", texts=[word]))
         break
     # the signature

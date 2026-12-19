@@ -115,6 +115,10 @@ class GraphicComponent(str, Enum):
     unit_grid = "unit_grid"
     # v3.2 Look: a macro insert (one physical detail, very close)
     macro_insert = "macro_insert"
+    # v3.3: the date a line says, as a calendar page or a week strip
+    calendar = "calendar"
+    # v3.3: the story's record, a file drawer that fills up through the film
+    case_file = "case_file"
 
 
 class Provenance(str, Enum):

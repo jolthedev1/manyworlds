@@ -420,6 +420,45 @@ def _clip(s: str, n: int) -> str:
     return tidy(out) or s[:n].rstrip()
 
 
+def spoils_figure(inp: Inputs, u: Unit, text: str) -> bool:
+    """Whether a passage prints a figure the narration has not said by the end of this line (a source shown early
+    gives away the next line's number: "8,043 were held for it by Haupt" over "there's a number beside Haupt's
+    name", salad_back u010). Years and figures under 10 do not count."""
+    from ..editorial.cut_qc import number_matches, screen_numbers, spoken_numbers
+    shown = [(v, m) for v, m in screen_numbers(text) if abs(v) >= 10 and not (1800 <= abs(v) <= 2100 and v == int(v))]
+    if not shown:
+        return False
+    cache = inp.__dict__.setdefault("_said_upto", {})
+    said = cache.get(u.i1)
+    if said is None:
+        said = cache[u.i1] = [sp for sp in spoken_numbers(inp.words[:u.i1]) if not sp.year]
+    return any(not any(number_matches(sp, [c]) for sp in said) for c in shown)
+
+
+def cited_highlight(quote: str, stems: set[str], limit: int = 70) -> str:
+    """The clause of a source passage that shares the most words with the line citing it (a whole clause, cut at
+    punctuation, at most `limit` characters as a whole phrase)."""
+    best, best_n = "", 0
+    for part in re.split(r"(?<=[.;:!?])\s+|,\s+|\s[—–]\s|[“”\"]", quote):
+        part = part.strip(" ,;:.…")
+        if len(part) < 12:
+            continue
+        if len(part) > limit:
+            part = _clip(part, limit)
+        ws = part.split()
+        while ws and norm(ws[0]) in ("and", "but", "or", "so", "that", "which"):
+            ws.pop(0)
+        while len(ws) > 2 and norm(ws[-1]) in _TAIL_LEAN | {"or", "were", "was", "is", "are", "had", "has"}:
+            ws.pop()
+        part = " ".join(ws)
+        if len(part) < 12 or part not in quote:
+            continue
+        n = len({norm(w)[:5] for w in re.findall(r"[A-Za-z][\w'-]+", part)} & stems)
+        if n > best_n:
+            best, best_n = part, n
+    return best
+
+
 def doc_text(ev: Evidence, highlight: str, limit: int = 220) -> str:
     """The passage, cut to the doc_quote's 2-4 lines around the highlight."""
     q = ev.quote
@@ -449,13 +488,10 @@ def _events(inp: Inputs):
     return ev
 
 
-_MON = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
-                                    "september", "october", "november", "december"], 1)}
-
-
-def _date_key(d: str) -> tuple[int, int]:
-    parts = d.split()
-    return (int(parts[-1]), _MON.get(parts[0].lower(), 0) if len(parts) > 1 else 0)
+def _date_key(d: str) -> tuple[int, int, int]:
+    """(year, month, day) of a timeline date ('May 2020', 'Nov 20, 1963', '1972')."""
+    from .intent import parse_date_text
+    return parse_date_text(d)
 
 
 def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict, *, chapter_max: dict,
@@ -488,24 +524,35 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     if q is None or not q.verbatim:
         said_w = [(norm(w), t0) for w, t0, _ in inp.words[u.i0:u.i1]]
         for ev in inp.evidence:
-            if u.para not in ev.paras or not (ev.capture or ev.page) or (q is not None and q.evidence == ev.id):
+            if q is not None and q.evidence == ev.id:
+                continue
+            captured = bool(ev.capture or ev.page)
+            # the line's own citation (a directed script ties each sentence to its facts): the source passage of the
+            # claim the line makes is the proof, typeset, even with no page captured (it is the real source text)
+            cited = bool(set(ev.facts) & set(u.facts))
+            if not ((u.para in ev.paras and captured) or cited):
                 continue
             want = {norm(w)[:5] for w in re.findall(r"[A-Za-z][\w'-]+", ev.quote) if norm(w) not in STOP and len(norm(w)) > 3}
-            hits = [(w, t) for w, t in said_w if w[:5] in want and w not in STOP]
-            if not want or not hits:
+            hits = [(w, t) for w, t in said_w if w[:5] in want and w not in STOP and w not in VAGUE]
+            if not want or not hits or len(ev.quote) < 40:
                 continue
             share = len({w[:5] for w, _ in hits}) / len(want)
-            hl = _clip(ev.quote, 70) if len(ev.quote) <= 70 else next(
-                (x.strip() for x in re.split(r"[,;:…]", ev.quote) if len(x.strip()) > 12), _clip(ev.quote, 70))
-            if hl not in ev.quote:
+            hl = cited_highlight(ev.quote, {w[:5] for w, _ in hits}) if cited and not captured else (
+                _clip(ev.quote, 70) if len(ev.quote) <= 70 else next(
+                    (x.strip() for x in re.split(r"[,;:…]", ev.quote) if len(x.strip()) > 12), _clip(ev.quote, 70)))
+            if not hl or hl not in ev.quote:
                 continue
             text = doc_text(ev, hl)
-            rel = 0.52 + 0.6 * min(0.5, share)
+            if hl not in text or (not captured and spoils_figure(inp, u, text)):
+                continue
+            rel = (0.52 if captured else 0.34) + 0.6 * min(0.5, share)
             props = {"text": text, "highlight": hl, "source": screen_credit(ev.credit), "doc_label": ev.label}
             out.append(Cand("", "", "graphic", "doc_quote", props, f"ev:{ev.id}", [], rel,   # not said: no word to land on
-                            f"the paragraph cites {ev.label}: the passage itself on screen"
+                            (f"the paragraph cites {ev.label}: the passage itself on screen" if captured else
+                             f"the line rests on {', '.join(sorted(set(ev.facts) & set(u.facts)))}: the source passage "
+                             f"({ev.label}) typeset, the clause it shares highlighted")
                             + (f" (shares {', '.join(dict.fromkeys(w for w, _ in hits))})" if hits else ""),
-                            texts=[text], highlight=hl, media={"type": "thumb", "evidence": ev.id}))
+                            texts=[text], highlight=hl, media={"type": "thumb", "evidence": ev.id} if captured else {}))
     # a page scan: the whole page of a document the line quotes or names, the camera pushing to the passage
     page_ev = None
     if q is not None and ev_of[q.evidence].page:
@@ -683,7 +730,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                 continue
             tail = re.split(r"\b" + re.escape(f.spoken.split()[-1]) + r"\b", u.text.lower(), maxsplit=1)
             noun = re.match(r"\s*((?:[a-z]+ )?(?:days?|weeks?|months?|years?|jets?|planes?|airlines?|companies|banks?|"
-                            r"times|members|miles|seats|deals?))\b", tail[1] if len(tail) > 1 else "")
+                            r"times|members|miles|seats|deals?|institutions|firms|customers|contracts|tanks|receipts|claimants|accounts|"
+                            r"brokers|lenders))\b", tail[1] if len(tail) > 1 else "")
             if not noun:
                 continue
             follow = []
@@ -724,17 +772,32 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     # --- a dated event: the timeline so far (said events only, in date order), this one lit on its word
     if it.dates and it.dates[0].t <= u.end - 1.0:
         e = it.dates[0]
-        known = [x for _, x in _events(inp) if x.order <= e.order]
-        known = sorted(known, key=lambda x: (_date_key(x.date), x.order))
+        # the story's events so far, one per date (a date said twice is one event: its first telling)
+        seen: dict[str, object] = {}
+        for _, x in _events(inp):
+            if x.order <= e.order and x.date not in seen:
+                seen[x.date] = x
+        known = sorted(seen.values(), key=lambda x: (_date_key(x.date), x.order))
+        t_land = e.t
+        e = seen.get(e.date, e)
         k = known.index(e)
         lo = max(0, min(k - 2, len(known) - 4))
         shown = known[lo:lo + 4]
-        props = {"events": [{"date": x.date, "label": _clip(x.label, 44)} for x in shown],
+        # a label printing a figure the narration has not said yet gives the next line away: not this timeline
+        spoiler = any(spoils_figure(inp, u, x.label) for x in shown)
+        props = {"events": [{"date": x.date, "label": _clip(x.label, 60)} for x in shown],
                  "highlight_index": shown.index(e), "kicker": _clip(u.chapter_title, 30)}
-        out.append(Cand("", "", "graphic", "timeline", props, None, [("reveal", str(shown.index(e)), e.t)],
-                        0.6 if len(shown) > 1 else 0.5,
-                        f"dates the line ({e.date}): the timeline so far, this event lit on its word",
-                        texts=[]))
+        if not spoiler:
+            out.append(Cand("", "", "graphic", "timeline", props, None, [("reveal", str(shown.index(e)), t_land)],
+                            0.6 if len(shown) > 1 else 0.5,
+                            f"dates the line ({e.date}): the timeline so far, this event lit on its word",
+                            texts=[]))
+    # --- a calendar: the day or weekday the line says (studio/planner/datecards.py)
+    from .datecards import calendar_candidates
+    out += calendar_candidates(inp, units, u)
+    # --- the case file: the line's source pulled from the film's file drawer (studio/planner/casefile.py)
+    from .casefile import case_file_candidates
+    out += case_file_candidates(inp, units, u)
     # --- people
     for e in it.entities:
         if e.kind != "person":

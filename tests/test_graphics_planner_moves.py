@@ -1,0 +1,200 @@
+"""House graphics from the story's own facts (swarm wave 2): spoken dates, the calendar and the case file, the
+highlight on a printed figure, the passage a line cites, spoiler guards and once-per-film stamps."""
+from __future__ import annotations
+
+import re
+from types import SimpleNamespace
+
+import pytest
+from pydantic import ValidationError
+
+from studio.planner.casefile import claim_text, source_name, tab_name
+from studio.planner.inserts import STAMPS
+from studio.planner.intent import (_label_from, _spoken_date, _spoken_years, date_text, evidence_near,
+                                   figure_highlight, parse_date_text)
+from studio.planner.model import Evidence, Fact
+from studio.planner.moves import cited_highlight, spoils_figure
+from studio.schemas.graphics import PROPS, CalendarProps, CaseFileProps
+
+
+def _words(text: str, t0: float = 0.0):
+    return [(w, t0 + 0.3 * i, t0 + 0.3 * i + 0.25) for i, w in enumerate(text.split())]
+
+
+# ------------------------------------------------------------------------------------------------ spoken dates
+
+def test_spoken_year_never_reads_across_a_comma():
+    ys = _spoken_years(_words("in nineteen seventy-two, one part of the litigation ended"))
+    assert [int(y.value) for y in ys] == [1972]
+
+
+def test_spoken_years_forms():
+    assert [int(y.value) for y in _spoken_years(_words("by nineteen sixty-three"))] == [1963]
+    assert [int(y.value) for y in _spoken_years(_words("in two thousand and eight"))] == [2008]
+
+
+def test_spoken_full_date():
+    mon, day, year, *_ = _spoken_date(_words("on November twentieth, nineteen sixty-three, the Exchange"))
+    assert (mon, day, year) == ("November", 20, 1963)
+
+
+def test_spoken_bare_year_needs_a_preposition():
+    assert _spoken_date(_words("In nineteen seventy-two a settlement"))[2] == 1972
+    assert _spoken_date(_words("nineteen seventy-two people waited")) is None
+
+
+def test_may_the_verb_is_not_a_month():
+    assert _spoken_date(_words("the bank may lose its money")) is None
+
+
+def test_date_text_round_trip():
+    assert date_text("November", 20, 1963) == "Nov 20, 1963"
+    assert date_text("November", None, 1963) == "November 1963"
+    assert parse_date_text("Nov 20, 1963") == (1963, 11, 20)
+    assert parse_date_text("November 1963") == (1963, 11, 0)
+    assert parse_date_text("1972") == (1972, 0, 0)
+
+
+def test_label_keeps_what_a_share_is_of():
+    lab = _label_from("Allied was the buyer in approximately 90% of the futures contracts traded on the Exchange")
+    assert not re.search(r"\d%$", lab) and "of the futures" in lab
+
+
+def test_label_rejects_pronoun_heads():
+    assert _label_from("it was suspended by the exchange") == ""
+
+
+# ------------------------------------------------------------------------------------------------ highlights
+
+@pytest.mark.parametrize("quote,fig,want", [
+    ("a limit of 20 times its net capital, and the rule", "20", "20 times its net capital"),
+    ("some $82million in warehouse receipts for edible oils", "$82", "$82million in warehouse receipts"),
+    ("By November 14, 1963, Allied was the buyer", "14", "November 14, 1963"),
+])
+def test_figure_highlight_finishes_the_phrase(quote, fig, want):
+    assert figure_highlight(quote, quote.index(fig)) == want
+
+
+def test_figure_highlight_never_ends_on_a_conjunction():
+    q = "it had lent $4million and that some of it was gone"
+    hl = figure_highlight(q, q.index("$4"))
+    assert not re.search(r"\b(and|that|the)$", hl)
+
+
+def test_cited_highlight_is_a_clause_of_the_quote():
+    q = "The custodian took inventories weekly, usually on Fridays, and the tanks were connected by pipes."
+    hl = cited_highlight(q, {"inven", "weekl"})
+    assert hl and hl in q and "inventor" in hl and not hl.lower().startswith("and ")
+
+
+# ------------------------------------------------------------------------------------------------ evidence
+
+def _unit(**kw):
+    base = dict(facts=[], para="P01", i0=0, i1=0)
+    base.update(kw)
+    return SimpleNamespace(**base)
+
+
+def test_evidence_near_by_cited_fact():
+    ev = Evidence(id="ev1", quote="q", credit="c", label="l", facts=["F44"], paras=[""])
+    assert evidence_near(ev, _unit(facts=["F44"]), True)
+    assert not evidence_near(ev, _unit(facts=["F01"]), True)
+
+
+def test_evidence_without_paragraph_is_everywhere_only_in_an_undirected_script():
+    ev = Evidence(id="ev1", quote="q", credit="c", label="l", facts=[], paras=[""])
+    assert evidence_near(ev, _unit(), False)
+    assert not evidence_near(ev, _unit(facts=["F01"]), True)
+
+
+# ------------------------------------------------------------------------------------------------ spoilers
+
+def test_spoils_figure_until_the_narration_says_it():
+    words = _words("there is a number beside his name and it is eight thousand and forty-three contracts")
+    inp = SimpleNamespace(words=words)
+    early = _unit(i1=6)
+    late = _unit(i1=len(words))
+    text = "8,043 were held for it by Haupt"
+    assert spoils_figure(inp, early, text)
+    assert not spoils_figure(SimpleNamespace(words=words), late, text)
+
+
+def test_years_and_small_numbers_never_spoil():
+    inp = SimpleNamespace(words=_words("nothing said yet"))
+    assert not spoils_figure(inp, _unit(i1=1), "In 1963 two firms failed")
+
+
+# ------------------------------------------------------------------------------------------------ stamps
+
+def _stamp(line: str):
+    return next((w for rx, w in STAMPS if re.search(rf"\b{rx}\b", line, re.I)), None)
+
+
+@pytest.mark.parametrize("line,word", [
+    ("The Exchange suspended Haupt", "SUSPENDED"), ("the Exchange suspends trading", "SUSPENDED"),
+    ("DeAngelis was indicted in Newark", "INDICTED"), ("forged warehouse receipts", "FORGED"),
+    ("bank claims were deferred", "DEFERRED"), ("receipts pledged to banks", "PLEDGED"),
+    ("the firm went into liquidation", "LIQUIDATION"),
+])
+def test_stamp_words(line, word):
+    assert _stamp(line) == word
+
+
+def test_a_stamp_word_is_one_asset_per_film():
+    src = open("studio/planner/inserts.py", encoding="utf-8").read()
+    assert 'f"stamp:{word}"' in src
+
+
+# ------------------------------------------------------------------------------------------------ calendar
+
+def test_calendar_props():
+    assert "calendar" in PROPS and "case_file" in PROPS
+    CalendarProps(mode="month", year=1963, month=11, day=20, label="Ira Haupt & Co. was suspended")
+    CalendarProps(mode="week", weekday="FRI", tag="COUNT")
+    with pytest.raises(ValidationError):
+        CalendarProps(mode="month", year=1963, month=11, day=31)      # November has thirty days
+    with pytest.raises(ValidationError):
+        CalendarProps(mode="week")                                     # a week strip rings a weekday
+
+
+# ------------------------------------------------------------------------------------------------ case file
+
+def _fact(claim: str, key: str = "The Vanishing Salad Oil: A $100 Million Mystery - The New York Times",
+          status: str = "PRESS") -> Fact:
+    return Fact(id="F1", para="P01", claim=claim, status=status, source="https://example.org/x", source_key=key)
+
+
+def test_source_name_uses_the_key_not_the_url():
+    assert source_name(_fact("x")) == "The Vanishing Salad Oil: A $100 Million Mystery"
+    assert source_name(_fact("x", key="Seligson v. New York Produce Exchange, 378 F. Supp. 1076 (S.D.N.Y. 1974)")) \
+        == "Seligson v. New York Produce Exchange"
+    assert source_name(_fact("x", key="Food\u2010Oil Checking Described as Weak")) == "Food-Oil Checking Described as Weak"
+
+
+@pytest.mark.parametrize("name,tab", [
+    ("The Vanishing Salad Oil: A $100 Million Mystery", "Vanishing Salad Oil"),
+    ("Seligson v. New York Produce Exchange", "Seligson case"),
+    ("In Re Ira Haupt & Company", "In re Haupt"),
+    ("Settlements Set In Salad-Oil Suits", "Settlements"),
+    ("Wikipedia summary", "Wikipedia"),
+])
+def test_tab_names_fit_a_tab(name, tab):
+    assert tab_name(name) == tab and len(tab) <= 20
+
+
+def test_claim_text_drops_a_reporting_lead():
+    assert claim_text(_fact("The New Yorker reported that Haupt's capital was about $8 million.")) \
+        == "Haupt's capital was about $8 million."
+    # the speaker stays when the sentence is theirs
+    assert claim_text(_fact("The exchange said the brokerages violated its rule.")).startswith("The exchange said")
+
+
+def test_claim_text_too_long_is_empty():
+    assert claim_text(_fact("word " * 60)) == ""
+
+
+def test_case_file_props():
+    CaseFileProps(files=[{"source": "New York Times", "tab": "New York Times", "year": "1964"}], active=0,
+                  claim="Ira Haupt & Co. was suspended.", standing="PRESS")
+    with pytest.raises(ValidationError):
+        CaseFileProps(files=[{"source": "New York Times"}], active=3, claim="Ira Haupt & Co. was suspended.")

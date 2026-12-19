@@ -113,6 +113,27 @@ def _qtokens(q: str) -> list[tuple[str, int, int]]:
     return [(norm(m.group(0)), m.start(), m.end()) for m in re.finditer(r"[\w$%.¢'’]+", q) if norm(m.group(0))]
 
 
+_HL_STOP = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "by", "with", "from", "and", "or", "but", "that",
+            "which", "who", "was", "were", "is", "are", "had", "has", "its", "his", "her", "their", "some", "as"}
+
+
+def figure_highlight(quote: str, a: int, max_words: int = 5) -> str:
+    """The highlight on a printed figure: the figure and the words that finish its phrase ("20 times its net
+    capital", "51 financial institutions"), never across a comma, a closing quote or a new clause, never ending
+    on "the" / "and that" ("$4million and that some", salad_back u105)."""
+    mon = re.search(r"\b(?:" + "|".join(MONTHS) + r")\.?\s+$", quote[:a])
+    if mon:   # a day of a month: the date is the phrase ("November 14, 1963", not "14")
+        d = re.match(r"\d{1,2}(?:,?\s+\d{4})?", quote[a:])
+        if d:
+            return quote[mon.start():a + d.end()]
+    seg = re.split(r"[;:”\"()]|,\s|\.\s|\.$|\s(?:and|but|which|that|while)\s", quote[a:], maxsplit=1)[0]
+    ws = seg.split()[:max_words]
+    while len(ws) > 1 and norm(ws[-1]) in _HL_STOP:
+        ws.pop()
+    hl = " ".join(ws).strip(" ,;:.”\"")
+    return hl if hl and hl in quote else quote[a:a + 20].strip()
+
+
 def match_quote(ev: Evidence, words, i0: int, i1: int) -> QuoteMatch | None:
     """How much of the passage the narration says in [i0, i1): a verbatim read (a run of >= 4 content words in the
     passage's order) or a paraphrase (shared content words). Returns the spoken span and the highlight."""
@@ -144,9 +165,7 @@ def match_quote(ev: Evidence, words, i0: int, i1: int) -> QuoteMatch | None:
             fig_hit = (m.start(), sp)
             break
     if fig_hit is not None:
-        a = fig_hit[0]
-        tail = re.match(r"\S+(?:\s+\S+){0,3}", ev.quote[a:])
-        hl = tail.group(0).strip(" ,;:") if tail else ev.quote[a:a + 20]
+        hl = figure_highlight(ev.quote, fig_hit[0])
         sim = (len(shared) + 2) / max(1, len(set(qc)))
         return QuoteMatch(ev.id, round(min(sim, 0.79), 2), False, fig_hit[1].start, fig_hit[1].end, hl)
     if len(shared) < 2:
@@ -296,20 +315,204 @@ _DATE = re.compile(r"\b(?:(?:the )?(?:\d{1,2}(?:st|nd|rd|th)? of )?(?P<m>" + "|"
 _DATE_LEAD = re.compile(r"^(?:on|in|at|by|that|the|next|end|of|and|,|\s)+", re.I)
 
 
+_ORD = {w: i for i, w in enumerate("_ first second third fourth fifth sixth seventh eighth ninth tenth eleventh "
+                                  "twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth "
+                                  "nineteenth twentieth".split()) if i}
+_ORD["thirtieth"] = 30
+_MON_ABBR = {m: m[:3] for m in MONTHS}
+_PRONOUN_HEAD = {"it", "he", "she", "they", "this", "that", "these", "those", "its", "his", "her", "their", "so",
+                 "and", "but", "then", "which", "who", "what", "there", "one", "some", "at", "in", "on", "by", "of",
+                 "to", "for", "from", "with", "now", "early", "late"}
+_WEAK_LABEL_END = {"of", "the", "a", "an", "to", "in", "on", "at", "by", "for", "and", "its", "his", "her", "their",
+                   "was", "were", "is", "are", "had", "has", "with", "that", "from", "as", "or"}
+
+
+def date_text(mon: str | None, day: int | None, year: int) -> str:
+    """The on-screen form of a date: 'Nov 20, 1963' with a day, 'November 1963' without, '1972' bare."""
+    if mon and day:
+        return f"{_MON_ABBR[mon]} {day}, {year}"
+    return f"{mon} {year}" if mon else str(year)
+
+
+def parse_date_text(d: str) -> tuple[int, int, int]:
+    """(year, month 0-12, day 0-31) of a date_text() string (the timeline's sort key; a calendar's page)."""
+    m = re.match(r"^(?:([A-Za-z]+)\.?\s+)?(?:(\d{1,2}),?\s+)?(\d{4})$", d.strip())
+    if not m:
+        return (0, 0, 0)
+    mon = 0
+    if m.group(1):
+        mon = next((k for k, x in enumerate(MONTHS, 1) if x.lower().startswith(m.group(1).lower()[:3])), 0)
+    return (int(m.group(3)), mon, int(m.group(2) or 0))
+
+
+class _Year:
+    def __init__(self, value: int, start: float):
+        self.value, self.start = value, start
+
+
+_U = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                 "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_T = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if i > 1}
+
+
+def _spoken_years(words) -> list[_Year]:
+    """Years said in words, never across a comma ("in nineteen seventy-two, one part of it" is 1972, not the 92
+    `spoken_numbers` reads across the comma): "nineteen sixty-three", "nineteen oh five", "two thousand and eight"."""
+    out = []
+    raw = list(words)
+    for i, (w, a, _) in enumerate(raw):
+        first = norm(w)
+        if first not in ("nineteen", "eighteen", "seventeen", "twenty", "two") or re.search(r"[,.;:]$", w):
+            continue
+        rest = []
+        for w2, _, _ in raw[i + 1:i + 4]:
+            rest += [p for p in w2.split("-") if norm(p)]
+            if re.search(r"[,.;:!?]$", w2):
+                break
+        r = [norm(x) for x in rest]
+        if first == "two" and r[:1] == ["thousand"]:
+            k = 1 + (r[1:2] == ["and"])
+            v = _U.get(r[k], 0) if k < len(r) else 0
+            if k < len(r) and r[k] in _T:
+                v = _T[r[k]] + (_U.get(r[k + 1], 0) if k + 1 < len(r) and _U.get(r[k + 1], 99) < 10 else 0)
+            if 0 < v < 100:
+                out.append(_Year(2000 + v, a))
+            continue
+        if first == "two":
+            continue
+        cent = {"nineteen": 1900, "eighteen": 1800, "seventeen": 1700, "twenty": 2000}[first]
+        if not r:
+            continue
+        if r[0] in _T:
+            v = _T[r[0]] + (_U[r[1]] if len(r) > 1 and r[1] in _U and 0 < _U[r[1]] < 10 else 0)
+        elif r[0] in _U and 10 <= _U[r[0]] <= 19:
+            v = _U[r[0]]
+        elif r[0] in ("oh", "o") and len(r) > 1 and r[1] in _U and _U[r[1]] < 10:
+            v = _U[r[1]]
+        else:
+            continue
+        out.append(_Year(cent + v, a))
+    return out
+
+
+def _spoken_date(words) -> tuple[str | None, int | None, int | None, float, int, int] | None:
+    """A date said in words ("November twentieth, nineteen sixty-three", "in nineteen seventy-two", "By November
+    fourteenth"): (month, day, year or None, time said, first token, last token) or None. The script a voice reads
+    spells its dates out, so the display text has no digits for _DATE to find (salad_back said six dates; the
+    timeline saw none)."""
+    toks = [(norm(p), a) for w, a, _ in words for p in w.split("-") if norm(p)]
+    years = _spoken_years(words)
+    low = [t for t, _ in toks]
+    mons = {m.lower(): m for m in MONTHS}
+    for i, t in enumerate(low):
+        if t not in mons:
+            continue
+        j, day = i + 1, None
+        if j < len(low) and low[j] in _ORD:
+            day, j = _ORD[low[j]], j + 1
+        elif j + 1 < len(low) and low[j] in ("twenty", "thirty") and low[j + 1] in _ORD and _ORD[low[j + 1]] < 10:
+            day, j = (20 if low[j] == "twenty" else 30) + _ORD[low[j + 1]], j + 2
+        t_after = toks[j][1] if j < len(toks) else 1e9
+        yr = next((sp for sp in years if sp.start >= toks[i][1] and
+                   sum(1 for _, a in toks[j:] if a < sp.start) <= 1 and sp.start <= t_after + 0.05), None)
+        if t in ("may", "march") and day is None and yr is None:
+            continue    # "may" the verb, "march" the walk
+        if day is None and yr is None and not (i > 0 and low[i - 1] in ("that", "in", "by", "early", "late", "of")):
+            continue
+        return mons[t], day, int(yr.value) if yr else None, toks[i][1], i, j
+    for sp in years:
+        k = next((n for n, (_, a) in enumerate(toks) if abs(a - sp.start) < 1e-3), None)
+        if k is not None and k > 0 and low[k - 1] in ("in", "by", "of", "since", "until"):
+            e = k + 1
+            while e < len(low) and (low[e] in _U or low[e] in _T or low[e] in ("thousand", "and", "oh")) and e < k + 5:
+                e += 1
+            return None, None, int(sp.value), sp.start, k - 1, e
+    return None
+
+
+def _label_from(text: str, limit: int = 44) -> str:
+    """A timeline label from a sentence with its date taken out: whole words, a named subject, no dangling end."""
+    from .moves import _clip
+    text = re.sub(r"\s+", " ", text).strip(" ,.;:\"“”")
+    lab = _clip(text, limit).strip(" ,.;:\"“”")
+    ws = lab.split()
+    while ws and norm(ws[-1]) in _WEAK_LABEL_END:
+        ws.pop()
+    if len(ws) < 3 or norm(ws[0]) in _PRONOUN_HEAD:
+        return ""
+    lab = " ".join(ws)
+    # a share cut off before what it is a share of ('the buyer in approximately 90%' + ' of the futures'): longer
+    if re.search(r"\d%?$", lab) and re.match(r"\s*of\s", text[len(lab):]):
+        more = []
+        for w in text.split():
+            if len(" ".join(more + [w])) > 60:
+                break
+            more.append(w)
+        while more and norm(more[-1]) in _WEAK_LABEL_END | {"of", "the", "a", "an", "in", "on", "to"}:
+            more.pop()
+        if len(" ".join(more)) > len(lab) and not re.search(r"\d%?$", more[-1]):
+            lab = " ".join(more).strip(" ,.;:")
+    return lab[0].upper() + lab[1:]
+
+
+def _fact_label(inp: Inputs, s, year: int, mon: str | None, day: int | None) -> str:
+    """The label the story's own facts give a dated event: the fact (claim or source quote) of this sentence that
+    prints the same date, with the date taken out ("Ira Haupt & Co. was suspended")."""
+    if mon and day:
+        pats = [rf"(?:\b(?:on|by|of)\s+)?{mon[:3]}[a-z]*\.?\s+{day}(?:st|nd|rd|th)?,?\s+{year},?"]
+    elif mon:
+        pats = [rf"(?:\b(?:in|by|of)\s+)?(?:early\s+|late\s+)?{mon}\s+{year},?"]
+    else:
+        pats = [rf"(?:\b(?:in|by)\s+)?{year},?"]
+    want = set(s.facts)
+    best, best_s = "", -1e9
+    for f in inp.facts:
+        if f.id not in want:
+            continue
+        for text in [f.claim] + list(f.quotes):
+            for p in pats:
+                m = re.search(p, text, re.I)
+                if not m:
+                    continue
+                cut = (text[:m.start()] + " " + text[m.end():]).replace(" ,", ",")
+                cut = re.sub(r"\s+", " ", cut).strip(" ,\"“”")
+                # the subject's own clause: up to ", but ..." / "; ...", without "X reported that"
+                cut = re.split(r",\s+(?:but|and|while|which|so)\b|;\s|\s[—–]\s", cut)[0]
+                cut = re.sub(r"^(?:\S+\s+){0,6}?(?:reported|reports|said|says|say|described|explained|noted|wrote)"
+                             r"\s+(?:that\s+)?", "", cut, count=1)
+                lab = _label_from(cut)
+                if len(lab.split()) < 5:
+                    lab = _label_from(cut, 60) or lab   # a whole short clause beats a three-word stub
+                if lab:
+                    # a named subject first ("Allied was the buyer ..."), a figure, then length
+                    head = next((w for w in cut.split() if lab.split()[0].lower() == w.lower().strip(",.")), "")
+                    sc = (2.0 if head[:1].isupper() and head.lower() not in ("the", "a", "an", "this", "that") else 0.0) \
+                        + (1.0 if re.search(r"\d", lab) else 0.0) + 0.1 * min(8, len(lab.split()))
+                    if sc > best_s:
+                        best, best_s = lab, sc
+                break
+    return best
+
+
 def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
     """(sentence id, event) for every sentence whose display text dates what it says (one event a sentence). A month
     without a year takes the year of the last month-and-year date ("That September" -> 2020; "The next March" ->
-    the year after); a bare year ("earned in 2019") dates its own sentence but not the story's clock."""
+    the year after); a bare year ("earned in 2019") dates its own sentence but not the story's clock. A date the
+    narration spells out ("November twentieth, nineteen sixty-three") counts the same; its label is the story's
+    fact for that sentence when the narration's own clause leads with a pronoun ("it suspends ...")."""
     out = []
     year = None
     cut = re.compile(r"[,;:]|\.(?:\s|$)|\band\b|\bbut\b|\bpart\b|\bwhich\b")
     tail_stop = {"of", "the", "a", "an", "to", "in", "on", "at", "by", "for", "and", "its", "his", "her", "their"}
     for s in inp.sentences:
         d = s.display
+        found = False
         for m in _DATE.finditer(d):
             mon, y = m.group("m"), m.group("y1") or m.group("y2")
             if mon is None and y is None:
                 continue
+            if mon and not y and not re.search(r"\d", d):
+                continue    # a month in a spelled-out sentence: the spoken parse below reads its day and year
             if mon and y:
                 year = int(y)
                 yy = year
@@ -337,10 +540,50 @@ def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
             if t is None:
                 t = next((a for w, a, _ in inp.words[s.i0:s.i1] if norm(w) in ("nineteen", "twenty", "two")), s.t0)
             out.append((s.id, DatedEvent(date=date, label=label[0].upper() + label[1:], t=t)))
+            found = True
             break
+        if found or re.search(r"\b(?:19|20)\d{2}\b", d):
+            continue
+        sd = _spoken_date(inp.words[s.i0:s.i1])
+        if sd is None:
+            continue
+        mon, day, yr, t, k0, k1 = sd
+        if mon and yr:
+            year = yr
+        elif mon:
+            if year is None:
+                continue
+            yr = year
+        if yr is None:
+            continue
+        # the narration's clause around the date, else the fact's
+        toks = [w for w, _, _ in inp.words[s.i0:s.i1]]
+        flat = [p for w in toks for p in w.split("-")]
+        before = " ".join(flat[:k0])
+        after = " ".join(flat[k1:])
+        before = re.sub(r"\b(?:on|in|by|of|that|early|late|the)\s*$", "", before.strip(" ,"), flags=re.I)
+        rest = cut.split(after.strip(" ,"))[0].strip()
+        head = cut.split(_DATE_LEAD.sub("", before).strip(" ,"))[-1].strip() if before else ""
+        own = _label_from(head if len(head.split()) >= 3 else rest)
+        label = _fact_label(inp, s, yr, mon, day) or own
+        if not label:
+            continue
+        out.append((s.id, DatedEvent(date=date_text(mon, day, yr), label=label, t=t)))
     for k, (_, e) in enumerate(out):
         e.order = k
     return out
+
+
+def evidence_near(ev: Evidence, u: Unit, by_facts: bool) -> bool:
+    """Whether a passage belongs to this line: the line cites one of its facts, or sits in a paragraph its facts
+    name. A passage with no paragraph at all belongs everywhere only when no line cites facts (an undirected
+    script); when lines do cite facts, the citation is the link."""
+    paras = [p for p in ev.paras if p]
+    if set(ev.facts) & set(u.facts):
+        return True
+    if paras:
+        return u.para in paras
+    return not by_facts
 
 
 def extract(inp: Inputs, units: list[Unit]) -> None:
@@ -351,6 +594,10 @@ def extract(inp: Inputs, units: list[Unit]) -> None:
     sent = {s.id: s for s in inp.sentences}
     events = dated_events(inp)
     inp._dated = events   # the timeline candidates read the same objects (labels refined once, seen everywhere)
+    # a directed script ties each sentence to the facts it rests on: a passage is near the lines citing its facts.
+    # (Facts with no paragraph give their evidence paras [''], which matched no line: salad_back's 46 passages were
+    # never offered for a paraphrase, and 52 of 156 lines fell to type cards.)
+    by_facts = any(u.facts for u in units)
     for u in units:
         it = u.intent
         it.dates = [e for sid, e in events if u.t0 - 0.05 <= e.t < u.t1]
@@ -369,7 +616,7 @@ def extract(inp: Inputs, units: list[Unit]) -> None:
             m = match_quote(ev, W, u.i0, u.i1)
             if m is None:
                 continue
-            near = not ev.paras or u.para in ev.paras
+            near = evidence_near(ev, u, by_facts)
             if not (m.verbatim or (near and m.sim >= 0.34)):
                 continue
             score = m.sim + (1.0 if m.verbatim else 0.0) + (0.2 if near else 0) + (0.1 if ev.capture else 0)

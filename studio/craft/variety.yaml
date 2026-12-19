@@ -48,6 +48,8 @@ components:
   name_wall: name_wall
   lower_third: portrait_frame
   timeline: timeline_scrub
+  calendar: timeline_scrub       # the date a line says: a calendar page / a week strip
+  case_file: doc_stack           # the story's record: the line's source pulled from the file drawer
   map_pins: geo_locator
   route_map: route
   illustration_plate: plate_scene

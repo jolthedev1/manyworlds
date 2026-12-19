@@ -23,6 +23,8 @@ export const KIT_COMPONENTS = [
   'spine_diagram',
   // v2.9 number moves
   'running_ledger', 'scale_chart', 'unit_grid', 'macro_insert',
+  // v3.3 the date a line says; the story's record
+  'calendar', 'case_file',
 ];
 
 const SYNC_EVENTS = ['land', 'highlight', 'reveal', 'hit'];

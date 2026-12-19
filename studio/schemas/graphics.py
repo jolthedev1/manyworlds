@@ -912,6 +912,62 @@ class MacroInsertProps(_Props):
         return self
 
 
+WEEKDAYS = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+
+
+class CalendarProps(_Props):
+    """v3.3: the date a line says, as a calendar (renderer/src/kit/stage/CalendarPage.tsx). month: the month's page in
+    its real weekday layout (computed by the renderer from year and month), `day` ringed on the `land` sync. week: the
+    seven days, `weekday` ringed on `land`, `tag` written under the ring. Only the line's (or its fact's) date: no
+    events are written into other days."""
+    mode: Literal["month", "week"] = "month"
+    year: int | None = Field(None, ge=1600, le=2200)
+    month: int | None = Field(None, ge=1, le=12)
+    day: int | None = Field(None, ge=1, le=31)
+    weekday: Literal["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"] | None = None
+    tag: str | None = Field(None, max_length=12)
+    label: str | None = Field(None, max_length=60)
+    kicker: str | None = Field(None, max_length=30)
+    tone: Literal["ink", "accent"] | None = Field(None, description="the ground (a look system sets it per world)")
+    source: str | None = Field(None, max_length=80)
+
+    @model_validator(mode="after")
+    def _date(self) -> "CalendarProps":
+        if self.mode == "month":
+            if self.year is None or self.month is None:
+                raise ValueError("calendar month page needs year and month")
+            if self.day is not None:
+                import calendar as _cal
+                if self.day > _cal.monthrange(self.year, self.month)[1]:
+                    raise ValueError(f"calendar: {self.year}-{self.month:02d} has no day {self.day}")
+        elif self.weekday is None:
+            raise ValueError("calendar week strip needs the weekday it rings")
+        return self
+
+
+class CaseFileEntry(_Props):
+    source: str = Field(min_length=2, max_length=64)
+    tab: str | None = Field(None, max_length=24)      # the short name the drawer tab carries ('Seligson case')
+    year: str | None = Field(None, max_length=8)
+
+
+class CaseFileProps(_Props):
+    """v3.3: the story's record as a file drawer (renderer/src/kit/stage/CaseFile.tsx). `files`: the sources the
+    narration has rested on so far, in the order first cited; `active`: the one this line rests on, pulled forward
+    as an index card carrying `claim`, the story's verified fact from it (the fact sheet's words, never a quotation
+    or a facsimile of the document), and `standing` (COURT RECORD, PRESS, LATER SUMMARY)."""
+    files: list[CaseFileEntry] = Field(min_length=1, max_length=6)
+    active: int | None = Field(None, ge=0, le=5)
+    claim: str = Field(min_length=12, max_length=200)
+    standing: str | None = Field(None, max_length=24)
+
+    @model_validator(mode="after")
+    def _active(self) -> "CaseFileProps":
+        if self.active is not None and self.active >= len(self.files):
+            raise ValueError("case_file active: past the last file")
+        return self
+
+
 STAGE_COMPONENTS = ("hero_number", "portrait_frame", "portrait_roster", "photo_prop", "doc_quote", "name_wall",
                     "illustration_plate", "money_pipe", "spine_diagram", "running_ledger", "scale_chart", "unit_grid", "macro_insert")
 
@@ -960,6 +1016,9 @@ PROPS: dict[str, tuple[type[_Props], GraphicLayer]] = {
     "unit_grid": (UnitGridProps, GraphicLayer.chart),
     # v3.2 Look
     "macro_insert": (MacroInsertProps, GraphicLayer.evidence),
+    # v3.3
+    "calendar": (CalendarProps, GraphicLayer.chart),
+    "case_file": (CaseFileProps, GraphicLayer.evidence),
 }
 
 

@@ -111,7 +111,8 @@ export const adaptProps = (spec: WorldSpec, component: string, props: Record<str
     out.tone = spec.name === 'spotlight' && !isLight(spec) ? 'accent' : 'ink';
     if (spec.name === 'spotlight') out.ghost = null;
   }
-  if (component === 'running_ledger' || component === 'scale_chart' || component === 'unit_grid') {
+  if (component === 'running_ledger' || component === 'scale_chart' || component === 'unit_grid' ||
+      component === 'calendar') {
     // the number moves are world-agnostic: the world is the ground; the accent field is the dark Spotlight's alone
     out.tone = spec.name === 'spotlight' && !isLight(spec) ? 'accent' : 'ink';
   }
