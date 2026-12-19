@@ -808,8 +808,16 @@ def spot_kept(spec, ids) -> set[str]:
     return {e.id for e in spec.elements if on_lit(e)}
 
 
+CAPTION_SHADOW_PX = 22.0  # the caption plate's shadow (Captions.tsx: 0 6px 28px) darkens ~22px above its box
+
+
 def _whole_in(b: Box, pad: float) -> bool:
-    return b[0] >= pad and b[1] >= pad and b[2] <= 1920 - pad and b[3] <= DRAW[3] + 1 and not _band_of(b)
+    """Whole, `pad` inside the frame, clear of the chapter tag, and BAND_GAP_PX above the caption as it is seen: its
+    plate plus the shadow over it (salad u117: a lit CUSTOMERS grown on a cut-in sat 30px over the plate's box but
+    ~10px over its shadow)."""
+    cap = BANDS["caption"]
+    over_cap = b[2] > cap[0] and b[0] < cap[2] and b[3] > cap[1] - CAPTION_SHADOW_PX - BAND_GAP_PX
+    return b[0] >= pad and b[1] >= pad and b[2] <= 1920 - pad and b[3] <= DRAW[3] + 1 and not _band_of(b) and not over_cap
 
 
 def _spot_fades(placed: dict[str, Placed], kept: set[str], cams) -> tuple[set[str], set[str]] | None:
@@ -873,8 +881,11 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
                     # a cut-in frames part of the resting view, never past it (no empty floor beyond the drawing)
                     f[0] = min(max(f[0], rest[0] - 960 / rest[2] + 960 / z), rest[0] + 960 / rest[2] - 960 / z)
                     f[1] = min(max(f[1], rest[1] - 540 / rest[2] + 540 / z), rest[1] + 540 / rest[2] - 540 / z)
+                    f = [round(f[0], 1), round(f[1], 1), round(f[2], 3)]  # checked as the renderer gets it
                     f0 = [r + SPOT_FROM * (v - r) for r, v in zip(rest, f)]
-                    fades = _spot_fades(placed, kept, (f0, f))
+                    # the opening frame, the cut-in and the drift between (the name grows on the word, mid-drift)
+                    cams = [[a + k * (b - a) for a, b in zip(f0, f)] for k in (0.0, 0.25, 0.5, 0.75, 1.0)]
+                    fades = _spot_fades(placed, kept, cams)
                     if fades is None:
                         continue
                     b = to_screen(tgt, f)

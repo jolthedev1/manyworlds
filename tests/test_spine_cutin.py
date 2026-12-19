@@ -112,3 +112,45 @@ def test_the_renderer_mirrors_the_cut_in():
     assert "fades('out')" in TSX and "fades('hush')" in TSX and "k.split('|')[0] === base" in TSX
     assert L.spot_parse("spot_a_s1|out=b,c|hush=d") == ("spot_a_s1", ["b", "c"], ["d"])
     assert L.spot_key(("b", "a"), "S3") == "spot_a+b_s3"
+
+
+def test_a_grown_name_keeps_the_band_gap_over_the_captions_shadow():
+    """salad u117: on the cut-in, the lit CUSTOMERS (x1.3) ended 30px above the caption plate's box but ~10px above
+    its shadow. A lit name must keep BAND_GAP_PX above the caption as seen, at every frame of the drift."""
+    cap = L.BANDS["caption"]
+    seeded = (800.0, 820.0, 1200.0, cap[1] - 30)  # where the grown name sat
+    assert not L._band_of(seeded)  # the plate's box alone let it pass
+    assert not L._whole_in(seeded, L.SPOT_EDGE_PX)
+    assert L._whole_in((800.0, 780.0, 1200.0, cap[1] - L.CAPTION_SHADOW_PX - L.BAND_GAP_PX), L.SPOT_EDGE_PX)
+
+
+def _caption_gap_ok(raw):
+    spec = L.compile_spec(DiagramSpec.model_validate(raw))
+    raw2, _, _ = actor_closeups(raw)
+    bad, n = [], 0
+    for name, f in raw2["foci"].items():
+        if not name.startswith(("spot_", "spotn_")):
+            continue
+        key, _, _ = L.spot_parse(name)
+        ids = tuple(key.split("_", 1)[1].rsplit("_", 1)[0].split("+"))
+        state = key.rsplit("_", 1)[1].upper()
+        st = next(s for s in spec.states if s.name == state)
+        rest = L.camera_of(spec, st)[1]
+        if f[2] <= rest[2] * 1.01:
+            continue
+        n += 1
+        placed = L.layout(spec, state, probe_tags={i: L.tag_name(i) for i in ids},
+                          spot=ids if key.startswith("spot_") else ())
+        f0 = [r + L.SPOT_FROM * (v - r) for r, v in zip(rest, f)]
+        for k in (0.0, 0.5, 1.0):
+            cam = [a + k * (b - a) for a, b in zip(f0, f)]
+            for i in L.spot_kept(spec, ids) & set(placed):
+                if any(not L._whole_in(L.to_screen(b, cam), L.SPOT_EDGE_PX)
+                       for b in placed[i].shapes + [w.box for w in placed[i].words]):
+                    bad.append((name, i, k))
+    return n, bad
+
+
+def test_every_ep02_cut_in_keeps_its_lit_parts_clear_of_the_captions():
+    n, bad = _caption_gap_ok(FOREVER)
+    assert n > 50 and not bad, bad[:5]
