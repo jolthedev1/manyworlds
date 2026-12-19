@@ -200,6 +200,27 @@ class Places:
                 here = ps[-1]
 
 
+_NOT_HEAD = {"and", "or", "but", "to", "in", "on", "at", "by", "for", "from", "with", "of", "is", "was", "were",
+             "are", "had", "has", "said", "says", "that", "where", "when", "which", "who", "then", "after", "before",
+             "until", "into", "through", "via", "itself", "too", "again", "once"}
+
+
+def _modifier(text: str, p) -> bool:
+    """Whether the place is used as a modifier ("a Dallas marketing executive", "a New York firm"): its name runs
+    straight into a word it describes, with no punctuation or function word between."""
+    off = p[5] if len(p) > 5 else -1
+    m = re.compile(r"\b" + re.escape(p[4]) + r"\b", re.I).search(text, max(0, off)) if off >= 0 else None
+    m = m or re.compile(r"\b" + re.escape(p[4]) + r"\b", re.I).search(text)
+    if m is None:
+        return False
+    nxt = re.match(r"\s+([A-Za-z][\w-]*)", text[m.end():])
+    prev = re.search(r"([A-Za-z]+)\s+$", text[:m.start()])
+    # "a Dallas marketing executive", "the New York Stock Exchange": a determiner, the place, then what it describes
+    # ("a federal grand jury in Newark indicted" is a place: no determiner before it)
+    return bool(nxt) and nxt.group(1).lower() not in _NOT_HEAD and bool(prev) and \
+        prev.group(1).lower() in ("a", "an", "the", "his", "her", "its", "their", "our", "this", "that")
+
+
 def place_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places) -> list:
     """The Map Room: a route when the story moves between places, a locator when it lands somewhere new."""
     from .moves import Cand, _clip
@@ -241,8 +262,12 @@ def place_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places) -> list
             # put "New York" on screen three times, at 1:13, 4:34 and 5:55, for "a New York firm", "Bayonne to New
             # York" and "the New York Stock Exchange")
             return out
-        # no view: the component frames its places itself (GeoRouteMap)
-        props = {"hubs": [dict(hubs[-1], size=1.4)], "routes": [], "label_mode": "hubs", "title": _clip(p[4], 40)}
+        if _modifier(text, p):
+            # "a Dallas marketing executive" (ep02 u044): the place describes someone, the story does not go there
+            return out
+        # no view: the component frames its places itself (GeoRouteMap); its pin names the place, so no title
+        # saying it again ("Dallas" over a "DALLAS" pin and nothing else, ep02 u044)
+        props = {"hubs": [dict(hubs[-1], size=1.4)], "routes": [], "label_mode": "hubs"}
         if kicker:
             props["kicker"] = kicker
         out.append(Cand("", "", "graphic", "route_map", props, f"map:{p[1]}", [], 0.5,
@@ -360,8 +385,11 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
         props = {"kind": "signature", "lines": [head, _clip(_sentence_with(text, SIGN), 64)]}
         if kicker:
             props["kicker"] = kicker
-        out.append(Cand("", "", "graphic", "macro_insert", props, None, [("hit", None, max(u.start + 0.2, t - 0.3))],
-                        0.66, f"says \"{m.group(0)}\": the pen on the line, very close", texts=[]))
+        # the same pen on the same CONTRACT is one picture whatever line it types (ep02 set it four times, two of
+        # them 11 s apart): once a chapter
+        out.append(Cand("", "", "graphic", "macro_insert", props, f"sign:{head}:{u.chapter}",
+                        [("hit", None, max(u.start + 0.2, t - 0.3))], 0.66,
+                        f"says \"{m.group(0)}\": the pen on the line, very close", texts=[]))
     # the ledger line: a money figure that moved (paid, owed, cost ...), or a big counted thing
     fig = money[0] if money and LEDGER.search(text) else (counts[0] if counts and counts[0].value >= 100 else None)
     if fig is not None and fig.t0 - u.start <= 2.4:
@@ -418,6 +446,9 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
             fields.append(["TO", ps[0][4].upper()[:14]])
         if "companion" in low:
             fields.append(["SEAT", "COMPANION"])
+        if re.search(r"\b(?:spend|spends|spent|spending|redeem\w*|cash(?:es|ed)? in|pay|pays|paid)\b[^.]{0,24}\bmiles\b|"
+                     r"\bmiles\b[^.]{0,12}\b(?:on|for) (?:a|the|your|his|her) (?:seat|ticket|flight)", low):
+            fields.append(["FARE", "MILES"])   # "when you spend those miles on a seat" (ep01): an award seat
         # a count of the tickets themselves ("three thousand and nine reservations"), never another count the line
         # says ("He hadn't bought one in twenty one years" printed COUNT 21 on a ticket, ep02 u003)
         tc = next((c for c in counts if c.spoken and re.search(
@@ -431,10 +462,11 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
         props = {"kind": "ticket", "title": noun, "fields": fields[:4]}
         if kicker:
             props["kicker"] = kicker
-        if t - u.start <= max(2.5, 0.6 * u.dur):
-            # a ticket with nothing on it but its name is one picture however often it is set (ep02 set the blank
-            # TICKET seven times): keyed so the film shows it once; a ticket the line fills in is its own
-            key = None if fields else f"ticket:{noun}"
+        if t - u.start <= max(2.5, 0.6 * u.dur) and fields:
+            # a ticket with nothing on it but its name says nothing (ep02 u003 TICKET, u071 RESERVATION): only a
+            # ticket the line fills in (a class, a place, a seat, a count) is offered. The same face twice is one
+            # picture: keyed by what it says
+            key = "ticket:" + "|".join(v for _, v in fields[:4])   # TICKET or RESERVATION, the same SEAT COMPANION
             out.append(Cand("", "", "graphic", "macro_insert", props, key, [("hit", None, t)],
                             0.5 + 0.06 * min(3, len(fields)),
                             f"says \"{m.group(0)}\": the perforated edge of the {noun.lower()}, very close", texts=[]))

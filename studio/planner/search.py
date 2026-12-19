@@ -25,7 +25,9 @@ from dataclasses import dataclass, field, replace
 
 from ..editorial.variety import TEXT_KEYS, _windows
 from .model import Inputs, Unit
-from .moves import STAGE_WORLDABLE, Cand, DiagramState, Matcher, diagram_candidates, holds_ok, stands_in, unit_candidates
+from .moves import (STAGE_WORLDABLE, Cand, DiagramState, Matcher, diagram_candidates, holds_ok, spine_cams_jump,
+                    stands_in, unit_candidates)
+from ..editorial.plan_lint import TYPE_RUN_N, TYPE_RUN_S
 from .repair import FILM_WIDE_PICTURE_CHECKS
 
 BEAM = 16
@@ -230,6 +232,9 @@ class Planner:
                 bad.append("era_banned")
         if c.asset and c.asset in st.used:
             bad.append("reuse")
+        if c.component == "spine_diagram" and st.picks and st.picks[-1].cand.component == "spine_diagram" and \
+                st.picks[-1].unit == u.idx - 1 and spine_cams_jump(self.inp.diagram, st.picks[-1].cand.props, c.props):
+            bad.append("jump")   # the same drawing a little closer across a cut reads as a glitch (cut_qc join_jump)
         if getattr(c, "reprise", ""):
             # a picture's deliberate reprise (moves.REPRISE_GAP_S): only after the picture was shown, at least two
             # minutes before, on a line naming what that first line named; never relaxed (not in RELAX_ORDER)
@@ -357,6 +362,14 @@ class Planner:
     def _score(self, st: State, c: Cand, u: Unit) -> tuple[float, str, list[str]]:
         s = c.relevance + self.bias.get((u.idx, c.move), 0.0)
         notes = []
+        if c.move == "text_card" and c.component == "hero_number":
+            # a third type card in one style within a minute reads as one card set over and over (plan_lint
+            # type_runs): anything else the line has goes first
+            near = sum(1 for p in st.picks[::-1][:12] if p.cand.move == "text_card" and p.cand.component == "hero_number"
+                       and u.start - p.start <= TYPE_RUN_S)
+            if near >= TYPE_RUN_N - 1:
+                s -= 0.6
+                notes.append("type_run")
         prev = st.picks[-1].cand if st.picks else None
         join = ""
         if prev is not None:
@@ -636,7 +649,7 @@ class Planner:
     RELAX_ORDER = ("literal_wrong", "reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
                    "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "banned",
                    "subject_near", "subject_cap", "plate_hold",
-                   "repair", "reuse")
+                   "repair", "reuse", "jump")
 
     def _relax(self, beam: list[State], u: Unit, blocked: dict[str, int]) -> list[State]:
         """Nothing fits: allow the softest blocking constraints (cumulatively, in RELAX_ORDER) for this unit only,

@@ -203,10 +203,12 @@ def test_a_signature_keeps_the_whole_list_of_names():
 
 
 def test_a_blank_ticket_is_one_picture_per_film():
+    # round 9: a ticket with nothing on it but its name is not offered at all, and a filled-in face is keyed by what it
+    # says (the same SEAT COMPANION face is one picture): tests/test_graphics_round9b.py
     from studio.planner import inserts
     import inspect
     src = inspect.getsource(inserts.macro_candidates)
-    assert 'key = None if fields else f"ticket:{noun}"' in src
+    assert 'key = "ticket:" + "|".join(v for _, v in fields[:4])' in src and "and fields:" in src
 
 
 def test_every_stamp_word_fits_the_band_whole():

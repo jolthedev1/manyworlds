@@ -62,7 +62,7 @@ def test_a_place_the_story_is_already_in_gets_no_second_locator(tmp_path):
     from tests.test_planner_inserts import _units
     inp, units = _units(tmp_path)
     us = copy.deepcopy(units)
-    for i, text in ((10, "Haupt was a New York firm, and a busy one."), (11, "Nobody read the small print that year."),
+    for i, text in ((10, "Haupt was a firm in New York, and a busy one."), (11, "Nobody read the small print that year."),
                     (12, "It was a member of the New York Stock Exchange.")):
         us[i] = replace(us[i], text=text, display=text)
     P = Places(inp, us)

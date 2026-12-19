@@ -1458,6 +1458,41 @@ def relight_reads(dm, story: str, actor: str) -> bool:
     return _READS[key]
 
 
+_COMPILED: dict[int, object] = {}
+
+
+def spine_cams_jump(dm, a: dict, b: dict) -> bool:
+    """Whether two adjacent spine shots (props a then b) would cut badly: between near-identical cameras, a small
+    zoom or shift of the same drawing (diagram_layout.cams_jump on shot_cams: A's last camera, B's first; cut_qc
+    join_jump; ep02 u033 > u034, two neighbouring actors pushed in about the same), or from a light on the drawing to
+    the same state unlit on the same camera (ep02 u030 > u031: the grown "+$150K" snapped back across the cut)."""
+    if dm is None or dm.spec is None or dm.component != "spine_diagram":
+        return False
+    try:
+        from studio.schemas.diagram import DiagramSpec
+        from studio.schemas.diagram_layout import cams_jump, compile_spec, shot_cams
+        key = id(dm.spec)
+        if key not in _COMPILED:
+            _COMPILED[key] = compile_spec(DiagramSpec.model_validate(dm.spec))
+        spec = _COMPILED[key]
+        rest = {st.name: st.focus for st in spec.states}
+
+        def norm(p: dict) -> dict:  # as validate_props hands them to the renderer: "all" is the state's rest (fit_sX)
+            p = dict(p)
+            if p.get("focus") == "all":
+                p["focus"] = rest.get(p.get("state"))
+            if p.get("from_focus") == "all" and p.get("from_state"):
+                p["from_focus"] = rest.get(p["from_state"])
+            return p
+        last_a, first_b = shot_cams(spec, norm(a))[1], shot_cams(spec, norm(b))[0]
+    except Exception:
+        return False
+    if a.get("light") and not b.get("light") and a.get("state") == b.get("state") == b.get("from_state") and \
+            not b.get("reveal") and all(abs(x - y) < 1e-6 for x, y in zip(last_a, first_b)):
+        return True
+    return bool(cams_jump(last_a, first_b))
+
+
 def _preview(inp: Inputs, units: list[Unit], u: Unit, d: "DiagramState", R: dict) -> list[Cand]:
     """Before the diagram's first state is fired: a line naming one of its actors, shortly before the state's own word,
     shows the scale with just the actors named so far (the rest hidden); the next such line adds its actor; the

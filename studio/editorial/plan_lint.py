@@ -293,6 +293,16 @@ def repeated_cards(plan: dict, min_n: int = REPEAT_MIN) -> list[Finding]:
     out = []
     for key, bs in by.items():
         if len(bs) < min_n:
+            # twice close together is a repeat too (ep02: the SEAT COMPANION ticket at 1:50 and 2:47)
+            near = [(a, b) for a, b in zip(bs, bs[1:]) if (b["start_frame"] - a["start_frame"]) / fps < NEAR_REPEAT_S]
+            if near:
+                a, b = near[0]
+                comp = comp_of(a)
+                out.append(Finding("repeated_card", round(b["start_frame"] / fps, 2),
+                                   f"the same {comp} is set again {(b['start_frame'] - a['start_frame']) / fps:.0f}s "
+                                   f"after itself ({a['id']}, {b['id']}): only its dressing changes",
+                                   "give the later line what has changed, or another kind of shot", "minor", b["id"],
+                                   {"beats": [a["id"], b["id"]], "component": comp}))
             continue
         comp = comp_of(bs[0])
         out.append(Finding("repeated_card", round(bs[0]["start_frame"] / fps, 2),
@@ -301,6 +311,38 @@ def repeated_cards(plan: dict, min_n: int = REPEAT_MIN) -> list[Finding]:
                            "keep the first; give the later beats what has changed since (a new figure, the next "
                            "file, the day's outcome) or another kind of shot", "minor", bs[0]["id"],
                            {"beats": [b["id"] for b in bs], "component": comp}))
+    return out
+
+
+NEAR_REPEAT_S = 90.0      # the same card twice this close reads as a repeat (a planned reprise waits >= 120 s)
+TYPE_RUN_N, TYPE_RUN_S = 3, 60.0
+
+
+def _type_only(b: dict) -> bool:
+    p = (b.get("graphic") or {}).get("props") or {}
+    return comp_of(b) == "hero_number" and bool(p.get("text")) and p.get("value") is None
+
+
+def type_runs(plan: dict, n: int = TYPE_RUN_N, span_s: float = TYPE_RUN_S) -> list[Finding]:
+    """n+ type-only hero cards (the same style: words set on the ground, no figure) within span_s: minor, one finding
+    per run. Consecutive or not, three of them in a minute read as one card set over and over (ep02 cold open)."""
+    fps = plan.get("fps", 30)
+    cards = [b for b in plan.get("beats") or [] if _type_only(b)]
+    out, k = [], 0
+    while k + n - 1 < len(cards):
+        j = k + n - 1
+        if (cards[j]["start_frame"] - cards[k]["start_frame"]) / fps <= span_s:
+            while j + 1 < len(cards) and (cards[j + 1]["start_frame"] - cards[k]["start_frame"]) / fps <= span_s:
+                j += 1
+            run = cards[k:j + 1]
+            out.append(Finding("type_run", round(run[0]["start_frame"] / fps, 2),
+                               f"{len(run)} type cards in the same style within {span_s:.0f}s "
+                               f"({', '.join(b['id'] for b in run)})",
+                               "give some of these lines a picture, a page or the diagram", "minor", run[0]["id"],
+                               {"beats": [b["id"] for b in run]}))
+            k = j + 1
+        else:
+            k += 1
     return out
 
 
@@ -428,7 +470,7 @@ def main(argv=None) -> int:
     pub = a.public or (a.plan.parent / "public")
     side = load_sidecars(plan["beats"], pub if pub.is_dir() else None)
     found, stats = lint(plan, load_words(a.words), side, R)
-    found += chapter_tag_twice(plan) + card_words(plan, load_words(a.words)) + repeated_cards(plan)
+    found += chapter_tag_twice(plan) + card_words(plan, load_words(a.words)) + repeated_cards(plan) + type_runs(plan)
     print(render_text(fold_root_causes(found), stats))
     if a.json:
         a.json.write_text(json.dumps({"stats": stats, "findings": [f.as_dict() for f in found]}, indent=1, default=str))
