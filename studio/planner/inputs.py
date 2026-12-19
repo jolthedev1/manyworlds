@@ -708,7 +708,7 @@ def actor_closeups(spec: dict) -> tuple[dict, dict[str, dict[str, str]], dict[st
     passes through), {element: {state: focus name}} and {element: the states whose drawing holds it}."""
     try:
         from studio.schemas.diagram import DiagramSpec
-        from studio.schemas.diagram_layout import auto_focus, camera_of, compile_spec, layout
+        from studio.schemas.diagram_layout import auto_focus, camera_intruders, camera_of, compile_spec, layout
         model = DiagramSpec.model_validate(spec)
         compiled = compile_spec(model)
     except Exception:  # noqa: BLE001 - a spec the renderer rejects gets no close-ups; validate_props says why
@@ -725,8 +725,8 @@ def actor_closeups(spec: dict) -> tuple[dict, dict[str, dict[str, str]], dict[st
             if e.kind not in ACTOR_KINDS or e.id not in placed:
                 continue
             f = [round(v, 1) for v in auto_focus(placed, [e.id], 80, 2.0)]
-            if f[2] < rest_zoom * CLOSEUP_GAIN:
-                continue
+            if f[2] < rest_zoom * CLOSEUP_GAIN or camera_intruders(placed, f):
+                continue  # no gain, or no widening keeps the drawing whole and clear of the captions: spotlight it
             name = next((k for k, v in foci.items() if k.startswith(f"el_{e.id}") and isinstance(v, list)
                          and all(abs(a - b) < 1 for a, b in zip(v, f))), None)
             if name is None:

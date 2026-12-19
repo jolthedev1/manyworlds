@@ -1101,6 +1101,14 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                     k = 1.6 * (1 + 0.5 * max(0, n - 4)) / i.zoom
                     b["via"] = [round(via[0] - i.push[0] * k, 1), round(via[1] - i.push[1] * k, 1)]
                     moved.add(b["id"])
+            elif i.kind == "cross":  # a crossing on an arrowhead, a stamp or a word: the later line bends round
+                fl = by.get(i.a)
+                if fl is None or fl["id"] in moved or not isinstance(fl.get("from"), list) or not isinstance(fl.get("to"), list):
+                    continue
+                n = seen[("cross", i.a, i.b)] = seen.get(("cross", i.a, i.b), 0) + 1
+                if n <= 4:
+                    _bend(raw, fl, i.zoom, tethers, rigid)
+                    moved.add(fl["id"])
             elif i.kind == "host":  # a stamp lifted off its host goes back onto it (what crowds it moves next round)
                 e = by.get(i.a)
                 if e is None or e["id"] in moved:
@@ -1308,6 +1316,81 @@ def _follow(raw: dict, tethers: dict[str, list]) -> None:
             shift = [shift[0] + d[0] / 2, shift[1] + d[1] / 2]
         if f.get("via") and shift != [0.0, 0.0]:
             f["via"] = [round(f["via"][0] + shift[0], 1), round(f["via"][1] + shift[1], 1)]
+
+
+def _bend(raw: dict, fl: dict, zoom: float, tethers: dict, rigid: dict | None = None) -> None:
+    """Try bends of a flow (its via pushed across its chord, 4 distances each way, in screen px), its ends going back
+    to their parts' edge ports facing each new bend, and keep the one that leaves the fewest problems involving it.
+    With `rigid`, when no bend clears it, the light part it leaves from moves too (salad_back S6: the rescue fund sat
+    right above the banks, and no bend of its pipe crossed the row clear of the chevron and SUSPENDED)."""
+    by = {e["id"]: e for e in raw["elements"]}
+
+    def snap_ends() -> None:
+        try:
+            cs = _compiled(DiagramSpec.model_validate(raw))
+        except Exception:  # noqa: BLE001
+            return
+        for t in tethers.get(fl["id"], []):
+            if t[1] in by and by[t[1]]["kind"] == "token":
+                _snap(fl, by[t[1]], t[3], {fl["id"]: [list(t)]}, cs, by, raw)
+
+    def score() -> tuple[int, int]:
+        try:
+            iss = layout_issues(DiagramSpec.model_validate(raw))
+        except Exception:  # noqa: BLE001
+            return (10 ** 6, 10 ** 6)
+        return (sum(1 for i in iss if fl["id"] in (i.a, i.b) and i.kind != "small"), len(iss))
+    fa, ta = list(fl["from"]), list(fl["to"])
+    v0 = fl.get("via") or [(fa[0] + ta[0]) / 2, max(fa[1], ta[1]) + 30]
+    nx, ny = -(ta[1] - fa[1]), ta[0] - fa[0]
+    n = math.hypot(nx, ny) or 1.0
+    best = (score(), 0.0, (fl.get("via"), fa, ta))
+    ux, uy = (ta[0] - fa[0]) / n, (ta[1] - fa[1]) / n  # along the chord: where the bend crosses what it crosses
+    for d in (60, -60, 120, -120, 200, -200, 300, -300):
+        for along in (0, -150, 150):
+            fl["from"], fl["to"] = list(fa), list(ta)
+            fl["via"] = [round(v0[0] + (nx / n * d + ux * along) / zoom, 1), round(v0[1] + (ny / n * d + uy * along) / zoom, 1)]
+            snap_ends()
+            sc = score()
+            if (sc, abs(d) + abs(along)) < (best[0], abs(best[1])):
+                best = (sc, abs(d) + abs(along), (fl["via"], list(fl["from"]), list(fl["to"])))
+        if best[0][0] == 0:
+            break
+    via, fl["from"], fl["to"] = best[2]
+    if via is None:
+        fl.pop("via", None)
+    else:
+        fl["via"] = via
+    for t in tethers.get(fl["id"], []):
+        if t[1] in by:
+            t[2] = _origin(t[1], by, 0, raw["states"], t[3])
+    src = next((t for t in tethers.get(fl["id"], []) if t[0] == "from" and t[1] in by), None)
+    if rigid is None or not best[0][0] or not src or rigid.get(src[1], 10) >= RIGID["row"] or by[src[1]]["kind"] != "token":
+        return
+    part = by[src[1]]
+    key = "dx" if part.get("on") else "x"
+    keep = (part.get(key, 0), {k: fl.get(k) for k in ("from", "to", "via")}, [list(t) for t in tethers.get(fl["id"], [])])
+    top = (best[0], keep)
+    for mx in (-120, 120, -240, 240, -360):
+        part[key] = round(keep[0] + mx / zoom, 1)
+        _follow(raw, {fl["id"]: tethers.get(fl["id"], [])})
+        _bend(raw, fl, zoom, tethers)
+        sc = score()
+        if sc < top[0]:
+            top = (sc, (part.get(key, 0), {k: fl.get(k) for k in ("from", "to", "via")}, [list(t) for t in tethers.get(fl["id"], [])]))
+        # back to where it was before the next try
+        part[key] = keep[0]
+        fl.update({k: v for k, v in keep[1].items() if v is not None})
+        if keep[1].get("via") is None:
+            fl.pop("via", None)
+        tethers[fl["id"]] = [list(t) for t in keep[2]]
+        if top[0][0] == 0:
+            break
+    part[key] = top[1][0]
+    fl.update({k: v for k, v in top[1][1].items() if v is not None})
+    if top[1][1].get("via") is None:
+        fl.pop("via", None)
+    tethers[fl["id"]] = [list(t) for t in top[1][2]]
 
 
 def _search(raw: dict, e: dict, zoom: float) -> None:
