@@ -484,16 +484,13 @@ def repair_spec(raw: dict, story: dict | None = None, figures: dict[str, list[st
     return min(ok, key=lambda t: len(t[1])) if ok else tried[-1]
 
 
-STALE_KINDS = ("plate", "orphan", "loose", "lit", "weak_spot", "lit_cut")  # rules a spec built before them may break
-
-
 def stale_reasons(spec: DiagramSpec | dict) -> list[str]:
-    """Why a saved spec is stale against the current layout rules: what it breaks of the rules added since specs were
-    first saved (STALE_KINDS: spotlight foci across the caption plate, orphans and weak spots, a caption apart from
-    its miniature, a greyed part out-reading the lit one, a lit part cut by the frame). Empty: current."""
+    """Why a saved spec is stale against the current layout rules: every hard layout rule it breaks now (validate_props
+    would refuse it, so a plan carrying it renders what the rules no longer allow: salad S3, u044, lopsided; S6, an
+    empty ALLIED box and RECEIPTS on its edge). Empty: current."""
     from .schemas.diagram_layout import layout_issues
     spec = spec if isinstance(spec, DiagramSpec) else DiagramSpec.model_validate(spec)
-    return [i.msg for i in layout_issues(spec) if i.kind in STALE_KINDS]
+    return [i.msg for i in layout_issues(spec)]
 
 
 def _specs_in(doc, where: str):

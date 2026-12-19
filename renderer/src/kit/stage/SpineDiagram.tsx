@@ -243,6 +243,8 @@ type Ctx = {
   muted?: boolean;
   /** a spotlight cut-in's lit name: its size factor (1 = as drawn; SPOT_NAME once lit) */
   grow: (id: string) => number;
+  /** how far (world px, in its own frame) a part at local height y may rise and stay DROP_EDGE inside the frame's top */
+  headroom: (id: string, y: number) => number;
   /** the palette before a spotlight dims it (inkOf mixes from it, then shades) */
   C0: Ctx['C'];
   /** a stated value's two ends in this scene (from, to): a gauge's figure snaps between them */
@@ -575,6 +577,16 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
     needle: (id) => sim.nd[id] ?? val(id, 'value'),
     grow: (id) => 1 + (SPOT_NAME - 1) * Math.max(spotGrow && lights.includes(id) ? litC(id) * release : 0,
       prevGrow && prevIds.includes(id) ? carry : 0),
+    headroom: (id, y) => {
+      // up its groups to the world, then through the camera at this frame
+      let wy = y;
+      let k = 1;
+      for (let g = byId[id]?.parent, d = 0; g && d < 6; g = byId[g]?.parent, d++) {
+        wy = val(g, 'y') + val(g, 'scale') * wy;
+        k *= val(g, 'scale');
+      }
+      return Math.max(0, ((wy - ccy) * cz + 540 - DROP_EDGE) / (cz * Math.max(k, 1e-3)));
+    },
     C0: C, ends: (id, key) => [Number(from[id]?.[key] ?? 0), Number(to[id]?.[key] ?? 0), Number(from[id]?.show ?? 0)], ...NO_SHADE};
   const shaded = (e: El): Ctx => {
     const sh = shadeOf(C.base, dimOf(e));
@@ -838,7 +850,10 @@ const Token: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   let sx = 1;
   let sy = 1;
   if (e.drop) {
-    dy = show < 1 ? -380 * (1 - show) : 0;
+    // it falls from at most DROP_PX above, never from above the frame: from its first visible frame its top stays
+    // DROP_EDGE inside the frame (ep02 u019: the $250K brick entered cut off at the top)
+    const fall = Math.min(DROP_PX, c.headroom(e.id, p.y - glyphH(e.glyph) * s));
+    dy = show < 1 ? -fall * (1 - show) : 0;
     if (show >= 0.999) {
       const sq = wobble(since - 0.5, 0.12, 22, 7);
       sx = 1 + sq;
@@ -921,6 +936,8 @@ const TAG_PX = 36;
 const SPOT_NAME = 1.3;
 const RELEASE_S = 0.3; // a wide-hold spotlight's grown names ease back to size over its last 0.3s (diagram_layout.RELEASE_S)
 const SPOT_FROM = 0.8;
+const DROP_PX = 380; // a dropped part falls from this far above its place (diagram_layout.DROP_PX) ...
+const DROP_EDGE = 24; // ... or less: its top never above this inside the frame
 const CARRY_S = 0.5; // a spotlight continuing the last cut-in: the last shot's light, names and faded parts hand over (diagram_layout.CARRY_S)
 const SPOT_DIM = 0.35;
 const GAUGE_PLATE = {h: 1.3, pad: 0.9}; // the dial's name plate: height and side padding, in label px

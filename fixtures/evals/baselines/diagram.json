@@ -135,7 +135,7 @@
     "tol": 0
    },
    "hard_issues": {
-    "value": 1.0,
+    "value": 0.0,
     "better": "lower",
     "tol": 0
    },
@@ -150,7 +150,7 @@
     "tol": 0
    },
    "hard.fill": {
-    "value": 1.0,
+    "value": 0.0,
     "better": "lower",
     "tol": 0
    },
@@ -225,7 +225,7 @@
     "tol": 0
    },
    "fill_min": {
-    "value": 0.5428,
+    "value": 0.6101,
     "better": "higher",
     "tol": 0.02
    },
@@ -235,7 +235,7 @@
     "tol": 0.03
    },
    "hole_max": {
-    "value": 0.1649,
+    "value": 0.1389,
     "better": "lower",
     "tol": 0.03
    },
@@ -260,12 +260,12 @@
     "tol": 0
    },
    "compile_problems": {
-    "value": 1.0,
+    "value": 0.0,
     "better": "lower",
     "tol": 0
    },
    "fill_gap_to_hand": {
-    "value": 0.1463,
+    "value": 0.0981,
     "better": "lower",
     "tol": 0.03
    }

@@ -44,6 +44,8 @@ MAX_NEW_TEXT = 4       # worded elements that appear (or change words) in one st
 MAX_VISIBLE_TEXT = 7   # worded elements on screen at once
 MIN_GAP_PX = 12        # between a word and any other word, solid shape or line (screen px)
 ICON_GAP_PX = 20       # between a figure and another part's icon or words (salad_back S5: $6M crowding the tank)
+EM_GAP = 0.5           # ... and a word keeps half its own size (on screen, up to ICON_GAP_PX) from another part's icon
+#                        (salad S6: the R of RECEIPTS against ALLIED's border)
 SAFE = (96.0, 54.0, 1824.0, 1026.0)  # 90% title-safe area of the 1920x1080 frame
 # where a wide view puts the drawing: title-safe at the sides, and above a one-line burned-in caption (its plate's top
 # is at 1080 - 96 - 82 = 902) by BAND_GAP_PX, so a caption never covers it nor sits flush under it (salad_back S3/S4:
@@ -795,6 +797,7 @@ SPOT_PUSH = (1.5, 1.45, 1.4)  # a spotlight's cut-in past the resting camera: th
 #   (cut_qc join_jump; ep02 u047 > u048 at 1.12x, u075 > u076 at 0.80x). With none, the light plays on the rest.
 SPOT_NAME_SCALE = 1.3  # the lit actor's name on a cut-in (SpineDiagram.tsx SPOT_NAME)
 RELEASE_S = 0.3  # a spotlight on the wide view gives its grown names back over its shot's last 0.3s (TSX RELEASE_S)
+DROP_PX, DROP_EDGE = 380.0, 24.0  # a dropped part falls from at most this far above, its top never past this inside the frame (TSX)
 SPOT_EDGE_PX = 24  # on a cut-in, the lit actors (and what sits on them) keep this far inside the frame's edges
 SPOT_WORD_EDGE_PX = 16  # a dimmed word left on a cut-in keeps this far inside the frame, else it fades (u072: "$1M+")
 SPOT_FROM = 0.8  # the cut-in opens this far into its push and drifts the rest of the way over the beat (TSX SPOT_FROM)
@@ -1265,7 +1268,35 @@ def cutin_lean(spec, state: str, ids, grow: bool, f: list[float], gone=()) -> tu
     """A spotlight cut-in on camera `f` as drawn (its faded parts gone, the rest dimmed), judged by ink_lean."""
     placed = layout(spec, state, probe_tags={i: tag_name(i) for i in ids}, spot=tuple(ids) if grow else ())
     kept = spot_kept(spec, ids)
-    return ink_lean({i: q for i, q in placed.items() if i not in gone}, f, set(ids), {i for i in placed if i not in kept})
+    return ink_lean({i: q for i, q in placed.items() if i not in gone}, f, set(ids), {i for i in placed if i not in kept},
+                    CUTIN_LEAN_K)
+
+
+CUTIN_LEAN_K = 0.85  # a cut-in is judged inside this share of geometry_qc's lean: the model reads a push's ink a little
+#                      lower than the render does (salad u045: model dy -0.146, render -0.16), and a refused push only
+#                      holds the wide view
+
+
+def shot_lean(spec, props: dict) -> tuple[bool, dict | None]:
+    """A spine shot's settled frame as geometry_qc's `lopsided` reads it (ink_lean): its last camera (shot_cams), its
+    lights, and the parts it holds back (props.hide) left out. For the planner: holding back a part that carries the
+    state's weight empties its side of the resting camera (ep02 u090: S8 with the UPHELD stamp held back, the right
+    third empty, the kit's dx -0.19)."""
+    names = [x.name for x in spec.states]
+    state = props.get("state") if props.get("state") in names else names[-1]
+    lights = tuple(props.get("light") or ())
+    key = shot_spot(spec, props)
+    f = shot_cams(spec, props)[1]
+    gone = set(props.get("hide") or ())
+    if key is not None:
+        _, out, _ = spot_parse(key)
+        gone |= set(out)
+        ids = tuple(key.split("|")[0].split("_", 1)[1].rsplit("_", 1)[0].split("+"))
+        placed = grown_layout(spec, layout(spec, state, spot=ids if key.startswith("spot_") else ()), ids, spot_grow(key))
+        dim = {i for i in placed if i not in spot_kept(spec, ids)}
+    else:
+        placed, dim = layout(spec, state), set()
+    return ink_lean({i: q for i, q in placed.items() if i not in gone}, f, set(lights), dim)
 
 
 def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
@@ -1323,7 +1354,7 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
                         continue  # it would fade most of the drawing: the subject alone on the ground (salad u029:
                         #           "$8M CAPITAL" in an empty frame), an isolation, not a cut-in
                     if ink_lean({i: q for i, q in placed.items() if i not in fades[0]}, f, set(ids),
-                                {i for i in placed if i not in kept})[0]:
+                                {i for i in placed if i not in kept}, CUTIN_LEAN_K)[0]:
                         continue  # the picture would lean, as geometry_qc reads it (kit-fix3 r10: 22 cut-ins
                         #           framed high, the top cropped)
                     b = to_screen(tgt, f)
@@ -1620,7 +1651,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided | adrift | dim_dominates
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided | adrift | dim_dominates | empty_plate
     state: str
     a: str = ""
     b: str = ""
@@ -1703,7 +1734,7 @@ def layout_issues(spec) -> list[Issue]:
                     ci = composition_issue(s.name, composition(placed, f), z)
                     if ci is not None:
                         errs.append(ci)
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec) + lopsided_issues(spec) + adrift_issues(spec) + dim_dominates_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec) + lopsided_issues(spec) + adrift_issues(spec) + dim_dominates_issues(spec) + empty_plate_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -1794,6 +1825,9 @@ def collision_issues(spec) -> list[Issue]:
                             # an icon hung on a word keeps clear of its ink, not its line box (adrift_issues: the lock
                             # under the infinity sign, whose box runs 32px below the sign)
                             hung = (spec.element(b.id).on or "").split(":")[0] == a.id
+                            if not (pinned or hung or w.role == "tag" or w.key) and w.font == "caps" and a.kind == "token" and \
+                                    b.kind not in ("beam", "flow", "arrow"):
+                                need = max(need, min(ICON_GAP_PX, EM_GAP * w.px * a.gscale * z))
                             if _gap_box(scr(word_ink(w)) if hung else wbox, scr(sh)) < need:
                                 hit = ("its shape", scr(sh), need)
                                 break
@@ -2108,13 +2142,19 @@ def adrift_issues(spec) -> list[Issue]:
             b = to_screen(_union(h.shapes) if h.shapes else _union([word_ink(w) for w in h.words]), f)
             dx, dy = max(b[0] - a[2], a[0] - b[2], 0.0), max(b[1] - a[3], a[1] - b[3], 0.0)
             reach = ADRIFT_SHARE * (a[3] - a[1])
-            if max(dx, dy) <= reach or e.id in found:
+            # hung under (or over) a word, it hangs from the word's letters: its middle within their span, not off to
+            # one side under the next part (the story's lock_forever, slid 100px left of the infinity sign)
+            cx = (a[0] + a[2]) / 2
+            side = 0.0 if h.shapes else (b[0] - cx + 2 if cx < b[0] else b[2] - cx - 2 if cx > b[2] else 0.0)
+            if (max(dx, dy) <= reach and not side) or e.id in found:
                 continue
-            mx = 0.0 if dx <= reach else (dx - reach + 2) * (1 if a[2] < b[0] else -1)
+            mx = side if side else 0.0 if dx <= reach else (dx - reach + 2) * (1 if a[2] < b[0] else -1)
             my = 0.0 if dy <= reach else (dy - reach + 2) * (1 if a[3] < b[1] else -1)
+            far = f"sits {max(dx, dy):.0f}px from" if max(dx, dy) > reach else f"hangs {abs(side):.0f}px to one side of"
             found[e.id] = Issue("adrift", st.name, e.id, ref, push=(mx, my), zoom=f[2], msg=(
-                f"{st.name} {e.id}: hung on {ref}, it sits {max(dx, dy):.0f}px from {'its shape' if h.shapes else 'the word'} (keep within "
-                f"{reach:.0f}px, {ADRIFT_SHARE:.0%} of its height); bring it up to the word, or it floats on nothing"))
+                f"{st.name} {e.id}: hung on {ref}, it {far} {'its shape' if h.shapes else 'the word'} (keep within "
+                f"{reach:.0f}px, {ADRIFT_SHARE:.0%} of its height, its middle under the word); bring it up to the word, "
+                f"or it floats on nothing"))
     return list(found.values())
 
 
@@ -2856,14 +2896,14 @@ def ink_grid(placed: dict[str, Placed], f: list[float], lit=(), dim=(), cell: in
     return {"cell": cell, "w": gw, "m": [[i, round(v, 4)] for i, v in sorted(m.items())]}
 
 
-def ink_lean(placed: dict[str, Placed], f: list[float], lit=(), dim=()) -> tuple[bool, dict | None]:
+def ink_lean(placed: dict[str, Placed], f: list[float], lit=(), dim=(), k: float = 1.0) -> tuple[bool, dict | None]:
     """geometry_qc's `lopsided` verdict (its balance_stats and thresholds, one set of numbers) on the drawing as the
     layout model draws it on camera `f`: (lopsided, stats). The caption band's top is the foot, as on screen."""
     from studio.editorial import geometry_qc as G
     st = G.balance_stats(ink_grid(placed, f, lit, dim), (0.0, 0.0, 1920.0, 1080.0), DRAW[3] + BAND_GAP_PX)
     if not st or st["mass"] < G.BALANCE_MIN_MASS:
         return False, st
-    if abs(st["dx"]) > G.BALANCE_OFF or abs(st["dy"]) > G.BALANCE_OFF:
+    if abs(st["dx"]) > G.BALANCE_OFF * k or abs(st["dy"]) > G.BALANCE_OFF * k:
         return True, st
     m, W = st["margins"], 1920.0
     for a, b in (("left", "right"), ("right", "left")):
@@ -2967,6 +3007,60 @@ def lopsided_issues(spec) -> list["Issue"]:
                 f"{st.name} {cname.split('|')[0]}: the drawing sits lopsided in the frame (its weight {off:+.0%} of the "
                 f"width off centre, empty margins {left:.0f}px left and {right:.0f}px right; keep within "
                 f"{LOPSIDED_OFF:.0%} and {LOPSIDED_MARGIN:g}x); centre the camera on it, or spread the parts")))
+    return errs
+
+
+HOLLOW_GLYPHS = ("box", "plate")  # outlined faces drawn empty: their words are what fills them (a banknote has its inner frame)
+EMPTY_LEVEL = 0.02                            # a tank filled less than this holds no ink
+
+
+def _inked(placed: dict[str, Placed], pid: str, inner: Box) -> bool:
+    # another part drawn inside it (its icon's or its words' middle within the face)
+    for q in placed.values():
+        if q.id == pid or q.faint or q.kind in ("beam", "group"):
+            continue
+        for b in q.shapes + [w.box for w in q.words if not (q.muted or q.covered) and w.role != "tag"]:
+            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+            if inner[0] <= cx <= inner[2] and inner[1] <= cy <= inner[3]:
+                return True
+    return False
+
+
+def empty_plate_issues(spec) -> list["Issue"]:
+    """`empty_plate`: a hollow face (a box, a plate: HOLLOW_GLYPHS) or a tank drawn with nothing inside
+    in a state: no words on its face, no fill, no part within. An empty frame reads as a broken render (salad S6:
+    ALLIED, a 300px outlined box named only below it). A slot about to fill is no defect: a later state gives it its
+    words, raises its level or puts a part in it."""
+    from .diagram import resolve
+    spec = _compiled(spec)
+    names = [x.name for x in spec.states]
+    errs, seen, empty, filled = [], set(), {}, {}
+    for st in spec.states:
+        placed = layout(spec, st.name)
+        vals = resolve(spec, st.name)
+        empty[st.name], filled[st.name] = set(), set()
+        for p in placed.values():
+            e = spec.element(p.id)
+            hollow = e.kind == "token" and e.glyph in HOLLOW_GLYPHS
+            if not (hollow or e.kind == "container") or p.faint or p.covered or not p.shapes:
+                continue
+            if (hollow and any(w.role in ("text", "sub") and w.text.strip() for w in p.words)) or (
+                    e.kind == "container" and float(vals.get(p.id, {}).get("level", 0) or 0) > EMPTY_LEVEL) or \
+                    _inked(placed, p.id, p.shapes[0]):
+                filled[st.name].add(p.id)
+            else:
+                empty[st.name].add(p.id)
+    for k, n in enumerate(names):
+        for pid in sorted(empty[n]):
+            if pid in seen or any(pid in filled[m] for m in names[k + 1:]):
+                continue  # a slot that fills later
+            seen.add(pid)
+            e = spec.element(pid)
+            what = f"{e.glyph} face" if e.kind == "token" else "tank"
+            errs.append(Issue("empty_plate", n, pid, push=(0.0, 0.0), msg=(
+                f"{n} {pid}: its {what} is drawn empty (no words on it, no fill, nothing inside): an empty frame reads "
+                f"as a broken render; print its name on it (text), give it a level or what it holds, or use a shape "
+                f"that needs none")))
     return errs
 
 

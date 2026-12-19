@@ -25,7 +25,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .schemas.diagram import ID, NUM_KEYS, SELF_EVIDENT, TEXT_KEYS, TIMING_KEYS, DiagramSpec, Font, Glyph, check_spec
-from .schemas.diagram_layout import Box, Issue, _compiled, _union, end_part, layout, layout_issues
+from .schemas.diagram_layout import HOLLOW_GLYPHS, Box, Issue, _compiled, _union, end_part, layout, layout_issues
 
 ScalePlace = Literal["left_pan", "right_pan", "pivot", "chain", "chain_left", "pillar", "base"]
 NearPlace = Literal["below", "above", "left_of", "right_of", "on"]
@@ -310,6 +310,14 @@ def normalize(story: DiagramStory) -> DiagramStory:
     for p in story.parts:
         if p.id in named:
             p = p.model_copy(update={"label": named[p.id]})
+        if p.kind == "token" and p.glyph in HOLLOW_GLYPHS and not p.text and p.label and \
+                not any("text" in (st.changes.get(p.id) or {}) for st in states):
+            # a box named only below it is an empty outlined frame (salad S6: ALLIED): its name goes on its face
+            p = p.model_copy(update={"text": p.label, "label": None})
+            for st in states:
+                ch = st.changes.get(p.id)
+                if ch and "label" in ch:
+                    ch["text"] = ch.pop("label")
         if p.place in ("pivot", "pillar", "base", "chain", "chain_left"):
             key = (p.of or main or "", p.place)
             w = _window(story, p.enter, p.exit)
