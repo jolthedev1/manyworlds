@@ -22,6 +22,11 @@
     "better": "equal",
     "tol": 0
    },
+   "check.caption_crowd": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
    "check.content_off_paper": {
     "value": 0.0,
     "better": "lower",
@@ -149,6 +154,11 @@
     "better": "equal",
     "tol": 0
    },
+   "check.caption_crowd": {
+    "value": 0.0,
+    "better": "lower",
+    "tol": 0
+   },
    "check.content_off_paper": {
     "value": 0.0,
     "better": "lower",
@@ -264,6 +274,11 @@
    "shots": {
     "value": 11.0,
     "better": "equal",
+    "tol": 0
+   },
+   "check.caption_crowd": {
+    "value": 0.0,
+    "better": "lower",
     "tol": 0
    },
    "check.content_off_paper": {
@@ -388,6 +403,16 @@
     "salad"
    ],
    "reason": "Round 13: ep01 u033 text_unsafe 1 -> 0 (the pipe camera pulls back across the whole beat, so its 60%-in frame was mid-move; geometry_qc now judges such a beat where the camera lands: settled_at). Every beat's last frame is now probed: frames_probed +1 per film. ep02 u074 text_crossed stays 1: the lock_chain spotlight glow (SpineDiagram) is painted over the latch's paragraph tag at cut+1, routed to spine-comp."
+  },
+  {
+   "t": "2026-12-19",
+   "rev": "7d89569+dirty",
+   "cases": [
+    "ep01",
+    "ep02",
+    "salad"
+   ],
+   "reason": "caption_crowd added (graphic text <16px over a caption pill, ep01 u032 unit grid label fixed in the kit): 0 on all three films"
   }
  ]
 }
