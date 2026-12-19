@@ -41,10 +41,15 @@ FILL_MIN = 0.60        # the wide view: the subject's box over the safe area
 MAX_NEW_TEXT = 4       # worded elements that appear (or change words) in one state
 MAX_VISIBLE_TEXT = 7   # worded elements on screen at once
 MIN_GAP_PX = 12        # between a word and any other word, solid shape or line (screen px)
+ICON_GAP_PX = 20       # between a figure and another part's icon or words (salad_back S5: $6M crowding the tank)
 SAFE = (96.0, 54.0, 1824.0, 1026.0)  # 90% title-safe area of the 1920x1080 frame
-# where a wide view puts the drawing: title-safe at the sides, below the chapter tag (top-left, to ~70px) and
-# above a one-line burned-in caption (its plate's top is at 1080 - 96 - 82 = 902), so a caption never covers it
-DRAW = (96.0, 104.0, 1824.0, 900.0)
+# where a wide view puts the drawing: title-safe at the sides, and above a one-line burned-in caption (its plate's top
+# is at 1080 - 96 - 82 = 902) by BAND_GAP_PX, so a caption never covers it nor sits flush under it (salad_back S3/S4:
+# 'BAYONNE' on the band's top edge). The top moved up by the same 24px so a fitted drawing keeps its height (and its
+# words their size); the chapter tag (top-left, BANDS["tag"]) is kept clear by the band check, not by the area
+BAND_GAP_PX = 24
+CONTAINER_LABEL_DY = 60  # a tank's name baseline below its floor (SpineDiagram.tsx; salad_back S5: at 46 it ran into it)
+DRAW = (96.0, 82.0, 1824.0, 902.0 - BAND_GAP_PX)
 FIT_ZOOM = (0.5, 3.0)
 KEY = re.compile(r"[$€£¥]\s?~?\d|\d\s?%")
 
@@ -439,7 +444,7 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool | dict =
             w, h = e.w or 230, e.h or 270
             shapes.append((x - w / 2 - 10, y - h, x + w / 2 + 10, y))
             extent += shapes
-            word("label", label, e.font_size or TXT["container_label"], x, y + 46, key=False)
+            word("label", label, e.font_size or TXT["container_label"], x, y + CONTAINER_LABEL_DY, key=False)
         elif e.kind in ("flow", "arrow"):
             content = False
             a, bpt = ref_pt(e.from_, e), ref_pt(e.to, e)
@@ -636,12 +641,12 @@ def _intrudes(p: Placed, f: list[float]) -> bool:
     if p.faint:
         return False
     boxes = [w.box for w in p.words] if _worded(p) else []
-    if p.kind in SOLID + ("stamp",) and p.content:
+    if p.kind in SOLID + ("stamp", "beam") and p.content:  # a scale's beam assembly is never cropped either
         boxes += p.shapes
     for b in (to_screen(x, f) for x in boxes):
         if b[2] < 0 or b[0] > 1920 or b[3] < 0 or b[1] > 1080:
             continue
-        if _cut(b) or any(_gap_box(b, band) < 0 for band in BANDS.values()):
+        if _cut(b) or _band_of(b):
             return True
     return _orphaned(p, f)
 
@@ -728,7 +733,7 @@ def compile_spec(spec):
             box = content_box(placed)
             f = balance_camera(placed, box, fit_box(box, DRAW)) if box else [960, 540, 1]
             sb = to_screen(box, last) if box and last else None  # reused only while the last camera still holds it
-            held = sb is not None and sb[0] >= DRAW[0] - 4 and sb[1] >= DRAW[1] - 4 and sb[2] <= DRAW[2] + 4 and sb[3] <= DRAW[3] + 4
+            held = sb is not None and sb[0] >= DRAW[0] - 4 and sb[1] >= DRAW[1] - 4 and sb[2] <= DRAW[2] + 4 and sb[3] <= DRAW[3]
             if held and abs(f[2] / last[2] - 1) < 0.06 and abs(f[0] - last[0]) * f[2] < 40 and abs(f[1] - last[1]) * f[2] < 40:
                 name = last_name
             else:
@@ -927,24 +932,29 @@ def collision_issues(spec) -> list[Issue]:
                         continue  # an overlay and what it lies on (but a covered part's name must clear the stamp)
                     if w.backed and b.order < a.order:
                         continue  # behind the opaque shape the word is drawn on
-                    hit: tuple[str, Box] | None = None
+                    hit: tuple[str, Box, float] | None = None
                     for ow in b.words if not b.covered and not b.muted else []:
                         if ow.role == "tag":
                             continue  # a probe is checked from its own side (kind "tag"), once
                         ob = scr(ow.box)
-                        if (b.order > a.order or not w.backed) and _gap_box(wbox, ob) < MIN_GAP_PX:
-                            hit = (f"the words '{ow.text}'", ob)
+                        need = MIN_GAP_PX
+                        if (b.order > a.order or not w.backed) and _gap_box(wbox, ob) < need:
+                            hit = (f"the words '{ow.text}'", ob, need)
                             break
                     if hit is None:
                         for sh in b.shapes:
-                            if _gap_box(wbox, scr(sh)) < MIN_GAP_PX:
-                                hit = ("its shape", scr(sh))
+                            # a figure keeps more room from another part's icon, but not from the one it is pinned on
+                            # (forever_scale S2: the companion's +$150K price under its seat)
+                            pinned = (spec.element(a.id).on or "").split(":")[0] == b.id
+                            need = ICON_GAP_PX if w.key and b.kind == "container" and not pinned else MIN_GAP_PX
+                            if _gap_box(wbox, scr(sh)) < need:
+                                hit = ("its shape", scr(sh), need)
                                 break
                     if hit is None:
                         for pts, half in b.lines:
                             spts = [scr((x, y, x, y))[:2] for x, y in pts]
                             if _gap_line(wbox, spts, half * z) < MIN_GAP_PX:
-                                hit = ("its line", _near_line(wbox, spts, half * z))
+                                hit = ("its line", _near_line(wbox, spts, half * z), MIN_GAP_PX)
                                 break
                     if hit and w.role == "tag":
                         key = (a.id, "tag", b.id)
@@ -956,8 +966,8 @@ def collision_issues(spec) -> list[Issue]:
                         key = (a.id, w.text, b.id)
                         if key in found or any(k[0] == b.id and k[2] == a.id for k in found):
                             continue
-                        found[key] = Issue("collide", s.name, a.id, b.id, zoom=z, push=_push(wbox, hit[1]), msg=(
-                            f"{s.name} {a.id}: '{w.text}' collides with {b.id} ({hit[0]}; gap < {MIN_GAP_PX}px); "
+                        found[key] = Issue("collide", s.name, a.id, b.id, zoom=z, push=_push(wbox, hit[1], hit[2]), msg=(
+                            f"{s.name} {a.id}: '{w.text}' collides with {b.id} ({hit[0]}; gap < {hit[2]:.0f}px); "
                             f"move one apart, or if {b.id} is meant to cover it, give {b.id} covers: [\"{a.id}\"]"))
     # an overlay may only cover what it actually lies on (covers is not a way to silence the rule)
     for e in spec.elements:
@@ -1104,7 +1114,16 @@ CUT_SHAPE_PX = 8       # a shape may graze the frame edge by this much
 GRAZE_PX = 64          # a close-up that crops a part by less than this (and shows most of it) looks like an accident
 # where the film draws over the picture: a one-line caption plate (bottom 96 + 82 px, up to 1500 px wide, centred)
 # and the chapter tag (top left). A word there is hidden or crowded.
-BANDS = {"caption": (210.0, 902.0, 1710.0, 1080.0), "tag": (0.0, 0.0, 400.0, 90.0)}
+# the chapter tag's keep-out: the kit sets it at 22 px; the longest (salad "04 EIGHT THOUSAND AND FORTY-THREE") reaches
+# about x 634, y 70, so the box covers that with a little air (down to DRAW's top, so a full-height drawing still fits)
+BANDS = {"caption": (210.0, 902.0, 1710.0, 1080.0), "tag": (0.0, 0.0, 660.0, 82.0)}
+
+
+def _band_of(b: Box) -> str | None:
+    """The band a screen box intrudes on: the captions (or the BAND_GAP_PX above them), or the chapter tag."""
+    if _gap_box(b, BANDS["caption"]) < BAND_GAP_PX - 1 and b[2] > BANDS["caption"][0] and b[0] < BANDS["caption"][2]:
+        return "caption"
+    return "tag" if _gap_box(b, BANDS["tag"]) < -1 else None  # (float slack: a drawing resting on DRAW's top)
 HOLE_MAX = 0.24       # (soft) the wide view: the largest empty rectangle, as a share of the picture area (the lone corner)
 PICTURE = (SAFE[0], 0.08 * 1080, SAFE[2], (1 - 0.22) * 1080)  # what the eye reads: below the chapter tag, above captions
 HOLE_GRID = (48, 27)
@@ -1279,11 +1298,13 @@ def shape_issues(spec) -> list[Issue]:
                 items += [(f"its {p.kind}", sh) for sh in p.shapes]
             for what, box in items:
                 b = scr(box)
-                zone = next((zn for zn in BANDS if _gap_box(b, BANDS[zn]) < 0), None)
+                zone = _band_of(b)
                 if zone and not (b[2] < 0 or b[0] > 1920 or b[3] < 0 or b[1] > 1080):
-                    push = (0.0, BANDS[zone][1] - b[3] - 6) if zone == "caption" else (0.0, BANDS[zone][3] - b[1] + 6)
+                    push = (0.0, BANDS[zone][1] - BAND_GAP_PX - b[3] - 6) if zone == "caption" else (0.0, BANDS[zone][3] - b[1] + 6)
+                    where = (f"under the captions, or within {BAND_GAP_PX}px above them" if zone == "caption"
+                             else "on the chapter tag")
                     found.setdefault(("band", p.id, zone), Issue("band", st.name, p.id, zoom=z, push=push, msg=(
-                        f"{st.name} {p.id}: {what} sits {'under the captions' if zone == 'caption' else 'on the chapter tag'}"
+                        f"{st.name} {p.id}: {what} sits {where}"
                         f"; keep the drawing between y {DRAW[1]:.0f} and {DRAW[3]:.0f} on screen (move it, or the focus)")))
                     break
         # a punch-in the planner may take in this state (a focus named after a part here): the drawing must stay out of
@@ -1310,11 +1331,24 @@ def shape_issues(spec) -> list[Issue]:
             over = max(-b[0], -b[1], b[2] - 1920, b[3] - 1080)
             seen_share = (max(0, min(b[2], 1920) - max(b[0], 0)) * max(0, min(b[3], 1080) - max(b[1], 0))
                           / max(1.0, (b[2] - b[0]) * (b[3] - b[1])))
-            wide = name.startswith("fit_") or name == "all"  # a close-up may crop what it is not about, but not graze it
+            # a close-up may crop what it is not about, but not graze it; a scale's beam, post and base are one
+            # assembly: cropping any of it (forever_scale el_brick_s1: the beam's arm and the post) is a cut
+            wide = name.startswith("fit_") or name == "all" or p.kind == "beam"
             if CUT_SHAPE_PX < over and seen_share > 0 and (wide or (over <= GRAZE_PX and seen_share > 0.5)):
                 found.setdefault(("cut", p.id), Issue("cut", st.name, p.id, zoom=z, push=_into(b), msg=(
                     f"{st.name} {p.id}: the frame cuts its shape ({round(over)}px off); bring it into the picture")))
         if name.startswith("fit_") or name == "all":
+            for p in placed.values():  # a wide view shows every line whole (salad_back S6: a bend looped off the top)
+                if p.kind not in ("flow", "arrow") or not p.lines or p.faint or p.crop_ok:
+                    continue
+                spts = [scr((x, y, x, y))[:2] for x, y in p.lines[0][0]]
+                hz = p.lines[0][1] * z
+                over = max(max(-x + hz, -y + hz, x + hz - 1920, y + hz - 1080) for x, y in spts)
+                ends_in = all(0 <= x <= 1920 and 0 <= y <= 1080 for x, y in _ends(spts))  # else it leaves on purpose
+                if over > CUT_SHAPE_PX and ends_in:
+                    found.setdefault(("cut", p.id), Issue("cut", st.name, p.id, zoom=z, msg=(
+                        f"{st.name} {p.id}: the line runs off the frame ({round(over)}px); bend it less, or route it "
+                        f"inside the drawing")))
             for p in placed.values():
                 if p.kind in ("flow", "arrow", "beam") or not (p.content or p.words) or p.crop_ok:
                     continue
@@ -1500,6 +1534,7 @@ def attachment_issues(spec) -> list[Issue]:
 
 
 CROSS_PX = 40.0         # two lines may cross, but not this near (screen) to an arrowhead, a stamp or a word
+CROSS_STAMP_PX = 80.0   # ... and this far from a stamp (salad_back S6/S7: a crossing 50px from SUSPENDED read as crowded)
 
 
 def _seg_cross(p1, p2, q1, q2) -> tuple[float, float] | None:
@@ -1542,6 +1577,21 @@ def crossing_issues(spec) -> list[Issue]:
         marks = [(q.id, "the stamp", scr(_union(q.shapes))) for q in placed.values() if q.kind == "stamp" and q.shapes and not q.faint]
         marks += [(q.id, f"the words '{w.text}'", scr(w.box)) for q in placed.values() if not (q.faint or q.muted or q.covered)
                   for w in q.words if w.role != "tag"]
+        for pf, lf, hf in flows:  # a line never runs over a stamp, away from its own ends (salad_back S6: the fund's
+            # pipe dodged the crossing rule by slipping over SUSPENDED's corner where the row pipe starts)
+            mid = [pt for pt in lf if min(math.hypot(pt[0] - e[0], pt[1] - e[1]) for e in _ends(lf)) > CROSS_PX]
+            for mid_id, what, b in marks:
+                if what != "the stamp" or len(mid) < 2 or any(_gap_box((e[0], e[1], e[0], e[1]), b) < 0 for e in _ends(lf)):
+                    continue  # it leaves from (or arrives at) the part the stamp is on: under its edge is its port
+                hosts = set(placed[mid_id].covers) | {(spec.element(mid_id).on or "").split(":")[0]}
+                inner = [(x0 + (x1 - x0) / 8, y0 + (y1 - y0) / 8, x1 - (x1 - x0) / 8, y1 - (y1 - y0) / 8)
+                         for h in hosts if h in placed for x0, y0, x1, y1 in (scr(sh) for sh in placed[h].shapes)]
+                if any(_gap_line(ib, mid, 1) < 0 for ib in inner):
+                    continue  # the line runs through the middle of the part the stamp marks (a pipe through its station)
+                if _gap_line(b, mid, hf) < 0:
+                    found.setdefault(("over", pf.id, mid_id), Issue("cross", st.name, pf.id, mid_id, zoom=z, msg=(
+                        f"{st.name} {pf.id}: the line runs over the stamp of {mid_id}; route it clear of stamps "
+                        f"(bend it, or move what it leaves from)")))
         def shared(c) -> bool:  # both end here: two pipes into one port, not a crossing
             return any(math.hypot(c[0] - e[0], c[1] - e[1]) < 30 for e in _ends(la)) and \
                 any(math.hypot(c[0] - e[0], c[1] - e[1]) < 30 for e in _ends(lb))
@@ -1558,8 +1608,8 @@ def crossing_issues(spec) -> list[Issue]:
                                 f"{st.name} {fx.id}: it arrives on {fy.id}'s line, as if it fed it; end it at its own part, "
                                 f"clear of other lines (bend it, or move what it leaves from)")))
                 for c in crossings(la, lb):
-                    if shared(c):
-                        continue
+                    if shared(c) or any(math.hypot(c[0] - e[0], c[1] - e[1]) < 8 for e in _ends(la) + _ends(lb)):
+                        continue  # a line that starts on another is a branch, one that ends on it is the arrive rule's
                     why = None
                     for fl, ln in ((pa, la), (pb, lb)):
                         for h in heads(spec, fl, ln):
@@ -1567,7 +1617,7 @@ def crossing_issues(spec) -> list[Issue]:
                                 why = f"{fl.id}'s arrowhead"
                     if why is None:
                         for mid, what, b in marks:
-                            if _gap_box((c[0], c[1], c[0], c[1]), b) < CROSS_PX:
+                            if _gap_box((c[0], c[1], c[0], c[1]), b) < (CROSS_STAMP_PX if what == "the stamp" else CROSS_PX):
                                 why = f"{what} of {mid}"
                                 break
                     if why is None:
@@ -1577,8 +1627,8 @@ def crossing_issues(spec) -> list[Issue]:
                     mover, other = (pa, pb) if late(pa) > late(pb) else (pb, pa)  # the line that came later bends
                     found.setdefault(("cross",) + tuple(sorted((pa.id, pb.id))), Issue(
                         "cross", st.name, mover.id, other.id, zoom=z, msg=(
-                            f"{st.name} {mover.id}: it crosses {other.id} {CROSS_PX:.0f}px or less from {why}; lines may cross, "
-                            f"but clear of arrowheads, stamps and words: bend one (its via) or move what it leaves from")))
+                            f"{st.name} {mover.id}: it crosses {other.id} too near {why} (under {CROSS_PX:.0f}px from an arrowhead "
+                            f"or a word, {CROSS_STAMP_PX:.0f}px from a stamp); lines may cross, but clear of arrowheads, stamps and words: bend one (its via) or move what it leaves from")))
     return list(found.values())
 
 
@@ -1815,7 +1865,9 @@ def balance_camera(placed: dict[str, Placed], box: Box, f: list[float], area: Bo
     z = f[2]
     sb = to_screen(box, f)
     c = composition(placed, f, area)
-    want = (-c.cx * (area[2] - area[0]), -c.cy * (area[3] - area[1]))
+    # sideways by its weight; up and down by its box, centred, so a drawing with room to spare never hugs the band
+    # over the captions with the space above it empty (BAND_GAP_PX is a floor, not where it rests)
+    want = (-c.cx * (area[2] - area[0]), (area[1] + area[3]) / 2 - (sb[1] + sb[3]) / 2)
     lo = (area[0] - sb[0], area[1] - sb[1])
     hi = (area[2] - sb[2], area[3] - sb[3])
     dx = max(min(want[0], hi[0]), lo[0]) if lo[0] <= hi[0] else 0.0

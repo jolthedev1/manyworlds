@@ -1176,6 +1176,13 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                 moved.add(mover["id"])
             elif i.kind in ("cut", "accent", "lost", "band"):
                 e = by.get(i.a)
+                if e is not None and "runs off the frame" in i.msg and e["id"] not in moved:
+                    fa, ta, via = e.get("from"), e.get("to"), e.get("via")
+                    if isinstance(fa, list) and isinstance(ta, list) and via:  # a bend off the frame: halve it
+                        mx, my = (fa[0] + ta[0]) / 2, (fa[1] + ta[1]) / 2
+                        e["via"] = [round((via[0] + mx) / 2, 1), round((via[1] + my) / 2, 1)]
+                        moved.add(e["id"])
+                    continue
                 if e is None or e["id"] in moved or rigid.get(e["id"], 10) >= RIGID["pan"]:
                     continue
                 k = 1.0 / (i.zoom * gscale(i.state, e["id"]))
@@ -1368,30 +1375,34 @@ def _bend(raw: dict, fl: dict, zoom: float, tethers: dict, rigid: dict | None = 
     if rigid is None or not best[0][0] or not src or rigid.get(src[1], 10) >= RIGID["row"] or by[src[1]]["kind"] != "token":
         return
     part = by[src[1]]
-    key = "dx" if part.get("on") else "x"
-    keep = (part.get(key, 0), {k: fl.get(k) for k in ("from", "to", "via")}, [list(t) for t in tethers.get(fl["id"], [])])
+    kx, ky = ("dx", "dy") if part.get("on") else ("x", "y")
+
+    def snap() -> tuple:
+        return (part.get(kx, 0), part.get(ky, 0), {k: fl.get(k) for k in ("from", "to", "via")},
+                [list(t) for t in tethers.get(fl["id"], [])])
+
+    def put(st: tuple) -> None:
+        part[kx], part[ky] = st[0], st[1]
+        fl.update({k: v for k, v in st[2].items() if v is not None})
+        if st[2].get("via") is None:
+            fl.pop("via", None)
+        tethers[fl["id"]] = [list(t) for t in st[3]]
+    keep = snap()
     top = (best[0], keep)
-    for mx in (-120, 120, -240, 240, -360):
-        part[key] = round(keep[0] + mx / zoom, 1)
+    # sideways first; then across the line it crosses (salad_back S6: between SUSPENDED and DEFERRED no crossing of
+    # the row keeps clear of both stamps and the chevron, so the fund goes below the row and does not cross it)
+    for mx, my in ((-120, 0), (120, 0), (-240, 0), (240, 0), (-360, 0), (0, 300), (0, 450), (120, 450), (-120, 450), (0, 600)):
+        part[kx] = round(keep[0] + mx / zoom, 1)
+        part[ky] = round(keep[1] + my / zoom, 1)
         _follow(raw, {fl["id"]: tethers.get(fl["id"], [])})
         _bend(raw, fl, zoom, tethers)
         sc = score()
         if sc < top[0]:
-            top = (sc, (part.get(key, 0), {k: fl.get(k) for k in ("from", "to", "via")}, [list(t) for t in tethers.get(fl["id"], [])]))
-        # back to where it was before the next try
-        part[key] = keep[0]
-        fl.update({k: v for k, v in keep[1].items() if v is not None})
-        if keep[1].get("via") is None:
-            fl.pop("via", None)
-        tethers[fl["id"]] = [list(t) for t in keep[2]]
+            top = (sc, snap())
+        put(keep)  # back to where it was before the next try
         if top[0][0] == 0:
             break
-    part[key] = top[1][0]
-    fl.update({k: v for k, v in top[1][1].items() if v is not None})
-    if top[1][1].get("via") is None:
-        fl.pop("via", None)
-    tethers[fl["id"]] = [list(t) for t in top[1][2]]
-
+    put(top[1])
 
 def _search(raw: dict, e: dict, zoom: float) -> None:
     """Try the places around a part (8 directions, 4 distances, in screen px) and keep the one that leaves the fewest
@@ -1445,6 +1456,21 @@ def _pull_in(raw: dict, cs: DiagramSpec, state: str, rigid: dict, moved: set) ->
     if not sb:
         return
     cx, cy = (sb[0] + sb[2]) / 2, (sb[1] + sb[3]) / 2
+    from .schemas.diagram_layout import DRAW
+    w, h = sb[2] - sb[0], sb[3] - sb[1]
+    beams = any(p.kind == "beam" for p in placed.values())  # a scale is tall by nature: its loads come in, as before
+    if h > 0 and not beams and w / h < 0.9 * (DRAW[2] - DRAW[0]) / (DRAW[3] - DRAW[1]):
+        # taller than the frame is wide (salad_back S1: Haupt over its customers, the exchange beside them): the camera
+        # fits the height and leaves the sides empty, and pulling in only makes it narrower. The free part farthest
+        # out goes a fifth of the width further out instead
+        side = [(abs((p.box[0] + p.box[2]) / 2 - cx), e, p) for e in raw["elements"] if (p := placed.get(e["id"])) is not None
+                and e["id"] not in moved and rigid.get(e["id"], 10) < RIGID["pan"] and p.content and p.gscale == 1
+                and e["kind"] not in ("flow", "arrow", "group", "stamp", "beam")]
+        if side:
+            _, e, p = max(side, key=lambda t: t[0])
+            _move(e, math.copysign(0.2 * w, (p.box[0] + p.box[2]) / 2 - cx or 1.0), 0.0, raw, state)
+            moved.add(e["id"])
+        return
     for e in raw["elements"]:
         p = placed.get(e["id"])
         if p is None or e["id"] in subj or e["id"] in moved or rigid.get(e["id"], 10) >= RIGID["pan"] or e["kind"] in ("flow", "arrow", "group"):

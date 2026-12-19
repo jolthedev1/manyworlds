@@ -28,7 +28,9 @@ R = load_rules()
 @pytest.mark.parametrize("raw", [PIPE, FOREVER], ids=["pipe", "forever"])
 def test_closeups_really_zoom_and_belong_to_a_state(raw):
     spec, close, shown = actor_closeups(raw)
-    assert close, "an example spine with roomy actors gets close-ups"
+    # forever_scale's actors all sit on or by a scale: a close-up widened to its whole beam assembly gains too
+    # little zoom, so they are spotlit instead; the money pipe's stations get close-ups
+    assert close or raw is FOREVER, "an example spine with roomy actors gets close-ups"
     compiled = compile_spec(DiagramSpec.model_validate(spec))   # the extra foci are numbers: they pass through
     rest = {s.name: camera_of(compiled, s)[1][2] for s in compiled.states}
     for eid, by_state in close.items():
@@ -91,8 +93,13 @@ def test_a_spotlight_never_follows_a_diagram_shot_closely_nor_repeats_its_actor(
     state = dm.states[-1].id
     eid = _unlabelled_actor(dm, state)
     u.intent.mentions = [(eid, u.t0 + 0.4, "lenders")]
+    # inside SPOT_GAP_S it is offered only low (a line naming an actor is never left to a weak type card), and
+    # never on the actor the last diagram shot lit
+    soon = diagram_candidates(inp, units, u, DiagramState(shown=state, story=state, focus="all",
+                                                          last_t=u.t0 - SPOT_GAP_S / 2), R)
+    assert all(c.relevance <= 0.1 for c in soon)
     assert not diagram_candidates(inp, units, u, DiagramState(shown=state, story=state, focus="all",
-                                                              last_t=u.t0 - SPOT_GAP_S / 2), R)
+                                                              last_t=u.t0 - SPOT_GAP_S / 2, lit=eid), R)
     again = diagram_candidates(inp, units, u, DiagramState(shown=state, story=state, focus="all",
                                                            last_t=u.t0 - 30, lit=eid), R)
     assert all(eid not in (c.props.get("light") or []) for c in again)

@@ -28,11 +28,12 @@ BROWSER = os.environ.get("REMOTION_BROWSER",
 
 
 def mini(**over) -> dict:
-    spec = {"id": "mini", "foci": {"pan": [600, 720, 1.5]},
+    # the close-up on the left pan takes in the whole scale: a close-up never crops a beam assembly
+    spec = {"id": "mini", "foci": {"pan": {"on": ["scale:left"], "margin": 60}},
             "elements": [{"id": "scale", "kind": "beam", "x": 960, "y": 330},
                          {"id": "cash", "kind": "token", "glyph": "brick", "on": "scale:left", "weight": 1, "drop": True},
                          {"id": "owed", "kind": "token", "glyph": "seat", "on": "scale:right", "weight": 1, "enter": "S2"},
-                         {"id": "tag", "kind": "token", "glyph": "tag", "on": "cash", "dy": 160, "size": 1.25, "text": "$1", "change": "flip", "enter": "S2"}],
+                         {"id": "tag", "kind": "token", "glyph": "tag", "on": "cash", "dy": 160, "size": 1.4, "text": "$1", "change": "flip", "enter": "S2"}],
             "states": [{"name": "S1", "accent": "cash"},
                        {"name": "S2", "accent": "owed", "set": {"tag": {"text": "$2 | $3"}}},
                        {"name": "S3", "accent": "scale", "focus": "pan", "set": {"scale": {"cut_right": 1}, "*": {"grey": 1}}}]}
@@ -82,13 +83,14 @@ def test_words_must_render_large_enough_on_a_phone():
              {"id": "plate", "kind": "token", "glyph": "plate", "on": "scale:right", "dy": 120, "text": "ROTHSTEIN", "size": 0.8}]
     spec = DiagramSpec.model_validate(mini(elements=mini()["elements"] + extra))
     errs = L.layout_errors(spec)
-    assert any(e.startswith("S1 tiny:") and "min 32" in e and "font_size to >= " in e for e in errs), errs
+    assert any(" tiny:" in e and "min 32" in e and "font_size to >= " in e for e in errs), errs  # where it is smallest
     assert any("figure" in e and "min 64 for a key number" in e for e in errs), errs  # money and % are key numbers
     assert any("plate" in e and "raise size to >= " in e for e in errs), errs  # the fix is named: tokens scale with size
     with pytest.raises(ValidationError, match="layout"):
         validate_props("spine_diagram", {"spec": mini(elements=mini()["elements"] + extra), "state": "S1"})
     # rendered size counts the camera: the same 34px label passes zoomed in and fails zoomed out
-    ok = mini(fit=False, elements=mini()["elements"] + [{"id": "w", "kind": "label", "x": 960, "y": 120, "text": "word", "font_size": 30}])
+    ok = mini(fit=False, elements=mini()["elements"] + [{"id": "w", "kind": "label", "x": 960, "y": 120, "text": "word", "font_size": 30}],
+              states=[dict(st, focus=None) for st in mini()["states"]])  # every state on the one camera
     near, far = ({**ok, "foci": {**ok["foci"], "all": [960, 540, z]}} for z in (1.2, 0.9))
     assert not [e for e in L.layout_errors(DiagramSpec.model_validate(near)) if " w:" in e]  # 30 x 1.2 = 36px
     assert [e for e in L.layout_errors(DiagramSpec.model_validate(far)) if " w:" in e]  # 30 x 0.9 = 27px
@@ -127,7 +129,7 @@ def test_a_focus_that_cuts_words_is_flagged_and_auto_focus_does_not():
     spec = DiagramSpec.model_validate(auto)
     assert not [e for e in L.layout_errors(spec) if "cut" in e]
     f = L.compile_spec(spec).foci["pan"]
-    assert f[2] >= 1.0  # a close-up, widened until no word is cut
+    assert not L.camera_intruders(L.layout(spec, "S3"), f)  # widened until no word is cut and the beam is whole
     placed = L.layout(spec, "S3")
     for p in placed.values():
         if p.words:
@@ -426,7 +428,7 @@ def test_the_accent_is_never_cut_and_blank_tags_are_flagged():
 def test_an_auto_focus_may_name_a_beam_anchor():
     spec = DiagramSpec.model_validate(mini(foci={"pan": {"on": ["scale:left"], "margin": 60}}))
     f = L.compile_spec(spec).foci["pan"]
-    assert f[0] < 960 and f[2] > 1.0  # it frames what sits on the left pan
+    assert f[0] < 960 and not L.camera_intruders(L.layout(spec, "S3"), f)  # toward the left pan, the beam whole
     with pytest.raises(ValidationError, match="beam anchor"):
         DiagramSpec.model_validate(mini(foci={"pan": {"on": ["scale1_left"]}}))
 

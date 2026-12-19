@@ -15,7 +15,7 @@
     {"id": "card", "kind": "token", "glyph": "card", "x": 200, "y": 442, "label": "YOUR CARD", "dotted": true, "size": 1.2},
     {"id": "partner", "kind": "token", "glyph": "banknote", "x": 520, "y": 432, "label": "CHASE", "size": 1.2},
     {"id": "plane", "kind": "token", "glyph": "plane", "x": 960, "y": 150},
-    {"id": "program", "kind": "container", "x": 960, "y": 610, "h": 350, "label": "MILEAGEPLUS", "level": 0.42, "font_size": 38},
+    {"id": "program", "kind": "container", "x": 960, "y": 600, "h": 350, "label": "MILEAGEPLUS", "level": 0.42, "font_size": 38},
     {"id": "airline", "kind": "token", "glyph": "seal", "x": 1680, "y": 450, "label": "UNITED", "size": 1.2},
     {"id": "box", "kind": "token", "glyph": "box", "x": 960, "y": 985, "size": 1.65, "text": "CAYMAN CO.", "sub": "OWNED BY UNITED", "enter": "S3"},
     {"id": "valuables", "kind": "token", "glyph": "doc", "x": 960, "y": 420, "size": 0.6},

@@ -953,7 +953,7 @@ const Container: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
       </g>
       <path d={d} fill="none" stroke={ink} strokeWidth={6} />
       <path d={`M${x - 10} ${y} L${x + w + 10} ${y}`} stroke={ink} strokeWidth={8} strokeLinecap="round" />
-      <Text c={c} x={p.x} y={p.y + 46} t={c.txt(e.id, 'label')} size={e.font_size ?? TXT.container_label} col={ink} />
+      <Text c={c} x={p.x} y={p.y + CONTAINER_LABEL_DY} t={c.txt(e.id, 'label')} size={e.font_size ?? TXT.container_label} col={ink} />
     </g>
   );
 };
@@ -998,6 +998,8 @@ export const PORT_BOX: Record<string, [number, number, number, number]> = {
   dial: [-56, -108, 56, 4], key: [-15, -61, 15, 0], doc: [-50, -140, 50, 0],
 };
 export const PORT_M = 24;
+/** A tank's name: this far below its floor (mirrors diagram_layout.CONTAINER_LABEL_DY; at 46 it touched the floor). */
+export const CONTAINER_LABEL_DY = 60;
 /** Half a flow's drawn width at rest (mirrors diagram_layout.line_half): its side stays off the icon too. */
 export const lineHalf = (e: El): number => {
   const style = e.style ?? (e.kind === 'arrow' ? 'arrow' : 'pipe');

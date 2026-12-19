@@ -114,7 +114,7 @@ def test_a_punch_in_that_cuts_the_drawing_is_caught_and_auto_focus_widens_until_
 
 
 def test_a_close_up_is_kept_only_where_its_camera_holds_the_drawing():
-    raw = json.loads((ROOT / EXAMPLES[1]).read_text())
+    raw = json.loads((ROOT / EXAMPLES[0]).read_text())
     out, close, _ = actor_closeups(raw)
     model = DiagramSpec.model_validate(out)
     assert close
@@ -180,3 +180,110 @@ def test_a_line_fragment_with_no_end_in_frame_is_caught():
     mid = [1000.0, 520.0, 3.0]  # the fund's pipe crosses this close-up from edge to edge
     assert L._orphaned(placed["fl"], mid)
     assert not L._orphaned(placed["fl"], [960.0, 540.0, 1.0])
+
+
+# ---- a scale's beam assembly is never cropped by a close-up
+
+def test_a_close_up_that_crops_a_scales_beam_widens_to_the_whole_scale():
+    # forever_scale el_brick_s1 / el_latch_s8 / el_tseat_s9: the beam's arm, the post and the base cut by the frame
+    raw = json.loads((ROOT / EXAMPLES[1]).read_text())
+    model = DiagramSpec.model_validate(raw)
+    for st, eid, beam in (("S1", "brick", "scale"), ("S8", "latch", "scale"), ("S9", "tseat", "tbeam")):
+        placed = L.layout(model, st)
+        b = placed[eid].box
+        tight = L.fit_box((b[0] - 80, b[1] - 80, b[2] + 80, b[3] + 80), (0, L.DRAW[1], 1920, L.DRAW[3]), (0.5, 2.0))
+        assert beam in L.camera_intruders(placed, tight), (st, eid)
+        wide = L.auto_focus(placed, [eid], 80, 2.0)
+        assert not L.camera_intruders(placed, wide), (st, eid)
+        s = DiagramSpec.model_validate({**raw, "foci": {**raw.get("foci", {}), eid: tight}})
+        assert any(i.kind == "band" and i.b == eid and "punch-in" in i.msg for i in L.layout_issues(s)), (st, eid)
+    _, close, _ = actor_closeups(raw)  # widened to the whole scale, none of them zooms enough: they are spotlit
+    assert not {"brick", "latch", "tseat"} & set(close)
+
+
+# ---- names keep off the captions, and off other parts' icons and figures
+
+def test_a_name_flush_on_the_caption_band_is_caught():
+    # salad_back S3/S4: 'BAYONNE' sat on the band's top edge
+    def at(y: float) -> DiagramSpec:
+        return spec([{"id": "a", "kind": "label", "x": 960, "y": y, "text": "BAYONNE"}])
+    flush = [i for i in of(at(895), "band") if i.a == "a"]
+    assert flush and f"within {L.BAND_GAP_PX}px" in flush[0].msg
+    assert not of(at(850), "band")
+    assert L.DRAW[3] == 902 - L.BAND_GAP_PX  # a fitted camera leaves the gap
+
+
+def test_a_figure_crowding_another_parts_icon_is_caught():
+    # salad_back S5: '$6M' 16px off the tank's wall
+    def beside(gap_x: float) -> DiagramSpec:
+        return spec([{"id": "tank", "kind": "container", "x": 700, "y": 700, "label": "BAYONNE"},
+                     {"id": "oil", "kind": "label", "x": 700 + 125 + gap_x, "y": 640, "text": "$6M", "anchor": "start"}])
+    near = [i for i in of(beside(16), "collide") if {i.a, i.b} == {"oil", "tank"}]
+    assert near and f"gap < {L.ICON_GAP_PX}px" in near[0].msg
+    assert not [i for i in of(beside(40), "collide") if {i.a, i.b} == {"oil", "tank"}]
+
+
+def test_a_tanks_name_sits_clear_of_its_floor():
+    # salad_back S5: at 46 below the floor 'BAYONNE' ran into it
+    s = spec([{"id": "tank", "kind": "container", "x": 700, "y": 700, "label": "BAYONNE"}])
+    p = L.layout(s, "S1")["tank"]
+    assert p.words[0].box[1] - p.shapes[0][3] >= 20
+    assert f"export const CONTAINER_LABEL_DY = {L.CONTAINER_LABEL_DY};" in (ROOT / "renderer/src/kit/stage/SpineDiagram.tsx").read_text()
+
+
+# ---- a crossing keeps a margin from a stamp, not only off it
+
+def test_a_crossing_just_beside_a_stamp_is_caught():
+    # salad_back S6/S7: the fund's pipe crossed the row 50px from SUSPENDED (clear by the 40px rule)
+    stamp = {"id": "st", "kind": "stamp", "style": "rect", "x": 560, "y": 520, "size": 0.8, "text": "SUSPENDED"}
+    placed = L.layout(spec([ROW, _down(800), stamp]), "S1")
+    gap = 800 - L._union(placed["st"].shapes)[2]
+    for x, caught in ((L._union(placed["st"].shapes)[2] + 50, True), (L._union(placed["st"].shapes)[2] + L.CROSS_STAMP_PX + 30, False)):
+        found = [i for i in of(spec([ROW, _down(x), stamp]), "cross") if "stamp of st" in i.msg]
+        assert bool(found) == caught, (x, gap)
+
+
+def test_a_line_over_a_stamp_is_caught_unless_it_leaves_from_under_it():
+    # salad_back S6: the fund's pipe slipped over SUSPENDED's corner, clear of the crossing rule
+    stamp = {"id": "st", "kind": "stamp", "style": "rect", "x": 800, "y": 400, "size": 0.8, "text": "SUSPENDED"}
+    over = [i for i in of(spec([_down(800, 150, 750), stamp]), "cross") if "runs over the stamp of st" in i.msg]
+    assert over and over[0].a == "v"
+    from_under = {"id": "v", "kind": "flow", "style": "pipe", "from": [800, 400], "to": [800, 800], "via": [800, 600]}
+    assert not [i for i in of(spec([from_under, stamp]), "cross") if "runs over" in i.msg]
+
+
+def test_a_wide_view_shows_every_line_whole():
+    # salad_back S6: a bend looped off the top of the frame; a stream that leaves the frame on purpose is fine
+    a = {"id": "a", "kind": "token", "glyph": "brick", "x": 600, "y": 500, "label": "A"}
+    b = {"id": "b", "kind": "token", "glyph": "brick", "x": 1300, "y": 500, "label": "B"}
+    loop = {"id": "fl", "kind": "flow", "style": "pipe", "from": [700, 420], "to": [1200, 420], "via": [950, -900]}
+    s = DiagramSpec.model_validate({"id": "t", "fit": True, "elements": [a, b, loop], "states": [{"name": "S1"}]})
+    assert any(i.a == "fl" and "runs off the frame" in i.msg for i in of(s, "cut"))
+    out = {"id": "fl", "kind": "flow", "style": "pipe", "from": [700, 420], "to": [3000, 420], "via": [1800, 420]}
+    s = DiagramSpec.model_validate({"id": "t", "fit": True, "elements": [a, b, out], "states": [{"name": "S1"}]})
+    assert not [i for i in of(s, "cut") if i.a == "fl"]
+
+
+def test_a_figure_pinned_on_a_part_may_sit_close_to_it():
+    # forever_scale S2: the companion's +$150K price sits under its seat on purpose
+    tank = {"id": "tank", "kind": "container", "x": 700, "y": 700, "label": "BAYONNE"}
+    pinned = {"id": "oil", "kind": "label", "on": "tank", "dx": 141, "dy": -60, "text": "$6M", "anchor": "start"}
+    assert not [i for i in of(spec([tank, pinned]), "collide") if {i.a, i.b} == {"oil", "tank"}]
+
+
+def test_a_drawing_with_room_rests_centred_not_on_the_band():
+    # a wide, short drawing: the camera leaves room above and below, and centres it (the 24px gap is a floor)
+    row = [{"id": f"p{k}", "kind": "token", "glyph": "brick", "x": 200 + 500 * k, "y": 700, "label": f"P{k}"} for k in range(4)]
+    s = L._compiled(DiagramSpec.model_validate({"id": "t", "fit": True, "elements": row, "states": [{"name": "S1"}]}))
+    _, f = L.camera_of(s, s.states[0])
+    b = L.to_screen(L.content_box(L.layout(s, "S1")), f)
+    assert abs((L.DRAW[1] - b[1]) - (b[3] - L.DRAW[3])) < 2 and L.DRAW[3] - b[3] > 20
+
+
+def test_the_chapter_tag_keep_out_covers_the_longest_tag():
+    """The kit's 22 px chapter tag: salad's "04 EIGHT THOUSAND AND FORTY-THREE" reaches about x 634, y 70."""
+    tag = L.BANDS["tag"]
+    assert tag[0] <= 0 and tag[1] <= 0 and tag[2] >= 650 and tag[3] >= 80
+    assert L._band_of((600.0, 40.0, 640.0, 70.0)) == "tag"  # under the end of the long tag
+    assert L._band_of((700.0, 40.0, 760.0, 70.0)) is None  # past it
+    assert L._band_of((300.0, L.DRAW[1], 500.0, 200.0)) is None  # a drawing resting on DRAW's top is clear of it
