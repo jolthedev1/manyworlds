@@ -404,7 +404,18 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
   };
   const C = {cream: st.secondary, dim: alpha(st.secondary, 0.5), accent: st.accent, deep: st.accentDeep, base: st.base, font: st.label,
     serif: st.serif, display: st.display};
-  const tag = (id: string) => (txt(id, 'label') ? '' : props.tags?.[id] ?? '');
+  // a spotlight names a bare actor in its label slot; never a pan's load (its slot is the pan's rim; mirrored by
+  // diagram_layout.tag_slot, which measures every slot before a shot asks for it)
+  // nor a part inside a tank (its name would cross the tank's walls)
+  const inTank = (id: string) => {
+    const q = pos(id);
+    return spec.elements.some((t) => t.kind === 'container' && val(t.id, 'show') > 0.5 && (() => {
+      const tp = pos(t.id);
+      const w = t.w ?? 230;
+      return Math.abs(q.x - tp.x) <= w / 2 + 10 && q.y <= tp.y && q.y >= tp.y - (t.h ?? 270);
+    })());
+  };
+  const tag = (id: string) => (txt(id, 'label') || !tagSlot(byId[id]) || inTank(id) ? '' : props.tags?.[id] ?? '');
   const ctx: Ctx = {spec, byId, val, txt, textChange, since, accent, lit, flash, tag, C,
     abs: (t0 + frame) / fps, t0, frame, fps, beams, pos, dirIntegral,
     needle: (id) => sim.nd[id] ?? val(id, 'value')};
@@ -670,7 +681,10 @@ const Token: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
         </g>
       </g>
       <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s} t={c.txt(e.id, 'label')} size={(e.font_size ?? TXT.token_label) * s} col={ink} />
-      <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s} t={c.muted ? '' : c.tag(e.id)} size={(e.font_size ?? TXT.token_label) * s} col={ink} o={c.lit(e.id)} />
+      {/* a spotlight's name: never smaller than TAG_PX (a small doc's own label size would be unreadable); its
+          top stays where the label's would be (mirrored by diagram_layout) */}
+      <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s + Math.max(0, TAG_PX - (e.font_size ?? TXT.token_label) * s) * 0.74}
+        t={c.muted ? '' : c.tag(e.id)} size={Math.max((e.font_size ?? TXT.token_label) * s, TAG_PX)} col={ink} o={c.lit(e.id)} />
     </g>
   );
 };
@@ -697,6 +711,10 @@ const anchorOf = (c: Ctx, e: El): Pt => {
   }
   return c.pos(ref);
 };
+
+const TAG_PX = 36;
+const SELF_EVIDENT = new Set(['plane', 'coin', 'banknote', 'lock', 'key', 'chip', 'dial']);
+const tagSlot = (e?: El) => !!e && e.kind === 'token' && !SELF_EVIDENT.has(e.glyph ?? '') && !(e.on ?? '').includes(':');
 
 const FILLED = new Set(['brick', 'card', 'tag', 'lock', 'plate']);
 const glyphH = (g?: string) => ({brick: 128, seat: 72, card: 124, coin: 32, chip: 52, seal: 100, lock: 46, tag: 116, box: 142, banknote: 104,

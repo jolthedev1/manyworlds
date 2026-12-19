@@ -41,6 +41,7 @@ TWIN_MAIN = (-52.0, 165.0, 0.45)  # when a twin enters, the main scale moves lef
 TWIN = (482.0, 90.0, 0.8)       # ...and the twin stands beside it
 CORNERS = {"top_left": (380.0, 150.0), "top_right": (1480.0, 150.0), "bottom_left": (380.0, 840.0),
            "bottom_right": (1540.0, 840.0)}
+ROW_SPANS = (1800.0, 2100.0, 2400.0)  # wider rows `build` tries when the default leaves problems
 ROW_Y = 400.0                   # a pipeline's stations sit on this line, spread across the frame
 SIZE = {"brick": 1.35, "tag": 1.35, "card": 1.2, "plate": 1.1, "box": 1.4, "seat": 1.3, "chip": 1.3, "lock": 1.3,
         "latch": 1.25, "dial": 1.3, "key": 1.2, "seal": 1.0, "banknote": 1.0, "coin": 1.0, "doc": 1.0, "plane": 1.0,
@@ -293,7 +294,12 @@ def normalize(story: DiagramStory) -> DiagramStory:
     taken: dict[tuple[str, str], list[StoryPart]] = {}
     main = next((s.id for s in story.scales if s.role == "main"), None)
     ids = {p.id for p in story.parts} | {s.id for s in story.scales}
+    # a bare actor (a station, a corner part, an end of a flow) is named by its id when the id is a name: the writer
+    # chose "banks", "exchange", "customers" (salad_back); a viewer cannot read a bare brick as anyone
+    named = {pid: actor_name(pid) for pid, _ in unnamed_actors(story) if actor_name(pid)}
     for p in story.parts:
+        if p.id in named:
+            p = p.model_copy(update={"label": named[p.id]})
         if p.place in ("pivot", "pillar", "base", "chain", "chain_left"):
             key = (p.of or main or "", p.place)
             w = _window(story, p.enter, p.exit)
@@ -343,6 +349,12 @@ def story_notes(story: DiagramStory) -> list[str]:
         if p.kind == "counter" and not p.text and not p.value and not any("text" in st.changes.get(p.id, {}) or "value" in st.changes.get(p.id, {}) for st in story.states):
             out.append(f"{p.id}: a counter with no text and no value shows a big 0; give it its figure as text")
     return out
+
+
+def actor_name(pid: str) -> str | None:
+    """A part id that reads as a name ("banks", "rescue_fund"): letters and underscores, 3-18 characters."""
+    import re
+    return pid.replace("_", " ").upper() if re.fullmatch(r"[a-z]{3,}(_[a-z]+)*", pid) and len(pid) <= 18 else None
 
 
 def unnamed_actors(story: DiagramStory) -> list[tuple[str, str]]:
@@ -524,6 +536,7 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
         on = [q for q in row if win[q.id][0] <= k < win[q.id][1]] or row
         return _union([(els[q.id]["x"] + meta[q.id]["box"][0], els[q.id]["y"] + meta[q.id]["box"][1],
                         els[q.id]["x"] + meta[q.id]["box"][2], els[q.id]["y"] + meta[q.id]["box"][3]) for q in on])
+    follow: dict[int, dict[str, dict]] = {}   # state index -> a corner part's new place as the row grows
     for p in story.parts:
         if p.place not in CORNERS:
             continue
@@ -533,11 +546,22 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
         b = _measure({**d, **_longest_texts(story, p)})
         cx, cy = CORNERS[p.place]
         body = body_at(win[p.id][0])
+
+        def beside(bd: Box) -> tuple[float, float]:
+            # a pipeline's side figure stands just above the end of the row as it stands, not in the frame's far
+            # corner: a fixed corner left one seal floating top right of an empty frame (salad_back S1)
+            x_ = bd[2] + 2 * GAP + (b[2] - b[0]) / 2 if p.place == "top_right" else bd[0] - 2 * GAP - (b[2] - b[0]) / 2
+            return x_, bd[1] - (b[3] - b[1]) / 2
         if body is not None and p.place.startswith("top"):
-            # a pipeline's side figure stands just above the end of the row as it stands when the figure enters, not in
-            # the frame's far corner: a fixed corner left one seal floating top right of an empty frame (salad_back S1)
-            cx = body[2] + 2 * GAP + (b[2] - b[0]) / 2 if p.place == "top_right" else body[0] - 2 * GAP - (b[2] - b[0]) / 2
-            cy = body[1] - (b[3] - b[1]) / 2
+            cx, cy = beside(body)
+            # ...and moves along when a station enters beyond it (salad_back S2: the banks arrived under the seal)
+            last = body
+            for k in range(win[p.id][0] + 1, min(win[p.id][1], len(names))):
+                bk = body_at(k)
+                if bk is not None and bk != last:
+                    nx, ny = beside(bk)
+                    follow.setdefault(k, {})[p.id] = {"x": round(nx - (b[0] + b[2]) / 2, 1), "y": round(ny - (b[1] + b[3]) / 2, 1)}
+                    last = bk
         y = cy - (b[1] + b[3]) / 2
         for q in stacks.get(p.place, []):  # stack under whatever shares the corner at the same time
             if _overlap(win[q], win[p.id]) and els[q].get("parent") == d.get("parent"):
@@ -548,6 +572,15 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
         els[p.id] = d
         meta[p.id] = {"rigid": RIGID["corner"], "box": b}
         stacks.setdefault(p.place, []).append(p.id)
+
+    def els_at(k: int) -> dict:
+        """The parts as they stand in state k: a side figure that followed the row is where it went."""
+        view = dict(els)
+        for kk in sorted(follow):
+            if kk <= k:
+                for pid, xy in follow[kk].items():
+                    view[pid] = {**view[pid], **xy}
+        return view
 
     # 4. beside what it belongs to (in dependency order; flows first resolved when a part belongs to a flow)
     pending = [p for p in story.parts if p.place in NearPlace.__args__]
@@ -573,7 +606,10 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
         for f in list(flows):
             ends = [r for r in (f.from_, f.to) if r]
             if all(r.startswith("off_") or r.split(":")[0] in scales or r in els for r in ends):
-                _route(f, base(f), els, meta, win, scales, group_of, lanes.get(f.id, (0, 1)))
+                # routed between its ends where they stand when it enters (a side figure may have moved by then)
+                view = els_at(win[f.id][0])
+                _route(f, base(f), view, meta, win, scales, group_of, lanes.get(f.id, (0, 1)))
+                els[f.id] = view[f.id]
                 flows.remove(f)
                 progressed = True
         if not progressed:
@@ -619,6 +655,10 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
     states, foci = [], {}
     for i, st in enumerate(story.states):
         set_: dict[str, dict] = {k: dict(v) for k, v in st.changes.items()}
+        for k, xy in follow.get(i, {}).items():
+            ch = set_.setdefault(k, {})
+            ch.update(xy)
+            ch.setdefault("at", 0)  # it makes room first: the station that enters lands where it stood
         for s in story.scales:  # a scale that enters: its timing moves to its group
             if s.enter == st.name and s.id in set_:
                 tim = {k: v for k, v in set_[s.id].items() if k in TIMING_KEYS}
@@ -633,7 +673,7 @@ def place_story(story: DiagramStory, row_span: float = 1520.0) -> tuple[DiagramS
         if st.order:
             out["order"] = st.order
         for k, mv in st.moves.items():
-            tb = _world_box(mv.of, els, meta) if ":" not in mv.of else None
+            tb = _world_box(mv.of, els_at(i), meta) if ":" not in mv.of else None
             ob = meta.get(k, {}).get("box") or _measure(els[k])
             if tb is None:
                 continue
@@ -844,6 +884,15 @@ def _route(p: StoryPart, d: dict, els, meta, win, scales, group_of, lane: tuple[
         box = _world_box(rid, els, meta, shape=True)
         return (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, box
 
+    def under(r: str, sb: Box) -> float:
+        """Where a line leaving a part downward starts: below its words, not through them (a doc's name is printed
+        under it: salad_back S6, the rescue fund's pipe ran out through 'RESCUE FUND')."""
+        rid = r.split(":")[0]
+        if ":" in r or rid not in els or els[rid]["kind"] in ("flow", "arrow"):
+            return sb[3]
+        full = _world_box(rid, els, meta)
+        return max(sb[3], full[3])
+
     def edge(r: str, toward: tuple[float, float]) -> list[float] | str:
         if ":" in r:
             return r  # the renderer resolves a pan anchor (and it tips with the beam)
@@ -856,7 +905,7 @@ def _route(p: StoryPart, d: dict, els, meta, win, scales, group_of, lane: tuple[
         m = 14 + (40 * d.get("size", 0.6) if d.get("style") == "glyphs" else 0)
         if abs(dx) * (box[3] - box[1]) >= abs(dy) * (box[2] - box[0]):
             return [round(box[2] + m if dx > 0 else box[0] - m, 1), round(y + off, 1)]
-        return [round(x + off, 1), round(box[3] + m if dy > 0 else box[1] - m, 1)]
+        return [round(x + off, 1), round(under(r, box) + m if dy > 0 else box[1] - m, 1)]
 
     to_c = centre(p.to) if not p.to.startswith("off_") else None
     if p.loop:
@@ -873,7 +922,7 @@ def _route(p: StoryPart, d: dict, els, meta, win, scales, group_of, lane: tuple[
         if elbow:  # down (or up) out of one, then across into the other's side
             sx, sy, sb = fr_c
             tx, ty, tb = to_c
-            frm = [round(sx, 1), round(sb[3] + 14 if ty > sy else sb[1] - 14, 1)]
+            frm = [round(sx, 1), round(under(p.from_, sb) + 14 if ty > sy else sb[1] - 14, 1)]
             to = [round(tb[0] - 14 if tx > sx else tb[2] + 14, 1), round(ty, 1)]
             d.update({"from": frm, "to": to, "via": [frm[0], to[1]]})
             if _crosses(d, els, meta, win, p, {p.from_, p.to}):
@@ -1024,7 +1073,7 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                 bendable = b.get("via") or (isinstance(b.get("from"), list) and isinstance(b.get("to"), list))
                 if rigid.get(i.a, 10) < RIGID["row"] and a["id"] not in moved and (n <= 3 or not bendable):
                     k = 1.1 / (i.zoom * gscale(i.state, a["id"]))
-                    _move(a, i.push[0] * k, i.push[1] * k)
+                    _move(a, i.push[0] * k, i.push[1] * k, raw, i.state)
                     moved.add(a["id"])
                 elif b["id"] not in moved and bendable:  # the part keeps coming back onto it: the line bows round
                     fa, ta = b.get("from"), b.get("to")
@@ -1032,7 +1081,7 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                     k = 1.6 * (1 + 0.5 * max(0, n - 4)) / i.zoom
                     b["via"] = [round(via[0] - i.push[0] * k, 1), round(via[1] - i.push[1] * k, 1)]
                     moved.add(b["id"])
-            elif i.kind in ("collide", "own_path", "overlap"):
+            elif i.kind in ("collide", "own_path", "overlap", "tag"):
                 a, b = by.get(i.a), by.get(i.b)
                 if a is None or b is None:
                     continue
@@ -1043,6 +1092,11 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                     if b["kind"] in ("flow", "arrow"):
                         rb = 1000  # a word that touches a line moves off it (a line does not move for a word)
                     mover, sign = (a, 1) if ra <= rb else (b, -1)
+                    # what rides on the other moves (moving the one it rides on carries it along: they never part)
+                    if _rides(by, b["id"], a["id"]):
+                        mover, sign = b, -1
+                    elif _rides(by, a["id"], b["id"]):
+                        mover, sign = a, 1
                 n = seen[(i.a, i.b, i.state)] = seen.get((i.a, i.b, i.state), 0) + 1
                 esc = 1 + 0.5 * (n - 1)
                 if mover is a and rigid.get(i.a, 10) >= RIGID["pan"] and b["kind"] in ("flow", "arrow") and b["id"] not in moved:
@@ -1077,17 +1131,22 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                 if on_pan:  # a pan's load never leaves its pan
                     pw = by[mover["on"].split(":")[0]].get("pan_width", 150)
                     dx = max(-pw - mover.get("dx", 0), min(pw - mover.get("dx", 0), dx))
-                _move(mover, dx, dy)
+                _move(mover, dx, dy, raw, i.state)
                 moved.add(mover["id"])
             elif i.kind in ("cut", "accent", "lost", "band"):
                 e = by.get(i.a)
                 if e is None or e["id"] in moved or rigid.get(e["id"], 10) >= RIGID["pan"]:
                     continue
                 k = 1.0 / (i.zoom * gscale(i.state, e["id"]))
-                _move(e, i.push[0] * k * 1.1, i.push[1] * k * 1.1)
+                _move(e, i.push[0] * k * 1.1, i.push[1] * k * 1.1, raw, i.state)
                 moved.add(e["id"])
             elif i.kind == "fill":
                 _pull_in(raw, cs, i.state, rigid, moved)
+            elif i.kind == "enter" and i.a not in moved:
+                _retime(raw, i)
+                moved.add(i.a)
+            elif i.kind == "compose" and all(j.kind in ("compose", "fill") for j in issues):
+                _spread(raw, cs, i, rigid, moved)  # last: the frame is filled once everything is apart
         for mid, i in list(stuck.items())[:3]:
             _search(raw, by[mid], i.zoom * gscale(i.state, mid))
             seen = {k: v for k, v in seen.items() if mid not in k[:2]}
@@ -1100,6 +1159,17 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
         if len(issues) < len(best[1]):
             best = (cand, issues)
     return best
+
+
+def _rides(by: dict, a: str, b: str) -> bool:
+    """Part `a` rides on part `b` (its `on` chain reaches b)."""
+    e, n = by.get(a), 0
+    while e is not None and e.get("on") and n < 10:
+        ref = str(e["on"]).split(":")[0]
+        if ref == b:
+            return True
+        e, n = by.get(ref), n + 1
+    return False
 
 
 def _tethers(spec: DiagramSpec, raw: dict) -> dict[str, list]:
@@ -1116,7 +1186,7 @@ def _tethers(spec: DiagramSpec, raw: dict) -> dict[str, list]:
         for key, ref in (("from", e.from_), ("to", e.to)):
             if not isinstance(ref, list):
                 continue
-            parts = [(p.id, p.shapes or [p.box]) for p in placed.values()
+            parts = [(p.id, p.shapes + [p.box]) for p in placed.values()
                      if p.kind in ("token", "container", "gauge", "counter", "label") and p.gscale == 1]
             bid = end_part((ref[0], ref[1]), parts, 34.0)
             if bid is not None:
@@ -1170,7 +1240,18 @@ def _search(raw: dict, e: dict, zoom: float) -> None:
     e[keys[0]], e[keys[1]] = best[2]
 
 
-def _move(e: dict, dx: float, dy: float) -> None:
+def _move(e: dict, dx: float, dy: float, raw: dict | None = None, state: str | None = None) -> None:
+    """Move a part by (dx, dy) in its own frame. A part a state moves by number (a side figure that follows the row)
+    is moved where it stands in `state`: that state's (or the latest earlier state's) x, y."""
+    if raw is not None and state is not None and "x" in e and not e.get("on"):
+        names = [st["name"] for st in raw["states"]]
+        k = names.index(state) if state in names else -1
+        for st in reversed(raw["states"][: k + 1]):
+            ch = (st.get("set") or {}).get(e["id"])
+            if ch and ("x" in ch or "y" in ch):
+                ch["x"] = round(float(ch.get("x", e.get("x", 960))) + dx, 1)
+                ch["y"] = round(float(ch.get("y", e.get("y", 540))) + dy, 1)
+                return
     if e["kind"] in ("flow", "arrow"):
         e["dx"], e["dy"] = round(e.get("dx", 0) + dx, 1), round(e.get("dy", 0) + dy, 1)
     elif e.get("on"):
@@ -1195,8 +1276,67 @@ def _pull_in(raw: dict, cs: DiagramSpec, state: str, rigid: dict, moved: set) ->
         b = p.box
         if b[0] < sb[0] or b[2] > sb[2] or b[1] < sb[1] or b[3] > sb[3]:
             px, py = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-            _move(e, (cx - px) * 0.2 / max(p.gscale, 0.1), (cy - py) * 0.2 / max(p.gscale, 0.1))
+            _move(e, (cx - px) * 0.2 / max(p.gscale, 0.1), (cy - py) * 0.2 / max(p.gscale, 0.1), raw, state)
             moved.add(e["id"])
+
+
+def _retime(raw: dict, i: Issue) -> None:
+    """A part that lands on another before that one has moved away enters later instead: at the end of one of the
+    state's other changes, the first after which it lands clear (forever_scale S8: the Vroom miniature waits for the
+    main scale's chain to be cut and its brick to swing down). Its place stays the writer's."""
+    from .schemas.diagram_layout import entrance_issues, timeline
+    st = next((s for s in raw["states"] if s["name"] == i.state), None)
+    if st is None:
+        return
+    spec = DiagramSpec.model_validate(raw)
+    tl = timeline(spec, i.state)
+    if i.a not in tl:
+        return
+    at0, _ = tl[i.a]
+    ch = st.setdefault("set", {}).setdefault(i.a, {})
+    old = ch.get("at")
+    for t in sorted({a + d for a, d in tl.values() if a + d > at0 + 1e-6}):
+        ch["at"] = round(t, 2)
+        try:
+            left = entrance_issues(DiagramSpec.model_validate(raw))
+        except Exception:  # noqa: BLE001
+            break
+        if not any(j.a == i.a and j.state == i.state for j in left):
+            return
+    if old is None:
+        ch.pop("at", None)
+    else:
+        ch["at"] = old
+
+
+def _spread(raw: dict, cs: DiagramSpec, i: Issue, rigid: dict, moved: set) -> None:
+    """A wide view with a hole (or an empty quarter): the free side part nearest the hole moves a third of the way into
+    it (a figure or a note, never a station or a pan's load), so the drawing holds the frame."""
+    from .schemas.diagram_layout import DRAW, camera_of, to_screen
+    st = next(s for s in cs.states if s.name == i.state)
+    _, f = camera_of(cs, st)
+    placed = layout(cs, i.state)
+    hx = (DRAW[0] + DRAW[2]) / 2 + i.push[0]
+    hy = (DRAW[1] + DRAW[3]) / 2 + i.push[1]
+    by = {e["id"]: e for e in raw["elements"]}
+    best = None
+    for p in placed.values():
+        e = by.get(p.id)
+        if e is None or p.id in moved or e["kind"] in ("flow", "arrow", "group", "beam", "stamp") or not p.content:
+            continue
+        if rigid.get(p.id, 10) >= RIGID["row"] or p.gscale != 1:
+            continue
+        b = to_screen(p.box, f)
+        cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        d = math.hypot(hx - cx, hy - cy)
+        if best is None or d < best[0]:
+            best = (d, e, cx, cy)
+    if best is None:
+        return
+    _, e, cx, cy = best
+    k = 0.33 / f[2]
+    _move(e, (hx - cx) * k, (hy - cy) * k, raw, i.state)
+    moved.add(e["id"])
 
 
 # ---------------------------------------------------------------- the whole pass
@@ -1206,7 +1346,16 @@ def build(story: DiagramStory | dict, figures: dict[str, list[str]] | None = Non
     from .schemas.diagram_layout import figure_notes
     story = story if isinstance(story, DiagramStory) else DiagramStory.model_validate(story)
     spec, left = solve(*place_story(story))
-    problems = story_notes(story) + [_story_terms(i) for i in left] + check_spec(spec) + (figure_notes(spec, figures) if figures else [])
+    if left and any(p.place == "row" for p in story.parts):
+        # a pipeline's stations crowd their side parts when the row is drawn narrow: try it wider (the camera pulls
+        # back, the solver grows the words) and keep the layout that leaves the fewest problems
+        for span in ROW_SPANS:
+            s2, l2 = solve(*place_story(story, row_span=span))
+            if len(l2) < len(left):
+                spec, left = s2, l2
+            if not left:
+                break
+    problems = story_notes(normalize(story)) + [_story_terms(i) for i in left] + check_spec(spec) + (figure_notes(spec, figures) if figures else [])
     return spec, problems
 
 

@@ -113,8 +113,12 @@ def test_a_named_actor_with_room_gets_a_punch_in_to_its_own_closeup(tmp_path):
 def test_the_renderer_draws_the_tag_only_when_lit_and_only_for_a_bare_shape():
     src = (ROOT / "renderer/src/kit/stage/SpineDiagram.tsx").read_text()
     assert "tags?: Record<string, string>" in src
-    assert "txt(id, 'label') ? '' : props.tags?.[id]" in src        # an element's own name always wins
+    assert "txt(id, 'label') || !tagSlot(byId[id]) || inTank(id) ? '' : props.tags?.[id]" in src  # its own name wins
     assert "o={c.lit(e.id)}" in src                                 # appears as the actor lights, not before
+    # the slot the model measures (diagram_layout.tag_slot / TAG_PX) is the one the renderer draws in
+    from studio.schemas import diagram_layout as L
+    assert f"const TAG_PX = {L.TAG_PX:g};" in src
+    assert "!(e.on ?? '').includes(':')" in src                    # never a pan's load: its slot is the pan's rim
 
 
 def test_a_state_whose_change_went_to_a_picture_plays_it_on_the_next_diagram_shot(tmp_path):

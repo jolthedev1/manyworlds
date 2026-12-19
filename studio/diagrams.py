@@ -443,6 +443,47 @@ def validate_draft(raw: dict, figures: dict[str, list[str]] | None = None) -> tu
     return spec, own + layout_errors(spec) + check_spec(spec) + (figure_notes(spec, figures) if figures else [])
 
 
+def repair_spec(raw: dict, story: dict | None = None, figures: dict[str, list[str]] | None = None
+                ) -> tuple[DiagramSpec | None, list[str], str]:
+    """A saved spec that breaks the layout rules, repaired by code alone (no model call, $0): its story re-placed and
+    solved when the story is at hand (the diagram stage keeps it as draft_raw_story_*.json), else the spec itself
+    re-fitted and solved: cameras recomputed, bare actors named by their ids, parts moved and words grown by the
+    layout solver. Returns (the better spec, the problems it still has, which way it was repaired); the problems left
+    are what only a re-draft can fix."""
+    from .diagram_story import actor_name, build, solve
+    tried: list[tuple[DiagramSpec, list[str], str]] = []
+    if story is not None:
+        try:
+            s, p = build(story, figures)
+            tried.append((s, p, "story rebuilt"))
+        except ValueError as e:
+            tried.append((None, [f"the story could not be compiled: {str(e)[:200]}"], "story rebuilt"))
+        if tried[-1][0] is not None and not tried[-1][1]:
+            return tried[-1]
+    r = json.loads(json.dumps(raw))
+    if not r.get("fit"):  # a compiled spec: its fitted cameras are recomputed for the repaired drawing
+        fitted = {k for k in (r.get("foci") or {}) if k.startswith("fit_")}
+        r["foci"] = {k: v for k, v in (r.get("foci") or {}).items() if k not in fitted}
+        for st in r.get("states") or []:
+            if st.get("focus") in fitted:
+                st.pop("focus")
+        r["fit"] = True
+    ends = {str(x).split(":")[0] for e in r["elements"] if e.get("kind") in ("flow", "arrow") for x in (e.get("from"), e.get("to")) if isinstance(x, str)}
+    from .schemas.diagram import SELF_EVIDENT
+    for e in r["elements"]:  # a bare party (an end of a flow, a station) reads as nobody: named by its id
+        if (e.get("kind") == "token" and not e.get("label") and not e.get("text") and e.get("glyph") not in SELF_EVIDENT
+                and ":" not in str(e.get("on") or "") and e["id"] in ends and actor_name(e["id"])):
+            e["label"] = actor_name(e["id"])
+    try:
+        s, _ = solve(DiagramSpec.model_validate(r))
+        s2, p2 = validate_draft(s.model_dump(by_alias=True, exclude_none=True), figures)
+        tried.append((s2, p2, "spec solved"))
+    except (ValidationError, ValueError) as e:
+        tried.append((None, [f"the spec could not be solved: {str(e)[:200]}"], "spec solved"))
+    ok = [t for t in tried if t[0] is not None]
+    return min(ok, key=lambda t: len(t[1])) if ok else tried[-1]
+
+
 def _main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="studio.diagrams")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -461,7 +502,22 @@ def _main(argv: list[str]) -> int:
     g.add_argument("--resume", help="a saved raw draft (OUT.raw.json) to keep repairing")
     g.add_argument("--format", choices=("story", "spec"), default="story",
                    help="story (default): the model writes the story, code places it; spec: the model writes everything")
+    r = sub.add_parser("repair", help="repair a saved spec by code alone ($0): re-place its story, or solve the spec")
+    r.add_argument("spec")
+    r.add_argument("out")
+    r.add_argument("--story", help="the story the spec was compiled from (the diagram stage's draft_raw_story_*.json)")
+    r.add_argument("--beats", help="the beat sheet, to check every figure it says is on screen")
     a = ap.parse_args(argv)
+    if a.cmd == "repair":
+        story = json.loads(Path(a.story).read_text()) if a.story else None
+        figs = beat_figures(Path(a.beats).read_text()) if a.beats else None
+        spec, problems, how = repair_spec(json.loads(Path(a.spec).read_text()), story, figs)
+        print(f"repaired ({how}): {len(problems)} problems left")
+        for p in problems:
+            print("problem:", p)
+        if spec is not None:
+            Path(a.out).write_text(spec.model_dump_json(by_alias=True, exclude_none=True, indent=1))
+        return 0 if spec is not None and not problems else 1
     if a.cmd == "demo":
         spec = DiagramSpec.model_validate(json.loads(Path(a.spec).read_text()))
         for n in check_spec(spec):

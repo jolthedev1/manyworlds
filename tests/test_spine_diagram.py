@@ -144,7 +144,7 @@ def test_word_budget_per_state():
     assert any(re.match(r"S2: 6 worded elements appear or change at once \(max 4\)", n) for n in notes), notes  # 5 words + the tag
     more = many + [{"id": f"v{i}", "kind": "label", "x": 300 + 300 * i, "y": 1000, "text": f"OLD{i}"} for i in range(3)]
     notes = check_spec(DiagramSpec.model_validate(mini(elements=mini()["elements"] + more)))
-    assert any(n.startswith("S2:") and "on screen (max 7)" in n for n in notes), notes
+    assert any(n.startswith("S2:") and "on screen (max 7" in n for n in notes), notes
     # words that exit free the budget
     gone = [dict(e, exit="S2") for e in more if e["id"].startswith("v")] + many[:3]
     assert not [n for n in check_spec(DiagramSpec.model_validate(mini(elements=mini()["elements"] + gone))) if "worded" in n]

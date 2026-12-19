@@ -74,6 +74,23 @@ STAMP_TRACK = {"rect": 0.06, "round": 0.04}
 STAMP_PAD = 28         # a rect stamp's plate reaches this far past its word on each side (at size 1)
 STAMP_TILT = {"rect": -9.0, "round": -10.0}  # degrees; the drawn plate is the rotated rectangle
 Box = tuple[float, float, float, float]
+SELF_EVIDENT_GLYPHS = frozenset({"plane", "coin", "banknote", "lock", "key", "chip", "dial"})  # mirrors diagram.SELF_EVIDENT
+
+
+TAG_PX = 36.0  # a spotlight's name is never drawn smaller than this (world units; a small doc's own label size is ~13)
+
+
+def tag_slot(e) -> bool:
+    """Whether the renderer prints a spotlight's name under this element (mirrors `tagSlot` in SpineDiagram.tsx): a
+    token that is not a pictogram and does not hang on a scale (a pan's load would have its name drawn on the pan's
+    rim; the scale's story names it)."""
+    return e.kind == "token" and e.glyph not in SELF_EVIDENT_GLYPHS and ":" not in (e.on or "")
+
+
+def tag_name(eid: str) -> str:
+    """The name a spotlight prints under a bare actor, as the planner writes it (its id is one of its aliases; capped
+    at 18 characters like graphics.SpineDiagramProps.tags)."""
+    return eid.replace("_", " ").upper()[:18]
 
 
 @dataclass
@@ -103,6 +120,7 @@ class Placed:
     lines: list[tuple[list[tuple[float, float]], float]] = field(default_factory=list)  # (points, half width), world
     covers: list[str] = field(default_factory=list)
     covered: bool = False     # an overlay that `covers` it is on stage: its words are hidden
+    at: tuple[float, float] | None = None  # a token's origin (bottom centre), world
 
 
 def tilt_for(left: float, right: float, mx: float = 20) -> float:
@@ -203,11 +221,13 @@ def _quad(a, v, b, n: int = 24) -> list[tuple[float, float]]:
             for u in (i / n for i in range(n + 1))]
 
 
-def layout(spec, state: str) -> dict[str, Placed]:
+def layout(spec, state: str, vals: dict | None = None, probe_tags: bool = False) -> dict[str, Placed]:
     """Every element on stage in `state`, at rest: its words (with boxes), solid shapes and lines, in world coordinates
-    (the renderer's pos() and drawing, at rest)."""
+    (the renderer's pos() and drawing, at rest). `vals` replaces the state's resolved table (a moment inside a change:
+    `moment_table`). `probe_tags`: a bare actor (a token with no label and no text) gets the name a spotlight would
+    print in its label slot (SpineDiagram.tsx `tag`), so the slot is measured before any shot asks for it."""
     from .diagram import resolve
-    vals = resolve(spec, state)
+    vals = vals or resolve(spec, state)
     names = spec.state_names()
     k = names.index(state) if state in names else -1
     before = resolve(spec, names[k - 1]) if k > 0 else None  # a strike leaves the old figure on screen
@@ -350,6 +370,8 @@ def layout(spec, state: str) -> dict[str, Placed]:
                 word(role, t, px * s, x + ox * s, y + oy * s, font, key=role == "text" and bool(KEY.search(t)), backed=backed, track=tr)
             f = e.font_size or TXT["token_label"]
             word("label", label, f * s, x, y + (44 + 0.4 * f) * s, key=False)
+            if probe_tags and tag_slot(e) and not label.strip() and not text.strip():
+                word("tag", tag_name(e.id), max(f * s, TAG_PX), x, y + (44 + 0.4 * f) * s + max(0.0, TAG_PX - f * s) * 0.74, key=False)
             if num(e.id, "fall") > 0.02:
                 content = False
         elif e.kind == "container":
@@ -453,7 +475,14 @@ def layout(spec, state: str) -> dict[str, Placed]:
         out[e.id] = Placed(e.id, e.kind, wb(local), gs, words, muted=gs < GROUP_TEXT_MIN,
                            faint=float(v["strength"]) < 0.4, content=content, crop_ok=e.crop_ok, order=order,
                            shapes=[wb(b) for b in shapes], lines=[([wp(p) for p in ln], h * gs) for ln, h in lines],
-                           covers=list(e.covers))
+                           covers=list(e.covers), at=wp(pos(e.id)) if e.kind == "token" else None)
+    if probe_tags:  # a part inside a tank has no name slot: its name would cross the tank's walls (SpineDiagram `inTank`)
+        tanks = [p.shapes[0] for p in out.values() if p.kind == "container" and p.shapes]
+        for p in out.values():
+            if any(w.role == "tag" for w in p.words) and p.at is not None:
+                o = p.at
+                if any(t[0] <= o[0] <= t[2] and t[1] <= o[1] <= t[3] for t in tanks):
+                    p.words = [w for w in p.words if w.role != "tag"]
     for p in out.values():  # an overlay on stage hides the words of what it covers
         for c in p.covers:
             if c in out:
@@ -543,7 +572,7 @@ def compile_spec(spec):
         if spec.fit and (s.focus is None or s.focus == "all") and "all" not in raw.get("foci", {}):
             placed = placed or layout(spec, s.name)
             box = content_box(placed)
-            f = fit_box(box, DRAW) if box else [960, 540, 1]
+            f = balance_camera(placed, box, fit_box(box, DRAW)) if box else [960, 540, 1]
             sb = to_screen(box, last) if box and last else None  # reused only while the last camera still holds it
             held = sb is not None and sb[0] >= DRAW[0] - 4 and sb[1] >= DRAW[1] - 4 and sb[2] <= DRAW[2] + 4 and sb[3] <= DRAW[3] + 4
             if held and abs(f[2] / last[2] - 1) < 0.06 and abs(f[0] - last[0]) * f[2] < 40 and abs(f[1] - last[1]) * f[2] < 40:
@@ -667,7 +696,11 @@ def layout_issues(spec) -> list[Issue]:
                     errs.append(Issue("fill", s.name, ratio=fill, zoom=z, msg=(
                         f"{s.name}: the drawing fills {fill:.0%} of the drawing area (min {FILL_MIN:.0%}); "
                         f"{'turn fit on' if not spec.fit and name == 'all' else 'lay it out wider/taller (16:9), or bring the side parts in'}")))
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec)
+                else:
+                    ci = composition_issue(s.name, composition(placed, f), z)
+                    if ci is not None:
+                        errs.append(ci)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + entrance_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -713,8 +746,10 @@ def collision_issues(spec) -> list[Issue]:
     for s in spec.states:
         name, f = camera_of(spec, s)
         z = f[2]
-        placed = layout(spec, s.name)
-        live = [p for p in placed.values() if not p.muted and not p.faint]
+        placed = layout(spec, s.name, probe_tags=True)
+        # a miniature's words drop, but its shapes are still drawn: what is placed over them is hidden all the same
+        solid = [p for p in placed.values() if not p.faint]
+        live = [p for p in solid if not p.muted]
         scr = lambda b: to_screen(b, f)  # noqa: E731
         for a in live:
             if a.covered:
@@ -723,7 +758,7 @@ def collision_issues(spec) -> list[Issue]:
                 wbox = scr(w.box)
                 if wbox[2] < 0 or wbox[0] > 1920 or wbox[3] < 0 or wbox[1] > 1080:
                     continue
-                for b in live:
+                for b in solid:
                     if b.id == a.id:
                         if a.kind in ("flow", "arrow"):
                             for pts, half in b.lines:
@@ -739,7 +774,9 @@ def collision_issues(spec) -> list[Issue]:
                     if w.backed and b.order < a.order:
                         continue  # behind the opaque shape the word is drawn on
                     hit: tuple[str, Box] | None = None
-                    for ow in b.words if not b.covered else []:
+                    for ow in b.words if not b.covered and not b.muted else []:
+                        if ow.role == "tag":
+                            continue  # a probe is checked from its own side (kind "tag"), once
                         ob = scr(ow.box)
                         if (b.order > a.order or not w.backed) and _gap_box(wbox, ob) < MIN_GAP_PX:
                             hit = (f"the words '{ow.text}'", ob)
@@ -755,6 +792,12 @@ def collision_issues(spec) -> list[Issue]:
                             if _gap_line(wbox, spts, half * z) < MIN_GAP_PX:
                                 hit = ("its line", _near_line(wbox, spts, half * z))
                                 break
+                    if hit and w.role == "tag":
+                        key = (a.id, "tag", b.id)
+                        found.setdefault(key, Issue("tag", s.name, a.id, b.id, zoom=z, push=_push(wbox, hit[1]), msg=(
+                            f"{s.name} {a.id}: a bare {spec.element(a.id).glyph} has no room for the name a spotlight "
+                            f"prints under it ('{w.text}' would touch {b.id}: {hit[0]}); give it a label, or move one apart")))
+                        continue
                     if hit:
                         key = (a.id, w.text, b.id)
                         if key in found or any(k[0] == b.id and k[2] == a.id for k in found):
@@ -886,9 +929,14 @@ def density_notes(spec) -> list[str]:
         if len(new) > MAX_NEW_TEXT:
             notes.append(f"{s.name}: {len(new)} worded elements appear or change at once (max {MAX_NEW_TEXT}): {sorted(new)}; "
                          "cut words, move some to another state, or let shapes carry them")
-        if len(on_screen) > MAX_VISIBLE_TEXT:
-            notes.append(f"{s.name}: {len(on_screen)} worded elements on screen (max {MAX_VISIBLE_TEXT}): {sorted(on_screen)}; "
-                         "let old words exit")
+        # a part's name the viewer has already read (a token or tank label, unchanged since the last state) is a known
+        # symbol, not more reading: a cast of six named parties is a drawing, not a wall of words
+        known = {i for i, ws in on_screen.items() if prev_words.get(i) == ws and placed[i].kind in ("token", "container")
+                 and all(w.role == "label" for w in placed[i].words)}
+        reading = {i: ws for i, ws in on_screen.items() if i not in known}
+        if len(reading) > MAX_VISIBLE_TEXT:
+            notes.append(f"{s.name}: {len(reading)} worded elements on screen (max {MAX_VISIBLE_TEXT}, names already read "
+                         f"not counted): {sorted(reading)}; let old words exit")
         prev, prev_words = placed, on_screen
     return notes
 
@@ -1067,6 +1115,306 @@ def shape_issues(spec) -> list[Issue]:
                     found.setdefault(("lost", p.id), Issue("lost", st.name, p.id, zoom=z, push=_into(b), msg=(
                         f"{st.name} {p.id}: it is on stage but outside the picture; bring it back near what it belongs to")))
     return list(found.values())
+
+
+# ---------------------------------------------------------------- moments inside a change
+
+def timeline(spec, state: str) -> dict[str, tuple[float, float]]:
+    """When each element's change plays in `state` (seconds after the land, and its length), as SpineDiagram.tsx times
+    it: timed changes at their `at`, untimed exits first (0.45 s), the other untimed changes one `stagger` apart in
+    `order`. Only elements whose values change are listed."""
+    from .diagram import NUM_KEYS, TEXT_KEYS, resolve
+    names = spec.state_names()
+    k = names.index(state)
+    st = spec.states[k]
+    a = resolve(spec, names[k - 1]) if k else None
+    b = resolve(spec, state)
+    order = list(st.order) + [e.id for e in spec.elements if e.id not in st.order]
+    by = {e.id: e for e in spec.elements}
+    out: dict[str, tuple[float, float]] = {}
+    n = 0
+    for i in order:
+        if i not in b:
+            continue
+        ch = st.set.get(i, {})
+        moved = a is None or any(a[i][x] != b[i][x] for x in NUM_KEYS + TEXT_KEYS)
+        if not moved:
+            continue
+        leaving = a is not None and a[i]["show"] == 1 and b[i]["show"] == 0
+        if "at" in ch:
+            at = float(ch["at"])
+        elif leaving:
+            at = 0.0
+        else:
+            at = n * (min(0.12, st.stagger) if a is None else st.stagger)
+            n += 1
+        e = by[i]
+        dur = float(ch["dur"]) if "dur" in ch else 0.45 if leaving else 0.5 if (e.drop and a is not None and a[i]["show"] == 0) else 0.9
+        out[i] = (at, dur)
+    return out
+
+
+def moment_table(spec, state: str, t: float) -> dict:
+    """Every element's values `t` seconds after the land of `state` (the previous state's values where a change has
+    not begun, the new ones where it has ended, in between: numbers eased linearly, words switched half way). Keys a
+    '*' change sets (the whole drawing greys) follow its own timing."""
+    from .diagram import NUM_KEYS, TEXT_KEYS, resolve
+    names = spec.state_names()
+    k = names.index(state)
+    b = resolve(spec, state)
+    if not k:
+        return b
+    a = resolve(spec, names[k - 1])
+    tl = timeline(spec, state)
+    star = spec.states[k].set.get("*", {})
+    s_at, s_dur = float(star.get("at", 0)), float(star.get("dur", 0.9))
+    out = {}
+    for i, new in b.items():
+        old = a[i]
+        v = dict(new)
+        if i in tl:
+            at, dur = tl[i]
+            own = spec.states[k].set.get(i, {})
+            for key in NUM_KEYS + TEXT_KEYS:
+                if old[key] == new[key]:
+                    continue
+                t0, d = (s_at, s_dur) if key in star and key not in own else (at, dur)
+                r = min(1.0, max(0.0, (t - t0) / max(d, 1e-3)))
+                if key in TEXT_KEYS:
+                    v[key] = new[key] if r >= 0.5 else old[key]
+                else:
+                    v[key] = float(old[key]) + (float(new[key]) - float(old[key])) * r
+        out[i] = v
+    return out
+
+
+def _members(spec, gid: str) -> set[str]:
+    out = {gid}
+    for _ in range(6):
+        out |= {e.id for e in spec.elements if e.parent in out}
+    return out
+
+
+def _frame_of(spec, eid: str) -> str | None:
+    """The outermost group an element is drawn in (None: the world)."""
+    e = spec.element(eid)
+    seen = 0
+    while e is not None and e.parent and seen < 8:
+        e = spec.element(e.parent)
+        seen += 1
+    return e.id if e is not None and e.kind == "group" else None
+
+
+def entrance_issues(spec) -> list[Issue]:
+    """Hard: what enters must not land on what is still there. A part (or a group: a miniature scale) that enters while
+    another part has not yet moved away is drawn over it for the seconds in between (forever_scale S8: the Vroom
+    miniature arrived at 2.0 s over the AAirpass brick, which only swung down when the main chain was cut at 4.4 s).
+    Measured at the moment each entrance lands (`moment_table`), the scales tipped by the weights on their pans then:
+    the entering parts' shapes must not overlap another part's, and no word may be hidden under a shape."""
+    spec = _compiled(spec)
+    found: dict[tuple, Issue] = {}
+    names = spec.state_names()
+    for k, st in enumerate(spec.states):
+        if not k:
+            continue
+        name, f = camera_of(spec, st)
+        z = f[2]
+        tl = timeline(spec, st.name)
+        before = resolve_show(spec, names[k - 1])
+        # every part that enters, at its own landing (a group's members land on their own clocks)
+        tops = [i for i in tl if not before.get(i)]
+        for eid in tops:
+            at, dur = tl[eid]
+            t = at + dur
+            if all(t >= x[0] + x[1] - 1e-6 for x in tl.values()):
+                continue  # it lands last: the rest are already where the state leaves them (the rest rules)
+            placed = layout(spec, st.name, vals=moment_table(spec, st.name, t))
+            rest = layout(spec, st.name)
+            mine = _members(spec, eid) if spec.element(eid).kind == "group" else {eid}
+            mine = {i for i in mine if i in placed}
+            for aid in mine:
+                a = placed[aid]
+                for b in placed.values():
+                    if b.id in mine or b.faint or a.faint:
+                        continue
+                    if aid in b.covers or b.id in a.covers:
+                        continue
+                    hit = None
+                    # solid parts and scales (an overlay stamp may lie on things: only words under it count)
+                    sa_list = a.shapes if a.kind in SOLID + ("beam",) else []
+                    sb_list = b.shapes if b.kind in SOLID + ("beam",) else []
+                    if _related(spec, aid, b.id):
+                        sa_list = sb_list = []
+                    for sa in sa_list:
+                        hit = next((sb for sb in sb_list if _gap_box(to_screen(sa, f), to_screen(sb, f)) < -OVERLAP_PX
+                                    and not ("container" in (a.kind, b.kind) and _inlaid(sa, sb))), None)
+                        if hit is not None:
+                            break
+                    words = [] if hit is not None else [
+                        (w, sh) for x, y in ((a, b), (b, a)) if not x.muted and not x.covered
+                        for w in x.words for sh in y.shapes if not (w.backed and y.order < x.order)
+                        and not _related(spec, x.id, y.id) and _gap_box(to_screen(w.box, f), to_screen(sh, f)) < 0]
+                    if (hit is not None or words) and _clear_at_rest(rest, aid, b.id, f):
+                        what = f"the words '{words[0][0].text}' run under a shape" if words else "their shapes overlap"
+                        found.setdefault(("enter", eid, b.id, st.name), Issue(
+                            "enter", st.name, eid, b.id, zoom=z, ratio=t, msg=(
+                                f"{st.name} {eid}: it lands at {t:.1f}s on {b.id}, which is still there then ({what}); "
+                                f"time it after {b.id} has moved (its `at`), or place it clear of where {b.id} was")))
+                        break
+    return list(found.values())
+
+
+def _clear_at_rest(rest: dict[str, Placed], a: str, b: str, f: list[float]) -> bool:
+    """Two parts that are apart once the state has settled (an entrance check reports only what the rest rules cannot
+    see: a clash that exists only while the change plays)."""
+    if a not in rest or b not in rest:
+        return True
+    pa, pb = rest[a], rest[b]
+    for x, y in ((pa, pb), (pb, pa)):
+        for sh in y.shapes:
+            sb = to_screen(sh, f)
+            if any(_gap_box(to_screen(s2, f), sb) < 0 for s2 in x.shapes if x.kind in SOLID + ("beam",) and y.kind in SOLID + ("beam",)):
+                return False
+            if any(_gap_box(to_screen(w.box, f), sb) < 0 for w in x.words):
+                return False
+    return True
+
+
+def resolve_show(spec, state: str) -> dict[str, bool]:
+    from .diagram import resolve
+    return {i: float(v["show"]) >= 0.5 for i, v in resolve(spec, state).items()}
+
+
+def _related(spec, a: str, b: str) -> bool:
+    """Parts drawn on one another by design: one sits on the other (`on` chain), or both hang on one scale."""
+    def chain(i: str) -> set[str]:
+        out, e, n = set(), spec.element(i), 0
+        while e is not None and e.on and n < 10:
+            ref = e.on.split(":")[0]
+            out.add(ref)
+            e = spec.element(ref)
+            n += 1
+        return out
+    ea, eb = spec.element(a), spec.element(b)
+    if ea is None or eb is None:
+        return False
+    ca, cb = chain(a), chain(b)
+    if b in ca or a in cb or (ca & cb):
+        return True
+    # a part and the scale of its own frame (a gauge on the pillar, a card under the pivot)
+    if "beam" in (ea.kind, eb.kind) and _frame_of(spec, a) == _frame_of(spec, b):
+        return True
+    return False
+
+
+# ---------------------------------------------------------------- composition: a drawing that holds the frame
+
+COMP_GRID = (48, 24)   # cells over the drawing area (40 x 33 px)
+HOLE_DRAW_MAX = 0.22   # the largest empty rectangle, as a share of the drawing area (salad_back S1-S6: 0.22-0.35;
+                       # the worked examples: 0.07-0.18)
+QUAD_MIN = 0.08        # every quarter of the drawing area holds at least this share of drawn cells (salad: 0.01-0.07;
+                       # the examples: 0.19-0.34): no empty quadrant
+CENTRE_MAX = (0.12, 0.16)  # the drawn cells' centroid, off the drawing area's centre (share of its width, height)
+
+
+def coverage(placed: dict[str, Placed], f: list[float], area: Box = DRAW) -> list[list[bool]]:
+    """Which cells of the drawing area hold something drawn (a shape, a word, a line) at camera `f`."""
+    gw, gh = COMP_GRID
+    x0, y0, x1, y1 = area
+    cw, ch = (x1 - x0) / gw, (y1 - y0) / gh
+    grid = [[False] * gw for _ in range(gh)]
+    for p in placed.values():
+        if p.faint:
+            continue
+        boxes = [to_screen(b, f) for b in p.shapes] + [to_screen(w.box, f) for w in p.words if not p.muted and not p.covered]
+        for pts, half in p.lines:
+            dense = []
+            for (ax, ay), (bx, by_) in zip(pts, pts[1:], strict=False):  # a beam is two points: sample along it
+                n = max(1, int(math.hypot(bx - ax, by_ - ay) * f[2] / (0.5 * cw)))
+                dense += [(ax + (bx - ax) * k / n, ay + (by_ - ay) * k / n) for k in range(n)]
+            boxes += [to_screen((x - half, y - half, x + half, y + half), f) for x, y in dense + pts[-1:]]
+        for b in boxes:
+            if b[2] < x0 or b[0] > x1 or b[3] < y0 or b[1] > y1:
+                continue
+            i0, i1 = max(0, int((b[0] - x0) // cw)), min(gw - 1, int((b[2] - x0) // cw))
+            j0, j1 = max(0, int((b[1] - y0) // ch)), min(gh - 1, int((b[3] - y0) // ch))
+            for j in range(j0, j1 + 1):
+                for i in range(i0, i1 + 1):
+                    grid[j][i] = True
+    return grid
+
+
+@dataclass
+class Composition:
+    cover: float     # share of the drawing area's cells with something drawn
+    cx: float        # the drawn cells' centroid off the centre, as a share of the area's width (+ right)
+    cy: float        # ... and height (+ down)
+    hole: float      # the largest empty rectangle, as a share of the area
+    quad: float      # the emptiest quarter's drawn share
+    hole_box: Box    # that rectangle (screen)
+
+
+def composition(placed: dict[str, Placed], f: list[float], area: Box = DRAW) -> Composition:
+    """How a wide view holds the frame: coverage, balance, the largest hole and the emptiest quarter."""
+    g = coverage(placed, f, area)
+    gw, gh = COMP_GRID
+    cells = [(i, j) for j, row in enumerate(g) for i, v in enumerate(row) if v]
+    n = len(cells)
+    cx = (sum(i for i, _ in cells) / n / (gw - 1) - 0.5) if n else 0.0
+    cy = (sum(j for _, j in cells) / n / (gh - 1) - 0.5) if n else 0.0
+    quads = []
+    for qi, qj in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        sub = [g[j][i] for j in range(qj * gh // 2, (qj + 1) * gh // 2) for i in range(qi * gw // 2, (qi + 1) * gw // 2)]
+        quads.append(sum(sub) / len(sub))
+    # the largest empty rectangle, and where it is
+    best, where = 0, (0, 0, 0, 0)
+    h = [0] * gw
+    for j, row in enumerate(g):
+        h = [0 if occ else hh + 1 for occ, hh in zip(row, h, strict=True)]
+        stack: list[int] = []
+        for i, hh in enumerate(h + [0]):
+            while stack and h[stack[-1]] >= hh:
+                top = h[stack.pop()]
+                left = stack[-1] + 1 if stack else 0
+                if top * (i - left) > best:
+                    best, where = top * (i - left), (left, j - top + 1, i, j + 1)
+            stack.append(i)
+    cw, ch = (area[2] - area[0]) / gw, (area[3] - area[1]) / gh
+    hb = (area[0] + where[0] * cw, area[1] + where[1] * ch, area[0] + where[2] * cw, area[1] + where[3] * ch)
+    return Composition(n / (gw * gh), cx, cy, best / (gw * gh), min(quads), hb)
+
+
+def composition_issue(state: str, c: Composition, z: float) -> Issue | None:
+    """A wide view that leaves a hole, an empty quarter or its weight off to one side (the measured targets above)."""
+    why = []
+    if c.hole > HOLE_DRAW_MAX:
+        why.append(f"one empty rectangle covers {c.hole:.0%} of it (max {HOLE_DRAW_MAX:.0%})")
+    if c.quad < QUAD_MIN:
+        why.append(f"a quarter of it is all but empty ({c.quad:.0%} drawn, min {QUAD_MIN:.0%})")
+    if abs(c.cx) > CENTRE_MAX[0] or abs(c.cy) > CENTRE_MAX[1]:
+        why.append(f"its weight sits off centre ({c.cx:+.0%} across, {c.cy:+.0%} down; max {CENTRE_MAX[0]:.0%}, {CENTRE_MAX[1]:.0%})")
+    if not why:
+        return None
+    hb = c.hole_box
+    toward = ((hb[0] + hb[2]) / 2 - (DRAW[0] + DRAW[2]) / 2, (hb[1] + hb[3]) / 2 - (DRAW[1] + DRAW[3]) / 2)
+    return Issue("compose", state, push=toward, ratio=c.hole, zoom=z, msg=(
+        f"{state}: the drawing does not hold the frame: {'; '.join(why)}; spread the parts across the frame "
+        "(a side part into the empty side, stations in two rows), or fewer, larger parts"))
+
+
+def balance_camera(placed: dict[str, Placed], box: Box, f: list[float], area: Box = DRAW) -> list[float]:
+    """A fitted camera nudged, within the slack the fit leaves, so the drawing's weight (its drawn cells' centroid) sits
+    on the area's centre rather than its bounding box: a heavy left half and one small part far right read as a
+    lopsided frame even when the box is centred."""
+    z = f[2]
+    sb = to_screen(box, f)
+    c = composition(placed, f, area)
+    want = (-c.cx * (area[2] - area[0]), -c.cy * (area[3] - area[1]))
+    lo = (area[0] - sb[0], area[1] - sb[1])
+    hi = (area[2] - sb[2], area[3] - sb[3])
+    dx = max(min(want[0], hi[0]), lo[0]) if lo[0] <= hi[0] else 0.0
+    dy = max(min(want[1], hi[1]), lo[1]) if lo[1] <= hi[1] else 0.0
+    return [round(f[0] - dx / z, 1), round(f[1] - dy / z, 1), f[2]]
 
 
 def hole_notes(spec) -> list[str]:

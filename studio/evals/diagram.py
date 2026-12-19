@@ -23,15 +23,16 @@ from pathlib import Path
 from .core import FIXTURES, Case, Metric
 
 DIR = FIXTURES / "diagram"
-KINDS = ("small", "cut", "fill", "collide", "spill", "own_path", "covers", "accent", "overlap", "through", "lost", "band")
+KINDS = ("small", "cut", "fill", "collide", "spill", "own_path", "covers", "accent", "overlap", "through", "lost", "band",
+         "compose", "tag", "enter")
 
 
 def measure(spec) -> dict:
     """Continuous numbers behind the hard rules: the smallest wide-view fill and the smallest type margin."""
-    from ..schemas.diagram_layout import (DRAW, MIN_KEY_PX, MIN_TEXT_PX, _compiled, _expand, camera_of, content_box,
-                                          layout, to_screen)
+    from ..schemas.diagram_layout import (DRAW, MIN_KEY_PX, MIN_TEXT_PX, _compiled, _expand, camera_of, composition,
+                                          content_box, layout, to_screen)
     cs = _compiled(spec)
-    fills, margins = [], []
+    fills, margins, holes, quads = [], [], [], []
     safe = (DRAW[2] - DRAW[0]) * (DRAW[3] - DRAW[1])  # the drawing area (above the captions), as the fill rule measures
     for s in cs.states:
         name, f = camera_of(cs, s)
@@ -49,7 +50,11 @@ def measure(spec) -> dict:
             if box:
                 b = to_screen(box, f)
                 fills.append((b[2] - b[0]) * (b[3] - b[1]) / safe)
+            c = composition(placed, f)
+            holes.append(c.hole)
+            quads.append(c.quad)
     return {"fill_min": min(fills) if fills else 0.0, "type_margin_min": min(margins) if margins else 0.0,
+            "hole_max": max(holes) if holes else 1.0, "quad_min": min(quads) if quads else 0.0,
             "states": len(cs.states), "elements": len(cs.elements)}
 
 
@@ -65,6 +70,8 @@ def spec_metrics(spec, figures: dict | None = None, extra: list[str] | None = No
             Metric("soft_notes", len(density_notes(spec)) + len(blank_notes(spec)), "lower", 0),
             Metric("fill_min", m["fill_min"], "higher", 0.02),
             Metric("type_margin_min", m["type_margin_min"], "higher", 0.03),
+            Metric("hole_max", m["hole_max"], "lower", 0.03, "the largest empty rectangle of any wide view (share)"),
+            Metric("quad_min", m["quad_min"], "higher", 0.03, "the emptiest quarter of any wide view (drawn share)"),
             Metric("states", m["states"], "equal", 0),
             Metric("elements", m["elements"], "equal", 0)]
     if figures is not None:
