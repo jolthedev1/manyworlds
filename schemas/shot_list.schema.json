@@ -779,7 +779,9 @@
         "running_ledger",
         "scale_chart",
         "unit_grid",
-        "macro_insert"
+        "macro_insert",
+        "calendar",
+        "case_file"
       ],
       "title": "GraphicComponent",
       "type": "string"
