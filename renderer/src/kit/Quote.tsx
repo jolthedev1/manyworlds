@@ -2,9 +2,33 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {Backdrop, CUT_FLOOR, Plate, Rise, Rule, cutFloor, str, useEnter} from './common';
 import {useTheme} from './theme';
+import {measure} from './stage/parts';
 
 /** A quote's words on the cut frame, before each brightens in reading order: the cut floor, so the cut shows the quote. */
 export const QUOTE_WORD_FLOOR = CUT_FLOOR;
+
+/** The quote's set lines: words filled greedily to `maxW` (1080 units; `widthOf` measures a line). The column is
+ *  then as wide as its longest line, so a ragged block centres as a block. Was: the browser wrapped the words in a
+ *  1350px column set from x 300, so short lines left the right third empty (ep02 u028, ep01 u067: right margin
+ *  3.2x the left). Exported for the test. */
+export const quoteLines = (words: string[], widthOf: (s: string) => number, maxW: number): string[] => {
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (cur && widthOf(next) > maxW) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+};
+/** 1080 px the opening mark hangs left of the column (no plate): the column sits this much right of centre, so the
+ *  mark and the lines centre as one group. */
+export const QUOTE_MARK_HANG = 150;
 
 export type QuoteProps = {
   text: string;
@@ -30,11 +54,22 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
   const per = readDur / Math.max(1, words.length);
   const mark = useEnter(0);
   const meta = [props.role, props.year].filter((x) => x !== undefined && x !== null && x !== '').join(', ');
+  // the set lines, measured in the heading face (1080 units)
+  const size = fontSize / u;
+  const weight = Math.min(600, type.heading_weight ?? 400);
+  const track = parseFloat(String(type.heading_tracking ?? '-0.005em')) || 0;
+  const widthOf = (line: string) => measure(line, type.heading, size, weight) + track * size * line.length;
+  const maxW = plate ? 870 : 1350;
+  const lines = quoteLines(words, widthOf, maxW);
+  const colW = Math.min(maxW, Math.max(...lines.map(widthOf)) * 1.03 + 4);
+  const firstOf = lines.map((_, li) => lines.slice(0, li).reduce((n, l) => n + l.split(' ').length, 0));
 
   return (
     <Backdrop image={props.background_src} duration={duration} imageOpacity={0.3} lift={{x: 35, y: 45}}>
       {plate ? <Plate src={plate} x={130} y={150} w={560} h={780} duration={duration} focusX={40} /> : null}
-      <AbsoluteFill style={{justifyContent: 'center', padding: plate ? `0 ${150 * u}px 0 ${900 * u}px` : `0 ${260 * u}px 0 ${300 * u}px`}}>
+      <AbsoluteFill style={{justifyContent: 'center', alignItems: plate ? 'flex-start' : 'center',
+        padding: plate ? `0 ${150 * u}px 0 ${900 * u}px` : `0 0 0 ${QUOTE_MARK_HANG * u}px`}}>
+        <div style={{width: colW * u}}>
         <div
           style={{
             fontFamily: type.heading,
@@ -43,8 +78,6 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
             fontWeight: Math.min(600, type.heading_weight ?? 400),
             letterSpacing: type.heading_tracking ?? '-0.005em',
             color: palette.text,
-            maxWidth: (plate ? 870 : 1350) * u,
-            textWrap: 'pretty',
             position: 'relative',
           }}
         >
@@ -63,23 +96,28 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
           >
             &ldquo;
           </div>
-          {words.map((w, i) => {
-            // the words brighten in reading order from the cut floor (was 0.12: the cut frame read as an empty ground,
-            // ep02 u028/u030/u109 flashed bare green at the join)
-            const o = interpolate(frame, [readStart + i * per, readStart + i * per + 8], [QUOTE_WORD_FLOOR, 1], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            });
-            return (
-              <span key={i} style={{opacity: o}}>
-                {w}
-                {i < words.length - 1 ? ' ' : ''}
-              </span>
-            );
-          })}
+          {lines.map((line, li) => (
+            <div key={li} style={{whiteSpace: 'nowrap'}}>
+              {line.split(' ').map((w, j, ws) => {
+                const i = firstOf[li] + j;
+                // the words brighten in reading order from the cut floor (was 0.12: the cut frame read as an empty
+                // ground, ep02 u028/u030/u109 flashed bare green at the join)
+                const o = interpolate(frame, [readStart + i * per, readStart + i * per + 8], [QUOTE_WORD_FLOOR, 1], {
+                  extrapolateLeft: 'clamp',
+                  extrapolateRight: 'clamp',
+                });
+                return (
+                  <span key={j} style={{opacity: o}}>
+                    {w}
+                    {j < ws.length - 1 ? ' ' : ''}
+                  </span>
+                );
+              })}
+            </div>
+          ))}
         </div>
         {props.author ? (
-          <div style={{display: 'flex', alignItems: 'center', marginTop: 56 * u}}>
+          <div style={{display: 'flex', alignItems: 'center', marginTop: 56 * u, whiteSpace: 'nowrap'}}>
             <Rule width={56} delay={readStart + readDur * 0.6} style={{marginRight: 24 * u}} />
             <Rise delay={readStart + readDur * 0.6 + 4} distance={12}>
               <div
@@ -102,6 +140,7 @@ export const Quote: React.FC<{props: QuoteProps; duration: number}> = ({props, d
             </Rise>
           </div>
         ) : null}
+        </div>
       </AbsoluteFill>
     </Backdrop>
   );

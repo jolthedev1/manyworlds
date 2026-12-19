@@ -172,6 +172,9 @@ const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props
   const ratio = max / Math.max(1e-9, Math.min(...items.map(magOf)));
   return (
     <StageBackdrop duration={duration} tone={props.tone ?? 'ink'} seed={seedOf(props.title ?? 'scale')} light={{x: 40, y: 50}}>
+      {/* the group (the squares, the figures, the title) spans the frame centred; its weight is the reference square,
+          as big as the data makes it (geometry balance: salad u113 leaned left by its $100M square) */}
+      <div data-balance="scale" style={{display: 'none'}} />
       <AbsoluteFill>
         <svg width={1920 * u} height={1080 * u} viewBox="0 0 1920 1080">
           {items.map((it, k) => {

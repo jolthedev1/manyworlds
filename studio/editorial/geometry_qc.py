@@ -70,7 +70,9 @@ BALANCE_MARGIN_MIN = 0.2     # (only when the larger margin is this share of the
 BALANCE_EDGE = 48            # px: a margin within about a cell of the edge is ink reaching it (a crop), not a margin
 BALANCE_Q = 0.03             # the ink box: the mass between these quantiles (a stray tick does not move it)
 BALANCE_MIN_MASS = 0.004     # ink under this share of the frame is too little to lean (an empty frame is join_flash's)
-BALANCE_INTENTS = {"thirds", "bleed", "geo", "paper"}   # [data-balance] values that declare an off-centre placement
+# [data-balance] values that declare an off-centre placement; "scale": a picture whose weight is its data (a scale
+# chart's reference square, as big as the figures make it)
+BALANCE_INTENTS = {"thirds", "bleed", "geo", "paper", "scale"}
 MAP_MIN_SPREAD = 0.15        # a map's marked places span at least this share of the frame (or a lens parts them)
 LOCATOR_MAX_KM = 1200        # a one-place locator frames at most this many km across (New York in the whole
                              # Northeast at zoom 7 was ~4300 km: one dot in 90% irrelevant coast)
