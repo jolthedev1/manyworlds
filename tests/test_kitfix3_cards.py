@@ -204,3 +204,10 @@ def test_bind_phrase_keeps_names_and_short_tails_together(tmp_path):
     assert r[2] == "one\u00a0word" or r[2] == "one word"
     assert r[3].replace("\u00a0", " ") == xs[3]
     assert "{bindPhrase(line)}" in _src("MacroInsert.tsx")
+
+
+def test_doc_quote_draws_its_closing_mark_in_the_last_lines_text_run():
+    # the text's own marks are stripped, so the card closes the quote itself: in the same text run as the line's tail,
+    # so a quote ending on an elision ('was 3.69 cents...') is not read as a label cut with an ellipsis (text_truncated)
+    s = _src("stage/DocQuote.tsx")
+    assert "{post + (i === lines.length - 1 ? '\\u201D' : '')}" in s

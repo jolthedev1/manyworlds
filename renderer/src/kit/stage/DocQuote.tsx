@@ -156,7 +156,10 @@ const DocInner: React.FC<{props: DocQuoteProps; duration: number}> = ({props, du
                     {mid}
                   </span>
                 ) : null}
-                {post}
+                {/* the closing mark, in the same text run as the line's tail: the card draws both marks (the text's own
+                    are stripped), so a quote that ends on an elision reads as quoted ('...was 3.69 cents...' + mark),
+                    never as a label cut with an ellipsis */}
+                {post + (i === lines.length - 1 ? '\u201D' : '')}
               </div>
             );
           })}
