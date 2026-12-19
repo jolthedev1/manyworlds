@@ -37,6 +37,9 @@ def versus_title(labels: list[str], limit: int = 40) -> str:
     labels = [x.strip() for x in labels if x and x.strip()]
     if len(labels) < 2:
         return ""
+    # an article opening a later label is mid-title: "Warehouse receipts vs. a 1972 settlement", not "vs. A 1972 ...";
+    # one opening a name stays ("vs. The New York Times")
+    labels = labels[:1] + [re.sub(r"^(A|An|The)(?= (?![A-Z]))", lambda m: m.group(1).lower(), x) for x in labels[1:]]
     parts = [_owner(x) for x in labels]
     owner = parts[0][0]
     for o, _ in parts[1:]:

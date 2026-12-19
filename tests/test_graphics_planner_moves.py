@@ -276,6 +276,15 @@ def test_a_long_claim_keeps_its_opening_clause_or_is_dropped():
                      {"haupt", "suspe"}, 3.0) == ""
 
 
+def test_a_claim_is_never_cut_inside_a_figure():
+    # u084 (salad_back): the card read "... had 10,273 futures contracts, with 8." -- cut at the comma of 8,043
+    c = ("The exchange's records show Allied had 10,273 futures contracts, with 8,043 held for it by Haupt, "
+         "the largest single position on the exchange.")
+    got = fit_claim(c, {"contr", "excha"}, 3.5)
+    assert got == "The exchange's records show Allied had 10,273 futures contracts."
+    assert not re.search(r"\d,?\.$", got)
+
+
 def test_a_short_claim_is_whole():
     c = "Many of the warehouse receipts were forged."
     assert fit_claim(c, set(), 3.0) == c
@@ -589,9 +598,9 @@ def test_a_doc_quote_loses_its_outer_marks_and_marks_its_cuts():
     assert mark_cuts(clean_quote("some $82million in receipts were forged.")) == \
         "\u2026some $82 million in receipts were forged."
     assert clean_quote("\u2026issued by the subsidiaries\u201d") == "\u2026issued by the subsidiaries"
-    # a passage that ends on its highlight takes no trailing ellipsis (the highlight run would read as a cut label)
-    assert mark_cuts("the unit cost of the penny was 3.69 cents", "penny was 3.69 cents") == \
-        "the unit cost of the penny was 3.69 cents".replace("the", "\u2026the", 1)
+    # a passage that stops short is marked even when it ends on its highlight (geometry_qc exempts doc_quote runs)
+    assert mark_cuts("the unit cost of the penny was 3.69 cents") == \
+        "\u2026the unit cost of the penny was 3.69 cents\u2026"
     assert clean_quote("\u201cHe said \u201cno\u201d to them.\u201d") == "He said \u201cno\u201d to them."
 
 
@@ -645,3 +654,87 @@ def test_a_passage_with_an_ocr_misread_is_never_set_as_a_doc_quote():
                   credit="NYT", label="NYT")
     assert doc_text(bad, "weekly inventories") == ""
     assert doc_text(ok, "weekly inventories") == ok.quote
+
+
+def test_a_lifted_modifier_or_a_bare_place_is_not_a_type_card():
+    # u095: 'Valid and forged' is the modifier of 'valid and forged warehouse receipts' said just before
+    ps = card_phrases("and forged warehouse receipts. Valid and forged, added into a single total.",
+                      context="the count that mattered took valid")
+    assert "Valid and forged" not in ps
+    # u108: a place name alone, on screen already as a map
+    assert card_phrases("In New York, meanwhile, a court took the measure of the damage at the Stock Exchange's "
+                        "own member firm.") == []
+
+
+def test_a_bare_count_takes_its_noun_from_the_fact():
+    from studio.planner.labels import count_noun
+    claims = ["8,043 was still sitting in the commodity ledger, unexplained", "8,043 of them were held for it by Haupt",
+              "8,043 of Allied's futures contracts were held for it by Ira Haupt and Company"]
+    assert count_noun(claims, "8,043") == "Allied's futures contracts"
+    assert count_noun(claims[:2], "8,043") == ""
+    assert count_noun(["That firm was carrying 8,043 contracts"], "8,043") == "contracts"
+    assert count_noun(["It cost $8,043 in all"], "8,043") == ""
+    # the part of a counted whole (salad_back F39)
+    assert count_noun(["The exchange's records show Allied had 10,273 futures contracts, with 8,043 held for it by "
+                       "Haupt."], "8,043") == "futures contracts"
+
+
+def test_a_bare_percentage_takes_what_it_is_a_share_of_from_the_fact():
+    from studio.planner.labels import share_of
+    # salad_back u068 "about ninety percent of them": the hero read a bare "90%"
+    f38 = ("The control of the futures market became extreme because Allied bought about 90% of the cottonseed oil "
+           "futures traded on the Exchange by November 14, 1963.")
+    assert share_of([f38], "90%") == "of the cottonseed oil futures"     # "cottonseed" is no participle
+    assert share_of(["Allied bought 90% of them"], "90%") == ""
+    assert share_of([f38], "80%") == ""
+
+
+def test_a_figure_label_may_read_on_from_the_figure():
+    from studio.planner.labels import lead_phrase
+    assert lead_phrase("to settle claimants' losses") == "to settle claimants' losses"   # u134 "$60M"
+    assert lead_phrase("of financing for one oil company") == "of financing for one oil company"
+    for bad in ("of them", "to Haupt", "to the banks", "about", "of capital is short", "to"):
+        assert lead_phrase(bad) == "", bad
+
+
+def test_a_rate_is_never_cut_to_its_first_half():
+    from types import SimpleNamespace as NS
+    from studio.planner.moves import fig_tail
+    # u024: "$4 of financing for one oil company" alone says $4 in all; the line says $4 per $1 of capital
+    u = NS(text="four dollars of financing for one oil company, for every dollar of Haupt's own capital.")
+    assert fig_tail(u, NS(spoken="four dollars"), 7) == ""
+    u = NS(text="sixty million dollars to settle claimants' losses. They say its stock dropped")
+    assert fig_tail(u, NS(spoken="sixty million dollars"), 7) == "to settle claimants' losses"
+
+
+def test_a_type_card_is_keyed_by_its_words_so_it_is_set_once_per_film(tmp_path):
+    # salad_back u065 and u123 both set "HAUPT'S CUSTOMERS", four minutes apart (outside the text_repeat window)
+    from studio.planner.moves import Matcher, unit_candidates
+    from studio.editorial.variety import load_rules
+    from tests.test_shot_planner import _units
+    inp, units = _units(tmp_path)
+    R, M = load_rules(), Matcher(inp, units)
+    seen = 0
+    for u in units:
+        for c in unit_candidates(inp, units, u, M, R, chapter_max={}, read_before={}):
+            if c.move == "text_card" and "set as a type card" in c.why:
+                seen += 1
+                assert c.asset == "card:" + re.sub(r"[^a-z0-9]+", " ", c.props["text"].lower()).strip()
+    assert seen
+
+
+def test_a_payment_of_a_sum_is_labelled_by_who_paid_it():
+    from types import SimpleNamespace as NS
+    from studio.planner.moves import fact_figure_label
+    # salad_back u154: the hero's sub read "litigation with a payment" under $750,000
+    fact = NS(id="F42", claim="A 1972 settlement ended part of the American Express litigation with a payment of $750,000.")
+    u = NS(idx=0, facts=["F42"])
+    f = NS(unit="$", magnitude=750000.0)
+    assert fact_figure_label(NS(facts=[fact]), [u], u, f, 4) == "A 1972 settlement"
+
+
+def test_an_article_inside_a_chart_title_is_lowercase_unless_it_opens_a_name():
+    from studio.planner.charttitles import versus_title
+    # salad_back u154 read "Warehouse receipts vs. A 1972 settlement"
+    assert versus_title(["warehouse receipts", "A 1972 settlement"], 60) == "Warehouse receipts vs. a 1972 settlement"
+    assert versus_title(["Allied", "The New York Times"], 60) == "Allied vs. The New York Times"

@@ -37,7 +37,12 @@ _IRREGULAR_PARTICIPLES = {"left", "held", "paid", "made", "built", "kept", "lost
                           "found", "told", "won", "drawn", "written", "set"}
 
 
+_EED_PARTICIPLES = {"agreed", "freed", "decreed", "guaranteed", "refereed", "disagreed"}
+
+
 def _participle(w: str) -> bool:
+    if w.endswith("eed") and w not in _EED_PARTICIPLES:
+        return False        # "cottonseed", "speed", "greed": nouns, not participles
     return (len(w) > 4 and (w.endswith("ed") or w.endswith("ing")) and w not in ("thing", "things", "building",
                                                                                 "holdings", "proceeds", "savings")) \
         or w in _IRREGULAR_PARTICIPLES
@@ -146,4 +151,78 @@ def gated_label(label: str, line_text: str = "", spoken: str = "") -> str:
     return subject_of_figure(line_text, spoken) if line_text else ""
 
 
-__all__ = ["content_nouns", "gated_label", "noun_phrase_ok", "subject_of_figure", "subject_phrase"]
+def count_noun(claims: list[str], display: str, max_words: int = 4) -> str:
+    """What a bare count counts, from the facts that state it ("8,043 of Allied's futures contracts were held"
+    -> "Allied's futures contracts"; "carrying 8,043 contracts" -> "contracts"); '' when no fact names it."""
+    digits = re.sub(r"\D", "", display.split(".")[0])
+    if not digits:
+        return ""
+    num = ",?".join(digits)      # "8043" or "8,043", as either side writes it
+    for claim in claims:
+        for m in re.finditer(r"(?<![\d,.$])" + num + r"(?![\d,.%])\s+(of\s+)?([^.;:,()]+)", claim or ""):
+            words = []
+            for w in m.group(2).split()[:max_words + 2]:
+                lw = _w(w)
+                if lw in AUX or lw in CONJ or (lw in PREPS and words) or lw in ("them", "it", "those", "these"):
+                    break
+                words.append(w)
+            phrase = " ".join(words[:max_words]).strip()
+            if phrase and noun_phrase_ok(phrase):
+                return phrase
+            # "Allied had 10,273 futures contracts, with 8,043 held for it by Haupt": the count is a part of a
+            # counted whole named just before it in the same sentence; it counts the same thing
+            head = re.split(r"[.;]", claim[:m.start()])[-1]
+            whole = list(re.finditer(r"(?<![\d$])\d[\d,]*\s+([a-z][a-z'-]*(?:\s+[a-z][a-z'-]*){0,2})", head))
+            if whole:
+                ws = []
+                for w in whole[-1].group(1).split():
+                    if _w(w) in AUX | CONJ | PREPS:
+                        break
+                    ws.append(w)
+                phrase = " ".join(ws)
+                if phrase and noun_phrase_ok(phrase):
+                    return phrase
+    return ""
+
+
+def share_of(claims: list[str], display: str, max_words: int = 5) -> str:
+    """What a bare percentage is a share of, from the facts that state it ("Allied bought about 90% of the cottonseed
+    oil futures traded on the Exchange" -> "of the cottonseed oil futures"); '' when no fact names it."""
+    m0 = re.match(r"\s*([\d.]+)\s*%", display or "")
+    if not m0:
+        return ""
+    for claim in claims:
+        for m in re.finditer(r"(?<![\d.])" + re.escape(m0.group(1)) + r"\s*(?:%|percent)\s+of\s+([^.;:,()]+)", claim or ""):
+            words = []
+            for w in m.group(1).split()[:max_words + 2]:
+                lw = _w(w)
+                if lw in AUX or lw in CONJ or (lw in PREPS and words) or lw in PRONOUNS or (_participle(lw) and words):
+                    break
+                words.append(w)
+            phrase = " ".join(words[:max_words]).strip()
+            if phrase and noun_phrase_ok(phrase):
+                return "of " + phrase
+    return ""
+
+
+def lead_phrase(label: str) -> str:
+    """A figure's narration words that open on "of" or a purpose "to": under a big figure they read on from it
+    ("$4 / of financing for one oil company"; "$60M / to settle claimants' losses"), where gated_label wants a bare
+    noun phrase. The rest must be a noun phrase, not a pronoun ("of them") nor a name after "to" ("to Haupt")."""
+    ws = (label or "").split(",")[0].strip().split()
+    if len(ws) < 2:
+        return ""
+    first = _w(ws[0])
+    if first == "of":
+        rest = " ".join(ws[1:])
+        return label.split(",")[0].strip() if _w(ws[1]) not in PRONOUNS and noun_phrase_ok(rest) else ""
+    if first == "to" and len(ws) >= 3:
+        verb = _w(ws[1])
+        if not ws[1][:1].isalpha() or ws[1][:1].isupper() or verb in DETS | PRONOUNS | PREPS | AUX | CONJ or \
+                _participle(verb) or verb.endswith("s") or _w(ws[2]) in PRONOUNS:
+            return ""
+        return label.split(",")[0].strip() if noun_phrase_ok(" ".join(ws[2:])) else ""
+    return ""
+
+
+__all__ = ["content_nouns", "count_noun", "gated_label", "lead_phrase", "share_of", "noun_phrase_ok", "subject_of_figure", "subject_phrase"]

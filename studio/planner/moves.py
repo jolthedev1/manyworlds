@@ -377,6 +377,21 @@ def fig_label(u: Unit, f: Figure, n: int = 4) -> str:
     return " ".join(head[-1].split()[:n]).strip(" ,;:.")[:30]
 
 
+def fig_tail(u: Unit, f: Figure, n: int = 7) -> str:
+    """The narration's words right after a figure, up to its clause's end and at most `n` words, as said (no words
+    dropped, no characters clipped: fig_label's short label is neither)."""
+    last = f.spoken.split()[-1:] if f.spoken else []
+    if not last:
+        return ""
+    after = re.split(r"\b" + re.escape(last[0]) + r"\b", u.text, maxsplit=1)
+    tail = after[1] if len(after) > 1 else ""
+    tail = re.sub(r"^\s*(dollars|percent|cents?|billion|million)\b", "", tail).strip()
+    parts = re.split(r"[.!?;:,\u2014]", tail, maxsplit=1)
+    if len(parts) > 1 and re.match(r"\s*(?:for (?:every|each)|per|a (?:day|week|month|year|share|pound))\b", parts[1]):
+        return ""       # "$4 of financing for one oil company, for every dollar of capital": a rate, cut it is a lie
+    return " ".join(parts[0].split()[:n])
+
+
 def single_date_card(u: Unit, e, t: float) -> list:
     """The film's first dated event: one dot on a timeline is a weak chart. A day is the calendar page
     (studio/planner/datecards.py offers it); a month alone is the month's page with no day ringed; a year alone is the
@@ -504,10 +519,18 @@ def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int
                 thing = re.split(r"\s+(?:in|at|on|during|by|from|for)\s+", x[q.end():])[0].strip(" ,")
                 return f"{thing}, by value" if 1 <= len(thing.split()) <= 4 else ""
             x = re.split(r"\s+(?:that|which|who)\s+", x)[0]
-            x = re.split(r"\s+(?:in|at|on|during|by|from|for)\s+", x)[0]     # "Haupt's capital in early November"
+            x = re.split(r"\s+(?:in|at|on|during|by|from|for|with|through|after|under)\s+", x)[-1 if
+                         re.search(r"\s(?:with|through|after|under)\s", x) else 0]   # "Haupt's capital in early November"
             ws = [w for w in x.split() if w][-n:]
             while ws and norm(ws[0]) in _TAIL_LEAN | {"described", "said", "reported", "found"}:
                 ws.pop(0)
+            if len(ws) < 2 and _MONEY_NOUNS.search(x):
+                # "A 1972 settlement ended part of the litigation with a payment of $750,000": "a payment" says
+                # nothing; the one who paid it does ("litigation with a payment" read as junk, salad_back u154)
+                from .labels import subject_phrase
+                subj = subject_phrase(fact.claim)
+                if subj and len(subj.split()) <= 4:
+                    return subj
             if len(ws) >= 2:
                 lab = " ".join(ws).strip(" ,;:.")
                 return "" if not label_fits_unit(lab, f.unit) else lab
@@ -615,20 +638,13 @@ def tertiary_evidence(ev: Evidence) -> bool:
     return bool(_TERTIARY.search(f"{ev.label} {ev.credit}"))
 
 
-def mark_cuts(text: str, highlight: str = "") -> str:
+def mark_cuts(text: str) -> str:
     """An ellipsis where the passage is cut mid-sentence: a head that starts lower-case, a tail that stops without
     its sentence's end ('…the indictment by a Federal grand jury…')."""
     t = text.strip()
     if t and t[0].islower() and not t.startswith("\u2026"):
         t = "\u2026" + t
-    # DocQuote sets the highlight as its own text run, so the words after it are a run of their own; a run of six
-    # words or fewer ending in an ellipsis reads to geometry_qc as a label cut off ("was 3.69 cents\u2026",
-    # text_truncated, golden e2e). Such a short tail keeps no ellipsis (geometry_qc._cut_label should exempt
-    # doc_quote runs; reported)
-    hl = clean_quote(highlight).rstrip(" ,;:") if highlight else ""
-    k = t.rfind(hl) if hl else -1
-    short_tail = k >= 0 and len(t[k + len(hl):].split()) <= 6
-    if t and not short_tail and not t.endswith("\u2026") and not re.search(r"[.!?][\u201d\"')\]]*$", t):
+    if t and not t.endswith("\u2026") and not re.search(r"[.!?][\u201d\"')\]]*$", t):
         t = t.rstrip(" ,;:\u2014-") + "\u2026"
     return t
 
@@ -638,7 +654,7 @@ def doc_text(ev: Evidence, highlight: str, limit: int = 220) -> str:
     marked with an ellipsis (clean_quote, mark_cuts); '' when the passage holds an OCR misread
     (studio.editorial.ocr.garbles: salad u009 'how le would'), which is never set as the document's words."""
     from studio.editorial.ocr import garbles
-    text = mark_cuts(clean_quote(_doc_window(ev.quote, highlight, limit)), highlight)
+    text = mark_cuts(clean_quote(_doc_window(ev.quote, highlight, limit)))
     return "" if garbles(text) else text
 
 
@@ -807,6 +823,13 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             from .labels import gated_label
             label = (gated_label(fact_figure_label(inp, units, u, f, 4)) or fig_label_ok(u, f)) if late else \
                 fig_label_ok(u, f)
+            if not label:
+                # a bare figure says nothing of what it is (salad_back u068 "90%", u079 "$8M", u134 "$60M"): the fact
+                # that states it names it, else the narration's own words when they read on from the figure
+                from .labels import lead_phrase, share_of
+                claims = [x.claim for x in inp.facts if x.id in u.facts]
+                label = gated_label(fact_figure_label(inp, units, u, f, 4)) or \
+                    (share_of(claims, f.display) if f.unit == "%" else "") or lead_phrase(fig_tail(u, f, 7))
             # the source line names the fact that writes this amount when one does (u145's $20M is F47's, the
             # court's, not F39's, the first fact the line cites), else the line's first fact
             from .intent import fact_amounts
@@ -1164,7 +1187,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     # stands on its own (inserts.card_phrases: a sentence, a clause, or the noun phrase that closes one). A line with
     # none gets no type card: a fragment ("SAID FORGED RECEIPTS SHOWED") is worse than another kind of shot
     from .inserts import card_phrases
-    phrases = card_phrases(u.display or u.text)
+    prev_text = " ".join(v.display or v.text for v in units[max(0, u.idx - 2):u.idx])
+    phrases = card_phrases(u.display or u.text, context=prev_text)
     txt = phrases[0] if phrases else ""
     if u.intent.labels.get("type"):   # the model's pick of the line's own words that stand alone (llm.type_card_ok)
         txt = u.intent.labels["type"]
@@ -1178,7 +1202,9 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             continue
         out.append(Cand("", "", "graphic", "hero_number", {"text": t.upper().rstrip(","), "tone": "ink",
                                                            "pill": _clip(u.chapter_title, 30)},
-                        None, [], -1.5 - 0.05 * k, "nothing in the library fits this line: its own words, set as a "
+                        # the words are the card's asset: once per film ("HAUPT'S CUSTOMERS" at 5:07 and again at
+                        # 9:30, salad_back u065/u123 -- 4 minutes apart, outside the text_repeat window)
+                        f"card:{_norm_card(t)}", [], -1.5 - 0.05 * k, "nothing in the library fits this line: its own words, set as a "
                         "type card" + (" (a second wording)" if k else ""), texts=[t.upper()]))
     out = [fix_syncs(c, u, inp.words, R) for c in out]
     return [finish(c, u, R) for c in out if c is not None]

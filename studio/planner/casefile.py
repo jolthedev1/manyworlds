@@ -184,7 +184,7 @@ def fit_claim(claim: str, stems: set[str], dur_s: float) -> str:
     if len(claim.split()) <= cap:
         return claim
     best = ""
-    for m in re.finditer(r"\s*[,;:\u2014]\s*", claim):
+    for m in re.finditer(r"\s*(?:[;:\u2014]|,(?!\d{3}\b))\s*", claim):   # not the comma of "8,043"
         head, rest = claim[:m.start()].strip(), claim[m.end():]
         if re.match(r"\d{4}\b", rest) or _VERB_HEAD.match(rest) or \
                 re.search(r"^[^.;]*?,\s*(?:was|were|is|are|had|has)\b", rest):

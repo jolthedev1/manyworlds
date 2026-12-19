@@ -319,6 +319,11 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
     if fig is not None and fig.t0 - u.start <= 2.4:
         lab = fig_label_ok(u, fig, 4)
         lab = lab if fig.unit else re.sub(r"[^\w\s'-]", "", lab).strip()
+        if not lab and not fig.unit:
+            # a bare count takes its noun from the fact that states it ("8,043" -> "Allied's futures contracts")
+            from .labels import count_noun
+            mine = [f.claim for f in inp.facts if f.id in u.facts]
+            lab = count_noun(mine + [f.claim for f in inp.facts if f.id not in u.facts], fig.display)
         # a label that fails the noun-phrase gate is not shown: the line carries the figure alone
         props = {"kind": "ledger", **({"label": _clip(lab, 34)} if lab else {}), **_figure_props(fig)}
         if kicker:
@@ -442,8 +447,10 @@ def _opens_phrase(first_raw: str) -> bool:
             first_raw[:1].isupper() or first_raw[:1].isdigit())
 
 
-def card_phrases(text: str, limit: int = 28) -> list[str]:
-    """The line's self-standing phrases that fit a type card, best first (see card_text)."""
+def card_phrases(text: str, limit: int = 28, context: str = "") -> list[str]:
+    """The line's self-standing phrases that fit a type card, best first (see card_text). `context`: the narration
+    around the line (the lines before), so a modifier the narration also says inside a longer noun phrase is seen
+    as lifted out of it ('VALID AND FORGED' of 'valid and forged warehouse receipts', salad_back u095)."""
     from .intent import STOP, VAGUE
     text = re.sub(r"\s+", " ", text.replace("“", '"').replace("”", '"')).strip()
     scored: dict[str, float] = {}
@@ -468,6 +475,8 @@ def card_phrases(text: str, limit: int = 28) -> list[str]:
                 if i == 0 and (not head_ok or norm(ws[0]) in _CLAUSE_CONJ | _LEAD):
                     continue    # "and the oil is in Bayonne": the clause without its conjunction is the card
                 weak_head = False
+                if i > 0 and ws[i - 1][:1].isupper() and ws[i][:1].isupper():
+                    continue    # inside a name ("Stock | Exchange's own member firm")
                 if i > 0 and not _may_cut_before(ws[i - 1], ws[i]):
                     # the last tier: a head cut the narration's punctuation allows (not off a determiner, a
                     # possessive or a particle's verb), used only when the line has no better phrase
@@ -507,16 +516,28 @@ def card_phrases(text: str, limit: int = 28) -> list[str]:
                 sc -= 6.0 if weak_head else 0.0
                 span = span.strip(" ,.;:").rstrip("'\"")
                 scored[span] = max(scored.get(span, -1e9), sc)
+    said = re.sub(r"\s+", " ", f"{context} {text}").lower()
+    G = gazetteer()
+
+    def lifted(p: str) -> bool:
+        # said elsewhere straight into more words of a noun phrase: the card is that phrase's modifier
+        return bool(re.search(r"(?<![\w'])" + re.escape(p.lower()) + r" (?!and\b|or\b|but\b|to\b|of\b)[a-z]", said))
+
+    def bare_place(p: str) -> bool:
+        # a place name alone says nothing a map does not ('NEW YORK', salad_back u108)
+        return re.sub(r"^the ", "", p.lower()) in G
+
+    scored = {p: sc for p, sc in scored.items() if not lifted(p) and not bare_place(p)}
     ranked = sorted(scored.items(), key=lambda x: -x[1])
     best = [p for p, sc in ranked if sc > -3.0]
     return best or [p for p, _ in ranked][:1]     # the weak tier (one phrase) only when nothing stands on its own
 
 
-def card_text(text: str, limit: int = 28) -> str:
+def card_text(text: str, limit: int = 28, context: str = "") -> str:
     """The words of a line that work as a type card on their own: a short complete sentence, else a whole clause,
     else the noun phrase or clause that closes a clause, cut where the grammar allows (_may_cut_before). Never a
     dangling fragment ("CADE'S TEAM PULLED", "SUBSIDIARIES HAD ISSUED SOME"); '' when the line has none."""
-    ps = card_phrases(text, limit)
+    ps = card_phrases(text, limit, context)
     return ps[0] if ps else ""
 
 
