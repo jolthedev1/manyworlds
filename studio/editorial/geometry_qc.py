@@ -62,7 +62,15 @@ LABEL_RUN_DY = 0.4           # em: baselines this close are one line
 COVER_MIN = 0.10             # share of a part's box a callout may cover before the part reads as cut
 OWNER = {"text_repeat": "shots", "label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
-         "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots"}
+         "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots", "lopsided": "shots"}
+BALANCE_OPTICAL_Y = 0.46     # the frame's optical centre (share of its height): a picture balanced on it sits a little high
+BALANCE_OFF = 0.15           # the content's ink centroid this far from the frame's centre (share of the frame) is lopsided
+BALANCE_MARGIN = 3.0         # ... or one margin of its ink box this many times its opposite's
+BALANCE_MARGIN_MIN = 0.2     # (only when the larger margin is this share of the frame: 30px vs 90px is a layout, not a lean)
+BALANCE_EDGE = 48            # px: a margin within about a cell of the edge is ink reaching it (a crop), not a margin
+BALANCE_Q = 0.03             # the ink box: the mass between these quantiles (a stray tick does not move it)
+BALANCE_MIN_MASS = 0.004     # ink under this share of the frame is too little to lean (an empty frame is join_flash's)
+BALANCE_INTENTS = {"thirds", "bleed", "geo", "paper"}   # [data-balance] values that declare an off-centre placement
 MAP_MIN_SPREAD = 0.15        # a map's marked places span at least this share of the frame (or a lens parts them)
 LOCATOR_MAX_KM = 1200        # a one-place locator frames at most this many km across (New York in the whole
                              # Northeast at zoom 7 was ~4300 km: one dot in 90% irrelevant coast)
@@ -196,6 +204,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
                            {"text": text[:80], "frame": frame, "send_back_to": OWNER[check], **data}))
 
     if settled:
+        out += balance_findings(beat, geo, frame, fps=fps, width=width, height=height)
         out += text_repeat_findings(beat, geo, frame, fps=fps)
         out += label_run_findings(beat, geo, frame, fps=fps)
         out += covered_part_findings(beat, geo, frame, fps=fps)
@@ -297,6 +306,95 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
                 add("text_overlap", "major", text, f'is drawn over "{(o.get("text") or "")[:30]}" ({b["chars"][:12]})',
                     "move the labels apart (or drop one): two texts must never overlap", by=o["name"], glyphs=b["chars"])
     return out
+
+
+def balance_stats(bal: dict, box: tuple[float, float, float, float], foot: float | None = None) -> dict | None:
+    """The ink mass of a geometry frame's `balance` grid within `box` (x0, y0, x1, y1; the frame, or the paper a desk
+    lays its sheet on): the centroid's offset from the box's optical centre (BALANCE_OPTICAL_Y; share of its size, + =
+    right / low), the ink box
+    (BALANCE_Q quantiles) and its four margins, the bottom one to `foot` (the caption band's top) when given. None
+    when there is no ink."""
+    cell, gw = bal.get("cell") or 40, bal.get("w") or 1
+    x0, y0, x1, y1 = box
+    pts = []
+    for i, w in bal.get("m") or []:
+        cx, cy = (i % gw + 0.5) * cell, (i // gw + 0.5) * cell
+        if x0 <= cx <= x1 and y0 <= cy <= y1 and w > 0:
+            pts.append((cx, cy, float(w)))
+    tot = sum(p[2] for p in pts)
+    if not tot:
+        return None
+
+    def quant(ax, q):
+        acc = 0.0
+        for p in sorted(pts, key=lambda p: p[ax]):
+            acc += p[2]
+            if acc >= q * tot:
+                return p[ax] + (-cell / 2 if q < 0.5 else cell / 2)
+        return pts[-1][ax]
+    W, H = x1 - x0, y1 - y0
+    cx = sum(p[0] * p[2] for p in pts) / tot
+    cy = sum(p[1] * p[2] for p in pts) / tot
+    ink = [quant(0, BALANCE_Q), quant(1, BALANCE_Q), quant(0, 1 - BALANCE_Q), quant(1, 1 - BALANCE_Q)]
+    return {"mass": tot / (W * H), "dx": (cx - (x0 + W / 2)) / W, "dy": (cy - (y0 + BALANCE_OPTICAL_Y * H)) / H, "ink": ink,
+            "margins": {"left": max(0.0, ink[0] - x0), "right": max(0.0, x1 - ink[2]),
+                        "top": max(0.0, ink[1] - y0), "bottom": max(0.0, min(y1, foot or y1) - ink[3])}}
+
+
+def balance_box(geo: dict, width: int = 1920, height: int = 1080) -> tuple[tuple[float, float, float, float], float]:
+    """The box a frame's picture is balanced in (the frame, or the paper a desk lays its sheet on as far as the frame
+    shows it) and its foot for the bottom margin: the caption band's top, which every layout keeps clear (a picture
+    centred on the frame has its bottom margin to the captions, not to the frame's edge)."""
+    paper = (geo.get("paper") or [None])[0]
+    cap = [x["ink"][1] if x.get("ink") else x["box"][1] for x in geo.get("texts") or []
+           if x.get("role") == "caption" and x.get("opacity", 1) >= 0.3]
+    foot = min([float(height)] + [c - CAPTION_PAD[1] * 2 for c in cap])
+    if paper:
+        return (max(0.0, paper[0]), max(0.0, paper[1]), min(float(width), paper[2]), min(float(height), paper[3])), foot
+    return (0.0, 0.0, float(width), float(height)), foot
+
+
+def balance_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 1920,
+                     height: int = 1080) -> list[Finding]:
+    """`lopsided` (minor): the settled picture's content (its ink, without chrome, captions, dressing, terrain or the
+    ground) leans: its centroid sits more than BALANCE_OFF of the frame from the centre on either axis, or one margin
+    of its ink box is BALANCE_MARGIN times its opposite. A "$233,509.93" sitting on the caption band with the top
+    60% of the frame empty (ep02 u038). Declared intent is not judged: a [data-balance] placement (thirds, bleed,
+    geo, paper) and a map (its subject sits where geography puts it). A desk's sheet is judged on its paper."""
+    bal = geo.get("balance")
+    if not bal or geo.get("maps") or set(bal.get("intent") or []) & BALANCE_INTENTS:
+        return []
+    box, foot = balance_box(geo, width, height)
+    st = balance_stats(bal, box, foot)
+    if not st or st["mass"] < BALANCE_MIN_MASS:
+        return []
+    bid = beat["id"]
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    W, H = box[2] - box[0], min(box[3], foot) - box[1]
+    why = []
+    if abs(st["dx"]) > BALANCE_OFF:
+        why.append(f"its centre of ink is {abs(st['dx']):.0%} {'right' if st['dx'] > 0 else 'left'} of centre")
+    if abs(st["dy"]) > BALANCE_OFF:
+        why.append(f"its centre of ink is {abs(st['dy']):.0%} {'below' if st['dy'] > 0 else 'above'} centre")
+    m = st["margins"]
+    # across only: down the frame every layout fills to the caption band (its foot is fixed, its top is its own),
+    # so a vertical lean is the centroid's to judge (a ticket's rows under its band are not a fallen picture)
+    for a, b_, dim in (("left", "right", W), ("right", "left", W)):
+        # ink that reaches the edge is cropped there (a print, a diagram the camera is close on): a framing choice,
+        # not a margin; its centre of ink still counts
+        if m[b_] < BALANCE_EDGE:
+            continue
+        if m[a] >= BALANCE_MARGIN_MIN * dim and m[a] >= BALANCE_MARGIN * m[b_]:
+            why.append(f"its {a} margin ({m[a]:.0f}px) is {m[a] / m[b_]:.1f}x its {b_} ({m[b_]:.0f}px)")
+    if not why:
+        return []
+    heavy = ", ".join(h["name"] for h in (bal.get("heavy") or [])[:3])
+    return [Finding("lopsided", round(frame / fps, 2), f"{bid} ({comp}): the picture leans: " + "; ".join(why)
+                    + (f" (heaviest: {heavy})" if heavy else ""),
+                    "place the content on the frame's optical centre (or on a third, declared with data-balance)",
+                    "minor", bid, {"text": "", "frame": frame, "send_back_to": OWNER["lopsided"],
+                                   "dx": round(st["dx"], 3), "dy": round(st["dy"], 3),
+                                   "margins": {k: round(v) for k, v in m.items()}})]
 
 
 def _slot(x: dict) -> str | None:

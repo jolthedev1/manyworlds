@@ -228,6 +228,61 @@ export function pageGeometry(W, H) {
   };
   const XS = [0.25, 0.45, 0.65];
   const YS = [0.36, 0.56, 0.74];
+  // balance: the picture's paint as ink mass on a grid of CELL px cells (frame pixels x alpha), for geometry_qc's
+  // balance check. Not counted: the frame's chrome, the captions, a world's dressing and terrain, a ground's paper,
+  // and any box that covers most of the frame (a backdrop, a texture, a vignette): the ground, not the content.
+  const CELL = 40;
+  const GW = Math.ceil(W / CELL);
+  const GH = Math.ceil(H / CELL);
+  const mass = new Float64Array(GW * GH);
+  const BAL_SKIP = new Set(['chrome', 'caption', 'dressing', 'terrain', 'paper']);
+  const balSkip = (el) => BAL_SKIP.has(roleOf(el));
+  const addMass = (x0, y0, x1, y1, w) => {
+    x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1);
+    const area = (x1 - x0) * (y1 - y0);
+    if (!(w > 0) || !(area > 0)) return;
+    for (let j = Math.floor(y0 / CELL); j < Math.min(GH, Math.ceil(y1 / CELL)); j++) {
+      const oy = Math.min(y1, (j + 1) * CELL) - Math.max(y0, j * CELL);
+      for (let i = Math.floor(x0 / CELL); i < Math.min(GW, Math.ceil(x1 / CELL)); i++) {
+        const ox = Math.min(x1, (i + 1) * CELL) - Math.max(x0, i * CELL);
+        if (ox > 0 && oy > 0) mass[j * GW + i] += (w * ox * oy) / area;
+      }
+    }
+  };
+  const TEXT_FILL = 0.45; // share of a glyph's ink box its strokes cover
+  // paint weighs by its contrast with the ground (a dark panel on the vault's dark ground is barely there; white type
+  // on it is all there): relative luminance of a CSS colour (the first colour of a gradient), undefined if none
+  const lumOf = (c) => {
+    const m = c && c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return undefined;
+    const [r, g, bl] = m[1].split(/[ ,/]+/).filter(Boolean).slice(0, 3).map((v) => {
+      const x = Number(v) / 255;
+      return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  let groundL = 0.5;  // the topmost frame-sized box with a solid or gradient background is the ground
+  for (const e of [document.documentElement, document.body, ...document.body.querySelectorAll('*')]) {
+    const b = e.getBoundingClientRect();
+    if (b.width < 0.9 * W || b.height < 0.9 * H || opacityOf(e) < 0.5) continue;
+    const cs = getComputedStyle(e);
+    const l = alphaOf(cs.backgroundColor) > 0.9 ? lumOf(cs.backgroundColor)
+      : /gradient/.test(cs.backgroundImage) ? lumOf(cs.backgroundImage)
+        : e instanceof SVGElement && alphaOf(cs.fill) > 0.9 && /^(rect|path)$/.test(e.tagName) ? lumOf(cs.fill) : undefined;
+    if (l !== undefined) groundL = l;
+  }
+  const contrast = (c) => {
+    const l = lumOf(c);
+    return l === undefined ? 0.5 : Math.min(1, Math.max(0.05, 2 * Math.abs(l - groundL)));
+  };
+  const heavy = []; // the heaviest marks, to say what a picture leans on
+  const note = (e, x0, y0, x1, y1, w) => {
+    if (heavy.length < 40 || w > heavy[heavy.length - 1].w) {
+      heavy.push({name: nameOf(e), box: [r1(x0), r1(y0), r1(x1), r1(y1)], w: Math.round(w)});
+      heavy.sort((p, q) => q.w - p.w);
+      heavy.splice(40);
+    }
+  };
 
   owners.forEach((o, ti) => {
     const {el} = o;
@@ -361,6 +416,18 @@ export function pageGeometry(W, H) {
       clipped: clipped.length ? chars(clipped) : undefined,
       clipped_n: clipped.length || undefined,
       overflow});
+    if (!balSkip(el)) {
+      const c = contrast(o.svg ? o.cs.fill : o.cs.color);
+      let tw = 0;
+      glyphs.forEach((g, gi) => {
+        if (clipped.includes(gi)) return;
+        const k = g[6];
+        const w = o.op * c * TEXT_FILL * (k[2] - k[0]) * (k[3] - k[1]);
+        tw += w;
+        addMass(k[0], k[1], k[2], k[3], w);
+      });
+      note(el, ink[0], ink[1], ink[2], ink[3], tw);
+    }
     for (const [oi, gs] of over) {
       const ix = [...gs].sort((a, b) => a - b);
       hits.push({text: id, by: oi, glyphs: ix.length, chars: chars(ix), first: ix[0], idx: ix});
@@ -372,6 +439,42 @@ export function pageGeometry(W, H) {
       backs.push({text: id, on: bi, glyphs: ix.length, chars: chars(ix), first: ix[0], idx: ix, strong});
     }
   });
+  // the rest of the paint: SVG shapes (a fill by its box, a stroke by its length x width), media, HTML boxes with a
+  // background. Text is counted glyph by glyph above.
+  for (const e of document.body.querySelectorAll('*')) {
+    if (balSkip(e)) continue;
+    const v = staticOf(e);
+    if (v.kind === 'text' || !(v.a > 0 || v.svgShape)) continue;
+    const b = e.getBoundingClientRect();
+    const cw = Math.min(W, b.right) - Math.max(0, b.left);
+    const ch = Math.min(H, b.bottom) - Math.max(0, b.top);
+    if (cw <= 0 || ch <= 0 || cw * ch > 0.6 * W * H) continue;
+    // a surface the picture lies on (a macro insert's ticket or sheet: past two or more frame edges, a quarter of
+    // the frame) is the ground, not content: its mass made every ticket read as top-heavy
+    const past = (b.left < -2) + (b.top < -2) + (b.right > W + 2) + (b.bottom > H + 2);
+    if (past >= 2 && cw * ch > 0.25 * W * H) continue;
+    let w = 0;
+    const cs = getComputedStyle(e);
+    if (v.svgShape) {
+      w = v.op * v.fa * contrast(cs.fill) * b.width * b.height;
+      if (v.sa > 0 && v.sw > 0) {
+        let len = 2 * (b.width + b.height);
+        try { if (typeof e.getTotalLength === 'function') len = e.getTotalLength() * scaleOf(e); } catch (err) { /* box perimeter */ }
+        w += v.op * v.sa * contrast(cs.stroke) * v.sw * len;
+      }
+      w = Math.min(w, b.width * b.height * v.op);
+    } else if (v.html) {
+      w = v.a * contrast(alphaOf(cs.backgroundColor) > 0 ? cs.backgroundColor : cs.backgroundImage) * b.width * b.height;
+    } else {
+      w = v.a * 0.5 * b.width * b.height;   // a picture: its contrast is unknown
+    }
+    addMass(b.left, b.top, b.right, b.bottom, w);
+    if (w >= 1) note(e, b.left, b.top, b.right, b.bottom, w);
+  }
+  const balance = {cell: CELL, w: GW, h: GH, m: [], intent: [...new Set([...document.querySelectorAll('[data-balance]')]
+    .map((e) => e.getAttribute('data-balance')))], heavy: heavy.slice(0, 8), ground: r1(groundL * 100) / 100};
+  mass.forEach((v, i) => { if (v >= 1) balance.m.push([i, Math.round(v)]); });
+
   // the paper a ground lays its component on (the Desk's page publishes it as a [data-qc="paper"] box) and what of
   // the component's paint leaves it: graphic content off its paper, onto the folder or the wood
   const paper = [...document.querySelectorAll('[data-qc="paper"]')].map((e) => {
@@ -441,7 +544,7 @@ export function pageGeometry(W, H) {
     }
     parts.push({part: p.getAttribute('data-part'), box: [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)], ...(worst ? {covered: worst} : {})});
   }
-  return {texts, occluders, hits, backs, paper, spill, maps, parts};
+  return {texts, occluders, hits, backs, paper, spill, maps, parts, balance};
 }
 
 /**
