@@ -381,6 +381,10 @@ _TAIL_LEAN = {"a", "an", "the", "of", "in", "at", "on", "from", "with", "for", "
               "his", "her", "their", "during", "after", "before", "under", "over", "as", "that"}
 
 
+def _norm_card(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
 def _clip(s: str, n: int) -> str:
     """`s` cut to at most n characters as a whole phrase, never with an ellipsis: a title on screen reads
     "Floor of the New York Stock…" as broken (salad_back u002). Candidates are the clause before a comma or colon,
@@ -392,7 +396,7 @@ def _clip(s: str, n: int) -> str:
     cands = []
     for part in re.split(r"\s*[,;:\u2014]\s*|\s+-\s+", s):
         cands.append(part)
-    for m in re.finditer(rf"\s+(?:{_PREP})\s+", s):
+    for m in re.finditer(rf"\s+(?:{_PREP})\s+", s, flags=re.I):
         cands.append(s[:m.start()])
         tail = s[m.end():]
         cands.append(re.sub(r"^(?:the|a|an)\s+", "", tail, flags=re.I))
@@ -881,11 +885,18 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         txt = u.intent.labels["type"]
     if u.intent.labels.get("card"):
         txt = u.intent.labels["card"]
-    if len(txt) >= 6:
-        out.append(Cand("", "", "graphic", "hero_number", {"text": txt.upper().rstrip(","), "tone": "ink",
+    # a second wording from the line's other clauses: when the first repeats a card already shown (the narration
+    # echoes its own phrases: "as good as cash" at 2:37 and 7:53, salad_back), the search takes this one instead of
+    # relaxing text_repeat and showing the same card twice
+    alts = [c for c in map(_card, [x.strip() for x in re.split(r"[.;:!?,]", u.display or u.text) if x.strip()])
+            if c and _norm_card(c) != _norm_card(txt)]
+    for k, t in enumerate([txt] + alts[:1]):
+        if len(t) < 6:
+            continue
+        out.append(Cand("", "", "graphic", "hero_number", {"text": t.upper().rstrip(","), "tone": "ink",
                                                            "pill": _clip(u.chapter_title, 30)},
-                        None, [], -1.5, "nothing in the library fits this line: its own words, set as a type card",
-                        texts=[txt.upper()]))
+                        None, [], -1.5 - 0.05 * k, "nothing in the library fits this line: its own words, set as a "
+                        "type card" + (" (a second wording)" if k else ""), texts=[t.upper()]))
     out = [fix_syncs(c, u, inp.words, R) for c in out]
     return [finish(c, u, R) for c in out if c is not None]
 

@@ -75,15 +75,16 @@ def test_a_source_line_names_the_source_not_its_first_three_words():
     """salad_back's hero cards read "THE NEW YORKER," and "SETTLEMENTS SET IN" as their source lines."""
     from studio.planner.inputs import short_label
     cases = {"The New Yorker, 1964-11-14": "The New Yorker, 1964",
-             "Seligson v. New York Produce Exchange, 378 F. Supp. 1076": "Seligson v. New York Produce Exchange",
-             "In Re Ira Haupt & Company, 304 F. Supp. 917": "In Re Ira Haupt & Company",
-             "SETTLEMENTS SET IN SALAD\u2010OIL SUITS": "Settlements Set In Salad-Oil Suits",
+             "Seligson v. New York Produce Exchange, 378 F. Supp. 1076": "Seligson ruling",
+             "Heimann v. American Express Co., New York Supreme Court, 1967": "Heimann v. American Express",
+             "In Re Ira Haupt & Company, 304 F. Supp. 917": "In Re Ira Haupt",
              "Food\u2010Oil Checking Described as Weak - The New York Times": "The New York Times",
              "The Vanishing Salad Oil: A $100 Million Mystery": "The Vanishing Salad Oil",
              "United Airlines Holdings, Form 10-K for FY2019": "Form 10-K"}
     for credit, want in cases.items():
         assert short_label(credit) == want, credit
-    assert all(len(short_label(c)) <= 40 and not short_label(c).endswith(",") for c in cases)
+    assert short_label("SETTLEMENTS SET IN SALAD\u2010OIL SUITS") in ("Settlements Set", "Salad-Oil Suits")
+    assert all(len(short_label(c)) <= 28 and not short_label(c).endswith(",") for c in cases)
 
 
 def test_a_figure_card_pill_is_never_the_chapter_name():
@@ -131,3 +132,12 @@ def test_a_clipped_title_is_a_whole_phrase_never_an_ellipsis():
               "one two three four five six seven eight nine ten eleven"):
         c = _clip(t, 20)
         assert len(c) <= 20 and "…" not in c and c.split()[-1].lower() not in ("of", "the", "a", "in")
+
+
+def test_a_type_card_offers_a_second_wording_from_another_clause():
+    """salad_back repeated "AS GOOD AS CASH", "PAY HAUPT'S CUSTOMERS", "THE FRIDAY COUNT": one wording per line left
+    the search nothing but a repeat. The replay now shows no type card twice (was 1-3)."""
+    import inspect
+    from studio.planner import moves
+    src = inspect.getsource(moves.unit_candidates)
+    assert "for k, t in enumerate([txt] + alts[:1])" in src

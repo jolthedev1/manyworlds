@@ -397,7 +397,7 @@ def short_label(credit: str) -> str:
     return _source_name(credit)
 
 
-LABEL_MAX = 40
+LABEL_MAX = 28   # DocQuoteProps.doc_label
 
 
 def _source_name(credit: str) -> str:
@@ -413,10 +413,14 @@ def _source_name(credit: str) -> str:
     # a case: its name before the reporter cite ('Seligson v. New York Produce Exchange, 378 F. Supp. 1076')
     if re.search(r"\bv\.\s|^In [Rr]e\b", c):
         c = c.split(",")[0]
+        c = re.sub(r"\s*(?:&\s*)?\b(?:Co\.|Company|Inc\.?|Corp\.?|Corporation)$", "", c)
+        if len(c) > LABEL_MAX and " v. " in c:
+            c = c.split(" v. ")[0] + " ruling"      # 'Seligson v. New York Produce Exchange' -> 'Seligson ruling'
     if len(c) > LABEL_MAX and ":" in c:
         c = c.split(":")[0]                      # a book's title before its subtitle
     if len(c) > LABEL_MAX:
-        c = c[:LABEL_MAX].rsplit(" ", 1)[0]
+        from .moves import _clip
+        c = _clip(c, LABEL_MAX)
     c = c.strip(" ,;:-")
     if c.isupper() and len(c) > 6:               # a headline in capitals reads as a shout on a source line
         c = c.title()
