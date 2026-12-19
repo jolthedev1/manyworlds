@@ -309,6 +309,7 @@ JUMP_MIN_MOVE = 12.0      # ... or the picture moves at least this far (px at 10
 JUMP_MOVE_MAX = 320.0     # ... and no farther than this (past it, a new framing)
 JUMP_FIT = 24.0           # the shared elements fit one zoom + shift to within this (px): it is the same picture
 JUMP_RATIO_TOL = 0.08     # labels whose height ratios across a cut agree within this share move with one camera
+DROP_IN = (40.0, 40.0, 1880.0, 880.0)   # a dropped label is judged where the held picture would put it: in this frame
 POP_MOVE = 40.0           # an element off that fit by more than this (and half its height) jumped on its own
 
 
@@ -384,6 +385,20 @@ def join_findings(plan: dict, sidecar: dict | None = None, images: dict | None =
                                f"cut but jumps {res[x]:.0f}px on its own while the picture holds",
                                "keep a shared element where it was across the cut, or move it on screen (a carry)",
                                "major", b["id"], {"frame": s, "text": x[:80], "send_back_to": "shots"}))
+        # a label on the outgoing frame that the same picture, held, should still show on the incoming frame, and that
+        # is gone: the diagram dropped a part at the cut (ep01 u046 > u047: the four exits vanished and rebuilt)
+        if len(fits) >= 2:
+            here = {re.sub(r"\s+", " ", (t.get("text") or "").strip().lower()) for t in geo[s].get("texts") or []
+                    if t.get("role") == "graphic" and t.get("opacity", 1) >= 0.1}   # dimmed is not dropped (an accent passing on)
+            dropped = [x for x in ta if x not in here and DROP_IN[0] <= zoom * ta[x][0] + tx <= DROP_IN[2]
+                       and DROP_IN[1] <= zoom * ta[x][1] + ty <= DROP_IN[3]]
+            if dropped:
+                out.append(Finding("join_drop", round(s / fps, 2), f'{where} ({comp(b)}): "{dropped[0][:30]}"'
+                                   + (f" and {len(dropped) - 1} more" if len(dropped) > 1 else "")
+                                   + " drop out at the cut while the picture holds: the same diagram loses its parts",
+                                   "open the shot as the last one closed (its parts already up), then change on a word",
+                                   "major", b["id"], {"frame": s, "text": dropped[0][:80], "dropped": dropped[:8],
+                                                      "send_back_to": "shots"}))
         if len(fits) >= max(2, len(shared) // 2) and JUMP_ZOOM[0] <= zoom <= JUMP_ZOOM[1] and move <= JUMP_MOVE_MAX \
                 and (abs(zoom - 1) >= JUMP_MIN_ZOOM or move >= JUMP_MIN_MOVE):
             out.append(Finding("join_jump", round(s / fps, 2), f"{where} ({comp(b)}): the same picture cuts to itself "

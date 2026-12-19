@@ -28,7 +28,9 @@ export type MoneyPipeProps = {
   /** explicit cameras [cx, cy, zoom] from the planner's bounds fit (studio/planner/framing.py); override FOCI */
   cam?: [number, number, number];
   from_cam?: [number, number, number];
-  exits?: boolean;
+  /** the four exits before S3: true builds them in on a scene that only adds them (from_state === state); 'shown'
+   *  opens with them up (a scene after the one that built them: ep01 u047 rebuilt them at the cut) */
+  exits?: boolean | 'shown';
   hide?: string[];
   reveal?: string[];
   light?: string[];
@@ -113,6 +115,14 @@ const ORDER: Record<keyof Shape, number> = {built: 0, flightsW: 0.05, partnerW: 
   box: 0, valve: 0, divert: 0.25, ledger: 0.1, ledgerGone: 0, ownership: 0.55, locks: 0.35, thread: 0, door: 0.45, dial: 0, cards: 0.4,
   copies: 0, grey: 0.35, gauge: 0};
 
+/** The morph: key k starts ORDER[k] * ORDER_SPAN into it and runs MORPH_W of it (easeIO), reading as landed MORPH_LAND
+ *  of the way; a change timed to a word reads as landed SYNC_LAG frames after the word's onset (tools/pipe_parity.py
+ *  mirrors these; SpineDiagram SYNC_LAG, diagram_layout.SYNC_LAG_F). */
+const ORDER_SPAN = 0.55;
+const MORPH_W = 0.45;
+const MORPH_LAND = 0.78;
+const SYNC_LAG = 4;
+
 /** Where the camera rests in each state when the scene names no focus (the base machine fills the frame). */
 export const STATE_FOCUS: Record<PipeStateName, Focus> = {S1: 'machine', S2: 'machine', S3: 'all', S4: 'all', S5: 'all', S6: 'all', S7: 'all',
   S8: 'all', S9: 'all'};
@@ -170,6 +180,37 @@ const G = {
   exits: [{x: 530, y: 214}, {x: 750, y: 214}, {x: 1130, y: 214}, {x: 1455, y: 214}],
 };
 
+/** Each part's box at rest, labels included (diagram units): studio/planner/framing.py PIPE_BOXES mirrors this table
+ *  (tests/test_round13.py pins the two together). The camera fade reads it. */
+export const PART_BOX: Record<string, [number, number, number, number]> = {
+  card: [150, 318, 350, 500], partner: [410, 318, 632, 528], flights: [890, 100, 1030, 216], reservoir: [828, 240, 1092, 588],
+  seal: [1532, 296, 1748, 560], box: [798, 598, 1124, 842], valve: [614, 284, 822, 450], ledger: [1296, 648, 1484, 842],
+  door: [1528, 680, 1752, 832], dial: [1228, 400, 1572, 624], gauge: [801, 318, 1119, 452],
+  'exit:0': [440, 120, 620, 252], 'exit:1': [630, 120, 870, 252], 'exit:2': [1020, 120, 1410, 262], 'exit:3': [1330, 120, 1580, 252],
+  coin2: [782, 290, 842, 350], coin1: [1120, 370, 1180, 430],
+};
+/** The frame a part may use (1080p px, after the beat camera's push): above the caption band, off the chapter tag's
+ *  corner and the brand mark (diagram_layout BANDS / BRAND; framing.py CAPTION_TOP / CHROME). */
+export const PIPE_CLEAR = {bottom: 880, tag: [0, 0, 660, 82], brand: [1640, 1016, 1920, 1080]} as const;
+const BEAT_PUSH = 1.045; // the beat camera's push_in (Camera.tsx), about (960, 0.46 * 1080): judged at its end
+/** A part's opacity under the camera: whole in the clear frame, 1; past an edge, under the tag, the brand or the
+ *  caption band by more than EDGE_FADE[0] of its box, faded out by EDGE_FADE[1]. A part never hangs off an edge
+ *  (ep01: the UNITED seal 9-32% off in u029..u045, CHASE 40% off in u040, YOUR CARD in u042, u049; FLIGHTS under the
+ *  tag in u037..u046) while a whole-beat drift carries it across one: it fades as it goes. */
+export const EDGE_FADE = [0.02, 0.05] as const;
+export const partShown = (box: readonly number[], cam: [number, number, number]): number => {
+  const [cx, cy, z] = cam;
+  const sx = (x: number) => ((x - cx) * z + 960 - 960) * BEAT_PUSH + 960;
+  const sy = (y: number) => ((y - cy) * z + 470 - 0.46 * 1080) * BEAT_PUSH + 0.46 * 1080;
+  const b = [sx(box[0]), sy(box[1]), sx(box[2]), sy(box[3])];
+  const area = Math.max(1, (b[2] - b[0]) * (b[3] - b[1]));
+  const over = (z0: readonly number[]) => Math.max(0, Math.min(b[2], z0[2]) - Math.max(b[0], z0[0])) * Math.max(0, Math.min(b[3], z0[3]) - Math.max(b[1], z0[1]));
+  const inFrame = over([0, 0, 1920, PIPE_CLEAR.bottom]);
+  if (inFrame <= 0) return 0;
+  const gone = 1 - (inFrame - over(PIPE_CLEAR.tag) - over(PIPE_CLEAR.brand)) / area;
+  return 1 - clamp01((gone - EDGE_FADE[0]) / (EDGE_FADE[1] - EDGE_FADE[0]));
+};
+
 // the ownership return wire: x 1772 (was 1800, which ran in the frame's margin, outside title safe)
 const OWN_PATH = `M${G.box.x + G.box.w - 40} ${G.box.y} L${G.box.x + G.box.w - 40} 640 L1772 640 L1772 ${G.seal.y} L${G.seal.x + G.seal.r + 4} ${G.seal.y}`;
 
@@ -194,7 +235,7 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   const state: PipeStateName = PIPE_STATES.includes(props.state as PipeStateName) ? (props.state as PipeStateName) : 'S1';
   const build = !props.from_state;
   // the exits named early (`exits`) build in on a scene that only adds them (from_state === state)
-  const exitsFrom = Boolean(props.exits) && props.from_state !== props.state;
+  const exitsFrom = props.exits === 'shown' || (Boolean(props.exits) && props.from_state !== props.state);
   const to = shapeOf(state, Boolean(props.exits));
   const from = build ? {...ZERO, outletDir: to.outletDir} : shapeOf(props.from_state as PipeStateName, exitsFrom);
   // hide: a part of this change held back for a later word; reveal: a part that plays here although from_state has it
@@ -209,21 +250,36 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   // the change: a build-in from nothing over ~2.4 s (done before the scene shows when it arrives by a transition),
   // or the state change on the `land` sync over ~1.3 s
   const landAt = sync.frameOf('land');
-  const m0 = build ? arrive(4, arr) : landAt ?? Math.max(Math.round(0.45 * fps), arr + 6);
   const mDur = build ? Math.round(2.4 * fps) : Math.round(1.3 * fps);
+  const revealed = new Set((props.reveal ?? []).map((x) => PART_KEY[x]));
+  const keys = Object.keys(to) as Array<keyof Shape>;
+  const offOf = (key: keyof Shape) => (revealed.has(key) ? 0 : ORDER[key] * ORDER_SPAN);
+  const changed = keys.filter((key) => from[key] !== to[key]);
+  const firstOff = changed.length ? Math.min(...changed.map(offOf)) : 0;
+  // the change FINISHES on its word: the first key reads as landed (MORPH_LAND of its MORPH_W window) SYNC_LAG after
+  // the land word. Was: the morph started on the word, so 13 of ep01's 15 named changes landed 0.47-0.8 s after it
+  // (tools/pipe_parity.py; the spine's r15 rule). A word too near the cut for that clamps the start at 0, and then the
+  // ORDER offsets are skipped (every key plays at once): staggered, the later keys would land later still
+  const lead = Math.round(mDur * (firstOff + MORPH_W * MORPH_LAND));
+  const onCut = !build && landAt !== undefined && landAt + SYNC_LAG < lead;
+  const m0 = build ? arrive(4, arr) : landAt !== undefined ? Math.max(0, landAt + SYNC_LAG - lead) : Math.max(Math.round(0.45 * fps), arr + 6);
+  // a part landed on its own word (`land` targeted at the part's name) lands on it
+  const ownLand: Partial<Record<keyof Shape, number>> = {};
+  if (!build) {
+    for (const [part, key] of Object.entries(PART_KEY)) {
+      const w = sync.targetFrame('land', part);
+      if (w !== undefined && changed.includes(key)) ownLand[key] = Math.max(0, w + SYNC_LAG - Math.round(mDur * MORPH_W * MORPH_LAND));
+    }
+  }
+  const startOf = (key: keyof Shape) => ownLand[key] ?? m0 + (onCut ? 0 : Math.round(mDur * offOf(key)));
+  const tOf = (key: keyof Shape, f: number) => easeIO(clamp01((f - startOf(key)) / (mDur * MORPH_W)));
   const p = (frame - m0) / mDur;
   const sh = {} as Shape;
-  const revealed = new Set((props.reveal ?? []).map((x) => PART_KEY[x]));
-  (Object.keys(to) as Array<keyof Shape>).forEach((key) => {
-    const o = revealed.has(key) ? 0 : ORDER[key] * 0.55;
-    const t = easeIO(clamp01((p - o) / 0.45));
-    sh[key] = lerp(from[key], to[key], t);
+  keys.forEach((key) => {
+    sh[key] = lerp(from[key], to[key], tOf(key, frame));
   });
   // the outlet's direction as a function of frame (for the flow integral)
-  const dirAt = (f: number) => {
-    const t = easeIO(clamp01(((f - m0) / mDur - (revealed.has('outletDir') ? 0 : ORDER.outletDir * 0.55)) / 0.45));
-    return lerp(from.outletDir, to.outletDir, t);
-  };
+  const dirAt = (f: number) => lerp(from.outletDir, to.outletDir, tOf('outletDir', f));
   const L = (k: string) => props.labels?.[k] ?? PIPE_LABELS[k] ?? k;
   const accent = props.accent ?? DEFAULT_ACCENT[state];
 
@@ -247,8 +303,13 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   const [fx0, fy0, fz0] = props.from_cam ?? (props.cam && !props.from_focus && !props.from_state ? props.cam : FOCI[focus0]);
   const [fx1, fy1, fz1] = props.cam ?? FOCI[focus1];
   const moving = fx0 !== fx1 || fy0 !== fy1 || fz0 !== fz1;
-  // a state change moves the camera with the morph; a named from_focus moves it across the whole scene
-  const camT = props.from_focus || !moving ? easeIO(clamp01(frame / Math.max(1, duration - 1))) : easeIO(clamp01(p));
+  // a state change moves the camera with the morph; a named from_focus moves it across the whole scene, unless the
+  // scene changes on a word: then the camera has arrived when the change starts (a move, then the change). Was: the
+  // drift ran to the last frame, so the S3 box rose into a frame still travelling and sat under the caption on its
+  // own word (ep01 u049); MoneyPipe's camera fade would have hidden the subject
+  const camEnd = props.from_focus && !build && changed.length > 0 && landAt !== undefined ? Math.min(duration - 1, Math.max(Math.round(0.8 * fps), m0))
+    : duration - 1;
+  const camT = props.from_focus || !moving ? easeIO(clamp01(frame / Math.max(1, camEnd))) : easeIO(clamp01(p));
   // no scene-local push: chained pipe scenes must meet frame-exact at the cut (the dots and the set keep it alive)
   const push = 1;
   const cx = lerp(fx0, fx1, camT);
@@ -262,6 +323,8 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
   // S7 pulls the whole camera back to show three copies
   const cop = sh.copies;
   const camera = `translate(${960} ${470}) scale(${lerp(cz, 1, cop)}) translate(${-lerp(ccx, 960, cop)} ${-lerp(ccy, 470, cop)})`;
+  // the parts the camera carries past an edge fade (S7's pull-back shows every copy whole: no fade there)
+  const shown = (id: string): number => (cop > 0.01 || !PART_BOX[id] ? 1 : partShown(PART_BOX[id], [ccx, ccy, cz]));
 
   const C = {
     cream: st.secondary,
@@ -275,7 +338,7 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
     display: st.display,
   };
   const t0 = useBeatStart();
-  const ctx: DrawCtx = {C, frame, fps, sh, L, accent, lit, flash, dirAt, props, t0, dir0: from.outletDir};
+  const ctx: DrawCtx = {C, frame, fps, sh, L, accent, lit, flash, dirAt, props, t0, dir0: from.outletDir, shown};
 
   // S7: the main diagram shrinks into the first of three slots; the other two fade in beside it
   const slotX = [330, 960, 1590];
@@ -304,7 +367,7 @@ const PipeInner: React.FC<{props: MoneyPipeProps; duration: number}> = ({props, 
           {cop > 0.01
             ? [1, 2].map((i) => (
                 <g key={i} opacity={clamp01((cop - 0.35) / 0.65)} transform={`translate(${slotX[i] - 960 * sc} ${430 - 470 * sc + 12 * (1 - cop)}) scale(${sc})`}>
-                  <Diagram ctx={{...ctx, accent: 'none', lit: () => 0, flash: () => 0, L: (k: string) => {
+                  <Diagram ctx={{...ctx, accent: 'none', lit: () => 0, flash: () => 0, shown: () => 1, L: (k: string) => {
                     const own = copyLabels(copies[i]);
                     return k === 'airline' ? own.airline : k === 'program' ? own.program : L(k);
                   }}} main={false} />
@@ -368,6 +431,8 @@ type DrawCtx = {
   /** the beat's start on the timeline: the flow runs on absolute time so chained scenes meet unbroken */
   t0: number;
   dir0: number;
+  /** a part's opacity under the camera (partShown): 0 off the frame or past an edge, 1 whole in the clear frame */
+  shown: (id: string) => number;
 };
 
 const tankPath = () => {
@@ -380,10 +445,9 @@ const tankPath = () => {
 const inkOf = (c: DrawCtx, id: string, rest = c.C.cream) => (c.accent === id ? c.C.accent : c.lit(id) > 0 ? mix(rest.slice(0, 7), c.C.cream, c.lit(id)) : rest);
 
 /** A pipe: a dim casing, a cream core whose dots flow along it (speed integrated, so a reversal is smooth). */
-const Pipe: React.FC<{c: DrawCtx; d: string; w: number; draw: number; dir?: number | ((f: number) => number); id?: string; dashed?: boolean; len: number}> = ({
-  c, d, w, draw, dir = 1, id, dashed, len,
-}) => {
-  if (draw <= 0.001 || w <= 0.2) return null;
+const Pipe: React.FC<{c: DrawCtx; d: string; w: number; draw: number; dir?: number | ((f: number) => number); id?: string; dashed?: boolean; len: number;
+  from?: string; to?: string; o?: number}> = ({c, d, w, draw, dir = 1, id, dashed, len, from, to, o = 1}) => {
+  if (draw <= 0.001 || w <= 0.2 || o <= 0.01) return null;
   const col = id && c.accent === id ? c.C.accent : c.C.cream;
   // flow offset = sum of speed over frames (speed in units/frame; 0 at the reversal)
   const speed = 2.2;
@@ -395,7 +459,7 @@ const Pipe: React.FC<{c: DrawCtx; d: string; w: number; draw: number; dir?: numb
   }
   const vis = {strokeDasharray: `${len * draw} ${len * 2}`};
   return (
-    <g>
+    <g opacity={o} data-qc="line" data-from={from} data-to={to}>
       <path d={d} fill="none" stroke={alpha(col, 0.18)} strokeWidth={w + 14} strokeLinecap="round" strokeLinejoin="round" style={vis} />
       <path d={d} fill="none" stroke={alpha(col, dashed ? 0.0 : 0.55)} strokeWidth={Math.max(1.5, w * 0.34)} strokeLinecap="round" strokeLinejoin="round" style={vis} />
       {draw > 0.98 ? (
@@ -458,36 +522,45 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
   const boxInk = mix(C.cream, '#59616c', sh.grey);
   const boxOp = 1 - 0.45 * sh.grey;
   const dialNudge = sh.dial > 0.9 ? 16 * Math.sin((frame / fps) * 1.3) * Math.sin((frame / fps) * 0.37) : 0;
+  // the camera fade (partShown): a part carried past an edge goes, and the pipes that lead only to it with it (a pipe
+  // that is the subject stays)
+  const sv = c.shown;
+  const pipeTo = (id: string, part: string) => (c.accent === id ? 1 : sv(part));
 
   return (
     <g>
       {/* ---- pipes (under the tokens) */}
-      <Pipe c={c} id="card" d={`M${G.card.x + 92} ${G.card.y} L${G.note.x - 100} ${G.card.y}`} len={G.note.x - 100 - G.card.x - 92} w={20} draw={step(0.1)} />
-      <Pipe c={c} id="partner" d={`M${G.note.x + 100} ${G.note.y} L${G.valve.x} ${G.note.y}`} len={100} w={26 * Math.max(0.05, sh.partnerW)} draw={step(0.25)} />
+      <Pipe c={c} id="card" d={`M${G.card.x + 92} ${G.card.y} L${G.note.x - 100} ${G.card.y}`} len={G.note.x - 100 - G.card.x - 92} w={20} draw={step(0.1)}
+        from="card" to="partner" o={Math.min(pipeTo('card', 'card'), sv('partner'))} />
+      <Pipe c={c} id="partner" d={`M${G.note.x + 100} ${G.note.y} L${G.valve.x} ${G.note.y}`} len={100} w={26 * Math.max(0.05, sh.partnerW)} draw={step(0.25)}
+        from="partner" to="reservoir" o={pipeTo('partner', 'partner')} />
       <Pipe c={c} id="partner" d={`M${G.valve.x} ${G.note.y} L${tank.x} ${G.note.y}`} len={140}
-        w={26 * Math.max(0.05, sh.partnerW) * (1 - 0.75 * divert)} draw={step(0.3)} />
-      <Pipe c={c} id="flights" d={`M${G.plane.x} ${G.plane.y + 34} L${G.plane.x} ${tank.y}`} len={50} w={22 * Math.max(0.04, sh.flightsW)} draw={step(0.45)} />
-      <Pipe c={c} id="seal" d={`M${tank.x + tank.w} 330 L${G.seal.x - 70} 330`} len={500} w={24} draw={step(0.55)} />
-      <Pipe c={c} id="outlet" d={`M${tank.x + tank.w} 470 L${G.seal.x - 70} 470`} len={500} w={22} draw={step(0.6)} dir={c.dirAt} />
+        w={26 * Math.max(0.05, sh.partnerW) * (1 - 0.75 * divert)} draw={step(0.3)} from="partner" to="reservoir" o={pipeTo('partner', 'partner')} />
+      <Pipe c={c} id="flights" d={`M${G.plane.x} ${G.plane.y + 34} L${G.plane.x} ${tank.y}`} len={50} w={22 * Math.max(0.04, sh.flightsW)} draw={step(0.45)}
+        from="flights" to="reservoir" o={pipeTo('flights', 'flights')} />
+      <Pipe c={c} id="seal" d={`M${tank.x + tank.w} 330 L${G.seal.x - 70} 330`} len={500} w={24} draw={step(0.55)} from="reservoir" to="seal" o={pipeTo('seal', 'seal')} />
+      <Pipe c={c} id="outlet" d={`M${tank.x + tank.w} 470 L${G.seal.x - 70} 470`} len={500} w={22} draw={step(0.6)} dir={c.dirAt} from="reservoir" to="seal"
+        o={pipeTo('outlet', 'seal')} />
       {/* the sweep: valve -> box -> ledger */}
-      <Pipe c={c} id="valve" d={`M${G.valve.x} ${G.note.y} L${G.valve.x} ${G.box.y + 65} L${G.box.x} ${G.box.y + 65}`} len={420} w={22 * divert} draw={sh.valve} />
+      <Pipe c={c} id="valve" d={`M${G.valve.x} ${G.note.y} L${G.valve.x} ${G.box.y + 65} L${G.box.x} ${G.box.y + 65}`} len={420} w={22 * divert} draw={sh.valve}
+        from="valve" to="box" o={Math.min(pipeTo('valve', 'valve'), sv('box'))} />
       <Pipe c={c} id="ledger" d={`M${G.box.x + G.box.w} ${G.box.y + 65} L${G.ledger.x + ledgerX} ${G.box.y + 65}`} len={240}
-        w={22 * divert * (1 - sh.ledgerGone)} draw={sh.ledger} />
+        w={22 * divert * (1 - sh.ledgerGone)} draw={sh.ledger} from="box" to="ledger" o={Math.min(pipeTo('ledger', 'ledger'), sv('box'))} />
 
       {/* chevrons: the direction of each flow */}
-      <Chevron c={c} x={(G.card.x + 92 + G.note.x - 100) / 2} y={G.card.y} angle={0} dir={1} o={step(0.15)} id="card" />
-      <Chevron c={c} x={tank.x - 22} y={G.note.y} angle={0} dir={1} o={step(0.3) * (sh.partnerW > 0.1 ? 1 : 0)} id="partner" />
-      <Chevron c={c} x={1310} y={330} angle={0} dir={1} o={step(0.55)} id="seal" />
-      <Chevron c={c} x={1300} y={470} angle={0} dir={c.dirAt(frame)} o={step(0.6)} id="outlet" size={24} />
+      <Chevron c={c} x={(G.card.x + 92 + G.note.x - 100) / 2} y={G.card.y} angle={0} dir={1} o={step(0.15) * Math.min(pipeTo('card', 'card'), sv('partner'))} id="card" />
+      <Chevron c={c} x={tank.x - 22} y={G.note.y} angle={0} dir={1} o={step(0.3) * (sh.partnerW > 0.1 ? 1 : 0) * pipeTo('partner', 'partner')} id="partner" />
+      <Chevron c={c} x={1310} y={330} angle={0} dir={1} o={step(0.55) * pipeTo('seal', 'seal')} id="seal" />
+      <Chevron c={c} x={1300} y={470} angle={0} dir={c.dirAt(frame)} o={step(0.6) * pipeTo('outlet', 'seal')} id="outlet" size={24} />
 
       {/* ---- the member card (the swipe) */}
-      <g transform={`translate(${swipeX} 0)`} opacity={node(0)} {...(main ? slot('card') : {})}>
+      <g transform={`translate(${swipeX} 0)`} opacity={node(0) * sv('card')} {...(main ? slot('card') : {})} data-part="card">
         <Card c={c} x={G.card.x} y={G.card.y} accent={accentCard} />
         <Lbl c={c} x={G.card.x} y={G.card.y + 98} t={c.L('card')} col={accentCard ? C.accent : C.dim} />
       </g>
 
       {/* ---- the card partner: a banknote */}
-      <g opacity={node(0.15)}>
+      <g opacity={node(0.15) * sv('partner')} data-part="partner">
         <g data-accent={c.accent === 'partner' ? '1' : undefined}>
           <rect x={G.note.x - 96} y={G.note.y - 52} width={192} height={104} rx={6} fill={alpha(C.base, 0.9)} stroke={inkOf(c, 'partner')} strokeWidth={4} />
           <rect x={G.note.x - 84} y={G.note.y - 40} width={168} height={80} rx={3} fill="none" stroke={inkOf(c, 'partner', C.dim)} strokeWidth={2} />
@@ -505,11 +578,11 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
 
       {/* price coins on the segments */}
       {/* the coins hide cleanly under the S9 gauge (its card covered a fifth of the 2c coin) */}
-      <Coin c={c} x={G.coin2.x} y={G.coin2.y - 58} t="2¢" o={node(0.35) * (1 - 0.6 * divert) * (1 - sh.gauge)} id="coin2" />
-      <Coin c={c} x={G.coin1.x} y={G.coin1.y} t="1¢" o={node(0.65) * (1 - sh.gauge)} id="coin1" />
+      <Coin c={c} x={G.coin2.x} y={G.coin2.y - 58} t="2¢" o={node(0.35) * (1 - 0.6 * divert) * (1 - sh.gauge) * sv('coin2')} id="coin2" />
+      <Coin c={c} x={G.coin1.x} y={G.coin1.y} t="1¢" o={node(0.65) * (1 - sh.gauge) * sv('coin1')} id="coin1" />
 
       {/* ---- flights inlet: a plane glyph */}
-      <g opacity={node(0.4)} data-accent={c.accent === 'flights' ? '1' : undefined}>
+      <g opacity={node(0.4) * sv('flights')} data-accent={c.accent === 'flights' ? '1' : undefined} data-part="flights">
         <path transform={`translate(${G.plane.x} ${G.plane.y}) rotate(90) scale(1.3)`}
           d="M0 -26 C4 -26 5 -20 5 -12 L5 -4 L26 8 L26 14 L5 8 L4 20 L11 26 L11 30 L0 27 L-11 30 L-11 26 L-4 20 L-5 8 L-26 14 L-26 8 L-5 -4 L-5 -12 C-5 -20 -4 -26 0 -26 Z"
           fill="none" stroke={inkOf(c, 'flights')} strokeWidth={3} strokeLinejoin="round" />
@@ -521,7 +594,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       </g>
 
       {/* ---- the program: a reservoir */}
-      <g opacity={node(0.35)} data-accent={c.accent === 'reservoir' ? '1' : undefined}>
+      <g opacity={node(0.35) * sv('reservoir')} data-accent={c.accent === 'reservoir' ? '1' : undefined} data-part="reservoir">
         <g clipPath="url(#mp-tank)">
           {(() => {
             const top = tank.y + tank.h * (1 - sh.level);
@@ -547,18 +620,18 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       </g>
 
       {/* ---- the airline: an engraved seal */}
-      <g opacity={node(0.5)} data-accent={c.accent === 'seal' ? '1' : undefined}>
+      <g opacity={node(0.5) * sv('seal')} data-accent={c.accent === 'seal' ? '1' : undefined} data-part="seal">
         <Seal c={c} />
         {/* S7 heads each copy with its airline: the seal's own 10px name under it said it twice (ep01 u082) */}
         <Lbl c={c} x={G.seal.x} y={G.seal.y + G.seal.r + 46} t={c.L('airline')} size={30} col={c.accent === 'seal' ? C.accent : C.cream}
           o={1 - sh.copies} />
       </g>
-      <Lbl c={c} x={1290} y={302} t={c.L('cash')} size={24} o={node(0.6)} />
-      <Lbl c={c} x={tank.x + tank.w + 26} y={520} anchor="start" t={c.L('outlet')} size={24} o={node(0.65)} col={c.accent === 'outlet' ? C.accent : C.dim} />
+      <Lbl c={c} x={1290} y={302} t={c.L('cash')} size={24} o={node(0.6) * pipeTo('seal', 'seal')} />
+      <Lbl c={c} x={tank.x + tank.w + 26} y={520} anchor="start" t={c.L('outlet')} size={24} o={node(0.65) * pipeTo('outlet', 'seal')} col={c.accent === 'outlet' ? C.accent : C.dim} />
 
       {/* ---- the four exits (fears), locked from S5 */}
       {G.exits.map((e, i) => (
-        <Exit key={i} c={c} x={e.x} y={e.y} id={`exit:${i}`} t={c.L(`exit:${i}`)} o={sh.exits} lock={sh.locks}
+        <Exit key={i} c={c} x={e.x} y={e.y} id={`exit:${i}`} t={c.L(`exit:${i}`)} o={sh.exits * sv(`exit:${i}`)} lock={sh.locks}
           wire={`M${e.x} ${e.y + 36} Q${e.x} ${G.tank.y - 4} ${Math.min(G.tank.x + G.tank.w - 20, Math.max(G.tank.x + 20, e.x))} ${G.tank.y - 4}`}
           thread={i === 2 ? sh.thread : 0} />
       ))}
@@ -574,7 +647,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
       })}
       {/* ---- S3: the offshore box */}
       {sh.box > 0.01 ? (
-        <g opacity={sh.box * boxOp} transform={`translate(0 ${30 * (1 - easeIO(sh.box))})`} data-accent={c.accent === 'box' ? '1' : undefined}>
+        <g opacity={sh.box * boxOp * sv('box')} transform={`translate(0 ${30 * (1 - easeIO(sh.box))})`} data-accent={c.accent === 'box' ? '1' : undefined} data-part="box">
           <rect x={G.box.x} y={G.box.y} width={G.box.w} height={G.box.h} rx={8} fill={alpha(C.base, 0.85)}
             stroke={c.accent === 'box' && sh.grey < 0.5 ? C.accent : boxInk} strokeWidth={5} />
           <path d={`M${G.box.x + 10} ${G.box.y + 12} L${G.box.x + G.box.w - 10} ${G.box.y + 12}`} stroke={alpha(boxInk, 0.5)} strokeWidth={2} />
@@ -588,12 +661,12 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
 
       {/* the valuables: name tag, data rows, the word PREMIER (in the tank, then lifted into the box). Drawn over the
           box: they sit IN it, on its plate (under the box's fill, "Premier" was a ghost crossed by the plate) */}
-      <Valuables c={c} o={node(0.5)} t={easeIO(sh.contents)} grey={sh.grey} />
+      <Valuables c={c} o={node(0.5) * (sh.contents > 0.5 ? sv('box') : sv('reservoir'))} t={easeIO(sh.contents)} grey={sh.grey} />
 
       {/* ---- S4: the DAILY valve and the ledger */}
-      {sh.valve > 0.01 ? <Valve c={c} o={sh.valve} grey={sh.grey} /> : null}
+      {sh.valve > 0.01 && sv('valve') > 0.01 ? <g opacity={sv('valve')}><Valve c={c} o={sh.valve} grey={sh.grey} /></g> : null}
       {sh.ledger > 0.01 ? (
-        <g opacity={sh.ledger * (1 - 0.8 * sh.ledgerGone)} transform={`translate(${ledgerX} 0)`} data-accent={c.accent === 'ledger' ? '1' : undefined}>
+        <g opacity={sh.ledger * (1 - 0.8 * sh.ledgerGone) * (sh.ledgerGone > 0.01 ? 1 : sv('ledger'))} transform={`translate(${ledgerX} 0)`} data-accent={c.accent === 'ledger' ? '1' : undefined}>
           <Ledger c={c} />
         </g>
       ) : null}
@@ -610,7 +683,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
 
       {/* ---- S5: the chained door (the tripwire is drawn across the SHUT DOWN exit) */}
       {sh.door > 0.01 ? (
-        <g opacity={sh.door} data-accent={c.accent === 'door' ? '1' : undefined}>
+        <g opacity={sh.door * sv('door')} data-accent={c.accent === 'door' ? '1' : undefined} data-part="door">
           <rect x={G.door.x - 28} y={G.door.y - 44} width={56} height={88} rx={4} fill={alpha(C.base, 0.8)} stroke={inkOf(c, 'door')} strokeWidth={4} />
           <circle cx={G.door.x + 14} cy={G.door.y + 4} r={4} fill={inkOf(c, 'door')} />
           <Lbl c={c} x={G.door.x} y={G.door.y + 84} t={c.L('door')} size={24} />
@@ -622,7 +695,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
 
       {/* ---- S6: the dial (FULL DISCRETION), never locked */}
       {sh.dial > 0.01 ? (
-        <g opacity={sh.dial} transform={`translate(${G.dial.x} ${G.dial.y}) scale(${0.6 + 0.4 * easeIO(sh.dial)})`} {...(main ? slot('dial') : {})}
+        <g opacity={sh.dial * sv('dial')} transform={`translate(${G.dial.x} ${G.dial.y}) scale(${0.6 + 0.4 * easeIO(sh.dial)})`} {...(main ? slot('dial') : {})} data-part="dial"
           data-accent={c.accent === 'dial' ? '1' : undefined}>
           <circle r={G.dial.r + 10} fill={C.base} stroke={c.accent === 'dial' ? C.accent : C.cream} strokeWidth={5} />
           {Array.from({length: 13}, (_, i) => -120 + i * 20).map((a) => (
@@ -649,7 +722,7 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
 
       {/* ---- S9: what's left: the gauge on the reservoir */}
       {sh.gauge > 0.01 ? (
-        <g opacity={sh.gauge} data-accent={c.accent === 'gauge' ? '1' : undefined} data-callout="reservoir">
+        <g opacity={sh.gauge * sv('gauge')} data-accent={c.accent === 'gauge' ? '1' : undefined} data-callout="reservoir" data-part="gauge">
           <rect x={tank.x - 44} y={tank.y + 70} width={tank.w + 88} height={118} rx={8} fill={alpha(C.base, 0.92)}
             stroke={c.accent === 'gauge' ? C.accent : C.cream} strokeWidth={4} />
           <Lbl c={c} x={tank.x + tank.w / 2} y={tank.y + 106} t={c.L('gauge')} size={24} col={C.cream} />
@@ -688,7 +761,7 @@ const Seal: React.FC<{c: DrawCtx}> = ({c}) => {
   }
   const ink = inkOf(c, 'seal');
   return (
-    <g data-part="seal">
+    <g>
       <path d={`${d}Z`} fill={c.C.base} stroke={ink} strokeWidth={3} />
       <circle cx={x} cy={y} r={r - 18} fill="none" stroke={ink} strokeWidth={3} />
       <circle cx={x} cy={y} r={r - 26} fill="none" stroke={c.C.dim} strokeWidth={1.5} />
@@ -738,6 +811,7 @@ const Exit: React.FC<{c: DrawCtx; x: number; y: number; id: string; t: string; o
       <path d={wire} fill="none" stroke={alpha(c.C.cream, 0.35)} strokeWidth={3} strokeDasharray="2 9" strokeLinecap="round" />
       {fl > 0 ? <circle cx={x} cy={y} r={46} fill={alpha(c.C.accent, 0.55 * fl)} filter="url(#mp-glow)" /> : null}
       <g data-part={id}>
+        <Lbl c={c} x={x} y={y - 50} t={t} size={25} col={fl > 0.2 ? c.C.accent : ink} />
         <rect x={x - 22} y={y - 34} width={44} height={68} rx={3} fill={alpha(c.C.base, 0.85)} stroke={fl > 0.2 ? c.C.accent : ink} strokeWidth={4} />
         <circle cx={x + 10} cy={y + 2} r={3.5} fill={ink} />
         {lock > 0.01 ? (
@@ -757,7 +831,6 @@ const Exit: React.FC<{c: DrawCtx; x: number; y: number; id: string; t: string; o
           <Lbl c={c} x={x + 62} y={y + 18} t={c.L('thread')} size={24} anchor="start" col={tA ? c.C.accent : c.C.cream} o={thread} />
         </g>
       ) : null}
-      <Lbl c={c} x={x} y={y - 50} t={t} size={25} col={fl > 0.2 ? c.C.accent : ink} />
     </g>
   );
 };

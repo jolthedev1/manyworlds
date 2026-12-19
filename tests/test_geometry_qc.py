@@ -112,7 +112,8 @@ def test_caption_overlaps_are_left_to_layout_qc():
     geo = {"texts": [text(0, "$40M", [300, 300, 1800, 980]), text(1, "pound,", [900, 900, 1200, 970], role="caption")],
            "occluders": [CANVAS, cap], "hits": [{"text": 0, "by": 1, "glyphs": 1, "chars": "0", "first": 2, "idx": [2]}],
            "backs": [back(0, 0, [0, 1, 2, 3])]}
-    assert run(geo) == []
+    # no overlap or crossing from the caption's own glyphs (layout_qc's); a label under the pill is under_chrome's
+    assert [f.check for f in run(geo)] in ([], ["under_chrome"])
 
 
 # ---- edges, clips, sizes of boxes

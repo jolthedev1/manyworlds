@@ -285,6 +285,10 @@ export function pageGeometry(W, H) {
     return l === undefined ? 0.5 : Math.min(1, Math.max(0.05, 2 * Math.abs(l - groundL)));
   };
   const heavy = []; // the heaviest marks, to say what a picture leans on
+  const slivers = [];
+  const SLIVER_ON = 0.3;   // at most this share of the mark's box in frame
+  const SLIVER_W = 150;    // ... and visibly painted (balance mass on screen)
+  const SLIVER_PX = 900;   // ... over at least this much frame
   const note = (e, x0, y0, x1, y1, w) => {
     if (heavy.length < 40 || w > heavy[heavy.length - 1].w) {
       heavy.push({name: nameOf(e), box: [r1(x0), r1(y0), r1(x1), r1(y1)], w: Math.round(w)});
@@ -539,9 +543,17 @@ export function pageGeometry(W, H) {
       w *= onScreen;   // as addMass weighs it
     }
     if (w >= 1) note(e, b.left, b.top, b.right, b.bottom, w);
+    // a sliver: a mark mostly past a frame edge with a scrap of it showing (a punch-in cropping a beam, a panel's
+    // corner): the eye reads a fragment, not a crop (ep02 u062, u084, u108). geometry_qc's edge_sliver judges these.
+    // a map's routes and coasts run off the frame by design, and so does a mark declared data-qc="bleed"
+    if (past && onScreen < SLIVER_ON && w >= SLIVER_W && cw * ch >= SLIVER_PX && !e.closest('[data-map]') && roleOf(e) !== 'bleed') {
+      slivers.push({name: nameOf(e), box: [r1(b.left), r1(b.top), r1(b.right), r1(b.bottom)], on: r1(onScreen * 100) / 100,
+        w: Math.round(w)});
+    }
   }
   const balance = {cell: CELL, w: GW, h: GH, m: [], intent: [...new Set([...document.querySelectorAll('[data-balance]')]
-    .map((e) => e.getAttribute('data-balance')))], heavy: heavy.slice(0, 8), ground: r1(groundL * 100) / 100};
+    .map((e) => e.getAttribute('data-balance')))], heavy: heavy.slice(0, 8), ground: r1(groundL * 100) / 100,
+    slivers: slivers.sort((p, q) => q.w - p.w).slice(0, 8)};
   mass.forEach((v, i) => { if (v >= 1) balance.m.push([i, Math.round(v)]); });
 
   // the paper a ground lays its component on (the Desk's page publishes it as a [data-qc="paper"] box) and what of

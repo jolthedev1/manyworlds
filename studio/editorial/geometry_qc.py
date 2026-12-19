@@ -69,7 +69,8 @@ COVER_MIN = 0.10             # share of a part's box a callout may cover before 
 OWNER = {"text_repeat": "shots", "label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
          "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots", "lopsided": "shots",
-         "text_dissolve": "renderer", "caption_crowd": "shots"}
+         "text_dissolve": "renderer", "caption_crowd": "shots", "edge_sliver": "shots", "part_cut": "shots",
+         "under_chrome": "shots"}
 BALANCE_OPTICAL_Y = 0.46     # the frame's optical centre (share of its height): a picture balanced on it sits a little high
 BALANCE_OFF = 0.15           # the content's ink centroid this far from the frame's centre (share of the frame) is lopsided
 BALANCE_MARGIN = 3.0         # ... or one margin of its ink box this many times its opposite's
@@ -261,7 +262,10 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
         out += text_repeat_findings(beat, geo, frame, fps=fps)
         out += label_run_findings(beat, geo, frame, fps=fps)
         out += covered_part_findings(beat, geo, frame, fps=fps)
+        out += sliver_findings(beat, geo, frame, fps=fps)
     out += dissolve_findings(beat, geo, frame, fps=fps)
+    out += part_findings(beat, geo, frame, fps=fps, width=width, height=height, settled=settled,
+                         drift=camera_lands_last(beat))
     out += caption_findings(beat, geo, frame, fps=fps, height=height)
     out += crowd_findings(beat, geo, frame, fps=fps, height=height)
     out += paper_findings(beat, geo, frame, fps=fps, height=height)
@@ -678,6 +682,95 @@ def crowd_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int =
                                "band after the camera's push", "minor", beat["id"],
                                {"text": x["text"][:80], "frame": frame, "send_back_to": OWNER["caption_crowd"],
                                 "gap_px": round(gap, 1)}))
+    return out
+
+
+TAG_ZONE = (0.0, 0.0, 660.0, 82.0)          # the chapter tag's corner (diagram_layout BANDS["tag"]), 1080p px
+BRAND_ZONE = (1640.0, 1016.0, 1920.0, 1080.0)  # the "by Line Item" mark (diagram_layout BRAND)
+DISPLAY_PX = 120             # text this big is a display figure: held to the chapter tag's words, not its corner
+PART_CUT_MIN = 0.03          # share of a part's box past the frame edge before it reads as cut (not a stroke's overhang)
+
+
+def part_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 1920, height: int = 1080,
+                  settled: bool = True, drift: bool = False) -> list[Finding]:
+    """`part_cut` (major): a drawn part ([data-part], its label inside the group) hangs off the frame edge: the eye
+    reads a part cut in half, the clipped "S" class (ep01 Money Pipe: the UNITED seal 9-32% off in u029..u045, CHASE
+    40% off in u040, YOUR CARD in u042, u049). `under_chrome` (major): a part, or a graphic label, under the chapter
+    tag (while it shows), the brand mark or a live caption pill (FLIGHTS under the tag in u037..u046, CAYMAN CO. under
+    the caption in u049). Judged on settled frames and on every frame of a whole-beat camera drift (a slow pan is
+    watched); a frame in a quick camera move or a transition is minor (mid-move)."""
+    k = 1080 / float(height or 1080)
+    W, H = width / k, height / k
+    rel = frame - beat["start_frame"]
+    if rel < 0:
+        return []   # the join frame shows the beat before (cut_qc.join_findings judges it)
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    moving = not settled and not drift
+    sev = "minor" if moving or rel < ENTRANCE[1] else "major"
+    tail = " (mid-move)" if sev == "minor" else ""
+    out: list[Finding] = []
+
+    def add(check, what, detail, fix, **data):
+        out.append(Finding(check, round(frame / fps, 2), f'{beat["id"]} ({comp}): {what} {detail}{tail}', fix, sev,
+                           beat["id"], {"text": what, "frame": frame, "send_back_to": OWNER[check], **data}))
+
+    texts = geo.get("texts") or []
+    zones = []
+    if any(t["role"] == "chrome" and _meets(t["box"], TAG_ZONE, k) for t in texts):
+        zones.append(("the chapter tag", TAG_ZONE))
+    zones.append(("the brand mark", BRAND_ZONE))
+    px_, py_ = CAPTION_PAD[0] / k, CAPTION_PAD[1] / k
+    for c in texts:
+        if c["role"] == "caption" and c.get("opacity", 1) >= MIN_OPACITY:
+            zones.append(("the caption", ((c["box"][0] - px_) * k, (c["box"][1] - py_) * k, (c["box"][2] + px_) * k,
+                                          (c["box"][3] + py_) * k)))
+    for p in geo.get("parts") or []:
+        b = p["box"]
+        area = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
+        vis = max(0.0, min(W, b[2]) - max(0.0, b[0])) * max(0.0, min(H, b[3]) - max(0.0, b[1]))
+        gone = 1 - vis / area
+        if vis >= 16 / k / k and gone >= PART_CUT_MIN:
+            add("part_cut", p["part"], f"hangs {gone:.0%} off the frame edge", "fit the camera to whole parts and their "
+                "labels; a part that cannot fit fades out (and the pipe that leads to it), never hangs off an edge",
+                box=b, gone=round(gone, 3))
+    # a display figure (a hero number's 900px glyph) is held to the tag's own words, not its corner: its ink box
+    # runs to the frame's top over the corner's empty right half without meeting the tag
+    tag_words = [(t["box"][0] * k - 16, t["box"][1] * k - 16, t["box"][2] * k + 16, t["box"][3] * k + 16)
+                 for t in texts if t["role"] == "chrome" and _meets(t["box"], TAG_ZONE, k)]
+    # a figure big enough for text_caption is left to it (and to layout_qc) under the caption
+    big = [z for z in zones if z[1] is not TAG_ZONE and z[0] != "the caption"] + [("the chapter tag", w) for w in tag_words]
+    mid = [z for z in zones if z[0] != "the caption"]
+    named = [(p["part"], p["box"], zones) for p in geo.get("parts") or []]
+    named += [(f'"{t["text"][:30]}"', t.get("ink") or t["box"],
+               big if t.get("px", 0) * k >= DISPLAY_PX else mid if t.get("px", 0) * k >= CAPTION_BIG_PX else zones)
+              for t in texts if t["role"] == "graphic" and t.get("opacity", 1) >= MIN_OPACITY]
+    for what, b, zs in named:
+        for zn, z in zs:
+            if _meets(b, z, k):
+                add("under_chrome", what, f"sits under {zn}", "keep the chapter tag's corner, the brand mark and the "
+                    "caption band out of the picture's usable frame", box=b, zone=zn)
+                break
+    return out
+
+
+def _meets(b, z, k: float) -> bool:
+    """A box (probe px) and a zone (1080p px) overlap."""
+    return b[0] * k < z[2] and b[2] * k > z[0] and b[1] * k < z[3] and b[3] * k > z[1]
+
+
+def sliver_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[Finding]:
+    """`edge_sliver` (minor), settled frames only: a mark mostly past a frame edge with a scrap of it on screen (the
+    probe's balance.slivers: under 30% of its box in frame, visibly painted). A punch-in that crops a beam or a panel's
+    corner leaves a fragment the eye tries to read (ep02 u062, u084, u108). Opt out with data-qc="bleed" on a mark
+    meant to run off the frame."""
+    out = []
+    for s in ((geo.get("balance") or {}).get("slivers") or [])[:3]:
+        comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+        out.append(Finding("edge_sliver", round(frame / fps, 2),
+                           f'{beat["id"]} ({comp}): {s["name"]} shows {round(100 * s["on"])}% of itself at the frame '
+                           "edge: a fragment, not a crop", "frame the shot so the mark is in or out, not a scrap",
+                           "minor", beat["id"], {"text": s["name"], "frame": frame, "box": s["box"],
+                                                 "send_back_to": OWNER["edge_sliver"]}))
     return out
 
 

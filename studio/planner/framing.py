@@ -88,7 +88,10 @@ SAFE_WIDE: Box = (60.0, 64.0, 1860.0, 880.0)   # a wide shot may use more of the
 # the frame's edge was checked, so ep01 set "Premier" and CAYMAN CO. under the caption (u062, u063), NEW PROGRAM under
 # "by Line Item" (u062) and DEVALUE against the chapter tag (u063, u098, u101)
 CAPTION_TOP = 880.0
-CHROME: tuple[Box, ...] = ((36.0, 26.0, 300.0, 82.0), (1750.0, 1016.0, 1900.0, 1062.0))
+# The zones are the layout model's (diagram_layout BANDS["tag"], BRAND), which MoneyPipe's camera fade also keeps clear.
+# Was: the tag's own words (36..300) and the bug's (1750..1900), so FLIGHTS sat in the tag's corner at x 413..620
+# (ep01 u037, u040, u045, u046) and MOVE MONEY in u053, u056
+CHROME: tuple[Box, ...] = ((0.0, 0.0, 660.0, 82.0), (1640.0, 1016.0, 1920.0, 1080.0))
 ZOOM = (1.0, 2.2)
 MARGIN = 48.0
 

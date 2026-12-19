@@ -217,3 +217,136 @@ def test_the_unit_grid_label_clears_the_caption_pill(tmp_path):
         g = geo["frames"][str(f)]
         assert [x for x in g["texts"] if x["role"] == "caption"], "fixture lost its caption"
         assert not crowd_findings(b, g, f, fps=30), f
+
+
+# ------------------------------------------------------------------ parts off the frame, parts under the chrome
+
+def _part_geo(parts, texts=()):
+    return {"texts": [{"text": "03", "role": "chrome", "box": [50, 43, 78, 60], "opacity": 1}, *texts], "parts": parts}
+
+
+def test_a_part_hanging_off_the_edge_or_under_the_chrome_is_flagged():
+    """ep01 Money Pipe (spine-comp's pipe_parity audit): the UNITED seal 9-32% off the frame mid-drift, FLIGHTS under
+    the chapter tag, CAYMAN CO. under the caption. geometry_qc saw none of it: no check looked at parts or labels
+    against the frame's edge and chrome."""
+    from studio.editorial.geometry_qc import part_findings
+    b = {"id": "u034", "start_frame": 0, "duration_frames": 139, "graphic": {"component": "money_pipe"}}
+    seal = {"part": "seal", "box": [1882, 380, 2112, 609]}
+    got = part_findings(b, _part_geo([seal]), 80, fps=30, settled=False, drift=True)
+    assert [(f.check, f.severity) for f in got] == [("part_cut", "major")]
+    assert part_findings(b, _part_geo([seal]), 30, fps=30, settled=False)[0].severity == "minor"   # a quick move
+    assert not part_findings(b, _part_geo([{"part": "seal", "box": [1500, 380, 1730, 609]}]), 80, fps=30)
+    assert not part_findings(b, _part_geo([{"part": "exit:0", "box": [-66, 197, 0.1, 299]}]), 80, fps=30)  # gone
+    flights = {"text": "FLIGHTS", "role": "graphic", "px": 30, "ink": [413, 48, 620, 80], "box": [413, 40, 620, 84]}
+    got = part_findings(b, _part_geo([], [flights]), 138, fps=30)
+    assert [(f.check, f.data["zone"]) for f in got] == [("under_chrome", "the chapter tag")]
+    cap = {"text": "and it started", "role": "caption", "box": [700, 905, 1200, 950], "opacity": 1}
+    cayman = {"text": "CAYMAN CO.", "role": "graphic", "px": 28, "ink": [785, 907, 1034, 931], "box": [785, 900, 1034, 935]}
+    got = part_findings(b, _part_geo([], [cap, cayman]), 120, fps=30)
+    assert [(f.check, f.data["zone"]) for f in got] == [("under_chrome", "the caption")]
+    # a hero number's 900px glyph is held to the tag's words, not its corner; the join frame is the beat before's
+    hero = {"text": "1¢", "role": "graphic", "px": 926, "ink": [447, 55, 1530, 837], "box": [440, 40, 1540, 840]}
+    assert not part_findings(b, _part_geo([], [hero]), 60, fps=30)
+    assert not part_findings({**b, "start_frame": 10}, _part_geo([seal]), 9, fps=30)
+
+
+def _pipe_exports(tmp_path, code):
+    entry = tmp_path / "entry.ts"
+    mod = ROOT / "renderer" / "src" / "kit" / "stage" / "MoneyPipe"
+    entry.write_text(f"import {{PART_BOX, PIPE_CLEAR, partShown}} from {json.dumps(str(mod))};\n{code}\n")
+    out = tmp_path / "e.cjs"
+    subprocess.run([str(ESBUILD), str(entry), "--bundle", "--platform=node", "--format=cjs", "--log-level=error",
+                    "--loader:.json=json", f"--outfile={out}"], check=True, cwd=ROOT / "renderer")
+    return json.loads(subprocess.run(["node", str(out)], check=True, capture_output=True, text=True).stdout)
+
+
+@needs_node
+def test_the_pipe_fades_a_part_the_camera_carries_off_and_framing_mirrors_its_boxes(tmp_path):
+    from studio.planner import framing as F
+    got = _pipe_exports(tmp_path, "console.log(JSON.stringify({box: PART_BOX, clear: PIPE_CLEAR, s: ["
+                        "partShown(PART_BOX.seal, [831, 388.6, 1.206]),"      # u034 mid-drift: the seal at the edge
+                        "partShown(PART_BOX.seal, [751, 360.4, 1.342]),"      # u034's end: wholly out
+                        "partShown(PART_BOX.seal, [961, 481.1, 1.08]),"       # u049's end: whole
+                        "partShown(PART_BOX.flights, [1234, 377.9, 1.606]),"  # u037's end: under the chapter tag
+                        "partShown(PART_BOX.box, [1020, 411.8, 1.201])]}));")  # u049 mid-drift: under the caption
+    for k, v in got["box"].items():
+        assert tuple(v) == F.PIPE_BOXES[k], k
+    assert tuple(got["clear"]["tag"]) == F.CHROME[0] and tuple(got["clear"]["brand"]) == F.CHROME[1]
+    assert got["clear"]["bottom"] == F.CAPTION_TOP
+    s = got["s"]
+    assert s[0] == 0 and s[1] == 0 and s[2] == 1 and s[3] == 0 and s[4] == 0
+
+
+def test_framing_keeps_the_chapter_tags_corner_clear():
+    """u037: the planner's reservoir cam put FLIGHTS at x 413..620 under the tag's corner (its zone was the tag's words)."""
+    from studio.planner import framing as F
+    props = {"state": "S2", "from_state": "S2", "focus": "reservoir", "accent": "outlet", "reveal": ["outlet"]}
+    cam = F.pipe_cam(props)
+    assert not F.clash(cam, F.visible("S2"))
+    assert F.clash((1234.0, 377.9, 1.606), F.visible("S2")) == ["flights"]
+
+
+PIPE_CUTS = ROOT / "tests" / "fixtures" / "pipe_cuts.plan.json"
+
+
+@pytest.mark.render
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_pipe_drifts_leave_no_part_hanging_or_under_the_chrome(tmp_path):
+    """ep01 u034 (the seal at the edge mid-drift), u040 (CHASE 40% off), u049 (the box rising under the caption on its
+    own word): the kit fades a part the camera carries past an edge, and a drift with a change lands first."""
+    from studio.editorial.geometry_qc import frame_findings, run_geometry
+    from studio.evals.frames import _public
+    plan = json.loads(PIPE_CUTS.read_text())
+    beats = {b["id"]: b for b in plan["beats"]}
+    frames = {238: "u034", 296: "u034", 376: "u040", 455: "u040", 528: "u049", 549: "u049", 614: "u049"}
+    _, geo, _ = run_geometry(PIPE_CUTS, tmp_path, public=_public(tmp_path), frames=sorted(frames))
+    for f, bid in frames.items():
+        g = geo["frames"][str(f)]
+        got = frame_findings(beats[bid], g, f, fps=30, settled=True)
+        assert not [x for x in got if x.check in ("part_cut", "under_chrome")], [x.detail for x in got]
+        if bid == "u049" and f >= 528:
+            assert "box" in {p["part"] for p in g["parts"]}, f    # the subject is on screen on its word
+
+
+def test_a_diagram_that_drops_its_parts_at_the_cut_is_flagged():
+    """ep01 u046 > u047: the same pipe, held, lost its four exits at the cut and built them again (u047's `exits` with
+    from_state == state rebuilds them; `exits: "shown"` opens with them up). A dimmed label is an accent passing on."""
+    from studio.editorial.cut_qc import join_findings
+
+    def t(s, box, o=1):
+        return {"text": s, "role": "graphic", "opacity": o, "box": box, "ink": box}
+    plan = {"fps": 30, "height": 1080, "beats": [
+        {"id": "u046", "start_frame": 0, "duration_frames": 98, "graphic": {"component": "money_pipe"}},
+        {"id": "u047", "start_frame": 98, "duration_frames": 110, "graphic": {"component": "money_pipe"}}]}
+    a = [t("CHASE", [60, 560, 250, 600]), t("MILEAGEPLUS", [600, 700, 1000, 735]), t("UNITED", [1500, 650, 1700, 690]),
+         t("DEVALUE", [330, 135, 490, 160]), t("MOVE MONEY", [550, 135, 790, 160])]
+    side = {"frames": {"97": {"texts": a}, "98": {"texts": a[:3]}}}
+    got = [f for f in join_findings(plan, side) if f.check == "join_drop"]
+    assert len(got) == 1 and got[0].data["dropped"] == ["devalue", "move money"]
+    side["frames"]["98"]["texts"] = a[:3] + [t("DEVALUE", [330, 135, 490, 160], 0.42), t("MOVE MONEY", [550, 135, 790, 160], 0.42)]
+    assert not [f for f in join_findings(plan, side) if f.check == "join_drop"]
+
+
+def test_pipe_exits_shown_open_with_the_exits_up():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pipe_parity", ROOT / "tools" / "pipe_parity.py")
+    P = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(P)
+    built = {e.id for e in P.pipe_events({"state": "S2", "from_state": "S2", "exits": True}, [], 110)}
+    shown = {e.id for e in P.pipe_events({"state": "S2", "from_state": "S2", "exits": "shown"}, [], 110)}
+    assert "exits" in built and "exits" not in shown
+    tsx = (ROOT / "renderer/src/kit/stage/MoneyPipe.tsx").read_text()
+    assert "props.exits === 'shown' ||" in tsx
+
+
+def test_a_scrap_of_a_mark_at_the_frame_edge_is_a_sliver():
+    """ep02 u062 / u034 / u104 punch-ins: a scale beam 75% past the edge leaves a fragment (the probe's
+    balance.slivers; a map's routes and a data-qc="bleed" mark are not listed)."""
+    from studio.editorial.geometry_qc import sliver_findings
+    b = {"id": "u062", "start_frame": 0, "duration_frames": 120, "graphic": {"component": "spine_diagram"}}
+    geo = {"balance": {"slivers": [{"name": "path@scale", "box": [899, -102, 1032, 31], "on": 0.23, "w": 210}]}}
+    got = sliver_findings(b, geo, 100, fps=30)
+    assert [(f.check, f.severity) for f in got] == [("edge_sliver", "minor")] and "23%" in got[0].detail
+    assert not sliver_findings(b, {"balance": {}}, 100, fps=30)
+    src = (ROOT / "renderer" / "geometry_qc.mjs").read_text()
+    assert "!e.closest('[data-map]') && roleOf(e) !== 'bleed'" in src

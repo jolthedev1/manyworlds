@@ -31,6 +31,7 @@ PART_KEY = {"flights": "flightsW", "partner": "partnerW", "outlet": "outletDir",
 ORDER = {"built": 0, "flightsW": 0.05, "partnerW": 0.15, "outletDir": 0.35, "level": 0.5, "contents": 0.15, "exits": 0.1,
          "box": 0, "valve": 0, "divert": 0.25, "ledger": 0.1, "ledgerGone": 0, "ownership": 0.55, "locks": 0.35, "thread": 0,
          "door": 0.45, "dial": 0, "cards": 0.4, "copies": 0, "grey": 0.35, "gauge": 0}
+ORDER_SPAN, MORPH_W, MORPH_LAND, SYNC_LAG = 0.55, 0.45, 0.78, 4   # MoneyPipe.tsx: the morph's constants
 SMALL_KEYS = {"divert", "grey", "level", "flightsW", "partnerW"}  # thickness, fill, greying: nothing moves far
 # the element a state-table key draws (its names: MONEY_PIPE_ELEMENTS aliases)
 KEY_EL = {"flightsW": "flights", "partnerW": "partner", "outletDir": "outlet", "level": "reservoir", "contents": "box",
@@ -57,12 +58,13 @@ def shape_of(s: str, exits_early: bool = False) -> dict:
 
 def pipe_events(props: dict, sync: list[dict], dur: int, arr: int = 0, fps: int = FPS) -> list[ShotEvent]:
     """A money_pipe shot's changes, timed as MoneyPipe.tsx times them: every key of the state table that differs
-    between from_state and state (hide held back, reveal played first), one morph of mDur from the land, key k at
-    ORDER[k] * 0.55 of it for 0.45 of it (easeIO: read as landed at 0.78); lights on their reveal syncs; the camera
-    with the morph (or across the shot when from_focus names one)."""
+    between from_state and state (hide held back, reveal played first), one morph of mDur placed so its first key
+    reads as landed (MORPH_LAND of its MORPH_W window) SYNC_LAG after the land word, key k at ORDER[k] * ORDER_SPAN of
+    it (no offsets when the word is on the cut; a part with its own targeted land lands on it); lights on their reveal
+    syncs; the camera with the morph (or from the cut to the change when from_focus names one)."""
     state = props.get("state") if props.get("state") in STATES else "S1"
     build = not props.get("from_state")
-    exits_from = bool(props.get("exits")) and props.get("from_state") != props.get("state")
+    exits_from = props.get("exits") == "shown" or (bool(props.get("exits")) and props.get("from_state") != props.get("state"))
     to = shape_of(state, bool(props.get("exits")))
     fr = {**{k: 0 for k in to}, "outletDir": to["outletDir"]} if build else shape_of(props["from_state"], exits_from)
     for part in props.get("hide") or []:
@@ -76,22 +78,34 @@ def pipe_events(props: dict, sync: list[dict], dur: int, arr: int = 0, fps: int 
             fr[k] = 1 if k in ("outletDir", "flightsW", "partnerW") else 0.42 if k == "level" else 0
             rev.add(k)
     land_at = next((int(s["frame"]) for s in sync if s.get("event") == "land" and s.get("target") in (None, "")), None)
-    m0 = (4 - arr - 24 if arr > 0 and 4 < arr + 24 else 4) if build else land_at if land_at is not None else max(round(0.45 * fps), arr + 6)
     mdur = round((2.4 if build else 1.3) * fps)
+    changed = [k for k in to if fr[k] != to[k]]
+    off = {k: 0 if k in rev else ORDER[k] * ORDER_SPAN for k in to}
+    first_off = min((off[k] for k in changed), default=0)
+    # the change finishes on its word (MoneyPipe.tsx: the first key reads as landed SYNC_LAG after the land word; a
+    # word too near the cut clamps the start at 0 and plays every key at once)
+    lead = round(mdur * (first_off + MORPH_W * MORPH_LAND))
+    on_cut = not build and land_at is not None and land_at + SYNC_LAG < lead
+    m0 = (4 - arr - 24 if arr > 0 and 4 < arr + 24 else 4) if build else max(0, land_at + SYNC_LAG - lead) \
+        if land_at is not None else max(round(0.45 * fps), arr + 6)
+    own = {}
+    if not build:  # a part landed on its own word (`land` targeted at the part's name) lands on it
+        for s in sync:
+            k = PART_KEY.get(str(s.get("target") or ""))
+            if s.get("event") == "land" and k in changed and k not in own:
+                own[k] = max(0, int(s["frame"]) + SYNC_LAG - round(mdur * MORPH_W * MORPH_LAND))
     out = []
     for k in to:
         if fr[k] == to[k]:
             continue
-        o = 0 if k in rev else ORDER[k] * 0.55
-        s0 = m0 + round(mdur * o)
+        s0 = own.get(k, m0 + (0 if on_cut else round(mdur * off[k])))
         what = "enter" if fr[k] == 0 and to[k] == 1 else "exit" if fr[k] == 1 and to[k] == 0 else "move"
         if k == "ledgerGone":
             what = "exit" if to[k] else "enter"  # the ledger slides off the frame
         if k in SMALL_KEYS:
             what = "grey"  # a small change (thickness, fill, greying): pacing only
-        out.append(ShotEvent(KEY_EL.get(k, k), "pipe", what, s0, s0 + round(mdur * 0.45 * 0.78),
-                             s0 + round(mdur * 0.45), land_at, 0.0, k == min((x for x in to if fr[x] != to[x]),
-                                                                            key=lambda x: 0 if x in rev else ORDER[x])))
+        out.append(ShotEvent(KEY_EL.get(k, k), "pipe", what, s0, s0 + round(mdur * MORPH_W * MORPH_LAND),
+                             s0 + round(mdur * MORPH_W), land_at, 0.0, k == min(changed, key=lambda x: off[x])))
     merged: dict[str, ShotEvent] = {}  # one event per element: it lands when its first key does
     for e in out:
         m = merged.get(e.id)
@@ -114,7 +128,9 @@ def pipe_events(props: dict, sync: list[dict], dur: int, arr: int = 0, fps: int 
     travel = ((f1[0] - f0[0]) ** 2 + (f1[1] - f0[1]) ** 2) ** 0.5 * max(f0[2], f1[2]) + 960 * abs(f1[2] / f0[2] - 1)
     if travel >= L.CAM_MIN_PX:
         if props.get("from_focus"):
-            out.append(ShotEvent("camera", "camera", "drift", 0, round(0.78 * (dur - 1)), dur - 1, None, travel))
+            # across the scene; with a change on a word, arrived when the change starts (MoneyPipe.tsx camEnd)
+            end = min(dur - 1, max(round(0.8 * fps), m0)) if not build and changed and land_at is not None else dur - 1
+            out.append(ShotEvent("camera", "camera", "drift", 0, round(0.78 * end), end, None, travel))
         else:
             out.append(ShotEvent("camera", "camera", "camera", m0, m0 + round(0.78 * mdur), m0 + mdur, land_at, travel))
     return out
