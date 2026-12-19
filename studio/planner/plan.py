@@ -239,6 +239,9 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
             P.look = WorldPressure(R)
         final = P.run()
         shots = _shots_of(P, final, units, (ec, span))
+        from .typecards import assign_treatments
+        assign_treatments(shots, units)      # each type card's house treatment, by its line's role
+        follow_spine(inp, shots)
         _media_files(inp, shots)
         sp = _shotplan(inp, units, shots, final, R)
         found, stats = lint_shotplan(sp, inp, R, public_dir=public_dir)
@@ -278,6 +281,21 @@ def plan_shots(inp: Inputs, *, rules: dict | None = None, beam: int = 16, repair
     if repairs:
         sp.stats["repairs"] = repairs.summary()
     return sp, {"rounds": rounds, "relaxed": list(final.relaxed), "spend": spend, "findings": found, "stats": stats}
+
+
+def follow_spine(inp: Inputs, shots) -> int:
+    """A spotlight right after a cut-in on the same spine state continues that camera (moves.spine_follow sets its
+    from_focus to the cut-in): the renderer pans on from A's camera instead of cutting back to the rest and pushing
+    in again (salad u063 > u064). Returns how many shots it set."""
+    from .moves import spine_follow
+    n = 0
+    for a, b in zip(shots, shots[1:]):
+        if a.component == b.component == "spine_diagram" and abs(a.end - b.start) < 0.05:
+            nb = spine_follow(inp.diagram, a.props, b.props)
+            if nb is not b.props:
+                b.props = nb
+                n += 1
+    return n
 
 
 def _count(found) -> dict:

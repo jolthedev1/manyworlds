@@ -271,7 +271,7 @@ def card_words(plan: dict, words: list | None = None) -> list[Finding]:
 # the same picture. salad_back current code: the '8,043' ledger insert three times (u011, u041, u085), the same FRI
 # weekday strip three times (u046, u069, u148), the same five-file case file four times (u018, u035, u070, u146).
 DRESS_PROPS = {"kicker", "pill", "eyebrow", "chapter", "label", "line", "lines", "tag", "sub", "source", "tone",
-               "count", "active", "index", "highlight"}
+               "count", "active", "index", "highlight", "treatment"}
 REPEAT_COMPONENTS = {"macro_insert", "calendar", "case_file", "scale_chart", "timeline", "comparison", "route_map"}
 REPEAT_MIN = 3
 

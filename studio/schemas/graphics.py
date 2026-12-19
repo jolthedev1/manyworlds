@@ -507,12 +507,19 @@ class HeroNumberProps(_Props):
     tone: Literal["accent", "ink"] = "accent"
     ghost: str | None = Field(None, max_length=20)
     source: str | None = None
+    treatment: Literal["slab", "typed", "turn", "stamp"] | None = Field(
+        None, description="a word card's house treatment (TypeCard.tsx; studio/planner/typecards.py picks it by the "
+        "line's role): slab = display caps on the ground, typed = the words typed on the story's paper, turn = a "
+        "question in large serif italic, stamp = a short consequence stamped on a dimmed sheet")
+    line: str | None = Field(None, max_length=90, description="typed / turn: the words in the narration's own case")
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
     @model_validator(mode="after")
     def _one_thing(self) -> "HeroNumberProps":
         if (self.value is None) == (self.text is None):
             raise ValueError("hero_number shows ONE thing: give value or text, not both")
+        if (self.treatment or self.line) and self.text is None:
+            raise ValueError("hero_number treatment / line: a word card's only (give text)")
         if self.bar is not None:
             v = self.bar.get("value")
             if not isinstance(v, (int, float)) or not 0 <= v <= 1 or set(self.bar) - {"value", "label"}:

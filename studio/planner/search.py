@@ -26,7 +26,7 @@ from dataclasses import dataclass, field, replace
 from ..editorial.variety import TEXT_KEYS, _windows
 from .model import Inputs, Unit
 from .moves import (STAGE_WORLDABLE, Cand, DiagramState, Matcher, diagram_candidates, holds_ok, spine_cams_jump,
-                    stands_in, unit_candidates)
+                    spine_follow, stands_in, unit_candidates)
 from ..editorial.plan_lint import TYPE_RUN_N, TYPE_RUN_S
 from .repair import FILM_WIDE_PICTURE_CHECKS
 
@@ -233,8 +233,12 @@ class Planner:
         if c.asset and c.asset in st.used:
             bad.append("reuse")
         if c.component == "spine_diagram" and st.picks and st.picks[-1].cand.component == "spine_diagram" and \
-                st.picks[-1].unit == u.idx - 1 and spine_cams_jump(self.inp.diagram, st.picks[-1].cand.props, c.props):
-            bad.append("jump")   # the same drawing a little closer across a cut reads as a glitch (cut_qc join_jump)
+                st.picks[-1].unit == u.idx - 1 and spine_cams_jump(
+                    self.inp.diagram, st.picks[-1].cand.props,
+                    spine_follow(self.inp.diagram, st.picks[-1].cand.props, c.props)):
+            # the same drawing a little closer across a cut reads as a glitch (cut_qc join_jump); a spotlight after a
+            # cut-in continues its camera (spine_follow, set on the plan by plan.follow_spine) and is no jump
+            bad.append("jump")
         if getattr(c, "reprise", ""):
             # a picture's deliberate reprise (moves.REPRISE_GAP_S): only after the picture was shown, at least two
             # minutes before, on a line naming what that first line named; never relaxed (not in RELAX_ORDER)

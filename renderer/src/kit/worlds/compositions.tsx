@@ -16,6 +16,7 @@ import {mix} from '../stage/tokens';
 import {fitSize, measure} from '../stage/parts';
 import {bindPhrase, breakPhrase} from '../stage/linebreak';
 import {heroSubStands, pillQualifies, qualifierSize} from '../stage/HeroNumber';
+import {TypeCard} from '../stage/TypeCard';
 import {useCaptionEcho} from '../../beats/captionTrack';
 import {stripOuterQuotes} from '../stage/DocQuote';
 import {hash01, seedOf} from '../stage/Stage';
@@ -247,7 +248,11 @@ export const spotTypeLayout = (fit: number, n: number, pill: boolean, foot: numb
   return {size, top, end: top + h};
 };
 
-export const SpotType: React.FC<CP> = ({props, spec}) => {
+export const SpotType: React.FC<CP> = (cp) =>
+  // a type card's other house treatments (typed, turn, stamp: TypeCard.tsx) are set on the Spotlight's field too
+  cp.props?.treatment && cp.props.treatment !== 'slab' ? <TypeCard props={cp.props} duration={cp.duration} /> : <SpotSlab {...cp} />;
+
+const SpotSlab: React.FC<CP> = ({props, spec}) => {
   const {u, bottom} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();

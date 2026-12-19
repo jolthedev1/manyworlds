@@ -10,6 +10,7 @@ import {useCaptionEcho} from '../../beats/captionTrack';
 import {StageBackdrop, StageTone, seedOf} from './Stage';
 import {slot, useCarryArrival, useMicro, arrive, useArrival} from '../../motion/context';
 import {Sheen} from '../../motion/micro';
+import {TypeCard} from './TypeCard';
 
 export type HeroNumberProps = {
   value?: number;
@@ -26,6 +27,10 @@ export type HeroNumberProps = {
   tone?: StageTone;
   ghost?: string;
   source?: string;
+  /** a word card's house treatment (TypeCard.tsx): slab (this card), typed, turn or stamp */
+  treatment?: 'slab' | 'typed' | 'turn' | 'stamp';
+  /** typed / turn: the words in the narration's own case */
+  line?: string;
 };
 
 /** Share of the frame width the figure fills (the rule is 45-60%). maxFigure caps a long figure; a short one
@@ -114,7 +119,9 @@ export const balanceLines = (text: string, family: string): string[] => {
  */
 export const HeroNumber: React.FC<{props: HeroNumberProps; duration: number}> = ({props, duration}) => (
   <StageTheme force>
-    <HeroInner props={props} duration={duration} />
+    {props.text && props.treatment && props.treatment !== 'slab' && (props.value === undefined || props.value === null)
+      ? <TypeCard props={props} duration={duration} />
+      : <HeroInner props={props} duration={duration} />}
   </StageTheme>
 );
 

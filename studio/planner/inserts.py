@@ -540,6 +540,7 @@ _IRREALIS = {"before", "if", "unless", "whether"}
 # verbs that take a wh-clause as their object: "saw where this was going and raised the price" is no clause of its
 # own after "where" (ep02 u049)
 _WH = {"where", "what", "how", "why", "whether", "if", "who"}
+_WH_EVER = {"whatever", "whoever", "whichever", "wherever", "whenever", "however", "whatsoever"}
 _WH_VERBS = {"saw", "see", "sees", "seen", "know", "knew", "knows", "known", "ask", "asked", "asks", "wonder",
              "wondered", "understood", "understand", "learned", "learnt", "realised", "realized", "decide", "decided",
              "showed", "show", "told", "tell", "explain", "explained", "found", "find", "figure", "figured", "matter"}
@@ -666,6 +667,8 @@ def card_phrases(text: str, limit: int = 28, context: str = "", open_np: bool = 
                     continue    # "IT THE EXPENSIVE WAY", "I'VE SEEN DOESN'T SAY" (ep02): a pronoun the cut orphaned
                 if i >= 2 and norm(ws[i - 1]) in _WH and norm(ws[i - 2]) in _WH_VERBS:
                     continue    # "saw where | this was going": the clause is the verb's object, not a statement
+                if i > 0 and norm(ws[i - 1]) in _WH_EVER:
+                    continue    # "whatever | the way out allows" (ep02 u115): the clause is the wh-word's, not a statement
                 sub = ws[i:]
                 if any(w[-1:] in ":;" for w in sub[:-1]) or _double_object(sub):
                     continue    # across a colon ('THIS: ADVERSE SELECTION'), or two objects with their verb cut off
