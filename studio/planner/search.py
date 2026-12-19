@@ -126,11 +126,12 @@ class Planner:
         texture = {f"photo:{a.id}" for a in inp.assets if (a.meta or {}).get("suggested_use") == "texture"}
         # a texture subject (cotton fields, a bank hall) is one idea to a viewer however many stills sourcing found:
         # it is shown as often as the narration keeps naming it (1 + paragraphs naming it // 2), never twice close
+        from studio.sourcing.texture import subject_uses
         self.tx_subject: dict[str, tuple[str, int]] = {}
         for a in inp.assets:
             m = a.meta or {}
             if m.get("suggested_use") == "texture" and m.get("need"):
-                self.tx_subject[f"photo:{a.id}"] = (m["need"], 1 + len(m.get("texture_beats") or []) // 2)
+                self.tx_subject[f"photo:{a.id}"] = (m["need"], subject_uses(len(m.get("texture_beats") or [])))
 
         def scarce(c: Cand) -> bool:
             return bool(c.asset) and (c.component == "illustration_plate" or c.asset in texture)

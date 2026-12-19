@@ -230,3 +230,15 @@ def test_texture_refuses_pictures_about_someone_and_subjects_only_a_description_
     library = _c("Bird's-eye view of the Public Library", date="1959", provider="loc", tags=["buildings"],
                  desc="Bryant Park, with the Bank of Manhattan tower behind")
     assert rl.reject_reason(library, bank) == "does not name the subject (texture)"
+
+
+def test_sourcing_asks_for_as_many_stills_of_a_subject_as_the_planner_may_show():
+    """The planner caps a subject at subject_uses(paragraphs naming it); sourcing asks for that many (up to 6), so a
+    subject named once fetches one still and one the narration keeps returning to fetches several."""
+    from studio.sourcing.texture import subject_uses
+    sents = [{"id": f"P{k:02}.s1", "beat": f"P{k:02}", "vo": "The banks lend on the receipts."} for k in range(1, 12)]
+    sents.append({"id": "P12.s1", "beat": "P12", "vo": "Allied bought soybean oil futures."})
+    needs = {n.id: n for n in texture_needs({"sentences": sents}, (1963, 1963))}
+    assert needs["TX-BANK"].max_items == min(6, subject_uses(11)) == 6
+    assert needs["TX-SOYBEANS"].max_items == subject_uses(1) == 1
+    assert [subject_uses(n) for n in (0, 1, 2, 3, 4)] == [1, 1, 2, 2, 3]

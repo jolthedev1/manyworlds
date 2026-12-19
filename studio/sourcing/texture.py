@@ -193,8 +193,15 @@ def subject_hits(directed: dict | None) -> list[tuple[Subject, list[str], int]]:
     return out
 
 
+def subject_uses(paragraphs: int) -> int:
+    """How many times a film may show one texture subject: as often as the narration keeps naming it. The shot
+    planner caps a subject at this (studio/planner/search.py) and sourcing asks for this many stills, up to a need's
+    max_items, so neither fetches pictures the other cannot use nor caps below what was fetched."""
+    return 1 + max(0, paragraphs) // 2
+
+
 def texture_needs(directed: dict | None, era: tuple[int, int] | None, *, arch: dict | None = None,
-                  max_needs: int = 10, min_sentences: int = 1, max_items: int = 3) -> list[Need]:
+                  max_needs: int = 10, min_sentences: int = 1, max_items: int = 6) -> list[Need]:
     """Texture needs for a story (see the module docstring): its qualified places first, then the subjects its
     narration names, most-named first."""
     needs: list[Need] = []
@@ -211,14 +218,16 @@ def texture_needs(directed: dict | None, era: tuple[int, int] | None, *, arch: d
         beats = list(dict.fromkeys(_paragraph(s) for s in sents if re.search(rf"\b{re.escape(short)}\b", str(s.get("vo", "")))))
         needs.append(Need(id=f"TX-{_slug(short)}", brief=f"{full}" + (f", {era[0]}-{era[1]}" if era else ""),
                           use="texture", beats=beats, entities=[full], era=era, era_slack=PLACE_SLACK,
-                          max_items=2, optional=True, label=full, loc_queries=[full.replace(",", "")], region=region))
+                          max_items=min(4, subject_uses(len(beats))), optional=True, label=full,
+                          loc_queries=[full.replace(",", "")], region=region))
     for sub, paras, n in subject_hits(directed):
         if n < min_sentences:
             continue
         e = None if sub.timeless else era
         needs.append(Need(id=f"TX-{_slug(sub.id)}", brief=f"{sub.label}" + (f", {e[0]}-{e[1]} (period texture)" if e else ""),
                           use="texture", beats=paras, entities=[], era=e, era_slack=TEXTURE_SLACK,
-                          categories=list(sub.categories), loc_queries=list(sub.loc), max_items=max_items,
+                          categories=list(sub.categories), loc_queries=list(sub.loc),
+                          max_items=min(max_items, subject_uses(len(paras))),
                           optional=True, label=sub.label, terms=list(sub.terms), region=region if sub.local else ""))
     return needs[:max_needs]
 
