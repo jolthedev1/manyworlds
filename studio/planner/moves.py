@@ -404,7 +404,7 @@ def fig_label_ok(u: Unit, f: Figure, n: int = 4) -> str:
     when they read as a label, else the line's subject phrase, else '' ("on oil valued at" and "One part" are not
     labels)."""
     from .labels import gated_label
-    lab = u.intent.labels.get(f.key())
+    lab = gated_label(u.intent.labels.get(f.key()) or "")     # a model's label passes the same gate
     return lab if lab else gated_label(fig_label(u, f, n), u.text, f.spoken)
 
 
@@ -563,9 +563,86 @@ def cited_highlight(quote: str, stems: set[str], limit: int = 70) -> str:
     return best
 
 
+_MONEY_GLUED = re.compile(r"(\$[\d.,]*\d)(million|billion|thousand|trillion)\b", re.I)
+_OPENQ, _CLOSEQ = "\u201c\"\u00ab", "\u201d\"\u00bb"
+
+
+def clean_quote(s: str) -> str:
+    """A passage's words as the card sets them: the doc card draws its own quote mark, so the text's outer marks go
+    (salad_back u006: '\u201c\u201cBoth Ira Haupt'), a stray closing mark with none opened goes, and a figure the
+    source glued to its scale gets its space ('$82million' -> '$82 million')."""
+    s = _MONEY_GLUED.sub(r"\1 \2", (s or "").strip())
+    while s[:1] in _OPENQ:
+        s = s[1:].lstrip()
+    opens = sum(s.count(c) for c in "\u201c\u00ab")
+    closes = sum(s.count(c) for c in "\u201d\u00bb")
+    while s[-1:] in _CLOSEQ and (closes > opens or s[-1:] == '"' and s.count('"') % 2):
+        s = s[:-1].rstrip()
+        closes -= 1
+    return s
+
+
+_VIEW_LEAD = re.compile(r"^(?:(?:street |aerial |general |exterior |interior )?views? (?:of|showing)|exterior of|"
+                        r"interior of|photograph of|photo of|picture of|image of|(?:the )?floor of)\s+(?:the\s+)?", re.I)
+
+
+def picture_title(meta: dict, limit: int = 32) -> str:
+    """The print's caption: the picture's own title when it names something (the whole title when it fits, 'Oil
+    Tanks, Gladstone'; else its first clause, its 'View of' lead dropped: 'The Bank of New York'), else what it
+    shows when that names something ('Bayonne, New Jersey'), else no caption. Never a generic class word ('A bank',
+    'Newspapers', 'An office': salad_back), which tells the viewer nothing the picture does not."""
+    t = re.sub(r"\[(?:exterior|interior)\]\.?", "", meta.get("title") or "", flags=re.I)
+    t = re.sub(r"\s+", " ", t.replace("[", "").replace("]", "")).strip(" .")
+    whole = _VIEW_LEAD.sub("", t).strip(" .")
+    first = _VIEW_LEAD.sub("", re.split(r"[,;(:]|\.\s|\s[-\u2013\u2014]\s", t)[0].strip(" .")).strip()
+
+    def named(x: str) -> bool:
+        ws = x.split()
+        return len(ws) >= 2 and len(x) >= 5 and any(w[:1].isupper() for w in ws[1:]) and \
+            not re.search(r"\d{4,}u\b|\.(?:jpg|png|tif)\b|\b[A-Z]\.[A-Z]$", x)
+
+    first = re.sub(r"\b(Co|Inc|Corp|Ltd|Bros)$", r"\1.", first)
+    for x in (whole, first, (meta.get("shows") or "").strip()):
+        if x and len(x) <= limit and named(x):
+            return x[0].upper() + x[1:]
+    return ""
+
+
+def tertiary_evidence(ev: Evidence) -> bool:
+    """A passage from an encyclopedia or a later summary ('Wikipedia summary', salad_back u053/u134/u136): it may
+    inform the narration but is never shown as the document (studio/planner/casefile.py, the same rule)."""
+    from .casefile import _TERTIARY
+    return bool(_TERTIARY.search(f"{ev.label} {ev.credit}"))
+
+
+def mark_cuts(text: str, highlight: str = "") -> str:
+    """An ellipsis where the passage is cut mid-sentence: a head that starts lower-case, a tail that stops without
+    its sentence's end ('…the indictment by a Federal grand jury…')."""
+    t = text.strip()
+    if t and t[0].islower() and not t.startswith("\u2026"):
+        t = "\u2026" + t
+    # DocQuote sets the highlight as its own text run, so the words after it are a run of their own; a run of six
+    # words or fewer ending in an ellipsis reads to geometry_qc as a label cut off ("was 3.69 cents\u2026",
+    # text_truncated, golden e2e). Such a short tail keeps no ellipsis (geometry_qc._cut_label should exempt
+    # doc_quote runs; reported)
+    hl = clean_quote(highlight).rstrip(" ,;:") if highlight else ""
+    k = t.rfind(hl) if hl else -1
+    short_tail = k >= 0 and len(t[k + len(hl):].split()) <= 6
+    if t and not short_tail and not t.endswith("\u2026") and not re.search(r"[.!?][\u201d\"')\]]*$", t):
+        t = t.rstrip(" ,;:\u2014-") + "\u2026"
+    return t
+
+
 def doc_text(ev: Evidence, highlight: str, limit: int = 220) -> str:
-    """The passage, cut to the doc_quote's 2-4 lines around the highlight."""
-    q = ev.quote
+    """The passage, cut to the doc_quote's 2-4 lines around the highlight, its outer quote marks off and every cut
+    marked with an ellipsis (clean_quote, mark_cuts); '' when the passage holds an OCR misread
+    (studio.editorial.ocr.garbles: salad u009 'how le would'), which is never set as the document's words."""
+    from studio.editorial.ocr import garbles
+    text = mark_cuts(clean_quote(_doc_window(ev.quote, highlight, limit)), highlight)
+    return "" if garbles(text) else text
+
+
+def _doc_window(q: str, highlight: str, limit: int) -> str:
     if len(q) <= limit:
         return q
     k = q.find(highlight) if highlight else 0
@@ -621,16 +698,17 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     q = it.quote
     if q is not None:
         ev = ev_of[q.evidence]
-        if q.highlight and q.highlight in ev.quote:
+        # an encyclopedia's summary is not a document: never set as a quoted page (the case file's rule)
+        if q.highlight and q.highlight in ev.quote and not tertiary_evidence(ev):
             # a line that reads or closely paraphrases a filing the evidence holds: the document is the shot
             rel = 0.95 if q.verbatim else (0.86 if q.sim >= 0.6 else 0.62 if q.sim >= 0.5 else 0.42)
             why = (f"reads {ev.label} verbatim (sim {q.sim:.2f}): the highlighter sweeps the spoken words" if q.verbatim
                    else f"paraphrases {ev.label} (sim {q.sim:.2f}): highlight on \"{_clip(q.highlight, 30)}\"")
-            text = doc_text(ev, q.highlight)
-            if q.highlight in text:
-                props = {"text": text, "highlight": q.highlight, "source": screen_credit(ev.credit), "doc_label": ev.label}
+            text, hl = doc_text(ev, q.highlight), clean_quote(q.highlight)
+            if hl and hl in text:
+                props = {"text": text, "highlight": hl, "source": screen_credit(ev.credit), "doc_label": ev.label}
                 c = Cand("", "", "graphic", "doc_quote", props, f"ev:{ev.id}", [("highlight", None, q.t0)], rel, why,
-                         texts=[text], highlight=q.highlight,
+                         texts=[text], highlight=hl,
                          media={"type": "thumb", "evidence": ev.id} if (ev.capture or ev.page) else {},
                          captions_off=(q.t0, q.t1) if q.verbatim else None)
                 out.append(c)
@@ -640,7 +718,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     if q is None or not q.verbatim:
         said_w = [(norm(w), t0) for w, t0, _ in inp.words[u.i0:u.i1]]
         for ev in inp.evidence:
-            if q is not None and q.evidence == ev.id:
+            if (q is not None and q.evidence == ev.id) or tertiary_evidence(ev):
                 continue
             captured = bool(ev.capture or ev.page)
             # the line's own citation (a directed script ties each sentence to its facts): the source passage of the
@@ -658,8 +736,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                     (x.strip() for x in re.split(r"[,;:…]", ev.quote) if len(x.strip()) > 12), _clip(ev.quote, 70)))
             if not hl or hl not in ev.quote:
                 continue
-            text = doc_text(ev, hl)
-            if hl not in text or (not captured and spoils_figure(inp, u, text)):
+            text, hl = doc_text(ev, hl), clean_quote(hl)
+            if not hl or hl not in text or (not captured and spoils_figure(inp, u, text)):
                 continue
             rel = (0.52 if captured else 0.34) + 0.6 * min(0.5, share)
             props = {"text": text, "highlight": hl, "source": screen_credit(ev.credit), "doc_label": ev.label}
@@ -671,10 +749,10 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                             texts=[text], highlight=hl, media={"type": "thumb", "evidence": ev.id} if captured else {}))
     # a page scan: the whole page of a document the line quotes or names, the camera pushing to the passage
     page_ev = None
-    if q is not None and ev_of[q.evidence].page:
+    if q is not None and ev_of[q.evidence].page and not tertiary_evidence(ev_of[q.evidence]):
         page_ev, rel, why = ev_of[q.evidence], (0.8 if q.verbatim else 0.6), "the page the line quotes"
     elif DOC_WORDS.search(u.text):
-        named = [e for e in inp.evidence if e.page]
+        named = [e for e in inp.evidence if e.page and not tertiary_evidence(e)]
         ahead = [e for e in named if e.paras and min(e.paras) >= u.para]
         cand_ev = sorted(ahead, key=lambda e: min(e.paras))[:1] or named[-1:]
         if cand_ev:
@@ -706,8 +784,11 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             words = [w for w, _, _ in inp.words[u.i0:u.i1]]
             t = next((a for w, a, _ in inp.words[u.i0:u.i1] if norm(w) == head.split()[0]), u.t0)
             del k, words
-            props = {"text": doc_text(ev, new_hl), "highlight": new_hl, "source": screen_credit(ev.credit),
+            text, new_hl = doc_text(ev, new_hl), clean_quote(new_hl)
+            props = {"text": text, "highlight": new_hl, "source": screen_credit(ev.credit),
                      "doc_label": ev.label}
+            if tertiary_evidence(ev) or new_hl not in props["text"]:
+                continue
             out.append(Cand("", "", "graphic", "doc_quote", props, f"callback:{ev.id}", [("highlight", None, t)], 0.8,
                             f"calls back to {ev.label}, read {u.t0 - t_read:.0f}s ago; a new highlight this time",
                             texts=[props["text"]], highlight=new_hl, callback=True))
@@ -723,7 +804,9 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if lead <= 1.2 or late:
             biggest = chapter_max.get((u.chapter, f.unit), 0) <= f.magnitude + 1e-9
             tone = "accent" if biggest and f.unit in ("$",) else "ink"
-            label = (fact_figure_label(inp, units, u, f, 4) or fig_label_ok(u, f)) if late else fig_label_ok(u, f)
+            from .labels import gated_label
+            label = (gated_label(fact_figure_label(inp, units, u, f, 4)) or fig_label_ok(u, f)) if late else \
+                fig_label_ok(u, f)
             # the source line names the fact that writes this amount when one does (u145's $20M is F47's, the
             # court's, not F39's, the first fact the line cites), else the line's first fact
             from .intent import fact_amounts
@@ -736,7 +819,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                      # figure it reads as a second figure ("Eight Million, Thirty-Seven..." over "$4", salad_back)
                      "pill": _clip(u.intent.labels.get("pill:" + f.key()) or "", 30)}
             # the card's source line: the document behind this unit's fact, as the evidence stage names it
-            ev_src = next((e for e in inp.evidence if fact and fact.id in e.facts), None)
+            ev_src = next((e for e in inp.evidence if fact and fact.id in e.facts and not tertiary_evidence(e)), None)
             if ev_src is not None:
                 props["source"] = _clip(ev_src.label, 60)
             props = {k: v for k, v in props.items() if v not in (None, "")}
@@ -881,7 +964,10 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                 if norm(w) in ("it", "that", "which", "who", "and", "but", "his", "her", "its", "their") or "'" in w:
                     break
                 follow.append(w)
-            label = _clip(" ".join([noun.group(1)] + follow), 40).strip()
+            from .labels import gated_label as _gate
+            raw = " ".join([noun.group(1)] + follow)
+            # clipped first, then gated: the clip may stop on "left" ("financial institutions left [with bad loans]")
+            label = (_gate(_clip(raw, 40).strip()) or noun.group(1)).strip()
             props = {"value": f.value, "decimals": 0, "count": "roll", "tone": "ink", "sub": label,
                      "pill": _clip(u.chapter_title, 30)}
             out.append(Cand("", "", "graphic", "hero_number", props, None, [("land", None, f.t0)], 0.52,
@@ -1013,13 +1099,13 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             rel += _beat_fit(units, u, a.meta.get("texture_beats"))
         why = (f"licensed photo of what the line names ({', '.join(hit)})" if hit and sem >= 0 else
                "licensed photo that matches the line" if sem >= 0.4 else "licensed photo (B-roll)") + tail
-        title = _clip(re.split(r"[,(]| - ", a.meta.get("shows") or a.meta.get("title") or a.id)[0], 30)
-        props = {"src": a.id, "style": "print", "side": "right", "title": title,
+        title = picture_title(a.meta or {})
+        props = {"src": a.id, "style": "print", "side": "right", **({"title": title} if title else {}),
                  "treatment": "bw" if a.archive else "color"}
         if a.year:
             props["pill"] = str(a.year)
         out.append(Cand("", "", "graphic", "photo_prop", props, f"photo:{a.id}", [], rel, why, provenance="real",
-                        credit=a.credit, media={"type": "photo", "asset": a.id}, texts=[title], literal_wrong=LITERAL_WRONG in tail))
+                        credit=a.credit, media={"type": "photo", "asset": a.id}, texts=[title] if title else [], literal_wrong=LITERAL_WRONG in tail))
         past = any(_date_key(x.date)[0] < 1990 for x in it.dates) or bool(PAST_WORDS.search(u.text))
         if a.archive and (base >= 0.1 or past or sem >= 0.4):
             out.append(Cand("", "", "image", None, {}, f"photo:{a.id}", [], rel + 0.06,
@@ -1061,7 +1147,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                             provenance="generated", credit=a.credit, media={"type": "plate", "asset": a.id},
                             metaphor=meta))
     # --- the Map Room and macro inserts (studio/planner/inserts.py): what a line with no picture can still SHOW
-    from .inserts import Places, card_text, macro_candidates, place_candidates, quote_candidates
+    from .inserts import Places, macro_candidates, place_candidates, quote_candidates
     P = inp.__dict__.get("_places")
     if P is None or P[0] is not units:
         P = (units, Places(inp, units))
@@ -1074,30 +1160,19 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         txt = _clip(u.intent.labels["card"], 28)
         out.append(Cand("", "", "graphic", "hero_number", {"text": txt, "tone": "ink", "pill": _clip(u.chapter_title, 30)},
                         None, [], 0.5, "asks the film's question: one text card for the act", texts=[txt]))
-    # the last resort, always eligible: the line's own words as a type card (one per act; a relaxation past that)
-    def _card(sentence: str) -> str:
-        txt = ""
-        for w in sentence.split():
-            if len((txt + " " + w).strip()) > 28:
-                break
-            txt = (txt + " " + w).strip()
-        tw = txt.split()
-        while tw and (norm(tw[-1]) in STOP or norm(tw[-1]) in VAGUE or norm(tw[-1]) in ("had", "would", "could", "was")):
-            tw.pop()
-        return " ".join(tw) if len(tw) >= 3 else ""
-    sentences = [x.strip() for x in re.split(r"[.;:!?]", u.display or u.text) if x.strip()]
-    txt = card_text(u.display or u.text) or next((c for c in map(_card, sentences) if c), "")
-    if not txt and sentences:   # nothing trims cleanly: the first words as said, so the last resort always exists
-        txt = " ".join(sentences[0].split()[:4])[:28].rstrip(",")
+    # the last resort: the line's own words as a type card (one per act; a relaxation past that), only a phrase that
+    # stands on its own (inserts.card_phrases: a sentence, a clause, or the noun phrase that closes one). A line with
+    # none gets no type card: a fragment ("SAID FORGED RECEIPTS SHOWED") is worse than another kind of shot
+    from .inserts import card_phrases
+    phrases = card_phrases(u.display or u.text)
+    txt = phrases[0] if phrases else ""
     if u.intent.labels.get("type"):   # the model's pick of the line's own words that stand alone (llm.type_card_ok)
         txt = u.intent.labels["type"]
     if u.intent.labels.get("card"):
         txt = u.intent.labels["card"]
-    # a second wording from the line's other clauses: when the first repeats a card already shown (the narration
-    # echoes its own phrases: "as good as cash" at 2:37 and 7:53, salad_back), the search takes this one instead of
-    # relaxing text_repeat and showing the same card twice
-    alts = [c for c in map(_card, [x.strip() for x in re.split(r"[.;:!?,]", u.display or u.text) if x.strip()])
-            if c and _norm_card(c) != _norm_card(txt)]
+    # a second wording: when the first repeats a card already shown (the narration echoes its own phrases: "as good
+    # as cash" at 2:37 and 7:53, salad_back), the search takes this one instead of relaxing text_repeat
+    alts = [c for c in phrases if c and _norm_card(c) != _norm_card(txt)]
     for k, t in enumerate([txt] + alts[:1]):
         if len(t) < 6:
             continue

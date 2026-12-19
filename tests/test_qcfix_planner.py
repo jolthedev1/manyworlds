@@ -67,7 +67,7 @@ def test_a_place_the_story_is_already_in_gets_no_second_locator(tmp_path):
         us[i] = replace(us[i], text=text, display=text)
     P = Places(inp, us)
     first = place_candidates(inp, us, us[10], P)
-    assert first and first[0].asset == "map:JFK"          # the locator carries a reuse key
+    assert first and first[0].asset == "map:NEW_YORK"     # the locator carries a reuse key (the city, not JFK)
     assert place_candidates(inp, us, us[12], P) == []      # the story never left New York
 
 

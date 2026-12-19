@@ -504,6 +504,8 @@ def test_a_figure_label_from_the_narration_is_gated():
         assert fig_label_ok(u, f) == ""
         u.intent.labels[f.key()] = "Salad oil"
         assert fig_label_ok(u, f) == "Salad oil"       # a label the model wrote is not the narration's fragment
+        u.intent.labels[f.key()] = "financial institutions left"
+        assert fig_label_ok(u, f) == "financial institutions"   # ... but it passes the same gate
     finally:
         M.fig_label = orig
 
@@ -536,3 +538,110 @@ def test_calendar_year_page_takes_the_year_alone():
         CalendarProps(mode="year", year=1963, month=11)
     with pytest.raises(ValidationError):
         CalendarProps(mode="year")
+
+
+# ------------------------------------------------- type cards are self-standing phrases (plan_lint.card_words)
+from studio.planner.inserts import card_phrases, card_text  # noqa: E402
+
+
+@pytest.mark.parametrize("line, bad", [
+    # salad_back current-code cards the critic caught (qc_truth): cut mid-clause, or cut off a determiner/subject
+    ("Reports at the time said forged receipts showed", "said forged receipts showed"),
+    ("Its member firm borrowed on it, and that turned out to be connection enough.", "out to be connection enough"),
+    ("American Express's warehousing subsidiaries had issued some", "subsidiaries had issued some"),
+    ("A loss that size lands on somebody.", "size lands on somebody"),
+    ("Somebody in that line gets left with the hole.", "line gets left with the hole"),
+    ("enforce the capital rule and walk off, or stand between the hole and the customers.",
+     "capital rule and walk off"),
+    ("The first job is to pay Haupt's customers.", "The first job is to pay"),
+    ("the cash a futures position demands when the market turns against it.", "the cash a futures position"),
+    ("Its warehousing subsidiaries were charged with issuing", "Its warehousing subsidiaries"),
+    ("The record gives the gap in two lines.", "gives the gap in two lines"),
+    ("Everything, then, rests on the receipts.", "rests on the receipts"),
+])
+def test_a_type_card_never_cuts_a_clause(line, bad):
+    assert bad.lower() not in [p.lower() for p in card_phrases(line)]
+
+
+@pytest.mark.parametrize("line, want", [
+    ("the cash a futures position demands when the market turns against it.", "the market turns against it"),
+    ("A receipt is worth the oil behind it, and the oil is in Bayonne.", "the oil is in Bayonne"),
+    ("United pitched it as the first deal of its kind.", "the first deal of its kind"),
+    ("As good as cash, give or take most of it.", "As good as cash"),
+    ("It enforced its rule, and then it helped cover the people standing behind the firm that broke it.",
+     "It enforced its rule"),
+])
+def test_a_type_card_is_a_clause_or_the_noun_phrase_that_closes_one(line, want):
+    assert card_text(line) == want
+
+
+def test_a_line_with_no_standing_phrase_gets_no_type_card():
+    assert card_text("Reports at the time said forged receipts showed") == ""
+
+
+# ------------------------------------------------------------------- doc quotes: clean text, cuts marked
+from studio.planner.moves import clean_quote, mark_cuts, picture_title, tertiary_evidence  # noqa: E402
+
+
+def test_a_doc_quote_loses_its_outer_marks_and_marks_its_cuts():
+    assert mark_cuts(clean_quote("\u201cBoth Ira Haupt and Williston were suspended on Nov. 20")) == \
+        "Both Ira Haupt and Williston were suspended on Nov. 20\u2026"
+    assert mark_cuts(clean_quote("some $82million in receipts were forged.")) == \
+        "\u2026some $82 million in receipts were forged."
+    assert clean_quote("\u2026issued by the subsidiaries\u201d") == "\u2026issued by the subsidiaries"
+    # a passage that ends on its highlight takes no trailing ellipsis (the highlight run would read as a cut label)
+    assert mark_cuts("the unit cost of the penny was 3.69 cents", "penny was 3.69 cents") == \
+        "the unit cost of the penny was 3.69 cents".replace("the", "\u2026the", 1)
+    assert clean_quote("\u201cHe said \u201cno\u201d to them.\u201d") == "He said \u201cno\u201d to them."
+
+
+def test_an_encyclopedia_summary_is_never_a_quoted_document():
+    ev = Evidence(id="e1", quote="x" * 60, credit="Wikipedia", label="Wikipedia summary")
+    assert tertiary_evidence(ev)
+    assert not tertiary_evidence(Evidence(id="e2", quote="x", credit="The New York Times", label="NYT, Jan 6, 1964"))
+
+
+# --------------------------------------------------------------- picture captions name the picture or nothing
+@pytest.mark.parametrize("meta, want", [
+    ({"title": "[Street view showing the Bank of New York]", "shows": "A bank"}, "Bank of New York"),
+    ({"title": "Oil Tanks, Gladstone", "shows": "Oil storage tanks"}, "Oil Tanks, Gladstone"),
+    ({"title": "Floor of the New York Stock Exchange"}, "New York Stock Exchange"),
+    ({"title": "[Young man reading newspaper]", "shows": "Newspapers"}, ""),
+    ({"title": "[Women, including African Americans, working at punching cards]", "shows": "An office"}, ""),
+    ({"title": "Bayonne Naval Supply Depot with USS Enterprise (CV-6) in July 1953", "shows": "Bayonne, New Jersey"},
+     "Bayonne, New Jersey"),
+])
+def test_a_print_caption_names_the_picture_or_is_left_off(meta, want):
+    assert picture_title(meta) == want
+
+
+# ------------------------------------------------------------------------ one card per construct per film
+def test_the_same_ledger_line_and_weekday_strip_are_one_asset_per_film():
+    import inspect
+    from studio.planner import datecards, inserts
+    assert 'f"ledger:{fig.display}"' in inspect.getsource(inserts.macro_candidates)
+    assert 'f"cal:{day}"' in inspect.getsource(datecards.calendar_candidates)
+
+
+def test_a_stamp_never_carries_the_lines_open_tail(tmp_path):
+    """salad_back u059: 'FORGED' with the line 'Reports at the time said forged receipts showed' under it."""
+    from studio.planner.inserts import Places, macro_candidates
+    from tests.test_planner_inserts import _with
+    from tests.test_shot_planner import _units
+    inp, units = _units(tmp_path)
+    us = _with(units, 10, "Reports at the time said forged receipts showed")
+    cs = [c for c in macro_candidates(inp, us, us[10], Places(inp, us)) if c.props.get("kind") == "stamp"]
+    assert cs and cs[0].props["word"] == "FORGED" and "line" not in cs[0].props
+    us = _with(units, 10, "The receipts were forged.")
+    cs = [c for c in macro_candidates(inp, us, us[10], Places(inp, us)) if c.props.get("kind") == "stamp"]
+    assert cs and cs[0].props["line"] == "The receipts were forged."
+
+
+def test_a_passage_with_an_ocr_misread_is_never_set_as_a_doc_quote():
+    from studio.planner.moves import doc_text
+    bad = Evidence(id="e1", quote="Mr. McLarney described how le would take weekly inventories of the tanks.",
+                   credit="NYT", label="NYT")
+    ok = Evidence(id="e2", quote="Mr. McLarney described how he would take weekly inventories of the tanks.",
+                  credit="NYT", label="NYT")
+    assert doc_text(bad, "weekly inventories") == ""
+    assert doc_text(ok, "weekly inventories") == ok.quote

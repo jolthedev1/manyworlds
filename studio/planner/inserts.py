@@ -23,9 +23,9 @@ perforated edge of a ticket, one inked ledger line, the torn edge of a receipt. 
 prop, never a facsimile of a real document): it carries the narration's own words and figure and nothing else, no
 names, no logos, no invented record numbers.
 
-The gazetteer is the renderer's own airport table (renderer/public/geo/airports.json, OurAirports, public domain):
-a city resolves to its largest scheduled airport, so every place the planner puts on the map is one the renderer
-can draw. Places are matched only as capitalised words the narration never says in lower case, and never inside a
+The gazetteer is the renderer's own geodata: towns (TOWNS) and Natural Earth populated places
+(renderer/public/geo/places.json) as the city itself, then the airport table (airports.json, OurAirports) for cities
+only it knows and for airport names ("O'Hare"). Every hub carries its lat/lon, so the renderer draws any of them. Places are matched only as capitalised words the narration never says in lower case, and never inside a
 person's name.
 """
 from __future__ import annotations
@@ -44,33 +44,51 @@ _GENERIC = {"international", "airport", "regional", "municipal", "county", "city
             "lake", "island", "islands", "general", "jet", "center", "centre", "airpark", "heliport", "station"}
 
 
-_MAIN_HUB = {"chicago": "ORD", "new york": "JFK", "london": "LHR", "paris": "CDG", "tokyo": "HND", "houston": "IAH",
-             "dallas": "DFW", "washington": "IAD", "moscow": "SVO", "milan": "MXP", "rome": "FCO", "osaka": "KIX",
-             "sao paulo": "GRU", "seoul": "ICN", "shanghai": "PVG", "beijing": "PEK", "berlin": "BER"}
+# towns the Natural Earth table leaves out (or places where a story needs the exact point): name -> (lat, lon)
+TOWNS: dict[str, tuple[float, float]] = {
+    "New York": (40.7128, -74.0060),
+    "Bayonne": (40.6687, -74.1143),
+}
+BIG_CITY_POP = 1_000_000   # a one-word city smaller than this needs a place preposition before it ("in Mobile")
 
 
 @lru_cache(maxsize=1)
-def gazetteer() -> dict[str, tuple[str, float, float, str]]:
-    """lowercased place name -> (IATA code, lat, lon, display name). Cities first (largest airport), then the
-    distinctive word of a large airport's name ("O'Hare", "Heathrow")."""
+def _cities() -> list[list]:
+    """Natural Earth populated places (renderer/public/geo/places.json, scripts/build_geo_assets.py): rows of
+    [name, lat, lon, iso_a3, admin1, pop_max], the most populous first."""
+    from ..geo import GEO_DIR
+    import json
+    path = GEO_DIR / "places.json"
+    return json.loads(path.read_text(encoding="utf-8"))["rows"] if path.exists() else []
+
+
+def _place_id(name: str) -> str:
+    return re.sub(r"[^A-Z0-9]+", "_", name.upper()).strip("_")[:24]
+
+
+@lru_cache(maxsize=1)
+def gazetteer() -> dict[str, tuple[str, float, float, str, int]]:
+    """lowercased place name -> (hub id, lat, lon, display name, population; 0 for an airport, -1 for a curated
+    town). A city is the city (TOWNS, then Natural Earth populated places, the most populous of a name), never its
+    airport: "New York" sits in Manhattan, not at JFK. Then a city only the airport table knows, by its largest
+    airport, and the distinctive word of a large airport's name ("O'Hare", "Heathrow"), by IATA code."""
     from ..geo import _airports
+    out: dict[str, tuple[str, float, float, str, int]] = {}
+    for name, (lat, lon) in TOWNS.items():
+        out[name.lower()] = (_place_id(name), lat, lon, name, -1)
+    for name, lat, lon, _cc, _adm, pop in _cities():
+        out.setdefault(name.lower(), (_place_id(name), float(lat), float(lon), name, int(pop) or 1))
     rows = _airports()
-    out: dict[str, tuple[str, float, float, str]] = {}
-    # large airports win a city; among equals the first in the table
+    # large airports win a city the place table lacks; among equals the first in the table
     for want in ("L", "M"):
         for code, (lat, lon, name, city, _cc, kind) in rows.items():
             if kind != want or not city:
                 continue
             k = city.lower()
             if k not in out:
-                out[k] = (code, float(lat), float(lon), city)
-    # the table has no traffic figures: a city with two large airports gets its main hub by name
-    for k, code in _MAIN_HUB.items():
-        r = rows.get(code)
-        if r:
-            out[k] = (code, float(r[0]), float(r[1]), r[3] or k.title())
+                out[k] = (code, float(lat), float(lon), city, 0)
     seen: dict[str, int] = {}
-    alias: dict[str, tuple[str, float, float, str]] = {}
+    alias: dict[str, tuple[str, float, float, str, int]] = {}
     for code, (lat, lon, name, city, _cc, kind) in rows.items():
         if kind != "L":
             continue
@@ -79,11 +97,15 @@ def gazetteer() -> dict[str, tuple[str, float, float, str]]:
             if lw in _GENERIC or lw in out or len(lw) < 4 or lw == (city or "").lower():
                 continue
             seen[lw] = seen.get(lw, 0) + 1
-            alias[lw] = (code, float(lat), float(lon), w)
+            alias[lw] = (code, float(lat), float(lon), w, 0)
     for k, v in alias.items():
         if seen[k] == 1:
             out.setdefault(k, v)
     return out
+
+
+_PLACE_PREP = {"in", "to", "from", "at", "near", "outside", "into", "across", "through", "via", "of", "between",
+               "toward", "towards", "around", "and"}
 
 
 MOVE_VERBS = re.compile(r"\b(fl(?:ew|y|ies|ying|own)|moved?|moving|drove|driven|sailed|shipped|sent|wired|"
@@ -112,10 +134,17 @@ def _places_in(display: str, lower_said: frozenset, people: frozenset) -> tuple[
                 continue   # said in lower case somewhere ("mobile"), or part of a person's name
             # sentence-initial single words are too often not places ("Reading", "Mobile"): need a preposition before
             before = display[:m.start()].rstrip()
-            if n == 1 and (not before or before[-1] in ".!?\"“") and k not in ("chicago", "london", "dallas", "paris",
-                                                                                "tokyo", "houston", "denver"):
+            code, lat, lon, label, pop = G[k]
+            if n == 1 and pop != -1 and (not before or before[-1] in ".!?\"“") and \
+                    k not in ("chicago", "london", "dallas", "paris", "tokyo", "houston", "denver"):
                 continue
-            code, lat, lon, label = G[k]
+            # a smaller one-word city is a place only after a place preposition ("in Mobile", not "Mobile said")
+            prev_w = (before.split() or [""])[-1].lower().strip(",")
+            if n == 1 and 0 < pop < BIG_CITY_POP and prev_w not in _PLACE_PREP:
+                continue
+            # part of a longer name ("the New York Stock Exchange", "Bayonne Naval Supply Depot"): an institution
+            if re.match(r"\s+[A-Z][a-z]", display[m.end():]) and not display[m.end():m.end() + 1] == ",":
+                continue
             out.append((k, code, lat, lon, name if len(name) <= 24 else label, m.start()))
             taken.update(range(m.start(), m.end()))
     return tuple(sorted(out, key=lambda x: x[-1]))
@@ -180,8 +209,8 @@ def place_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places) -> list
             # put "New York" on screen three times, at 1:13, 4:34 and 5:55, for "a New York firm", "Bayonne to New
             # York" and "the New York Stock Exchange")
             return out
-        props = {"hubs": [dict(hubs[-1], size=1.4)], "routes": [], "label_mode": "hubs",
-                 "view": {"center": [round(p[3], 3), round(p[2], 3)], "zoom": 7}, "title": _clip(p[4], 40)}
+        # no view: the component frames its places itself (GeoRouteMap)
+        props = {"hubs": [dict(hubs[-1], size=1.4)], "routes": [], "label_mode": "hubs", "title": _clip(p[4], 40)}
         if kicker:
             props["kicker"] = kicker
         out.append(Cand("", "", "graphic", "route_map", props, f"map:{p[1]}", [], 0.5,
@@ -260,7 +289,12 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
         t = _word_time(inp, u, pat.split()[0].replace("(?:", "(")) or u.t0
         if t - u.start > max(2.2, 0.6 * u.dur):
             break
-        props = {"kind": "stamp", "word": word, "line": _clip(_sentence_with(text, re.compile(pat, re.I)), 70)}
+        line = _sentence_with(text, re.compile(pat, re.I))
+        # the line under the stamp is a whole sentence or clause: the line's open tail ("Reports at the time said
+        # forged receipts showed", salad_back u059) runs on into the next line and is left off
+        if not re.search(r"[.!?][\"'\u201d)]*$", line.strip()) and text.strip().endswith(line.strip()):
+            line = ""
+        props = {"kind": "stamp", "word": word, **({"line": _clip(line, 70)} if line else {})}
         if counts:
             props.update({"value": counts[0].value, "decimals": 0})
         if kicker:
@@ -289,7 +323,8 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
         props = {"kind": "ledger", **({"label": _clip(lab, 34)} if lab else {}), **_figure_props(fig)}
         if kicker:
             props["kicker"] = kicker
-        out.append(Cand("", "", "graphic", "macro_insert", props, None, [("land", None, fig.t0)],
+        # one ledger line per figure per film: the same '8,043' inked three times is one picture shown three times
+        out.append(Cand("", "", "graphic", "macro_insert", props, f"ledger:{fig.display}", [("land", None, fig.t0)],
                         0.72 if fig.unit else 0.64,
                         f"{fig.display} on one ledger line, the pen inking it on the word: the figure as a record, "
                         "not a chart", texts=[], figure=fig))
@@ -354,50 +389,135 @@ _PREP = {"in", "on", "at", "for", "by", "with", "from", "until", "after", "befor
 _MONTH = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b")
 
 
-def card_text(text: str, limit: int = 28) -> str:
-    """The words of a line that work as a type card on their own: a short complete sentence, else a short clause,
-    else the densest phrase that ends on a content word. Never a dangling fragment ("CADE'S TEAM PULLED")."""
+# a type card is a self-standing phrase (studio/editorial/plan_lint.card_words): a whole sentence, a whole clause, or
+# the noun phrase / clause that closes a clause, cut only where the narration's own grammar allows: after a clause
+# conjunction, a preposition or a verb, never after a determiner or a noun (salad_back: 'SAID FORGED RECEIPTS SHOWED',
+# 'OUT TO BE CONNECTION ENOUGH', 'SIZE LANDS ON SOMEBODY' after 'that', 'SUBSIDIARIES HAD ISSUED SOME')
+_CLAUSE_CONJ = {"and", "but", "so", "because", "when", "while", "until", "after", "before", "if", "though",
+                "although", "since", "where", "yet", "or", "once", "unless", "whether"}
+_VERBS = {"is", "are", "was", "were", "be", "been", "has", "had", "have", "do", "does", "did", "gives", "gave", "takes",
+          "took", "makes", "made", "holds", "held", "pays", "paid", "owes", "owed", "says", "said", "shows", "showed",
+          "gets", "got", "keeps", "kept", "leaves", "left", "builds", "built", "puts", "put", "finds", "found",
+          "becomes", "became", "means", "meant", "calls", "call", "explain", "explains", "covers", "cover", "carries",
+          "count", "counts", "need", "needs", "wanted", "wants", "lends", "lent", "issues", "sells", "sold", "buys",
+          "bought", "enforce", "enforces", "help", "helps", "build", "pay", "hold", "take", "give", "make", "show",
+          "advances", "borrows", "borrow", "signs", "owns", "lose", "loses", "lost", "spends", "spent"}
+_NP_HEAD = {"the", "a", "an", "this", "these", "those", "his", "her", "its", "their", "our", "every", "each", "some",
+            "no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "most", "all", "half",
+            "another", "other", "many", "much", "more", "such", "both", "few", "several"}
+_PRONOUN_SUBJ = {"it", "he", "she", "they", "we", "you", "i", "there", "nobody", "somebody", "everyone", "everything",
+                 "nothing", "someone"}
+_CUT_PREPS = _PREP | {"as", "against", "to", "about", "toward", "towards", "without", "within", "onto", "upon", "per"}
+_DETERMINERS = {"the", "a", "an", "that", "this", "these", "those", "its", "his", "her", "their", "our", "my", "your",
+                "every", "each", "no", "any", "some", "whose"}
+_PARTICLES = {"out", "up", "off", "down", "away", "back"}
+
+
+def _may_cut_before(prev: str, first_raw: str) -> bool:
+    """Whether a card may start at `first_raw` with the narration's `prev` word dropped: after a clause conjunction
+    (the rest is a clause), or after a preposition or a verb when what follows opens a noun phrase."""
+    p, f = norm(prev), norm(first_raw)
+    if p in _DETERMINERS or f in _PARTICLES or prev.endswith("'s"):
+        return False
+    opens_np = f in _NP_HEAD or first_raw[:1].isupper() or first_raw[:1].isdigit()
+    if p in _CLAUSE_CONJ:
+        # after "and"/"because": a clause (its subject first), not a verb whose subject the card drops
+        return prev[-1:].isalpha() and (opens_np or f in _PRONOUN_SUBJ)
+    verbish = p in _VERBS or (len(p) > 4 and (p.endswith("ed") or p.endswith("ing")))
+    # after a verb, a bare noun or adjective opens its object too ("advances huge sums against them")
+    bare = f.isalpha() and f not in _VERBS | _CUT_PREPS | _CLAUSE_CONJ | _DETERMINERS | _PRONOUN_SUBJ | _LEAD | \
+        {"itself", "themselves", "himself", "herself", "them", "him", "us", "me", "sure", "out", "up"} and \
+        not f.endswith("ly") and not f.endswith("ing") and not f.endswith("ed")
+    bare = bare and (p in _VERBS or p.endswith("ed"))   # "its filing told ...": an -ing word may be the noun
+    # after a copula a bare word is a predicate with its subject cut off ("[a receipt is] worth the oil")
+    bare = bare and p not in {"is", "are", "was", "were", "be", "been", "has", "had", "have", "do", "does", "did"}
+    return (opens_np and p in _CUT_PREPS) or (verbish and (opens_np or bare))
+
+
+def _opens_phrase(first_raw: str) -> bool:
+    """Whether a comma-separated part starts like a clause or a noun phrase (not a verb or participle: 'rests on the
+    receipts', 'added into a single total' continue a subject the card would not show)."""
+    f = norm(first_raw)
+    return (f in _NP_HEAD or f in _CLAUSE_CONJ or f in _LEAD or f in _PRONOUN_SUBJ or f in _CUT_PREPS or
+            first_raw[:1].isupper() or first_raw[:1].isdigit())
+
+
+def card_phrases(text: str, limit: int = 28) -> list[str]:
+    """The line's self-standing phrases that fit a type card, best first (see card_text)."""
     from .intent import STOP, VAGUE
     text = re.sub(r"\s+", " ", text.replace("“", '"').replace("”", '"')).strip()
-    best, best_s = "", -1e9
+    scored: dict[str, float] = {}
     sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
     for k, sent in enumerate(sentences):
-        # a line is often cut from a longer sentence: its last sentence may run on into the next line ("Haupt's own
-        # capital was") and its first may be the tail of the last ("and the Exchange said Haupt's had"); such an
-        # edge is a cut, not a sentence's own end or head
+        # a line is often cut from a longer sentence: its last sentence may run on into the next line and its first
+        # may be the tail of the last; such an edge is a cut, not a phrase's own end or head
         open_end = k == len(sentences) - 1 and not re.search(r"[.!?][\"')\]]*$", sent)
-        open_head = k == 0 and (sent[:1].islower() or norm(sent.split()[0]) in _LEAD)
-        clauses = [c.strip(" ,;:-—\"'") for c in re.split(r"[,;:—]|\s-\s|\"", sent)]
+        open_head = k == 0 and sent[:1].islower()
+        parts = [c.strip(" ,;:-—\"'") for c in re.split(r"[,;:—]|\s-\s|\"", sent)]
+        parts = [c for c in parts if c]
         whole = sent.strip(" .!?\"'")
-        cands = [(whole, 0.0 if open_end or open_head else 2.4, True)] + \
-            [(c.strip(" .!?"), 1.4, c is clauses[-1]) for c in clauses if c]
-        for phrase, bonus, at_end in cands:
-            cut_end = open_end and at_end
+        units = [(whole, 2.4, not open_end, not open_head)] + \
+            [(c.strip(" .!?"), 1.4, not (open_end and n == len(parts) - 1),
+              not (open_head and n == 0) and (n == 0 or _opens_phrase(c.split()[0])))
+             for n, c in enumerate(parts) if len(parts) > 1]
+        for phrase, bonus, end_ok, head_ok in units:
             ws = phrase.split()
-            # every word-aligned window of the phrase that fits
-            for i in range(len(ws)):
-                for j in range(len(ws), i, -1):
-                    span = " ".join(ws[i:j])
-                    if len(span) > limit:
+            if not end_ok or len(ws) < 2:
+                continue
+            for i in range(len(ws) - 1):
+                if i == 0 and (not head_ok or norm(ws[0]) in _CLAUSE_CONJ | _LEAD):
+                    continue    # "and the oil is in Bayonne": the clause without its conjunction is the card
+                weak_head = False
+                if i > 0 and not _may_cut_before(ws[i - 1], ws[i]):
+                    # the last tier: a head cut the narration's punctuation allows (not off a determiner, a
+                    # possessive or a particle's verb), used only when the line has no better phrase
+                    p0 = ws[i - 1]
+                    if norm(p0) in _DETERMINERS or p0.endswith("'s") or norm(ws[i]) in _PARTICLES or \
+                            norm(p0) in {"is", "are", "was", "were", "be", "been"}:
                         continue
-                    sub = ws[i:j]
-                    if len(sub) < 2:
-                        break
-                    last, first = norm(sub[-1]), norm(sub[0])
-                    content = [w for w in sub if norm(w) not in STOP and norm(w) not in VAGUE and len(norm(w)) > 2]
-                    sc = 0.55 * len(content) + (bonus if (i == 0 and j == len(ws)) else 0.0)
-                    sc -= 1.2 if last in _WEAK_END or last in VAGUE else 0.0
-                    sc -= 0.8 if first in _LEAD else 0.0
-                    sc -= 1.0 if i > 0 and first in _BAD_HEAD else 0.0
-                    sc -= 1.6 if j < len(ws) or cut_end else 0.0    # cut before its end, a phrase dangles ("TEAM PULLED")
-                    if first in _PREP and len(sub) <= 4 and not any(ch.isdigit() for ch in span) and not _MONTH.search(span):
-                        sc -= 1.2   # a bare adverbial says nothing on its own ("IN NEW YORK", "FOR ITS PART")
-                    sc -= 0.6 if i > 0 else 0.0           # cut at its head it still reads
-                    sc -= 0.4 if len(sub) < 3 else 0.0
-                    if sc > best_s:
-                        best, best_s = span, sc
-                    break   # the longest window from i that fits
-    return best.strip(" ,.;:").rstrip("'\"")
+                    f0 = norm(ws[i])
+                    if not (f0 in _NP_HEAD | _PRONOUN_SUBJ or ws[i][:1].isupper() or
+                            (norm(p0) in ("and", "or") and not f0.endswith(("ing", "ed")))):
+                        continue    # a verb or adverb head is a predicate with no subject ("cost more each year")
+                    weak_head = True
+                if i > 0 and norm(ws[i]) not in _NP_HEAD and not ws[i][:1].isupper() and \
+                        any(norm(w) in _PRONOUN_SUBJ for w in ws[i + 1:i + 3]):
+                    continue    # "made sure it was on the list": a clause opens inside, the card would split it
+                sub = ws[i:]
+                span = " ".join(sub)
+                if len(span) > limit:
+                    continue
+                last, first = norm(sub[-1]), norm(sub[0])
+                closes = (last in ("it", "them") and len(sub) >= 4) or \
+                    (last == "kind" and len(sub) >= 3 and norm(sub[-2]) in _DETERMINERS) or \
+                    (last in _PARTICLES | {"in"} and len(sub) >= 3 and (first in _NP_HEAD or sub[0][:1].isupper()))
+                if (last in _WEAK_END and not closes) or \
+                        (last in VAGUE and len(sub) < 3):
+                    continue
+                content = [w for w in sub if norm(w) not in STOP and norm(w) not in VAGUE and len(norm(w)) > 2]
+                if not content:
+                    continue
+                sc = 0.55 * len(content) + (bonus if i == 0 else 0.0)
+                sc -= 0.8 if first in _LEAD else 0.0
+                if first in _CUT_PREPS and len(sub) <= 4 and not any(ch.isdigit() for ch in span) and \
+                        not _MONTH.search(span) and not (first == "as" and "as" in map(norm, sub[2:])):
+                    continue    # a bare adverbial says nothing on its own ("IN NEW YORK", "FOR ITS PART")
+                sc -= 0.6 if i > 0 else 0.0
+                sc -= 0.4 if len(sub) < 3 else 0.0
+                sc -= 6.0 if weak_head else 0.0
+                span = span.strip(" ,.;:").rstrip("'\"")
+                scored[span] = max(scored.get(span, -1e9), sc)
+    ranked = sorted(scored.items(), key=lambda x: -x[1])
+    best = [p for p, sc in ranked if sc > -3.0]
+    return best or [p for p, _ in ranked][:1]     # the weak tier (one phrase) only when nothing stands on its own
+
+
+def card_text(text: str, limit: int = 28) -> str:
+    """The words of a line that work as a type card on their own: a short complete sentence, else a whole clause,
+    else the noun phrase or clause that closes a clause, cut where the grammar allows (_may_cut_before). Never a
+    dangling fragment ("CADE'S TEAM PULLED", "SUBSIDIARIES HAD ISSUED SOME"); '' when the line has none."""
+    ps = card_phrases(text, limit)
+    return ps[0] if ps else ""
 
 
 QUOTE = re.compile(r'"([^"]{24,240}?)[.,!?]?"')
@@ -427,4 +547,4 @@ def quote_candidates(inp: Inputs, units: list[Unit], u: Unit) -> list:
                  f"quotes {who or 'someone'}: the words themselves, set as a pull quote", texts=[q])]
 
 
-__all__ = ["Places", "gazetteer", "place_candidates", "macro_candidates", "quote_candidates", "card_text", "MOVE_VERBS"]
+__all__ = ["Places", "gazetteer", "place_candidates", "macro_candidates", "quote_candidates", "card_text", "card_phrases", "MOVE_VERBS"]

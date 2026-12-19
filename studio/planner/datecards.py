@@ -101,9 +101,9 @@ def calendar_candidates(inp: Inputs, units: list[Unit], u: Unit) -> list:
         label = _sentence_label(text, rx)
         if label:
             props["label"] = label
-        # one week strip per weekday per chapter: a motif the narration repeats ("the Friday count", six times in
-        # salad_back) is a callback, not a slide shown on every mention
-        out.append(Cand("", "", "graphic", "calendar", props, f"cal:{day}:ch{u.chapter}", [("land", None, t)], rel, why,
+        # one week strip per weekday per film: a motif the narration repeats ("the Friday count", six times in
+        # salad_back) is said again, not drawn again (per chapter it was set three times: plan_lint.repeated_cards)
+        out.append(Cand("", "", "graphic", "calendar", props, f"cal:{day}", [("land", None, t)], rel, why,
                         texts=[label] if label else []))
     return out
 

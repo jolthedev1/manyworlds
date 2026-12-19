@@ -38,10 +38,14 @@ def _with(units, i, text, inp=None):
 
 # ------------------------------------------------------------------ the gazetteer and the Map Room
 
-def test_the_gazetteer_resolves_a_city_to_its_largest_airport_and_a_distinctive_airport_name():
+def test_the_gazetteer_resolves_a_city_to_the_city_and_a_distinctive_airport_name_to_its_airport():
+    """A city is the city (Natural Earth populated places / TOWNS), not its airport: "New York" was placed at JFK
+    and "Bayonne" was never found (the table knew airports only)."""
     G = gazetteer()
-    assert G["chicago"][0] == "ORD"
-    assert G["london"][0] == "LHR"
+    assert G["chicago"][0] == "CHICAGO" and abs(G["chicago"][1] - 41.83) < 0.1
+    assert G["london"][0] == "LONDON"
+    assert G["new york"][:3] == ("NEW_YORK", 40.7128, -74.0060)
+    assert G["bayonne"][:3] == ("BAYONNE", 40.6687, -74.1143)
     assert G["o'hare"][0] == "ORD"
 
 
@@ -53,10 +57,29 @@ def test_a_line_that_flies_somewhere_gets_a_route_in_the_map_room(ep):
     routes = [c for c in cs if c.component == "route_map" and c.props.get("routes")]
     assert routes, cs
     c = routes[0]
-    assert {h["id"] for h in c.props["hubs"]} >= {"ORD", "LHR"}
+    assert {h["id"] for h in c.props["hubs"]} >= {"CHICAGO", "LONDON"}
     validate_props("route_map", c.props)
     move, _fam = classify({"graphic": {"component": "route_map", "props": c.props}})
     assert move != "geo_locator"
+
+
+def test_bayonne_to_new_york_is_a_two_place_route(ep):
+    inp, units = ep
+    us = _with(units, 10, "Forged receipts were taken from Bayonne to New York, and pledged again.")
+    P = Places(inp, us)
+    cs = place_candidates(inp, us, us[10], P)
+    route = next(c for c in cs if c.props.get("routes"))
+    hubs = {h["id"]: (h["lat"], h["lon"]) for h in route.props["hubs"]}
+    assert hubs == {"BAYONNE": (40.6687, -74.1143), "NEW_YORK": (40.7128, -74.006)}
+    assert route.props["routes"][0]["from"] == "BAYONNE" and route.props["routes"][-1]["to"] == "NEW_YORK"
+    validate_props("route_map", route.props)
+
+
+def test_a_city_inside_an_institutions_name_is_not_a_place():
+    from studio.planner.inserts import _places_in
+    assert _places_in("by one member firm of the New York Stock Exchange.", frozenset(), frozenset()) == ()
+    assert [p[0] for p in _places_in("He moved to Mobile.", frozenset(), frozenset())] == ["mobile"]
+    assert _places_in("Then Mobile said no.", frozenset(), frozenset()) == ()
 
 
 def test_a_line_that_lands_somewhere_gets_a_locator_with_no_routes(ep):
@@ -65,6 +88,7 @@ def test_a_line_that_lands_somewhere_gets_a_locator_with_no_routes(ep):
     P = Places(inp, us)
     cs = place_candidates(inp, us, us[10], P)
     assert cs and all(not c.props.get("routes") for c in cs)
+    assert "view" not in cs[0].props          # the component frames its places itself
     validate_props("route_map", cs[0].props)
     move, _fam = classify({"graphic": {"component": "route_map", "props": cs[0].props}})
     assert move == "geo_locator"

@@ -32,9 +32,15 @@ def _w(word: str) -> str:
     return norm(word.strip(" ,.;:!?\"'\u201c\u201d\u2018\u2019()"))
 
 
+_IRREGULAR_PARTICIPLES = {"left", "held", "paid", "made", "built", "kept", "lost", "sold", "taken", "given", "done",
+                          "gone", "seen", "known", "shown", "owed", "lent", "spent", "brought", "bought", "caught",
+                          "found", "told", "won", "drawn", "written", "set"}
+
+
 def _participle(w: str) -> bool:
-    return len(w) > 4 and (w.endswith("ed") or w.endswith("ing")) and w not in ("thing", "things", "building",
-                                                                               "holdings", "proceeds", "savings")
+    return (len(w) > 4 and (w.endswith("ed") or w.endswith("ing")) and w not in ("thing", "things", "building",
+                                                                                "holdings", "proceeds", "savings")) \
+        or w in _IRREGULAR_PARTICIPLES
 
 
 def content_nouns(label: str) -> list[str]:
@@ -131,6 +137,9 @@ def gated_label(label: str, line_text: str = "", spoken: str = "") -> str:
     head = label.split(",")[0].strip() if label else ""
     if head and head != label.strip() and noun_phrase_ok(head):
         return head         # "against SkyMiles, its" -> "against SkyMiles"
+    ws = (head or "").split()
+    if len(ws) >= 3 and _participle(_w(ws[-1])) and noun_phrase_ok(" ".join(ws[:-1])):
+        return " ".join(ws[:-1])    # "financial institutions left [with bad loans]" -> "financial institutions"
     rest = re.sub(r"^of\s+", "", head or "", flags=re.I)
     if rest != head and rest[:1].isupper() and noun_phrase_ok(rest):
         return rest         # "of Allied's futures" (8,043 of Allied's futures contracts) -> "Allied's futures"
