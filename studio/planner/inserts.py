@@ -425,8 +425,8 @@ def _may_cut_before(prev: str, first_raw: str) -> bool:
     if p in _DETERMINERS or f in _PARTICLES or prev.endswith("'s"):
         return False
     opens_np = f in _NP_HEAD or first_raw[:1].isupper() or first_raw[:1].isdigit()
-    if p in _CLAUSE_CONJ:
-        # after "and"/"because": a clause (its subject first), not a verb whose subject the card drops
+    if p in _CLAUSE_CONJ or p == "then":
+        # after "and"/"because" (or "and then"): a clause (its subject first), not a verb whose subject the card drops
         return prev[-1:].isalpha() and (opens_np or f in _PRONOUN_SUBJ)
     verbish = p in _VERBS or (len(p) > 4 and (p.endswith("ed") or p.endswith("ing")))
     # after a verb, a bare noun or adjective opens its object too ("advances huge sums against them")
@@ -447,7 +447,7 @@ def _opens_phrase(first_raw: str) -> bool:
             first_raw[:1].isupper() or first_raw[:1].isdigit())
 
 
-def card_phrases(text: str, limit: int = 28, context: str = "") -> list[str]:
+def card_phrases(text: str, limit: int = 28, context: str = "", open_np: bool = False) -> list[str]:
     """The line's self-standing phrases that fit a type card, best first (see card_text). `context`: the narration
     around the line (the lines before), so a modifier the narration also says inside a longer noun phrase is seen
     as lifted out of it ('VALID AND FORGED' of 'valid and forged warehouse receipts', salad_back u095)."""
@@ -472,7 +472,10 @@ def card_phrases(text: str, limit: int = 28, context: str = "") -> list[str]:
             if not end_ok or len(ws) < 2:
                 continue
             for i in range(len(ws) - 1):
-                if i == 0 and (not head_ok or norm(ws[0]) in _CLAUSE_CONJ | _LEAD):
+                # open_np: a line cut from a longer sentence may still open on a whole noun phrase ("the fund
+                # arranged with the banks", salad_back u141); clause_card asks for it, the type card's first pick not
+                if i == 0 and (not (head_ok or (open_np and norm(ws[0]) in ("the", "a", "an"))) or
+                               norm(ws[0]) in _CLAUSE_CONJ | _LEAD):
                     continue    # "and the oil is in Bayonne": the clause without its conjunction is the card
                 weak_head = False
                 if i > 0 and ws[i - 1][:1].isupper() and ws[i][:1].isupper():
@@ -539,6 +542,47 @@ def card_text(text: str, limit: int = 28, context: str = "") -> str:
     dangling fragment ("CADE'S TEAM PULLED", "SUBSIDIARIES HAD ISSUED SOME"); '' when the line has none."""
     ps = card_phrases(text, limit, context)
     return ps[0] if ps else ""
+
+
+WEAK_CARD_WORDS = 2      # a card of this many words or fewer (articles aside), with no figure and no name, says nothing
+CLAUSE_CARD_LIMIT = 40   # how long a whole clause may run on a type card (two balanced lines of the display face)
+
+
+def _at_sentence_start(text: str, i: int) -> bool:
+    return i == 0 or bool(re.search(r"[.!?][\"')\]]*\s*$", text[:i]))
+
+
+def weak_card(phrase: str, text: str = "") -> bool:
+    """Whether a type card tells the viewer nothing new: two words or fewer (articles aside), no figure, no name
+    ("THE RECEIPTS", "A BANK", "THE HOLE", salad_back). A word capitalised mid-sentence in `text` is a name
+    ("Haupt's customers", "American Express")."""
+    ws = [w for w in phrase.split() if norm(w) not in ("a", "an", "the")]
+    if len(ws) > WEAK_CARD_WORDS or re.search(r"\d", phrase):
+        return False
+    i = text.lower().find(phrase.lower()) if text else -1
+    for k, w in enumerate(phrase.split()):
+        if w[:1].isupper() and not (k == 0 and (i < 0 or _at_sentence_start(text, i))):
+            return False
+    return True
+
+
+def clause_card(text: str, context: str = "") -> str:
+    """The strongest whole clause of the line that fits CLAUSE_CARD_LIMIT and is not weak: a phrase that opens where a
+    clause opens (the sentence's start, after a comma or a clause conjunction), so its subject comes with it ("THE
+    FIRST LINE COUNTS THE PAPER", "THE LOSS SAT BETWEEN THE TWO COUNTS"); never one cut after a preposition ("NEWARK
+    INDICTED ANTHONY DEANGELIS" of "a grand jury in Newark indicted ..."). '' when there is none."""
+    flat = re.sub(r"\s+", " ", text.replace("\u201c", '"').replace("\u201d", '"')).strip()
+    for p in card_phrases(flat, CLAUSE_CARD_LIMIT, context, open_np=True):
+        if weak_card(p, flat):
+            continue
+        i = flat.lower().find(p.lower())
+        if i < 0:
+            continue
+        before = flat[:i].rstrip()
+        prev = norm(before.split()[-1]) if before.split() else ""
+        if _at_sentence_start(flat, i) or before.endswith((",", ";", ":", "\u2014")) or prev in _CLAUSE_CONJ | _LEAD:
+            return p
+    return ""
 
 
 QUOTE = re.compile(r'"([^"]{24,240}?)[.,!?]?"')

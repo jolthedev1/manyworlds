@@ -377,6 +377,9 @@ def fig_label(u: Unit, f: Figure, n: int = 4) -> str:
     return " ".join(head[-1].split()[:n]).strip(" ,;:.")[:30]
 
 
+WEAK_CARD_COST = 1.5   # a weak type card (inserts.weak_card) scores this far under a type card that says something
+
+
 def fig_tail(u: Unit, f: Figure, n: int = 7) -> str:
     """The narration's words right after a figure, up to its clause's end and at most `n` words, as said (no words
     dropped, no characters clipped: fig_label's short label is neither)."""
@@ -388,8 +391,24 @@ def fig_tail(u: Unit, f: Figure, n: int = 7) -> str:
     tail = re.sub(r"^\s*(dollars|percent|cents?|billion|million)\b", "", tail).strip()
     parts = re.split(r"[.!?;:,\u2014]", tail, maxsplit=1)
     if len(parts) > 1 and re.match(r"\s*(?:for (?:every|each)|per|a (?:day|week|month|year|share|pound))\b", parts[1]):
-        return ""       # "$4 of financing for one oil company, for every dollar of capital": a rate, cut it is a lie
+        # "$4 of financing for one oil company, for every dollar of Haupt's own capital": a rate. Its first half alone
+        # is a lie ($4 in all); the rate's own clause is what the figure is ("for every dollar of Haupt's own capital")
+        rate = re.split(r"[.!?;:,\u2014]", parts[1], maxsplit=1)[0].split()
+        return " ".join(rate) if len(rate) <= n else ""
     return " ".join(parts[0].split()[:n])
+
+
+def more_than(units: list[Unit], u: Unit, f: Figure) -> bool:
+    """Whether the narration says the figure as a floor ("More than four dollars ...", the "More than" ending the line
+    before): the card then says so too, or "$4" understates what the source gives ($37M on $8M, salad_back u024)."""
+    first = f.spoken.split()[0] if f.spoken else ""
+    if not first:
+        return False
+    i = u.text.lower().find(first.lower())
+    before = u.text[:max(0, i)]
+    if not before.strip() and u.idx > 0 and units[u.idx - 1].para == u.para:
+        before = units[u.idx - 1].text
+    return bool(re.search(r"\b(?:more than|over|upwards of)\s*$", before.strip(), re.I))
 
 
 def single_date_card(u: Unit, e, t: float) -> list:
@@ -497,9 +516,9 @@ def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int
     for fact in inp.facts:
         if fact.id not in cited:
             continue
-        for m in re.finditer(r"\$\s?[\d,.]+\s*(?:billion|million|thousand|[BMK]\b)?|\d+(?:\.\d+)?\s*(?:%|percent\b)",
+        for m in re.finditer(r"\$\s?[\d,.]+[\s-]*(?:billion|million|thousand|[BMK]\b)?|\d+(?:\.\d+)?\s*(?:%|percent\b)",
                              fact.claim):
-            amt = fact_amounts(m.group(0))
+            amt = fact_amounts(m.group(0).replace("-", " "))     # "$39-million" (F27) is $39M, not $39
             if len(amt) != 1 or amt[0][0] != f.unit or abs(amt[0][1] - f.magnitude) > 1e-6 * max(1.0, f.magnitude):
                 continue
             # "$136,000,000 in valid and forged warehouse receipts": what the amount is in, when the fact says it
@@ -826,9 +845,10 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             if not label:
                 # a bare figure says nothing of what it is (salad_back u068 "90%", u079 "$8M", u134 "$60M"): the fact
                 # that states it names it, else the narration's own words when they read on from the figure
-                from .labels import lead_phrase, share_of
+                from .labels import lead_phrase, passive_clause, share_of
                 claims = [x.claim for x in inp.facts if x.id in u.facts]
-                label = gated_label(fact_figure_label(inp, units, u, f, 4)) or \
+                said = fact_figure_label(inp, units, u, f, 4)
+                label = gated_label(said) or passive_clause(said) or \
                     (share_of(claims, f.display) if f.unit == "%" else "") or lead_phrase(fig_tail(u, f, 7))
             # the source line names the fact that writes this amount when one does (u145's $20M is F47's, the
             # court's, not F39's, the first fact the line cites), else the line's first fact
@@ -840,7 +860,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                      "count": "roll", "tone": tone, "sub": _clip(label, 58),
                      # the figure's own pill label only: the chapter name is on the chapter chip already, and over a
                      # figure it reads as a second figure ("Eight Million, Thirty-Seven..." over "$4", salad_back)
-                     "pill": _clip(u.intent.labels.get("pill:" + f.key()) or "", 30)}
+                     "pill": _clip(u.intent.labels.get("pill:" + f.key()) or
+                                   ("More than" if more_than(units, u, f) else ""), 30)}
             # the card's source line: the document behind this unit's fact, as the evidence stage names it
             ev_src = next((e for e in inp.evidence if fact and fact.id in e.facts and not tertiary_evidence(e)), None)
             if ev_src is not None:
@@ -1186,9 +1207,17 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
     # the last resort: the line's own words as a type card (one per act; a relaxation past that), only a phrase that
     # stands on its own (inserts.card_phrases: a sentence, a clause, or the noun phrase that closes one). A line with
     # none gets no type card: a fragment ("SAID FORGED RECEIPTS SHOWED") is worse than another kind of shot
-    from .inserts import card_phrases
+    from .inserts import card_phrases, clause_card, weak_card
     prev_text = " ".join(v.display or v.text for v in units[max(0, u.idx - 2):u.idx])
-    phrases = card_phrases(u.display or u.text, context=prev_text)
+    line = u.display or u.text
+    phrases = card_phrases(line, context=prev_text)
+    # a card of two words or fewer with no figure and no name ("THE RECEIPTS", "A BANK", "THE HOLE") tells the viewer
+    # nothing new: the line's strongest whole clause up to 36 characters stands in when it has one, and a card that
+    # stays weak scores under every other visual, so it is set only when nothing else fits the line
+    if phrases and weak_card(phrases[0], line):
+        whole = clause_card(line, prev_text)
+        if whole:
+            phrases = [whole] + [c for c in phrases if not weak_card(c, line)]
     txt = phrases[0] if phrases else ""
     if u.intent.labels.get("type"):   # the model's pick of the line's own words that stand alone (llm.type_card_ok)
         txt = u.intent.labels["type"]
@@ -1204,8 +1233,10 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                                                            "pill": _clip(u.chapter_title, 30)},
                         # the words are the card's asset: once per film ("HAUPT'S CUSTOMERS" at 5:07 and again at
                         # 9:30, salad_back u065/u123 -- 4 minutes apart, outside the text_repeat window)
-                        f"card:{_norm_card(t)}", [], -1.5 - 0.05 * k, "nothing in the library fits this line: its own words, set as a "
-                        "type card" + (" (a second wording)" if k else ""), texts=[t.upper()]))
+                        f"card:{_norm_card(t)}", [], -1.5 - 0.05 * k - (WEAK_CARD_COST if weak_card(t, line) else 0.0),
+                        "nothing in the library fits this line: its own words, set as a type card"
+                        + (" (a second wording)" if k else "") + (" (a weak card: two words, no figure, no name)"
+                                                                 if weak_card(t, line) else ""), texts=[t.upper()]))
     out = [fix_syncs(c, u, inp.words, R) for c in out]
     return [finish(c, u, R) for c in out if c is not None]
 

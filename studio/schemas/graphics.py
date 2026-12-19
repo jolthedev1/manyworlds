@@ -497,7 +497,7 @@ class HeroNumberProps(_Props):
     prefix: str | None = Field(None, max_length=3)
     suffix: str | None = Field(None, max_length=4, description="'B', 'M', '%', 'x'")
     decimals: int | None = Field(None, ge=0, le=3)
-    text: str | None = Field(None, max_length=28, description="a short phrase in caps instead of a number")
+    text: str | None = Field(None, max_length=40, description="a short phrase in caps instead of a number (a whole clause: two balanced lines)")
     count: Literal["pop", "roll"] = Field("pop", description="pop: only the true value, popping in on the land "
                                           "sync; roll: counts up and lands on it")
     pill: str | None = Field(None, max_length=32, description="the label above: who/when ('Apollo + TPG', 'LBO · 2005')")

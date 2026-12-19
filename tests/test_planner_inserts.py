@@ -235,3 +235,31 @@ def test_a_type_card_is_not_a_lines_cut_edge_nor_a_bare_adverbial(line, bad):
 
 def test_a_date_clause_is_still_a_good_card():
     assert card_text("On November twentieth, nineteen sixty-three, it suspends") == "On November twentieth"
+
+
+def test_a_two_word_card_with_no_figure_or_name_is_weak():
+    from studio.planner.inserts import weak_card
+    assert weak_card("the receipts", "Everything, then, rests on the receipts.")
+    assert weak_card("a bank", "and then Haupt's borrowing from a bank.")
+    assert weak_card("brokerage accounts", "people who held brokerage accounts.")
+    assert not weak_card("Haupt's customers", "it's the Exchange that ends up helping to pay Haupt's customers.")
+    assert not weak_card("American Express", "the name behind those receipts was American Express.")
+    assert not weak_card("$4 million", "valued at $4 million")
+    assert not weak_card("the hole gets divided", "So the hole gets divided.")
+
+
+def test_a_weak_card_gives_way_to_a_whole_clause_with_its_subject():
+    from studio.planner.inserts import clause_card
+    assert clause_card("usually on a Friday. The loss sat between the two counts.") == \
+        "The loss sat between the two counts"
+    assert clause_card("The Exchange helped pay for strangers because the strangers were never the point.") == \
+        "the strangers were never the point"
+    # never a clause cut after a preposition: the subject is "a federal grand jury in Newark"
+    assert "Newark indicted" not in clause_card("A federal grand jury in Newark indicted Anthony DeAngelis.")
+    assert clause_card("Everything, then, rests on the receipts.") == "Everything, then, rests on the receipts"
+    assert clause_card("Somebody in that line gets left with the hole.") == ""
+    # a line that opens mid-sentence on a whole noun phrase; a name after "and then"
+    assert clause_card("the fund arranged with the banks. One paper shuts Ira Haupt out;") == \
+        "the fund arranged with the banks"
+    assert clause_card("could back Allied's borrowing from Haupt, and then Haupt's borrowing from a bank.") == \
+        "Haupt's borrowing from a bank"

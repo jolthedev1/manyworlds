@@ -205,6 +205,15 @@ def share_of(claims: list[str], display: str, max_words: int = 5) -> str:
     return ""
 
 
+def passive_clause(label: str) -> str:
+    """A fact's own short passive clause about what a sum is ("warehouse receipts had been forged" under $39M, F27):
+    a noun phrase, a passive verb, a participle and nothing after it. '' otherwise."""
+    m = re.match(r"^(.+?) (?:had been|has been|have been|were|was) (\w+)$", (label or "").strip())
+    if not m or len(label.split()) > 6 or not noun_phrase_ok(m.group(1)) or not _participle(_w(m.group(2))):
+        return ""
+    return label.strip()
+
+
 def lead_phrase(label: str) -> str:
     """A figure's narration words that open on "of" or a purpose "to": under a big figure they read on from it
     ("$4 / of financing for one oil company"; "$60M / to settle claimants' losses"), where gated_label wants a bare
@@ -216,6 +225,8 @@ def lead_phrase(label: str) -> str:
     if first == "of":
         rest = " ".join(ws[1:])
         return label.split(",")[0].strip() if _w(ws[1]) not in PRONOUNS and noun_phrase_ok(rest) else ""
+    if first == "for" and len(ws) >= 3 and _w(ws[1]) in ("every", "each"):
+        return label.split(",")[0].strip() if noun_phrase_ok(" ".join(ws[2:])) else ""   # a rate's own clause
     if first == "to" and len(ws) >= 3:
         verb = _w(ws[1])
         if not ws[1][:1].isalpha() or ws[1][:1].isupper() or verb in DETS | PRONOUNS | PREPS | AUX | CONJ or \
@@ -225,4 +236,4 @@ def lead_phrase(label: str) -> str:
     return ""
 
 
-__all__ = ["content_nouns", "count_noun", "gated_label", "lead_phrase", "share_of", "noun_phrase_ok", "subject_of_figure", "subject_phrase"]
+__all__ = ["content_nouns", "count_noun", "gated_label", "lead_phrase", "passive_clause", "share_of", "noun_phrase_ok", "subject_of_figure", "subject_phrase"]

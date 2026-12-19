@@ -702,7 +702,7 @@ def test_a_rate_is_never_cut_to_its_first_half():
     from studio.planner.moves import fig_tail
     # u024: "$4 of financing for one oil company" alone says $4 in all; the line says $4 per $1 of capital
     u = NS(text="four dollars of financing for one oil company, for every dollar of Haupt's own capital.")
-    assert fig_tail(u, NS(spoken="four dollars"), 7) == ""
+    assert fig_tail(u, NS(spoken="four dollars"), 7) == "for every dollar of Haupt's own capital"
     u = NS(text="sixty million dollars to settle claimants' losses. They say its stock dropped")
     assert fig_tail(u, NS(spoken="sixty million dollars"), 7) == "to settle claimants' losses"
 
@@ -738,3 +738,29 @@ def test_an_article_inside_a_chart_title_is_lowercase_unless_it_opens_a_name():
     # salad_back u154 read "Warehouse receipts vs. A 1972 settlement"
     assert versus_title(["warehouse receipts", "A 1972 settlement"], 60) == "Warehouse receipts vs. a 1972 settlement"
     assert versus_title(["Allied", "The New York Times"], 60) == "Allied vs. The New York Times"
+
+
+def test_a_floor_is_said_on_the_card_and_a_rate_by_its_own_clause():
+    from types import SimpleNamespace as NS
+    from studio.planner.labels import lead_phrase
+    from studio.planner.moves import more_than
+    # u024: "... More than | four dollars of financing for one oil company, for every dollar of Haupt's own capital"
+    # (F11: $37M on $8M of capital): the card says MORE THAN over "$4", "for every dollar of Haupt's own capital" under
+    prev = NS(idx=0, para=1, text="It had borrowed enough to supply Allied with about thirty-seven million. More than")
+    u = NS(idx=1, para=1, text="four dollars of financing for one oil company, for every dollar of Haupt's own capital.")
+    f = NS(spoken="four dollars")
+    assert more_than([prev, u], u, f)
+    assert not more_than([prev, NS(idx=1, para=2, text=u.text)], NS(idx=1, para=2, text=u.text), f)
+    assert lead_phrase("for every dollar of Haupt's own capital") == "for every dollar of Haupt's own capital"
+
+
+def test_a_hyphenated_sum_in_a_fact_is_read_whole_and_its_passive_clause_labels_it():
+    from types import SimpleNamespace as NS
+    from studio.planner.labels import passive_clause
+    from studio.planner.moves import fact_figure_label
+    # u106 "$39M" (F27: "$39-million in warehouse receipts had been forged") was read as $39 and stood bare
+    fact = NS(id="F27", claim='A later report said "$39-million in warehouse receipts had been forged."')
+    u = NS(idx=0, facts=["F27"])
+    said = fact_figure_label(NS(facts=[fact]), [u], u, NS(unit="$", magnitude=39e6), 4)
+    assert passive_clause(said) == "warehouse receipts had been forged"
+    assert passive_clause("those receipts had") == "" and passive_clause("the oil was in Bayonne") == ""
