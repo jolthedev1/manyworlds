@@ -273,7 +273,7 @@ def test_bleed_words_are_whole_inside_the_frame_and_quiet(tmp_path):
             width = size * sum(0.3 if c == " " else 0.35 if c in "IJ,.'" else 1.0 if c in "MW" else 0.72 for c in w)
             assert sw["margin"] + width + sw["drift"] <= 1920, (w, size)
         assert top >= sw["top"] and top + size * (len(lay["words"]) * sw["lead"] + 1 - sw["lead"]) <= 1080
-    assert lays[0]["words"] == ["BOTH", "IRA", "HAUPT"]
+    assert lays[0]["words"] == ["IRA", "HAUPT", "WILLISTON"]   # content words (spotWordsPick)
     assert sw["tone"] <= 0.3  # one tone off the ground: texture, not a headline
     c = _src("worlds/compositions.tsx")
     words = c[c.index("export const SpotWords"):c.index("// ---", c.index("export const SpotWords"))]
@@ -399,3 +399,32 @@ def test_source_lines_and_the_tape_are_phone_readable(tmp_path):
         body = c[c.index(comp):c.index("\n};\n", c.index(comp))]
         assert "fontSize: 16 * u" not in body and "fontSize: 17 * u" not in body, comp
         assert "SMALL_TYPE." in body, comp
+
+
+@needs_node
+def test_a_print_with_no_title_is_not_captioned_with_a_bare_comma(tmp_path):
+    """u014/u028/u123/u150: the print's border read ', 1957'."""
+    r = _run(tmp_path, "worlds/compositions.tsx",
+             "[['', '1957'], ['An office', '1960'], ['An office', ''], [undefined, undefined], ['  ', '1956']]"
+             ".map(([t, p]) => M.printCaption(t, p))")
+    assert r == ["1957", "An office, 1960", "An office", "", "1956"]
+    c = _src("worlds/compositions.tsx")
+    dp = c[c.index("export const DeskPrint"):c.index("\n};\n", c.index("export const DeskPrint"))]
+    assert "{printCaption(props.title, props.pill)}" in dp and "`, ${" not in dp
+    assert "y={Math.min(940, bottom - 60)}" in dp          # the print's tape stays above the caption band
+
+
+@needs_node
+def test_bleed_words_are_the_content_words_and_figures_stay_whole(tmp_path):
+    """u109: '$20,000,000' was set as '$20 / 000 / 000'; u023: the background read 'IT HAD BORROWED'."""
+    xs = ["the neighborhood of $20,000,000.", "it had borrowed against the oil", "Both Ira Haupt and Williston",
+          "It was in the tanks", "it is", "\u201cafter these brokerage houses\u201d"]
+    r = _run(tmp_path, "worlds/compositions.tsx", f"{json.dumps(xs)}.map((x) => M.spotWordsPick(x))")
+    assert r[0] == ["NEIGHBORHOOD", "$20,000,000"]
+    assert r[1] == ["BORROWED", "OIL"]
+    assert r[2] == ["IRA", "HAUPT", "WILLISTON"]
+    assert r[3] == ["TANKS"]
+    assert r[4] == ["IT", "IS"]                      # nothing but function words: the first words, not an empty field
+    assert r[5] == ["BROKERAGE", "HOUSES"]
+    c = _src("worlds/compositions.tsx")
+    assert "const all = spotWordsPick(phrase);" in c

@@ -172,8 +172,12 @@ export const DeskPage: React.FC<CP> = ({props, duration, spec}) => {
 
 /** A photograph as a print lying on the desk: big, at an angle, a second print under it, a clip, the place and year
  * written on the border and the credit on tape. Takes photo_prop props. */
+/** The words written on a print's border: 'title, year', the year alone when there is no title (was ', 1957'),
+ *  the title alone when there is no year. Exported for the test. */
+export const printCaption = (title: unknown, pill: unknown): string => [str(title).trim(), str(pill).trim()].filter(Boolean).join(', ');
+
 export const DeskPrint: React.FC<CP> = ({props, duration, spec}) => {
-  const {u} = useTheme();
+  const {u, bottom} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -203,10 +207,10 @@ export const DeskPrint: React.FC<CP> = ({props, duration, spec}) => {
         <Img src={paperTexture((s + 3) % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.18}} />
         {/* written on the border: the place, the year */}
         <div style={{position: 'absolute', left: border * u, bottom: border * 0.55 * u, fontFamily: st.serif, fontStyle: 'italic', fontSize: 44 * u, color: mix(p.ink, '#2B3A67', 0.5),
-          whiteSpace: 'nowrap', transform: 'rotate(-0.6deg)'}}>{str(props.title)}{props.pill ? `, ${str(props.pill)}` : ''}</div>
+          whiteSpace: 'nowrap', transform: 'rotate(-0.6deg)'}}>{printCaption(props.title, props.pill)}</div>
       </div>
       <PaperClip x={x0 + W0 * 0.62} y={0} rot={rot + 4} scale={1.3} />
-      {props.caption || props.subtitle ? <Tape x={1180} y={940} rot={-1.4} w={640} text={str(props.caption ?? props.subtitle)} ink={p.ink} /> : null}
+      {props.caption || props.subtitle ? <Tape x={1180} y={Math.min(940, bottom - 60)} rot={-1.4} w={640} text={str(props.caption ?? props.subtitle)} ink={p.ink} /> : null}
     </AbsoluteFill>
   );
 };
@@ -516,13 +520,32 @@ export const SpotSplit: React.FC<CP> = ({props, spec}) => {
   );
 };
 
+/** Words the bleed never sets: pronouns, auxiliaries, function words (the background read 'IT HAD BORROWED', u023). */
+const SPOT_SKIP = new Set(('a an the and or but nor so yet of to in on at by for from with into onto over under than as that this these those ' +
+  'it its it\'s he him his she her hers they them their we us our you your i me my who whom whose which what ' +
+  'is was are were be been being am has had have having do does did will would can could shall should may might must ' +
+  'not no very also just then there here when where while if all some any each both such own same only up out about ' +
+  'against after before between through during without within around across along')
+  .split(' '));
+/** The bleed's words, in order: the phrase's content words (nouns, names, figures), at most SPOT_WORDS.max. A figure
+ *  is one word with its commas ('$20,000,000', was '$20 / 000 / 000', u109). Falls back to the first words when the
+ *  phrase has no content word. Exported for the test. */
+export const spotWordsPick = (phrase: string): string[] => {
+  const toks = str(phrase).toUpperCase().replace(/[\u2018\u2019]/g, "'").split(/\s+/)
+    .map((w) => w.replace(/^[^A-Z0-9$]+/, '').replace(/[^A-Z0-9%]+$/, ''))
+    .map((w) => /\d/.test(w) ? w.replace(/[^0-9$%.,]/g, '') : w.replace(/[^A-Z0-9$%&'-]/g, ''))
+    .filter(Boolean);
+  const content = toks.filter((w) => /\d/.test(w) || !SPOT_SKIP.has(w.toLowerCase()));
+  return (content.length ? content : toks).slice(0, SPOT_WORDS.max);
+};
+
 /** SpotWords' bleed type: left margin, line advance, the tone toward the ink (0 = the ground), the drift (px). */
 export const SPOT_WORDS = {margin: 96, lead: 0.88, tone: 0.2, drift: 40, max: 3, top: 96, minSize: 200, gap: 24};  // top: under the chapter tag
 /** The bleed words' layout (1080p): at most SPOT_WORDS.max whole words, one per line, sized so the widest word
  *  (plus the drift) and the stack fit inside the frame: nothing is cut by an edge. `width100` measures a word at
  *  100px. Exported for the test. */
 export const spotWordsLayout = (phrase: string, width100: (w: string) => number, maxBottom = 1040): {words: string[]; size: number; top: number} => {
-  const all = phrase.toUpperCase().replace(/[^A-Z0-9$%&' -]+/g, ' ').split(/\s+/).filter(Boolean).slice(0, SPOT_WORDS.max);
+  const all = spotWordsPick(phrase);
   const room = 1920 - 2 * SPOT_WORDS.margin - SPOT_WORDS.drift - 40;
   const fit = (words: string[]) => {
     const byW = Math.min(...words.map((w) => (room / Math.max(1, width100(w))) * 100));
