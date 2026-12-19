@@ -554,7 +554,8 @@ def layout(spec, state: str, vals: dict | None = None, probe_tags: bool | dict =
                 q = out[c]
                 q.covered = True
                 if q.kind in ("token", "container") and not q.muted:
-                    names = [w for w in q.words if w.role == "label"]
+                    names = [w for w in q.words if w.role in ("label", "tag")]  # a spotlight's name tag too (S6
+                    # banks: lit under DEFERRED, it must still say who it is)
                     if names:
                         q.words, q.covered = names, False
                         q.hushed = True

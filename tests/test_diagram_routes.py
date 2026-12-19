@@ -287,3 +287,18 @@ def test_the_chapter_tag_keep_out_covers_the_longest_tag():
     assert L._band_of((600.0, 40.0, 640.0, 70.0)) == "tag"  # under the end of the long tag
     assert L._band_of((700.0, 40.0, 760.0, 70.0)) is None  # past it
     assert L._band_of((300.0, L.DRAW[1], 500.0, 200.0)) is None  # a drawing resting on DRAW's top is clear of it
+
+
+def test_a_lit_actor_under_a_stamp_keeps_its_name_tag():
+    """salad_back S6 (u121/u129): banks, lit under DEFERRED, showed no name, so the viewer could not tell who it was.
+    The stamp hides the words on the glyph, never the spotlight's name under it (here and in SpineDiagram.tsx)."""
+    from studio.schemas.diagram import DiagramSpec
+    spec = DiagramSpec.model_validate({"id": "b", "fit": False, "elements": [
+        {"id": "banks", "kind": "token", "glyph": "brick", "x": 960, "y": 500},
+        {"id": "deferred", "kind": "stamp", "x": 960, "y": 430, "text": "DEFERRED", "on": "banks", "covers": ["banks"]}],
+        "states": [{"name": "S1"}]})
+    pl = L.layout(spec, "S1", probe_tags={"banks": "BANKS"})
+    assert [w.text for w in pl["banks"].words if w.role == "tag"] == ["BANKS"]
+    assert L.spotlight_tag_fits(spec, "S1", "banks", "BANKS")
+    tsx = (Path(__file__).resolve().parents[1] / "renderer/src/kit/stage/SpineDiagram.tsx").read_text()
+    assert "tag: hushTag" in tsx and "t={c.tag(e.id)}" in tsx

@@ -464,9 +464,11 @@ const DiagramInner: React.FC<{props: SpineDiagramProps; duration: number}> = ({p
             if (muted && (e.kind === 'label' || e.kind === 'counter' || e.kind === 'stamp')) return null;
             const named = !mini && (e.kind === 'token' || e.kind === 'container');
             const hush = (id: string, k: string) => (named && k === 'label' ? txt(id, k) : '');
+            // ... and a spotlight's name tag: a lit actor under a stamp still says who it is (salad_back S6: BANKS)
+            const hushTag = (id: string) => (named ? tag(id) : '');
             return (
               <g key={e.id} transform={groupT(e.parent)} opacity={e.parent ? clamp01(val(e.parent, 'show') * 1.2) : 1}>
-                <Element c={muted ? {...ctx, txt: hush, muted: true} : ctx} e={e} />
+                <Element c={muted ? {...ctx, txt: hush, tag: hushTag, muted: true} : ctx} e={e} />
               </g>
             );
           })}
@@ -689,7 +691,7 @@ const Token: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
       {/* a spotlight's name: never smaller than TAG_PX (a small doc's own label size would be unreadable); its
           top stays where the label's would be (mirrored by diagram_layout) */}
       <Text c={c} x={p.x} y={p.y + (44 + (e.font_size ?? TXT.token_label) * 0.4) * s + Math.max(0, TAG_PX - (e.font_size ?? TXT.token_label) * s) * 0.74}
-        t={c.muted ? '' : c.tag(e.id)} size={Math.max((e.font_size ?? TXT.token_label) * s, TAG_PX)} col={ink} o={c.lit(e.id)} />
+        t={c.tag(e.id)} size={Math.max((e.font_size ?? TXT.token_label) * s, TAG_PX)} col={ink} o={c.lit(e.id)} />
     </g>
   );
 };
