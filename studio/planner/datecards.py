@@ -112,3 +112,31 @@ def calendar_candidates(inp: Inputs, units: list[Unit], u: Unit) -> list:
 
 
 __all__ = ["calendar_candidates", "WEEKDAY", "RHYTHM"]
+
+
+YEAR_PAGE_REL = 0.35
+
+
+def year_page_candidates(inp: Inputs, units: list[Unit], u: Unit) -> list:
+    """A line that says a year and dates no event ("The pass was born in 1981", "The case closed in 2012"): the
+    year's page, unlabelled, the year written in on its word. Nothing on it the narration does not say. A later line
+    saying the same year again ("Now go back to 1981") may bring the same page back once (a reprise, >= two minutes
+    on: search._hard). Offered only where a line would otherwise fall to a type card (Cand.stand_in)."""
+    from .intent import _spoken_years
+    from .moves import Cand
+    if u.intent.dates:
+        return []
+    ys = [y for y in _spoken_years(inp.words[u.i0:u.i1]) if 1600 <= y.value <= 2099 and y.start <= u.end - 0.8]
+    if not ys or not re.search(rf"\b{ys[0].value}\b", u.display or ""):
+        return []
+    y = ys[0]
+    if re.search(rf"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(?:\d{{1,2}},?\s+)?{y.value}\b",
+                 u.display or ""):
+        return []   # a month's year belongs to the month's page (dated_events / calendar_candidates)
+    props = {"mode": "year", "year": y.value}
+    why = f"says {y.value}: the year's page, written in on its word"
+    return [Cand("", "", "graphic", "calendar", props, f"cal:{y.value}", [("land", None, y.start)], YEAR_PAGE_REL, why,
+                 texts=[], stand_in=True),
+            Cand("", "", "graphic", "calendar", props, f"cal:{y.value}#again", [("land", None, y.start)],
+                 YEAR_PAGE_REL - 0.05, why + " again (the line goes back to it)", texts=[], stand_in=True,
+                 reprise=f"cal:{y.value}")]

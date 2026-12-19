@@ -1205,8 +1205,10 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         elif not spoiler:
             out += single_date_card(u, e, t_land)
     # --- a calendar: the day or weekday the line says (studio/planner/datecards.py)
-    from .datecards import calendar_candidates
+    from .datecards import calendar_candidates, year_page_candidates
     out += calendar_candidates(inp, units, u)
+    if not any(c.component == "calendar" for c in out):
+        out += year_page_candidates(inp, units, u)
     # --- the case file: the line's source pulled from the film's file drawer (studio/planner/casefile.py)
     from .casefile import case_file_candidates
     out += case_file_candidates(inp, units, u)
@@ -1433,6 +1435,58 @@ RELIGHT_ACTORS = 6        # actors offered per line (each once per state: its as
 RELIGHT_RUN = 2           # a relight never makes a run of diagram shots longer than this (a spotlight: this + 1)
 
 
+PREVIEW_WINDOW_S = 20.0   # a line naming the first state's actor this soon before the state's own word previews it
+PREVIEW_REL = 0.3
+
+
+def relight_reads(dm, story: str, actor: str) -> bool:
+    """Whether lighting `actor` on `story`'s resting camera reads on screen (big enough, not lost in the drawing).
+    The single legibility gate for relights and previews: spine-comp's spot check plugs in here."""
+    return True
+
+
+def _preview(inp: Inputs, units: list[Unit], u: Unit, d: "DiagramState", R: dict) -> list[Cand]:
+    """Before the diagram's first state is fired: a line naming one of its actors, shortly before the state's own word,
+    shows the scale with just the actors named so far (the rest hidden); the next such line adds its actor; the
+    state's word brings the rest (the build-completion branch of diagram_candidates). The cold open's lines get a
+    picture of what they are about, drawn only from the story's own diagram, instead of a row of type cards."""
+    dm = inp.diagram
+    first = dm.states[0]
+    fire = next((v for v in units[u.idx + 1:] if v.intent.mechanism is not None
+                 and v.intent.mechanism.source != "reveal"), None)
+    if fire is None or fire.intent.mechanism.state != first.id or not 0 < fire.t0 - u.t0 <= PREVIEW_WINDOW_S:
+        return []
+    if d.shown not in (None, first.id) or (d.shown == first.id and not d.hidden):
+        return []
+    from .intent import bound_mentions
+    words = {e["id"]: " ".join(str(e.get(k) or "") for k in ("text", "sub", "label"))
+             for e in ((dm.spec or {}).get("elements") or [])}
+    # an actor printing a figure the narration has not said yet would give the next line away
+    pool = [e for e in first.adds if dm.elements.get(e) and dm.elements[e].spot and relight_reads(dm, first.id, e)
+            and not spoils_figure(inp, u, words.get(e, ""))]
+    if d.shown is not None:
+        pool = [e for e in pool if e in d.hidden]
+    said = sorted(list(u.intent.mentions) + list(bound_mentions(inp, u)), key=lambda m: m[1])
+    named = list(dict.fromkeys(m[0] for m in said if m[0] in pool))[:2]
+    if not named:
+        return []
+    rest = dm.rest_focus.get(first.id, "all")
+    held = [e for e in first.adds if e not in named and (d.shown is None or e in d.hidden)]
+    props = {"state": first.id, "focus": rest, "accent": named[0], "light": named, "hide": held}
+    if d.shown is not None:
+        props.update({"from_state": first.id, "from_focus": d.focus or rest, "reveal": named})
+    if dm.spec is not None:
+        props["spec"] = dm.spec
+    t = {m[0]: m[1] for m in reversed(said)}
+    syncs = [("reveal", str(k), t[e]) for k, e in enumerate(named)]
+    why = (f"names \"{next(m[2] for m in said if m[0] == named[0])}\" before {first.id} is fired: the "
+           f"{named[0].replace('_', ' ')} on the scale alone, the rest of the drawing still to come")
+    c = Cand("", "", "graphic", "spine_diagram", props, f"preview:{first.id}:{'+'.join(named)}", syncs, PREVIEW_REL,
+             why, camera="focus", designed=False, stand_in=True,
+             diagram={"state": first.id, "focus": rest, "hidden": tuple(held), "revealed": tuple(named)})
+    return [finish(c, u, R)]
+
+
 def stands_in(c: Cand) -> bool:
     """Whether `c` only stands in for a type card (Cand.stand_in)."""
     return c.stand_in
@@ -1447,7 +1501,8 @@ def _relight_actors(dm, story: str, d) -> list[str]:
     out = []
     for eid in [st.accent] + list(st.adds) + list(dm.elements):
         el = dm.elements.get(eid or "")
-        if el is None or not el.spot or eid == d.lit or (eid or "") in d.hidden or eid in out:
+        if el is None or not el.spot or eid == d.lit or (eid or "") in d.hidden or eid in out or \
+                not relight_reads(dm, story, eid):
             continue
         if el.shown_in and story not in el.shown_in:
             continue
@@ -1498,7 +1553,7 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
     if mech is not None and mech.source != "reveal":
         story = mech.state
     if story is None:
-        return []
+        return _preview(inp, units, u, d, R) if comp == "spine_diagram" and mech is None else []
     rest = dm.rest_focus.get(story, "all")
     base: dict = {"state": story}
     if d.shown is not None:
@@ -1520,7 +1575,21 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
     why = ""
     rel = 0.0
     stand_in = False
-    if mech is not None and mech.source != "reveal" and (d.shown is None or order.index(mech.state) > order.index(d.shown)):
+    if comp == "spine_diagram" and mech is not None and mech.source != "reveal" and d.shown == mech.state and \
+            d.story is None and d.hidden:
+        # the first state's own word after a preview (_preview): what the preview held back arrives on it
+        st = dm.states[order.index(mech.state)]
+        note_hide = [n.split(":", 1)[1] for n in it.notes if n.startswith("hide:")]
+        props.update({"state": story, "from_state": story, "from_focus": d.focus or rest, "focus": rest,
+                      "accent": st.accent, "reveal": [h for h in d.hidden if h not in note_hide]})
+        if note_hide:
+            props["hide"] = note_hide
+        # all of them land together (a revealed part keeps no `at` of its own): on the line's first word, so the
+        # last of them is not still arriving as the shot cuts (ep02 u019's state word, "forever", ends the line)
+        syncs.append(("land", None, u.t0))
+        why = f"fires {mech.state} ({st.what.split(':')[0]}) on its line: the parts the preview held back arrive"
+        rel = 0.97
+    elif mech is not None and mech.source != "reveal" and (d.shown is None or order.index(mech.state) > order.index(d.shown)):
         # diagram_change: the state lands on its word
         st = dm.states[order.index(mech.state)]
         props["accent"] = (dm.elements.get(mech.element).accent if dm.elements.get(mech.element) else None) or st.accent

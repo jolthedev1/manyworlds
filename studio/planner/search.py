@@ -527,11 +527,13 @@ class Planner:
         (a relight, or a spotlight straight after another diagram shot: moves.stands_in) takes only a type card's
         place: never on a line with a real picture of its own, used elsewhere or not (the pictures stay where the
         plan puts them), and each actor's relight once per state (never relaxed back)."""
+        sc = self.static[u.idx]
         dc = diagram_candidates(self.inp, self.units, u, st.d, self.R)
-        if any(c.real for c in self.static[u.idx]):
+        if any(c.real for c in sc):
+            sc = [c for c in sc if not stands_in(c)]
             dc = [c for c in dc if not stands_in(c)]
         dc = [c for c in dc if not stands_in(c) or c.asset not in st.used]
-        return self.static[u.idx] + dc
+        return sc + dc
 
     def evaluate(self, st: State, u: Unit) -> list[tuple[Cand, float, str, str]]:
         """Every candidate of `u` after state `st`: (candidate, score, join, why not or '')."""
