@@ -345,3 +345,52 @@ def test_a_figure_is_labelled_from_the_fact_that_writes_it():
     assert fact_figure_label(inp, [u0, u1], u0, twenty) == "Haupt's capital deficiency"
     assert fact_figure_label(inp, [u0, u1], u1, eight) == "Haupt's capital"
     assert fact_figure_label(inp, [u0, u1], u0, eight) == ""      # F11 is not cited by u0 or the line before
+
+
+# ------------------------------------------------------------------------------------------------ chart titles
+
+from studio.planner.charttitles import chart_title, ledger_title, versus_title  # noqa: E402
+
+
+def test_a_comparison_title_says_what_the_bars_are():
+    assert versus_title(["Haupt\u2019s capital deficiency", "Haupt's capital"]) == "Haupt: capital deficiency vs. capital"
+    assert versus_title(["Ira Haupt's capital", "Haupt's debts"]) == "Haupt: capital vs. debts"
+    assert versus_title(["quantity of oil", "warehouse receipts"]) == "Quantity of oil vs. warehouse receipts"
+
+
+def test_a_title_adds_no_claim_the_labels_do_not_carry():
+    t = versus_title(["Haupt's capital deficiency", "Haupt's capital"])
+    assert not any(w in t.lower() for w in ("twice", "times", "more", "less", "huge", "only", "%"))
+
+
+def test_no_title_from_a_pronoun_or_too_long_labels():
+    assert versus_title(["It's a lot", "It's more"]) == "It's a lot vs. It's more"
+    assert versus_title(["a" * 30, "b" * 30]) == ""
+    assert chart_title("", ["a" * 30, "b" * 30], 40, "$20M vs. $8M") == "$20M vs. $8M"
+    assert chart_title("Who lent to Allied", ["x", "y"]) == "Who lent to Allied"
+
+
+def test_ledger_titles_are_plain():
+    assert ledger_title(["Bank of America", "Chase"], True) == "The amounts and their total"
+    assert ledger_title(["Bank of America", "Chase"], False) == "Bank of America, Chase"
+
+
+def test_the_planner_never_titles_a_chart_with_its_chapter():
+    src = open("studio/planner/moves.py", encoding="utf-8").read()
+    assert "u.intent.title or u.chapter_title" not in src
+    for comp in ("scale_chart", "unit_grid", "timeline"):
+        # their headers no longer carry the chapter name
+        assert '"kicker": _clip(u.chapter_title, 30)}' not in src
+
+
+def test_amount_labels_from_facts():
+    def lab(claim, v):
+        inp = SimpleNamespace(facts=[Fact(id="F", para="", claim=claim, status="", source="")])
+        u = SimpleNamespace(idx=0, facts=["F"])
+        f = Figure(value=v / 1e6, unit="$", scale=1e6, prefix="$", suffix="M", decimals=0, display="", spoken="",
+                   t0=0, t1=0)
+        return fact_figure_label(inp, [u], u, f)
+    assert lab('there were "$136,000,000 in valid and forged warehouse receipts" in circulation.', 136e6) == \
+        "valid and forged warehouse receipts"
+    assert lab("The New Yorker reported that Haupt's capital in early November 1963 was about $8 million.", 8e6) \
+        == "Haupt's capital"

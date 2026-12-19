@@ -36,6 +36,7 @@ from dataclasses import dataclass, field, replace
 
 from ..editorial.variety import classify, load_rules
 from .inputs import norm, screen_credit
+from .charttitles import chart_title, ledger_title
 from .intent import STOP, VAGUE, is_key_figure
 from .model import Asset, Evidence, Figure, Inputs, Unit
 
@@ -435,8 +436,10 @@ def spoils_figure(inp: Inputs, u: Unit, text: str) -> bool:
     return any(not any(number_matches(sp, [c]) for sp in said) for c in shown)
 
 
-_AMOUNT_LEAD = re.compile(r"\s+(?:was|were|is|are|came to|totall?ed|stood at|reached|of|at|as|to)\s+"
+_AMOUNT_LEAD = re.compile(r"\s+(?:was|were|is|are|came to|totall?ed|stood at|reached|of|at|as|to|for)\s+[\"\u201c]?"
                           r"(?:about|some|approximately|roughly|nearly|almost|around|more than|over|only)?\s*$", re.I)
+_AMOUNT_IN = re.compile(r"^\s*(?:million|billion|thousand)?\s*in\s+([a-z][a-z ,-]*?)(?=[\"\u201d.,;:]|\s+(?:for|to|that|which|"
+                        r"in|on|at|by|from)\b|$)", re.I)
 
 
 def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int = 3) -> str:
@@ -453,11 +456,17 @@ def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int
             amt = fact_amounts(m.group(0))
             if len(amt) != 1 or amt[0][0] != f.unit or abs(amt[0][1] - f.magnitude) > 1e-6 * max(1.0, f.magnitude):
                 continue
+            # "$136,000,000 in valid and forged warehouse receipts": what the amount is in, when the fact says it
+            after = _AMOUNT_IN.match(fact.claim[m.end():])
+            if after and 2 <= len(after.group(1).split()) <= 5:
+                return after.group(1).strip(" ,")
             head = fact.claim[:m.start()]
             lead = _AMOUNT_LEAD.search(head)
             if not lead:
                 continue
-            x = head[:lead.start()]
+            x = re.split(r",\s*", head[:lead.start()])[-1].strip(" \"\u201c")        # its own clause
+            x = re.sub(r"^.*?\b(?:reported|reports|said|says|noted|found|wrote)\s+(?:that\s+)?", "", x)   # its source
+            x = re.split(r"\s+(?:that|which|who)\s+", x)[0]
             x = re.split(r"\s+(?:in|at|on|during|by|from|for)\s+", x)[0]     # "Haupt's capital in early November"
             ws = [w for w in x.split() if w][-n:]
             while ws and norm(ws[0]) in _TAIL_LEAN | {"described", "said", "reported", "found"}:
@@ -676,16 +685,17 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             v, g = prev[-1]
             ratio = g.magnitude / max(1e-9, f.magnitude)
             if 0.15 <= ratio <= 6.5:
-                left = {"label": _clip(v.intent.labels.get(g.key()) or fact_figure_label(inp, units, v, g)
-                                       or fig_label(v, g, 3), 40), "value": g.value,
+                fl_l, fl_r = fact_figure_label(inp, units, v, g), fact_figure_label(inp, units, u, f)
+                left = {"label": _clip(v.intent.labels.get(g.key()) or fl_l or fig_label(v, g, 3), 40), "value": g.value,
                         "prefix": g.prefix or None, "suffix": g.suffix or None, "decimals": g.decimals,
                         "tone": "accent" if g.magnitude >= f.magnitude else None}
-                right = {"label": _clip(u.intent.labels.get(f.key()) or fact_figure_label(inp, units, u, f)
-                                        or fig_label(u, f, 3), 40), "value": f.value,
+                right = {"label": _clip(u.intent.labels.get(f.key()) or fl_r or fig_label(u, f, 3), 40), "value": f.value,
                          "prefix": f.prefix or None, "suffix": f.suffix or None, "decimals": f.decimals,
                          "tone": "accent" if f.magnitude > g.magnitude else None}
                 # with no title of its own the chart is titled by its chapter: then the chapter is not its kicker too
-                props = {"title": _clip(u.intent.title or u.chapter_title, 40),
+                # the title says what the two bars are (from their labels), never the chapter's name
+                props = {"title": chart_title(u.intent.title, [fl_l, fl_r] if fl_l and fl_r else [], 40,
+                                              f"{g.display} vs. {f.display}"),
                          "kicker": _clip(u.chapter_title, 30) if u.intent.title else "",
                          "left": {k: x for k, x in left.items() if x is not None},
                          "right": {k: x for k, x in right.items() if x is not None}, "count": "pop"}
@@ -704,11 +714,14 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if far:
             v, g = far[-1]
             ratio = max(f.magnitude, g.magnitude) / min(f.magnitude, g.magnitude)
-            items = [{"label": _clip(w.intent.labels.get(x.key()) or fig_label(w, x, 4), 44), "value": x.value,
+            flabs = [fact_figure_label(inp, units, w, x) for w, x in ((v, g), (u, f))]
+            items = [{"label": _clip(w.intent.labels.get(x.key()) or fl or fig_label(w, x, 4), 44), "value": x.value,
                       "prefix": x.prefix or None, "suffix": x.suffix or None, "decimals": x.decimals,
-                      "magnitude": x.magnitude} for w, x in ((v, g), (u, f))]
+                      "magnitude": x.magnitude} for (w, x), fl in zip(((v, g), (u, f)), flabs)]
             props = {"items": [{k: y for k, y in i.items() if y is not None} for i in items],
-                     "kicker": _clip(u.chapter_title, 30)}
+                     # a "vs." title only from labels the facts give (what each amount is); otherwise the amounts
+                     "title": chart_title(u.intent.title, flabs if all(flabs) else [], 48,
+                                          f"{g.display} and {f.display}, to scale")}
             out.append(Cand("", "", "graphic", "scale_chart", props, None,
                             [("reveal", "0", u.start + 0.2), ("reveal", "1", f.t0)], 0.84,
                             f"{f.display} against {g.display} said {f.t0 - g.t0:.0f}s earlier: {ratio:,.0f}x apart, "
@@ -741,7 +754,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
                     tot = sum(round(x.magnitude / unit_b, 2) for _, x, _ in tail)
                     if abs(tot - fval) <= 0.04 * fval:
                         rows = [_row(*r) for r in tail]
-                        props = {"rows": rows, "title": _clip(u.intent.title or u.chapter_title, 48),
+                        props = {"rows": rows, "title": (u.intent.title or "")[:48] or
+                                 ledger_title([r["label"] for r in rows], True),
                                  "total": {"label": "Total", "value": round(tot, 2), "prefix": "$", "suffix": sfx,
                                            "decimals": 0 if round(tot, 2) == int(tot) else 1, "from": rows[0]["value"]},
                                  "new_index": len(rows) - 1}
@@ -756,7 +770,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             if not done and who and LEDGER_VERBS.search(u.text) and len({r[2] for r in named} - {who}) >= 1 \
                     and f.t0 - u.start <= 1.5:
                 rows = ([_row(*r) for r in named if r[2] != who][-3:] + [_row(u, f, who)])
-                props = {"rows": rows, "title": _clip(u.intent.title or u.chapter_title, 48)}
+                props = {"rows": rows, "title": (u.intent.title or "")[:48] or ledger_title([r["label"] for r in rows], False)}
                 out.append(Cand("", "", "graphic", "running_ledger", props, None, [("land", None, f.t0)], 0.68,
                                 f"{who} joins the film's ledger ({len(rows) - 1} entries before it): the new line "
                                 "writes in on the word", texts=[props["title"]], figure=f))
@@ -768,7 +782,8 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if len(pct) >= 2 and pct[0][1].t0 - u.start <= 1.2 and pct[-1][1].t0 < u.end:
             bars = [{"label": _clip(v.intent.labels.get(g.key()) or fig_label(v, g, 3), 24), "value": round(g.value, 1),
                      "highlight": k == len(pct) - 1} for k, (v, g) in enumerate(pct[:3])]
-            props = {"title": _clip(u.intent.title or u.chapter_title, 40), "bars": bars, "orientation": "horizontal",
+            props = {"title": chart_title(u.intent.title, [b["label"] for b in bars], 40, "Shares compared"),
+                     "bars": bars, "orientation": "horizontal",
                      "value_suffix": "%", "decimals": 0, "count": "pop"}
             out.append(Cand("", "", "graphic", "bar_chart", props, None,
                             [("reveal", str(k), g.t0) for k, (_, g) in enumerate(pct[:3])], 0.8,
@@ -806,8 +821,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             noun = (m.group(2) or "").strip()
             rest = " ".join(w for w in u.text[m.end():].split()[:5] if norm(w) not in ("at", "all"))
             label = _clip(" ".join(x for x in (noun + ("s" if noun and not noun.endswith("s") else ""), rest) if x), 60)
-            props = {"total": n, "count": k, "headline": f"{k} in {n}", "label": label or None,
-                     "kicker": _clip(u.chapter_title, 30), "icon": "dot"}
+            props = {"total": n, "count": k, "headline": f"{k} in {n}", "label": label or None, "icon": "dot"}
             out.append(Cand("", "", "graphic", "unit_grid", {x: y for x, y in props.items() if y is not None}, None,
                             [("land", None, t)], 0.86,
                             f"says a proportion (\"{m.group(0).strip()}\"): {n} tokens, {k} lit on the word", texts=[]))
@@ -815,7 +829,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         if g.unit == "%" and 1 <= g.value <= 99 and abs(g.value - round(g.value)) < 1e-6 and \
                 re.search(re.escape(g.spoken.split()[-1]) + r"\s+of\b", u.text.lower()):
             props = {"total": 100, "count": int(round(g.value)), "headline": g.display, "icon": "square",
-                     "label": _clip(fig_label(u, g, 5), 60), "kicker": _clip(u.chapter_title, 30)}
+                     "label": _clip(fig_label(u, g, 5), 60)}
             out.append(Cand("", "", "graphic", "unit_grid", props, None, [("land", None, g.t0)], 0.64,
                             f"{g.display} OF a whole: a hundred squares, {int(round(g.value))} lit on the word", texts=[],
                             figure=g))
@@ -837,7 +851,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         # a label printing a figure the narration has not said yet gives the next line away: not this timeline
         spoiler = any(spoils_figure(inp, u, x.label) for x in shown)
         props = {"events": [{"date": x.date, "label": _clip(x.label, 60)} for x in shown],
-                 "highlight_index": shown.index(e), "kicker": _clip(u.chapter_title, 30)}
+                 "highlight_index": shown.index(e), "kicker": "The dates so far"}
         if not spoiler:
             out.append(Cand("", "", "graphic", "timeline", props, None, [("reveal", str(shown.index(e)), t_land)],
                             0.6 if len(shown) > 1 else 0.5,
