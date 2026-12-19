@@ -143,8 +143,12 @@ def _quote_run(beat: dict, comp: str, text: str) -> bool:
     if comp != "doc_quote":
         return False
     body = ((beat.get("graphic") or {}).get("props") or {}).get("text")
+    if not isinstance(body, str):
+        return False
     run = _norm(text.strip().rstrip(".…"))
-    return isinstance(body, str) and bool(run) and run in _norm(body)
+    if not run:   # the quote's lone leading '…', set as its own run before the words build in
+        return body.strip().lstrip("\"\u201c\u2018'").startswith(("…", "..."))
+    return run in _norm(body)
 
 
 def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 1920, height: int = 1080,

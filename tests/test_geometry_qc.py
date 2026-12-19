@@ -175,6 +175,9 @@ def test_a_doc_quote_tail_ending_on_its_elision_is_not_a_cut_label():
            "occluders": [], "hits": [], "backs": []}
     f = run(geo, beat(comp="doc_quote", props=props))
     assert [(x.check, x.data["text"][:5]) for x in f] == [("text_truncated", "Floor")]
+    # mid-build, the quote's leading elision is a run of its own (u017, u042): it strips to nothing
+    lead = {"texts": [text(0, "\u2026", [400, 500, 430, 560], svg=False)], "occluders": [], "hits": [], "backs": []}
+    assert run(lead, beat(comp="doc_quote", props={"text": "\u2026after these houses violated the rule."})) == []
 
 
 def test_faded_text_is_not_judged():
