@@ -24,7 +24,7 @@ export const chapterAt = <C extends {start_frame: number}>(chapters: C[], frame:
   return cur;
 };
 
-const norm = (x: unknown) => String(x ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+const norm = (x: unknown) => String(x ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, '');
 /** True when a card's own kicker, pill or chapter label already says the chapter's label. Exported for the test. */
 export const cardNamesChapter = (props: Record<string, unknown>, label: string): boolean => {
   const l = norm(label);
