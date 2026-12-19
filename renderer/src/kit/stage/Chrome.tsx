@@ -6,6 +6,16 @@ import {RenderBeat} from '../../types';
 import {useStage, useTheme} from '../theme';
 import {ChapterTag, StageBug, StageTone} from './Stage';
 import {useMotion} from '../../motion/context';
+import {WorldSpec, worldPalette} from '../worlds/looks';
+
+/** RGB distance between two #rrggbb colours (0..441). */
+export const colourDistance = (a: string, b: string): number => {
+  const c = (h: string) => [0, 1, 2].map((i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16));
+  const [x, y] = [c(a), c(b)];
+  return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+};
+/** Under this distance the tag's accent number block vanishes into the ground (orange on the amber field). */
+export const TAG_GROUND_MIN = 90;
 
 /** The chapter in effect at `frame` (the last one whose start_frame <= frame), or null. */
 export const chapterAt = <C extends {start_frame: number}>(chapters: C[], frame: number): C | null => {
@@ -27,7 +37,12 @@ export const StageChrome: React.FC<{beats: RenderBeat[]}> = ({beats}) => {
   const ch = chapterAt(st.chapters, frame);
   const showTag = ch && (st.chapterTag === 'always' || (st.chapterTag === 'stage' && onStage));
   const props = (beat?.graphic?.props ?? {}) as Record<string, unknown>;
-  const tone: StageTone = graphic === 'hero_number' && props.tone !== 'ink' ? 'accent' : 'ink';
+  // Was: a world's colour field never reached the tag, so on the Spotlight's amber field (salad-oil film, 30 cards)
+  // the orange number block sat orange-on-orange. A ground that close to the accent takes the accent-field tag.
+  const world = (beat as {world?: WorldSpec | null} | undefined)?.world;
+  const ground = world?.name ? worldPalette(world).ground : null;
+  const nearAccent = Boolean(ground && /^#[0-9a-f]{6}$/i.test(ground) && colourDistance(ground, st.accent) < TAG_GROUND_MIN);
+  const tone: StageTone = (graphic === 'hero_number' && props.tone !== 'ink') || nearAccent ? 'accent' : 'ink';
   // the tag eases in with each new scene so a cut never shows it popping
   const local = beat ? frame - beat.start_frame : 0;
   // v2.6: across a continuous cut (a pan inside one world, a carry) the same chapter's tag stays put

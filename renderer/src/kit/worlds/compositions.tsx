@@ -13,7 +13,8 @@ import {alpha, easeOut, formatNumber, num, resolveSrc, str} from '../common';
 import {useSync} from '../sync';
 import {useStage, useTheme} from '../theme';
 import {mix} from '../stage/tokens';
-import {fitSize} from '../stage/parts';
+import {fitSize, measure} from '../stage/parts';
+import {breakInto} from '../stage/linebreak';
 import {hash01, seedOf} from '../stage/Stage';
 import {Guilloche, Highlighter, PaperClip, STREET_FILTER, Stamp, StreetGrade} from './grounds';
 import {WorldPalette, WorldSpec, worldPalette} from './looks';
@@ -185,24 +186,31 @@ export const DeskPrint: React.FC<CP> = ({props, duration, spec}) => {
 };
 
 /** A type card in the Spotlight: the words set as large as the frame allows, balanced over lines, never cropped.
- * Takes hero_number props with `text`. */
+ * Takes hero_number props with `text`.
+ * Was (salad-oil film, 57 cards): lines cut by equal word count ("THE CASH A / POSITION DEMANDS") and every line
+ * faded up from opacity 0 starting on frame 2, so each cut showed ~8 frames of an empty colour field. Lines now
+ * break where the phrase does (linebreak.ts) and arrive from SPOT_TYPE_FLOOR: the words are on the cut frame. */
+export const SPOT_TYPE_FLOOR = 0.45;
 export const SpotType: React.FC<CP> = ({props, spec}) => {
   const {u} = useTheme();
   const st = useStage();
   const frame = useCurrentFrame();
   const p = worldPalette(spec);
-  const words = str(props.text).toUpperCase().split(/\s+/).filter(Boolean);
-  const n = words.length <= 2 ? 1 : words.length <= 5 ? 2 : 3;
-  const per = Math.ceil(words.length / n);
-  const lines = Array.from({length: n}, (_, i) => words.slice(i * per, (i + 1) * per).join(' ')).filter(Boolean);
+  const text = str(props.text).toUpperCase().split(/\s+/).filter(Boolean).join(' ');
+  const count = text ? text.split(' ').length : 0;
+  const n = count <= 2 ? 1 : count <= 5 ? 2 : 3;
+  const lines = breakInto(text, n, (l) => measure(l, st.display, 100, 400));
   const size = Math.min(...lines.map((l) => fitSize(l, st.display, 1680, n === 1 ? 420 : n === 2 ? 300 : 220)));
   return (
     <AbsoluteFill style={{justifyContent: 'center', paddingLeft: 110 * u}}>
-      {props.pill ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 22 * u, letterSpacing: '0.28em', textTransform: 'uppercase', color: p.ink, marginBottom: 26 * u}}>{str(props.pill)}</div> : null}
-      {lines.map((l, i) => (
-        <div key={i} style={{fontFamily: st.display, fontSize: size * u, lineHeight: 0.98, color: p.ink, letterSpacing: '-0.015em', whiteSpace: 'nowrap',
-          opacity: ramp(frame, 2 + i * 5, 10), transform: `translateY(${(1 - ramp(frame, 2 + i * 5, 14)) * 40 * u}px)`}}>{l}</div>
-      ))}
+      {props.pill ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 30 * u, letterSpacing: '0.24em', textTransform: 'uppercase', color: p.ink, marginBottom: 22 * u, opacity: 0.85}}>{str(props.pill)}</div> : null}
+      {lines.map((l, i) => {
+        const r = ramp(frame, i * 4, 12);
+        return (
+          <div key={i} style={{fontFamily: st.display, fontSize: size * u, lineHeight: 0.98, color: p.ink, letterSpacing: '-0.015em', whiteSpace: 'nowrap',
+            opacity: SPOT_TYPE_FLOOR + (1 - SPOT_TYPE_FLOOR) * r, transform: `translateY(${(1 - r) * 18 * u}px)`}}>{l}</div>
+        );
+      })}
     </AbsoluteFill>
   );
 };
@@ -342,6 +350,9 @@ export const EngravedNumber: React.FC<CP> = ({props, spec}) => {
 // ------------------------------------------------------------------------------------------------ the Spotlight
 
 /** Type as image: the number so big it runs off the frame. Takes hero_number props. */
+export const SPOT_BLEED_MAX = 900;
+/** 1080p y of the figure's baseline: the top of the caption band, so captions never cross the digits. */
+export const SPOT_BLEED_BASELINE = 860;
 export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   const {u} = useTheme();
   const st = useStage();
@@ -353,16 +364,18 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   const text = figure(props);
   const k = spring({frame: frame - (land - 6), fps, config: {damping: 11, stiffness: 190}});
   const drift = interpolate(frame, [0, Math.max(1, duration)], [0, -40]);
-  // the figure overruns the frame by ~15% (type as image) but every glyph stays readable
-  const size = Math.min(1100, fitSize(text, st.display, 2150, 1100));
+  // the figure overruns the frame at ONE SIDE (type as image) but every glyph stays readable. Was: it also ran 22%
+  // off the bottom, through the caption band: "$40M" / "$8M" with their feet cut and the caption painted across
+  // the digits. Its baseline now sits on the caption band's top edge (SPOT_BLEED_BASELINE).
+  const size = Math.min(SPOT_BLEED_MAX, fitSize(text, st.display, 1980, SPOT_BLEED_MAX));
   const right = hash01(s) > 0.5;
   const shadow = mix(p.ground, '#000000', 0.38);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <div style={{position: 'absolute', [right ? 'right' : 'left']: -0.06 * size * u, bottom: -0.22 * size * u, whiteSpace: 'nowrap', fontFamily: st.display,
-        fontSize: size * u, lineHeight: 1, color: p.ink, letterSpacing: '-0.03em',
+      <div style={{position: 'absolute', [right ? 'right' : 'left']: -0.05 * size * u, top: (SPOT_BLEED_BASELINE - 0.98 * size) * u, whiteSpace: 'nowrap', fontFamily: st.display,
+        fontSize: size * u, lineHeight: 1.2, color: p.ink, letterSpacing: '-0.03em',
         textShadow: `${0.018 * size * u}px ${0.018 * size * u}px 0 ${shadow}`,
-        transform: `translate(${drift * u}px, ${(1 - k) * 260 * u}px)`}}>{text}</div>
+        transform: `translate(${drift * u}px, ${(1 - k) * 120 * u}px)`, opacity: 0.45 + 0.55 * Math.min(1, Math.max(0, k))}}>{text}</div>
       <div style={{position: 'absolute', [right ? 'left' : 'right']: 96 * u, top: 96 * u, maxWidth: 1300 * u, textAlign: right ? 'left' : 'right', opacity: ramp(frame, land, 12)}}>
         {props.pill ? <div style={{fontFamily: st.label, fontWeight: 700, fontSize: 22 * u, letterSpacing: '0.28em', textTransform: 'uppercase', color: p.ink, marginBottom: 14 * u}}>{str(props.pill)}</div> : null}
         {props.sub ? <div style={{fontFamily: st.serif, fontStyle: 'italic', fontSize: 46 * u, lineHeight: 1.15, color: p.ink, whiteSpace: 'nowrap'}}>{str(props.sub)}</div> : null}

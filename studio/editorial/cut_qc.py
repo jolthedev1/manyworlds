@@ -1019,6 +1019,46 @@ def blank_entry(beat_id: str, series: list[tuple[float, float]], settled: float,
                     "bar on frame 0), or cut to it later", sev, beat_id, {"t_half": half})]
 
 
+BLANK_CUT_FIRST = 0.10   # ink on the cut frame itself under this share of the settled card: an empty field
+BLANK_CUT_NEXT = 0.60    # ... and still under this share 0.1 s later (a 1-frame blank before a full card is fine)
+BLANK_CUT_MANY = 5       # this many in one film is a habit of a component, not one slow card
+
+
+def blank_cut(beat_id: str, series: list[tuple[float, float]], settled: float, t0: float) -> list[Finding]:
+    """The cut lands on an empty frame: the card fills in within blank_entry's 0.5 s, so blank_entry passes it, but
+    every cut shows a few frames of bare colour field before the words. Was: the Spotlight type cards of the
+    salad-oil film (57 of them) each opened on an empty bottle-green or amber field (text faded up from opacity 0
+    on frame 2); measured on that film this flags 45 of the 57 and 9 other genuinely empty cut frames.
+    series: (seconds after the cut, ink share), starting at the cut frame (0.0)."""
+    if settled <= 0.004 or not series or series[0][0] > 1e-6:
+        return []
+    first = series[0][1]
+    nxt = next((v for dt, v in series[1:] if dt <= 0.12), None)
+    if first >= BLANK_CUT_FIRST * settled or (nxt is not None and nxt >= BLANK_CUT_NEXT * settled):
+        return []
+    return [Finding("blank_cut", round(t0, 2), f"{beat_id} cuts in on a near-empty frame ({first / settled:.0%} of its "
+                    f"settled content on the cut frame, {(nxt or 0) / settled:.0%} 0.1s later)",
+                    "draw the card's main element on the cut frame (arrive from >= 40% opacity, never from 0)",
+                    "minor", beat_id, {"first": round(first / settled, 3), "next": round((nxt or 0) / settled, 3)})]
+
+
+def blank_cut_summary(found: list[Finding], comps: dict[str, str]) -> list[Finding]:
+    """Many blank cuts from one component are one root cause: report it once, major, naming the component."""
+    by: dict[str, list[Finding]] = {}
+    for f in found:
+        by.setdefault(comps.get(f.beat, "?"), []).append(f)
+    out = []
+    for comp, fs in by.items():
+        if len(fs) >= BLANK_CUT_MANY:
+            out.append(Finding("blank_cut", fs[0].at, f"{len(fs)} {comp} shots open on a near-empty frame "
+                               f"({', '.join(f.beat for f in fs[:6])}{'...' if len(fs) > 6 else ''})",
+                               f"the {comp} component (or its world composition) must draw its words on the cut frame",
+                               "major", data={"beats": [f.beat for f in fs], "component": comp}))
+        else:
+            out += fs
+    return out
+
+
 # --------------------------------------------------------------------------------- documents & motion
 
 def longest_run(mask: np.ndarray) -> tuple[int, int]:
@@ -1302,17 +1342,21 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
     say("full-res pass done")
 
     tiny = []
+    cuts: list[Finding] = []
     for b in gbeats:
         s, n = b["start_frame"], b["duration_frames"]
         series = [(o / fps, got[s + o]["ink"]) for o in entry_offsets if o < n and s + o in got and "ink" in got[s + o]]
         settled = [got[s + int(n * q)].get("ink", 0) for q in (0.5, 0.7, 0.9) if s + int(n * q) in got]
         if series and settled and b["graphic"].get("component") != "title_card":  # an end card may fade in
             out += blank_entry(b["id"], series, float(np.median(settled)), s / fps)
+            if not any(f.check == "blank_entry" and f.beat == b["id"] for f in out):
+                cuts += blank_cut(b["id"], series, float(np.median(settled)), s / fps)
         lay = (got.get(s + int(n * 0.8)) or {}).get("layout")
         if lay:
             out += graphic_layout_findings(b, lay[1], round((s + n * 0.8) / fps, 2))
             if 0 < lay[1]["min_chrome_px"] < CHROME_MIN_PX:
                 tiny.append((b["id"], lay[1]["min_chrome_px"], round(s / fps, 2)))
+    out += blank_cut_summary(cuts, {b["id"]: b["graphic"].get("component", "?") for b in gbeats})
     if tiny:
         out.append(Finding("legibility", tiny[0][2], f"kicker/source lines are {min(x[1] for x in tiny):.0f}-"
                            f"{max(x[1] for x in tiny):.0f}px high on {len(tiny)} graphics ({', '.join(x[0] for x in tiny[:6])}"

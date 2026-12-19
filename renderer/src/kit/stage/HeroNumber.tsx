@@ -3,7 +3,8 @@ import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
 import {alpha, decimalsOf, formatNumber, num, str} from '../common';
 import {countEase, countWindow, useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
-import {Label, Pill, SubLine, fitSize, measure, useLand} from './parts';
+import {Label, Pill, SourceSlug, SubLine, fitSize, measure, useLand} from './parts';
+import {breakInto} from './linebreak';
 import {StageBackdrop, StageTone, seedOf} from './Stage';
 import {slot, useCarryArrival, useMicro, arrive, useArrival} from '../../motion/context';
 import {Sheen} from '../../motion/micro';
@@ -28,23 +29,13 @@ export type HeroNumberProps = {
 /** Share of the frame width the figure fills (the rule is 45-60%). */
 export const HERO_FILL = {figure: 0.52, word: 0.62, wordTwoLine: 0.66, maxFigure: 400, maxWord: 190};
 
-/** A word card's lines: one line for one word or a short pair, else the split into two lines whose longer line is
- *  shortest ("DEANGELIS / INDICTED": one line of two long words stood small on an empty page). */
+/** A word card's lines: one line for one word or a short pair, else the two-line split whose widest line is
+ *  narrowest ("DEANGELIS / INDICTED": one line of two long words stood small on an empty page), marked up when a
+ *  line ends on a word that leans on the next ("HOW MUCH A / FIRM OWES" -> "HOW MUCH / A FIRM OWES"; linebreak.ts). */
 export const balanceLines = (text: string, family: string): string[] => {
   const w = text.split(/\s+/).filter(Boolean);
   if (w.length < 2 || (w.length === 2 && text.length < 14)) return [text];
-  let best: string[] = [text];
-  let bestW = Infinity;
-  for (let k = 1; k < w.length; k++) {
-    const a = w.slice(0, k).join(' ');
-    const b = w.slice(k).join(' ');
-    const m = Math.max(measure(a, family, 100, 400), measure(b, family, 100, 400));
-    if (m < bestW) {
-      bestW = m;
-      best = [a, b];
-    }
-  }
-  return best;
+  return breakInto(text, 2, (l) => measure(l, family, 100, 400));
 };
 
 /**
@@ -155,9 +146,7 @@ const HeroInner: React.FC<{props: HeroNumberProps; duration: number}> = ({props,
         </div>
       </AbsoluteFill>
       {props.source ? (
-        <Label size={16} color={alpha(st.secondary, 0.6)} style={{position: 'absolute', left: 40 * u, bottom: 30 * u, letterSpacing: '0.14em'}}>
-          {props.source}
-        </Label>
+        <SourceSlug text={props.source} color={alpha(st.secondary, 0.6)} />
       ) : null}
     </StageBackdrop>
   );

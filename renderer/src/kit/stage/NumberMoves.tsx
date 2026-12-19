@@ -3,7 +3,7 @@ import {AbsoluteFill, interpolate, spring, useCurrentFrame} from 'remotion';
 import {alpha, decimalsOf, formatNumber, num, str} from '../common';
 import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
-import {Label, Pill, SubLine, fitSize} from './parts';
+import {Label, Pill, SourceSlug, SubLine, fitSize} from './parts';
 import {StageBackdrop, StageTone, seedOf} from './Stage';
 import {slot} from '../../motion/context';
 
@@ -104,7 +104,7 @@ const LedgerInner: React.FC<{props: RunningLedgerProps; duration: number}> = ({p
         </div>
       </AbsoluteFill>
       {props.source ? (
-        <Label size={16} color={alpha(st.secondary, 0.6)} style={{position: 'absolute', left: 40 * u, bottom: 30 * u, letterSpacing: '0.14em'}}>{props.source}</Label>
+        <SourceSlug text={props.source} color={alpha(st.secondary, 0.6)} />
       ) : null}
     </StageBackdrop>
   );
@@ -181,7 +181,7 @@ const ScaleInner: React.FC<{props: ScaleChartProps; duration: number}> = ({props
         ) : null}
       </AbsoluteFill>
       {props.source ? (
-        <Label size={16} color={alpha(st.secondary, 0.6)} style={{position: 'absolute', left: 40 * u, bottom: 30 * u, letterSpacing: '0.14em'}}>{props.source}</Label>
+        <SourceSlug text={props.source} color={alpha(st.secondary, 0.6)} />
       ) : null}
     </StageBackdrop>
   );
@@ -201,6 +201,9 @@ export type UnitGridProps = {
   tone?: StageTone;
 };
 
+/** 1080p height kept free under a unit grid for its label (48px serif line + air). */
+export const GRID_LABEL_BAND = 84;
+
 export const UnitGrid: React.FC<{props: UnitGridProps; duration: number}> = ({props, duration}) => (
   <StageTheme force>
     <GridInner props={props} duration={duration} />
@@ -219,7 +222,11 @@ const GridInner: React.FC<{props: UnitGridProps; duration: number}> = ({props, d
   const cols = total <= 12 ? total : total <= 20 ? 10 : 10;
   const rowsN = Math.ceil(total / cols);
   const areaW = 1500;
-  const areaH = 1080 - 130 - bottom - 230;
+  // Was: the label was laid over the grid's last row (salad-oil "90%": the ten EMPTY cells, the point of the
+  // picture, sat under "share of market Allied bought") and the grid ran into the caption band. The label now owns
+  // a band of its own above the captions and the grid stops above it.
+  const labelBand = props.label ? GRID_LABEL_BAND : 0;
+  const areaH = 1080 - 130 - bottom - 230 - labelBand;
   const cell = Math.min(areaW / cols, areaH / rowsN, total <= 12 ? 240 : 170);
   const r = cell * (total <= 12 ? 0.36 : 0.4);
   const gridW = cell * cols;
@@ -259,7 +266,7 @@ const GridInner: React.FC<{props: UnitGridProps; duration: number}> = ({props, d
         ) : null}
       </AbsoluteFill>
       {props.source ? (
-        <Label size={16} color={alpha(st.secondary, 0.6)} style={{position: 'absolute', left: 40 * u, bottom: 30 * u, letterSpacing: '0.14em'}}>{props.source}</Label>
+        <SourceSlug text={props.source} color={alpha(st.secondary, 0.6)} />
       ) : null}
     </StageBackdrop>
   );

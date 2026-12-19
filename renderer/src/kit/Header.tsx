@@ -2,8 +2,10 @@ import React from 'react';
 import {Kicker, Rise, WordReveal, estLines} from './common';
 import {useTheme} from './theme';
 
-/** v2.4 header metrics (1920x1080 units). Titles are 80 px and may span the full content width. */
-export const HEADER = {left: 140, top: 70, maxWidth: 1640, kicker: 30, kickerGap: 14, title: 80, titleLead: 1.04, subtitle: 34};
+/** v2.4 header metrics (1920x1080 units). Titles are 80 px and may span the full content width. top 100 (was 70):
+ *  under the camera's 4.5% push-in a kicker at 70 rode up into the stage chapter tag (salad-oil route maps and
+ *  comparisons: "Q5" printed over "05 Q5"). */
+export const HEADER = {left: 140, top: 100, maxWidth: 1640, kicker: 30, kickerGap: 14, title: 80, titleLead: 1.04, subtitle: 34};
 
 /**
  * Lowest y (1080 units) the header occupies, so a chart can start its plot right under it instead of

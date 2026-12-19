@@ -205,6 +205,27 @@ def test_blank_entry_flags_cards_that_start_empty():
     assert blank_entry("number", pop, 0.05, 6.7) == []
 
 
+def test_blank_cut_flags_a_card_that_cuts_in_on_an_empty_field():
+    """Salad-oil film: 57 Spotlight type cards faded their words up from opacity 0, so every cut showed a bare
+    colour field; blank_entry (0.5 s) passed them all. Series below are measured ink shares from that film."""
+    from studio.editorial.cut_qc import blank_cut, blank_cut_summary
+    spot = [(0.0, 0.0002), (0.1, 0.0517), (0.2, 0.0787), (0.3, 0.1372), (0.4, 0.1385), (0.5, 0.1386)]   # u012
+    f = blank_cut("u012", spot, 0.1386, 60.6)
+    assert f and f[0].check == "blank_cut" and f[0].severity == "minor" and f[0].data["first"] < 0.01
+    # a card drawn on the cut frame (the fixed type card / a popped number) passes
+    drawn = [(0.0, 0.11), (0.1, 0.12), (0.2, 0.13), (0.5, 0.1386)]
+    assert blank_cut("fixed", drawn, 0.1386, 60.6) == []
+    # one empty frame before a card that is nearly full 0.1 s later (a hard cut's first decoded frame) passes
+    assert blank_cut("photo", [(0.0, 0.0001), (0.1, 0.276), (0.5, 0.30)], 0.30, 181.7) == []
+    # a slow card is blank_entry's, a plain empty field has nothing to compare against
+    assert blank_cut("empty", [(0.0, 0.0), (0.1, 0.0)], 0.002, 1.0) == []
+    # five or more from one component fold into one major finding that names it
+    many = [blank_cut(f"u{i:03d}", spot, 0.1386, float(i))[0] for i in range(6)]
+    one = blank_cut("m1", spot, 0.1386, 99.0)
+    out = blank_cut_summary(many + one, {**{f"u{i:03d}": "hero_number" for i in range(6)}, "m1": "macro_insert"})
+    assert [(x.severity, x.data.get("component")) for x in out] == [("major", "hero_number"), ("minor", None)]
+
+
 def test_document_hold_needs_a_still_stretch_after_the_highlight():
     fps = 30
     moving = np.full(150, 6.0)

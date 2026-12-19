@@ -259,3 +259,17 @@ export const FramedPhoto: React.FC<{
 
 /** Entrance used across the Stage: rise + fade on an expo ease, readable within ~6 frames. */
 export const useLand = (delay: number, length = 12): number => progress(useCurrentFrame(), arrive(delay, useArrival()), length, easeOut);
+
+/** Where a stage scene's source line sits (1080p). Was left 40 / bottom 30 at 16px: the camera's 4.5% push-in
+ *  carried it off the frame edge ("E NEW YORKER.", "IPEDIA SUMMARY" in the salad-oil film). 96px is title-safe
+ *  under any push the planner makes. */
+export const SOURCE_SLUG = {left: 96, bottom: 44, size: 18};
+
+export const SourceSlug: React.FC<{text: string; color: string}> = ({text, color}) => {
+  const {u} = useTheme();
+  return (
+    <Label size={SOURCE_SLUG.size} color={color} style={{position: 'absolute', left: SOURCE_SLUG.left * u, bottom: SOURCE_SLUG.bottom * u, letterSpacing: '0.14em', maxWidth: 900 * u}}>
+      {text}
+    </Label>
+  );
+};
