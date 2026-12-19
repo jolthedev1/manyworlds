@@ -1439,10 +1439,23 @@ PREVIEW_WINDOW_S = 20.0   # a line naming the first state's actor this soon befo
 PREVIEW_REL = 0.3
 
 
+_READS: dict[tuple, bool] = {}
+
+
 def relight_reads(dm, story: str, actor: str) -> bool:
-    """Whether lighting `actor` on `story`'s resting camera reads on screen (big enough, not lost in the drawing).
-    The single legibility gate for relights and previews: spine-comp's spot check plugs in here."""
-    return True
+    """Whether lighting `actor` on `story`'s resting camera reads on screen: whole in frame and no weak spot
+    (diagram_layout.spot_reads, ~0.1 s a call, cached). The single legibility gate for relights, previews and
+    spotlights straight after another diagram shot (ep02: a 20px chip on the miniature lit to a glow)."""
+    if dm.spec is None or dm.component != "spine_diagram":
+        return True
+    key = (id(dm.spec), story, actor)
+    if key not in _READS:
+        from studio.schemas.diagram_layout import spot_reads
+        try:
+            _READS[key] = bool(spot_reads(dm.spec, story, actor))
+        except Exception:      # a spec the layout cannot compile reads as nothing to light
+            _READS[key] = False
+    return _READS[key]
 
 
 def _preview(inp: Inputs, units: list[Unit], u: Unit, d: "DiagramState", R: dict) -> list[Cand]:
@@ -1679,6 +1692,9 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         # inside SPOT_GAP_S a spotlight reads as the last diagram shot again unless it lights another actor; it is
         # still offered (low) so a line naming an actor is never left to a weak type card
         soon = u.t0 - d.last_t < SPOT_GAP_S
+        if soon and not card_is_weak(units, u):
+            # a stand-in for a card that says something: only an actor that reads lit on the resting camera
+            spot = [m for m in spot if relight_reads(dm, story, m[0])]
         if soon and d.run > RELIGHT_RUN and not card_is_weak(units, u):
             spot = []    # a line naming an on-screen actor prefers it over a type card even this soon (at 0.1, never
             #              the actor the last shot lit), but not as the fourth diagram shot in a row unless its own
@@ -1739,7 +1755,9 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
                 pr["hide"] = list(d.hidden)
             if dm.spec is not None:
                 pr["spec"] = dm.spec
-            c = Cand("", "", "graphic", comp, pr, f"relight:{story}:{a}", [], RELIGHT_REL - 0.02 * k,
+            # the line does not name it: it lights on the cut, not 1.2 s in waiting for a word (ep02 u083)
+            c = Cand("", "", "graphic", comp, pr, f"relight:{story}:{a}", [("reveal", "0", u.start)],
+                     RELIGHT_REL - 0.02 * k,
                      f"the stretch's actor ({a.replace('_', ' ')}) lit again on the whole drawing" + _since(u, d),
                      diagram={"state": story, "focus": rest, "hidden": tuple(pr.get("hide") or ()), "revealed": ()},
                      camera="focus", designed=bool(pr["from_focus"] != pr["focus"]), stand_in=True)

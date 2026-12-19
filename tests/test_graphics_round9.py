@@ -100,3 +100,25 @@ def test_ep02_cold_open_and_quiet_lines_take_pages_and_the_preview(ep02_plan):
     years = [s for s in shots if s.component == "calendar" and s.props.get("mode") == "year"]
     assert years and all("label" not in s.props for s in years)
     assert len({s.asset for s in years}) == len(years)
+
+
+def test_the_gate_is_the_layouts_spot_check_and_a_relight_lights_on_the_cut(ep02):
+    from studio.planner import moves
+    from studio.schemas.diagram_layout import spot_reads
+    inp, units = ep02
+    dm = inp.diagram
+    for a in ("brick", "bag", "latch"):
+        assert moves.relight_reads(dm, "S9", a) == spot_reads(dm.spec, "S9", a)
+    assert not moves.relight_reads(dm, "S9", "bag")      # a chip on the miniature: lit, it reads as a glow
+    out = moves._relight_actors(dm, "S9", DiagramState(shown="S9", story="S9"))
+    assert out and all(spot_reads(dm.spec, "S9", a) for a in out)
+    # an actor the line does not name lights as the shot cuts in, not on a word that never comes
+    seen = 0
+    for u in units:
+        if u.intent.mechanism is not None or u.t0 < 60:
+            continue
+        d = DiagramState(shown="S9", story="S9", focus=dm.rest_focus.get("S9", "all"), last_t=u.t0 - 8.0, run=1)
+        cs = [c for c in diagram_candidates(inp, units, u, d, load_rules()) if (c.asset or "").startswith("relight:")]
+        assert all(c.syncs == [("reveal", "0", u.start)] for c in cs)
+        seen += len(cs)
+    assert seen
