@@ -877,6 +877,7 @@ def spot_orphans(spec, placed: dict[str, Placed], out, kept=()) -> set[str]:
     chain), what covers them, and a line with an end tied to one. Left on screen they float on nothing (salad u058: the
     FRIDAYS stamp stayed where the Bayonne tank had faded, the cash line ran to a faded Allied)."""
     gone, kept = set(out), set(kept)
+    ties = caption_ties(spec)
     grew = True
     while grew:
         grew = False
@@ -885,6 +886,8 @@ def spot_orphans(spec, placed: dict[str, Placed], out, kept=()) -> set[str]:
                 continue
             p = placed[e.id]
             tied = (e.on or "").split(":")[0] in gone or bool(gone & set(e.covers))
+            g = ties.get(e.id)  # a caption whose group has faded whole
+            tied = tied or (g is not None and (g in gone or not (_members(spec, g) - {g} - gone) & placed.keys()))
             if not tied and p.kind in ("flow", "arrow") and p.lines:
                 pts, t = p.lines[0][0], SPOT_TIE_PX
                 tied = any(sh[0] - t <= x <= sh[2] + t and sh[1] - t <= y <= sh[3] + t
@@ -893,6 +896,132 @@ def spot_orphans(spec, placed: dict[str, Placed], out, kept=()) -> set[str]:
                 gone.add(e.id)
                 grew = True
     return gone - set(out)
+
+
+def spot_plate_issues(spec) -> list["Issue"]:
+    """Each cut-in focus that puts a dimmed part's shapes under the caption plate (plate_straddlers), its faded parts
+    aside: a pill across the lines of a part reads as clutter (forever_scale u083: the base truss under 'said')."""
+    errs = []
+    names = {x.name.lower(): x.name for x in spec.states}
+    for name, f in (spec.foci or {}).items():
+        key, out, _ = spot_parse(name)
+        if not key.startswith("spot") or not isinstance(f, list):
+            continue
+        state = names.get(key.rsplit("_", 1)[-1])
+        if state is None:
+            continue
+        bad = plate_straddlers(layout(spec, state), f, out)
+        if bad:
+            errs.append(Issue("plate", state, bad[0], name, zoom=f[2], msg=(
+                f"{state} {bad[0]}: the cut-in '{name.split('|')[0]}' puts its shapes under the caption plate; keep them "
+                f"whole above it or crop them off the frame's bottom (recompute the spotlight foci)")))
+    return errs
+
+
+GREY_INK = "#626a75"  # a closed part's grey (TSX GREY)
+LIT_CONTRAST = 3.0    # the lit part reads at least this against the ground
+
+
+def state_inks(spec, state: str) -> dict[str, tuple[str, str]]:
+    """Each on-stage part's ink at rest in `state` as SpineDiagram.tsx inkOf draws it, with its role: 'lit' (the
+    state's accent, or a part lit toward it), 'dim' (greyed), or 'plain'."""
+    from .diagram import resolve
+    from .stage import STAGE_ACCENT, STAGE_SECONDARY
+    st = next(x for x in spec.states if x.name == state)
+    out = {}
+    for i, v in resolve(spec, state).items():
+        if not v["show"]:
+            continue
+        g, lit = float(v["grey"]), float(v["lit"])
+        if st.accent == i and g < 0.5:
+            out[i] = (STAGE_ACCENT, "lit")
+            continue
+        base = _mix(STAGE_SECONDARY, GREY_INK, 0.7 * g)
+        if lit > 0:
+            out[i] = (_mix(base, STAGE_ACCENT, lit), "lit" if lit >= 0.5 else "plain")
+        else:
+            out[i] = (base, "dim" if g > 0 else "plain")
+    return out
+
+
+def lit_issues(spec) -> list["Issue"]:
+    """The lit part leads: it reads LIT_CONTRAST against the ground, and every greyed part on stage with it stays darker
+    than it (ep02 u094: the orange UPHELD over a greyed scale, 6.8:1 against 6.0:1)."""
+    from .stage import STAGE_BASE, _lum, contrast
+    errs = []
+    for st in spec.states:
+        inks = state_inks(spec, st.name)
+        lit = {i: c for i, (c, r) in inks.items() if r == "lit"}
+        for i, c in lit.items():
+            if contrast(c, STAGE_BASE) < LIT_CONTRAST:
+                errs.append(Issue("lit", st.name, i, msg=(
+                    f"{st.name} {i}: lit, it reads {contrast(c, STAGE_BASE):.1f}:1 against the ground (needs "
+                    f"{LIT_CONTRAST:g}:1); light it fully or drop its grey")))
+            for j, (d, r) in inks.items():
+                if r == "dim" and _lum(d) >= _lum(c):
+                    errs.append(Issue("lit", st.name, j, i, msg=(
+                        f"{st.name} {j}: greyed, it is as bright as {i}, the lit part ({contrast(d, STAGE_BASE):.1f}:1 "
+                        f"against {contrast(c, STAGE_BASE):.1f}:1); grey it further or light {i}")))
+    return errs
+
+
+LABEL_TIE_CAPS = 2.0  # a caption stays this many of its cap heights (screen) from the group it names
+
+
+def caption_ties(spec) -> dict[str, str]:
+    """The group each free caption names. A miniature's caption lives outside it (diagram_story: its own words would
+    be dropped), so the spec keeps no link; it is read from the stage window: a label in no group and on nothing that
+    enters and exits with exactly one group, which no other such label does (a twin's two titles name no one)."""
+    free = [e for e in spec.elements if e.kind == "label" and not e.parent and not e.on and e.enter]
+    groups = [e for e in spec.elements if e.kind == "group" and e.enter]
+    out = {}
+    for lb in free:
+        gs = [g for g in groups if (g.enter, g.exit) == (lb.enter, lb.exit)]
+        rivals = [x for x in free if (x.enter, x.exit) == (lb.enter, lb.exit)]
+        if len(gs) == 1 and len(rivals) == 1:
+            out[lb.id] = gs[0].id
+    return out
+
+
+def _group_extent(spec, placed: dict[str, Placed], gid: str) -> Box | None:
+    return _union([placed[i].box for i in _members(spec, gid) if i in placed and i != gid and not placed[i].faint
+                   and placed[i].kind != "group"])
+
+
+def loose_issues(spec) -> list["Issue"]:
+    """A caption apart from what it names floats on nothing (ep02 u094: 'VROOM · CUT 2008', pushed off the main
+    scale's chain, sat 88px under the miniature and read as a label for empty space): in every state both are on
+    stage it keeps within LABEL_TIE_CAPS of its cap height of the group. The solver carries the group along."""
+    spec = _compiled(spec)
+    ties = caption_ties(spec)
+    found: dict[str, Issue] = {}
+    if not ties:
+        return []
+    for st in spec.states:
+        _, f = camera_of(spec, st)
+        placed = layout(spec, st.name)
+        for lid, gid in ties.items():
+            lp = placed.get(lid)
+            gb = _group_extent(spec, placed, gid) if lp is not None and not lp.faint and not lp.muted else None
+            if gb is None or not lp.words:
+                continue
+            a, b = to_screen(lp.box, f), to_screen(gb, f)
+            w = lp.words[0]
+            cap = w.px * lp.gscale * f[2] * CAP_H.get(w.font, 0.7)
+            dx = max(b[0] - a[2], a[0] - b[2], 0.0)
+            dy = max(b[1] - a[3], a[1] - b[3], 0.0)
+            tie = LABEL_TIE_CAPS * cap
+            if max(dx, dy) <= tie:
+                continue
+            # the group's smallest move that brings it within reach (the solver moves the group: the caption moved
+            # for a reason)
+            mx = 0.0 if dx <= tie else (dx - tie + 2) * (1 if a[0] > b[2] else -1)
+            my = 0.0 if dy <= tie else (dy - tie + 2) * (1 if a[1] > b[3] else -1)
+            found.setdefault(lid, Issue("loose", st.name, lid, gid, push=(mx, my), zoom=f[2], msg=(
+                f"{st.name} {lid}: '{w.text}' sits {max(dx, dy):.0f}px from {gid}, the group it names (keep within "
+                f"{tie:.0f}px, {LABEL_TIE_CAPS:g} cap heights); a caption apart from its part floats on nothing: move "
+                f"{gid} to it, or the caption back")))
+    return list(found.values())
 
 
 def spot_orphan_issues(spec) -> list["Issue"]:
@@ -925,6 +1054,23 @@ def _whole_in(b: Box, pad: float) -> bool:
     cap = BANDS["caption"]
     over_cap = b[2] > cap[0] and b[0] < cap[2] and b[3] > cap[1] - CAPTION_SHADOW_PX - BAND_GAP_PX
     return b[0] >= pad and b[1] >= pad and b[2] <= 1920 - pad and b[3] <= DRAW[3] + 1 and not _band_of(b) and not over_cap
+
+
+PLATE_BOTTOM = 1080.0 - 96  # the caption plate's bottom edge on screen (its top: BANDS["caption"][1])
+
+
+def _under_plate(b: Box) -> bool:
+    """A dimmed shape the caption plate (or its shadow) would sit on: in the band's width, its bottom past the shadow's
+    top, its top still in the frame (forever_scale u083/u094: the scale's base truss ran under the pill)."""
+    cap = BANDS["caption"]
+    return b[2] > cap[0] and b[0] < cap[2] and b[3] > cap[1] - CAPTION_SHADOW_PX and b[1] < PLATE_BOTTOM
+
+
+def plate_straddlers(placed: dict[str, Placed], f: list[float], skip=()) -> list[str]:
+    """The parts (shapes, not words: the band rule has those) that a camera puts under the caption plate. A cut-in keeps
+    a dimmed part's shapes whole above the plate or crops them off the frame's bottom past the plate, never with the pill across them."""
+    return [p.id for p in placed.values() if p.id not in skip and not p.faint and p.content and p.kind != "stamp"
+            and any(_under_plate(to_screen(b, f)) for b in p.shapes)]
 
 
 def _spot_fades(placed: dict[str, Placed], kept: set[str], cams) -> tuple[set[str], set[str]] | None:
@@ -978,6 +1124,9 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
         if tgt is None:
             continue
         tc = ((tgt[0] + tgt[2]) / 2, (tgt[1] + tgt[3]) / 2)
+        mid_y = (DRAW[1] + DRAW[3]) / 2
+        r0 = to_screen(tgt, rest)
+        off0 = math.hypot((r0[0] + r0[2]) / 2 - 960, (r0[1] + r0[3]) / 2 - mid_y)
         found = None
         for push in SPOT_PUSH:
             z = rest[2] * push
@@ -993,10 +1142,12 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
                     # the opening frame, the cut-in and the drift between (the name grows on the word, mid-drift)
                     cams = [[a + k * (b - a) for a, b in zip(f0, f)] for k in (0.0, 0.25, 0.5, 0.75, 1.0)]
                     fades = _spot_fades(placed, kept, cams)
-                    if fades is None:
+                    if fades is None or any(plate_straddlers(placed, c, fades[0]) for c in cams):
                         continue
                     b = to_screen(tgt, f)
-                    off = math.hypot((b[0] + b[2]) / 2 - 960, (b[1] + b[3]) / 2 - (DRAW[1] + DRAW[3]) / 2)
+                    off = math.hypot((b[0] + b[2]) / 2 - 960, (b[1] + b[3]) / 2 - mid_y)
+                    if off > off0 + 1:  # a cut-in moves toward its actor, never away (ep02 u083: held clear of the
+                        continue        # caption plate, the latch push went down to the empty middle)
                     score = (len(fades[0]) + 0.5 * len(fades[1]), off)
                     if best is None or score < best[0]:
                         best = (score, f, fades)
@@ -1044,7 +1195,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit
     state: str
     a: str = ""
     b: str = ""
@@ -1127,7 +1278,7 @@ def layout_issues(spec) -> list[Issue]:
                     ci = composition_issue(s.name, composition(placed, f), z)
                     if ci is not None:
                         errs.append(ci)
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -1562,7 +1713,7 @@ def shape_issues(spec) -> list[Issue]:
             if p.faint or p.crop_ok:
                 continue
             items = [(f"'{w.text}'", w.box) for w in (p.words if not p.covered else [])]
-            if p.kind in SOLID + ("stamp",) and p.content:  # salad_back u022/u137: the caption pill over the seat icon
+            if p.kind in SOLID + ("stamp", "beam") and p.content:  # salad_back u022/u137: the caption pill over the seat icon; a scale's base too
                 items += [(f"its {p.kind}", sh) for sh in p.shapes]
             for what, box in items:
                 b = scr(box)

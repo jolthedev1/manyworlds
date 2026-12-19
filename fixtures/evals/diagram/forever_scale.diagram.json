@@ -37,7 +37,7 @@
     {"id": "bag", "kind": "token", "glyph": "plate", "parent": "main", "on": "scale:right", "dx": 30, "dy": 120, "text": "BAG ROTHSTEIN", "swing": true, "enter": "S8"},
     {"id": "upheld", "kind": "stamp", "style": "round", "parent": "main", "x": 1590, "y": 330, "size": 1.45, "text": "UPHELD", "sub": "JUNE 30, 2011", "enter": "S8", "exit": "S9"},
 
-    {"id": "vroom_g", "kind": "group", "x": -20, "y": 60, "scale": 0.36, "enter": "S8", "exit": "S9"},
+    {"id": "vroom_g", "kind": "group", "x": -20, "y": 104, "scale": 0.36, "enter": "S8", "exit": "S9"},
     {"id": "vbeam", "kind": "beam", "parent": "vroom_g", "x": 960, "y": 330, "cut_at": 140},
     {"id": "vbrick", "kind": "token", "glyph": "brick", "parent": "vroom_g", "on": "vbeam:left", "text": "$356K", "weight": 0.5},
     {"id": "vseat1", "kind": "token", "glyph": "seat", "parent": "vroom_g", "on": "vbeam:right", "dx": -60, "size": 1.4, "weight": 1},
@@ -80,7 +80,7 @@
     {"name": "S6", "what": "Rates fall: prime 19% -> 6%, a bank would now charge $15K not $47K; the cash is spent; the beam tips hard right.",
      "accent": "prime",
      "set": {"gate": {"text": "", "at": 0}, "prime": {"value": 6, "at": 0}, "interest": {"text": "$15K/YR", "at": 1.3}, "coins": {"rate": 0.34, "at": 1.3},
-             "brick": {"weight": 0.44, "grey": 0.85, "at": 2.6}, "spent": {"at": 2.6, "dur": 0.6}}},
+             "brick": {"weight": 0.44, "grey": 1, "at": 2.6}, "spent": {"at": 2.6, "dur": 0.6}}},
     {"name": "S7", "what": "The bill: over $1M a year each, against ~$350K paid once; price, cap and time all locked; the latch, ¶12, was always there.",
      "accent": "bill",
      "set": {"bill": {"at": 0}, "paid": {"at": 1.0}, "lock_price": {"at": 1.6}, "lock_forever": {"at": 1.9}, "lock_chain": {"at": 2.2},

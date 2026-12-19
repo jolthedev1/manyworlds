@@ -118,4 +118,4 @@ def test_a_reveal_plays_on_its_shot_and_an_exiting_line_fades():
     assert "const at = revealed.has(id) ? 0 :" in TSX
     # ep02 u076: the MILES -> SEATS line, retracting at the shot's end, read as a stray dash under the pan
     flow = TSX[TSX.index("const Flow: React.FC"):]
-    assert flow.count("<g opacity={clamp01(draw * 2.5)}>") == 2
+    assert flow.count("<g opacity={lineFade(draw)}>") == 2  # pipe and arrow (round 8: faded out by STUB)

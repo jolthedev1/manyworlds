@@ -42,14 +42,15 @@ def _cut_words(placed, f, skip):
 
 def test_a_cut_in_crops_the_dimmed_rest_but_never_shows_a_cut_word():
     """ep02: the scale fills the frame, so a 20%+ push crops it; dimmed shapes may crop, a word the frame would cut
-    fades (the coordinator's "$USPENDED" rule), and the lit actor stays whole 24px inside the frame."""
+    fades (the coordinator's "$USPENDED" rule), and the lit actor stays whole 24px inside the frame. (Round 8: the card's
+    push, which put the base truss under the caption plate, now holds the wide view; a seat's still pushes.)"""
     spec = L.compile_spec(DiagramSpec.model_validate(FOREVER))
     rest = L.camera_of(spec, spec.states[2])[1]
-    (name, f), = L.spot_foci(spec, "S3", [("card",)]).items()
+    (name, f), = L.spot_foci(spec, "S3", [("seat1",)]).items()
     key, gone, hushed = L.spot_parse(name)
-    assert key == L.spot_key(("card",), "S3") and f[2] >= rest[2] * 1.1
-    placed = L.layout(spec, "S3", spot=("card",))
-    kept = L.spot_kept(spec, ("card",))
+    assert key == L.spot_key(("seat1",), "S3") and f[2] >= rest[2] * 1.1
+    placed = L.layout(spec, "S3", spot=("seat1",))
+    kept = L.spot_kept(spec, ("seat1",))
     f0 = [r + L.SPOT_FROM * (v - r) for r, v in zip(rest, f)]
     for cam in (f0, f):
         assert not _cut_words(placed, cam, set(gone) | set(hushed))

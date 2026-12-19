@@ -869,6 +869,8 @@ const SPOT_FROM = 0.8;
 const SPOT_DIM = 0.35;
 const GAUGE_PLATE = {h: 1.3, pad: 0.9}; // the dial's name plate: height and side padding, in label px
 const LEAVE_S = 0.45; // s: an untimed exit's length; the untimed changes of its state start once it is done
+const STUB = 0.18; // a line drawn less than this fraction of its length is not shown: a stub reads as a stray dash
+const lineFade = (draw: number) => clamp01((draw - STUB) / 0.3);
 const PULL_MIN = 0.6; // s: a pull-out to a wider state lands no later than this when the change starts on the cut
 const spotKey = (ids: string[], state: string, grow: boolean) =>
   `${grow ? 'spot_' : 'spotn_'}${[...ids].sort().join('+')}_${state.toLowerCase()}`;
@@ -1201,6 +1203,7 @@ const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
   // undrawn, nothing: a zero-length dash with a round cap still paints a blob the stroke's width (forever_scale u076:
   // the MILES -> SEATS line, gone, left a dash floating under the pan)
   if (draw < 0.01) return null;
+  // ep02 u076_z: the loop, cut mid-exit, left its last 10% (a 40 px stub at 25%) under the bag; it fades out by STUB
   const label = c.txt(e.id, 'label');
   const mid = at(0.5);
   const lbl = label ? <Text c={c} x={mid.x + (e.dx ?? 0)} y={mid.y - w - 26 + (e.dy ?? 0)} t={label} size={e.font_size ?? TXT.flow_label} col={ink} o={draw} /> : null;
@@ -1208,7 +1211,7 @@ const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
     const off = c.dirIntegral(e.id);
     const dir = c.val(e.id, 'dir');
     return (
-      <g opacity={clamp01(draw * 2.5)}>
+      <g opacity={lineFade(draw)}>
         <path d={d} fill="none" stroke={alpha(ink, 0.18)} strokeWidth={w + 14} strokeLinecap="round" pathLength={1} strokeDasharray={`${draw} 2`} />
         <path d={d} fill="none" stroke={alpha(ink, 0.55)} strokeWidth={Math.max(2, w * 0.34)} strokeLinecap="round" pathLength={1} strokeDasharray={`${draw} 2`} />
         {draw > 0.98 && w > 1 ? (
@@ -1247,7 +1250,7 @@ const Flow: React.FC<{c: Ctx; e: El}> = ({c, e}) => {
     }
     // fading as it draws in and out: a short stub of a line on its way out read as a stray dash (forever_scale u076)
     return (
-      <g opacity={clamp01(draw * 2.5)}>
+      <g opacity={lineFade(draw)}>
         <path d={d} fill="none" stroke={ink} strokeWidth={8 * c.val(e.id, 'width')} strokeLinecap="round" pathLength={1} strokeDasharray={`${draw} 2`} />
         {draw > 0.95 ? (
           <path transform={`translate(${end.x} ${end.y}) rotate(${ang})`} d="M-22 -16 L0 0 L-22 16" fill="none" stroke={ink} strokeWidth={8}

@@ -1121,6 +1121,12 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
                 if n <= 4:
                     _bend(raw, fl, i.zoom, tethers, rigid)
                     moved.add(fl["id"])
+            elif i.kind == "loose":  # a caption pushed off its miniature: the miniature follows it (never the other way:
+                g = by.get(i.b)          # the caption moved for a reason; ep02 u094 'VROOM · CUT 2008')
+                if g is None or g["id"] in moved:
+                    continue
+                _move(g, i.push[0] / i.zoom, i.push[1] / i.zoom, raw, i.state)
+                moved.add(g["id"])
             elif i.kind == "host":  # a stamp lifted off its host goes back onto it (what crowds it moves next round)
                 e = by.get(i.a)
                 if e is None or e["id"] in moved:
