@@ -53,7 +53,10 @@ def test_texture_needs_are_generic_period_needs_with_wider_era():
     tanks = needs["TX-OIL-TANKS"]
     assert tanks.use == "texture" and tanks.entities == [] and tanks.label == "Oil storage tanks"
     assert tanks.era == (1963, 1963) and tanks.era_slack >= 5 and tanks.categories and tanks.loc_queries
-    assert needs["TX-SOYBEANS"].era is None  # timeless: a soybean looks the same in any decade
+    # timeless: a soybean looks much the same in any decade, but its photograph does not (a 2016 colour field under
+    # 1963 narration reads as stock): a wide window, not none
+    soy = needs["TX-SOYBEANS"]
+    assert soy.era == (1963, 1963) and soy.era_slack >= 20 and soy.era_slack > tanks.era_slack
     place = needs["TX-BAYONNE"]
     assert place.entities == ["Bayonne, New Jersey"] and place.label == "Bayonne, New Jersey"
 

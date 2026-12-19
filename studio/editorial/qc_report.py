@@ -32,7 +32,7 @@ def mmss(t: float) -> str:
 def rank(findings: list[Finding]) -> list[Finding]:
     """Worst first: severity, then checks a viewer notices most, then time."""
     weight = {"captions": 0, "vision_contradiction": 0, "asset_reuse": 1, "graphic_fill": 1, "skinny_bars": 1,
-              "blank_entry": 1, "number_sync": 1, "darkspace": 1, "figure_spoiler": 1, "term_sync": 1,
+              "blank_entry": 1, "blank_cut": 1, "number_sync": 1, "darkspace": 1, "figure_spoiler": 1, "term_sync": 1,
               "caption_collision": 1, "type_floor": 1, "text_repeat": 1, "diagram_no_change": 1, "two_accents": 1,
               "variety_gap": 2, "variety_window": 2, "variety_share": 2, "monotony_window": 2, "static_hold": 2,
               "change_cadence": 2, "hold_cap": 2, "back_to_back": 2, "hero_spacing": 2, "type_hierarchy": 2,

@@ -629,6 +629,8 @@ CHECK_OWNER = {
     "black_open": "plan", "silent_tail": "plan",
     "seam_join": "render",   # a bad frame at a segment join: the segments either side render again
     "script_drift": "tts",
+    # blank_cut (a card whose cut frame is near-empty) is not routed: the component draws the cut frame, so a
+    # re-plan cannot fix it; it is reported for the renderer's owner, worst first (qc_report.rank)
 }
 SEVERITY = {"critical": "blocker", "major": "major", "minor": "minor"}
 

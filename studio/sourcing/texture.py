@@ -28,6 +28,8 @@ from dataclasses import dataclass
 from .real_library import Need
 
 TEXTURE_SLACK = 8   # years either side of the story's era for period texture
+TIMELESS_SLACK = 25  # a "timeless" subject (a soybean field) still carries its photograph's decade: a 2016 colour
+                     # field under 1963 narration reads as stock, so it gets a wide window, not none
 PLACE_SLACK = 10    # a named place's own pictures: the place is right, the year is shown beside it
 
 
@@ -39,7 +41,7 @@ class Subject:
     terms: tuple[str, ...]        # a candidate must name one (title, categories, description)
     categories: tuple[str, ...]   # Commons categories to browse
     loc: tuple[str, ...]          # Library of Congress queries
-    timeless: bool = False        # looks the same in any decade: no era gate
+    timeless: bool = False        # looks much the same in any decade: a wide era window (TIMELESS_SLACK)
     requires: str | None = None   # a second regex the same paragraph must also match ("tanks" only beside "oil")
     local: bool = True            # has a national look (a bank, a courthouse): only from the story's own country
 
@@ -223,9 +225,10 @@ def texture_needs(directed: dict | None, era: tuple[int, int] | None, *, arch: d
     for sub, paras, n in subject_hits(directed):
         if n < min_sentences:
             continue
-        e = None if sub.timeless else era
+        e = era
         needs.append(Need(id=f"TX-{_slug(sub.id)}", brief=f"{sub.label}" + (f", {e[0]}-{e[1]} (period texture)" if e else ""),
-                          use="texture", beats=paras, entities=[], era=e, era_slack=TEXTURE_SLACK,
+                          use="texture", beats=paras, entities=[], era=e,
+                          era_slack=TIMELESS_SLACK if sub.timeless else TEXTURE_SLACK,
                           categories=list(sub.categories), loc_queries=list(sub.loc),
                           max_items=min(max_items, subject_uses(len(paras))),
                           optional=True, label=sub.label, terms=list(sub.terms), region=region if sub.local else ""))
