@@ -513,7 +513,11 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
         <path transform={`translate(${G.plane.x} ${G.plane.y}) rotate(90) scale(1.3)`}
           d="M0 -26 C4 -26 5 -20 5 -12 L5 -4 L26 8 L26 14 L5 8 L4 20 L11 26 L11 30 L0 27 L-11 30 L-11 26 L-4 20 L-5 8 L-26 14 L-26 8 L-5 -4 L-5 -12 C-5 -20 -4 -26 0 -26 Z"
           fill="none" stroke={inkOf(c, 'flights')} strokeWidth={3} strokeLinejoin="round" />
-        <Lbl c={c} x={G.plane.x} y={G.plane.y - 44} t={c.L('flights')} col={c.accent === 'flights' ? C.accent : C.dim} />
+        {/* the exits' row comes in level with the plane's word: FLIGHTS read into it, half a line up ("MOVE MONEY
+            FLIGHTS SHUT DOWN", ep01 u046..u108). The plane is named before the exits arrive; with them it goes
+            unnamed, unless it is the accent */}
+        <Lbl c={c} x={G.plane.x} y={G.plane.y - 44} t={c.L('flights')} col={c.accent === 'flights' ? C.accent : C.dim}
+          o={c.accent === 'flights' ? 1 : 1 - sh.exits} />
       </g>
 
       {/* ---- the program: a reservoir */}

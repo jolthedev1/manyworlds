@@ -117,3 +117,24 @@ def test_pipe_valuables_sit_on_a_plate_and_copies_name_their_airline(tmp_path):
     words = [t["text"] for t in geo["frames"][str(frames[1])]["texts"]]
     assert words.count("UNITED") == 2 and words.count("MILEAGEPLUS") == 1
     assert "SKYMILES" in words and "AADVANTAGE" in words and words.count("DELTA") == 2
+    # u047: with the exits' row up, the plane goes unnamed (FLIGHTS ran into "MOVE MONEY ... SHUT DOWN")
+    assert not [f for f in found if f.check == "label_run"], [f.detail for f in found]
+    assert "FLIGHTS" not in [t["text"] for t in geo["frames"][str(frames[3])]["texts"] if t.get("opacity", 1) > 0.3]
+
+
+def test_staggered_caps_labels_side_by_side_run_together():
+    from studio.editorial.geometry_qc import label_run_findings
+    beat = {"id": "u047", "kind": "graphic", "start_frame": 0, "duration_frames": 110,
+            "graphic": {"component": "money_pipe", "props": {}}}
+    row = _texts([("MOVE MONEY", {"text": "MOVE MONEY", "px": 33, "box": [388, 205, 658, 240], "ink": [388, 210, 658, 235]}),
+                  ("FLIGHTS", {"text": "FLIGHTS", "px": 34, "box": [715, 165, 885, 201], "ink": [715, 170, 885, 196]}),
+                  ("SHUT DOWN", {"text": "SHUT DOWN", "px": 33, "box": [905, 205, 1144, 240], "ink": [905, 210, 1144, 235]})])
+    for i, x in enumerate(row):
+        x["grp"] = i
+    got = label_run_findings(beat, {"texts": row}, 80, fps=30)
+    assert [f.data["text"] for f in got] == ["FLIGHTS | SHUT DOWN"] and "half a line" in got[0].detail
+    # a quote's words on two lines of one paragraph, or a label a full line clear of its neighbour, are not runs
+    quote = [{**x, "text": x["text"].lower()} for x in row]
+    assert label_run_findings(beat, {"texts": quote}, 80, fps=30) == []
+    high = [{**x, "box": [715, 120, 885, 156], "ink": [715, 125, 885, 151]} if x["text"] == "FLIGHTS" else x for x in row]
+    assert label_run_findings(beat, {"texts": high}, 80, fps=30) == []

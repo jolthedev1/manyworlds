@@ -63,6 +63,7 @@ TEXT_REPEAT_RATIO = 1.6       # one word at sizes this far apart in one picture 
 TEXT_REPEAT_EXEMPT = {"route_map"}   # a map's title may name the place it marks
 LABEL_RUN_GAP = 1.0          # em: two labels on one baseline closer than this read as one phrase
 LABEL_RUN_DY = 0.4           # em: baselines this close are one line
+LABEL_STAGGER_VGAP = 0.6     # em: labels on different lines, side by side, whose rows are this close still run together
 COVER_MIN = 0.10             # share of a part's box a callout may cover before the part reads as cut
 OWNER = {"text_repeat": "shots", "label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
@@ -493,6 +494,12 @@ def text_repeat_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list
     return out
 
 
+def _caps_label(text: str) -> bool:
+    """A short label in capitals (the kit sets its labels in tracked caps), not a word of running text."""
+    letters = [ch for ch in text if ch.isalpha()]
+    return bool(letters) and all(ch.isupper() for ch in letters) and len(text.split()) <= 3
+
+
 def label_run_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[Finding]:
     """`label_run`: two separate graphic labels on one baseline with less than LABEL_RUN_GAP em between them, which a
     viewer reads as one phrase ("DEVALUE MOVE MONEY"). Settled frames only (an entrance may pass a neighbour)."""
@@ -511,8 +518,16 @@ def label_run_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[F
             gap = b["box"][0] - a["box"][2]
             if gap >= LABEL_RUN_GAP * em:
                 continue
-            if gap < 0 or abs(a["box"][3] - b["box"][3]) >= LABEL_RUN_DY * em:
+            if gap < 0:
                 continue
+            stagger = abs(a["box"][3] - b["box"][3]) >= LABEL_RUN_DY * em
+            if stagger:
+                # half a line up or down, side by side, rows nearly touching: still read as one run ("MOVE MONEY
+                # FLIGHTS SHUT DOWN", ep01 u047: FLIGHTS 14px above the exits' row, 20px from SHUT DOWN)
+                ka, kb = a.get("ink") or a["box"], b.get("ink") or b["box"]
+                vgap = max(ka[1], kb[1]) - min(ka[3], kb[3])
+                if vgap >= LABEL_STAGGER_VGAP * em or not (_caps_label(a["text"]) and _caps_label(b["text"])):
+                    continue   # labels only: the words of a set paragraph (a quote's lines) stagger by design
             if _slot(a) and _slot(a) == _slot(b):
                 continue
             # one label: the words of one line set (a paragraph, a row of digits, a [data-label] group)
@@ -521,8 +536,9 @@ def label_run_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[F
             # a lone mark (a hanging quote, a comma) reads with the word beside it
             if not any(ch.isalnum() for ch in a["text"]) or not any(ch.isalnum() for ch in b["text"]):
                 continue
-            out.append(Finding("label_run", t, f'{bid} ({comp}): "{a["text"][:30]}" and "{b["text"][:30]}" sit on one '
-                               f"line {gap:.0f}px apart ({gap / em:.2f} em): they read as one phrase",
+            where = "half a line apart" if stagger else "on one line"
+            out.append(Finding("label_run", t, f'{bid} ({comp}): "{a["text"][:30]}" and "{b["text"][:30]}" sit {where}, '
+                               f"{gap:.0f}px apart ({gap / em:.2f} em): they read as one phrase",
                                "give neighbouring labels a clear gap of at least 1.5 em, or stagger, wrap or drop one",
                                "major", bid, {"text": f'{a["text"][:40]} | {b["text"][:40]}', "frame": frame,
                                               "send_back_to": OWNER["label_run"], "gap_em": round(gap / em, 2)}))
