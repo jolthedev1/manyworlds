@@ -769,7 +769,7 @@ def compile_spec(spec):
         if spec.fit and (s.focus is None or s.focus == "all") and "all" not in raw.get("foci", {}):
             placed = placed or layout(spec, s.name)
             box = content_box(placed)
-            f = balance_camera(placed, box, fit_box(box, DRAW)) if box else [960, 540, 1]
+            f = rest_camera(placed, box, state_lit(spec, s.name)) if box else [960, 540, 1]
             sb = to_screen(box, last) if box and last else None  # reused only while the last camera still holds it
             held = sb is not None and sb[0] >= DRAW[0] - 4 and sb[1] >= DRAW[1] - 4 and sb[2] <= DRAW[2] + 4 and sb[3] <= DRAW[3]
             if held and abs(f[2] / last[2] - 1) < 0.06 and abs(f[0] - last[0]) * f[2] < 40 and abs(f[1] - last[1]) * f[2] < 40:
@@ -1446,7 +1446,7 @@ class Issue:
     """One measured layout problem, structured so code can fix it (studio.diagram_story's solver) and worded for a
     person or a model (`msg`). `push` (screen px) is the smallest move of `a` that clears `b` (collisions); `ratio` is
     how much larger a word must be drawn (small); `zoom` the state's camera zoom."""
-    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut
+    kind: str            # small | cut | fill | collide | own_path | covers | accent | through | overlap | lost | hole | orphan | loose | plate | lit | weak_spot | lit_cut | lopsided
     state: str
     a: str = ""
     b: str = ""
@@ -1529,7 +1529,7 @@ def layout_issues(spec) -> list[Issue]:
                     ci = composition_issue(s.name, composition(placed, f), z)
                     if ci is not None:
                         errs.append(ci)
-    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec)
+    return sorted(small.values(), key=lambda i: i.msg) + errs + collision_issues(spec) + shape_issues(spec) + attachment_issues(spec) + crossing_issues(spec) + entrance_issues(spec) + spot_orphan_issues(spec) + spot_plate_issues(spec) + loose_issues(spec) + lit_issues(spec) + weak_spot_issues(spec) + lit_cut_issues(spec) + lopsided_issues(spec)
 
 
 def _into(b: Box, pad: float = 8) -> tuple[float, float]:
@@ -2549,6 +2549,125 @@ def balance_camera(placed: dict[str, Placed], box: Box, f: list[float], area: Bo
     dx = max(min(want[0], hi[0]), lo[0]) if lo[0] <= hi[0] else 0.0
     dy = max(min(want[1], hi[1]), lo[1]) if lo[1] <= hi[1] else 0.0
     return [round(f[0] - dx / z, 1), round(f[1] - dy / z, 1), f[2]]
+
+
+LOPSIDED_OFF = 0.12      # the drawing's ink centroid this far (share of the frame's width) off centre is lopsided...
+LOPSIDED_MARGIN = 2.5    # ... and so is one side's empty margin this many times the other's
+LIT_WEIGHT = 2.0         # a lit part (the state's accent, a part lit toward it, a spotlit actor) weighs this much more
+THIRDS_PX = 0.08 * 1920  # a lit subject this near a third line, the drawing leaning its way, is a thirds placement
+REST_PULL = (1.0,)  # zooms a resting camera may try to balance the drawing; it never pulls out (that shrinks words into `small`)
+
+
+def balance(placed: dict[str, Placed], f: list[float], lit=()) -> tuple[float, float, float]:
+    """How the drawing sits sideways in the frame: (its ink centroid's offset from centre, share of the frame's width;
+    the left and right empty margins, px). Ink is each drawn icon and word's area on screen (clipped to the frame),
+    lit parts LIT_WEIGHT times; faint and fallen parts are not counted."""
+    w = cx = 0.0
+    bs = []
+    lit = set(lit)
+    for p in placed.values():
+        if p.faint or not (p.content or p.words):
+            continue
+        k = LIT_WEIGHT if p.id in lit else 1.0
+        for b in p.shapes + [x.box for x in p.words if not (p.covered or p.muted)]:
+            sb = to_screen(b, f)
+            sb = (max(0.0, sb[0]), max(0.0, sb[1]), min(1920.0, sb[2]), min(1080.0, sb[3]))
+            if sb[2] <= sb[0] or sb[3] <= sb[1]:
+                continue
+            a = (sb[2] - sb[0]) * (sb[3] - sb[1]) * k
+            w += a
+            cx += a * (sb[0] + sb[2]) / 2
+            bs.append(sb)
+    u = _union(bs)
+    if u is None or w <= 0:
+        return 0.0, 0.0, 0.0
+    return (cx / w - 960) / 1920, u[0], 1920 - u[2]
+
+
+def _lopsided(off: float, left: float, right: float) -> bool:
+    return abs(off) > LOPSIDED_OFF or max(left, right) > LOPSIDED_MARGIN * max(min(left, right), 1.0)
+
+
+def _thirds(placed: dict[str, Placed], f: list[float], lit, off: float) -> bool:
+    """A lit subject set on a third line, the drawing leaning its way: a deliberate placement, not a mis-framing."""
+    u = _union([to_screen(b, f) for i in lit if i in placed for b in placed[i].shapes])
+    if u is None:
+        return False
+    x = (u[0] + u[2]) / 2
+    return any(abs(x - t) <= THIRDS_PX and (x - 960) * off > 0 for t in (640.0, 1280.0))
+
+
+def state_lit(spec, state: str) -> set[str]:
+    from .diagram import resolve
+    st = next(x for x in spec.states if x.name == state)
+    return {i for i, v in resolve(spec, state).items() if v["show"] and (i == st.accent or float(v["lit"]) >= 0.5)}
+
+
+def rest_camera(placed: dict[str, Placed], box: Box, lit=()) -> list[float]:
+    """A wide state's resting camera: fitted to its drawn bounds and nudged by weight (balance_camera); when that
+    still leaves the drawing lopsided (balance), the sideways place within the fit's slack, pulling out as far as
+    REST_PULL, that balances it best, its weight and its margins together (salad S3: the tank's weight held the drawing against the right
+    edge, 291px empty on the left, 96px on the right)."""
+    f = balance_camera(placed, box, fit_box(box, DRAW))
+    off, l, r = balance(placed, f, lit)
+    if not _lopsided(off, l, r) or _thirds(placed, f, lit, off):
+        return f
+    for pull in REST_PULL:
+        z = round(f[2] * pull, 3)
+        sb = to_screen(box, [f[0], f[1], z])
+        lo, hi = DRAW[0] - sb[0], DRAW[2] - sb[2]  # screen shifts that keep the box in the drawing area
+        if lo > hi:
+            continue
+        dy = (DRAW[1] + DRAW[3]) / 2 - (sb[1] + sb[3]) / 2
+        best = None
+        n = 24
+        for k in range(n + 1):
+            dx = lo + (hi - lo) * k / n
+            g = [round(f[0] - dx / z, 1), round(f[1] - dy / z, 1), z]
+            o2, l2, r2 = balance(placed, g, lit)
+            if not _lopsided(o2, l2, r2):
+                d = max(abs(o2) / LOPSIDED_OFF, max(l2, r2) / max(min(l2, r2), 1.0) / LOPSIDED_MARGIN)
+                if best is None or d < best[0]:
+                    best = (d, g)
+        if best is not None:
+            return best[1]
+    return f
+
+
+def lopsided_issues(spec) -> list["Issue"]:
+    """A camera that leaves the drawing lopsided (balance): its ink centroid over LOPSIDED_OFF of the width off centre,
+    or one side's empty margin LOPSIDED_MARGIN times the other's. On each resting camera, and on each spotlight that
+    holds the wide view; a cut-in pushed toward its actor, and a lit subject set on a third, are deliberate."""
+    errs = []
+    names = {x.name.lower(): x.name for x in spec.states}
+    seen = set()
+    for st in spec.states:
+        name, f = camera_of(spec, st)
+        lit = state_lit(spec, st.name)
+        placed = layout(spec, st.name)
+        cams = [(name, f, lit, placed)]
+        for k, sf in (spec.foci or {}).items():
+            key, gone, _ = spot_parse(k)
+            if not key.startswith("spot") or not isinstance(sf, list) or names.get(key.rsplit("_", 1)[-1]) != st.name:
+                continue
+            if sf[2] > f[2] * 1.01:
+                continue  # a push toward its actor
+            if all(abs(a - b) <= t for a, b, t in zip(sf, f, (2.0, 2.0, 0.005), strict=True)):
+                continue  # it holds the resting camera (checked above): the lean its lit actors add is the spotlight's
+            ids = tuple(key.split("_", 1)[1].rsplit("_", 1)[0].split("+"))
+            pl = grown_layout(spec, layout(spec, st.name, spot=ids if key.startswith("spot_") else ()), ids, spot_grow(k))
+            cams.append((k, sf, set(ids), {i: p for i, p in pl.items() if i not in gone}))
+        for cname, cf, clit, pl in cams:
+            off, left, right = balance(pl, cf, clit)
+            if (cname, st.name) in seen or not _lopsided(off, left, right) or _thirds(pl, cf, clit, off):
+                continue
+            seen.add((cname, st.name))
+            toward = (-math.copysign((DRAW[2] - DRAW[0]) / 3, off if abs(off) > 1e-6 else right - left), 0.0)
+            errs.append(Issue("lopsided", st.name, cname.split("|")[0], zoom=cf[2], ratio=abs(off), push=toward, msg=(
+                f"{st.name} {cname.split('|')[0]}: the drawing sits lopsided in the frame (its weight {off:+.0%} of the "
+                f"width off centre, empty margins {left:.0f}px left and {right:.0f}px right; keep within "
+                f"{LOPSIDED_OFF:.0%} and {LOPSIDED_MARGIN:g}x); centre the camera on it, or spread the parts")))
+    return errs
 
 
 def hole_notes(spec) -> list[str]:

@@ -1212,6 +1212,10 @@ def solve(spec: DiagramSpec, rigid: dict[str, int] | None = None, rounds: int = 
             elif i.kind == "enter" and i.a not in moved:
                 _retime(raw, i)
                 moved.add(i.a)
+            elif i.kind == "lopsided" and i.a.startswith("fit_") and not any(j.kind in CLASH for j in issues):
+                # no camera balances it: the parts spread, once nothing clashes (a spread that runs ahead of
+                # the collisions only gives them more to undo: forever_scale's story)
+                _rebalance(raw, cs, i, rigid, moved)
             elif i.kind == "compose" and all(j.kind in ("compose", "fill") for j in issues):
                 _spread(raw, cs, i, rigid, moved)  # last: the frame is filled once everything is apart
         for mid, i in list(stuck.items())[:3]:
@@ -1557,6 +1561,42 @@ def _spread(raw: dict, cs: DiagramSpec, i: Issue, rigid: dict, moved: set) -> No
     _, e, cx, cy = best
     k = 0.33 / f[2]
     _move(e, (hx - cx) * k, (hy - cy) * k, raw, i.state)
+    moved.add(e["id"])
+
+
+CLASH = ("collide", "through", "overlap", "cross", "cut", "covers", "own_path", "small")  # what a rebalance waits on
+
+
+def _rebalance(raw: dict, cs: DiagramSpec, i: Issue, rigid: dict, moved: set) -> None:
+    """A wide view no camera can balance (diagram_layout.lopsided_issues): its weight sits to one side of its drawn
+    bounds. The heaviest free part on the heavy side moves a third of the way toward the middle of the bounds (the
+    bounds shrink from that side, the camera re-centres them, the weight comes to the middle); a station or a pan's
+    load never moves."""
+    from .schemas.diagram_layout import content_box
+    placed = layout(cs, i.state)
+    box = content_box(placed)
+    if box is None:
+        return
+    mid = (box[0] + box[2]) / 2
+    heavy = -1 if i.push[0] > 0 else 1  # the push points at the light side
+    by = {e["id"]: e for e in raw["elements"]}
+    best = None
+    for p in placed.values():
+        e = by.get(p.id)
+        if e is None or p.id in moved or e["kind"] in ("flow", "arrow", "group", "beam", "stamp") or not p.content:
+            continue
+        if rigid.get(p.id, 10) >= RIGID["row"] or p.gscale != 1 or str(e.get("on", "")).endswith((":left", ":right")):
+            continue
+        cx = (p.box[0] + p.box[2]) / 2
+        if (cx - mid) * heavy <= 0:
+            continue
+        w = (p.box[2] - p.box[0]) * (p.box[3] - p.box[1])
+        if best is None or w > best[0]:
+            best = (w, e, cx)
+    if best is None:
+        return
+    _, e, cx = best
+    _move(e, (mid - cx) / 3, 0.0, raw, i.state)
     moved.add(e["id"])
 
 
