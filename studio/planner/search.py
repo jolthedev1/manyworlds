@@ -124,6 +124,13 @@ class Planner:
         # hold it back from earlier lines: shown before its match it is spent where it fits worse.
         # stills sourced as generic period/place texture only: a story's own pictures keep their ordinary picks
         texture = {f"photo:{a.id}" for a in inp.assets if (a.meta or {}).get("suggested_use") == "texture"}
+        # a texture subject (cotton fields, a bank hall) is one idea to a viewer however many stills sourcing found:
+        # it is shown as often as the narration keeps naming it (1 + paragraphs naming it // 2), never twice close
+        self.tx_subject: dict[str, tuple[str, int]] = {}
+        for a in inp.assets:
+            m = a.meta or {}
+            if m.get("suggested_use") == "texture" and m.get("need"):
+                self.tx_subject[f"photo:{a.id}"] = (m["need"], 1 + len(m.get("texture_beats") or []) // 2)
 
         def scarce(c: Cand) -> bool:
             return bool(c.asset) and (c.component == "illustration_plate" or c.asset in texture)
@@ -206,6 +213,13 @@ class Planner:
                 bad.append("clip_near")
             elif len(seen) >= self.B.get("clip_reuse_max", 3):
                 bad.append("clip_cap")
+        if c.asset in self.tx_subject:
+            need, cap = self.tx_subject[c.asset]
+            seen = [p.start for p in st.picks if self.tx_subject.get(p.cand.asset, ("",))[0] == need]
+            if len(seen) >= cap:
+                bad.append("subject_cap")
+            elif any(u.start - t < self.B.get("texture_subject_gap_s", 90) for t in seen):
+                bad.append("subject_near")
         ok, _ = holds_ok(c, u, self.R)
         if not ok:
             bad.append("hold")
@@ -563,10 +577,13 @@ class Planner:
 
     # When nothing fits a unit, constraints give way cumulatively in this order (softest first). The plan lint's own
     # repair bans ("banned") and then QC send-back constraints ("repair") come late: they record a finding about this
-    # very unit; then a single-use picture held for the later line it fits ("plate_hold": a lint ban on a type
+    # very unit; then a texture subject shown again too soon or too often ("subject_near", "subject_cap": a third
+    # cotton field in a salad-oil story is worse than one more type card); then a single-use picture held for the
+    # later line it fits ("plate_hold": a lint ban on a type
     # card is no reason to spend a picture where it fits worse); a picture shown twice ("reuse") is the last to give. Every relaxation is reported.
     RELAX_ORDER = ("literal_wrong", "reserve", "window_variety", "variety_share", "real_gap", "footage_gap", "plate_spacing", "hero_spacing",
-                   "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "banned", "plate_hold",
+                   "back_to_back", "text_cards", "figure_repeat", "clip_cap", "hold", "text_repeat", "clip_near", "banned",
+                   "subject_near", "subject_cap", "plate_hold",
                    "repair", "reuse")
 
     def _relax(self, beam: list[State], u: Unit, blocked: dict[str, int]) -> list[State]:

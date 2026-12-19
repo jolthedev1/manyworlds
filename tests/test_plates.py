@@ -361,3 +361,48 @@ def test_texture_stills_are_held_like_plates_but_a_storys_own_photos_are_not(tmp
     assert "photo:own" not in P.plate_home
     offered = any(c.asset == "photo:tex" for cs in P.static for c in cs)
     assert offered and "photo:tex" in P.plate_home
+
+
+def test_a_texture_subject_is_shown_as_often_as_the_narration_names_it_and_never_twice_close(tmp_path):
+    """The salad-oil back half showed three cotton fields for one paragraph that says "cottonseed": each still was a
+    different file, so no reuse rule saw it. A subject (sourcing's texture need) is capped at 1 + paragraphs // 2
+    uses, spaced 90 s; the caps give way only after the lint's own bans (one more type card is the better cut)."""
+    from studio.editorial.variety import load_rules
+    from studio.planner.inputs import load_manifest
+    from studio.planner.intent import extract
+    from studio.planner.search import Planner
+    from studio.planner.units import make_units
+    from tests.test_shot_planner import episode
+
+    pdir = tmp_path / "ep"
+    pdir.mkdir(parents=True)
+    rows = []
+    for k in range(4):
+        Image.fromarray(np.full((720, 1280, 3), 60 + 30 * k, np.uint8)).save(pdir / f"tx{k}.jpg")
+        rows.append({"id": f"tx{k}", "file": f"tx{k}.jpg", "shows": "an airport departures board",
+                     "suggested_use": "texture", "need": "TX-AIRPORT", "texture_beats": ["P02", "P05"],
+                     "licence": "PD", "width": 1280, "height": 720, "texture_terms": ["airport", "airline", "flight"]})
+    (pdir / "manifest.json").write_text(json.dumps(rows))
+    inp = episode(pdir, assets=False)
+    inp.assets += load_manifest(pdir / "manifest.json")
+    units = make_units(inp)
+    extract(inp, units)
+    P = Planner(inp, units, load_rules(), beam=4)
+    assert P.tx_subject["photo:tx0"] == ("TX-AIRPORT", 2)
+    assert sum(1 for cs in P.static for c in cs if (c.asset or "").startswith("photo:tx")) > 4   # offered widely
+    final = P.run()
+    used = sorted(p.start for p in final.picks if (p.cand.asset or "").startswith("photo:tx"))
+    broke = {b for _, b, _ in final.relaxed}
+    assert len(used) <= 2 or "subject_cap" in broke
+    assert all(b - a >= 90 for a, b in zip(used, used[1:])) or "subject_near" in broke
+    assert used, "the subject is still shown"
+    # the rule itself, on a state that has shown the subject: too soon, then too often
+    from studio.planner.search import Pick, State
+    cands = {c.asset: (c, u) for u, cs in zip(units, P.static) for c in cs if (c.asset or "").startswith("photo:tx")}
+    (c0, u0), (c1, u1), (c2, u2) = [cands[f"photo:tx{k}"] for k in range(3)]
+    shown = lambda *ts: State(picks=tuple(Pick(u0.idx, c0, t, t + 4) for t in ts))  # noqa: E731
+    assert "subject_near" in P._hard_rest(shown(u1.start - 30), c1, u1)
+    assert "subject_cap" in P._hard_rest(shown(u1.start - 400, u1.start - 200), c1, u1)
+    assert not {"subject_near", "subject_cap"} & set(P._hard_rest(shown(u1.start - 200), c1, u1))
+    R = Planner.RELAX_ORDER
+    assert R.index("banned") < R.index("subject_near") < R.index("subject_cap") < R.index("reuse")
