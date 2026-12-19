@@ -6,6 +6,8 @@ import {useSync} from '../sync';
 import {StageTheme, useStage, useTheme} from '../theme';
 import {FramedPhoto, Label, Pill, SubLine, Treatment, measure, useLand} from './parts';
 import {StageBackdrop, seedOf} from './Stage';
+import {useGroundBox} from '../worlds/active';
+import {LAYOUT_BOX} from '../worlds/grounds';
 
 export type NameWallProps = {
   names: string[];
@@ -61,11 +63,17 @@ const WallInner: React.FC<{props: NameWallProps; duration: number}> = ({props, d
   const PW = 250;
   const PH = 300;
   const rowsBottom = top0 + pitch * nRows;
+  // on a ground with a sheet (the Desk's page) the rows run through the layout band, not the frame: the names fade
+  // and stop at the band's edges, inside the paper (they ran onto the folder and under the pen)
+  const ground = useGroundBox();
+  const a = ground ? (LAYOUT_BOX.x0 / 1920) * 100 : 0;
+  const b = ground ? (LAYOUT_BOX.x1 / 1920) * 100 : 100;
+  const fade = `linear-gradient(90deg, transparent ${a}%, black ${a + 9}%, black ${b - 9}%, transparent ${b}%)`;
+  const band = ground ? `inset(0 ${(1920 - LAYOUT_BOX.x1) * u}px 0 ${LAYOUT_BOX.x0 * u}px)` : undefined;
   const subTop = Math.max(rowsBottom + 24, portrait ? midY + (PH + 28) / 2 - 24 + 90 : 0);
   return (
     <StageBackdrop duration={duration} seed={seedOf(names.join())} light={{x: 50, y: 46}}>
-      <AbsoluteFill style={{maskImage: 'linear-gradient(90deg, transparent 0%, black 9%, black 91%, transparent 100%)',
-        WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, black 9%, black 91%, transparent 100%)'}}>
+      <AbsoluteFill data-marquee="1" style={{maskImage: fade, WebkitMaskImage: fade, clipPath: band}}>
         {rows.map((row, r) => {
           if (!row.length) return null;
           const widths = row.map((n) => measure(n, st.display, size));

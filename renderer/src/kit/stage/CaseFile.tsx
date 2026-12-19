@@ -29,6 +29,52 @@ export type CaseFileProps = {
   kicker?: string; // a small label before the claim: REPORTED (press), THE RECORD SHOWS (a court or filing)
 };
 
+/** A drawer tab's name fitted to its room (px at 1080): one line from 26px down to 18px, else two or three balanced
+ * lines from 22px down to 15px, else at the size its widest line fits; never an ellipsis. `width(text, size)` measures
+ * a line. Returns the text with newlines where it breaks. Exported for the test. */
+export const fitTabName = (f: {tab: string; year: string}, room: number, roomH: number,
+  width: (t: string, size: number) => number): {text: string; size: number} => {
+  const tries = f.year && !f.tab.includes(f.year) ? [`${f.tab} · ${f.year}`, f.tab] : [f.tab];
+  for (const t of tries) for (let size = 26; size >= 18; size -= 1) if (width(t, size) <= room) return {text: t, size};
+  const words = f.tab.split(/\s+/).filter(Boolean);
+  // the split into n lines whose widest line is narrowest
+  const split = (n: number): string[] | null => {
+    if (words.length < n) return null;
+    let best: string[] | null = null;
+    let bestW = Infinity;
+    const rec = (start: number, left: number, acc: string[]) => {
+      if (left === 1) {
+        const lines = [...acc, words.slice(start).join(' ')];
+        const w = Math.max(...lines.map((l) => width(l, 20)));
+        if (w < bestW) {
+          bestW = w;
+          best = lines;
+        }
+        return;
+      }
+      for (let k = start + 1; k <= words.length - left + 1; k++) rec(k, left - 1, [...acc, words.slice(start, k).join(' ')]);
+    };
+    rec(0, n, []);
+    return best;
+  };
+  // two lines unless three set it at least 3px larger
+  let last: string[] = [f.tab];
+  let pick: {text: string; size: number} | null = null;
+  for (const n of [2, 3]) {
+    const lines = split(n);
+    if (!lines) continue;
+    last = lines;
+    for (let size = 22; size >= 15; size -= 1)
+      if (Math.max(...lines.map((l) => width(l, size))) <= room && n * size * 1.05 <= roomH) {
+        if (!pick || size >= pick.size + 3) pick = {text: lines.join('\n'), size};
+        break;
+      }
+  }
+  if (pick) return pick;
+  const w100 = Math.max(...last.map((l) => width(l, 100)));
+  return {text: last.join('\n'), size: Math.max(11, Math.min(22, (room / Math.max(1, w100)) * 100))};
+};
+
 export const CaseFile: React.FC<{props: CaseFileProps; duration: number}> = ({props, duration}) => (
   <StageTheme force>
     <CaseInner props={props} duration={duration} />
@@ -86,8 +132,10 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
   const lift = spring({frame: frame - 4, fps, config: {damping: 11, stiffness: 190, mass: 0.7}});
   const fade = interpolate(frame, [0, 10], [0, 1], {extrapolateRight: 'clamp'});
 
-  // tabs: equal widths across the drawer, the active one raised. A tab's name is fitted, never clipped: with its year
-  // when that fits, else without, from 26px down to 20px, then shortened at a word with an ellipsis.
+  // tabs: equal widths across the drawer, the active one raised. A tab's name is fitted, never clipped and never cut
+  // with an ellipsis ("FOOD-OIL CHECKING…", "IN RE IRA HAUPT &…"): with its year when that fits, else without, on one
+  // line from 26px down to 18px, else on two balanced lines from 22px down to 15px, else at the size its longest word
+  // fits. The active card carries the full source name.
   const X0 = 180;
   const X1 = 1740;
   const gap = 14;
@@ -95,20 +143,8 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
   const tabH = 84;
   const TRACK = 0.1;
   const labelW = (t: string, size: number) => measure(t.toUpperCase(), st.label, size, 700) + TRACK * size * t.length;
-  const fitTab = (f: {tab: string; year: string}): {text: string; size: number} => {
-    const room = tabW - 32;
-    const tries = f.year && !f.tab.includes(f.year) ? [`${f.tab} · ${f.year}`, f.tab] : [f.tab];
-    for (const t of tries) {
-      for (let size = 26; size >= 20; size -= 1) if (labelW(t, size) <= room) return {text: t, size};
-    }
-    const words = f.tab.split(/\s+/);
-    while (words.length > 1) {
-      words.pop();
-      const t = `${words.join(' ')}\u2026`;
-      if (labelW(t, 20) <= room) return {text: t, size: 20};
-    }
-    return {text: words[0] ?? '', size: Math.max(14, Math.min(20, (room / Math.max(1, labelW(words[0] ?? '', 100))) * 100))};
-  };
+  const fitTab = (f: {tab: string; year: string}): {text: string; size: number} =>
+    fitTabName(f, tabW - 32, tabH - 14, labelW);
 
   // the card: the claim fitted to the room between the tabs and the caption band (72px -> 38px)
   const cardX = 230;
@@ -154,7 +190,7 @@ const CaseInner: React.FC<{props: CaseFileProps; duration: number}> = ({props, d
               boxShadow: `0 ${6 * u}px ${14 * u}px ${alpha('#000000', 0.25)}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
               padding: 0, borderBottom: on ? `${5 * u}px solid ${st.accent}` : undefined}}>
               <Label size={fit.size} color={alpha(ink, on ? 1 : 0.7)} tracking={TRACK}
-                style={{textAlign: 'center', whiteSpace: 'nowrap'}}>{fit.text}</Label>
+                style={{textAlign: 'center', whiteSpace: 'pre', lineHeight: 1.05}}>{fit.text}</Label>
             </div>
           );
         })}

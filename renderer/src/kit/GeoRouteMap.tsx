@@ -135,6 +135,48 @@ const overlap = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 &&
 
 type Placement = {side: 'right' | 'left' | 'top' | 'bottom' | 'tr' | 'br' | 'tl' | 'bl'; dx: number; dy: number; anchor: 'start' | 'end' | 'middle'; compact: boolean} | null;
 
+// ---------------------------------------------------------------- framing the places
+
+/** The closest the base map frames (Natural Earth 1:50m, simplified to 0.02 deg): about 5 degrees of arc across the frame
+ * keeps its coast honest. A locator never frames wider than its places need (a plan's `view` zoom 7 put New York as
+ * one dot in the whole Northeast, salad_back u015/u057); places closer than the base map can part go in a lens. */
+export const MAP_MIN_SPAN_DEG = 5;
+/** Marked places closer than this on the map (px at 1080) are drawn again, apart, in a lens. */
+export const LENS_SEP = 110;
+
+/** Groups of screen points closer than `sep` to another of the group (single-link); only groups of 2+. */
+export const lensClusters = (pts: XY[], sep: number): number[][] => {
+  const parent = pts.map((_, i) => i);
+  const root = (i: number): number => (parent[i] === i ? i : (parent[i] = root(parent[i])));
+  for (let i = 0; i < pts.length; i++)
+    for (let j = i + 1; j < pts.length; j++)
+      if (Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < sep) parent[root(i)] = root(j);
+  const g = new Map<number, number[]>();
+  pts.forEach((_, i) => g.set(root(i), [...(g.get(root(i)) ?? []), i]));
+  return [...g.values()].filter((x) => x.length >= 2).sort((a, b) => b.length - a.length);
+};
+
+/** A round scale-bar length (km) near `km`. */
+export const niceKm = (km: number): number => {
+  const p = Math.pow(10, Math.floor(Math.log10(Math.max(1e-3, km))));
+  const m = km / p;
+  return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p;
+};
+
+/** Places laid in a lens panel (px): an equirectangular local plot (cos-lat corrected), fitted with padding, and the
+ * km one panel px stands for. */
+export const lensLayout = (lls: LonLat[], panel: Box, pad = 0.22): {pts: XY[]; kmPerPx: number} => {
+  const lat0 = lls.reduce((s, l) => s + l[1], 0) / lls.length;
+  const c = Math.cos((lat0 * Math.PI) / 180);
+  const xy = lls.map(([lon, lat]) => [lon * c, -lat] as XY);
+  const xs = xy.map((p) => p[0]), ys = xy.map((p) => p[1]);
+  const w = panel.x1 - panel.x0, h = panel.y1 - panel.y0;
+  const bw = Math.max(1e-6, Math.max(...xs) - Math.min(...xs)), bh = Math.max(1e-6, Math.max(...ys) - Math.min(...ys));
+  const k = Math.min((w * (1 - 2 * pad)) / bw, (h * (1 - 2 * pad)) / bh);
+  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+  return {pts: xy.map(([x, y]) => [panel.x0 + w / 2 + (x - cx) * k, panel.y0 + h / 2 + (y - cy) * k] as XY), kmPerPx: 111.32 / k};
+};
+
 // ---------------------------------------------------------------- component
 
 export const GeoRouteMap: React.FC<{props: GeoRouteMapProps; duration: number}> = ({props, duration}) => {
@@ -405,7 +447,33 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
     const pad = Math.max(b.x1 - b.x0, b.y1 - b.y0) * 0.08 + WORLD * 0.02;
     return fitCamera({x0: b.x0 - pad, x1: b.x1 + pad, y0: b.y0 - pad, y1: b.y1 + pad}, rect);
   };
-  const camA = camFor(props.view) ?? autoCam();
+  // a centre-and-zoom view (the planner's locator) never frames far wider than its places need; nor does the auto
+  // camera frame closer than the base map holds
+  // the projection's local scale at the places: plane units per degree of arc (latitude) and km per plane unit
+  const mid: LonLat = nodes.length
+    ? [circularMeanLon(nodes.map((n) => n.ll[0])), nodes.reduce((a, n) => a + n.ll[1], 0) / nodes.length]
+    : [-96, 39];
+  const local = (() => {
+    const lat = Math.max(-80, Math.min(80, mid[1]));
+    const [x0, y0] = proj.project([mid[0], lat - 0.5]);
+    const [x1, y1] = proj.project([mid[0], lat + 0.5]);
+    const perDeg = Math.max(1e-9, Math.hypot(x1 - x0, y1 - y0));
+    return {perDeg, kmPerPlane: 111.2 / perDeg};
+  })();
+  // the auto camera: the places (and their arcs) with padding, never closer than the base map holds
+  const fitted = (() => {
+    if (!nodes.length) return autoCam();
+    const pts: XY[] = [];
+    for (const a of arcs) pts.push(...a.pts);
+    for (const n of nodes) pts.push(nodePlane.get(n)!);
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const need = Math.max(Math.max(...xs) - Math.min(...xs), ((Math.max(...ys) - Math.min(...ys)) * rect.w) / rect.h);
+    return {cx: (Math.max(...xs) + Math.min(...xs)) / 2, cy: (Math.max(...ys) + Math.min(...ys)) / 2,
+      s: Math.max(need * 1.2 + WORLD * 0.02, MAP_MIN_SPAN_DEG * local.perDeg)};
+  })();
+  const isZoomView = (v: GeoView | undefined) => typeof v === 'object' && v !== null && !Array.isArray(v) && Array.isArray(v.center);
+  const viewA = camFor(props.view);
+  const camA = viewA && nodes.length && isZoomView(props.view) && viewA.s > 2 * fitted.s ? fitted : viewA ?? fitted;
   const camB = camFor(props.view_to);
   const total = Math.max(1, duration);
   const moveLen = camB ? Math.max(8, Math.round(num(props.move_seconds, Math.min(3, (total / fps) * 0.4)) * fps)) : 0;
@@ -608,6 +676,30 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
   };
   const placements = useMemo(() => ({a: placeConsistent(camA), b: camB ? placeConsistent(camB) : null}), [placeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ------------------------------------------------ the lens: places the base map cannot part, drawn again apart
+  const lens = useMemo(() => {
+    const tA = cameraTransform(camA, rect);
+    const scr = nodes.map((n) => tA.apply(nodePlane.get(n)!));
+    const groups = lensClusters(scr, LENS_SEP * u);
+    if (!groups.length) return null;
+    const g = groups[0].map((i) => nodes[i]);
+    const cx = groups[0].reduce((a, i) => a + scr[i][0], 0) / g.length;
+    const cy = groups[0].reduce((a, i) => a + scr[i][1], 0) / g.length;
+    const PW = 540 * u, PH = 340 * u;
+    const x0 = cx < width / 2 ? rect.x + rect.w - PW : rect.x;
+    const y0 = cy < rect.y + rect.h / 2 ? rect.y + rect.h - PH : rect.y + 10 * u;
+    const panel: Box = {x0, y0, x1: x0 + PW, y1: y0 + PH};
+    const lay = lensLayout(g.map((n) => n.ll), panel, 0.26);
+    const xs = groups[0].map((i) => scr[i][0]), ys = groups[0].map((i) => scr[i][1]);
+    const m = 18 * u;
+    const src: Box = {x0: Math.min(...xs) - m, y0: Math.min(...ys) - m, x1: Math.max(...xs) + m, y1: Math.max(...ys) + m};
+    const km = niceKm(lay.kmPerPx * PW * 0.22);
+    return {nodes: g, pts: lay.pts, panel, src, km, barPx: km / lay.kmPerPx, cx: (panel.x0 + panel.x1) / 2, cy: (panel.y0 + panel.y1) / 2};
+  }, [placeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lensIn = interpolate(frame, [intro + 8, intro + 22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: drawEase});
+  // the frame's span (km) for the geometry probe's map-scale check
+  const spanKm = Math.round(camA.s * local.kmPerPlane);
+
   // ------------------------------------------------ render
   // per-frame viewport culling: only rings that touch the frame (plus the water-lining margin)
   const margin = (8 * waterGap + 20 * u) / T.k;
@@ -655,7 +747,7 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
   };
 
   return (
-    <AbsoluteFill style={{backgroundColor: transparent ? undefined : ground, overflow: 'hidden'}}>
+    <AbsoluteFill data-map={JSON.stringify({span_km: spanKm, lens: Boolean(lens)})} style={{backgroundColor: transparent ? undefined : ground, overflow: 'hidden'}}>
       <MapCanvas width={width} height={height} k={T.k} ox={T.ox} oy={T.oy} outline={base.outline} opacity={mapIn} layers={mapLayers} />
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{position: 'absolute', inset: 0}} shapeRendering="geometricPrecision">
         {/* routes */}
@@ -705,14 +797,14 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
           const r = markerR(n) * pop;
           if (n.isHub)
             return (
-              <g key={n.key}>
+              <g key={n.key} data-place="map">
                 <circle cx={x} cy={y} r={r + 2.6 * u} fill={halo} />
                 <circle cx={x} cy={y} r={r} fill={ink} />
                 <circle cx={x} cy={y} r={r * 0.42} fill={palette.accent} />
               </g>
             );
           return (
-            <g key={n.key}>
+            <g key={n.key} data-place="map">
               <circle cx={x} cy={y} r={r + 1.8 * u} fill={halo} />
               <circle cx={x} cy={y} r={r} fill={landFill} stroke={ink} strokeWidth={1.8 * u} />
             </g>
@@ -722,7 +814,8 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
         {/* labels */}
         {specs.map((s) => {
           const t0 = appear.get(s.node);
-          if (t0 === undefined) return null;
+          // a place the lens draws apart is named there (on the map its name would sit on its neighbour)
+          if (t0 === undefined || lens?.nodes.includes(s.node)) return null;
           const fin = interpolate(frame, [t0 + 3, t0 + 15], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: drawEase});
           if (fin <= 0) return null;
           const pa = placements.a.get(s.node) ?? null;
@@ -772,6 +865,61 @@ const GeoRouteMapInner: React.FC<{props: GeoRouteMapProps; duration: number; geo
             );
           });
         })}
+        {/* the lens: the cluster's box on the map, leaders, and the places again at their own scale */}
+        {lens && lensIn > 0 ? (
+          <g opacity={lensIn} data-qc-lens="1">
+            <defs>
+              <clipPath id="maplens">
+                <rect x={lens.panel.x0} y={lens.panel.y0} width={lens.panel.x1 - lens.panel.x0} height={lens.panel.y1 - lens.panel.y0} />
+              </clipPath>
+            </defs>
+            <rect x={lens.src.x0} y={lens.src.y0} width={lens.src.x1 - lens.src.x0} height={lens.src.y1 - lens.src.y0} fill="none" stroke={ink} strokeWidth={1.6 * u} />
+            {(() => {
+              // leaders from the box's corners nearest the panel to the panel's nearest corners
+              const right = lens.panel.x0 > lens.src.x1;
+              const below = lens.panel.y0 > lens.src.y1;
+              const sx = right ? lens.src.x1 : lens.src.x0, px = right ? lens.panel.x0 : lens.panel.x1;
+              const a: XY[] = [[sx, below ? lens.src.y1 : lens.src.y0], [px, below ? lens.panel.y0 : lens.panel.y1]];
+              const b: XY[] = [[right ? lens.src.x0 : lens.src.x1, below ? lens.src.y1 : lens.src.y0], [right ? lens.panel.x1 : lens.panel.x0, below ? lens.panel.y0 : lens.panel.y1]];
+              return [a, b].map((l, i) => <line key={i} x1={l[0][0]} y1={l[0][1]} x2={l[1][0]} y2={l[1][1]} stroke={alpha(ink, 0.55)} strokeWidth={1.2 * u} />);
+            })()}
+            <rect x={lens.panel.x0} y={lens.panel.y0} width={lens.panel.x1 - lens.panel.x0} height={lens.panel.y1 - lens.panel.y0}
+              fill={landFill} stroke={ink} strokeWidth={1.8 * u} />
+            <g clipPath="url(#maplens)">
+              {Array.from({length: 9}).map((_, i) => {
+                const x = lens.panel.x0 + ((i + 1) * (lens.panel.x1 - lens.panel.x0)) / 10;
+                return <line key={`gx${i}`} x1={x} x2={x} y1={lens.panel.y0} y2={lens.panel.y1} stroke={alpha(ink, 0.07)} strokeWidth={1 * u} />;
+              })}
+              {routes.map(({a, b}, k) => {
+                const ia = lens.nodes.indexOf(a), ib = lens.nodes.indexOf(b);
+                if (ia < 0 || ib < 0) return null;
+                const p = drawn[k].p;
+                if (p <= 0) return null;
+                const [x0, y0] = lens.pts[ia], [x1, y1] = lens.pts[ib];
+                return <line key={`lr${k}`} x1={x0} y1={y0} x2={x0 + (x1 - x0) * p} y2={y0 + (y1 - y0) * p} stroke={toneColor(palette, routes[k].r.tone, palette.accent)} strokeWidth={routeW * 1.2} strokeLinecap="round" />;
+              })}
+              {lens.nodes.map((n, i) => {
+                const [x, y] = lens.pts[i];
+                const above = y <= lens.cy;
+                return (
+                  <g key={`ln${n.key}`} data-place="lens">
+                    <circle cx={x} cy={y} r={10 * u} fill={halo} />
+                    <circle cx={x} cy={y} r={7.5 * u} fill={ink} />
+                    <circle cx={x} cy={y} r={3.2 * u} fill={palette.accent} />
+                    <text x={x} y={above ? y - 20 * u : y + 38 * u} textAnchor="middle" fontFamily={labelFont} fontWeight={600} fontSize={hubSize}
+                      letterSpacing="0.06em" fill={ink} stroke={landFill} strokeWidth={5 * u} paintOrder="stroke">
+                      {n.name.toUpperCase()}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+            <line x1={lens.panel.x0 + 22 * u} x2={lens.panel.x0 + 22 * u + lens.barPx} y1={lens.panel.y1 - 22 * u} y2={lens.panel.y1 - 22 * u} stroke={ink} strokeWidth={3 * u} />
+            <text x={lens.panel.x0 + 30 * u + lens.barPx} y={lens.panel.y1 - 16 * u} fontFamily={monoFont} fontSize={16 * u} fill={ink}>
+              {lens.km >= 1 ? `${lens.km} KM` : `${Math.round(lens.km * 1000)} M`}
+            </text>
+          </g>
+        ) : null}
       </svg>
       {hasHeader ? (
         <AbsoluteFill

@@ -506,9 +506,6 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
         <Lbl c={c} x={tank.x + tank.w / 2} y={tank.y + tank.h + 44} t={c.L('program')} size={30} col={c.accent === 'reservoir' ? C.accent : C.cream} />
       </g>
 
-      {/* the valuables: name tag, data rows, the word PREMIER (in the tank, then lifted into the box) */}
-      <Valuables c={c} o={step(0.5)} t={easeIO(sh.contents)} grey={sh.grey} />
-
       {/* ---- the airline: an engraved seal */}
       <g opacity={step(0.5)} data-accent={c.accent === 'seal' ? '1' : undefined}>
         <Seal c={c} />
@@ -546,6 +543,10 @@ const Diagram: React.FC<{ctx: DrawCtx; main: boolean}> = ({ctx: c, main}) => {
           <Lbl c={c} x={G.box.x + G.box.w / 2} y={G.box.y + G.box.h + 40} t={c.L('box')} size={28} col={c.accent === 'box' && sh.grey < 0.5 ? C.accent : boxInk} />
         </g>
       ) : null}
+
+      {/* the valuables: name tag, data rows, the word PREMIER (in the tank, then lifted into the box). Drawn over the
+          box: they sit IN it, on its plate (under the box's fill, "Premier" was a ghost crossed by the plate) */}
+      <Valuables c={c} o={step(0.5)} t={easeIO(sh.contents)} grey={sh.grey} />
 
       {/* ---- S4: the DAILY valve and the ledger */}
       {sh.valve > 0.01 ? <Valve c={c} o={sh.valve} grey={sh.grey} /> : null}

@@ -312,6 +312,13 @@ export function pageGeometry(W, H) {
     }
     texts.push({id, text: o.text.slice(0, 160), role: roleOf(el), name: nameOf(el), svg: o.svg,
       ground: el.closest('[data-ground]') ? true : undefined,
+      marquee: el.closest('[data-marquee]') ? true : undefined,
+      hidden: glyphs.every((_, gi) => clipped.includes(gi) || offframe.includes(gi)) ? true : undefined,
+      vbox: clipped.length || offframe.length ? (() => {
+        const drawn = glyphs.filter((_, gi) => !clipped.includes(gi) && !offframe.includes(gi));
+        return drawn.length ? [r1(Math.min(...drawn.map((q) => q[0]))), r1(Math.min(...drawn.map((q) => q[1]))),
+          r1(Math.max(...drawn.map((q) => q[2]))), r1(Math.max(...drawn.map((q) => q[3])))] : undefined;
+      })() : undefined,
       px: r1(parseFloat(o.cs.fontSize) * scaleOf(el)), opacity: Math.round(o.op * 100) / 100,
       box: box.map(r1), ink: ink ? ink.map(r1) : undefined, n: glyphs.length, g: glyphs.map((q) => q[4]).join(''),
       offframe: offframe.length ? chars(offframe) : undefined,
@@ -362,8 +369,18 @@ export function pageGeometry(W, H) {
     spill.sort((p, q) => q.out - p.out);
     spill.splice(20);
   }
+  // maps: the frame's span (km) and the marked places on screen (the map's own markers, and a lens's)
+  const maps = [...document.querySelectorAll('[data-map]')].map((e) => {
+    let m = {};
+    try { m = JSON.parse(e.getAttribute('data-map') || '{}'); } catch (err) { m = {}; }
+    const places = [...e.querySelectorAll('[data-place]')].filter((p) => opacityOf(p) > 0.3).map((p) => {
+      const b = p.getBoundingClientRect();
+      return {kind: p.getAttribute('data-place'), c: [r1((b.left + b.right) / 2), r1((b.top + b.bottom) / 2)]};
+    });
+    return {...m, places};
+  });
   style.remove();
-  return {texts, occluders, hits, backs, paper, spill};
+  return {texts, occluders, hits, backs, paper, spill, maps};
 }
 
 /**

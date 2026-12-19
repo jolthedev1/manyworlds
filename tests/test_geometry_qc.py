@@ -291,3 +291,50 @@ def test_content_inside_paper_and_unlaid_text_are_clean():
     g = paper_geo(spill=[{"name": "div", "kind": "box", "box": [0, 0, 1900, 100], "out": 300}])
     g["paper"] = []
     assert run(g) == []
+
+
+# ---- maps: framing the marked places
+
+def map_geo(places, span_km=500, lens=False):
+    return {"texts": [], "occluders": [CANVAS], "hits": [], "backs": [],
+            "maps": [{"span_km": span_km, "lens": lens, "places": [{"kind": k, "c": c} for k, c in places]}]}
+
+
+def test_two_places_crowded_in_a_wide_map_are_major_unless_a_lens_parts_them():
+    crowded = [("map", [947, 582]), ("map", [973, 569])]  # Bayonne and New York, 1% of the frame apart
+    f = run(map_geo(crowded), beat(comp="route_map"))
+    assert checks(f) == {("map_scale", "major")} and "1%" in f[0].detail
+    assert run(map_geo(crowded + [("lens", [218, 842]), ("lens", [485, 662])], lens=True), beat(comp="route_map")) == []
+    assert run(map_geo([("map", [1102, 266]), ("map", [818, 835])], span_km=3900), beat(comp="route_map")) == []
+
+
+def test_a_one_place_locator_wider_than_a_region_is_major():
+    f = run(map_geo([("map", [960, 575])], span_km=2966), beat(comp="route_map"))
+    assert checks(f) == {("map_scale", "major")} and "2966 km" in f[0].detail
+    assert run(map_geo([("map", [960, 575])], span_km=556), beat(comp="route_map")) == []
+    # mid camera move: reported, minor
+    f = run(map_geo([("map", [960, 575])], span_km=2966), beat(comp="route_map"), settled=False)
+    assert checks(f) == {("map_scale", "minor")}
+
+
+# ---- marquee rows (the name wall): cut at their band's edges and behind the print by design
+
+def test_marquee_names_run_through_the_band_edge_and_behind_the_print():
+    print_ = {"el": 3, "name": "img@portrait", "kind": "media", "role": "graphic", "box": [880, 400, 1040, 640],
+              "area": 0.018}
+    geo = {"texts": [text(0, "GOLDMAN SACHS", [-52, 366, 682, 448], marquee=True, offframe="G", offframe_n=1,
+                          clipped="GO", clipped_n=2),
+                     text(1, "JPMORGAN", [800, 478, 1200, 560], marquee=True)],
+           "occluders": [CANVAS, print_], "hits": [{"text": 1, "by": 1, "glyphs": 5, "chars": "PMORG", "first": 1,
+                                                    "idx": [1, 2, 3, 4, 5]}], "backs": []}
+    assert run(geo, beat(comp="name_wall")) == []
+    # the same text, not a marquee, is judged as before
+    for t in geo["texts"]:
+        t.pop("marquee")
+    assert {"text_off_frame", "text_clipped", "text_crossed"} <= {x.check for x in run(geo, beat(comp="name_wall"))}
+
+
+def test_paper_judges_drawn_glyphs_only():
+    hidden = text(0, "BNP PARIBAS", [1767, 516, 2328, 597], ground=True, marquee=True, hidden=True)
+    part = text(1, "MORGAN STANLEY", [1332, 478, 2115, 560], ground=True, marquee=True, vbox=[1332, 478, 1705, 560])
+    assert run(paper_geo(texts=[hidden, part]), beat(comp="name_wall")) == []

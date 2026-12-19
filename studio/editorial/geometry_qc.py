@@ -46,7 +46,10 @@ PLATE_AREA = 0.25            # a plate is smaller than this; a card filling the 
 MIN_OPACITY = 0.3            # text fading in or out is not judged
 OWNER = {"text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
-         "text_dressing": "shots", "content_off_paper": "shots"}
+         "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots"}
+MAP_MIN_SPREAD = 0.15        # a map's marked places span at least this share of the frame (or a lens parts them)
+LOCATOR_MAX_KM = 1200        # a one-place locator frames at most this many km across (New York in the whole
+                             # Northeast at zoom 7 was ~4300 km: one dot in 90% irrelevant coast)
 PAPER_TOL = 4                # px at 1080: content this far past its ground's paper box has left the sheet
 CAPTION_BIG_PX = 60          # graphic text this large (1080p) is a figure or a title: a caption may never sit on it
 CAPTION_PAD = (12, 8)        # the caption pill's padding around its words (px at 1080p): the pill is the occluder
@@ -158,21 +161,23 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
 
     out += caption_findings(beat, geo, frame, fps=fps, height=height)
     out += paper_findings(beat, geo, frame, fps=fps, height=height)
+    out += map_findings(beat, geo, frame, fps=fps, width=width, height=height, settled=settled)
     for x in geo.get("texts") or []:
         if x.get("opacity", 1) < MIN_OPACITY or x["role"] == "dressing":
             continue  # fading text is not judged; set dressing's own print (a stamp's ring) is a prop, not copy
         cap = x["role"] == "caption"
         text = x["text"]
         x0, y0, x1, y1 = x["box"]
-        if x.get("offframe_n"):
+        marquee = bool(x.get("marquee"))  # a marquee row runs through its band's edges by design (name wall)
+        if x.get("offframe_n") and not marquee:
             add("text_off_frame", "major" if not cap else "minor", text,
                 f'runs off the frame edge ({x["offframe"][:12]} cut; box {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f})',
                 "fit the element inside the frame: lower the zoom / scale or the push-in end, shorten the text, or "
                 "let the component fit its text to the width", glyphs=x["offframe"])
-        elif not cap and (x0 < sx or y0 < sy or x1 > width - sx or y1 > height - sy):
+        elif not cap and not marquee and (x0 < sx or y0 < sy or x1 > width - sx or y1 > height - sy):
             add("text_unsafe", "minor", text, f"sits within {SAFE_X}px/{SAFE_Y}px of the frame edge "
                 f"(box {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f})", "keep text inside the safe area")
-        if x.get("clipped_n") and not cap and x["clipped_n"] < x.get("n", 0):  # all hidden: not yet revealed
+        if x.get("clipped_n") and not cap and not marquee and x["clipped_n"] < x.get("n", 0):  # all hidden: not yet revealed
             add("text_clipped", "major", text, f'is cut by a clip or mask ({x["clipped"][:12]} not drawn)',
                 "the parent clips the text: widen the box / clip, or fit the text to it", glyphs=x["clipped"])
         ov = x.get("overflow")
@@ -209,6 +214,8 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
                     continue  # an echo of itself: a shadow, a misregistered stamp print, a blur copy
                 add("text_overlap", "major", text, f'has "{(o.get("text") or "")[:30]}" drawn over {h["chars"][:12]}',
                     "move the labels apart (or drop one): two texts must never overlap", by=o["name"], glyphs=h["chars"])
+            elif marquee and o["kind"] != "stroke":
+                continue  # a marquee row passes behind the print set over it (the name wall's portrait), by design
             else:
                 what = f'a line ({o["name"]}, {o.get("sw") or "?"}px{" dotted" if o.get("dash") else ""})' \
                     if o["kind"] == "stroke" else f'a shape ({o["name"]})'
@@ -308,7 +315,9 @@ def paper_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int =
     for x in geo.get("texts") or []:
         if not x.get("ground") or x["role"] in ("caption", "chrome", "dressing") or x.get("opacity", 1) < MIN_OPACITY:
             continue
-        d = past(x["box"])
+        if x.get("hidden"):
+            continue  # no glyph of it is drawn (clipped or off the frame): nothing on the folder
+        d = past(x.get("vbox") or x["box"])  # what is drawn: glyphs a clip hides are not on the folder
         if d > tol:
             out.append(Finding("content_off_paper", t, f'{bid} ({comp}): "{x["text"][:40]}" runs {d * k:.0f}px past '
                                f"its paper (box {x['box'][0]:.0f},{x['box'][1]:.0f}-{x['box'][2]:.0f},"
@@ -323,6 +332,36 @@ def paper_findings(beat: dict, geo: dict, frame: int, *, fps: int, height: int =
                            f"{px1:.0f})", fix, "major", bid,
                            {"text": "", "by": w["name"], "frame": frame, "send_back_to": OWNER["content_off_paper"],
                             "past_px": round(w["out"] * k, 1), "n": len(spill)}))
+    return out
+
+
+def map_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 1920, height: int = 1080,
+                 settled: bool = True) -> list[Finding]:
+    """`map_scale`: a map framed far wider than what it marks. Two or more places that span under MAP_MIN_SPREAD
+    of the frame (with no lens drawing them apart), or one place on a locator wider than LOCATOR_MAX_KM. Major on
+    the settled frame (a camera move may pass through a wide view)."""
+    out = []
+    bid = beat["id"]
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    sev = "major" if settled else "minor"
+    fix = ("frame the marked places with padding (GeoRouteMap fits them; never a planner zoom wider than they need); "
+           "places closer than the base map can part go in a lens")
+    for m in geo.get("maps") or []:
+        main = [p["c"] for p in m.get("places") or [] if p.get("kind") == "map"]
+        lens = [p["c"] for p in m.get("places") or [] if p.get("kind") == "lens"]
+        if len(main) >= 2:
+            xs, ys = [c[0] for c in main], [c[1] for c in main]
+            spread = max((max(xs) - min(xs)) / width, (max(ys) - min(ys)) / height)
+            if spread < MAP_MIN_SPREAD and len(lens) < 2:
+                out.append(Finding("map_scale", round(frame / fps, 2), f"{bid} ({comp}): its {len(main)} marked places "
+                                   f"span {spread:.0%} of the frame (under {MAP_MIN_SPREAD:.0%}) and no lens parts them",
+                                   fix, sev, bid, {"text": "", "frame": frame, "send_back_to": OWNER["map_scale"],
+                                                   "spread": round(spread, 3)}))
+        elif len(main) == 1 and (m.get("span_km") or 0) > LOCATOR_MAX_KM:
+            out.append(Finding("map_scale", round(frame / fps, 2), f"{bid} ({comp}): one marked place on a map "
+                               f"{m['span_km']:.0f} km across (a locator frames at most {LOCATOR_MAX_KM} km)", fix, sev,
+                               bid, {"text": "", "frame": frame, "send_back_to": OWNER["map_scale"],
+                                     "span_km": m["span_km"]}))
     return out
 
 
