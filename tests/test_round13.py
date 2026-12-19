@@ -167,3 +167,18 @@ def test_the_signing_pen_stays_under_the_contract_text(tmp_path):
     for f in frames:
         got = frame_findings(b, geo["frames"][str(f)], f, fps=30, settled=True)
         assert not [x for x in got if x.check == "text_crossed"], [x.detail for x in got]
+
+
+def test_a_declared_strike_through_is_not_a_crossing():
+    """ep02 u057: SpineDiagram's change 'strike' crosses out the superseded "$47K/YR" on purpose; marked
+    [data-qc="strike"] the line is not a defect (unmarked it still is)."""
+    from studio.editorial.geometry_qc import frame_findings
+    texts = _texts([("$47K/YR", {"text": "$47K/YR", "px": 40, "box": [980, 310, 1140, 350], "ink": [985, 318, 1135, 345]})])
+    line = {"el": 1, "name": "path@interest", "kind": "stroke", "sw": 7.4, "role": "strike", "box": [975, 328, 1145, 336],
+            "area": 0.001}
+    geo = {"texts": texts, "occluders": [line], "hits": [{"text": 0, "by": 0, "chars": "$47K/YR"}], "backs": []}
+    beat = {"id": "u057", "kind": "graphic", "start_frame": 0, "duration_frames": 100,
+            "graphic": {"component": "spine_diagram", "props": {}}}
+    assert not [f for f in frame_findings(beat, geo, 60, fps=30) if f.check == "text_crossed"]
+    geo["occluders"] = [{**line, "role": "graphic"}]
+    assert [f.check for f in frame_findings(beat, geo, 60, fps=30) if f.check == "text_crossed"] == ["text_crossed"]

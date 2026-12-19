@@ -15,7 +15,8 @@ Checks (one Finding per beat x check x text; `data["send_back_to"]` names the ow
   glyph's ink, not its font box (a 160px "∞" whose em box ran above the frame, ink 98..178, ep02 u049);
 - `text_unsafe` (minor): text inside the frame but closer than SAFE_X / SAFE_Y px to an edge;
 - `text_clipped` (major): glyphs the browser does not hit at their own position: a parent clip or overflow cuts them;
-- `text_crossed` (major): a stroke or shape painted over glyphs, or a line running directly under glyphs with no
+- `text_crossed` (major): a stroke or shape painted over glyphs (a [data-qc="strike"] line crossing out its own figure
+  on purpose is exempt), or a line running directly under glyphs with no
   plate between (the "$USPENDED" line);
 - `text_overlap` (major): another text (a different string) painted over or under the glyphs;
 - `text_overhang` (major): the word sits on a plate (a stamp, a pill, a card) but some glyphs hang off it;
@@ -303,8 +304,8 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
             if h["text"] != x["id"]:
                 continue
             o = occ[h["by"]]
-            if o.get("area", 0) >= VEIL_AREA or o.get("role") == "caption":
-                continue
+            if o.get("area", 0) >= VEIL_AREA or o.get("role") in ("caption", "strike"):
+                continue   # a strike ([data-qc="strike"]) crosses out its own figure on purpose (a superseded value)
             if o.get("role") == "dressing":
                 # the set's props (a clip, a stamp, a pen) lie over the page, never over its copy: major on any
                 # frame (the dressing does not move; the text it covers is on screen)
@@ -348,7 +349,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
             if b["on"] < 0:
                 continue
             o = occ[b["on"]]
-            if o.get("area", 0) >= VEIL_AREA or o.get("el") == pel or o.get("role") in ("dressing", "terrain"):
+            if o.get("area", 0) >= VEIL_AREA or o.get("el") == pel or o.get("role") in ("dressing", "terrain", "strike"):
                 continue
             if o["kind"] == "stroke" and b.get("strong"):
                 add("text_crossed", "major", text, f'has a line ({o["name"]}, {o.get("sw") or "?"}px'
