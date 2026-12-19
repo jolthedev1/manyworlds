@@ -10,7 +10,8 @@ import pytest
 
 from studio.planner.inserts import _places_in, _same_place, card_phrases, clause_card, weak_card
 from studio.planner.intent import event_phrase, figures_of
-from studio.planner.moves import _object_cut, fig_label, figure_pill, said_years
+from studio.planner.moves import _object_cut, fig_label, figure_pill
+from studio.planner.units import display_cut
 from studio.planner.search import fallback_title
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,11 +62,15 @@ def test_a_verbs_object_takes_its_clause():
     assert not _object_cut("The pass was born in 1981.", "the pass was born")
 
 
-def test_a_spoken_year_on_a_card_is_digits():
-    # u099: a line cut mid-sentence keeps the spoken form, so the card read "THE CASE CLOSED IN TWENTY TWELVE"
-    assert said_years("The case closed in twenty twelve") == "The case closed in 2012"
-    assert said_years("In twenty twenty one, American borrowed") == "In 2021, American borrowed"
-    assert said_years("He hadn't bought one in twenty one years") == "He hadn't bought one in twenty one years"
+def test_a_split_unit_takes_its_display_text_not_the_spoken_one():
+    # u099: a line cut mid-sentence took the spoken form, so the card read "THE CASE CLOSED IN TWENTY TWELVE"
+    w = "The case closed in twenty twelve, and the pass was gone.".split()
+    d = "The case closed in 2012, and the pass was gone."
+    assert display_cut(w, d, 0, 6) == "The case closed in 2012,"
+    assert display_cut(w, d, 6, len(w)) == "and the pass was gone."
+    assert display_cut(w, d, 0, len(w)) == d
+    # a cut inside a figure the two forms write differently has no display twin
+    assert display_cut(w, d, 0, 5) is None
 
 
 def test_the_fallback_card_is_a_whole_sentence_or_phrase_never_a_cut_line():
@@ -155,7 +160,7 @@ def test_a_month_without_a_year_takes_the_year_its_paragraph_said(ep02):
     ev = {e.label: e.date for _, e in dated_events(ep02)}
     # "Now go back to 1981, because American sold a second promise that year. On May 1, it launched AAdvantage":
     # the story's clock read 2011 and the timeline put AAdvantage's launch thirty years late
-    assert ev.get("It launched AAdvantage") == "May 1, 1981"
+    assert ev.get("American launched AAdvantage") == "May 1, 1981"
     # the day the display writes is kept ("On December 13, 2008"), not just its month
     assert "Dec 13, 2008" in ev.values()
 

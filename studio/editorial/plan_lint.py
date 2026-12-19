@@ -18,6 +18,7 @@ from pathlib import Path
 
 from .cut_qc import SEVERITY_RANK, Finding, load_sidecars, load_words
 from .ocr import garbles
+from .table_text import table_like
 from .palette_qc import lint_palette
 from .sync_lint import lint_sync
 from .variety import lint_plan as lint_variety, load_rules, mmss
@@ -249,6 +250,9 @@ def card_words(plan: dict, words: list | None = None) -> list[Finding]:
             if bare and (bare[0].islower() or (bare[-1].isalnum() and not bare.endswith("\u2026"))):
                 add("quote_cut", b, f"doc quote is cut mid-sentence with no ellipsis ('{bare[:18]}...{bare[-18:]}')",
                     "cut on the sentence, or mark the cut with an ellipsis", "minor")
+            if table_like(bare):
+                add("quote_table", b, f"doc quote is a table's cells, not a sentence ('{bare[:40]}')",
+                    "quote a sentence of the document; show its figures as a chart or a hero number", "major")
             bad = garbles(bare)
             if bad:
                 add("quote_garbled", b, f"doc quote carries a scanning error ({', '.join(repr(w) for w in bad[:3])}): "

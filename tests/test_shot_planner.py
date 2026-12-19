@@ -133,12 +133,14 @@ def test_decision_table(tmp_path):
     e = u.intent.dates[0]
     cal = next(c for c in cs if c.component == "calendar")
     assert cal.move == "timeline_scrub" and cal.syncs[0][0] == "land" and abs(cal.syncs[0][2] - e.t) < 0.05
+    # ("It took what the program earned in 2019" names nobody: the year's page carries no label)
     assert e.date == "2019" and cal.props["mode"] == "year" and cal.props["year"] == 2019
+    assert "label" not in cal.props and not e.label
     # a later dated event, once the story has an earlier date -> a timeline whose node reveals on its word
     tls = [c for v in units if v.intent.dates
            for c in unit_candidates(inp, units, v, M, R, chapter_max=cmax, read_before={}) if c.component == "timeline"]
     assert tls and all(len(c.props["events"]) >= 2 for c in tls)
-    assert all(c.move == "timeline_scrub" and c.syncs[0][0] == "reveal" for c in tls)
+    assert all(c.move == "timeline_scrub" and c.syncs and c.syncs[0][0] == "reveal" for c in tls), [(c.props, c.syncs) for c in tls]
     # a named person with a licensed portrait -> portrait_frame (people)
     u, cs = cands(lambda u: any(e.kind == "person" and e.name == "Scott Kirby" for e in u.intent.entities))
     assert any(c.move == "portrait_frame" for c in cs)
@@ -265,7 +267,8 @@ def test_pipe_framing_never_cuts_a_node():
                 if on and focus != "all":
                     sb = to_screen(union(on), cam)
                     assert sb[0] >= SAFE[0] - 49 and sb[2] <= SAFE[2] + 49 and sb[1] >= SAFE[1] - 49 and sb[3] <= SAFE[3] + 49
-    assert pipe_cam({"state": "S2", "focus": "exits", "exits": True})[2] >= 1.3
+    # the exit row spans x 440..1580 (its words 1.5 em apart, round 8): the exits shot still pushes in well past wide
+    assert pipe_cam({"state": "S2", "focus": "exits", "exits": True})[2] >= 1.25
     assert pipe_cam({"state": "S2", "focus": "reservoir"})[2] >= 1.4
     assert pipe_cam({"state": "S4", "focus": "all"})[2] >= 1.0
 

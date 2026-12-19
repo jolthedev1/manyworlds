@@ -8,6 +8,8 @@ about 4.5 s (Wendover's explain cadence) and never allows one under 2.2 s unless
 """
 from __future__ import annotations
 
+import difflib
+
 from ..editorial.cut_qc import spoken_numbers
 from .inputs import align, norm, tokens
 from .model import Inputs, Unit
@@ -79,6 +81,42 @@ def _segment(lo: int, hi: int, t_end: float, inp: Inputs, cost: dict[int, float]
     return sorted(out) or [lo]
 
 
+def display_cut(words: list[str], display: str, a: int, b: int) -> str | None:
+    """The display text for spoken words [a, b) of a sentence whose spoken words are `words` and whose display form
+    is `display` ("nineteen eighty one" is "1981" there). The cut points are mapped through the words both forms
+    share; None when a cut falls inside a stretch the two forms write differently (a figure, a date)."""
+    if a <= 0 and b >= len(words):
+        return display
+    dt = display.split()
+    sa = [norm(w) for w in words]
+    sb = [norm(t) for t in dt]
+    pos: dict[int, int] = {}
+    for blk in difflib.SequenceMatcher(None, sa, sb, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            pos[blk.a + k] = blk.b + k
+    def at(i: int) -> int | None:
+        if i <= 0:
+            return 0
+        if i >= len(sa):
+            return len(dt)
+        return pos.get(i)  # the first word after the cut must be one both forms share
+    x, y = at(a), at(b)
+    if x is None or y is None or y <= x:
+        return None
+    return " ".join(dt[x:y])
+
+
+def _split_display(W, ss, i0: int, i1: int, text: str) -> str:
+    parts = []
+    for s in ss:
+        words = [w for w, _, _ in W[s.i0:s.i1]]
+        d = display_cut(words, s.display or s.text, max(i0, s.i0) - s.i0, min(i1, s.i1) - s.i0)
+        if d is None:
+            return text
+        parts.append(d)
+    return " ".join(parts)
+
+
 def make_units(inp: Inputs) -> list[Unit]:
     W = inp.words
     cost = _boundary_costs(inp)
@@ -119,7 +157,9 @@ def make_units(inp: Inputs) -> list[Unit]:
         start = 0.0 if not units else max(units[-1].start + 0.5, round(W[i0][1] - LEAD, 3))
         text = " ".join(w for w, _, _ in W[i0:i1])
         # the display twin of the span: the sentences' display text when the unit holds whole sentences
-        disp = " ".join(s.display for s in ss) if (ss[0].i0 >= i0 and ss[-1].i1 <= i1) else text
+        # (for a span that splits a sentence: that part of the sentence's display text, mapped through the words
+        # both forms share, so a card shows "1981" rather than "nineteen eighty one")
+        disp = " ".join(s.display for s in ss) if (ss[0].i0 >= i0 and ss[-1].i1 <= i1) else _split_display(W, ss, i0, i1, text)
         role = min((s.role for s in ss), key=lambda r: ROLE_RANK.index(r) if r in ROLE_RANK else 99)
         u = Unit(id=f"u{len(units) + 1:03d}", idx=len(units), para=ss[0].para, chapter=ss[0].chapter,
                  chapter_title=ss[0].chapter_title, sentences=[s.id for s in ss], i0=i0, i1=i1, t0=W[i0][1],

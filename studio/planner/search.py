@@ -93,8 +93,8 @@ def fallback_title(line: str) -> str:
     what free does to people."), its leading conjunction dropped; else its strongest clause or phrase; else its words
     up to a comma or a phrase end. Never the line cut at 80 characters mid-word ("... in nineteen eig", ep02)."""
     from .inserts import card_text, clause_card
-    from .moves import _clip, said_years
-    flat = said_years(re.sub(r"\s+", " ", line).strip())
+    from .moves import _clip
+    flat = re.sub(r"\s+", " ", line).strip()
     for sent in re.split(r"(?<=[.!?])\s+", flat):
         bare = re.sub(r"^(?:and|but|so|or|yet|then)\s+", "", sent.strip(), flags=re.I)
         sent = bare[:1].upper() + bare[1:] if bare != sent.strip() else bare
@@ -500,7 +500,10 @@ class Planner:
             return None
         d = st.d
         if c.diagram:
-            hidden = tuple(x for x in (d.hidden + tuple(c.diagram.get("hidden") or ())) if x not in (c.diagram.get("revealed") or ()))
+            # a new state starts from its own held-back parts (the last state's are gone with it)
+            held = () if c.diagram["state"] != d.shown else d.hidden
+            hidden = tuple(dict.fromkeys(x for x in (held + tuple(c.diagram.get("hidden") or ()))
+                                         if x not in (c.diagram.get("revealed") or ())))
             d = replace(d, shown=c.diagram["state"], focus=c.diagram["focus"], last_t=u.end, hidden=hidden,
                         lit=(c.props.get("light") or [None])[0],
                         last_change_t=u.start if c.move == "diagram_change" else d.last_change_t,

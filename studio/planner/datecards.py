@@ -68,8 +68,11 @@ def calendar_candidates(inp: Inputs, units: list[Unit], u: Unit) -> list:
         if not (y and m and d) or e.t > u.end - 0.8:
             continue
         props = {"mode": "month", "year": y, "month": m, "day": d, "label": _clip(e.label, 60)}
+        if not props["label"]:
+            del props["label"]    # a date whose clause names nobody: the page alone (intent.PAGE_ONLY)
         out.append(Cand("", "", "graphic", "calendar", props, f"cal:{y}-{m:02d}-{d:02d}", [("land", None, e.t)], 0.66,
-                        f"says a date ({e.date}): the month's page, the day ringed on its word", texts=[props["label"]]))
+                        f"says a date ({e.date}): the month's page, the day ringed on its word",
+                        texts=[props["label"]] if props.get("label") else []))
         break
     # a weekday, said or carried
     m = WEEKDAY.search(text)

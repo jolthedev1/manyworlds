@@ -606,6 +606,9 @@ def _label_from(text: str, limit: int = 44) -> str:
     ws = lab.split()
     while ws and norm(ws[-1]) in _WEAK_LABEL_END:
         ws.pop()
+    if len(ws) >= 5 and len(text) > len(" ".join(ws)) + 1 and \
+            norm(ws[-2]) in ("while", "when", "after", "before", "until", "as", "because"):
+        ws = ws[:-2]        # a clause cut after its conjunction's first word ("... AAirpass while working")
     if len(ws) < 3 or norm(ws[0]) in _PRONOUN_HEAD:
         return ""
     lab = " ".join(ws)
@@ -687,6 +690,44 @@ def _is_action(w: str) -> bool:
     return w in _ACTION_IRREG or (len(w) > 4 and w.endswith("ed") and not w.endswith("eed"))
 
 
+PAGE_ONLY = "\x00page"   # a dated line whose clause names nobody: its date is a page, not a timeline row
+
+
+def _pronoun_led(label: str) -> bool:
+    """A label that leads with a pronoun or a contraction of one ("It took ...", "He'd paid ...")."""
+    first = re.split(r"['\u2019]", (label.split() or [""])[0])[0]
+    return norm(first) in _PRONOUN_HEAD - {"at", "in", "on", "by", "of", "to", "for", "from", "with", "now", "early",
+                                           "late", "one", "some", "so", "and", "but", "then"} or \
+        norm(first) in ("it", "he", "she", "they", "we", "you", "i")
+
+
+_SUBJ_PRONOUN = {"it", "he", "she", "they"}
+
+
+def _named_antecedent(label: str, before: str | None) -> str:
+    """The label with its subject pronoun put back as the name the sentence before leads with, when that subject is
+    a name ("American sold a second promise that year." + "it launched AAdvantage" -> "American launched
+    AAdvantage"); '' when the sentence before leads with no name ("United's first answer was a price tag.")."""
+    ws = label.split()
+    if not ws or not before or norm(ws[0]) not in _SUBJ_PRONOUN:
+        return ""
+    # the last name in it that a past-tense action follows ("..., because American sold ...")
+    bw = before.replace("\u2019", "'").split()
+    subj = ""
+    for i in range(len(bw) - 1):
+        if not _is_action(bw[i + 1]) or not bw[i][:1].isupper() or bw[i][-1:] in ",;:":
+            continue
+        j = i
+        while j > 0 and bw[j - 1][:1].isupper() and bw[j - 1][-1:] not in ",;:." and i - j < 2:
+            j -= 1
+        name = [w for w in bw[j:i + 1]]
+        if j == 0 and norm(name[0]) in _PRONOUN_HEAD | {"the", "a", "an", "now", "then", "so"}:
+            name = name[1:]
+        if name and norm(name[0]) not in _PRONOUN_HEAD:
+            subj = " ".join(name)
+    return " ".join([subj] + ws[1:]) if subj else ""
+
+
 def event_phrase(label: str, max_words: int = 8) -> str:
     """The label as an event, headline style, or '' when it states a standing fact. The verb must be an action in
     the past tense ("A settlement ended part of the ...", "Ira Haupt & Co. was suspended"); a passive drops its
@@ -694,6 +735,8 @@ def event_phrase(label: str, max_words: int = 8) -> str:
     # "a man named Steve Rothstein walked up": the name is the subject ('Man named Steve Rothstein walked up', ep02)
     label = re.sub(r"^(?:[Aa]n?|[Tt]he|[Oo]ne)\s+(?:[a-z]+\s+){0,2}?(?:named|called)\s+(?=[A-Z])", "", label.strip())
     ws = label.replace("\u2019", "'").split()
+    if _pronoun_led(label):
+        return ""          # "It took what the program earned": the row would not say who (ep01)
     k = next((i for i, w in enumerate(ws) if i > 0 and _is_action(w) and not w[:1].isupper()), None)
     if k is None:
         return ""
@@ -737,6 +780,7 @@ def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
     tail_stop = {"of", "the", "a", "an", "to", "in", "on", "at", "by", "for", "and", "its", "his", "her", "their"}
     said_year: tuple[str, int] | None = None   # (paragraph, the last year it said, bare or not)
     prev = None
+    prev_sent = {b.id: a.display for a, b in zip(inp.sentences, inp.sentences[1:]) if a.para == b.para}
     for s in inp.sentences:
         if prev is not None:
             ys = [int(y) for y in re.findall(r"\b(1[6-9]\d{2}|20\d{2})\b", prev.display)] or \
@@ -784,6 +828,15 @@ def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
             if len(words) < 2:
                 continue
             label = " ".join(words).rstrip(",.")
+            if _pronoun_led(label):
+                # "It took what the program earned" (ep01): a pronoun names nobody on a timeline row. The story's
+                # fact for the sentence when it prints the date; else the name the sentence before leads with
+                # ("American sold a second promise that year. On May 1, it launched AAdvantage"); else no event
+                label = _fact_label(inp, s, yy, mon, int(day) if day else None) or \
+                    _named_antecedent(label, prev_sent.get(s.id))
+                if not label:
+                    # the date stays a page with no label (a calendar on its word), never a timeline row
+                    label = PAGE_ONLY
             key = norm(mon or "") or None
             t = next((a for w, a, _ in inp.words[s.i0:s.i1] if key and norm(w) == key), None)
             if t is None:
@@ -824,6 +877,10 @@ def dated_events(inp: Inputs) -> list[tuple[str, DatedEvent]]:
     # events only: a standing fact is not dated by the day it was true on
     kept = []
     for sid, e in out:
+        if e.label == PAGE_ONLY:
+            e.label = ""
+            kept.append((sid, e))
+            continue
         ph = event_phrase(e.label)
         if ph:
             e.label = ph

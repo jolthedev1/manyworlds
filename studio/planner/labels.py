@@ -79,6 +79,11 @@ def noun_phrase_ok(label: str) -> bool:
         return False
     if all(w in DETS | PREPS | CONJ for w in ws):
         return False
+    if len(ws) > 1 and (_participle(ws[0]) or ws[0] in _IRREGULAR_PARTICIPLES | {"took", "gave", "bought", "got",
+                                                                              "went", "ran"}) and ws[1] in DETS:
+        return False        # a verb and its object ("raised the price", "took the cash"): a predicate, not a name
+    if re.match(r"^\d", label.strip()) and not re.match(r"^\d{4}\b|^\d+(?:st|nd|rd|th)\b", label.strip()):
+        return False        # a broken number leads it ("000 a year": "$47,000" split at its comma)
     if any(w in AUX - {"s"} for w in ws[1:]):
         return False        # a verb inside: a clause, not a name ("capital is short", "those receipts had")
     last = ws[-1]
@@ -202,6 +207,18 @@ def share_of(claims: list[str], display: str, max_words: int = 5) -> str:
             phrase = " ".join(words[:max_words]).strip()
             if phrase and noun_phrase_ok(phrase):
                 return "of " + phrase
+    # a change, not a share: "program net cash flow up about 80%" -> "program net cash flow up" (ep01 u026)
+    for claim in claims:
+        for m in re.finditer(r"([^.;:,()]+?)\s+(up|down|rose|fell|grew|jumped|dropped|climbed)\s+(?:by\s+)?"
+                             r"(?:about|nearly|almost|roughly|some|approximately|around)?\s*" + re.escape(m0.group(1)) +
+                             r"\s*(?:%|percent)", claim or ""):
+            ws = m.group(1).split()[-max_words:]
+            while ws and (_w(ws[0]) in PREPS | CONJ | AUX or ws[0][:1].isdigit()):
+                ws = ws[1:]
+            phrase = " ".join(ws).strip()
+            if phrase and noun_phrase_ok(phrase):
+                way = "up" if m.group(2).lower() in ("up", "rose", "grew", "jumped", "climbed") else "down"
+                return f"{phrase} {way}"
     return ""
 
 

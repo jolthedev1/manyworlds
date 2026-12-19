@@ -129,6 +129,26 @@ def parse_beats(md: str) -> tuple[list[tuple[str, str]], dict[str, list[str]]]:
     return chapters, states
 
 
+def beat_facts(md: str) -> dict[str, list[str]]:
+    """The fact ids (F01, F16a) a beat sheet cites under each paragraph's beat (**P10 (2:47-3:06)** ... up to the
+    next paragraph or heading): {paragraph id: [fact ids]}. The Story Engine's facts name no paragraph; the beat
+    sheet is where a lab episode ties a line to what it rests on."""
+    out: dict[str, list[str]] = {}
+    cur = None
+    for line in md.splitlines():
+        m = re.match(r"\*\*(P\d+)\b[^*]*\*\*", line)
+        if m:
+            cur = f"P{int(m.group(1)[1:]):02d}"
+        elif line.startswith("#"):
+            cur = None
+        if cur:
+            for f in re.findall(r"(?<![\w-])(F\d+[a-z]?)(?![\w-])", line):
+                f = f"F{int(re.match(r'F(\d+)', f).group(1)):02d}" + re.sub(r"^F\d+", "", f)
+                if f not in out.setdefault(cur, []):
+                    out[cur].append(f)
+    return out
+
+
 def _src_quotes(src: str) -> tuple[list[str], dict[str, str]]:
     """The document passages a fact's source note quotes, and the document named just before each."""
     quotes, docs = [], {}
@@ -148,8 +168,9 @@ def _src_quotes(src: str) -> tuple[list[str], dict[str, str]]:
 def _keep_quotes(quotes: list[str]) -> list[str]:
     """Passages fit to set as a document: long enough to read as one, and free of OCR misreads ('how le would')."""
     from ..editorial.ocr import garbles
+    from ..editorial.table_text import table_like
     return list(dict.fromkeys(q for q in quotes if len(q) >= 18 and len(q.split()) >= 3 and "**" not in q
-                              and not garbles(q)))
+                              and not garbles(q) and not table_like(q)))
 
 
 def _story_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
@@ -190,6 +211,12 @@ def _story_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
     return facts, keys
 
 
+def table_like(q: str) -> bool:
+    """A table's cells, not a passage ("Net cash flow ~$330 ~$590 ~80%", ep01 fact 06): never a document quote."""
+    from ..editorial.table_text import table_like as tl
+    return tl(q)
+
+
 def parse_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
     """Rows of a facts table (| P | claim | status | source |) and the source-key legend (**PRES**: ...); else the
     Story Engine's facts (F-rows or FactBase JSON, `_story_facts`)."""
@@ -222,7 +249,7 @@ def parse_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
                 docs[q] = doc.group(1)
         if "quote" in cells[2].lower():
             quotes += [m.group(1).strip() for m in re.finditer(r"\"([^\"]*)\"", cells[1])]
-        quotes = [q for q in quotes if len(q) >= 18 and len(q.split()) >= 3 and "**" not in q]
+        quotes = [q for q in quotes if len(q) >= 18 and len(q.split()) >= 3 and "**" not in q and not table_like(q)]
         key = next((k for k in keys if re.search(rf"\b{k}\b", src)), "")
         facts.append(Fact(id=f"{para}.f{n}", para=para, claim=cells[1], status=cells[2], source=src,
                           quotes=list(dict.fromkeys(quotes)), source_key=key, quote_docs=docs))
@@ -232,7 +259,8 @@ def parse_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
 
 
 def lab_sentences(final: str, display: str, words: Words, chapters: list[tuple[str, str]], facts: list[Fact],
-                  spine_paras: dict[str, list[str]] | None = None) -> list[Sentence]:
+                  spine_paras: dict[str, list[str]] | None = None,
+                  para_facts: dict[str, list[str]] | None = None) -> list[Sentence]:
     paras = [p.strip() for p in final.strip().split("\n\n") if p.strip()]
     dparas = [p.strip() for p in display.strip().split("\n\n") if p.strip()]
     if len(paras) != len(dparas):
@@ -277,9 +305,51 @@ def lab_sentences(final: str, display: str, words: Words, chapters: list[tuple[s
                           last_para=pi == len(paras) - 1, chapter=ch,
                           prev_len=len(out[-1].text.split()) if out else 0)
         fids = [f.id for f in facts if f.para == pid and _overlap(f.claim, s) >= 0.3]
+        fids += [f for f in _cited_here(pid, k, sents, facts, para_facts or {}) if f not in fids]
         out.append(Sentence(id=f"{pid}.s{count[pi]}", para=pid, chapter=ch, chapter_title=ct, text=s, display=d,
                             i0=i0, i1=i1, t0=words[i0][1], t1=words[i1 - 1][2], role=role, facts=fids))
     return out
+
+
+CITE_OVERLAP = 0.15
+
+
+def _cited_here(pid: str, k: int, sents: list[tuple[int, str, str]], facts: list[Fact],
+                para_facts: dict[str, list[str]]) -> list[str]:
+    """The beat sheet's facts for paragraph `pid` that sentence k rests on: each cited fact goes to the paragraph's
+    sentences that share the most of its words (at least CITE_OVERLAP of the claim), and to every sentence of the
+    paragraph when none does (the beat cites it for the paragraph as a whole)."""
+    by_id = {f.id: f for f in facts}
+    pi = int(pid[1:]) - 1
+    mine = [j for j, (q, _, _) in enumerate(sents) if q == pi]
+    out = []
+    for fid in para_facts.get(pid, []):
+        f = by_id.get(fid)
+        if f is None:
+            continue
+        ov = {j: max(_overlap(f.claim, sents[j][1]), _overlap(f.claim, sents[j][2])) for j in mine}
+        top = max(ov.values(), default=0.0)
+        if top < CITE_OVERLAP or ov.get(k, 0.0) >= top - 0.05:
+            out.append(fid)
+    # a fact the beat sheet does not cite still backs the sentence that writes its figure in its words: the same
+    # number (1981, 233,509.93, 19%) and a fifth of the claim's words
+    nums = _numbers(sents[k][2])
+    if nums:
+        for f in facts:
+            if f.para or f.id in out:
+                continue
+            shared = nums & _numbers(f.claim)
+            ov = max(_overlap(f.claim, sents[k][1]), _overlap(f.claim, sents[k][2]))
+            # a year alone is shared by much that happened in it: it takes twice the words
+            if shared and ov >= (0.4 if all(re.fullmatch(r"1[6-9]\d\d|20\d\d", n) for n in shared) else 0.2):
+                out.append(f.id)
+    return out
+
+
+def _numbers(s: str) -> set[str]:
+    """The figures a text writes in digits, as bare digit strings ("$233,509.93" -> "233509.93"); one-digit counts
+    are left out (they match anything)."""
+    return {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", s) if len(n.replace(",", "")) >= 2}
 
 
 def _content(s: str) -> set[str]:
@@ -470,8 +540,8 @@ def build_evidence(facts: list[Fact], keys: dict[str, str], captures: Path | Non
         said = alnum(narration)
         for q in f.quotes:
             k = alnum(q)
-            if len(k) < 16:
-                continue
+            if len(k) < 16 or table_like(q):
+                continue    # too short to read as a passage, or a table's cells ("Net cash flow ~$330 ~$590")
             if said and k in said and "quote" not in f.status.lower():
                 continue  # the narration's own words, quoted in a note
             if k in out:
@@ -716,7 +786,7 @@ def actor_closeups(spec: dict) -> tuple[dict, dict[str, dict[str, str]], dict[st
 
         from studio.schemas.diagram import DiagramSpec
         from studio.schemas.diagram_layout import (auto_focus, camera_intruders, camera_of, compile_spec, layout,
-                                                   spot_foci)
+                                                   spot_foci, spot_parse)
         model = DiagramSpec.model_validate(spec)
         compiled = compile_spec(model)
     except Exception:  # noqa: BLE001 - a spec the renderer rejects gets no close-ups; validate_props says why
@@ -743,9 +813,48 @@ def actor_closeups(spec: dict) -> tuple[dict, dict[str, dict[str, str]], dict[st
             out.setdefault(e.id, {})[st.name] = name
         actors = [e.id for e in model.elements if e.kind in ACTOR_KINDS and e.id in placed]
         spots = spot_foci(compiled, st.name, [(a,) for a in actors] + list(combinations(actors, 2)))
-        foci.update({k: v for k, v in spots.items() if k not in foci})
+        # a cut-in is derived: one computed now replaces a stale one under the same key (whose fades may differ)
+        fresh = {spot_parse(k)[0] for k in spots}
+        foci = {k: v for k, v in foci.items() if spot_parse(k)[0] not in fresh or k in spots}
+        foci.update(spots)
     changed = foci != dict(spec.get("foci") or {})
     return ({**spec, "foci": foci} if changed else spec), out, {k: tuple(v) for k, v in shown.items()}
+
+
+DEFERRABLE_KINDS = ("stamp", "counter")
+# a verdict stamp's word as narration says it ("she sided with American" is the UPHELD stamp)
+VERDICT_SAID = {"upheld": ["sided with", "ruled for", "ruled in favor", "upheld"],
+                "dismissed": ["dismissed", "threw out"], "overturned": ["overturned", "reversed"]}
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+        "seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _two_digits(n: int) -> str:
+    return _ONES[n] if n < 20 else _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+
+
+def said_year(y: int) -> list[str]:
+    """How a narrator says a year: 2011 -> "twenty eleven", "two thousand eleven"; 1981 -> "nineteen eighty one"."""
+    hi, lo = divmod(y, 100)
+    out = [f"{_two_digits(hi)} {_two_digits(lo)}" if lo >= 10 else f"{_two_digits(hi)} oh {_ONES[lo]}"]
+    if 2000 <= y < 2010:
+        out = [f"two thousand {_ONES[lo]}".strip() if lo else "two thousand"]
+    elif 2010 <= y < 2100:
+        out.append(f"two thousand {_two_digits(lo)}")
+    return out
+
+
+def said_aliases(text: str) -> set[str]:
+    """The words narration uses for a stamp's or a counter's text: its verdict ("UPHELD" -> "sided with") and its
+    date by month and year ("JUNE 30, 2011" -> "june twenty eleven", "june two thousand eleven")."""
+    out: set[str] = set()
+    for w in re.findall(r"[A-Za-z]+", text):
+        out |= set(VERDICT_SAID.get(w.lower(), []))
+    for m in re.finditer(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)"
+                         r"\s+(?:\d{1,2},?\s+)?((?:19|20)\d\d)\b", text, re.I):
+        out |= {f"{m.group(1).lower()} {y}" for y in said_year(int(m.group(2)))}
+    return out
 
 
 def spine_model(spec: dict, placement: dict[str, list[str]] | None = None) -> DiagramModel:
@@ -755,8 +864,10 @@ def spine_model(spec: dict, placement: dict[str, list[str]] | None = None) -> Di
     spec, close, shown = actor_closeups(spec)
     for e in spec.get("elements") or []:
         words = [str(e.get(k)) for k in ("label", "text", "sub") if e.get(k)]
-        aliases = sorted({w.lower() for w in words if len(w) >= 3} | {e["id"].replace("_", " ")})
+        aliases = sorted({w.lower() for w in words if len(w) >= 3} | {e["id"].replace("_", " ")} |
+                         (said_aliases(" ".join(words)) if e.get("kind") in DEFERRABLE_KINDS else set()))
         els[e["id"]] = ElementDef(e["id"], aliases, e["id"] if e["id"] in (spec.get("foci") or {}) else None, e["id"],
+                                  part=e["id"],   # the part a state hides and a later line reveals (props.hide)
                                   foci=close.get(e["id"], {}), spot=e.get("kind") in ACTOR_KINDS,
                                   shown_in=shown.get(e["id"], ()))
     states = []
@@ -765,8 +876,12 @@ def spine_model(spec: dict, placement: dict[str, list[str]] | None = None) -> Di
         adds = sorted(set((st.get("set") or {}).keys()) | {e["id"] for e in spec.get("elements") or [] if e.get("enter") == sid})
         adds = [a for a in adds if a != "*"]
         verbs = [w for w in re.findall(r"[a-z]+", (st.get("what") or "").lower()) if len(w) > 4][:8]
+        # a stamp or a counter that enters with the state says its verdict or its figure: it is held back until the
+        # line that names it (ep02 S8: UPHELD / JUNE 30, 2011 was on screen at u083, before the ruling is narrated)
+        defer = [e["id"] for e in spec.get("elements") or []
+                 if e.get("enter") == sid and e.get("kind") in DEFERRABLE_KINDS and e["id"] in adds]
         states.append(StateDef(sid, st.get("what") or "", adds, verbs, list((placement or {}).get(sid, [])),
-                               accent=st.get("accent")))
+                               accent=st.get("accent"), deferrable=defer))
     return DiagramModel(component="spine_diagram", name=spec.get("short_title") or spec.get("title") or "the diagram",
                         states=states, elements=els, spec=spec)
 
@@ -803,7 +918,7 @@ def load_lab_episode(lab: Path, work: Path, *, video_id: str, title: str, manife
     facts, keys = parse_facts((lab / "facts.md").read_text()) if (lab / "facts.md").exists() else ([], {})
     final = (lab / "final.txt").read_text()
     display = (lab / "final_display.txt").read_text() if (lab / "final_display.txt").exists() else final
-    sents = lab_sentences(final, display, words, chapters, facts, placement)
+    sents = lab_sentences(final, display, words, chapters, facts, placement, para_facts=beat_facts(beats_md))
     src = json.loads(Path(sources).read_text()) if sources and Path(sources).exists() else {}
     ev_src = (src or {}).get("evidence") or {}
     filers = Counter(m.group(1) for e in (ev_src.values() if isinstance(ev_src, dict) else ev_src)

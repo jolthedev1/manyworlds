@@ -309,6 +309,10 @@ def _sentence_with(text: str, rx: re.Pattern, limit: int = 44) -> str:
     return (clause[0].upper() + clause[1:]).rstrip(" ,;:") if clause else best
 
 
+PERIOD = re.compile(r"^\s*(a|an|per|each|every)\s+(year|month|week|day|hour)\s*$", re.I)
+PER_SUFFIX = {"year": "/yr", "month": "/mo", "week": "/wk", "day": "/day", "hour": "/hr"}
+
+
 def _figure_props(f: Figure) -> dict:
     return {k: v for k, v in {"value": f.value, "prefix": f.prefix or None, "suffix": f.suffix or None,
                               "decimals": f.decimals}.items() if v is not None}
@@ -369,7 +373,18 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
             mine = [f.claim for f in inp.facts if f.id in u.facts]
             lab = count_noun(mine + [f.claim for f in inp.facts if f.id not in u.facts], fig.display)
         # a label that fails the noun-phrase gate is not shown: the line carries the figure alone
-        props = {"kind": "ledger", **({"label": _clip(lab, 34)} if lab else {}), **_figure_props(fig)}
+        fp = _figure_props(fig)
+        per = PERIOD.match(lab or "")
+        if per and fig.unit == "$" and not fp.get("suffix"):
+            # "a year" is no description: it belongs to the amount ("$15,000 a year", ep02 u056 read
+            # "a year ......... $15,000"); the description column stays empty
+            fp["suffix"] = PER_SUFFIX[per.group(2).lower()]   # the amount's suffix holds 4 characters: "/yr"
+            lab = ""
+        props = {"kind": "ledger", **({"label": _clip(lab, 34)} if lab else {}), **fp}
+        from .moves import figure_pill
+        qual = figure_pill(units, u, fig)
+        if qual:
+            props["pill"] = qual.lower()    # the qualifier as said, written over the amount ("about / $15,000")
         if kicker:
             props["kicker"] = kicker
         # one ledger line per figure per film: the same '8,043' inked three times is one picture shown three times

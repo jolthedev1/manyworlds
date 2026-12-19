@@ -320,6 +320,10 @@ def fix_syncs(c: Cand, u: Unit, words, R: dict) -> Cand | None:
             keep.append((ev, tg, max(u.start, m)))
         elif m < u.start and m >= u.start - S["lag_max_s"]:
             keep.append((ev, tg, u.start))
+        elif c.component == "timeline" and u.start - 0.05 <= t <= u.end - 0.25:
+            # the node's date is said in the line (the dated event's own word time): its figures ("7" of "Jul 7,
+            # 2025") may also be heard outside the shot, which is no reason to drop the reveal (ep01 u126)
+            keep.append((ev, tg, t))
         elif (c.component == "comparison" and tg == "left") or c.component == "timeline":
             continue
         else:
@@ -432,28 +436,6 @@ def _object_cut(line: str, phrase: str) -> bool:
     prev = line[:i].split()
     w = norm(prev[-1]) if prev else ""
     return bool(w) and prev[-1][-1:].isalpha() and (w in _VERBS or w.endswith("ed"))
-
-
-def said_years(text: str) -> str:
-    """A year a card holds as the voice says it ("THE CASE CLOSED IN TWENTY TWELVE", a line cut mid-sentence keeps
-    the spoken form, ep02 u099), in digits."""
-    from .intent import _spoken_years
-    ws = text.split()
-    if not ws or not re.search(r"\b(?:nineteen|eighteen|twenty|two thousand)\b", text, re.I):
-        return text
-    years = _spoken_years([(w, float(k), float(k)) for k, w in enumerate(ws)])
-    for y in sorted(years, key=lambda y: -y.start):
-        k = int(y.start)
-        # the year's words: from k on, as many as spell it
-        for n in (4, 3, 2):
-            got = _spoken_years([(w, float(j), float(j)) for j, w in enumerate(ws[k:k + n])])
-            if got and got[0].value == y.value and (n == 2 or not _spoken_years(
-                    [(w, float(j), float(j)) for j, w in enumerate(ws[k:k + n - 1])]) or
-                    _spoken_years([(w, float(j), float(j)) for j, w in enumerate(ws[k:k + n - 1])])[0].value != y.value):
-                tail = re.sub(r"^[\w'-]+", "", ws[k + n - 1])
-                ws[k:k + n] = [str(y.value) + tail]
-                break
-    return " ".join(ws)
 
 
 _NUMBER_WORD = re.compile(r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|"
@@ -644,7 +626,10 @@ def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int
             lead = _AMOUNT_LEAD.search(head)
             if not lead:
                 continue
-            x = re.split(r",\s*", head[:lead.start()])[-1].strip(" \"\u201c")        # its own clause
+            if re.search(r"[.;:!?][\"')\u201d*]*\s*$", head[:lead.start()]):
+                continue    # the lead word opens a new sentence ("... a year in interest. At 6% it costs"): no subject
+            # its own clause (a comma inside a number, "$47,000", is not a clause break; a sentence end is)
+            x = re.split(r"(?<!\d),\s*|,\s+|[.;:!?]\s+", head[:lead.start()])[-1].strip(" \"\u201c:")
             x = re.sub(r"^.*?\b(?:reported|reports|said|says|noted|found|wrote)\s+(?:that\s+)?", "", x)   # its source
             q = _QUANTITY_OF.search(x)
             if q and f.unit == "$":
@@ -667,7 +652,7 @@ def fact_figure_label(inp: Inputs, units: list[Unit], u: Unit, f: Figure, n: int
                     return subj
             if len(ws) >= 2:
                 lab = " ".join(ws).strip(" ,;:.")
-                return "" if not label_fits_unit(lab, f.unit) else lab
+                return lab if label_fits_unit(lab, f.unit) and _np_ok(lab) else ""
     return ""
 
 
@@ -689,11 +674,21 @@ def label_fits_unit(label: str, unit: str) -> bool:
     return not _MONEY_NOUNS.search(label) or bool(_COUNT_NOUNS.search(label))
 
 
-def ends_on_figure(inp: Inputs, u: Unit, f: Figure, tail_words: int = 3, hold_s: float = 1.0) -> bool:
+def ends_on_figure(inp: Inputs, u: Unit, f: Figure, tail_words: int = 3, hold_s: float = 1.0,
+                   para_end_hold_s: float = 0.9) -> bool:
     """Whether the line ends on this figure: at most `tail_words` words after it, and the shot holds at least
-    `hold_s` past the word (time for the number to land and be read)."""
+    `hold_s` past the word (time for the number to land and be read). The figure that closes its paragraph ("...
+    went up. By about eighty percent.", ep01 u026) has the paragraph's breath after it as well: 0.9 s is enough."""
     after = [w for w, a, _ in inp.words[u.i0:u.i1] if a > f.t1 - 1e-3]
-    return len(after) <= tail_words and u.end - f.t1 >= hold_s
+    last = units_para_end(inp, u)
+    return len(after) <= tail_words and u.end - f.t1 >= (para_end_hold_s if last else hold_s)
+
+
+def units_para_end(inp: Inputs, u: Unit) -> bool:
+    """Whether the unit closes its paragraph (its last sentence is the paragraph's last)."""
+    sents, mine = getattr(inp, "sentences", None) or [], getattr(u, "sentences", None) or []
+    ids = [s.id for s in sents if s.para == getattr(u, "para", None)]
+    return bool(ids) and bool(mine) and mine[-1] == ids[-1]
 
 
 def cited_highlight(quote: str, stems: set[str], limit: int = 70) -> str:
@@ -1184,7 +1179,7 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         # the story's events so far, one per date (a date said twice is one event: its first telling)
         seen: dict[str, object] = {}
         for _, x in _events(inp):
-            if x.order <= e.order and x.date not in seen:
+            if x.order <= e.order and x.date not in seen and x.label:   # a label-less date is a page only
                 seen[x.date] = x
         known = sorted(seen.values(), key=lambda x: (_date_key(x.date), x.order))
         known = month_only_dropped(known)
@@ -1195,7 +1190,10 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         shown = known[lo:lo + 4]
         # a label printing a figure the narration has not said yet gives the next line away: not this timeline
         spoiler = k < 0 or any(spoils_figure(inp, u, x.label) for x in shown)
-        if not spoiler and len(shown) >= 2:
+        if not e.label:
+            # "It took what the program earned in 2019" (ep01): no row says who; the year's page, unlabelled
+            out += single_date_card(u, e, t_land)
+        elif not spoiler and len(shown) >= 2:
             props = {"events": [{"date": x.date, "label": _clip(x.label, 60)} for x in shown],
                      "highlight_index": shown.index(e), "kicker": "The dates so far"}
             out.append(Cand("", "", "graphic", "timeline", props, None, [("reveal", str(shown.index(e)), t_land)], 0.6,
@@ -1375,7 +1373,6 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
         whole = clause_card(line, prev_text)
         if whole and whole.lower().endswith(phrases[0].lower()) and len(whole) > len(phrases[0]):
             phrases = [whole] + phrases
-    phrases = [said_years(p) for p in phrases]
     txt = phrases[0] if phrases else ""
     if u.intent.labels.get("type"):   # the model's pick of the line's own words that stand alone (llm.type_card_ok)
         txt = u.intent.labels["type"]
@@ -1519,7 +1516,20 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         syncs.append(("land", None, mech.t))
         why = f"lands the held-back {part} on \"{mech.word}\" (it was hidden when {d.shown} first played)"
         rel = 0.95
-    elif not d.hidden and d.shown is not None:
+    elif comp == "spine_diagram" and d.hidden and _owed_reveal(dm, units, u, d) is not None:
+        # the line that named a held-back part went to another shot: the part lands on the next spine shot of its
+        # state, early in it, rather than never (ep02 u093 "she sided with American" took the signature insert)
+        v = _owed_reveal(dm, units, u, d)
+        el = v.intent.mechanism.element
+        part = dm.elements[el].part
+        props.update({"state": d.shown, "from_state": d.shown, "reveal": [part], "from_focus": d.focus or "all",
+                      "focus": el_focus(el) or "all", "accent": dm.elements[el].accent or None})
+        syncs.append(("land", None, min(u.end - 0.8, u.start + 0.6)))
+        why = f"lands the held-back {part}, named on \"{v.intent.mechanism.word}\" {u.t0 - v.t0:.0f}s ago"
+        rel = 0.7
+    elif (not d.hidden or comp == "spine_diagram") and d.shown is not None:
+        # (a spine's held-back stamp stays hidden through these shots: props.hide below; the money pipe's reversal
+        # holds every other diagram shot until it lands)
         # a punch-in on an element the line names (never the same frame as the last diagram shot)
         upto = order.index(story) + 1
         on_screen = {e for st_ in dm.states[:upto] for e in st_.adds}
@@ -1593,7 +1603,8 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
             props.update({"focus": "all", "from_focus": d.focus})
             why = "the chapter's recap: a pull-out to the whole diagram"
             rel = 0.55
-    if not why and d.shown is not None and not d.hidden and mech is None and u.t0 - d.last_t <= 75:
+    if not why and d.shown is not None and (not d.hidden or comp == "spine_diagram") and mech is None and \
+            u.t0 - d.last_t <= 75:
         # still inside the diagram's stretch: re-frame (whole <-> the story's rest focus) as a low-relevance option
         to = "all" if (d.focus or "all") != "all" else (rest if rest != "all" else None)
         if to:
@@ -1616,6 +1627,11 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         if props.get("state") != "S7":
             for k in ("copies", "copy_notes", "counter"):
                 props.pop(k, None)
+    if comp == "spine_diagram" and d.hidden and not props.get("reveal") and not props.get("hide") and \
+            props.get("state") == d.shown:
+        # a part held back for a later word stays hidden in every shot of its state until that word (ep02 S8:
+        # UPHELD / JUNE 30, 2011 waits for "in June twenty eleven she sided with American")
+        props["hide"] = list(d.hidden)
     props = {k: v for k, v in props.items() if v not in (None, [], "")}
     if comp == "spine_diagram" and dm.spec is not None:
         # the renderer draws the diagram from its DiagramSpec: every spine shot carries it (validate_props needs it)
@@ -1665,3 +1681,18 @@ def copies_for(inp: Inputs, units: list[Unit], u: Unit) -> tuple[list[str], list
 
 def load(rules: dict | None = None) -> dict:
     return rules or load_rules()
+
+
+def _np_ok(label: str) -> bool:
+    from .labels import noun_phrase_ok
+    return noun_phrase_ok(label)
+
+
+def _owed_reveal(dm, units: list[Unit], u: Unit, d) -> Unit | None:
+    """The earlier line that named a part still held back in the state on screen (its reveal went to another shot)."""
+    for v in units[:u.idx]:
+        m = v.intent.mechanism
+        if m is not None and m.source == "reveal" and m.state == d.shown and m.element in dm.elements and \
+                (dm.elements[m.element].part or "") in d.hidden:
+            return v
+    return None
