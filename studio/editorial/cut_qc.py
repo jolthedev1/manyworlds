@@ -292,6 +292,110 @@ def join_check(frames: dict[int, np.ndarray], seams, fps: int, beat_at=None,
     return sorted(out, key=lambda x: x.at)
 
 
+# ------------------------------------------------------------------------------- joins between shots
+# At each hard cut between two beats, the outgoing last frame against the incoming first frame (round 9, ep02):
+# - join_flash: one side is a near-blank frame (the ground alone) and the other is not: the quote's cut frame drew its
+#   words at 0.12 and no mark, so ep02 u027 > u028 flashed bare green for a frame;
+# - join_jump: the same component on both sides, the same picture moved a little (a zoom within JUMP_ZOOM, a shift
+#   under JUMP_MOVE_MAX px): it reads as a glitch, not a cut (ep02 u047 > u048: the scale at 1.12x, 108 px over);
+# - join_pop: one element on both sides in a different place while the rest of the picture holds.
+# A carry (the incoming beat opens on the outgoing picture by design) is not a jump; a cut to or from a designed
+# black (both sides blank) is not a flash.
+JOIN_BLANK_EDGE = 0.004   # edge share (empty_measures, 480 px wide) under this ...
+JOIN_BLANK_INK = 0.006    # ... and strong ink under this: the frame is its ground alone (the quote cut read 0 / 0)
+JUMP_ZOOM = (0.78, 1.28)  # a zoom inside this range on the same picture is a jump, not a reframe
+JUMP_MIN_ZOOM = 0.02      # ... if the zoom changes at least this much,
+JUMP_MIN_MOVE = 12.0      # ... or the picture moves at least this far (px at 1080p),
+JUMP_MOVE_MAX = 320.0     # ... and no farther than this (past it, a new framing)
+JUMP_FIT = 24.0           # the shared elements fit one zoom + shift to within this (px): it is the same picture
+POP_MOVE = 40.0           # an element off that fit by more than this (and half its height) jumped on its own
+
+
+def join_blank(im: np.ndarray) -> bool:
+    """A near-blank frame: the ground alone (empty_measures on a 480 px wide frame)."""
+    import cv2
+    if im.shape[1] != 480:
+        im = cv2.resize(im, (480, int(im.shape[0] * 480 / im.shape[1])), interpolation=cv2.INTER_AREA)
+    edge, ink = empty_measures(im)
+    return edge < JOIN_BLANK_EDGE and ink < JOIN_BLANK_INK
+
+
+def _join_texts(geo: dict, k: float) -> dict[str, tuple[float, float, float]]:
+    """{word: (cx, cy, height)} of a geometry frame's graphic texts drawn once (ink boxes, px at 1080p)."""
+    seen: dict[str, list] = {}
+    for t in geo.get("texts") or []:
+        if t.get("role") != "graphic" or t.get("opacity", 1) < 0.5 or t.get("hidden"):
+            continue
+        key = re.sub(r"\s+", " ", (t.get("text") or "").strip().lower())
+        if len(key) < 2 or not any(ch.isalnum() for ch in key):
+            continue
+        b = t.get("ink") or t["box"]
+        seen.setdefault(key, []).append(((b[0] + b[2]) / 2 * k, (b[1] + b[3]) / 2 * k, (b[3] - b[1]) * k))
+    return {key: v[0] for key, v in seen.items() if len(v) == 1}
+
+
+def join_findings(plan: dict, sidecar: dict | None = None, images: dict | None = None) -> list[Finding]:
+    """The joins between consecutive beats: `sidecar` (geometry frames, renderer/geometry_qc.mjs) at the outgoing last
+    frame and the incoming first frame gives jumps and pops; `images` ({frame: BGR}) at the same frames gives flashes.
+    Either may be missing."""
+    fps = plan["fps"]
+    k = 1080 / float(plan.get("height") or 1080)
+    geo = {int(f): v for f, v in ((sidecar or {}).get("frames") or {}).items()}
+    ims = images or {}
+    beats = sorted(plan["beats"], key=lambda b: b["start_frame"])
+    comp = lambda b: (b.get("graphic") or {}).get("component", b.get("kind"))  # noqa: E731
+    out: list[Finding] = []
+    for a, b in zip(beats, beats[1:]):
+        s = b["start_frame"]
+        if a["start_frame"] + a["duration_frames"] != s:
+            continue
+        where = f"{a['id']} > {b['id']} at {s / fps:.2f}s"
+        if s - 1 in ims and s in ims:
+            ba, bb = join_blank(ims[s - 1]), join_blank(ims[s])
+            if ba != bb:
+                side = b if bb else a
+                out.append(Finding("join_flash", round(s / fps, 2), f"{where}: the {'incoming first' if bb else 'outgoing last'}"
+                                   f" frame ({side['id']}, {comp(side)}) is near-blank, the ground alone: a flash at the cut",
+                                   "put the component on its cut (and last) frame: an entrance from a floor, not from nothing",
+                                   "major", side["id"], {"frame": s if bb else s - 1, "send_back_to": "shots"}))
+        if b.get("carry") or comp(a) != comp(b) or s - 1 not in geo or s not in geo:
+            continue
+        ta, tb = _join_texts(geo[s - 1], k), _join_texts(geo[s], k)
+        shared = [key for key in ta if key in tb]
+        if len(shared) < 2:
+            continue
+        zoom = float(np.median([tb[x][2] / max(1.0, ta[x][2]) for x in shared]))
+        tx = float(np.median([tb[x][0] - zoom * ta[x][0] for x in shared]))
+        ty = float(np.median([tb[x][1] - zoom * ta[x][1] for x in shared]))
+        res = {x: float(np.hypot(tb[x][0] - (zoom * ta[x][0] + tx), tb[x][1] - (zoom * ta[x][1] + ty))) for x in shared}
+        move = float(np.median([np.hypot(tb[x][0] - ta[x][0], tb[x][1] - ta[x][1]) for x in shared]))
+        fits = [x for x in shared if res[x] <= JUMP_FIT]
+        popped = [x for x in shared if res[x] > max(POP_MOVE, 0.5 * ta[x][2])]
+        if len(fits) >= 2 and popped:
+            x = popped[0]
+            out.append(Finding("join_pop", round(s / fps, 2), f'{where} ({comp(b)}): "{x[:30]}" is on both sides of the '
+                               f"cut but jumps {res[x]:.0f}px on its own while the picture holds",
+                               "keep a shared element where it was across the cut, or move it on screen (a carry)",
+                               "major", b["id"], {"frame": s, "text": x[:80], "send_back_to": "shots"}))
+        if len(fits) >= max(2, len(shared) // 2) and JUMP_ZOOM[0] <= zoom <= JUMP_ZOOM[1] and move <= JUMP_MOVE_MAX \
+                and (abs(zoom - 1) >= JUMP_MIN_ZOOM or move >= JUMP_MIN_MOVE):
+            out.append(Finding("join_jump", round(s / fps, 2), f"{where} ({comp(b)}): the same picture cuts to itself "
+                               f"{zoom:.2f}x and {move:.0f}px over ({len(shared)} shared labels): a jump, not a cut",
+                               "open the shot on the outgoing framing and move from there (from_cam / a carry), or reframe "
+                               "decisively (a much closer or wider shot)", "major", b["id"],
+                               {"frame": s, "zoom": round(zoom, 3), "move_px": round(move), "send_back_to": "shots"}))
+    return out
+
+
+def join_frames(plan: dict) -> list[int]:
+    """The frames join_findings reads: each beat's first frame and the frame before it."""
+    out = set()
+    for b in plan["beats"]:
+        if b["start_frame"] > 0:
+            out |= {b["start_frame"] - 1, b["start_frame"]}
+    return sorted(out)
+
+
 def silent_tail(samples: np.ndarray, rate: int, seconds: float = 2.0, floor_db: float = -50.0) -> list[Finding]:
     tail = samples[-int(seconds * rate):]
     db = 20 * np.log10(np.sqrt(np.mean(tail.astype(np.float64) ** 2)) + 1e-12)
@@ -1537,6 +1641,9 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         def beat_at(f: int) -> str:
             return next((b["id"] for b in beats if b["start_frame"] <= f < b["start_frame"] + b["duration_frames"]), "")
         out += join_check({f: low[f] for f in seam_window(seams, len(low))}, seams, fps, beat_at)
+    # flashes at every join between beats (jumps and pops need the geometry probe: geometry_qc runs them)
+    out += join_findings(plan, None, grab(video, join_frames(plan), lambda i, im: cv2.resize(
+        im, (480, int(im.shape[0] * 480 / im.shape[1])), interpolation=cv2.INTER_AREA)))
 
     # reuse by picture, media beats only (graphics share a template by design)
     thumbs = {}

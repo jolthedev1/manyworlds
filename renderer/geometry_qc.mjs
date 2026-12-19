@@ -199,29 +199,29 @@ export function pageGeometry(W, H) {
     }
     return occIds.get(key);
   };
-  // The glyph boxes are em boxes (ascent + descent of the font), far taller than the ink of a display figure: a
-  // 600px "$40M" box runs ~110px below its baseline. inkBox narrows the text's box to its inked rows from the
-  // font's own metrics (canvas measureText), scaled by the em box the browser drew, so a caption under the
-  // figure's feet is told apart from one over its digits.
   const inkCtx = document.createElement('canvas').getContext('2d');
-  const inkBox = (o, glyphs, box) => {
+  // A glyph's ink, not its font box: canvas measureText of the one character (actualBoundingBox*), scaled by the
+  // em box the browser drew and placed on its baseline. A display glyph's font box runs far past its ink ("∞" at
+  // 160px: box from y 66, ink from y 98), so off-frame, clip and overlap are judged on the ink. Local units (SVG:
+  // before the CTM); undefined when the font gives no metrics (the font box stands in).
+  const inkMemo = new Map();
+  const glyphInk = (cs, ch, x, top, h) => {
     try {
-      const cs = o.cs;
-      inkCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      const m = inkCtx.measureText(glyphs.map((g) => g[4]).join(''));
-      const fa = m.fontBoundingBoxAscent;
-      const fd = m.fontBoundingBoxDescent;
-      if (!(fa > 0) || !(m.actualBoundingBoxAscent >= 0)) return undefined;
-      // per line: glyphs share a top within 2px; ink rows are measured from each line's baseline
-      let top = Infinity;
-      let bottom = -Infinity;
-      for (const g of glyphs) {
-        const k = (g[3] - g[1]) / (fa + fd);
-        const base = g[1] + fa * k;
-        top = Math.min(top, base - m.actualBoundingBoxAscent * k);
-        bottom = Math.max(bottom, base + m.actualBoundingBoxDescent * k);
+      const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const key = `${font}|${ch}`;
+      let m = inkMemo.get(key);
+      if (m === undefined) {
+        inkCtx.font = font;
+        const t = inkCtx.measureText(ch);
+        m = t.fontBoundingBoxAscent > 0 && t.actualBoundingBoxAscent !== undefined ? {
+          fa: t.fontBoundingBoxAscent, fd: t.fontBoundingBoxDescent, l: t.actualBoundingBoxLeft,
+          r: t.actualBoundingBoxRight, a: t.actualBoundingBoxAscent, d: t.actualBoundingBoxDescent} : null;
+        inkMemo.set(key, m);
       }
-      return [box[0], Math.max(box[1], top), box[2], Math.min(box[3], bottom)];
+      if (!m || !(m.r + m.l > 0) || !(m.a + m.d > 0)) return undefined;
+      const k = h / (m.fa + m.fd);
+      const base = top + m.fa * k;
+      return [x - m.l * k, base - m.a * k, x + m.r * k, base + m.d * k];
     } catch (e) {
       return undefined;
     }
@@ -249,9 +249,18 @@ export function pageGeometry(W, H) {
         const cs = [map(b.x, b.y), map(b.x + b.width, b.y), map(b.x, b.y + b.height), map(b.x + b.width, b.y + b.height)];
         const xs = cs.map((c) => c[0]);
         const ys = cs.map((c) => c[1]);
+        // a glyph set along a path (a stamp's ring) is turned: its extent box bounds the turned glyph and the ink
+        // measure (upright, on a baseline) would put the samples beside it, so the box stands in
+        let turned = 0;
+        try { turned = Math.abs(el.getRotationOfChar(i)) % 360; } catch (e) { turned = 0; }
+        const upright = turned < 2 || turned > 358;
+        const li = (upright ? glyphInk(o.cs, ch, b.x, b.y, b.height) : undefined) ?? [b.x, b.y, b.x + b.width, b.y + b.height];
+        const ic = [map(li[0], li[1]), map(li[2], li[1]), map(li[0], li[3]), map(li[2], li[3])];
+        const ink = [Math.min(...ic.map((c) => c[0])), Math.min(...ic.map((c) => c[1])), Math.max(...ic.map((c) => c[0])),
+          Math.max(...ic.map((c) => c[1]))];
         const samples = [];
-        for (const fy of YS) for (const fx of XS) samples.push(map(b.x + fx * b.width, b.y + fy * b.height));
-        glyphs.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), ch, samples]);
+        for (const fy of YS) for (const fx of XS) samples.push(map(li[0] + fx * (li[2] - li[0]), li[1] + fy * (li[3] - li[1])));
+        glyphs.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), ch, samples, ink]);
       }
     } else {
       const raw = o.node.textContent || '';
@@ -263,15 +272,17 @@ export function pageGeometry(W, H) {
         rg.setEnd(o.node, i + 1);
         const b = rg.getBoundingClientRect();
         if (b.width < 0.5 || b.height < 0.5) continue;
+        const ink = glyphInk(o.cs, ch, b.left, b.top, b.height) ?? [b.left, b.top, b.right, b.bottom];
         const samples = [];
-        for (const fy of YS) for (const fx of XS) samples.push([b.left + fx * b.width, b.top + fy * b.height]);
-        glyphs.push([b.left, b.top, b.right, b.bottom, ch, samples]);
+        for (const fy of YS) for (const fx of XS) samples.push([ink[0] + fx * (ink[2] - ink[0]), ink[1] + fy * (ink[3] - ink[1])]);
+        glyphs.push([b.left, b.top, b.right, b.bottom, ch, samples, ink]);
       }
     }
     if (!glyphs.length) return;
     const box = [Math.min(...glyphs.map((g) => g[0])), Math.min(...glyphs.map((g) => g[1])),
       Math.max(...glyphs.map((g) => g[2])), Math.max(...glyphs.map((g) => g[3]))];
-    const ink = inkBox(o, glyphs, box);
+    const ink = [Math.min(...glyphs.map((g) => g[6][0])), Math.min(...glyphs.map((g) => g[6][1])),
+      Math.max(...glyphs.map((g) => g[6][2])), Math.max(...glyphs.map((g) => g[6][3]))];
     if (box[2] < 0 || box[3] < 0 || box[0] > W || box[1] > H) return; // wholly off the frame: not on screen at all
     const own = o.svg ? el : el;
     const id = texts.length;
@@ -280,7 +291,8 @@ export function pageGeometry(W, H) {
     const over = new Map(); // occluder idx -> glyph indices (painted over the glyph)
     const back = new Map(); // backing idx (-1: nothing) -> glyph indices (what the glyph sits on)
     glyphs.forEach((g, gi) => {
-      if (g[0] < -2 || g[1] < -2 || g[2] > W + 2 || g[3] > H + 2) offframe.push(gi);
+      const gk = g[6];
+      if (gk[0] < -2 || gk[1] < -2 || gk[2] > W + 2 || gk[3] > H + 2) offframe.push(gi);
       let missing = 0;
       let inside = 0;
       for (const [sx, sy] of g[5]) {
@@ -339,11 +351,11 @@ export function pageGeometry(W, H) {
       hidden: glyphs.every((_, gi) => clipped.includes(gi) || offframe.includes(gi)) ? true : undefined,
       vbox: clipped.length || offframe.length ? (() => {
         const drawn = glyphs.filter((_, gi) => !clipped.includes(gi) && !offframe.includes(gi));
-        return drawn.length ? [r1(Math.min(...drawn.map((q) => q[0]))), r1(Math.min(...drawn.map((q) => q[1]))),
-          r1(Math.max(...drawn.map((q) => q[2]))), r1(Math.max(...drawn.map((q) => q[3])))] : undefined;
+        return drawn.length ? [r1(Math.min(...drawn.map((q) => q[6][0]))), r1(Math.min(...drawn.map((q) => q[6][1]))),
+          r1(Math.max(...drawn.map((q) => q[6][2]))), r1(Math.max(...drawn.map((q) => q[6][3])))] : undefined;
       })() : undefined,
       px: r1(parseFloat(o.cs.fontSize) * scaleOf(el)), opacity: Math.round(o.op * 100) / 100,
-      box: box.map(r1), ink: ink ? ink.map(r1) : undefined, n: glyphs.length, g: glyphs.map((q) => q[4]).join(''),
+      box: box.map(r1), ink: ink.map(r1), n: glyphs.length, g: glyphs.map((q) => q[4]).join(''),
       offframe: offframe.length ? chars(offframe) : undefined,
       offframe_n: offframe.length || undefined,
       clipped: clipped.length ? chars(clipped) : undefined,

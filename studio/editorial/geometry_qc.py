@@ -11,7 +11,8 @@ under a stamp's opaque plate is fine and a line over its glyphs is not.
 
 Checks (one Finding per beat x check x text; `data["send_back_to"]` names the owning stage):
 
-- `text_off_frame` (major): glyphs past the frame edge (a hero figure zoomed until its "$" is cut);
+- `text_off_frame` (major): glyphs past the frame edge (a hero figure zoomed until its "$" is cut), judged on each
+  glyph's ink, not its font box (a 160px "∞" whose em box ran above the frame, ink 98..178, ep02 u049);
 - `text_unsafe` (minor): text inside the frame but closer than SAFE_X / SAFE_Y px to an edge;
 - `text_clipped` (major): glyphs the browser does not hit at their own position: a parent clip or overflow cuts them;
 - `text_crossed` (major): a stroke or shape painted over glyphs, or a line running directly under glyphs with no
@@ -22,6 +23,8 @@ Checks (one Finding per beat x check x text; `data["send_back_to"]` names the ow
   CAPTION_BIG_PX) whose inked rows meet a live caption's pill, or that the caption is painted over. Was: the
   Spotlight's "$40M" rose from 120px low through its first frames with the caption pill over the "4" and "0"
   (salad_back u061 +1..+8), and only settled frames were judged;
+- `text_repeat` (minor): one word set twice in one picture at sizes TEXT_REPEAT_RATIO apart, not as one label (a
+  ticket that read "TICKET" / "Ticket" / "TICKET", ep02 u003);
 - `label_run` (major): two separate labels on one baseline (|dy| < LABEL_RUN_DY em) with a gap under LABEL_RUN_GAP em
   read as one phrase: the Money Pipe's gate labels read "DEVALUE MOVE MONEY" and "SHUT DOWN BANKRUPTCY". Two runs of
   one label are one label: one slot, or one line set (the probe's `grp`: an HTML block's word or glyph spans, an SVG
@@ -52,10 +55,12 @@ SAFE_X, SAFE_Y = 36, 20      # px at 1080p: brand chrome sits at 40+ px; nothing
 VEIL_AREA = 0.25             # an occluder this big (share of frame) is a veil, a vignette or a backdrop, not a mark
 PLATE_AREA = 0.25            # a plate is smaller than this; a card filling the frame is the ground
 MIN_OPACITY = 0.3            # text fading in or out is not judged
+TEXT_REPEAT_RATIO = 1.6       # one word at sizes this far apart in one picture is said twice, not echoed
+TEXT_REPEAT_EXEMPT = {"route_map"}   # a map's title may name the place it marks
 LABEL_RUN_GAP = 1.0          # em: two labels on one baseline closer than this read as one phrase
 LABEL_RUN_DY = 0.4           # em: baselines this close are one line
 COVER_MIN = 0.10             # share of a part's box a callout may cover before the part reads as cut
-OWNER = {"label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
+OWNER = {"text_repeat": "shots", "label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
          "text_overlap": "shots", "text_overhang": "shots", "text_truncated": "shots", "text_overflow": "shots",
          "text_dressing": "shots", "content_off_paper": "shots", "map_scale": "shots"}
 MAP_MIN_SPREAD = 0.15        # a map's marked places span at least this share of the frame (or a lens parts them)
@@ -75,7 +80,8 @@ BUSY = {"spine_diagram", "macro_insert", "route_map", "comparison", "scale_chart
 
 def sample_frames(plan: dict, *, early: float = 0.4) -> dict[int, str]:
     """{frame: beat id}: every graphic beat's settled frame (layout_qc.settled_frame) and its ENTRANCE frames (cut +1
-    and +6: an entrance that rises through the caption band is over before the settled frame); busy components also
+    and +6: an entrance that rises through the caption band is over before the settled frame), its cut frame and the
+    frame before it (the join, cut_qc.join_findings); busy components also
     at `early` of the beat, when a build or a camera move is half done."""
     from .layout_qc import probe_beats, settled_frame
     out: dict[int, str] = {}
@@ -84,6 +90,10 @@ def sample_frames(plan: dict, *, early: float = 0.4) -> dict[int, str]:
             if e < b["duration_frames"]:
                 out.setdefault(b["start_frame"] + e, b["id"])
         out[settled_frame(b, plan["fps"])] = b["id"]
+        # the join: the cut frame and the outgoing frame before it (cut_qc.join_findings: jumps and pops)
+        if b["start_frame"] > 0:
+            out.setdefault(b["start_frame"] - 1, b["id"])
+            out.setdefault(b["start_frame"], b["id"])
         comp = (b.get("graphic") or {}).get("component")
         if comp in BUSY and b["duration_frames"] >= 30:
             out[b["start_frame"] + int(early * b["duration_frames"])] = b["id"]
@@ -186,6 +196,7 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
                            {"text": text[:80], "frame": frame, "send_back_to": OWNER[check], **data}))
 
     if settled:
+        out += text_repeat_findings(beat, geo, frame, fps=fps)
         out += label_run_findings(beat, geo, frame, fps=fps)
         out += covered_part_findings(beat, geo, frame, fps=fps)
     out += caption_findings(beat, geo, frame, fps=fps, height=height)
@@ -196,16 +207,18 @@ def frame_findings(beat: dict, geo: dict, frame: int, *, fps: int, width: int = 
             continue  # fading text is not judged; set dressing's own print (a stamp's ring) is a prop, not copy
         cap = x["role"] == "caption"
         text = x["text"]
-        x0, y0, x1, y1 = x["box"]
+        # the glyphs' ink (the probe measures each glyph's inked extent), not the font's em box: a display glyph's
+        # box runs far past its ink ("∞" at 160px: box from y 66, ink from y 98)
+        x0, y0, x1, y1 = x.get("ink") or x["box"]
         marquee = bool(x.get("marquee"))  # a marquee row runs through its band's edges by design (name wall)
         if x.get("offframe_n") and not marquee:
             add("text_off_frame", "major" if not cap else "minor", text,
-                f'runs off the frame edge ({x["offframe"][:12]} cut; box {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f})',
+                f'runs off the frame edge ({x["offframe"][:12]} cut; ink {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f})',
                 "fit the element inside the frame: lower the zoom / scale or the push-in end, shorten the text, or "
                 "let the component fit its text to the width", glyphs=x["offframe"])
         elif not cap and not marquee and (x0 < sx or y0 < sy or x1 > width - sx or y1 > height - sy):
             add("text_unsafe", "minor", text, f"sits within {SAFE_X}px/{SAFE_Y}px of the frame edge "
-                f"(box {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f})", "keep text inside the safe area")
+                f"(ink {x0:.0f},{y0:.0f}-{x1:.0f},{y1:.0f})", "keep text inside the safe area")
         if x.get("clipped_n") and not cap and not marquee and x["clipped_n"] < x.get("n", 0):  # all hidden: not yet revealed
             add("text_clipped", "major", text, f'is cut by a clip or mask ({x["clipped"][:12]} not drawn)',
                 "the parent clips the text: widen the box / clip, or fit the text to it", glyphs=x["clipped"])
@@ -290,6 +303,44 @@ def _slot(x: dict) -> str | None:
     """The data-slot a text belongs to ('text@dial#...' -> 'dial'): runs of one slot are one label."""
     m = re.match(r"[^@#]*@([^#]+)", x.get("name") or "")
     return m.group(1) if m else None
+
+
+def _key(text: str) -> str:
+    return re.sub(r"[^a-z0-9$%]", "", text.lower())
+
+
+def text_repeat_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[Finding]:
+    """`text_repeat` (minor): one word set twice in one picture at different sizes (TEXT_REPEAT_RATIO apart), not as
+    one label: a ticket that read "TICKET" on its band, "Ticket" on its face and "TICKET" on its stub (ep02 u003). A
+    stamp's ring and face ([data-label] group), a word drawn twice in place (same size) and a map, whose title may name
+    the place it marks, are not repeats. Settled frames only."""
+    bid = beat["id"]
+    comp = (beat.get("graphic") or {}).get("component", beat.get("kind"))
+    if comp in TEXT_REPEAT_EXEMPT:
+        return []
+    seen: dict[str, list[dict]] = {}
+    for x in geo.get("texts") or []:
+        if x["role"] != "graphic" or x.get("opacity", 1) < 0.5 or x.get("hidden"):
+            continue
+        k = _key(x.get("text") or "")
+        if sum(ch.isalpha() for ch in k) >= 3:
+            seen.setdefault(k, []).append(x)
+    out = []
+    for k, xs in seen.items():
+        groups = {x.get("grp") for x in xs}
+        px = [x.get("px") or 0 for x in xs]
+        if len(groups) < 2 or min(px) <= 0 or max(px) / min(px) < TEXT_REPEAT_RATIO:
+            continue
+        # a label set that holds the word at both sizes (a stamp's ring and face) is one label, drawn twice in place
+        # or not (MacroInsert draws its sheet twice, one copy per layer)
+        sizes = {g: {round(x.get("px") or 0) for x in xs if x.get("grp") == g} for g in groups}
+        if any(max(v) / max(1, min(v)) >= TEXT_REPEAT_RATIO for v in sizes.values()):
+            continue
+        out.append(Finding("text_repeat", round(frame / fps, 2), f'{bid} ({comp}): "{xs[0]["text"][:30]}" is set '
+                           f"{len(groups)} times ({', '.join(f'{p:.0f}px' for p in sorted(set(px), reverse=True))})",
+                           "say it once: drop the smaller copies (a label that only repeats the word adds nothing)",
+                           "minor", bid, {"text": xs[0]["text"][:80], "frame": frame, "send_back_to": OWNER["text_repeat"]}))
+    return out
 
 
 def label_run_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[Finding]:
@@ -475,6 +526,8 @@ def geometry_findings(plan: dict, sidecar: dict) -> list[Finding]:
             if key not in seen or (seen[key].severity == "minor" and x.severity == "major"):
                 seen[key] = x
     out = list(seen.values())
+    from .cut_qc import join_findings
+    out += join_findings(plan, sidecar)   # the same picture cut to itself a little moved (join_jump / join_pop)
     if sidecar.get("errors"):
         bad = sorted(int(f) for f in sidecar["errors"])
         out.append(Finding("geometry_probe", round(bad[0] / fps, 2), f"the geometry probe failed on {len(bad)} "

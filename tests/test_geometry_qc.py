@@ -206,8 +206,9 @@ def test_sample_frames_entrances_and_busy_components_twice():
     fr = sample_frames(plan)
     assert sorted(set(fr.values())) == ["u001", "u002"]
     # every graphic beat: its entrance (cut +1, +6) and its settled frame; a busy one also mid-build
-    assert list(fr.values()).count("u001") == 4 and list(fr.values()).count("u002") == 3
-    assert {1, 6, 201, 206} <= set(fr) and all(0 <= f < 300 for f in fr)
+    # ... and a beat after another its join: the outgoing frame before its cut and its cut (cut_qc.join_findings)
+    assert list(fr.values()).count("u001") == 4 and list(fr.values()).count("u002") == 5
+    assert {1, 6, 199, 200, 201, 206} <= set(fr) and all(0 <= f < 300 for f in fr)
 
 
 # ---- a caption on a figure, on any frame (salad_back u061: "$40M" rose through the caption on its entrance)
@@ -263,7 +264,7 @@ def test_small_text_and_faded_figures_are_left_to_layout_qc():
 def test_renderer_side_is_wired():
     js = (ROOT / "renderer" / "geometry_qc.mjs").read_text()
     assert "export function pageGeometry" in js and "elementsFromPoint" in js and "export function hookGeometry" in js
-    assert "actualBoundingBoxDescent" in js and "ink: ink ?" in js   # the ink box the caption check reads
+    assert "actualBoundingBoxDescent" in js and "ink: ink.map(r1)" in js   # the ink box (per glyph, round 9)
     for f in ("layout.mjs", "stills.mjs"):
         assert "--geometry" in (ROOT / "renderer" / f).read_text()
     # salad u009/u049: a highlight span that wraps was read as drawn over its own paragraph's text
