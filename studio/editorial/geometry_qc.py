@@ -64,6 +64,8 @@ TEXT_REPEAT_RATIO = 1.6       # one word at sizes this far apart in one picture 
 TEXT_REPEAT_EXEMPT = {"route_map"}   # a map's title may name the place it marks
 LABEL_RUN_GAP = 1.0          # em: two labels on one baseline closer than this read as one phrase
 LABEL_RUN_DY = 0.4           # em: baselines this close are one line
+LABEL_STAGGER_GAP = 0.75     # em: ... side by side this close (near abutment)
+LABEL_STAGGER_SIZE = 1.25    # ... and of one size: ink heights within this ratio
 LABEL_STAGGER_VGAP = 0.6     # em: labels on different lines, side by side, whose rows are this close still run together
 COVER_MIN = 0.10             # share of a part's box a callout may cover before the part reads as cut
 OWNER = {"text_repeat": "shots", "label_run": "shots", "covered_part": "shots", "text_caption": "shots", "text_off_frame": "shots", "text_unsafe": "shots", "text_clipped": "shots", "text_crossed": "shots",
@@ -535,6 +537,11 @@ def label_run_findings(beat: dict, geo: dict, frame: int, *, fps: int) -> list[F
                 vgap = max(ka[1], kb[1]) - min(ka[3], kb[3])
                 if vgap >= LABEL_STAGGER_VGAP * em or not (_caps_label(a["text"]) and _caps_label(b["text"])):
                     continue   # labels only: the words of a set paragraph (a quote's lines) stagger by design
+                # and only a pair of one size that nearly abuts: an 18px exit word 11px from a 34px FLIGHTS on
+                # another line is two labels, not a phrase (tests/test_label_run_covered_part.py)
+                ha, hb = ka[3] - ka[1], kb[3] - kb[1]
+                if gap > LABEL_STAGGER_GAP * em or max(ha, hb) > LABEL_STAGGER_SIZE * max(1.0, min(ha, hb)):
+                    continue
             if _slot(a) and _slot(a) == _slot(b):
                 continue
             # one label: the words of one line set (a paragraph, a row of digits, a [data-label] group)
