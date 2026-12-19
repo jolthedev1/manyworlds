@@ -146,7 +146,10 @@ def _src_quotes(src: str) -> tuple[list[str], dict[str, str]]:
 
 
 def _keep_quotes(quotes: list[str]) -> list[str]:
-    return list(dict.fromkeys(q for q in quotes if len(q) >= 18 and len(q.split()) >= 3 and "**" not in q))
+    """Passages fit to set as a document: long enough to read as one, and free of OCR misreads ('how le would')."""
+    from ..editorial.ocr import garbles
+    return list(dict.fromkeys(q for q in quotes if len(q) >= 18 and len(q.split()) >= 3 and "**" not in q
+                              and not garbles(q)))
 
 
 def _story_facts(md: str) -> tuple[list[Fact], dict[str, str]]:
