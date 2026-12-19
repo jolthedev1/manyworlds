@@ -580,6 +580,8 @@ class PhotoPropProps(_Props):
     focus_x: float | None = Field(None, ge=0, le=100)
     focus_y: float | None = Field(None, ge=0, le=100)
     ghost: str | None = Field(None, max_length=20)
+    reprise: bool | None = Field(None, description="a deliberate second showing of a picture (a detail of it, "
+                                 ">= 2 min after its first): plan_lint.repeated_cards accepts it")
 
 
 class ThumbMark(_Props):

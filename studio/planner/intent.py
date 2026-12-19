@@ -238,6 +238,69 @@ def element_mentions(inp: Inputs, u: Unit) -> list[tuple[str, float, str]]:
     return sorted(out, key=lambda x: x[1])
 
 
+_BIND_STOP = {"the", "a", "an", "and", "its", "his", "her", "their", "was", "were", "is", "are", "oil", "stored",
+              "kept", "held", "located", "based", "money", "said", "that", "this", "these", "those", "some"}
+_BINDINGS: dict[int, dict[str, list[str]]] = {}
+
+
+def story_bindings(inp: Inputs) -> dict[str, list[str]]:
+    """Nouns the story binds to a diagram actor that its aliases do not name (cached per Inputs), from the facts:
+    - a place drawn as a container takes what the facts keep in it ("the oil tanks at Bayonne" -> bayonne: "tanks");
+    - a stamp's word goes to the actor the facts say it happened to ("Ira Haupt & Co. was suspended by the
+      Exchange" -> haupt: "suspended"), so a line saying "a suspended firm" can light Haupt.
+    Used for spotlights only: element_mentions (and the states' mechanisms) never see these."""
+    key = id(inp)
+    if key in _BINDINGS:
+        return _BINDINGS[key]
+    out: dict[str, list[str]] = {}
+    dm = inp.diagram
+    if dm is None or not dm.spec:
+        _BINDINGS[key] = out
+        return out
+    els = {e["id"]: e for e in dm.spec.get("elements") or []}
+    claims = [f.claim or "" for f in inp.facts]
+    for eid, e in els.items():
+        if e.get("kind") == "container" and e.get("label"):
+            place = re.escape(str(e["label"]).title())
+            for c in claims:
+                for m in re.finditer(r"\b([a-z]{4,})\s+(?:at|in)\s+" + place + r"\b", c):
+                    w = m.group(1).lower()
+                    if w not in _BIND_STOP and w.endswith("s"):
+                        out.setdefault(eid, []).append(w)
+        if e.get("kind") == "stamp" and e.get("text"):
+            word = str(e["text"]).lower()
+            tokens = [(x, dm.elements[x].aliases) for x, ee in els.items()
+                      if ee.get("kind") == "token" and x in dm.elements and dm.elements[x].spot]
+            for c in claims:
+                m = re.search(r"\b(?:was|were|had been)\s+" + re.escape(word) + r"\b", c, re.I)
+                if not m:
+                    continue
+                subj = c[:m.start()].lower()
+                first = min(((subj.find(a), x) for x, al in tokens for a in al if len(a) >= 4 and a in subj),
+                            default=None)
+                if first is not None:
+                    out.setdefault(first[1], []).append(word)
+                    break
+    out = {k: list(dict.fromkeys(v)) for k, v in out.items()}
+    _BINDINGS[key] = out
+    return out
+
+
+def bound_mentions(inp: Inputs, u: Unit) -> list[tuple[str, float, str]]:
+    """The line's words that name a diagram actor by a noun the story binds to it (story_bindings), as mentions."""
+    if inp.diagram is None:
+        return []
+    toks = [(norm(w), a) for w, a, _ in inp.words[u.i0:u.i1]]
+    out = []
+    for eid, words in story_bindings(inp).items():
+        for w in words:
+            t = _alias_hits(toks, w)
+            if t is not None:
+                out.append((eid, t, w))
+                break
+    return sorted(out, key=lambda x: x[1])
+
+
 def _state_element(st) -> str:
     """The element a state is about when the line names none: the first it adds, else its accent. A state that adds
     nothing (a change of emphasis, a `set` on what is already there) may have neither: ''."""

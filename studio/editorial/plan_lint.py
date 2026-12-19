@@ -282,6 +282,8 @@ def repeated_cards(plan: dict, min_n: int = REPEAT_MIN) -> list[Finding]:
         if comp not in REPEAT_COMPONENTS:
             continue
         props = (b.get("graphic") or {}).get("props") or {}
+        if props.get("reprise"):
+            continue     # a picture's deliberate reprise, marked as one (planner: a detail, >= 2 min later)
         key = comp + json.dumps({k: v for k, v in props.items() if k not in DRESS_PROPS}, sort_keys=True, default=str)
         by.setdefault(key, []).append(b)
     out = []

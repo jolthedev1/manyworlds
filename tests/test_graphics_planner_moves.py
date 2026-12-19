@@ -764,3 +764,58 @@ def test_a_hyphenated_sum_in_a_fact_is_read_whole_and_its_passive_clause_labels_
     said = fact_figure_label(NS(facts=[fact]), [u], u, NS(unit="$", magnitude=39e6), 4)
     assert passive_clause(said) == "warehouse receipts had been forged"
     assert passive_clause("those receipts had") == "" and passive_clause("the oil was in Bayonne") == ""
+
+
+def test_a_picture_marked_as_a_reprise_is_not_a_repeated_card():
+    from studio.editorial.plan_lint import repeated_cards
+
+    def g(i, at, **p):
+        return {"id": i, "start_frame": at * 30, "duration_frames": 120,
+                "graphic": {"component": "macro_insert", "props": {"kind": "ledger", "value": 8043, **p}}}
+    beats = [g("a", 0), g("b", 150), g("c", 300)]
+    assert repeated_cards({"fps": 30, "beats": beats})
+    beats = [g("a", 0), g("b", 150, reprise=True), g("c", 300, reprise=True)]
+    assert not repeated_cards({"fps": 30, "beats": beats})
+
+
+def _planner_and_reprise(tmp_path):
+    from studio.editorial.variety import load_rules
+    from studio.planner.search import Planner
+    from tests.test_shot_planner import _units
+    inp, units = _units(tmp_path)
+    P = Planner(inp, units, load_rules(), beam=2)
+    first = next(c for cs in P.static for c in cs if c.asset and c.asset.startswith("photo:"))
+    from studio.planner.moves import Cand
+    rep = Cand("photo_print", "", "graphic", "photo_prop", {"src": "x", "reprise": True}, "reprise:" + first.asset, [],
+               0.5, "a reprise", reprise=first.asset, reprise_words=())
+    return P, units, first, rep
+
+
+def test_a_reprise_needs_the_picture_shown_two_minutes_before(tmp_path):
+    from studio.planner.search import Pick, State
+    P, units, first, rep = _planner_and_reprise(tmp_path)
+    late = next(u for u in units if u.start > units[0].start + 130)
+    near = next(u for u in units if u.start > units[0].start + 30)
+    assert "reprise" in P._hard_rest(State(), rep, late)                      # never shown: no reprise
+    st = State(picks=(Pick(0, first, units[0].start, units[0].end),), used=frozenset({first.asset}))
+    assert "reprise" not in P._hard_rest(st, rep, late)
+    assert "reprise" in P._hard_rest(st, rep, near)                           # under two minutes
+    st2 = State(picks=st.picks, used=st.used | {rep.asset})
+    assert "reuse" in P._hard_rest(st2, rep, late)                            # one reprise per picture
+    assert "reprise" not in P.RELAX_ORDER                                     # never relaxed
+
+
+def test_the_story_binds_a_container_s_contents_and_a_stamp_s_subject_to_actors():
+    from types import SimpleNamespace as NS
+    from studio.planner.intent import story_bindings
+    spec = {"elements": [{"id": "bayonne", "kind": "container", "label": "BAYONNE"},
+                         {"id": "haupt", "kind": "token", "label": "HAUPT"},
+                         {"id": "exchange", "kind": "token"},
+                         {"id": "suspension", "kind": "stamp", "text": "SUSPENDED"}]}
+    els = {"bayonne": NS(aliases=["bayonne"], spot=True), "haupt": NS(aliases=["haupt"], spot=True),
+           "exchange": NS(aliases=["exchange"], spot=True), "suspension": NS(aliases=["suspended"], spot=False)}
+    facts = [NS(claim="The custodian took weekly inventories of the oil tanks at Bayonne."),
+             NS(claim="Ira Haupt & Co. was suspended by the New York Stock Exchange on November 20, 1963.")]
+    inp = NS(diagram=NS(spec=spec, elements=els), facts=facts)
+    # salad_back u045 "THE OIL TANKS" and u117 "A SUSPENDED FIRM" fell to weak cards: no alias named the actor
+    assert story_bindings(inp) == {"bayonne": ["tanks"], "haupt": ["suspended"]}

@@ -84,6 +84,10 @@ class Cand:
     metaphor: bool = False
     # a real picture CLIP says does not show the line's idea (literal-but-wrong): never forced by a budget or a world
     literal_wrong: bool = False
+    # a deliberate second showing of a picture ("photo:<id>", the key of its first use): the search allows it only
+    # >= REPRISE_GAP_S after that first use, on a line naming what the first line named (reprise_words), once
+    reprise: str = ""
+    reprise_words: tuple = ()
 
     @property
     def label(self) -> str:
@@ -375,6 +379,9 @@ def fig_label(u: Unit, f: Figure, n: int = 4) -> str:
         return " ".join(tw).strip(" ,;:.")[:30]
     head = re.split(r"(?<=[.!?;:])\s+", u.text[:max(0, u.text.find(f.spoken.split()[0]) if f.spoken else 0)] or u.text)
     return " ".join(head[-1].split()[:n]).strip(" ,;:.")[:30]
+
+
+REPRISE_GAP_S = 120.0  # a picture's reprise comes at least this long after its first showing
 
 
 WEAK_CARD_COST = 1.5   # a weak type card (inserts.weak_card) scores this far under a type card that says something
@@ -1150,6 +1157,16 @@ def unit_candidates(inp: Inputs, units: list[Unit], u: Unit, M: Matcher, R: dict
             props["pill"] = str(a.year)
         out.append(Cand("", "", "graphic", "photo_prop", props, f"photo:{a.id}", [], rel, why, provenance="real",
                         credit=a.credit, media={"type": "photo", "asset": a.id}, texts=[title] if title else [], literal_wrong=LITERAL_WRONG in tail))
+        if a.archive and hit and sem >= 0.4 and LITERAL_WRONG not in tail:
+            # a reprise: the archive picture again, as a detail of it (a portrait print cut from the landscape frame,
+            # no caption: it is the picture already captioned), when the line names what it shows once more
+            # (centred: no focus_x/focus_y -- the desk world's print reads them as 0-1, the schema as 0-100)
+            rp = {"src": a.id, "style": "print", "side": "left", "aspect": "portrait",
+                  "treatment": props["treatment"], "reprise": True}
+            out.append(Cand("", "", "graphic", "photo_prop", rp, f"reprise:photo:{a.id}", [], rel - 0.2,
+                            why + f": a reprise, a detail of the picture shown {REPRISE_GAP_S:.0f}+ s earlier",
+                            provenance="real", credit=a.credit, media={"type": "photo", "asset": a.id},
+                            reprise=f"photo:{a.id}", reprise_words=tuple(norm(h) for h in hit)))
         past = any(_date_key(x.date)[0] < 1990 for x in it.dates) or bool(PAST_WORDS.search(u.text))
         if a.archive and (base >= 0.1 or past or sem >= 0.4):
             out.append(Cand("", "", "image", None, {}, f"photo:{a.id}", [], rel + 0.06,
@@ -1270,6 +1287,22 @@ def _since(u: Unit, d: "DiagramState") -> str:
     return " (the chain continues)" if gap < 1.0 else f" ({gap:.0f}s after the last diagram shot)"
 
 
+_WEAK_LINE: dict[tuple, bool] = {}
+
+
+def card_is_weak(units: list[Unit], u: Unit) -> bool:
+    """Whether the line's own type card would be weak (inserts.weak_card) or missing, with no whole clause to stand
+    in (inserts.clause_card): only such a line takes a spotlight straight after another diagram shot."""
+    key = (id(units), u.idx, u.display or u.text)
+    if key not in _WEAK_LINE:
+        from .inserts import card_phrases, clause_card, weak_card
+        prev = " ".join(v.display or v.text for v in units[max(0, u.idx - 2):u.idx])
+        line = u.display or u.text
+        ps = card_phrases(line, context=prev)
+        _WEAK_LINE[key] = not ps or (weak_card(ps[0], line) and not clause_card(line, prev))
+    return _WEAK_LINE[key]
+
+
 def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState, R: dict) -> list[Cand]:
     dm = inp.diagram
     if dm is None:
@@ -1342,7 +1375,12 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         known = [m for m in it.mentions if dm.elements.get(m[0]) and (el_focus(m[0]) or dm.elements[m[0]].group)
                  and (m[0] in on_screen or dm.elements[m[0]].group or dm.elements[m[0]].foci.get(story))]
         # an actor on screen with no close-up worth taking (a dense drawing): it can still be spotlit
-        spot = [m for m in it.mentions if dm.elements.get(m[0]) and dm.elements[m[0]].spot and not el_focus(m[0])
+        # ... named by its alias, or by a noun the story binds to it ("the oil tanks" -> Bayonne, "a suspended firm"
+        # -> Haupt: intent.story_bindings), so a line naming an actor never falls to a weak type card
+        from .intent import bound_mentions
+        named = sorted(list(it.mentions) + [b for b in bound_mentions(inp, u)
+                                             if not any(m[0] == b[0] for m in it.mentions)], key=lambda m: m[1])
+        spot = [m for m in named if dm.elements.get(m[0]) and dm.elements[m[0]].spot and not el_focus(m[0])
                 and (story in dm.elements[m[0]].shown_in if dm.elements[m[0]].shown_in else m[0] in on_screen)]
         grp = [m for m in it.mentions if dm.elements.get(m[0]) and dm.elements[m[0]].group]
         props["from_state"] = behind
@@ -1373,7 +1411,12 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
                                                                        if d.last_t > 0 else "")
                 rel = 0.5 if u.t0 - d.last_t >= 12 else 0.3
         spot = [m for m in spot if m[0] != d.lit]
-        if not why and spot and comp == "spine_diagram" and u.t0 - d.last_t >= SPOT_GAP_S:
+        # inside SPOT_GAP_S a spotlight reads as the last diagram shot again unless it lights another actor; it is
+        # still offered (low) so a line naming an actor is never left to a weak type card
+        soon = u.t0 - d.last_t < SPOT_GAP_S
+        if soon and not card_is_weak(units, u):
+            spot = []    # a line with a card that says something keeps it: a near-repeat diagram shot is not better
+        if not why and spot and comp == "spine_diagram":
             # the named actor takes the accent and flashes on its word (one or two of them), on the state's resting
             # camera (from a close-up that is a pull-out, so the actor is surely in frame)
             lit = list(dict.fromkeys(m[0] for m in spot))[:2]
@@ -1392,7 +1435,9 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
             syncs += [("reveal", str(k), first[e]) for k, e in enumerate(lit)]
             why = f"names \"{spot[0][2]}\": the {lit[0].replace('_', ' ')} lights up in the machine" + (
                 _since(u, d) if d.last_t > 0 else "")
-            rel = 0.42 if u.t0 - d.last_t >= 12 else 0.26
+            rel = 0.42 if u.t0 - d.last_t >= 12 else 0.26 if not soon else 0.1
+            if soon:
+                why += f"; a new actor lit {u.t0 - d.last_t:.0f}s after the last diagram shot"
         if not why and u.last_in_chapter and d.shown and u.chapter not in d.full_chapters and d.focus not in (None, "all"):
             props.update({"focus": "all", "from_focus": d.focus})
             why = "the chapter's recap: a pull-out to the whole diagram"

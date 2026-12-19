@@ -118,7 +118,7 @@ class Planner:
             if q and q.verbatim and q.evidence not in read:
                 read[q.evidence] = (q.t0, q.highlight)
         self.log: list[str] = []
-        self.real_pool = {c.asset for cs in self.static for c in cs if c.real and c.asset}
+        self.real_pool = {c.asset for cs in self.static for c in cs if c.real and c.asset and not c.reprise}
         # A plate or a texture still is shown once. A left-to-right search spends each on the first line it fits, so they
         # all land in the opening minutes (24 salad-oil photos inside 160 s of a 722 s film, 16 of them on lines they
         # do not show). Match each to its best line first (best fit first; plates 60 s apart, one picture a line) and
@@ -211,6 +211,15 @@ class Planner:
                 bad.append("era_banned")
         if c.asset and c.asset in st.used:
             bad.append("reuse")
+        if getattr(c, "reprise", ""):
+            # a picture's deliberate reprise (moves.REPRISE_GAP_S): only after the picture was shown, at least two
+            # minutes before, on a line naming what that first line named; never relaxed (not in RELAX_ORDER)
+            from .moves import REPRISE_GAP_S
+            first = next((p for p in st.picks if p.cand.asset == c.reprise), None)
+            if first is None or u.start - first.start < REPRISE_GAP_S or (
+                    c.reprise_words and first.unit < len(self.units)
+                    and not any(w in self.units[first.unit].text.lower() for w in c.reprise_words)):
+                bad.append("reprise")
         if c.asset and "@" in c.asset:
             # the same clip at another offset is still the same picture to a viewer: not within a minute, and only
             # so many times per film (a thin footage library is a sourcing request, not a loop)
