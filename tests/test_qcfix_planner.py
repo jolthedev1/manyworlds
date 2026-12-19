@@ -69,3 +69,18 @@ def test_a_place_the_story_is_already_in_gets_no_second_locator(tmp_path):
     first = place_candidates(inp, us, us[10], P)
     assert first and first[0].asset == "map:JFK"          # the locator carries a reuse key
     assert place_candidates(inp, us, us[12], P) == []      # the story never left New York
+
+
+def test_a_source_line_names_the_source_not_its_first_three_words():
+    """salad_back's hero cards read "THE NEW YORKER," and "SETTLEMENTS SET IN" as their source lines."""
+    from studio.planner.inputs import short_label
+    cases = {"The New Yorker, 1964-11-14": "The New Yorker, 1964",
+             "Seligson v. New York Produce Exchange, 378 F. Supp. 1076": "Seligson v. New York Produce Exchange",
+             "In Re Ira Haupt & Company, 304 F. Supp. 917": "In Re Ira Haupt & Company",
+             "SETTLEMENTS SET IN SALAD\u2010OIL SUITS": "Settlements Set In Salad-Oil Suits",
+             "Food\u2010Oil Checking Described as Weak - The New York Times": "The New York Times",
+             "The Vanishing Salad Oil: A $100 Million Mystery": "The Vanishing Salad Oil",
+             "United Airlines Holdings, Form 10-K for FY2019": "Form 10-K"}
+    for credit, want in cases.items():
+        assert short_label(credit) == want, credit
+    assert all(len(short_label(c)) <= 40 and not short_label(c).endswith(",") for c in cases)

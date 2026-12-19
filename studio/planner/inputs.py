@@ -393,7 +393,33 @@ def short_label(credit: str) -> str:
         return f"{m.group(1) + ' ' if m.group(1) and m.group(1) != 'Form' else 'Form '}{m.group(2)}"
     if credit.strip().lower().endswith("filing"):
         return "The filing"
-    return " ".join(credit.split()[:3])
+    return _source_name(credit)
+
+
+LABEL_MAX = 40
+
+
+def _source_name(credit: str) -> str:
+    """A press, court or book credit as a source line can show it. The old fallback, the credit's first three words,
+    put "The New Yorker," "Seligson v. New", "In Re Ira" and "SETTLEMENTS SET IN" on salad_back's cards."""
+    c = re.sub(r"\s+", " ", credit.replace("\u2010", "-")).strip()
+    # 'Headline - The New York Times': the publication
+    m = re.match(r"^.+?\s[-\u2013\u2014]\s(.+)$", c)
+    if m and len(m.group(1)) <= LABEL_MAX:
+        c = m.group(1)
+    # 'The New Yorker, 1964-11-14' -> 'The New Yorker, 1964'
+    c = re.sub(r",\s*(\d{4})-\d{2}-\d{2}\b", r", \1", c)
+    # a case: its name before the reporter cite ('Seligson v. New York Produce Exchange, 378 F. Supp. 1076')
+    if re.search(r"\bv\.\s|^In [Rr]e\b", c):
+        c = c.split(",")[0]
+    if len(c) > LABEL_MAX and ":" in c:
+        c = c.split(":")[0]                      # a book's title before its subtitle
+    if len(c) > LABEL_MAX:
+        c = c[:LABEL_MAX].rsplit(" ", 1)[0]
+    c = c.strip(" ,;:-")
+    if c.isupper() and len(c) > 6:               # a headline in capitals reads as a shout on a source line
+        c = c.title()
+    return c
 
 
 def screen_credit(credit: str) -> str:
