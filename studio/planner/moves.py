@@ -88,6 +88,9 @@ class Cand:
     # >= REPRISE_GAP_S after that first use, on a line naming what the first line named (reprise_words), once
     reprise: str = ""
     reprise_words: tuple = ()
+    # a diagram shot offered only so a line does not fall to a type card (a relight, or a spotlight straight after
+    # another diagram shot on a line whose card says something): the search never lets it take a real picture's place
+    stand_in: bool = False
 
     @property
     def label(self) -> str:
@@ -1419,6 +1422,37 @@ class DiagramState:
     exits: bool = False
     full_chapters: tuple[int, ...] = ()
     lit: str | None = None          # the actor the last diagram shot spotlit
+    run: int = 0                    # diagram shots back to back up to the last one
+
+
+RELIGHT_WINDOW_S = 75.0   # a relight of a state's actor is offered this long after the last diagram shot
+RELIGHT_REL = 0.12        # under every move that shows the line's own thing; over any type card
+
+
+RELIGHT_ACTORS = 6        # actors offered per line (each once per state: its asset key)
+RELIGHT_RUN = 2           # a relight never makes a run of diagram shots longer than this (a spotlight: this + 1)
+
+
+def stands_in(c: Cand) -> bool:
+    """Whether `c` only stands in for a type card (Cand.stand_in)."""
+    return c.stand_in
+
+
+def _relight_actors(dm, story: str, d) -> list[str]:
+    """The actors to light again in a state, in order: its accent, the actors it brought in, then the others drawn
+    in it; never the actor the last diagram shot lit (that would be the same shot twice) or a held-back part."""
+    st = next((x for x in dm.states if x.id == story), None)
+    if st is None:
+        return []
+    out = []
+    for eid in [st.accent] + list(st.adds) + list(dm.elements):
+        el = dm.elements.get(eid or "")
+        if el is None or not el.spot or eid == d.lit or (eid or "") in d.hidden or eid in out:
+            continue
+        if el.shown_in and story not in el.shown_in:
+            continue
+        out.append(eid)
+    return out
 
 
 SPOT_GAP_S = 6.0   # a spotlight never follows a diagram shot this closely (it would read as the same shot, twice)
@@ -1485,6 +1519,7 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
     props = dict(base)
     why = ""
     rel = 0.0
+    stand_in = False
     if mech is not None and mech.source != "reveal" and (d.shown is None or order.index(mech.state) > order.index(d.shown)):
         # diagram_change: the state lands on its word
         st = dm.states[order.index(mech.state)]
@@ -1575,8 +1610,10 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         # inside SPOT_GAP_S a spotlight reads as the last diagram shot again unless it lights another actor; it is
         # still offered (low) so a line naming an actor is never left to a weak type card
         soon = u.t0 - d.last_t < SPOT_GAP_S
-        if soon and not card_is_weak(units, u):
-            spot = []    # a line with a card that says something keeps it: a near-repeat diagram shot is not better
+        if soon and d.run > RELIGHT_RUN and not card_is_weak(units, u):
+            spot = []    # a line naming an on-screen actor prefers it over a type card even this soon (at 0.1, never
+            #              the actor the last shot lit), but not as the fourth diagram shot in a row unless its own
+            #              card would be weak
         if not why and spot and comp == "spine_diagram":
             # the named actor takes the accent and flashes on its word (one or two of them), on the state's resting
             # camera (from a close-up that is a pull-out, so the actor is surely in frame)
@@ -1597,6 +1634,7 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
             why = f"names \"{spot[0][2]}\": the {lit[0].replace('_', ' ')} lights up in the machine" + (
                 _since(u, d) if d.last_t > 0 else "")
             rel = 0.42 if u.t0 - d.last_t >= 12 else 0.26 if not soon else 0.1
+            stand_in = soon and not card_is_weak(units, u)
             if soon:
                 why += f"; a new actor lit {u.t0 - d.last_t:.0f}s after the last diagram shot"
         if not why and u.last_in_chapter and d.shown and u.chapter not in d.full_chapters and d.focus not in (None, "all"):
@@ -1612,6 +1650,32 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
             why = ("back to the whole machine" if to == "all" else f"a punch-in to the {to}") + \
                 _since(u, d)
             rel = 0.22
+    if not why and comp == "spine_diagram" and d.shown is not None and d.shown == story and mech is None and \
+            u.t0 - d.last_t <= RELIGHT_WINDOW_S and not (u.t0 - d.last_t < 1.0 and d.run >= RELIGHT_RUN):
+        # a line inside the diagram's stretch that names nothing on it: one of the state's actors lit again on the
+        # resting camera (what the stretch is about, the drawing as the story has built it), not a type card of the
+        # line's words (ep02: 45 cards, 28 of them on lines with no picture-free move at all). Each actor once per
+        # state (its asset key), never the one the last diagram shot lit
+        from .intent import bound_mentions
+        drawn = {m[0] for m in list(it.mentions) + list(bound_mentions(inp, u)) if dm.elements.get(m[0]) and
+                 (story in dm.elements[m[0]].shown_in if dm.elements[m[0]].shown_in else True)}
+        if drawn:
+            return []   # a line naming an actor on this drawing is that actor's (spotlight) or its own card's, never
+            #             another actor's relight
+        out = []
+        for k, a in enumerate(_relight_actors(dm, story, d)[:RELIGHT_ACTORS]):
+            pr = {"state": story, "from_state": story, "from_focus": d.focus or rest, "focus": rest,
+                  "accent": a, "light": [a]}
+            if d.hidden:
+                pr["hide"] = list(d.hidden)
+            if dm.spec is not None:
+                pr["spec"] = dm.spec
+            c = Cand("", "", "graphic", comp, pr, f"relight:{story}:{a}", [], RELIGHT_REL - 0.02 * k,
+                     f"the stretch's actor ({a.replace('_', ' ')}) lit again on the whole drawing" + _since(u, d),
+                     diagram={"state": story, "focus": rest, "hidden": tuple(pr.get("hide") or ()), "revealed": ()},
+                     camera="focus", designed=bool(pr["from_focus"] != pr["focus"]), stand_in=True)
+            out.append(finish(c, u, R))
+        return [c for c in out if c is not None]
     if not why:
         return []
     if props.get("from_state") == behind != story and props.get("state") == story:
@@ -1642,7 +1706,7 @@ def diagram_candidates(inp: Inputs, units: list[Unit], u: Unit, d: DiagramState,
         from studio.planner.framing import pipe_cam
         if pipe_cam(props) == pipe_cam(props, focus_key="from_focus"):
             return []
-    c = Cand("", "", "graphic", comp, props, None, syncs, rel, why,
+    c = Cand("", "", "graphic", comp, props, None, syncs, rel, why, stand_in=stand_in,
              diagram={"state": props.get("state"), "focus": props.get("focus") or props.get("from_focus") or rest,
                       "hidden": tuple(props.get("hide") or ()), "revealed": tuple(props.get("reveal") or ())},
              camera="focus", designed=bool(props.get("from_focus") and props.get("focus") and

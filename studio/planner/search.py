@@ -25,7 +25,7 @@ from dataclasses import dataclass, field, replace
 
 from ..editorial.variety import TEXT_KEYS, _windows
 from .model import Inputs, Unit
-from .moves import STAGE_WORLDABLE, Cand, DiagramState, Matcher, diagram_candidates, holds_ok, unit_candidates
+from .moves import STAGE_WORLDABLE, Cand, DiagramState, Matcher, diagram_candidates, holds_ok, stands_in, unit_candidates
 from .repair import FILM_WIDE_PICTURE_CHECKS
 
 BEAM = 16
@@ -506,6 +506,7 @@ class Planner:
                                          if x not in (c.diagram.get("revealed") or ())))
             d = replace(d, shown=c.diagram["state"], focus=c.diagram["focus"], last_t=u.end, hidden=hidden,
                         lit=(c.props.get("light") or [None])[0],
+                        run=d.run + 1 if u.start - d.last_t < 1.0 else 1,
                         last_change_t=u.start if c.move == "diagram_change" else d.last_change_t,
                         full_chapters=d.full_chapters + ((u.chapter,) if c.diagram["focus"] == "all" else ()))
         mech = u.intent.mechanism
@@ -521,10 +522,21 @@ class Planner:
                      d=d, texts=texts, w60=i60, w120=i120, relaxed=st.relaxed,
                      clips=st.clips + (((c.asset.split("@")[0], u.start),) if c.asset and "@" in c.asset else ()))
 
+    def _cands(self, st: State, u: Unit) -> list[Cand]:
+        """The unit's static candidates plus the diagram's, which depend on the chain so far. A stand-in diagram shot
+        (a relight, or a spotlight straight after another diagram shot: moves.stands_in) takes only a type card's
+        place: never on a line with a real picture of its own, used elsewhere or not (the pictures stay where the
+        plan puts them), and each actor's relight once per state (never relaxed back)."""
+        dc = diagram_candidates(self.inp, self.units, u, st.d, self.R)
+        if any(c.real for c in self.static[u.idx]):
+            dc = [c for c in dc if not stands_in(c)]
+        dc = [c for c in dc if not stands_in(c) or c.asset not in st.used]
+        return self.static[u.idx] + dc
+
     def evaluate(self, st: State, u: Unit) -> list[tuple[Cand, float, str, str]]:
         """Every candidate of `u` after state `st`: (candidate, score, join, why not or '')."""
         out = []
-        for c in self.static[u.idx] + diagram_candidates(self.inp, self.units, u, st.d, self.R):
+        for c in self._cands(st, u):
             bad = self._hard(st, c, u) + self._gap_ok(st, c, u)
             s, join, _ = self._score(st, c, u)
             if not bad and self._advance(st, c, u, s, join) is None:
@@ -554,7 +566,7 @@ class Planner:
             nxt: list[State] = []
             blocked: dict[str, int] = {}
             for st in beam:
-                cands = self.static[u.idx] + diagram_candidates(self.inp, self.units, u, st.d, self.R)
+                cands = self._cands(st, u)
                 for c in cands:
                     bad = self._hard(st, c, u) + self._gap_ok(st, c, u)
                     s, join, notes = self._score(st, c, u)
@@ -631,7 +643,7 @@ class Planner:
             allowed = set(self.RELAX_ORDER[:k])
             out: list[State] = []
             for st in beam:
-                for c in self.static[u.idx] + diagram_candidates(self.inp, self.units, u, st.d, self.R):
+                for c in self._cands(st, u):
                     bad = self._hard(st, c, u) + self._gap_ok(st, c, u)
                     if not set(bad) <= allowed:
                         continue
@@ -657,7 +669,7 @@ class Planner:
         from .moves import finish
         out: list[State] = []
         for st in beam:
-            cands = self.static[u.idx] + diagram_candidates(self.inp, self.units, u, st.d, self.R)
+            cands = self._cands(st, u)
             best = None
             for c in cands:
                 s, join, _ = self._score(st, c, u)
