@@ -111,31 +111,59 @@ def test_a_third_type_card_in_a_minute_scores_under_anything_else(ep):
     assert "type_run" in n2 and "type_run" not in n1
 
 
+def spot_pairs(dm):
+    """Every pair of single-actor spotlights back to back in one state of a spine model's compiled spec (the cut-ins
+    spine-comp compiles, spot_/spotn_<id>_<state>), as the planner's props: (state, A, B)."""
+    import re
+
+    from studio.planner.moves import _spine_compiled
+    spec, _ = _spine_compiled(dm)
+    singles: dict[str, set] = {}
+    for k in spec.foci or {}:
+        m = re.match(r"spotn?_([^+|]+)_(s\d+)(?:\||$)", k)
+        if m:
+            singles.setdefault(m.group(2), set()).add(m.group(1))
+    lit = lambda st, who: {"state": st, "from_state": st, "from_focus": "all", "focus": "all",  # noqa: E731
+                           "accent": who, "light": [who]}
+    for st in (x.name for x in spec.states):
+        ids = sorted(singles.get(st.lower(), ()))
+        for x in ids:
+            yield st, {"state": st, "from_state": st, "from_focus": "all", "focus": "all"}, lit(st, x)
+            for y in ids:
+                if x != y:
+                    yield st, lit(st, x), lit(st, y)
+
+
 def test_the_jump_check_reads_the_cameras_the_renderer_gets():
     """Two spotlights on one spine state back to back: their cut-ins can be near neighbours (cut_qc join_jump). The
     planner's props say focus "all", which validate_props hands the renderer as the state's fit camera, so the check
-    reads them the same way (else every shot was [960, 540, 1] and none jumped). Since spine-comp's SPOT_OUT_MAX (an
-    actor that reads in the wide holds it) ep02 S3's Rothstein and Vroom both hold the wide: no jump (u033 > u034).
-    S4's prime > interest still pushes twice to neighbouring cut-ins: a jump, until B continues A's camera
-    (spine_follow: diagram_layout.spot_follow), which the planner sets on every such pair."""
+    reads them the same way (else every shot was [960, 540, 1] and none jumped). No camera pair is pinned (spine-comp
+    tunes the cut-ins: S3 Rothstein > Vroom stopped jumping at d3f9650, S4 prime > interest at 926cbc6): over every
+    adjacent pair the compiled spec offers, the planner's spine_cams_jump agrees with cams_jump(shot_cams ...), some
+    pair jumps, and every jumping pair spine_follow chains (diagram_layout.spot_follow) no longer does."""
     import json
     from pathlib import Path
 
     from studio.planner.inputs import spine_model
-    from studio.planner.moves import spine_cams_jump, spine_follow
+    from studio.planner.moves import _spine_compiled, spine_cams_jump, spine_follow
+    from studio.schemas.diagram_layout import cams_jump, shot_cams
     dm = spine_model(json.loads(Path("examples/ep02_aairpass/forever_scale.diagram.json").read_text()))
     assert dm.component == "spine_diagram"     # its spec carries the spotlight cut-ins (actor_closeups)
-    lit = lambda st, who: {"state": st, "from_state": st, "from_focus": "all", "focus": "all",  # noqa: E731
-                           "accent": who, "light": [who]}
-    assert spine_cams_jump(dm, lit("S3", "name_rothstein"), lit("S3", "name_vroom")) is False
-    a, b = lit("S4", "prime"), lit("S4", "interest")
-    assert spine_cams_jump(dm, a, b) is True
-    fb = spine_follow(dm, a, b)
-    assert fb["from_focus"].startswith("spot") and fb["light"] == ["interest"]     # every light kept
-    assert spine_cams_jump(dm, a, fb) is False
-    assert spine_follow(dm, lit("S3", "name_rothstein"), lit("S3", "name_vroom"))["from_focus"] == "all"  # A held wide
-    wide = {"state": "S3", "from_state": "S2", "from_focus": "all", "focus": "all"}
-    assert spine_cams_jump(dm, wide, lit("S3", "name_rothstein")) is False
+    spec, norm = _spine_compiled(dm)
+    n = jumps = mended = 0
+    for _, a, b in spot_pairs(dm):
+        raw = bool(cams_jump(shot_cams(spec, norm(a))[1], shot_cams(spec, norm(b))[0]))
+        assert spine_cams_jump(dm, a, b) is raw, (a, b)
+        n += 1
+        if raw:
+            jumps += 1
+            fb = spine_follow(dm, a, b)
+            if fb is not b:
+                assert fb["light"] == b["light"] and spine_cams_jump(dm, a, fb) is False, (a, b)     # lights kept
+                mended += 1
+        elif "from_state" in a and not a.get("light"):
+            assert spine_follow(dm, a, b) is b      # from the wide: nothing to continue
+    assert n > 100 and jumps >= 1 and mended >= 1, (n, jumps, mended)
 
 
 def _said(text, display=None):
