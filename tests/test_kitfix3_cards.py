@@ -549,3 +549,12 @@ def test_ghost_word_is_whole_inside_the_frame(tmp_path):
     assert G["room"] <= 1920 - 2 * 96 - 2 * 40 and all(s <= G["max"] for s in sizes)
     assert sizes[0] * 13 * 0.9 <= G["room"]
     assert 'data-qc="dressing"' in _src("stage/Stage.tsx")
+
+
+@needs_node
+def test_desk_print_focus_uses_the_schemas_0_to_100_scale(tmp_path):
+    """A print with focus 50/45 rendered blank: the desk print read focus as 0-1 (x100 = 5000%)."""
+    r = _run(tmp_path, "worlds/compositions.tsx", "[[50, 50], [45, 45], [0, 50], [100, 50], [150, 50], [-5, 50], [undefined, 50], [null, 45], ['', 45]].map(([v, f]) => M.printFocus(v, f))")
+    assert r == [50, 45, 0, 100, 100, 0, 50, 45, 45]
+    c = _src("worlds/compositions.tsx")
+    assert "printFocus(props.focus_x, 50)}% ${printFocus(props.focus_y, 45)}%" in c and "num(props.focus_x, 0.5) * 100" not in c

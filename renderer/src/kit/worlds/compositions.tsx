@@ -172,6 +172,13 @@ export const DeskPage: React.FC<CP> = ({props, duration, spec}) => {
 
 /** A photograph as a print lying on the desk: big, at an angle, a second print under it, a clip, the place and year
  * written on the border and the credit on tape. Takes photo_prop props. */
+/** A print's focus, on the schema's 0-100 scale (as PhotoProp reads it), clamped. Was read as 0-1 and multiplied by
+ *  100: focus 50/45 put the picture at 5000%/4500%, off its print, and the print rendered blank. Exported for the test. */
+export const printFocus = (v: unknown, fallback: number): number => {
+  const n = Number(v);
+  return Number.isFinite(n) && v !== null && v !== undefined && v !== '' ? Math.max(0, Math.min(100, n)) : fallback;
+};
+
 /** The words written on a print's border: 'title, year', the year alone when there is no title (was ', 1957'),
  *  the title alone when there is no year. Exported for the test. */
 export const printCaption = (title: unknown, pill: unknown): string => [str(title).trim(), str(pill).trim()].filter(Boolean).join(', ');
@@ -202,7 +209,7 @@ export const DeskPrint: React.FC<CP> = ({props, duration, spec}) => {
         paddingBottom: border * 2.6 * u, boxSizing: 'border-box', transform: `rotate(${rot}deg)`,
         boxShadow: `0 ${2 * u}px ${3 * u}px rgba(40,25,10,0.4), ${14 * u}px ${32 * u}px ${60 * u}px rgba(40,25,10,0.45)`}}>
         {src ? <Img src={resolveSrc(src)} style={{display: 'block', width: '100%', height: '100%', objectFit: 'cover',
-          objectPosition: `${num(props.focus_x, 0.5) * 100}% ${num(props.focus_y, 0.5) * 100}%`,
+          objectPosition: `${printFocus(props.focus_x, 50)}% ${printFocus(props.focus_y, 45)}%`,
           filter: bw ? 'grayscale(1) contrast(1.08) sepia(0.12)' : 'saturate(0.85) contrast(1.04) sepia(0.08)'}} /> : null}
         <Img src={paperTexture((s + 3) % 4)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.18}} />
         {/* written on the border: the place, the year */}
