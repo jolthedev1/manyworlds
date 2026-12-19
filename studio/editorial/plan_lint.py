@@ -49,7 +49,16 @@ NOT_DRAWN = {("macro_insert", "kicker")}
 
 
 def _norm_label(x) -> str:
-    return "".join(str(x).split()).upper()
+    """Chrome.tsx's norm: upper case, letters and digits only ("Q-5" and "q 5" both say "Q5")."""
+    return re.sub(r"[^A-Z0-9]+", "", str(x if x is not None else "").upper())
+
+
+def _chapter_at(chapters: list[dict], frame: int) -> dict | None:
+    cur = None
+    for c in chapters:
+        if frame >= c.get("start_frame", 0):
+            cur = c
+    return cur
 
 
 def _tag_shown(plan: dict, beats: list[dict], i: int) -> bool:
@@ -72,36 +81,214 @@ def comp_of(b: dict) -> str:
     return (b.get("graphic") or {}).get("component") or ""
 
 
-def chapter_tag_twice(plan: dict) -> list[Finding]:
+def chapter_tag_twice(plan: dict, tag_stands_down: bool = True) -> list[Finding]:
     """A card that writes its chapter's label ("Q5") while the stage's chapter tag ("05 Q5") is up shows the chapter
     twice; under a Header the kicker sits right below the tag (salad_back u015/u057/u075/u132 route maps, u106
     comparison: "Q2" stacked on "02 Q2"), on a hero card it is a second pill. One finding per component, the beats
-    listed (data['beats']): the fix is the card's label, so it is reported, not re-planned."""
+    listed (data['beats']): the fix is the card's label, so it is reported, not re-planned.
+
+    tag_stands_down mirrors the current renderer (Chrome.tsx cardNamesChapter): a card whose kicker, pill or chapter
+    prop names the chapter in effect keeps its label and the tag stands down, so "twice" can no longer happen. What is
+    left is (a) a card label naming a *different* chapter under the current one's tag ("02 Q2" over "Q1": stale label),
+    and (b) a label the component never draws (macro_insert's kicker) that still stands the tag down, leaving the card
+    with no chapter mark at all. tag_stands_down=False scores renders from before that change (the stored salad_back
+    film, tests/fixtures/qc_truth_salad_back.json)."""
     st = plan.get("stage") or {}
     fps = plan.get("fps", 30)
     chapters = sorted(st.get("chapters") or [], key=lambda c: c.get("start_frame", 0))
-    labels = {_norm_label(c.get("label")) for c in chapters if c.get("label")}
+    labels = {_norm_label(c.get("label")) for c in chapters if c.get("label")} - {""}
     beats = plan.get("beats") or []
-    by: dict[str, list[tuple[dict, str, str]]] = {}
+    keys = LABEL_PROPS + (("chapter",) if tag_stands_down else ())
+    by: dict[tuple[str, str], list[tuple[dict, str, str]]] = {}
     for i, b in enumerate(beats):
         comp = comp_of(b)
         props = (b.get("graphic") or {}).get("props") or {}
-        hit = next((k for k in LABEL_PROPS if (comp, k) not in NOT_DRAWN and isinstance(props.get(k), str)
-                    and _norm_label(props[k]) in labels), None)
-        if hit is None or not _tag_shown(plan, beats, i):
+        named = [k for k in keys if isinstance(props.get(k), str) and _norm_label(props[k]) in labels]
+        if not named or not _tag_shown(plan, beats, i):
             continue
-        by.setdefault(comp, []).append((b, hit, props[hit]))
+        if not tag_stands_down:
+            hit = next((k for k in named if (comp, k) not in NOT_DRAWN), None)
+            if hit is not None:
+                by.setdefault(("twice", comp), []).append((b, hit, props[hit]))
+            continue
+        cur = _norm_label((_chapter_at(chapters, b.get("start_frame", 0)) or {}).get("label"))
+        same = [k for k in named if _norm_label(props[k]) == cur]
+        if same:
+            if all((comp, k) in NOT_DRAWN for k in same):
+                by.setdefault(("lost", comp), []).append((b, same[0], props[same[0]]))
+            continue
+        hit = next((k for k in named if (comp, k) not in NOT_DRAWN), None)
+        if hit is not None:
+            by.setdefault(("stale", comp), []).append((b, hit, props[hit]))
     out = []
-    for comp, hits in by.items():
+    for (kind, comp), hits in by.items():
         b0, key, val = hits[0]
         header = comp in HEADER_KICKER
-        where = "its kicker sits under the stage's chapter tag" if header else f"its {key} repeats the stage's chapter tag"
-        out.append(Finding("chapter_tag_twice", round(b0["start_frame"] / fps, 2),
-                           f"{len(hits)} {comp} card(s) show the chapter label twice: {where} ('{val}'; "
-                           f"{', '.join(h[0]['id'] for h in hits[:6])}{'...' if len(hits) > 6 else ''})",
-                           f"drop the {key} or give it the card's own words; the chapter tag already names the chapter",
-                           "major" if header else "minor", b0["id"],
-                           {"beats": [h[0]["id"] for h in hits], "component": comp, "prop": key}))
+        ids = f"{', '.join(h[0]['id'] for h in hits[:6])}{'...' if len(hits) > 6 else ''}"
+        if kind == "twice":
+            where = ("its kicker sits under the stage's chapter tag" if header
+                     else f"its {key} repeats the stage's chapter tag")
+            detail = f"{len(hits)} {comp} card(s) show the chapter label twice: {where} ('{val}'; {ids})"
+            fix = f"drop the {key} or give it the card's own words; the chapter tag already names the chapter"
+            sev = "major" if header else "minor"
+        elif kind == "stale":
+            detail = (f"{len(hits)} {comp} card(s) carry another chapter's label as their {key} under this chapter's "
+                      f"tag ('{val}'; {ids})")
+            fix = f"set the {key} to this chapter's label or to the card's own words"
+            sev = "major" if header else "minor"
+        else:
+            detail = (f"{len(hits)} {comp} card(s) name the chapter in a {key} the card never draws, so the stage tag "
+                      f"stands down and the card shows no chapter mark ('{val}'; {ids})")
+            fix = f"drop the {key} (it is not drawn) so the stage tag stays up"
+            sev = "minor"
+        out.append(Finding("chapter_tag_twice", round(b0["start_frame"] / fps, 2), detail, fix, sev, b0["id"],
+                           {"beats": [h[0]["id"] for h in hits], "component": comp, "prop": key, "kind": kind}))
+    return out
+
+
+# ------------------------------------------------------------------------------------ words set on a card, read as text
+
+# Read off the current-code replan of salad_back (tests/fixtures/qc_truth_salad_back.json "current"): type cards cut
+# from the narration mid-clause ("SUBSIDIARIES HAD ISSUED SOME", "SAID FORGED RECEIPTS SHOWED"), cut through a noun
+# phrase ("[that] SIZE LANDS ON SOMEBODY", "[the] CAPITAL RULE AND WALK OFF") or a phrasal verb ("[turned] OUT TO BE
+# CONNECTION ENOUGH"); hero figures whose sub is a lone hedge ("about" under $8M) or half a clause ("of those receipts
+# had"); doc quotes that carry their own quote marks under DocQuote's drawn one ('““Both Ira Haupt'), cut mid-sentence
+# with no ellipsis, or sourced to an encyclopedia summary. No pixel or geometry check can read any of these.
+_END_PUNCT = re.compile(r"[.,;:?!\u2014\u2013\"\u201d)\]]$")
+DETERMINERS = {"THE", "A", "AN", "THAT", "THIS", "THESE", "THOSE", "ITS", "HIS", "HER", "THEIR", "OUR", "MY", "YOUR",
+               "EVERY", "EACH", "NO", "ANY"}
+PARTICLES = {"OUT", "UP", "OFF", "DOWN", "AWAY", "BACK"}
+HEDGES = {"ABOUT", "NEARLY", "ALMOST", "AROUND", "ROUGHLY", "SOME", "OVER", "UNDER", "JUST", "APPROXIMATELY",
+          "MORETHAN", "LESSTHAN", "ONLY", "UPTO"}
+# a sub that stops mid-clause reads as half a phrase when its last word or the narration's next is a function word
+# ("of those receipts had [been]", "of capital is short [on]"); a noun phrase whose clause goes on with a verb
+# ("Haupt's capital deficiency [came]") still reads as a label
+FUNCTION_WORDS = DETERMINERS | {"OF", "TO", "IN", "ON", "AT", "BY", "FOR", "FROM", "WITH", "ONE", "SOME", "HAD", "HAS",
+                                "HAVE", "IS", "ARE", "WAS", "WERE", "BE", "BEEN", "AND", "OR", "BUT", "THAN", "AS"}
+OPEN_QUOTES = "\u201c\"\u00ab"
+CLOSE_QUOTES = "\u201d\"\u00bb"
+ENCYCLOPEDIA = re.compile(r"\bwiki(pedia)?\b|\bencyclop", re.I)
+
+
+def _tok(w: str) -> str:
+    return re.sub(r"[^A-Z0-9$%]", "", w.upper())
+
+
+def _said_at(words: list, phrase: str, near_s: float) -> tuple[int, int] | None:
+    """The word span [i, j] of the narration that says `phrase`, the one nearest `near_s`; None if never said."""
+    t = [x for x in map(_tok, phrase.split()) if x]
+    if not t or not words:
+        return None
+    toks = [_tok(w[0]) for w in words]
+    hits = [i for i in range(len(toks) - len(t) + 1) if toks[i:i + len(t)] == t]
+    if not hits:
+        return None
+    i = min(hits, key=lambda k: abs(words[k][1] - near_s))
+    return i, i + len(t) - 1
+
+
+def _cut_faults(words: list, span: tuple[int, int]) -> list[str]:
+    i, j = span
+    prev = words[i - 1][0] if i else "."
+    first, last = _tok(words[i][0]), words[j][0]
+    out = []
+    if j + 1 < len(words) and not _END_PUNCT.search(last):
+        out.append(f"stops mid-clause (the narration goes on '{last} {words[j + 1][0]}')")
+    if i and not _END_PUNCT.search(prev):
+        if _tok(prev) in DETERMINERS:
+            out.append(f"cuts its noun phrase off its '{prev}'")
+        elif first in PARTICLES:
+            out.append(f"opens on '{words[i][0]}', the particle of '{prev} {words[i][0]}'")
+    return out
+
+
+def card_words(plan: dict, words: list | None = None) -> list[Finding]:
+    """The words a card sets, read as text: type-card and hero-sub fragments (against the narration's punctuation,
+    so they need the word timings), doc-quote marks, unmarked cuts and sources. One finding per beat and fault."""
+    fps = plan.get("fps", 30)
+    words = words or []
+    out = []
+
+    def add(check, b, detail, fix, sev):
+        out.append(Finding(check, round(b.get("start_frame", 0) / fps, 2), detail, fix, sev, b["id"]))
+
+    for b in plan.get("beats") or []:
+        comp, props = comp_of(b), (b.get("graphic") or {}).get("props") or {}
+        t0 = b.get("start_frame", 0) / fps
+        if comp == "hero_number" and "value" not in props and isinstance(props.get("text"), str):
+            span = _said_at(words, props["text"], t0)
+            faults = _cut_faults(words, span) if span else []
+            if faults:
+                add("card_fragment", b, f"type card '{props['text']}' {'; '.join(faults)}",
+                    "set a whole clause the narration says (end on its punctuation), or a noun phrase with its head",
+                    "major")
+        if comp == "hero_number" and "value" in props and isinstance(props.get("sub"), str) and props["sub"].strip():
+            sub = props["sub"].strip()
+            if _tok("".join(sub.split())) in HEDGES or _tok(sub) in HEDGES:
+                add("card_fragment", b, f"hero figure's sub is the lone hedge '{sub}': it reads as a label",
+                    "put the hedge on the figure ('~', 'about' before it) and give the sub what the figure counts",
+                    "major")
+            else:
+                span = _said_at(words, sub, t0)
+                faults = [f for f in (_cut_faults(words, span) if span else []) if f.startswith("stops")]
+                if faults and (_tok(words[span[1]][0]) in FUNCTION_WORDS or _tok(words[span[1] + 1][0]) in FUNCTION_WORDS):
+                    add("card_fragment", b, f"hero figure's sub '{sub}' {faults[0]}",
+                        "end the sub on a whole phrase", "minor")
+        if comp == "doc_quote" and isinstance(props.get("text"), str) and props["text"].strip():
+            txt = props["text"].strip()
+            if txt[0] in OPEN_QUOTES or txt[-1] in CLOSE_QUOTES:
+                opens, closes = sum(txt.count(c) for c in "\u201c\u00ab"), sum(txt.count(c) for c in "\u201d\u00bb")
+                if txt[0] in OPEN_QUOTES:
+                    add("quote_marks", b, f"doc quote text opens on its own quote mark under the card's drawn one "
+                        f"('\u201c{txt[:24]}')", "strip the outer quote marks from the text", "major")
+                elif opens < closes:
+                    add("quote_marks", b, f"doc quote text closes a quote it never opened ('...{txt[-24:]}')",
+                        "strip the stray closing mark", "minor")
+            bare = txt.strip(OPEN_QUOTES + CLOSE_QUOTES + " ")
+            if bare and (bare[0].islower() or (bare[-1].isalnum() and not bare.endswith("\u2026"))):
+                add("quote_cut", b, f"doc quote is cut mid-sentence with no ellipsis ('{bare[:18]}...{bare[-18:]}')",
+                    "cut on the sentence, or mark the cut with an ellipsis", "minor")
+            src = f"{props.get('source', '')} {props.get('doc_label', '')}"
+            if ENCYCLOPEDIA.search(src):
+                add("quote_source", b, f"an encyclopedia summary is set as a quoted document ('{props.get('source')}')",
+                    "quote the primary document the summary cites, or say it in the narration", "major")
+    return out
+
+
+# ------------------------------------------------------------------------------------- the same card set again
+
+# the props that only dress a card (its chapter kicker, its caption-like line): two cards that differ only there are
+# the same picture. salad_back current code: the '8,043' ledger insert three times (u011, u041, u085), the same FRI
+# weekday strip three times (u046, u069, u148), the same five-file case file four times (u018, u035, u070, u146).
+DRESS_PROPS = {"kicker", "pill", "eyebrow", "chapter", "label", "line", "lines", "tag", "sub", "source", "tone",
+               "count", "active", "index", "highlight"}
+REPEAT_COMPONENTS = {"macro_insert", "calendar", "case_file", "scale_chart", "timeline", "comparison", "route_map"}
+REPEAT_MIN = 3
+
+
+def repeated_cards(plan: dict, min_n: int = REPEAT_MIN) -> list[Finding]:
+    """A card the film sets min_n+ times with the same substance (props other than DRESS_PROPS): minor, one finding
+    per card, its beats in data['beats']. A diagram's states are not repeats (spine_diagram is not judged)."""
+    fps = plan.get("fps", 30)
+    by: dict[str, list[dict]] = {}
+    for b in plan.get("beats") or []:
+        comp = comp_of(b)
+        if comp not in REPEAT_COMPONENTS:
+            continue
+        props = (b.get("graphic") or {}).get("props") or {}
+        key = comp + json.dumps({k: v for k, v in props.items() if k not in DRESS_PROPS}, sort_keys=True, default=str)
+        by.setdefault(key, []).append(b)
+    out = []
+    for key, bs in by.items():
+        if len(bs) < min_n:
+            continue
+        comp = comp_of(bs[0])
+        out.append(Finding("repeated_card", round(bs[0]["start_frame"] / fps, 2),
+                           f"the same {comp} is set {len(bs)} times ({', '.join(b['id'] for b in bs[:6])}"
+                           f"{'...' if len(bs) > 6 else ''}): only its dressing changes",
+                           "keep the first; give the later beats what has changed since (a new figure, the next "
+                           "file, the day's outcome) or another kind of shot", "minor", bs[0]["id"],
+                           {"beats": [b["id"] for b in bs], "component": comp}))
     return out
 
 
@@ -229,7 +416,7 @@ def main(argv=None) -> int:
     pub = a.public or (a.plan.parent / "public")
     side = load_sidecars(plan["beats"], pub if pub.is_dir() else None)
     found, stats = lint(plan, load_words(a.words), side, R)
-    found += chapter_tag_twice(plan)
+    found += chapter_tag_twice(plan) + card_words(plan, load_words(a.words)) + repeated_cards(plan)
     print(render_text(fold_root_causes(found), stats))
     if a.json:
         a.json.write_text(json.dumps({"stats": stats, "findings": [f.as_dict() for f in found]}, indent=1, default=str))

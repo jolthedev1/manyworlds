@@ -174,3 +174,73 @@ def layout_findings(plan: dict, sidecar: dict, words=None, tokens: dict | None =
                            f"(first at {mmss(bad[0] / fps)})", "check renderer/layout.mjs on those frames", "minor",
                            data={"frames": bad[:20]}))
     return sorted(out, key=lambda x: x.at)
+
+
+# ------------------------------------------------------------------------- the caption painted over graphic glyphs
+
+COVER_BIG_PX = 60     # geometry_qc.CAPTION_BIG_PX: text this large is geometry_qc's text_caption, not judged here
+COVER_MAJOR_GLYPHS = 4
+
+
+def caption_cover_findings(plan: dict, geo: dict) -> list[Finding]:
+    """`caption_covers`: the burned-in caption's pill painted over graphic glyphs, read from the geometry sidecar's
+    per-glyph hits (renderer/layout.mjs --geometry), for the text geometry_qc's text_caption leaves out (under 60px:
+    a quote's last line, a citation slip, a hero figure's sub, a diagram label). caption_collision above judges text
+    BOXES, so a quote block whose box meets the pill reads as covered though the caption sits beside its short last
+    line; this counts glyphs. On the current-code replan of salad_back it finds the caption on the quote's last line
+    (u006 'Nov. 20', u019), on a certificate's sub or source (u024, u145) and on a diagram label (u137 CUSTOMERS).
+    Major when a content-size text (>= 24px) or 4+ glyphs are under it; a few glyphs of a small source line is minor.
+    One finding per beat, its worst frame."""
+    fps = plan["fps"]
+    k = 1080 / float(geo.get("height") or plan.get("height") or 1080)
+    frames = {int(f): v for f, v in (geo.get("frames") or {}).items()}
+    out = []
+    for b in plan["beats"]:
+        s, e = b["start_frame"], b["start_frame"] + b["duration_frames"]
+        worst = None
+        for f in sorted(x for x in frames if s <= x < e):
+            g = frames[f]
+            texts, occ = g.get("texts") or [], g.get("occluders") or []
+            under: dict[int, str] = {}
+            for h in g.get("hits") or []:
+                if h["by"] < len(occ) and occ[h["by"]].get("role") == "caption":
+                    under[h["text"]] = under.get(h["text"], "") + (h.get("chars") or "")
+            rows = []
+            for i, chars in under.items():
+                x = texts[i] if i < len(texts) else None
+                if (x is None or x["role"] in ("caption", "chrome", "dressing") or x.get("opacity", 1) < 0.3
+                        or x.get("px", 0) * k >= COVER_BIG_PX):
+                    continue
+                n = len(set(h for h in chars if not h.isspace()))
+                rows.append((x.get("px", 0) * k, n, x["text"], chars))
+            if not rows:
+                continue
+            major = any(px >= FURNITURE_PX or n >= COVER_MAJOR_GLYPHS for px, n, _, _ in rows)
+            score = (major, sum(n for _, n, _, _ in rows))
+            if worst is None or score > worst[0]:
+                worst = (score, f, rows)
+        if worst is None:
+            continue
+        (major, _), f, rows = worst
+        comp = (b.get("graphic") or {}).get("component", b.get("kind"))
+        eg = ", ".join(f'"{t[:28]}" {px:.0f}px under "{c[:10]}"' for px, _, t, c in rows[:3])
+        out.append(Finding("caption_covers", round(f / fps, 2), f"{b['id']} ({comp}): the caption pill is painted over "
+                           f"{eg} (frame +{f - s})", "keep the card's text clear of the caption band (lift the block, "
+                           "shorten the quote) or move the caption to the top band for this beat",
+                           "major" if major else "minor", b["id"],
+                           {"frame": f, "texts": [t[:80] for _, _, t, _ in rows]}))
+    return out
+
+
+def regrade_caption_collision(found: list[Finding], covers: list[Finding]) -> list[Finding]:
+    """With the geometry sidecar in hand, a box-level caption_collision major on a beat where no glyph is under the
+    caption is crowding, not covering: minor (salad_back current code: 'BAYONNE' and 'CAPITAL' diagram labels whose
+    line boxes meet the pill, quote blocks whose box meets it beside the last line)."""
+    covered = {f.beat for f in covers}
+    out = []
+    for f in found:
+        if f.check == "caption_collision" and f.severity == "major" and f.beat not in covered:
+            f = Finding(f.check, f.at, f.detail + " (box only: no glyph under the caption)", f.fix, "minor", f.beat,
+                        f.data)
+        out.append(f)
+    return out

@@ -52,7 +52,7 @@ def offline_verdicts(fx: dict) -> dict[str, set[str]]:
     for f in clear_big_figures(dark, M["layout"]):
         found[f.check].add(f.beat)
     from studio.editorial.plan_lint import chapter_tag_twice
-    for f in chapter_tag_twice(fx["plan"]):
+    for f in chapter_tag_twice(fx["plan"], tag_stands_down=False):   # the stored film predates the tag standing down
         found[f.check].update(f.data["beats"])
     return found
 

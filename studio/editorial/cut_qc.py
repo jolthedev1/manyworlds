@@ -1081,7 +1081,8 @@ def graphic_layout_findings(beat: dict, metrics: dict, t: float) -> list[Finding
         if comp in ("big_number", "hero_number") and hero and hero < floor:
             what = "the words stand" if word else "the number stands"
             out.append(Finding("graphic_fill", t, f"{bid} ({comp}): {what} {hero:.0f}px, under {floor}px",
-                               "set the " + ("words" if word else "number") + " larger; it is the whole card", "major", bid))
+                               "set the " + ("words" if word else "number") + " larger; it is the whole card", "major", bid,
+                               {"hero_px": round(hero, 1), "floor": floor}))
     elif comp not in ("route_map", "map") and comp not in STAGE_OBJECT_SCENES and metrics["body_share"] < BODY_MIN:
         out.append(Finding("graphic_fill", t, f"{bid} ({comp}): the chart body covers {metrics['body_share']:.0%} of "
                            f"the frame (title and source excluded); the rest is empty paper",
@@ -1289,6 +1290,26 @@ def clear_big_figures(found: list[Finding], layout: dict[str, dict]) -> list[Fin
         m = layout.get(f.beat) or {}
         return max(m.get("hero_ink_px", 0), m.get("hero_px", 0)) >= HERO_CLEAR_PX
     return [f for f in found if not (f.check == "darkspace" and f.data.get("hero") and big(f))]
+
+
+CAP_HEIGHT = 0.7   # a display face's capitals and figures stand ~0.7 of its CSS size
+
+
+def clear_probed_heroes(found: list[Finding], plan: dict, probe: dict) -> list[Finding]:
+    """graphic_fill's hero height is read off the pixels (OCR, then ink blobs), and both fail on the biggest figures:
+    a 795px "$8M" filling the frame is subtracted as background, a hatched "$39M" breaks into strips (salad_back
+    current code u023 read 65px, u106 134px). The layout probe's renderer-measured size of the beat's figure (or
+    word card) settles it: a hero whose drawn text stands over the floor is not reported."""
+    k = 1080 / float(probe.get("height") or plan.get("height") or 1080)
+    frames = {int(f): v for f, v in (probe.get("frames") or {}).items()}
+    spans = {b["id"]: (b["start_frame"], b["start_frame"] + b["duration_frames"]) for b in plan.get("beats") or []}
+
+    def tall(f: Finding) -> bool:
+        s, e = spans.get(f.beat, (0, -1))
+        px = [x.get("px", 0) * k * CAP_HEIGHT for fr, xs in frames.items() if s <= fr < e for x in xs
+              if x.get("role") == "graphic" and x.get("opacity", 1) >= 0.3 and re.search(r"[A-Za-z0-9]", x.get("text", ""))]
+        return bool(px) and max(px) >= f.data.get("floor", HERO_MIN_PX)
+    return [f for f in found if not (f.check == "graphic_fill" and "hero_px" in f.data and tall(f))]
 
 
 def blank_cut_summary(found: list[Finding], comps: dict[str, str]) -> list[Finding]:
@@ -1661,9 +1682,10 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
         out += number_sync(npairs, fps, seen)
 
     if plan_lint:
-        from .plan_lint import chapter_tag_twice, lint
+        from .plan_lint import card_words, chapter_tag_twice, lint, repeated_cards
         found, vstats = lint(plan, words, sidecars)
-        out += found + chapter_tag_twice(plan)   # a label fault, reported here only (the planner's lint loop re-plans)
+        # label and card-text faults, reported here only (the planner's lint loop re-plans)
+        out += found + chapter_tag_twice(plan) + card_words(plan, words) + repeated_cards(plan)
         if stats is not None:
             stats["variety"] = vstats
     if pixels:
@@ -1675,8 +1697,15 @@ def check_cut(plan_json: Path, video: Path, audio: Path | None = None, kinds: di
             stats["pixels"] = pstats
     out = clear_big_figures(out, measure["layout"])
     if layout_json is not None:
-        from .layout_qc import layout_findings
-        out += layout_findings(plan, json.loads(Path(layout_json).read_text()), words)
+        from .layout_qc import caption_cover_findings, layout_findings, regrade_caption_collision
+        probe = json.loads(Path(layout_json).read_text())
+        out = clear_probed_heroes(out, plan, probe)
+        lay = layout_findings(plan, probe, words)
+        geo_json = Path(layout_json).with_name("geometry.json")   # geometry_qc.run_geometry writes both
+        if geo_json.exists():
+            covers = caption_cover_findings(plan, json.loads(geo_json.read_text()))
+            lay = regrade_caption_collision(lay, covers) + covers
+        out += lay
     return sorted(out, key=lambda f: (SEVERITY_RANK.get(f.severity, 3), f.at))
 
 
