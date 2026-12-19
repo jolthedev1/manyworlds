@@ -16,6 +16,7 @@ purpose where the rules are unsure; the plan is valid without it.
 from __future__ import annotations
 
 import difflib
+from dataclasses import replace
 import re
 
 from ..editorial.cut_qc import spoken_numbers
@@ -169,6 +170,18 @@ def figures_of(words, i0: int, i1: int, display: str = "") -> list[Figure]:
     for sp in sorted(_joined_amounts(seg, spoken_numbers(seg), money) + _fractions(seg, money), key=lambda x: x.start):
         if sp.year:
             continue
+        k = next((j for j, (w, a, _) in enumerate(seg) if abs(a - sp.start) < 1e-3), 0)
+        if k >= 1 and norm(seg[k - 1][0]) in ("hundred", "and") and \
+                "hundred" in {norm(w) for w, _, _ in seg[max(0, k - 2):k]}:
+            # "another hundred and fifty thousand" read as 50,000 (ep02 u025, its display "$150,000"): the hundred the
+            # reader left off is taken back only where the display script writes the whole amount, else no figure
+            whole = next((m for m in money for e in (0, 3, 6, 9) if abs(m - (abs(sp.value) + 100 * 10 ** e)) < 0.5
+                          and 100 * 10 ** e > abs(sp.value)), None)
+            if whole is None:
+                continue
+            h = next(j for j in range(max(0, k - 2), k) if norm(seg[j][0]) == "hundred")
+            sp = replace(sp, value=whole, unit=sp.unit or "$", start=seg[h][1],
+                         text=" ".join(w for w, _, _ in seg[h:k]) + " " + sp.text)
         unit = sp.unit
         if not unit and (sp.scale >= 1e3 or abs(sp.value) >= 1e3) and \
                 any(abs(m - abs(sp.value)) <= 0.02 * abs(sp.value) for m in money):

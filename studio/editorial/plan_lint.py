@@ -294,7 +294,10 @@ def repeated_cards(plan: dict, min_n: int = REPEAT_MIN) -> list[Finding]:
     for key, bs in by.items():
         if len(bs) < min_n:
             # twice close together is a repeat too (ep02: the SEAT COMPANION ticket at 1:50 and 2:47)
-            near = [(a, b) for a, b in zip(bs, bs[1:]) if (b["start_frame"] - a["start_frame"]) / fps < NEAR_REPEAT_S]
+            # (an insert or a type card, whose words are the picture; a calendar page or a diagram set again is
+            # the story returning to its date or its drawing)
+            near = [(a, b) for a, b in zip(bs, bs[1:]) if (b["start_frame"] - a["start_frame"]) / fps < NEAR_REPEAT_S
+                    and comp_of(a) in NEAR_REPEAT_COMPS]
             if near:
                 a, b = near[0]
                 comp = comp_of(a)
@@ -315,6 +318,7 @@ def repeated_cards(plan: dict, min_n: int = REPEAT_MIN) -> list[Finding]:
 
 
 NEAR_REPEAT_S = 90.0      # the same card twice this close reads as a repeat (a planned reprise waits >= 120 s)
+NEAR_REPEAT_COMPS = {"macro_insert", "hero_number", "text_card"}
 TYPE_RUN_N, TYPE_RUN_S = 3, 60.0
 
 

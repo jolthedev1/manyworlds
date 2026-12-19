@@ -898,7 +898,8 @@ class MacroInsertProps(_Props):
     label: str | None = Field(None, max_length=40, description="ledger / receipt: what the figure is")
     value: Num | None = None
     prefix: str | None = Field(None, max_length=3)
-    suffix: str | None = Field(None, max_length=4)
+    suffix: str | None = Field(None, max_length=12, description="'/yr', or a counted unit said after the figure "
+                               "(' miles': inserts.unit_suffix)")
     decimals: int | None = Field(None, ge=0, le=3)
     kicker: str | None = Field(None, max_length=30)
     pill: str | None = Field(None, max_length=24,

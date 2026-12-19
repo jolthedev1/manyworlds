@@ -336,6 +336,22 @@ def _sentence_with(text: str, rx: re.Pattern, limit: int = 44) -> str:
 
 PERIOD = re.compile(r"^\s*(a|an|per|each|every)\s+(year|month|week|day|hour)\s*$", re.I)
 PER_SUFFIX = {"year": "/yr", "month": "/mo", "week": "/wk", "day": "/day", "hour": "/hr"}
+# a counted thing's unit: said right after the figure ("thirty million miles"), it is the amount's own word, not a
+# description ("miles ......... 30,000,000", ep02 u118): the amount reads "30,000,000 miles", centred
+UNIT_NOUNS = {"miles", "seats", "passes", "shares", "barrels", "gallons", "tons", "acres", "tickets", "flights",
+              "trips", "points", "votes", "copies", "units", "contracts", "receipts", "bonds", "certificates",
+              "customers", "members", "people", "accounts", "loans", "cars", "planes", "years", "months", "days",
+              "hours", "pounds", "ounces", "bushels", "cases", "boxes", "reservations", "passengers"}
+
+
+def unit_suffix(text: str, f: Figure, lab: str) -> str | None:
+    """The amount's suffix (" miles") when the label is a lone unit noun the narration says right after the
+    figure, else None."""
+    w = (lab or "").strip().lower()
+    if w not in UNIT_NOUNS or not f.spoken:
+        return None
+    # straight after it: "thirty million frequent miles" or "thirty million, in miles" is not the unit alone
+    return " " + w if re.search(re.escape(f.spoken) + r"\s+" + re.escape(w) + r"\b", text, re.I) else None
 
 
 def _figure_props(f: Figure) -> dict:
@@ -407,6 +423,9 @@ def macro_candidates(inp: Inputs, units: list[Unit], u: Unit, P: Places | None =
             # "a year" is no description: it belongs to the amount ("$15,000 a year", ep02 u056 read
             # "a year ......... $15,000"); the description column stays empty
             fp["suffix"] = PER_SUFFIX[per.group(2).lower()]   # the amount's suffix holds 4 characters: "/yr"
+            lab = ""
+        elif not fig.unit and not fp.get("suffix") and unit_suffix(u.text, fig, lab):
+            fp["suffix"] = unit_suffix(u.text, fig, lab)     # "30,000,000 miles", centred; no description
             lab = ""
         props = {"kind": "ledger", **({"label": _clip(lab, 34)} if lab else {}), **fp}
         from .moves import figure_pill

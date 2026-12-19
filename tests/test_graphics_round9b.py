@@ -128,3 +128,31 @@ def test_the_jump_check_reads_the_cameras_the_renderer_gets():
     assert spine_cams_jump(dm, lit("name_rothstein"), lit("seat1")) is False      # what the planner picked instead
     wide = {"state": "S3", "from_state": "S2", "from_focus": "all", "focus": "all"}
     assert spine_cams_jump(dm, wide, lit("name_rothstein")) is False
+
+
+def _said(text, display=None):
+    from studio.planner.intent import figures_of
+    w = [(x, 0.3 * i, 0.3 * i + 0.25) for i, x in enumerate(text.split())]
+    return figures_of(w, 0, len(w), display or text)
+
+
+def test_a_counted_unit_said_after_the_figure_is_the_amounts_suffix():
+    """ep02 u118 inked "miles ......... 30,000,000": the word after the figure is its unit, not a description. It
+    goes on the amount ("30,000,000 miles", centred, no label); a word between, or a noun that is no unit, stays."""
+    from studio.planner.inserts import unit_suffix
+    from studio.schemas.graphics import MacroInsertProps
+    text = "It lasted twenty-one years and thirty million miles, and it ended at a check-in counter."
+    f = next(f for f in _said(text) if f.value == 30_000_000)
+    assert unit_suffix(text, f, "miles") == " miles"
+    assert unit_suffix("thirty million frequent miles", f, "miles") is None
+    assert unit_suffix(text, f, "counter") is None
+    MacroInsertProps.model_validate({"kind": "ledger", "value": 3e7, "decimals": 0, "suffix": " miles"})
+
+
+def test_a_hundred_the_reader_left_off_is_taken_back_only_from_the_display():
+    """ep02 u025 "For another hundred and fifty thousand" was read as 50,000 and inked as a bare "50,000" ledger
+    line; the display script writes "$150,000"."""
+    said = "For another hundred and fifty thousand, you could add a companion pass"
+    [f] = _said(said, "For another $150,000, you could add a companion pass")
+    assert (f.value, f.unit, f.display) == (150_000, "$", "$150,000") and f.spoken.startswith("hundred")
+    assert _said(said) == []     # no display to say what the whole amount is: no figure, never a wrong one
