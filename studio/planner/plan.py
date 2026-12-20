@@ -163,6 +163,27 @@ def _shots_of(P: Planner, final: State, units: list[Unit], end: tuple[Cand, tupl
     for p, before in P.replay(final):
         u = units[p.unit]
         c = p.cand
+        if p.join == "merge" and shots and shots[-1].component == "hero_number":
+            # two figures the line sets against each other (search._joinable "merge"): the last card becomes one
+            # comparison over both lines, each side landing on its own word; no second card back to back
+            a = shots[-1]
+            fa = next((g for g in units[[x.id for x in units].index(a.unit)].intent.figures
+                       if g.value == (a.props or {}).get("value")), None)
+            pair = P._pair(fa, c.figure) if fa is not None and c.figure is not None else None
+            if pair is not None:
+                a.end = round(p.end, 3)
+                a.component, a.move = "comparison", "chart_versus"
+                a.family = P.R["_family_of"].get("chart_versus", a.family)
+                a.props = pair
+                a.syncs = [{"event": "land", "target": "left", "t": round(fa.t0, 3)},
+                           {"event": "land", "target": "right", "t": round(c.figure.t0, 3)}]
+                a.asset = None
+                a.carry, a.sequence = None, None
+                a.reason = (f"{pair['left']['label']} {pair['left'].get('caption', '')} against "
+                            f"{pair['right']['label']} {pair['right'].get('caption', '')}: one comparison card over "
+                            f"{a.unit} and {u.id}, each figure on its word")
+                a.text = f"{a.text} {u.text}".strip()
+                continue
         shots.append(PlannedShot(
             id=u.id, start=round(p.start, 3), end=round(p.end, 3), move=c.move, family=c.family,
             component=c.component or "", kind=c.kind, props=c.props,

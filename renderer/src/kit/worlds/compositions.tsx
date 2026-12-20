@@ -528,6 +528,12 @@ export const SpotBleed: React.FC<CP> = ({props, duration, spec}) => {
   );
 };
 
+/** When a split side's figure and caption arrive: with that side's `land` (6 frames before the spoken word), else on
+ *  the cut. Was: both figures on the cut, so ep01 u025's right side read '80%' six seconds before the line said it
+ *  (a planner merge of two spoken figures into one card). The label stays from the cut: it sets up the question.
+ *  Exported for the test. */
+export const spotSplitShowAt = (land: number | undefined) => (land === undefined ? 0 : Math.max(0, land - 6));
+
 /** A split field: each side of the comparison owns its share of the frame, the split lands on the spoken figure.
  * Takes comparison props. */
 export const SpotSplit: React.FC<CP> = ({props, spec}) => {
@@ -548,23 +554,27 @@ export const SpotSplit: React.FC<CP> = ({props, spec}) => {
   const cream = '#F3ECDD';
   const fl = fitSize(figure(L), st.display, (share * 1920) * 0.8, 400);
   const fr = Math.max(90, fl * (b / a));
-  const side = (r: Record<string, unknown>, fg: string, x0: number, w: number, fs: number) => (
+  const sync = useSync();
+  const side = (r: Record<string, unknown>, fg: string, x0: number, w: number, fs: number, which: 'left' | 'right') => {
+    const shown = ramp(frame, spotSplitShowAt(sync.frameOf('land', which)), 6);
+    return (
     <div style={{position: 'absolute', left: x0, top: 0, width: w, height: '100%', overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 80 * u, top: 150 * u, fontFamily: st.label, fontWeight: 700, fontSize: 22 * u, letterSpacing: '0.24em', textTransform: 'uppercase', color: fg,
         whiteSpace: 'nowrap'}}>{str(r.label)}</div>
       <div style={{position: 'absolute', left: 72 * u, top: 560 * u - fs * 0.62 * u, fontFamily: st.display, fontSize: fs * u, lineHeight: 1, color: fg, whiteSpace: 'nowrap',
-        letterSpacing: '-0.02em'}}>{figure(r)}</div>
+        letterSpacing: '-0.02em', opacity: shown}}>{figure(r)}</div>
       {r.caption ? <div style={{position: 'absolute', left: 80 * u, top: (560 + fs * 0.5) * u, fontFamily: st.serif, fontStyle: 'italic', fontSize: 38 * u, color: alpha(fg, 0.85),
-        whiteSpace: 'nowrap'}}>{str(r.caption)}</div> : null}
+        whiteSpace: 'nowrap', opacity: shown}}>{str(r.caption)}</div> : null}
     </div>
-  );
+    );
+  };
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: xw, top: 0, right: 0, bottom: 0, background: cream}}>
         <Img src={paperTexture(2)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.25}} />
       </div>
-      {side(L, p.ink, 0, xw, fl)}
-      {side(R, '#1B1A17', xw, width - xw, fr)}
+      {side(L, p.ink, 0, xw, fl, 'left')}
+      {side(R, '#1B1A17', xw, width - xw, fr, 'right')}
       <div style={{position: 'absolute', left: xw - 3 * u, top: 0, bottom: 0, width: 6 * u, background: st.accent}} />
       {props.source ? <div style={{position: 'absolute', right: 70 * u, bottom: 64 * u, fontFamily: st.label, fontWeight: 700, fontSize: 15 * u, letterSpacing: '0.2em',
         textTransform: 'uppercase', color: alpha('#1B1A17', 0.55)}}>{str(props.source)}</div> : null}

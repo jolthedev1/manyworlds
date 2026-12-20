@@ -88,8 +88,10 @@ def test_only_the_same_figure_carries():
     card = lambda fig: NS(component="hero_number", figure=fig, move="hero_ink")  # noqa: E731
     assert same_figure(f(40), f(40)) and not same_figure(f(40), f(41)) and not same_figure(f(40), f(40, "%"))
     assert not same_figure(f(40, sc=1e6), f(40, sc=1e9))
-    assert Planner._joinable(None, card(f(40)), card(f(40))) == "carry"
-    assert Planner._joinable(None, card(f(40)), card(f(233509.93))) == ""
+    P = Planner.__new__(Planner)
+    P.units = []          # no lines to read a pair from: a different figure is no join
+    assert P._joinable(card(f(40)), card(f(40))) == "carry"
+    assert P._joinable(card(f(40)), card(f(233509.93))) == ""
     R = load_rules()
     assert [x.beat for x in back_to_back([_shot(0, "hero_ink"), _shot(1, "hero_ink")], R)] == ["b1"]
     assert back_to_back([_shot(0, "hero_ink"), _shot(1, "hero_ink", carry=True)], R) == []
@@ -208,3 +210,93 @@ def test_each_money_pipe_part_lands_on_its_word(monkeypatch):
     assert abs(got["box"] - 10.3) < 0.05               # named nowhere: with the state's land
     P.name_pipe_lands(NS(), [b])
     assert {y["target"]: y["t"] for y in b.syncs}["thread"] == 10.0   # "tripwire" said just before: on the cut
+
+
+def _units(texts, para="P1"):
+    from studio.planner.intent import figures_of
+    out, t = [], 0.0
+    for i, text in enumerate(texts):
+        ws = [(x, t + 0.3 * k, t + 0.3 * k + 0.25) for k, x in enumerate(text.split())]
+        figs = figures_of(ws, 0, len(ws), text)
+        out.append(NS(id=f"u{i}", idx=i, para=para, text=text, start=t, end=t + 0.3 * len(ws),
+                      intent=NS(figures=figs)))
+        t += 0.3 * len(ws)
+    return out
+
+
+def test_two_figures_the_line_sets_against_each_other_are_one_comparison_card():
+    """ep01 u025 > u026: miles from flying fell ninety seven percent while the program's net cash flow went up eighty.
+    The same-figure carry rule leaves two different figure cards back to back; the planner makes them one comparison
+    card over both lines (search 'merge', plan._shots_of), each side labelled by the narration's own subject and
+    verb and landing on its own word. Not a pair: two subjects it cannot read, or two kinds of figure."""
+    from studio.planner.moves import change_subject, pair_card
+    us = _units(["In April and May, miles earned by flying United fell",
+                 "about ninety seven percent. Over the same two months,",
+                 "the program's net cash flow went up. By about eighty percent."])
+    fa, fb = us[1].intent.figures[0], us[2].intent.figures[0]
+    assert change_subject(us, us[1], fa) == ("miles earned by flying United", "fell")
+    assert change_subject(us, us[2], fb) == ("the program's net cash flow", "went up")
+    card = pair_card(us, us[1], fa, us[2], fb)
+    assert card["left"] == {"label": "Miles earned by flying United", "value": 97.0, "suffix": "%", "decimals": 0,
+                            "caption": "fell"}
+    assert card["right"]["label"] == "The program's net cash flow" and card["right"]["caption"] == "went up"
+    from studio.schemas.graphics import ComparisonProps
+    ComparisonProps.model_validate(card)
+    vs = _units(["It cost about ninety seven percent more.", "Then about eighty percent of them left."])
+    assert pair_card(vs, vs[0], vs[0].intent.figures[0], vs[1], vs[1].intent.figures[0]) is None   # no subjects
+
+
+def test_the_search_merges_a_pair_and_the_plan_draws_it_as_one_card():
+    """search._joinable: the same figure carries, a readable pair merges, anything else is no join; _shots_of turns
+    the merged pair into one comparison shot from the first line's start to the second's end."""
+    from studio.planner.search import Planner
+    us = _units(["In April and May, miles earned by flying United fell",
+                 "about ninety seven percent. Over the same two months,",
+                 "the program's net cash flow went up. By about eighty percent."])
+    P = Planner.__new__(Planner)
+    P.units = us
+    fa, fb = us[1].intent.figures[0], us[2].intent.figures[0]
+    card = lambda f: NS(component="hero_number", figure=f, move="hero_ink")  # noqa: E731
+    assert P._joinable(card(fa), card(fb)) == "merge"
+    assert P._joinable(card(fa), card(fa)) == "carry"
+    ws = _units(["It cost about ninety seven percent more.", "Then about eighty percent of them left."])
+    P2 = Planner.__new__(Planner)
+    P2.units = ws
+    assert P2._joinable(card(ws[0].intent.figures[0]), card(ws[1].intent.figures[0])) == ""
+
+
+def test_a_fallback_line_that_opens_mid_sentence_takes_its_sentence():
+    """ep02 u012's fallback card read 'one you probably hold, was written very differently.': the sentence's head is
+    in the line before. The whole sentence, its aside dropped when it runs long."""
+    from studio.planner.search import fallback_title
+    t = fallback_title("one you probably hold, was written very differently.",
+                       "With one paragraph in a contract. And the airline's other promise, the")
+    assert t == "The airline's other promise was written very differently"
+    assert fallback_title("one you probably hold.", "") == fallback_title("one you probably hold.")
+
+
+def test_a_split_side_shows_its_figure_only_with_its_land(tmp_path):
+    """A merged pair (ep01 u025: 'fell ... about ninety seven percent', then 'went up ... by about eighty percent')
+    draws as one split card; the right side's '80%' showed on the cut, six seconds before the line said it."""
+    import json
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    import pytest
+    root = Path(__file__).resolve().parents[1]
+    esb = root / "renderer/node_modules/.bin/esbuild"
+    src = (root / "renderer/src/kit/worlds/compositions.tsx").read_text()
+    body = src[src.index("export const SpotSplit"):src.index("const SPOT_SKIP")]
+    assert "spotSplitShowAt(sync.frameOf('land', which))" in body and body.count("opacity: shown") == 2
+    if not shutil.which("node") or not esb.exists():
+        pytest.skip("needs node and the renderer's node_modules")
+    entry = tmp_path / "entry.ts"
+    entry.write_text(f"import * as M from {json.dumps(str(root / 'renderer/src/kit/worlds/compositions'))};\n"
+                     "console.log(JSON.stringify([M.spotSplitShowAt(undefined), M.spotSplitShowAt(201), "
+                     "M.spotSplitShowAt(3)]));\n")
+    out = tmp_path / "e.cjs"
+    subprocess.run([str(esb), str(entry), "--bundle", "--platform=node", "--format=cjs", "--log-level=error",
+                    f"--outfile={out}"], check=True, cwd=root / "renderer")
+    r = json.loads(subprocess.run(["node", str(out)], check=True, capture_output=True, text=True).stdout)
+    assert r == [0, 195, 0]   # no land: on the cut; a land: 6 frames before the word, never before the cut

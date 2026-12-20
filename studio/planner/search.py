@@ -96,13 +96,37 @@ FALLBACK_TITLE_MAX = 56
 FALLBACK_SENTENCE_MAX = 80   # a whole sentence, the fallback's last tier before a cut (up to three lines of the title)
 
 
-def fallback_title(line: str) -> str:
+def _whole_sentence(before: str, line: str) -> str:
+    """A line that opens mid-sentence ("one you probably hold, was written very differently.", ep02 u012) with its
+    sentence's head from the line before ("And the airline's other promise, the"): the whole sentence, its leading
+    conjunction dropped; past FALLBACK_SENTENCE_MAX, without an aside set off by commas ("The airline's other promise
+    was written very differently"). '' when that does not end a sentence or still does not fit."""
+    head = re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", before).strip())[-1] if before.strip() else ""
+    first = re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", line).strip())[0]
+    if not head or not re.search(r"[.!?][\"')]*$", first) or re.search(r"[.!?][\"')]*$", head):
+        return ""
+    sent = re.sub(r"^(?:and|but|so|or|yet|then)\s+", "", f"{head} {first}".strip(), flags=re.I).rstrip(".")
+    sent = sent[:1].upper() + sent[1:]
+    if len(sent) <= FALLBACK_SENTENCE_MAX:
+        return sent
+    for m in re.finditer(r",\s[^,]{3,60},\s", sent):
+        short = sent[:m.start()] + " " + sent[m.end():]
+        if len(short) <= FALLBACK_SENTENCE_MAX and len(short.split()) >= 3:
+            return short
+    return ""
+
+
+def fallback_title(line: str, before: str = "") -> str:
     """The words of a line no move fits, for its plain card: a whole short sentence of it ("Some of that is just
     what free does to people."), its leading conjunction dropped; else its strongest clause or phrase; else its words
     up to a comma or a phrase end. Never the line cut at 80 characters mid-word ("... in nineteen eig", ep02)."""
     from .inserts import card_text, clause_card
     from .moves import _clip
     flat = re.sub(r"\s+", " ", line).strip()
+    if flat[:1].islower() and before:
+        whole = _whole_sentence(before, flat)
+        if whole:
+            return whole
     for sent in re.split(r"(?<=[.!?])\s+", flat):
         bare = re.sub(r"^(?:and|but|so|or|yet|then)\s+", "", sent.strip(), flags=re.I)
         sent = bare[:1].upper() + bare[1:] if bare != sent.strip() else bare
@@ -320,12 +344,31 @@ class Planner:
                     break
         return bad
 
+    def _unit_of(self, f) -> "Unit | None":
+        return next((u for u in self.units if any(g is f for g in u.intent.figures)), None) or \
+            next((u for u in self.units if u.start - 0.05 <= f.t0 < u.end + 0.05), None)
+
+    def _pair(self, fa, fb) -> dict | None:
+        """The comparison card two back-to-back figures make (moves.pair_card), cached; None when they are no pair."""
+        key = (id(fa), id(fb))
+        cache = self.__dict__.setdefault("_pairs", {})
+        if key not in cache:
+            from .moves import pair_card
+            ua, ub = self._unit_of(fa), self._unit_of(fb)
+            cache[key] = pair_card(self.units, ua, fa, ub, fb) if ua is not None and ub is not None and \
+                ub.idx == ua.idx + 1 else None
+        return cache[key]
+
     def _joinable(self, a: Cand, b: Cand) -> str:
         if a.component == b.component == "hero_number" and a.figure is not None and b.figure is not None:
             # only the same figure carries (its value, scale and unit): the renderer hard-cuts a figure carried into
             # a different one (kit-fix3 e1c106d), so such a pair is no join at all -- two cards back to back. (Not a
             # camera sequence either: look.sequence_locks would hold both in the Vault, ep01 Vault 47% > 45%)
-            return "carry" if same_figure(a.figure, b.figure) else ""
+            if same_figure(a.figure, b.figure):
+                return "carry"
+            # two different figures the line sets against each other: one comparison card over both lines, each side
+            # landing on its own word (plan._shots_of merges the pair); else no join
+            return "merge" if self._pair(a.figure, b.figure) is not None else ""
         if a.component == b.component and a.component in STAGE_WORLDABLE and a.component != "doc_quote" \
                 and a.move != "text_card" and b.move != "text_card":
             return "sequence"   # never two type cards: back to back they are the boilerplate look
@@ -415,6 +458,9 @@ class Planner:
             if join == "carry":
                 s += 0.12
                 notes.append("figure carried from the previous card")
+            elif join == "merge":
+                s += 0.12
+                notes.append("set against the last card's figure: one comparison card over both lines")
             elif join == "sequence":
                 s += 0.06
         # recent repetition (the 60 s window)
@@ -715,7 +761,8 @@ class Planner:
             if best is None:
                 # the line's strongest clause or phrase, else its words cut at a phrase end: never the sentence cut
                 # at 80 characters mid-word ("... in nineteen eig", ep02 u036: ten such title cards)
-                title = fallback_title(u.display or u.text)
+                prev = self.units[u.idx - 1] if u.idx > 0 and self.units[u.idx - 1].para == u.para else None
+                title = fallback_title(u.display or u.text, (prev.display or prev.text) if prev is not None else "")
                 c = finish(Cand("", "", "graphic", "title_card", {"title": title}, None, [], 0.0,
                                 "fallback: no candidate fits this line; a plain card of it", designed=False,
                                 camera="none"), u, self.R)

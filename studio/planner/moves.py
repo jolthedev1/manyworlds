@@ -454,6 +454,51 @@ _PCT_VERB = re.compile(r"\s+(?:fell|rose|grew|dropped|declined|increased|climbed
                        r"went up|went down|came to|stood at)(?:\s+(?:by|to|about|nearly|almost|only|just))?\s*$", re.I)
 
 
+_CHANGE_VERB = re.compile(r"\b(fell|rose|grew|dropped|declined|increased|climbed|jumped|slid|shrank|went up|went down|"
+                          r"soared|plunged|doubled|halved)\b", re.I)
+
+
+def change_subject(units: list[Unit], u: Unit, f: Figure) -> tuple[str, str]:
+    """(what changed, how) for a figure the narration says as a change ("miles earned by flying United fell | about
+    ninety seven percent", "the program's net cash flow went up. By about eighty percent"): the last clause before
+    the figure, in its unit or the one before in its paragraph, that holds a change verb, split at the verb. ('', '')
+    when the narration names no such subject."""
+    at = re.search(r"(?<![\w'])" + re.escape(f.spoken) + r"(?![\w'])", u.text, re.I) if f.spoken else None
+    before = u.text[:at.start()] if at else ""
+    if u.idx > 0 and units[u.idx - 1].para == u.para:
+        before = units[u.idx - 1].text + " " + before
+    for clause in reversed([c.strip() for c in re.split(r"[,;:.]\s*", before) if c.strip()]):
+        m = _CHANGE_VERB.search(clause)
+        if not m:
+            continue
+        subj = re.sub(r"^(?:and|but|while|so|then)\s+", "", clause[:m.start()].strip(), flags=re.I)
+        ws = subj.split()
+        if not 1 <= len(ws) <= 6 or _NUMBER_WORD.search(subj) or norm(ws[0]) in ("it", "they", "he", "she", "that"):
+            return "", ""
+        return subj, m.group(1).lower()
+    return "", ""
+
+
+def pair_card(units: list[Unit], ua: Unit, fa: Figure, ub: Unit, fb: Figure) -> dict | None:
+    """Two different figures said back to back that the line sets against each other (each a change of something the
+    narration names: ep01 u025 > u026, miles from flying fell 97% while the program's net cash flow went up 80%), as
+    one comparison card: each side labelled with its own subject and verb, each landing on its own word. None when
+    either side's subject cannot be read, they are not the same kind of figure, or one would be a sliver."""
+    if fa.unit != fb.unit or fa.key() == fb.key() or ua.para != ub.para or fb.t0 - fa.t0 > 12:
+        return None
+    if not 0.15 <= fa.magnitude / max(1e-9, fb.magnitude) <= 6.5:
+        return None
+    (sa, va), (sb, vb) = change_subject(units, ua, fa), change_subject(units, ub, fb)
+    if not sa or not sb or sa.lower() == sb.lower():
+        return None
+
+    def side(f: Figure, subj: str, verb: str) -> dict:
+        d = {"label": _clip(subj[:1].upper() + subj[1:], 40), "value": f.value, "prefix": f.prefix or None,
+             "suffix": f.suffix or None, "decimals": f.decimals, "caption": verb}
+        return {k: x for k, x in d.items() if x is not None}
+    return {"left": side(fa, sa, va), "right": side(fb, sb, vb), "count": "pop"}
+
+
 def pct_subjects(units: list[Unit], pct: list) -> list[str]:
     """What each percentage of a bar chart is the share of: the subject the narration puts before its verb ("In the
     2008 recession, United's revenue fell | nineteen percent, and the program's fell two" -> "United's revenue",
