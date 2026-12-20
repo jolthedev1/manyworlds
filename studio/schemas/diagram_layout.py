@@ -1226,6 +1226,27 @@ def shot_lean(spec, props: dict) -> tuple[bool, dict | None]:
     return ink_lean({i: q for i, q in placed.items() if i not in gone}, f, set(lights), dim)
 
 
+HOST_UNDER_PX = 60.0  # a shape of the part a lit token sits `on` this close under it is what it stands on (a pan)
+
+
+def spot_host_cut(spec, placed: dict[str, Placed], ids, f: list[float]) -> bool:
+    """A cut-in that crops what a lit actor stands on: the shape of its `on` part right under it (the pan a seat sits
+    in) partly out of the frame (ep02 interest+seat1 on S2, S3, S6: the camera pushed onto $47K/YR, the lit seat whole at the
+    right edge on a cropped pan, the dimmed gauge the picture). Whole is not enough: on a cropped stand the actor reads
+    as what the frame cut off."""
+    for i in ids:
+        e = spec.element(i)
+        host = (e.on or "").split(":")[0] if e is not None else ""
+        if i not in placed or host not in placed or not placed[i].shapes:
+            continue
+        a = _union(placed[i].shapes)
+        for b in placed[host].shapes:
+            under = b[0] < a[2] and b[2] > a[0] and a[3] - 4 <= b[1] <= a[3] + HOST_UNDER_PX
+            if under and _cut(to_screen(b, f)):
+                return True
+    return False
+
+
 def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
     """Spotlight cut-ins in `state` (a compiled spec), {name: [x, y, zoom]}, for each tuple of actor ids in `id_sets`:
     the resting camera pushed SPOT_PUSH (the largest that holds) toward the lit actors. The lit actors, their names
@@ -1253,7 +1274,9 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
             continue
         tc = ((tgt[0] + tgt[2]) / 2, (tgt[1] + tgt[3]) / 2)
         mid_y = (DRAW[1] + DRAW[3]) / 2
-        n_rest = sum(1 for i, q in placed.items() if i not in kept and not q.faint and q.content)
+        # the budget counts the drawing's content parts: a flow (content False) fading with its source is not one
+        rest_ids = {i for i, q in placed.items() if i not in kept and not q.faint and q.content}
+        n_rest = len(rest_ids)
         r0 = to_screen(tgt, rest)
         off0 = math.hypot((r0[0] + r0[2]) / 2 - 960, (r0[1] + r0[3]) / 2 - mid_y)
         found = None
@@ -1277,10 +1300,16 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
                         continue  # the cut in (or back out to the rest) would read as a jump, not a cut
                     if dim_dominates(placed, f, set(ids), kept, fades[0]):
                         continue  # the cropped dimmed rest would be the picture, the lit actors small in it
-                    if len(fades[0]) > SPOT_OUT_MAX * n_rest:
+                    if spot_host_cut(spec, placed, ids, f):
+                        continue  # a lit actor on a cropped stand (ep02 interest+seat1)
+                    # judged as drawn: its orphans and the lines from nowhere fade too (so a framing the loop's fade
+                    # unbalances is passed over for one that holds, not refused after: ep02 S4 prime, r20)
+                    gone_all = fades[0] | spot_orphans(spec, placed, fades[0], kept)
+                    gone_all |= {i for i, _ in flows_from_off(placed, f, gone_all)}
+                    if len(gone_all & rest_ids) > SPOT_OUT_MAX * n_rest:
                         continue  # it would fade most of the drawing: the subject alone on the ground (salad u029:
                         #           "$8M CAPITAL" in an empty frame), an isolation, not a cut-in
-                    if ink_lean({i: q for i, q in placed.items() if i not in fades[0]}, f, set(ids),
+                    if ink_lean({i: q for i, q in placed.items() if i not in gone_all}, f, set(ids),
                                 {i for i in placed if i not in kept}, CUTIN_LEAN_K)[0]:
                         continue  # the picture would lean, as geometry_qc reads it (kit-fix3 r10: 22 cut-ins
                         #           framed high, the top cropped)
@@ -1299,7 +1328,7 @@ def spot_foci(spec, state: str, id_sets) -> dict[str, list[float]]:
             gone = gone | spot_orphans(spec, placed, gone, kept)
             gone |= {i for i, _ in flows_from_off(placed, f, gone)}  # a line from nowhere fades with its source
             hushed = hushed - gone
-            if len(gone) > SPOT_OUT_MAX * n_rest or cutin_lean(spec, state, ids, grow, f, gone)[0]:
+            if len(gone & rest_ids) > SPOT_OUT_MAX * n_rest or cutin_lean(spec, state, ids, grow, f, gone)[0]:
                 found = None  # as drawn (its orphans gone too), it fades most of the drawing or leans: the wide view
         if found is None:  # no push holds: the wide view, the names grown in place when they have room
             f, gone, hushed = [round(rest[0], 1), round(rest[1], 1), round(rest[2], 3)], set(), set()

@@ -86,7 +86,8 @@ def test_a_cut_in_never_fades_most_of_the_drawing():
                           spot=ids if key.startswith("spot_") else ())
         kept = L.spot_kept(cs, ids)
         rest = [i for i, q in placed.items() if i not in kept and not q.faint and q.content]
-        assert len(gone) <= L.SPOT_OUT_MAX * len(rest), k
+        # the drawing's content parts: a flow fading with its source is no part of the budget (round 20)
+        assert len(set(gone) & set(rest)) <= L.SPOT_OUT_MAX * len(rest), k
 
 
 def test_a_wide_hold_gives_its_grown_names_back_before_the_cut():
@@ -176,7 +177,8 @@ def test_the_salad_spotlight_pairs_cut_clean_with_both_lights_kept():
 def test_a_wide_hold_is_not_continued():
     cs = _salad()
     P = SALAD["props"]
-    a = P["u063"]  # haupt lit on S3's resting camera: a wide hold (its push refused)
+    # customers lit on S3's resting camera: a wide hold (its push refused; u063's haupt cuts in since round 20)
+    a = {**P["u063"], "accent": "customers", "light": ["customers"]}
     assert L.shot_cams(cs, a)[0] == L.shot_cams(cs, a)[1]
     assert L.spot_follow(cs, a, P["u064"]) == P["u064"]
 

@@ -45,10 +45,12 @@ def test_a_cut_in_crops_the_dimmed_rest_but_never_shows_a_cut_word():
     fades (the coordinator's "$USPENDED" rule), and the lit actor stays whole 24px inside the frame. (Round 8: the card's
     push, which put the base truss under the caption plate, now holds the wide view; a seat's still pushes. Round 11:
     a push is 1.4x or more, past the jump band; the seat's no longer holds, the interest's does. Round 12: the interest's
-    alone faded half the drawing (SPOT_OUT_MAX) and holds the wide view; the interest and a seat still push.)"""
+    alone faded half the drawing (SPOT_OUT_MAX) and holds the wide view; the interest and a seat still push. Round 20:
+    that push left the lit seat at the frame's edge on its cropped pan (spot_host_cut) and holds wide; the interest and
+    the key push.)"""
     spec = L.compile_spec(DiagramSpec.model_validate(FOREVER))
     rest = L.camera_of(spec, spec.states[2])[1]
-    ids = ("interest", "seat1")
+    ids = ("interest", "key")
     (name, f), = L.spot_foci(spec, "S3", [ids]).items()
     key, gone, hushed = L.spot_parse(name)
     assert key == L.spot_key(ids, "S3") and f[2] >= rest[2] * min(L.SPOT_PUSH) - 0.01 and gone
